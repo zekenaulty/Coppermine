@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/shulker/shulker_white",
+  "name": "Shulker White",
+  "family": "creatures.monsters",
+  "materials": [
+    "chitin",
+    "skin"
+  ],
+  "identity": "A white shulker in its closed, box-like state, with a separate hinged lid, a solid lower base, and the small face/head set on the front. Keep the lid above the body, the base below it, and the head centered low on the front as the main readable cue.",
+  "art_direction": {
+    "composition": "Paint it as a compact shell creature with smooth pale plates, soft grey under-tones, and a faintly organic center. Give the lid and base a stacked, folded-shell feel while keeping the head distinct and forward-facing.",
+    "palette": "Mostly milky white, cool grey, and pale blue-grey, with a subdued yellow-green head and slightly deeper shadow tones in creases. Keep the overall look clean and light, not bright or glossy.",
+    "details": "Use chunky angular shading to suggest the shell seams and the slight lip where the lid meets the base. The head should read as a small square face with soft facial planes, not as a separate mask or ornament.",
+    "character": "Calm, sheltered, and slightly alien, like a quiet armored mollusk. The finish should feel smooth and protected rather than aggressive.",
+    "lighting": "Use small contact shadows only, mainly under the lid edge and around the head recess, with broad quiet midtones elsewhere.",
+    "surface": "Let the shell surfaces feel gently worn and matte, with only subtle faceting and no hard mechanical rivets or panels."
+  },
+  "preserve": [
+    "Two-part shell silhouette with a lid above and a base below.",
+    "Small head on the front lower area, centered and clearly separate from the shell.",
+    "Closed-state read: no opening, gap, or extended shell petals.",
+    "Square, blocky proportions and upright orientation."
+  ],
+  "avoid": [
+    "Any extra limbs, antennae, teeth, or horns.",
+    "Open shell petals or a revealed interior cavity.",
+    "Metal hardware, seams that look like hinges, or creature features beyond the original parts."
+  ],
+  "faces": {
+    "minecraft:entity/shulker/shulker_white": {
+      "part": "lid",
+      "direction": "A pale upper shell with soft white and grey-blue planes, subtly faceted and slightly rounded at the edges, reading as the creature's top shell half. By part: lid: The upper shell half, painted as smooth pale armor plates with soft grey-blue shading and a lightly faceted, organic curve; base: The lower shell half, painted as a solid muted shell body with broader grey-white planes and restrained shadowing; head: The small front head, painted as a compact yellow-green face with pale highlights and simple readable creature form."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c33d790dd835d84aea5daddf307f96c5a16357df2983145c647d8d730dbc7fa3",
+    "suggested_materials": [
+      "shell"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "5a1706174f1d585e2dde2a523b34b4eb65befa16c885de368de61f35bb10f522",
+      "identity": "55cdd085179b4d324c5b5b3792c4a0d0f04d9710575c7ee27c1de5be553e2abf",
+      "art_direction": "c567fc86b972fdbc8ff5ea7f4b28eaaf4c9d1782ee3b0607a9aed25a8a50ef8c",
+      "preserve": "6afd1bfd559896c1906946c9768ca1f6eb931d82cd6443d789ddb24b7a033c4d",
+      "avoid": "333eb264fff6276a1b74eb74f5b8e00ebff460579e04c01d9a92de8bed74b23f",
+      "faces": "6ad18f7be6fb699f517266245a6e5102dc98771b000f144abee0686e9074d16f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

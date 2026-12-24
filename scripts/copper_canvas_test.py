@@ -767,6 +767,60 @@ class PaintWavesTest(unittest.TestCase):
                 self.assertEqual(copper_canvas.paint(args), 0)
         self.assertEqual(events, [("prepare", layer["target"]), ("paint", layer["target"])])
 
+    def test_a_chain_of_anchors_paints_one_wave_at_a_time(self):
+        import argparse, tempfile
+        events = []
+
+        class Job:
+            def __init__(self, target):
+                self.target, self.tags, self.images = target, {}, []
+
+            def name(self):
+                return self.target
+
+        class Library:
+            root = Path(".")
+
+            def spent(self):
+                return 0.0, 0
+
+            def raw(self, job):
+                return None
+
+            def paint(self, job):
+                events.append(("paint", job.target))
+                return b"png", True
+
+            def master_path(self, target):
+                return Path("missing") / target.replace(":", "_")
+
+        def prepare(name, group, *rest, **options):
+            return Job(group[0]["target"]), lambda raw: []
+
+        chest = {"target": "minecraft:entity/chest/normal", "kind": "guided"}
+        trapped = {"target": "minecraft:entity/chest/trapped", "kind": "guided", "anchors": [chest["target"]]}
+        half = {"target": "minecraft:entity/chest/trapped_left", "kind": "guided", "anchors": [trapped["target"]]}
+        loop_a = {"target": "a", "kind": "guided", "anchors": ["b"]}
+        loop_b = {"target": "b", "kind": "guided", "anchors": ["a"]}
+        with tempfile.TemporaryDirectory() as folder:
+            plan = Path(folder) / "plan.json"
+            plan.write_text('{"jobs": []}', encoding="utf-8")
+            args = argparse.Namespace(plan=str(plan), only=None, dry_run=False, max_requests=9, budget=100.0, workers=1, out=None)
+            with mock.patch.object(copper_canvas.canvas, "Library", Library), \
+                    mock.patch.object(copper_canvas, "Sources"), mock.patch.object(copper_canvas, "Art"), \
+                    mock.patch.object(copper_canvas, "style", return_value={}), \
+                    mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
+                    mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                    mock.patch.object(copper_canvas, "units",
+                                      return_value=[(None, [half]), (None, [trapped]), (None, [chest]), (None, [loop_a]),
+                                                    (None, [loop_b])]), \
+                    mock.patch.object(copper_canvas, "paintable", return_value=True), \
+                    mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
+                    mock.patch.object(copper_canvas, "keep"):
+                self.assertEqual(copper_canvas.paint(args), 0)
+        # Three waves down the chain; the two that anchor on each other are left, and the run still ends.
+        self.assertEqual(events, [("paint", chest["target"]), ("paint", trapped["target"]), ("paint", half["target"])])
+
     def test_an_unpainted_anchor_blocks_a_layer_unless_this_run_paints_it(self):
         import tempfile
         layer = {"target": "minecraft:entity/pig/pig_saddle", "kind": "guided", "anchors": ["minecraft:entity/pig/pig"]}

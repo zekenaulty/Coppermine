@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 72 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 117 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "twins": {
   "minecraft:entity/villager/profession_level/diamond": "minecraft:entity/zombie_villager/profession_level/diamond",
@@ -9,6 +9,459 @@
   "minecraft:entity/villager/profession_level/stone": "minecraft:entity/zombie_villager/profession_level/stone"
  },
  "jobs": [
+  {
+   "target": "minecraft:entity/banner_base",
+   "kind": "guided",
+   "object": "minecraft:entity/banner_base",
+   "boxes": [
+    [
+     "flag",
+     0,
+     0,
+     20,
+     40,
+     1
+    ],
+    [
+     "pole",
+     44,
+     0,
+     2,
+     42,
+     2
+    ],
+    [
+     "bar",
+     0,
+     42,
+     20,
+     2,
+     2
+    ]
+   ],
+   "model": "BannerRenderer.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/bed/white",
+   "kind": "guided",
+   "object": "minecraft:entity/bed/white",
+   "boxes": [
+    [
+     "main",
+     0,
+     0,
+     16,
+     16,
+     6
+    ],
+    [
+     "left leg",
+     50,
+     6,
+     3,
+     3,
+     3
+    ],
+    [
+     "right leg",
+     50,
+     18,
+     3,
+     3,
+     3
+    ],
+    [
+     "left leg",
+     50,
+     0,
+     3,
+     3,
+     3
+    ],
+    [
+     "right leg",
+     50,
+     12,
+     3,
+     3,
+     3
+    ],
+    [
+     "main",
+     0,
+     22,
+     16,
+     16,
+     6
+    ]
+   ],
+   "model": "BedRenderer.createHeadLayer+BedRenderer.createFootLayer"
+  },
+  {
+   "target": "minecraft:entity/bell/bell_body",
+   "kind": "guided",
+   "object": "minecraft:entity/bell/bell_body",
+   "boxes": [
+    [
+     "bell body",
+     0,
+     0,
+     6,
+     7,
+     6
+    ],
+    [
+     "bell base",
+     0,
+     13,
+     8,
+     2,
+     8
+    ]
+   ],
+   "model": "BellRenderer.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/chest/christmas",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/christmas",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/chest/christmas_left",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/christmas_left",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     15,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     1,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     15,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createDoubleBodyLeftLayer",
+   "anchors": [
+    "minecraft:entity/chest/christmas"
+   ]
+  },
+  {
+   "target": "minecraft:entity/chest/christmas_right",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/christmas_right",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     15,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     1,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     15,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createDoubleBodyRightLayer",
+   "anchors": [
+    "minecraft:entity/chest/christmas"
+   ]
+  },
+  {
+   "target": "minecraft:entity/chest/ender",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/ender",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/chest/normal",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/normal",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/chest/normal_left",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/normal_left",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     15,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     1,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     15,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createDoubleBodyLeftLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "minecraft:entity/chest/normal_right",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/normal_right",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     15,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     1,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     15,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createDoubleBodyRightLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "minecraft:entity/chest/trapped",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/trapped",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_left",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/trapped_left",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     15,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     1,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     15,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createDoubleBodyLeftLayer",
+   "anchors": [
+    "minecraft:entity/chest/trapped"
+   ]
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_right",
+   "kind": "guided",
+   "object": "minecraft:entity/chest/trapped_right",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     15,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     1,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     15,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createDoubleBodyRightLayer",
+   "anchors": [
+    "minecraft:entity/chest/trapped"
+   ]
+  },
   {
    "target": "minecraft:entity/chicken",
    "kind": "guided",
@@ -64,6 +517,81 @@
     ]
    ],
    "model": "ChickenModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/conduit/base",
+   "kind": "guided",
+   "object": "minecraft:entity/conduit/base",
+   "boxes": [
+    [
+     "shell",
+     0,
+     0,
+     6,
+     6,
+     6
+    ]
+   ],
+   "model": "ConduitRenderer.createShellLayer"
+  },
+  {
+   "target": "minecraft:entity/conduit/cage",
+   "kind": "guided",
+   "object": "minecraft:entity/conduit/cage",
+   "boxes": [
+    [
+     "shell",
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "model": "ConduitRenderer.createCageLayer",
+   "anchors": [
+    "minecraft:entity/conduit/base"
+   ]
+  },
+  {
+   "target": "minecraft:entity/conduit/closed_eye",
+   "kind": "guided",
+   "object": "minecraft:entity/conduit/closed_eye",
+   "boxes": [
+    [
+     "eye",
+     0,
+     0,
+     8,
+     8,
+     0
+    ]
+   ],
+   "model": "ConduitRenderer.createEyeLayer",
+   "anchors": [
+    "minecraft:entity/conduit/base"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/conduit/open_eye",
+   "kind": "guided",
+   "object": "minecraft:entity/conduit/open_eye",
+   "boxes": [
+    [
+     "eye",
+     0,
+     0,
+     8,
+     8,
+     0
+    ]
+   ],
+   "model": "ConduitRenderer.createEyeLayer",
+   "anchors": [
+    "minecraft:entity/conduit/base"
+   ],
+   "facesheet": true
   },
   {
    "target": "minecraft:entity/cow/brown_mooshroom",
@@ -242,6 +770,518 @@
    "model": "CreeperModel.createBodyLayer"
   },
   {
+   "target": "minecraft:entity/decorated_pot/angler_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/angler_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/archer_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/archer_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/arms_up_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/arms_up_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/blade_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/blade_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/brewer_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/brewer_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/burn_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/burn_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/danger_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/danger_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/decorated_pot_base",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/decorated_pot_base",
+   "boxes": [
+    [
+     "neck",
+     0,
+     0,
+     8,
+     3,
+     8
+    ],
+    [
+     "neck 2",
+     0,
+     5,
+     6,
+     1,
+     6
+    ],
+    [
+     "bottom + top",
+     -14,
+     13,
+     14,
+     0,
+     14
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createBaseLayer"
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/decorated_pot_side",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/decorated_pot_side",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_base"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/explorer_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/explorer_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/flow_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/flow_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/friend_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/friend_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/guster_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/guster_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/heart_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/heart_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/heartbreak_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/heartbreak_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/howl_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/howl_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/miner_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/miner_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/mourner_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/mourner_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/plenty_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/plenty_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/prize_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/prize_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/scrape_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/scrape_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/shelter_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/shelter_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/skull_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/skull_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/snort_pottery_pattern",
+   "kind": "guided",
+   "object": "minecraft:entity/decorated_pot/snort_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
    "target": "minecraft:entity/pig/pig",
    "kind": "guided",
    "object": "minecraft:entity/pig/pig",
@@ -367,6 +1407,110 @@
    "anchors": [
     "minecraft:entity/sheep/sheep"
    ]
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_white",
+   "kind": "guided",
+   "object": "minecraft:entity/shulker/shulker_white",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     16,
+     12,
+     16
+    ],
+    [
+     "base",
+     0,
+     28,
+     16,
+     8,
+     16
+    ],
+    [
+     "head",
+     0,
+     52,
+     6,
+     6,
+     6
+    ]
+   ],
+   "model": "ShulkerModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/oak",
+   "kind": "guided",
+   "object": "minecraft:entity/signs/hanging/oak",
+   "boxes": [
+    [
+     "plank",
+     0,
+     0,
+     16,
+     2,
+     4
+    ],
+    [
+     "chainL1 + chainR1",
+     0,
+     6,
+     3,
+     6,
+     0
+    ],
+    [
+     "chainL2 + chainR2",
+     6,
+     6,
+     3,
+     6,
+     0
+    ],
+    [
+     "vChains",
+     14,
+     6,
+     12,
+     6,
+     0
+    ],
+    [
+     "board",
+     0,
+     12,
+     14,
+     10,
+     2
+    ]
+   ],
+   "model": "HangingSignRenderer.createHangingSignLayer"
+  },
+  {
+   "target": "minecraft:entity/signs/oak",
+   "kind": "guided",
+   "object": "minecraft:entity/signs/oak",
+   "boxes": [
+    [
+     "sign",
+     0,
+     0,
+     24,
+     12,
+     2
+    ],
+    [
+     "stick",
+     0,
+     14,
+     2,
+     14,
+     2
+    ]
+   ],
+   "model": "SignRenderer.createSignLayer"
   },
   {
    "target": "minecraft:entity/skeleton/bogged",
@@ -2889,6 +4033,261 @@
     ]
    ],
    "model": "ZombieVillagerModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/bed/black",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/brown",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/cyan",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/green",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/light_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/light_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/lime",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/magenta",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/orange",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/pink",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/purple",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/red",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/yellow",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_black",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_brown",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_cyan",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_green",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_light_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_light_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_lime",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_magenta",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_orange",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_pink",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_purple",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_red",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_yellow",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/signs/acacia",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/bamboo",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/birch",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/cherry",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/crimson",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/dark_oak",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/acacia",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/bamboo",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/birch",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/cherry",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/crimson",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/dark_oak",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/jungle",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/mangrove",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/spruce",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/warped",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/jungle",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/mangrove",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/spruce",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/warped",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
   }
  ]
 }

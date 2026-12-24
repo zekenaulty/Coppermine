@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:entity/chest/storage/copper",
+  "name": "Copper",
+  "family": "architecture.models",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A copper storage chest: a blocky hinged lid over a deeper lower body, with the familiar front latch and side banding kept in the same places. The silhouette stays squat and rectangular, and the lid seam and lock read clearly as a chest in the game.",
+  "art_direction": {
+    "composition": "Paint it as a frontier copper chest with warm metal panels, darker protected seams, and a simple dark latch at the front center. Keep the lid, lock, and base separate in tone so the opening line and closure are easy to read.",
+    "palette": "Salmon copper, dark oxidized brown, and a few peachy highlights, with the latch and trim pushed into deeper iron-brown shadows. Use small verdigris hints only in seams and sheltered corners.",
+    "details": "Give the copper surfaces broad hand-worked planes, softened edges, and tiny wear marks where hands would lift the lid. The chest should feel sturdy and practical, with a slightly burnished, workshop-made finish rather than ornate decoration.",
+    "character": "A compact utility chest with the warmth of polished copper and the sturdiness of iron fittings, evoking a clockwork workshop rather than a treasure coffer.",
+    "surface_treatment": "Use quiet midtone fields with a few bold shadow shapes at overlaps, then break the highlights into small worn facets along edges and around the latch.",
+    "oxidation": "Add very sparse turquoise verdigris only where metal meets metal or in sheltered seams; keep the rest clean and warmly burnished."
+  },
+  "preserve": [
+    "Two-part chest structure with a hinged lid over a lower body.",
+    "Front-facing lock/latch centered on the upper section.",
+    "Rectangular chest silhouette and lid seam exactly where the original places them.",
+    "No extra openings, handles, straps, or decorative fittings beyond the shown chest hardware."
+  ],
+  "avoid": [
+    "Adding window-like cutouts or vents.",
+    "Turning the lock into a large padlock or external hasp.",
+    "Introducing extra metal bands that change the silhouette."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/copper": {
+      "part": "lid shell",
+      "direction": "The lid part is a copper chest top with two central panels and surrounding frame bands, painted as a hinged upper shell with warm metal faces and darker seam lines. By part: lid: The lid is the upper shell of the chest, painted as a hinged copper cover with broad panels, framed edges, and a clear seam where it opens; lock: The lock is the front closure hardware, a compact darker copper-brown latch that anchors the chest's center and signals how it shuts; bottom: The bottom is the main storage body, a solid copper base with panelled sides and heavier shadow at the lower edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "19d4166d0a8aabdff5cf6ac4a9bdefee72b1ea30016290bf6ed476bd2b7dfe5b",
+    "suggested_materials": [
+      "verdigris"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "53d599ea79463c5d9ec364e85e5183534a462ec911e75192faec978ecd51309a",
+      "identity": "e56c014b49f4d3f8cd970e344edc601911f8c89b119419ddbf703ef8a7728bc6",
+      "art_direction": "c3fb9254a22113bdf9435820122c524a9b83f4f2d7d6d44fdc5ff31569976c29",
+      "preserve": "45380ff679e6e7bc694612bb2addab36129e1b94d3600e9aff40512b9f199857",
+      "avoid": "e3c9122aa40e5e6bc15580f0337221fe5872cc623fbfba83fc3bf181e17aef1e",
+      "faces": "c4699838a0d7cde468ab90f3f13a48ce89e428c3858fa5e71fae1da394c73404",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

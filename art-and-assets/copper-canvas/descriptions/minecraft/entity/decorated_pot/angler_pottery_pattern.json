@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/decorated_pot/angler_pottery_pattern",
+  "name": "Angler Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorative pot pattern layer showing the angler motif, meant to wrap onto one side of a decorated pot. It is an overlaid painted design only, with the rest of the texture empty.",
+  "art_direction": {
+    "composition": "A compact, vertical emblem built from broad terracotta fields and darker brown inlays, reading as a stylized angler figure rather than a full scene. The design stays centered within the square and leaves clear empty margins around it.",
+    "palette": "Warm terracotta, dusty salmon-brown, and deep roasted umber, with a few muted tan accents.",
+    "details": "The motif is blocky and angular, with a larger central body shape, a darker diagonal element suggesting the fishing rod or line, and small stepped colour breaks that give it a carved, stamped look. Keep the paint matte and slightly uneven, like kiln-fired pigment brushed onto clay.",
+    "character": "Ancient and utilitarian, like a small workshop stamp taken from a river fisher's keep. It should feel hand-made, weathered, and readable at a glance.",
+    "surface_finish": "Use soft clay-like grain and shallow tonal shifts rather than glossy paint.",
+    "silhouette": "Preserve the simple central emblem with plenty of empty transparent space around it."
+  },
+  "preserve": [
+    "Transparent empty pixels outside the motif.",
+    "A centered angler-themed decorative emblem on the pot side.",
+    "The motif's vertical, compact layout and blocky silhouette."
+  ],
+  "avoid": [
+    "A full pot body, rim, or interior.",
+    "Extra symbols, text, borders, or repeating ornament.",
+    "Changing this into a scene instead of a single emblem."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/angler_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "A centered vertical angler emblem painted in layered clay browns, with a dark diagonal rod-like stroke cutting through the middle and small tan accents near the upper and lower edges. The rest stays empty transparent space, since this layer only paints the pattern on the decorated pot side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c67358802bab68dcb15897c6bed0c8650c1e4b77313caff02f54bbe7baf559b8",
+    "suggested_materials": [
+      "unglazed pottery"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "a07efa154432389aa95c10b8d856de7dfef08f0649ee3eb616ba321bc6d8f721",
+      "art_direction": "defe0001cfe4e7b195af27fdf4c2e99b06a07ac41a9747e44846f343b2ec1d48",
+      "preserve": "144f36a1ac00661fee16b494ac0d284a60a96f2b0d55cac957feb875c2001ea7",
+      "avoid": "6a9fac46034656a1a5f7935bdad01174c41011599e123a737f7d21ba0f9ef052",
+      "faces": "e6db96b7529ac402255027e79a72625f7bca74ee577d7a2f3025b5e279117382",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

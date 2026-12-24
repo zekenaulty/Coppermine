@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/decorated_pot/miner_pottery_pattern",
+  "name": "Miner Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A miner-themed decorated pot pattern layer, centered on a simple pickaxe-like emblem with a broad head, narrow stem, and small side accents. It is an overlay for one pot face and must stay vertically centered, compact, and symmetrical enough to read as a mining mark.",
+  "art_direction": {
+    "composition": "A single compact miner emblem floats on the pot panel, built from blocky clay-toned shapes with a darker central shaft and heavier upper form. The motif should feel stamped or inlaid rather than painted as scenery, with empty pixels around it left clear by the layer.",
+    "palette": "Muted terracotta, dusty cinnamon, and deeper umber shadows, with slightly warmer tan accents at the top and lower edge. Keep the colours earthy and baked, with modest contrast so the symbol reads clearly against the pot body.",
+    "details": "Use chunky angular facets and dark contour strokes to define the emblem, with the upper mass broader than the stem and small side nubs set off to either side. Keep the design flat and ornamental, with no extra tools, handles, text, or background fill beyond the pattern itself.",
+    "character": "A practical, workshop-made mark with the feel of a hand-pressed mining insignia. It should read sturdy, worn, and utilitarian rather than decorative or luxurious.",
+    "overlay_behaviour": "Paint only the pattern itself and leave the rest transparent, so the base decorated pot texture shows through everywhere else.",
+    "readability": "Keep the central symbol bold enough to register on a small decorated pot face without adding fine internal clutter."
+  },
+  "preserve": [
+    "A single centered miner emblem on the pot pattern overlay.",
+    "The motif’s vertical orientation and compact, symmetrical placement.",
+    "Transparent empty areas around the emblem, since this is an overlay layer."
+  ],
+  "avoid": [
+    "Adding new border ornaments, text, or extra symbols.",
+    "Changing the layer into a full pot texture or filling the whole square.",
+    "Introducing openings, hardware, or three-dimensional parts."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/miner_pottery_pattern": {
+      "part": "miner emblem overlay",
+      "direction": "A centered clay-toned miner mark with a broad upper shape, a narrow vertical stem, and small side accents, painted as a flat decorative pattern on the pot face. Only the emblem is visible; the rest of the square stays empty and transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world tool reference of the emblem is unclear; it should remain miner-like and emblematic rather than a literal detailed tool drawing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "90cd895ca820c67ae4a45e6066eb6967c1f8e6a8429827a5f4521b82ed1bf718",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "dc2e333280183c165e2e97a2f0ddd3bda1b4c7dc0d295fa322efac6917ffb15c",
+      "art_direction": "425b205349df40f3de15916bd3ffc56edfb0686cb1436ed1d4e79f0060e9b344",
+      "preserve": "54563050800585d1d1f75e5007cee6d742646d47e3fb479803f5e2a5fc3e4834",
+      "avoid": "10821e166a54bce459d57152eefbf5376c988c61947bca1c89866789cbf90ff5",
+      "faces": "319bc01c7b369677a01e36d8e43054aa561f490e9e492f0794601233ae0b6f92",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "23c857389d3147e6cf4ab2586c260fcd2ff8a612fc6504d359a6d73e813ec6ca"
+    }
+  }
+}

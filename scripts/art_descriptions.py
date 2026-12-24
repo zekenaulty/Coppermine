@@ -35,7 +35,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from art import canvas
+from art import canvas, entity_uv
 from art.descriptions import CONTENT, Art, sha, words as plain
 import copper_canvas
 from copper_canvas import ART, DEFAULT_STYLE, Sources
@@ -84,8 +84,9 @@ Keep every text field to one or two plain sentences."""
 
 
 def split(asset):
+    """(namespace, kind, name); a texture at the top of a mod's textures (Lootr's chest) has no kind."""
     namespace, rest = asset.split(":", 1)
-    kind, name = rest.split("/", 1)
+    kind, name = rest.split("/", 1) if "/" in rest else ("", rest)
     return namespace, kind, name
 
 
@@ -102,7 +103,8 @@ def faces_of(sources, asset):
     if not textures and sources.has(asset):
         textures = {asset}  # a texture no block or item is named after is its own object
     stem = name.split("/")[-1]
-    own = sorted(t for t in textures if t.split("/")[-1] == stem or t.split("/")[-1].startswith(stem + "_"))
+    leaf = lambda t: t.split(":", 1)[-1].split("/")[-1]  # noqa: E731
+    own = sorted(t for t in textures if leaf(t) == stem or leaf(t).startswith(stem + "_"))
     return own, sorted(set(textures) - set(own))
 
 
@@ -110,9 +112,8 @@ def facts(sources, texture):
     image = sources.image(texture)
     found = {"texture": texture, "size": list(image.size), "alpha": image.getchannel("A").getextrema()[0] < 255,
              "animated": sources.read(texture, ".mcmeta") is not None, "biome_tint": copper_canvas.grey(image)}
-    if ":entity/" in texture:
+    if entity_uv.is_entity(texture):
         # An entity skin: the game model's parts, each unfolded into six faces in Minecraft's box layout.
-        from art import entity_uv
         extras = entity_uv.plan_extras(texture, image.convert("RGBA"), entity_uv.load())
         if extras:
             found["model_boxes"] = [dict(part_colours(image, (u, v, w, h, d)), part=name, box_uv_whd=[u, v, w, h, d])
@@ -213,7 +214,7 @@ def gather(asset, sources, art, library, style_id):
         role = "identity and layout" if texture in own else "context only: shared, described with another object"
         # A creature skin is mostly empty: on magenta its few pieces were read as magenta-violet (a blue washer's
         # smock, #504), so it is shown on neutral grey.
-        backdrop = (128, 128, 128) if ":entity/" in texture else (255, 0, 255)
+        backdrop = (128, 128, 128) if entity_uv.is_entity(texture) else (255, 0, 255)
         images.append((f"original sprite of {texture} ({role}, empty pixels shown as "
                        f"{'grey' if ':entity/' in texture else 'magenta'})", picture(sources.image(texture), backdrop_colour=backdrop)))
         master = library.master_path(texture)

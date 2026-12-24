@@ -123,15 +123,20 @@ def boxes(rig):
         cubes[(part, cube)].append(rect)
     found = {}
     for (part, cube), rects in cubes.items():
-        u, v = min(r[0] for r in rects), min(r[1] for r in rects)
-        top_row = sorted((r for r in rects if r[1] == v), key=lambda r: r[0])
-        if not top_row:
-            continue
-        top = top_row[0]
-        w, d = top[2] - top[0], top[3] - top[1]
-        if d == 0 and len(top_row) > 1:
-            w = top_row[0][2] - top_row[0][0]
-        h = max(r[3] for r in rects) - v - d
+        if len(rects) == 1:
+            # A lone quad, not a box (a decorated pot's side): a flat box whose front face is that quad.
+            x0, y0, x1, y1 = rects[0]
+            u, v, w, h, d = x0, y0, x1 - x0, y1 - y0, 0
+        else:
+            u, v = min(r[0] for r in rects), min(r[1] for r in rects)
+            top_row = sorted((r for r in rects if r[1] == v), key=lambda r: r[0])
+            if not top_row:
+                continue
+            top = top_row[0]
+            w, d = top[2] - top[0], top[3] - top[1]
+            if d == 0 and len(top_row) > 1:
+                w = top_row[0][2] - top_row[0][0]
+            h = max(r[3] for r in rects) - v - d
         if w < 0 or h < 0 or d < 0:
             continue
         name = label(part, cube)
@@ -193,6 +198,7 @@ def coverage(rig_list, rigs, image):
 
 def candidates(texture, rigs):
     """Rig lists that may draw TEXTURE (namespace:entity/...), most specific name first."""
+    texture = DRAWN_AS.get(texture, texture)
     path = texture.split(":", 1)[1][len("entity/"):]
     pieces = path.split("/")
     stem = pieces[-1]
@@ -234,11 +240,48 @@ OVERLAY_BASES = {"entity/villager/": "minecraft:entity/villager/villager",
                  "entity/zombie/drowned_outer_layer": "minecraft:entity/zombie/drowned",
                  "entity/pig/pig_saddle": "minecraft:entity/pig/pig",
                  "entity/sheep/sheep_fur": "minecraft:entity/sheep/sheep",
-                 "entity/spider_eyes": "minecraft:entity/spider/spider"}
+                 "entity/spider_eyes": "minecraft:entity/spider/spider",
+                 # block entities: a double chest's halves and the trapped chest match the single chest they pair
+                 # with; Coppermine's tiered trims are drawn over the plain chest's wood (TieredStorageClient)
+                 "entity/chest/normal_": "minecraft:entity/chest/normal",
+                 "entity/chest/trapped_": "minecraft:entity/chest/trapped",
+                 "entity/chest/trapped": "minecraft:entity/chest/normal",
+                 "entity/chest/christmas_": "minecraft:entity/chest/christmas",
+                 "entity/chest/storage/": "minecraft:entity/chest/normal",
+                 # a decorated pot: its neck and base first, then its plain side, then each pattern on that side
+                 "entity/decorated_pot/decorated_pot_base": None,
+                 "entity/decorated_pot/decorated_pot_side": "minecraft:entity/decorated_pot/decorated_pot_base",
+                 "entity/decorated_pot/": "minecraft:entity/decorated_pot/decorated_pot_side",
+                 "entity/conduit/base": None,
+                 "entity/conduit/": "minecraft:entity/conduit/base"}
+
+
+# Mod textures outside entity/ that a vanilla model draws (Lootr's loot chests, shulkers and pots): matched by the
+# vanilla texture's name, and painted to match the texture given here.
+DRAWN_AS = {"lootr:chest": "minecraft:entity/chest/normal", "lootr:chest_opened": "minecraft:entity/chest/normal",
+            "lootr:chest_trapped": "minecraft:entity/chest/normal",
+            "lootr:chest_trapped_opened": "minecraft:entity/chest/normal",
+            "lootr:shulker": "minecraft:entity/shulker/shulker", "lootr:shulker_opened": "minecraft:entity/shulker/shulker",
+            "lootr:entity/loot_pot": "minecraft:entity/decorated_pot/decorated_pot_base"}
+# (Lootr's opened pot, entity/loot_pot_open, is a 64x32 sheet for a model of Lootr's own that the probe has not traced;
+# it stays Lootr's art.)
+# A looted chest anchors on the plain chest, not the gold-framed loot chest: its silver frame must stay its own.
+EXACT_BASES = {"lootr:chest": "minecraft:entity/chest/normal", "lootr:chest_opened": "minecraft:entity/chest/normal",
+               "lootr:chest_trapped": "lootr:chest", "lootr:chest_trapped_opened": "minecraft:entity/chest/normal",
+               "lootr:shulker": "minecraft:entity/shulker/shulker_white", "lootr:shulker_opened": "lootr:shulker",
+               "lootr:entity/loot_pot": "minecraft:entity/decorated_pot/decorated_pot_base"}
+
+
+def is_entity(texture):
+    """Whether a vanilla entity or block-entity model draws TEXTURE (an entity/ texture, or one in DRAWN_AS)."""
+    return ":entity/" in texture or texture in DRAWN_AS
 
 
 def layer_base(texture):
-    """The base skin TEXTURE is layered over, or None for a base skin or a texture with no known base."""
+    """The texture TEXTURE is painted to match (the base skin a layer goes over, the chest a double chest's half
+    pairs with), or None for one that stands alone. The first prefix that matches decides; None there means alone."""
+    if texture in EXACT_BASES:
+        return EXACT_BASES[texture]
     path = texture.split(":", 1)[1]
     for prefix, base in OVERLAY_BASES.items():
         if path.startswith(prefix) and texture != base:

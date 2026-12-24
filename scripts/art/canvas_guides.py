@@ -198,24 +198,66 @@ def calibrate(image, source, strength=0.6):
     return Image.fromarray((_rgb(shifted) + .5).astype(np.uint8))
 
 
-def _stats(source):
-    """Lab mean, lightness spread and colour spread of a game texture's solid pixels."""
+def _stats(source, region=None):
+    """Lab mean, lightness spread and colour spread of a game texture's solid pixels (inside REGION when given)."""
     rgba = np.asarray(source.convert("RGBA"), dtype=np.float64)
     solid = rgba[..., 3] >= 128
+    if region is not None and (solid & region).any():
+        solid = solid & region
     lab = _lab(rgba[..., :3][solid] if solid.any() else rgba[..., :3].reshape(-1, 3))
     return lab.mean(axis=0), max(lab[..., 0].std(), 2.0), max(float(np.hypot(lab[..., 1].std(), lab[..., 2].std())), 1.0)
 
 
-def recolor(master, base, target, keep=0.3):
+def dyed_region(base, target, tolerance=6, least=0.05):
+    """The texels a colour variant changes, as a boolean array on the game texture's grid, when the variant leaves
+    a real share of its texels alone (a bed's frame and pillow, a shulker's inside); None when it recolours all."""
+    a = np.asarray(base.convert("RGBA"), dtype=np.int16)
+    b = np.asarray(target.convert("RGBA"), dtype=np.int16)
+    if a.shape != b.shape:
+        return None
+    shown = (a[..., 3] > 0) | (b[..., 3] > 0)
+    changed = (np.abs(a - b).max(axis=2) > tolerance) & shown  # colour left under clear texels is no change
+    kept = (shown & ~changed).sum()
+    return changed if changed.any() and kept >= least * max(1, shown.sum()) else None
+
+
+def recolor(master, base, target, keep=0.3, masked=False):
     """A colour variant from one painted master (red wool from white wool, spruce planks from oak): the painting
     lands on the game variant's average colour, keeps `keep` of its own lean away from the game's base, and its
     lightness and colour variation scale as the game variant's do against the base. Brushwork and layout stay;
-    only the game textures' statistics are used, never their pixels."""
-    (base_mean, base_l, base_c), (goal_mean, goal_l, goal_c) = _stats(base), _stats(target)
-    lab = _lab(np.asarray(master.convert("RGB"), dtype=np.float64))
-    own = lab.reshape(-1, 3).mean(axis=0)
+    only the game textures' statistics are used, never their pixels.
+
+    MASKED recolours only the texels the game's variant changes (dyed_region), measured and shifted there alone, so
+    a red bed keeps the white bed's painted wooden frame and pillow."""
+    region = dyed_region(base, target) if masked else None
+    (base_mean, base_l, base_c), (goal_mean, goal_l, goal_c) = _stats(base, region), _stats(target, region)
+    rgb = np.asarray(master.convert("RGB"), dtype=np.float64)
+    lab = _lab(rgb)
+    # The painting's own colour is measured where it shows: a sign or a bed is half clear canvas, and whatever colour
+    # lies under the clear part is not the painting's.
+    seen = np.asarray(master.convert("RGBA"))[..., 3] > 0 if master.mode in ("RGBA", "LA", "P") else None
+    if seen is not None and not seen.any():
+        seen = None
+    inside = None
+    if region is not None:
+        grid = Image.fromarray((region * 255).astype(np.uint8)).resize(master.size, Image.NEAREST)
+        soft = grid.filter(ImageFilter.GaussianBlur(max(1.0, master.width / region.shape[1] / 6)))
+        inside = np.asarray(soft, dtype=np.float64)[..., None] / 255.0
+        hard = np.asarray(grid) > 127
+        if seen is not None and (hard & seen).any():
+            hard = hard & seen
+        own = lab[hard].mean(axis=0) if hard.any() else lab.reshape(-1, 3).mean(axis=0)
+    else:
+        own = lab[seen].mean(axis=0) if seen is not None else lab.reshape(-1, 3).mean(axis=0)
+    l_gain, c_gain = goal_l / base_l, goal_c / base_c
+    if region is not None:
+        # A dyed part of a nearly colourless base (a white bed's blanket): the game's dyed texels vary in colour ten
+        # or more times as much as its white ones, and that gain on the painting's faint shading tints blotched the
+        # blanket. Dye changes the colour, not the painting's light and shade, so the gains are held down.
+        l_gain, c_gain = min(l_gain, 2.0), min(c_gain, 1.5)
+        keep = 0.0  # a dye's colour is the game's: the painting's own lean stays in what the dye leaves alone
     shifted = np.empty_like(lab)
-    shifted[..., 0] = goal_mean[0] + keep * (own[0] - base_mean[0]) + (lab[..., 0] - own[0]) * (goal_l / base_l)
+    shifted[..., 0] = goal_mean[0] + keep * (own[0] - base_mean[0]) + (lab[..., 0] - own[0]) * l_gain
     # Colour as a complex number a + ib. A coloured master is turned and scaled so its mean lands on the goal and a
     # colourless pixel (an ink joint) stays colourless; a near-neutral master (white wool) takes the goal's hue
     # by a plain shift, so its shadows are dyed too. Between the two the methods blend.
@@ -223,11 +265,14 @@ def recolor(master, base, target, keep=0.3):
     o = complex(own[1], own[2])
     g = complex(goal_mean[1], goal_mean[2]) + keep * (o - complex(base_mean[1], base_mean[2]))
     turned = z * (g / o) if abs(o) > 1e-6 else z
-    shifted_z = (z - o) * (goal_c / base_c) + g
+    shifted_z = (z - o) * c_gain + g
     w = float(np.clip((abs(o) - 4) / 10, 0, 1))
     z2 = w * turned + (1 - w) * shifted_z
     shifted[..., 1], shifted[..., 2] = z2.real, z2.imag
-    return Image.fromarray((_rgb(shifted) + .5).astype(np.uint8))
+    out = _rgb(shifted)
+    if inside is not None:
+        out = inside * out + (1 - inside) * rgb
+    return Image.fromarray((out + .5).astype(np.uint8))
 
 
 def derive(master, base, derived, size):

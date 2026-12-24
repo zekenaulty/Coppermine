@@ -1,0 +1,56 @@
+{
+  "asset": "lootr:chest_opened",
+  "name": "Chest Opened",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "An opened wooden chest with the lid raised on a rear hinge, a small metal lock on the front of the lid, and the lower box still square and intact beneath it. The silhouette must clearly read as an open chest rather than a closed crate, with the lid and base separated in the unfolded texture.",
+  "art_direction": {
+    "composition": "Build it as two stacked wooden volumes: the upper lid is lifted open and the lower body remains a squat rectangular chest, with the hinge and lock kept exactly where the original places them. Use matching grain across adjoining lid and body faces so the chest feels like one crafted object, not separate pieces.",
+    "palette": "A pale silver-grey iron band frames every edge of the lid and body, with no gold anywhere: that silver frame is how a player knows they have already looted this chest, so it must read clearly different from the gold-framed loot chest at a distance, against the pack's warm chest wood.",
+    "details": "The lid should read as thick timber with an arched top face and darkened seam lines, while the base shows a darker front and side mass with simple boards and compact joins. The lock is a small centered iron fitting, understated and utilitarian, and the open state should feel sturdy and weighty.",
+    "character": "A practical frontier storage chest, slightly worn from use, with honest carpentry and restrained metalwork. It should feel dependable and hand-built, with a clockwork-world craft sensibility but no added mechanism.",
+    "wood_finish": "Give the wood clear plank grain, a few small knots, and darker joints where the boards meet.",
+    "metal_finish": "Paint the lock as dull forged iron with only slight wear on the edges, not bright polished brass."
+  },
+  "preserve": [
+    "Keep the chest open with the lid lifted away from the base.",
+    "Keep the lock on the lid front in the original position.",
+    "Keep the lower chest box a simple square storage body with no extra openings or hardware."
+  ],
+  "avoid": [
+    "Do not add side handles, extra latches, straps, or decorative carvings.",
+    "Do not close the lid or change the recognisable open-chest silhouette."
+  ],
+  "faces": {
+    "lootr:chest_opened": {
+      "part": "lid shell",
+      "direction": "An arched timber lid with dark wood boards and a compact iron fitting, showing the outer lid surfaces and the lid’s thickness around the edges. By part: lid: The upper chest lid, painted as a thick wooden cover with an arched profile, visible board grain, and the small iron lock fitting on its front; lock: The central metal latch on the lid, a compact forged-iron piece with muted grey plates and slightly worn edges; bottom: The lower chest body, a solid storage box of dark honey wood with simple plank faces and strong shadowed seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact hinge detail is tiny in the sprite; keep it minimal and subordinate to the wood shapes."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3a2752164d53134a36f3866bf2335cf81a7a6da466b5b684723bd858be7833ca",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "20a2a54b4c33333058c7c103e5c2c687cc114435df447f58dc89dd2ff8ab4214",
+      "art_direction": "8eb9a4d8ec6f07ba51fa7e6f8b9d6067b5f4a61cf2b34c57f4e8c78131905786",
+      "preserve": "34ae623d95febd908f867bbb18d762d78aadd6bc58c40eecfaa87e252b11c02b",
+      "avoid": "2cfaca72f0d90959743a726933573693efa513494875ddd11546e85a91f5ff39",
+      "faces": "42c591a6ec3bf55448bb7ff9cd12751e038ac5fa1142bce19100f44e8c5a7237",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "50e3a0b99119789681956b91e2f748a1e4e594af54d04bf50a5a15759c75afa7"
+    }
+  }
+}

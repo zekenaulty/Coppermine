@@ -19,6 +19,9 @@ type. Shots: ROW-front and ROW-close-left/-right for each row, and contact.png.
 --mobs does the same for the common mobs on a third stage (x 112 to 130): farm animals (cow, both mooshrooms, a pig
 with and without saddle, a chicken, dyed sheep), the undead (zombie, husk, drowned, skeleton, stray, wither skeleton,
 bogged), and the creeper, both spiders and more sheep (dyed and sheared).
+
+--blocks places block entities on a fourth stage (x 134 to 152): chests (single, double, trapped, ender, Lootr's),
+Coppermine's tiered chests with a bell, a conduit and decorated pots, beds, shulker boxes and a banner, and signs.
 """
 import argparse
 import sys
@@ -70,7 +73,42 @@ MOBS = [
     ("wild", [("creeper", ""), ("spider", ""), ("cave_spider", ""), ("sheep", "Color:11b"), ("sheep", "Color:15b"),
               ("sheep", "Color:4b"), ("sheep", "Sheared:1b")]),
 ]
-STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS)}
+# Block entities (#504) on a fourth stage: a figure is (x offset, block state with NBT, extra blocks as
+# (dx, dy, dz, state)). A double chest's right half sits west of its left half when the chest faces south.
+BLOCKS_X0 = 134
+POTS = '{sherds:["minecraft:heart_pottery_sherd","minecraft:skull_pottery_sherd","minecraft:archer_pottery_sherd",' \
+       '"minecraft:prize_pottery_sherd"]}'
+BLOCK_ROWS = [
+    ("chests", [(0, "chest[facing=south]", []),
+                (2, "chest[facing=south,type=right]", [(1, 0, 0, "chest[facing=south,type=left]")]),
+                (5, "trapped_chest[facing=south]", []),
+                (7, "trapped_chest[facing=south,type=right]", [(1, 0, 0, "trapped_chest[facing=south,type=left]")]),
+                (10, "ender_chest[facing=south]", []), (12, "lootr:lootr_chest[facing=south]", []),
+                (14, "lootr:lootr_trapped_chest[facing=south]", []), (16, "lootr:lootr_shulker[facing=up]", [])]),
+    ("storage", [(0, "coppermine:copper_chest[facing=south]", []), (2, "coppermine:iron_chest[facing=south]", []),
+                 (4, "coppermine:gold_chest[facing=south]", []), (6, "coppermine:diamond_chest[facing=south]", []),
+                 (8, "coppermine:netherite_chest[facing=south]", []), (10, "bell[attachment=floor,facing=south]", []),
+                 (12, "conduit", []), (14, "decorated_pot[facing=south]" + POTS, []),
+                 (16, "decorated_pot[facing=north]" + POTS, [])]),
+    ("beds", [(0, "red_bed[facing=north,part=foot]", [(0, 0, -1, "red_bed[facing=north,part=head]")]),
+              (2, "white_bed[facing=north,part=foot]", [(0, 0, -1, "white_bed[facing=north,part=head]")]),
+              (4, "black_bed[facing=north,part=foot]", [(0, 0, -1, "black_bed[facing=north,part=head]")]),
+              (6, "blue_bed[facing=north,part=foot]", [(0, 0, -1, "blue_bed[facing=north,part=head]")]),
+              (8, "shulker_box[facing=up]", []), (10, "white_shulker_box[facing=up]", []),
+              (12, "red_shulker_box[facing=up]", []), (14, "lime_shulker_box[facing=up]", []),
+              (16, "white_banner[rotation=0]", [])]),
+    ("signs", [(0, "oak_sign[rotation=0]", []), (2, "spruce_sign[rotation=0]", []), (4, "birch_sign[rotation=0]", []),
+               (6, "bamboo_sign[rotation=0]", []), (8, "crimson_sign[rotation=0]", []),
+               (10, "cherry_sign[rotation=0]", []),
+               (12, "oak_hanging_sign[rotation=0]", [(0, 1, 0, "stone")]),
+               (14, "warped_hanging_sign[rotation=0]", [(0, 1, 0, "stone")]),
+               (16, "mangrove_hanging_sign[rotation=0]", [(0, 1, 0, "stone")])]),
+]
+STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS)}
+
+
+def place(state, x, y, z):
+    return f"setblock {x} {y} {z} {state if ':' in state.split('[')[0] else 'minecraft:' + state} replace"
 
 
 def summon(kind, x, z, biome=None, job=None, level=None, extra=""):
@@ -111,7 +149,12 @@ def build_stage(stage):
         z = row_z(index)
         commands.append(f"fill {x0} {GROUND + 1} {z - 2} {x1} {top - 1} {z - 2} minecraft:smooth_stone")
         for slot, figure in enumerate(figures):
-            commands.append(summon_figure(figure, x0 + 2.5 + slot * 2, z + 0.5))
+            if stage == "blocks":
+                dx, state, extras = figure
+                commands.append(place(state, x0 + 2 + dx, GROUND + 1, z))
+                commands += [place(extra, x0 + 2 + dx + ex, GROUND + 1 + ey, z + ez) for ex, ey, ez, extra in extras]
+            else:
+                commands.append(summon_figure(figure, x0 + 2.5 + slot * 2, z + 0.5))
     return commands
 
 
@@ -121,7 +164,7 @@ def stage_shots(stage):
     shots = []
     for index, (name, figures) in enumerate(rows):
         z = row_z(index) + 0.5
-        mid = x0 + 2.5 + (len(figures) - 1)
+        mid = x0 + 2.5 + (figures[-1][0] / 2 if stage == "blocks" else len(figures) - 1)
         shots += [(f"{name}-front", (mid, eye, z + 6.3, 180, 8)),
                   (f"{name}-close-left", (x0 + 5.5, eye - 0.3, z + 3.6, 180, 6)),
                   (f"{name}-close-right", (x0 + 13.5, eye - 0.3, z + 3.6, 180, 6))]
@@ -182,8 +225,9 @@ def main():
     parser.add_argument("--suffix", default="", help="added to each shot's name, e.g. --suffix=-facesheet")
     parser.add_argument("--family", action="store_true", help="the whole villager family on its own stage")
     parser.add_argument("--mobs", action="store_true", help="the common mobs on their own stage")
+    parser.add_argument("--blocks", action="store_true", help="block entities (chests, signs, beds, ...) on their own stage")
     args = parser.parse_args()
-    stage = "family" if args.family else "mobs" if args.mobs else None
+    stage = "family" if args.family else "mobs" if args.mobs else "blocks" if args.blocks else None
     plan = stage_shots(stage) if stage else shots()
     area = stage_area(stage) if stage else (X0, Z0, X1, Z1)
     session = ui.Session(args.game_dir, args.evidence)

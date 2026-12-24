@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/decorated_pot/skull_pottery_pattern",
+  "name": "Skull Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorative pot pattern layer depicting a stylised skull motif for the decorated pot. It is a flat overlay that paints only the pattern areas, leaving all other pixels empty.",
+  "art_direction": {
+    "composition": "A compact skull emblem sits centered on the pot panel, built from a brow ridge, two dark eye sockets, a nose notch and a short jawline. The design is vertically balanced and framed by warm clay bands at the top and bottom.",
+    "palette": "Muted terracotta, clay brown and deep maroon shadows, with a few lighter sandy accents along the upper and lower bands.",
+    "details": "The skull reads as a simple pottery emblem rather than a literal bone carving, with blocky negative space forming the eyes and nose. Keep the mark crisp, symmetrical and slightly weathered, with soft hand-painted edges and no extra ornament.",
+    "character": "Ancient and ritualistic, like a fired-clay sigil worn into the surface of a vessel.",
+    "finish": "Use a matte ceramic paint look with subtle pigment variation and quiet edge wear, not glossy glaze.",
+    "readability": "Preserve the strong central skull silhouette so the pattern is recognizable at a glance on the pot."
+  },
+  "preserve": [
+    "Centered skull emblem on the pot pattern area.",
+    "Dark eye sockets, nose opening and lower jaw shape.",
+    "Top and bottom terracotta bands that frame the motif.",
+    "Transparent background outside the painted pattern."
+  ],
+  "avoid": [
+    "Adding extra symbols, runes or border ornaments.",
+    "Turning the motif into a full skull object or a three-dimensional carving.",
+    "Changing the pattern into a face, mask or creature head with new features."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/skull_pottery_pattern": {
+      "part": "pot pattern emblem",
+      "direction": "A centered skull-like pottery mark with dark eye hollows, a small nose notch and a blocky jaw shape, framed by warm clay bands above and below."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "17cec8ef26501b52d85329db7bb0794843145f1ef79b99ad5632f08c10a4ead1",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "579b57a5970a6b83cfd342fdc0e51417c69669aa7d761c5dc0978eb1349005f1",
+      "art_direction": "75746fb1648d488d69011c66eeba77f5944b36169db09e06bc7c54538a4fbbdb",
+      "preserve": "3fb7f8eb7c51202e415dd48a025ad646bfa371aa51d773ccf9a2b3ecc85bce30",
+      "avoid": "b8daabd72a58034c5a2e8138ee576b30252c746e12a8664e520e017c3b3b0726",
+      "faces": "24ec8321ee692d2e6d6678afa86c24ed111e67c3c4ecb8ec1210a79b81739684",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

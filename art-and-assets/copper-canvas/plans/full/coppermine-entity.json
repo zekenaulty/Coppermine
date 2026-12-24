@@ -1,6 +1,39 @@
 {
- "about": "Entity textures of coppermine in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader, entity/cow/, entity/pig/, entity/sheep/, entity/chicken, entity/zombie/, entity/skeleton/, entity/creeper/creeper, entity/spider/, entity/spider_eyes), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
+ "about": "Entity textures of coppermine in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader, entity/cow/, entity/pig/, entity/sheep/, entity/chicken, entity/zombie/, entity/skeleton/, entity/creeper/creeper, entity/spider/, entity/spider_eyes, entity/chest/, entity/signs/, entity/bed/, entity/bell/, entity/shulker/shulker, entity/decorated_pot/, entity/conduit/, entity/banner_base), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
  "jobs": [
+  {
+   "object": "coppermine:entity/chest/storage/copper"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/copper_tin"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/copper_zinc"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/diamond"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/gold"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/gold_rose_gold"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/gold_steel"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/iron"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/iron_brass"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/iron_bronze"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/netherite"
+  },
   {
    "object": "coppermine:entity/villager/profession/crusher"
   },

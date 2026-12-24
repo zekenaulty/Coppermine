@@ -1,0 +1,5 @@
+{
+  "id": "architecture.models",
+  "kind": "guided",
+  "text": "Furniture and fittings a model draws, as an unfolded texture: chests and their lids and latches, beds, signs and their posts, bells, shulker boxes, decorated pots and their patterns, the conduit. Each rectangle is one face of a lid, body, latch, post, frame or shell, painted as that side of the object with the same hand-painted finish as the pack's blocks; neighbouring faces of one part meet with matching grain, trim and colour, and the inside of a lid or chest, a bed's pillow and sheet, and a pot's pattern keep the game's placement. A trim or overlay layer holds only its own pieces and leaves every other pixel empty."
+}

@@ -23,6 +23,11 @@ def painted(size, rects, colour=(200, 120, 60, 255)):
     return image
 
 
+def entity_uv_faces(box):
+    from art.canvas_guides import box_faces
+    return box_faces(*box[1:])
+
+
 class EntityUvTest(unittest.TestCase):
     def test_boxes_come_back_from_their_faces_and_shared_boxes_merge(self):
         rig = rig_from_boxes([("/head", 0, 0, 8, 10, 8), ("/left_leg", 0, 22, 4, 12, 4), ("/right_leg", 0, 22, 4, 12, 4)])
@@ -51,6 +56,13 @@ class EntityUvTest(unittest.TestCase):
         self.assertIsNone(entity_uv.layer_base("minecraft:entity/pig/pig"))
         self.assertIsNone(entity_uv.layer_base("minecraft:entity/skeleton/stray"))
 
+
+    def test_a_lone_quad_is_a_flat_box_whose_front_is_that_quad(self):
+        rig = {"size": (16, 16), "assumed": False, "faces": [("/front", 0, 0, (1, 0, 15, 16)), ("/back", 0, 0, (1, 0, 15, 16))]}
+        found = entity_uv.boxes(rig)
+        self.assertEqual(found, [("front + back", 1, 0, 14, 16, 0)])
+        front = [f for f in entity_uv_faces(found[0]) if f[0] == "front"][0]
+        self.assertEqual(front[1:], (1, 0, 15, 16))
 
 class FaceSheetTest(unittest.TestCase):
     def test_a_sheet_packs_back_into_the_same_uv_rectangles(self):

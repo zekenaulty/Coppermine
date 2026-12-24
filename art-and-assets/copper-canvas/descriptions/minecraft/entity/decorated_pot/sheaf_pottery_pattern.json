@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
+  "name": "Sheaf Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side overlay showing a simple sheaf motif, centered vertically on the pot band. It is a single flat pattern layer that sits on the pot’s side only and leaves the rest transparent.",
+  "art_direction": {
+    "composition": "A compact vertical emblem of bundled stems, reduced to blocky strokes and a tapered lower tie shape. Keep it centered and upright within the side pattern area, with the pot body showing through everywhere else.",
+    "palette": "Muted terracotta, umber, and deep brown, with a slightly lighter clay band near the top and bottom edges. The mark should read as a darker earthy silhouette against the pot’s warm clay.",
+    "details": "The sprite shows one narrow sheaf-like figure with a thicker top cluster, a slimmer middle, and a small tied base, all built from simple angular strokes. It should feel hand-painted and rustic, with soft edge variation but no extra symbols, borders, or text.",
+    "character": "Plain, rural, and utilitarian, like a farm emblem pressed into clay. The shape should feel humble and weathered rather than decorative or ornate.",
+    "opacity": "Preserve the transparent background around the motif so only the sheaf pattern is painted.",
+    "placement": "Keep the motif vertically centered on the decorative pot side band, matching the original layout."
+  },
+  "preserve": [
+    "Single centered sheaf motif",
+    "Vertical orientation",
+    "Transparent background outside the motif",
+    "Pot-side overlay only, no body or lid detail",
+    "Simple rustic silhouette and the two-band framing feel"
+  ],
+  "avoid": [
+    "Adding extra grain bundles or multiple sheaves",
+    "Turning it into a whole pot illustration",
+    "Any text, icons, or geometric border not present in the original"
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/sheaf_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "A single centered sheaf emblem in dark earthy clay tones, with a thicker upper bundle, a narrow middle stem, and a small tied lower mark; everything outside the motif stays transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9cdec34d1f10647a946bd655609c483a08c9072cc4c0671edc3da3265b2db0a9",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "3c39a8eeed23507152decd6aa56aa1cf86ccac2ac3b05ac8b2cd3e8d6f87f867",
+      "art_direction": "f7eae3f8691564385f123f9e4f82dd4598db5b09ceea62299685593554bb86ed",
+      "preserve": "a0c1aea19e0987fff50d8de431cf933f64b7cfcc0a5167f6d482de4799998c06",
+      "avoid": "0adc27cce93d1c75f8fea1baeab821feaae6826efa4b85b5b8840b46eafc11e4",
+      "faces": "b7476d888bf28e675c60d5a347227f970ec4eed29c9fae69ae3a024c7d1b2689",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

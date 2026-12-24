@@ -1,0 +1,29 @@
+{
+ "about": "Entity textures of lootr in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader, entity/cow/, entity/pig/, entity/sheep/, entity/chicken, entity/zombie/, entity/skeleton/, entity/creeper/creeper, entity/spider/, entity/spider_eyes, entity/chest/, entity/signs/, entity/bed/, entity/bell/, entity/shulker/shulker, entity/decorated_pot/, entity/conduit/, entity/banner_base), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
+ "jobs": [
+  {
+   "object": "lootr:chest"
+  },
+  {
+   "object": "lootr:chest_opened"
+  },
+  {
+   "object": "lootr:chest_trapped"
+  },
+  {
+   "object": "lootr:chest_trapped_opened"
+  },
+  {
+   "object": "lootr:entity/decorated_pot/loot_pottery_pattern"
+  },
+  {
+   "object": "lootr:entity/loot_pot"
+  },
+  {
+   "object": "lootr:shulker"
+  },
+  {
+   "object": "lootr:shulker_opened"
+  }
+ ]
+}

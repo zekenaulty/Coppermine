@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_guides as guides, facesheet, tiling
+from art import canvas, canvas_guides as guides, entity_uv, facesheet, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -838,6 +838,9 @@ def paint(args):
 
         prepared = prepared_of(ready)
         painting = {entry["target"] for _, group, *_ in prepared for entry in group}
+        # An anchor that itself waits on another (a trapped chest half on the trapped chest on the plain chest) keeps
+        # its layers waiting too, one wave further.
+        later = {entry["target"] for _, group in deferred for entry in group}
         waiting, now = [], []
         for name, group in deferred:
             anchors = anchors_of(group)
@@ -845,10 +848,10 @@ def paint(args):
             if anchors & set(failed):
                 failed.append(label)
                 print(f"failed {label}: its anchor {', '.join(sorted(anchors & set(failed)))} failed in this run")
-            elif anchors & painting:
+            elif anchors & (painting | later):
                 waiting.append((name, group))
                 if args.dry_run:
-                    print(f"would paint {label} after its anchor {', '.join(sorted(anchors & painting))}")
+                    print(f"would paint {label} after its anchor {', '.join(sorted(anchors & (painting | later)))}")
             elif any(not library.master_path(a).is_file() for a in anchors):
                 print(f"skip {label}: an anchor has no master yet")
             else:
@@ -862,6 +865,10 @@ def paint(args):
                 continue
             todo.append((label, job, finisher))
         if args.dry_run:
+            break
+        if not prepared and waiting and len(waiting) == len(remaining):
+            for name, group in waiting:  # every texture left waits on another left: anchors that name each other
+                print(f"skip {f'sheet {name}' if name else group[0]['target']}: its anchors wait on each other")
             break
         allowed = []
         for label, job, finisher in todo:
@@ -1010,7 +1017,8 @@ def painting(resource, library, sources, recolored, depth=0):
     if found is None:
         return None
     target = sources.image(resource)
-    image = guides.recolor(found[0], sources.image(base), target)
+    # An entity's colour variant (beds, shulker boxes) dyes only what the game's variant changes.
+    image = guides.recolor(found[0], sources.image(base), target, masked=entity_uv.is_entity(resource))
     return image, dict(found[1], alpha=target.getchannel("A").getextrema()[0] < 255)
 
 

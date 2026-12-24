@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:entity/decorated_pot/heartbreak_pottery_pattern",
+  "name": "Heartbreak Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "Decorated pot pattern overlay with a centered broken-heart emblem. It sits as a single side decal on the pot's body and must stay vertically centred, with the empty background around it left transparent.",
+  "art_direction": {
+    "composition": "A compact, symmetrical emblem made from a dark central notch and two rounded upper lobes, trimmed by small angled breaks that make the heart look split apart. The mark is framed by a soft rectangular patch of warmer clay tones, so it reads like painted inlay rather than a cutout.",
+    "palette": "Muted terracotta browns with deeper auburn shadow shapes and a few lighter clay highlights. Keep the contrast restrained and earthy, with the symbol emerging from the midtones rather than using bright colour.",
+    "details": "The sprite shows only the pattern itself: a worn, painterly heartbreak motif with no pot body, rim, or extra ornament. Its edges are softly faceted and slightly roughened, as if brushed onto fired clay and rubbed by use.",
+    "character": "Quiet, sorrowful, and handmade, with the emblem feeling like a cracked sigil pressed into warm pottery. It should read clearly at a glance but remain understated and weathered.",
+    "paint_handling": "Use broad, blocky shadow shapes and slightly irregular edges so the mark feels hand-painted on ceramic.",
+    "surface": "Let the lighter clay patches breathe around the emblem; do not fill the whole square with one flat tone."
+  },
+  "preserve": [
+    "Single centered heartbreak symbol on a transparent background.",
+    "The emblem's split-heart silhouette and its dark central cleft.",
+    "Vertical centring and the compact, square-ish footprint of the pattern."
+  ],
+  "avoid": [
+    "Adding any pot outline, rim, handles, or cracks beyond the pattern itself.",
+    "Turning the design into a full illustration or repeating motif."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/heartbreak_pottery_pattern": {
+      "part": "pattern decal",
+      "direction": "A centred broken-heart emblem in deep reddish brown with two upper lobes, a dark inner cleft, and small angular breaks at the sides, all floating on a warm clay-toned patch with transparent empty space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c142ac5f75bcee3b027e889e07b13448f381a14e8c38ca269106692d7b930167",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "4f661fe145b275e3064dbd956dac20dc8a4f00563df7405d2d2742a0a34d22da",
+      "identity": "4c1626af5529f21f3a5a968eb6c10c20998bfa5e6a4cfb899f73cb954f818b6b",
+      "art_direction": "22e06c3532b5606042d940a810854ec5e45de35b5a53b9cb6dd33e0b2a7df116",
+      "preserve": "92bf14e77d2869b294bc908823a2174fca4c1981a2c8d379b2fa7b5edafee8d9",
+      "avoid": "6d35c8ea4e9f01d06817448e16b7957a9141647e83bd7c4d9f0392ac9cc2fc78",
+      "faces": "7bdcf52743699342deea14386c9ad98a5e0b586a2b6f1e9f497c5a866d25ad4e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

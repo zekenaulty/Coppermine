@@ -1,7 +1,392 @@
 {
- "about": "Paint plan for coppermine-entity (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-entity.json and the descriptions: 16 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for coppermine-entity (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-entity.json and the descriptions: 27 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
+  {
+   "target": "coppermine:entity/chest/storage/copper",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/copper",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/copper_tin",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/copper_tin",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/copper_zinc",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/copper_zinc",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/diamond",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/diamond",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/gold",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/gold",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/gold_rose_gold",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/gold_rose_gold",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/gold_steel",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/gold_steel",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/iron",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/iron",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/iron_brass",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/iron_brass",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/iron_bronze",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/iron_bronze",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "coppermine:entity/chest/storage/netherite",
+   "kind": "guided",
+   "object": "coppermine:entity/chest/storage/netherite",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
   {
    "target": "coppermine:entity/villager/profession/crusher",
    "kind": "guided",

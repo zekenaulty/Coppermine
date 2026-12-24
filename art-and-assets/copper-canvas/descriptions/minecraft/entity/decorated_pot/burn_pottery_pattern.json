@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/decorated_pot/burn_pottery_pattern",
+  "name": "Burn Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot burn-pattern overlay: a simple central burnt emblem with a few small edge accents, designed to sit on one pot side without changing the pot’s shape. The rest of the texture is transparent so only the pattern prints onto the base pot.",
+  "art_direction": {
+    "composition": "A compact, centered burn mark motif with broad open spacing, reading as a stamped pottery decoration rather than a full image. It should feel hand-fired and slightly uneven, with the darkest burn concentrated in the middle.",
+    "palette": "Warm terracotta and muted brick reds, with deeper umber-brown for the charred core and a few lighter clay-orange accents near the edges.",
+    "details": "The design is an abstract burnt sigil-like form, blocky and angular, with soft-edged shading and no fine linework. Keep the silhouette bold and readable, with the pattern occupying only the central field and leaving transparency around it.",
+    "character": "Weathered, kiln-burned, and earthy, like a pot that has taken on smoke and heat marks during firing.",
+    "opacity": "Leave all non-pattern pixels empty; the artwork should function as a transparent overlay.",
+    "surface_feel": "Paint the burned areas as matte scorch and soot rather than gloss or wet stain."
+  },
+  "preserve": [
+    "A single centered burn-pattern motif on a transparent background.",
+    "The pattern’s placement on one pot side only, with no added borders or extra symbols.",
+    "The simple, compact silhouette and the clear empty margins around it."
+  ],
+  "avoid": [
+    "Any full pot body or 3D contour; this is only the overlay pattern.",
+    "Text, runes, symbols that read as writing, or added decorative framing.",
+    "Bright colors, metallic shine, or glass-like effects."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/burn_pottery_pattern": {
+      "part": "pot side pattern",
+      "direction": "A centered burnt motif with a darker charred core, surrounded by warm terracotta and brick-red fields, plus a few lighter clay accents near the edges. The rest is transparent, so it only paints the side decoration and does not show a vessel outline or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "05fe73676e7e1c23fe43ae444394a5c6bf2f21ba83fb724181f6b9cfcf0e3069",
+    "suggested_materials": [
+      "charred_clay"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "ed917fafd36a774c3c361f57e223fe1482bfcf8906e0f3ed7bff3a648d24767d",
+      "art_direction": "b0929986c9efaf1a4dee65a4fab0a29e3ee8a92449915ade5b623e2f0e4a3e5f",
+      "preserve": "c63dda014f13b3a1ef3bb87ff9260aa2b4a926561ea5eb57cea5d75ee96b034c",
+      "avoid": "5459d10ef3c39fdd1327e28d211115bf023731ced0ba5efba1f6c37871158eba",
+      "faces": "fc3d360ba1417c2096951d9fd929aa7a66e0a5ed84cacf4e4968c835ace15d90",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

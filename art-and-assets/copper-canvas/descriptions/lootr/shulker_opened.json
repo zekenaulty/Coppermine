@@ -1,0 +1,62 @@
+{
+  "asset": "lootr:shulker_opened",
+  "name": "Shulker Opened",
+  "family": "creatures.monsters",
+  "materials": [
+    "chitin",
+    "skin"
+  ],
+  "identity": "Opened shulker shell skin with a lifted lid above a compact base, both painted in banded purple shell plates. The lid occupies the upper box and the base the lower box, with the opening kept between them and the shell silhouette preserved.",
+  "art_direction": {
+    "composition": "Paint it as a compact alien shell with layered plates and soft faceting, using broad purple masses broken by darker seams and a few cooler grey-green accents for the underside. Keep the open mouth space clean and readable so the lifted top and seated lower shell still read instantly in-game.",
+    "palette": "Muted mauve, plum, dusty violet, and grey-lavender, with darker wine shadows and small cool grey highlights. Use the magenta-like accent as a rare inner seam tone rather than a bright focal color.",
+    "details": "The lid should read as a domed upper shell with a central darker patch and rounded plate contours, while the base should feel heavier and flatter with inset side panels and a spiral-like inner face on one visible section. Use crisp contour lines and two or three grouped shadow shapes to separate the shell plates without making it look mechanical.",
+    "character": "An eerie but tidy parasite-shell look, more ancient and living than armored, with a restrained jewel-tone weirdness. It should feel alert and slightly opened, as if the creature is waiting rather than closed up.",
+    "surface_treatment": "Give the shell a matte organic finish with gentle form shading and faint plate transitions, not glossy slime.",
+    "state": "Emphasize the opened state by leaving a clear gap between lid and base and keeping the underside of the lid visually distinct from the top shell."
+  },
+  "preserve": [
+    "Opened shulker state with two separate visible parts: upper lid and lower base.",
+    "Lid sits above the base, leaving the center opening exposed.",
+    "Compact square shell silhouette and readable blocky creature proportions.",
+    "Purple shell coloration with darker seams and lighter lavender paneling.",
+    "Any visible inner spiral/inset detail on the base face.",
+    "No added limbs, eyes, ports, or new openings."
+  ],
+  "avoid": [
+    "Hard mechanical armor language.",
+    "Smooth spherical body shapes that lose the blocky shell read.",
+    "Extra decals, runes, or face-like features not present in the sprite."
+  ],
+  "faces": {
+    "lootr:shulker_opened": {
+      "part": "lid",
+      "direction": "A lifted upper shell cap with a broad mauve top, darker plum seams, and a few cooler grey-lavender side faces; the underside and edges stay shell-like and open, with no extra fittings. By part: lid: The upper shell cap, painted as a domed purple plate cluster with darker seams and lighter lavender planes, kept clearly separate from the base so the opened state reads at once; base: The lower shell body, painted as a compact purple shell block with inset paneling and a spiral-like inner face detail, heavier and flatter than the lid."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite suggests a subtle inner spiral/inset on one base panel; treat it as a painted shell detail rather than a literal mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8adaf9f9822af84c730a247ac078f6e3ff98bbd64664aa3f0959420aefda38be",
+    "suggested_materials": [
+      "shell"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "36b7989ebaf56267cacf468825ea73bf2ff5a89a4970bbff52ff0030333dcebf",
+      "identity": "7661fc55cbe1646a595977909ef27e5838dad678780e872c81ea94591654d0ab",
+      "art_direction": "0fb5e8c1c9c731d7097a6d0f03032ad0577e571129daf7ca4f3e18a44f21d83d",
+      "preserve": "30dea5f81c797457c532251ab5463ad9a2767d3a5e28cea7740f6edae31a17f2",
+      "avoid": "c16c23b8d3bf959f96baea6a403843e9afab3248c784211df1466594a2217e37",
+      "faces": "5074c75a5c9c906df9c6d9e77353d9b1995363d02561b8ca47cc7b4eb0aa2533",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "af1a5345cb97b74252892260c9d1d24b9bf46e271d8875cb4fd5e53de0c423dc"
+    }
+  }
+}

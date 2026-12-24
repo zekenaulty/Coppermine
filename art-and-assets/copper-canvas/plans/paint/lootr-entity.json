@@ -1,0 +1,255 @@
+{
+ "about": "Paint plan for lootr-entity (#504 full pack), written by scripts/art/catalog.py --paint from lootr-entity.json and the descriptions: 8 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "undescribed": [],
+ "jobs": [
+  {
+   "target": "lootr:chest",
+   "kind": "guided",
+   "object": "lootr:chest",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "lootr:chest_opened",
+   "kind": "guided",
+   "object": "lootr:chest_opened",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "lootr:chest_trapped",
+   "kind": "guided",
+   "object": "lootr:chest_trapped",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "lootr:chest"
+   ]
+  },
+  {
+   "target": "lootr:chest_trapped_opened",
+   "kind": "guided",
+   "object": "lootr:chest_trapped_opened",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     "lock",
+     0,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     "bottom",
+     0,
+     19,
+     14,
+     10,
+     14
+    ]
+   ],
+   "model": "ChestRenderer.createSingleBodyLayer",
+   "anchors": [
+    "minecraft:entity/chest/normal"
+   ]
+  },
+  {
+   "target": "lootr:entity/decorated_pot/loot_pottery_pattern",
+   "kind": "guided",
+   "object": "lootr:entity/decorated_pot/loot_pottery_pattern",
+   "boxes": [
+    [
+     "back + front + left + right",
+     1,
+     0,
+     14,
+     16,
+     0
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createSidesLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "lootr:entity/loot_pot",
+   "kind": "guided",
+   "object": "lootr:entity/loot_pot",
+   "boxes": [
+    [
+     "neck",
+     0,
+     0,
+     8,
+     3,
+     8
+    ],
+    [
+     "neck 2",
+     0,
+     5,
+     6,
+     1,
+     6
+    ],
+    [
+     "bottom + top",
+     -14,
+     13,
+     14,
+     0,
+     14
+    ]
+   ],
+   "model": "DecoratedPotRenderer.createBaseLayer",
+   "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_base"
+   ]
+  },
+  {
+   "target": "lootr:shulker",
+   "kind": "guided",
+   "object": "lootr:shulker",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     16,
+     12,
+     16
+    ],
+    [
+     "base",
+     0,
+     28,
+     16,
+     8,
+     16
+    ]
+   ],
+   "model": "ShulkerModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/shulker/shulker_white"
+   ]
+  },
+  {
+   "target": "lootr:shulker_opened",
+   "kind": "guided",
+   "object": "lootr:shulker_opened",
+   "boxes": [
+    [
+     "lid",
+     0,
+     0,
+     16,
+     12,
+     16
+    ],
+    [
+     "base",
+     0,
+     28,
+     16,
+     8,
+     16
+    ]
+   ],
+   "model": "ShulkerModel.createBodyLayer",
+   "anchors": [
+    "lootr:shulker"
+   ]
+  }
+ ]
+}

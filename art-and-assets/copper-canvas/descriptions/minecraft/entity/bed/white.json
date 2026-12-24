@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/bed/white",
+  "name": "White",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool",
+    "honey_oak"
+  ],
+  "identity": "A white bed in its folded item-skin layout, with a pale pillow-and-sheet body and four small brown wooden legs. The two large white bed pieces stay on the left, while the wooden legs occupy the right side in four separate little blocks.",
+  "art_direction": {
+    "composition": "Keep the bed readable as a simple, compact sleeping furnishing: soft white mattress surfaces with restrained grey-blue shading, paired with small warm wooden supports. Use clean blocky forms, gentle form shading, and clear separation between the mattress halves and the leg pieces.",
+    "palette": "Near-white bedding with cool grey shadowing and a faint blue cast, contrasted by warm honey-brown wood with darker joints and grain.",
+    "details": "The bedding should feel plush but tidy, with the pillow area slightly brighter and the sheet/body panels softly rounded by shading. The legs are plain, square, and functional, with no extra fittings beyond their simple wood texture.",
+    "character": "Quiet, clean, and practical, like a neatly made bed in a clockwork workshop or frontier home.",
+    "lighting": "Keep the highlights soft and even, with only small contact shadows where the bed parts meet.",
+    "woodwork": "Paint the legs as modest honey-oak supports with visible grain, darker edges, and no ornament."
+  },
+  "preserve": [
+    "The object is a bed with a white fabric body and wooden legs.",
+    "The folded sprite layout places the large white bedding pieces on the left and the four small leg pieces on the right.",
+    "The bed remains visually split into its separate parts, with each leg clearly distinct."
+  ],
+  "avoid": [
+    "Adding headboard, canopy, blankets, or other bed parts not shown by the sprite.",
+    "Turning the leg pieces into anything other than simple wooden supports.",
+    "Introducing openings, hinges, or hardware."
+  ],
+  "faces": {
+    "minecraft:entity/bed/white": {
+      "part": "upper bed half",
+      "direction": "A pale white mattress-and-pillow section with soft grey-blue shading, a brighter pillow area, and a clean rectangular bedding body; it reads as the main top portion of the folded bed and shows no opening or hardware. By part: main: The bed body, painted as a soft white fabric mattress and pillow assembly with gentle cool shading and a neat folded silhouette; left leg: A small wooden support post in honey-oak, square and plain with visible grain; right leg: A matching wooden support post in honey-oak, square and plain with visible grain."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9b4778b1338534aabe9851c61633a04bb8ee80348825fb03d95917b6d8549ff5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "825101b063057386ce7d5507ef5628ee6ec16fa035396393040a2ea1c30f45cd",
+      "identity": "3bc1d6228dc973ed2ff16ba2bf78463637dcf8b68955f57b98c02bd4508189ef",
+      "art_direction": "46425621a4a50f22f16fad3e858d334662c496a1782bf558e90d4b82cd57efe5",
+      "preserve": "05ffeb488b8d685def1246e6a3cace9cd7d39a8b635f8b3bedf5309e1f58a13c",
+      "avoid": "becbc8b5543504959412d10310949e8b301cfae9741611ebb0ffd32a1771fe58",
+      "faces": "537e295219cb9d410ea1cdc970f2e0dd63e0a0fee6cf0ddc35e628dfab091c86",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

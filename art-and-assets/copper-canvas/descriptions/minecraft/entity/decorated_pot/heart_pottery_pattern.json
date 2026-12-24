@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:entity/decorated_pot/heart_pottery_pattern",
+  "name": "Heart Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot pattern overlay that paints a simple heart emblem on the pot's side. It is a flat decorative motif with transparent empty space around the symbol, meant to sit only on the pot body and not alter the pot's shape.",
+  "art_direction": {
+    "composition": "A centered heart mark built from broad blocky pixels, slightly squat and symmetrical, with no border or extra ornament. The design reads as a single painted emblem on transparent ground.",
+    "palette": "Muted terracotta browns and dusty reddish clay tones, with a darker heart core and lighter clay accents at the edges. Keep the contrast soft and earthy, like pigment fired into the pot surface.",
+    "details": "The heart should feel hand-painted and slightly softened by the clay, with chunky angular facets rather than clean vector curves. Leave all surrounding pixels empty so the emblem floats crisply on the decorated pot overlay.",
+    "character": "Warm, handmade, and ceremonial, like a small token of affection stamped into baked clay.",
+    "readability": "Make the heart instantly legible at a glance, even when scaled down, with the darkest shapes defining the inner cleft and lower point.",
+    "surface_feel": "Use subtle pigment variation inside the filled pixels so the mark feels brushed or stencilled onto fired clay rather than mechanically flat."
+  },
+  "preserve": [
+    "A single centered heart motif.",
+    "Transparent empty space around the motif.",
+    "The emblem's proportions and side-on placement as a pot pattern overlay."
+  ],
+  "avoid": [
+    "Adding any pot silhouette, rim, handle, or body shape.",
+    "Adding text, symbols, borders, or extra motifs.",
+    "Filling the whole sprite; this texture must remain an overlay with transparency."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/heart_pottery_pattern": {
+      "part": "heart emblem",
+      "direction": "A blocky, symmetrical heart painted in dark maroon clay tones, with softer reddish-brown outer pixels and transparent space around it. The sprite shows only the motif itself, not the pot body, and the rest stays empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4492102866f394bf43653d187439117ee300c4b61febc071323f345d7e8274ff",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "dc5367ac77e9e404843e53e85a9c7fbf11f999c89a06ee35caa580448a9d088a",
+      "art_direction": "fae33bb890d11cbd64788389c3c76b0d216e6790c8efb977aaaf54eefc15cde6",
+      "preserve": "bfb672f69d4a0c446ed56a3ca6f06e71dda0a4ceca7572968fc5c2ffac91921c",
+      "avoid": "5b64070c0e9b80bd5b25e34729e0c0f758d9dab02f698a5a4816136fc208c2c4",
+      "faces": "144301f8e05a6a2956a3c0ef5188ffe205af93aba03c6e0f3dde9fa25ccad079",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

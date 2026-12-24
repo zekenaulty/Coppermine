@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:entity/decorated_pot/guster_pottery_pattern",
+  "name": "Guster Pottery Pattern",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side pattern made of stacked clay motifs, meant to be read as one ornamental stripe on the pot's body. It is a flat vertical design with a narrow top band, a larger central emblem, and a small lower mark, all centered within the side panel.",
+  "art_direction": {
+    "composition": "Paint it as a carved-clay emblem in warm terracotta and deep shadow tones, with the shapes arranged in a compact vertical rhythm and plenty of quiet background around them. Keep the pattern bold and symmetrical in feeling, but not perfectly mirrored, like a hand-made kiln decoration.",
+    "palette": "Muted red-brown clay with darker maroon shadows and a few lighter baked highlights.",
+    "details": "The upper mark is a short horizontal cap, the middle motif is the largest and most legible form, and the lower mark is a small single accent beneath it. All shapes should feel etched or stamped into the pot surface rather than floating above it.",
+    "character": "Earthy and ceremonial, like a simple desert wind symbol pressed into fired clay.",
+    "surface": "Use crisp, slightly softened edges and a matte ceramic finish, with the design reading clearly at inventory scale.",
+    "lighting": "Keep the shading subtle and local, with no gloss or dramatic depth."
+  },
+  "preserve": [
+    "This texture is only the decorated pot side pattern overlay.",
+    "Keep the motif centered on the side panel with a clear top element, a larger middle emblem, and a small lower mark.",
+    "Leave all non-pattern areas empty so the base pot texture can show through."
+  ],
+  "avoid": [
+    "Adding new openings, rims, handles, or structural pot parts.",
+    "Turning the motif into a landscape, creature, or writing."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/guster_pottery_pattern": {
+      "part": "pot side pattern overlay",
+      "direction": "A centered vertical clay motif with a short horizontal mark near the top, a broader angular emblem across the middle, and a small dot-like accent below, all on transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8689d82ac22bf7da92b6907d8abf1d7c6bc243389f1db724dacc72c76838f1ee",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "9974e30b44cfe05cf1ad9ad0e980839ef26a5d3ba0ca4ecac63ffc38a7d3c58f",
+      "art_direction": "75c7125a283513678a1cd3e6c145d1c75b32e0fd8a8e1f06f9d2e57216d086c7",
+      "preserve": "f1523c1a0827b922398a6b02ef0ef6c333f770b1e05761154d69feb4d3172c19",
+      "avoid": "f8cbfafe25f73b39fb00906d13dd69f353fc640cd43ec03214643c04a03979ae",
+      "faces": "904b0987505f62457b1e07534b3340cea61abef827b7d7b42a3540851dff256f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

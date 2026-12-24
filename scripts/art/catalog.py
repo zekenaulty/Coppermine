@@ -28,7 +28,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import copper_canvas  # noqa: E402
 from art_descriptions import faces_of  # noqa: E402
-from art import facesheet  # noqa: E402
+from art import entity_uv, facesheet  # noqa: E402
 
 NAMESPACES = ("minecraft", "create", "coppermine")
 FOLDERS = ("block", "item")
@@ -230,14 +230,17 @@ def production(plans, out, art, sources):
                 if entry["kind"] == "silhouette" and entry["target"] in drawn:
                     entry = dict(entry, kind="guided")  # a 3D model's texture sheet, not an inventory icon
                 source = sources.image(entry["target"])
-                if ":entity/" in entry["target"]:
+                if entity_uv.is_entity(entry["target"]):
                     # An entity skin: its face legend comes from the game's traced model, and a layer (a villager's
                     # biome clothes, profession, badge) takes its base skin's painting as style anchor.
-                    from art import entity_uv
                     rigs = rigs if rigs is not None else entity_uv.load()
                     extras = entity_uv.plan_extras(entry["target"], source.convert("RGBA"), rigs)
+                    if extras and not extras.get("boxes"):
+                        # No model face lands on a painted pixel: an empty legend (or face sheet) paints nothing, so
+                        # the texture is painted whole as a guided face, keeping only its anchors.
+                        extras = {k: v for k, v in extras.items() if k != "boxes"}
                     entry = dict(entry, kind="guided", **(extras or {}))
-                    if extras and len(facesheet.faces(extras["boxes"], source)) <= FACESHEET_FACES:
+                    if extras and extras.get("boxes") and len(facesheet.faces(extras["boxes"], source)) <= FACESHEET_FACES:
                         entry["facesheet"] = True
                 if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS or entry.get("individual")
                         or entry.get("regions") or entry.get("boxes") or entry.get("anchors")
@@ -272,7 +275,20 @@ FACESHEET_FACES = 2
 ENTITY_SCOPE = ("entity/villager/", "entity/zombie_villager/", "entity/wandering_trader",
                 # the common mobs (#504, Dec 23); creeper_armor, the charged creeper's scrolling energy, stays the game's
                 "entity/cow/", "entity/pig/", "entity/sheep/", "entity/chicken", "entity/zombie/", "entity/skeleton/",
-                "entity/creeper/creeper.", "entity/spider/", "entity/spider_eyes")
+                "entity/creeper/creeper.", "entity/spider/", "entity/spider_eyes",
+                # block entities (#504, Dec 23)
+                "entity/chest/", "entity/signs/", "entity/bed/", "entity/bell/", "entity/shulker/shulker",
+                "entity/decorated_pot/", "entity/conduit/", "entity/banner_base")
+# Entity textures outside textures/entity/ (or outside the scope) that a vanilla model draws: Lootr's loot chests,
+# shulker and pot (entity_uv.DRAWN_AS). The "old" look Lootr offers as an option is left as it is.
+ENTITY_EXTRA = tuple(entity_uv.DRAWN_AS)
+# Inside the scope but not painted: the conduit's break particle (a particle) and its wind (an animated strip).
+ENTITY_SKIP = ("entity/conduit/break_particle", "entity/conduit/wind")
+# Colour and wood variants of a block entity built from one painting by a recolour (as the pack's planks are from
+# oak): only the base is painted. Beds and shulker boxes recolour only what the dye changes (guides.recolor masked).
+ENTITY_RECOLOR = ("minecraft:entity/bed/#", "minecraft:entity/shulker/shulker_#", "minecraft:entity/signs/#",
+                  "minecraft:entity/signs/hanging/#")
+ENTITY_RECOLOR_EXTRA = {"minecraft:entity/shulker/shulker": "minecraft:entity/shulker/shulker_white"}
 
 
 def entity_plans(sources, out, scope=ENTITY_SCOPE):
@@ -280,11 +296,27 @@ def entity_plans(sources, out, scope=ENTITY_SCOPE):
     textures/). Each texture is its own object: a skin, a clothing layer or a badge. Returns the plan names."""
     found = defaultdict(list)
     for name in sorted(sources.index):
-        if not name.endswith(".png") or "/textures/entity/" not in name:
+        parts = name.split("/")
+        if not name.endswith(".png") or len(parts) < 4 or parts[0] != "assets" or parts[2] != "textures":
             continue
         namespace, path = name[len("assets/"):-len(".png")].split("/textures/", 1)
-        if path.startswith(scope) or (path + ".").startswith(scope):
+        if not path.startswith("entity/") and f"{namespace}:{path}" not in ENTITY_EXTRA:
+            continue
+        if ((path.startswith(scope) or (path + ".").startswith(scope)) and not path.startswith(ENTITY_SKIP)) \
+                or f"{namespace}:{path}" in ENTITY_EXTRA:
             found[namespace].append({"object": f"{namespace}:{path}"})
+    for namespace, jobs in found.items():
+        names = {job["object"] for job in jobs}
+        recolors = {}
+        for texture in sorted(names):
+            hit = variant(texture) if "/" in texture.split(":", 1)[1] else None
+            if hit and hit[1] in ENTITY_RECOLOR:
+                base = hit[1].replace("#", {"dye": "white", "wood": "oak"}[hit[0]])
+                if base != texture and base in names:
+                    recolors[texture] = base
+        recolors.update({t: b for t, b in ENTITY_RECOLOR_EXTRA.items() if t in names and b in names})
+        jobs[:] = [job for job in jobs if job["object"] not in recolors]
+        jobs += [{"target": t, "kind": "recolor", "from": b} for t, b in sorted(recolors.items())]
     for namespace, jobs in sorted(found.items()):
         about = (f"Entity textures of {namespace} in the #504 entity phase so far ({', '.join(s.rstrip('.') for s in scope)}), written by "
                  "scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the "
