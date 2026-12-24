@@ -113,7 +113,18 @@ final class WorkshopRequest {
         walk.path.add(goal.getItem());
         walk.inputs(recipe.inputs(), runs, 1);
         if (recipe.producer() != null) walk.fluids(recipe.producer().fluids(), runs, 1);
-        return verdict(goal, count, chosen, walk, crew);
+        var plan = verdict(goal, count, chosen, walk, crew);
+        return plan.actionable() && noRoom(table, goal, walk.rows)
+            ? new Plan(goal, count, chosen, plan.rows(), true, "No room for " + name + " in this belt. The order waits until there is.") : plan;
+    }
+
+    /**
+     * A belt's crew delivers only to its supplies, so a full belt stalls the order. One that uses up an ingredient's
+     * last items frees their cell. Placed crews can also reach nearby storage, so nothing is said for them.
+     */
+    private static boolean noRoom(ProjectTableEntity table, ItemStack goal, List<Row> rows) {
+        return table.portable() && !table.depositDrawer(-1, goal.copyWithCount(1), true).isEmpty()
+            && rows.stream().noneMatch(r -> r.status == Status.STOCK && table.countItem(r.item.getItem()) <= r.need);
     }
 
     private static Plan refused(ItemStack goal, int count, ResourceLocation recipe, String why) {

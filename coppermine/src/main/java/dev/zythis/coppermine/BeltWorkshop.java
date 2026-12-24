@@ -144,6 +144,45 @@ final class BeltWorkshop {
         return used;
     }
 
+    /** Why this part did not go in (#534). Checks run in the order the player has to satisfy them. */
+    static String refusal(ItemStack belt,ItemStack item,ServerPlayer player){
+        var data=BeltContent.read(belt);var name=item.getHoverName().getString();
+        int magnet=BeltContent.magnetTier(item),pages=BeltContent.pages(data);
+        if(magnet>0){
+            if(pages==0)return "Fit a Barrel Drawer or Project Table first.";
+            int fitted=BeltContent.tier(data);
+            return fitted>=magnet?"Your belt already has "+(fitted==magnet?"this magnet.":"a stronger magnet.")
+                    :"Fit a "+new ItemStack(fitted==0?BeltContent.MAGNET.get():BeltContent.FOCUSED.get()).getHoverName().getString()+" first.";
+        }
+        var work=new BeltWorkshop(player,belt);var table=work.table;var refinery=work.refinery;
+        if(item.getItem() instanceof StorageMatrixItem matrix){
+            if(table==null&&pages==0)return "Fit a Barrel Drawer or Project Table first.";
+            int next=0;
+            if(table!=null)next=table.nextMatrixTier();
+            else while(next<StorageMatrixItem.TIER_STACKS.length&&data.getInt("Depth")>=StorageMatrixItem.threshold(next+1))next++;
+            if(next>=StorageMatrixItem.TIER_STACKS.length)return "Your belt already has every Storage Matrix it can hold.";
+            var wanted=ProjectTableContent.MATRICES.get(next).get().getDescription().getString();
+            if(matrix.tier<next)return "Your belt needs no more "+name+". Next is "+wanted+".";
+            if(matrix.tier>next)return "Fit "+wanted+" first. "+name+" comes later.";
+            return "Your belt has no free place for another "+name+".";
+        }
+        if(ProjectTableEntity.drawerUnits(item)>0)return "Your belt has no room for another drawer.";
+        if(item.is(ProjectTableContent.ITEM.get()))return table!=null?"Your belt already has a Project Table."
+                :"This Project Table can't go in. Finish its workers' jobs, or make room in the belt for its supplies.";
+        if(RefineryUpgrade.isRefinery(item))return refinery!=null?"Your belt already has an Advanced Refinery."
+                :"This refinery can't go in while it holds its own setup, fluids or active workers. Empty it first.";
+        if(table==null)return "Fit a Project Table to your belt first.";
+        if(RefineryFluidPool.isTankItem(item))return table.hasModule(StationModule.TOOLMAKING)
+                ?"Your belt has no room for another tank.":"Fit a Toolmaking Module to your belt first.";
+        var module=StationModule.of(item);
+        if(module!=null&&table.hasModule(module))return "Your belt already has a "+name+".";
+        if(refinery==null&&(module==null||module.refineryOnly))return "Fit an Advanced Refinery to your belt first.";
+        if(item.is(CoordinatorContent.LEDGER.get())&&!table.hasModule(StationModule.COORDINATOR))return "Fit a Workshop Coordinator to your belt first.";
+        if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem())&&refinery!=null&&!refinery.gridFitted())
+            return "Fit a Mechanical Crafting Module to your belt first.";
+        return "Your belt has no free place for another "+name+".";
+    }
+
     static int fitTanks(ItemStack belt,ItemStack tankMaterial,int maxAdd,ServerPlayer player){
         if(!belt.is(BeltContent.BELT.get())||!RefineryFluidPool.isTankItem(tankMaterial)||maxAdd<=0||player==null)return 0;
         var work=new BeltWorkshop(player,belt);

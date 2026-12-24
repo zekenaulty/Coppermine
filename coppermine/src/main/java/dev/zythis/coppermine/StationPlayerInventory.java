@@ -331,10 +331,11 @@ public final class StationPlayerInventory {
             // Resolve the displayed target before refresh can reset a swapped personal belt tab.
             var target=insertIntoHost()?hostBelt.get():checkedBelt();
             var carried=menu.getCarried();
-            if(target.isEmpty()||!target.is(BeltContent.BELT.get())||carried.isEmpty()
-                    ||!BeltContent.canStore(owner,carried)||!moveToBelt(target,carried))return false;
-            menu.broadcastChanges();
-            return true;
+            if(target.isEmpty()||!target.is(BeltContent.BELT.get())||carried.isEmpty())return false;
+            boolean moved=BeltContent.canStore(owner,carried)&&moveToBelt(target,carried);
+            StationNotice.leftOver(owner,carried);
+            if(moved)menu.broadcastChanges();
+            return moved;
         }
         refresh();
         if(action==INVENTORY){state.set(MODE,0);menu.broadcastChanges();return true;}
@@ -413,10 +414,18 @@ public final class StationPlayerInventory {
     public boolean clicked(int index,int button,ClickType type,Player player){
         if(index>=0&&(index>=menu.slots.size()||!menu.getSlot(index).isActive()))return true;
         if(index>=0&&type==ClickType.PICKUP&&(button==0||button==1)&&wornBelt(menu.getSlot(index))){
+            var carried=menu.getCarried();
+            if(!carried.isEmpty())StationNotice.send(owner,carried.is(BeltContent.BELT.get())?StationNotice.Kind.SWAP_BELT:StationNotice.Kind.CURSOR_FULL);
             liftWornBelt(menu.getSlot(index),player);return true;
         }
-        if(index>=0&&hostLocked(menu.getSlot(index)))return true;
-        if(type==ClickType.SWAP&&(button>=0&&button<9||button==40)&&lockedPlayer(button))return true;
+        if(index>=0&&hostLocked(menu.getSlot(index))){
+            if(type==ClickType.PICKUP||type==ClickType.QUICK_MOVE||type==ClickType.SWAP)
+                StationNotice.send(owner,wornBelt(menu.getSlot(index))?StationNotice.Kind.WORN_OPEN:StationNotice.Kind.HELD_OPEN);
+            return true;
+        }
+        if(type==ClickType.SWAP&&(button>=0&&button<9||button==40)&&lockedPlayer(button)){
+            StationNotice.send(owner,StationNotice.Kind.HELD_OPEN);return true;
+        }
         if(index<0||!isBeltSlot(menu.getSlot(index)))return false;
         if(!active(player))return true;
         var belt=checkedBelt();if(belt.isEmpty())return true;
@@ -479,9 +488,11 @@ public final class StationPlayerInventory {
 
     /** Deposit ordinary paid items into the current belt and shrink only the successfully stored portion. */
     public boolean moveToBelt(ItemStack stack){
-        if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return false;
-        var belt=checkedBelt();
-        return !belt.isEmpty()&&moveToBelt(belt,stack);
+        if(!active(owner)||stack.isEmpty())return false;
+        var belt=checkedBelt();if(belt.isEmpty())return false;
+        boolean moved=BeltContent.canStore(owner,stack)&&moveToBelt(belt,stack);
+        StationNotice.leftOver(owner,stack);
+        return moved;
     }
     private boolean moveToBelt(ItemStack belt,ItemStack stack){
         var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());

@@ -305,7 +305,10 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
                 return;
             }
             if (carried.isEmpty()) { if (group >= 0) setCarried(drawer.withdraw(group, button == 1 ? 1 : 64, false)); }
-            else setCarried(deposit(drawer, carried));
+            else {
+                setCarried(deposit(drawer, carried));
+                StationNotice.leftOver(player, getCarried());
+            }
             BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         }
         broadcastChanges();
@@ -354,6 +357,7 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
             var source = slots.get(index);
             var stack = source.getItem();
             var remainder = deposit(drawer, stack);
+            StationNotice.leftOver(player, remainder);
             if (remainder == stack) return ItemStack.EMPTY;
             source.set(remainder);
         }

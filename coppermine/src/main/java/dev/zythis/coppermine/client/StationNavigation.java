@@ -36,6 +36,7 @@ public final class StationNavigation {
     private int lastMask=-1;
     private Destination lastView;
     private boolean lastEnabled,lastExpanded;
+    private static final Component CARRYING=StationUi.text("nav.carrying","Put down the carried item to change view.");
 
     public static StationNavigation forStation(int x,int y,Consumer<Button> add,BooleanSupplier mayNavigate,
                                                StationNavigationState state,IntConsumer send){
@@ -91,7 +92,10 @@ public final class StationNavigation {
             b.visible=TOP.contains(dest)||inside&&(expanded?EXTRA:TASKS).contains(dest)&&state.available(dest);
             b.active=b.visible&&enabled&&dest!=current&&state.available(dest);
             StationUi.select(b,dest==current);
+            if(b.visible)b.setTooltip(Tooltip.create(help(dest,current,enabled)));
         }
+        station.setTooltip(Tooltip.create(enabled||!station.active&&inside?Component.literal("Station · show workshop tasks"):CARRYING));
+        more.setTooltip(Tooltip.create(enabled?Component.literal("Switch between station tasks and additional controls"):CARRYING));
         more.visible=inside&&EXTRA.stream().anyMatch(state::available);
         more.active=enabled;
         more.setMessage(Component.literal(expanded?"‹ Tasks":"More…"));
@@ -99,6 +103,25 @@ public final class StationNavigation {
         for(var dest:expanded?EXTRA:TASKS)if(buttons.get(dest).visible)rows++;
         lastPitch=-1;
         position();
+    }
+
+    /** A grey tab says what would light it (#534), not what it would have opened. */
+    private Component help(Destination dest,Destination current,boolean enabled){
+        var label=StationUi.text(dest.key(),dest.label()).copy().append(" · ");
+        if(dest!=current&&!state.available(dest))return label.append(missing(dest));
+        if(dest!=current&&!enabled)return label.append(CARRYING);
+        return label.append(StationUi.text(dest.key()+".help",dest.help()));
+    }
+    private Component missing(Destination dest){
+        if(!state.available(RESERVES))return StationUi.text("nav.needs_table","Needs a Project Table.");
+        return switch(dest){
+            case FLUIDS -> StationUi.text("nav.needs_fluids","Needs an Advanced Refinery, or a Toolmaking Module and a Fluid Tank.");
+            // A placed table takes orders with the module alone; a belt's workers dock at its refinery.
+            case PRODUCTION -> state.available(REFINE)||state.available(ROUTING)
+                ?StationUi.text("nav.needs_coordinator","Needs a Workshop Coordinator.")
+                :StationUi.text("nav.needs_refinery_coordinator","Needs an Advanced Refinery and a Workshop Coordinator.");
+            default -> StationUi.text("nav.needs_refinery","Needs an Advanced Refinery.");
+        };
     }
 
     /** Leave room for the FTB toolbar and JEI footer even with all six tasks and More fitted.
