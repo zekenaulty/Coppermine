@@ -18,4 +18,13 @@ The 26 other items keep their cells throughout, and the loose stack of 20 stone 
 
 [report.json](report.json) holds each step's cells and player totals. The bridge reports a cell's count only up to one stack, so its 64 for oak means "64 or more"; the frames show the real amounts.
 
-This was singleplayer. It doesn't cover resync with a dedicated server, which #482 also asks for.
+## On a dedicated server
+
+The same scenario then ran with `--server` on a loopback dedicated server built from the same commit. Every step above gave the same result, with two more:
+
+| Step | Result |
+| --- | --- |
+| Six fast Ctrl+Shift-clicks on one of five stacks of 20 glass | All 100 are stored once, in page 2's second cell |
+| Close and reopen the workbench | The server's copy agrees: 256 oak logs and 100 glass on page 2, 36 birch logs on page 1, and 37 oak logs and 20 stone with the player |
+
+[server-resynced.webp](server-resynced.webp) is page 2 after that last reopening, and [report-server.json](report-server.json) has the readings. The connection was loopback, so real network delay isn't covered. The singleplayer run above was made before the two extra steps were added.
