@@ -150,7 +150,7 @@ Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lo
 
 | Risk | Covered by | Gap |
 | --- | --- | --- |
-| Loss or duplication while moving belt stock | `StationPlayerInventoryGameTests`, `StationInventoryIntegrationGameTests`, `belt_gestures.py`, `belt_carry.py` | Gestures aren't checked on a server client |
+| Loss or duplication while moving belt stock | `StationPlayerInventoryGameTests`, `StationInventoryIntegrationGameTests`, `belt_gestures.py`, `belt_carry.py` | None found; `belt_two_players.py` and both scripts also ran on a server |
 | Taking off, swapping or replacing the worn belt | `BeltCursorTransitionGameTests` | No message is expected or tested |
 | Which screen E opens | `BeltInventoryKeyGameTests`, `belt_reach.py` | None found |
 | Store gestures and rebinding | the four `belt_store_*` scenarios | Rebinding inside Controls was only checked by hand |
@@ -177,9 +177,8 @@ python3 tools/mcbotty/scenarios/belt_gestures.py --game-dir runs/qa-client-NAME 
 
 ## Not tested
 
-Scrollbar clicks, the wheel, the filter panel and resizing the window were [checked later](../belt-panels-484/README.md).
+Scrollbar clicks, the wheel, the filter panel and resizing the window were [checked later](../belt-panels-484/README.md). So was [networked play with two players](../belt-two-players-484/README.md), without real latency.
 
-- **Networked play:** needs a server whose EULA the owner has accepted. So no second player and no real latency.
 - **JEI's + button and its other own buttons:** McBotty can't press them.
 - **Dragging:** McBotty can't drag inside a screen, so spreading a stack over belt cells and dragging the scrollbar's thumb need a person.
 - **GUI scale 3 and other window sizes:** the scripts expect scale 2, so scale 3 was only looked at.

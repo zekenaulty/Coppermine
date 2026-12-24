@@ -62,6 +62,7 @@ class Run:
         time.sleep(2)
 
     def setup(self):
+        self.both(lambda s: close(s) if s.status().get("in_world") else None)  # joining waits for a clear screen
         self.join()
         self.cmd(*(f"op {s.name}" for s in self.players), "gamerule sendCommandFeedback false", "gamerule doMobSpawning false",
                  "gamerule doDaylightCycle false", "time set 6000", "weather clear", f"setblock {T} minecraft:air",
@@ -160,13 +161,17 @@ def round_of(run, case, frames):
     time.sleep(1)
     if frames:
         for s in run.players:
+            # A carried stack is drawn at the mouse, where it would hide the cell's own count.
+            x, y = slot_at(s, 24)
+            s.act("aside", "mouse", "move", "--x", x, "--y", y)
+            time.sleep(0.3)
             s.frame(f"{case}", 0)
     row = {"case": case, "start": start, "opened": opened, "after": run.server()}
+    row["shown"] = run.views()
     ok = sum(row["after"].values()) == start
-    if case in ("carry", "halves", "leave"):
-        row["note"] = "a carried stack is on the server's cursor, which the client's bag does not count"
+    if case in ("carry", "halves", "leave"):  # the server counts the carried stack; the client's bag does not
+        ok &= all(v["table"] == row["after"]["table"] and v["bag"] == 0 for v in row["shown"].values())
     else:
-        row["shown"] = run.views()
         ok &= run.agree(row["after"], row["shown"])
     if case == "leave":
         for s in run.players:
