@@ -1,0 +1,119 @@
+{
+ "belt: Workbench > Reserves > Fluids": {
+  "start": "Workbench",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Workbench",
+  "pass": true
+ },
+ "belt: Supplies": {
+  "pass": null,
+  "why": "not on this station"
+ },
+ "belt: Belt > Engines > Production": {
+  "start": "Belt",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Belt",
+  "pass": true
+ },
+ "belt: Refine > Production > Reserves": {
+  "start": "Refine",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Refine",
+  "pass": true
+ },
+ "belt: Smelt > Reserves > Fluids": {
+  "start": "Smelt",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Smelt",
+  "pass": true
+ },
+ "belt: Craft grid > Fluids > Engines": {
+  "start": "Craft grid",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Craft grid",
+  "pass": true
+ },
+ "belt: Golems > Engines > Production": {
+  "start": "Golems",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Golems",
+  "pass": true
+ },
+ "belt: Equipment > Production > Reserves": {
+  "start": "Equipment",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Equipment",
+  "pass": true
+ },
+ "belt: Components > Reserves > Fluids": {
+  "start": "Components",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Components",
+  "pass": true
+ },
+ "belt: Item sides": {
+  "pass": null,
+  "why": "not on this station"
+ },
+ "belt: Channels > Engines > Production": {
+  "start": "Channels",
+  "left": [
+   true,
+   true
+  ],
+  "back": "Channels",
+  "pass": true
+ },
+ "belt: Companion": {
+  "pass": null,
+  "why": "not on this station"
+ },
+ "belt: Golems > Orders": {
+  "start": "Golems",
+  "left": [
+   true
+  ],
+  "back": "Golems",
+  "pass": true
+ },
+ "placed: Item sides > Reserves": {
+  "start": "Item sides",
+  "left": [
+   true
+  ],
+  "back": "Item sides",
+  "pass": true
+ },
+ "placed: Workbench > Reserves": {
+  "start": "Workbench",
+  "left": [
+   true
+  ],
+  "back": "Workbench",
+  "pass": true
+ }
+}

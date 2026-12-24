@@ -142,7 +142,7 @@ Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lo
 
 1. Should Escape put a carried belt stack back in its belt cell before dropping it?
 2. Should a carried belt swap with the worn one, or is a message enough?
-3. After Engines, should Station return to the last task used instead of Refine?
+3. After Engines, should Station return to the last task used instead of Refine? Decided: yes ([#546](../station-tab-546/README.md)).
 4. Should on/off buttons name the state or the action?
 5. Should right-click take half everywhere, or one everywhere?
 
