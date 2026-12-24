@@ -65,6 +65,8 @@ public final class WorldEditShapeCommands {
         shape.then(buildFrustum());
         shape.then(buildArch());
         shape.then(buildTorus());
+        shape.then(buildDome());
+        shape.then(buildHelix());
         shape.then(buildLine());
         shape.then(buildCurve());
         root.then(shape);
@@ -79,6 +81,8 @@ public final class WorldEditShapeCommands {
         root.then(buildFrustum());
         root.then(buildArch());
         root.then(buildTorus());
+        root.then(buildDome());
+        root.then(buildHelix());
         root.then(buildSelectionLine());
         root.then(buildCurve());
         return root;
@@ -273,6 +277,43 @@ public final class WorldEditShapeCommands {
         return Commands.literal("torus")
                 .then(Commands.argument("pattern", TokenStringArgumentType.token())
                         .then(Commands.argument("radius", IntegerArgumentType.integer(1)).then(tube)));
+    }
+
+    /** {@code dome <pattern> <radius>} (half sphere) or {@code dome <pattern> <rx> <rz> <height>}, with the pyramid's flags. */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildDome() {
+        RequiredArgumentBuilder<CommandSourceStack, Integer> rx =
+                Commands.argument("rx", IntegerArgumentType.integer(1));
+        attachShellAndAt(rx, (context, shellThickness, override) -> {
+            int radius = IntegerArgumentType.getInteger(context, "rx");
+            return dome(context, radius, radius, radius + 1L, shellThickness, override);
+        });
+        RequiredArgumentBuilder<CommandSourceStack, Integer> height =
+                Commands.argument("height", IntegerArgumentType.integer(1));
+        attachShellAndAt(height, (context, shellThickness, override) -> dome(
+                context,
+                IntegerArgumentType.getInteger(context, "rx"),
+                IntegerArgumentType.getInteger(context, "rz"),
+                IntegerArgumentType.getInteger(context, "height"),
+                shellThickness,
+                override));
+        rx.then(Commands.argument("rz", IntegerArgumentType.integer(1)).then(height));
+        return Commands.literal("dome").then(Commands.argument("pattern", TokenStringArgumentType.token()).then(rx));
+    }
+
+    /** {@code helix <pattern> <radius> <pitch> <height> [cw|ccw]}, then {@code --hollow [width]} and {@code --at <pos>}. */
+    private static LiteralArgumentBuilder<CommandSourceStack> buildHelix() {
+        RequiredArgumentBuilder<CommandSourceStack, Integer> height =
+                Commands.argument("height", IntegerArgumentType.integer(1));
+        attachShellAndAt(height, (context, width, override) -> helix(context, false, width, override));
+        for (boolean counterclockwise : new boolean[] {false, true}) {
+            LiteralArgumentBuilder<CommandSourceStack> turn = Commands.literal(counterclockwise ? "ccw" : "cw");
+            attachShellAndAt(turn, (context, width, override) -> helix(context, counterclockwise, width, override));
+            height.then(turn);
+        }
+        return Commands.literal("helix")
+                .then(Commands.argument("pattern", TokenStringArgumentType.token())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("pitch", IntegerArgumentType.integer(1)).then(height))));
     }
 
     private static <T extends ArgumentBuilder<CommandSourceStack, T>> void attachThicknessAndAt(
@@ -674,6 +715,55 @@ public final class WorldEditShapeCommands {
         }
         return finish(player, source, "Torus", WorldEditShapeOps.torus(
                 source.getLevel(), center, radius, tubeRadius, axis, pattern, source.getLevel().getRandom(), shellThickness));
+    }
+
+    private static int dome(
+            CommandContext<CommandSourceStack> context, int rx, int rz, long height, int shellThickness, BlockPos override)
+            throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(
+                source, TokenStringArgumentType.getString(context, "pattern"));
+        if (pattern == null) {
+            return 0;
+        }
+        BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
+        if (!WorldEditLimits.allow(source, boundingVolume(2L * rx + 1, height, 2L * rz + 1), "The dome")) {
+            return 0;
+        }
+        if (!requireLoadedBox(source,
+                (long) base.getX() - rx, base.getY(), (long) base.getZ() - rz,
+                (long) base.getX() + rx, base.getY() + height - 1L, (long) base.getZ() + rz)) {
+            return 0;
+        }
+        return finish(player, source, "Dome", WorldEditShapeOps.dome(
+                source.getLevel(), base, rx, rz, (int) height, pattern, source.getLevel().getRandom(), shellThickness));
+    }
+
+    private static int helix(
+            CommandContext<CommandSourceStack> context, boolean counterclockwise, int width, BlockPos override)
+            throws CommandSyntaxException {
+        CommandSourceStack source = context.getSource();
+        ServerPlayer player = source.getPlayerOrException();
+        BlockPattern pattern = WorldEditCommandUtil.parsePatternOrWarn(
+                source, TokenStringArgumentType.getString(context, "pattern"));
+        if (pattern == null) {
+            return 0;
+        }
+        int radius = IntegerArgumentType.getInteger(context, "radius");
+        int pitch = IntegerArgumentType.getInteger(context, "pitch");
+        int height = IntegerArgumentType.getInteger(context, "height");
+        BlockPos base = WorldEditCommandUtil.resolveTargetPos(player, override);
+        if (!WorldEditLimits.allow(source, boundingVolume(2L * radius + 1, height, 2L * radius + 1), "The helix")) {
+            return 0;
+        }
+        if (!requireLoadedBox(source,
+                (long) base.getX() - radius, base.getY(), (long) base.getZ() - radius,
+                (long) base.getX() + radius, (long) base.getY() + height - 1L, (long) base.getZ() + radius)) {
+            return 0;
+        }
+        return finish(player, source, "Helix", WorldEditShapeOps.helix(source.getLevel(), base, radius, pitch, height,
+                counterclockwise, pattern, source.getLevel().getRandom(), width));
     }
 
     /** Records an edit for undo and tells the player its size. */

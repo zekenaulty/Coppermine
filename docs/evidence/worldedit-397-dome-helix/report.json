@@ -1,0 +1,53 @@
+{
+ "we dome copper_block 8 --hollow --at -50 100 0": [
+  "Dome set 369 blocks."
+ ],
+ "we dome light_blue_concrete 8 --hollow --at -30 100 0": [
+  "Dome set 369 blocks."
+ ],
+ "we dome white_concrete 9 6 4 --at -9 100 0": [
+  "Dome set 558 blocks."
+ ],
+ "we helix stone_bricks 5 5 15 --hollow 2 --at 10 100 0": [
+  "Helix set 180 blocks."
+ ],
+ "we helix oak_planks 4 6 12 ccw --at 24 100 0": [
+  "Helix set 148 blocks."
+ ],
+ "we shape cyl stone_bricks 7 7 12 --hollow --at 46 100 0": [
+  "Cylinder set 480 blocks."
+ ],
+ "we helix spruce_planks 6 6 12 --hollow 2 --at 46 100 0": [
+  "Helix set 136 blocks."
+ ],
+ "we dome copper_block 7 --hollow --at 46 112 0": [
+  "Dome set 285 blocks."
+ ],
+ "undo": [
+  [
+   "Set own game mode to Creative Mode",
+   "Undid 1 edits (153 blocks)."
+  ],
+  [
+   "Undid 1 edits (72 blocks)."
+  ],
+  [
+   "Undid 1 edits (252 blocks)."
+  ],
+  [
+   "Undid 1 edits (148 blocks)."
+  ],
+  [
+   "Undid 1 edits (180 blocks)."
+  ],
+  [
+   "Undid 1 edits (558 blocks)."
+  ],
+  [
+   "Undid 1 edits (197 blocks)."
+  ],
+  [
+   "Undid 1 edits (369 blocks)."
+  ]
+ ]
+}
