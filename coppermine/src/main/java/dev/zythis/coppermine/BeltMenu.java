@@ -304,10 +304,13 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
                 broadcastChanges();
                 return;
             }
-            if (carried.isEmpty()) { if (group >= 0) setCarried(drawer.withdraw(group, button == 1 ? 1 : 64, false)); }
+            if (carried.isEmpty()) { if (group >= 0) setCarried(button == 1 ? drawer.withdrawHalf(group) : drawer.withdraw(group, 64, false)); }
             else {
-                setCarried(deposit(drawer, carried));
-                StationNotice.leftOver(player, getCarried());
+                // As on the other belt screens, a right-click stores one and keeps the rest on the cursor (#536).
+                int offer = button == 1 ? 1 : carried.getCount();
+                var left = deposit(drawer, carried.copyWithCount(offer));
+                setCarried(carried.copyWithCount(carried.getCount() - offer + left.getCount()));
+                StationNotice.leftOver(player, left);
             }
             BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         }
