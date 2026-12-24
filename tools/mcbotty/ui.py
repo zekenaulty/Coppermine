@@ -17,6 +17,10 @@ from pathlib import Path
 import mcbotty
 
 
+class NoDrag(SystemExit):
+    """A drag the screen never saw, or one that ended before its last point."""
+
+
 def together(*steps):
     """Run each step in its own thread and return their results in order. The first failure is raised after all
     steps have finished, so no client is left mid-step."""
@@ -77,6 +81,58 @@ class Session:
                 time.sleep(0.4)
                 return mcbotty.label_of(widget)
         raise SystemExit(f"{self.name} {step}: no widget starting {prefix!r} on {self.screen_class()}")
+
+    def held(self):
+        """The bridge's record of the current or last held button: held_button (-1 for none), drag_events and ended."""
+        hold = (self.status().get("mouse") or {}).get("screen_hold")
+        if hold is None:
+            raise SystemExit("this bridge can't hold a button on a screen; build it with bridge/screen-hold.patch")
+        return hold
+
+    def drag(self, step, points, button=0, moves=4, ticks=1, at=None):
+        """Drag on the open screen: press at the first point, move through the others, release at the last.
+
+        Points are screen coordinates, as widgets reports them. Each leg takes moves steps of ticks game ticks. The
+        press, the movement and the release all pass through Minecraft's own mouse handling, which sends the screen
+        its drag events. at(index, hold) runs at each point with the button still down, for frames and checks.
+        Returns the bridge's record and the drag events seen by each point ("trail"). Raises NoDrag if the screen
+        saw no drag event, or if something else let the button go first. The button never stays down, whatever at()
+        raises. The world must be ticking.
+        """
+        self.held()
+        # Arrive before pressing, so that getting here is not counted as part of the drag.
+        self.act(step, "mouse", "move", "--x", points[0][0], "--y", points[0][1])
+        self.act(step, "settle", 2)
+        trail = []
+        try:
+            self.act(step, "mouse", "hold", "--x", points[0][0], "--y", points[0][1], "--button", button)
+            for index, (x, y) in enumerate(points):
+                if index:
+                    x0, y0 = points[index - 1]
+                    for n in range(1, moves + 1):
+                        self.act(step, "mouse", "move", "--x", x0 + (x - x0) * n / moves, "--y", y0 + (y - y0) * n / moves)
+                        self.act(step, "settle", ticks)
+                hold = self.held()
+                if hold["held_button"] != button:
+                    raise NoDrag(f"{step}: the button went up before point {index} ({hold['ended']})")
+                trail.append(hold["drag_events"])
+                if at:
+                    at(index, hold)
+            if self.held()["held_button"] != button:
+                raise NoDrag(f"{step}: the button went up before the release ({self.held()['ended']})")
+            self.act(step, "mouse", "up", "--x", points[-1][0], "--y", points[-1][1], "--button", button)
+        except BaseException as error:
+            try:
+                hold = self.held()
+            finally:
+                self.act(step, "release-all")
+            if isinstance(error, SystemExit) and not isinstance(error, NoDrag) and hold["ended"] not in ("", "released"):
+                raise NoDrag(f"{step}: the button went up before the release ({hold['ended']})") from error
+            raise
+        hold = self.held()
+        if not hold["drag_events"]:
+            raise NoDrag(f"{step}: the screen saw no drag event")
+        return dict(hold, trail=trail)
 
     def click_tab(self, step, index, count):
         """Tab bars report one widget, so click the centre of the index-th of count equal tabs."""

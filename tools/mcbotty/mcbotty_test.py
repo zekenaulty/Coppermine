@@ -332,6 +332,64 @@ class TwoPlayers(unittest.TestCase):
         self.assertEqual(sorted(finished), ["c", "d"])
 
 
+class FakeHold(ui.Session):
+    """A Session whose bridge counts one drag event for each move while a button is held."""
+    def __init__(self, closes_after=None):  # noqa: super().__init__ would look for a client folder
+        self.steps, self.closes_after = [], closes_after
+        self.hold = {"held_button": -1, "drag_events": 0, "ended": ""}
+
+    def status(self):
+        return {"mouse": {"screen_hold": dict(self.hold)}}
+
+    def act(self, step, cmd, *args):
+        action = args[0] if cmd == "mouse" else cmd
+        self.steps.append((action, *(args[2:5:2] if cmd == "mouse" else ())))
+        if action == "hold":
+            self.hold = {"held_button": args[6], "drag_events": 0, "ended": ""}
+        elif action == "move" and self.hold["held_button"] >= 0:
+            self.hold["drag_events"] += 1
+            if self.hold["drag_events"] == self.closes_after:
+                self.hold.update(held_button=-1, ended="screen_changed")
+        elif action in ("up", "release-all") and self.hold["held_button"] >= 0:
+            self.hold.update(held_button=-1, ended="released" if action == "up" else "release_all")
+
+    def count(self, action):
+        return sum(step[0] == action for step in self.steps)
+
+
+class Drag(unittest.TestCase):
+    def test_one_press_moves_through_every_point_and_one_release(self):
+        session, seen = FakeHold(), []
+        hold = session.drag("d", [(0, 0), (8, 0), (8, 4)], button=1, moves=2, at=lambda i, h: seen.append((i, h["held_button"])))
+        self.assertEqual((hold["drag_events"], hold["trail"], hold["ended"]), (4, [0, 2, 4], "released"))
+        self.assertEqual(seen, [(0, 1), (1, 1), (2, 1)])
+        self.assertEqual([s for s in session.steps if s[0] != "settle"],
+                         [("move", 0, 0), ("hold", 0, 0), ("move", 4, 0), ("move", 8, 0), ("move", 8, 2), ("move", 8, 4), ("up", 8, 4)])
+
+    def test_a_press_and_release_is_not_a_drag(self):
+        with self.assertRaises(ui.NoDrag):
+            FakeHold().drag("d", [(3, 3)])
+
+    def test_the_button_is_released_when_a_check_fails_or_the_screen_goes(self):
+        def fail(index, hold):
+            raise ValueError("check")
+
+        session = FakeHold()
+        with self.assertRaises(ValueError):
+            session.drag("d", [(0, 0), (8, 0)], at=fail)
+        self.assertEqual((session.hold["held_button"], session.count("release-all"), session.count("up")), (-1, 1, 0))
+        session = FakeHold(closes_after=1)
+        with self.assertRaisesRegex(ui.NoDrag, "screen_changed"):
+            session.drag("d", [(0, 0), (8, 0)])
+        self.assertEqual((session.count("release-all"), session.count("up")), (1, 0))
+
+    def test_a_bridge_without_the_patch_is_named(self):
+        session = FakeHold()
+        session.status = lambda: {"mouse": {}}
+        with self.assertRaisesRegex(SystemExit, "screen-hold.patch"):
+            session.drag("d", [(0, 0), (8, 0)])
+
+
 class FakeRcon(threading.Thread):
     """Answers like a vanilla server: a login packet, then one reply per command, split into 4096-character parts."""
     PASSWORD = "secret-that-must-never-print"

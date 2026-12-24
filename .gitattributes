@@ -1,6 +1,7 @@
 gradlew text eol=lf
 gradlew.bat text eol=crlf
 gradle/wrapper/gradle-wrapper.jar binary
+tools/mcbotty/bridge/*.patch text eol=lf
 scripts/fixtures/minecraft-bucket-1.21.1.json text eol=lf
 art-and-assets/*.cmd text eol=crlf
 art-and-assets/**/ART-SHA256SUMS.txt text eol=lf

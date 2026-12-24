@@ -1,0 +1,241 @@
+diff --git a/gradle.properties b/gradle.properties
+index 02b4c2a..7729044 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -11,6 +11,6 @@ loader_version_range=[4,)
+ 
+ mod_id=mineclient_bridge
+ mod_name=MineClient Bridge
+-mod_version=1.1.8
++mod_version=1.1.8+drag1
+ mod_group_id=io.github.campione01.mineclientbridge
+ mod_authors=Campione01
+diff --git a/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java b/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java
+index 67f8f71..c9087b6 100644
+--- a/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java
++++ b/src/main/java/io/github/campione01/mineclientbridge/BridgeServer.java
+@@ -384,9 +384,10 @@ public final class BridgeServer {
+         try {
+             action = requiredString(body, "action").trim().toLowerCase(Locale.ROOT);
+             if (!action.equals("move") && !action.equals("down") && !action.equals("up")
+-                    && !action.equals("release") && !action.equals("click") && !action.equals("scroll")) {
++                    && !action.equals("release") && !action.equals("click") && !action.equals("scroll")
++                    && !action.equals("hold")) {
+                 throw new RequestException(400, "invalid_action",
+-                        "action must be move, down, up, release, click, or scroll");
++                        "action must be move, down, up, release, click, scroll, or hold");
+             }
+             boolean hasX = body.has("x");
+             boolean hasY = body.has("y");
+@@ -969,6 +970,7 @@ public final class BridgeServer {
+             heldButtons.add(button);
+         }
+         pointer.add("held_world_buttons", heldButtons);
++        pointer.add("screen_hold", ScreenHold.describe());
+         obj.add("mouse", pointer);
+ 
+         JsonArray heldMappings = new JsonArray();
+@@ -1300,8 +1302,15 @@ public final class BridgeServer {
+         Minecraft mc = Minecraft.getInstance();
+         Screen currentScreen = mc.screen;
+         if (currentScreen == null) {
++            if (action.equals("hold")) {
++                return new EndpointResult(409, error("no_screen", "hold presses a button on an open screen"));
++            }
+             return applyWorldMouseAction(mc, button, action, scrollY);
+         }
++        if (action.equals("hold") && ScreenHold.active()) {
++            return new EndpointResult(409, error("already_held", "Release the held button first"));
++        }
++        ScreenHold.touch();
+ 
+         if (HELD_WORLD_MOUSE_BUTTONS.contains(button) && action.equals("down")) {
+             JsonObject obj = ok();
+@@ -1348,7 +1357,18 @@ public final class BridgeServer {
+         switch (action) {
+             case "move" -> handled = true;
+             case "down" -> handled = pressed = currentScreen.mouseClicked(screenX, screenY, button);
+-            case "up", "release" -> handled = released = currentScreen.mouseReleased(screenX, screenY, button);
++            case "hold" -> {
++                ScreenHold.press(button);
++                handled = pressed = true;
++            }
++            case "up", "release" -> {
++                if (ScreenHold.holds(button)) {
++                    ScreenHold.release("released");
++                    handled = released = true;
++                } else {
++                    handled = released = currentScreen.mouseReleased(screenX, screenY, button);
++                }
++            }
+             case "click" -> {
+                 pressed = currentScreen.mouseClicked(screenX, screenY, button);
+                 released = currentScreen.mouseReleased(screenX, screenY, button);
+@@ -1367,6 +1387,7 @@ public final class BridgeServer {
+         obj.addProperty("button", button);
+         obj.addProperty("scroll_y", scrollY);
+         obj.addProperty("handled", handled);
++        obj.add("screen_hold", ScreenHold.describe());
+         if (action.equals("click")) {
+             obj.addProperty("pressed", pressed);
+             obj.addProperty("released", released);
+@@ -1968,6 +1989,15 @@ public final class BridgeServer {
+                 }
+             }
+         }
++        try {
++            ClientInputIsolation.syntheticDispatch(() -> ScreenHold.release("release_all"));
++        } catch (RuntimeException e) {
++            if (failure == null) {
++                failure = e;
++            } else {
++                failure.addSuppressed(e);
++            }
++        }
+         KeyMapping.releaseAll();
+         ClientInputIsolation.releaseAllKeys();
+         if (failure != null) {
+diff --git a/src/main/java/io/github/campione01/mineclientbridge/InputEventProbe.java b/src/main/java/io/github/campione01/mineclientbridge/InputEventProbe.java
+index 8e0513e..5601d14 100644
+--- a/src/main/java/io/github/campione01/mineclientbridge/InputEventProbe.java
++++ b/src/main/java/io/github/campione01/mineclientbridge/InputEventProbe.java
+@@ -42,6 +42,7 @@ public final class InputEventProbe {
+                 InputEvent.MouseScrollingEvent.class, InputEventProbe::onScroll);
+         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true,
+                 InputEvent.InteractionKeyMappingTriggered.class, InputEventProbe::onInteraction);
++        ScreenHold.install();
+         installed = true;
+     }
+ 
+diff --git a/src/main/java/io/github/campione01/mineclientbridge/ScreenHold.java b/src/main/java/io/github/campione01/mineclientbridge/ScreenHold.java
+new file mode 100644
+index 0000000..437f0be
+--- /dev/null
++++ b/src/main/java/io/github/campione01/mineclientbridge/ScreenHold.java
+@@ -0,0 +1,99 @@
++package io.github.campione01.mineclientbridge;
++
++import com.google.gson.JsonObject;
++import net.minecraft.Util;
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.gui.screens.Screen;
++import net.neoforged.bus.api.EventPriority;
++import net.neoforged.neoforge.client.event.ClientTickEvent;
++import net.neoforged.neoforge.client.event.ScreenEvent;
++import net.neoforged.neoforge.common.NeoForge;
++import org.lwjgl.glfw.GLFW;
++
++/**
++ * One mouse button held on a screen, pressed and released through MouseHandler as a real one is. MouseHandler then
++ * remembers the button and turns later movement into the screen's drag events by itself, once a frame. Nothing here
++ * calls the screen. The button is let go when the screen changes, when no mouse request arrives for a while, or when
++ * all input is released. Client thread only.
++ */
++public final class ScreenHold {
++    private static final long IDLE_MS = 30_000;
++    private static int button = -1;
++    private static Screen screen;
++    private static long lastRequest;
++    private static int drags;
++    private static double lastX, lastY;
++    private static String ended = "";
++
++    private ScreenHold() {
++    }
++
++    static void install() {
++        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, ScreenEvent.MouseDragged.Pre.class, event -> {
++            if (button >= 0 && event.getMouseButton() == button) {
++                drags++;
++                lastX = event.getMouseX();
++                lastY = event.getMouseY();
++            }
++        });
++        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
++            if (button < 0) {
++                return;
++            }
++            if (Minecraft.getInstance().screen != screen) {
++                ClientInputIsolation.syntheticDispatch(() -> release("screen_changed"));
++            } else if (Util.getMillis() - lastRequest > IDLE_MS) {
++                ClientInputIsolation.syntheticDispatch(() -> release("timeout"));
++            }
++        });
++    }
++
++    /** An isolated client may not have window focus, without which MouseHandler ignores movement. */
++    public static boolean active() {
++        return button >= 0;
++    }
++
++    static boolean holds(int candidate) {
++        return button >= 0 && button == candidate;
++    }
++
++    static void touch() {
++        lastRequest = Util.getMillis();
++    }
++
++    static void press(int newButton) {
++        Minecraft mc = Minecraft.getInstance();
++        button = newButton;
++        screen = mc.screen;
++        drags = 0;
++        ended = "";
++        touch();
++        mc.mouseHandler.onPress(mc.getWindow().getWindow(), button, GLFW.GLFW_PRESS, ClientInputIsolation.modifiers());
++    }
++
++    static void release(String reason) {
++        if (button < 0) {
++            return;
++        }
++        Minecraft mc = Minecraft.getInstance();
++        int held = button;
++        // Forget the button first, so an exception in the screen cannot leave it held here.
++        button = -1;
++        screen = null;
++        ended = reason;
++        mc.mouseHandler.onPress(mc.getWindow().getWindow(), held, GLFW.GLFW_RELEASE, ClientInputIsolation.modifiers());
++    }
++
++    /** What this hold, or the last one, has done: the drag events the screen was sent and why the button went up. */
++    static JsonObject describe() {
++        JsonObject obj = new JsonObject();
++        obj.addProperty("held_button", button);
++        obj.addProperty("drag_events", drags);
++        if (drags > 0) {
++            obj.addProperty("last_drag_x", lastX);
++            obj.addProperty("last_drag_y", lastY);
++        }
++        obj.addProperty("ended", ended);
++        return obj;
++    }
++}
+diff --git a/src/main/java/io/github/campione01/mineclientbridge/mixin/MouseHandlerMixin.java b/src/main/java/io/github/campione01/mineclientbridge/mixin/MouseHandlerMixin.java
+index 3ef9ce7..e1ba9f8 100644
+--- a/src/main/java/io/github/campione01/mineclientbridge/mixin/MouseHandlerMixin.java
++++ b/src/main/java/io/github/campione01/mineclientbridge/mixin/MouseHandlerMixin.java
+@@ -1,6 +1,7 @@
+ package io.github.campione01.mineclientbridge.mixin;
+ 
+ import io.github.campione01.mineclientbridge.ClientInputIsolation;
++import io.github.campione01.mineclientbridge.ScreenHold;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.MouseHandler;
+ import org.spongepowered.asm.mixin.Mixin;
+@@ -50,4 +51,14 @@ public abstract class MouseHandlerMixin {
+     private boolean mineclientBridge$grabWithoutNativeFocus(Minecraft minecraft) {
+         return minecraft.isWindowActive() || ClientInputIsolation.enabled();
+     }
++
++    /** Movement counts while a bridge button is held on a screen, focused window or not. */
++    @Redirect(
++            method = {"onMove(JDD)V", "handleAccumulatedMovement()V"},
++            at = @At(
++                    value = "INVOKE",
++                    target = "Lnet/minecraft/client/Minecraft;isWindowActive()Z"))
++    private boolean mineclientBridge$moveWhileHeld(Minecraft minecraft) {
++        return minecraft.isWindowActive() || ScreenHold.active();
++    }
+ }

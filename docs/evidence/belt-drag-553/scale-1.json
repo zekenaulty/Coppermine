@@ -1,0 +1,283 @@
+{
+ "grid left": {
+  "drag_events": 12,
+  "in_cells_while_held": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "6": 2
+  },
+  "carried": 2,
+  "reopened": {
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "6": 2,
+   "45": 2
+  },
+  "want": {
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "6": 2
+  },
+  "want_carried": 2,
+  "pass": true
+ },
+ "bag left": {
+  "drag_events": 12,
+  "in_cells_while_held": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "37": 2,
+   "38": 2,
+   "39": 2,
+   "40": 2
+  },
+  "carried": 2,
+  "reopened": {
+   "37": 2,
+   "38": 2,
+   "39": 2,
+   "40": 2,
+   "45": 2
+  },
+  "want": {
+   "37": 2,
+   "38": 2,
+   "39": 2,
+   "40": 2
+  },
+  "want_carried": 2,
+  "pass": true
+ },
+ "supplies left": {
+  "drag_events": 8,
+  "in_cells_while_held": [
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "11": 10
+  },
+  "carried": 0,
+  "reopened": {
+   "11": 10
+  },
+  "want": {
+   "11": 10
+  },
+  "want_carried": 0,
+  "pass": true
+ },
+ "mixed left": {
+  "drag_events": 12,
+  "in_cells_while_held": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "7": 2,
+   "8": 2,
+   "10": 4
+  },
+  "carried": 2,
+  "reopened": {
+   "7": 2,
+   "8": 2,
+   "10": 4,
+   "45": 2
+  },
+  "want": {
+   "7": 2,
+   "8": 2,
+   "10": 4
+  },
+  "want_carried": 2,
+  "pass": true
+ },
+ "grid right": {
+  "drag_events": 12,
+  "in_cells_while_held": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "6": 1
+  },
+  "carried": 6,
+  "reopened": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "6": 1,
+   "45": 6
+  },
+  "want": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "6": 1
+  },
+  "want_carried": 6,
+  "pass": true
+ },
+ "bag right": {
+  "drag_events": 12,
+  "in_cells_while_held": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "37": 1,
+   "38": 1,
+   "39": 1,
+   "40": 1
+  },
+  "carried": 6,
+  "reopened": {
+   "37": 1,
+   "38": 1,
+   "39": 1,
+   "40": 1,
+   "45": 6
+  },
+  "want": {
+   "37": 1,
+   "38": 1,
+   "39": 1,
+   "40": 1
+  },
+  "want_carried": 6,
+  "pass": true
+ },
+ "supplies right": {
+  "drag_events": 8,
+  "in_cells_while_held": [
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "12": 3
+  },
+  "carried": 7,
+  "reopened": {
+   "12": 3,
+   "45": 7
+  },
+  "want": {
+   "12": 3
+  },
+  "want_carried": 7,
+  "pass": true
+ },
+ "mixed right": {
+  "drag_events": 12,
+  "in_cells_while_held": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "cells": {
+   "7": 1,
+   "8": 1,
+   "11": 2
+  },
+  "carried": 6,
+  "reopened": {
+   "7": 1,
+   "8": 1,
+   "11": 2,
+   "45": 6
+  },
+  "want": {
+   "7": 1,
+   "8": 1,
+   "11": 2
+  },
+  "want_carried": 6,
+  "pass": true
+ },
+ "control: press and release only": {
+  "drag_events": 0,
+  "refused": true,
+  "cells": {
+   "1": 10
+  },
+  "pass": true
+ },
+ "cancel: next click works": {
+  "held": -1,
+  "ended": "release_all",
+  "cells": {
+   "1": 1,
+   "2": 1
+  },
+  "put_down": 8,
+  "one_by_right_click": 1,
+  "total": 10,
+  "pass": true
+ },
+ "cancel: screen closed": {
+  "error": "closing: the button went up before the release (screen_changed)",
+  "ended": "screen_changed",
+  "total": 10,
+  "clicked_into_grid": 10,
+  "pass": true
+ },
+ "bar down, past the end and back": {
+  "drag_events": 32,
+  "start": 0,
+  "pages": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0
+  ],
+  "want": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0
+  ],
+  "pass": true
+ },
+ "bar stops following after release": {
+  "released_on": 2,
+  "later": 2,
+  "drag_events_after": 0,
+  "pass": true
+ }
+}

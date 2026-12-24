@@ -113,7 +113,7 @@ The owner set this environment up. A Claude session has already used it to run M
 - **`gh`** has to be authenticated to claim, comment, open PRs and merge. If it isn't, ask the owner. Never ask for a token in chat or write one to a file.
 - **McBotty without a display.** The README's [cloud section](../../tools/mcbotty/README.md#in-a-cloud-container) covers it:
   - start Xvfb, and launch with `DISPLAY` and `LIBGL_ALWAYS_SOFTWARE=1`;
-  - build MineClient Bridge from its pinned source, `d825eb5`;
+  - build MineClient Bridge from its pinned source, `d825eb5`, with `tools/mcbotty/bridge/screen-hold.patch` applied so that drags work;
   - judge the pictures, never the frame rates.
 - **Memory.** A client gets 4G and a QA server 2G unless `--heap` says otherwise. A two-player server passes 3G. In this 16 GB container, two clients at `--heap 3584M` and a 3G server leave a little under 3 GB free (#484). Check `free -g` before adding a server beside a client.
 - **A QA server needs an accepted EULA.** `prepare-server --eula-file` copies the operator's accepted `eula.txt`; the desktop session copied the owner's own. A fresh container has none, so ask the owner. On December 24 the owner accepted it in chat for this cloud session's disposable QA servers, and the file was written to record that. Without the owner's own words, never write `eula=true` yourself.

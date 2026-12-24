@@ -58,7 +58,7 @@ Since #542, closing the screen returns the carried stack to the belt ([newer run
 
 Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lower Belt tab of Engines (`carry.json`). Each row starts with 64 dirt in the belt. All but the wheel rows then pick up the 64 before the action. All 18 rows end with 64.
 
-**Correction:** this table used to say what dragging does. McBotty can't drag inside a screen, so `spread` and `ones` in `carry.json` were a press and a release, not drags. That leaves 14 rows that show what they claim.
+**Correction:** this table used to say what dragging does. McBotty couldn't drag inside a screen then, so `spread` and `ones` in `carry.json` were a press and a release, not drags. That leaves 14 rows that show what they claim. Real drags were [checked later](../belt-drag-553/README.md).
 
 | Action | Result |
 | --- | --- |
@@ -177,10 +177,9 @@ python3 tools/mcbotty/scenarios/belt_gestures.py --game-dir runs/qa-client-NAME 
 
 ## Not tested
 
-Scrollbar clicks, the wheel, the filter panel and resizing the window were [checked later](../belt-panels-484/README.md). So was [networked play with two players](../belt-two-players-484/README.md), without real latency.
+Scrollbar clicks, the wheel, the filter panel and resizing the window were [checked later](../belt-panels-484/README.md). So was [networked play with two players](../belt-two-players-484/README.md), without real latency, and [dragging](../belt-drag-553/README.md).
 
 - **JEI's + button and its other own buttons:** McBotty can't press them.
-- **Dragging:** McBotty can't drag inside a screen, so spreading a stack over belt cells and dragging the scrollbar's thumb need a person.
 - **GUI scale 3 and other window sizes:** the scripts expect scale 2, so scale 3 was only looked at.
 - **Pages behind the golem pages:** **Order**, **Pots** and **Buffer** were not opened. The golem pages, Equipment's two views and the companion's page were [checked later](../golem-pages-551/README.md).
 - **Magnet belt with a table or refinery on the gestures check:** the gesture run leaves the magnet out, because it picks dropped items back up.
