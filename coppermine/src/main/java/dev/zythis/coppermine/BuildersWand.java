@@ -273,6 +273,21 @@ public final class BuildersWand extends Item {
         return level.isLoaded(at) && level.isInWorldBounds(at) && level.getBlockState(at).canBeReplaced();
     }
 
+    /** The most spots one preview asks about; more than any plan holds, and no more than a long has bits. */
+    static final int ASK_LIMIT = Long.SIZE;
+    static final int ASK_RANGE = 64;
+
+    /** Which spots the builder may not build at, as bits in list order. It says nothing to the builder and loads no chunk. */
+    static long refused(ServerPlayer player, InteractionHand hand, List<BlockPos> spots) {
+        long refused = 0;
+        for (int i = 0; i < spots.size() && i < ASK_LIMIT; i++) {
+            var at = spots.get(i);
+            if (!at.closerThan(player.blockPosition(), ASK_RANGE) || !player.level().isLoaded(at)
+                || !IntegrationContent.mightModify(player, at, hand)) refused |= 1L << i;
+        }
+        return refused;
+    }
+
     /** Places the planned blocks for a player and pays for each one placed. Returns how many were placed. */
     static int build(ServerPlayer player, InteractionHand hand, ItemStack wand, BlockHitResult hit) {
         var item = selected(wand);
