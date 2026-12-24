@@ -159,7 +159,8 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             pickup.setTooltip(Tooltip.create(menu.radius() == 0
                 ? label("install_magnet_help", "Add a Belt Magnet in the Project Table's Equipment view to collect nearby drops.")
                 : Component.empty().append(menu.pickup() ? label("magnet_is_on", "Magnet on: collecting drops within %s blocks.", menu.radius())
-                    : label("magnet_is_off", "Magnet off.")).append("\n")
+                    : label("magnet_is_off", "Magnet off.")).append(" ")
+                    .append(menu.pickup() ? label("magnet_stop", "Click to turn it off.") : label("magnet_start", "Click to turn it on.")).append("\n")
                     .append(label("magnet_help", "Toggle nearby pickup within %s blocks. Your collection filter still applies.", menu.radius()))));
         }
         mode.visible = editing && menu.radius()>0;

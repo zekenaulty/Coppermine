@@ -109,9 +109,10 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         int index=page*ROWS+row;
         return index<sites.size()?sites.get(index):null;
     }
+    /** On/off buttons name what a click does and light up while on (#548). */
     private static void toggle(Button button,String name,boolean on){
         StationUi.select(button,on);
-        button.setMessage(Component.literal(name+(on?" on":" off")));
+        button.setMessage(Component.literal((on?"Stop ":"Start ")+name));
     }
     private void updateButtons(){
         sites=menu.links();
@@ -133,9 +134,9 @@ public final class CompanionScreen extends TransferDockScreen<CompanionMenu> {
         clear.visible=routes;
         clear.active=!sites.isEmpty();
         production.visible=garden.visible=mine.visible=table.visible=refine.visible=run.visible=!routes;
-        toggle(garden,"Garden",menu.gardening());
-        toggle(mine,"Mine",menu.laserMining());
-        toggle(compress,"Compress",menu.compressing());
+        toggle(garden,"garden",menu.gardening());
+        toggle(mine,"mining",menu.laserMining());
+        toggle(compress,"packing",menu.compressing());
         garden.active=menu.gardening()||menu.getSlot(CompanionMenu.FITTINGS-1).hasItem();
         mine.active=menu.laserMining()||menu.getSlot(0).hasItem();
         table.active=menu.workshopTier()>0;

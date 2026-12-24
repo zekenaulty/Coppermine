@@ -83,8 +83,8 @@ public final class AdvancedWorksClient {
                             "Return the fitted machine parts. First empty all supplies and trays, finish pending work, and drain the reservoirs."))).build());
             for(int i=0;i<MILL_NAMES.length;i++)removeMill[i]=engineButton(AdvancedRefineryMenu.ENGINE_EJECT+i,
                     "Eject","Return one "+MILL_NAMES[i].toLowerCase(java.util.Locale.ROOT)+" water mill to your inventory.",145,18+i*13,32,12);
-            enableEngines=engineButton(AdvancedRefineryMenu.ENGINE_ENABLE,"Bank on","Switch the internal engine bank on or off.",8,111,47,16);
-            reverseEngines=engineButton(AdvancedRefineryMenu.ENGINE_REVERSE,"Dir +","Reverse the common gearbox.",57,111,39,16);
+            enableEngines=engineButton(AdvancedRefineryMenu.ENGINE_ENABLE,"Stop bank","Start or stop the internal engine bank.",8,111,58,16);
+            reverseEngines=engineButton(AdvancedRefineryMenu.ENGINE_REVERSE,"Dir +","Reverse the common gearbox.",68,111,30,16);
             slower=engineButton(AdvancedRefineryMenu.ENGINE_SLOWER,"-","Halve the selected output speed.",100,111,15,16);
             faster=engineButton(AdvancedRefineryMenu.ENGINE_FASTER,"+","Double the selected output speed.",163,111,15,16);
             for(int i=0;i<buckets.length;i++){
@@ -163,7 +163,7 @@ public final class AdvancedWorksClient {
             enableEngines.active=reverseEngines.active=controllable;
             slower.active=controllable&&menu.engineRpm()>menu.minimumRpm();
             faster.active=controllable&&menu.engineRpm()<menu.maximumRpm();
-            enableEngines.setMessage(Component.literal(menu.enginesEnabled()?"Bank on":"Bank off"));
+            enableEngines.setMessage(Component.literal(menu.enginesEnabled()?"Stop bank":"Start bank"));
             reverseEngines.setMessage(Component.literal(menu.enginesReversed()?"Dir -":"Dir +"));
             openComponents.visible=menu.view==AdvancedRefineryMenu.PLANT;
             openComponents.active=menu.getCarried().isEmpty();
@@ -303,10 +303,10 @@ public final class AdvancedWorksClient {
                 g.drawString(font,occupancy,leftPos+142-font.width(occupancy),y,StationUi.PANEL_TEXT,false);
             }
             String state=menu.value(8)!=0?"Overstressed":menu.generatedRpm()!=0?"Driving":
-                    menu.shaftRpm()!=0?(menu.mobile()?"Portable drive":"External drive"):menu.enginesEnabled()?"At rest":"Bank off";
+                    menu.shaftRpm()!=0?(menu.mobile()?"Portable drive":"External drive"):"At rest";
             StationUi.line(g,font,Component.literal(state+"   Shaft "+signed(menu.shaftRpm())+" RPM"),leftPos+11,topPos+73,164,
                     menu.value(8)!=0?StationUi.WARNING:StationUi.PANEL_TEXT);
-            StationUi.line(g,font,Component.literal("Bank "+stress(generatedSu())+" SU"),leftPos+11,topPos+84,164,StationUi.SUCCESS);
+            StationUi.line(g,font,Component.literal(menu.enginesEnabled()?"Bank "+stress(generatedSu())+" SU":"Bank off"),leftPos+11,topPos+84,164,StationUi.SUCCESS);
             StationUi.line(g,font,Component.literal("Load "+stress(menu.networkLoad())+" / "+stress(menu.networkBudget())+" SU"),leftPos+11,topPos+95,164,StationUi.PANEL_TEXT);
             String speed=signed(menu.enginesReversed()?-menu.engineRpm():menu.engineRpm());
             g.drawString(font,speed,leftPos+139-font.width(speed)/2,topPos+115,StationUi.INK,false);
