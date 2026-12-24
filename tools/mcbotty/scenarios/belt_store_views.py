@@ -1,6 +1,6 @@
 """#482: the belt's store gestures while its drawer shows a full page, a second page or a filtered view.
 
-python scenarios/belt_store_views.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
+python scenarios/belt_store_views.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR [--server ADDRESS]
 Start it at the title screen, or in any world (it saves and quits first). It makes a Superflat world (seed 482), fits a
 Project Table and a Barrel Drawer to a Work Belt as belt_store_all.py does, and opens the belt's workbench in survival.
 Its drawer then has more than one page of 27 cells, and holds four stacks of an item. In order:
@@ -14,6 +14,10 @@ Its drawer then has more than one page of 27 cells, and holds four stacks of an 
   reset       Reset the filters: every stack is where it was put
   reopened    close and reopen the workbench: the same cells, now as the server sends them afresh. Page 2's frame shows the
               full cell's 256
+  rapid       six fast Ctrl+Shift-clicks on one of five glass stacks: all 100 are stored once, in page 2's next cell
+  resynced    close and reopen again: the server agrees
+With --server it joins that flat-world QA server instead, where the player must be an operator, so every gesture is a
+round trip and each reopening shows the server's own copy.
 Every step checks the player's stacks, the exact cells and the loose stack no gesture may take (stone). The bridge
 reports a drawer cell's count only up to one stack, so larger amounts are read from the frames and from what left the
 player's slots.
@@ -63,16 +67,16 @@ def give(session, stacks):
         time.sleep(0.2)
 
 
-def check(session, report, step, player, birch=0, oak=0):
+def check(session, report, step, player, birch=0, oak=0, glass=0):
     """Record a step and compare the logs' cells and the player's stacks with what it should leave: birch in page 1's
-    last cell, oak in page 2's first."""
+    last cell, oak in page 2's first and glass in its second."""
     time.sleep(0.6)
     found = drawer(session)
     held = totals(player_slots(session))
     held.pop("work_belt", None)  # the open belt itself, in the hand
     cells = {cell: (item, min(count, 64)) for cell, item, count in
-             ((PAGE - 1, "birch_log", birch), (PAGE, "oak_log", oak)) if count}
-    logs = {cell: value for cell, value in found.items() if value[0].endswith("_log")}
+             ((PAGE - 1, "birch_log", birch), (PAGE, "oak_log", oak), (PAGE + 1, "glass", glass)) if count}
+    logs = {cell: value for cell, value in found.items() if value[0].endswith("_log") or value[0] == "glass"}
     fillers = [found.get(i) for i in range(len(FILLERS))] == [(item, 1) for item in FILLERS]
     report[step] = {"logs": logs, "player": held, "fillers_in_place": fillers, "cells_used": len(found),
                     "shown": shown(session), "pass": logs == cells and held == player and fillers}
@@ -158,6 +162,18 @@ def run(session, report):
     page_wheel(session)
     session.act("page", "mouse", "move", "--x", 4, "--y", 4)  # no tooltip over the count
     session.frame("V9-reopened-page-2", 3)
+
+    restock(session, [("inventory.1", "glass", 20), ("inventory.8", "glass", 20), ("inventory.17", "glass", 20),
+                      ("inventory.23", "glass", 20), ("hotbar.3", "glass", 20)])
+    store_click(session, first(session, "glass"), 6)
+    held = {"stone": 20, "oak_log": left}
+    check(session, report, "rapid", held, birch=36, oak=CAPACITY, glass=100)
+    close(session)
+    use_belt(session)
+    check(session, report, "resynced", held, birch=36, oak=CAPACITY, glass=100)
+    page_wheel(session)
+    session.act("page", "mouse", "move", "--x", 4, "--y", 4)
+    session.frame("V10-resynced-page-2", 3)
     close(session)
 
 
@@ -182,13 +198,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--game-dir", required=True)
     parser.add_argument("--evidence", required=True)
+    parser.add_argument("--server", help="address of a running flat-world QA server to join instead")
     args = parser.parse_args()
     session = ui.Session(args.game_dir, args.evidence)
     report = {}
-    if session.status().get("in_world"):
+    if args.server:
+        session.join_server(args.server)
         close(session)
-        quit_to_title(session)
-    session.create_world("482")
+    else:
+        if session.status().get("in_world"):
+            close(session)
+            quit_to_title(session)
+        session.create_world("482")
     for command in ("gamerule sendCommandFeedback false", "gamerule doDaylightCycle false", "time set 6000",
                     "weather clear", "clear @s", f"setblock {T} coppermine:project_table"):
         session.act("setup", "command", command)
@@ -197,7 +218,7 @@ def main():
         run(session, report)
     finally:
         steps = [v["pass"] for v in report.values() if isinstance(v, dict) and "pass" in v]
-        report["pass"] = len(steps) == 8 and all(steps)
+        report["pass"] = len(steps) == 10 and all(steps)
         out = Path(args.evidence) / "report.json"
         out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print("RESULT", "PASS" if report["pass"] else "FAIL")

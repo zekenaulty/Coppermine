@@ -51,15 +51,21 @@ class Scene:
         return self.server.run(step, IN + command)
 
     def count(self, pos, item):
-        """How many of item a container holds, counted by the server."""
+        """How many of item a container's first 54 slots hold, counted by the server. Vanilla's container.* slots stop
+        there, so a deeper container needs deep()."""
         match = re.search(r"count: (\d+)", self.rcon("count", f"execute if items block {pos} container.* {item}"))
         return int(match.group(1)) if match else 0
+
+    def deep(self, pos):
+        """Occupied slots and total items of a container of any size, from its saved data."""
+        counts = [int(n) for n in re.findall(r"count: (\d+), Slot: \d+b", self.data(pos, "Items") or "")]
+        return [len(counts), sum(counts)]
 
     def is_block(self, pos, state):
         return self.rcon("block", f"execute if block {pos} {state}").startswith("Test passed")
 
     def data(self, pos, path):
-        reply = self.rcon("data", f"data get block {pos} {path}")
+        reply = self.rcon("data", f"data get block {pos} {path}".rstrip())  # a trailing space is a syntax error
         return reply.split("block data: ", 1)[1] if "block data: " in reply else None
 
     def named(self):
@@ -120,7 +126,7 @@ def build(scene):
     for slot, item, count in ((0, SWORD, 1), (20, POTION, 1), (30, COBBLE, 64), (44, "minecraft:diamond", 7)):
         r("stock", f"item replace block {NAMED} container.{slot} with {item} {count}")
     for slot in range(81):
-        r("stock", f"item replace block {FULL} container.{slot} with {COBBLE} 64")
+        r("stock", f'data modify block {FULL} Items append value {{Slot:{slot}b,id:"{COBBLE}",count:64}}')
     r("stock", f"item replace block {DOUBLE} container.3 with minecraft:diamond 5")
     for pos in (IDLE, BURNING):
         r("stock", f"item replace block {pos} container.0 with {COBBLE} 64")
@@ -162,10 +168,10 @@ def upgrades(scene):
                   and middle["source"] > 0 and later["sink"] > middle["sink"], kits_left=left, start=start,
                   after_upgrade=middle, eight_seconds_on=later)
 
-    held = scene.count(FULL, COBBLE)
+    held = scene.deep(FULL)
     left = scene.kit(FULL, "diamond")
-    now = scene.count(FULL, COBBLE)
-    scene.verdict("full", left == 1 and held == now == 81 * 64
+    now = scene.deep(FULL)
+    scene.verdict("full", left == 1 and held == now == [81, 81 * 64]
                   and scene.is_block(FULL, "coppermine:diamond_chest[facing=north]"), kits_left=left, before=held, after=now)
 
     left = scene.kit(DOUBLE, "copper")
@@ -188,7 +194,7 @@ def fuel(scene):
 
 
 def snapshot(scene):
-    return {"named": scene.named(), "full": scene.count(FULL, COBBLE), "double": scene.count(DOUBLE, "minecraft:diamond"),
+    return {"named": scene.named(), "full": scene.deep(FULL), "double": scene.count(DOUBLE, "minecraft:diamond"),
             "line_total": sum(scene.line().values()), "idle": scene.furnace(IDLE)}
 
 
@@ -217,7 +223,8 @@ def after_restart(scene, before, burning):
     now, hot = snapshot(scene), scene.furnace(BURNING)
     whole = lambda f: f["units"] * 1600 + f["burn"]  # noqa: E731 - fuel left, in ticks; charcoal burns 1,600
     used = whole(burning) - whole(hot)
-    scene.verdict("restart", now == before and 0 <= used < 1600, before=before, after=now, burning_before=burning,
+    scene.verdict("restart", now == before and before["idle"]["units"] > 0 and whole(burning) > 0
+                  and 0 <= used < 1600, before=before, after=now, burning_before=burning,
                   burning_after=hot, burning_ticks_used=used)
     scene.server.run("open", f"clear {player}")
     scene.face(NAMED)
