@@ -12,7 +12,7 @@ McBotty used the wand as a survival player who isn't an operator, on a dedicated
 | Click inside spawn protection | 0 | 0 | 0 |
 | The same claimed spot after the claim is released | 5 | 5 | 1 |
 
-[frames.webp](frames.webp) has the four protected cases, before and after each click. [report.json](report.json) has every reading. An earlier run, in which the claim hadn't been made and spawn protection was off, built all five blocks in every case, so the refusals come from the protection.
+[frames.webp](frames.webp) has the four protected cases, before and after each click. [report.json](report.json) has every reading, from a rerun that also read the player's XP and Building's reserve ledger. The reserve paid nothing back in any case, so the bricks spent are exactly the bricks built. The frames are from the run before it, which gave the same counts. An earlier run, in which the claim hadn't been made and spawn protection was off, built all five blocks in every case, so the refusals come from the protection.
 
 **The preview doesn't know about protection.** It outlines all five spots even where the server will refuse them. In a claim, FTB says "Interaction prevented here by claim protection!". Under spawn protection the refused click says nothing.
 

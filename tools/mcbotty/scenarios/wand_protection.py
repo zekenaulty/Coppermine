@@ -14,8 +14,9 @@ and facing east, so an open Line is five blocks:
   spawn-inside  a click inside spawn protection: 0
   released      the claim-inside click again after the server team unclaims the chunk: 5
 Each case records which of the five spots were built, the bricks spent and the wand's wear, read through RCON. A refused
-spot must cost nothing. Building's reserve can hand bricks back, so spent may be lower than built but never higher; the
-player starts each case with no Building practice toward it.
+spot must cost nothing. Building's reserve can hand bricks back mid-click, so each case also reads the player's XP and
+reserve ledger: a payout gives exactly 1 XP and takes 100 per brick from the ledger. The bricks spent must equal the bricks
+built less the bricks the ledger paid back, and with no payout they must be equal.
 """
 import argparse
 import json
@@ -29,7 +30,7 @@ import coppermine_client  # noqa: E402
 import rcon  # noqa: E402
 import ui  # noqa: E402
 from two_players import Server  # noqa: E402
-from wand_modes import look  # noqa: E402
+from wand_modes import MAX_RESERVE, RESERVE_PERCENT, look  # noqa: E402
 
 IN = "execute in minecraft:overworld "
 BRICKS, TEAM = "minecraft:stone_bricks", "wandqa"
@@ -38,6 +39,21 @@ EDGE = SPAWN_X - 16  # vanilla's default spawn-protection radius, inclusive
 STOCK = 40
 CASES = [("open", 5, 5), ("claim-edge", CLAIM_X - 3, 3), ("claim-inside", CLAIM_X + 5, 0), ("own-claim", OWN_X + 5, 5),
          ("spawn-edge", EDGE - 3, 3), ("spawn-inside", EDGE + 5, 0)]
+
+
+def readings(run, player):
+    """The player's XP points and Building's reserve for the bricks, in hundredths of a brick, across profiles."""
+    xp = re.search(r"has (\d+) experience points", run(f"xp query {player} points"))
+    ledger = run(f"data get entity {player} NeoForgeData.PlayerPersisted.CoppermineCopperline.Building.Reserves")
+    if not xp:
+        raise SystemExit("could not read the player's XP")
+    return int(xp.group(1)), sum(int(n) for n in re.findall(rf'"[^"]*{BRICKS}[^"]*": (\d+)', ledger))
+
+
+def paid_for(built, spent, payouts, ledger_back):
+    """Whether the bricks spent are the bricks built, less only what a recorded reserve payout handed back."""
+    back = built - spent
+    return back == ledger_back and (back == 0 if payouts == 0 else back > 0)
 
 
 def case(session, server, player, name, x, expected):
@@ -57,6 +73,7 @@ def case(session, server, player, name, x, expected):
         if [hair.get(k) for k in ("x", "y", "z", "face")] == [x, -61, Z, "up"]:
             break
     session.frame(f"{name}-before", 5)
+    before = readings(run, player)
     session.act(name, "key", "key.use", "click")
     time.sleep(1)
     session.frame(f"{name}-after", 5)
@@ -64,10 +81,16 @@ def case(session, server, player, name, x, expected):
     left = re.search(r"Found (\d+)", run(f"clear {player} {BRICKS} 0"))
     wear = re.search(r"(\d+)$", run(f'data get entity {player} SelectedItem.components."minecraft:damage"'))
     spent = STOCK - (int(left.group(1)) if left else 0)
+    after = readings(run, player)
+    owed = before[1] + sum(built) * RESERVE_PERCENT
+    if owed > MAX_RESERVE:
+        raise SystemExit("the reserve ledger is near its cap, so a refund can't be told apart; use a fresh player")
+    payouts, ledger_back = after[0] - before[0], (owed - after[1]) / 100
     result = {"aimed": [hair.get(k) for k in ("x", "y", "z", "face")] == [x, -61, Z, "up"], "built": built, "spent": spent,
+              "reserve_payouts": payouts, "reserve_back": ledger_back,
               "wear": int(wear.group(1)) if wear else 0, "expected": expected}
     result["pass"] = (result["aimed"] and built == [i < expected for i in range(6)] and result["wear"] == (expected > 0)
-                      and (spent == 0 if expected == 0 else 0 < spent <= expected))
+                      and paid_for(sum(built), spent, payouts, ledger_back))
     return result
 
 

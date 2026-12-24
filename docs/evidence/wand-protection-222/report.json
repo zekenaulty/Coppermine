@@ -13,6 +13,8 @@
     false
    ],
    "spent": 5,
+   "reserve_payouts": 0,
+   "reserve_back": 0.0,
    "wear": 1,
    "expected": 5,
    "pass": true
@@ -28,6 +30,8 @@
     false
    ],
    "spent": 3,
+   "reserve_payouts": 0,
+   "reserve_back": 0.0,
    "wear": 1,
    "expected": 3,
    "pass": true
@@ -43,6 +47,8 @@
     false
    ],
    "spent": 0,
+   "reserve_payouts": 0,
+   "reserve_back": 0.0,
    "wear": 0,
    "expected": 0,
    "pass": true
@@ -58,6 +64,8 @@
     false
    ],
    "spent": 5,
+   "reserve_payouts": 0,
+   "reserve_back": 0.0,
    "wear": 1,
    "expected": 5,
    "pass": true
@@ -73,6 +81,8 @@
     false
    ],
    "spent": 3,
+   "reserve_payouts": 0,
+   "reserve_back": 0.0,
    "wear": 1,
    "expected": 3,
    "pass": true
@@ -88,6 +98,8 @@
     false
    ],
    "spent": 0,
+   "reserve_payouts": 0,
+   "reserve_back": 0.0,
    "wear": 0,
    "expected": 0,
    "pass": true
@@ -103,6 +115,8 @@
     false
    ],
    "spent": 5,
+   "reserve_payouts": 0,
+   "reserve_back": 0.0,
    "wear": 1,
    "expected": 5,
    "pass": true
