@@ -717,10 +717,65 @@ class PaintWavesTest(unittest.TestCase):
                     mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
                     mock.patch.object(copper_canvas, "keep"):
                 self.assertEqual(copper_canvas.paint(args), 0)
-        # The layer is prepared again only after its anchor is painted, so its request carries the new painting.
-        self.assertEqual(events, [("prepare", layer["target"]), ("prepare", base["target"]), ("paint", base["target"]),
+        # The layer is prepared only after its anchor is painted, so its request carries the new painting.
+        self.assertEqual(events, [("prepare", base["target"]), ("paint", base["target"]),
                                   ("prepare", layer["target"]), ("paint", layer["target"])])
 
+
+    def test_an_anchor_painted_earlier_lets_the_layer_go_in_the_first_wave(self):
+        import argparse, tempfile
+        events = []
+
+        class Job:
+            def __init__(self, target):
+                self.target, self.tags, self.images = target, {}, []
+
+            def name(self):
+                return self.target
+
+        class Library:
+            root = Path(".")
+
+            def spent(self):
+                return 0.0, 0
+
+            def raw(self, job):
+                return None
+
+            def paint(self, job):
+                events.append(("paint", job.target))
+                return b"png", True
+
+        def prepare(name, group, *rest, **options):
+            events.append(("prepare", group[0]["target"]))
+            return Job(group[0]["target"]), lambda raw: []
+
+        layer = {"target": "minecraft:entity/pig/pig_saddle", "kind": "guided", "anchors": ["minecraft:entity/pig/pig"]}
+        with tempfile.TemporaryDirectory() as folder:
+            plan = Path(folder) / "plan.json"
+            plan.write_text('{"jobs": []}', encoding="utf-8")
+            args = argparse.Namespace(plan=str(plan), only=None, dry_run=False, max_requests=5, budget=100.0, workers=4, out=None)
+            with mock.patch.object(copper_canvas.canvas, "Library", Library), \
+                    mock.patch.object(copper_canvas, "Sources"), mock.patch.object(copper_canvas, "Art"), \
+                    mock.patch.object(copper_canvas, "style", return_value={}), \
+                    mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
+                    mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                    mock.patch.object(copper_canvas, "units", return_value=[(None, [layer])]), \
+                    mock.patch.object(copper_canvas, "paintable", return_value=True), \
+                    mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
+                    mock.patch.object(copper_canvas, "keep"):
+                self.assertEqual(copper_canvas.paint(args), 0)
+        self.assertEqual(events, [("prepare", layer["target"]), ("paint", layer["target"])])
+
+    def test_an_unpainted_anchor_blocks_a_layer_unless_this_run_paints_it(self):
+        import tempfile
+        layer = {"target": "minecraft:entity/pig/pig_saddle", "kind": "guided", "anchors": ["minecraft:entity/pig/pig"]}
+        with tempfile.TemporaryDirectory() as folder:
+            library = mock.Mock()
+            library.master_path.side_effect = lambda target: Path(folder) / target.replace(":", "_")
+            with mock.patch.object(copper_canvas, "animated", return_value=False):
+                self.assertFalse(copper_canvas.paintable(layer, library, None))
+                self.assertTrue(copper_canvas.paintable(layer, library, None, coming={"minecraft:entity/pig/pig"}))
 
 class TwinsTest(unittest.TestCase):
     def test_twins_skip_notes_and_need_identical_game_pixels(self):

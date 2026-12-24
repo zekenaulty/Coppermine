@@ -1,5 +1,5 @@
 {
- "about": "Entity textures of coppermine in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
+ "about": "Entity textures of coppermine in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader, entity/cow/, entity/pig/, entity/sheep/, entity/chicken, entity/zombie/, entity/skeleton/, entity/creeper/creeper, entity/spider/, entity/spider_eyes), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
  "jobs": [
   {
    "object": "coppermine:entity/villager/profession/crusher"

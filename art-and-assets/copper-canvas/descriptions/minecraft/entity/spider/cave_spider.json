@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/spider/cave_spider",
+  "name": "Cave Spider",
+  "family": "creatures.monsters",
+  "materials": [
+    "chitin",
+    "organic"
+  ],
+  "identity": "A cave spider, a low, squat spider with a compact body, a small front head, and eight long legs splayed widely to the sides. Its silhouette must stay recognisable as a small spider with a dark body and vivid red eyes set near the front.",
+  "art_direction": {
+    "composition": "Unfolded monster skin for a spider-like creature, with separate painted regions for the rear body, front body, head, and eight legs. Keep the proportions small, close to the original silhouette, with the legs thin and angular and the head tucked low under the front body.",
+    "palette": "Near-black blue-green shell tones with deep teal shadows and a few brighter blue-green facet notes, plus sharp red eyes as the only strong accent. Use restrained contrast so the creature reads as a dark cave-dweller, not a glossy beetle.",
+    "details": "Paint the body as hard chitin with chunky angular plates, dark overlap lines, and subtle segmented shading. Keep the eyes forward on the head and give the legs a wiry, jointed look with slightly lighter joint bands, while leaving the rest cold and dim.",
+    "character": "Small, hostile, nocturnal cave predator with a stealthy, poisonous feel; compact and lean rather than bulky.",
+    "shadowing": "Group the shading into a few bold forms under the body and at leg joints, with fine broken contour strokes on plate edges.",
+    "surface": "Use matte chitin with a faint dull sheen only on the raised shell facets, and keep the red eyes crisp and readable at a distance."
+  },
+  "preserve": [
+    "Cave spider silhouette: low central body with a smaller front section and eight thin legs spread broadly to both sides.",
+    "Eyes stay near the front of the head and remain red.",
+    "All parts in the skin must be painted; no empty body parts."
+  ],
+  "avoid": [
+    "Adding fur, claws, horns, extra body segments, or webbing.",
+    "Making the body round like a beetle or tarantula.",
+    "Changing the spider into a standard bright overworld spider or adding markings not present in the original layout."
+  ],
+  "faces": {
+    "minecraft:entity/spider/cave_spider": {
+      "part": "rear body",
+      "direction": "A dark, broad rear torso painted as a near-black chitin block with teal-leaning shadow planes and a few slightly lighter edge facets. The surface reads as matte shell with no openings, just segmented insect-like plating and a compact rounded-square mass. By part: body0: The rear abdomen is a compact chitin shell, mostly near-black with a small amount of deep teal sheen on the upper facets. It should feel heavy and armored, with simple angular shading and no extra features; left front leg + left hind leg + left middle front leg + left middle hind leg + right front leg + right hind leg + right middle front leg + right middle hind leg: All eight legs are thin jointed chitin limbs, dark and wiry with slightly lighter bends and subtle banding at the joints. They should remain long, narrow, and spider-like, with clean angular segments and no claws or frills; head: The head is a small forward face plate with the cave spider’s red eyes placed low and central. Paint it as a dark shell with tiny bright red eye accents and minimal facial detail; body1: The front body is the spider’s thorax, a darker bridge piece between head and abdomen with modest teal highlights on the top and sides. It should read as a solid armored segment with a compact, low profile."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite’s darkest shell tones are very close to black; treat them as near-black blue-green rather than pure black."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bab8eac4631fef28aac0da7b61f452ed0f2cd280d55fed7d4be741c3d7dd3833",
+    "suggested_materials": [
+      "chitin"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "7b97a3101a157d45b91d7853b71d764c2123839b4d7edfb7648b43cc5bcd3a97",
+      "identity": "40de33a5727b0a96aa125a9b3f391533aacd475051fbaade3a8c17edba27879b",
+      "art_direction": "f13b2350ea552e47fb36f5fddc9424ab85fe235fc13e74f202a578441dd68fa9",
+      "preserve": "37b87bf23fca87eb40f7d7942c2ed1447a4c1b18b2aba562555ea7d25a0d6588",
+      "avoid": "c01c5f58e9f58673af5520787e5dfb72773491e04780a1d455767a53498ea550",
+      "faces": "36618cef9070bdf16949f5f64a70bf708ce5cd679b38cf48b9198a616f3d8a93",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "aea15667f410b1d438c9c998b87725d158b4d5d3fad7bf2146d8fa442465da16"
+    }
+  }
+}

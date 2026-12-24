@@ -78,7 +78,7 @@ and colours say how much and in what colours), so none of them is ever empty. It
 in model_boxes and what each one \
 shows (a hat AND a robe, never only the first), and creature_parts gives one entry for each of them saying what \
 that part shows; its part says which pieces they are. Choose materials only from what \
-the creature wears or is made of (cloth, leather, skin, flesh), never from blocks.
+the creature wears or is made of (cloth, leather, skin, flesh, hide, wool, feathers, bone, chitin), never from blocks.
 - Put anything you are unsure of in uncertain.
 Keep every text field to one or two plain sentences."""
 

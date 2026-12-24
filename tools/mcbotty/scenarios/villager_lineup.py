@@ -15,6 +15,10 @@ from two blocks), back (from behind), angle (three quarters). Writes NAME.png pe
 eight, each in front of its own stone backdrop: the seven biome types and the wandering trader; the fourteen vanilla
 professions over two rows at levels 1 to 5, so every badge shows; Coppermine's eight; zombie villagers of every
 type. Shots: ROW-front and ROW-close-left/-right for each row, and contact.png.
+
+--mobs does the same for the common mobs on a third stage (x 112 to 130): farm animals (cow, both mooshrooms, a pig
+with and without saddle, a chicken, dyed sheep), the undead (zombie, husk, drowned, skeleton, stray, wither skeleton,
+bogged), and the creeper, both spiders and more sheep (dyed and sheared).
 """
 import argparse
 import sys
@@ -55,43 +59,72 @@ FAMILY = [
 ]
 
 
-def summon(kind, x, z, biome, job, level):
+# The common mobs (#504): a figure is (entity, extra NBT). Summoned with NBT, the game skips its spawn setup, so
+# skeletons hold no bow and zombies wear no armour: the painted skin is all that shows.
+MOBS_X0 = 112
+MOBS = [
+    ("farm", [("cow", ""), ("mooshroom", 'Type:"red"'), ("mooshroom", 'Type:"brown"'), ("pig", ""), ("pig", "Saddle:1b"),
+              ("chicken", ""), ("sheep", "Color:0b"), ("sheep", "Color:14b")]),
+    ("undead", [("zombie", ""), ("husk", ""), ("drowned", ""), ("skeleton", ""), ("stray", ""), ("wither_skeleton", ""),
+                ("bogged", "")]),
+    ("wild", [("creeper", ""), ("spider", ""), ("cave_spider", ""), ("sheep", "Color:11b"), ("sheep", "Color:15b"),
+              ("sheep", "Color:4b"), ("sheep", "Sheared:1b")]),
+]
+STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS)}
+
+
+def summon(kind, x, z, biome=None, job=None, level=None, extra=""):
     tags = "NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[0f,0f]"
     if biome:
         job = job if ":" in job else f"minecraft:{job}"
         tags += f',VillagerData:{{type:"minecraft:{biome}",profession:"{job}",level:{level}}}'
+    if extra:
+        tags += "," + extra
     return f"summon minecraft:{kind} {x} {GROUND + 1} {z} {{{tags}}}"
+
+
+def summon_figure(figure, x, z):
+    if len(figure) == 2:  # a mob: (entity, extra NBT)
+        return summon(figure[0], x, z, extra=figure[1])
+    kind, biome, job, level = figure
+    return summon(kind, x, z, biome, job, level)
 
 
 def row_z(index):
     return FAMILY_Z1 - 4 - index * ROW_STEP
 
 
-def build_family():
-    z0 = row_z(len(FAMILY) - 1) - 3
+def stage_area(stage):
+    x0, rows = STAGES[stage]
+    return x0, row_z(len(rows) - 1) - 3, x0 + (FAMILY_X1 - FAMILY_X0), FAMILY_Z1
+
+
+def build_stage(stage):
+    x0, rows = STAGES[stage]
+    _, z0, x1, z1 = stage_area(stage)
     top = GROUND + 5
-    commands = [f"fill {FAMILY_X0} {GROUND + 1} {z0} {FAMILY_X1} {top + 1} {FAMILY_Z1} minecraft:air",
-                f"fill {FAMILY_X0} {GROUND} {z0} {FAMILY_X1} {GROUND} {FAMILY_Z1} minecraft:smooth_stone",
-                f"fill {FAMILY_X0} {top} {z0} {FAMILY_X1} {top} {FAMILY_Z1} minecraft:ochre_froglight",
-                f"kill @e[type=!minecraft:player,x={FAMILY_X0},y={GROUND},z={z0},dx={FAMILY_X1 - FAMILY_X0},dy=8,"
-                f"dz={FAMILY_Z1 - z0}]"]
-    for index, (_, figures) in enumerate(FAMILY):
+    commands = [f"fill {x0} {GROUND + 1} {z0} {x1} {top + 1} {z1} minecraft:air",
+                f"fill {x0} {GROUND} {z0} {x1} {GROUND} {z1} minecraft:smooth_stone",
+                f"fill {x0} {top} {z0} {x1} {top} {z1} minecraft:ochre_froglight",
+                f"kill @e[type=!minecraft:player,x={x0},y={GROUND},z={z0},dx={x1 - x0},dy=8,dz={z1 - z0}]"]
+    for index, (_, figures) in enumerate(rows):
         z = row_z(index)
-        commands.append(f"fill {FAMILY_X0} {GROUND + 1} {z - 2} {FAMILY_X1} {top - 1} {z - 2} minecraft:smooth_stone")
-        for slot, (kind, biome, job, level) in enumerate(figures):
-            commands.append(summon(kind, FAMILY_X0 + 2.5 + slot * 2, z + 0.5, biome, job, level))
+        commands.append(f"fill {x0} {GROUND + 1} {z - 2} {x1} {top - 1} {z - 2} minecraft:smooth_stone")
+        for slot, figure in enumerate(figures):
+            commands.append(summon_figure(figure, x0 + 2.5 + slot * 2, z + 0.5))
     return commands
 
 
-def family_shots():
+def stage_shots(stage):
+    x0, rows = STAGES[stage]
     eye = GROUND + 2.1
     shots = []
-    for index, (name, figures) in enumerate(FAMILY):
+    for index, (name, figures) in enumerate(rows):
         z = row_z(index) + 0.5
-        mid = FAMILY_X0 + 2.5 + (len(figures) - 1)
+        mid = x0 + 2.5 + (len(figures) - 1)
         shots += [(f"{name}-front", (mid, eye, z + 6.3, 180, 8)),
-                  (f"{name}-close-left", (FAMILY_X0 + 5.5, eye - 0.3, z + 3.6, 180, 6)),
-                  (f"{name}-close-right", (FAMILY_X0 + 13.5, eye - 0.3, z + 3.6, 180, 6))]
+                  (f"{name}-close-left", (x0 + 5.5, eye - 0.3, z + 3.6, 180, 6)),
+                  (f"{name}-close-right", (x0 + 13.5, eye - 0.3, z + 3.6, 180, 6))]
     return shots
 
 
@@ -101,8 +134,8 @@ def build():
                 f"fill {X0} {GROUND} {Z0} {X1} {GROUND} {Z1} minecraft:smooth_stone",
                 f"fill {X0} {top} {Z0} {X1} {top} {Z1} minecraft:ochre_froglight",
                 f"kill @e[type=!minecraft:player,x={X0},y={GROUND},z={Z0},dx={X1 - X0},dy=8,dz={Z1 - Z0}]"]
-    for index, (kind, biome, job, level) in enumerate(FIGURES):
-        commands.append(summon(kind, X0 + 1.5 + index * 2, ROW_Z + 0.5, biome, job, level))
+    for index, figure in enumerate(FIGURES):
+        commands.append(summon_figure(figure, X0 + 1.5 + index * 2, ROW_Z + 0.5))
     return commands
 
 
@@ -148,9 +181,11 @@ def main():
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--suffix", default="", help="added to each shot's name, e.g. --suffix=-facesheet")
     parser.add_argument("--family", action="store_true", help="the whole villager family on its own stage")
+    parser.add_argument("--mobs", action="store_true", help="the common mobs on their own stage")
     args = parser.parse_args()
-    plan = family_shots() if args.family else shots()
-    area = (FAMILY_X0, row_z(len(FAMILY) - 1) - 3, FAMILY_X1, FAMILY_Z1) if args.family else (X0, Z0, X1, Z1)
+    stage = "family" if args.family else "mobs" if args.mobs else None
+    plan = stage_shots(stage) if stage else shots()
+    area = stage_area(stage) if stage else (X0, Z0, X1, Z1)
     session = ui.Session(args.game_dir, args.evidence)
     join_latest(session)
     time.sleep(3)
@@ -158,7 +193,7 @@ def main():
     session.act("camera", "command", "time set 6000")
     if args.build:
         session.act("setup", "command", "forceload add {} {} {} {}".format(*area))
-        for command in build_family() if args.family else build():
+        for command in build_stage(stage) if stage else build():
             session.act("setup", "command", command)
             time.sleep(0.3)
     x, y, z, yaw, pitch = plan[0][1]

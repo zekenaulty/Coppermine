@@ -755,11 +755,12 @@ def register_derived(plan, library):
     return found["derive"]
 
 
-def paintable(entry, library, sources):
-    """Whether an entry can be painted now; says why not."""
+def paintable(entry, library, sources, coming=()):
+    """Whether an entry can be painted in this run; says why not. COMING holds the targets this run may still paint:
+    an anchor among them is waited for rather than missing."""
     if entry["kind"] == "overlay" and not library.master_path(entry["base"]).is_file():
         print(f"skip {entry['target']}: paint its base {entry['base']} first")
-    elif any(not library.master_path(a).is_file() for a in entry.get("anchors", [])):
+    elif any(not library.master_path(a).is_file() and a not in coming for a in entry.get("anchors", [])):
         print(f"skip {entry['target']}: an anchor has no master yet")
     elif animated(entry["target"], sources) or (entry.get("bottom") and animated(entry["bottom"], sources)):
         # One square master would freeze the game's frames; animated textures wait for an animation profile.
@@ -805,38 +806,56 @@ def paint(args):
     # Waves: a texture whose style anchor is painted in this run waits for it, so its request shows the new painting
     # (#504: villager clothes painted beside a new base skin were anchored on the old one).
     remaining, paid, failed, sent = list(units(selected(plan, args.only, art))), 0, [], 0
+
+    def anchors_of(group):
+        return {a for e in group for a in e.get("anchors", [])} - {e["target"] for e in group}
+
     while remaining:
-        prepared = []
+        coming = {entry["target"] for _, group in remaining for entry in group}
+        ready, deferred = [], []
         for name, group in remaining:
-            group = [entry for entry in group if paintable(entry, library, sources)]
-            if not group:
-                continue
-            label = f"sheet {name}" if name else group[0]["target"]
-            job, finisher = prepare(name, group, library, sources, words, art, repaint=args.out is None)
-            if job is None:
-                print(f"current {label}: every cell is painted from its present words")
-                continue
-            saved = library.raw(job)
-            if saved is not None:
-                if args.dry_run:
-                    print(f"saved {label} (job {job.name()[:12]})")
-                else:
-                    keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
-                continue
-            prepared.append((name, group, label, job, finisher))
+            group = [entry for entry in group if paintable(entry, library, sources, coming)]
+            if group:
+                (deferred if anchors_of(group) & coming else ready).append((name, group))
+
+        def prepared_of(units_):
+            found = []
+            for name, group in units_:
+                label = f"sheet {name}" if name else group[0]["target"]
+                job, finisher = prepare(name, group, library, sources, words, art, repaint=args.out is None)
+                if job is None:
+                    print(f"current {label}: every cell is painted from its present words")
+                    continue
+                saved = library.raw(job)
+                if saved is not None:
+                    if args.dry_run:
+                        print(f"saved {label} (job {job.name()[:12]})")
+                    else:
+                        keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
+                    continue
+                found.append((name, group, label, job, finisher))
+            return found
+
+        prepared = prepared_of(ready)
         painting = {entry["target"] for _, group, *_ in prepared for entry in group}
-        todo, waiting = [], []
-        for name, group, label, job, finisher in prepared:
-            anchors = sorted({a for e in group for a in e.get("anchors", [])} - {e["target"] for e in group})
-            if any(a in failed for a in anchors):
+        waiting, now = [], []
+        for name, group in deferred:
+            anchors = anchors_of(group)
+            label = f"sheet {name}" if name else group[0]["target"]
+            if anchors & set(failed):
                 failed.append(label)
-                print(f"failed {label}: its anchor {', '.join(a for a in anchors if a in failed)} failed in this run")
-                continue
-            if any(a in painting for a in anchors):
+                print(f"failed {label}: its anchor {', '.join(sorted(anchors & set(failed)))} failed in this run")
+            elif anchors & painting:
                 waiting.append((name, group))
                 if args.dry_run:
-                    print(f"would paint {label} after its anchor {', '.join(a for a in anchors if a in painting)}")
-                continue
+                    print(f"would paint {label} after its anchor {', '.join(sorted(anchors & painting))}")
+            elif any(not library.master_path(a).is_file() for a in anchors):
+                print(f"skip {label}: an anchor has no master yet")
+            else:
+                now.append((name, group))  # its anchors were already current
+        prepared += prepared_of(now)
+        todo = []
+        for name, group, label, job, finisher in prepared:
             if args.dry_run:
                 what = f"{len(job.tags['targets'])} cells" if "sheet" in job.tags else group[0]["kind"]
                 print(f"would paint {label} ({what}, {len(job.images)} images, job {job.name()[:12]})")

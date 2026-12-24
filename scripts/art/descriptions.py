@@ -102,7 +102,7 @@ class Art:
             kind = face.get("kind") or ("silhouette" if ":item/" in texture else family.get("kind", "guided"))
             entry = {"target": texture, "kind": kind, "object": asset}
             for key in ("layout", "anchors", "base", "boxes", "regions", "guide", "calibrate", "quality", "wrap", "individual",
-                        "facesheet"):
+                        "facesheet", "tint"):
                 value = face.get(key, family.get(key) if key in ("layout", "anchors", "calibrate") else None)
                 if value is not None:
                     entry[key] = value

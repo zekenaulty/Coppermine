@@ -227,7 +227,14 @@ def fits(rig_list, rigs, image, texture):
 
 # Layers drawn over a base skin: painted with the base's painting as style anchor so skin, cloth and light agree.
 OVERLAY_BASES = {"entity/villager/": "minecraft:entity/villager/villager",
-                 "entity/zombie_villager/": "minecraft:entity/zombie_villager/zombie_villager"}
+                 "entity/zombie_villager/": "minecraft:entity/zombie_villager/zombie_villager",
+                 # a mob's own layers: drawn over (or just outside) its skin, so painted to match it
+                 "entity/skeleton/stray_overlay": "minecraft:entity/skeleton/stray",
+                 "entity/skeleton/bogged_overlay": "minecraft:entity/skeleton/bogged",
+                 "entity/zombie/drowned_outer_layer": "minecraft:entity/zombie/drowned",
+                 "entity/pig/pig_saddle": "minecraft:entity/pig/pig",
+                 "entity/sheep/sheep_fur": "minecraft:entity/sheep/sheep",
+                 "entity/spider_eyes": "minecraft:entity/spider/spider"}
 
 
 def layer_base(texture):

@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:entity/spider_eyes",
+  "name": "Spider Eyes",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin"
+  ],
+  "identity": "A tiny overlay of two spider eyes, meant to sit on the spider head as a glowing facial detail. It is just the eyes, with no surrounding body or extra markings.",
+  "art_direction": {
+    "composition": "Two small red eye shapes arranged as a paired facial overlay near the center-right of the sprite, leaving the rest empty. The design is sparse and readable, with the eyes separated by a thin dark notch.",
+    "palette": "Deep crimson and near-black red with a few brighter scarlet pixels, set against transparency.",
+    "details": "Paint the eyes as compact angular gems of menace, with hard-edged red facets and a darker lower edge to suggest depth. Keep the rest of the texture fully empty so only the eye pair appears when layered onto the spider.",
+    "character": "Predatory, watchful, and minimal, like a brief flash of hostile intelligence in the dark.",
+    "layering": "This texture is only the eye overlay; everything not part of the eyes stays transparent."
+  },
+  "preserve": [
+    "Two spider eyes only.",
+    "Small paired placement near the middle-right of the sprite.",
+    "Transparent empty space everywhere else."
+  ],
+  "avoid": [
+    "Adding any body parts, legs, fangs, or webbing.",
+    "Filling the canvas beyond the eye shapes.",
+    "Turning it into a full face or mask."
+  ],
+  "faces": {
+    "minecraft:entity/spider_eyes": {
+      "part": "eye pair overlay",
+      "direction": "A tiny matched pair of angular red eyes, each a small blocky cluster with dark lower pixels and brighter scarlet highlights, floating alone in transparent space. By part: head: A spider head overlay detail showing only the paired eyes, sharp and hostile, with the rest of the head left empty by this layer."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5fe7ddbf7c4164835739d6d0a3378c8d8a9e75e7e37cb3ccb4c4f4586cedfbe5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "d1d5235f42ff53844612aa045e14c96e88a6d782ae06ac0612bb68a453030335",
+      "identity": "01932f56092cdded2ea5135d37ef59f32cb717a4df910f365de156f714dd8bfc",
+      "art_direction": "7e10816acab168896ab97f748884c764375ed07dc22b97d7cfe9c5dbcc857550",
+      "preserve": "7c99105d309cb2799a99a63ac02c08d5a6decd072ed0219ff96e1325039ea498",
+      "avoid": "de1af192dc26254453c57ae8a02b7325e89137183158870b94807f6a0276aa06",
+      "faces": "eac3e38f37b721d3d8388ed5769b3e2337b810f68de2598e0ae6249d2351d0e0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

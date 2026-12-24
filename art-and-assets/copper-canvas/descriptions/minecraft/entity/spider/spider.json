@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/spider/spider",
+  "name": "Spider",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic",
+    "chitin"
+  ],
+  "identity": "A Minecraft spider as an unfolded hostile creature skin: a compact body, a separate front head block, and eight long jointed legs arranged around the body. The silhouette stays low and wide, with the red eyes placed on the head where the game expects them.",
+  "art_direction": {
+    "composition": "Paint it as a dark, insectoid predator with segmented chitin plates and soft organic undersides, using bold blocky shading to keep the body readable from a distance. Keep the head, two body sections, and all eight legs clearly separated by the UV layout, with no added features or anatomy.",
+    "palette": "Deep brown-black with muted olive-brown notes and a few near-black recesses; the eyes are a small, vivid red accent on the head. Use subdued midtones and only slight warm highlights on curved plates.",
+    "details": "The body should feel hard-shelled and armored, with faceted segments and darker overlaps at the joins. Keep the leg segments narrow and spindly, with the same earthy dark palette and no extra markings beyond natural shading.",
+    "character": "A stealthy, nocturnal cave spider look: dry, armored, and a little menacing, but still clean and game-readable.",
+    "shading": "Use chunky shadow shapes along the underside, between body segments, and at leg joints, while leaving the top planes calmer and flatter.",
+    "eyes": "Keep the two front eye marks small, centered on the head face, and clearly red against the dark shell."
+  },
+  "preserve": [
+    "Separate head block, main body block, and rear body block.",
+    "Eight legs arranged symmetrically around the body with the original spider proportions.",
+    "Low, stretched spider silhouette with no added mouthparts, stingers, or extra limbs.",
+    "Red eye placement on the head as the key readable facial feature."
+  ],
+  "avoid": [
+    "Adding horns, fangs, sacs, webbing, or any anatomy not present in the original sprite.",
+    "Making the body rounder or bulkier than the vanilla spider silhouette.",
+    "Using bright colors outside the small eye accents."
+  ],
+  "faces": {
+    "minecraft:entity/spider/spider": {
+      "part": "body0 central shell",
+      "direction": "A compact dark thorax plate with mottled brown-black chitin, softly faceted planes, and a slightly lighter rim where the shell turns. By part: body0: The central body shell, a compact armored thorax with dark brown-black chitin and soft faceted shading; left front leg + left hind leg + left middle front leg + left middle hind leg + right front leg + right hind leg + right middle front leg + right middle hind leg: All eight legs, painted as slim segmented chitin limbs with dark joints and slightly lighter upper planes; head: The front head block, a low dark face with the spider's small red eyes and no extra facial features; body1: The rear abdomen block, an elongated dark shell with broad muted shading and a slightly heavier body mass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "19a7ab6861b3e1a038d77506a6023fffce0ff65970df932fba3f35079fde7454",
+    "suggested_materials": [
+      "silk"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2d23978bc3061f410f1e89907fddde6fed48b6c15be6874442d1ba46710d3173",
+      "identity": "cb0fa7c7cd6f9752365b61ca278d0861876cde0456d1e7714db3c528b48faa9c",
+      "art_direction": "12776667961f6b5cd22b03ec4eff50315115df1b91fe950d2ebd88282589eb01",
+      "preserve": "604dff6cfe892095ced2c4880bc24bee13869657825055943701f3a550fc7101",
+      "avoid": "a74aa90edd7d5114aeb9d2942c3a3bbf81824bf50d1dfbb0b1d64606db4a321c",
+      "faces": "9df7b34600fe2b2cc1c2941484661ad773ae24dd82cc86f43a6c2cc05af3a916",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

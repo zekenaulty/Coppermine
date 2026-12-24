@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/cow/red_mooshroom",
+  "name": "Red Mooshroom",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic"
+  ],
+  "identity": "A Red Mooshroom, a cow-like creature with a red, fungus-speckled hide and the usual bovine body plan. It keeps the blocky head, barrel body, four legs, and the small horn/ear bumps on the head, with a pale pink underside patch on the body.",
+  "art_direction": {
+    "composition": "Paint the creature as an unfolded naturalist skin with clear matching faces across the head, body and legs. The red coat carries irregular pale mushroom flecks and darker maroon massing, while the underside is softer pink and the muzzle stays lighter.",
+    "palette": "Deep mushroom red, dark crimson and maroon, with pale pink flesh tones, a few warm grey-brown accents, and small near-black eye and contour notes.",
+    "details": "Use chunky but readable hide shading, with soft form transitions and a few bold shadow blocks under overlaps. The spotted coat should feel organic and mottled, not patterned or symmetrical, and the pale underside should stay cleanly separated from the darker red sides.",
+    "character": "Sturdy, farmed and familiar, but with a fungal wildness in the mottled red coat and pink belly.",
+    "surface_treatment": "Keep the red hide matte and slightly clumped, with the lighter patches reading as organic growth and natural markings rather than painted decals.",
+    "readability": "Preserve the cow silhouette and the placement of eyes, muzzle, ears, legs and body shading so the mob is instantly recognisable at a glance."
+  },
+  "preserve": [
+    "Cow-shaped head, body and four legs",
+    "Small horn/ear bumps on the head",
+    "Red body with irregular pale mushroom-like spots",
+    "Pink underside patch on the body",
+    "Default bovine facial placement and proportions"
+  ],
+  "avoid": [
+    "Adding mushrooms as separate appendages or props",
+    "Changing the creature into a different animal silhouette",
+    "Symmetrical decorative patterns",
+    "Hard-edged mechanical parts or metal fittings"
+  ],
+  "faces": {
+    "minecraft:entity/cow/red_mooshroom": {
+      "part": "head",
+      "direction": "The head is a blocky red bovine face with darker crimson around the edges, lighter pinkish muzzle areas, and small dark eye placements. The top and sides carry scattered pale spots and a few grey-brown horn/ear accents, with the snout kept readable and forward-facing. By part: head: The head is a red cow head with a light muzzle, small dark eyes, and short grey-brown horn or ear bumps. Its face should stay broad and readable, with the fungal spotting concentrated on the red hide around it; head 2 + head 3: These are the compact horn and ear pieces, painted as dark grey-brown bovine protrusions with simple shading. They should remain small, rounded, and attached to the head silhouette; body 2: This is the pale pink underside of the torso, a softer belly panel beneath the red coat. It should be cleanly separated from the spotted sides and shaded gently to suggest rounded volume; body: This is the main torso, covered in deep red hide with irregular pale fungus-like markings and darker maroon shadow areas. It should dominate the creature with a broad, heavy cow body shape; left front leg + left hind leg + right front leg + right hind leg: These are the four legs, each painted as a sturdy red hide limb with modest darker shading toward the lower sections. They should match the body coat and keep the creature's grounded, farm-animal stance."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d99c2f51b71ccac35ae8fedb1d6138a41fe8133facb326b85c42004752ac9be4",
+    "suggested_materials": [
+      "fungal_flesh"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bdafd78901135279d7f4f6f06a01acdf12973e46077053fa3b1d875982d22a63",
+      "identity": "6a81b18db9dba07b705a742220da1b6feb77738c3972a66026dfc2e9f2983f1b",
+      "art_direction": "40e43c5e9434c7f403511b025b9386a59cbc5311d728e2b45007f9dbdfc8732a",
+      "preserve": "b42ab6bcc6b08f6a041175dd48163836de49aa1e16fda68ef375a7f1ed654472",
+      "avoid": "1a7d1de10eecf907bb927b8c20a421d50259c4c78fd1747ee202c64998f5f76a",
+      "faces": "138d150db2bd76c3529b1ccc22e0365c2acc5260f1729bfce552822ea9fd0ccf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

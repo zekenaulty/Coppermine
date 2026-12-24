@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 50 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 72 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "twins": {
   "minecraft:entity/villager/profession_level/diamond": "minecraft:entity/zombie_villager/profession_level/diamond",
@@ -9,6 +9,734 @@
   "minecraft:entity/villager/profession_level/stone": "minecraft:entity/zombie_villager/profession_level/stone"
  },
  "jobs": [
+  {
+   "target": "minecraft:entity/chicken",
+   "kind": "guided",
+   "object": "minecraft:entity/chicken",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     4,
+     6,
+     3
+    ],
+    [
+     "beak",
+     14,
+     0,
+     4,
+     2,
+     2
+    ],
+    [
+     "left leg + right leg",
+     26,
+     0,
+     3,
+     5,
+     3
+    ],
+    [
+     "red thing",
+     14,
+     4,
+     2,
+     2,
+     2
+    ],
+    [
+     "body",
+     0,
+     9,
+     6,
+     8,
+     6
+    ],
+    [
+     "left wing + right wing",
+     24,
+     13,
+     1,
+     4,
+     6
+    ]
+   ],
+   "model": "ChickenModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/cow/brown_mooshroom",
+   "kind": "guided",
+   "object": "minecraft:entity/cow/brown_mooshroom",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     6
+    ],
+    [
+     "head 2 + head 3",
+     22,
+     0,
+     1,
+     3,
+     1
+    ],
+    [
+     "body 2",
+     52,
+     0,
+     4,
+     6,
+     1
+    ],
+    [
+     "body",
+     18,
+     4,
+     12,
+     18,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "CowModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/cow/cow",
+   "kind": "guided",
+   "object": "minecraft:entity/cow/cow",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     6
+    ],
+    [
+     "head 2 + head 3",
+     22,
+     0,
+     1,
+     3,
+     1
+    ],
+    [
+     "body 2",
+     52,
+     0,
+     4,
+     6,
+     1
+    ],
+    [
+     "body",
+     18,
+     4,
+     12,
+     18,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "CowModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/cow/red_mooshroom",
+   "kind": "guided",
+   "object": "minecraft:entity/cow/red_mooshroom",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     6
+    ],
+    [
+     "head 2 + head 3",
+     22,
+     0,
+     1,
+     3,
+     1
+    ],
+    [
+     "body 2",
+     52,
+     0,
+     4,
+     6,
+     1
+    ],
+    [
+     "body",
+     18,
+     4,
+     12,
+     18,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "CowModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/creeper/creeper",
+   "kind": "guided",
+   "object": "minecraft:entity/creeper/creeper",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     16,
+     4,
+     6,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ]
+   ],
+   "model": "CreeperModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/pig/pig",
+   "kind": "guided",
+   "object": "minecraft:entity/pig/pig",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "body",
+     28,
+     8,
+     10,
+     16,
+     8
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     16,
+     4,
+     6,
+     4
+    ],
+    [
+     "head 2",
+     16,
+     16,
+     4,
+     3,
+     1
+    ]
+   ],
+   "model": "PigModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/pig/pig_saddle",
+   "kind": "guided",
+   "object": "minecraft:entity/pig/pig_saddle",
+   "boxes": [
+    [
+     "body",
+     28,
+     8,
+     10,
+     16,
+     8
+    ]
+   ],
+   "model": "PigModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/pig/pig"
+   ]
+  },
+  {
+   "target": "minecraft:entity/sheep/sheep",
+   "kind": "guided",
+   "object": "minecraft:entity/sheep/sheep",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     6,
+     6,
+     8
+    ],
+    [
+     "body",
+     28,
+     8,
+     8,
+     16,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "SheepModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/sheep/sheep_fur",
+   "kind": "guided",
+   "object": "minecraft:entity/sheep/sheep_fur",
+   "tint": true,
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     6,
+     6,
+     6
+    ],
+    [
+     "body",
+     28,
+     8,
+     8,
+     16,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     16,
+     4,
+     6,
+     4
+    ]
+   ],
+   "model": "SheepFurModel.createFurLayer",
+   "anchors": [
+    "minecraft:entity/sheep/sheep"
+   ]
+  },
+  {
+   "target": "minecraft:entity/skeleton/bogged",
+   "kind": "guided",
+   "object": "minecraft:entity/skeleton/bogged",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     16,
+     2,
+     12,
+     2
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     2,
+     12,
+     2
+    ],
+    [
+     "red mushroom 1 + red mushroom 2",
+     50,
+     16,
+     6,
+     4,
+     0
+    ],
+    [
+     "brown mushroom 1 + brown mushroom 2",
+     50,
+     22,
+     6,
+     4,
+     0
+    ],
+    [
+     "brown mushroom 3 + brown mushroom 4",
+     50,
+     28,
+     6,
+     4,
+     0
+    ]
+   ],
+   "model": "BoggedModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/skeleton/bogged_overlay",
+   "kind": "guided",
+   "object": "minecraft:entity/skeleton/bogged_overlay",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     2,
+     12,
+     2
+    ],
+    [
+     "brown mushroom 1 + brown mushroom 2",
+     50,
+     22,
+     6,
+     4,
+     0
+    ]
+   ],
+   "model": "BoggedModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/skeleton/bogged"
+   ]
+  },
+  {
+   "target": "minecraft:entity/skeleton/skeleton",
+   "kind": "guided",
+   "object": "minecraft:entity/skeleton/skeleton",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     16,
+     2,
+     12,
+     2
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     2,
+     12,
+     2
+    ]
+   ],
+   "model": "SkeletonModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/skeleton/stray",
+   "kind": "guided",
+   "object": "minecraft:entity/skeleton/stray",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     16,
+     2,
+     12,
+     2
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     2,
+     12,
+     2
+    ]
+   ],
+   "model": "SkeletonModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/skeleton/stray_overlay",
+   "kind": "guided",
+   "object": "minecraft:entity/skeleton/stray_overlay",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     16,
+     2,
+     12,
+     2
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     2,
+     12,
+     2
+    ]
+   ],
+   "model": "SkeletonModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/skeleton/stray"
+   ]
+  },
+  {
+   "target": "minecraft:entity/skeleton/wither_skeleton",
+   "kind": "guided",
+   "object": "minecraft:entity/skeleton/wither_skeleton",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     16,
+     2,
+     12,
+     2
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     2,
+     12,
+     2
+    ]
+   ],
+   "model": "SkeletonModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/spider/cave_spider",
+   "kind": "guided",
+   "object": "minecraft:entity/spider/cave_spider",
+   "boxes": [
+    [
+     "body0",
+     0,
+     0,
+     6,
+     6,
+     6
+    ],
+    [
+     "left front leg + left hind leg + left middle front leg + left middle hind leg + right front leg + right hind leg + right middle front leg + right middle hind leg",
+     18,
+     0,
+     16,
+     2,
+     2
+    ],
+    [
+     "head",
+     32,
+     4,
+     8,
+     8,
+     8
+    ],
+    [
+     "body1",
+     0,
+     12,
+     10,
+     8,
+     12
+    ]
+   ],
+   "model": "SpiderModel.createSpiderBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/spider/spider",
+   "kind": "guided",
+   "object": "minecraft:entity/spider/spider",
+   "boxes": [
+    [
+     "body0",
+     0,
+     0,
+     6,
+     6,
+     6
+    ],
+    [
+     "left front leg + left hind leg + left middle front leg + left middle hind leg + right front leg + right hind leg + right middle front leg + right middle hind leg",
+     18,
+     0,
+     16,
+     2,
+     2
+    ],
+    [
+     "head",
+     32,
+     4,
+     8,
+     8,
+     8
+    ],
+    [
+     "body1",
+     0,
+     12,
+     10,
+     8,
+     12
+    ]
+   ],
+   "model": "SpiderModel.createSpiderBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/spider_eyes",
+   "kind": "guided",
+   "object": "minecraft:entity/spider_eyes",
+   "boxes": [
+    [
+     "head",
+     32,
+     4,
+     8,
+     8,
+     8
+    ]
+   ],
+   "model": "SpiderModel.createSpiderBodyLayer",
+   "anchors": [
+    "minecraft:entity/spider/spider"
+   ]
+  },
   {
    "target": "minecraft:entity/villager/profession/armorer",
    "kind": "guided",
@@ -1034,6 +1762,201 @@
     ]
    ],
    "model": "VillagerModel.createBodyModel"
+  },
+  {
+   "target": "minecraft:entity/zombie/drowned",
+   "kind": "guided",
+   "object": "minecraft:entity/zombie/drowned",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "right leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "right arm",
+     40,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "left leg",
+     16,
+     48,
+     4,
+     12,
+     4
+    ],
+    [
+     "left arm",
+     32,
+     48,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "DrownedModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/zombie/drowned_outer_layer",
+   "kind": "guided",
+   "object": "minecraft:entity/zombie/drowned_outer_layer",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "right leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "right arm",
+     40,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "left leg",
+     16,
+     48,
+     4,
+     12,
+     4
+    ],
+    [
+     "left arm",
+     32,
+     48,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "DrownedModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/zombie/drowned"
+   ]
+  },
+  {
+   "target": "minecraft:entity/zombie/husk",
+   "kind": "guided",
+   "object": "minecraft:entity/zombie/husk",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "HumanoidModel.createMesh"
+  },
+  {
+   "target": "minecraft:entity/zombie/zombie",
+   "kind": "guided",
+   "object": "minecraft:entity/zombie/zombie",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left leg + right leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     16,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "HumanoidModel.createMesh"
   },
   {
    "target": "minecraft:entity/zombie_villager/profession/armorer",

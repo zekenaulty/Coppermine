@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/sheep/sheep",
+  "name": "Sheep",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide"
+  ],
+  "identity": "A sheep skin for the base creature model, with a pale head, a larger wool-covered body and four matching legs. It is oriented as a standard Minecraft sheep texture with no extra gear, markings or overlay layer.",
+  "art_direction": {
+    "composition": "Paint it as a soft, believable field-animal skin: the head stays light and tidy, the body reads as thicker wool, and the legs are slimmer and simpler. Keep the vanilla part layout and the woolly, blocky silhouette, but give the finish richer hand-painted shading and more character in the fibre flow.",
+    "palette": "Mostly cool off-white and light grey on the head, with warmer beige and pinkish-tan undertones in the body and legs. Use gentle shadow shapes and a few brighter flecks so the fleece feels dense but not flat.",
+    "details": "The head shows a white-faced sheep with pink inner ears, dark eyes, a small dark nose and soft grey shading around the muzzle and cheeks. The body is a broad wool mass with patchy cream-and-tan flecking, and the legs are short, straight and lightly shaded to match the body’s warm wool tones.",
+    "character": "Calm, sturdy pasture sheep with a clean farmyard look and slightly more rustic, hand-rendered wool than the original.",
+    "surface_treatment": "Use small clustered wool tufts and broken ink contours to suggest fleece without creating a repeating pattern.",
+    "readability": "Keep the face crisp and immediately recognizable at distance, with the muzzle and eyes clearly separated from the pale wool."
+  },
+  "preserve": [
+    "Keep the head, body and four legs in their original positions and proportions.",
+    "Keep the sheep’s pale face, pink ears, dark eyes and small nose visible on the head.",
+    "Keep the body as a larger woolly mass and the legs as narrow lower limbs with no added parts."
+  ],
+  "avoid": [
+    "Do not add horns, a saddle, harness, clothing or any other equipment.",
+    "Do not turn the wool into fur, scales or a different animal silhouette.",
+    "Do not move the eyes, muzzle or ear placement."
+  ],
+  "faces": {
+    "minecraft:entity/sheep/sheep": {
+      "part": "head",
+      "direction": "A pale sheep head with white fleece, pink inner ears, dark eyes and a small dark muzzle, shaded softly around the cheeks and forehead. By part: head: The head is the sheep’s face and ears, painted as a pale woolly mask with a small dark nose and clear eyes; body: The body is the main wool-covered torso, fuller and warmer in tone, with clustered fleece texture across its sides; left front leg + left hind leg + right front leg + right hind leg: These are the four legs, each a short slim limb with the same wool-and-hide palette, kept plain and readable."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "105e01b4758b16ee3bf6e5e81780af4c128dbf08d626a1a7eb9fff6df60f3f35",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "285440016e7e7486e9afce9e910faf5764ffc142ca04a9582f23abcd23a3708d",
+      "identity": "c760965637893608657a5ce4130a8c31c3a966a1eda87ed6586722607ae58195",
+      "art_direction": "bf36a8b1cf4130faad9fa0389be9ae783273ed9277a40726fc0b254e4125e112",
+      "preserve": "664cde7ceb1b4d1120386403c4504b7d895187e00a0ea2e3f348d05dbd40d78c",
+      "avoid": "ba6dd6b821cf9059d3e74eb9b5506bfc0e06d4fbab68d1b0938e6bbc7e84f972",
+      "faces": "ceaa5110fbac0bd8f03ff2e42d405f86ff010d415a44fd876497b3103923ee6f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

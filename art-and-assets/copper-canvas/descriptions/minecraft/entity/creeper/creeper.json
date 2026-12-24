@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/creeper/creeper",
+  "name": "Creeper",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A Creeper skin: a four-legged, blocky monster with a square head, a tall rectangular body, and four stubby legs. Its face pattern and limb placement must stay in the usual Creeper layout so players recognise its stance and expression at a glance.",
+  "art_direction": {
+    "composition": "Paint it as an original clockwork-world monster with angular, leaf-like mottling and hard-edged shadow blocks, while keeping the iconic Creeper silhouette and face placement intact. Give the body a more engineered, patterned surface feel without changing the plain, front-facing creature read.",
+    "palette": "Use mottled viridian, spring green, moss green, and pale grey-green highlights, with deep charcoal-black for the facial markings and leg recesses. Keep the overall look bright but slightly muted, as if lit evenly over textured hide.",
+    "details": "The head should read as a square block with the Creeper’s black face pattern in the standard positions, and the body stays a solid vertical column above four separate legs. Use faceted patches and subtle tonal shifts to suggest tough, organic hide with an orderly, built texture rather than smooth cartoon fill.",
+    "character": "Stoic and tense, with a sharp, mechanical-organic menace; it should feel like a hostile creature built from living panels and patterned camouflage.",
+    "surface_treatment": "Break the green field into crisp, angular patches that echo plated camouflage, but keep the texture readable as one creature skin rather than armor.",
+    "shading": "Use only small local contact shadows and gentle form shading on each part, with no heavy gradients or background effects."
+  },
+  "preserve": [
+    "Square Creeper head proportions and standard facial marking placement.",
+    "Tall blocky body centered under the head.",
+    "Four separate stubby legs in the original positions.",
+    "Front-facing monster read with no added parts, openings, or accessories."
+  ],
+  "avoid": [
+    "Changing the Creeper into a different creature silhouette.",
+    "Adding horns, teeth, extra limbs, straps, metal parts, or clothing.",
+    "Moving the face markings or inventing new facial details."
+  ],
+  "faces": {
+    "minecraft:entity/creeper/creeper": {
+      "part": "head",
+      "direction": "Square head skin with a pale grey-green base overlaid by irregular viridian and moss patches, and the black Creeper face markings placed in the usual positions; the surface should feel like tough organic hide with crisp angular mottling. By part: head: Square monster head with the Creeper’s facial pattern and mottled hide, painted as a front-facing blocky skull-like face without extra features; left front leg + left hind leg + right front leg + right hind leg: Four short, separate legs in the original places, each covered in dark-to-bright green organic hide with simple vertical shading; body: Tall rectangular torso with layered green camouflage hide and modest faceted shading, keeping the Creeper’s clean, upright body shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "06e88cc27fde93193567eb6222ce7ddf96ec9bf3a0f041c66e2bc846a2f669da",
+    "suggested_materials": [
+      "moss"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "8f4743c91cd3ff9533009811ebd57360e0b8b02d32db6e8125e770505b8fe199",
+      "art_direction": "f56da62eea329a67c36b103013019e171e9a661971fba500037672947c475873",
+      "preserve": "fb4f1885d6fd5c24c6939a276f765979fea430fe6d1ff059e87d4e1c106a84db",
+      "avoid": "55b508577f4eee2160335d35d46ce59d8823622246d04aeb7d595f196a07c46d",
+      "faces": "ac16fc1817880f60a013efd6caa906ea1257ee68cd01ee9420bc06da28c5b0c2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

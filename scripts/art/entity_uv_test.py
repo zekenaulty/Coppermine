@@ -45,6 +45,11 @@ class EntityUvTest(unittest.TestCase):
         self.assertEqual(extras["anchors"], ["minecraft:entity/villager/villager"])
         self.assertEqual([b[0] for b in extras["boxes"]], ["robe"])
         self.assertIsNone(entity_uv.layer_base("minecraft:entity/villager/villager"))
+        # A mob's own layers anchor on its skin; the skin itself and similar names stand alone.
+        self.assertEqual(entity_uv.layer_base("minecraft:entity/pig/pig_saddle"), "minecraft:entity/pig/pig")
+        self.assertEqual(entity_uv.layer_base("minecraft:entity/spider_eyes"), "minecraft:entity/spider/spider")
+        self.assertIsNone(entity_uv.layer_base("minecraft:entity/pig/pig"))
+        self.assertIsNone(entity_uv.layer_base("minecraft:entity/skeleton/stray"))
 
 
 class FaceSheetTest(unittest.TestCase):

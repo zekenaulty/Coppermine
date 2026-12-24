@@ -1,6 +1,60 @@
 {
- "about": "Entity textures of minecraft in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
+ "about": "Entity textures of minecraft in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader, entity/cow/, entity/pig/, entity/sheep/, entity/chicken, entity/zombie/, entity/skeleton/, entity/creeper/creeper, entity/spider/, entity/spider_eyes), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
  "jobs": [
+  {
+   "object": "minecraft:entity/chicken"
+  },
+  {
+   "object": "minecraft:entity/cow/brown_mooshroom"
+  },
+  {
+   "object": "minecraft:entity/cow/cow"
+  },
+  {
+   "object": "minecraft:entity/cow/red_mooshroom"
+  },
+  {
+   "object": "minecraft:entity/creeper/creeper"
+  },
+  {
+   "object": "minecraft:entity/pig/pig"
+  },
+  {
+   "object": "minecraft:entity/pig/pig_saddle"
+  },
+  {
+   "object": "minecraft:entity/sheep/sheep"
+  },
+  {
+   "object": "minecraft:entity/sheep/sheep_fur"
+  },
+  {
+   "object": "minecraft:entity/skeleton/bogged"
+  },
+  {
+   "object": "minecraft:entity/skeleton/bogged_overlay"
+  },
+  {
+   "object": "minecraft:entity/skeleton/skeleton"
+  },
+  {
+   "object": "minecraft:entity/skeleton/stray"
+  },
+  {
+   "object": "minecraft:entity/skeleton/stray_overlay"
+  },
+  {
+   "object": "minecraft:entity/skeleton/wither_skeleton"
+  },
+  {
+   "object": "minecraft:entity/spider/cave_spider"
+  },
+  {
+   "object": "minecraft:entity/spider/spider"
+  },
+  {
+   "object": "minecraft:entity/spider_eyes"
+  },
   {
    "object": "minecraft:entity/villager/profession/armorer"
   },
@@ -84,6 +138,18 @@
   },
   {
    "object": "minecraft:entity/wandering_trader"
+  },
+  {
+   "object": "minecraft:entity/zombie/drowned"
+  },
+  {
+   "object": "minecraft:entity/zombie/drowned_outer_layer"
+  },
+  {
+   "object": "minecraft:entity/zombie/husk"
+  },
+  {
+   "object": "minecraft:entity/zombie/zombie"
   },
   {
    "object": "minecraft:entity/zombie_villager/profession/armorer"

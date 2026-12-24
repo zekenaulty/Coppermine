@@ -269,7 +269,10 @@ def production(plans, out, art, sources):
 # gives its few pixels about three times the room. Layers that wrap the body (robes, aprons, whole skins) stay in place,
 # where the model sees how a garment runs from face to face: the #504 A/B lost a desert sash's front on the sheet.
 FACESHEET_FACES = 2
-ENTITY_SCOPE = ("entity/villager/", "entity/zombie_villager/", "entity/wandering_trader")
+ENTITY_SCOPE = ("entity/villager/", "entity/zombie_villager/", "entity/wandering_trader",
+                # the common mobs (#504, Dec 23); creeper_armor, the charged creeper's scrolling energy, stays the game's
+                "entity/cow/", "entity/pig/", "entity/sheep/", "entity/chicken", "entity/zombie/", "entity/skeleton/",
+                "entity/creeper/creeper.", "entity/spider/", "entity/spider_eyes")
 
 
 def entity_plans(sources, out, scope=ENTITY_SCOPE):
@@ -280,10 +283,10 @@ def entity_plans(sources, out, scope=ENTITY_SCOPE):
         if not name.endswith(".png") or "/textures/entity/" not in name:
             continue
         namespace, path = name[len("assets/"):-len(".png")].split("/textures/", 1)
-        if path.startswith(scope):
+        if path.startswith(scope) or (path + ".").startswith(scope):
             found[namespace].append({"object": f"{namespace}:{path}"})
     for namespace, jobs in sorted(found.items()):
-        about = (f"Entity textures of {namespace} in the #504 entity phase so far ({', '.join(scope)}), written by "
+        about = (f"Entity textures of {namespace} in the #504 entity phase so far ({', '.join(s.rstrip('.') for s in scope)}), written by "
                  "scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the "
                  "game model that draws it (entity_uv.py).")
         (Path(out) / f"{namespace}-entity.json").write_text(json.dumps({"about": about, "jobs": jobs}, indent=1) + "\n",
