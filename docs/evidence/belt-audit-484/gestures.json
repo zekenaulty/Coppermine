@@ -1,0 +1,100 @@
+{
+ "fitting": [
+  "Coppermine  Fitted Project Table to your Work Belt.",
+  "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+  "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+  "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+  "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt."
+ ],
+ "Workbench left": {
+  "bag_at_once": 0,
+  "cursor_or_ground": 64,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench right": {
+  "bag_at_once": 0,
+  "cursor_or_ground": 32,
+  "bag_after": 32,
+  "belt_after": 32,
+  "pass": true
+ },
+ "Workbench shift": {
+  "bag_at_once": 64,
+  "cursor_or_ground": 0,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench double": {
+  "bag_at_once": 0,
+  "cursor_or_ground": 64,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench number": {
+  "bag_at_once": 64,
+  "cursor_or_ground": 0,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench offhand": {
+  "bag_at_once": 64,
+  "cursor_or_ground": 0,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Workbench drop": {
+  "bag_at_once": 0,
+  "cursor_or_ground": 1,
+  "bag_after": 1,
+  "belt_after": 63,
+  "pass": true
+ },
+ "Engines left": {
+  "bag_at_once": 0,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Engines right": {
+  "bag_at_once": 0,
+  "bag_after": 1,
+  "belt_after": 63,
+  "pass": true
+ },
+ "Engines shift": {
+  "bag_at_once": 0,
+  "bag_after": 0,
+  "belt_after": 64,
+  "pass": true
+ },
+ "Engines double": {
+  "bag_at_once": 0,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Engines number": {
+  "bag_at_once": 64,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Engines offhand": {
+  "bag_at_once": 64,
+  "bag_after": 64,
+  "belt_after": 0,
+  "pass": true
+ },
+ "Engines drop": {
+  "bag_at_once": 0,
+  "bag_after": 1,
+  "belt_after": 63,
+  "pass": true
+ }
+}

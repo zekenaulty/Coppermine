@@ -47,7 +47,9 @@ public final class CraftingGridButtons {
             boolean project = screen instanceof ProjectTableScreen;
             // Vanilla moves the whole grid when the recipe book opens or closes.
             setPosition(screen.getGuiLeft() + (project ? 4 : 156), screen.getGuiTop() + 16 + action.ordinal() * 13);
-            visible = !(screen instanceof CraftingScreen vanilla && screen.width < 379 && vanilla.getRecipeBookComponent().isVisible());
+            // Item sides covers the table's grid, so its buttons must go too.
+            visible = !(screen instanceof CraftingScreen vanilla && screen.width < 379 && vanilla.getRecipeBookComponent().isVisible())
+                    && !(screen.getMenu() instanceof ProjectTableMenu shown && shown.showingSides());
             active = screen.getMenu().getCarried().isEmpty() && !(action == CraftingGridAction.ROTATE
                     && screen.getMenu() instanceof ProjectTableMenu table && table.isPinned());
         }

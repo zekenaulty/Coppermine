@@ -1,0 +1,1562 @@
+{
+ "none": {
+  "config": "none",
+  "views": {},
+  "entry": {
+   "opened": "InventoryScreen",
+   "expected": "InventoryScreen",
+   "pass": true
+  }
+ },
+ "offhand": {
+  "config": "offhand",
+  "views": {},
+  "fitting": [],
+  "entry": {
+   "opened": "InventoryScreen",
+   "expected": "InventoryScreen",
+   "pass": true
+  }
+ },
+ "starter": {
+  "config": "starter",
+  "views": {
+   "Supplies": {
+    "screen": "BeltScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort"
+    ]
+   }
+  },
+  "fitting": [],
+  "entry": {
+   "opened": "BeltScreen",
+   "expected": "BeltScreen",
+   "pass": true
+  }
+ },
+ "table": {
+  "config": "table",
+  "views": {
+   "Workbench": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": true,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Reserves",
+     "More\u2026",
+     "Sort",
+     "Next drawer page",
+     "Find",
+     "Filters",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Equipment": {
+    "screen": "ToolmakingClient$Bench",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Equipped item"
+    ]
+   },
+   "Components": {
+    "screen": "StationComponentsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Equipment",
+     "Channels",
+     "\u2039 Tasks",
+     "All"
+    ]
+   },
+   "Channels": {
+    "screen": "StationChannelsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Equipment",
+     "Components",
+     "\u2039 Tasks",
+     "No signal",
+     "Panel"
+    ]
+   },
+   "Reserves": {
+    "screen": "DrawerReserveScreen",
+    "bag": false,
+    "hotbar": false,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Oak Log",
+     "Clock",
+     "Compass",
+     "Original"
+    ]
+   }
+  },
+  "fitting": [
+   "Coppermine  Fitted Project Table to your Work Belt.",
+   "Coppermine  Fitted Barrel Drawer to your Work Belt."
+  ],
+  "entry": {
+   "opened": "ProjectTableScreen",
+   "expected": "ProjectTableScreen",
+   "pass": true
+  }
+ },
+ "magnet": {
+  "config": "magnet",
+  "views": {
+   "Supplies": {
+    "screen": "BeltScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Belt",
+     "Sort",
+     "Magnet 3m",
+     "Filters"
+    ]
+   },
+   "Belt": {
+    "screen": "BeltScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Supplies",
+     "Magnet 3m",
+     "All items"
+    ]
+   }
+  },
+  "fitting": [
+   "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+   "Coppermine  Fitted Belt Magnet to your Work Belt."
+  ],
+  "entry": {
+   "opened": "BeltScreen",
+   "expected": "BeltScreen",
+   "pass": true
+  }
+ },
+ "refinery": {
+  "config": "refinery",
+  "views": {
+   "Workbench": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": true,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Golems",
+     "More\u2026",
+     "Sort",
+     "Next drawer page",
+     "Request",
+     "Find",
+     "Filters",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Belt": {
+    "screen": "BeltScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Golems",
+     "More\u2026",
+     "Magnet 3m",
+     "All items",
+     "Start"
+    ]
+   },
+   "Refine": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Golems",
+     "More\u2026",
+     "Line: Gravel crush \u203a",
+     "Overflow",
+     "Cobble",
+     "Deep",
+     "Refine",
+     "Andes.",
+     "Components"
+    ]
+   },
+   "Smelt": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Fluids",
+     "Engines",
+     "Golems",
+     "More\u2026",
+     "Kiln bay"
+    ]
+   },
+   "Golems": {
+    "screen": "BeltDockScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Open",
+     "Orders"
+    ]
+   },
+   "Golem page": {
+    "screen": "ProcessGolemScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Golems",
+     "Bucket",
+     "Clear",
+     "<",
+     ">",
+     "Order"
+    ]
+   },
+   "Orders": {
+    "screen": "CoordinatorScreen",
+    "bag": false,
+    "hotbar": true,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Orders",
+     "Docks",
+     "New",
+     "Make once"
+    ]
+   },
+   "Equipment": {
+    "screen": "ToolmakingClient$Bench",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Equipped item"
+    ]
+   },
+   "Components": {
+    "screen": "StationComponentsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Equipment",
+     "Channels",
+     "\u2039 Tasks",
+     "All"
+    ]
+   },
+   "Channels": {
+    "screen": "StationChannelsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Equipment",
+     "Components",
+     "\u2039 Tasks",
+     "No signal",
+     "Panel"
+    ]
+   },
+   "Reserves": {
+    "screen": "DrawerReserveScreen",
+    "bag": false,
+    "hotbar": false,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Fluids",
+     "Engines",
+     "Iron Sheet",
+     "Iron Ingot",
+     "Oak Log",
+     "Clock",
+     "Compass",
+     "Original"
+    ]
+   },
+   "Fluids": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Engines",
+     "Start"
+    ]
+   },
+   "Engines": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Eject",
+     "Bank on",
+     "Dir +",
+     "-"
+    ]
+   }
+  },
+  "fitting": [
+   "Coppermine  Fitted Project Table to your Work Belt.",
+   "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+   "Coppermine  Fitted Belt Magnet to your Work Belt.",
+   "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+   "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+   "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt."
+  ],
+  "entry": {
+   "opened": "ProjectTableScreen",
+   "expected": "ProjectTableScreen",
+   "pass": true
+  },
+  "queue": {
+   "could_order": true
+  }
+ },
+ "placed_table": {
+  "config": "placed_table",
+  "views": {
+   "Workbench": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": true,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Reserves",
+     "More\u2026",
+     "Sort",
+     "Find",
+     "Filters",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Equipment": {
+    "screen": "ToolmakingClient$Bench",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Item sides",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Equipped item"
+    ]
+   },
+   "Components": {
+    "screen": "StationComponentsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Equipment",
+     "Item sides",
+     "Channels",
+     "\u2039 Tasks",
+     "All"
+    ]
+   },
+   "Item sides": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [
+     [
+      "To block",
+      "Empty grid"
+     ]
+    ],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Equipment",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Reset",
+     "Left E",
+     "Right W",
+     "Top \u2191",
+     "Back S",
+     "Bottom \u2193",
+     "Input",
+     "Output",
+     "Off",
+     "To block",
+     "From block",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Channels": {
+    "screen": "StationChannelsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Equipment",
+     "Item sides",
+     "Components",
+     "\u2039 Tasks",
+     "No signal",
+     "Panel"
+    ]
+   },
+   "Reserves": {
+    "screen": "DrawerReserveScreen",
+    "bag": false,
+    "hotbar": false,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Oak Log",
+     "Clock",
+     "Compass",
+     "Original"
+    ]
+   }
+  },
+  "fitting": [
+   "Coppermine  Fitted Project Table to your Work Belt.",
+   "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+   "Coppermine  Fitted Belt Magnet to your Work Belt.",
+   "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+   "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+   "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt."
+  ],
+  "entry": {
+   "opened": "ProjectTableScreen",
+   "expected": "ProjectTableScreen",
+   "pass": true
+  },
+  "sides": {
+   "buttons_showing": [
+    "Spread",
+    "Balance",
+    "Rotate",
+    "Empty grid"
+   ],
+   "grid_before": true,
+   "grid_after": false,
+   "pass": false
+  }
+ },
+ "placed_refinery": {
+  "config": "placed_refinery",
+  "views": {
+   "Workbench": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": true,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Sort",
+     "Find",
+     "Filters",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Refine": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Reserves",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Line: Gravel crush \u203a",
+     "Overflow",
+     "Cobble",
+     "Deep",
+     "Refine",
+     "Andes.",
+     "Components",
+     "Unpack"
+    ]
+   },
+   "Smelt": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Reserves",
+     "Refine",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Kiln bay",
+     "Unpack"
+    ]
+   },
+   "Equipment": {
+    "screen": "ToolmakingClient$Bench",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Item sides",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Equipped item"
+    ]
+   },
+   "Components": {
+    "screen": "StationComponentsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Equipment",
+     "Item sides",
+     "Channels",
+     "\u2039 Tasks",
+     "All"
+    ]
+   },
+   "Item sides": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [
+     [
+      "To block",
+      "Empty grid"
+     ]
+    ],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Equipment",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Reset",
+     "Left E",
+     "Right W",
+     "Top \u2191",
+     "Back S",
+     "Bottom \u2193",
+     "Input",
+     "Output",
+     "Off",
+     "Products",
+     "To block",
+     "From block",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Channels": {
+    "screen": "StationChannelsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Equipment",
+     "Item sides",
+     "Components",
+     "\u2039 Tasks",
+     "No signal",
+     "Panel"
+    ]
+   },
+   "Reserves": {
+    "screen": "DrawerReserveScreen",
+    "bag": false,
+    "hotbar": false,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Fluids",
+     "Engines",
+     "Oak Log",
+     "Clock",
+     "Compass",
+     "Original"
+    ]
+   },
+   "Fluids": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Engines"
+    ]
+   },
+   "Engines": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Fluids"
+    ]
+   }
+  },
+  "fitting": [
+   "Coppermine  Fitted Project Table to your Work Belt.",
+   "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+   "Coppermine  Fitted Belt Magnet to your Work Belt.",
+   "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+   "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+   "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt."
+  ],
+  "entry": {
+   "opened": "ProjectTableScreen",
+   "expected": "ProjectTableScreen",
+   "pass": true
+  }
+ },
+ "full": {
+  "config": "full",
+  "views": {
+   "Workbench": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": true,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Craft grid",
+     "Golems",
+     "More\u2026",
+     "Sort",
+     "Next drawer page",
+     "Request",
+     "Find",
+     "Filters",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Belt": {
+    "screen": "BeltScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Craft grid",
+     "Golems",
+     "More\u2026",
+     "Magnet 3m",
+     "All items",
+     "Start"
+    ]
+   },
+   "Refine": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Craft grid",
+     "Golems",
+     "More\u2026",
+     "Line: Gravel crush \u203a",
+     "Overflow",
+     "Cobble",
+     "Deep",
+     "Refine",
+     "Andes.",
+     "Components"
+    ]
+   },
+   "Smelt": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Craft grid",
+     "Golems",
+     "More\u2026",
+     "Kiln bay"
+    ]
+   },
+   "Craft grid": {
+    "screen": "GridCraftingClient$GridScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Golems",
+     "More\u2026",
+     "Craft",
+     "Craft all"
+    ]
+   },
+   "Golems": {
+    "screen": "BeltDockScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Craft grid",
+     "More\u2026",
+     "Open",
+     "Orders"
+    ]
+   },
+   "Golem page": {
+    "screen": "ProcessGolemScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Golems",
+     "Bucket",
+     "Clear",
+     "<",
+     ">",
+     "Order"
+    ]
+   },
+   "Orders": {
+    "screen": "CoordinatorScreen",
+    "bag": false,
+    "hotbar": true,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Orders",
+     "Docks",
+     "New",
+     "Make once"
+    ]
+   },
+   "Equipment": {
+    "screen": "ToolmakingClient$Bench",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Equipped item"
+    ]
+   },
+   "Components": {
+    "screen": "StationComponentsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Equipment",
+     "Channels",
+     "\u2039 Tasks",
+     "All"
+    ]
+   },
+   "Channels": {
+    "screen": "StationChannelsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Equipment",
+     "Components",
+     "\u2039 Tasks",
+     "No signal",
+     "Panel"
+    ]
+   },
+   "Reserves": {
+    "screen": "DrawerReserveScreen",
+    "bag": false,
+    "hotbar": false,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Fluids",
+     "Engines",
+     "Production",
+     "Iron Sheet",
+     "Iron Ingot",
+     "Oak Log",
+     "Clock",
+     "Compass",
+     "Original"
+    ]
+   },
+   "Fluids": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Engines",
+     "Production",
+     "Start"
+    ]
+   },
+   "Engines": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": true,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Belt",
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Production",
+     "Eject",
+     "Bank on",
+     "Dir +",
+     "-"
+    ]
+   },
+   "Production": {
+    "screen": "CoordinatorScreen",
+    "bag": false,
+    "hotbar": true,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Orders",
+     "Docks",
+     "New",
+     "Make once"
+    ]
+   }
+  },
+  "fitting": [
+   "Coppermine  Fitted Project Table to your Work Belt.",
+   "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+   "Coppermine  Fitted Belt Magnet to your Work Belt.",
+   "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+   "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+   "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt.",
+   "Coppermine  Fitted Mechanical Crafting Module to your Work Belt.",
+   "Coppermine  Fitted Workshop Coordinator to your Work Belt."
+  ],
+  "entry": {
+   "opened": "ProjectTableScreen",
+   "expected": "ProjectTableScreen",
+   "pass": true
+  }
+ },
+ "held": {
+  "config": "held",
+  "views": {
+   "Workbench": {
+    "screen": "ProjectTableScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": true,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Sort",
+     "Next drawer page",
+     "Find",
+     "Filters",
+     "Spread",
+     "Balance",
+     "Rotate",
+     "Empty grid"
+    ]
+   },
+   "Belt": {
+    "screen": "BeltScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Workbench",
+     "Reserves",
+     "Refine",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Magnet 3m",
+     "All items",
+     "Start"
+    ]
+   },
+   "Refine": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Smelt",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Line: Gravel crush \u203a",
+     "Overflow",
+     "Cobble",
+     "Deep",
+     "Refine",
+     "Andes.",
+     "Components"
+    ]
+   },
+   "Smelt": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Workbench",
+     "Belt",
+     "Reserves",
+     "Refine",
+     "Fluids",
+     "Engines",
+     "More\u2026",
+     "Kiln bay"
+    ]
+   },
+   "Equipment": {
+    "screen": "ToolmakingClient$Bench",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Components",
+     "Channels",
+     "\u2039 Tasks",
+     "Equipped item"
+    ]
+   },
+   "Components": {
+    "screen": "StationComponentsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Equipment",
+     "Channels",
+     "\u2039 Tasks",
+     "All"
+    ]
+   },
+   "Channels": {
+    "screen": "StationChannelsScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Engines",
+     "Equipment",
+     "Components",
+     "\u2039 Tasks",
+     "No signal",
+     "Panel"
+    ]
+   },
+   "Reserves": {
+    "screen": "DrawerReserveScreen",
+    "bag": false,
+    "hotbar": false,
+    "pane": false,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Station",
+     "Fluids",
+     "Engines",
+     "Clock",
+     "Work Belt",
+     "Compass",
+     "Original"
+    ]
+   },
+   "Fluids": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Engines",
+     "Start"
+    ]
+   },
+   "Engines": {
+    "screen": "AdvancedWorksClient$PlantScreen",
+    "bag": true,
+    "hotbar": true,
+    "pane": true,
+    "belt_tab": false,
+    "find": false,
+    "overlaps": [],
+    "lit": [
+     "Sort",
+     "Import",
+     "Station",
+     "Reserves",
+     "Fluids",
+     "Eject",
+     "Bank on",
+     "Dir +",
+     "-"
+    ]
+   }
+  },
+  "fitting": [
+   "Coppermine  Fitted Project Table to your Work Belt.",
+   "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+   "Coppermine  Fitted Belt Magnet to your Work Belt.",
+   "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+   "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+   "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt."
+  ],
+  "entry": {
+   "opened": "ProjectTableScreen",
+   "expected": "ProjectTableScreen",
+   "pass": true
+  }
+ },
+ "creative": {
+  "config": "creative",
+  "views": {},
+  "fitting": [
+   "Coppermine  Fitted Project Table to your Work Belt.",
+   "Coppermine  Fitted Barrel Drawer to your Work Belt.",
+   "Coppermine  Fitted Belt Magnet to your Work Belt.",
+   "Coppermine  Fitted Toolmaking Module to your Work Belt.",
+   "Coppermine  Fitted Advanced Refinery to your Work Belt.",
+   "Coppermine  Fitted Advanced Compact Water Mill to your Work Belt."
+  ],
+  "entry": {
+   "opened": "CreativeModeInventoryScreen",
+   "expected": "CreativeModeInventoryScreen",
+   "pass": true
+  }
+ }
+}
