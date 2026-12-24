@@ -4,7 +4,9 @@ python scenarios/golem_pages.py --game-dir runs/qa-client-NAME --evidence EVIDEN
 Start it in belt_reach.py's world. Docks an Artisan, an Assembly Golem and a Gardener on a fitted belt, opens each page
 and checks its screen, that no buttons overlap and that Golems leads back. The Assembly Golem then gets a product, and
 the pages are opened again before and after the belt starts. Status lines are drawn, so read them in the frames.
-Frames: A-*.png (idle), B-*.png (product chosen, belt stopped), C-*.png (belt turning).
+Frames: A-*.png (idle), B-*.png (product chosen, belt stopped), C-*.png (belt turning),
+D-assembly.png (working on a step) and E-assembly.png (belt stopped during a step),
+with D-hover.png and E-hover.png over the status line.
 """
 import argparse
 import json
@@ -16,12 +18,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mcbotty  # noqa: E402
 import ui  # noqa: E402
+from belt_notices import store  # noqa: E402
 from belt_reach import BASE, click, command, fit, holding, inventory_key, overlaps, press, shown, slot_at, station, wear  # noqa: E402
 from project_find_memory import close  # noqa: E402
 
 GOLEMS = {"artisan_golem": "ArtisanGolemScreen", "mechanical_assembly_golem": "AssemblyGolemScreen",
           "gardener_golem": "GardenerGolemScreen"}
 PRODUCT = "create:precision_mechanism"
+PARTS = {"create:golden_sheet": 1, "create:cogwheel": 5, "create:large_cogwheel": 5, "minecraft:iron_nugget": 5}
 
 
 def frame(session, name):
@@ -83,6 +87,31 @@ def main():
         press(session, "Golems", 62)
         time.sleep(0.5)
     pages(session, rows, "C")
+    close(session)
+    command(session, *[f"item replace entity @s inventory.{i} with {part} {n}" for i, (part, n) in enumerate(PARTS.items())])
+    inventory_key(session)
+    for part in PARTS:
+        store(session, [i for i in holding(session, part) if i >= 37][0])
+    for letter in "DE":
+        if letter == "E":
+            press(session, "Fluids")
+            time.sleep(0.5)
+            rows["stop"] = {"pass": bool(press(session, "Pause"))}
+            time.sleep(0.5)
+            press(session, "Station")
+            time.sleep(0.5)
+        press(session, "Golems", 62)
+        time.sleep(0.4)
+        opener = [w for w in shown(session) if mcbotty.label_of(w) == "Open"][1]
+        click(session, opener["x"] + 4, opener["y"] + 4)
+        time.sleep(1)
+        frame(session, f"{letter}-assembly")
+        clear = next(w for w in shown(session) if mcbotty.label_of(w) == "Clear")
+        session.act("hover", "mouse", "move", "--x", clear["x"] - 100, "--y", clear["y"] + 26)  # the status line
+        time.sleep(0.3)
+        session.act("hover", "frame", f"{letter}-hover", "--settle", 0)
+        press(session, "Golems")
+        time.sleep(0.4)
     close(session)
     (Path(args.evidence) / "golem-pages.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
     for name, row in rows.items():
