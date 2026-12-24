@@ -56,3 +56,5 @@ At 2G the server collects a little more often, in shorter pauses. Total GC time 
 Keep 3G for two-player runs and for anything that generates a lot of terrain, such as random travel, the Wilds, or the Hub preset. Neither run here tested those.
 
 The server default is unchanged. Without `--heap`, `launch-server` passes no `-Xmx`, so the JVM takes its own default, a quarter of RAM. Lumina asked to review these numbers before changing that.
+
+**Decision.** After review, the owner made 2G the default for `launch-server`. Two-player runs pass 3G.

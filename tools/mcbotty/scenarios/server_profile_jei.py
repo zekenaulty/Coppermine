@@ -1,7 +1,7 @@
 """#389: a dedicated server's industrial mode, seen in a separate client's JEI and in actual crafting.
 
 python scenarios/server_profile_jei.py --client runs/qa-client-NAME --server runs/qa-server-NAME --digest DIGEST
-                                       --evidence EVIDENCE_DIR --phase PHASE [--heap 3G]
+                                       --evidence EVIDENCE_DIR --phase PHASE [--heap 2G]
 Needs a server from `coppermine_client.py prepare-server NAME --level-type minecraft:flat` and a client prepared with
 --user and launched. The scenario starts the server from DIGEST if it isn't answering. Run the phases in order:
   normal  The server's first start, on Normal. The client joins and records the baseline.
@@ -324,7 +324,7 @@ def main():
     parser.add_argument("--digest")
     parser.add_argument("--evidence", required=True)
     parser.add_argument("--phase", required=True, choices=GAME_PHASES + ["sheet", "unbind"])
-    parser.add_argument("--heap", default="3G")
+    parser.add_argument("--heap", default=coppermine_client.SERVER_HEAP, help="the server's heap cap for restarts")
     args = parser.parse_args()
     if args.phase == "sheet":
         sheet(args.evidence)

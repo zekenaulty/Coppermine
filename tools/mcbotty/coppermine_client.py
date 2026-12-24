@@ -19,6 +19,7 @@ python coppermine_client.py prepare-server NAME --eula-file FILE [--port PORT] [
     --eula-file is the operator's already accepted Minecraft EULA file, copied as it is; this tool never accepts it.
 python coppermine_client.py launch-server NAME DIGEST [--log FILE] [--offline] [--heap SIZE]
     Run that staged jar in runs/qa-server-NAME through runServer -PqaServer=NAME. Blocks until the server stops.
+    --heap caps the server's Java heap, 2G unless given: enough for one player (#389). Two-player runs pass 3G.
 
 prepare and prepare-server delete only folders they made themselves, which carry a marker file. Played worlds in
 runs/coppermine-client and runs/coppermine-server are never used. launch always turns on the bridge's process-local
@@ -270,6 +271,7 @@ def set_packs(name, packs, root=ROOT):
 
 
 CLIENT_HEAP = "4G"  # the owner's default for every QA client
+SERVER_HEAP = "2G"  # the owner's default for a one-player QA server; #389 measured a live set under 0.85 GB
 
 
 def heap_size(text):
@@ -351,7 +353,7 @@ def main(argv):
     p.add_argument("digest")
     p.add_argument("--log")
     p.add_argument("--offline", action="store_true")
-    p.add_argument("--heap", help="Java heap cap, such as 3G")
+    p.add_argument("--heap", default=SERVER_HEAP, help=f"Java heap cap, such as 3G (default {SERVER_HEAP})")
     args = parser.parse_args(argv)
 
     if args.cmd == "build":
