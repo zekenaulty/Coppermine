@@ -121,7 +121,7 @@ Recorded by `belt_carry.py` on `b2a900e4`'s code, on the Workbench and on the lo
 | [#535](https://github.com/zekenaulty/Coppermine/issues/535) | 7, 17 |
 | [#536](https://github.com/zekenaulty/Coppermine/issues/536) | 2, 16, 18, 19 and the belt opened from the hand |
 
-#533, #534 and #535 are fixed. Finding 13 and the cut "From block" label were fixed under #484 (`labels-fixed-scale2`, `labels-fixed-scale3`). Finding 10 waits for owner question 4.
+#533, #534 and #535 are fixed. #536 made right-click take half everywhere; the gesture table above shows the build before it ([after](../belt-right-click-536/README.md)). Finding 13 and the cut "From block" label were fixed under #484 (`labels-fixed-scale2`, `labels-fixed-scale3`). Finding 10 waits for owner question 4.
 
 ### Reasons for refusals (#534)
 
