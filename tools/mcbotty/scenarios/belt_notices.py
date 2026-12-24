@@ -10,6 +10,7 @@ those; the script itself judges the chat lines and that no refused item moved.
   open     N4 Shift-clicks the worn belt: it stays
   full     N5 stores a new kind into a full belt with the storage key: it stays in the bag
            N6 presses + Belt with it: it stays on the cursor
+           N7 shows the Request page for a sheet the full belt has no room for
   request  Q2 orders a sheet, then looks at the Request page while the order book is full
 """
 import argparse
@@ -108,9 +109,11 @@ def main():
     close(session)
 
     # Fill every cell but the last three with one of each kind, then dock a press and fill the rest.
-    command(session, "clear @s", "item replace entity @s hotbar.1 with coppermine:press_golem")
+    command(session, "clear @s", "item replace entity @s hotbar.1 with coppermine:press_golem",
+            "item replace entity @s hotbar.2 with minecraft:iron_ingot 5")
     inventory_key(session)
     dock(session)
+    store(session, holding(session, "minecraft:iron_ingot")[0])
     close(session)
     names = kinds(session, 96)
     for start in range(0, len(names), 27):
@@ -138,6 +141,20 @@ def main():
     time.sleep(0.4)
     report["full"] = {"filled": report["filled"][-1][1] > 0, "bag": bag(session, COAL)}
     report["full"]["pass"] = report["full"]["filled"] and report["full"]["bag"] == 12
+
+    command(session, "clear @s", "item replace entity @s hotbar.2 with create:iron_sheet")
+    inventory_key(session)
+    press(session, "Request")
+    time.sleep(0.5)
+    sheet = slot_at(session, holding(session, "create:iron_sheet")[0])
+    click(session, *sheet)
+    ghost = next(w for w in session.widgets() if mcbotty.label_of(w) == "Quantity")
+    click(session, ghost["x"] - 14, ghost["y"] + 2)
+    click(session, *sheet)
+    time.sleep(1.2)
+    session.act("room", "mouse", "move", "--x", 4, "--y", 340)
+    frame(session, "N7-no-room")
+    close(session)
 
     station(session, "project_table")
     fit(session, report, BASE)

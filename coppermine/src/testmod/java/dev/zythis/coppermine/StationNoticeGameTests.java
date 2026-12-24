@@ -109,14 +109,47 @@ public final class StationNoticeGameTests {
             h.assertTrue(open.actionable() && open.verdict().startsWith("Ready"), "room for a sheet: " + open.verdict());
             fill(table);
             var full = WorkshopRequest.explain(level, table, sheet, 1, 0);
-            h.assertTrue(full.actionable() && full.verdict().startsWith("No room for Iron Sheet"), "no room for a sheet: " + full.verdict());
-            // Five sheets use up the ingots, which frees their cell.
-            var frees = WorkshopRequest.explain(level, table, sheet, 5, 0);
-            h.assertTrue(frees.actionable() && frees.verdict().startsWith("Ready"), "the ingots' own cell: " + frees.verdict());
+            h.assertTrue(full.actionable() && full.verdict().equals("No room in belt · waits for space"), "no room for a sheet: " + full.verdict());
+            // Five sheets would use up the ingots, but the first has to be delivered while four remain.
+            var five = WorkshopRequest.explain(level, table, sheet, 5, 0);
+            h.assertTrue(five.actionable() && five.verdict().equals("No room in belt · waits for space"), "five sheets: " + five.verdict());
             h.assertTrue(WorkshopRequest.submit(p, table, sheet, 1).order() > 0, "order refused");
             var queued = WorkshopRequest.explain(level, table, sheet, 1, 0);
             h.assertTrue(!queued.actionable() && queued.rows().isEmpty() && queued.verdict().contains("One order at a time"),
                 "full book: " + queued.verdict());
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 500)
+    public static void aFullBeltOrderWaitsWithoutLosingAnything(GameTestHelper h) { fullBeltOrder(h, 5, false); }
+
+    @GameTest(template = "test_room", timeoutTicks = 500)
+    public static void aFullBeltOrderUsesTheCellItsIngredientFrees(GameTestHelper h) { fullBeltOrder(h, 1, true); }
+
+    /** Run the order, so the verdict is checked against what the press really does. */
+    private static void fullBeltOrder(GameTestHelper h, int ingots, boolean fits) {
+        var work = BeltGolemGameTests.workshop(h);
+        var p = work.player();
+        var table = work.table();
+        var sheet = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("create:iron_sheet")));
+        table.depositDrawer(-1, new ItemStack(Items.IRON_INGOT, ingots), false);
+        fill(table);
+        h.assertTrue(work.docks.mount(-1, 0, new ItemStack(ProcessGolemContent.PRESS_ITEM.get())), "no press");
+        h.startSequence().thenExecuteFor(10, () -> BeltWorkshop.tick(p)).thenExecute(() -> {
+            var plan = WorkshopRequest.explain(p.serverLevel(), table, sheet, ingots, 0);
+            h.assertTrue(plan.actionable() && plan.verdict().startsWith(fits ? "Ready" : "No room"), ingots + " sheets: " + plan.verdict());
+            h.assertTrue(WorkshopRequest.submit(p, table, sheet, ingots).order() > 0, "order refused");
+        }).thenExecuteFor(300, () -> BeltWorkshop.tick(p)).thenExecute(() -> {
+            int made = table.countItem(sheet.getItem()), left = table.countItem(Items.IRON_INGOT);
+            if (fits) {
+                h.assertTrue(made == 1 && left == 0 && table.coordinator().size() == 0, "one sheet: made " + made + ", left " + left);
+                return;
+            }
+            h.assertTrue(made == 0 && left == 4 && table.coordinator().size() == 1, "waiting order: made " + made + ", left " + left);
+            table.withdrawDrawer(ProjectTableEntity.GRID + 1, 1, false);
+        }).thenExecuteFor(fits ? 1 : 150, () -> BeltWorkshop.tick(p)).thenExecute(() -> {
+            int made = table.countItem(sheet.getItem()), left = table.countItem(Items.IRON_INGOT);
+            h.assertTrue(made > 0 && (fits || made + left >= 4), "after making room: made " + made + ", left " + left);
         }).thenSucceed();
     }
 }

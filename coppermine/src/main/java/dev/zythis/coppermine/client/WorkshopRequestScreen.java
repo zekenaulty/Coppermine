@@ -259,8 +259,8 @@ public final class WorkshopRequestScreen extends StationInventoryScreen<Workshop
         }
         if (rows.isEmpty() && !target.isEmpty())
             StationUi.line(g, font, Component.literal("Checking…"), LIST_X + 4, LIST_Y + 4, 200, StationUi.PANEL_TEXT);
-        int tone = data.getBoolean("Actionable") ? StationUi.SUCCESS
-            : verdict.startsWith("Missing") ? StationUi.WARNING : target.isEmpty() ? StationUi.PANEL_TEXT : 0xffe0806c;
+        int tone = verdict.startsWith("Missing") || verdict.startsWith("No room") ? StationUi.WARNING
+            : data.getBoolean("Actionable") ? StationUi.SUCCESS : target.isEmpty() ? StationUi.PANEL_TEXT : 0xffe0806c;
         StationUi.line(g, font, Component.literal(verdict), 9, 133, 218, tone);
     }
 

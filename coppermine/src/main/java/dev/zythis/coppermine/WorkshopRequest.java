@@ -114,17 +114,18 @@ final class WorkshopRequest {
         walk.inputs(recipe.inputs(), runs, 1);
         if (recipe.producer() != null) walk.fluids(recipe.producer().fluids(), runs, 1);
         var plan = verdict(goal, count, chosen, walk, crew);
-        return plan.actionable() && noRoom(table, goal, walk.rows)
-            ? new Plan(goal, count, chosen, plan.rows(), true, "No room for " + name + " in this belt. The order waits until there is.") : plan;
-    }
-
-    /**
-     * A belt's crew delivers only to its supplies, so a full belt stalls the order. One that uses up an ingredient's
-     * last items frees their cell. Placed crews can also reach nearby storage, so nothing is said for them.
-     */
-    private static boolean noRoom(ProjectTableEntity table, ItemStack goal, List<Row> rows) {
-        return table.portable() && !table.depositDrawer(-1, goal.copyWithCount(1), true).isEmpty()
-            && rows.stream().noneMatch(r -> r.status == Status.STOCK && table.countItem(r.item.getItem()) <= r.need);
+        if (!plan.actionable() || !table.portable() || table.depositDrawer(-1, goal.copyWithCount(1), true).isEmpty()) return plan;
+        // A belt's crew delivers only to its supplies, one run at a time, so only what the first run uses up makes
+        // room. Placed crews can also reach nearby storage, so nothing is said for them.
+        var first = new Walk(level, table, plant, book, crew, knowledge);
+        first.path.add(goal.getItem());
+        first.inputs(recipe.inputs(), 1, 1);
+        if (first.rows.stream().anyMatch(r -> r.depth == 1 && r.status == Status.STOCK && table.countItem(r.item.getItem()) <= r.need))
+            return plan;
+        // Steps made on the way can free a cell of their own, so those orders only may wait.
+        boolean steps = first.rows.stream().anyMatch(r -> r.status == Status.MAKE);
+        return new Plan(goal, count, chosen, plan.rows(), true,
+            "No room in belt · " + (steps ? "may wait" : "waits") + " for space");
     }
 
     private static Plan refused(ItemStack goal, int count, ResourceLocation recipe, String why) {
