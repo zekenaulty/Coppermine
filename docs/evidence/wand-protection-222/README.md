@@ -14,6 +14,10 @@ McBotty used the wand as a survival player who isn't an operator, on a dedicated
 
 [frames.webp](frames.webp) has the four protected cases, before and after each click. [report.json](report.json) has every reading, from a rerun that also read the player's XP and Building's reserve ledger. The reserve paid nothing back in any case, so the bricks spent are exactly the bricks built. The frames are from the run before it, which gave the same counts. An earlier run, in which the claim hadn't been made and spawn protection was off, built all five blocks in every case, so the refusals come from the protection.
 
-**The preview doesn't know about protection.** It outlines all five spots even where the server will refuse them. In a claim, FTB says "Interaction prevented here by claim protection!". Under spawn protection the refused click says nothing.
+**The preview didn't know about protection** in that build. It outlined all five spots even where the server would refuse them. In a claim, FTB says "Interaction prevented here by claim protection!". Under spawn protection the refused click says nothing.
+
+## With the preview fixed
+
+The preview now asks the server which spots it would refuse and leaves them out. The same scenario, with the fixed jar on both sides, built and charged exactly as before ([report-preview-fixed.json](report-preview-fixed.json)). [preview-fixed.webp](preview-fixed.webp) compares the outlines before each click: three at both edges, none inside protected land. They come back once the claim is released.
 
 Only Line mode was tried. The other modes go through the same check for each block.

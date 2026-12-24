@@ -145,7 +145,7 @@ As of `0794fe58` (December 24), the cloud session that took over from the deskto
 - **#482:** filtered views, page boundaries and networked resync.
 - **#397:** frustum, arch, torus, dome and helix (#528, #529).
 - **#250:** clicks timed with added delay. Project Table page turns no longer wait for the server (#530). Alt-click and the crafting result still do.
-- **#222:** the Builder's Wand against claims and spawn protection. Its preview still outlines spots that protection will refuse.
+- **#222:** the Builder's Wand against claims and spawn protection. Its preview leaves out spots that protection will refuse.
 
 ### Next
 

@@ -107,7 +107,25 @@ public final class BuildersWandClient {
         graphics.drawString(mc.font, text, (graphics.guiWidth() - mc.font.width(text)) / 2, graphics.guiHeight() - 98, color, true);
     }
 
-    /** Outlines where the next click would build: copper while stock lasts, red past it. */
+    private static net.minecraft.client.multiplayer.ClientLevel askedIn;
+    private static List<BlockPos> asked = List.of();
+    private static long askedAt;
+
+    /** Asks the server about a new plan at most every other tick, and about the same one once a second in case a claim changed. */
+    private static void ask(net.minecraft.client.multiplayer.ClientLevel level, List<BlockPos> plan) {
+        if (level != askedIn) {
+            BuildersWandContent.RefusedSpots.forget();
+            askedIn = level;
+            asked = List.of();
+        }
+        long waited = level.getGameTime() - askedAt;
+        if (waited >= 0 && waited < (plan.equals(asked) ? 20 : 2)) return;
+        asked = List.copyOf(plan);
+        askedAt = level.getGameTime();
+        PacketDistributor.sendToServer(new BuildersWandContent.AskSpots(asked));
+    }
+
+    /** Outlines where the next click would build, leaving out spots the server refuses: copper while stock lasts, red past it. */
     @SubscribeEvent static void preview(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         var mc = Minecraft.getInstance();
@@ -117,6 +135,9 @@ public final class BuildersWandClient {
         var block = BuildersWand.selected(wand);
         if (block.isEmpty()) return;
         List<BlockPos> plan = BuildersWand.plan(mc.level, wand, hit.getBlockPos(), hit.getDirection(), mc.player);
+        if (plan.isEmpty()) return;
+        ask(mc.level, plan);
+        plan.removeIf(BuildersWandContent.RefusedSpots::contains);
         if (plan.isEmpty()) return;
         long stock = ready(block);
         var camera = event.getCamera().getPosition();
