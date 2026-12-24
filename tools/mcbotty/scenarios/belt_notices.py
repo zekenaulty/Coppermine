@@ -6,7 +6,7 @@ those; the script itself judges the chat lines and that no refused item moved.
   fit      crouch-use a Resonant Belt Magnet and an Industrial Storage Matrix with the refinery belt in the offhand:
            each refusal names the next step, not a fitted table
   tabs     N1 hovers the grey Production tab, N2 a grey tab while carrying a log
-  belt     N3 clicks the worn belt while carrying another belt: neither moves
+  belt     N3 clicks the worn belt while carrying another belt: they swap (#544), and swapping again restores the first
   open     N4 Shift-clicks the worn belt: it stays
   full     N5 stores a new kind into a full belt with the storage key: it stays in the bag
            N6 presses + Belt with it: it stays on the cursor
@@ -95,11 +95,24 @@ def main():
     frame(session, "N2-carrying")
     close(session)
     inventory_key(session)
+    before = session.screen_class()
     click(session, *slot_at(session, holding(session, BELT)[0]))
     click(session, *worn_slot(session))
+    time.sleep(0.6)
     frame(session, "N3-swap")
+    after = session.screen_class()
     close(session)
-    report["belt"] = {"bag": bag(session, BELT), "pass": bag(session, BELT) == 1}
+    row = {"screens": [before, after], "bag": bag(session, BELT)}
+    inventory_key(session)
+    row["screens"].append(session.screen_class())
+    frame(session, "N3-new-belt")
+    click(session, *slot_at(session, holding(session, BELT)[0]))
+    click(session, *worn_slot(session))
+    time.sleep(0.6)
+    close(session)
+    row["pass"] = (row["bag"] == bag(session, BELT) == 1
+                   and [name.split(".")[-1] for name in row["screens"]] == ["ProjectTableScreen", "InventoryScreen", "BeltScreen"])
+    report["belt"] = row
     inventory_key(session)
     keys(session, "down", "shift")
     click(session, *worn_slot(session))

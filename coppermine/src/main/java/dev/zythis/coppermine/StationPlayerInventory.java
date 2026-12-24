@@ -247,17 +247,26 @@ public final class StationPlayerInventory {
     public boolean locked(Slot slot){return hostLocked(slot)&&!wornBelt(slot);}
     private boolean nativeLocked(Slot slot){return slot!=liftingBelt&&hostLocked(slot);}
 
-    /** Native removal retains Curios/armor validation, callbacks and the returned cursor stack. */
+    /**
+     * Native removal retains Curios/armor validation, callbacks and the returned cursor stack. Another belt on the
+     * cursor takes the empty slot, and the worn one replaces it on the cursor (#544).
+     */
     private void liftWornBelt(Slot slot,Player player){
         if(player!=owner||!player.isAlive()||player.isSpectator()||player.containerMenu!=menu
-                ||!menu.stillValid(player)||!menu.getCarried().isEmpty()||!player.inventoryMenu.getCarried().isEmpty())return;
+                ||!menu.stillValid(player)||!player.inventoryMenu.getCarried().isEmpty())return;
+        var incoming=menu.getCarried();
+        if(!incoming.isEmpty()&&(!incoming.is(BeltContent.BELT.get())||incoming.getCount()!=1))return;
         var belt=slot.getItem();boolean closesHost=hostLocked(slot);
         liftingBelt=slot;
         try{
-            if(!slot.mayPickup(player))return;
+            if(!slot.mayPickup(player)||!incoming.isEmpty()&&!slot.mayPlace(incoming))return;
             if(player instanceof ServerPlayer server)BeltWorkshop.flushForRemoval(server,belt);
             var taken=slot.safeTake(1,1,player);
             if(taken.isEmpty())return;
+            if(!incoming.isEmpty()){
+                if(!slot.mayPlace(incoming)){slot.setByPlayer(taken);return;} // Nothing else has seen the slot empty yet.
+                slot.setByPlayer(incoming);
+            }
             menu.setCarried(taken);
             if(player instanceof ServerPlayer server){
                 BeltWorkshop.retireAfterRemoval(server,belt);
@@ -446,7 +455,7 @@ public final class StationPlayerInventory {
         if(index>=0&&(index>=menu.slots.size()||!menu.getSlot(index).isActive()))return true;
         if(index>=0&&type==ClickType.PICKUP&&(button==0||button==1)&&wornBelt(menu.getSlot(index))){
             var carried=menu.getCarried();
-            if(!carried.isEmpty())StationNotice.send(owner,carried.is(BeltContent.BELT.get())?StationNotice.Kind.SWAP_BELT:StationNotice.Kind.CURSOR_FULL);
+            if(!carried.isEmpty()&&!carried.is(BeltContent.BELT.get()))StationNotice.send(owner,StationNotice.Kind.CURSOR_FULL);
             liftWornBelt(menu.getSlot(index),player);return true;
         }
         if(index>=0&&hostLocked(menu.getSlot(index))){
