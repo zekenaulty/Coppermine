@@ -1,0 +1,52 @@
+{
+ "bank": {
+  "seen": [
+   "Stop bank",
+   "Start bank",
+   "Stop bank"
+  ],
+  "pass": true
+ },
+ "conduit screen": {
+  "screen": "dev.zythis.coppermine.client.ConduitScreen",
+  "pass": true
+ },
+ "face": {
+  "seen": [
+   "Whole face: open",
+   "Whole face: closed",
+   "Whole face: open"
+  ],
+  "pass": true
+ },
+ "shaft": {
+  "seen": [
+   "Shaft \u00b7 North \u00b7 cut \u00b7 0.0 RPM",
+   "Shaft \u00b7 North \u00b7 linked \u00b7 0.0 RPM",
+   "Shaft \u00b7 North \u00b7 cut \u00b7 0.0 RPM"
+  ],
+  "pass": true
+ },
+ "companion screen": {
+  "screen": "dev.zythis.coppermine.client.CompanionScreen",
+  "pass": true
+ },
+ "packing": {
+  "seen": [
+   "Start packing",
+   "Stop packing",
+   "Start packing"
+  ],
+  "pass": true
+ },
+ "garden": {
+  "pass": null,
+  "seen": [],
+  "why": "missing or grey"
+ },
+ "mining": {
+  "pass": null,
+  "seen": [],
+  "why": "missing or grey"
+ }
+}

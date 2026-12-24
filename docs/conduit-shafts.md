@@ -2,7 +2,7 @@
 
 Place a conduit against a facing Create shaft or another fitted conduit. New player-placed segments follow adjacent shafts through loaded blocks, one hop per tick. An undriven line sits still. Old saved settings stay in place.
 
-Open the port map with the Omni Tool. Click **Shaft** for one end or Shift-click for both ends of an axis. The first manual change pins that block’s configuration, even if you turn every shaft off. The gold line marks each coupled end. Hover **Shaft** to check the selected face’s signed RPM or an overload warning. Closing an entire arm pauses all its domains and preserves its fitting for reopening.
+Open the port map with the Omni Tool. Click **Link shaft** or **Cut shaft** for one end, or Shift-click for both ends of an axis. The first manual change pins that block’s configuration, even if you turn every shaft off. The gold line marks each coupled end. Hover the button to check the selected face’s signed RPM or an overload warning. Closing an entire arm pauses all its domains and preserves its fitting for reopening.
 
 ## Turning and splitting a drive
 

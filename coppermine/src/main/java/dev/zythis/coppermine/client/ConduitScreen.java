@@ -130,7 +130,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         clear=button(274,GHOST_Y,18,ConduitMenu.CLEAR,ConduitIcons.Icon.CLEAR);
         paletteInfo=addRenderableWidget(new InfoBadge(leftPos+8,topPos+161,53,47,ConduitIcons.Icon.HELP,"Samples","Copy only"));
         heatInfo=addRenderableWidget(new InfoBadge(leftPos+240,topPos+161,52,27,ConduitIcons.Icon.HEAT,"Heat","Shared"));
-        shaft=button(240,191,52,ConduitMenu.SHAFT,null);
+        shaft=button(237,191,57,ConduitMenu.SHAFT,null);
         refresh();
     }
 
@@ -265,7 +265,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             String state=faces[i].closed?"Closed to all transport":extra?"Block faces configured":inputPaused(p)?"Output on, input paused":p.active()?
                 (p.insert&&p.extract?"Both directions":p.insert?"To block":"From block"):"Off for "+menu.domain().label().toLowerCase(java.util.Locale.ROOT);
             faces[i].state("",FACES[i]+" · "+neighbors[i]+" · "+state,FACES[i]+" face. "+state+".\n"+
-                (faces[i].closed?"Select this face, then click Closed to reopen it.":
+                (faces[i].closed?"Select this face, then click Open to reopen it.":
                     faces[i].connected?"A conduit or active connection is attached.":"No active arm is attached."),i==menu.face);
         }
         for(int i=0;i<4;i++)tabs[i].state(TABS[i],i==3?"Redstone ports":TABS[i]+" ports",
@@ -281,7 +281,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 redstone?"Read this block's redstone into a colour channel.":"Pull "+menu.domain().label().toLowerCase(java.util.Locale.ROOT)+" from the block.")+
             "\nClick to turn "+(redstone?"input ":"extraction ")+(port.extract?"off":"on")+".",port.extract&&!paused);
         faceOpen.icon=closed?ConduitIcons.Icon.CLOSED:ConduitIcons.Icon.OPEN;
-        faceOpen.state(closed?"Closed":"Open","Whole face: "+(closed?"closed":"open"),
+        faceOpen.state(closed?"Open":"Close","Whole face: "+(closed?"closed":"open"),
             (closed?"Click to reopen this face, including heat.":"Click to disconnect this face, including heat.")+
             "\nIts neighbour's facing conduit end changes too.",!closed);
         boolean transparent=menu.conduit.getBlockState().getValue(CopperlineConduitBlock.TRANSPARENT);
@@ -356,9 +356,9 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         shaft.visible=!editing;
         shaft.active=!closed;
         String speedLabel=menu.conduit.isOverStressed()?"Overstressed":menu.conduit.shaftSpeed(menu.side())+" RPM";
-        shaft.state(coupled?"Shaft on":"Shaft off","Shaft · "+FACES[menu.face]+" · "+speedLabel,
+        shaft.state(coupled?"Cut shaft":"Link shaft","Shaft · "+FACES[menu.face]+" · "+(coupled?"linked · ":"cut · ")+speedLabel,
                 closed?"Reopen this arm to change its shaft.":
-                "Click to toggle this end. Shift-click for both ends. Fit another axis for a 1:1 bevel turn. Conflicting drives can break blocks.",coupled);
+                "Click to "+(coupled?"cut":"link")+" this end. Shift-click for both ends. Fit another axis for a 1:1 bevel turn. Conflicting drives can break blocks.",coupled);
         heatInfo.detail("Heat: shared automatically","Heat flows automatically across open connected faces. It has no separate insert or extract switches.\n"+
             "Closing a whole face also disconnects heat."+(menu.conduit.telemetry().isEmpty()?"":"\n\n"+menu.conduit.telemetry()));
     }

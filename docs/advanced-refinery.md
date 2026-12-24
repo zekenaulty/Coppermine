@@ -102,7 +102,7 @@ place. See [station item sides](station-item-sides.md).
 
 ## Water Engines
 
-Crouch-right-click the refinery with a self-contained water mill to install one. It has a rack for each Advanced and Industrial mill, standard and heavy, with room for **16 of each type**. Open **Engines** to see what is fitted, eject a mill, switch the bank off, reverse it, or select its gearbox speed. Removing a mill returns its original item, including its own speed setting. The first mill supplies the initial setting for the bank.
+Crouch-right-click the refinery with a self-contained water mill to install one. It has a rack for each Advanced and Industrial mill, standard and heavy, with room for **16 of each type**. Open **Engines** to see what is fitted, eject a mill, start or stop the bank, reverse it, or select its gearbox speed. Removing a mill returns its original item, including its own speed setting. The first mill supplies the initial setting for the bank.
 
 The engines pay the refinery’s own stress load and send spare capacity to the horizontal and bottom shafts. They can run the shafts before you fill the process reservoirs. Use a lower gear for a high-stress installation or fit more engines. The bank keeps its total SU across gear changes. A 4 RPM gear is available to an all-heavy bank; standard mills start at 8 RPM. An opposing external drive leaves the internal clutch open until the drives agree or the external source goes away. The engine switch controls generation separately from the plant’s redstone processing pause.
 
