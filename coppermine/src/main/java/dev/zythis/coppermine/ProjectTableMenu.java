@@ -809,16 +809,19 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
                 :matching&&index==lastStoredSlot&&now-lastStoredAt<=STORE_MATCHING_WINDOW?lastStored:ItemStack.EMPTY;
         if(like.isEmpty())return false;
         clearGroupDrag();resetQuickCraft();
-        boolean moved=false;
+        boolean moved=false;var left=ItemStack.EMPTY;
         for(int i=matching?PLAYER:index;i<(matching?END_PLAYER:index+1);i++){
             var source=getSlot(i);
             if(!source.isActive()||!source.mayPickup(p)||!source.hasItem()||!ItemStack.isSameItemSameComponents(source.getItem(),like))continue;
             var stack=source.getItem();
-            if(!storeInDrawer(stack))continue;
+            boolean stored=storeInDrawer(stack);
+            if(!stack.isEmpty())left=stack;
+            if(!stored)continue;
             if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
             source.onTake(p,stack);moved=true;
         }
         lastStored=matching||!moved?ItemStack.EMPTY:like;lastStoredSlot=matching||!moved?-1:index;lastStoredAt=now;
+        StationNotice.leftOver(p,left);
         if(moved)broadcastChanges();
         return moved;
     }

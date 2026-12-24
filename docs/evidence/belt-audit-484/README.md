@@ -109,6 +109,19 @@ Existing scenarios on the same build: `belt_store_all` and `project_find_memory`
 
 Finding 13 has no issue yet, because its cause isn't traced. Finding 10 waits for owner question 4.
 
+### Reasons for refusals (#534)
+
+`belt_notices.py` ran on `c4b634cd` at GUI scale 2 and passed. The bridge can't read drawn text, so these frames show the wording:
+
+| Frame | Shows |
+| --- | --- |
+| `N1-production.webp` | The grey Production tab names the part it needs |
+| `N2-carrying.webp` | A grey tab says to put the carried item down |
+| `N3-swap.webp`, `N4-open.webp` | Clicking the worn belt with another belt, and Shift-clicking it |
+| `N5-full.webp`, `N6-insert.webp` | Storing into a full belt with the storage key and with + Belt |
+| `N7-no-room.webp` | A request whose result has no room in the belt |
+| `N8-full-book.webp` | The Request page with a full order book. `Q2-after-order.webp` shows it before the fix |
+
 ## Owner questions
 
 1. Should Escape put a carried belt stack back in its belt cell before dropping it?

@@ -256,7 +256,7 @@ public final class BeltContent {
         return "Fitted " + fitting.getHoverName().getString() + " to your Work Belt.";
     }
 
-    private static int magnetTier(ItemStack stack) {
+    static int magnetTier(ItemStack stack) {
         if (stack.is(MAGNET.get())) return 1;
         if (stack.is(FOCUSED.get())) return 2;
         return stack.is(RESONANT.get()) ? 3 : 0;
@@ -275,7 +275,7 @@ public final class BeltContent {
         if (player instanceof ServerPlayer server && table.canOpen(server) && server.canInteractWithBlock(event.getPos(), 0)
                 && IntegrationContent.mayModify(server, event.getPos(), event.getHand())) {
             if(BeltWorkshop.requiresModule(fitting)&&!table.hasModule(StationModule.TOOLMAKING))
-                Copperline.say(server,"Fit a Toolmaking Module to this station before installing refinery equipment.");
+                Copperline.say(server,"The station you clicked needs its own Toolmaking Module first. Empty your offhand to fit one to it.");
             else {
                 var belt=player.getOffhandItem();
                 int used=BeltWorkshop.fitting(fitting)||BeltWorkshop.hasTable(read(belt))
@@ -284,7 +284,7 @@ public final class BeltContent {
                 var name=fitting.getHoverName().getString(); // before consume: an emptied stack reads "Air" (#492)
                 if(used>0)fitting.consume(used,player);
                 Copperline.say(server,used>0?"Fitted "+name+" to your Work Belt."
-                        :"Fit a drawer or Project Table first. Check upgrade order, available sockets and existing workshop contents.");
+                        :BeltWorkshop.refusal(belt,fitting,server));
             }
         }
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));

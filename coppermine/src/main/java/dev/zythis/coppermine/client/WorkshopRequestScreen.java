@@ -250,11 +250,17 @@ public final class WorkshopRequestScreen extends StationInventoryScreen<Workshop
             StationUi.line(g, font, Component.literal(text), x, y, LIST_X + LIST_W - 8 - w - x - 4, color(row.status));
             g.drawString(font, right, LIST_X + LIST_W - 8 - w, y, color(row.status), false);
         }
+        String verdict = data.getString("Verdict");
+        // No steps with a verdict is an answer, such as a full order book: give it the whole panel (#534).
+        boolean refused = rows.isEmpty() && !target.isEmpty() && !verdict.isEmpty();
+        if (refused) {
+            g.drawWordWrap(font, Component.literal(verdict), LIST_X + 4, LIST_Y + 4, LIST_W - 12, 0xffe0806c);
+            return;
+        }
         if (rows.isEmpty() && !target.isEmpty())
             StationUi.line(g, font, Component.literal("Checking…"), LIST_X + 4, LIST_Y + 4, 200, StationUi.PANEL_TEXT);
-        String verdict = data.getString("Verdict");
-        int tone = data.getBoolean("Actionable") ? StationUi.SUCCESS
-            : verdict.startsWith("Missing") ? StationUi.WARNING : target.isEmpty() ? StationUi.PANEL_TEXT : 0xffe0806c;
+        int tone = verdict.startsWith("Missing") || verdict.startsWith("No room") ? StationUi.WARNING
+            : data.getBoolean("Actionable") ? StationUi.SUCCESS : target.isEmpty() ? StationUi.PANEL_TEXT : 0xffe0806c;
         StationUi.line(g, font, Component.literal(verdict), 9, 133, 218, tone);
     }
 
