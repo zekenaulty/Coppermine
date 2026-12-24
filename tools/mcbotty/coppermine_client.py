@@ -181,12 +181,15 @@ def run_version(root=ROOT):
 
 def build(revision, offline, root=ROOT):
     """Build one revision and stage it where -PcopperPlay looks. Returns its record for blind.seal."""
+    # Resolve names such as HEAD here: inside the build tree they would mean its own last checkout.
+    wanted = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", f"{revision}^{{commit}}"], check=True,
+                            capture_output=True, text=True).stdout.strip()
     tree = root / ".local/mcbotty/build-tree"
     if tree.exists():
         # The build tree is McBotty's own; generated files left by the last build must not block the checkout.
-        subprocess.run(["git", "-C", str(tree), "checkout", "-q", "-f", "--detach", revision], check=True)
+        subprocess.run(["git", "-C", str(tree), "checkout", "-q", "-f", "--detach", wanted], check=True)
     else:
-        subprocess.run(["git", "-C", str(root), "worktree", "add", "-q", "--detach", str(tree), revision], check=True)
+        subprocess.run(["git", "-C", str(root), "worktree", "add", "-q", "--detach", str(tree), wanted], check=True)
     commit = subprocess.run(["git", "-C", str(tree), "rev-parse", "HEAD"], check=True, capture_output=True,
                             text=True).stdout.strip()
     # A revision with different locks would compile against its own mods but run with this checkout's.

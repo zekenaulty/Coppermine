@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.StructureCheckResult;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.phys.AABB;
@@ -65,6 +66,25 @@ final class NearbyVanillaVillages {
                 }
         }
         return List.copyOf(nearest);
+    }
+
+    /**
+     * Whether a village could start in this chunk, by Minecraft's own check for /locate: the same biome and placement
+     * test generation uses, without generating the chunk. False means generation can't put one there. True is not a
+     * promise, so the caller must still load the chunk and read its start. A saved chunk's own record is used instead.
+     */
+    static boolean possible(ServerLevel level, ChunkPos origin) {
+        var state = level.getChunkSource().getGeneratorState();
+        for (var holder : state.possibleStructureSets()) {
+            var set = holder.value();
+            if (!(set.placement() instanceof RandomSpreadStructurePlacement placement)
+                    || set.structures().stream().noneMatch(entry -> entry.structure().is(StructureTags.VILLAGE))
+                    || !placement.isStructureChunk(state, origin.x, origin.z)) continue;
+            for (var entry : set.structures())
+                if (entry.structure().is(StructureTags.VILLAGE) && level.structureManager().checkStructurePresence(origin,
+                        entry.structure().value(), placement, false) != StructureCheckResult.START_NOT_PRESENT) return true;
+        }
+        return false;
     }
 
     /** Resolve only an already loaded, bounded native start carrying Minecraft's village tag. */
