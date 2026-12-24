@@ -130,7 +130,7 @@ Finding 13 has no issue yet, because its cause isn't traced. Finding 10 waits fo
 | Requests | `WorkshopRequestGameTests` covers ready, short and refused | **A full order book, and no room for the result** |
 | Personal section on each screen | `StationPlayerInventoryGameTests` in part | `belt_reach.py` now records it for every screen it reaches |
 
-No GameTest was added. A test for the Item sides or full-order-book defects would fail until they are fixed, so each belongs with its fix.
+The audit added no GameTest, because a test for either defect would have failed. The Item sides fix brings `itemSidesRefusesEveryGridActionUntilTheWorkbenchReturns`. The full order book still needs one with its fix.
 
 ## Run it again
 
@@ -144,7 +144,7 @@ python3 tools/mcbotty/scenarios/belt_reach.py --game-dir runs/qa-client-NAME --e
 python3 tools/mcbotty/scenarios/belt_gestures.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
 ```
 
-`belt_reach.py` ends in `FAIL 11/12` on this build, because of the Item sides defect. `reach.json` and `gestures.json` hold the recorded runs. The `placed_table` frame of Item sides is `sides-stray`.
+`belt_reach.py` ends in `FAIL 11/12` on this build, because of the Item sides defect. With the #533 fix (commit `ada4fee2`), `placed_table` and `placed_refinery` pass and the buttons come back on the Workbench (`sides-fixed`). The other configurations were not run again. `reach.json` and `gestures.json` hold the recorded runs. The `placed_table` frame of Item sides is `sides-stray`.
 
 ## Not tested
 
