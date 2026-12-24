@@ -995,6 +995,15 @@ def match_mean(image, like):
     return Image.merge("RGBA", bands + [alpha])
 
 
+def alternate_names(path=ALTERNATES):
+    """Every alternative texture alternates.json names, painted or not: the main pack leaves them all out."""
+    path = Path(path)
+    if not path.is_file():
+        return set()
+    return {alt["name"] for texture, entry in json.loads(path.read_text(encoding="utf-8")).items()
+            if not texture.startswith("_") for alt in entry["alternates"]}
+
+
 def write_alternates(out, size, library, sources, path=ALTERNATES):
     """Write each painted alternative texture, its models and the weighted blockstate. Returns the count of
     alternative textures written and the names alternates.json gives (painted or not)."""
@@ -1051,12 +1060,20 @@ def pack(args):
     written = 0
     skipped = []
     variants = {} if getattr(args, "no_variants", False) else variant_bases(library, sources)
-    alternates, alternate_names = (0, set()) if getattr(args, "no_alternates", False) or args.only else \
-        write_alternates(out, args.size, library, sources)
+    if getattr(args, "alternates_addon", False):
+        # The weighted alternatives ship as their own small pack, placed just above the main one: a player who layers
+        # another pack's stone bricks over ours leaves the add-on off instead of getting a patchwork (#504).
+        alternates, _ = write_alternates(out, args.size, library, sources)
+        description = f"Copper & Canvas {args.name}: varied surfaces add-on ({args.size}x), above Copper & Canvas"
+        (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
+                                                    indent=2), encoding="utf-8")
+        print(f"{alternates} weighted alternatives at {args.size} px in {out}")
+        return 0
+    leave_out = alternate_names()  # they belong to the add-on
     for record, path in masters(library, args.only):
         resource = record["resource"]
-        if resource in alternate_names:
-            continue  # written with its weighted blockstate above
+        if resource in leave_out:
+            continue
         if not sources.has(resource) or animated(resource, sources):
             # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
             skipped.append(resource)
@@ -1120,7 +1137,6 @@ def pack(args):
                                                 indent=2), encoding="utf-8")
     print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
           + (f" ({len(variants)} variants share their family's painting)" if variants else "")
-          + (f" ({alternates} weighted alternatives)" if alternates else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
     return 0
 
@@ -1235,7 +1251,8 @@ def main(argv=None):
     p.add_argument("--only", nargs="+")
     p.add_argument("--name", default="pilot")
     p.add_argument("--no-variants", action="store_true", help="paint each near-identical variant from its own master")
-    p.add_argument("--no-alternates", action="store_true", help="leave out the weighted alternatives of alternates.json")
+    p.add_argument("--alternates-addon", action="store_true", help="instead: write only the weighted alternatives of "
+                   "alternates.json, with their models and blockstates, as an add-on pack to place above the main one")
     p = sub.add_parser("review")
     p.add_argument("out")
     p.add_argument("--only", nargs="+")
