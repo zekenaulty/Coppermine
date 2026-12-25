@@ -37,7 +37,7 @@
     },
     "minecraft:block/stonecutter_saw": {
       "part": "cutting wheel sprite",
-      "direction": "Three stacked pale metal saw forms with crisp teeth and bright highlights, separated by transparent space so the blade reads as a moving cutter rather than a solid disc."
+      "direction": "One pale steel saw blade: the upper half of a toothed disc rising from the bottom edge across almost the whole width, small crisp teeth around its curve, a bright cool glint on its face and a darker hub at the bottom middle, with clear space above it."
     },
     "minecraft:block/stonecutter_side": {
       "part": "side body and slot",

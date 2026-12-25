@@ -28,5 +28,20 @@
       "guided": "the enlarged original in its cell is a layout reference only: keep every part, opening and edge where it is, keep its magenta flat, and repaint it from scratch as finely painted art.",
       "layout": "a repeating surface following the layout drawn in flat greys in its cell: the dark lines are joints and each lighter shape is one piece; keep every joint and piece where it is, paint the material into each piece with its own small variations, and let a piece cut by one edge continue on the opposite edge."
     }
+  },
+  "frames": {
+    "about": "Frame sheets (#504, notes/animation-plan.md method 2): the frames of one animated texture painted together, up to twelve to a 4 x 3 sheet, after MazeQuestTileLab's temporal sheets.",
+    "sheet": "Image 1 is a sheet of {count} square cells in a grid of {columns} columns by {rows} rows, numbered left to right and top to bottom, each inside its own flat magenta margin. The cells are the frames of ONE looping animated texture, in the order the game plays them. Paint every cell as the same texture a moment later: one design, palette, brushwork, scale and light in every cell, and only what the game's frames move changes from cell to cell, a little at a time, in the places the game moves it. Nothing crosses from one cell into another, the margins stay flat magenta, and there are no grid lines, labels, numbers or frames.",
+    "appearance": "Each cell's guide is the game's own frame at that moment, and each cell is painted as",
+    "animation": "The painting is already established. Image {master} is its approved first frame, the permanent master: every cell keeps its design, palette, brushwork, scale and light. Image {motion} shows the game's own frames in the matching cells as motion reference only: move what they move, where they move it, painted in the master's hand rather than their blocky look.",
+    "copies": "Cells that are not retained start as copies of the master; change each only as far as its moment needs.",
+    "retained": "retained: an approved frame already painted; keep it exactly as it is.",
+    "first": "the loop's first frame, which sets the painting every other cell follows.",
+    "advance": "the moment after the cell before it.",
+    "loop": "Images {first} and {second} are the loop's opening frames, already painted: the last cell leads naturally back into them, so the loop has no jump.",
+    "whole": "This sheet holds the whole loop: its last cell leads naturally back into its first, so the loop has no jump.",
+    "continue": "The motion carries on past the last cell; its last two cells will open the next sheet.",
+    "tile": "Each cell tiles across its own opposite edges, on its own, like wallpaper.",
+    "timing": "The game shows each frame for {ms} ms; the whole loop lasts {seconds:.1f} seconds."
   }
 }

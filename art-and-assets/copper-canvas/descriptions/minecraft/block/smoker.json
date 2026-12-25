@@ -42,7 +42,7 @@
     },
     "minecraft:block/smoker_front_on": {
       "part": "lit front opening",
-      "direction": "Three stacked lit stages of the same front face, each keeping the pale grey frame and black opening while the interior glows with bright orange fire bars and yellow-hot highlights."
+      "direction": "The same wooden front as the cold face, lit: a pale grey metal hood across the upper middle and, below it, the black firebox filled with short orange and yellow flame tongues rising from a grey grate along its bottom edge, the plank surround unchanged."
     },
     "minecraft:block/smoker_side": {
       "part": "side casing",

@@ -74,6 +74,10 @@
    "standalone": true
   },
   {
+   "object": "create:block/bell_anim",
+   "standalone": true
+  },
+  {
    "object": "create:block/bell_frame",
    "standalone": true
   },
@@ -591,11 +595,18 @@
    "standalone": true
   },
   {
+   "object": "create:block/experience_block"
+  },
+  {
    "object": "create:block/factory_panel",
    "standalone": true
   },
   {
    "object": "create:block/factory_panel_connections",
+   "standalone": true
+  },
+  {
+   "object": "create:block/factory_panel_connections_animated",
    "standalone": true
   },
   {
@@ -1301,6 +1312,10 @@
   },
   {
    "object": "create:block/sail/frame",
+   "standalone": true
+  },
+  {
+   "object": "create:block/saw_reversed",
    "standalone": true
   },
   {

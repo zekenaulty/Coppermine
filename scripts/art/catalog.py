@@ -9,7 +9,9 @@ Every texture ends up in exactly one place:
             stained glass, planks across woods, Create's stone palettes, copper as it weathers). Rebuilt at pack
             time from the painted base.
   derive    a texture a mod composes from pieces of another (Create's *_connected sheets). Rebuilt at pack time.
-  animated  frames with an .mcmeta: waits for the animation profile, left to the game until then.
+  animated  frames with an .mcmeta that no method covers yet (notes/animation-plan.md): left to the game until then.
+            Fixed-light and frame-sheet textures are objects (painted from their first frame, or frame by frame on
+            sheets); rolled machine faces are derived.
 Writes one plan per namespace and folder (minecraft-block.json, ...) and prints the counts. Plans hold object
 entries only, so sheets and layouts are chosen afterwards, once each object's description gives its kind.
 """
@@ -141,9 +143,14 @@ def assets(sources, namespace):
 def catalogue(sources):
     textures = all_textures(sources)
     known = set(textures)
-    animated = {t for t in textures if copper_canvas.animated(t, sources)}
+    # A fixed-light texture (copper_canvas.LIGHT_FRAMES) is painted from its first frame like a still one; a running
+    # machine's drum (copper_canvas.ROLL_FRAMES) is built at pack time from its idle face's painting.
+    rolled = {t: base for t, base in {**copper_canvas.ROLL_FRAMES, **copper_canvas.LIT_FROM}.items()
+              if t in known and base in known}
+    animated = {t for t in textures if copper_canvas.animated(t, sources) and t not in rolled
+                and t not in copper_canvas.LIGHT_FRAMES and t not in copper_canvas.FRAME_SHEETS}
     recolored = recolors(sources, known, animated)
-    composed = derived(known, animated)
+    composed = {**derived(known, animated), **rolled}
     taken = set(animated) | set(recolored) | set(composed)
     owner, objects = {}, defaultdict(list)
     for namespace in NAMESPACES:

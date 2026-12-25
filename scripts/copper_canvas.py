@@ -43,6 +43,37 @@ COPPERMINE = ROOT / "coppermine/src/main/resources"
 WRAP = {"tile", "layout", "overlay"}
 # Items the game draws as one of numbered frames by a property: composed at pack time from the painted first frame.
 FRAME_SETS = {"minecraft:item/clock": 64, "minecraft:item/compass": 32, "minecraft:item/recovery_compass": 32}
+# Animated textures whose shape moves (water, fire): their frames are painted together, up to twelve to a 4 x 3 sheet
+# (#504, notes/animation-plan.md, method 2, after MazeQuestTileLab's temporal sheets). The first sheet establishes the
+# painting; each later sheet starts from its predecessor's last two frames and the first frame, and the last closes the
+# loop. Each frame is its own master, TEXTURE@NN; pack stacks them as the game's strip. The pilot pair first.
+FRAME_SHEETS = {"minecraft:block/water_still", "minecraft:block/fire_0"}
+FRAME_SHEET = {"grid": "4x3", "canvas": "1536x1024", "overlap": 2}
+# Animated machine faces whose first frame is the painted idle face: a drum's flutes scroll under the face's fixed
+# shading. Each frame is that painting rolled by the game's scroll, its colour then moved where the game's frame still
+# differs (notes/animation-plan.md, method 3); no paint request.
+ROLL_FRAMES = {f"coppermine:block/{name}_active": f"coppermine:block/{name}" for name in (
+    "crusher_flutes_east", "crusher_flutes_west", "quarry_millstone")}
+# Not quarry_roll: the game's stripes repeat every 7 texels and its painting's do not, so a roll shows a seam.
+# Running machine faces that are their idle face with a window lit (the washer's churning water, the exchanger's
+# glowing bars: under a tenth of the texels change much): every frame is the idle face's painting with its colour
+# moved where the game's frame differs from the idle face, as a mob's state is built. No paint request.
+LIT_FROM = {f"coppermine:block/{name}_active": f"coppermine:block/{name}" for name in (
+    "hydraulic_washing_chamber_front", "thermal_exchanger_front")}
+# Animated textures whose shape stays put while light or colour moves (#504, notes/animation-plan.md, method 1, after
+# MazeQuestTileLab's fixed lighting profile): frame 0 is painted like any texture, and pack composes every other frame
+# from that painting, moving its colour only where the game's frame differs from frame 0 (guides.state_variant). Every
+# frame keeps its own alpha; the game's .mcmeta (order, timing, interpolation) is copied unchanged. A texture whose
+# frames change their alpha (the respawn anchor's top) moves its shape, and so does a drawn shape that turns (the
+# sculk shrieker's swirl, which painted once would ghost where it rotates away): those need frame sheets instead.
+LIGHT_FRAMES = {f"minecraft:block/{name}" for name in (
+    "lantern", "soul_lantern", "sea_lantern", "prismarine", "magma", "crimson_stem", "warped_stem",
+    "blast_furnace_front_on", "smoker_front_on", "campfire_log_lit", "soul_campfire_log_lit", "sculk", "sculk_vein",
+    "sculk_catalyst_side_bloom", "sculk_catalyst_top_bloom",
+    *(f"{kind}command_block_{face}" for kind in ("", "chain_", "repeating_")
+      for face in ("back", "conditional", "front", "side")), "stonecutter_saw")} | {
+    "create:block/saw_reversed", "coppermine:item/omni/drive_fixed",  # a glint on a blade; a shaft's sheen
+    "create:block/bell_anim", "create:block/factory_panel_connections_animated", "create:block/experience_block"}
 PACK_FORMAT = 34
 
 
@@ -90,14 +121,60 @@ class Sources:
         name = self.entry(resource) + suffix
         return self.raw(name) if name in self.index else None
 
+    @staticmethod
+    def frame_of(resource):
+        """(texture, frame index) for one frame of an animated texture, written TEXTURE@NN; else (resource, None)."""
+        base, at, number = resource.rpartition("@")
+        return (base, int(number)) if at and number.isdigit() else (resource, None)
+
     def image(self, resource):
-        return Image.open(io.BytesIO(self.read(resource))).convert("RGBA")
+        """The texture; for an animated strip, the frame its timeline opens on, which is what is painted; for
+        TEXTURE@NN, that frame of the strip."""
+        texture, index = self.frame_of(resource)
+        if index is not None:
+            return self.frames(texture)[0][index]
+        image = Image.open(io.BytesIO(self.read(resource))).convert("RGBA")
+        found = self.animation(resource)
+        if found is None:
+            return image
+        frames, meta = self.split(image, found)
+        return frames[timeline(meta, len(frames))[0][0]]
+
+    def animation(self, resource):
+        """The .mcmeta animation section of an animated texture, or None."""
+        data = self.read(resource, ".mcmeta")
+        if data is None:
+            return None
+        try:
+            found = json.loads(data.decode("utf-8-sig")).get("animation")
+        except ValueError:
+            return None
+        return found if isinstance(found, dict) else None
+
+    @staticmethod
+    def split(image, meta):
+        """An animated strip's frames in strip order (square unless the metadata gives a frame size)."""
+        width = meta.get("width", image.width)
+        height = meta.get("height", width if "width" in meta else image.width)
+        columns = max(1, image.width // width)
+        frames = [image.crop((x * width, y * height, (x + 1) * width, (y + 1) * height))
+                  for y in range(image.height // height) for x in range(columns)]
+        return frames, meta
+
+    def frames(self, resource):
+        """(frames in strip order, animation section) of an animated texture."""
+        image = Image.open(io.BytesIO(self.read(resource))).convert("RGBA")
+        return self.split(image, self.animation(resource))
 
     def origin(self, resource):
-        kind, where = self.index[self.entry(resource)]
+        kind, where = self.index[self.entry(self.frame_of(resource)[0])]
         return where.name if kind == "jar" else "coppermine"
 
     def has(self, resource):
+        texture, index = self.frame_of(resource)
+        if index is not None:
+            return self.entry(texture) in self.index and self.animation(texture) is not None \
+                and index < len(self.frames(texture)[0])
         return self.entry(resource) in self.index
 
     def json(self, resource, folder):
@@ -284,11 +361,15 @@ def profile_key(entry):
 
 def recorded_rules(entry, words, art, on_sheet=False):
     """The rules a master is painted from, as [layer, source, hash], for stale checks."""
-    key = "sheet" if on_sheet else profile_key(entry)
-    profile = words["sheet"] if on_sheet else words["kinds"][key]
+    if entry["kind"] == "frames":  # a frame sheet's own words (profiles.json "frames"), whatever its cells' kind
+        key, profile = "frames", words["frames"]
+    else:
+        key = "sheet" if on_sheet else profile_key(entry)
+        profile = words["sheet"] if on_sheet else words["kinds"][key]
     rules = [["style", *words["style_source"]], ["profile", f"profiles.json#{key}", sha(profile)]]
     if entry.get("object"):
-        rules += [[layer, source, digest] for layer, source, digest, _ in art.rules(entry["object"], entry["target"])]
+        rules += [[layer, source, digest] for layer, source, digest, _ in
+                  art.rules(entry["object"], entry.get("texture", entry["target"]))]
     return rules
 
 
@@ -517,6 +598,166 @@ def finish_sheet(name, entries, raw, info, library, sources):
     return done
 
 
+def frame_order(meta, count):
+    """The distinct frames of an animation in the order it first shows them."""
+    order = []
+    for index, _ in timeline(meta, count):
+        if index not in order:
+            order.append(index)
+    return order
+
+
+def frame_batches(entries, sources):
+    """ENTRIES with each frame-sheet texture (FRAME_SHEETS) replaced by its sheets: entries of kind "frames", each
+    painting up to twelve frames. A later sheet keeps its predecessor's last two frames as retained cells and waits
+    for it (its anchors); the last sheet of several also receives the first two frames to close the loop. Each is
+    named after its first new frame, TEXTURE@NN."""
+    layout = sheet_layout(FRAME_SHEET)
+    capacity, overlap = layout["columns"] * layout["rows"], FRAME_SHEET["overlap"]
+    found = []
+    for entry in entries:
+        texture = entry["target"]
+        if texture not in FRAME_SHEETS or not sources.has(texture) or sources.animation(texture) is None:
+            found.append(entry)
+            continue
+        frames, meta = sources.frames(texture)
+        order = frame_order(meta, len(frames))
+        batches, start = [], 0
+        while start < len(order):
+            kept = order[max(0, start - overlap):start]
+            new = order[start:start + capacity - len(kept)]
+            batches.append((kept, new))
+            start += len(new)
+        for n, (kept, new) in enumerate(batches):
+            anchors = sorted({f"{texture}@{order[0]:02d}", f"{texture}@{batches[n - 1][1][0]:02d}"}) if n else []
+            found.append(dict(entry, kind="frames", cell_kind=entry["kind"], texture=texture,
+                              target=f"{texture}@{new[0]:02d}", frames=new, keep=kept, sheet_index=n,
+                              sheets=len(batches), anchors=anchors,
+                              loop=order[:overlap] if n and n == len(batches) - 1 else []))
+    return found
+
+
+def on_magenta(image, size):
+    """IMAGE resized to SIZE over flat magenta, so a cut-out frame shows the space the game cuts away."""
+    ground = Image.new("RGBA", size, guides.MAGENTA + (255,))
+    ground.alpha_composite(image.convert("RGBA").resize(size, Image.LANCZOS))
+    return ground.convert("RGB")
+
+
+def build_frames(entry, library, sources, words, art=None):
+    """One sheet of a frame-sheet texture (an entry from frame_batches): (job, finisher).
+
+    The first sheet is the appearance pass: each cell's guide is the game's frame at that moment, as its kind guides
+    it, with the style reference. A later sheet is an animation pass, as in the Tile Lab: Image 1 holds the retained
+    frames already painted and, where the game's frames keep one silhouette, copies of the first painted frame to
+    edit; Image 2 is the game's frames in the matching cells as motion reference; Image 3 is the first painted frame,
+    the permanent master; the last sheet adds the loop's opening frames. The finisher cuts each new cell into its
+    own master, TEXTURE@NN, finished as its kind against its own game frame."""
+    art = art or Art(ART)
+    texture, kind = entry["texture"], entry["cell_kind"]
+    frames, meta = sources.frames(texture)
+    order = frame_order(meta, len(frames))
+    first = order[0]
+    layout = sheet_layout(FRAME_SHEET)
+    capacity = layout["columns"] * layout["rows"]
+    cells = list(entry["keep"]) + list(entry["frames"])
+    cell_entry = dict(entry, kind=kind, target=texture)
+    tint = tints(cell_entry, frames[first], sources)
+    still = all(f.getchannel("A").tobytes() == frames[first].getchannel("A").tobytes() for f in frames)
+    animation_pass = entry["sheet_index"] > 0
+    painted_frame = lambda index: Image.open(library.master_path(f"{texture}@{index:02d}"))
+    master = painted_frame(first) if animation_pass else None
+    guide = Image.new("RGB", (layout["width"], layout["height"]), guides.MAGENTA)
+    motion = Image.new("RGB", (layout["width"], layout["height"]), guides.MAGENTA)
+    lines, said = [], words["frames"]
+    for n, index in enumerate(cells):
+        box = cell_box(n, layout)
+        size = (box[2] - box[0], box[3] - box[1])
+        game = cell_guide(cell_entry, frames[index]).convert("RGB").resize(
+            size, Image.LANCZOS if kind == "layout" else Image.NEAREST)
+        if index in entry["keep"]:
+            piece, say = on_magenta(painted_frame(index), size), said["retained"]
+        elif animation_pass and still:
+            piece, say = on_magenta(master, size), said["advance"]
+        else:
+            piece, say = game, said["first"] if index == first else said["advance"]
+        guide.paste(piece, box[:2])
+        motion.paste(game, box[:2])
+        row, column = divmod(n, layout["columns"])
+        lines.append(f"Cell {n + 1} (row {row + 1}, column {column + 1}): frame {order.index(index) + 1} of "
+                     f"{len(order)}; {say}")
+    parts = [words["common"], said["sheet"].format(count=len(cells), columns=layout["columns"], rows=layout["rows"])]
+    images = [(f"frame sheet {entry['sheet_index'] + 1} of {entry['sheets']} for {texture}", canvas.png(guide))]
+    if animation_pass:
+        images.append((f"motion reference for {texture}", canvas.png(motion)))
+        images.append((f"permanent master {texture}@{first:02d}", canvas.png(on_magenta(master, (1024, 1024)))))
+        parts.append(said["animation"].format(motion=2, master=3))
+        if still:
+            parts.append(said["copies"])
+    else:
+        parts.append(said["appearance"] + " " + words["sheet"]["cells"][kind])
+        reference = reference_image(words, library) if entry.get("reference", True) else None
+        if reference is not None:
+            images.append((f"style reference {words['reference_image']}", reference))
+            parts.append(words["reference"].format(n=len(images)))
+    if entry["loop"]:
+        for index in entry["loop"]:
+            images.append((f"loop opening {texture}@{index:02d}", canvas.png(on_magenta(painted_frame(index),
+                                                                                         (512, 512)))))
+        parts.append(said["loop"].format(first=len(images) - 1, second=len(images)))
+    elif entry["sheets"] == 1:
+        parts.append(said["whole"])
+    else:
+        parts.append(said["continue"])
+    if kind == "tile":
+        parts.append(said["tile"])
+    steps = timeline(meta, len(frames))
+    parts.append(said["timing"].format(ms=steps[0][1] * 50, seconds=sum(t for _, t in steps) / 20))
+    if tint:
+        parts.append(words["tint"])
+    if entry.get("object"):
+        parts += [text for _, _, _, text in art.rules(entry["object"], texture)]
+    else:
+        parts.append("Subject: " + entry["brief"])
+    parts += lines
+    if len(cells) < capacity:
+        parts.append(words["sheet"]["empty"])
+    if entry.get("sprite"):
+        parts.append(SPRITE)
+    job = canvas.Job(prompt=" ".join(parts), quality=entry.get("quality", "high"), images=images, size=layout["size"],
+                     tags={"sheet": f"{texture} frames {entry['sheet_index'] + 1}",
+                           "targets": [f"{texture}@{index:02d}" for index in entry["frames"]]},
+                     background="transparent" if entry.get("sprite") else "")
+
+    def finisher(raw):
+        painted = Image.open(io.BytesIO(raw)).convert("RGBA" if entry.get("sprite") else "RGB")
+        returned = list(painted.size)
+        if painted.size != (layout["width"], layout["height"]):
+            painted = painted.resize((layout["width"], layout["height"]), Image.LANCZOS)
+        done = []
+        for n, index in enumerate(cells):
+            box = cell_box(n, layout)
+            if index in entry["keep"]:  # a retained frame stays as approved; say how far the model moved it
+                kept = np.asarray(on_magenta(painted_frame(index), (64, 64)), dtype=np.int16)
+                back = np.asarray(on_magenta(painted.crop(box), (64, 64)), dtype=np.int16)
+                drift = float(np.abs(kept - back).mean())
+                if drift > 24:
+                    print(f"check {texture}: retained frame {index} came back {drift:.0f} levels off its approved "
+                          f"painting; look for a sheet that restyled its anchors")
+                continue
+            resource = f"{texture}@{index:02d}"
+            frame_master, record = finish_one(dict(cell_entry, target=resource), painted.crop(box), frames[index],
+                                              tint, library, size=None)
+            record.update(kind=kind, anchors=entry["anchors"], texture=texture, frame=index,
+                          sheet=f"{texture} frames {entry['sheet_index'] + 1}", cell=n + 1,
+                          grid=f"{layout['columns']}x{layout['rows']}", canvas=layout["size"], returned=returned,
+                          crop=list(box), layout=f"frame {index} of {texture} from {sources.origin(texture)}")
+            done.append((frame_master, record, resource, entry))
+        return done
+
+    return job, finisher
+
+
 def units(entries):
     """Plan entries grouped into requests, in plan order: entries naming the same "sheet" paint together."""
     found, sheets = [], {}
@@ -547,6 +788,8 @@ def prepare(name, entries, library, sources, words, art, repaint=False):
     """The request for one unit and how to finish its response: (job, finisher), or (None, None) when every cell
     of a sheet is current. A sheet that isn't saved as a whole paints only its cells that changed: several as a
     smaller sheet, one alone as an ordinary request."""
+    if entries[0]["kind"] == "frames":
+        return build_frames(entries[0], library, sources, words, art)
     if name is None:
         entry = entries[0]
         job, source, tint = build(entry, library, sources, words, art)
@@ -793,8 +1036,9 @@ def register_derived(plan, library):
         path = library.root / name
         known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
         for entry in plan["jobs"]:
-            if entry.get("kind") == kind and not entry.get("rejected"):
-                known[entry["target"]] = entry["from"]
+            if entry.get("kind") == kind and not entry.get("rejected") and entry["target"] not in ROLL_FRAMES \
+                    and entry["target"] not in LIT_FROM:
+                known[entry["target"]] = entry["from"]  # a rolled machine face has its own pack step
         if known:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(known, indent=2, sort_keys=True), encoding="utf-8")
@@ -809,7 +1053,10 @@ def paintable(entry, library, sources, coming=()):
         print(f"skip {entry['target']}: paint its base {entry['base']} first")
     elif any(not library.master_path(a).is_file() and a not in coming for a in entry.get("anchors", [])):
         print(f"skip {entry['target']}: an anchor has no master yet")
-    elif animated(entry["target"], sources) or (entry.get("bottom") and animated(entry["bottom"], sources)):
+    elif entry["target"] in LIGHT_FRAMES and animated(entry["target"], sources) and not still_shape(entry["target"], sources):
+        print(f"skip {entry['target']}: its frames change their shape, so fixed light cannot carry them")
+    elif (animated(entry["target"], sources) and entry["target"] not in LIGHT_FRAMES) \
+            or (entry.get("bottom") and animated(entry["bottom"], sources)):
         # One square master would freeze the game's frames; animated textures wait for an animation profile.
         print(f"skip {entry['target']}: animated (frames and .mcmeta need their own profile)")
     else:
@@ -863,7 +1110,7 @@ def paint(args):
     print(f"Library {library.root}: {count} paid requests so far, about ${spent:.2f}")
     # Waves: a texture whose style anchor is painted in this run waits for it, so its request shows the new painting
     # (#504: villager clothes painted beside a new base skin were anchored on the old one).
-    remaining, paid, failed, sent = list(units(selected(plan, args.only, art))), 0, [], 0
+    remaining, paid, failed, sent = list(units(frame_batches(selected(plan, args.only, art), sources))), 0, [], 0
     unchanged = []
 
     def anchors_of(group):
@@ -1004,6 +1251,98 @@ def animated(resource, sources):
         return True  # unreadable metadata: leave the texture to the game rather than guess
 
 
+def timeline(meta, count):
+    """An animation's steps as (frame index, ticks): the .mcmeta's frames list, or every frame in order."""
+    default = meta.get("frametime", 1)
+    steps = []
+    for step in meta.get("frames", range(count)):
+        if isinstance(step, dict):
+            steps.append((step["index"], step.get("time", default)))
+        else:
+            steps.append((step, default))
+    return steps
+
+
+def still_shape(resource, sources):
+    """Whether every frame of an animated texture has its first frame's alpha: fixed light moves colour, never shape."""
+    frames, _ = sources.frames(resource)
+    first = frames[0].getchannel("A").tobytes()
+    return all(frame.getchannel("A").tobytes() == first for frame in frames)
+
+
+def best_roll(first, frame, reach=8):
+    """The shift (dx, dy) in game texels that best carries FIRST onto FRAME when rolled, by mean colour difference;
+    the smaller shift wins a tie, and (0, 0) when nothing scrolls."""
+    a = np.asarray(first.convert("RGB"), dtype=np.int16)
+    b = np.asarray(frame.convert("RGB"), dtype=np.int16)
+    found = []
+    for dy in range(-reach, reach + 1):
+        for dx in range(-reach, reach + 1):
+            found.append((float(np.abs(np.roll(a, (dy, dx), axis=(0, 1)) - b).mean()), abs(dx) + abs(dy), dx, dy))
+    return min(found)[2:]
+
+
+def rolled(image, dx, dy, still, cell):
+    """IMAGE rolled by (dx, dy) game texels of CELL pixels, leaving the rows (for a sideways roll) or columns (for an
+    upright one) that STILL marks as never changing in the game; a diagonal roll moves everything."""
+    a = np.asarray(image)
+    out = np.roll(a, (dy * cell, dx * cell), axis=(0, 1))
+    rows, columns = (np.repeat(line, cell) for line in still)
+    if dy == 0 and dx:
+        out[rows] = a[rows]
+    elif dx == 0 and dy:
+        out[:, columns] = a[:, columns]
+    return Image.fromarray(out)
+
+
+def light_strip(resource, record, painting, sources, size, out, roll=False, painted_from=None):
+    """A fixed-light texture's edition (LIGHT_FRAMES): every frame of the game's strip rebuilt from the painting of
+    its first frame, its colour moved only where that frame differs from the first, its alpha the frame's own;
+    stacked as the game's strip is, with the game's .mcmeta beside it (a given frame size scaled to the edition).
+    With ROLL (ROLL_FRAMES), the painting is first rolled by the game's scroll for that frame (best_roll), so the
+    colour moved is only the light that stays put while the surface turns. PAINTED_FROM is the game texture the
+    painting was painted from when that is not the strip's first frame (LIT_FROM: the idle face)."""
+    frames, meta = sources.frames(resource)
+    first = painted_from if painted_from is not None else frames[timeline(meta, len(frames))[0][0]]
+    width = first.width * size // 16
+    base = edition(painting, record, width, first).convert("RGBA")
+    height = base.height
+    cell = width // first.width
+    # Rows (or columns) the game barely changes are a machine's frame around its drum: they stay put when it rolls.
+    # (The millstone's plain bands shift by a shade the eye never sees; their painting has features that would slide.)
+    stack = np.stack([np.asarray(f.convert("RGB"), dtype=np.int16) for f in frames])
+    change = np.abs(stack - stack[0]).mean(axis=(0, 3))
+    still = (change.mean(axis=1) < 10, change.mean(axis=0) < 10)
+    strip = Image.new("RGBA", (width, height * len(frames)))
+    for n, frame in enumerate(frames):
+        dx, dy = best_roll(first, frame) if roll else (0, 0)
+        moved = rolled(base, dx, dy, still, cell)
+        start = rolled(first, dx, dy, still, 1)
+        lit = guides.state_variant(moved, start, frame).convert("RGBA")
+        lit.putalpha(frame.getchannel("A").resize((width, height), Image.NEAREST))
+        strip.paste(lit, (0, n * height))
+    return write_strip(resource, [strip.crop((0, n * height, width, (n + 1) * height)) for n in range(len(frames))],
+                       sources, out, width / first.width)
+
+
+def write_strip(resource, frames, sources, out, scale):
+    """FRAMES stacked as the game's strip is, saved with the game's .mcmeta beside it (its timing and order as they
+    are, a given frame size scaled by SCALE). Returns the strip."""
+    width, height = frames[0].size
+    strip = Image.new("RGBA", (width, height * len(frames)))
+    for n, frame in enumerate(frames):
+        strip.paste(frame, (0, n * height))
+    target = out / Sources.entry(resource)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    strip.save(target)
+    data = json.loads(sources.read(resource, ".mcmeta").decode("utf-8-sig"))
+    for key in ("width", "height"):
+        if key in data["animation"]:
+            data["animation"][key] = round(data["animation"][key] * scale)
+    (out / (Sources.entry(resource) + ".mcmeta")).write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return strip
+
+
 def copy_meta(resource, sources, out):
     """Copy the game's non-animation .mcmeta beside a texture the pack replaces: the game reads a texture's
     metadata only from the pack that supplies the PNG, so without it a librarian's hat would lose its rule."""
@@ -1018,8 +1357,8 @@ def copy_meta(resource, sources, out):
 def masters(library, only=None):
     for record_path in sorted((library.root / "masters").glob("*/**/*.json")):
         record = json.loads(record_path.read_text(encoding="utf-8"))
-        if only and record["resource"] not in only:
-            continue
+        if (only and record["resource"] not in only) or "@" in record["resource"]:
+            continue  # one frame of a frame sheet (TEXTURE@NN): pack stacks those itself
         yield record, record_path.with_suffix(".png")
 
 
@@ -1258,6 +1597,10 @@ def pack(args):
         resource = record["resource"]
         if resource in leave_out:
             continue
+        if resource in LIGHT_FRAMES and sources.has(resource) and animated(resource, sources):
+            light_strip(resource, record, Image.open(path), sources, args.size, out)
+            written += 1
+            continue
         if not sources.has(resource) or animated(resource, sources):
             # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
             skipped.append(resource)
@@ -1305,6 +1648,44 @@ def pack(args):
         image.save(target)
         copy_meta(target_name, sources, out)
         written += 1
+    for texture in sorted(FRAME_SHEETS):
+        if (args.only and texture not in args.only) or not sources.has(texture) or sources.animation(texture) is None:
+            continue
+        frames, meta = sources.frames(texture)
+        order = frame_order(meta, len(frames))
+        paths = {n: library.master_path(f"{texture}@{n:02d}") for n in range(len(frames))}
+        missing = [n for n in order if not paths[n].is_file()]
+        if missing:
+            if len(missing) < len(order):
+                print(f"skip {texture}: frames {', '.join(map(str, missing))} are not painted yet")
+            continue
+        width = frames[0].width * args.size // 16
+        built = []
+        for n in range(len(frames)):
+            path = paths[n] if paths[n].is_file() else paths[order[0]]  # a frame the timeline never shows
+            record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+            built.append(edition(Image.open(path), record, width, frames[n]).convert("RGBA"))
+        write_strip(texture, built, sources, out, width / frames[0].width)
+        written += 1
+    for target_name, base_name in ROLL_FRAMES.items():
+        if (args.only and target_name not in args.only and base_name not in args.only) or not sources.has(target_name):
+            continue
+        found = painting(base_name, library, sources, recolored)
+        frames, meta = sources.frames(target_name)
+        if found is None:
+            continue
+        if frames[timeline(meta, len(frames))[0][0]].tobytes() != sources.image(base_name).tobytes():
+            print(f"skip {target_name}: its first frame is no longer {base_name}, so that painting cannot start it")
+            continue
+        light_strip(target_name, found[1], found[0], sources, args.size, out, roll=True)
+        written += 1
+    for target_name, base_name in LIT_FROM.items():
+        if (args.only and target_name not in args.only and base_name not in args.only) or not sources.has(target_name):
+            continue
+        found = painting(base_name, library, sources, recolored)
+        if found is not None:
+            light_strip(target_name, found[1], found[0], sources, args.size, out, painted_from=sources.image(base_name))
+            written += 1
     states_path = library.root / "states.json"
     for target_name, base_name in (json.loads(states_path.read_text(encoding="utf-8")).items()
                                    if states_path.is_file() else []):

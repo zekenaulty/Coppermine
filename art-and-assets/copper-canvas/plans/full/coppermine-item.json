@@ -541,6 +541,10 @@
    "standalone": true
   },
   {
+   "object": "coppermine:item/omni/drive_fixed",
+   "standalone": true
+  },
+  {
    "object": "coppermine:item/omni/drive_metal",
    "standalone": true
   },

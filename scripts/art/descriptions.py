@@ -241,7 +241,7 @@ class Art:
             return []
         try:
             current = {(layer, source, digest) for layer, source, digest, _ in
-                       self.rules(painted["object"], painted["target"])}
+                       self.rules(painted["object"], painted.get("texture", painted["target"]))}
             if painted.get("style"):
                 current.add(("style", *self.source(self.layer_path("styles", painted["style"]))))
             # A master painted since profiles were tracked also records its technical profile's words.

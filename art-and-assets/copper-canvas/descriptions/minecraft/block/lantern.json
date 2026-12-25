@@ -32,8 +32,8 @@
   ],
   "faces": {
     "minecraft:block/lantern": {
-      "part": "north, south, east, west",
-      "direction": "broad faces and narrow faces of the lantern body"
+      "part": "lantern parts layout",
+      "direction": "A layout of the lantern's parts on clear space. At the left, a narrow column that is the lantern seen from the side: a small dark iron cap at the top, a glowing amber glass window with a pale yellow-white core just below it, and a dark slate-iron base filling the lower half. At the right, three small dark iron pieces of its hanging hook: a short ring above two small plates."
     },
     "minecraft:item/lantern": {
       "part": "front",

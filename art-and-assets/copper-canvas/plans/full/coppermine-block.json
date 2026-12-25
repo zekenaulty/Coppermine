@@ -411,6 +411,31 @@
   },
   {
    "object": "coppermine:block/village_noticeboard"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_east_active",
+   "kind": "derive",
+   "from": "coppermine:block/crusher_flutes_east"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_west_active",
+   "kind": "derive",
+   "from": "coppermine:block/crusher_flutes_west"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_front_active",
+   "kind": "derive",
+   "from": "coppermine:block/hydraulic_washing_chamber_front"
+  },
+  {
+   "target": "coppermine:block/quarry_millstone_active",
+   "kind": "derive",
+   "from": "coppermine:block/quarry_millstone"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_front_active",
+   "kind": "derive",
+   "from": "coppermine:block/thermal_exchanger_front"
   }
  ]
 }

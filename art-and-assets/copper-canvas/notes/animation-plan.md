@@ -39,11 +39,25 @@ painting supplies the material. One request per texture.
 
 | Method | Textures | Requests |
 | --- | --- | ---: |
-| Fixed light | lantern, soul_lantern, sea_lantern, prismarine, magma, crimson_stem, warped_stem, the 12 command block faces, blast_furnace_front_on, smoker_front_on, campfire_log_lit, soul_campfire_log_lit, sculk, sculk_vein, sculk_catalyst_side_bloom, sculk_catalyst_top_bloom, sculk_shrieker_inner_top, sculk_shrieker_can_summon_inner_top, respawn_anchor_top; Create bell_anim, factory_panel_connections_animated, experience_block | about 34 |
-| Frame sheets | water_still, water_flow, lava_still, lava_flow, fire_0, fire_1, soul_fire_0, soul_fire_1, campfire_fire, soul_campfire_fire, nether_portal, kelp, kelp_plant, seagrass, tall_seagrass_top, tall_seagrass_bottom, sculk_sensor_tendril_active, sculk_sensor_tendril_inactive; Create's nine fluids | about 60 |
-| Texel map | stonecutter_saw, Create saw_reversed; Coppermine crusher_flutes_east/west_active, hydraulic_washing_chamber_front_active, quarry_millstone_active, quarry_roll_active, thermal_exchanger_front_active, item/omni drive_bearing, drive_fixed, wrench_cog | about 11 |
+| Fixed light | stonecutter_saw, Create saw_reversed, Coppermine item/omni/drive_fixed (Dec 25: their frames only glint), lantern, soul_lantern, sea_lantern, prismarine, magma, crimson_stem, warped_stem, the 12 command block faces, blast_furnace_front_on, smoker_front_on, campfire_log_lit, soul_campfire_log_lit, sculk, sculk_vein, sculk_catalyst_side_bloom, sculk_catalyst_top_bloom (its ring is texel-sized in game: check it reads at 64x); Create bell_anim, factory_panel_connections_animated, experience_block | 28 Minecraft, 4 Create, 1 Coppermine |
+| Frame sheets | water_still, water_flow, lava_still, lava_flow, fire_0, fire_1, soul_fire_0, soul_fire_1, campfire_fire, soul_campfire_fire, nether_portal, kelp, kelp_plant, seagrass, tall_seagrass_top, tall_seagrass_bottom, sculk_sensor_tendril_active, sculk_sensor_tendril_inactive, respawn_anchor_top (its frames change their alpha), sculk_shrieker_inner_top and sculk_shrieker_can_summon_inner_top (the swirl turns: painted once, it would ghost); Create's nine fluids | about 60 |
+| Rolled drums (built, Dec 25) | Coppermine crusher_flutes_east_active, crusher_flutes_west_active, quarry_millstone_active | none |
+| Lit from idle (built, Dec 25) | Coppermine hydraulic_washing_chamber_front_active, thermal_exchanger_front_active | none |
+| Still to place | Coppermine quarry_roll_active (repaint, then rolled), item/omni drive_bearing and wrench_cog (they turn: frame sheets) | 3 |
 
 Left to the game: the conduit's wind (an entity effect strip).
+
+**Rolled drums (`ROLL_FRAMES`, built Dec 25).** Four running machine faces open on a frame identical to their
+painted idle face, and their frames are a drum's flutes scrolling under the face's fixed shading. Each frame is the
+idle painting rolled by the game's scroll for that frame (`best_roll`, the shift that best carries frame 0 onto it),
+then its colour moved where the game's frame still differs (the shading that stays put). Rows the game barely changes
+(under 10 of 255 on average) stay put: the millstone's plain bands shift by a shade nobody sees in game, but their
+painting has a curved corner that would slide across the base (seen on the first review sheet and fixed). The
+crusher flutes repeat where the game's do (every 8 texels), so they roll without a seam. The quarry roll does not:
+the game's stripes repeat every 7 texels, its painting's are steeper and repeat at none, and the review sheet showed
+a hard seam sliding down the face. It keeps the game's frames until its idle face is repainted with stripes that
+repeat every 7 texels top to bottom (one request), then joins the rolled list. Pack checks that each first frame is
+still the idle face before using its painting.
 
 ## Lessons the still work taught (carried in, Dec 25)
 
@@ -80,6 +94,34 @@ Each of these went wrong on a still texture first; a frame strip multiplies the 
 - **The owner's eyes decide.** Each method is piloted on two or three textures and shown in McBotty before the rest
   are painted; the owner's pack order (the last entry in `resourcePacks` is on top) is checked when a result
   "looks unchanged".
+
+## What is built (Dec 25)
+- **Fixed light** (`LIGHT_FRAMES`, `light_strip`): 27 textures. Paint plans now paint their first frame (the
+  describer and the painter both see that frame, not the whole strip); pack rebuilds every frame and copies the
+  `.mcmeta`. Paint refuses one whose frames change their alpha. The smoker's lit front had been described from its
+  strip ("three stacked lit stages") and was reworded for one frame. Waiting on the pilot paint (lantern,
+  sea_lantern, prismarine, smoker_front_on) and descriptions for the eight new objects (sea lantern, prismarine,
+  magma, sculk, sculk vein, the three command blocks).
+- **Rolled drums** (`ROLL_FRAMES`): built and reviewed, no request (above).
+- **Lit from idle** (`LIT_FROM`): the washer's and the exchanger's running fronts are their idle front with the
+  window lit (under a tenth of the texels change much). Every frame is the idle painting with its colour moved
+  where the game's frame differs from the idle face, as a mob state is built. Reviewed on a strip sheet: the
+  washer's water churns and the exchanger's bars flicker, both in the painted hand. No request.
+- **Frame sheets** (`FRAME_SHEETS`, `frame_batches`, `build_frames`): the pilot pair, water_still and fire_0.
+  Each batch is one plan entry named after its first new frame (`minecraft:block/water_still@12`). It paints up to
+  twelve cells on a 4 x 3 sheet (1536 x 1024, 341-pixel cells in magenta margins) and finishes each new cell into its
+  own master (`TEXTURE@NN`) against its own game frame. Later batches anchor on the first batch and the one before,
+  so the paint waves order them.
+  - The first sheet is the appearance pass: game frames as guides, plus the style reference.
+  - A later sheet is an animation pass: the two retained frames, then copies of the master where the silhouette is
+    fixed (water) or the frame's own guide where it moves (fire). It also carries the game's frames as motion
+    reference and the first frame as the permanent master.
+  - The last sheet of several adds frames 0 and 1 for loop closure.
+  - A retained frame that comes back restyled is reported, never accepted.
+  - Pack stacks the frame masters as the game's strip with its `.mcmeta`.
+  - The words live in `profiles.json` under `frames`.
+  - Pilot cost: 3 sheets each for the 32-frame water and fire, so 6 requests, after the `water` and `fire` objects
+    are described.
 
 ## Order and checks
 

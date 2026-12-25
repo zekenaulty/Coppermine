@@ -252,6 +252,9 @@
    "object": "minecraft:block/chain"
   },
   {
+   "object": "minecraft:block/chain_command_block"
+  },
+  {
    "object": "minecraft:block/cherry_door"
   },
   {
@@ -331,6 +334,9 @@
   },
   {
    "object": "minecraft:block/cocoa"
+  },
+  {
+   "object": "minecraft:block/command_block"
   },
   {
    "object": "minecraft:block/comparator"
@@ -658,6 +664,9 @@
    "object": "minecraft:block/fern"
   },
   {
+   "object": "minecraft:block/fire"
+  },
+  {
    "object": "minecraft:block/fire_coral"
   },
   {
@@ -895,6 +904,10 @@
    "object": "minecraft:block/magenta_glazed_terracotta"
   },
   {
+   "object": "minecraft:block/magma",
+   "standalone": true
+  },
+  {
    "object": "minecraft:block/mangrove_door"
   },
   {
@@ -1107,6 +1120,9 @@
    "object": "minecraft:block/powered_rail"
   },
   {
+   "object": "minecraft:block/prismarine"
+  },
+  {
    "object": "minecraft:block/prismarine_bricks"
   },
   {
@@ -1214,6 +1230,9 @@
    "object": "minecraft:block/repeater"
   },
   {
+   "object": "minecraft:block/repeating_command_block"
+  },
+  {
    "object": "minecraft:block/respawn_anchor"
   },
   {
@@ -1232,6 +1251,9 @@
    "object": "minecraft:block/scaffolding"
   },
   {
+   "object": "minecraft:block/sculk"
+  },
+  {
    "object": "minecraft:block/sculk_catalyst"
   },
   {
@@ -1239,6 +1261,12 @@
   },
   {
    "object": "minecraft:block/sculk_shrieker"
+  },
+  {
+   "object": "minecraft:block/sculk_vein"
+  },
+  {
+   "object": "minecraft:block/sea_lantern"
   },
   {
    "object": "minecraft:block/sea_pickle"
@@ -1465,6 +1493,9 @@
   },
   {
    "object": "minecraft:block/warped_wart_block"
+  },
+  {
+   "object": "minecraft:block/water"
   },
   {
    "object": "minecraft:block/water_overlay",

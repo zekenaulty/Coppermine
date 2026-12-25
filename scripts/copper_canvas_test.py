@@ -137,8 +137,10 @@ class VariantTest(unittest.TestCase):
         base_src = Image.new("RGBA", (16, 8), (120, 90, 60, 255))
         base_src.putpixel((3, 2), (240, 240, 240, 255))  # the eye
         tame = base_src.copy()
-        tame.putpixel((3, 2), (30, 30, 30, 255))  # the eye closes
-        painting = Image.effect_noise((256, 128), 30).convert("RGB")
+        tame.putpixel((3, 2), (150, 150, 150, 255))  # the eye closes to a lid
+        # Seeded noise: a random painting could be darkened past black across the whole eye, leaving no brushwork.
+        noise = np.random.default_rng(7).normal(128, 30, (128, 256, 3)).clip(0, 255).astype(np.uint8)
+        painting = Image.fromarray(noise, "RGB")
         out = np.asarray(guides.state_variant(painting, base_src, tame), dtype=float)
         paint = np.asarray(painting, dtype=float)
         self.assertEqual(out.shape, paint.shape)
@@ -147,6 +149,75 @@ class VariantTest(unittest.TestCase):
         eye = (slice(2 * 16 + 4, 3 * 16 - 4), slice(3 * 16 + 4, 4 * 16 - 4))
         self.assertLess(out[eye].mean(), paint[eye].mean() - 60)  # darkened where the eye closes
         self.assertGreater(out[eye].std(), 1.0)  # with the painting's own brushwork kept
+
+
+class LightFramesTest(unittest.TestCase):
+    """#504, animation method 1: a lantern's frames rebuilt from one painting where the game's frames differ."""
+
+    @staticmethod
+    def strip():
+        frames = []
+        for n in range(3):
+            frame = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+            ImageDraw.Draw(frame).rectangle((2, 2, 13, 13), fill=(90, 70, 50, 255))
+            ImageDraw.Draw(frame).rectangle((6, 6, 9, 9), fill=(120 + 60 * n, 90 + 40 * n, 40, 255))  # the flame
+            frames.append(frame)
+        image = Image.new("RGBA", (16, 48))
+        for n, frame in enumerate(frames):
+            image.paste(frame, (0, 16 * n))
+        return image, frames
+
+    def test_a_strip_splits_into_square_frames_and_its_timeline_reads_the_metadata(self):
+        image, frames = self.strip()
+        found, _ = copper_canvas.Sources.split(image, {"frametime": 8})
+        self.assertEqual([f.tobytes() for f in found], [f.tobytes() for f in frames])
+        self.assertEqual(copper_canvas.timeline({"frametime": 8}, 3), [(0, 8), (1, 8), (2, 8)])
+        self.assertEqual(copper_canvas.timeline({"frametime": 2, "frames": [0, {"index": 2, "time": 5}, 1]}, 3),
+                         [(0, 2), (2, 5), (1, 2)])
+
+    def test_a_light_strip_moves_colour_only_where_the_game_frames_differ(self):
+        image, frames = self.strip()
+        meta = {"animation": {"frametime": 8}}
+
+        class Strip:
+            def frames(self, resource):
+                return copper_canvas.Sources.split(image, meta["animation"])
+
+            def read(self, resource, suffix=""):
+                return json.dumps(meta).encode("utf-8")
+
+        painting = Image.effect_noise((1024, 1024), 40).convert("RGB")
+        record = {"kind": "silhouette", "wrap": False, "alpha": True}
+        with tempfile.TemporaryDirectory() as folder:
+            strip = copper_canvas.light_strip("minecraft:block/lantern", record, painting, Strip(), 64, Path(folder))
+            saved = json.loads((Path(folder) / "assets/minecraft/textures/block/lantern.png.mcmeta").read_text())
+        self.assertEqual(strip.size, (64, 192))
+        self.assertEqual(saved, meta)
+        pixels = np.asarray(strip, dtype=np.int16).reshape(3, 64, 64, 4)
+        self.assertTrue((pixels[..., 3] == pixels[0, ..., 3]).all())  # every frame keeps the game's alpha
+        self.assertEqual(np.abs(pixels[1, 8:16, 8:56] - pixels[0, 8:16, 8:56]).max(), 0)  # the lantern's body is still
+        self.assertGreater(pixels[2, 28:36, 28:36, :3].mean(), pixels[0, 28:36, 28:36, :3].mean() + 20)  # the flame brightens
+
+
+class RollFramesTest(unittest.TestCase):
+    """#504: a running machine's drum scrolls under fixed bands; its frames roll the idle face's painting."""
+
+    def test_the_scroll_is_found_and_still_bands_stay_put(self):
+        first = Image.new("RGB", (16, 16), (200, 190, 170))
+        draw = ImageDraw.Draw(first)
+        for x in range(0, 16, 4):
+            draw.rectangle((x, 4, x + 1, 11), fill=(40, 50, 50))  # flutes between plain bands
+        frame = Image.fromarray(np.roll(np.asarray(first), -1, axis=1))
+        frame.paste(first.crop((0, 0, 16, 4)), (0, 0))
+        frame.paste(first.crop((0, 12, 16, 16)), (0, 12))
+        self.assertEqual(copper_canvas.best_roll(first, frame), (-1, 0))
+        self.assertEqual(copper_canvas.best_roll(first, first), (0, 0))
+        painting = Image.effect_noise((64, 64), 50).convert("RGB")
+        still = (np.array([True] * 4 + [False] * 8 + [True] * 4), np.zeros(16, bool))
+        moved = np.asarray(copper_canvas.rolled(painting, -1, 0, still, 4))
+        a = np.asarray(painting)
+        self.assertTrue((moved[:16] == a[:16]).all() and (moved[48:] == a[48:]).all())  # the bands stay
+        self.assertTrue((moved[16:48] == np.roll(a, -4, axis=1)[16:48]).all())  # the drum rolls a texel
 
 
 class FaceDriftTest(unittest.TestCase):
@@ -309,6 +380,7 @@ class LibraryTest(unittest.TestCase):
                 mock.patch.object(copper_canvas, "style", return_value={}), \
                 mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
                 mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                mock.patch.object(copper_canvas, "frame_batches", side_effect=lambda entries, sources: entries), \
                 mock.patch.object(copper_canvas, "units", return_value=units), \
                 mock.patch.object(copper_canvas, "paintable", return_value=True), \
                 mock.patch.object(copper_canvas, "prepare", side_effect=lambda name, group, *a, **k: (Job(group[0]["target"]), lambda raw: [])), \
@@ -468,6 +540,102 @@ class GuidesTest(unittest.TestCase):
         self.assertEqual(upper.size, (guides.SIZE, guides.SIZE))
         self.assertEqual(upper.getpixel((512, 512)), (200, 0, 0))
         self.assertEqual(lower.getpixel((512, 512)), (0, 0, 200))
+
+
+class FrameSources(FakeSources):
+    """A fake strip: COUNT square frames of one 16-pixel texture whose bright band moves down a texel a frame."""
+
+    def __init__(self, texture, count, alpha=False):
+        frames = []
+        for n in range(count):
+            frame = Image.new("RGBA", (16, 16), (60, 90, 140, 255))
+            ImageDraw.Draw(frame).rectangle((0, n % 16, 15, n % 16), fill=(220, 230, 250, 255))
+            if alpha:
+                ImageDraw.Draw(frame).rectangle((0, 0, 3, 15), fill=(0, 0, 0, 0))
+            frames.append(frame)
+        super().__init__({texture: frames[0]})
+        self.texture, self.strip = texture, frames
+
+    def has(self, resource):
+        texture, index = copper_canvas.Sources.frame_of(resource)
+        return texture == self.texture and (index is None or index < len(self.strip))
+
+    def image(self, resource):
+        texture, index = copper_canvas.Sources.frame_of(resource)
+        return self.strip[index or 0].copy()
+
+    def animation(self, resource):
+        return {"frametime": 2}
+
+    def frames(self, resource):
+        return list(self.strip), {"frametime": 2}
+
+    def read(self, resource, suffix=""):
+        return json.dumps({"animation": {"frametime": 2}}).encode("utf-8")
+
+
+class FrameSheetTest(unittest.TestCase):
+    """#504, animation method 2: frames painted together on 4 x 3 sheets, each frame its own master."""
+    water = "minecraft:block/water_still"
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root)
+        self.library = canvas.Library(self.root)
+        (self.root / "references").mkdir()
+        Image.new("RGB", (60, 40), (200, 150, 90)).save(self.root / "references/clockwork-caretaker.png")
+        self.words = copper_canvas.style()
+
+    def test_a_long_loop_is_split_into_overlapping_sheets_that_close_the_loop(self):
+        sources = FrameSources(self.water, 32)
+        found = copper_canvas.frame_batches([{"target": self.water, "kind": "tile", "brief": "water"},
+                                             {"target": "minecraft:block/stone", "kind": "tile"}], sources)
+        sheets = [e for e in found if e["kind"] == "frames"]
+        self.assertEqual([(e["keep"], e["frames"][0], e["frames"][-1]) for e in sheets],
+                         [([], 0, 11), ([10, 11], 12, 21), ([20, 21], 22, 31)])
+        self.assertEqual([e["target"] for e in sheets], [self.water + "@00", self.water + "@12", self.water + "@22"])
+        self.assertEqual(sheets[1]["anchors"], [self.water + "@00"])
+        self.assertEqual(sheets[2]["anchors"], [self.water + "@00", self.water + "@12"])
+        self.assertEqual([e["loop"] for e in sheets], [[], [], [0, 1]])
+        self.assertEqual(found[-1]["target"], "minecraft:block/stone")  # anything else passes through
+
+    def paint_sheet(self, entry, sources, colour):
+        job, finisher = copper_canvas.build_frames(entry, self.library, sources, self.words)
+        sheet = Image.new("RGB", (1536, 1024), colour)
+        done = finisher(canvas.png(sheet))
+        for frame_master, record, resource, _ in done:
+            self.library.save_master(resource, frame_master, dict(record, resource=resource))
+        return job, done
+
+    def test_sheets_paint_their_new_frames_and_later_sheets_build_on_the_first(self):
+        sources = FrameSources(self.water, 14)
+        first, second = copper_canvas.frame_batches([{"target": self.water, "kind": "tile", "brief": "water"}], sources)
+        job, done = self.paint_sheet(first, sources, (40, 90, 160))
+        self.assertEqual(job.size, "1536x1024")
+        self.assertIn("Cell 12 (row 3, column 4): frame 12 of 14", job.prompt)
+        self.assertIn("carries on past the last cell", job.prompt)
+        self.assertEqual([r for _, _, r, _ in done], [f"{self.water}@{n:02d}" for n in range(12)])
+        job, done = self.paint_sheet(second, sources, (40, 90, 160))
+        self.assertEqual([label.split(" ")[0] for label, _ in job.images], ["frame", "motion", "permanent", "loop", "loop"])
+        self.assertIn("Cell 1 (row 1, column 1): frame 11 of 14; retained", job.prompt)
+        self.assertEqual([r for _, _, r, _ in done], [f"{self.water}@12", f"{self.water}@13"])
+
+    def test_pack_stacks_every_frame_with_the_games_timing(self):
+        sources = FrameSources(self.water, 3, alpha=True)
+        (entry,) = copper_canvas.frame_batches([{"target": self.water, "kind": "silhouette", "brief": "w"}], sources)
+        job, _ = self.paint_sheet(entry, sources, (200, 60, 60))
+        self.assertIn("holds the whole loop", job.prompt)
+        frames = []
+        for n in range(3):
+            path = self.library.master_path(f"{self.water}@{n:02d}")
+            record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+            frames.append(copper_canvas.edition(Image.open(path), record, 64, sources.strip[n]).convert("RGBA"))
+        with tempfile.TemporaryDirectory() as folder:
+            strip = copper_canvas.write_strip(self.water, frames, sources, Path(folder), 4)
+            meta = json.loads((Path(folder) / "assets/minecraft/textures/block/water_still.png.mcmeta").read_text())
+        self.assertEqual(strip.size, (64, 192))
+        self.assertEqual(meta, {"animation": {"frametime": 2}})
+        self.assertEqual(strip.getpixel((2, 70))[3], 0)  # the game's cut-away stays clear in every frame
 
 
 class PlanTest(unittest.TestCase):
@@ -896,6 +1064,7 @@ class PaintWavesTest(unittest.TestCase):
                     mock.patch.object(copper_canvas, "style", return_value={}), \
                     mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
                     mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                    mock.patch.object(copper_canvas, "frame_batches", side_effect=lambda entries, sources: entries), \
                     mock.patch.object(copper_canvas, "units", return_value=[(None, [layer]), (None, [base])]), \
                     mock.patch.object(copper_canvas, "paintable", return_value=True), \
                     mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
@@ -944,6 +1113,7 @@ class PaintWavesTest(unittest.TestCase):
                     mock.patch.object(copper_canvas, "style", return_value={}), \
                     mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
                     mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                    mock.patch.object(copper_canvas, "frame_batches", side_effect=lambda entries, sources: entries), \
                     mock.patch.object(copper_canvas, "units", return_value=[(None, [layer])]), \
                     mock.patch.object(copper_canvas, "paintable", return_value=True), \
                     mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
@@ -995,6 +1165,7 @@ class PaintWavesTest(unittest.TestCase):
                     mock.patch.object(copper_canvas, "style", return_value={}), \
                     mock.patch.object(copper_canvas, "register_derived"), mock.patch.object(copper_canvas, "retire_rejected"), \
                     mock.patch.object(copper_canvas, "selected", side_effect=lambda plan, only, art: plan), \
+                    mock.patch.object(copper_canvas, "frame_batches", side_effect=lambda entries, sources: entries), \
                     mock.patch.object(copper_canvas, "units",
                                       return_value=[(None, [half]), (None, [trapped]), (None, [chest]), (None, [loop_a]),
                                                     (None, [loop_b])]), \
