@@ -26,6 +26,7 @@ Every village structure has exactly one source of truth. A generated template th
 - **Resident.** A `minecraft:bottom` jigsaw at floor level targeting `minecraft:village/plains/villagers` gives the house a villager. Job houses need exactly one bed, one crafting table, one job site and one resident.
 - **Palette.** Build in the base palette so world styles can repaint it. See [world styles](../../../docs/worldedit.md#world-styles-and-palettes).
 - **Footprint.** Keep it near the vanilla plains houses. Plots reject a building whose box would cross a road, the industrial district or an earlier building.
+- **Fences and panes.** A `coppermine:` template may hold plain, unjoined fences, panes and bars: they are joined when it loads, and the last piece of a site joins them to its neighbours (#573). A builder that places them block by block uses `BlockConnections.inPlace`.
 - **Loot.** Loot containers hold a loot table and no items, so Lootr gives each player their own share. Job-site barrels and ports stay non-loot.
 - **Tests never export into the source tree.**
 

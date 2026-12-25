@@ -457,13 +457,14 @@ public final class ProvingGroundSite {
 
     // ---------------------------------------------------------------- the village
 
-    /** Lays out the village pieces for a style and seed, ending with the survey foundation pass. */
+    /** Lays out the village pieces for a style and seed, ending with the survey foundation and seam passes. */
     static List<StructurePiece> village(ServerLevel level, int floor, String style, long seed) {
         var builder = new StructurePiecesBuilder();
         ExplorationSettlements.addPieces(level.getStructureManager(), level.registryAccess(), builder, new BlockPos(0, floor, 0),
             kind(style), false, VILLAGE_SIZE, seed);
         var footprint = builder.getBoundingBox();
         builder.addPiece(new SurveyFoundationPiece(footprint, floor));
+        builder.addPiece(new SurveySeamPiece(footprint));
         return List.copyOf(builder.build().pieces());
     }
 

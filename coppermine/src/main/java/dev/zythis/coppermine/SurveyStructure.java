@@ -28,6 +28,7 @@ public final class SurveyStructure extends Structure {
     private static final java.util.function.Supplier<StructureType<SurveyStructure>> TYPE=TYPES.register("survey_site",()->()->CODEC);
     static final java.util.function.Supplier<StructurePieceType> TERRAIN=PIECES.register("survey_terrain_v1",()->(ctx,tag)->new SurveyTerrainPiece(tag));
     static final java.util.function.Supplier<StructurePieceType> FOUNDATIONS=PIECES.register("survey_foundations_v1",()->(ctx,tag)->new SurveyFoundationPiece(tag));
+    static final java.util.function.Supplier<StructurePieceType> SEAMS=PIECES.register("survey_seams_v1",()->(ctx,tag)->new SurveySeamPiece(tag));
     static void register(IEventBus bus){TYPES.register(bus);PIECES.register(bus);}
 
     private final int villages,dungeons,large;
@@ -83,7 +84,7 @@ public final class SurveyStructure extends Structure {
         };
     }
 
-    /** Terrain first, then the settlement, then the village ground pass that repairs what vanilla templates carved. */
+    /** Terrain first, then the settlement, then the village ground pass that repairs what vanilla templates carved, then the seams. */
     static void compose(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates,
                         net.minecraft.core.RegistryAccess registries,StructurePiecesBuilder builder,ExplorationSites.Site site){
         var interior=new StructurePiecesBuilder();
@@ -95,6 +96,7 @@ public final class SurveyStructure extends Structure {
         interior.build().pieces().forEach(builder::addPiece);
         if(site.type()==ExplorationSites.Type.VILLAGE&&!interior.isEmpty())
             builder.addPiece(new SurveyFoundationPiece(interior.getBoundingBox(),site.center().getY()));
+        if(!interior.isEmpty())builder.addPiece(new SurveySeamPiece(interior.getBoundingBox()));
     }
     @Override public StructureType<?> type(){return TYPE.get();}
 }

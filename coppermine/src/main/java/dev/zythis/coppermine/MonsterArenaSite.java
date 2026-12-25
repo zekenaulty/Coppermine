@@ -157,6 +157,7 @@ public final class MonsterArenaSite {
     private static void put(ServerLevel level, BlockPos position, Block block) { put(level, position, block.defaultBlockState()); }
 
     private static void put(ServerLevel level, BlockPos position, BlockState state) {
+        state = BlockConnections.inPlace(level, position, state);
         if (!level.getBlockState(position).equals(state)) level.setBlock(position, state, Block.UPDATE_CLIENTS);
     }
 }

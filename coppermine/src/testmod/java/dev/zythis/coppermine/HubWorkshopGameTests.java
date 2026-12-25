@@ -272,6 +272,10 @@ public final class HubWorkshopGameTests {
                 var block=level.getBlockState(pos).getBlock();
                 h.assertTrue(block!=AdvancedWorksContent.REFINERY.get(),"a refinery appeared in the hub");
             }
+            var unjoined=BlockConnectionGameTests.stale(level,new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                origin.getX()-HubBuilder.RADIUS,origin.getY()-2,origin.getZ()-HubBuilder.RADIUS,
+                origin.getX()+HubBuilder.RADIUS,origin.getY()+40,origin.getZ()+HubBuilder.RADIUS));
+            h.assertTrue(unjoined.isEmpty(),"hub bars or fences don't join: "+unjoined);
         }).thenWaitUntil(()->{
             var wheel=(WaterWheelBlockEntity)level.getBlockEntity(origin.offset(HubBuilder.WHEEL));
             var gauge=(StressGaugeBlockEntity)level.getBlockEntity(origin.offset(HubBuilder.GAUGE));
