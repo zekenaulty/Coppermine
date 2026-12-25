@@ -346,7 +346,7 @@
   "item.coppermine.mill_bushing.mode.easy": "Active mode: easy • Craftable for stock; machine recipes use it on expert and extreme.",
   "item.coppermine.mill_bushing.mode.normal": "Active mode: normal • Craftable for stock; machine recipes use it on expert and extreme.",
   "item.coppermine.mill_bushing.mode.expert": "Active mode: expert • 1 per gear stage or gearbox upgrade and 2 per Mechanical Crafter batch.",
-  "item.coppermine.mill_bushing.mode.extreme": "Active mode: extreme • 2 per gear stage, Mechanical Crafter batch or Mechanical Pump.",
+  "item.coppermine.mill_bushing.mode.extreme": "Active mode: extreme • 2 per gear stage, gearbox upgrade, Mechanical Crafter batch or Mechanical Pump.",
   "item.coppermine.ceramic_seal": "Ceramic Seal",
   "item.coppermine.ceramic_seal.tooltip": "Expert and Extreme • Basin-pressed from quartz chips and clay dust for pumps, fluid lines and regulators.",
   "item.coppermine.ceramic_seal.mode.easy": "Active mode: easy • Not required by machines; craftable into regulators and frame banks.",

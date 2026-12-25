@@ -1,5 +1,6 @@
 """Independent checks of the recipe workbook. Run from a checkout with the four recipe profiles."""
 from collections import Counter
+import json
 import unittest
 
 import profile_costs as costs
@@ -13,6 +14,40 @@ class ProfileCostTest(unittest.TestCase):
     def test_published_tables_are_current(self):
         report = costs.REPORT.read_text(encoding="utf-8")
         self.assertTrue(report.endswith(costs.tables(self.orders)), "Review and regenerate profile cost tables")
+
+    def test_part_tooltips_name_every_machine_that_uses_them(self):
+        """#391: each part's active-mode line names the kinds of machine whose recipe takes it in that mode."""
+        kinds = {
+            "mill_gear_stage": "gear stage", "mechanical_crafter": "Mechanical Crafter",
+            "mechanical_pump": "Mechanical Pump", "copperline_conduit": "conduits", "remote_conduit": "conduits",
+            "solar_heat_receiver": "solar", "solar_thermal_panel": "solar", "thermal_exchanger": "xchangers",
+            "integrated_kiln": "ilns", "paired_roll_crusher": "crushers", "quarry_refinery": "Works",
+            "refinery_works": "Works", "steam_engine": "ngines", "hydraulic_washing_chamber": "washers",
+        }
+        # The tooltip has no room for the Ender Cog. JEI lists it.
+        unnamed = {"remote_cog"}
+        text = json.loads((costs.ROOT / "coppermine/src/main/resources/assets/coppermine/lang/en_us.json")
+                          .read_text(encoding="utf-8"))
+        fallbacks = (costs.ROOT / "coppermine/src/main/java/dev/zythis/coppermine/IndustrialParts.java").read_text(encoding="utf-8")
+        data = costs.ROOT / "coppermine/src/main/resources/data"
+        parts = ("pressure_frame", "mill_bushing", "ceramic_seal", "thermal_regulator", "frame_bank", "regulator_bank")
+        for mode in costs.PROFILES:
+            used = {part: set() for part in parts}
+            for _, recipe in costs.overrides(data, mode):
+                body = json.dumps({key: value for key, value in recipe.items() if key != "result"})
+                made = recipe.get("assembly", recipe)
+                result = (made.get("result") or made["results"][0])["id"].split(":")[1]
+                for part in parts:
+                    if f'"coppermine:{part}"' in body:
+                        used[part].add(result)
+            for part, results in used.items():
+                line = text[f"item.coppermine.{part}.mode.{mode}"]
+                with self.subTest(part=part, mode=mode):
+                    self.assertTrue(line.split(" • ", 1)[1] + '"' in fallbacks, f"IndustrialParts' fallback differs: {line}")
+                    self.assertEqual(not results, "for stock" in line or "Not required by machines" in line)
+                    for result in results - unnamed:
+                        kind = "gearbox" if result.startswith("compound_gearbox") else kinds[result]
+                        self.assertIn(kind, line, result)
 
     def test_shared_outputs_and_exact_payments(self):
         # Two branches consume nine cases, crossing the eight-case batch boundary.
