@@ -83,6 +83,11 @@ public final class HomePortalGameTests {
             var again=drop(level(h,home.dimension),starts.get(home),1);
             h.assertTrue(HomePortals.corner(nether,landing(h,route(again,starts.get(home)))).equals(HomePortals.corner(nether,arrivals.get(home))),home+" opened a second Nether portal");
             again.discard();
+            // A border drawn in since then rules out saved partners on both sides, as it does for vanilla's search.
+            var world=level(h,home.dimension);var shrunk=new net.minecraft.world.level.border.WorldBorder();shrunk.setSize(1000);
+            h.assertTrue(HomePortals.arrival(world,starts.get(home),nether,arrivals.get(home),shrunk).isEmpty(),home+" led outside the Nether's border");
+            h.assertTrue(HomePortals.partner(nether,arrivals.get(home),world,world.getWorldBorder()).isPresent()
+                &&HomePortals.partner(nether,arrivals.get(home),world,shrunk).isEmpty(),home+" ignored the home border");
         }
         h.succeed();
     }

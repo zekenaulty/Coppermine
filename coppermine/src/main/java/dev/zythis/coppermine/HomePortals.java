@@ -161,7 +161,7 @@ public final class HomePortals {
         var world=from.dimension();var home=corner(from,entry);var links=Links.of(nether.getServer());
         // A home portal keeps the partner it opened, even where that partner had to stand aside for another world's.
         // The Overworld asks vanilla's question first, so its portals pair up as they always have.
-        if(world!=Level.OVERWORLD){var kept=kept(nether,links,world,home);if(kept.isPresent())return kept;}
+        if(world!=Level.OVERWORLD){var kept=kept(nether,links,world,home,border);if(kept.isPresent())return kept;}
         var found=portals(nether,target,REACH).filter(border::isWithinBounds)
             .sorted(Comparator.<BlockPos>comparingDouble(p->p.distSqr(target)).thenComparingInt(Vec3i::getY))
             .filter(p->{
@@ -169,11 +169,11 @@ public final class HomePortals {
                 return link!=null?link.world()==world:world==Level.OVERWORLD||!meetsOverworld(nether,p);
             }).findFirst();
         found.ifPresent(p->claim(nether,p,world,home));
-        return found.isEmpty()&&world==Level.OVERWORLD?kept(nether,links,world,home):found;
+        return found.isEmpty()&&world==Level.OVERWORLD?kept(nether,links,world,home,border):found;
     }
-    private static Optional<BlockPos> kept(ServerLevel nether,Links links,ResourceKey<Level> world,BlockPos home){
+    private static Optional<BlockPos> kept(ServerLevel nether,Links links,ResourceKey<Level> world,BlockPos home,WorldBorder border){
         if(home!=null)for(var e:List.copyOf(links.byPortal.entrySet())){
-            if(e.getValue().world()!=world||!home.equals(e.getValue().home()))continue;
+            if(e.getValue().world()!=world||!home.equals(e.getValue().home())||!border.isWithinBounds(e.getKey()))continue;
             if(nether.getBlockState(e.getKey()).is(Blocks.NETHER_PORTAL))return Optional.of(e.getKey());
             links.remove(e.getKey());
         }
@@ -192,9 +192,9 @@ public final class HomePortals {
         return target;
     }
     /** The home portal that last led here, for when it stands too far off for vanilla's search. */
-    public static Optional<BlockPos> partner(ServerLevel nether,BlockPos at,ServerLevel home){
+    public static Optional<BlockPos> partner(ServerLevel nether,BlockPos at,ServerLevel home,WorldBorder border){
         var link=link(nether,at);
-        return link!=null&&link.home()!=null&&link.world()==home.dimension()&&home.getBlockState(link.home()).is(Blocks.NETHER_PORTAL)
+        return link!=null&&link.home()!=null&&link.world()==home.dimension()&&border.isWithinBounds(link.home())&&home.getBlockState(link.home()).is(Blocks.NETHER_PORTAL)
             ?Optional.of(link.home()):Optional.empty();
     }
     private static java.util.stream.Stream<BlockPos> portals(ServerLevel level,BlockPos around,int reach){

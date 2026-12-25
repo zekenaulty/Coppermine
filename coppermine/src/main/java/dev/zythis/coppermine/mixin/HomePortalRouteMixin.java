@@ -34,7 +34,7 @@ abstract class HomePortalRouteMixin {
                                                @Local(argsOnly=true) ServerLevel to,@Local(argsOnly=true) Entity entity,@Local(argsOnly=true,ordinal=0) BlockPos entry){
         if(HomePortals.handles(entity.level(),to))return HomePortals.arrival((ServerLevel)entity.level(),entry,to,target,border);
         var found=find.call(forcer,target,nether,border);
-        return found.isEmpty()&&entity.level() instanceof ServerLevel from&&from.dimension()==Level.NETHER?HomePortals.partner(from,entry,to):found;
+        return found.isEmpty()&&entity.level() instanceof ServerLevel from&&from.dimension()==Level.NETHER?HomePortals.partner(from,entry,to,border):found;
     }
     @WrapOperation(method="getExitPortal",at=@At(value="INVOKE",
         target="Lnet/minecraft/world/level/portal/PortalForcer;createPortal(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction$Axis;)Ljava/util/Optional;"))
