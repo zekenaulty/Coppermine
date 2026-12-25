@@ -206,7 +206,8 @@ def status(found, events):
         repaired = repaired_in_record or bool(valid["repair"])
         defect_open = bool(valid["defect"]) and last.get("defect", "") >= max(last.get("repair", ""),
                                                                                last.get("reverified", ""))
-        reviewed = bool(valid["visual"] or valid["in_game"] or valid["owner"] or valid["reverified"])
+        # a defect found on the current painting means someone looked at it: not unevaluated
+        reviewed = bool(valid["visual"] or valid["in_game"] or valid["owner"] or valid["reverified"] or valid["defect"])
         rows[texture] = {
             "texture": texture, "origin": origin, "base": base or "",
             "generated": origin in ("painted", "inherited"),

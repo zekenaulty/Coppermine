@@ -1705,7 +1705,8 @@ SMALL_PART = 40
 TEXEL_COLOUR = {"minecraft:item/potion", "minecraft:item/splash_potion", "minecraft:item/lingering_potion",
                 "minecraft:block/glow_lichen",  # glow lichen's glow came back magenta (its words said so); the game's is teal
                 # the signal lamps' flat lenses: repainted from new words, the red lens still came back salmon pink
-                "create:block/signal_glow", "create:block/signal_glow_2", "create:block/signal_glow_3"}
+                "create:block/signal_glow", "create:block/signal_glow_2", "create:block/signal_glow_3",
+                "minecraft:block/frogspawn"}  # grey-brown eggs came back pink-violet (Test 8 recheck)
 # The light block item's level digit (0 to 15, top left) came back faint grey: the game's pixel digits, gold with a
 # grey shadow, are stamped back over the painting at pack time (guides.keep_marks).
 MARKS = {f"minecraft:item/light_{n:02d}": ((238, 190, 70), (82, 80, 78)) for n in range(16)}

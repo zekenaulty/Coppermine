@@ -451,12 +451,16 @@ Most faults fell into classes, and most classes had a deterministic fix at pack 
   pot painted inside them; the pitcher crop's bottom face was a whole plant. Masked repairs, except the azalea trunks:
   two passes still returned a pot (the trunk's stepped outline reads as one), so the pack takes the game's trunk
   colours instead (`TRUNKS`).
+- **Found on the Test 8 recheck (low severity unless noted).** Frogspawn's grey-brown eggs came back pink-violet; they
+  now take the game's colour per texel (`TEXEL_COLOUR`). Left open: the three turtle-egg stages paint a grey-white
+  haze in their top cells (the egg tops) instead of shell, and Create's reversed saw blade is a plain white dome,
+  without the game's checker glint.
 
 **Rule:** before trusting a family of textures, ask what the game does to it at render time. If it tints, dyes,
 grafts states or draws lettering, that is a pipeline rule, not words to the painter, and a coverage scan across the
 whole family finds the members a sheet of favourites will not.
 
-## Case 35: a nose that reads as a face (camel, Dec 25)
+## 35. A nose that reads as a face (camel, Dec 25)
 
 **What went wrong.** The camel-face repair (case 32) asked for the end of the nose with "two dark slit nostrils over
 a split upper lip". The model drew a rounded nose bulb with curved nostrils and cheeks. On the 5×5-texel muzzle box,
