@@ -1,7 +1,7 @@
 """#388: does a peaceful home stay free of chicken jockeys through repeated trips to other dimensions?
 
 python scenarios/home_jockeys.py --client runs/qa-client-NAME --server runs/qa-server-NAME --digest DIGEST
-                                 --evidence EVIDENCE_DIR [--heap 3G] [--trips 6]
+                                 --evidence EVIDENCE_DIR [--heap 3G] [--trips 6] [--only CASE]
 Needs a fresh server from `prepare-server NAME --level-type minecraft:normal` already running from DIGEST, and one
 launched client whose player is not an operator. It is always midnight on Hard. The home is 1,600 blocks from spawn, so
 its chunks unload when the player leaves, unless a case force-loads them.
@@ -140,19 +140,29 @@ class Run:
             self.cmd("portal", f"fill {x - 1} {py - 1} {z} {x + 2} {py + 3} {z} obsidian", dim)
             self.cmd("portal", f"fill {x} {py} {z} {x + 1} {py + 2} {z} nether_portal[axis=x]", dim)
         self.jockey("portal", "stray2", f"{nx + 3} 100 {nz}.5", dim="minecraft:the_nether")
-        time.sleep(30)
+        # Hold them where they arrive and take the home portal down, or they can walk back through it.
+        for _ in range(60):
+            if self.count("portal", "tag=stray2_hen"):
+                break
+            time.sleep(0.5)
+        for tag in ("stray2_hen", "stray2"):
+            self.cmd("portal", f"execute as @e[tag={tag}] run data merge entity @s {{NoAI:1b}}")
+        self.cmd("portal", f"fill {X + 20} {y} {Z} {X + 21} {y + 2} {Z} air")
+        time.sleep(3)
         def seen(tag, dim, at):
             return self.count("portal", f"tag={tag}", dim, at)
         nether = ("minecraft:the_nether", (nx, 100, nz))
         out = {"in_nether": seen("stray2", *nether), "arrived_rider": seen("stray2", HOME, (X, 100, Z)),
-               "arrived_hen": seen("stray2_hen", HOME, (X, 100, Z))}
+               "arrived_hen": seen("stray2_hen", HOME, (X, 100, Z)),
+               "arrived_riding": self.count("portal", "tag=stray2_hen,nbt={Passengers:[{}]}") > 0}
         self.client.frame("portal-arrived", 5)
         for dim in (HOME, "minecraft:the_nether"):
             self.cmd("portal", "forceload remove all", dim)
         self.away("portal", AWAY[2])
         out["unloaded_while_away"] = not self.loaded("portal")
         self.go_home("portal")
-        out.update(rider_after_reload=seen("stray2", HOME, (X, 100, Z)), hen_after_reload=seen("stray2_hen", HOME, (X, 100, Z)))
+        out.update(rider_after_reload=seen("stray2", HOME, (X, 100, Z)), hen_after_reload=seen("stray2_hen", HOME, (X, 100, Z)),
+                   hen_is_a_jockey=self.count("portal", "tag=stray2_hen,nbt={IsChickenJockey:1b}") > 0)
         self.report["portal"] = out
 
 
@@ -162,9 +172,12 @@ def main():
         p.add_argument("--" + name, required=True)
     p.add_argument("--heap")
     p.add_argument("--trips", type=int, default=6)
-    run = Run(p.parse_args())
+    p.add_argument("--only", choices=["saved", "round_trips", "portal"], help="run one case after the setup")
+    args = p.parse_args()
+    run = Run(args)
     try:
-        for phase in (run.setup, run.saved, run.round_trips, run.portal):
+        cases = [getattr(run, args.only)] if args.only else [run.saved, run.round_trips, run.portal]
+        for phase in [run.setup, *cases]:
             phase()
             print(phase.__name__, json.dumps(run.report.get(phase.__name__, "")), flush=True)
     finally:
