@@ -315,7 +315,7 @@ def _wrap_components(mask):
 
 
 def glow_frames(still, seed, frames=16, amplitude=0.16, lo=45, hi=97, groups=None, min_group=1, wave=0.0,
-                heat=0.35):
+                heat=0.35, band=None, gain=0.9, spill=0.3, slant=(1, 1), dusk=0.2, hot=None, dim=None, wobble=0.0):
     """A glow made from a painted still, for a face the game keeps still (#504 glow trial): FRAMES images, nothing
     painted and nothing taken from another pack.
 
@@ -324,7 +324,16 @@ def glow_frames(still, seed, frames=16, amplitude=0.16, lo=45, hi=97, groups=Non
     (a glowstone's crystals) that each pulse on their own phase, drawn from SEED; regions under MIN_GROUP texels (light
     specks in the mortar) stay still. WAVE adds a phase that travels across the face. Regions and the wave both wrap
     with the tile, so neighbouring blocks join without a seam. A texel brightens toward a hotter, whiter light (HEAT)
-    and dims toward its own shade, by up to AMPLITUDE."""
+    and dims toward its own shade, by up to AMPLITUDE.
+
+    BAND (a width, as a share of the loop) adds a band of light that rolls across the face once a loop, along SLANT
+    (whole periods across the face: (1, 1) is a diagonal), so every block of a wall carries it at once and a wide wall
+    shows it sweeping as long parallel bands. At its crest light texels gain up to GAIN toward the hot light and the
+    rest SPILL of that (the mortar catches it); between crests the light settles DUSK of GAIN below the still. HOT
+    names the material's own light colour (glowstone's warm gold-white, redstone's orange-red) to brighten toward;
+    without it a texel brightens toward a whiter version of itself (HEAT). DIM names the colour the light settles
+    toward between crests (glowstone's deep amber); without it a texel darkens in its own hue. WOBBLE bends the
+    band's front by up to that share of the loop, in whole periods across the face, so it rolls rather than marches."""
     rgba = np.asarray(still.convert("RGBA"), dtype=np.float64)
     rgb, alpha = rgba[..., :3], rgba[..., 3:]
     h, w = rgb.shape[:2]
@@ -341,13 +350,33 @@ def glow_frames(still, seed, frames=16, amplitude=0.16, lo=45, hi=97, groups=Non
     if wave:
         yy, xx = np.mgrid[0:h, 0:w]
         phase = phase + wave * (np.sin(2 * np.pi * xx / w) + np.sin(2 * np.pi * (yy / h + 0.25))) / 4
-    hot = rgb + (255 - rgb) * np.array([1.0, 0.9, 0.6]) * heat
+    if hot is not None:  # the material's light: a lighter texel goes nearer to it than a dark one
+        hot = rgb + (np.array(hot, dtype=np.float64) - rgb) * (0.55 + 0.45 * np.clip(lum / 255, 0, 1))[..., None]
+    else:
+        hot = rgb + (255 - rgb) * np.array([1.0, 0.9, 0.6]) * heat
+    if dim is not None:  # the light's own shade, keeping each texel's relative lightness
+        shade = np.array(dim, dtype=np.float64) * (0.6 + 0.4 * np.clip(lum / 255, 0, 1))[..., None]
+    if band:
+        yy, xx = np.mgrid[0:h, 0:w]
+        u, v = (xx + 0.5) / w, (yy + 0.5) / h
+        bend = wobble * (np.sin(2 * np.pi * (u - v)) + 0.5 * np.sin(2 * np.pi * (2 * u + v) + 1.3))
+        along = (slant[0] * u + slant[1] * v + bend) % 1.0
+        reach = weight + spill * (1 - weight)
     out = []
     for k in range(frames):
         a = amplitude * np.sin(2 * np.pi * (k / frames + phase)) * weight
+        moving = weight > 0
+        if band:
+            d = (along - k / frames + 0.5) % 1.0 - 0.5  # signed distance to the crest, wrapping with the tile
+            crest = np.exp(-0.5 * (d / band) ** 2)
+            a = a + gain * ((1 + dusk) * crest - dusk) * reach
+            moving = np.ones_like(moving)
         up, down = np.clip(a, 0, None)[..., None], np.clip(-a, 0, None)[..., None]
-        frame = rgb + (hot - rgb) * up * 2.2 - rgb * down * 0.9
-        frame = np.where(weight[..., None] > 0, np.clip(np.round(frame), 0, 255), rgb)
+        if dim is not None:
+            frame = rgb + (hot - rgb) * np.clip(up * 2.2, 0, 1) + (shade - rgb) * np.clip(down * 2.2, 0, 1)
+        else:
+            frame = rgb + (hot - rgb) * np.clip(up * 2.2, 0, 1) - rgb * np.clip(down * 0.9, 0, 0.6)
+        frame = np.where(moving[..., None], np.clip(np.round(frame), 0, 255), rgb)
         out.append(Image.fromarray(np.dstack([frame, alpha]).astype(np.uint8), "RGBA"))
     return out
 

@@ -273,6 +273,32 @@ class Library:
         return target
 
 
+def trim_gutter(image, limit=0.6, black=0.35, flat=0.15, deepest=12 / 640):
+    """IMAGE without the sliver of a sheet's dark gutter its crop caught at any edge (#504: glowstone's 4-7 px of 640
+    drew a dark grid over every wall). An edge run counts when its lines are dark (mean under LIMIT of the median
+    luminance) and flat (spread under FLAT of it), its darkest line near-black (under BLACK of it) and it lies within
+    DEEPEST of the size: a designed border is a texel or more wide, or textured, and is kept. The crop is resized back to the image's size. Returns (image, cut)."""
+    a = np.asarray(image.convert("RGB"), dtype=np.float64) @ np.array([0.299, 0.587, 0.114])
+    med = float(np.median(a))
+    reach = max(1, int(round(deepest * image.width)))
+
+    def depth(lines):
+        means, spread = lines[:2 * reach].mean(axis=1), lines[:2 * reach].std(axis=1)
+        gutterish = (means < limit * med) & (spread < flat * med)  # the gutter is flat; bark or a bevel is not
+        dark = np.nonzero(gutterish[:reach])[0]
+        if not len(dark) or means[:dark[-1] + 1].min() >= black * med:
+            return 0
+        if gutterish[dark[-1] + 1:2 * reach].mean() > 0.5:
+            return 0  # the flat dark run goes on past the sliver: a designed border, kept
+        return int(dark[-1]) + 1
+    cut = (depth(a.T), depth(a), depth(a.T[::-1]), depth(a[::-1]))
+    if not any(cut):
+        return image, cut
+    left, top, right, bottom = cut
+    cropped = image.crop((left, top, image.width - right, image.height - bottom))
+    return cropped.resize(image.size, Image.LANCZOS), cut
+
+
 def seamless(image, band=0.125):
     """Make one non-repeating painting tile in both directions by quilting it against itself.
 

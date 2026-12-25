@@ -609,7 +609,8 @@
         "minecraft:block/redstone_block"
       ],
       "editions": [
-        "canvas-64-glow-trial"
+        "canvas-64-glow-trial",
+        "canvas-64-glow-trial2"
       ],
       "captures": [
         {
@@ -623,10 +624,17 @@
           "glob": "glow-*",
           "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
           "stage": "delivered"
+        },
+        {
+          "dir": "canvas-glow-trial3",
+          "glob": "glow-*",
+          "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2 (rolling band)",
+          "stage": "trial 2, 4 x 3 walls"
         }
       ],
       "gaps": [
-        "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge"
+        "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge",
+        "Trial 1 (canvas-glow-trial2 captures) was judged almost imperceptible by the owner; its 2 x 2 walls also showed the stills' seams, which the first report missed."
       ]
     }
   ]

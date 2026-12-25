@@ -1152,6 +1152,18 @@ class PlanTest(unittest.TestCase):
         again = canvas_guides.glow_frames(still, "test:block/crystals", frames=8, groups=60, min_group=4)
         self.assertTrue(all(x.tobytes() == y.tobytes() for x, y in zip(frames, again)))  # the same every build
 
+    def test_a_rolling_band_wraps_with_the_tile_and_moves(self):
+        import numpy as np
+        from art import canvas_guides, tiling
+        still = Image.new("RGB", (32, 32), (200, 150, 60))
+        frames = canvas_guides.glow_frames(still, "test:block/band", frames=8, amplitude=0.0, band=0.12, gain=0.8,
+                                           spill=1.0, hot=(255, 240, 185), dim=(214, 120, 30), wobble=0.04)
+        for frame in frames:  # a flat face carries only the band, so its own seams are the band's
+            self.assertEqual(tiling.seam_report(frame.convert("RGB"))["result"], "pass")
+        a, b = (np.asarray(f.convert("RGB")).astype(int) for f in frames[:2])
+        self.assertGreater(np.abs(a - b).mean(), 2)  # the band moves frame to frame
+        self.assertGreater(np.abs(a - np.asarray(still)).max(), 40)  # and is strong enough to see
+
     def test_a_kept_box_holds_the_games_alpha_in_a_painted_cutout(self):
         import numpy as np
         from art import canvas_guides

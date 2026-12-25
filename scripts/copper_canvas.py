@@ -1600,12 +1600,22 @@ def identical(one, other):
 # Adopted by the owner after the #504 pilot (McBotty against five walls, Dec 25): the flour loses the guide-ground band
 # under its pile, the skeleton horse's bones keep their painted edges. Always on.
 CUTOUT_ADOPTED = {"create:item/wheat_flour", "minecraft:entity/horse/horse_skeleton"}
+# Faces painted on a sheet ("guided") that must tile but were never made to (#504 seam audit): at pack time the sliver
+# of the sheet's gutter the crop caught is trimmed (canvas.trim_gutter) and the painting is quilted against itself so
+# it wraps (canvas.seamless), then resized across its wrap. The master is untouched.
+SEAMLESS_FIX = {"minecraft:block/glowstone", "minecraft:block/redstone_block"}
 # Faces the game keeps still, made to glow from their painted stills (guides.glow_frames; pack --glow-addon writes them
-# as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Glowstone: each
-# crystal pulses on its own phase (16 frames, 3 ticks each, blended: 2.4 s). Redstone block: a slow wave of light
-# across its brighter patches (16 frames, 5 ticks: 4 s).
-GLOW = {"minecraft:block/glowstone": dict(lo=45, hi=97, groups=45, min_group=12, amplitude=0.22, frametime=3),
-        "minecraft:block/redstone_block": dict(lo=25, hi=98, wave=1.0, amplitude=0.30, heat=0.35, frametime=5)}
+# as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Trial 2, after the
+# owner found trial 1 nearly imperceptible: a band of the material's own light rolls across every block once a loop,
+# wrapping with the tile, so a wall carries long sweeping bands. Glowstone: white-gold crests through crystals that
+# settle to deep amber between them, with a faint per-crystal shimmer (96 frames of 2 ticks: 9.6 s). Redstone block: an
+# orange-red current on the other diagonal (96 frames of 3 ticks: 14.4 s).
+GLOW = {"minecraft:block/glowstone": dict(frames=96, frametime=2, lo=45, hi=97, groups=45, min_group=12,
+                                          amplitude=0.05, band=0.13, gain=0.8, spill=0.3, slant=(1, 1), wobble=0.04,
+                                          hot=(255, 240, 185), dim=(214, 120, 30), dusk=0.35),
+        "minecraft:block/redstone_block": dict(frames=96, frametime=3, lo=25, hi=98, amplitude=0.0, band=0.12,
+                                               gain=0.8, spill=0.5, slant=(1, -1), wobble=0.04, hot=(255, 112, 52),
+                                               dusk=0.25)}
 # Texel boxes that keep the game's alpha inside a painted cutout. The skeleton horse's muzzle box (upper_mouth, UV
 # 0,25-18,35): its painting fills the side's enclosed hole with a dark recess, closed 43% (under the 50% guard; the
 # mirror hole, 56%, was reverted), which showed in game as a rust patch where the game sees through (#504, Dec 25).
@@ -1621,7 +1631,10 @@ def edition(image, record, size, source, resource=None):
     """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
     if record.get("sprite") and image.mode == "RGBA":  # cut to its own painted outline
         return guides.sprite_edition(image, size)
-    rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
+    wrap = record["wrap"]
+    if resource and resource.split("@")[0] in SEAMLESS_FIX and not record.get("alpha"):
+        image, wrap = canvas.seamless(canvas.trim_gutter(image)[0]), True
+    rgb = canvas.shrink(image.convert("RGB"), size, wrap=wrap)
     if size <= 128:
         rgb = rgb.filter(ImageFilter.UnsharpMask(radius=0.8 if size <= 32 else 1.0, percent=70, threshold=1))
     if not (record.get("alpha") and source is not None):

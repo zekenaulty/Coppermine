@@ -120,6 +120,24 @@ to place above the main pack, so it can be switched off to compare. Built by `pa
 - **The still.** `still_edition` makes the still exactly as the main pack does. The refactor that shares it gave
   byte-identical output on eight reference textures, one for each finishing branch.
 
+**Glow trial 2 (owner, Dec 25: trial 1 "almost imperceptible"; wanted a much longer, striking rolling light, and
+glowstone without seams).** Delivered as `Copper-and-Canvas-64x-Glow-Trial-2.zip` above Test 8.
+
+- **A rolling band.** A band of the material's own light rolls across every block once a loop. Its front is gently
+  bent, and band and bend both wrap with the tile. All blocks show the same frame, so a wall carries long parallel
+  bands sweeping across it.
+- **Glowstone:** white-gold crests (255, 240, 185) through crystals that settle to deep amber (214, 120, 30)
+  between them. The mortar catches 30% of the light. A faint per-crystal shimmer runs underneath. 96 frames of 2
+  ticks: 9.6 s, against trial 1's 2.4 s.
+- **Redstone block:** an orange-red current (255, 112, 52) on the other diagonal, which half the mortar catches. 96
+  frames of 3 ticks: 14.4 s.
+- **Colours are the material's own.** A generic "whiter" crest washed glowstone pale cyan, and dimming in a texel's
+  own hue greyed its cool white highlights. So `hot` and `dim` name colours per texture.
+- **In game** (4 x 3 walls, `canvas-glow-trial3`): glowstone changes up to 27 levels between frames (trial 1: about
+  7) and redstone up to 14 (trial 1: about 4). Both walls show no block seams.
+- **Seams.** Both stills now tile (`SEAMLESS_FIX`, see `seams.md`). Glowstone's grid was a sliver of the sheet's dark
+  gutter on its edges, and the redstone block had a painted bright rim. Test 8 carries the seamless stills too.
+
 ## Three methods
 
 **1. Fixed light (one painting, frames composed locally).** For textures whose shape stays put while light or colour

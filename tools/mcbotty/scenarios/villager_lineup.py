@@ -231,11 +231,11 @@ ANIMATED = [
                  (10, "summon minecraft:armor_stand {x} {y1} {back} {{ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],"
                       "HandItems:[{{id:\"minecraft:spyglass\",count:1}},{{}}]}}", []),
                  (12, "warped_trapdoor[open=false,facing=south,half=top]", [])]),
-    # The glow trial (#504, pack --glow-addon): faces the game keeps still, made to glow. Each is a 2 x 2 wall, so the
-    # seams between blocks show whether the glow wraps with the tile.
-    ("glow", [(0, "glowstone", [(1, 0, 0, "glowstone"), (0, 1, 0, "glowstone"), (1, 1, 0, "glowstone")]),
-              (4, "redstone_block", [(1, 0, 0, "redstone_block"), (0, 1, 0, "redstone_block"),
-                                     (1, 1, 0, "redstone_block")])]),
+    # The glow trial (#504, pack --glow-addon): faces the game keeps still, made to glow. Each is a 4 x 3 wall, so the
+    # seams between blocks show whether the painting and the glow wrap with the tile, and the rolling band can be seen
+    # crossing a span of blocks.
+    ("glow", [(0, "glowstone", [(dx, dy, 0, "glowstone") for dx in range(4) for dy in range(3) if dx or dy]),
+              (5, "redstone_block", [(dx, dy, 0, "redstone_block") for dx in range(4) for dy in range(3) if dx or dy])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
           "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}
