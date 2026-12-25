@@ -659,6 +659,19 @@ class FrameSheetTest(unittest.TestCase):
         self.assertIn("Cell 1 (row 1, column 1): frame 11 of 14; retained", job.prompt)
         self.assertEqual([r for _, _, r, _ in done], [f"{self.water}@12", f"{self.water}@13"])
 
+    def test_a_moving_silhouettes_later_sheets_ask_for_the_whole_shape_and_a_still_ones_do_not(self):
+        still = FrameSources(self.water, 14)
+        moving = FrameSources(self.water, 14)
+        for n, frame in enumerate(moving.strip):  # the cut-out edge moves, as fire's flames do
+            ImageDraw.Draw(frame).rectangle((0, 0, n % 4, 15), fill=(0, 0, 0, 0))
+        shape = self.words["frames"]["shape"]
+        for sources, asked in ((still, False), (moving, True)):
+            first, second = copper_canvas.frame_batches([{"target": self.water, "kind": "tile", "brief": "w"}], sources)
+            job, _ = self.paint_sheet(first, sources, (40, 90, 160))
+            self.assertNotIn(shape, job.prompt)                  # the appearance pass sets the painting
+            job, _ = copper_canvas.build_frames(second, self.library, sources, self.words)
+            self.assertEqual(shape in job.prompt, asked)
+
     def test_pack_stacks_every_frame_with_the_games_timing(self):
         sources = FrameSources(self.water, 3, alpha=True)
         (entry,) = copper_canvas.frame_batches([{"target": self.water, "kind": "silhouette", "brief": "w"}], sources)

@@ -127,6 +127,19 @@ Each of these went wrong on a still texture first; a frame strip multiplies the 
     as one sheet and `prepare()` built only the first: twenty of each texture's thirty-two frames would never have
     been painted. The batches now drop the sheet keys (test: a texture planned on a shared sheet still gets every
     frame sheet). Caught on the dry run, before any request; read a frame pilot's dry run for one line per batch.
+  - Pilot results (Dec 25). fire_0: every painted frame follows its game frame's silhouette and motion; a few
+    one-texel embers came out dull red. water_still: the first paint came back teal on sheet one and lavender on
+    sheets two and three, a colour jump at frame 12. `tints()` never tests a texture planned as guided, so water was
+    kept in colour although the game tints it. The water description's face now says `"tint": true`; repainted grey,
+    the sheets agree and the loop closes (a step of 11 remains at frame 12, against 2 to 6 elsewhere). fire_1 joined
+    `FRAME_SHEETS`, since a burning block shows both fire textures. Its first sheet matched fire_0, but its later
+    sheets left the top of taller frames unpainted, refilled as flat tan blocks with pink embers. An animation pass
+    on a moving silhouette now also gets the `shape` words (paint the subject over all of the guide's silhouette,
+    out to its edges). That changed only those passes' jobs, so fire_1's later two sheets were repainted and came
+    back whole. fire_0's later sheets were painted before these words: a run that names fire_0 will repaint them
+    (two requests), so leave it out unless they need it.
+  - Retained frames came back 40 to 90 levels off their approved paintings on every later sheet. They are never
+    saved, so this costs nothing, but it shows the painter restyles the frames it is told to keep.
 
 ## Order and checks
 

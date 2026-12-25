@@ -698,6 +698,8 @@ def build_frames(entry, library, sources, words, art=None):
         parts.append(said["animation"].format(motion=2, master=3))
         if still:
             parts.append(said["copies"])
+        else:  # a moving silhouette (fire): fire_1's later sheets left the top of taller frames unpainted
+            parts.append(said["shape"])
     else:
         parts.append(said["appearance"] + " " + words["sheet"]["cells"][kind])
         reference = reference_image(words, library) if entry.get("reference", True) else None

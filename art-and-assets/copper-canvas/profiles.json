@@ -35,6 +35,7 @@
     "appearance": "Each cell's guide is the game's own frame at that moment, and each cell is painted as",
     "animation": "The painting is already established. Image {master} is its approved first frame, the permanent master: every cell keeps its design, palette, brushwork, scale and light. Image {motion} shows the game's own frames in the matching cells as motion reference only: move what they move, where they move it, painted in the master's hand rather than their blocky look.",
     "copies": "Cells that are not retained start as copies of the master; change each only as far as its moment needs.",
+    "shape": "In every cell that is not retained, the guide's shape is that moment's exact silhouette: paint the subject over all of it, out to its edges, with no flat or empty patch left inside it, and keep everything outside it flat magenta.",
     "retained": "retained: an approved frame already painted; keep it exactly as it is.",
     "first": "the loop's first frame, which sets the painting every other cell follows.",
     "advance": "the moment after the cell before it.",
