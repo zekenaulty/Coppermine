@@ -145,12 +145,12 @@ class Run:
 
     def plant(self):
         y = F + 1
-        self.cmd("plant", f"clear {self.user}", f"setblock 60 {F} 3 coppermine:solar_hearth", f"setblock 60 {y} 3 coppermine:advanced_refinery",
+        self.cmd("plant", f"clear {self.user}", f"setblock 60 {y + 1} 3 air", f"setblock 60 {y} 3 air", f"setblock 60 {F} 3 coppermine:solar_hearth", f"setblock 60 {y} 3 coppermine:advanced_refinery",
                  f"setblock 59 {y} 3 create:creative_motor[facing=east]", f"data merge block 59 {y} 3 {{ScrollValue:128}}",
                  f"item replace entity {self.user} hotbar.0 with water_bucket", f"item replace entity {self.user} hotbar.1 with lava_bucket",
                  f"item replace entity {self.user} hotbar.2 with {MESH}")
         self.stand("plant", f"60.5 {F} 0.7 0 -5")
-        self.report["plant"] = out = {"aims_at": (self.client.state().get("target") or self.client.state()).get("block")}
+        self.report["plant"] = out = {}
         for n in (1, 2, 3):
             self.client.act("plant", "raw-key", f"key.keyboard.{n}", "click")
             time.sleep(0.5)

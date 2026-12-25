@@ -1,0 +1,59 @@
+{
+ "cards": {
+  "fiber": "117A40B5081AAB4F",
+  "iron": "438F1FFE461A9413",
+  "copper": "5F86D1A0B20E06A3",
+  "brass": "3E1C124CFBFD1AAD",
+  "gold": "432F287799E14E8B",
+  "diamond": "0C5690AE0DFCE0B8",
+  "netherite": "2B2D57129CA8B101"
+ },
+ "jei": {
+  "netherite_mesh": {
+   "key": "R",
+   "opened": "RecipesGui"
+  },
+  "ancient_debris": {
+   "key": "R",
+   "opened": "RecipesGui"
+  },
+  "netherite_scrap": {
+   "key": "R",
+   "opened": "RecipesGui"
+  },
+  "netherite_fleck": {
+   "key": "U",
+   "opened": "RecipesGui"
+  }
+ },
+ "sift": {
+  "clicks": 16,
+  "gravel_left": 0,
+  "holds": {
+   "coppermine:netherite_mesh": 1,
+   "coppermine:quartz_chips": 16,
+   "coppermine:tin_fines": 16,
+   "coppermine:coal_dust": 2,
+   "coppermine:luminous_grit": 16,
+   "coppermine:gold_fines": 21,
+   "coppermine:lapis_concentrate": 18,
+   "minecraft:amethyst_shard": 20,
+   "minecraft:flint": 3,
+   "minecraft:coal": 2
+  }
+ },
+ "quarry": {
+  "screen": "",
+  "mesh_left_in_hand": 0,
+  "block_shows_netherite": true
+ },
+ "plant": {
+  "screen": "AdvancedWorksClient$PlantScreen",
+  "mesh_slot": 6,
+  "mesh_left_in_hand": 0,
+  "block_data": [
+   ", Slot: 1, Quantity: 13}, {Type: {count: 1, id: \"coppermine:netherite_fleck\"}, Slot: 2, Quantity: 1}, {Type: {count",
+   "}, Slot: 15, Quantity: 2}, {Type: {count: 1, id: \"minecraft:netherite_scrap\"}, Slot: 16, Quantity: 2}, {Type: {coun"
+  ]
+ }
+}
