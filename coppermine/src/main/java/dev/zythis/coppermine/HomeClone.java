@@ -58,7 +58,7 @@ final class HomeClone {
         }
         if(move && kind==HubContent.Home.WILDS){
             var refusal=HomeRelocation.refusalBeforeSearch(level,HubContent.owner(p),min,max);
-            if(refusal.isPresent()){Copperline.say(p,"Wilds base move not started. "+refusal.get());return 0;}
+            if(refusal.isPresent()){Copperline.say(p,"Wilds base move not started: "+refusal.get()+".");return 0;}
         }
         if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,home,min,max,move)?1:0;
         if(move){Copperline.say(p,"Moving a whole base is available for Wilds homes.");return 0;}

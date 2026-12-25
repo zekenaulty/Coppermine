@@ -91,3 +91,9 @@ Check an entry against current source before relying on it. A bridge or mod upda
   - *Found in:* #300, on a run across 00:00 UTC.
 - **Two clients and a server nearly fill 16 GB.** Building at the same time got a client killed, which stalled the server for 60 seconds. Build first, start fresh clients, and check `dmesg` for an out-of-memory kill before blaming the mod.
   - *Found in:* #560.
+- **In Wilds terrain, two clients and a server don't fit in 16 GB at all.** Run each player's part with only that client open (`home_move.py` splits its phases that way).
+  - *Found in:* #285.
+- **RCON `tp` moves a player within the overworld**, wherever they stand. Use `execute in coppermine:wilds run tp …`; otherwise the player lands over the Hub's void.
+  - *Found in:* #285.
+- **`tp … facing x y z` aims from the feet**, but the client looks from the eyes, 1.62 higher. Subtract that from the target's height, or a click meant for a chest passes over it.
+  - *Found in:* #285.
