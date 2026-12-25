@@ -71,11 +71,12 @@ def readings(session, wheels):
     return {spot(pos): network(block(session, pos)) for pos in wheels}
 
 
-def judge(site, count):
-    """All wheels present, turning and on one network."""
-    values = list(site.values())
-    return {"wheels": len(values), "turning": sum(abs(float(v.get("speed", 0))) > 0 for v in values),
-            "networks": sorted({v.get("id") for v in values if v.get("id")}), "expected": count}
+def judge(site):
+    """Wheels that answered with a speed, and the places where nothing did: a wheel that dropped has no block data."""
+    found = [v for v in site.values() if "speed" in v]
+    return {"wheels": len(found), "missing": [where for where, v in site.items() if "speed" not in v],
+            "turning": sum(float(v["speed"]) != 0 for v in found),
+            "networks": sorted({v["id"] for v in found if "id" in v})}
 
 
 def view(session, name, wheels):
@@ -174,7 +175,7 @@ def run(session, report, save):
                      for name, c, a, b in (("large", copies["large"][0], (-1, -3, -4), (4, 1, 4)),
                                            ("small", copy_low, (3, 0, 0), (12, 5, 9)))}
     say(session, "end", "forceload remove all")
-    report["summary"] = {f"{stage} {name}": judge(report[stage][name], 4) for stage in
+    report["summary"] = {f"{stage} {name}": judge(report[stage][name]) for stage in
                          ("original", "copy", "original_with_copy", "original_stopped", "copy_after_stop", "copy_frozen")
                          for name in ("small", "large")}
 

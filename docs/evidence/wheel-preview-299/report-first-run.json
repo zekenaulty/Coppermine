@@ -533,91 +533,91 @@
  "summary": {
   "original small": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2488469687697480"
-   ],
-   "expected": 4
+   ]
   },
   "original large": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2481322862035018"
-   ],
-   "expected": 4
+   ]
   },
   "copy small": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2876872195661895"
-   ],
-   "expected": 4
+   ]
   },
   "copy large": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2869725369999433"
-   ],
-   "expected": 4
+   ]
   },
   "original_with_copy small": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2488469687697480"
-   ],
-   "expected": 4
+   ]
   },
   "original_with_copy large": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2481322862035018"
-   ],
-   "expected": 4
+   ]
   },
   "original_stopped small": {
    "wheels": 4,
+   "missing": [],
    "turning": 0,
-   "networks": [],
-   "expected": 4
+   "networks": []
   },
   "original_stopped large": {
    "wheels": 4,
+   "missing": [],
    "turning": 0,
-   "networks": [],
-   "expected": 4
+   "networks": []
   },
   "copy_after_stop small": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2876872195661895"
-   ],
-   "expected": 4
+   ]
   },
   "copy_after_stop large": {
    "wheels": 4,
+   "missing": [],
    "turning": 4,
    "networks": [
     "2869725369999433"
-   ],
-   "expected": 4
+   ]
   },
   "copy_frozen small": {
    "wheels": 4,
+   "missing": [],
    "turning": 0,
-   "networks": [],
-   "expected": 4
+   "networks": []
   },
   "copy_frozen large": {
    "wheels": 4,
+   "missing": [],
    "turning": 0,
-   "networks": [],
-   "expected": 4
+   "networks": []
   }
  }
 }
