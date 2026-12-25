@@ -221,10 +221,9 @@ class Move:
     def request(self, name, ends, command=MOVE, limit=600):
         alpha, mark, started = self.pair.alpha, self.pair.alpha.chat_mark(), time.monotonic()
         alpha.act(name, "command", command)
-        if command == MOVE:  # it asks first, unless something blocks it
-            time.sleep(3)
-            if any("Move your whole base?" in line for line in alpha.chat_since(mark)):
-                alpha.act(name, "command", MOVE + " confirm")
+        time.sleep(3)
+        if any("Nothing changes until you click" in line for line in alpha.chat_since(mark)):  # it asks first
+            alpha.act(name, "command", command + " confirm")
         while time.monotonic() - started < limit:
             lines = alpha.chat_since(mark)
             if any(end in line for line in lines for end in ends):
