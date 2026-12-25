@@ -44,9 +44,9 @@ def main():
 
     pair.join()
     alpha, server = pair.alpha, pair.server
+    server.run("setup", "difficulty peaceful")  # the player stands still outdoors for minutes
     if not args.founded:
         server.run("setup", f"op {alpha.name}")
-        server.run("setup", "difficulty peaceful")
         found_wilds(pair, "alpha", report)
         save("home", report["alpha_home"])
 
