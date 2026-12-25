@@ -1152,6 +1152,41 @@ class PlanTest(unittest.TestCase):
         again = canvas_guides.glow_frames(still, "test:block/crystals", frames=8, groups=60, min_group=4)
         self.assertTrue(all(x.tobytes() == y.tobytes() for x, y in zip(frames, again)))  # the same every build
 
+    def test_the_gutter_trim_cuts_a_sheet_sliver_but_keeps_designed_borders(self):
+        import numpy as np
+        from art import canvas
+        rng = np.random.default_rng(4)
+        face = rng.integers(120, 200, (320, 320, 3)).astype(np.uint8)
+        sliver = face.copy()
+        sliver[:, :3] = 8  # three columns of the sheet's flat dark gutter on the left
+        self.assertEqual(canvas.trim_gutter(Image.fromarray(sliver))[1], (3, 0, 0, 0))
+        framed = face.copy()
+        framed[:20], framed[-20:], framed[:, :20], framed[:, -20:] = 10, 10, 10, 10  # a texel-wide designed frame
+        self.assertEqual(canvas.trim_gutter(Image.fromarray(framed))[1], (0, 0, 0, 0))
+        bark = face.copy()
+        bark[:, :5] = rng.integers(0, 110, (320, 5, 1)).repeat(3, axis=2)  # dark but textured: bark, not gutter
+        self.assertEqual(canvas.trim_gutter(Image.fromarray(bark))[1], (0, 0, 0, 0))
+        out, _ = canvas.trim_gutter(Image.fromarray(sliver))
+        self.assertEqual(out.size, (320, 320))
+        self.assertGreater(np.asarray(out)[:, 0].mean(), 60)
+
+    def test_seam_fixed_trims_sheet_faces_and_quilts_only_the_listed(self):
+        import numpy as np
+        rng = np.random.default_rng(5)
+        a = rng.integers(120, 200, (160, 160, 3)).astype(np.uint8)
+        a[:2] = 6
+        image, source = Image.fromarray(a), Image.new("RGB", (16, 16), (150, 150, 150))
+        record = {"kind": "guided", "wrap": False}
+        out, rec = copper_canvas.seam_fixed("test:block/face", record, image, source, set())
+        self.assertFalse(rec["wrap"])
+        self.assertGreater(np.asarray(out)[0].mean(), 60)  # the sliver is gone
+        out, rec = copper_canvas.seam_fixed("test:block/face", record, image, source, {"test:block/face"})
+        self.assertTrue(rec["wrap"])
+        self.assertFalse(record["wrap"])  # the caller's record is left alone
+        for skip in ({"kind": "guided", "wrap": False, "alpha": True}, {"kind": "tile", "wrap": True}):
+            self.assertIs(copper_canvas.seam_fixed("test:block/face", skip, image, source, {"test:block/face"})[0], image)
+        self.assertIs(copper_canvas.seam_fixed("test:item/face", record, image, source, set())[0], image)
+
     def test_a_rolling_band_wraps_with_the_tile_and_moves(self):
         import numpy as np
         from art import canvas_guides, tiling

@@ -236,6 +236,11 @@ ANIMATED = [
     # crossing a span of blocks.
     ("glow", [(0, "glowstone", [(dx, dy, 0, "glowstone") for dx in range(4) for dy in range(3) if dx or dy]),
               (5, "redstone_block", [(dx, dy, 0, "redstone_block") for dx in range(4) for dy in range(3) if dx or dy])]),
+    # The seam fix (#504, seamless.json): 3 x 3 walls of faces the pack now quilts so they wrap.
+    ("seams", [(x, b, [(dx, dy, 0, b) for dx in range(3) for dy in range(3) if dx or dy])
+               for x, b in ((0, "mossy_cobblestone"), (4, "sponge"), (8, "redstone_ore"))]),
+    ("seams2", [(x, b, [(dx, dy, 0, b) for dx in range(3) for dy in range(3) if dx or dy])
+                for x, b in ((0, "stripped_oak_log"), (4, "nether_bricks"), (8, "terracotta"))]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
           "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}

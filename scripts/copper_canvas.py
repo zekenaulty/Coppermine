@@ -1600,10 +1600,32 @@ def identical(one, other):
 # Adopted by the owner after the #504 pilot (McBotty against five walls, Dec 25): the flour loses the guide-ground band
 # under its pile, the skeleton horse's bones keep their painted edges. Always on.
 CUTOUT_ADOPTED = {"create:item/wheat_flour", "minecraft:entity/horse/horse_skeleton"}
-# Faces painted on a sheet ("guided") that must tile but were never made to (#504 seam audit): at pack time the sliver
-# of the sheet's gutter the crop caught is trimmed (canvas.trim_gutter) and the painting is quilted against itself so
-# it wraps (canvas.seamless), then resized across its wrap. The master is untouched.
-SEAMLESS_FIX = {"minecraft:block/glowstone", "minecraft:block/redstone_block"}
+# Seams (#504 seam audit, notes/seams.md). A face painted on a sheet ("guided") was never made to wrap, and its crop
+# often caught a sliver of the sheet's dark gutter, which drew a grid over a wall of the block. At pack time every
+# opaque still block face painted on a sheet loses that sliver (canvas.trim_gutter keeps designed borders), and the
+# faces seamless.json lists, which the game tiles, are quilted against themselves so they wrap (canvas.seamless). The
+# masters are untouched. (Silhouettes and doors were never made to wrap either, and are treated the same.)
+SEAMLESS = ART / "seamless.json"
+
+
+def seamless_faces():
+    """The textures seamless.json makes wrap at pack time."""
+    return set(json.loads(SEAMLESS.read_text(encoding="utf-8"))["quilt"]) if SEAMLESS.is_file() else set()
+
+
+def seam_fixed(resource, record, image, source, quilt):
+    """IMAGE with the sheet's gutter trimmed and, for a face in QUILT, quilted so it wraps; and the record to resize
+    it with. Only opaque still block faces that were not already made to wrap change (sheet paintings, silhouettes,
+    doors)."""
+    if (record.get("wrap") or record.get("alpha") or ":block/" not in resource or source is None
+            or source.width != source.height or source.convert("RGBA").getchannel("A").getextrema()[0] < 255):
+        return image, record
+    image = canvas.trim_gutter(image)[0]
+    if resource.split("@")[0] in quilt:
+        return canvas.seamless(image), {**record, "wrap": True}
+    return image, record
+
+
 # Faces the game keeps still, made to glow from their painted stills (guides.glow_frames; pack --glow-addon writes them
 # as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Trial 2, after the
 # owner found trial 1 nearly imperceptible: a band of the material's own light rolls across every block once a loop,
@@ -1631,10 +1653,7 @@ def edition(image, record, size, source, resource=None):
     """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
     if record.get("sprite") and image.mode == "RGBA":  # cut to its own painted outline
         return guides.sprite_edition(image, size)
-    wrap = record["wrap"]
-    if resource and resource.split("@")[0] in SEAMLESS_FIX and not record.get("alpha"):
-        image, wrap = canvas.seamless(canvas.trim_gutter(image)[0]), True
-    rgb = canvas.shrink(image.convert("RGB"), size, wrap=wrap)
+    rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
     if size <= 128:
         rgb = rgb.filter(ImageFilter.UnsharpMask(radius=0.8 if size <= 32 else 1.0, percent=70, threshold=1))
     if not (record.get("alpha") and source is not None):
@@ -1923,15 +1942,17 @@ def write_alternates(out, size, library, sources, path=ALTERNATES):
     return written, names
 
 
-def still_edition(resource, record, path, library, sources, size, variants):
+def still_edition(resource, record, path, library, sources, size, variants, quilt=None):
     """A still texture's edition as the main pack writes it: its painting (or its family's, for a variant), colour
-    fixes, the edition at SIZE, and the per-texture finishes."""
+    fixes, seam fixes (QUILT: the faces to make wrap, seamless.json's by default), the edition at SIZE, and the
+    per-texture finishes."""
     source = sources.image(resource)
     drawn = Image.open(path)
     if resource in variants:  # a near-identical state shares its family's painting except where it differs
         base, differ = variants[resource]
         drawn = guides.compose_variant(Image.open(library.master_path(base)), drawn, differ)
     drawn = colour_fixed(resource, drawn, source)
+    drawn, record = seam_fixed(resource, record, drawn, source, seamless_faces() if quilt is None else quilt)
     # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
     width = source.width * size // 16
     if "gui/title/background/" in resource:

@@ -636,6 +636,41 @@
         "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge",
         "Trial 1 (canvas-glow-trial2 captures) was judged almost imperceptible by the owner; its 2 x 2 walls also showed the stills' seams, which the first report missed."
       ]
+    },
+    {
+      "id": "seams-dec25",
+      "class": "seamless tiling of faces painted on a sheet (gutter trim, self-quilting)",
+      "textures": [
+        "minecraft:block/mossy_cobblestone",
+        "minecraft:block/sponge",
+        "minecraft:block/redstone_ore",
+        "minecraft:block/stripped_oak_log",
+        "minecraft:block/nether_bricks",
+        "minecraft:block/terracotta",
+        "minecraft:block/glowstone",
+        "minecraft:block/redstone_block"
+      ],
+      "editions": [
+        "canvas-64-test8"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-seams1",
+          "glob": "seams*",
+          "pack": "Test 8 with the seam patch (seamless.json, gutter trim)",
+          "stage": "3 x 3 walls"
+        },
+        {
+          "dir": "canvas-glow-trial3",
+          "glob": "glow-*",
+          "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+          "stage": "4 x 3 walls"
+        }
+      ],
+      "gaps": [
+        "six of the 54 quilted faces were seen in game; the rest were checked as 2 x 2 walls of the 64 px edition",
+        "melon side keeps a horizontal band that quilting does not remove; grass-style sides were not quilted (they must not wrap top to bottom)"
+      ]
     }
   ]
 }

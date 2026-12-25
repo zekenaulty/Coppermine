@@ -1,6 +1,6 @@
 {
  "set": "visual-qa",
- "updated": "2026-12-25T13:03:28",
+ "updated": "2026-12-25T13:47:15",
  "root": "private library: benchmark/visual-qa",
  "packs": {
   "canvas-64-test5": {
@@ -16985,6 +16985,918 @@
    "view": "glow-front-f9",
    "wall": "2026-12-25T12:57:15",
    "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/mossy_cobblestone",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/mossy_cobblestone/game.png",
+   "sha256": "ab8187dbcefe2edbba75d4bc48d67b2dae1ac7f6e80fedfdb951c1a74faea1fb"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/mossy_cobblestone",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/mossy_cobblestone/v1-live.png",
+   "sha256": "27a0e9468d893bac1a9b4ef61d23b4aa912066d19fdad1f8cf9704eea1b60996",
+   "source": "masters/minecraft/block/mossy_cobblestone.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:49:04",
+   "job": "22bb59de6ba9fe33e7a84d40b8a6ea43589800d765aa948b27254ee4e9c30e39",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/sponge",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/sponge/game.png",
+   "sha256": "7251a8a68e1522e9f4a0b5d4d815e8cb518a5a0316c119a46b3cc5c52ea72af1"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/sponge",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/sponge/v1-live.png",
+   "sha256": "bc5e23e871e97130361b4b2015fd8ad8084b8c124d025e3d0423bab1b55fb213",
+   "source": "masters/minecraft/block/sponge.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T15:34:58",
+   "job": "7121a17197b745551cbdc8c37de00acde7fab82855146dc50e5baceefb65ca4d",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/redstone_ore",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/redstone_ore/game.png",
+   "sha256": "0ae25e27da0f46bd69aee843a8fb41d8b8d03e84e626ab35c1999de23b151538"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/redstone_ore",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/redstone_ore/v1-live.png",
+   "sha256": "c292a1b3407ad32cc5414aafad5c8050f60dddbf2985455d30e7d5574991800c",
+   "source": "masters/minecraft/block/redstone_ore.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T14:35:34",
+   "job": "bd63a3368b363c9d1aed00cc8252ed64bb180cf2906010a672c18495714d380d",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/stripped_oak_log",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/stripped_oak_log/game.png",
+   "sha256": "7866dc144e16d43f9c67d83673fc70a9bde8ec9268fe1ca5da519a98fb67a564"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/stripped_oak_log",
+   "label": "v1-replaced-20261223-123018",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/stripped_oak_log/v1-replaced-20261223-123018.png",
+   "sha256": "1c28580baa657d1f1aeba32704d4b847697a9c49ba45b12eca0211ad75aeaf6d",
+   "source": "history/minecraft/block/stripped_oak_log-20261223-123018.png",
+   "replaced_at": "20261223-123018",
+   "saved": "2026-12-23T06:25:14",
+   "job": "ed8d13b7ef1c431e37d867616d97253f0f2e599769552eac703a0c29913fde1b",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/stripped_oak_log",
+   "label": "v2-replaced-20261223-144900",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/stripped_oak_log/v2-replaced-20261223-144900.png",
+   "sha256": "a944764d535ee936374744fd84270fb6aac9168616dfa384adabf1d3bed45984",
+   "source": "history/minecraft/block/stripped_oak_log-20261223-144900.png",
+   "replaced_at": "20261223-144900",
+   "saved": "2026-12-23T12:30:18",
+   "job": "a7a1210e6196ff4658c180948aa659502c4c5add8094f7912f16039a019f7037",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/stripped_oak_log",
+   "label": "v3-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/stripped_oak_log/v3-live.png",
+   "sha256": "a76929edc8d46e16d62338b48823094989faaa9df48b6dea6cb9fc4cc883e4a7",
+   "source": "masters/minecraft/block/stripped_oak_log.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T14:50:06",
+   "job": "0710ab4ee26fe919f79dfae5f3b1bc194baa7cd026f7e778068bf5481766ef61",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/nether_bricks",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/nether_bricks/game.png",
+   "sha256": "e58c9e8bd2b7cec0a437b03be576e340f4370cdc403c50f2ac6a9e337bf33a31"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/nether_bricks",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/nether_bricks/v1-live.png",
+   "sha256": "52ef96d56fc58a7decf2d77beea886f054678cc690f51fa9393b0cb46f349016",
+   "source": "masters/minecraft/block/nether_bricks.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:49:27",
+   "job": "1f80133e559a7046c6452e37bf10e4221a3e83dcb7da9f7f85ab355543f9b212",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/terracotta",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/terracotta/game.png",
+   "sha256": "f7c84707aa5ca72627b414f6082a2875fb18012c7cfd6f73c8ddc1f17da29fda"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/terracotta",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/terracotta/v1-live.png",
+   "sha256": "f98e999a0b0bdedcb5d979c19e45c86d6ad7398232faa701e54ac261ec7df23f",
+   "source": "masters/minecraft/block/terracotta.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T15:02:16",
+   "job": "595cbd42ad059c5a2453ae99defff76917ce6434b6ab62853258f9be112a312d",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/glowstone",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/glowstone/game.png",
+   "sha256": "f0550cd2e2a5a338ce72e0580996234a1ca7228586a12ba22e658ad08b90a981"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/glowstone",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/glowstone/v1-live.png",
+   "sha256": "34f38d6888be51dacc1d2afcb792f0722f4ce9ebd4de8feee6e1308779768bf0",
+   "source": "masters/minecraft/block/glowstone.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T15:33:00",
+   "job": "20b8b162056302428fb44153e6bd2354884cd16e0abcb8946a555351d130141b",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T12:35:55",
+     "note": "glow trial 1 add-on (procedural glow from the painted still, own .mcmeta): glowstone crystals pulse on their own phases,"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T12:35:51",
+     "note": "seams: tiled walls show a block grid (glowstone: the sheet's dark gutter on its edges; redstone block: a painted bright "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T12:53:05",
+     "note": "gutter sliver trimmed and the painting quilted against itself so it wraps; seam check passes both axes; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T12:57:16",
+     "note": "4 x 3 walls: no block seams in the stills or the Glow Trial 2 animation (rolling diagonal band of the material's own lig"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/redstone_block",
+   "label": "game",
+   "kind": "game art",
+   "file": "seams-dec25/minecraft/block/redstone_block/game.png",
+   "sha256": "d329d33c0e4012eb99ba1eea2e03abe056755a0675d9fbcdb73a11dcd5609be1"
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/redstone_block",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "seams-dec25/minecraft/block/redstone_block/v1-live.png",
+   "sha256": "f5ac78c29a347f0fad1649a5a68692ae2202b99797b027aa246c6d0e55fdcf22",
+   "source": "masters/minecraft/block/redstone_block.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T15:35:35",
+   "job": "1dabf85f551e63157c7b4929d74233de772503a3fa2b997829c5aa98a726c450",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T12:35:55",
+     "note": "glow trial 1 add-on (procedural glow from the painted still, own .mcmeta): glowstone crystals pulse on their own phases,"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T12:35:51",
+     "note": "seams: tiled walls show a block grid (glowstone: the sheet's dark gutter on its edges; redstone block: a painted bright "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T12:53:05",
+     "note": "gutter sliver trimmed and the painting quilted against itself so it wraps; seam check passes both axes; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T12:57:16",
+     "note": "4 x 3 walls: no block seams in the stills or the Glow Trial 2 animation (rolling diagonal band of the material's own lig"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    }
+   ]
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/mossy_cobblestone",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/mossy_cobblestone/packed-canvas-64-test8.png",
+   "sha256": "4faa17d71a0bb4f664c3b1fbd220e93fde0066f976b5bce855aee515f87c83ce",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/sponge",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/sponge/packed-canvas-64-test8.png",
+   "sha256": "22ca828745d14619e855e516dbb4e406b077de5064a28361084c421f682cdbed",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/redstone_ore",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/redstone_ore/packed-canvas-64-test8.png",
+   "sha256": "3ff7c3d0cb70758da72afec62937029017be0fc92dbc7321b208870589ab385a",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/stripped_oak_log",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/stripped_oak_log/packed-canvas-64-test8.png",
+   "sha256": "a07738f223b4bec76107adb28f668466d204222db4302b020769178ddac20cc0",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/nether_bricks",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/nether_bricks/packed-canvas-64-test8.png",
+   "sha256": "daf4cb628c2ebcc310cdd0db2503f96c29b48a119c67e6fb82c7822bfb618be4",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/terracotta",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/terracotta/packed-canvas-64-test8.png",
+   "sha256": "2106b4edd3424d7255b8dc324fadd813d7d6423cb582bad0bcaada15f834b16b",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/glowstone",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/glowstone/packed-canvas-64-test8.png",
+   "sha256": "af85477085e6a4875ff5021216fe8d20f0aef006fc41ac50f29f73471e5b0f27",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "texture": "minecraft:block/redstone_block",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "seams-dec25/minecraft/block/redstone_block/packed-canvas-64-test8.png",
+   "sha256": "ae2f20ec65faf91e157626601d7a8e38935c21374d9e892a1515ce3c085ce2e5",
+   "pack": null
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-seams1/seams-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-seams1/seams-close-left.png",
+   "sha256": "4bf792f293e4a2bcc0daad9868313968380071a62acc2ddaa753d86fc69a4f13",
+   "pack": "Test 8 with the seam patch (seamless.json, gutter trim)",
+   "stage": "3 x 3 walls",
+   "view": "seams-close-left",
+   "wall": "2026-12-25T13:45:12",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-seams1/seams-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-seams1/seams-close-right.png",
+   "sha256": "85d09b3cf10c614873bb79168d78e099b052e122bd515d5d78ae6d591aeba4c7",
+   "pack": "Test 8 with the seam patch (seamless.json, gutter trim)",
+   "stage": "3 x 3 walls",
+   "view": "seams-close-right",
+   "wall": "2026-12-25T13:45:15",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-seams1/seams-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-seams1/seams-front.png",
+   "sha256": "ef8a77ef77ebc4870f68e0d77107f450bff2f3c58dbb3e053629ddc44fb702ff",
+   "pack": "Test 8 with the seam patch (seamless.json, gutter trim)",
+   "stage": "3 x 3 walls",
+   "view": "seams-front",
+   "wall": "2026-12-25T13:45:09",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-seams1/seams2-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-seams1/seams2-close-left.png",
+   "sha256": "2b0781223eb37eb9e2239c83104375d5bcdcbe0a3792459f19dff2dc5aac163d",
+   "pack": "Test 8 with the seam patch (seamless.json, gutter trim)",
+   "stage": "3 x 3 walls",
+   "view": "seams2-close-left",
+   "wall": "2026-12-25T13:45:44",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-seams1/seams2-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-seams1/seams2-close-right.png",
+   "sha256": "299863bca761173d798a722d82668af31b66ada7e448665fb68b03a7202d0386",
+   "pack": "Test 8 with the seam patch (seamless.json, gutter trim)",
+   "stage": "3 x 3 walls",
+   "view": "seams2-close-right",
+   "wall": "2026-12-25T13:45:48",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-seams1/seams2-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-seams1/seams2-front.png",
+   "sha256": "d4952ddb316456a56ed5be0941822a7571f54b62694113c87957deb2b21b9da0",
+   "pack": "Test 8 with the seam patch (seamless.json, gutter trim)",
+   "stage": "3 x 3 walls",
+   "view": "seams2-front",
+   "wall": "2026-12-25T13:45:41",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f1.png",
+   "sha256": "1a537a219203ced4411da1cecb4c0556717c56bd4af3dfc977dcb15cd641974c",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f1",
+   "wall": "2026-12-25T12:57:16",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f10.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f10.png",
+   "sha256": "543f30afea9c6111681e89c62d9d8a2602f80a6cf566506dd3a37f8785a303f6",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f10",
+   "wall": "2026-12-25T12:57:24",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f2.png",
+   "sha256": "105557989003a9b168c3c6079d2513c9b4d366618a2b1464ed064e8ab734371b",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f2",
+   "wall": "2026-12-25T12:57:19",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f3.png",
+   "sha256": "70110b1945619c9e9f1cd28b72ba036124c79467492630e8a62a680ff276b7b0",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f3",
+   "wall": "2026-12-25T12:57:20",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f4.png",
+   "sha256": "627d929683933cf7cbf44e6da52ddfb8f4bd33cb3a33a65e9c31164817266ed1",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f4",
+   "wall": "2026-12-25T12:57:20",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f5.png",
+   "sha256": "51cab2339949356942b96dfec2ff0d8bfac36cb4284945144d81bd37806665ab",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f5",
+   "wall": "2026-12-25T12:57:21",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f6.png",
+   "sha256": "d95aebae664998e4bea44b84bce2dbadace2aa833f67d013248f03595bddba65",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f6",
+   "wall": "2026-12-25T12:57:21",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f7.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f7.png",
+   "sha256": "90ab3d501a197d38a206b3658e027ba37f4de57c72bc7ab17a2d02c7a68ff6d5",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f7",
+   "wall": "2026-12-25T12:57:22",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f8.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f8.png",
+   "sha256": "a721e9bcd25446f84df9ed8ac652f210fcf7bf57598b930c124742f68d1cad84",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f8",
+   "wall": "2026-12-25T12:57:22",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-left-f9.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-left-f9.png",
+   "sha256": "9a47fe9fb427752bc612bb6185c296ef1e747212019cc12c2c8d0d1511e90043",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-left-f9",
+   "wall": "2026-12-25T12:57:23",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f1.png",
+   "sha256": "a4dc512accfc8ab7e76321f33b79de6134a605efc50a8162a35555e62f36a0fd",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f1",
+   "wall": "2026-12-25T12:57:24",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f10.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f10.png",
+   "sha256": "58dabbddb9ff55647136a9cba770b138d4ab09b47c1633a3d1758d43fdb99435",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f10",
+   "wall": "2026-12-25T12:57:32",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f2.png",
+   "sha256": "53636523d59657e85f2606a5bad2610a7c178c8d558df8c729b4bb6be9637e5a",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f2",
+   "wall": "2026-12-25T12:57:27",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f3.png",
+   "sha256": "9c7c53f5ee2834cc1c5299f6a0594acb2eac604c6bcedfea97521cdcb7865639",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f3",
+   "wall": "2026-12-25T12:57:28",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f4.png",
+   "sha256": "67be69bc7488e0225227cc9e6c75c61f95f911742ba6970b8908cb2c271ad1f6",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f4",
+   "wall": "2026-12-25T12:57:28",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f5.png",
+   "sha256": "d8f9cf68a01730dcaabd2e1c3d03885243b94e522f9a41b06671ec6a99bc7fb2",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f5",
+   "wall": "2026-12-25T12:57:29",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f6.png",
+   "sha256": "b4ba167afcdcdb996f69c1fda25392981e1d58313113bba84f5eb6f1c8f614c9",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f6",
+   "wall": "2026-12-25T12:57:29",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f7.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f7.png",
+   "sha256": "45b86121b1cbbd1cc216ad20907827023f1612962988f7febcb5d57f97d4bc01",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f7",
+   "wall": "2026-12-25T12:57:30",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f8.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f8.png",
+   "sha256": "75c775ddc32d18cd97affc50923a5b2b3c8d256ecb207d26d6cf2e2c7d251503",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f8",
+   "wall": "2026-12-25T12:57:31",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-close-right-f9.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-close-right-f9.png",
+   "sha256": "e4bcca86406165de7211ce13fa599463ca100e13e179ade1ca786a0988674f0f",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-close-right-f9",
+   "wall": "2026-12-25T12:57:31",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f1.png",
+   "sha256": "4ba488e70d4a8b3a5f4ac21cc137b19f36ab59a30fa8984c8707c50bfa06223f",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f1",
+   "wall": "2026-12-25T12:57:08",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f10.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f10.png",
+   "sha256": "f8353d11ff69b696ad9675927dc70f8c8385f2ebe679f0e4d5c46e4c6ef1b06e",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f10",
+   "wall": "2026-12-25T12:57:15",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f2.png",
+   "sha256": "a3e2a71751b0cb5b756bc8d3d740ce92f0441c93def33d52f1e4c6f6f72e8c4c",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f2",
+   "wall": "2026-12-25T12:57:11",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f3.png",
+   "sha256": "d817f3f00dda43f4abceeb46529753a867b4dfa386757b7c7b6ed0a2c1db5ade",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f3",
+   "wall": "2026-12-25T12:57:12",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f4.png",
+   "sha256": "b8013ed7beb3c10428be0475f507fdd58f0e44e4b270ea5ed63e3b96a3bb1d59",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f4",
+   "wall": "2026-12-25T12:57:12",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f5.png",
+   "sha256": "045b381b4b4bdfe7dae3580f75876bbd4b3e3be64e05d950478877ecbc1ec536",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f5",
+   "wall": "2026-12-25T12:57:13",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f6.png",
+   "sha256": "146a5b9ca14281555dfcf999a0cce9fb45327302963d16cd423ef7dfa98b8bac",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f6",
+   "wall": "2026-12-25T12:57:13",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f7.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f7.png",
+   "sha256": "e52b68ba3cdfe40322445feebbfd5237c0e330e6d242a21ae0c7a0b60f89dc3d",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f7",
+   "wall": "2026-12-25T12:57:14",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f8.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f8.png",
+   "sha256": "03c588215c39239a3abe6fb70922086fdef3ed0e462f324723003eb971737cab",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f8",
+   "wall": "2026-12-25T12:57:14",
+   "window": "1280x720"
+  },
+  {
+   "case": "seams-dec25",
+   "label": "canvas-glow-trial3/glow-front-f9.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial3/glow-front-f9.png",
+   "sha256": "391256b7f8375cd788653d1778e13dcd1d3f0e50f45c7707b90f6fb3fdc843f9",
+   "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2",
+   "stage": "4 x 3 walls",
+   "view": "glow-front-f9",
+   "wall": "2026-12-25T12:57:15",
+   "window": "1280x720"
   }
  ],
  "gaps": {
@@ -17031,6 +17943,10 @@
   "glow-trial-dec25": [
    "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge",
    "Trial 1 (canvas-glow-trial2 captures) was judged almost imperceptible by the owner; its 2 x 2 walls also showed the stills' seams, which the first report missed."
+  ],
+  "seams-dec25": [
+   "six of the 54 quilted faces were seen in game; the rest were checked as 2 x 2 walls of the 64 px edition",
+   "melon side keeps a horizontal band that quilting does not remove; grass-style sides were not quilted (they must not wrap top to bottom)"
   ]
  },
  "labels": "labels.json in the private folder (expected findings, kept from reviewers)"
