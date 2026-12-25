@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
 /** One server-thread exchange. Both the move and its undo must be able to protect the new site first. */
@@ -25,6 +26,20 @@ final class HomeClaimTransfer implements AutoCloseable {
 
     HomeClaimTransfer(ServerLevel level) {
         source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+    }
+
+    private static String forceLoaded(ChunkDimPos pos) {
+        return "turn off force loading for " + pos.chunkPos() + " before moving this claim";
+    }
+
+    static Optional<String> forceLoaded(ServerLevel level, BlockPos min, BlockPos max) {
+        if (!FTBChunksAPI.api().isManagerLoaded()) return Optional.empty();
+        for (var chunk : HomeRelocation.chunks(min, max)) {
+            var pos = new ChunkDimPos(level.dimension(), chunk);
+            var claim = FTBChunksAPI.api().getManager().getChunk(pos);
+            if (claim != null && claim.isForceLoaded()) return Optional.of(forceLoaded(pos));
+        }
+        return Optional.empty();
     }
 
     Optional<String> apply(HomeRelocation.Record record, boolean reverse) {
@@ -48,7 +63,7 @@ final class HomeClaimTransfer implements AutoCloseable {
             original.add(chunk.toLong());
             if (from.equals(to)) continue;
             if (claim.isForceLoaded())
-                return Optional.of("turn off force loading for " + from.chunkPos() + " before moving this claim");
+                return Optional.of(forceLoaded(from));
             transfers.put(to, claim);
         }
         var positions = original.stream().mapToLong(Long::longValue).toArray();

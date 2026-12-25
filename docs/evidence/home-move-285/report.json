@@ -1,0 +1,1293 @@
+{
+ "base": {
+  "origin": [
+   8899,
+   69,
+   -25
+  ],
+  "build": [
+   [
+    "fill 8902 70 -38 8913 75 -31 minecraft:air",
+    "No blocks were filled"
+   ],
+   [
+    "fill 8902 69 -38 8913 69 -31 minecraft:stone_bricks",
+    "Successfully filled 96 block(s)"
+   ],
+   [
+    "setblock 8903 70 -33 minecraft:chest{Items:[{Slot:0b,id:\"minecraft:diamond\",count:37},{Slo",
+    "Changed the block at 8903, 70, -33"
+   ],
+   [
+    "setblock 8905 70 -33 minecraft:barrel{Items:[{Slot:5b,id:\"create:brass_ingot\",count:21}]}",
+    "Changed the block at 8905, 70, -33"
+   ],
+   [
+    "setblock 8907 70 -33 minecraft:furnace{Items:[{Slot:0b,id:\"minecraft:raw_iron\",count:9}]}",
+    "Changed the block at 8907, 70, -33"
+   ],
+   [
+    "setblock 8909 70 -33 minecraft:red_bed[part=foot,facing=east]",
+    "Changed the block at 8909, 70, -33"
+   ],
+   [
+    "setblock 8910 70 -33 minecraft:red_bed[part=head,facing=east]",
+    "Changed the block at 8910, 70, -33"
+   ],
+   [
+    "setblock 8903 70 -37 coppermine:remote_conduit",
+    "Changed the block at 8903, 70, -37"
+   ],
+   [
+    "setblock 8911 70 -37 coppermine:remote_conduit",
+    "Changed the block at 8911, 70, -37"
+   ],
+   [
+    "data merge block 8903 70 -37 {RemotePeer:2449711906533446L}",
+    "Modified block data of 8903, 70, -37"
+   ],
+   [
+    "data merge block 8911 70 -37 {RemotePeer:2447512883277894L}",
+    "Modified block data of 8911, 70, -37"
+   ],
+   [
+    "summon minecraft:item_frame 8905 70 -35 {Facing:1b,Tags:[\"mb_frame\"],Item:{id:\"minecraft:c",
+    "Summoned new Item Frame"
+   ],
+   [
+    "summon minecraft:armor_stand 8907 70 -35 {Tags:[\"mb_stand\"],ArmorItems:[{},{},{id:\"minecra",
+    "Summoned new Armor Stand"
+   ],
+   [
+    "summon minecraft:cow 8909 70 -36 {Tags:[\"mb_cow\"],NoAI:1b,CustomName:'\"Bessemer\"'}",
+    "Summoned new Bessemer"
+   ],
+   [
+    "fill 8877 68 -42 8884 77 -31 minecraft:air",
+    "Successfully filled 74 block(s)"
+   ],
+   [
+    "fill 8877 68 -42 8884 68 -31 minecraft:stone",
+    "Successfully filled 96 block(s)"
+   ],
+   [
+    "fill 8878 69 -41 8883 70 -33 minecraft:stone_bricks",
+    "Successfully filled 108 block(s)"
+   ],
+   [
+    "fill 8879 70 -40 8882 70 -34 minecraft:air",
+    "Successfully filled 28 block(s)"
+   ],
+   [
+    "setblock 8879 72 -37 create:large_water_wheel[axis=x]",
+    "Changed the block at 8879, 72, -37"
+   ],
+   [
+    "setblock 8880 72 -37 create:large_water_wheel[axis=x]",
+    "Changed the block at 8880, 72, -37"
+   ],
+   [
+    "setblock 8881 72 -37 create:large_water_wheel[axis=x]",
+    "Changed the block at 8881, 72, -37"
+   ],
+   [
+    "setblock 8882 72 -37 create:large_water_wheel[axis=x]",
+    "Changed the block at 8882, 72, -37"
+   ],
+   [
+    "fill 8879 70 -40 8882 70 -40 minecraft:water",
+    "Successfully filled 4 block(s)"
+   ],
+   [
+    "spawnpoint QA_Alpha 8899 69 -25",
+    "Set spawn point to 8899, 69, -25 [0.0] in the Wilds for QA_Alpha"
+   ],
+   [
+    "spawnpoint Bravo 8908 70 -34",
+    "Set spawn point to 8908, 70, -34 [0.0] in the Wilds for Bravo"
+   ],
+   [
+    "kill @e[type=item]",
+    "Killed 16 entities"
+   ]
+  ],
+  "base_claims": {
+   "-24,-24": "Location: coppermine:wilds [554, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "-24,0": "Location: coppermine:wilds [554, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "-24,23": "Location: coppermine:wilds [554, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "0,-24": "Location: coppermine:wilds [556, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "0,0": "Location: coppermine:wilds [556, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "0,23": "Location: coppermine:wilds [556, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "23,-24": "Location: coppermine:wilds [557, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "23,0": "Location: coppermine:wilds [557, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+   "23,23": "Location: coppermine:wilds [557, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false "
+  },
+  "base_look": {
+   "chest": "8903, 70, -33 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+   "barrel": "8905, 70, -33 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+   "furnace": "8907, 70, -33 has the following block data: {CookTime: 0, BurnTime: 0, x: 8907, y: 70, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -33, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {}}\n",
+   "links": [
+    "8903, 70, -37 has the following block data: 2449711906533446L\n",
+    "8911, 70, -37 has the following block data: 2447512883277894L\n"
+   ],
+   "wheels": [
+    "-4.0f",
+    "-4.0f",
+    "-4.0f",
+    "-4.0f"
+   ],
+   "frame": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "stand": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "cow": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+   "loose_items": "Test failed",
+   "players": {
+    "QA_Alpha": {
+     "dimension": "coppermine:wilds",
+     "pos": [
+      8899.5,
+      68.94,
+      -24.5
+     ],
+     "respawn": [
+      "8899",
+      "69",
+      "-25"
+     ]
+    },
+    "Bravo": {
+     "dimension": "coppermine:wilds",
+     "pos": [
+      8899.5,
+      68.94,
+      -24.5
+     ],
+     "respawn": [
+      "8908",
+      "70",
+      "-34"
+     ]
+    }
+   }
+  }
+ },
+ "before_fix_40eedb2e": {
+  "refuse_load": "Forceloaded chunks: 1\n",
+  "refuse_move": {
+   "seconds": 176,
+   "chat": [
+    "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home.",
+    "Coppermine  Wilds 169s · 3 active · fresh clearing for 3s, 140/142 chunks ready · 273 rejected, last reason Clearing overlaps village or world border. Stay near your home.",
+    "Coppermine  Wilds base move stopped. turn off force loading for [556, -2] before moving this claim"
+   ]
+  },
+  "refuse_home": {
+   "-1810745482,-2095365976,-1327791433,883228106": [
+    [
+     8899,
+     69,
+     -25
+    ],
+    [
+     8899,
+     69,
+     -25
+    ]
+   ]
+  },
+  "refuse_look": {
+   "chest": "8903, 70, -33 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+   "barrel": "8905, 70, -33 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+   "furnace": "8907, 70, -33 has the following block data: {CookTime: 0, BurnTime: 0, x: 8907, y: 70, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -33, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {}}\n",
+   "links": [
+    "8903, 70, -37 has the following block data: 2449711906533446L\n",
+    "8911, 70, -37 has the following block data: 2447512883277894L\n"
+   ],
+   "wheels": [
+    "-4.0f",
+    "-4.0f",
+    "-4.0f",
+    "-4.0f"
+   ],
+   "frame": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "stand": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "cow": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+   "loose_items": "Test failed",
+   "players": {
+    "QA_Alpha": {
+     "dimension": "coppermine:wilds",
+     "pos": [
+      8899.5,
+      69.0,
+      -24.5
+     ],
+     "respawn": [
+      "8899",
+      "69",
+      "-25"
+     ]
+    }
+   }
+  },
+  "moves": [
+   {
+    "seconds": 308,
+    "chat": [
+     "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home.",
+     "Coppermine  Your base moved to 13107, 86, -6889, beside the native village at 13181, 145, -6723. /coppermine rtp home revert moves it back.",
+     "Coppermine  Nearby village: 13181, 145, -6723 · 182 blocks from your team's first arrival. Village compass bearings include this settlement."
+    ]
+   }
+  ],
+  "moved_home": {
+   "arrival": [
+    13107,
+    86,
+    -6889
+   ],
+   "origin": [
+    13107,
+    86,
+    -6889
+   ]
+  },
+  "shift": [
+   4208,
+   17,
+   -6864
+  ],
+  "moved_look": {
+   "chest": "13111, 87, -6897 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+   "barrel": "13113, 87, -6897 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+   "furnace": "13115, 87, -6897 has the following block data: {CookTime: 0, BurnTime: 0, x: 13115, y: 87, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -6897, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {}}\n",
+   "links": [
+    "13111, 87, -6901 has the following block data: 3606398110838871L\n",
+    "13119, 87, -6901 has the following block data: 3604199087583319L\n"
+   ],
+   "wheels": [
+    "-4.0f",
+    "-4.0f",
+    "-4.0f",
+    "-4.0f"
+   ],
+   "frame": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "stand": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "cow": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+   "loose_items": "Test failed",
+   "players": {
+    "QA_Alpha": {
+     "dimension": "coppermine:wilds",
+     "pos": [
+      13107.5,
+      86.0,
+      -6888.5
+     ],
+     "respawn": [
+      "13107",
+      "86",
+      "-6889"
+     ]
+    }
+   }
+  },
+  "moved_claims": {
+   "new": {
+    "-24,-24": "Location: coppermine:wilds [817, -433] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "-24,0": "Location: coppermine:wilds [817, -431] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "-24,23": "Location: coppermine:wilds [817, -430] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "0,-24": "Location: coppermine:wilds [819, -433] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "0,0": "Location: coppermine:wilds [819, -431] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "0,23": "Location: coppermine:wilds [819, -430] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "23,-24": "Location: coppermine:wilds [820, -433] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "23,0": "Location: coppermine:wilds [820, -431] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+    "23,23": "Location: coppermine:wilds [820, -430] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false "
+   },
+   "old": {
+    "-24,-24": "Chunk not claimed ",
+    "-24,0": "Chunk not claimed ",
+    "-24,23": "Chunk not claimed ",
+    "0,-24": "Chunk not claimed ",
+    "0,0": "Chunk not claimed ",
+    "0,23": "Chunk not claimed ",
+    "23,-24": "Chunk not claimed ",
+    "23,0": "Chunk not claimed ",
+    "23,23": "Chunk not claimed "
+   }
+  },
+  "moved_site": {
+   "kinds_of_change": {
+    "minecraft:water -> minecraft:air": 61,
+    "minecraft:air -> minecraft:water": 19,
+    "minecraft:tall_grass -> minecraft:water": 2,
+    "minecraft:short_grass -> minecraft:water": 1
+   },
+   "blocks": 112896,
+   "block_data": 17,
+   "changed_blocks": 83,
+   "changed_block_sample": [
+    "(38, 2, 12): minecraft:water[level=8] -> minecraft:air",
+    "(39, 2, 12): minecraft:water[level=1] -> minecraft:air",
+    "(38, 2, 13): minecraft:water[level=1] -> minecraft:air",
+    "(39, 2, 13): minecraft:water[level=2] -> minecraft:air",
+    "(40, 2, 13): minecraft:water[level=3] -> minecraft:air",
+    "(38, 2, 14): minecraft:water[level=2] -> minecraft:air",
+    "(39, 2, 14): minecraft:water[level=3] -> minecraft:air",
+    "(40, 2, 14): minecraft:water[level=4] -> minecraft:air",
+    "(39, 2, 15): minecraft:water[level=4] -> minecraft:air",
+    "(40, 2, 15): minecraft:water[level=5] -> minecraft:air",
+    "(41, 2, 15): minecraft:water[level=6] -> minecraft:air",
+    "(42, 2, 15): minecraft:water[level=7] -> minecraft:air",
+    "(41, 2, 16): minecraft:water[level=7] -> minecraft:air",
+    "(37, 3, 8): minecraft:water[level=8] -> minecraft:air",
+    "(36, 3, 9): minecraft:water[level=8] -> minecraft:air",
+    "(37, 3, 9): minecraft:water[level=1] -> minecraft:air",
+    "(38, 3, 9): minecraft:water[level=2] -> minecraft:air",
+    "(36, 3, 10): minecraft:water[level=1] -> minecraft:air",
+    "(37, 3, 10): minecraft:water[level=2] -> minecraft:air",
+    "(38, 3, 10): minecraft:water[level=3] -> minecraft:air",
+    "(37, 3, 11): minecraft:water[level=3] -> minecraft:air",
+    "(38, 3, 11): minecraft:water[level=4] -> minecraft:air",
+    "(37, 3, 12): minecraft:water[level=4] -> minecraft:air",
+    "(38, 3, 12): minecraft:water[level=5] -> minecraft:air",
+    "(35, 4, 7): minecraft:water[level=8] -> minecraft:air",
+    "(36, 4, 7): minecraft:water[level=1] -> minecraft:air",
+    "(37, 4, 7): minecraft:water[level=2] -> minecraft:air",
+    "(35, 4, 8): minecraft:water[level=1] -> minecraft:air",
+    "(36, 4, 8): minecraft:water[level=2] -> minecraft:air",
+    "(37, 4, 8): minecraft:water[level=3] -> minecraft:air",
+    "(36, 4, 9): minecraft:water[level=3] -> minecraft:air",
+    "(35, 5, 6): minecraft:water[level=8] -> minecraft:air",
+    "(34, 5, 7): minecraft:water[level=8] -> minecraft:air",
+    "(35, 5, 7): minecraft:water[level=1] -> minecraft:air",
+    "(33, 6, 5): minecraft:water[level=8] -> minecraft:air",
+    "(34, 6, 5): minecraft:water[level=1] -> minecraft:air",
+    "(33, 6, 6): minecraft:water[level=1] -> minecraft:air",
+    "(34, 6, 6): minecraft:water[level=2] -> minecraft:air",
+    "(35, 6, 6): minecraft:water[level=3] -> minecraft:air",
+    "(34, 6, 7): minecraft:water[level=3] -> minecraft:air"
+   ],
+   "changed_data": [],
+   "new_kinetic_state": 4
+  },
+  "old_site": {
+   "kinds_of_change": {
+    "minecraft:air -> minecraft:lava": 54,
+    "minecraft:grass_block -> minecraft:grass_block": 14,
+    "minecraft:snow -> minecraft:lava": 14
+   },
+   "blocks": 112896,
+   "block_data": 0,
+   "changed_blocks": 82,
+   "changed_block_sample": [
+    "(10, 14, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(11, 14, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(12, 14, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(13, 14, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(10, 15, 0): minecraft:snow[layers=1] -> minecraft:lava[level=4]",
+    "(11, 15, 0): minecraft:snow[layers=1] -> minecraft:lava[level=2]",
+    "(12, 15, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(13, 15, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(14, 15, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(15, 15, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(16, 15, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(17, 15, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(18, 15, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(15, 15, 1): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(16, 15, 1): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(17, 15, 1): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(12, 16, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(13, 16, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(14, 16, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(15, 16, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(16, 16, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(17, 16, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(18, 16, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(19, 16, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(20, 16, 0): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+    "(15, 16, 1): minecraft:snow[layers=1] -> minecraft:lava[level=2]",
+    "(16, 16, 1): minecraft:snow[layers=1] -> minecraft:lava[level=2]",
+    "(17, 16, 1): minecraft:snow[layers=1] -> minecraft:lava[level=2]",
+    "(12, 17, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(13, 17, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(14, 17, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(15, 17, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(16, 17, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(17, 17, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(18, 17, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(19, 17, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(20, 17, 0): minecraft:snow[layers=1] -> minecraft:lava[level=8]",
+    "(12, 18, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(13, 18, 0): minecraft:air -> minecraft:lava[level=8]",
+    "(14, 18, 0): minecraft:air -> minecraft:lava[level=8]"
+   ],
+   "changed_data": [],
+   "new_kinetic_state": 0
+  },
+  "old_items": [
+   "{count: 2, id: \"create:large_water_wheel\"}",
+   "{count: 1, id: \"create:large_water_wheel\"}",
+   "{count: 1, id: \"create:large_water_wheel\"}"
+  ],
+  "restart_hang": null,
+  "restarted_look": {
+   "chest": "13111, 87, -6897 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+   "barrel": "13113, 87, -6897 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+   "furnace": "13115, 87, -6897 has the following block data: {CookTime: 0, BurnTime: 0, x: 13115, y: 87, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -6897, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {}}\n",
+   "links": [
+    "13111, 87, -6901 has the following block data: 3606398110838871L\n",
+    "13119, 87, -6901 has the following block data: 3604199087583319L\n"
+   ],
+   "wheels": [
+    "-4.0f",
+    "-4.0f",
+    "-4.0f",
+    "-4.0f"
+   ],
+   "frame": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "stand": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "cow": {
+    "here": "Test passed, count: 1",
+    "anywhere": "Test passed, count: 1"
+   },
+   "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+   "loose_items": "Test failed",
+   "players": {
+    "QA_Alpha": {
+     "dimension": "coppermine:wilds",
+     "pos": [
+      13107.5,
+      86.0,
+      -6888.5
+     ],
+     "respawn": [
+      "13107",
+      "86",
+      "-6889"
+     ]
+    }
+   }
+  },
+  "restarted_home": {
+   "-1810745482,-2095365976,-1327791433,883228106": [
+    [
+     13107,
+     86,
+     -6889
+    ],
+    [
+     13107,
+     86,
+     -6889
+    ]
+   ]
+  }
+ },
+ "fixed_dddc9702": {
+  "first_base": {
+   "mate": {
+    "login": {
+     "pos": [
+      13116.5,
+      87.0,
+      -6897.5
+     ],
+     "dimension": "coppermine:wilds",
+     "health": "20.0f",
+     "respawn": [
+      "13107",
+      "86",
+      "-6889"
+     ]
+    },
+    "home_chat": [
+     "Home in the Wilds."
+    ],
+    "home": {
+     "pos": [
+      13107.5,
+      85.94,
+      -6888.5
+     ],
+     "dimension": "coppermine:wilds",
+     "health": "20.0f",
+     "respawn": [
+      "13107",
+      "86",
+      "-6889"
+     ]
+    },
+    "chest_opens": "net.minecraft.client.gui.screens.inventory.ContainerScreen",
+    "logoff": {
+     "pos": [
+      13116.5,
+      87.0,
+      -6897.5
+     ],
+     "dimension": "coppermine:wilds",
+     "health": "20.0f",
+     "respawn": [
+      "13107",
+      "86",
+      "-6889"
+     ]
+    }
+   },
+   "block_claim": "Claimed chunks: 1\n",
+   "revert_while_claimed": {
+    "seconds": 2,
+    "chat": [
+     "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+     "Coppermine  Your base was not moved back: the destination includes claimed land at [556, -2]."
+    ]
+   },
+   "block_unclaim": "Unclaimed chunks: 1\n",
+   "revert_while_linked": {
+    "seconds": 2,
+    "chat": [
+     "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+     "Coppermine  Your base was not moved back: unlink the remote end at 13111, 87, -6901 first. A complete pair must fit inside the base."
+    ]
+   },
+   "linked_look": {
+    "chest": "13111, 87, -6897 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+    "barrel": "13113, 87, -6897 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+    "furnace": "13115, 87, -6897 has the following block data: {CookTime: 0, BurnTime: 0, x: 13115, y: 87, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -6897, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {}}\n",
+    "links": [
+     "13111, 87, -6901 has the following block data: 3611345913163863L\n",
+     "13119, 87, -6901 has the following block data: 3604199087583319L\n"
+    ],
+    "wheels": [
+     "-4.0f",
+     "-4.0f",
+     "-4.0f",
+     "-4.0f"
+    ],
+    "frame": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "stand": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "cow": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+    "loose_items": "Test failed",
+    "players": {
+     "QA_Alpha": {
+      "dimension": "coppermine:wilds",
+      "pos": [
+       13107.5,
+       86.0,
+       -6888.5
+      ],
+      "respawn": [
+       "13107",
+       "86",
+       "-6889"
+      ]
+     }
+    }
+   },
+   "late_edit": "Replaced a slot at 13111, 87, -6897 with [Emerald]\n",
+   "revert": {
+    "seconds": 2,
+    "chat": [
+     "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+     "Coppermine  Your base is back where it was. The other site is as it was before the move.",
+     "Coppermine  Nearby village: 8899, 131, 135 · 160 blocks from your team's first arrival. Village compass bearings include this settlement."
+    ]
+   },
+   "reverted_home": {
+    "-1810745482,-2095365976,-1327791433,883228106": [
+     [
+      8899,
+      69,
+      -25
+     ],
+     [
+      8899,
+      69,
+      -25
+     ]
+    ]
+   },
+   "reverted_look": {
+    "chest": "8903, 70, -33 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+    "barrel": "8905, 70, -33 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+    "furnace": "8907, 70, -33 has the following block data: {CookTime: 0, BurnTime: 0, x: 8907, y: 70, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -33, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {}}\n",
+    "links": [
+     "8903, 70, -37 has the following block data: 2449711906533446L\n",
+     "8911, 70, -37 has the following block data: 2447512883277894L\n"
+    ],
+    "wheels": [
+     "-4.0f",
+     "-4.0f",
+     "-4.0f",
+     "-4.0f"
+    ],
+    "frame": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "stand": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "cow": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+    "loose_items": "Test failed",
+    "players": {
+     "QA_Alpha": {
+      "dimension": "coppermine:wilds",
+      "pos": [
+       8899.5,
+       69.0,
+       -24.5
+      ],
+      "respawn": [
+       "8899",
+       "69",
+       "-25"
+      ]
+     }
+    }
+   },
+   "reverted_site": {
+    "kinds_of_change": {
+     "minecraft:air -> minecraft:water": 3
+    },
+    "blocks": 112896,
+    "block_data": 17,
+    "changed_blocks": 3,
+    "changed_block_sample": [
+     "(28, 9, 0): minecraft:air -> minecraft:water[level=4]",
+     "(28, 9, 1): minecraft:air -> minecraft:water[level=5]",
+     "(28, 9, 2): minecraft:air -> minecraft:water[level=6]"
+    ],
+    "changed_data": [],
+    "new_kinetic_state": 0
+   },
+   "reverted_claims": {
+    "old": {
+     "-24,-24": "Location: coppermine:wilds [554, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "-24,0": "Location: coppermine:wilds [554, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "-24,23": "Location: coppermine:wilds [554, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,-24": "Location: coppermine:wilds [556, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,0": "Location: coppermine:wilds [556, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,23": "Location: coppermine:wilds [556, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,-24": "Location: coppermine:wilds [557, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,0": "Location: coppermine:wilds [557, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,23": "Location: coppermine:wilds [557, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false "
+    },
+    "new": {
+     "-24,-24": "Chunk not claimed ",
+     "-24,0": "Chunk not claimed ",
+     "-24,23": "Chunk not claimed ",
+     "0,-24": "Chunk not claimed ",
+     "0,0": "Chunk not claimed ",
+     "0,23": "Chunk not claimed ",
+     "23,-24": "Chunk not claimed ",
+     "23,0": "Chunk not claimed ",
+     "23,23": "Chunk not claimed "
+    }
+   },
+   "restored_ground": {
+    "kinds_of_change": {
+     "minecraft:grass_block -> minecraft:grass_block": 16,
+     "minecraft:snow -> minecraft:water": 16,
+     "minecraft:air -> minecraft:water": 14
+    },
+    "blocks": 112896,
+    "block_data": 0,
+    "changed_blocks": 46,
+    "changed_block_sample": [
+     "(25, 24, 36): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 25, 36): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(26, 25, 37): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 26, 36): minecraft:air -> minecraft:water[level=8]",
+     "(26, 26, 36): minecraft:air -> minecraft:water[level=1]",
+     "(25, 26, 37): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(26, 26, 37): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(25, 27, 36): minecraft:air -> minecraft:water[level=1]",
+     "(25, 27, 37): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(26, 27, 37): minecraft:air -> minecraft:water[level=8]",
+     "(25, 27, 38): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(26, 27, 38): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 28, 37): minecraft:air -> minecraft:water[level=1]",
+     "(26, 28, 37): minecraft:air -> minecraft:water[level=1]",
+     "(25, 28, 38): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(26, 28, 38): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(26, 28, 39): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 29, 38): minecraft:air -> minecraft:water[level=8]",
+     "(26, 29, 38): minecraft:air -> minecraft:water[level=1]",
+     "(25, 29, 39): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(26, 29, 39): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(25, 29, 40): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(26, 29, 40): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 30, 38): minecraft:air -> minecraft:water[level=2]",
+     "(25, 30, 39): minecraft:snow[layers=1] -> minecraft:water[level=1]",
+     "(26, 30, 39): minecraft:air -> minecraft:water[level=2]",
+     "(25, 30, 40): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(26, 30, 40): minecraft:snow[layers=1] -> minecraft:water[level=1]",
+     "(25, 30, 41): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 31, 40): minecraft:air -> minecraft:water[level=1]",
+     "(25, 31, 41): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(25, 31, 42): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 31, 43): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 32, 41): minecraft:air -> minecraft:water[level=2]",
+     "(25, 32, 42): minecraft:snow[layers=1] -> minecraft:water[level=1]",
+     "(25, 32, 43): minecraft:snow[layers=1] -> minecraft:water[level=8]",
+     "(25, 32, 44): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 32, 45): minecraft:grass_block[snowy=true] -> minecraft:grass_block[snowy=false]",
+     "(25, 33, 43): minecraft:air -> minecraft:water[level=2]",
+     "(25, 33, 44): minecraft:snow[layers=1] -> minecraft:water[level=1]"
+    ],
+    "changed_data": [],
+    "new_kinetic_state": 0
+   },
+   "ground_items": [],
+   "record_left": [],
+   "mate_back": {
+    "login": [
+     {
+      "after": 0,
+      "pos": [
+       13115.59,
+       87.0,
+       -6897.5
+      ],
+      "dimension": "coppermine:wilds",
+      "health": "20.0f",
+      "respawn": [
+       "8899",
+       "69",
+       "-25"
+      ]
+     },
+     {
+      "after": 5,
+      "pos": [
+       13115.59,
+       87.0,
+       -6897.5
+      ],
+      "dimension": "coppermine:wilds",
+      "health": "20.0f",
+      "respawn": [
+       "8899",
+       "69",
+       "-25"
+      ]
+     },
+     {
+      "after": 15,
+      "pos": [
+       13115.59,
+       87.0,
+       -6897.5
+      ],
+      "dimension": "coppermine:wilds",
+      "health": "20.0f",
+      "respawn": [
+       "8899",
+       "69",
+       "-25"
+      ]
+     }
+    ],
+    "home_chat": [
+     "Home in the Wilds."
+    ],
+    "home": {
+     "pos": [
+      8899.5,
+      68.94,
+      -24.5
+     ],
+     "dimension": "coppermine:wilds",
+     "health": "20.0f",
+     "respawn": [
+      "8899",
+      "69",
+      "-25"
+     ]
+    },
+    "chest_opens": "net.minecraft.client.gui.screens.inventory.ContainerScreen"
+   }
+  },
+  "second_move": {
+   "refuse_load": "Forceloaded chunks: 1\n",
+   "refuse_move": {
+    "seconds": 2,
+    "chat": [
+     "Coppermine  Wilds base move not started. turn off force loading for [556, -2] before moving this claim"
+    ]
+   },
+   "refuse_home": {
+    "-1810745482,-2095365976,-1327791433,883228106": [
+     [
+      8899,
+      69,
+      -25
+     ],
+     [
+      8899,
+      69,
+      -25
+     ]
+    ]
+   },
+   "refuse_look": {
+    "chest": "8903, 70, -33 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+    "barrel": "8905, 70, -33 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+    "furnace": "8907, 70, -33 has the following block data: {CookTime: 0, BurnTime: 0, x: 8907, y: 70, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -33, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {}}\n",
+    "links": [
+     "8903, 70, -37 has the following block data: 2449711906533446L\n",
+     "8911, 70, -37 has the following block data: 2447512883277894L\n"
+    ],
+    "wheels": [
+     "-4.0f",
+     "-4.0f",
+     "-4.0f",
+     "-4.0f"
+    ],
+    "frame": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "stand": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "cow": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+    "loose_items": "Test failed",
+    "players": {
+     "QA_Alpha": {
+      "dimension": "coppermine:wilds",
+      "pos": [
+       8899.5,
+       69.0,
+       -24.5
+      ],
+      "respawn": [
+       "8899",
+       "69",
+       "-25"
+      ]
+     }
+    }
+   },
+   "moves": [
+    {
+     "seconds": 84,
+     "chat": [
+      "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home.",
+      "Coppermine  Wilds 79s · 4 active · fresh clearing for 4s, 98/104 chunks ready · 379 rejected, last reason Clearing overlaps village or world border. Stay near your home.",
+      "Coppermine  Your base moved to 11603, 69, -7769, beside the native village at 11731, 65, -7757. /coppermine rtp home revert moves it back."
+     ]
+    }
+   ],
+   "moved_home": {
+    "arrival": [
+     11603,
+     69,
+     -7769
+    ],
+    "origin": [
+     11603,
+     69,
+     -7769
+    ]
+   },
+   "shift": [
+    2704,
+    0,
+    -7744
+   ],
+   "moved_look": {
+    "chest": "11607, 70, -7777 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+    "barrel": "11609, 70, -7777 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+    "furnace": "11611, 70, -7777 has the following block data: {CookTime: 0, BurnTime: 0, x: 11611, y: 70, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -7777, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {\"minecraft:iron_ingot_from_smelting_raw_iron\": 64}}\n",
+    "links": [
+     "11607, 70, -7781 has the following block data: 3192981735190598L\n",
+     "11615, 70, -7781 has the following block data: 3190782711935046L\n"
+    ],
+    "wheels": [
+     "-4.0f",
+     "-4.0f",
+     "-4.0f",
+     "-4.0f"
+    ],
+    "frame": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "stand": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "cow": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+    "loose_items": "Test failed",
+    "players": {
+     "QA_Alpha": {
+      "dimension": "coppermine:wilds",
+      "pos": [
+       11603.5,
+       69.0,
+       -7768.5
+      ],
+      "respawn": [
+       "11603",
+       "69",
+       "-7769"
+      ]
+     }
+    }
+   },
+   "moved_claims": {
+    "new": {
+     "-24,-24": "Location: coppermine:wilds [723, -488] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "-24,0": "Location: coppermine:wilds [723, -486] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "-24,23": "Location: coppermine:wilds [723, -485] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,-24": "Location: coppermine:wilds [725, -488] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,0": "Location: coppermine:wilds [725, -486] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,23": "Location: coppermine:wilds [725, -485] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,-24": "Location: coppermine:wilds [726, -488] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,0": "Location: coppermine:wilds [726, -486] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,23": "Location: coppermine:wilds [726, -485] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false "
+    },
+    "old": {
+     "-24,-24": "Chunk not claimed ",
+     "-24,0": "Chunk not claimed ",
+     "-24,23": "Chunk not claimed ",
+     "0,-24": "Chunk not claimed ",
+     "0,0": "Chunk not claimed ",
+     "0,23": "Chunk not claimed ",
+     "23,-24": "Chunk not claimed ",
+     "23,0": "Chunk not claimed ",
+     "23,23": "Chunk not claimed "
+    }
+   },
+   "moved_site": {
+    "kinds_of_change": {
+     "minecraft:water -> minecraft:air": 64
+    },
+    "blocks": 112896,
+    "block_data": 17,
+    "changed_blocks": 64,
+    "changed_block_sample": [
+     "(38, 2, 12): minecraft:water[level=8] -> minecraft:air",
+     "(39, 2, 12): minecraft:water[level=1] -> minecraft:air",
+     "(38, 2, 13): minecraft:water[level=1] -> minecraft:air",
+     "(39, 2, 13): minecraft:water[level=2] -> minecraft:air",
+     "(40, 2, 13): minecraft:water[level=3] -> minecraft:air",
+     "(38, 2, 14): minecraft:water[level=2] -> minecraft:air",
+     "(39, 2, 14): minecraft:water[level=3] -> minecraft:air",
+     "(40, 2, 14): minecraft:water[level=4] -> minecraft:air",
+     "(39, 2, 15): minecraft:water[level=4] -> minecraft:air",
+     "(40, 2, 15): minecraft:water[level=5] -> minecraft:air",
+     "(41, 2, 15): minecraft:water[level=6] -> minecraft:air",
+     "(42, 2, 15): minecraft:water[level=7] -> minecraft:air",
+     "(41, 2, 16): minecraft:water[level=7] -> minecraft:air",
+     "(37, 3, 8): minecraft:water[level=8] -> minecraft:air",
+     "(36, 3, 9): minecraft:water[level=8] -> minecraft:air",
+     "(37, 3, 9): minecraft:water[level=1] -> minecraft:air",
+     "(38, 3, 9): minecraft:water[level=2] -> minecraft:air",
+     "(36, 3, 10): minecraft:water[level=1] -> minecraft:air",
+     "(37, 3, 10): minecraft:water[level=2] -> minecraft:air",
+     "(38, 3, 10): minecraft:water[level=3] -> minecraft:air",
+     "(37, 3, 11): minecraft:water[level=3] -> minecraft:air",
+     "(38, 3, 11): minecraft:water[level=4] -> minecraft:air",
+     "(37, 3, 12): minecraft:water[level=4] -> minecraft:air",
+     "(38, 3, 12): minecraft:water[level=5] -> minecraft:air",
+     "(35, 4, 7): minecraft:water[level=8] -> minecraft:air",
+     "(36, 4, 7): minecraft:water[level=1] -> minecraft:air",
+     "(37, 4, 7): minecraft:water[level=2] -> minecraft:air",
+     "(35, 4, 8): minecraft:water[level=1] -> minecraft:air",
+     "(36, 4, 8): minecraft:water[level=2] -> minecraft:air",
+     "(37, 4, 8): minecraft:water[level=3] -> minecraft:air",
+     "(36, 4, 9): minecraft:water[level=3] -> minecraft:air",
+     "(35, 5, 6): minecraft:water[level=8] -> minecraft:air",
+     "(34, 5, 7): minecraft:water[level=8] -> minecraft:air",
+     "(35, 5, 7): minecraft:water[level=1] -> minecraft:air",
+     "(33, 6, 5): minecraft:water[level=8] -> minecraft:air",
+     "(34, 6, 5): minecraft:water[level=1] -> minecraft:air",
+     "(33, 6, 6): minecraft:water[level=1] -> minecraft:air",
+     "(34, 6, 6): minecraft:water[level=2] -> minecraft:air",
+     "(35, 6, 6): minecraft:water[level=3] -> minecraft:air",
+     "(34, 6, 7): minecraft:water[level=3] -> minecraft:air"
+    ],
+    "changed_data": [],
+    "new_kinetic_state": 4
+   },
+   "old_site": {
+    "kinds_of_change": {
+     "minecraft:water -> minecraft:gravel": 7,
+     "minecraft:gravel -> minecraft:air": 6,
+     "minecraft:gravel -> minecraft:water": 1
+    },
+    "blocks": 112896,
+    "block_data": 0,
+    "changed_blocks": 14,
+    "changed_block_sample": [
+     "(32, 5, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 6, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 7, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 8, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(33, 8, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(33, 9, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 10, 44): minecraft:gravel -> minecraft:water[level=0]",
+     "(33, 10, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 11, 44): minecraft:gravel -> minecraft:air",
+     "(33, 11, 44): minecraft:gravel -> minecraft:air",
+     "(32, 12, 44): minecraft:gravel -> minecraft:air",
+     "(33, 12, 44): minecraft:gravel -> minecraft:air",
+     "(32, 13, 44): minecraft:gravel -> minecraft:air",
+     "(33, 13, 44): minecraft:gravel -> minecraft:air"
+    ],
+    "changed_data": [],
+    "new_kinetic_state": 0
+   },
+   "old_items": [],
+   "restart_hang": null,
+   "restarted_look": {
+    "chest": "11607, 70, -7777 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+    "barrel": "11609, 70, -7777 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+    "furnace": "11611, 70, -7777 has the following block data: {CookTime: 0, BurnTime: 0, x: 11611, y: 70, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -7777, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {\"minecraft:iron_ingot_from_smelting_raw_iron\": 64}}\n",
+    "links": [
+     "11607, 70, -7781 has the following block data: 3192981735190598L\n",
+     "11615, 70, -7781 has the following block data: 3190782711935046L\n"
+    ],
+    "wheels": [
+     "-4.0f",
+     "-4.0f",
+     "-4.0f",
+     "-4.0f"
+    ],
+    "frame": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "stand": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "cow": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+    "loose_items": "Test failed",
+    "players": {
+     "QA_Alpha": {
+      "dimension": "coppermine:wilds",
+      "pos": [
+       11603.5,
+       69.0,
+       -7768.5
+      ],
+      "respawn": [
+       "11603",
+       "69",
+       "-7769"
+      ]
+     }
+    }
+   },
+   "restarted_home": {
+    "-1810745482,-2095365976,-1327791433,883228106": [
+     [
+      11603,
+      69,
+      -7769
+     ],
+     [
+      11603,
+      69,
+      -7769
+     ]
+    ]
+   },
+   "late_edit": "Replaced a slot at 11607, 70, -7777 with [Emerald]\n",
+   "revert": {
+    "seconds": 2,
+    "chat": [
+     "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+     "Coppermine  Your base is back where it was. The other site is as it was before the move.",
+     "Coppermine  Nearby village: 8899, 131, 135 · 160 blocks from your team's first arrival. Village compass bearings include this settlement."
+    ]
+   },
+   "reverted_home": {
+    "-1810745482,-2095365976,-1327791433,883228106": [
+     [
+      8899,
+      69,
+      -25
+     ],
+     [
+      8899,
+      69,
+      -25
+     ]
+    ]
+   },
+   "reverted_look": {
+    "chest": "8903, 70, -33 has the following block data: [{count: 37, Slot: 0b, id: \"minecraft:diamond\"}, {count: 1, Slot: 13b, components: {\"minecraft:damage\": 100, \"minecraft:custom_name\": '\"Move Witness\"'}, id: \"minecraft:netherite_sword\"}, {count: 64, Slot: 26b, id: \"minecraft:cobblestone\"}]\n",
+    "barrel": "8905, 70, -33 has the following block data: [{count: 21, Slot: 5b, id: \"create:brass_ingot\"}]\n",
+    "furnace": "8907, 70, -33 has the following block data: {CookTime: 0, BurnTime: 0, x: 8907, y: 70, Items: [{count: 9, Slot: 0b, id: \"minecraft:raw_iron\"}], z: -33, id: \"minecraft:furnace\", CookTimeTotal: 0, RecipesUsed: {\"minecraft:iron_ingot_from_smelting_raw_iron\": 64}}\n",
+    "links": [
+     "8903, 70, -37 has the following block data: 2449711906533446L\n",
+     "8911, 70, -37 has the following block data: 2447512883277894L\n"
+    ],
+    "wheels": [
+     "-4.0f",
+     "-4.0f",
+     "-4.0f",
+     "-4.0f"
+    ],
+    "frame": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "stand": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "cow": {
+     "here": "Test passed, count: 1",
+     "anywhere": "Test passed, count: 1"
+    },
+    "frame_item": "Item Frame has the following entity data: {count: 1, id: \"minecraft:clock\"}",
+    "loose_items": "Test failed",
+    "players": {
+     "QA_Alpha": {
+      "dimension": "coppermine:wilds",
+      "pos": [
+       8899.5,
+       69.0,
+       -24.5
+      ],
+      "respawn": [
+       "8899",
+       "69",
+       "-25"
+      ]
+     }
+    }
+   },
+   "reverted_site": {
+    "kinds_of_change": {},
+    "blocks": 112896,
+    "block_data": 17,
+    "changed_blocks": 0,
+    "changed_block_sample": [],
+    "changed_data": [],
+    "new_kinetic_state": 4
+   },
+   "reverted_claims": {
+    "old": {
+     "-24,-24": "Location: coppermine:wilds [554, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "-24,0": "Location: coppermine:wilds [554, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "-24,23": "Location: coppermine:wilds [554, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,-24": "Location: coppermine:wilds [556, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,0": "Location: coppermine:wilds [556, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "0,23": "Location: coppermine:wilds [556, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,-24": "Location: coppermine:wilds [557, -4] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,0": "Location: coppermine:wilds [557, -2] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false ",
+     "23,23": "Location: coppermine:wilds [557, -1] Owner: McBotty_Pair / 94123776831b40a8b0db82b734a4fdca Force Loaded: false "
+    },
+    "new": {
+     "-24,-24": "Chunk not claimed ",
+     "-24,0": "Chunk not claimed ",
+     "-24,23": "Chunk not claimed ",
+     "0,-24": "Chunk not claimed ",
+     "0,0": "Chunk not claimed ",
+     "0,23": "Chunk not claimed ",
+     "23,-24": "Chunk not claimed ",
+     "23,0": "Chunk not claimed ",
+     "23,23": "Chunk not claimed "
+    }
+   },
+   "restored_ground": {
+    "kinds_of_change": {
+     "minecraft:water -> minecraft:gravel": 7,
+     "minecraft:gravel -> minecraft:air": 6,
+     "minecraft:gravel -> minecraft:water": 1
+    },
+    "blocks": 112896,
+    "block_data": 0,
+    "changed_blocks": 14,
+    "changed_block_sample": [
+     "(32, 5, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 6, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 7, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 8, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(33, 8, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(33, 9, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 10, 44): minecraft:gravel -> minecraft:water[level=0]",
+     "(33, 10, 44): minecraft:water[level=0] -> minecraft:gravel",
+     "(32, 11, 44): minecraft:gravel -> minecraft:air",
+     "(33, 11, 44): minecraft:gravel -> minecraft:air",
+     "(32, 12, 44): minecraft:gravel -> minecraft:air",
+     "(33, 12, 44): minecraft:gravel -> minecraft:air",
+     "(32, 13, 44): minecraft:gravel -> minecraft:air",
+     "(33, 13, 44): minecraft:gravel -> minecraft:air"
+    ],
+    "changed_data": [],
+    "new_kinetic_state": 0
+   },
+   "ground_items": [],
+   "record_left": []
+  }
+ }
+}
