@@ -6,7 +6,7 @@
     "stone",
     "andesite_alloy"
   ],
-  "identity": "A translucent block-breaking crack overlay at destroy stage 6, with jagged dark fracture lines scattered across the square and no solid object of its own. The cracks leave large empty gaps so the underlying block remains visible through the magenta-tinted sprite.",
+  "identity": "A translucent block-breaking crack overlay at destroy stage 6, with jagged dark fracture lines scattered across the square and no solid object of its own. The cracks leave large empty gaps so the underlying block remains visible through the gaps.",
   "art_direction": {
     "composition": "A sparse network of broken angular fissures crosses the canvas, with one heavier broken path near the upper left, a central vertical break, and several smaller hooked fragments around them. The marks should read as floating damage only, not as a framed object or surface.",
     "palette": "Use dark graphite-grey crack lines with a few lighter grey breaks and hard edges, leaving the rest fully transparent; the pack’s preview magenta should remain only as the transparency key, not as painted color. Keep the marks compact, sharp, and strongly contrasted so the damage reads instantly at small size.",

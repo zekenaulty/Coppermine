@@ -220,6 +220,58 @@ class RollFramesTest(unittest.TestCase):
         self.assertTrue((moved[16:48] == np.roll(a, -4, axis=1)[16:48]).all())  # the drum rolls a texel
 
 
+class FlowFramesTest(unittest.TestCase):
+    """#504: a flowing fluid's frames are its still fluid's painting, tiled and scrolled as the game's flow scrolls."""
+
+    def test_the_downward_scroll_is_found_without_a_sideways_guess(self):
+        first = Image.effect_noise((32, 32), 60).convert("RGB")
+        self.assertEqual(copper_canvas.best_scroll(first, first), 0)
+        self.assertEqual(copper_canvas.best_scroll(first, Image.fromarray(np.roll(np.asarray(first), 3, axis=0))), 3)
+
+    def test_a_flow_tiles_the_still_painting_and_rolls_it_frame_by_frame(self):
+        first = Image.effect_noise((32, 32), 60).convert("RGBA")
+        game = [Image.fromarray(np.roll(np.asarray(first), n, axis=0)) for n in range(4)]
+        strip = Image.new("RGBA", (32, 128))
+        for n, frame in enumerate(game):
+            strip.paste(frame, (0, 32 * n))
+        meta = {"animation": {}}
+
+        class Flow:
+            def frames(self, resource):
+                return copper_canvas.Sources.split(strip, meta["animation"])
+
+            def image(self, resource):
+                return Image.new("RGBA", (16, 16))  # the still fluid's game face
+
+            def read(self, resource, suffix=""):
+                return json.dumps(meta).encode("utf-8")
+
+        still = Image.effect_noise((64, 64), 50).convert("RGBA")  # its 64x edition: 4 pixels a texel
+        with tempfile.TemporaryDirectory() as folder:
+            built = copper_canvas.flow_strip("minecraft:block/water_flow", "minecraft:block/water_still", still,
+                                             Flow(), Path(folder))
+            saved = json.loads((Path(folder) / "assets/minecraft/textures/block/water_flow.png.mcmeta").read_text())
+        self.assertEqual(saved, meta)
+        self.assertEqual(built.size, (128, 512))  # a 32-texel flow at 4 pixels a texel, four frames
+        pixels = np.asarray(built).reshape(4, 128, 128, 4)
+        tiled = np.tile(np.asarray(still), (2, 2, 1))
+        self.assertTrue((pixels[0] == tiled).all())
+        self.assertTrue((pixels[2] == np.roll(tiled, 8, axis=0)).all())  # two texels down
+
+    def test_a_drum_painting_is_rebuilt_to_repeat_every_period(self):
+        painting = Image.effect_noise((64, 64), 60).convert("RGB")  # a 16-texel face, 4 pixels a texel
+        built = np.asarray(copper_canvas.periodic_band(painting, 16, 8), dtype=np.int16)
+        self.assertEqual(built.shape, (64, 64, 3))
+        self.assertTrue((built[:32] == built[32:]).all())  # repeats every 8 texels, so a 16-texel roll wraps clean
+        self.assertIn("coppermine:block/quarry_roll_active", copper_canvas.ROLL_FRAMES)
+
+    def test_lit_twins_start_from_their_idle_face(self):
+        self.assertEqual(copper_canvas.LIT_FROM["minecraft:block/soul_lantern"], "minecraft:block/lantern")
+        self.assertNotIn("minecraft:block/soul_lantern", copper_canvas.LIGHT_FRAMES)  # not painted twice
+        self.assertIn("minecraft:block/lava_still", copper_canvas.LIGHT_FRAMES)
+        self.assertEqual(copper_canvas.FLOW_FROM["minecraft:block/lava_flow"], "minecraft:block/lava_still")
+
+
 class FaceDriftTest(unittest.TestCase):
     """#504: the sheep's face was painted two texels right of its square, so only half of it showed in game."""
 
@@ -982,6 +1034,74 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(image.size, (64, 64))
         self.assertTrue(record["wrap"])
         self.assertIsNone(copper_canvas.painting("a:block/nothing", self.library, self.sources, chain))
+
+    def test_a_create_dye_leaves_the_parts_the_game_leaves_alone(self):
+        white = Image.new("RGBA", (16, 16), (230, 230, 230, 255))
+        white.paste((25, 22, 20, 255), (4, 4, 12, 12))  # a post box's dark inside, which no dye touches
+        blue = white.copy()
+        for x, y in ((x, y) for x in range(16) for y in range(16) if not (4 <= x < 12 and 4 <= y < 12)):
+            blue.putpixel((x, y), (60 + x, 80, 170 + y, 255))
+        self.sources.images.update({"create:block/post_box/post_box_white_open": white,
+                                    "create:block/post_box/post_box_blue_open": blue})
+        painted = Image.new("RGB", (64, 64), (225, 222, 218))
+        painted.paste((30, 28, 26), (16, 16, 48, 48))
+        self.library.save_master("create:block/post_box/post_box_white_open", painted, {"kind": "face", "alpha": False})
+        chain = {"create:block/post_box/post_box_blue_open": "create:block/post_box/post_box_white_open"}
+        image, _ = copper_canvas.painting("create:block/post_box/post_box_blue_open", self.library, self.sources, chain)
+        pixels = np.asarray(image.convert("RGB"), dtype=int)
+        self.assertEqual(pixels[32, 32].tolist(), [30, 28, 26])  # the inside stays the painting's dark
+        self.assertGreater(pixels[2, 2][2], pixels[2, 2][0] + 40)  # the frame is dyed blue
+
+    def test_a_weathered_bulb_takes_its_light_from_the_plain_bulb(self):
+        body_game = Image.new("RGBA", (16, 16), (80, 160, 130, 255))
+        lit_game = body_game.copy()
+        lit_game.paste((250, 200, 90, 255), (4, 4, 12, 12))  # the glow: the only texels the state changes
+        body = Image.new("RGB", (64, 64), (70, 150, 120))
+        lit = Image.new("RGB", (64, 64), (200, 110, 70))
+        lit.paste((255, 230, 150), (16, 16, 48, 48))
+        out = np.asarray(guides.graft_state(body, lit, body_game, lit_game), dtype=int)
+        self.assertEqual(out[32, 32].tolist(), [255, 230, 150])  # the plain bulb's painted light
+        self.assertEqual(out[2, 2].tolist(), [70, 150, 120])  # the weathered body
+        self.assertEqual(copper_canvas.GRAFTS["minecraft:block/oxidized_copper_bulb_lit_powered"],
+                         ("minecraft:block/oxidized_copper_bulb_powered", "minecraft:block/copper_bulb_lit_powered"))
+
+    def test_a_small_part_takes_the_games_colour_and_keeps_its_shading(self):
+        game = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        game.paste((240, 225, 170, 255), (6, 4, 8, 12))  # a cream damper two texels wide
+        painted = Image.new("RGB", (64, 64), (20, 20, 22))  # painted black
+        painted.paste((60, 60, 64), (24, 16, 28, 48))  # with a lighter stroke inside the part
+        fixed = np.asarray(copper_canvas.colour_fixed("coppermine:item/armor/chestplate/damper_3", painted, game)
+                           .convert("RGB"), dtype=int)
+        self.assertGreater(fixed[40, 30].min(), 150)  # cream, not black
+        self.assertGreater(fixed[40, 26].sum(), fixed[40, 30].sum())  # the painted stroke still shows lighter
+        whole = Image.new("RGB", (64, 64), (20, 20, 22))
+        self.assertIs(copper_canvas.colour_fixed("minecraft:item/stick", whole, game), whole)  # approved art untouched
+
+    def test_lettering_the_game_draws_pixel_by_pixel_is_stamped_back(self):
+        import numpy as np
+        game = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        game.putpixel((1, 0), (238, 190, 70, 255))  # one texel of the light item's digit
+        game.putpixel((2, 0), (82, 80, 78, 255))  # its shadow
+        game.putpixel((8, 8), (200, 120, 40, 255))  # the lamp: painted art, not lettering
+        painted = Image.new("RGBA", (64, 64), (90, 90, 90, 255))
+        out = np.asarray(guides.keep_marks(painted, game, ((238, 190, 70), (82, 80, 78))))
+        self.assertEqual(tuple(out[1, 5]), (238, 190, 70, 255))
+        self.assertEqual(tuple(out[1, 9]), (82, 80, 78, 255))
+        self.assertEqual(tuple(out[33, 33]), (90, 90, 90, 255))  # the painting elsewhere is untouched
+
+    def test_the_fringe_mask_takes_dark_and_muted_pinks_but_not_greens_or_browns(self):
+        import numpy as np
+        colours = [(255, 116, 207), (122, 54, 112), (173, 84, 127), (150, 110, 135), (40, 140, 120), (120, 80, 50), (128, 128, 128)]
+        rgba = np.array([[c + (255,) for c in colours]], dtype=np.uint8)
+        self.assertEqual(guides.guide_pink(rgba)[0].tolist(), [True, True, True, True, False, False, False])
+
+    def test_a_grey_overlay_is_packed_grey(self):
+        self.assertIn("minecraft:block/water_overlay", copper_canvas.GREY_OVERLAYS)
+        self.assertIn("minecraft:block/destroy_stage_9", copper_canvas.GREY_OVERLAYS)
+        game = Image.new("RGBA", (16, 16), (90, 180, 70, 255))
+        olive = Image.new("RGB", (64, 64), (120, 120, 90))
+        fixed = copper_canvas.colour_fixed("minecraft:block/slime_block", olive, game).convert("RGB").getpixel((5, 5))
+        self.assertGreater(fixed[1], fixed[0] + 40)  # landed on the game's green
 
     def test_only_a_cut_out_on_a_flat_card_is_painted_as_a_sprite(self):
         from art import catalog

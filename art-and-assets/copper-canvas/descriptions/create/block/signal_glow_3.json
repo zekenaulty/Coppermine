@@ -3,32 +3,33 @@
   "name": "Signal Glow 3",
   "family": "architecture.lighting",
   "materials": [
-    "crystal"
+    "glass"
   ],
-  "identity": "A Create signal glow block: a small luminous purple indicator made of two stacked tube sections with a simple square core. Its atlas shows two larger tube regions, two end-cap regions, and two tiny square regions for the central part.",
+  "identity": "The lamp lenses of a Create train signal, laid out as an atlas: four square lens panels in two columns. The left pair are dark smoked-glass lenses lit with a pale white pattern (a small diamond on the upper lens, a zigzag column on the lower); the right pair are plain unlit lenses of mid-grey glass. A tiny swatch in the top-left corner holds the lit white.",
   "art_direction": {
-    "composition": "Keep the block compact and geometric, with the tube surfaces reading as a smooth glowing shell around a brighter center. Use a clear stacked arrangement so the two tube bands and the small core pieces remain instantly legible.",
-    "palette": "Magenta-violet glow with softer lilac highlights and deeper plum shadows, keeping the brightest values in the central squares and the left edge glow. Let the surrounding tube areas stay flatter and quieter so the lit core reads strongly.",
-    "details": "Paint the two tube sections as broad translucent glow panels with blocky tonal shifts, and keep the tiny central squares as the brightest focal marks. The sprite should feel like contained light rather than a halo, with crisp edges and soft internal gradation only.",
-    "character": "A compact, engineered beacon with a clean magical-tech feel, like a signal cell warmed from within. It should feel precise, readable, and slightly otherworldly.",
+    "composition": "A strict atlas of flat square lens panels, each filling its own region; nothing drawn between or around them.",
+    "palette": "Near-black and mid-grey glass, with a cool pale white for the lit pattern. No other colour.",
+    "details": "Plain glass lenses: a thin rim, faint fine texture, the lit ones evenly lit. No symbols beyond what the layout names.",
+    "character": "A railway signal lamp: clear, readable and plain.",
     "lighting": "Keep the illumination trapped inside the block's forms; no spill, bloom, or cast shadow beyond the sprite.",
-    "surface": "Use subtle pixel faceting and gently varied magenta tones so the glow feels crystalline rather than painted flat."
+    "surface": "Use subtle pixel faceting and gently varied magenta tones so the glow feels crystalline rather than painted flat.",
+    "luminance": "The lit lenses glow within their own panels; no halo beyond them.",
+    "texture": "Smooth glass with a little fine variation; no crystal facets."
   },
   "preserve": [
-    "Two stacked tube sections with the same overall shape and placement as the original atlas regions.",
-    "A small bright square core on the upper and lower parts, kept in the exact positions the sprite uses.",
-    "Transparent alpha around the object and no added attachments, sockets, labels, or frame elements."
+    "Four square lens panels in two columns, as the game's layout places them.",
+    "Unlit lenses dark; lit lenses white."
   ],
   "avoid": [
-    "Turning it into a lantern, bulb, or flame source.",
-    "Adding metal housing, cables, or mechanical fittings that are not present in the sprite."
+    "Crystal, gems, tubes, faceted shapes or any housing.",
+    "Pink, purple, violet or magenta anywhere: magenta in the guide is empty space, never a colour."
   ],
   "faces": {
     "create:block/signal_glow_3": {
-      "part": "upper tube band",
-      "direction": "A vertical rectangular tube surface with a bright lilac center and darker plum edges, reading as one side of the glowing cylinder. It should show a smooth lit body with no opening, framed by gentle internal tonal blocks.",
+      "part": "signal lamp lenses",
+      "direction": "Four square lens panels in two columns. Left column: near-black smoked glass with a pale white lit pattern, a small diamond on the upper lens and a zigzag column on the lower. Right column: plain unlit mid-grey glass with faint fine texture. Flat lenses seen face on, with a thin darker rim.",
       "avoid": [
-        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it"
       ]
     }
   },
@@ -51,6 +52,7 @@
       "faces": "5548e60269c9bfed2ac7c60d8740fe8a5dfad139325c25d307e7dafec23688fb",
       "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    }
+    },
+    "edited": "2026-12-25: rewritten by hand from the game texture (the describer read the guide's magenta as the lamp's colour)"
   }
 }

@@ -28,8 +28,12 @@
   ],
   "faces": {
     "minecraft:block/anvil": {
-      "part": "main body",
-      "direction": "A dark hammered iron body with the anvil’s full side profile, showing the broad upper mass, narrowed waist, and sturdy lower supports as one continuous solid form."
+      "part": "forged iron surface",
+      "direction": "A flat square of dark hammered iron filling the whole texture edge to edge, with soft hammer facets and a little worn sheen. The game cuts the anvil's base, waist and top from strips of this one texture, so it is a plain even surface, never the anvil's outline or any shape inside the square.",
+      "alone": true,
+      "avoid": [
+        "The anvil's silhouette, profile or any outline; dark or empty corners"
+      ]
     },
     "minecraft:block/anvil_top": {
       "part": "top working surface",

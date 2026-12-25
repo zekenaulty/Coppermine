@@ -1,0 +1,66 @@
+{
+  "about": "Audit, Dec 25: every horse has a halter painted on its head (and most have ears painted on the head top), though the game adds the halter as its own pieces only when saddled.",
+  "words": "Each horse's head is a block (head) with a shorter muzzle block (upper mouth) below its front. Its ears are separate small boxes standing on top of the head, and its halter and bridle are separate pieces the game draws only when it is saddled. In the selected texels paint that horse's own bare head: its coat colour, markings, fur and lighting continuing from the unselected parts, with no leather strap, browband, cheek strap, noseband, buckle, ring, bit or metal anywhere, and no ear shapes on the head top (a lock of its mane may fall over the forehead). The upper mouth front keeps two soft nostrils above the lips. Keep each horse's eyes exactly where they are.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/horse/mule",
+      "label": "mule",
+      "faces": [
+        "head top",
+        "head front",
+        "upper mouth top",
+        "upper mouth front",
+        "upper mouth right",
+        "upper mouth left"
+      ],
+      "rects": [
+        [
+          0,
+          20,
+          3,
+          25
+        ],
+        [
+          6,
+          20,
+          7,
+          25
+        ],
+        [
+          3,
+          23,
+          6,
+          25
+        ],
+        [
+          13,
+          20,
+          14,
+          25
+        ],
+        [
+          17,
+          20,
+          20,
+          25
+        ],
+        [
+          14,
+          23,
+          17,
+          25
+        ]
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left",
+        "upper mouth top",
+        "upper mouth right",
+        "upper mouth front",
+        "upper mouth left"
+      ]
+    }
+  ]
+}

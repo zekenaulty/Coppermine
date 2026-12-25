@@ -1,0 +1,71 @@
+{
+  "about": "Audit, Dec 25: three llamas carry an ear painted along the top and underside of the muzzle block and an eye on each side of it, though their eyes are on the tall head block and their ears are their own boxes; the brown llama has ears painted on top of its head block.",
+  "words": "Each llama's head is built from boxes: a long muzzle block (llama head) jutting forward from the top of a tall head-and-neck block (llama head 2). Its ears are separate small boxes on top of the tall block and its eyes are painted on the front of the tall block beside the muzzle (llama head 2 front, which stays as it is). In each llama's head top, head bottom, head right and head left cell, paint plain llama fur along the muzzle in that llama's own coat colour and lighting: no ear, inner-ear pink, eye or eyelash. Only the muzzle's front end (llama head front, unchanged) carries the nose and mouth. In the brown llama head 2 top cell paint the top of its head block as plain brown fur with no ears.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/llama/creamy",
+      "label": "creamy llama",
+      "faces": [
+        "head top",
+        "head bottom",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head bottom",
+        "head right",
+        "head front",
+        "head left",
+        "head 2 front"
+      ]
+    },
+    {
+      "target": "minecraft:entity/llama/gray",
+      "label": "gray llama",
+      "faces": [
+        "head top",
+        "head bottom",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head bottom",
+        "head right",
+        "head front",
+        "head left",
+        "head 2 front"
+      ]
+    },
+    {
+      "target": "minecraft:entity/llama/white",
+      "label": "white llama",
+      "faces": [
+        "head top",
+        "head bottom",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head bottom",
+        "head right",
+        "head front",
+        "head left",
+        "head 2 front"
+      ]
+    },
+    {
+      "target": "minecraft:entity/llama/brown",
+      "label": "brown llama",
+      "faces": [
+        "head 2 top"
+      ],
+      "show": [
+        "head 2 top",
+        "head 2 front"
+      ]
+    }
+  ]
+}

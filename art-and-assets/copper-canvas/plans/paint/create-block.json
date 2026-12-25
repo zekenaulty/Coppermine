@@ -4454,7 +4454,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_blue",
@@ -4463,7 +4464,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_brown",
@@ -4472,7 +4474,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_copper",
@@ -4481,7 +4484,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_cyan",
@@ -4490,7 +4494,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_green",
@@ -4499,7 +4504,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-034",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_orange",
@@ -4508,7 +4514,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-034",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_red",
@@ -4517,7 +4524,8 @@
    "calibrate": 0.5,
    "sheet": "create-block-machinery.create-guided-034",
    "grid": "3x3",
-   "canvas": "2048x2048"
+   "canvas": "2048x2048",
+   "rejected": "Painted as glowing gems (the green one as a whole valve wheel) instead of the game's flat coloured strips (Dec 25 coverage review); now a dye of the white handle, whose painting matches the game."
   },
   {
    "target": "create:block/valve_handle/valve_handle_white",
@@ -6714,6 +6722,66 @@
    "target": "create:block/tunnel/brass_tunnel_top_connected",
    "kind": "derive",
    "from": "create:block/tunnel/brass_tunnel_top"
+  },
+  {
+   "target": "create:fluid/chocolate_still",
+   "kind": "tile",
+   "object": "create:block/chocolate"
+  },
+  {
+   "target": "create:fluid/honey_still",
+   "kind": "tile",
+   "object": "create:block/honey"
+  },
+  {
+   "target": "create:fluid/milk_still",
+   "kind": "tile",
+   "object": "create:fluid/milk_still"
+  },
+  {
+   "target": "create:fluid/tea_still",
+   "kind": "tile",
+   "object": "create:fluid/tea_still"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_black",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_blue",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_brown",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_copper",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_cyan",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_green",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_orange",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_red",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
   }
  ]
 }

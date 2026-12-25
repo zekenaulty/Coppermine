@@ -26,7 +26,11 @@
   "faces": {
     "minecraft:block/honeycomb_block": {
       "part": "entire cube face",
-      "direction": "a seamless grid of packed hexagonal comb cells, with raised amber rims and recessed honey pockets repeating across the whole sprite"
+      "direction": "A flat, even field of packed hexagonal honeycomb cells filling the whole square edge to edge: amber wax rims around deeper golden honey pockets, repeating evenly so it tiles. No slab, frame, panel or glow.",
+      "alone": true,
+      "avoid": [
+        "A slab, panel, frame or lit object; any glow"
+      ]
     }
   },
   "shared": [],

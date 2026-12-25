@@ -1,0 +1,45 @@
+{
+  "about": "Second pass: llama-snouts took the eyes off the muzzle sides but its returned sheet kept the ear shapes on the muzzle's top and underside strips.",
+  "words": "Each llama head top and llama head bottom cell is one long narrow strip: the upper side or the underside of that llama's muzzle, seen straight on. Fill each strip with plain, even llama fur in that llama's own coat colour, the strands running along the strip's length from one end to the other, lit like its head right cell, the same fur from edge to edge.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/llama/creamy",
+      "label": "creamy llama",
+      "faces": [
+        "head top",
+        "head bottom"
+      ],
+      "show": [
+        "head top",
+        "head bottom",
+        "head right"
+      ]
+    },
+    {
+      "target": "minecraft:entity/llama/gray",
+      "label": "gray llama",
+      "faces": [
+        "head top",
+        "head bottom"
+      ],
+      "show": [
+        "head top",
+        "head bottom",
+        "head right"
+      ]
+    },
+    {
+      "target": "minecraft:entity/llama/white",
+      "label": "white llama",
+      "faces": [
+        "head top",
+        "head bottom"
+      ],
+      "show": [
+        "head top",
+        "head bottom",
+        "head right"
+      ]
+    }
+  ]
+}

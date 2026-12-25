@@ -4961,7 +4961,7 @@
   },
   {
    "target": "minecraft:block/cactus_bottom",
-   "kind": "silhouette",
+   "kind": "guided",
    "object": "minecraft:block/cactus",
    "sheet": "minecraft-block-flora.plants-silhouette-001",
    "grid": "3x3",
@@ -7022,6 +7022,11 @@
    "target": "minecraft:block/yellow_wool",
    "kind": "recolor",
    "from": "minecraft:block/white_wool"
+  },
+  {
+   "target": "minecraft:block/lava_still",
+   "kind": "tile",
+   "object": "minecraft:block/lava"
   }
  ]
 }

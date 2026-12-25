@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/honey",
+  "name": "Honey",
+  "family": "terrain.soil",
+  "materials": [
+    "organic",
+    "gold"
+  ],
+  "identity": "A full 16×16 still-honey fluid tile: a solid square of honey with softly varied lighter and darker patches, no container, no rim, and no visible opening or surface break.",
+  "art_direction": {
+    "composition": "Paint it as a dense, glassy-smooth honey mass filling the whole square edge to edge, with broad luminous amber planes and a few softer pale swells to suggest thickness and slow settling.",
+    "palette": "Rich honey gold through warm orange-amber, with small creamy highlights and deeper apricot shadows.",
+    "details": "Keep the surface abstract and fluid, with gentle blocky undulations and quiet tonal shifts rather than any ripples, bubbles, labels, or texture marks. The whole sprite should read as one viscous pooled substance, evenly lit and compact.",
+    "character": "Glossy, sweet, and heavy-looking, like thick syrup catching light in a calm vat.",
+    "surface": "Use large soft-edged shape transitions and a few brighter islands to imply viscosity without adding a hard outline or container edge."
+  },
+  "preserve": [
+    "A single square fluid tile with no transparency or cutout pixels.",
+    "No frame, vessel, spout, or opening; the texture itself fills the whole sprite.",
+    "Subtle internal value changes only, preserving the impression of still honey."
+  ],
+  "avoid": [
+    "Do not add drips, foam, droplets, bees, comb, or jar-like cues.",
+    "Do not introduce repeating patterning, text, or hard geometric ornament."
+  ],
+  "faces": {
+    "create:fluid/honey_still": {
+      "part": "entire fluid tile",
+      "direction": "The full square is a continuous honey surface painted from edge to edge, with smooth amber fields and lighter pooled highlights that read as still viscous liquid."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d803d69044080a0e31286142fd1639e20ed51711845147e63e1e4d8ed07a63c9",
+    "suggested_materials": [
+      "honey"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "331bc3319636d854ed97f76e9f6b39f588f3e11c6ee5905341ac2322339556c0",
+      "identity": "11d53a8f34711a73e9ab592085971fe0f5848f78dced5de5a5bcb695f35f0eb8",
+      "art_direction": "5b2666b54b98be37e867a4fa264f9df2092f02d0469f39e130dbb716bc94e12c",
+      "preserve": "fd9ee3da4d42f240925c77afbf736b81769c7aeeecad84235c8ec4d20e720d3f",
+      "avoid": "858d1fe8c365310e13d962f9e6d493acccdad49d50ea2821a0a5425ea61d34d1",
+      "faces": "10e43b788322c440308c8f4193e41083396341f46cdbf18afcb56bab68cc4aa3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

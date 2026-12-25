@@ -270,14 +270,66 @@ def dyed_region(base, target, tolerance=6, least=0.05):
     return changed if changed.any() and kept >= least * max(1, shown.sum()) else None
 
 
-def recolor(master, base, target, keep=0.3, masked=False):
+def texel_colour(paint, game, soften=0.25):
+    """PAINT in GAME's colours texel by texel: each texel takes the game's Lab colour, with the painting's own light
+    and shade within it (its lightness less a texel-wide blur of it) laid over, and the colour edges softened over
+    SOFTEN of a texel. For overlay parts a few texels across, whose meaning is their colour."""
+    size = paint.size
+    cell = size[0] / game.width
+
+    def blur(channel, radius):  # a float channel (about 0 to 100, or -128 to 127 for a and b) blurred
+        image = Image.fromarray(np.clip(channel + 128, 0, 255).round().astype(np.uint8), "L")
+        return np.asarray(image.filter(ImageFilter.GaussianBlur(max(radius, 0.5))), dtype=np.float64) - 128
+
+    g = _lab(np.asarray(game.convert("RGB").resize(size, Image.NEAREST), dtype=np.float64))
+    p = _lab(np.asarray(paint.convert("RGB"), dtype=np.float64))
+    out = np.empty_like(g)
+    out[..., 0] = g[..., 0] + (p[..., 0] - blur(p[..., 0], cell / 2))
+    for k in (1, 2):
+        out[..., k] = blur(g[..., k], cell * soften)
+    return Image.fromarray((_rgb(out) + .5).astype(np.uint8))
+
+
+def keep_marks(image, source, colours):
+    """IMAGE with the game's texels of exactly COLOURS (RGB tuples) stamped back over it, enlarged without smoothing:
+    lettering the game draws pixel by pixel (the light block item's level digits) stays crisp and in its colours."""
+    game = np.asarray(source.convert("RGBA"), dtype=np.int16)
+    mark = np.zeros(game.shape[:2], bool)
+    for colour in colours:
+        mark |= (game[..., :3] == colour).all(axis=2) & (game[..., 3] > 0)
+    if not mark.any():
+        return image
+    big = lambda a: np.asarray(Image.fromarray(a).resize(image.size, Image.NEAREST))
+    where = big(mark.astype(np.uint8) * 255) > 127
+    out = np.asarray(image.convert("RGBA")).copy()
+    out[where] = big(game.astype(np.uint8))[where]
+    return Image.fromarray(out, "RGBA")
+
+
+def graft_state(body, state, game_body, game_state, tolerance=24):
+    """BODY's painting with STATE's painting copied in where the game's state texture differs from its body texture
+    (a lit bulb's glow, a power dot), feathered over a quarter of a texel. Both paintings are brought to BODY's size."""
+    a = np.asarray(game_body.convert("RGBA"), dtype=np.int16)
+    b = np.asarray(game_state.convert("RGBA"), dtype=np.int16)
+    changed = (np.abs(a - b).max(axis=2) > tolerance).astype(np.uint8) * 255
+    grid = Image.fromarray(changed, "L").resize(body.size, Image.NEAREST)
+    mask = grid.filter(ImageFilter.GaussianBlur(max(1.0, body.width / a.shape[1] / 4)))
+    weight = np.maximum(np.asarray(mask, dtype=np.float64), np.asarray(grid, dtype=np.float64))[..., None] / 255.0
+    lit = np.asarray(state.convert("RGB").resize(body.size, Image.LANCZOS), dtype=np.float64)
+    out = weight * lit + (1 - weight) * np.asarray(body.convert("RGB"), dtype=np.float64)
+    return Image.fromarray((out + .5).astype(np.uint8))
+
+
+def recolor(master, base, target, keep=0.3, masked=False, dye=False):
     """A colour variant from one painted master (red wool from white wool, spruce planks from oak): the painting
     lands on the game variant's average colour, keeps `keep` of its own lean away from the game's base, and its
     lightness and colour variation scale as the game variant's do against the base. Brushwork and layout stay;
     only the game textures' statistics are used, never their pixels.
 
     MASKED recolours only the texels the game's variant changes (dyed_region), measured and shifted there alone, so
-    a red bed keeps the white bed's painted wooden frame and pillow."""
+    a red bed keeps the white bed's painted wooden frame and pillow. DYE (always so when masked) holds the light and
+    colour gains down and takes the game's colour outright: a dye changes the colour, not the painting's light and
+    shade."""
     region = dyed_region(base, target) if masked else None
     (base_mean, base_l, base_c), (goal_mean, goal_l, goal_c) = _stats(base, region), _stats(target, region)
     rgb = np.asarray(master.convert("RGB"), dtype=np.float64)
@@ -307,7 +359,7 @@ def recolor(master, base, target, keep=0.3, masked=False):
     else:
         own = lab[seen].mean(axis=0) if seen is not None else lab.reshape(-1, 3).mean(axis=0)
     l_gain, c_gain = goal_l / base_l, goal_c / base_c
-    if region is not None:
+    if region is not None or dye:
         # A dyed part of a nearly colourless base (a white bed's blanket): the game's dyed texels vary in colour ten
         # or more times as much as its white ones, and that gain on the painting's faint shading tints blotched the
         # blanket. Dye changes the colour, not the painting's light and shade, so the gains are held down.
@@ -604,14 +656,28 @@ def grid_score(image, width, height, k=8):
     return float((gx[:, on_x].mean() + gy[on_y].mean()) / (gx[:, ~on_x].mean() + gy[~on_y].mean() + 1e-6))
 
 
-def despill(image, rounds=128):
+def guide_pink(rgba):
+    """Pinks and purples of any lightness, red and blue both well above green: the guide's magenta as resizing and
+    blending leave it, which despill's hue test lets through. Only for textures whose game art has no such colour (a
+    warped window's glass came back with pink strokes, from 255, 116, 207 to 122, 54, 112)."""
+    rgba = np.asarray(rgba, dtype=np.float64)
+    r, g, b = rgba[..., 0], rgba[..., 1], rgba[..., 2]
+    high, low = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
+    span = np.maximum(high - low, 1e-6)
+    hue = np.where(high == r, ((g - b) / span) % 6, np.where(high == g, (b - r) / span + 2, (r - g) / span + 4)) * 60
+    # ... and the muted pinks and violets blending leaves at its edges (a pale pink rim under the flour)
+    muted = (hue >= 250) & (hue <= 350) & (span / np.maximum(high, 1e-6) > 0.15) & (high > 50)
+    return ((r - g > 45) & (b - g > 30) | muted) & (rgba[..., 3] > 0)
+
+
+def despill(image, rounds=128, mask=None):
     """Refill opaque pixels that kept the guide's magenta (where a painting and the game's cut-out don't quite meet)
     from their opaque, non-magenta neighbours. Only magenta hues count (dark edges included), so violet and pink paint stay.
     Paint travels at most `rounds` pixels (an eighth of a 1024 master, the tile lab's bound); anything further stays
-    magenta for review."""
+    magenta for review. MASK (a function of the RGBA array) chooses the pixels to refill instead."""
     rgba = np.asarray(image.convert("RGBA")).astype(np.float64)
     a = rgba[..., 3]
-    spill = spill_mask(rgba)
+    spill = (mask or spill_mask)(rgba)
     if not spill.any():
         return image
     good = (a > 0) & ~spill
@@ -704,11 +770,12 @@ def source_difference(base, member):
     return float(differ.sum()) / max(int(visible.sum()), 1), differ
 
 
-def state_variant(painting, base, variant):
+def state_variant(painting, base, variant, soften=1 / 6):
     """A mob's state that changes a few texels of its skin (tame or angry eyes, a sleeping fox, a bee's pollen, a
     ghast's open mouth) built from the base skin's PAINTING, at the painting's size. Where the game's BASE and VARIANT
     textures agree it is the painting; where they differ, the painting's own brushwork with its colour moved by the
-    game's change (in Lab, softened over a sixth of a texel), so the eyes close or redden without a new painting.
+    game's change (in Lab, softened over SOFTEN of a texel: a sixth by default, so a texel's edge stays where it
+    is), so the eyes close or redden without a new painting.
     Texels the base leaves clear and the variant fills take the variant's colour flat; the variant's own alpha
     is applied at edition time, as for any cut-out."""
     size = painting.size
@@ -723,7 +790,7 @@ def state_variant(painting, base, variant):
     cell = size[0] / b.shape[1]
     # Pillow blurs only 8-bit images: each Lab channel's change goes through one at half scale (+-254 Lab units).
     soft = np.stack([(np.asarray(Image.fromarray(np.clip(up[..., k] / 2 + 128, 0, 255).round().astype(np.uint8), "L")
-                                 .filter(ImageFilter.GaussianBlur(max(cell / 6, 0.5))), dtype=np.float64) - 128) * 2
+                                 .filter(ImageFilter.GaussianBlur(max(cell * soften, 0.5))), dtype=np.float64) - 128) * 2
                      for k in range(3)], axis=-1)
     out = _rgb(_lab(paint) + soft)
     filled = ((b[..., 3] == 0) & (v[..., 3] > 0))[rows][:, cols]

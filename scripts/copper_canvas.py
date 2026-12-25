@@ -54,13 +54,34 @@ FRAME_SHEET = {"grid": "4x3", "canvas": "1536x1024", "overlap": 2}
 # shading. Each frame is that painting rolled by the game's scroll, its colour then moved where the game's frame still
 # differs (notes/animation-plan.md, method 3); no paint request.
 ROLL_FRAMES = {f"coppermine:block/{name}_active": f"coppermine:block/{name}" for name in (
-    "crusher_flutes_east", "crusher_flutes_west", "quarry_millstone")}
-# Not quarry_roll: the game's stripes repeat every 7 texels and its painting's do not, so a roll shows a seam.
+    "crusher_flutes_east", "crusher_flutes_west", "quarry_millstone", "quarry_roll")}
+# The quarry roll's painting repeats at no height (its top and bottom rows differ 3.6 times as much as neighbours),
+# so rolled as it is a seam slides down the face. Its drum is rebuilt to repeat every 8 texels (periodic_band): the
+# painting's best stripe period, crossfaded where it wraps and stretched to 8 texels. The game rolls a texel a frame
+# for 8 frames, so the loop then closes without a jump. The idle face keeps its own painting.
+PERIODIC_ROLL = {"coppermine:block/quarry_roll_active": 8}
 # Running machine faces that are their idle face with a window lit (the washer's churning water, the exchanger's
 # glowing bars: under a tenth of the texels change much): every frame is the idle face's painting with its colour
 # moved where the game's frame differs from the idle face, as a mob's state is built. No paint request.
 LIT_FROM = {f"coppermine:block/{name}_active": f"coppermine:block/{name}" for name in (
-    "hydraulic_washing_chamber_front", "thermal_exchanger_front")}
+    "hydraulic_washing_chamber_front", "thermal_exchanger_front")} | {
+    # Lit faces whose frames keep their idle twin's alpha and change few texels (5% for the blast furnace's window,
+    # 2-5% for the catalyst's bloom); a soul lantern is the lantern with a blue flame (13%, alpha the same). An
+    # animated base starts from its own first frame, so the soul lantern flickers as the painted lantern does.
+    "minecraft:block/blast_furnace_front_on": "minecraft:block/blast_furnace_front",
+    "minecraft:block/sculk_catalyst_side_bloom": "minecraft:block/sculk_catalyst_side",
+    "minecraft:block/sculk_catalyst_top_bloom": "minecraft:block/sculk_catalyst_top",
+    "minecraft:block/soul_lantern": "minecraft:block/lantern",
+    "minecraft:block/soul_campfire_log_lit": "minecraft:block/campfire_log_lit"}
+# Flowing fluids (#504): the game's flow strips scroll their surface down the face (water_flow one texel a frame;
+# Create's milk, tea, chocolate and honey flows are rolls of their first frame within 1-6 levels). Each flow frame is
+# its still fluid's painted frame, tiled to the flow's size (a flow texel is a still texel on a block face), rolled by
+# the scroll that best carries the game's flow frame 0 onto that frame. No paint request; built once the still
+# fluid's own strip or face is in the edition.
+FLOW_FROM = {"minecraft:block/water_flow": "minecraft:block/water_still",
+             "minecraft:block/lava_flow": "minecraft:block/lava_still",
+             **{f"create:fluid/{name}_flow": f"create:fluid/{name}_still"
+                for name in ("chocolate", "honey", "milk", "tea", "potion")}}
 # Animated textures whose shape stays put while light or colour moves (#504, notes/animation-plan.md, method 1, after
 # MazeQuestTileLab's fixed lighting profile): frame 0 is painted like any texture, and pack composes every other frame
 # from that painting, moving its colour only where the game's frame differs from frame 0 (guides.state_variant). Every
@@ -68,13 +89,18 @@ LIT_FROM = {f"coppermine:block/{name}_active": f"coppermine:block/{name}" for na
 # frames change their alpha (the respawn anchor's top) moves its shape, and so does a drawn shape that turns (the
 # sculk shrieker's swirl, which painted once would ghost where it rotates away): those need frame sheets instead.
 LIGHT_FRAMES = {f"minecraft:block/{name}" for name in (
-    "lantern", "soul_lantern", "sea_lantern", "prismarine", "magma", "crimson_stem", "warped_stem",
-    "blast_furnace_front_on", "smoker_front_on", "campfire_log_lit", "soul_campfire_log_lit", "sculk", "sculk_vein",
-    "sculk_catalyst_side_bloom", "sculk_catalyst_top_bloom",
+    "lantern", "sea_lantern", "prismarine", "magma", "crimson_stem", "warped_stem", "lava_still",
+    "smoker_front_on", "campfire_log_lit", "sculk", "sculk_vein",
     *(f"{kind}command_block_{face}" for kind in ("", "chain_", "repeating_")
       for face in ("back", "conditional", "front", "side")), "stonecutter_saw")} | {
     "create:block/saw_reversed", "coppermine:item/omni/drive_fixed",  # a glint on a blade; a shaft's sheen
-    "create:block/bell_anim", "create:block/factory_panel_connections_animated", "create:block/experience_block"}
+    "create:block/bell_anim", "create:block/factory_panel_connections_animated", "create:block/experience_block",
+    # Create's still fluids barely move (1-2 levels a frame); not potion, whose frames change their alpha.
+    "create:fluid/chocolate_still", "create:fluid/milk_still", "create:fluid/tea_still"}
+# Fixed-light textures whose whole surface shimmers (fluids): their colour change is softened over a whole texel, so
+# the glow breathes across the painting instead of stepping in the game's 16 x 16 squares (seen on lava, Dec 25).
+SOFT_LIGHT = {"minecraft:block/lava_still", "create:fluid/chocolate_still", "create:fluid/milk_still",
+              "create:fluid/tea_still"}
 PACK_FORMAT = 34
 
 
@@ -1427,11 +1453,70 @@ def light_strip(resource, record, painting, sources, size, out, roll=False, pain
         dx, dy = best_roll(first, frame) if roll else (0, 0)
         moved = rolled(base, dx, dy, still, cell)
         start = rolled(first, dx, dy, still, 1)
-        lit = guides.state_variant(moved, start, frame).convert("RGBA")
+        lit = guides.state_variant(moved, start, frame, 1.0 if resource in SOFT_LIGHT else 1 / 6).convert("RGBA")
         lit.putalpha(frame.getchannel("A").resize((width, height), Image.NEAREST))
         strip.paste(lit, (0, n * height))
     return write_strip(resource, [strip.crop((0, n * height, width, (n + 1) * height)) for n in range(len(frames))],
                        sources, out, width / first.width)
+
+
+def periodic_band(image, texels, period):
+    """IMAGE (a face TEXELS game texels tall) rebuilt to repeat every PERIOD texels top to bottom: the band of the
+    painting whose top best matches the rows one stripe period below it (5 to 8 texels), its wrap crossfaded over half
+    a texel, stretched to PERIOD texels and stacked to the full height."""
+    a = np.asarray(image.convert("RGB"), dtype=np.float64)
+    height = a.shape[0]
+    texel = height / texels
+    blend = max(2, int(texel / 2))
+    best = None
+    for span in range(int(5 * texel), int(8 * texel) + 1, max(1, int(texel / 8))):
+        for top in range(0, height - span - blend, max(1, int(texel / 8))):
+            error = float(np.abs(a[top:top + blend] - a[top + span:top + span + blend]).mean())
+            if best is None or error < best[0]:
+                best = (error, top, span)
+    _, top, span = best
+    band = a[top:top + span].copy()
+    weight = np.linspace(0, 1, blend)[:, None, None]  # the band's first rows continue from its last ones
+    band[:blend] = a[top:top + blend] * weight + a[top + span:top + span + blend] * (1 - weight)
+    tall = round(period * texel)
+    tile = Image.fromarray(np.clip(band + .5, 0, 255).astype(np.uint8)).resize((a.shape[1], tall), Image.LANCZOS)
+    out = Image.new("RGB", (a.shape[1], height))
+    for y in range(0, height, tall):
+        out.paste(tile, (0, y))
+    return out
+
+
+def best_scroll(first, frame):
+    """The downward roll in game texels (0 to height-1) that best carries FIRST onto FRAME, by mean colour
+    difference; flows scroll straight along the face, so no sideways shift is tried."""
+    a = np.asarray(first.convert("RGB"), dtype=np.int16)
+    b = np.asarray(frame.convert("RGB"), dtype=np.int16)
+    return min(range(a.shape[0]), key=lambda dy: (float(np.abs(np.roll(a, dy, axis=0) - b).mean()), dy))
+
+
+def flow_strip(resource, still_name, still_strip, sources, out):
+    """A flowing fluid's edition (FLOW_FROM) from its still fluid's edition STILL_STRIP (one frame or a stacked
+    strip): flow frame n is still frame n * stills // flows, tiled to the flow's size and rolled by the game's scroll
+    for frame n. The game's .mcmeta is copied as it is."""
+    frames, meta = sources.frames(resource)
+    still_source = sources.image(still_name)
+    side = still_strip.width
+    stills = [still_strip.crop((0, n * side, side, (n + 1) * side)).convert("RGBA")
+              for n in range(max(1, still_strip.height // side))]
+    cell = side // still_source.width  # edition pixels per game texel
+    width, height = frames[0].width * cell, frames[0].height * cell
+    first = frames[timeline(meta, len(frames))[0][0]]
+    built = []
+    for n, frame in enumerate(frames):
+        still = stills[n * len(stills) // len(frames)]
+        tiled = Image.new("RGBA", (width, height))
+        for y in range(0, height, side):
+            for x in range(0, width, side):
+                tiled.paste(still, (x, y))
+        rolled_image = Image.fromarray(np.roll(np.asarray(tiled), best_scroll(first, frame) * cell, axis=0))
+        rolled_image.putalpha(frame.getchannel("A").resize((width, height), Image.NEAREST))
+        built.append(rolled_image)
+    return write_strip(resource, built, sources, out, cell)
 
 
 def write_strip(resource, frames, sources, out, scale):
@@ -1530,13 +1615,20 @@ def painting(resource, library, sources, recolored, depth=0):
         if depth == 0 and entity_uv.is_entity(resource):
             image = dark_faces(image, resource, sources)
         return image, json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+    if resource in GRAFTS and depth < 4:
+        body, state = (painting(name, library, sources, recolored, depth + 1) for name in GRAFTS[resource])
+        if body is not None and state is not None:
+            return guides.graft_state(body[0], state[0], sources.image(GRAFTS[resource][0]),
+                                      sources.image(resource)), body[1]
     base = recolored.get(resource)
     found = painting(base, library, sources, recolored, depth + 1) if base and depth < 4 else None
     if found is None:
         return None
     target = sources.image(resource)
-    # An entity's colour variant (beds, shulker boxes) dyes only what the game's variant changes.
-    image = guides.recolor(found[0], sources.image(base), target, masked=entity_uv.is_entity(resource))
+    # An entity's colour variant (beds, shulker boxes) dyes only what the game's variant changes; so do Create's
+    # partly dyed blocks (MASKED_DYES).
+    dyed = resource.startswith(MASKED_DYES)
+    image = guides.recolor(found[0], sources.image(base), target, masked=entity_uv.is_entity(resource) or dyed, dye=dyed)
     if found[1].get("sprite") and found[0].mode == "RGBA":  # a sprite's variant keeps its painted outline
         image = image.convert("RGB").resize(found[0].size)
         image.putalpha(found[0].getchannel("A"))
@@ -1544,6 +1636,83 @@ def painting(resource, library, sources, recolored, depth=0):
         image = dark_faces(image, resource, sources)
     return image, dict(found[1], alpha=target.getchannel("A").getextrema()[0] < 255)
 
+
+# Create's dyed blocks whose game variants dye only part of the texture (a post box's frame and door, not its dark
+# inside; a belt's edge stripes, not its rubber; a seat's cushion, not its wooden base): recoloured as a whole from the
+# white painting, the near-colourless base's tiny colour spread was multiplied up to ten times into blotches, and the
+# parts the dye leaves alone took its colour (Dec 25 coverage review). They dye only what the game's variant changes,
+# as beds do, and where the game dyes the whole face (a seat's top, a sail) the gains are held down as for a dye. Copper weathering, stained glass, boats and signs stay whole recolours: their unchanged texels are the
+# outline, and masking left the painting's own colour showing there.
+MASKED_DYES = tuple(f"create:block/{family}/" for family in (
+    "post_box", "belt", "seat", "table_cloth", "toolbox", "valve_handle", "sail"))
+
+# Textures the game draws in pure grey and colours as it draws them, kept grey at pack time (Dec 25 coverage review):
+# the block-breaking cracks, multiplied over whatever block is being mined (four of the ten paintings came back with
+# pink in their cracks: the describer read the guide's magenta as their colour); the water seen through glass, tinted
+# by the biome's water colour (painted lavender, it would turn purple); and redstone dust, tinted by its power.
+GREY_OVERLAYS = {f"minecraft:block/destroy_stage_{n}" for n in range(10)} | {
+    "minecraft:block/water_overlay", "minecraft:block/redstone_dust_dot", "minecraft:block/redstone_dust_line0",
+    "minecraft:block/redstone_dust_line1"}
+# Paintings whose shapes are right but whose colour came from a misread description, landed on the game texture's own
+# colour at pack time (guides.recolor against the game texture itself, keeping none of the painting's own lean): the
+# slime block painted muddy olive, Create's superheated blaze flame purple (the game's is blue) and the glowstone
+# generator's band copper (the game's is cyan).
+COLOUR_FIX = {"minecraft:block/slime_block", "create:block/blaze_burner_flame_superheated_scroll",
+              "coppermine:block/power/master_glowstone_core_generator_band"}
+# An item overlay part a few texels across (an armour layer, a gun's core or hammer) means its colour: 25 of Coppermine's
+# came back in other colours (a cream damper black, a bronze core grey). Parts in these folders with at most SMALL_PART
+# opaque texels take the game's colour texel by texel and keep the painting's shading (guides.texel_colour); so do
+# the potion bottles, whose glass came back purple (the liquid is the game's tinted overlay, drawn over them).
+SMALL_PART_FOLDERS = ("coppermine:item/armor/", "coppermine:item/flintlock/", "coppermine:item/shotgun/",
+                      "coppermine:item/omni/")
+SMALL_PART = 40
+TEXEL_COLOUR = {"minecraft:item/potion", "minecraft:item/splash_potion", "minecraft:item/lingering_potion",
+                "minecraft:block/glow_lichen",  # glow lichen's glow came back magenta (its words said so); the game's is teal
+                # the signal lamps' flat lenses: repainted from new words, the red lens still came back salmon pink
+                "create:block/signal_glow", "create:block/signal_glow_2", "create:block/signal_glow_3"}
+# The light block item's level digit (0 to 15, top left) came back faint grey: the game's pixel digits, gold with a
+# grey shadow, are stamped back over the painting at pack time (guides.keep_marks).
+MARKS = {f"minecraft:item/light_{n:02d}": ((238, 190, 70), (82, 80, 78)) for n in range(16)}
+# Texels to take the game's colour by texel_colour, for paintings fine elsewhere: the potted azalea bushes' trunks,
+# which came back as a terracotta pot and stayed one through two masked repairs (the trunk's stepped outline reads as
+# a pot to the model). TEXTURE: rows from which the game's brown texels are taken.
+TRUNKS = {"minecraft:block/potted_azalea_bush_plant": 10, "minecraft:block/potted_flowering_azalea_bush_plant": 10}
+# Guide magenta left in a few textures, outside despill's hue test: the warped window's glass strokes and trapdoor's
+# hole edges, the flour's underside, the spyglass's cap. Refilled from their neighbours in the edition (guide_pink).
+FRINGE_FIX = {"minecraft:block/warped_trapdoor", "create:block/palettes/warped_window",
+              "create:block/palettes/warped_window_connected", "create:item/wheat_flour", "minecraft:item/spyglass_model"}
+
+
+def colour_fixed(resource, drawn, source):
+    """DRAWN with the pack-time colour corrections above, for RESOURCE whose game texture is SOURCE."""
+    if resource in TRUNKS:
+        game = np.asarray(source.convert("RGBA"), dtype=np.int16)
+        trunk = (game[..., 3] > 0) & (game[..., 0] > game[..., 1])
+        trunk[:TRUNKS[resource]] = False
+        where = np.asarray(Image.fromarray(trunk.astype(np.uint8) * 255).resize(drawn.size, Image.NEAREST)) > 127
+        out = np.asarray(drawn.convert("RGBA")).copy()
+        out[where, :3] = np.asarray(guides.texel_colour(drawn, source))[where]
+        return Image.fromarray(out, "RGBA")
+    if resource in COLOUR_FIX:
+        game = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
+        return guides.recolor(drawn, game, game, keep=0.0)
+    if resource in TEXEL_COLOUR or (resource.startswith(SMALL_PART_FOLDERS) and source.height == source.width
+                                    and int((np.asarray(source.convert("RGBA"))[..., 3] >= 128).sum()) <= SMALL_PART):
+        alpha = drawn.getchannel("A") if drawn.mode == "RGBA" else None
+        fixed = guides.texel_colour(drawn, source)
+        if alpha is not None:
+            fixed.putalpha(alpha)
+        return fixed
+    return drawn
+
+# Weathered copper bulbs keep the plain bulb's light: recoloured whole from the lit copper bulb, the glow turned the
+# oxidised green and the power dot green too (the game keeps them orange and red). Each is its weathered body's
+# painting with the texels where the game's state differs from that body taken from the plain bulb's painting of
+# the same state: TARGET: (BODY, STATE).
+GRAFTS = {f"minecraft:block/{age}_copper_bulb{state}": (f"minecraft:block/{age}_copper_bulb{body}",
+                                                        f"minecraft:block/copper_bulb{state}")
+          for age in ("exposed", "weathered", "oxidized")
+          for state, body in (("_lit", ""), ("_powered", ""), ("_lit_powered", "_powered"))}
 
 _RIGS = []
 
@@ -1719,11 +1888,21 @@ def pack(args):
         if resource in variants:  # a near-identical state shares its family's painting except where it differs
             base, differ = variants[resource]
             drawn = guides.compose_variant(Image.open(library.master_path(base)), drawn, differ)
+        drawn = colour_fixed(resource, drawn, source)
         # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
         width = source.width * args.size // 16
         if "gui/title/background/" in resource:
             width = 512 if args.size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
         image = edition(drawn, record, width, source)
+        if resource in FRINGE_FIX:
+            image = guides.despill(image, rounds=16, mask=guides.guide_pink)
+        if resource in MARKS:
+            image = guides.keep_marks(image, source, MARKS[resource])
+        if resource in GREY_OVERLAYS:  # the game multiplies the cracks over the block, so they carry no colour
+            alpha = image.getchannel("A") if image.mode == "RGBA" else None
+            image = image.convert("L").convert("RGB")
+            if alpha is not None:
+                image.putalpha(alpha)
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
@@ -1738,6 +1917,8 @@ def pack(args):
             continue
         image = guides.derive(found[0], sources.image(base_name), sources.image(target_name),
                               sources.image(base_name).width * args.size // 16)
+        if target_name in FRINGE_FIX:
+            image = guides.despill(image, rounds=16, mask=guides.guide_pink)
         target = out / Sources.entry(target_name)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
@@ -1786,14 +1967,28 @@ def pack(args):
         if frames[timeline(meta, len(frames))[0][0]].tobytes() != sources.image(base_name).tobytes():
             print(f"skip {target_name}: its first frame is no longer {base_name}, so that painting cannot start it")
             continue
-        light_strip(target_name, found[1], found[0], sources, args.size, out, roll=True)
+        drawn = found[0]
+        if target_name in PERIODIC_ROLL:  # a drum whose painting repeats at no height: make it repeat first
+            drawn = periodic_band(drawn, sources.image(base_name).height, PERIODIC_ROLL[target_name])
+        light_strip(target_name, found[1], drawn, sources, args.size, out, roll=True)
         written += 1
     for target_name, base_name in LIT_FROM.items():
         if (args.only and target_name not in args.only and base_name not in args.only) or not sources.has(target_name):
             continue
         found = painting(base_name, library, sources, recolored)
         if found is not None:
-            light_strip(target_name, found[1], found[0], sources, args.size, out, painted_from=sources.image(base_name))
+            idle = sources.image(base_name)
+            if animated(base_name, sources):  # an animated base (the lantern) starts from its first frame
+                base_frames, base_meta = sources.frames(base_name)
+                idle = base_frames[timeline(base_meta, len(base_frames))[0][0]]
+            light_strip(target_name, found[1], found[0], sources, args.size, out, painted_from=idle)
+            written += 1
+    for target_name, still_name in FLOW_FROM.items():
+        if (args.only and target_name not in args.only and still_name not in args.only) or not sources.has(target_name):
+            continue
+        built = out / Sources.entry(still_name)
+        if built.is_file():
+            flow_strip(target_name, still_name, Image.open(built), sources, out)
             written += 1
     states_path = library.root / "states.json"
     for target_name, base_name in (json.loads(states_path.read_text(encoding="utf-8")).items()

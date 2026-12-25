@@ -386,3 +386,36 @@ Lessons: the guide works when the selection is whole faces or clear shapes; name
 ("the dark wedge is a leftover ear") when a first pass keeps it; check the selected cells, not the response sheet,
 because the response is free to wander outside them. A face painted on the front's top corners (wolf ears) is left:
 the front was approved.
+
+## 33. Painted duplicates of modelled parts (Dec 25, owner's Test 7 remarks, then an audit of every entity)
+
+The owner saw the wolves' painted ears on the front of the head beside the modelled ears, and the earlier approval of
+the fronts did not cover them (case 32 had left them). The camel showed the sheep's fault: a face in the wrong place.
+Both were taken as classes. A contact sheet of the 105 entity textures whose models have separately modelled ears,
+snouts, beaks, horns, gills, tendrils or noses put each head's front, top and sides beside each feature's own faces,
+game texture against painting. It found the same mistake in several shapes: the painter draws a whole portrait or a
+whole animal part on the main box when the model builds that part from its own box.
+
+- **Ears on the head:** wolves (front's top corners, all nine coats), horses, donkey and mule (head top), three
+  llamas (along the muzzle's top and underside) and the brown llama (head block's top), piglins (head sides).
+- **A face on the wrong box:** the camel's full face on the front of its upper neck, below the muzzle block; its muzzle
+  carried a bridle buckle, and a strap and buckle were painted round its left front foot. The llamas' eyes sat on the
+  muzzle's sides as well as on the head block. The cod's eye was on the tip of its nose block, with none on its head.
+  The polar bear's muzzle front was painted as a paw.
+- **Gills on the head:** axolotls cyan and lucy (head sides), gold (a gill fan on the head top).
+- **Tack on bare horses:** every horse texture (all seven coats, zombie, skeleton, donkey, mule) had a halter painted
+  on its head and muzzle. The game adds the halter as its own pieces only when saddled, so every wild horse looked
+  bridled, and a saddled one would wear two.
+- **Left as they are (mostly hidden, or minor):** the chicken's painted beak and wattle and the villagers', witch's
+  and pig's painted noses and snouts lie behind the modelled ones. The fox's eyes straddle its head's corners, and
+  read as eyes in game. Two parrots have small beaks on the head front, the chestnut wolf's ear fronts carry a tiny
+  face, and the gold rabbit has a faint ear shape on its head top.
+
+Fixed by masked repair (case 32), 14 requests: wolf-front-ears-1/2 (the top two texel rows of each front), camel-face,
+llama-snouts, llama-muzzle-strips, horse-tack-1 to -6 (the eyes left out of the selection), small-heads-1/2. The first
+llama pass took the eyes off the muzzle but kept the ears on its top and underside: a second pass describing those
+strips as plain fur running along their length, without naming what to remove, cleared them (case 28's rule).
+
+**Check for every entity painting:** list the model's separately built parts (entity-uv.json rigs) and compare each
+main face with the game's. A feature the game paints only on its own box must not appear on the main box. Tack,
+harness and decor that the game draws as a separate layer or only when equipped must not be painted on the body.

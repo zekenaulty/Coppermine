@@ -8,7 +8,7 @@
   "identity": "A translucent block-damage overlay at stage 9, made of jagged crack fragments that spread across the full 16×16 square while leaving large open gaps. It has no physical parts or openings beyond the broken network itself, and the pattern must read as the near-final fracture state.",
   "art_direction": {
     "composition": "Scatter the cracks in a dense, irregular web of angular shards and broken lines that feel like fractured metal or stone inked over empty space. Keep the pattern flat and graphic, with the brightest damage marks concentrated in thick clusters and the untouched gaps remaining fully clear.",
-    "palette": "Use stark magenta-purple fracture marks against transparent void, with dark graphite-grey shadowed fragments to anchor the cracks. Let the purple feel electric and unnatural, while the darker pieces give the stage weight and contrast.",
+    "palette": "Use stark dark grey fracture marks against transparent void, with dark graphite-grey shadowed fragments to anchor the cracks. Let the purple feel electric and unnatural, while the darker pieces give the stage weight and contrast.",
     "details": "Shape the damage into sharp, blocky runs with stepped turns, small islands, and uneven broken seams that cross the canvas in several directions. Preserve the game-readable destruction look: scattered but cohesive, with no symmetrical motif, no frame, and no extra ornament.",
     "character": "Aggressive, unstable, and highly visible, like a violent crack pattern lit by an arcane charge. The tone should feel abrupt and shattered rather than dusty or worn.",
     "opacity": "Keep the mark translucent enough to read as an overlay, with clear empty cells between crack groups.",
@@ -28,7 +28,7 @@
   "faces": {
     "minecraft:block/destroy_stage_9": {
       "part": "damage overlay",
-      "direction": "A full-canvas web of fractured magenta shards and dark broken seams spread across transparent space, with no solid base material and no opening beyond the gaps in the cracks."
+      "direction": "A full-canvas web of fractured grey stone shards and dark broken seams spread across transparent space, with no solid base material and no opening beyond the gaps in the cracks."
     }
   },
   "shared": [],
@@ -40,7 +40,7 @@
     "revision": 1,
     "inputs_sha256": "5aba8b1e925eee23df9b14ff86c045323c21f8997f364934723eb97f11318254",
     "suggested_materials": [
-      "magenta energy"
+      "colour"
     ],
     "generated": {
       "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",

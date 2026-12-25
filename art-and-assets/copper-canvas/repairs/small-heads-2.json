@@ -1,0 +1,51 @@
+{
+  "about": "Audit, Dec 25: the cod's eye is painted on the tip of its nose block and missing from its head sides; piglins have large ears painted on their head sides, though their ears are their own boxes.",
+  "words": "The cod's body ends in a head block (cod head) and a small nose block (cod nose) in front of it. In the cod nose front cell paint the blunt tip of the fish's snout, scaled olive-tan with a small mouth, and no eye. In each cod head right and head left cell paint one round dark fish eye with a pale rim near the front of the side, on the cod's speckled tan scales. Each piglin's ears are separate flaps fixed to the sides of its head, so in each piglin head right and head left cell paint the plain side of its pig-like head, the same skin colour, texture and lighting as its front cell, with no ear, ear flap or ear outline.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/fish/cod",
+      "label": "cod",
+      "faces": [
+        "nose front",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "nose top",
+        "nose right",
+        "nose front",
+        "nose left",
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/piglin/piglin_brute",
+      "label": "piglin brute",
+      "faces": [
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/piglin/piglin",
+      "label": "piglin",
+      "faces": [
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head right",
+        "head front",
+        "head left"
+      ]
+    }
+  ]
+}

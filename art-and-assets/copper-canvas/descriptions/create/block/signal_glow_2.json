@@ -3,34 +3,33 @@
   "name": "Signal Glow 2",
   "family": "machinery.create",
   "materials": [
-    "crystal",
-    "glass",
-    "brass"
+    "glass"
   ],
-  "identity": "A small glowing signal tube component for Create, drawn as a simple cross-shaped sprite with a central vertical tube and tiny capped parts at the left side of the atlas regions. It reads as a luminous mechanical indicator rather than a lamp, with the glow confined to the object’s own body.",
+  "identity": "The lamp lenses of a Create train signal, laid out as an atlas: four square lens panels in two columns. The left pair are unlit lenses of dark smoked-grey glass; the right pair are lit lenses glowing a warm amber yellow, brightest in the middle. A tiny swatch in the top-left corner holds the same amber and grey.",
   "art_direction": {
-    "composition": "Keep the sprite as a compact, orthographic mechanical insert with a bright translucent core and darker edged casing. Use the atlas regions as separate painted parts: the long tube faces, the top and bottom ends, and the two tiny square connector details.",
-    "palette": "Magenta and violet glow over a darker purple shell, with hot pink highlights and small cool shadows. Let the brightness feel internal and saturated, while the outer material stays subdued and slightly metallic.",
-    "details": "Paint the tube faces as smooth luminous panels with subtle vertical banding and soft transitions, not a full-screen gradient. The small square regions should feel like tiny connector caps or terminals, crisply edged and darker than the glowing core.",
-    "character": "A compact, techno-magical indicator with a vivid radioactive-neon mood, precise and clean rather than ornate. It should feel engineered, readable at a glance, and warmly powered from within.",
+    "composition": "A strict atlas of flat square lens panels, each filling its own region; nothing drawn between or around them.",
+    "palette": "Dark smoked grey for the unlit lenses and a clean amber for the lit ones. No other colour.",
+    "details": "Plain glass lenses: a thin rim, faint fine texture, the lit ones evenly lit. No symbols beyond what the layout names.",
+    "character": "A railway signal lamp: clear, readable and plain.",
     "glow_behavior": "Keep the strongest light in the central tube regions only, with the end pieces quieter and more opaque.",
-    "surface_treatment": "Use crisp contours and restrained shadow shapes so the sprite stays legible against any block face."
+    "surface_treatment": "Use crisp contours and restrained shadow shapes so the sprite stays legible against any block face.",
+    "luminance": "The lit lenses glow within their own panels; no halo beyond them.",
+    "texture": "Smooth glass with a little fine variation; no crystal facets."
   },
   "preserve": [
-    "Single centered signal-tube silhouette with separate top/bottom and side regions.",
-    "The texture’s cross-like atlas layout and the presence of two tiny square detail regions.",
-    "Bright internal glow as the main read of the object."
+    "Four square lens panels in two columns, as the game's layout places them.",
+    "Unlit lenses dark; lit lenses amber."
   ],
   "avoid": [
-    "Adding extra sockets, bolts, rings, or external fittings not implied by the sprite layout.",
-    "Turning it into a lantern, bulb, or other hanging light source."
+    "Crystal, gems, tubes, faceted shapes or any housing.",
+    "Pink, purple, violet or magenta anywhere: magenta in the guide is empty space, never a colour."
   ],
   "faces": {
     "create:block/signal_glow_2": {
-      "part": "tube side body",
-      "direction": "A tall vertical tube panel with a bright magenta core and darker violet edges, reading as the long cylindrical body wrapped in luminous material. The lower portion is slightly darker and more saturated, with no separate opening drawn.",
+      "part": "signal lamp lenses",
+      "direction": "Four square lens panels in two columns. Left column: unlit dark smoked-grey glass with faint fine texture. Right column: lit amber glass, glowing evenly with a slightly brighter middle. Flat lenses seen face on, with a thin darker rim.",
       "avoid": [
-        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it"
       ]
     }
   },
@@ -57,6 +56,7 @@
       "faces": "7474382740c67283436b69ea8ca239b956d47d8855b976b33c6cb70422006270",
       "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "uncertain": "564c4236cb121ae4e22c7977718b31606100739458dc29d12b8be13165255600"
-    }
+    },
+    "edited": "2026-12-25: rewritten by hand from the game texture (the describer read the guide's magenta as the lamp's colour)"
   }
 }

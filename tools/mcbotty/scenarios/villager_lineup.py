@@ -202,6 +202,7 @@ BOSSES_Z = -60
 # Animated textures (#504, notes/animation-plan.md): running machines beside their idle twins, then the fixed-light
 # blocks. Shot with --frames N to see the motion.
 ANIMATED_X0 = 214
+GLASS_RING = [(1, 0, 0, "glass"), (-1, 0, 0, "glass"), (0, 0, 1, "glass"), (0, 0, -1, "glass")]
 MACHINES = ["coppermine:hydraulic_washing_chamber[active={a},facing=south]", "coppermine:thermal_exchanger[active={a},facing=south]",
             "coppermine:milling_column[facing=south,active={a}]", "coppermine:cobble_crucible[active={a},core=none,facing=south]",
             "coppermine:paired_roll_crusher[facing=south,active={a},right_head=false,integrated=true]",
@@ -216,6 +217,10 @@ ANIMATED = [
     ("living", [(0, "crimson_stem", []), (2, "warped_stem", []), (4, "sculk", []),
                 (6, "sculk_catalyst[bloom=true]", []), (8, "soul_campfire[facing=south,lit=true]", []),
                 (10, "water_cauldron[level=3]", []), (12, "fire", [(0, -1, 0, "netherrack")])]),
+    # Fluid sources held in glass rings: the top shows the still face, the sides (seen through the glass) the flow.
+    ("fluids", [(0, "lava", GLASS_RING), (2, "water", GLASS_RING), (4, "create:chocolate", GLASS_RING),
+                (6, "create:honey", GLASS_RING), (8, "command_block[facing=up]", []),
+                (10, "chain_command_block[facing=up]", []), (12, "repeating_command_block[facing=up]", [])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
           "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}

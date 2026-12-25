@@ -31,7 +31,11 @@
   "faces": {
     "minecraft:block/cactus_bottom": {
       "part": "cut underside",
-      "direction": "A flat pale green cut end with a simple square border and a slightly darker outer rim around the center. It should read as the bottom of a fleshy plant column, not as wood rings or an opening."
+      "direction": "The flat cut underside of a cactus block seen straight on, filling the whole square: pale yellow-green flesh with a darker green rim along the edges and a faint small ring in the middle. A flat face, not a plant or a column.",
+      "alone": true,
+      "avoid": [
+        "A cactus plant, ribs, spines or any 3D shape"
+      ]
     },
     "minecraft:block/cactus_side": {
       "part": "vertical body sides",

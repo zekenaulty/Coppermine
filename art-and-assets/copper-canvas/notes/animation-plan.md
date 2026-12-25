@@ -10,6 +10,45 @@ trouble.
 Every method keeps the game's own `.mcmeta`: frame order, repeated indices, `frametime` and `interpolate` are
 copied, never rewritten. Each frame is a square of the edition's size, stacked as the game's strip is.
 
+## Counting them (reconciled Dec 25)
+
+The README said 182 animated textures; this plan counted 71. The two numbers count different things.
+
+- **182 was every texture `.mcmeta`.** Today's sources hold 181 of them: 80 with an `animation` section, 46 that only
+  set `texture` options (blur and clamp), 41 GUI nine-slice files and 14 villager `hat` files. The 182nd cannot be
+  rebuilt from today's sources (one file has since been dropped or replaced). Only the 80 animate.
+- **71 was the animated blocks and items planned here.** That is 49 Minecraft, 4 Create, 9 Create fluids, 6 Coppermine
+  blocks and 3 Coppermine items.
+- **The 9 animated textures this plan never counted:**
+  - ftbquests `block/barrier`, `barrier_open` and `barrier_open_ctm` (16 frames), and `tasks/input_only` (9 frames).
+  - minecraft `entity/conduit/wind` and `wind_vertical` (22 frames).
+  - GUI `sprites/icon/trial_available` (6 frames) and `realm_status/expires_soon` (2 frames).
+  - `particle/vibration` (7 frames).
+
+  The conduit wind and the GUI and particle strips stay the game's, like the rest of their categories. The four
+  ftbquests textures are quest-book blocks the player rarely sees; they stay the game's until the blocks are painted.
+- **Classified, Dec 25 (80 in all; counted from the pipeline's own tables, `FRAME_SHEETS`, `LIGHT_FRAMES`,
+  `ROLL_FRAMES` and `LIT_FROM`, against the game tree):**
+  - 12 shipped painted. Frame sheets: fire_0, fire_1, water_still. Fixed light: lantern, sea_lantern, prismarine,
+    smoker_front_on. Rolled drums: crusher flutes east and west, quarry_millstone. Lit from idle: washer and exchanger
+    fronts.
+  - 29 fixed-light textures whose first frame is not painted yet: blast_furnace_front_on, campfire_log_lit,
+    soul_campfire_log_lit, crimson_stem, warped_stem, magma, sculk, sculk_vein, sculk_catalyst side and top bloom,
+    soul_lantern, stonecutter_saw, the 12 command block faces, Create saw_reversed, bell_anim,
+    factory_panel_connections_animated and experience_block, and Coppermine item/omni/drive_fixed.
+  - 30 still the game's, waiting on a method:
+    - quarry_roll_active, plus drive_bearing and wrench_cog (their shapes turn).
+    - Create's nine animated fluids: chocolate, milk, potion and tea, still and flowing, and honey flowing (honey's
+      still face does not animate). 32 frames each.
+    - lava_still (20) and lava_flow (16), water_flow (32), soul_fire_0 and soul_fire_1 (32).
+    - campfire_fire and soul_campfire_fire (8), nether_portal (32).
+    - kelp and kelp_plant (20), seagrass (18), tall_seagrass top and bottom (19).
+    - sculk_sensor_tendril active and inactive (16), the two shrieker inner tops (10), respawn_anchor_top (32).
+  - 9 outside the plan (above).
+
+  Nothing is counted twice. Shared frames are inherited, not painted again: the command blocks' faces share one
+  description, fire_1 reuses fire_0's words, and the lit furnace fronts take their idle face's painting.
+
 ## Three methods
 
 **1. Fixed light (one painting, frames composed locally).** For textures whose shape stays put while light or colour
@@ -41,9 +80,9 @@ painting supplies the material. One request per texture.
 | --- | --- | ---: |
 | Fixed light | stonecutter_saw, Create saw_reversed, Coppermine item/omni/drive_fixed (Dec 25: their frames only glint), lantern, soul_lantern, sea_lantern, prismarine, magma, crimson_stem, warped_stem, the 12 command block faces, blast_furnace_front_on, smoker_front_on, campfire_log_lit, soul_campfire_log_lit, sculk, sculk_vein, sculk_catalyst_side_bloom, sculk_catalyst_top_bloom (its ring is texel-sized in game: check it reads at 64x); Create bell_anim, factory_panel_connections_animated, experience_block | 28 Minecraft, 4 Create, 1 Coppermine |
 | Frame sheets | water_still, water_flow, lava_still, lava_flow, fire_0, fire_1, soul_fire_0, soul_fire_1, campfire_fire, soul_campfire_fire, nether_portal, kelp, kelp_plant, seagrass, tall_seagrass_top, tall_seagrass_bottom, sculk_sensor_tendril_active, sculk_sensor_tendril_inactive, respawn_anchor_top (its frames change their alpha), sculk_shrieker_inner_top and sculk_shrieker_can_summon_inner_top (the swirl turns: painted once, it would ghost); Create's nine fluids | about 60 |
-| Rolled drums (built, Dec 25) | Coppermine crusher_flutes_east_active, crusher_flutes_west_active, quarry_millstone_active | none |
+| Rolled drums (built, Dec 25) | Coppermine crusher_flutes_east_active, crusher_flutes_west_active, quarry_millstone_active, quarry_roll_active (made periodic first) | none |
 | Lit from idle (built, Dec 25) | Coppermine hydraulic_washing_chamber_front_active, thermal_exchanger_front_active | none |
-| Still to place | Coppermine quarry_roll_active (repaint, then rolled), item/omni drive_bearing and wrench_cog (they turn: frame sheets) | 3 |
+| Still to place | Coppermine item/omni drive_bearing and wrench_cog (they turn: frame sheets) | 2 |
 
 Left to the game: the conduit's wind (an entity effect strip).
 
@@ -53,10 +92,7 @@ idle painting rolled by the game's scroll for that frame (`best_roll`, the shift
 then its colour moved where the game's frame still differs (the shading that stays put). Rows the game barely changes
 (under 10 of 255 on average) stay put: the millstone's plain bands shift by a shade nobody sees in game, but their
 painting has a curved corner that would slide across the base (seen on the first review sheet and fixed). The
-crusher flutes repeat where the game's do (every 8 texels), so they roll without a seam. The quarry roll does not:
-the game's stripes repeat every 7 texels, its painting's are steeper and repeat at none, and the review sheet showed
-a hard seam sliding down the face. It keeps the game's frames until its idle face is repainted with stripes that
-repeat every 7 texels top to bottom (one request), then joins the rolled list. Pack checks that each first frame is
+crusher flutes repeat where the game's do (every 8 texels), so they roll without a seam. The quarry roll did not: its painting repeats at no height, and the review sheet showed a hard seam sliding down the face. Its drum is now made periodic before it rolls (below, "Built without paint requests"). Pack checks that each first frame is
 still the idle face before using its painting.
 
 ## Lessons the still work taught (carried in, Dec 25)
@@ -140,6 +176,32 @@ Each of these went wrong on a still texture first; a frame strip multiplies the 
     (two requests), so leave it out unless they need it.
   - Retained frames came back 40 to 90 levels off their approved paintings on every later sheet. They are never
     saved, so this costs nothing, but it shows the painter restyles the frames it is told to keep.
+
+## Built without paint requests (Dec 25, after Test 7)
+
+- **Lit twins (`LIT_FROM`):** four lit faces share their twin's alpha and change few texels, so each is its idle
+  painting with colour moved where the game's frame differs.
+  - blast_furnace_front_on: 5% of texels change.
+  - sculk_catalyst_side_bloom and top_bloom: 2 to 5%.
+  - soul_lantern: 13%, and it starts from the lantern's first frame, so it flickers as the painted lantern does.
+  - soul_campfire_log_lit follows campfire_log_lit once that is painted.
+  - That makes five fewer requests, and none of these faces can clash with its twin.
+- **Flowing fluids (`FLOW_FROM`):** water_flow, lava_flow and Create's chocolate, honey, milk and tea flows.
+  - The game's flows scroll down the face. Water moves a texel a frame; Create's flows are rolls of their first
+    frame, within 1 to 6 levels.
+  - Each flow frame is its still fluid's painted frame, tiled to the flow's size, rolled by the scroll that best
+    carries the game's flow frame 0 onto it (`best_scroll`, never sideways).
+  - Potion is left out: its frames change their alpha.
+- **Fluids in fixed light:** lava_still and Create's chocolate, milk and tea stills joined `LIGHT_FRAMES`, painted as
+  tiles (5 requests with honey's still face). Shifted texel by texel, as for a lantern, lava's later frames showed the
+  game's 16 x 16 squares over the painting. Their colour change is now softened over a whole texel (`SOFT_LIGHT`), so
+  the glow breathes across the painting.
+- **Quarry roll (`PERIODIC_ROLL`):** its painting repeats at no height, so rolled as it is a seam slid down the face.
+  - Its drum is rebuilt to repeat every 8 texels (`periodic_band`): the painting's best stripe period, crossfaded where
+    it wraps and stretched to 8 texels.
+  - The game rolls a texel a frame for 8 frames, so the step from the last frame back to the first now matches an
+    ordinary step (2.1 against 1.1 levels).
+  - The idle face keeps its own painting.
 
 ## Order and checks
 

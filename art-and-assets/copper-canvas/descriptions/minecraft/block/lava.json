@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/lava",
+  "name": "Lava",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack",
+    "gold"
+  ],
+  "identity": "Still lava: a full 16×16 glowing liquid block with no frame or opening, read as a flat surface of molten rock. Its animation texture should preserve the irregular bright-hot patches and darker cooled patches distributed across the whole square.",
+  "art_direction": {
+    "composition": "Build it as a dense molten field with broad orange-red planes, ember-bright islands, and darker crusted channels that drift unevenly across the square. Keep the surface as a single continuous fluid mass with no hard object edges, using bold shadow shapes and luminous cores.",
+    "palette": "Deep orange and burnt amber dominate, with scarlet-red depths and a few bright golden-yellow flares at the hottest points. Use warm, saturated midtones and only small darker maroon pockets for cooled spots.",
+    "details": "The sprite should read as a restless lava sheet with scattered bright tongues and blocky glowing cells, all irregularly spaced and softly broken at the edges. Let the lightest patches feel almost white-gold at the center while the surrounding liquid stays thick and orange.",
+    "character": "Hot, heavy, and volcanic, with an incandescent comic-book glow rather than a glossy water sheen. It should feel viscous and dangerous, but still cleanly legible at a glance.",
+    "surface_rhythm": "Vary the bright patches so they never form a repeatable grid; let them drift in uneven clusters with a few larger pools and smaller ember flecks.",
+    "animation_readiness": "Keep the forms broad enough that the animated cycle can shimmer and flow without needing extra detail to sell motion."
+  },
+  "preserve": [
+    "A single full-square still lava surface with no border, container, or opening.",
+    "The irregular distribution of bright glowing regions and darker molten recesses across the texture.",
+    "The sense of a continuous molten block rather than separate stones or bubbles."
+  ],
+  "avoid": [
+    "Do not add rocks, cracks, a rim, or any architectural container.",
+    "Do not turn it into water, slime, or glass.",
+    "Do not introduce any text, symbols, or directional features."
+  ],
+  "faces": {
+    "minecraft:block/lava_still": {
+      "part": "lava surface",
+      "direction": "A full-square molten field of orange-red lava with scattered brighter yellow-gold pools and darker ember-red channels, filling the entire sprite edge to edge with no visible opening or frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "939d2e757f5f6a7e644f22ec9311cd60f0f8b5e7e9689d3ccaecce4154ea3c7f",
+    "suggested_materials": [
+      "magma"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "b8299e6f9f8960c6ee30d811e6ec914cd506bc51bb605eab89b5eab3b51db151",
+      "identity": "b8356697ac65316dbc8a9b594333f545bb2ee3aacc60f3ee86ee6d5a4a72a72a",
+      "art_direction": "98813ebce33df0ad90f159ea62439442b051e8eb7c0eb17cb5b710c7f325c3b0",
+      "preserve": "b27ee4d6589b0dd50578da85e26c7a5a0de90e930b6c78e5ed8d6363eed7f1b3",
+      "avoid": "76f90c707e590e604993d644e533aa2084564e3697694f7bf5e19191509a691e",
+      "faces": "de58497bd04dcacabcd0423160dba4e082551257e27c6bc4f1fb8eee99bf53ca",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -34,7 +34,11 @@
     },
     "minecraft:block/jukebox_top": {
       "part": "top lid and slot",
-      "direction": "A framed wooden top with a darker inner panel and a narrow vertical black slot centered in the surface, showing the record opening."
+      "direction": "A framed wooden lid seen straight on, filling the square: a dark border, a darker inner panel, and a narrow black record slot running down the middle of the panel from near the top to near the bottom.",
+      "alone": true,
+      "avoid": [
+        "Plain planks with no slot"
+      ]
     }
   },
   "shared": [],
