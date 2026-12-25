@@ -14,7 +14,7 @@
         "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /coppermine skills (or /coppermine mining, /coppermine harvest and /coppermine build), and spend ordinary XP points in /coppermine shop.",
         "Open “Your first Project Table” to try a pinned recipe. Keep coal and sticks in the drawer and make a second batch of torches.",
         "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
-        "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the base parts for an Integrated Kiln and check JEI at your Project Table for this world’s assembly (Expert and Extreme add industrial parts; run /coppermine difficulty to check the active mode—any queued change waits for the next world start). This opening page is just a bookmark.",
+        "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for an Integrated Kiln from “Parts for a second kiln”. They cover this world’s difficulty, and JEI at your Project Table shows how they fit together. Run /coppermine difficulty to check the active mode; a queued change waits for the next world start. This opening page is just a bookmark.",
         "Your Copperline journal follows your personal survey. Run /coppermine journal if you lose the book, or /coppermine status to check what the station knows.",
         "A loose envelope in The Lost Postmark opens an optional field mystery. Take any ordinary compass, or claim Ada’s when your crew has surveyed the far station."
       ],
@@ -151,7 +151,7 @@
         "Ada used to prop a warped door open with her boot while she unloaded the kiln. Your first job is to give the kiln somewhere else to put its stone.",
         "Build a vertical stack with a single chest at the bottom, a downward-facing hopper in the middle, and a regular furnace on top.",
         "Add fuel last. Put at least four cobblestone in the unlit furnace. Leave its output slot, the hopper and the chest empty. Crouch and use a copper ingot on the furnace. Wait for the “Batch witnessed” message, then add fuel. Stay nearby until four stone reach the chest.",
-        "That batch opens the Integrated Kiln plan for you. Your team can claim the Normal base parts in “Parts for a second kiln” (Expert and Extreme also need industrial parts; see JEI). The stack you just built can keep firing."
+        "That batch opens the Integrated Kiln plan for you. Your team can claim every part it needs, on any difficulty, in “Parts for a second kiln”. The stack you just built can keep firing."
       ],
       "icon": "minecraft:furnace",
       "x": -2,

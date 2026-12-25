@@ -92,10 +92,10 @@ def sheets(evidence):
     from PIL import Image
     evidence = Path(evidence)
     for mode in MODES:
-        for kind, names, columns in (("tooltip", PARTS, 1), ("shelf", [i.split(":")[1] for i in SHOP], 3)):
+        for kind, names, columns in (("tooltip", PARTS, 2), ("shelf", [i.split(":")[1] for i in SHOP], 3)):
             images = [Image.open(evidence / f"{mode}-{name}-{kind}.png").convert("RGB") for name in names]
             w, h = images[0].size
-            box = (0, h // 2 + 20, w, h - 60) if kind == "tooltip" else (w // 5, 0, w * 4 // 5, h)
+            box = (w * 7 // 25, h * 21 // 40, w, h) if kind == "tooltip" else (w // 5, 0, w * 4 // 5, h)
             tiles = [image.crop(box) for image in images]
             tw, th = tiles[0].size
             out = Image.new("RGB", (tw * columns, th * ((len(tiles) + columns - 1) // columns)))
