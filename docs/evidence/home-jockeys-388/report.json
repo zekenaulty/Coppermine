@@ -1,0 +1,239 @@
+{
+ "home": [
+  1600,
+  134,
+  1600
+ ],
+ "saved": {
+  "before": {
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 1,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  "unloaded_while_away": true,
+  "after": {
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  "stray_hen_is_a_jockey": false
+ },
+ "trips": [
+  {
+   "force_loaded": false,
+   "to": "coppermine:wilds",
+   "home_loaded_while_away": false,
+   "wilds_hostiles": 70,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": false,
+   "to": "minecraft:the_nether",
+   "home_loaded_while_away": false,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": false,
+   "to": "minecraft:the_end",
+   "home_loaded_while_away": false,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": false,
+   "to": "coppermine:wilds",
+   "home_loaded_while_away": false,
+   "wilds_hostiles": 68,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": false,
+   "to": "minecraft:the_nether",
+   "home_loaded_while_away": false,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": false,
+   "to": "minecraft:the_end",
+   "home_loaded_while_away": false,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": true,
+   "to": "coppermine:wilds",
+   "home_loaded_while_away": true,
+   "wilds_hostiles": 69,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": true,
+   "to": "minecraft:the_nether",
+   "home_loaded_while_away": true,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": true,
+   "to": "minecraft:the_end",
+   "home_loaded_while_away": true,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": true,
+   "to": "coppermine:wilds",
+   "home_loaded_while_away": true,
+   "wilds_hostiles": 69,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": true,
+   "to": "minecraft:the_nether",
+   "home_loaded_while_away": true,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  },
+  {
+   "force_loaded": true,
+   "to": "minecraft:the_end",
+   "home_loaded_while_away": true,
+   "hostiles": 0,
+   "jockey_chickens": 0,
+   "fixtures": {
+    "stray": 0,
+    "gus": 1,
+    "patient": 1,
+    "stray_hen": 1,
+    "gus_hen": 1,
+    "hen": 1
+   }
+  }
+ ],
+ "portal_first_run": {
+  "in_nether": 0,
+  "arrived_rider": 1,
+  "arrived_hen": 1,
+  "unloaded_while_away": true,
+  "rider_after_reload": 0,
+  "hen_after_reload": 0
+ },
+ "portal_rerun": {
+  "in_nether": 0,
+  "arrived_rider": 1,
+  "arrived_hen": 1,
+  "arrived_riding": true,
+  "unloaded_while_away": true,
+  "rider_after_reload": 0,
+  "hen_after_reload": 1,
+  "hen_is_a_jockey": false
+ }
+}
