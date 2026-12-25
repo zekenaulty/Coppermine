@@ -1596,8 +1596,12 @@ def identical(one, other):
     return one.size == other.size and one.convert("RGBA").tobytes() == other.convert("RGBA").tobytes()
 
 
-# Textures whose cutout the pack may take from the painting (guides.painted_cutout), only with pack --cutout-pilot:
-# an opt-in trial (#504) until in-game evidence says it should apply more widely.
+# Textures whose cutout the pack takes from the painting (guides.painted_cutout) instead of the game's enlarged alpha.
+# Adopted by the owner after the #504 pilot (McBotty against five walls, Dec 25): the flour loses the guide-ground band
+# under its pile, the skeleton horse's bones keep their painted edges. Always on.
+CUTOUT_ADOPTED = {"create:item/wheat_flour", "minecraft:entity/horse/horse_skeleton"}
+# The pilot's whole set, only with pack --cutout-pilot: fire waits for frame-locked captures, the warped trapdoor came
+# out ragged (it keeps the game's alpha), the spyglass was too small in hand to judge.
 CUTOUT_PILOT = {"minecraft:entity/horse/horse_skeleton", "minecraft:block/fire_0", "minecraft:block/fire_1",
                 "create:item/wheat_flour", "minecraft:item/spyglass_model", "minecraft:block/warped_trapdoor"}
 CUTOUT = {"on": False, "report": {}}
@@ -1613,7 +1617,8 @@ def edition(image, record, size, source, resource=None):
     if not (record.get("alpha") and source is not None):
         return rgb
     shipped = guides.apply_alpha(rgb, source, size)
-    if CUTOUT["on"] and resource and resource.split("@")[0] in CUTOUT_PILOT:
+    base = resource.split("@")[0] if resource else None
+    if base in CUTOUT_ADOPTED or (CUTOUT["on"] and base in CUTOUT_PILOT):
         report = {}
         faces = None
         if entity_uv.is_entity(resource):
@@ -2083,11 +2088,11 @@ def pack(args):
     print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
           + (f" ({len(variants)} variants share their family's painting)" if variants else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
-    if CUTOUT["report"]:  # the transparency pilot's own record: what changed and what it left to the game
-        (out / "cutout-pilot.json").write_text(json.dumps(CUTOUT["report"], indent=1) + "\n", encoding="utf-8")
+    if CUTOUT["report"]:  # the painted cutouts' own record: what changed and what each left to the game
+        (out / "cutouts.json").write_text(json.dumps(CUTOUT["report"], indent=1) + "\n", encoding="utf-8")
         flagged = sum(len(r["flags"]) for r in CUTOUT["report"].values())
-        print(f"cutout pilot: {len(CUTOUT['report'])} masters cut from their paintings; {flagged} openings or pieces "
-              "left to the game's alpha (see cutout-pilot.json)")
+        print(f"painted cutouts: {len(CUTOUT['report'])} masters cut from their paintings; {flagged} openings or "
+              "pieces left to the game's alpha (see cutouts.json)")
     cleared = blacken_clear(out)
     if cleared:
         print(f"{cleared} textures had colour under clear texels; now black")
@@ -2248,7 +2253,7 @@ def main(argv=None):
     p.add_argument("--alternates-addon", action="store_true", help="instead: write only the weighted alternatives of "
                    "alternates.json, with their models and blockstates, as an add-on pack to place above the main one")
     p.add_argument("--zip", metavar="FILE", help="also write the finished pack as this resource-pack ZIP")
-    p.add_argument("--cutout-pilot", action="store_true", help="opt-in trial: take the cutouts of CUTOUT_PILOT's "
+    p.add_argument("--cutout-pilot", action="store_true", help="opt-in trial: also take the cutouts of CUTOUT_PILOT's "
                    "textures from their paintings (guides.painted_cutout) instead of the game's enlarged alpha")
     p = sub.add_parser("review")
     p.add_argument("out")

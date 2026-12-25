@@ -109,6 +109,15 @@ def events_for(events, texture, digest):
             for e in events if e.get("textures", {}).get(texture) == digest]
 
 
+def freeze_version(source, target):
+    """FREEZE for a file that may legitimately change under one name (an edition patched in place, as Test 8 was): a
+    later different version is kept beside the first, named by its content hash, instead of being refused."""
+    target = Path(target)
+    if target.exists() and sha256(target) != sha256(source):
+        target = target.with_name(f"{target.stem}-{sha256(source)[:8]}{target.suffix}")
+    return freeze(source, target)
+
+
 def render(path, target, scale=8, limit=512):
     """PATH composited over each test background side by side, enlarged without smoothing: what is see-through, not
     what should be."""
@@ -171,13 +180,14 @@ def preserve(case, library, sources, out, events, packs):
             path = library.root / "editions" / edition / cc.Sources.entry(texture)
             if not path.is_file():
                 continue
-            target = freeze(path, base / stem / f"packed-{edition}.png")
-            entries.append({"case": case["id"], "texture": texture, "label": f"packed-{edition}", "kind": "packed",
+            target = freeze_version(path, base / stem / f"packed-{edition}.png")
+            label = target.stem  # packed-<edition>, or packed-<edition>-<hash> for a later patch of the same edition
+            entries.append({"case": case["id"], "texture": texture, "label": label, "kind": "packed",
                             "file": target.relative_to(out).as_posix(), "sha256": sha256(target),
                             "pack": packs.get(edition)})
             if case.get("alpha"):
-                strip = render(target, base / stem / f"render-{edition}.png")
-                entries.append({"case": case["id"], "texture": texture, "label": f"render-{edition}",
+                strip = render(target, base / stem / f"render-{label[len('packed-'):]}.png")
+                entries.append({"case": case["id"], "texture": texture, "label": f"render-{label[len('packed-'):]}",
                                 "kind": "background render", "file": strip.relative_to(out).as_posix(),
                                 "sha256": sha256(strip), "backgrounds": [name for name, _ in BACKGROUNDS]})
         for label, folder in case.get("candidates", {}).items():

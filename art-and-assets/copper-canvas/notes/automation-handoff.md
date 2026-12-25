@@ -217,7 +217,7 @@ Glowstone's fixed geometry doubles as the cut-out control: it is a full opaque b
 
 ## 8. Transparency pilot results (Dec 25)
 
-Scratch packs, opt-in: `pack OUT --only <the six> --cutout-pilot` writes the candidate and `cutout-pilot.json`
+Scratch packs, opt-in: `pack OUT --only <the six> --cutout-pilot` writes the candidate and `cutouts.json`
 (edge threshold, band width, pixels opened and closed, flags, and `changed_outside_band`, which was 0 for every
 texture and frame in every candidate). The base is the same command without the flag. Both were overlaid on the
 current pack in McBotty: the undead-horses and cutouts rows against lime, magenta, black, white and checker walls,
@@ -267,6 +267,10 @@ To build:
 Recommendation: ship the cutout per texture, not pack-wide. Flour and skeleton horse can go on now. The horse's
 filled muzzle and gap flags go to masked RGB repair. Fire waits for frame-locked captures. Trapdoor and spyglass stay
 on the game's alpha with despill.
+
+**Adopted (owner, Dec 25):** flour and skeleton horse take their painted cutout in every pack (`CUTOUT_ADOPTED`,
+always on, recorded in `cutouts.json`); the other four stay behind `--cutout-pilot`. Test 8 was patched with the
+two and checked again in game.
 
 ## 9. Decisions that stay human
 

@@ -1132,6 +1132,31 @@ class PlanTest(unittest.TestCase):
         self.assertFalse(cut[68, 68])  # the game's hole is kept
         self.assertEqual([f["kind"] for f in report["flags"]], ["opening mostly closed"])
 
+    def test_adopted_cutouts_are_cut_from_the_painting_without_the_pilot_flag(self):
+        import numpy as np
+        game = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        for x in range(4, 12):
+            for y in range(4, 12):
+                game.putpixel((x, y), (200, 180, 140, 255))
+        rng = np.random.default_rng(3)
+        rgb = np.clip(np.array([200, 180, 140]) + rng.normal(0, 25, (128, 128, 3)), 0, 255)
+        alpha = np.asarray(game.getchannel("A").resize((128, 128), Image.NEAREST))
+        master = Image.fromarray(np.dstack([rgb, alpha]).astype(np.uint8), "RGBA")
+        record = {"alpha": True, "wrap": False}
+        saved = dict(copper_canvas.CUTOUT)
+        try:
+            copper_canvas.CUTOUT.update(on=False, report={})
+            copper_canvas.edition(master, record, 64, game, "create:item/wheat_flour")
+            copper_canvas.edition(master, record, 64, game, "minecraft:block/fire_0")
+            self.assertIn("create:item/wheat_flour", copper_canvas.CUTOUT["report"])  # adopted: always on
+            self.assertNotIn("minecraft:block/fire_0", copper_canvas.CUTOUT["report"])  # pilot only: needs the flag
+            copper_canvas.CUTOUT.update(on=True)
+            copper_canvas.edition(master, record, 64, game, "minecraft:block/fire_0")
+            self.assertIn("minecraft:block/fire_0", copper_canvas.CUTOUT["report"])
+        finally:
+            copper_canvas.CUTOUT.clear()
+            copper_canvas.CUTOUT.update(saved)
+
     def test_a_grey_overlay_is_packed_grey(self):
         self.assertIn("minecraft:block/water_overlay", copper_canvas.GREY_OVERLAYS)
         self.assertIn("minecraft:block/destroy_stage_9", copper_canvas.GREY_OVERLAYS)
