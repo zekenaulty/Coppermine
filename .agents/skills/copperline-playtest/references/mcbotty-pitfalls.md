@@ -82,5 +82,9 @@ Check an entry against current source before relying on it. A bridge or mod upda
 
   Never commit those rewrites.
   - *Found in:* every McBotty launch since #462.
-- **A server stopped while chunks are generating may never exit.** Its thread loops in `ChunkMap.processUnloads` after "Saving worlds". Wait about 20 seconds after a Wilds search or a long teleport before `stop`, and give any wait for the exit a limit.
-  - *Found in:* #300, once in about a dozen stops.
+- **A server stopped while chunks are generating could spin forever on builds before #560's fix.** Its thread loops in `ChunkMap.processUnloads` after "Saving worlds". On such a build, wait about 20 seconds after a Wilds search before `stop`. On any build, give the wait for the exit a limit.
+  - *Found in:* #263 and #300.
+- **Chat reading stops at midnight.** The client starts a new `latest.log`, so `chat_since` loses its place. Read `logs/<date>-N.log.gz` for the rest.
+  - *Found in:* #300, on a run across 00:00 UTC.
+- **Two clients and a server nearly fill 16 GB.** Building at the same time got a client killed, which stalled the server for 60 seconds. Build first, start fresh clients, and check `dmesg` for an out-of-memory kill before blaming the mod.
+  - *Found in:* #560.

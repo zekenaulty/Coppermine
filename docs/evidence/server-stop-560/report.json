@@ -1,0 +1,839 @@
+{
+ "forced_stops": {
+  "as soon as a stale unload is live": [
+   {
+    "build": "without the fix",
+    "pair": 1,
+    "result": "clean",
+    "seconds": 2
+   },
+   {
+    "build": "with the fix",
+    "pair": 1,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "without the fix",
+    "pair": 2,
+    "result": "hung",
+    "seconds": 60
+   },
+   {
+    "build": "with the fix",
+    "pair": 2,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "without the fix",
+    "pair": 3,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "with the fix",
+    "pair": 3,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "without the fix",
+    "pair": 4,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "with the fix",
+    "pair": 4,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "without the fix",
+    "pair": 5,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "with the fix",
+    "pair": 5,
+    "result": "clean",
+    "seconds": 2
+   }
+  ],
+  "also with unread chunks nearby": [
+   {
+    "build": "without the fix",
+    "pair": 1,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "with the fix",
+    "pair": 1,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "without the fix",
+    "pair": 2,
+    "result": "clean",
+    "seconds": 3
+   },
+   {
+    "build": "with the fix",
+    "pair": 2,
+    "result": "clean",
+    "seconds": 3
+   }
+  ],
+  "with 1.5 s more before chunks are saved": [
+   {
+    "build": "without the fix",
+    "pair": 1,
+    "result": "clean",
+    "seconds": 4
+   },
+   {
+    "build": "with the fix",
+    "pair": 1,
+    "result": "clean",
+    "seconds": 5
+   },
+   {
+    "build": "without the fix",
+    "pair": 2,
+    "result": "hung",
+    "seconds": 61
+   },
+   {
+    "build": "with the fix",
+    "pair": 2,
+    "result": "clean",
+    "seconds": 4
+   },
+   {
+    "build": "without the fix",
+    "pair": 3,
+    "result": "clean",
+    "seconds": 5
+   },
+   {
+    "build": "with the fix",
+    "pair": 3,
+    "result": "clean",
+    "seconds": 4
+   },
+   {
+    "build": "without the fix",
+    "pair": 4,
+    "result": "hung",
+    "seconds": 61
+   },
+   {
+    "build": "with the fix",
+    "pair": 4,
+    "result": "clean",
+    "seconds": 5
+   },
+   {
+    "build": "without the fix",
+    "pair": 5,
+    "result": "clean",
+    "seconds": 6
+   },
+   {
+    "build": "with the fix",
+    "pair": 5,
+    "result": "clean",
+    "seconds": 5
+   },
+   {
+    "build": "without the fix",
+    "pair": 6,
+    "result": "hung",
+    "seconds": 61
+   },
+   {
+    "build": "with the fix",
+    "pair": 6,
+    "result": "clean",
+    "seconds": 5
+   },
+   {
+    "build": "without the fix",
+    "pair": 7,
+    "result": "clean",
+    "seconds": 4
+   },
+   {
+    "build": "with the fix",
+    "pair": 7,
+    "result": "clean",
+    "seconds": 5
+   },
+   {
+    "build": "without the fix",
+    "pair": 8,
+    "result": "clean",
+    "seconds": 4
+   },
+   {
+    "build": "with the fix",
+    "pair": 8,
+    "result": "clean",
+    "seconds": 4
+   }
+  ]
+ },
+ "restarts": {
+  "prepared": {
+   "kind": "reserve",
+   "outcome": "Reserve filled",
+   "candidates": 7,
+   "seconds": 29.2,
+   "rejections": {
+    "Clearing overlaps village or world border": 4,
+    "Loaded part of the clearing overlaps another native structure": 2,
+    "No village can start here": 6,
+    "Predicted clearing below sea level": 3,
+    "The clearing changed after generation": 2,
+    "The clearing is too steep, wooded or wet": 8,
+    "The clearing overlaps another native structure": 2
+   },
+   "captured": 324,
+   "uncaptured": 0,
+   "phases": {
+    "START": {
+     "loaded": 1,
+     "unfinished": 0,
+     "load_ms": 7475,
+     "check_ms": 0
+    },
+    "VILLAGE": {
+     "loaded": 1,
+     "unfinished": 0,
+     "load_ms": 8091,
+     "check_ms": 15
+    },
+    "HOME": {
+     "loaded": 13,
+     "unfinished": 0,
+     "load_ms": 12235,
+     "check_ms": 112
+    }
+   }
+  },
+  "searches": [
+   {
+    "kind": "reserve",
+    "outcome": "Reserve filled",
+    "candidates": 7,
+    "seconds": 29.2,
+    "rejections": {
+     "Clearing overlaps village or world border": 4,
+     "Loaded part of the clearing overlaps another native structure": 2,
+     "No village can start here": 6,
+     "Predicted clearing below sea level": 3,
+     "The clearing changed after generation": 2,
+     "The clearing is too steep, wooded or wet": 8,
+     "The clearing overlaps another native structure": 2
+    },
+    "captured": 324,
+    "uncaptured": 0,
+    "phases": {
+     "START": {
+      "loaded": 1,
+      "unfinished": 0,
+      "load_ms": 7475,
+      "check_ms": 0
+     },
+     "VILLAGE": {
+      "loaded": 1,
+      "unfinished": 0,
+      "load_ms": 8091,
+      "check_ms": 15
+     },
+     "HOME": {
+      "loaded": 13,
+      "unfinished": 0,
+      "load_ms": 12235,
+      "check_ms": 112
+     }
+    }
+   },
+   {
+    "kind": "founding",
+    "outcome": "Founded",
+    "candidates": 1,
+    "seconds": 8.5,
+    "rejections": {},
+    "captured": 0,
+    "uncaptured": 0,
+    "phases": {
+     "RESERVE": {
+      "loaded": 1,
+      "unfinished": 0,
+      "load_ms": 7409,
+      "check_ms": 8
+     }
+    }
+   },
+   {
+    "kind": "founding",
+    "outcome": "Founded",
+    "candidates": 25,
+    "seconds": 53.0,
+    "rejections": {
+     "Clearing overlaps village or world border": 3,
+     "Loaded part of the clearing overlaps another native structure": 12,
+     "No village can start here": 23,
+     "The clearing is occupied": 3,
+     "The clearing is too steep, wooded or wet": 2,
+     "The clearing overlaps another native structure": 3
+    },
+    "captured": 550,
+    "uncaptured": 0,
+    "phases": {
+     "START": {
+      "loaded": 2,
+      "unfinished": 0,
+      "load_ms": 22120,
+      "check_ms": 0
+     },
+     "VILLAGE": {
+      "loaded": 2,
+      "unfinished": 0,
+      "load_ms": 40443,
+      "check_ms": 41
+     },
+     "HOME": {
+      "loaded": 9,
+      "unfinished": 1,
+      "load_ms": 39729,
+      "check_ms": 148
+     }
+    }
+   }
+  ],
+  "first_restart_hang": null,
+  "stopped": {
+   "alpha": {
+    "chat": [
+     [
+      0.7,
+      "Coppermine  Opening a prepared Wilds clearing. Stay near this gate until your home is ready."
+     ],
+     [
+      9.0,
+      "Coppermine  Your Wilds home is ready, with a native village 160 blocks away at 8899, 131, 135."
+     ],
+     [
+      9.0,
+      "Home in the Wilds."
+     ],
+     [
+      17.7,
+      "Coppermine  Nearby village: 8899, 131, 135 · 160 blocks from your team's first arrival. Village compass bearings include this settlement."
+     ]
+    ],
+    "arrived": 9.0
+   },
+   "bravo": {
+    "chat": [
+     [
+      0.7,
+      "Coppermine  Preparing a Wilds home. Stay near this gate until your home is ready."
+     ],
+     [
+      16.6,
+      "Coppermine  Wilds 15s · 1 active · residents and beds for 8s, 18/90 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ]
+    ],
+    "arrived": null
+   }
+  },
+  "before_stop": {
+   "alpha": {
+    "dimension": "coppermine:wilds",
+    "pos": [
+     8899.5,
+     68.94,
+     -24.5
+    ]
+   },
+   "bravo": {
+    "dimension": "minecraft:overworld",
+    "pos": [
+     -5.5,
+     64.0,
+     17.5
+    ]
+   }
+  },
+  "second_restart_hang": null,
+  "after_stop": {
+   "alpha": {
+    "dimension": "coppermine:wilds",
+    "pos": [
+     8899.5,
+     68.94,
+     -24.5
+    ]
+   },
+   "bravo": {
+    "dimension": "minecraft:overworld",
+    "pos": [
+     -5.5,
+     64.0,
+     17.5
+    ]
+   }
+  },
+  "retried": {
+   "bravo": {
+    "chat": [
+     [
+      0.6,
+      "Coppermine  Preparing a Wilds home. Stay near this gate until your home is ready."
+     ],
+     [
+      10.4,
+      "Coppermine  Wilds 9s · 2 active · village start for 9s, 0/1 chunks ready · 23 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      20.2,
+      "Coppermine  Wilds 19s · 2 active · residents and beds for 8s, 30/99 chunks ready · 23 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      30.5,
+      "Coppermine  Wilds 29s · 2 active · residents and beds for 18s, 62/99 chunks ready · 23 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      40.4,
+      "Coppermine  Wilds 39s · 2 active · fresh clearing for 6s, 101/105 chunks ready · 26 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near the gate."
+     ],
+     [
+      50.3,
+      "Coppermine  Wilds 49s · 2 active · fresh clearing for 3s, 103/108 chunks ready · 41 rejected, last reason Clearing overlaps village or world border. Stay near the gate."
+     ],
+     [
+      53.5,
+      "Coppermine  Your Wilds home is ready, with a native village 128 blocks away at 23226, 70, -5."
+     ],
+     [
+      53.5,
+      "Home in the Wilds."
+     ]
+    ],
+    "arrived": 53.5
+   }
+  },
+  "end": {
+   "alpha": {
+    "dimension": "coppermine:wilds",
+    "pos": [
+     8899.5,
+     68.94,
+     -24.5
+    ]
+   },
+   "bravo": {
+    "dimension": "coppermine:wilds",
+    "pos": [
+     23344.5,
+     65.94,
+     -53.5
+    ]
+   }
+  },
+  "homes_apart": 14445
+ },
+ "together": {
+  "together": {
+   "alpha": {
+    "chat": [
+     [
+      0,
+      "Coppermine  Preparing a Wilds home. Stay near this gate until your home is ready."
+     ],
+     [
+      10,
+      "Coppermine  Wilds 9s · 4 active · village start for 9s, 0/1 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      20,
+      "Coppermine  Wilds 19s · 4 active · village start for 19s, 0/1 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      30,
+      "Coppermine  Wilds 29s · 4 active · village start for 29s, 0/1 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      40,
+      "Coppermine  Wilds 39s · 4 active · residents and beds for 3s, 23/110 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      50,
+      "Coppermine  Wilds 49s · 4 active · residents and beds for 13s, 24/110 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      60,
+      "Coppermine  Wilds 59s · 4 active · residents and beds for 23s, 34/110 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      70,
+      "Coppermine  Wilds 69s · 4 active · residents and beds for 33s, 43/110 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      80,
+      "Coppermine  Wilds 79s · 4 active · residents and beds for 43s, 74/110 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      90,
+      "Coppermine  Wilds 89s · 4 active · residents and beds for 53s, 89/110 chunks ready · 3 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      100,
+      "Coppermine  Wilds 100s · 4 active · village start for 2s, 0/1 chunks ready · 12 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      109,
+      "Coppermine  Wilds 109s · 4 active · village start for 12s, 0/1 chunks ready · 12 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      121,
+      "Coppermine  Wilds 121s · 4 active · village start for 21s, 0/1 chunks ready · 12 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      131,
+      "Coppermine  Wilds 131s · 4 active · residents and beds for 9s, 20/80 chunks ready · 12 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      141,
+      "Coppermine  Wilds 141s · 4 active · residents and beds for 19s, 21/80 chunks ready · 12 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      151,
+      "Coppermine  Wilds 151s · 4 active · residents and beds for 29s, 42/80 chunks ready · 12 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      161,
+      "Coppermine  Wilds 161s · 4 active · residents and beds for 39s, 74/80 chunks ready · 12 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      164,
+      "Coppermine  Your Wilds home is ready, with a native village 128 blocks away at 8387, 65, 1171."
+     ],
+     [
+      164,
+      "Home in the Wilds."
+     ],
+     [
+      170,
+      "Coppermine  Nearby village: 8387, 65, 1171 · 128 blocks from your team's first arrival. Village compass bearings include this settlement."
+     ]
+    ],
+    "arrived": 164.9
+   },
+   "bravo": {
+    "chat": [
+     [
+      0,
+      "Coppermine  Preparing a Wilds home. Stay near this gate until your home is ready."
+     ],
+     [
+      10,
+      "Coppermine  Wilds 9s · 4 active · village start for 9s, 0/1 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      20,
+      "Coppermine  Wilds 19s · 4 active · village start for 19s, 0/1 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      30,
+      "Coppermine  Wilds 29s · 4 active · village start for 29s, 0/1 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      40,
+      "Coppermine  Wilds 39s · 4 active · residents and beds for 0s, 4/120 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      50,
+      "Coppermine  Wilds 49s · 4 active · residents and beds for 10s, 25/120 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      60,
+      "Coppermine  Wilds 59s · 4 active · residents and beds for 20s, 25/120 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      70,
+      "Coppermine  Wilds 69s · 4 active · residents and beds for 30s, 34/120 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      80,
+      "Coppermine  Wilds 79s · 4 active · residents and beds for 40s, 56/120 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      90,
+      "Coppermine  Wilds 89s · 4 active · residents and beds for 50s, 97/120 chunks ready · 7 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      100,
+      "Coppermine  Wilds 99s · 1 active · village start for 1s, 0/1 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      110,
+      "Coppermine  Wilds 109s · 1 active · village start for 11s, 0/1 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      121,
+      "Coppermine  Wilds 121s · 1 active · village start for 23s, 0/1 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      131,
+      "Coppermine  Wilds 131s · 1 active · residents and beds for 9s, 25/144 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      141,
+      "Coppermine  Wilds 141s · 1 active · residents and beds for 19s, 43/144 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      151,
+      "Coppermine  Wilds 151s · 1 active · residents and beds for 29s, 94/144 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      161,
+      "Coppermine  Wilds 161s · 1 active · residents and beds for 39s, 133/144 chunks ready · 24 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      171,
+      "Coppermine  Wilds 171s · 1 active · fresh clearing for 1s, 151/153 chunks ready · 37 rejected, last reason The clearing changed after generation. Stay near the gate."
+     ],
+     [
+      180,
+      "Coppermine  Wilds 179s · 1 active · fresh clearing for 1s, 144/148 chunks ready · 44 rejected, last reason Predicted clearing below sea level. Stay near the gate."
+     ],
+     [
+      190,
+      "Coppermine  Wilds 189s · 1 active · fresh clearing for 0s, 146/150 chunks ready · 55 rejected, last reason Predicted clearing below sea level. Stay near the gate."
+     ],
+     [
+      200,
+      "Coppermine  Wilds 199s · 1 active · fresh clearing for 0s, 146/150 chunks ready · 65 rejected, last reason The clearing overlaps another native structure. Stay near the gate."
+     ],
+     [
+      210,
+      "Coppermine  Wilds 209s · 4 active · village start for 4s, 0/1 chunks ready · 82 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      220,
+      "Coppermine  Wilds 219s · 4 active · village start for 14s, 0/1 chunks ready · 82 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      230,
+      "Coppermine  Wilds 229s · 4 active · residents and beds for 4s, 25/100 chunks ready · 82 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      240,
+      "Coppermine  Wilds 239s · 4 active · residents and beds for 14s, 25/100 chunks ready · 82 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      250,
+      "Coppermine  Wilds 249s · 4 active · residents and beds for 24s, 42/100 chunks ready · 82 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      260,
+      "Coppermine  Wilds 259s · 4 active · residents and beds for 34s, 88/120 chunks ready · 82 rejected, last reason No village can start here. Stay near the gate."
+     ],
+     [
+      270,
+      "Coppermine  Wilds 269s · 4 active · fresh clearing for 0s, 126/129 chunks ready · 104 rejected, last reason The clearing is too steep, wooded or wet. Stay near the gate."
+     ],
+     [
+      280,
+      "Coppermine  Wilds 279s · 4 active · fresh clearing for 5s, 126/129 chunks ready · 118 rejected, last reason The clearing is too steep, wooded or wet. Stay near the gate."
+     ],
+     [
+      290,
+      "Coppermine  Wilds 289s · 4 active · fresh clearing for 3s, 122/126 chunks ready · 137 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near the gate."
+     ],
+     [
+      300,
+      "Coppermine  Wilds 299s · 4 active · fresh clearing for 2s, 122/126 chunks ready · 150 rejected, last reason The clearing is too steep, wooded or wet. Stay near the gate."
+     ],
+     [
+      304,
+      "Coppermine  Your Wilds home is ready, with a native village 128 blocks away at 25029, 112, 313."
+     ],
+     [
+      304,
+      "Home in the Wilds."
+     ],
+     [
+      307,
+      "Coppermine  Nearby village: 25029, 112, 313 · 128 blocks from your team's first arrival. Village compass bearings include this settlement."
+     ]
+    ],
+    "arrived": 304.7
+   }
+  },
+  "end": {
+   "alpha": {
+    "dimension": "coppermine:wilds",
+    "pos": [
+     8338.5,
+     63.94,
+     1053.5
+    ]
+   },
+   "bravo": {
+    "dimension": "coppermine:wilds",
+    "pos": [
+     24911.5,
+     68.94,
+     264.5
+    ]
+   }
+  },
+  "homes_apart": 16592,
+  "searches": [
+   {
+    "kind": "founding",
+    "outcome": "Founded",
+    "candidates": 16,
+    "seconds": 164.3,
+    "rejections": {
+     "Clearing overlaps village or world border": 2,
+     "Loaded part of the clearing overlaps another native structure": 6,
+     "No village can start here": 8,
+     "Phase timeout checking residents and beds": 4,
+     "Predicted clearing below sea level": 2
+    },
+    "captured": 1578,
+    "uncaptured": 0,
+    "phases": {
+     "START": {
+      "loaded": 8,
+      "unfinished": 0,
+      "load_ms": 245112,
+      "check_ms": 1
+     },
+     "VILLAGE": {
+      "loaded": 4,
+      "unfinished": 4,
+      "load_ms": 403981,
+      "check_ms": 87
+     },
+     "HOME": {
+      "loaded": 1,
+      "unfinished": 3,
+      "load_ms": 899,
+      "check_ms": 22
+     }
+    }
+   },
+   {
+    "kind": "founding",
+    "outcome": "Founded",
+    "candidates": 39,
+    "seconds": 303.9,
+    "rejections": {
+     "Clearing overlaps village or world border": 17,
+     "Loaded part of the clearing overlaps another native structure": 38,
+     "No village can start here": 30,
+     "Phase timeout checking residents and beds": 4,
+     "Predicted clearing below sea level": 10,
+     "The clearing changed after generation": 16,
+     "The clearing is occupied": 10,
+     "The clearing is too steep, wooded or wet": 16,
+     "The clearing overlaps another native structure": 18
+    },
+    "captured": 2616,
+    "uncaptured": 0,
+    "phases": {
+     "START": {
+      "loaded": 9,
+      "unfinished": 0,
+      "load_ms": 256424,
+      "check_ms": 6
+     },
+     "VILLAGE": {
+      "loaded": 5,
+      "unfinished": 4,
+      "load_ms": 429824,
+      "check_ms": 43
+     },
+     "HOME": {
+      "loaded": 61,
+      "unfinished": 3,
+      "load_ms": 202694,
+      "check_ms": 447
+     }
+    }
+   }
+  ],
+  "note": "Chat times are whole seconds from the clients' own logs, which start a new file at midnight."
+ },
+ "stops-main": [
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.0,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  }
+ ],
+ "stops-fix": [
+  {
+   "stop_seconds": 4.0,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.0,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.0,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  },
+  {
+   "stop_seconds": 4.1,
+   "hung": false
+  }
+ ]
+}
