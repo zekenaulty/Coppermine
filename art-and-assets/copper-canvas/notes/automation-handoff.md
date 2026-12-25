@@ -272,6 +272,17 @@ on the game's alpha with despill.
 always on, recorded in `cutouts.json`); the other four stay behind `--cutout-pilot`. Test 8 was patched with the
 two and checked again in game.
 
+**Horse muzzle (Dec 25), fixed without paint.** The rust patch was the painting's dark recess closing 43% of the
+enclosed 3x2 hole on the muzzle's side: under the 50% guard, while the mirror hole (56%) was reverted. A scratch pack
+that coloured every closed pixel by region proved it in game: the patch was the muzzle box's closed pixels. Fix:
+`CUTOUT_GAME_ALPHA` keeps the game's alpha on the muzzle box (UV 0,25-18,35). It is applied after the guard, so the
+guard judges every opening as before: applied first, it lowered three openings that cross into the box under 50% and
+changed 389 pixels outside it. Only the box changes now (404 px; same 43 flags). Two lessons for whoever scripts this:
+
+- The guard's 50% is per opening across the whole skin. A hole just under it still shows as a painted patch in game.
+- `coppermine_client.py packs` copies the pack into the client. Patch a library edition, then rerun `packs` before
+  launching, or McBotty photographs the old copy (the first muzzle check did; its folder is marked STALE).
+
 ## 9. Decisions that stay human
 
 - Approving art. The owner's eye is the acceptance test, and the rendered model is what is approved, not the sheet.

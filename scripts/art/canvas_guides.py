@@ -205,7 +205,7 @@ def _grow(seeds, within, steps):
     return flood
 
 
-def painted_cutout(master, source, band=1.0, limit=0.5, report=None, faces=None):
+def painted_cutout(master, source, band=1.0, limit=0.5, report=None, faces=None, keep=None):
     """A cutout taken from the painting itself (#504 transparency pilot): bool alpha at the master's size.
 
     The game's alpha, enlarged nearest-neighbour, steps every texel; the painted shape follows its own contour, so
@@ -214,7 +214,9 @@ def painted_cutout(master, source, band=1.0, limit=0.5, report=None, faces=None)
     and the soft glow the model paints round its subject) is flood-filled from ground pixels and stopped by texture
     (painted material and its outline); the rest of the band is material. Outside the band the game's alpha is kept
     exactly. A game opening the result would mostly close, or a solid piece it would mostly open, keeps the game's
-    alpha and is flagged in REPORT: that is a disagreement about the model, not its edge (an RGB repair's job)."""
+    alpha and is flagged in REPORT: that is a disagreement about the model, not its edge (an RGB repair's job). KEEP
+    lists texel boxes (x0, y0, x1, y1) that keep the game's alpha whatever the painting says: a hole the painting fills
+    with a dark recess, closed just under LIMIT, that shows in game as a painted patch where the game sees through."""
     m = np.asarray(master.convert("RGBA"), dtype=np.float64)
     h, w = m.shape[:2]
     frame = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
@@ -279,6 +281,10 @@ def painted_cutout(master, source, band=1.0, limit=0.5, report=None, faces=None)
                 flags.append({"kind": "solid piece mostly opened" if solid else "opening mostly closed",
                               "texels": [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1],
                               "share": round(share, 2)})
+    # After the guard, so it judges every opening exactly as it would without KEEP: a box only ever reverts itself.
+    for x0, y0, x1, y1 in keep or ():
+        ys, xs = slice(int(y0 * cell), int(y1 * cell)), slice(int(x0 * cell), int(x1 * cell))
+        alpha[ys, xs] = game[ys, xs]
     if report is not None:
         report.update(edge=round(edge, 2), band_px=r, opened=int((game & ~alpha).sum()),
                       closed=int((~game & alpha).sum()), outside_band_changed=int(((alpha != game) & ~zone).sum()),

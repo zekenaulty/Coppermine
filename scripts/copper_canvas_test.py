@@ -1132,6 +1132,29 @@ class PlanTest(unittest.TestCase):
         self.assertFalse(cut[68, 68])  # the game's hole is kept
         self.assertEqual([f["kind"] for f in report["flags"]], ["opening mostly closed"])
 
+    def test_a_kept_box_holds_the_games_alpha_in_a_painted_cutout(self):
+        import numpy as np
+        from art import canvas_guides
+        game = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        for x in range(2, 14):
+            for y in range(2, 14):
+                if not (6 <= x < 9 and 6 <= y < 8):  # a 3x2 hole, like the horse's muzzle side
+                    game.putpixel((x, y), (220, 215, 200, 255))
+        solid = np.asarray(game.getchannel("A").resize((128, 128), Image.NEAREST)) > 0
+        rgb = np.where(solid[..., None], 225.0, np.array([150.0, 120.0, 160.0]))
+        rgb[48:64, 48:50] = (90, 50, 30)  # the painting closes part of the hole (under the guard) with a dark recess
+        rng = np.random.default_rng(5)
+        rgb = rgb + np.where(solid, rng.normal(0, 14, solid.shape), 0)[..., None]
+        rgb[48:64, 48:50] += rng.normal(0, 14, (16, 2, 1))
+        master = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+        hole = np.zeros_like(solid)
+        hole[48:64, 48:72] = True  # the 3x2 hole at the master's size (8 px a texel)
+        cut = canvas_guides.painted_cutout(master, game)
+        kept = canvas_guides.painted_cutout(master, game, keep=[(5, 5, 10, 9)])
+        self.assertTrue(cut[hole].any())  # without KEEP the recess closes part of the hole
+        self.assertFalse(kept[hole].any())  # with it the hole is the game's
+        self.assertTrue((kept[:40] == cut[:40]).all())  # and nothing outside the box moves
+
     def test_adopted_cutouts_are_cut_from_the_painting_without_the_pilot_flag(self):
         import numpy as np
         game = Image.new("RGBA", (16, 16), (0, 0, 0, 0))

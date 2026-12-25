@@ -579,11 +579,26 @@
           "glob": "cutouts-*",
           "pack": "Test 8 with flour and horse cutouts adopted",
           "stage": "adopted"
+        },
+        {
+          "dir": "canvas-debug-horse",
+          "glob": "undead-horses-*",
+          "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+          "stage": "diagnostic"
+        },
+        {
+          "dir": "canvas-test8-muzzle2",
+          "glob": "undead-horses-*",
+          "pack": "Test 8 with the muzzle box on the game's alpha",
+          "stage": "muzzle fix"
         }
       ],
       "gaps": [
         "no blind independent review of the candidates; flour, trapdoor and spyglass stay unresolved until one is run",
         "fire captured at four matched frames, not the full 32-step loop"
+      ],
+      "notes": [
+        "The rust patch was the muzzle box's closed pixels (proved by the diagnostic colours), fixed by keeping the game's alpha there. canvas-test8-muzzle-STALE-* is not evidence: the client had the old copy."
       ]
     }
   ]

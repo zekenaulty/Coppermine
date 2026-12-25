@@ -1600,6 +1600,10 @@ def identical(one, other):
 # Adopted by the owner after the #504 pilot (McBotty against five walls, Dec 25): the flour loses the guide-ground band
 # under its pile, the skeleton horse's bones keep their painted edges. Always on.
 CUTOUT_ADOPTED = {"create:item/wheat_flour", "minecraft:entity/horse/horse_skeleton"}
+# Texel boxes that keep the game's alpha inside a painted cutout. The skeleton horse's muzzle box (upper_mouth, UV
+# 0,25-18,35): its painting fills the side's enclosed hole with a dark recess, closed 43% (under the 50% guard; the
+# mirror hole, 56%, was reverted), which showed in game as a rust patch where the game sees through (#504, Dec 25).
+CUTOUT_GAME_ALPHA = {"minecraft:entity/horse/horse_skeleton": [(0, 25, 18, 35)]}
 # The pilot's whole set, only with pack --cutout-pilot: fire waits for frame-locked captures, the warped trapdoor came
 # out ragged (it keeps the game's alpha), the spyglass was too small in hand to judge.
 CUTOUT_PILOT = {"minecraft:entity/horse/horse_skeleton", "minecraft:block/fire_0", "minecraft:block/fire_1",
@@ -1632,7 +1636,10 @@ def edition(image, record, size, source, resource=None):
                 faces += [(round(x0 * sx), round(y0 * sy), round(x1 * sx), round(y1 * sy))
                           for _part, _cube, _face, (x0, y0, x1, y1) in rigs[rig]["faces"]]
             report["faces"] = len(faces)
-        alpha = guides.painted_cutout(image, source, report=report, faces=faces or None)
+        keep = CUTOUT_GAME_ALPHA.get(base)
+        if keep:
+            report["game_alpha_kept"] = keep
+        alpha = guides.painted_cutout(image, source, report=report, faces=faces or None, keep=keep)
         cut = guides.cutout_edition(image, alpha, size)
         # Only the band round the game's edge may change (plus the resize kernel's reach): every other pixel stays
         # byte-identical to the ordinary edition.

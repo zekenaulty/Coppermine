@@ -1,6 +1,6 @@
 {
  "set": "visual-qa",
- "updated": "2026-12-25T11:48:48",
+ "updated": "2026-12-25T12:09:36",
  "root": "private library: benchmark/visual-qa",
  "packs": {
   "canvas-64-test5": {
@@ -10938,6 +10938,16 @@
      "stage": "in_game",
      "time": "2026-12-25T11:46:34",
      "note": "Test 8 with the adopted cutouts: horse and flour on the stage and against magenta; no band under the flour, no floating "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T11:57:41",
+     "note": "pack-time fix: the cutout's dark recess closed 43% of the muzzle side's enclosed hole (rust patch in game); the muzzle b"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T12:07:55",
+     "note": "Test 8 with the muzzle fix: the muzzle's side opening sees through again as before adoption; the rest keeps the adopted "
     }
    ]
   },
@@ -11156,19 +11166,19 @@
   {
    "case": "cutout-pilot-dec25",
    "texture": "minecraft:entity/horse/horse_skeleton",
-   "label": "packed-canvas-64-test8-1d4c198b",
+   "label": "packed-canvas-64-test8-4562e2ed",
    "kind": "packed",
-   "file": "cutout-pilot-dec25/minecraft/entity/horse/horse_skeleton/packed-canvas-64-test8-1d4c198b.png",
-   "sha256": "1d4c198bee4870b2ff28193fa294850c587ff45b692b13af19c1d290e3f41f83",
+   "file": "cutout-pilot-dec25/minecraft/entity/horse/horse_skeleton/packed-canvas-64-test8-4562e2ed.png",
+   "sha256": "4562e2ede0fc59b27c8fcdf8000eee94cc1bd31a1488f801aa9e354f3d7683d0",
    "pack": null
   },
   {
    "case": "cutout-pilot-dec25",
    "texture": "minecraft:entity/horse/horse_skeleton",
-   "label": "render-canvas-64-test8-1d4c198b",
+   "label": "render-canvas-64-test8-4562e2ed",
    "kind": "background render",
-   "file": "cutout-pilot-dec25/minecraft/entity/horse/horse_skeleton/render-canvas-64-test8-1d4c198b.png",
-   "sha256": "873db14eef1f9db704a6a67d66a6d594dcf0b5a2f39cdd005951aa70ff6166c8",
+   "file": "cutout-pilot-dec25/minecraft/entity/horse/horse_skeleton/render-canvas-64-test8-4562e2ed.png",
+   "sha256": "0ea4b4a15ebe97e04dbae70f143f0cbc08c2a3e7244ac083e04bfafd33baf452",
    "backgrounds": [
     "lime",
     "magenta",
@@ -15774,6 +15784,210 @@
    "stage": "adopted",
    "view": "cutouts-oblique-magenta",
    "wall": "2026-12-25T11:47:10",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-debug-horse/undead-horses-close-left-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-debug-horse/undead-horses-close-left-magenta.png",
+   "sha256": "4ab00d5dcfdff93b25cffde50619e03724d3c15bb381f582c800e3e53a68c915",
+   "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+   "stage": "diagnostic",
+   "view": "undead-horses-close-left-magenta",
+   "wall": "2026-12-25T12:03:55",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-debug-horse/undead-horses-close-left-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-debug-horse/undead-horses-close-left-turned.png",
+   "sha256": "044b5074f446c6ba8eee140f6b7689e98ed03715cffb4e50119e665ae35541ef",
+   "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+   "stage": "diagnostic",
+   "view": "undead-horses-close-left-turned",
+   "wall": "2026-12-25T12:04:22",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-debug-horse/undead-horses-close-right-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-debug-horse/undead-horses-close-right-magenta.png",
+   "sha256": "eae226d0636dbee45e225cbb7d03b2cd3a06c084861969c484f0dae673dbdfea",
+   "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+   "stage": "diagnostic",
+   "view": "undead-horses-close-right-magenta",
+   "wall": "2026-12-25T12:03:58",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-debug-horse/undead-horses-close-right-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-debug-horse/undead-horses-close-right-turned.png",
+   "sha256": "aae1833e544c8b9ca01cb7f77fbd6e38fd691bc4e60e8485cb49b9ed6a670700",
+   "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+   "stage": "diagnostic",
+   "view": "undead-horses-close-right-turned",
+   "wall": "2026-12-25T12:04:25",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-debug-horse/undead-horses-front-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-debug-horse/undead-horses-front-magenta.png",
+   "sha256": "f9dfb5c9b92b019073f7ea8830f1f03d768e389ed05d487da1c637b7b046e324",
+   "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+   "stage": "diagnostic",
+   "view": "undead-horses-front-magenta",
+   "wall": "2026-12-25T12:03:51",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-debug-horse/undead-horses-front-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-debug-horse/undead-horses-front-turned.png",
+   "sha256": "b1fd85859c63352805d70f533127acb3bb6a6bd7a075bb608833a570d9e71e6c",
+   "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+   "stage": "diagnostic",
+   "view": "undead-horses-front-turned",
+   "wall": "2026-12-25T12:04:19",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-debug-horse/undead-horses-oblique-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-debug-horse/undead-horses-oblique-magenta.png",
+   "sha256": "402810ed6eb5baaca5e0d80fb89453bcff3c5a7fa21c4425b99d3e8b48183467",
+   "pack": "diagnostic: adopted horse with closed pixels coloured by region (cyan body, yellow muzzle box, red head and neck, green other)",
+   "stage": "diagnostic",
+   "view": "undead-horses-oblique-magenta",
+   "wall": "2026-12-25T12:04:01",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-close-left-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-close-left-magenta.png",
+   "sha256": "18809397a5bbd1c94cf203b0cb6dc8e3c9188724dcd740b5a2324369a3bbcc85",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-close-left-magenta",
+   "wall": "2026-12-25T12:07:52",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-close-left-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-close-left-turned.png",
+   "sha256": "2dbefb160bde4c768524e95248437ad7abec4166364a5cbaa77bb70fbd637c2f",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-close-left-turned",
+   "wall": "2026-12-25T12:08:44",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-close-left.png",
+   "sha256": "35db6a2a288478c85e9d3db8fa2e63f2343314a92b71eceb06cd0164c9d94954",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-close-left",
+   "wall": "2026-12-25T12:08:20",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-close-right-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-close-right-magenta.png",
+   "sha256": "e5e634ec5eee410c2dd2890422a00126bad411bee1a9440a40620d67eee975ee",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-close-right-magenta",
+   "wall": "2026-12-25T12:07:55",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-close-right-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-close-right-turned.png",
+   "sha256": "7e5951c9a875c8a16baf3a6533f893df105d4cf44156d1b0b942de6ed6ca1633",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-close-right-turned",
+   "wall": "2026-12-25T12:08:47",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-close-right.png",
+   "sha256": "243dec2eb076ef24d799ac21e1e22441056818a9dee0e2bdd9100e5a859a0dd2",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-close-right",
+   "wall": "2026-12-25T12:08:23",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-front-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-front-magenta.png",
+   "sha256": "56318ebeb75da6a51f7f7e46ab29784fc1129429c35ef6c7595b0adfc19aa0c6",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-front-magenta",
+   "wall": "2026-12-25T12:07:49",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-front-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-front-turned.png",
+   "sha256": "57e9585dfcf2d61d7897ea937a109d663789095f4dfe4d02ec5594cd448a778e",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-front-turned",
+   "wall": "2026-12-25T12:08:40",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-front.png",
+   "sha256": "fec608b7fad038a9ae4203b21b9094e0ea846856ef0bd15a85ef6566a0a2880c",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-front",
+   "wall": "2026-12-25T12:08:16",
+   "window": "1280x720"
+  },
+  {
+   "case": "cutout-pilot-dec25",
+   "label": "canvas-test8-muzzle2/undead-horses-oblique-magenta.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-muzzle2/undead-horses-oblique-magenta.png",
+   "sha256": "6774964306f99a4e7cb35b5a8a189b40612a07538a6fc750e0395c696079535a",
+   "pack": "Test 8 with the muzzle box on the game's alpha",
+   "stage": "muzzle fix",
+   "view": "undead-horses-oblique-magenta",
+   "wall": "2026-12-25T12:07:59",
    "window": "1280x720"
   }
  ],
