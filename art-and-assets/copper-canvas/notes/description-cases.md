@@ -419,3 +419,54 @@ strips as plain fur running along their length, without naming what to remove, c
 **Check for every entity painting:** list the model's separately built parts (entity-uv.json rigs) and compare each
 main face with the game's. A feature the game paints only on its own box must not appear on the main box. Tack,
 harness and decor that the game draws as a separate layer or only when equipped must not be painted on the body.
+
+## 34. The coverage review: classes of fault no earlier check had looked at (Dec 25)
+
+The coverage ledger marked 1,585 edition textures as unevaluated: painted or inherited, but never looked at on a
+sheet, in game or by the owner. All of them went through contact sheets (game beside edition at 72 px, 20 pages),
+a colour-cast scan (Lab mean against the game's) and a guide-magenta scan. 284 were defective, in 17 groups; the
+other 1,301 were recorded as visually reviewed (evidence events of 09:40).
+
+Most faults fell into classes, and most classes had a deterministic fix at pack time, with no paint requests:
+
+- **Partial dyes recoloured whole.** Create's dyed post boxes, belts, seats, table cloths, toolboxes, valve handles
+  and sails dye only some texels; a whole-texture recolour blotched the rest. `MASKED_DYES` recolours only where the
+  game's dyed and base textures differ. The valve handles had been painted as gems and are now dyes of the white one.
+- **A state's light recoloured with its body.** Weathered and oxidised copper bulbs, lit or powered, took the green of
+  the weathering on their glow. `GRAFTS` paints the body from the weathered bulb and the light from the plain one.
+- **Overlays the game tints.** Destroy stages, the water overlay and redstone dust came back coloured; the game
+  multiplies them, so the pack writes them grey (`GREY_OVERLAYS`).
+- **Colours from misread words.** The slime block came back olive, the superheated blaze flame purple, a generator band
+  copper. `COLOUR_FIX` takes the game's colour with the painting's shading. The signal lamps' lenses were described
+  as magenta crystal: words rewritten, repainted, and their colour taken from the game's texels.
+- **Small parts and glass.** Coppermine's armour, flintlock, shotgun and omni-tool parts (40 opaque texels or fewer),
+  the potion bottles and glow lichen take the game's colour per texel (`texel_colour`), keeping painted shading.
+- **Guide pink at edges.** The warped window and trapdoor, wheat flour and the spyglass kept magenta from the guide:
+  a wider pink mask despills them (`FRINGE_FIX`). The flour's remaining mauve band turned out to be a cutout fault, not
+  spill (section 6 of `automation-handoff.md`): the stepped game alpha keeps guide ground opaque under the flour.
+- **Lettering.** The light block item's level digit came back faint grey; the game's pixel digits are stamped back.
+- **Faces painted as objects.** The anvil's top as an anvil, the cactus bottom as a cactus, the honeycomb block as a
+  glowing slab, the jukebox top without its slot: words fixed (`alone`, flat surface), repainted one by one.
+- **Unpainted or misplaced parts.** The cocoa pods' tops were left as guide magenta; the potted azalea bushes had a
+  pot painted inside them; the pitcher crop's bottom face was a whole plant. Masked repairs, except the azalea trunks:
+  two passes still returned a pot (the trunk's stepped outline reads as one), so the pack takes the game's trunk
+  colours instead (`TRUNKS`).
+
+**Rule:** before trusting a family of textures, ask what the game does to it at render time. If it tints, dyes,
+grafts states or draws lettering, that is a pipeline rule, not words to the painter, and a coverage scan across the
+whole family finds the members a sheet of favourites will not.
+
+## Case 35: a nose that reads as a face (camel, Dec 25)
+
+**What went wrong.** The camel-face repair (case 32) asked for the end of the nose with "two dark slit nostrils over
+a split upper lip". The model drew a rounded nose bulb with curved nostrils and cheeks. On the 5×5-texel muzzle box,
+at play distance, the nostrils read as eyes under brows and the lip as a mouth: a small human or lion face on the
+snout. The work sheet looked like a camel's nose, so only the McBotty front view caught it.
+
+**Fixed by** masked repair `camel-muzzle-end`, one request. The words describe the box (a short block jutting from
+the neck; the eyes are on the neck block's sides and nowhere else) and ask for flat lighting, narrow slits slanting
+toward the middle, a groove and a straight mouth line. They also forbid what failed: "no rounded nose bulb, no
+cheeks, and nothing shaped or shaded like eyes, eyebrows or a face". It was checked in game on Test 8.
+
+**Rule.** On a small front face of a muzzle or snout, any pair of dark marks reads as eyes. Describe nostrils as
+narrow slits, ask for flat lighting, and judge the result on the model at play distance, not on the sheet.

@@ -1,492 +1,571 @@
 {
- "set": "visual-qa",
- "about": "Cases for the #504 visual QA benchmark: defective, intermediate and repaired versions, controls, and the captures that show them. qa_benchmark.py preserve copies them into the private library.",
- "packs": {
-  "canvas-64-test5": "D:/Coppermine-Test/client/resourcepacks/Copper-and-Canvas-64x-Test-5.zip",
-  "canvas-64-test6": "D:/Copperline Assets/Copper-and-Canvas/editions/Copper-and-Canvas-64x-Test-6.zip",
-  "canvas-64-test7": "D:/Copperline Assets/Copper-and-Canvas/editions/Copper-and-Canvas-64x-Test-7.zip"
- },
- "cases": [
-  {
-   "id": "wolf-ears",
-   "class": "painted duplicate of a modelled part",
-   "textures": [
-    "minecraft:entity/wolf/wolf",
-    "minecraft:entity/wolf/wolf_ashen",
-    "minecraft:entity/wolf/wolf_black",
-    "minecraft:entity/wolf/wolf_chestnut",
-    "minecraft:entity/wolf/wolf_rusty",
-    "minecraft:entity/wolf/wolf_snowy",
-    "minecraft:entity/wolf/wolf_spotted",
-    "minecraft:entity/wolf/wolf_striped",
-    "minecraft:entity/wolf/wolf_woods"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "captures": [
+  "set": "visual-qa",
+  "about": "Cases for the #504 visual QA benchmark: defective, intermediate and repaired versions, controls, and the captures that show them. qa_benchmark.py preserve copies them into the private library.",
+  "packs": {
+    "canvas-64-test5": "D:/Coppermine-Test/client/resourcepacks/Copper-and-Canvas-64x-Test-5.zip",
+    "canvas-64-test6": "D:/Copperline Assets/Copper-and-Canvas/editions/Copper-and-Canvas-64x-Test-6.zip",
+    "canvas-64-test7": "D:/Copperline Assets/Copper-and-Canvas/editions/Copper-and-Canvas-64x-Test-7.zip"
+  },
+  "cases": [
     {
-     "dir": "canvas-test6",
-     "glob": "wolves-*",
-     "pack": "Test 6",
-     "stage": "beasts"
+      "id": "wolf-ears",
+      "class": "painted duplicate of a modelled part",
+      "textures": [
+        "minecraft:entity/wolf/wolf",
+        "minecraft:entity/wolf/wolf_ashen",
+        "minecraft:entity/wolf/wolf_black",
+        "minecraft:entity/wolf/wolf_chestnut",
+        "minecraft:entity/wolf/wolf_rusty",
+        "minecraft:entity/wolf/wolf_snowy",
+        "minecraft:entity/wolf/wolf_spotted",
+        "minecraft:entity/wolf/wolf_striped",
+        "minecraft:entity/wolf/wolf_woods"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-test6",
+          "glob": "wolves-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test6-turned",
+          "glob": "wolves-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test6-babies",
+          "glob": "wolves-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "wolves-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        }
+      ],
+      "gaps": [
+        "no McBotty capture yet of the live (front-ear repaired) versions: Test 8 pass pending",
+        "the owner's own playtest views (monitor photos) are not in the library"
+      ]
     },
     {
-     "dir": "canvas-test6-turned",
-     "glob": "wolves-*",
-     "pack": "Test 6",
-     "stage": "beasts"
+      "id": "cat-head-sides",
+      "class": "painted duplicate of a modelled part (ears on head sides)",
+      "textures": [
+        "minecraft:entity/cat/ocelot",
+        "minecraft:entity/cat/red",
+        "minecraft:entity/cat/tabby",
+        "minecraft:entity/cat/british_shorthair",
+        "minecraft:entity/cat/siamese",
+        "minecraft:entity/cat/black"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-test6",
+          "glob": "cats-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test6-turned",
+          "glob": "cats-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "cats-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        }
+      ]
     },
     {
-     "dir": "canvas-test6-babies",
-     "glob": "wolves-*",
-     "pack": "Test 6",
-     "stage": "beasts"
+      "id": "camel-face",
+      "class": "misplaced facial artwork / tack",
+      "textures": [
+        "minecraft:entity/camel/camel"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7",
+        "canvas-64-test8"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-test6",
+          "glob": "big-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test6-turned",
+          "glob": "big-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test6-babies",
+          "glob": "big-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "big-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test8-beasts",
+          "glob": "big-*",
+          "pack": "Test 8",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test8-camel",
+          "glob": "big-*",
+          "pack": "Test 8 + camel-muzzle-end",
+          "stage": "beasts"
+        }
+      ],
+      "gaps": [
+        "no capture of the live (repaired) camel yet",
+        "packed-canvas-64-test8 is the edition after the camel-muzzle-end patch (v3); captures/canvas-test8-beasts show v2, from Test 8 before the patch; captures/canvas-test8-camel show v3"
+      ]
     },
     {
-     "dir": "canvas-test7-beasts",
-     "glob": "wolves-*",
-     "pack": "Test 7",
-     "stage": "beasts"
+      "id": "sheep-face",
+      "class": "portrait spread across a small head",
+      "textures": [
+        "minecraft:entity/sheep/sheep",
+        "minecraft:entity/sheep/sheep_fur"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-test6-mobs",
+          "glob": "*",
+          "pack": "Test 6",
+          "stage": "mobs"
+        },
+        {
+          "dir": "canvas-test7-mobs",
+          "glob": "*",
+          "pack": "Test 7",
+          "stage": "mobs"
+        }
+      ],
+      "gaps": [
+        "the half-faced black sheep was shot only by the owner (Test 5); no McBotty capture of the defective version"
+      ]
+    },
+    {
+      "id": "stray-skull",
+      "class": "face painted across head sides",
+      "textures": [
+        "minecraft:entity/skeleton/stray"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-test6-mobs",
+          "glob": "undead-*",
+          "pack": "Test 6",
+          "stage": "mobs"
+        },
+        {
+          "dir": "canvas-test7-mobs",
+          "glob": "undead-*",
+          "pack": "Test 7",
+          "stage": "mobs"
+        }
+      ]
+    },
+    {
+      "id": "skeleton-head-bottom",
+      "class": "stray colour on an unseen face",
+      "textures": [
+        "minecraft:entity/skeleton/skeleton"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-test6-mobs",
+          "glob": "undead-*",
+          "pack": "Test 6",
+          "stage": "mobs"
+        },
+        {
+          "dir": "canvas-test7-mobs",
+          "glob": "undead-*",
+          "pack": "Test 7",
+          "stage": "mobs"
+        }
+      ]
+    },
+    {
+      "id": "eyes-glow",
+      "class": "additive layer lit by colour under clear texels",
+      "textures": [
+        "minecraft:entity/enderdragon/dragon_eyes",
+        "minecraft:entity/phantom_eyes",
+        "minecraft:entity/enderman/enderman_eyes"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "recreate": "unblackened",
+      "captures": [
+        {
+          "dir": "canvas-test6-bosses",
+          "glob": "*",
+          "pack": "Test 6 build before clear texels were blackened",
+          "stage": "bosses"
+        },
+        {
+          "dir": "canvas-test6-bosses2",
+          "glob": "*",
+          "pack": "Test 6 build, re-shoot after the fix",
+          "stage": "bosses"
+        },
+        {
+          "dir": "canvas-test6-bosses3",
+          "glob": "*",
+          "pack": "Test 6 build, re-shoot after the fix",
+          "stage": "bosses"
+        }
+      ],
+      "gaps": [
+        "the shipped defective eyes files were overwritten by the rebuilt pack; recreated from the live masters"
+      ]
+    },
+    {
+      "id": "fire-frames",
+      "class": "animation frame faults (pink tongues, clipped tops)",
+      "textures": [
+        "minecraft:block/fire_0@16",
+        "minecraft:block/fire_0@17",
+        "minecraft:block/fire_0@18",
+        "minecraft:block/fire_0@19",
+        "minecraft:block/fire_1@12",
+        "minecraft:block/fire_1@13",
+        "minecraft:block/fire_1@14",
+        "minecraft:block/fire_1@15",
+        "minecraft:block/fire_1@16",
+        "minecraft:block/fire_1@17",
+        "minecraft:block/fire_1@18",
+        "minecraft:block/fire_1@19",
+        "minecraft:block/fire_1@20",
+        "minecraft:block/fire_1@21",
+        "minecraft:block/fire_1@22",
+        "minecraft:block/fire_1@23",
+        "minecraft:block/fire_1@24",
+        "minecraft:block/fire_1@25",
+        "minecraft:block/fire_1@26",
+        "minecraft:block/fire_1@27",
+        "minecraft:block/fire_1@28",
+        "minecraft:block/fire_1@29",
+        "minecraft:block/fire_1@30",
+        "minecraft:block/fire_1@31"
+      ],
+      "packed": [
+        "minecraft:block/fire_0",
+        "minecraft:block/fire_1"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "alpha": true,
+      "captures": [
+        {
+          "dir": "canvas-anim",
+          "glob": "*",
+          "pack": "Test 5 build with first painted animations",
+          "stage": "animated"
+        },
+        {
+          "dir": "canvas-test6-anim",
+          "glob": "*",
+          "pack": "Test 6",
+          "stage": "animated"
+        },
+        {
+          "dir": "canvas-test7-anim",
+          "glob": "*",
+          "pack": "Test 7",
+          "stage": "animated"
+        }
+      ],
+      "gaps": [
+        "frames shot three at a time a quarter second apart; no capture across the loop's wrap yet"
+      ]
+    },
+    {
+      "id": "skeleton-horse-alpha",
+      "class": "cutout from upscaled game alpha vs painted contour (unresolved)",
+      "textures": [
+        "minecraft:entity/horse/horse_skeleton"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "alpha": true,
+      "captures": [
+        {
+          "dir": "canvas-test6",
+          "glob": "horses-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test6-turned",
+          "glob": "horses-*",
+          "pack": "Test 6",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "horses-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        }
+      ],
+      "external": [
+        {
+          "ref": "dev-play/evidence/504-horse-alpha",
+          "path": "docs/evidence/copper-canvas/Horse-Edge-Comparison.png",
+          "note": "Lumina's reconstruction from the owner's monitor photo; no UV registration or in-game result"
+        }
+      ],
+      "gaps": [
+        "no contrasting-background McBotty capture yet"
+      ]
+    },
+    {
+      "id": "fringe-despill",
+      "class": "edge tint and stepped cutout after despill (unresolved)",
+      "textures": [
+        "create:item/wheat_flour",
+        "minecraft:item/spyglass_model",
+        "minecraft:block/warped_trapdoor",
+        "create:block/palettes/warped_window"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "alpha": true,
+      "candidates": {
+        "post-despill-dec25": "D:/Copperline Assets/Copper-and-Canvas/benchmark/build-dec25-postdespill"
+      },
+      "gaps": [
+        "no in-game or inventory capture of either variant yet"
+      ]
+    },
+    {
+      "id": "anatomy-repairs-dec25",
+      "class": "painted duplicates of modelled parts (masked repairs, Dec 25)",
+      "textures": [
+        "minecraft:entity/llama/brown",
+        "minecraft:entity/llama/creamy",
+        "minecraft:entity/llama/gray",
+        "minecraft:entity/llama/white",
+        "minecraft:entity/horse/horse_black",
+        "minecraft:entity/horse/horse_brown",
+        "minecraft:entity/horse/horse_chestnut",
+        "minecraft:entity/horse/horse_creamy",
+        "minecraft:entity/horse/horse_darkbrown",
+        "minecraft:entity/horse/horse_gray",
+        "minecraft:entity/horse/horse_white",
+        "minecraft:entity/horse/horse_zombie",
+        "minecraft:entity/horse/donkey",
+        "minecraft:entity/horse/mule",
+        "minecraft:entity/axolotl/axolotl_cyan",
+        "minecraft:entity/axolotl/axolotl_gold",
+        "minecraft:entity/axolotl/axolotl_lucy",
+        "minecraft:entity/bear/polarbear",
+        "minecraft:entity/fish/cod",
+        "minecraft:entity/piglin/piglin",
+        "minecraft:entity/piglin/piglin_brute"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "big-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "horses-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "water-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "nether-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test7-beasts",
+          "glob": "small-*",
+          "pack": "Test 7",
+          "stage": "beasts"
+        }
+      ],
+      "gaps": [
+        "no capture of the repaired versions yet"
+      ]
+    },
+    {
+      "id": "coverage-repairs-dec25",
+      "class": "faults found in the coverage review (masked repairs, Dec 25)",
+      "textures": [
+        "minecraft:block/cocoa_stage0",
+        "minecraft:block/cocoa_stage1",
+        "minecraft:block/cocoa_stage2",
+        "minecraft:block/potted_azalea_bush_plant",
+        "minecraft:block/potted_flowering_azalea_bush_plant",
+        "minecraft:block/potted_flowering_azalea_bush_top",
+        "minecraft:block/pitcher_crop_bottom"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "alpha": true,
+      "gaps": [
+        "no in-game capture yet"
+      ]
+    },
+    {
+      "id": "controls-owner-approved",
+      "class": "negative controls: owner-reviewed paintings",
+      "textures": [
+        "minecraft:block/bamboo_stalk"
+      ],
+      "editions": [
+        "canvas-64-test5",
+        "canvas-64-test6",
+        "canvas-64-test7"
+      ],
+      "gaps": [
+        "the owner approved the Test 4b bamboo by name; no other painting carries an explicit owner approval that still stands (the wolf and camel fronts' approval does not extend to the ear and muzzle defects)",
+        "the tamed wolf's red collar control is in the wolf-ears captures (black wolf, owned, CollarColor 14); modelled ears are in each wolf's game.png"
+      ]
+    },
+    {
+      "id": "cutout-pilot-dec25",
+      "class": "artwork-derived transparency inside a one-texel band (opt-in pilot, Dec 25)",
+      "textures": [
+        "minecraft:entity/horse/horse_skeleton",
+        "minecraft:block/fire_0",
+        "minecraft:block/fire_1",
+        "create:item/wheat_flour",
+        "minecraft:item/spyglass_model",
+        "minecraft:block/warped_trapdoor"
+      ],
+      "editions": [
+        "canvas-64-test7",
+        "canvas-64-test8"
+      ],
+      "alpha": true,
+      "candidates": {
+        "pilot-base": "D:/Copperline Assets/Copper-and-Canvas/editions/pilot-cutout-base",
+        "pilot-candidate-1": "D:/Copperline Assets/Copper-and-Canvas/editions/pilot-cutout-candidate",
+        "pilot-candidate-2": "D:/Copperline Assets/Copper-and-Canvas/editions/pilot-cutout-candidate2",
+        "pilot-candidate-3-rejected": "D:/Copperline Assets/Copper-and-Canvas/editions/pilot-cutout-candidate3"
+      },
+      "captures": [
+        {
+          "dir": "cutout-base",
+          "glob": "undead-horses-*",
+          "pack": "Test 7 + pilot-cutout-base",
+          "stage": "pilot backdrops"
+        },
+        {
+          "dir": "cutout-base",
+          "glob": "cutouts-*",
+          "pack": "Test 7 + pilot-cutout-base",
+          "stage": "pilot backdrops"
+        },
+        {
+          "dir": "cutout-candidate",
+          "glob": "undead-horses-*",
+          "pack": "Test 7 + pilot-cutout-candidate",
+          "stage": "pilot backdrops"
+        },
+        {
+          "dir": "cutout-candidate",
+          "glob": "cutouts-*",
+          "pack": "Test 7 + pilot-cutout-candidate",
+          "stage": "pilot backdrops"
+        },
+        {
+          "dir": "cutout-candidate2",
+          "glob": "undead-horses-*",
+          "pack": "Test 8 + pilot-cutout-candidate2",
+          "stage": "pilot backdrops"
+        },
+        {
+          "dir": "cutout-candidate2",
+          "glob": "cutouts-*",
+          "pack": "Test 8 + pilot-cutout-candidate2",
+          "stage": "pilot backdrops"
+        }
+      ],
+      "gaps": [
+        "no blind independent review of the candidates; flour, trapdoor and spyglass stay unresolved until one is run",
+        "fire captured at four matched frames, not the full 32-step loop"
+      ]
     }
-   ],
-   "gaps": [
-    "no McBotty capture yet of the live (front-ear repaired) versions: Test 8 pass pending",
-    "the owner's own playtest views (monitor photos) are not in the library"
-   ]
-  },
-  {
-   "id": "cat-head-sides",
-   "class": "painted duplicate of a modelled part (ears on head sides)",
-   "textures": [
-    "minecraft:entity/cat/ocelot",
-    "minecraft:entity/cat/red",
-    "minecraft:entity/cat/tabby",
-    "minecraft:entity/cat/british_shorthair",
-    "minecraft:entity/cat/siamese",
-    "minecraft:entity/cat/black"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "captures": [
-    {
-     "dir": "canvas-test6",
-     "glob": "cats-*",
-     "pack": "Test 6",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test6-turned",
-     "glob": "cats-*",
-     "pack": "Test 6",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "cats-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    }
-   ]
-  },
-  {
-   "id": "camel-face",
-   "class": "misplaced facial artwork / tack",
-   "textures": [
-    "minecraft:entity/camel/camel"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "captures": [
-    {
-     "dir": "canvas-test6",
-     "glob": "big-*",
-     "pack": "Test 6",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test6-turned",
-     "glob": "big-*",
-     "pack": "Test 6",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test6-babies",
-     "glob": "big-*",
-     "pack": "Test 6",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "big-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    }
-   ],
-   "gaps": [
-    "no capture of the live (repaired) camel yet"
-   ]
-  },
-  {
-   "id": "sheep-face",
-   "class": "portrait spread across a small head",
-   "textures": [
-    "minecraft:entity/sheep/sheep",
-    "minecraft:entity/sheep/sheep_fur"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "captures": [
-    {
-     "dir": "canvas-test6-mobs",
-     "glob": "*",
-     "pack": "Test 6",
-     "stage": "mobs"
-    },
-    {
-     "dir": "canvas-test7-mobs",
-     "glob": "*",
-     "pack": "Test 7",
-     "stage": "mobs"
-    }
-   ],
-   "gaps": [
-    "the half-faced black sheep was shot only by the owner (Test 5); no McBotty capture of the defective version"
-   ]
-  },
-  {
-   "id": "stray-skull",
-   "class": "face painted across head sides",
-   "textures": [
-    "minecraft:entity/skeleton/stray"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "captures": [
-    {
-     "dir": "canvas-test6-mobs",
-     "glob": "undead-*",
-     "pack": "Test 6",
-     "stage": "mobs"
-    },
-    {
-     "dir": "canvas-test7-mobs",
-     "glob": "undead-*",
-     "pack": "Test 7",
-     "stage": "mobs"
-    }
-   ]
-  },
-  {
-   "id": "skeleton-head-bottom",
-   "class": "stray colour on an unseen face",
-   "textures": [
-    "minecraft:entity/skeleton/skeleton"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "captures": [
-    {
-     "dir": "canvas-test6-mobs",
-     "glob": "undead-*",
-     "pack": "Test 6",
-     "stage": "mobs"
-    },
-    {
-     "dir": "canvas-test7-mobs",
-     "glob": "undead-*",
-     "pack": "Test 7",
-     "stage": "mobs"
-    }
-   ]
-  },
-  {
-   "id": "eyes-glow",
-   "class": "additive layer lit by colour under clear texels",
-   "textures": [
-    "minecraft:entity/enderdragon/dragon_eyes",
-    "minecraft:entity/phantom_eyes",
-    "minecraft:entity/enderman/enderman_eyes"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "recreate": "unblackened",
-   "captures": [
-    {
-     "dir": "canvas-test6-bosses",
-     "glob": "*",
-     "pack": "Test 6 build before clear texels were blackened",
-     "stage": "bosses"
-    },
-    {
-     "dir": "canvas-test6-bosses2",
-     "glob": "*",
-     "pack": "Test 6 build, re-shoot after the fix",
-     "stage": "bosses"
-    },
-    {
-     "dir": "canvas-test6-bosses3",
-     "glob": "*",
-     "pack": "Test 6 build, re-shoot after the fix",
-     "stage": "bosses"
-    }
-   ],
-   "gaps": [
-    "the shipped defective eyes files were overwritten by the rebuilt pack; recreated from the live masters"
-   ]
-  },
-  {
-   "id": "fire-frames",
-   "class": "animation frame faults (pink tongues, clipped tops)",
-   "textures": [
-    "minecraft:block/fire_0@16",
-    "minecraft:block/fire_0@17",
-    "minecraft:block/fire_0@18",
-    "minecraft:block/fire_0@19",
-    "minecraft:block/fire_1@12",
-    "minecraft:block/fire_1@13",
-    "minecraft:block/fire_1@14",
-    "minecraft:block/fire_1@15",
-    "minecraft:block/fire_1@16",
-    "minecraft:block/fire_1@17",
-    "minecraft:block/fire_1@18",
-    "minecraft:block/fire_1@19",
-    "minecraft:block/fire_1@20",
-    "minecraft:block/fire_1@21",
-    "minecraft:block/fire_1@22",
-    "minecraft:block/fire_1@23",
-    "minecraft:block/fire_1@24",
-    "minecraft:block/fire_1@25",
-    "minecraft:block/fire_1@26",
-    "minecraft:block/fire_1@27",
-    "minecraft:block/fire_1@28",
-    "minecraft:block/fire_1@29",
-    "minecraft:block/fire_1@30",
-    "minecraft:block/fire_1@31"
-   ],
-   "packed": [
-    "minecraft:block/fire_0",
-    "minecraft:block/fire_1"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "alpha": true,
-   "captures": [
-    {
-     "dir": "canvas-anim",
-     "glob": "*",
-     "pack": "Test 5 build with first painted animations",
-     "stage": "animated"
-    },
-    {
-     "dir": "canvas-test6-anim",
-     "glob": "*",
-     "pack": "Test 6",
-     "stage": "animated"
-    },
-    {
-     "dir": "canvas-test7-anim",
-     "glob": "*",
-     "pack": "Test 7",
-     "stage": "animated"
-    }
-   ],
-   "gaps": [
-    "frames shot three at a time a quarter second apart; no capture across the loop's wrap yet"
-   ]
-  },
-  {
-   "id": "skeleton-horse-alpha",
-   "class": "cutout from upscaled game alpha vs painted contour (unresolved)",
-   "textures": [
-    "minecraft:entity/horse/horse_skeleton"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "alpha": true,
-   "captures": [
-    {
-     "dir": "canvas-test6",
-     "glob": "horses-*",
-     "pack": "Test 6",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test6-turned",
-     "glob": "horses-*",
-     "pack": "Test 6",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "horses-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    }
-   ],
-   "external": [
-    {
-     "ref": "dev-play/evidence/504-horse-alpha",
-     "path": "docs/evidence/copper-canvas/Horse-Edge-Comparison.png",
-     "note": "Lumina's reconstruction from the owner's monitor photo; no UV registration or in-game result"
-    }
-   ],
-   "gaps": [
-    "no contrasting-background McBotty capture yet"
-   ]
-  },
-  {
-   "id": "fringe-despill",
-   "class": "edge tint and stepped cutout after despill (unresolved)",
-   "textures": [
-    "create:item/wheat_flour",
-    "minecraft:item/spyglass_model",
-    "minecraft:block/warped_trapdoor",
-    "create:block/palettes/warped_window"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "alpha": true,
-   "candidates": {
-    "post-despill-dec25": "D:/Copperline Assets/Copper-and-Canvas/benchmark/build-dec25-postdespill"
-   },
-   "gaps": [
-    "no in-game or inventory capture of either variant yet"
-   ]
-  },
-  {
-   "id": "anatomy-repairs-dec25",
-   "class": "painted duplicates of modelled parts (masked repairs, Dec 25)",
-   "textures": [
-    "minecraft:entity/llama/brown",
-    "minecraft:entity/llama/creamy",
-    "minecraft:entity/llama/gray",
-    "minecraft:entity/llama/white",
-    "minecraft:entity/horse/horse_black",
-    "minecraft:entity/horse/horse_brown",
-    "minecraft:entity/horse/horse_chestnut",
-    "minecraft:entity/horse/horse_creamy",
-    "minecraft:entity/horse/horse_darkbrown",
-    "minecraft:entity/horse/horse_gray",
-    "minecraft:entity/horse/horse_white",
-    "minecraft:entity/horse/horse_zombie",
-    "minecraft:entity/horse/donkey",
-    "minecraft:entity/horse/mule",
-    "minecraft:entity/axolotl/axolotl_cyan",
-    "minecraft:entity/axolotl/axolotl_gold",
-    "minecraft:entity/axolotl/axolotl_lucy",
-    "minecraft:entity/bear/polarbear",
-    "minecraft:entity/fish/cod",
-    "minecraft:entity/piglin/piglin",
-    "minecraft:entity/piglin/piglin_brute"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "captures": [
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "big-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "horses-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "water-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "nether-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    },
-    {
-     "dir": "canvas-test7-beasts",
-     "glob": "small-*",
-     "pack": "Test 7",
-     "stage": "beasts"
-    }
-   ],
-   "gaps": [
-    "no capture of the repaired versions yet"
-   ]
-  },
-  {
-   "id": "coverage-repairs-dec25",
-   "class": "faults found in the coverage review (masked repairs, Dec 25)",
-   "textures": [
-    "minecraft:block/cocoa_stage0",
-    "minecraft:block/cocoa_stage1",
-    "minecraft:block/cocoa_stage2",
-    "minecraft:block/potted_azalea_bush_plant",
-    "minecraft:block/potted_flowering_azalea_bush_plant",
-    "minecraft:block/potted_flowering_azalea_bush_top",
-    "minecraft:block/pitcher_crop_bottom"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "alpha": true,
-   "gaps": [
-    "no in-game capture yet"
-   ]
-  },
-  {
-   "id": "controls-owner-approved",
-   "class": "negative controls: owner-reviewed paintings",
-   "textures": [
-    "minecraft:block/bamboo_stalk"
-   ],
-   "editions": [
-    "canvas-64-test5",
-    "canvas-64-test6",
-    "canvas-64-test7"
-   ],
-   "gaps": [
-    "the owner approved the Test 4b bamboo by name; no other painting carries an explicit owner approval that still stands (the wolf and camel fronts' approval does not extend to the ear and muzzle defects)",
-    "the tamed wolf's red collar control is in the wolf-ears captures (black wolf, owned, CollarColor 14); modelled ears are in each wolf's game.png"
-   ]
-  }
- ]
+  ]
 }

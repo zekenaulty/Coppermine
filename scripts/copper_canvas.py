@@ -1455,6 +1455,8 @@ def light_strip(resource, record, painting, sources, size, out, roll=False, pain
         start = rolled(first, dx, dy, still, 1)
         lit = guides.state_variant(moved, start, frame, 1.0 if resource in SOFT_LIGHT else 1 / 6).convert("RGBA")
         lit.putalpha(frame.getchannel("A").resize((width, height), Image.NEAREST))
+        if resource in FRINGE_FIX:  # guide pink left in the painting, cleared in every frame alike
+            lit = guides.despill(lit, rounds=16, mask=guides.guide_pink)
         strip.paste(lit, (0, n * height))
     return write_strip(resource, [strip.crop((0, n * height, width, (n + 1) * height)) for n in range(len(frames))],
                        sources, out, width / first.width)
@@ -1594,16 +1596,50 @@ def identical(one, other):
     return one.size == other.size and one.convert("RGBA").tobytes() == other.convert("RGBA").tobytes()
 
 
-def edition(image, record, size, source):
+# Textures whose cutout the pack may take from the painting (guides.painted_cutout), only with pack --cutout-pilot:
+# an opt-in trial (#504) until in-game evidence says it should apply more widely.
+CUTOUT_PILOT = {"minecraft:entity/horse/horse_skeleton", "minecraft:block/fire_0", "minecraft:block/fire_1",
+                "create:item/wheat_flour", "minecraft:item/spyglass_model", "minecraft:block/warped_trapdoor"}
+CUTOUT = {"on": False, "report": {}}
+
+
+def edition(image, record, size, source, resource=None):
     """One master at one size. Sizes up to 128 get a light sharpening so forms read at game distance."""
     if record.get("sprite") and image.mode == "RGBA":  # cut to its own painted outline
         return guides.sprite_edition(image, size)
     rgb = canvas.shrink(image.convert("RGB"), size, wrap=record["wrap"])
     if size <= 128:
         rgb = rgb.filter(ImageFilter.UnsharpMask(radius=0.8 if size <= 32 else 1.0, percent=70, threshold=1))
-    if record.get("alpha") and source is not None:
-        return guides.apply_alpha(rgb, source, size)
-    return rgb
+    if not (record.get("alpha") and source is not None):
+        return rgb
+    shipped = guides.apply_alpha(rgb, source, size)
+    if CUTOUT["on"] and resource and resource.split("@")[0] in CUTOUT_PILOT:
+        report = {}
+        faces = None
+        if entity_uv.is_entity(resource):
+            rigs = entity_uv.load()
+            rig_list, *_ = entity_uv.match(resource, source.convert("RGBA"), rigs)
+            sx = sy = 1.0
+            faces = []
+            for rig in rig_list or []:
+                rw, rh = rigs[rig]["size"]
+                sx, sy = source.width / rw, source.height / rh
+                faces += [(round(x0 * sx), round(y0 * sy), round(x1 * sx), round(y1 * sy))
+                          for _part, _cube, _face, (x0, y0, x1, y1) in rigs[rig]["faces"]]
+            report["faces"] = len(faces)
+        alpha = guides.painted_cutout(image, source, report=report, faces=faces or None)
+        cut = guides.cutout_edition(image, alpha, size)
+        # Only the band round the game's edge may change (plus the resize kernel's reach): every other pixel stays
+        # byte-identical to the ordinary edition.
+        game = np.asarray(shipped.getchannel("A")) >= 128
+        frame_width = source.width
+        near = guides._box(game, int(np.ceil(size / frame_width)) + 2)
+        zone = (near > 1e-9) & (near < 1 - 1e-9)
+        out = np.where(zone[..., None], np.asarray(cut), np.asarray(shipped))
+        report["changed_outside_band"] = int((np.asarray(shipped) != out).any(-1)[~zone].sum())
+        CUTOUT["report"][resource] = report
+        return Image.fromarray(out.astype(np.uint8), "RGBA")
+    return shipped
 
 
 def painting(resource, library, sources, recolored, depth=0):
@@ -1679,7 +1715,7 @@ MARKS = {f"minecraft:item/light_{n:02d}": ((238, 190, 70), (82, 80, 78)) for n i
 TRUNKS = {"minecraft:block/potted_azalea_bush_plant": 10, "minecraft:block/potted_flowering_azalea_bush_plant": 10}
 # Guide magenta left in a few textures, outside despill's hue test: the warped window's glass strokes and trapdoor's
 # hole edges, the flour's underside, the spyglass's cap. Refilled from their neighbours in the edition (guide_pink).
-FRINGE_FIX = {"minecraft:block/warped_trapdoor", "create:block/palettes/warped_window",
+FRINGE_FIX = {"minecraft:block/sculk_vein", "minecraft:block/warped_trapdoor", "create:block/palettes/warped_window",
               "create:block/palettes/warped_window_connected", "create:item/wheat_flour", "minecraft:item/spyglass_model"}
 
 
@@ -1858,6 +1894,7 @@ def write_alternates(out, size, library, sources, path=ALTERNATES):
 def pack(args):
     library, sources = canvas.Library(), Sources()
     out = Path(args.out)
+    CUTOUT.update(on=bool(getattr(args, "cutout_pilot", False)), report={})
     written = 0
     skipped = []
     variants = {} if getattr(args, "no_variants", False) else variant_bases(library, sources)
@@ -1893,7 +1930,7 @@ def pack(args):
         width = source.width * args.size // 16
         if "gui/title/background/" in resource:
             width = 512 if args.size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
-        image = edition(drawn, record, width, source)
+        image = edition(drawn, record, width, source, resource)
         if resource in FRINGE_FIX:
             image = guides.despill(image, rounds=16, mask=guides.guide_pink)
         if resource in MARKS:
@@ -1954,7 +1991,7 @@ def pack(args):
         for n in range(len(frames)):
             path = paths[n] if paths[n].is_file() else paths[order[0]]  # a frame the timeline never shows
             record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
-            built.append(edition(Image.open(path), record, width, frames[n]).convert("RGBA"))
+            built.append(edition(Image.open(path), record, width, frames[n], f"{texture}@{n:02d}").convert("RGBA"))
         write_strip(texture, built, sources, out, width / frames[0].width)
         written += 1
     for target_name, base_name in ROLL_FRAMES.items():
@@ -2045,6 +2082,11 @@ def pack(args):
     print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
           + (f" ({len(variants)} variants share their family's painting)" if variants else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
+    if CUTOUT["report"]:  # the transparency pilot's own record: what changed and what it left to the game
+        (out / "cutout-pilot.json").write_text(json.dumps(CUTOUT["report"], indent=1) + "\n", encoding="utf-8")
+        flagged = sum(len(r["flags"]) for r in CUTOUT["report"].values())
+        print(f"cutout pilot: {len(CUTOUT['report'])} masters cut from their paintings; {flagged} openings or pieces "
+              "left to the game's alpha (see cutout-pilot.json)")
     cleared = blacken_clear(out)
     if cleared:
         print(f"{cleared} textures had colour under clear texels; now black")
@@ -2205,6 +2247,8 @@ def main(argv=None):
     p.add_argument("--alternates-addon", action="store_true", help="instead: write only the weighted alternatives of "
                    "alternates.json, with their models and blockstates, as an add-on pack to place above the main one")
     p.add_argument("--zip", metavar="FILE", help="also write the finished pack as this resource-pack ZIP")
+    p.add_argument("--cutout-pilot", action="store_true", help="opt-in trial: take the cutouts of CUTOUT_PILOT's "
+                   "textures from their paintings (guides.painted_cutout) instead of the game's enlarged alpha")
     p = sub.add_parser("review")
     p.add_argument("out")
     p.add_argument("--only", nargs="+")

@@ -159,6 +159,147 @@ def sprite_cover(master, source):
     return float(painted.sum() / max(game.sum(), 1))
 
 
+def _box(a, r):
+    """Mean over a (2r+1)-square window, edges clamped, by summed-area tables; A is 2D or HxWxC."""
+    a = np.asarray(a, dtype=np.float64)
+    if r <= 0:
+        return a
+    s = np.pad(a, [(r + 1, r), (r + 1, r)] + [(0, 0)] * (a.ndim - 2), mode="edge").cumsum(0).cumsum(1)
+    n = 2 * r + 1
+    return (s[n:, n:] - s[:-n, n:] - s[n:, :-n] + s[:-n, :-n]) / (n * n)
+
+
+def _components(mask):
+    """(labels, count): the 4-connected regions of a small boolean grid (game texels), numbered from 1."""
+    labels = np.zeros(mask.shape, np.int32)
+    count = 0
+    for y, x in zip(*np.nonzero(mask)):
+        if labels[y, x]:
+            continue
+        count += 1
+        labels[y, x] = count
+        stack = [(y, x)]
+        while stack:
+            cy, cx = stack.pop()
+            for ny, nx in ((cy + 1, cx), (cy - 1, cx), (cy, cx + 1), (cy, cx - 1)):
+                if 0 <= ny < mask.shape[0] and 0 <= nx < mask.shape[1] and mask[ny, nx] and not labels[ny, nx]:
+                    labels[ny, nx] = count
+                    stack.append((ny, nx))
+    return labels, count
+
+
+def _grow(seeds, within, steps):
+    """SEEDS grown 4-connectedly through WITHIN, at most STEPS pixels."""
+    flood = seeds & within if within is not None else seeds.copy()
+    flood |= seeds
+    for _ in range(steps):
+        grown = flood.copy()
+        grown[1:] |= flood[:-1]
+        grown[:-1] |= flood[1:]
+        grown[:, 1:] |= flood[:, :-1]
+        grown[:, :-1] |= flood[:, 1:]
+        grown &= within | seeds
+        if (grown == flood).all():
+            break
+        flood = grown
+    return flood
+
+
+def painted_cutout(master, source, band=1.0, limit=0.5, report=None, faces=None):
+    """A cutout taken from the painting itself (#504 transparency pilot): bool alpha at the master's size.
+
+    The game's alpha, enlarged nearest-neighbour, steps every texel; the painted shape follows its own contour, so
+    guide ground inside the steps stays opaque (a mauve band under the flour) and paint past them is cut (bone,
+    flame tips). Inside a band BAND texels wide around the game's edge, the ground (flat and smooth: the guide colour
+    and the soft glow the model paints round its subject) is flood-filled from ground pixels and stopped by texture
+    (painted material and its outline); the rest of the band is material. Outside the band the game's alpha is kept
+    exactly. A game opening the result would mostly close, or a solid piece it would mostly open, keeps the game's
+    alpha and is flagged in REPORT: that is a disagreement about the model, not its edge (an RGB repair's job)."""
+    m = np.asarray(master.convert("RGBA"), dtype=np.float64)
+    h, w = m.shape[:2]
+    frame = source.crop((0, 0, source.width, source.width)) if source.height > source.width else source
+    cell = w / frame.width
+    texels = np.asarray(frame.convert("RGBA").getchannel("A")) >= 128
+    game = np.asarray(Image.fromarray(texels.astype(np.uint8) * 255).resize((w, h), Image.NEAREST)) > 127
+    r = max(1, int(round(band * cell)))
+    near = _box(game, r)
+    zone, far_clear, far_solid = (near > 1e-9) & (near < 1 - 1e-9), near <= 1e-9, near >= 1 - 1e-9
+    lum = m[..., :3] @ np.array([0.299, 0.587, 0.114])
+    k = max(2, int(round(cell / 16)))
+    texture = np.sqrt(np.maximum(_box(lum * lum, k) - _box(lum, k) ** 2, 0))
+    quiet = float(np.percentile(texture[far_clear], 99)) if far_clear.any() else 1.5
+    busy = float(np.percentile(texture[far_solid], 10)) if far_solid.any() else 6.0
+    edge = float(np.sqrt(max(quiet, 0.5) * max(busy, quiet * 1.5)))
+    smooth = texture < edge
+    # Smooth painted material (a warped trapdoor's swirls between its openings) must not let the ground through: a
+    # pixel coloured like the nearby material blocks the flood, while the glow, a blend of ground and material, passes.
+    rgb = m[..., :3]
+    blur = lambda a, s: _box(_box(_box(a, s), s), s)
+
+    def local(weight, s):
+        wsum = blur(weight.astype(np.float64), s)
+        return blur(rgb * weight[..., None], s) / np.maximum(wsum, 1e-6)[..., None], wsum
+
+    ground, reach = local(far_clear, 2 * r)
+    inside, _ = local(~game, r)
+    ground = np.where((reach > 0.02)[..., None], ground, inside)
+    material, _ = local(far_solid if far_solid.any() else game, 2 * r)
+    axis = material - ground
+    span = np.maximum((axis ** 2).sum(-1), 1.0)
+    toward = ((rgb - ground) * axis).sum(-1) / span
+    # Ground-like: a blend of ground and material (the glow), or close to the ground itself. A dark recess painted on
+    # light material (a skeleton horse's black hooves on grey ground) is neither, and stays opaque.
+    off_line = np.sqrt(np.maximum(((rgb - ground) ** 2).sum(-1) - toward ** 2 * span, 0))
+    blend = (toward > -0.1) & (toward < 0.85) & (off_line < 0.5 * np.sqrt(span) + 20)
+    near_ground = np.sqrt(((rgb - ground) ** 2).sum(-1)) < 0.5 * np.sqrt(span) + 12
+    ground_like = smooth & (blend | near_ground)
+    seeds = far_clear | (zone & ~game & ground_like)
+    passable = (zone & ground_like) | seeds
+    flood = _grow(seeds, passable, 4 * r + 8)
+    alpha = np.where(zone, ~flood, game)
+    # Paint the band would add that touches nothing solid (specks on the guide ground) stays clear.
+    alpha &= _grow(far_solid | (game & alpha), alpha, 4 * r + 8) | game
+    if faces is not None:
+        # An entity skin: change nothing outside the model's faces (invisible) or on a face the game leaves wholly
+        # clear (a skeleton horse's mane box: still drawn, so paint closed there floats as a thin line in game).
+        allowed = np.zeros((h, w), bool)
+        for x0, y0, x1, y1 in faces:
+            if texels[y0:y1, x0:x1].any():
+                allowed[int(y0 * cell):int(y1 * cell), int(x0 * cell):int(x1 * cell)] = True
+        alpha = np.where(allowed, alpha, game)
+    flags = []
+    for solid, (labels, count) in ((False, _components(~texels)), (True, _components(texels))):
+        big = np.asarray(Image.fromarray(labels).resize((w, h), Image.NEAREST))
+        for n in range(1, count + 1):
+            part = big == n
+            share = float(((alpha != game) & part).sum()) / max(int(part.sum()), 1)
+            if share >= limit:
+                alpha[part] = game[part]
+                ys, xs = np.nonzero(labels == n)
+                flags.append({"kind": "solid piece mostly opened" if solid else "opening mostly closed",
+                              "texels": [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1],
+                              "share": round(share, 2)})
+    if report is not None:
+        report.update(edge=round(edge, 2), band_px=r, opened=int((game & ~alpha).sum()),
+                      closed=int((~game & alpha).sum()), outside_band_changed=int(((alpha != game) & ~zone).sum()),
+                      flags=flags)
+    return alpha
+
+
+def cutout_edition(master, alpha, size, sharpen=True):
+    """MASTER at SIZE cut by ALPHA (painted_cutout): RGB resized premultiplied by the cutout, so the guide ground
+    never bleeds into the edge, and the cutout taken as each output pixel's covered share, cut at half."""
+    rgba = np.dstack([np.asarray(master.convert("RGB")), alpha.astype(np.uint8) * 255])
+    small = Image.fromarray(rgba, "RGBA").convert("RGBa").resize((size, size), Image.LANCZOS, reducing_gap=3.0)
+    rgb = small.convert("RGBA").convert("RGB")
+    if sharpen and size <= 128:
+        rgb = rgb.filter(ImageFilter.UnsharpMask(radius=0.8 if size <= 32 else 1.0, percent=70, threshold=1))
+    cover = Image.fromarray(alpha.astype(np.uint8) * 255).resize((size, size), Image.BOX)
+    out = rgb.convert("RGBA")
+    out.putalpha(cover.point(lambda v: 255 if v >= 128 else 0))
+    return out
+
+
 def apply_alpha(image, source, size=None):
     """Put the source's own alpha on a painted image, scaled to size with nearest neighbour (texel-exact)."""
     size = size or image.size[0]

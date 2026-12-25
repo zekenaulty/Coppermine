@@ -27,23 +27,24 @@ The README said 182 animated textures; this plan counted 71. The two numbers cou
 
   The conduit wind and the GUI and particle strips stay the game's, like the rest of their categories. The four
   ftbquests textures are quest-book blocks the player rarely sees; they stay the game's until the blocks are painted.
-- **Classified, Dec 25 (80 in all; counted from the pipeline's own tables, `FRAME_SHEETS`, `LIGHT_FRAMES`,
-  `ROLL_FRAMES` and `LIT_FROM`, against the game tree):**
-  - 12 shipped painted. Frame sheets: fire_0, fire_1, water_still. Fixed light: lantern, sea_lantern, prismarine,
-    smoker_front_on. Rolled drums: crusher flutes east and west, quarry_millstone. Lit from idle: washer and exchanger
-    fronts.
-  - 29 fixed-light textures whose first frame is not painted yet: blast_furnace_front_on, campfire_log_lit,
-    soul_campfire_log_lit, crimson_stem, warped_stem, magma, sculk, sculk_vein, sculk_catalyst side and top bloom,
-    soul_lantern, stonecutter_saw, the 12 command block faces, Create saw_reversed, bell_anim,
-    factory_panel_connections_animated and experience_block, and Coppermine item/omni/drive_fixed.
-  - 30 still the game's, waiting on a method:
-    - quarry_roll_active, plus drive_bearing and wrench_cog (their shapes turn).
-    - Create's nine animated fluids: chocolate, milk, potion and tea, still and flowing, and honey flowing (honey's
-      still face does not animate). 32 frames each.
-    - lava_still (20) and lava_flow (16), water_flow (32), soul_fire_0 and soul_fire_1 (32).
-    - campfire_fire and soul_campfire_fire (8), nether_portal (32).
-    - kelp and kelp_plant (20), seagrass (18), tall_seagrass top and bottom (19).
-    - sculk_sensor_tendril active and inactive (16), the two shrieker inner tops (10), respawn_anchor_top (32).
+- **Classified again, Dec 25 afternoon (80 in all; counted from `FRAME_SHEETS`, `LIGHT_FRAMES`, `ROLL_FRAMES`,
+  `LIT_FROM` and `FLOW_FROM` against the game tree, with each texture's master checked):** 52 painted or built from
+  paintings, 19 still the game's, 9 outside the plan.
+  - 3 frame sheets: fire_0, fire_1, water_still.
+  - 32 fixed light, every first frame painted: lantern, sea_lantern, prismarine, smoker_front_on, campfire_log_lit,
+    crimson_stem, warped_stem, magma, sculk, sculk_vein, stonecutter_saw, the 12 command block faces, Create
+    saw_reversed, bell_anim, factory_panel_connections_animated and experience_block, Coppermine item/omni/drive_fixed,
+    and the still fluids lava_still, chocolate_still, milk_still and tea_still (soft light, `SOFT_LIGHT`).
+  - 4 rolled drums: crusher flutes east and west, quarry_millstone, and quarry_roll (rebuilt to repeat every period,
+    `PERIODIC_ROLL`).
+  - 7 lit from their idle state (`LIT_FROM`): washer and exchanger fronts, blast_furnace_front_on, the sculk catalyst's
+    side and top bloom, soul_campfire_log_lit, soul_lantern.
+  - 6 flowing from their still painting (`FLOW_FROM`): water_flow, lava_flow, and Create's chocolate, honey, milk and
+    tea flows. potion_flow waits on potion_still.
+  - 19 still the game's: potion_still and potion_flow (the description read the potion as a bottle, so it was not
+    painted), drive_bearing and wrench_cog (their shapes turn), soul_fire_0 and soul_fire_1, campfire_fire and
+    soul_campfire_fire, nether_portal, kelp and kelp_plant, seagrass, tall_seagrass top and bottom, the sculk sensor's
+    tendrils active and inactive, the two shrieker inner tops, respawn_anchor_top.
   - 9 outside the plan (above).
 
   Nothing is counted twice. Shared frames are inherited, not painted again: the command blocks' faces share one

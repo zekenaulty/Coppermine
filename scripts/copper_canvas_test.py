@@ -1095,6 +1095,43 @@ class PlanTest(unittest.TestCase):
         rgba = np.array([[c + (255,) for c in colours]], dtype=np.uint8)
         self.assertEqual(guides.guide_pink(rgba)[0].tolist(), [True, True, True, True, False, False, False])
 
+    def test_a_painted_cutout_follows_the_painting_inside_the_band_only(self):
+        import numpy as np
+        rng = np.random.default_rng(4)
+        # The game: a 6x6-texel square on a 16x16 texture. The painting (8 px a texel): a textured disc on flat guide
+        # magenta, rounder than the square, so the band round the square's edge should open its corners.
+        game = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        game.paste((200, 180, 140, 255), (5, 5, 11, 11))
+        size = 128
+        yy, xx = np.mgrid[:size, :size]
+        disc = (xx - 64) ** 2 + (yy - 64) ** 2 <= 26 ** 2
+        rgb = np.empty((size, size, 3)); rgb[:] = (211, 43, 211)
+        rgb[disc] = np.clip(np.array([200, 180, 140]) + rng.normal(0, 25, (int(disc.sum()), 3)), 0, 255)
+        alpha = np.asarray(game.getchannel("A").resize((size, size), Image.NEAREST))
+        master = Image.fromarray(np.dstack([rgb, alpha]).astype(np.uint8), "RGBA")
+        report = {}
+        cut = guides.painted_cutout(master, game, report=report)
+        self.assertFalse(cut[42, 42])  # the square's corner, outside the painted disc: opened
+        self.assertTrue(cut[64, 64])  # the middle stays
+        self.assertFalse(cut[5, 5])  # far outside: as the game
+        self.assertEqual(report["outside_band_changed"], 0)
+        edition = guides.cutout_edition(master, cut, 32)
+        self.assertEqual(edition.size, (32, 32))
+        self.assertEqual(edition.getpixel((0, 0))[3], 0)
+
+    def test_a_painted_cutout_keeps_an_opening_the_painting_would_fill(self):
+        import numpy as np
+        game = Image.new("RGBA", (16, 16), (200, 180, 140, 255))
+        game.putpixel((8, 8), (0, 0, 0, 0))  # a one-texel hole the painter painted over
+        rng = np.random.default_rng(5)
+        rgb = np.clip(np.array([200, 180, 140]) + rng.normal(0, 25, (128, 128, 3)), 0, 255)
+        alpha = np.asarray(game.getchannel("A").resize((128, 128), Image.NEAREST))
+        master = Image.fromarray(np.dstack([rgb, alpha]).astype(np.uint8), "RGBA")
+        report = {}
+        cut = guides.painted_cutout(master, game, report=report)
+        self.assertFalse(cut[68, 68])  # the game's hole is kept
+        self.assertEqual([f["kind"] for f in report["flags"]], ["opening mostly closed"])
+
     def test_a_grey_overlay_is_packed_grey(self):
         self.assertIn("minecraft:block/water_overlay", copper_canvas.GREY_OVERLAYS)
         self.assertIn("minecraft:block/destroy_stage_9", copper_canvas.GREY_OVERLAYS)

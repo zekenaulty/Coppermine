@@ -181,6 +181,7 @@ BEASTS = [
     ("water", [("axolotl", "Variant:0"), ("axolotl", "Variant:1"), ("frog", 'variant:"minecraft:warm"'),
                ("frog", 'variant:"minecraft:cold"'), ("tadpole", ""), ("cod", ""), ("pufferfish", "PuffState:2"),
                ("tropical_fish", f"Variant:{1 | 1 << 8 | 1 << 16 | 0 << 24}")]),
+    ("undead-horses", [("skeleton_horse", ""), ("zombie_horse", ""), ("skeleton_horse", "Age:-24000")], 3),
     ("horses", [("horse", "Variant:3"), ("horse", f"Variant:{2 | 1 << 8}"), ("horse", f"Variant:{4 | 3 << 8}"),
                 ("horse", 'Variant:0,body_armor_item:{id:"minecraft:diamond_horse_armor",count:1}'),
                 ("donkey", "ChestedHorse:1b"), ("mule", "")], 3),
@@ -221,6 +222,15 @@ ANIMATED = [
     ("fluids", [(0, "lava", GLASS_RING), (2, "water", GLASS_RING), (4, "create:chocolate", GLASS_RING),
                 (6, "create:honey", GLASS_RING), (8, "command_block[facing=up]", []),
                 (10, "chain_command_block[facing=up]", []), (12, "repeating_command_block[facing=up]", [])]),
+    # Cut-out textures whose edges the pack derives (#504 transparency pilot): fire on its blocks, an open trapdoor
+    # each way, flour in a frame, and a spyglass held by an armor stand (its hand model uses spyglass_model).
+    ("cutouts", [(0, "fire", [(0, -1, 0, "netherrack")]), (2, "soul_fire", [(0, -1, 0, "soul_sand")]),
+                 (4, "warped_trapdoor[open=true,facing=south,half=bottom]", []),
+                 (6, "warped_trapdoor[open=true,facing=north,half=bottom]", []),
+                 (8, "summon minecraft:item_frame {x} {y1} {back} {{Facing:3b,Item:{{id:\"create:wheat_flour\",count:1}}}}", []),
+                 (10, "summon minecraft:armor_stand {x} {y1} {back} {{ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],"
+                      "HandItems:[{{id:\"minecraft:spyglass\",count:1}},{{}}]}}", []),
+                 (12, "warped_trapdoor[open=false,facing=south,half=top]", [])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
           "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}
@@ -233,6 +243,11 @@ def place(state, x, y, z):
 # Poses for the review battery (notes/review-questions.md, Part 2): --turned faces every figure away to show its back,
 # --upside names it Dinnerbone so the game draws it upside down and shows its undersides, --babies asks for the young.
 POSE = {"yaw": 0, "extra": ""}
+# Contrasting backdrops for cut-out checks (#504): each row's back wall in one colour, or a black and white checker.
+# A backdrop shows what is see-through; it cannot alone say what should be. ROWS limits a run to the named rows.
+BACKDROP = {"wall": "smooth_stone", "rows": None}
+WALLS = {"lime": "lime_concrete", "magenta": "magenta_concrete", "black": "black_concrete", "white": "white_concrete",
+         "checker": "white_concrete"}
 
 
 def figure_tags():
@@ -274,18 +289,28 @@ def build_stage(stage):
                 f"fill {x0} {GROUND} {z0} {x1} {GROUND} {z1} minecraft:smooth_stone",
                 f"fill {x0} {top} {z0} {x1} {top} {z1} minecraft:ochre_froglight",
                 f"kill @e[type=!minecraft:player,x={x0},y={GROUND},z={z0},dx={x1 - x0},dy=8,dz={z1 - z0}]"]
-    for index, (_, figures, *spacing) in enumerate(rows):
+    for index, (name, figures, *spacing) in enumerate(rows):
+        if BACKDROP["rows"] and name not in BACKDROP["rows"]:
+            continue
         z = row_z(index)
         step = spacing[0] if spacing else 2
-        commands.append(f"fill {x0} {GROUND + 1} {z - 2} {x1} {top - 1} {z - 2} minecraft:smooth_stone")
+        wall = WALLS.get(BACKDROP["wall"], BACKDROP["wall"])
+        commands.append(f"fill {x0} {GROUND + 1} {z - 2} {x1} {top - 1} {z - 2} minecraft:{wall}")
+        if BACKDROP["wall"] == "checker":
+            commands += [f"setblock {x} {y} {z - 2} minecraft:black_concrete" for x in range(x0, x1 + 1)
+                         for y in range(GROUND + 1, top) if (x + y) % 2 == 0]
         for slot, figure in enumerate(figures):
             if stage in ("blocks", "animated"):
                 dx, state, extras = figure
                 if state.startswith("summon "):  # a hanging entity on the row's back wall (an item frame)
                     commands.append(state.format(x=x0 + 2 + dx, y1=GROUND + 2, back=z - 1))
                     continue
+                # Supports first: soul fire placed before its soul sand goes out at once.
+                below = [e for e in extras if e[1] < 0]
+                commands += [place(extra, x0 + 2 + dx + ex, GROUND + 1 + ey, z + ez) for ex, ey, ez, extra in below]
                 commands.append(place(state, x0 + 2 + dx, GROUND + 1, z))
-                commands += [place(extra, x0 + 2 + dx + ex, GROUND + 1 + ey, z + ez) for ex, ey, ez, extra in extras]
+                commands += [place(extra, x0 + 2 + dx + ex, GROUND + 1 + ey, z + ez)
+                             for ex, ey, ez, extra in extras if (ex, ey, ez, extra) not in below]
             else:
                 commands.append(summon_figure(figure, x0 + 2.5 + slot * step, z + 0.5))
     return commands
@@ -296,12 +321,16 @@ def stage_shots(stage):
     eye = GROUND + 2.1
     shots = []
     for index, (name, figures, *spacing) in enumerate(rows):
+        if BACKDROP["rows"] and name not in BACKDROP["rows"]:
+            continue
         z = row_z(index) + 0.5
         step = spacing[0] if spacing else 2
         mid = x0 + 2.5 + (figures[-1][0] / 2 if stage in ("blocks", "animated") else (len(figures) - 1) * step / 2)
         shots += [(f"{name}-front", (mid, eye, z + 6.3, 180, 8)),
                   (f"{name}-close-left", (x0 + 5.5, eye - 0.3, z + 3.6, 180, 6)),
                   (f"{name}-close-right", (x0 + 13.5, eye - 0.3, z + 3.6, 180, 6))]
+        if BACKDROP["wall"] != "smooth_stone":  # cut-out checks also want an oblique view
+            shots.append((f"{name}-oblique", (x0 - 1.5, eye + 0.8, z + 4.0, 225, 14)))
     return shots
 
 
@@ -402,7 +431,11 @@ def main():
     parser.add_argument("--turned", action="store_true", help="figures face away, to show their backs")
     parser.add_argument("--upside", action="store_true", help="figures named Dinnerbone, drawn upside down")
     parser.add_argument("--babies", action="store_true", help="the young of every mob that has them")
+    parser.add_argument("--backdrop", choices=sorted(WALLS), help="each row's back wall in a contrasting colour")
+    parser.add_argument("--rows", help="only these rows, by name, comma separated (built and shot)")
     args = parser.parse_args()
+    BACKDROP["wall"] = args.backdrop or "smooth_stone"
+    BACKDROP["rows"] = set(args.rows.split(",")) if args.rows else None
     POSE["yaw"] = 180 if args.turned else 0
     POSE["extra"] = ",".join(([r"""CustomName:'"Dinnerbone"'"""] if args.upside else []) +
                              (["Age:-24000", "IsBaby:1b"] if args.babies else []))

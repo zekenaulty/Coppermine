@@ -59,6 +59,7 @@ def inheritance(library, art_root=ROOT / "art-and-assets/copper-canvas"):
     found.update(cc.ROLL_FRAMES)
     found.update(cc.LIT_FROM)
     found.update(cc.FLOW_FROM)
+    found.update({texture: body for texture, (body, _light) in cc.GRAFTS.items()})  # body painting, light grafted
     for texture, count in cc.FRAME_SETS.items():
         found.update({f"{texture}_{n:02d}": f"{texture}_00" for n in range(1, count)})
     return found
