@@ -643,7 +643,7 @@
     "",
     "“The old crushing shed still has both wheels,” Ada wrote. “Bring me a mill sample big enough to weigh. I’ll put your name on the pair.”",
     "Place and run your own Millstone to earn Create’s milling advancement. Collect nine iron fines in one stack or one dry iron pile. Nine dug gravel need just one pass each. A steadily driven mill can work through them while you build the wash stand.",
-    "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone (on Expert and Extreme, check JEI for the Mechanical Crafter’s industrial parts). One craft makes both wheels."
+    "Claim two Crushing Wheels on this card, once per team. For another pair, Create’s recipe uses 21 powered Mechanical Crafters in the shape shown in JEI, with 16 andesite alloy, four planks and one stone (on Expert and Extreme, check JEI for the Mechanical Crafter’s industrial parts). One craft makes both wheels. At 8 RPM the 21 crafters draw 336 SU and a small water wheel supplies 256, so power them with two."
   ],
   "reward.1EB5B3F20484169E.title": "The shed’s matched pair",
   "task.06CC7CB014D14C7B.title": "Earn Create’s mill credit and weigh nine iron fines",
