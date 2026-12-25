@@ -17,7 +17,8 @@ These came up while writing Copperline GameTests in December 2026. Each entry na
 - **Dropped items.** The `ItemEntity(level, x, y, z, stack)` constructor gives the item a random velocity. To check that something wasn't pushed, use the constructor that takes an explicit zero velocity.
 - **Cooldowns.** An item's cooldown is still running right after you use it in a test. Tick the cooldowns, or wait, before asserting on the next action.
 - **Tools that move.** A bench or station can empty the stack it was handed. Capture identity, such as an id component, before the hand-off and compare it afterwards.
-- **Dimensions.** Datapack dimensions (arena, Proving Ground, Underworks and Wilds) load in the GameTest server through the test-only mixin in `coppermine/src/testmixin`. World presets and Hub homes don't. Smoke-test those on the QA server (`-Pcoppermine -PcopperTests runServer`, game directory `runs/coppermine-qa-server`) over loopback RCON: force-load chunks before `execute if block`, then send `stop`.
+- **A saved test world can hide a failure.** Local runs reuse `runs/coppermine-gametest/world`, so a test that builds far from its own room, or in another dimension, can pass on what an earlier run left there. CI always starts fresh. Delete that folder before trusting a local pass (#581).
+- **Dimensions.** Datapack dimensions (arena, Proving Ground, Underworks and Wilds) load in the GameTest server through the test-only mixin in `coppermine/src/testmixin`. It also adds the three Hub home worlds (`home_sky`, `home_stone`, `home_ocean`) from `hub.json`, but the test Overworld is still flat, so `HubContent.isHubWorld` is false. Smoke-test world presets and the Hub itself on the QA server (`-Pcoppermine -PcopperTests runServer`, game directory `runs/coppermine-qa-server`) over loopback RCON: force-load chunks before `execute if block`, then send `stop`.
 
 ## Pinned expectations
 
