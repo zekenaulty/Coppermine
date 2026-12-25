@@ -1187,6 +1187,51 @@ class PlanTest(unittest.TestCase):
             self.assertIs(copper_canvas.seam_fixed("test:block/face", skip, image, source, {"test:block/face"})[0], image)
         self.assertIs(copper_canvas.seam_fixed("test:item/face", record, image, source, set())[0], image)
 
+    def test_a_keyed_glow_moves_only_the_ore_and_a_soft_glow_wraps(self):
+        import numpy as np
+        from art import canvas_guides, tiling
+        rng = np.random.default_rng(6)
+        stone = rng.integers(150, 210, (32, 32, 1)).repeat(3, axis=2)  # light grey stone with bright highlights
+        stone[8:12, 8:12] = (200, 40, 35)  # a redstone gem, darker than the stone's highlights
+        stone[20:23, 24:28] = (190, 35, 30)
+        frames = canvas_guides.glow_frames(Image.fromarray(stone.astype(np.uint8)), "test:block/ore", frames=8,
+                                           key=(220, 30, 30), lo=80, hi=99, groups=85, min_group=4, amplitude=0.2,
+                                           hot=(255, 130, 100))
+        stack = np.stack([np.asarray(f.convert("RGB")).astype(int) for f in frames])
+        moving = (stack.max(0) - stack.min(0)).max(-1) > 0
+        self.assertTrue(moving[8:12, 8:12].any() and moving[20:23, 24:28].any())  # the gems shimmer
+        moving[8:12, 8:12] = moving[20:23, 24:28] = False
+        self.assertFalse(moving.any())  # the grey stone, highlights and all, stays still
+        pits = rng.integers(120, 170, (32, 32, 3))
+        pits[4:8, 4:8], pits[0:3, 29:32] = 30, 30  # dark pits, one across the wrap
+        soul = canvas_guides.glow_frames(Image.fromarray(pits.astype(np.uint8)), "test:block/soul", frames=8,
+                                         key="dark", lo=75, hi=99, groups=88, min_group=4, amplitude=0.22, rise=1.0,
+                                         glow=(35, 145, 165), soften=0.045)
+        a = np.stack([np.asarray(f.convert("RGB")).astype(int) for f in soul])
+        self.assertGreater((a[..., 2] - pits[..., 2]).max(), 10)  # a teal light rises in the pits
+        self.assertTrue((a >= pits).all())  # it only adds light
+        for frame in a:  # and the softened light wraps with the tile: no step across the join beyond its own
+            added = (frame - pits).sum(-1)
+            for lines in (added, added.T):
+                self.assertLessEqual(np.abs(lines[:, 0] - lines[:, -1]).max(), np.abs(np.diff(lines, axis=1)).max() + 1)
+
+    def test_a_sway_stirs_the_blades_but_not_the_field_from_afar(self):
+        import numpy as np
+        from art import canvas_guides, tiling
+        rng = np.random.default_rng(7)
+        still = Image.fromarray(rng.integers(90, 200, (32, 32, 1)).repeat(3, axis=2).astype(np.uint8))
+        frames = canvas_guides.sway_frames(still, "test:block/grass", frames=8)
+        base = np.asarray(still).astype(float)
+        far = np.asarray(still.resize((2, 2), Image.BOX)).astype(float)
+        moved = 0.0
+        for frame in frames:
+            a = np.asarray(frame).astype(int)
+            self.assertEqual(np.ptp(a, axis=-1).max(), 0)  # grey stays grey, for the biome tint
+            self.assertLessEqual(np.abs(np.asarray(frame.resize((2, 2), Image.BOX)).astype(float) - far).max(), 2)
+            moved = max(moved, float(np.abs(a - base).mean()))
+            self.assertEqual(tiling.seam_report(frame)["result"], "pass")
+        self.assertGreater(moved, 3)  # up close the blades do stir
+
     def test_a_rolling_band_wraps_with_the_tile_and_moves(self):
         import numpy as np
         from art import canvas_guides, tiling

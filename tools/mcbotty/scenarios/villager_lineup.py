@@ -241,6 +241,13 @@ ANIMATED = [
                for x, b in ((0, "mossy_cobblestone"), (4, "sponge"), (8, "redstone_ore"))]),
     ("seams2", [(x, b, [(dx, dy, 0, b) for dx in range(3) for dy in range(3) if dx or dy])
                 for x, b in ((0, "stripped_oak_log"), (4, "nether_bricks"), (8, "terracotta"))]),
+    # Glow trial 3 (#504): 3 x 3 walls of every glowing face.
+    ("glow3", [(x, b, [(dx, dy, 0, b) for dx in range(3) for dy in range(3) if dx or dy])
+               for x, b in ((0, "glowstone"), (4, "redstone_block"), (8, "soul_sand"))]),
+    ("ores", [(x, b, [(dx, dy, 0, b) for dx in range(3) for dy in range(3) if dx or dy])
+              for x, b in ((0, "redstone_ore"), (4, "deepslate_redstone_ore"), (8, "nether_gold_ore"))]),
+    ("ores2", [(x, b, [(dx, dy, 0, b) for dx in range(3) for dy in range(3) if dx or dy])
+               for x, b in ((0, "nether_quartz_ore"), (4, "soul_soil"))]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
           "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}

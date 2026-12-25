@@ -1627,17 +1627,38 @@ def seam_fixed(resource, record, image, source, quilt):
 
 
 # Faces the game keeps still, made to glow from their painted stills (guides.glow_frames; pack --glow-addon writes them
-# as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Trial 2, after the
-# owner found trial 1 nearly imperceptible: a band of the material's own light rolls across every block once a loop,
-# wrapping with the tile, so a wall carries long sweeping bands. Glowstone: white-gold crests through crystals that
-# settle to deep amber between them, with a faint per-crystal shimmer (96 frames of 2 ticks: 9.6 s). Redstone block: an
-# orange-red current on the other diagonal (96 frames of 3 ticks: 14.4 s).
-GLOW = {"minecraft:block/glowstone": dict(frames=96, frametime=2, lo=45, hi=97, groups=45, min_group=12,
-                                          amplitude=0.05, band=0.13, gain=0.8, spill=0.3, slant=(1, 1), wobble=0.04,
-                                          hot=(255, 240, 185), dim=(214, 120, 30), dusk=0.35),
-        "minecraft:block/redstone_block": dict(frames=96, frametime=3, lo=25, hi=98, amplitude=0.0, band=0.12,
-                                               gain=0.8, spill=0.5, slant=(1, -1), wobble=0.04, hot=(255, 112, 52),
-                                               dusk=0.25)}
+# as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Trial 3 (owner,
+# Dec 25):
+# - Glowstone keeps trial 2's rolling band of its own light (white-gold crests, deep amber between), sped to 0.75 of
+#   its loop: 72 frames of 2 ticks, 7.2 s.
+# - The redstone block and the ores get trial 1's subtle shimmer instead: each crystal or ore cluster pulses gently on
+#   its own beat. Redstone is found by its red, not its lightness, so grey stone highlights stay still.
+# - Soul sand and soul soil: a faint soul-fire glow wells up in the dark pits, softened so it fades out from them, and
+#   drifts upward through the face.
+# - Grass top: a gust of wind rolls across it (guides.sway_frames): the blade detail leans about a texel and gains a
+#   little contrast as it passes, while the broad shading stays put, so a field seen from afar shows no stripes. It
+#   stays grey, so the biome tint still colours it, and costs one texture however much grass there is.
+GLOW = {
+    "minecraft:block/glowstone": dict(frames=72, frametime=2, lo=45, hi=97, groups=45, min_group=12, amplitude=0.05,
+                                      band=0.13, gain=0.8, spill=0.3, slant=(1, 1), wobble=0.04, hot=(255, 240, 185),
+                                      dim=(214, 120, 30), dusk=0.35),
+    "minecraft:block/redstone_block": dict(frames=32, frametime=2, lo=25, hi=98, groups=45, min_group=10,
+                                           amplitude=0.16, hot=(255, 120, 70)),
+    "minecraft:block/redstone_ore": dict(frames=24, frametime=3, key=(220, 30, 30), lo=80, hi=99, groups=85,
+                                         min_group=4, amplitude=0.2, hot=(255, 130, 100)),
+    "minecraft:block/deepslate_redstone_ore": dict(frames=24, frametime=3, key=(220, 30, 30), lo=80, hi=99, groups=85,
+                                                   min_group=4, amplitude=0.2, hot=(255, 130, 100)),
+    "minecraft:block/nether_gold_ore": dict(frames=24, frametime=3, key=(240, 180, 40), lo=85, hi=99.5, groups=88,
+                                            min_group=4, amplitude=0.2, hot=(255, 240, 170)),
+    "minecraft:block/nether_quartz_ore": dict(frames=24, frametime=3, lo=80, hi=99.5, groups=85, min_group=4,
+                                              amplitude=0.2, hot=(255, 252, 245)),
+    "minecraft:block/soul_sand": dict(frames=48, frametime=3, key="dark", lo=75, hi=99, groups=88, min_group=6,
+                                      amplitude=0.22, rise=1.0, glow=(35, 145, 165), soften=0.045),
+    "minecraft:block/soul_soil": dict(frames=48, frametime=3, key="dark", lo=75, hi=99, groups=88, min_group=6,
+                                      amplitude=0.18, rise=1.0, glow=(35, 145, 165), soften=0.045),
+    "minecraft:block/grass_block_top": dict(sway=True, frames=32, frametime=3, band=0.25, shift=1.0, lift=0.25,
+                                            slant=(1, 1), wobble=0.08),
+}
 # Texel boxes that keep the game's alpha inside a painted cutout. The skeleton horse's muzzle box (upper_mouth, UV
 # 0,25-18,35): its painting fills the side's enclosed hole with a dark recess, closed 43% (under the 50% guard; the
 # mirror hole, 56%, was reverted), which showed in game as a rust patch where the game sees through (#504, Dec 25).
@@ -1980,7 +2001,8 @@ def write_glow(out, size, library, sources, variants):
             continue
         record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         still = still_edition(resource, record, path, library, sources, size, variants)
-        frames = guides.glow_frames(still, resource, **{k: v for k, v in spec.items() if k != "frametime"})
+        make = guides.sway_frames if spec.get("sway") else guides.glow_frames
+        frames = make(still, resource, **{k: v for k, v in spec.items() if k not in ("frametime", "sway")})
         width, height = still.size
         strip = Image.new("RGBA", (width, height * len(frames)))
         for n, frame in enumerate(frames):
@@ -2014,7 +2036,7 @@ def pack(args):
         # A trial: glow for faces the game keeps still, as its own small pack above the main one, so the owner can
         # switch it off and compare (#504).
         written = write_glow(out, args.size, library, sources, variants)
-        description = f"Copper & Canvas {args.name}: glow trial add-on ({args.size}x), above Copper & Canvas"
+        description = f"Copper & Canvas {args.name}: glow and motion trial add-on ({args.size}x), above Copper & Canvas"
         (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
                                                     indent=2), encoding="utf-8")
         print(f"{written} glowing textures at {args.size} px in {out}")

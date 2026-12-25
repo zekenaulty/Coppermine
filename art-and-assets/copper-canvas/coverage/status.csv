@@ -2181,7 +2181,7 @@ minecraft:block/deepslate_emerald_ore,blocks,custom,False,painted,,True,True,Tru
 minecraft:block/deepslate_gold_ore,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,6b1984d646d3b09462fd6d885beb871a765f2a2a1ef9a2294fce9e3e6ff6cb89
 minecraft:block/deepslate_iron_ore,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,692ee733a685a79481ab68d9bace708c31b7a815741f43e582398250f7e4059f
 minecraft:block/deepslate_lapis_ore,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,825436e5db321e4f3cbc24c5fb20c5a8afbc50d466fa11604459cc24ca77bc57
-minecraft:block/deepslate_redstone_ore,blocks,custom,False,painted,,True,True,True,False,False,False,True,False,False,False,0,817dc45ed2683e8c33d08748569a2e4af8d8dbcc8747ce00419f2ff967a951cc
+minecraft:block/deepslate_redstone_ore,blocks,custom,False,painted,,True,True,True,True,False,False,True,False,False,False,0,817dc45ed2683e8c33d08748569a2e4af8d8dbcc8747ce00419f2ff967a951cc
 minecraft:block/deepslate_tiles,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,d541d5705d0c1b0e4b351d00eb6ce2ccb67bd59dc1261193528128858e229ce7
 minecraft:block/deepslate_top,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,03a30e01420fa6b18b9c37a70d43b4a1ff390994f7fda597a9514139550ecf20
 minecraft:block/destroy_stage_0,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,00037f1721dd02432070497c9bd15fc188b6936ec14a4f06b323ebbd25c2ab83
@@ -2269,7 +2269,7 @@ minecraft:block/granite,blocks,custom,False,painted,,True,True,True,False,False,
 minecraft:block/grass_block_side,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,0e20c2c94fe9d2ac1644889fa4170be430f78b89e6423a493cc358b9de801b44
 minecraft:block/grass_block_side_overlay,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,d53a46b45e019d4687ab1190677c650992bbc1d8c0ed5fd6c3ec27bc8e5f48bb
 minecraft:block/grass_block_snow,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,53bcf3b4693062a1ca29a1dedf7740d01dd54bfc4a943e20abb6168dab437bf6
-minecraft:block/grass_block_top,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,1b2064ae5dad154753975dbc1eb9f8a33c17a7766286bbacd874a966e4f0d28d
+minecraft:block/grass_block_top,blocks,custom,False,painted,,True,True,True,True,False,True,False,False,False,False,1,1b2064ae5dad154753975dbc1eb9f8a33c17a7766286bbacd874a966e4f0d28d
 minecraft:block/gravel,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,6b4b4f5f327a692f63d473301d1fb1225beed2d1fe290c2ca35279af10fd5707
 minecraft:block/gray_candle,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,9978bd22653bef1fde85858625e4e5c494dc4a5d463729d4cb0bc4b9358115a5
 minecraft:block/gray_candle_lit,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,c85286ee98a8f0a6d51c3e2d30792d011a7c9a17e6b5d8d85d9d66ca792646d5
@@ -2427,9 +2427,9 @@ minecraft:block/mushroom_stem,blocks,custom,False,painted,,True,True,True,False,
 minecraft:block/mycelium_side,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,c04cca387d145e8d812a174c0f1899b4bfa1962789d26f70500e0a07c0e6a2ce
 minecraft:block/mycelium_top,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,8bf0f99b6c2d76652ddb2d4cfa40384d978ad1bd287e0e54ad4fad656320e9c4
 minecraft:block/nether_bricks,blocks,custom,False,painted,,True,True,True,True,False,False,True,False,False,False,0,52ef96d56fc58a7decf2d77beea886f054678cc690f51fa9393b0cb46f349016
-minecraft:block/nether_gold_ore,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,99f122254f4cf7f87ac6bd1c64d361cfd0bf9a9dc396c08987cd99b42227d66d
+minecraft:block/nether_gold_ore,blocks,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,99f122254f4cf7f87ac6bd1c64d361cfd0bf9a9dc396c08987cd99b42227d66d
 minecraft:block/nether_portal,blocks,fallback,True,game,,False,,False,False,False,False,False,False,False,False,0,
-minecraft:block/nether_quartz_ore,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,06d69362d07e471f0f532898f94c18f6977ab405c5a49d77fa9c9fb98bc0bfcc
+minecraft:block/nether_quartz_ore,blocks,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,06d69362d07e471f0f532898f94c18f6977ab405c5a49d77fa9c9fb98bc0bfcc
 minecraft:block/nether_sprouts,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,f939e535789df2a531ed54e177bddc4cc3682bfa2d747b4727d14c3451f2e607
 minecraft:block/nether_wart_block,blocks,custom,False,painted,,True,True,True,False,False,False,True,False,False,False,0,bcdc337f9b3a2c5b0754096360cff0ad86fe9cad706f7cab09c378b7545a0190
 minecraft:block/nether_wart_stage0,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,0c722d5e607dca9c6dc865db5806be21047730547b8e8c5b59279e0bbfe52e36
@@ -2695,7 +2695,7 @@ minecraft:block/soul_fire_0,blocks,fallback,True,game,,False,,False,False,False,
 minecraft:block/soul_fire_1,blocks,fallback,True,game,,False,,False,False,False,False,False,False,False,False,1,
 minecraft:block/soul_lantern,blocks,custom,True,inherited,minecraft:block/lantern,True,True,False,True,False,False,False,False,True,False,3,3fe561abef7ac79ecb990c1be9cdb598397edb2b2c8b2cd41d22eaf931ff00a5
 minecraft:block/soul_sand,blocks,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,1930760161604f11210dbbdfb5f84825eab3a069d7d079539d116d94e9f8c119
-minecraft:block/soul_soil,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,0f41ab73236a281752ac93c77275bbda78ef7f900220afa36147eaf8c336594f
+minecraft:block/soul_soil,blocks,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,0f41ab73236a281752ac93c77275bbda78ef7f900220afa36147eaf8c336594f
 minecraft:block/soul_torch,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,47265e47896bc6b01b836563e677d5482bf06452e1b89a1df10d74d0b939cecb
 minecraft:block/spawner,blocks,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,0,b0a5e75542ab7838f6c7caac3b52ddcd81d0e3e49c83632dd30a145ff6288c15
 minecraft:block/sponge,blocks,custom,False,painted,,True,True,True,True,False,False,True,False,False,False,0,bc5e23e871e97130361b4b2015fd8ad8084b8c124d025e3d0423bab1b55fb213

@@ -303,3 +303,51 @@ Each of these went wrong on a still texture first; a frame strip multiplies the 
 Each finished texture gets an animated GIF beside its master for review. In McBotty, each method is watched over a
 whole loop at play distance, in daylight and in the dark: flicker on still parts, grain that crawls, seams that open
 between frames, the jump from the last frame to the first, and a lit block switching on and off.
+
+**Glow and motion trial 3 (owner, Dec 25).** The owner liked trial 2's glowstone band but wanted it quicker. The band
+was wrong on the redstone block, which wants trial 1's subtle shimmer, as do the ores. The owner asked me to study
+PureBDcraft's sheets for their effects, light and timing, not to copy them. Delivered as
+`Copper-and-Canvas-64x-Glow-Trial-3.zip` above Test 8.
+
+- **What the study showed** (local only; nothing traced, sent or shown):
+  - **Redstone block:** each crystal facet pulses on one of a few offset beats, about 8 levels, with a still frame.
+  - **Redstone ore:** the gems swell together over 4 s, two frames blended.
+  - **Netherrack, the nether ores, soul soil and crying obsidian:** light flows along the cracks like heat, and ore
+    nuggets stay still.
+  - **Soul sand:** ripples travel through each face.
+  - **Overall:** every effect is quiet, roughly 6 to 9 levels of change for a typical moving texel, and the
+    striking look comes from a whole wall moving together.
+- **Glowstone:** trial 2's band at 0.75 of its loop: 72 frames of 2 ticks, 7.2 s.
+- **Redstone block:** a per-crystal shimmer, 32 frames of 2 ticks.
+- **Redstone ore (both stones):** each gem cluster pulses on its own beat, 24 frames of 3 ticks. Redstone is found by
+  its red (`key`), not its lightness, so grey stone highlights stay still.
+- **Nether gold and nether quartz ore:** a per-nugget glint, 24 frames of 3 ticks.
+- **Soul sand and soul soil:** our paintings have no faces, so these don't borrow the faces idea. A faint soul-fire
+  teal glow wells up in the dark pits (`key="dark"`, `glow`), softened so it fades out from them (`soften`, a
+  gaussian on the torus), and climbs the face (`rise`). 48 frames of 3 ticks. Soul soil is a little fainter.
+- **Grass top** (the owner asked for very subtle, very cheap motion): a gust of wind rolls across the face
+  (`guides.sway_frames`, 32 frames of 3 ticks).
+  - **The design:** the face splits into its broad shading and its blade detail. Under the gust, the detail leans
+    about a texel along the wind and gains a little contrast. The broad shading never moves.
+  - **Why not a brightness sheen:** a first try at most 12 levels lined up into a diagonal corduroy across a field
+    seen from above (`canvas-grass1`). The texture repeats every block, and distance blurs away the blades but keeps
+    a brightness wave. Moving the blades instead keeps each frame's local average, so from afar the field changes by
+    about 1 level and shows no stripes, while up close the blades stir.
+  - **Cost:** it stays grey, so the biome tint still colours it. The game animates the one texture in the atlas, so a
+    whole field costs the same as one block.
+- **Checked in game:** 3 x 3 walls of every face show no seams (`canvas-glow-trial4`), and the grass field is shot
+  from above and low (`canvas-grass2`).
+
+**Where else this could go, once it's proven.** All candidates are faces the game keeps still. Each costs one
+texture, not one per block.
+- **Ore glints:** diamond, emerald, lapis, gold, copper and their deepslate forms. Amethyst and budding amethyst.
+- **Heat:** light flowing through netherrack's cracks, crimson and warped nylium sides, and magma's cracks (the game
+  animates magma, so a redo would replace its frames). Crying obsidian's tears.
+- **Cold:** slow glints on ice, packed ice and blue ice, and sparkle on snow.
+- **Life:**
+  - wind sheen on moss and mycelium, a slow pulse on nether wart blocks and shroomlights;
+  - leaves are worth a careful look: they are cut-out and tinted, so this needs testing.
+- **Light sources:** froglights, the redstone lamp and copper bulbs when lit, the respawn anchor's glow.
+- **Coppermine:**
+  - lit machine windows, the glow core, electric lamps and generator bands;
+  - active machine faces, for a working hum without block entities.

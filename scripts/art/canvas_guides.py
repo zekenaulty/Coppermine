@@ -314,8 +314,44 @@ def _wrap_components(mask):
     return labels, count
 
 
+def sway_frames(still, seed, frames=32, band=0.25, shift=1.0, lift=0.25, slant=(1, 1), wobble=0.08, blur=0.035):
+    """Frames of a gust of wind crossing a face of blades (a grass top), wrapping with the tile (#504).
+
+    The face splits into its broad shading (a blur on the torus) and its blade detail. As a band rolls across once a
+    loop (along SLANT, its front bent by WOBBLE, as in glow_frames), the detail under it leans by up to SHIFT texels of
+    the edition along the wind and gains LIFT more contrast; the broad shading never moves. So every frame keeps the
+    still's local average: a field seen from afar, where the detail blurs away, shows no stripes, and up close the
+    blades stir. A grey face stays grey, for the game's tint. SEED is unused; it is kept for the GLOW table's call."""
+    rgb = np.asarray(still.convert("RGB"), dtype=np.float64)
+    h, w = rgb.shape[:2]
+    fy, fx = np.fft.fftfreq(h)[:, None], np.fft.fftfreq(w)[None, :]
+    kernel = np.exp(-2 * (np.pi * blur * w) ** 2 * (fx ** 2 + fy ** 2))
+    low = np.real(np.fft.ifft2(np.fft.fft2(rgb, axes=(0, 1)) * kernel[..., None], axes=(0, 1)))
+    detail = rgb - low
+    yy, xx = np.mgrid[0:h, 0:w]
+    u, v = (xx + 0.5) / w, (yy + 0.5) / h
+    bend = wobble * (np.sin(2 * np.pi * (u - v)) + 0.5 * np.sin(2 * np.pi * (2 * u + v) + 1.3))
+    along = (slant[0] * u + slant[1] * v + bend) % 1.0
+    norm = float(np.hypot(*slant)) or 1.0
+    dx, dy = slant[0] / norm, slant[1] / norm
+    spectrum = np.fft.fft2(detail, axes=(0, 1))
+    out = []
+    for k in range(frames):
+        d = (along - k / frames + 0.5) % 1.0 - 0.5
+        gust = np.exp(-0.5 * (d / band) ** 2)
+        # Lean by a whole-face shift blended by the gust: the detail shifted SHIFT texels (exactly, on the torus, by
+        # phase) where the gust is full and not at all where it is calm.
+        phase = np.exp(-2j * np.pi * (fx * dx * shift + fy * dy * shift))
+        moved = np.real(np.fft.ifft2(spectrum * phase[..., None], axes=(0, 1)))
+        leaned = detail + (moved - detail) * gust[..., None]
+        frame = low + leaned * (1 + lift * gust)[..., None]
+        out.append(Image.fromarray(np.clip(np.round(frame), 0, 255).astype(np.uint8), "RGB"))
+    return out
+
+
 def glow_frames(still, seed, frames=16, amplitude=0.16, lo=45, hi=97, groups=None, min_group=1, wave=0.0,
-                heat=0.35, band=None, gain=0.9, spill=0.3, slant=(1, 1), dusk=0.2, hot=None, dim=None, wobble=0.0):
+                heat=0.35, band=None, gain=0.9, spill=0.3, slant=(1, 1), dusk=0.2, hot=None, dim=None, wobble=0.0,
+                key=None, rise=0.0, glow=None, soften=0.0):
     """A glow made from a painted still, for a face the game keeps still (#504 glow trial): FRAMES images, nothing
     painted and nothing taken from another pack.
 
@@ -333,20 +369,45 @@ def glow_frames(still, seed, frames=16, amplitude=0.16, lo=45, hi=97, groups=Non
     names the material's own light colour (glowstone's warm gold-white, redstone's orange-red) to brighten toward;
     without it a texel brightens toward a whiter version of itself (HEAT). DIM names the colour the light settles
     toward between crests (glowstone's deep amber); without it a texel darkens in its own hue. WOBBLE bends the
-    band's front by up to that share of the loop, in whole periods across the face, so it rolls rather than marches."""
+    band's front by up to that share of the loop, in whole periods across the face, so it rolls rather than marches.
+
+    KEY says which texels are "the light": None for the lightest (luminance), "dark" for the darkest (a soul sand's
+    pits), or an (r, g, b) colour for the texels that lean furthest toward its hue (redstone in grey stone). LO, HI and
+    GROUPS are percentiles of that measure. RISE adds a phase that climbs the face, whole loops per face height, so a
+    glow seems to well up and drift upward. GLOW is a colour the moving texels are lit toward additively, like light
+    from within (soul fire in the pits), instead of brightening their own colour. SOFTEN (a share of the face) blurs
+    the glow's reach across the wrap, so a light fades out from where it rises instead of filling a hard shape."""
     rgba = np.asarray(still.convert("RGBA"), dtype=np.float64)
     rgb, alpha = rgba[..., :3], rgba[..., 3:]
     h, w = rgb.shape[:2]
     lum = rgb @ np.array([0.299, 0.587, 0.114])
-    low, high = np.percentile(lum, lo), np.percentile(lum, hi)
-    weight = np.clip((lum - low) / max(high - low, 1e-6), 0, 1) ** 1.2
+    if key is None:
+        score = lum
+    elif key == "dark":
+        score = -lum
+    else:  # how far each texel leans toward the key's hue, beyond its own grey
+        aim = np.array(key, dtype=np.float64)
+        aim = aim - aim.mean()
+        score = (rgb - rgb.mean(axis=-1, keepdims=True)) @ aim / max(float(aim @ aim), 1e-6)
+    low, high = np.percentile(score, lo), np.percentile(score, hi)
+    weight = np.clip((score - low) / max(high - low, 1e-6), 0, 1) ** 1.2
     phase = np.zeros((h, w))
     if groups is not None:
-        labels, count = _wrap_components(lum > np.percentile(lum, groups))
+        labels, count = _wrap_components(score > np.percentile(score, groups))
         sizes = np.bincount(labels.ravel(), minlength=count + 1)
         weight = np.where((labels > 0) & (sizes[labels] >= min_group), weight, 0.0)
         rng = np.random.default_rng(zlib.crc32(seed.encode("utf-8")))
         phase = rng.random(count + 1)[labels]
+    if soften:  # a gaussian on the torus, by FFT, so the softened glow still wraps with the tile
+        fy, fx = np.fft.fftfreq(h)[:, None], np.fft.fftfreq(w)[None, :]
+        sigma = soften * w
+        kernel = np.exp(-2 * (np.pi * sigma) ** 2 * (fx ** 2 + fy ** 2))
+        spread = np.real(np.fft.ifft2(np.fft.fft2(weight) * kernel))
+        if groups is not None:
+            phase = np.real(np.fft.ifft2(np.fft.fft2(phase * weight) * kernel)) / np.maximum(spread, 1e-6)
+        weight = np.clip(spread / max(float(spread.max()), 1e-6), 0, 1)
+    if rise:
+        phase = phase + rise * (np.mgrid[0:h, 0:w][0] + 0.5) / h  # lower texels later: the glow climbs
     if wave:
         yy, xx = np.mgrid[0:h, 0:w]
         phase = phase + wave * (np.sin(2 * np.pi * xx / w) + np.sin(2 * np.pi * (yy / h + 0.25))) / 4
@@ -372,7 +433,10 @@ def glow_frames(still, seed, frames=16, amplitude=0.16, lo=45, hi=97, groups=Non
             a = a + gain * ((1 + dusk) * crest - dusk) * reach
             moving = np.ones_like(moving)
         up, down = np.clip(a, 0, None)[..., None], np.clip(-a, 0, None)[..., None]
-        if dim is not None:
+        if glow is not None:  # light from within: it swells briefly on each texel's beat and is gone between beats
+            swell = amplitude * weight * (0.5 + 0.5 * np.sin(2 * np.pi * (k / frames + phase))) ** 3
+            frame = rgb + np.array(glow, dtype=np.float64) * swell[..., None] * 2.2
+        elif dim is not None:
             frame = rgb + (hot - rgb) * np.clip(up * 2.2, 0, 1) + (shade - rgb) * np.clip(down * 2.2, 0, 1)
         else:
             frame = rgb + (hot - rgb) * np.clip(up * 2.2, 0, 1) - rgb * np.clip(down * 0.9, 0, 0.6)

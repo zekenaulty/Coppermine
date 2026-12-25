@@ -605,12 +605,20 @@
       "id": "glow-trial-dec25",
       "class": "procedural animation for a face the game keeps still",
       "textures": [
+        "minecraft:block/deepslate_redstone_ore",
         "minecraft:block/glowstone",
-        "minecraft:block/redstone_block"
+        "minecraft:block/grass_block_top",
+        "minecraft:block/nether_gold_ore",
+        "minecraft:block/nether_quartz_ore",
+        "minecraft:block/redstone_block",
+        "minecraft:block/redstone_ore",
+        "minecraft:block/soul_sand",
+        "minecraft:block/soul_soil"
       ],
       "editions": [
         "canvas-64-glow-trial",
-        "canvas-64-glow-trial2"
+        "canvas-64-glow-trial2",
+        "canvas-64-glow-trial3"
       ],
       "captures": [
         {
@@ -630,11 +638,30 @@
           "glob": "glow-*",
           "pack": "Test 8 (seamless glowstone and redstone) + Glow Trial 2 (rolling band)",
           "stage": "trial 2, 4 x 3 walls"
+        },
+        {
+          "dir": "canvas-glow-trial4",
+          "glob": "*-f*",
+          "pack": "Test 8 + Glow Trial 3 (faster band, subtle shimmer, soul glow)",
+          "stage": "trial 3, 3 x 3 walls"
+        },
+        {
+          "dir": "canvas-grass1",
+          "glob": "grass-*",
+          "pack": "Test 8 + Glow Trial 3 with a brightness sheen on grass",
+          "stage": "grass, rejected: corduroy from above"
+        },
+        {
+          "dir": "canvas-grass2",
+          "glob": "grass-*",
+          "pack": "Test 8 + Glow Trial 3 with grass sway",
+          "stage": "grass sway, delivered"
         }
       ],
       "gaps": [
         "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge",
-        "Trial 1 (canvas-glow-trial2 captures) was judged almost imperceptible by the owner; its 2 x 2 walls also showed the stills' seams, which the first report missed."
+        "Trial 1 (canvas-glow-trial2 captures) was judged almost imperceptible by the owner; its 2 x 2 walls also showed the stills' seams, which the first report missed.",
+        "Trial 2's band was wrong on the redstone block (owner): trial 3 gives it and the ores a subtle per-crystal shimmer instead."
       ]
     },
     {
