@@ -50,6 +50,56 @@ The README said 182 animated textures; this plan counted 71. The two numbers cou
   Nothing is counted twice. Shared frames are inherited, not painted again: the command blocks' faces share one
   description, fire_1 reuses fire_0's words, and the lit furnace fronts take their idle face's painting.
 
+## What PureBDcraft animates that the game does not (Dec 25)
+
+The owner's question: glowstone moves in PureBDcraft, so is it animated? Not in the game: the game's glowstone is one
+still frame. PureBDcraft adds its own animation files. This compares the two by their `.mcmeta` files only: names,
+frame counts and timing. PureBDcraft's art was not opened or sent anywhere.
+
+- **Counts.** The game animates 80 textures, PureBDcraft 88 (64x, MC 1.21). 37 are animated in both; 51 only in
+  PureBDcraft.
+- **Not usable here (36 of the 51).**
+  - 22 are alternative styles in its `block_alt` folder, which no model uses.
+  - 8 are textures our game version doesn't have: the four copper lanterns, the firefly bush, and PureBDcraft's own
+    three torch-flame textures.
+  - 6 are GUI, particle and add-on textures.
+- **The other way round.** PureBDcraft replaces the 12 command-block faces with still textures; ours keep the game's
+  animation, painted. It leaves campfire flames, the respawn anchor top and conduit wind to the game.
+
+**The 15 blocks that apply to our game** (PureBDcraft's frames, ticks a frame, and whether it blends between frames):
+
+| texture | frames | ticks | blends | the kind of motion |
+| --- | --- | --- | --- | --- |
+| glowstone | 32 | 1 | no | glow |
+| redstone_block | 32 | 1 | no | glow |
+| redstone_ore, deepslate_redstone_ore | 2 | 40 | yes | slow pulse |
+| crying_obsidian | 16 | 4 | yes | glow |
+| nether_gold_ore, nether_quartz_ore | 16 | 4 | yes | shimmer |
+| netherrack, soul_sand, soul_soil | 16 | 4 | yes | slow drift |
+| crimson_nylium_side, warped_nylium_side | 16 | 4 | yes | slow drift |
+| dragon_egg | 16 | 1 | no | sparkle |
+| furnace_front_on | 8 | 1 | no | fire in the window |
+| jukebox_top | 4 | 3 | no | playing |
+
+**Why the current pipeline can't add these by itself.** All three methods above take their motion from the game's own
+frames: a fixed-light frame moves colour only where the game's frame differs from its frame 0. These 15 have one
+frame in the game, so there is nothing to follow. Each would need two new things:
+
+- a motion source of our own;
+- our own `.mcmeta`. Every `.mcmeta` the pack ships today is the game's, copied unchanged.
+
+PureBDcraft's frames are not a source: it stays local and is never traced, edited or sent to the model.
+
+**Options, for the owner to choose (none started):**
+
+- **A procedural glow, built locally from the painted still (no paint requests).** It brightens the painting's own
+  light texels over a loop. It suits the glowing ones: glowstone, redstone block and ores, crying obsidian, the
+  nether ores, and maybe the dragon egg.
+- **The furnace.** The game already animates the smoker's and blast furnace's lit fronts (`LIGHT_FRAMES`,
+  `LIT_FROM`), but not the furnace's. A matching flicker needs a motion of our own, like the glow.
+- **Paid frame sheets with no game frames to follow**, for real movement (soul sand drift, nylium, the jukebox). That
+  is untested: every sheet so far followed game frames.
+
 ## Three methods
 
 **1. Fixed light (one painting, frames composed locally).** For textures whose shape stays put while light or colour
