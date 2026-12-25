@@ -237,8 +237,8 @@ every tick. This is the best case: a real line loses time to delivery and full s
 
 | Line, no mesh | Batches | Same line, always supplied | Cobblestone left over | Ticks with no feed |
 |---|---:|---:|---:|---:|
-| 128 RPM, 3,072 SU | 2,179 | 2,180 | 2,270, plus a full intake | 2,208 |
-| 256 RPM, 6,144 SU | 4,044 | 4,233 | 405, plus a full intake | 7,269 |
+| 128 RPM, 3,072 SU | 2,179 | 2,180 | 2,270, plus a full intake | 26 |
+| 256 RPM, 6,144 SU | 4,044 | 4,233 | 405, plus a full intake | 3,223 |
 
 - **One fresh companion nearly fills a 256 RPM line:** 96% of its supplied rate. The shortfall comes early, before the
   companion's speed grows. By the end of the hour it cuts faster than the line mills.

@@ -154,7 +154,7 @@ public final class QuarryBenchmarkGameTests {
         /** Run the machine for one tick and empty its outlet. */
         void tick() {
             ticks++;
-            if (plant.stageInput(0).isEmpty()) idle++;
+            if (intake.getStackInSlot(0).isEmpty() && plant.stageInput(0).isEmpty()) idle++;
             boolean rolling = !plant.stageInput(2).isEmpty();
             plant.tick();
             if (rolling && plant.stageInput(2).isEmpty()) {
@@ -247,6 +247,7 @@ public final class QuarryBenchmarkGameTests {
             clear();
         }
         line.finish(report);
+        h.assertTrue(line.idleTicks() == 0, scenario + ": an always supplied line sat without feed for " + line.idleTicks() + " ticks");
         return report;
     }
 
