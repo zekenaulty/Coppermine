@@ -97,3 +97,5 @@ Check an entry against current source before relying on it. A bridge or mod upda
   - *Found in:* #285.
 - **`tp … facing x y z` aims from the feet**, but the client looks from the eyes, 1.62 higher. Subtract that from the target's height, or a click meant for a chest passes over it.
   - *Found in:* #285.
+- **JourneyMap's first J press in a fresh client opens its "What's New" page**, not the map. Press it once and close it before taking map frames. Light a tunnel before judging its map: unlit caves are drawn black.
+  - *Found in:* #394.
