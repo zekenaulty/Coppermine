@@ -19,6 +19,9 @@ Check an entry against current source before relying on it. A bridge or mod upda
   - *Found in:* #484 (`belt_two_players.py`), where it looked like a stale count.
 - **`join_server` waits ten minutes.** A client already in the world counts as joined only with no screen open. Close its screen first.
   - *Found in:* #484.
+- **Create machines vanish, turn black or lose parts after a long teleport.** On software graphics, Flywheel's default `flywheel:indirect` backend can fail to draw them. Confirm with `/data get block`, then run `/flywheel backend flywheel:instancing` before taking frames.
+  - *Found in:* #299 (`wheel_preview.py`), with large water wheels.
+  - *Recheck:* after a Flywheel, Create or Mesa update.
 
 ## JEI and Coppermine's keys
 
