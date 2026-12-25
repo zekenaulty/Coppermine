@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from two_players import Pair, found_wilds, say  # noqa: E402
 
 MOVE = "coppermine rtp home move"
-ENDS = ("Your base moved to", "Wilds base move stopped", "No ", "cancelled")
+ENDS = ("Your base moved to", "Wilds base move stopped", "cancelled")
 
 
 def main():
@@ -27,7 +27,7 @@ def main():
         parser.add_argument(name, required=True)
     parser.add_argument("--heap", default="3G")
     parser.add_argument("--founded", action="store_true", help="the player already stands at their Wilds home")
-    parser.add_argument("--click", nargs=2, type=int, default=(20, 0),
+    parser.add_argument("--click", nargs=2, type=int, default=(20, 1),
                         help="where [Move base] is: GUI x, and lines above the newest chat line")
     args = parser.parse_args()
     args.bravo = None
@@ -55,8 +55,10 @@ def main():
     time.sleep(1)
     alpha.frame("asked", 5)
     height = alpha.status()["screen"]["height"]
-    alpha.press("click", args.click[0], height - 45 - 9 * args.click[1])
-    time.sleep(3)
+    alpha.act("click", "mouse", "click", "--x", args.click[0], "--y", height - 45 - 9 * args.click[1])
+    time.sleep(1)
+    alpha.act("click", "raw-key", "key.keyboard.escape", "click")
+    time.sleep(2)
     save("clicked", alpha.chat_since(mark)[len(report["asked"]):])
     if not any("Searching" in line for line in report["clicked"]):
         raise SystemExit("the click did not start the search; see asked.png")
