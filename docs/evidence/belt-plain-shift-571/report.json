@@ -1,0 +1,84 @@
+{
+ "fitting": [
+  "Coppermine  Fitted Barrel Drawer to your Work Belt."
+ ],
+ "wear_command_length": 99,
+ "wear": [
+  "Bravo has the following entity data: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1}}",
+  "Replaced slot belt for Bravo with [Work Belt]"
+ ],
+ "screen": "BeltScreen",
+ "before": {
+  "main": {
+   "oak_log": 20,
+   "birch_log": 14
+  },
+  "hotbar": {
+   "oak_log": 6,
+   "stone": 20,
+   "birch_log": 2
+  },
+  "supplies": []
+ },
+ "shift_main": {
+  "main": {
+   "oak_log": 10,
+   "birch_log": 14
+  },
+  "hotbar": {
+   "oak_log": 16,
+   "stone": 20,
+   "birch_log": 2
+  },
+  "supplies": []
+ },
+ "shift_hotbar": {
+  "main": {
+   "oak_log": 26,
+   "birch_log": 14
+  },
+  "hotbar": {
+   "stone": 20,
+   "birch_log": 2
+  },
+  "supplies": []
+ },
+ "store": {
+  "main": {
+   "oak_log": 7,
+   "birch_log": 14
+  },
+  "hotbar": {
+   "stone": 20,
+   "birch_log": 2
+  },
+  "supplies": [
+   "oak_log"
+  ]
+ },
+ "store_all": {
+  "main": {
+   "oak_log": 7
+  },
+  "hotbar": {
+   "stone": 20
+  },
+  "supplies": [
+   "birch_log",
+   "oak_log"
+  ]
+ },
+ "take": {
+  "main": {
+   "oak_log": 7
+  },
+  "hotbar": {
+   "stone": 20,
+   "birch_log": 16
+  },
+  "supplies": [
+   "oak_log"
+  ]
+ },
+ "passed": true
+}

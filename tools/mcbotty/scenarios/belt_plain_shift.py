@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import mcbotty  # noqa: E402
 import ui  # noqa: E402
 from belt_store_all import STOCK, totals  # noqa: E402
 from belt_store_cases import wear_fitted  # noqa: E402
@@ -35,9 +36,11 @@ def slots(session, indices):
 
 
 def point(session, index):
-    """BeltScreen is 184 by 224, centred."""
+    """The panel isn't centred, so measure from the previous-page button, which sits at (8, 18) in it."""
     screen = session.screen()
-    left, top = (screen["gui_width"] - 184) // 2, (screen["gui_height"] - 224) // 2
+    button = min((w for _, w in mcbotty.walk(screen) if mcbotty.label_of(w) == "‹" and w.get("visible")),
+                 key=lambda w: w["y"])  # the lower Belt tab has a hidden one of its own
+    left, top = button["x"] - 8, button["y"] - 18
     slot = next(s for s in screen["slots"] if s["menu_index"] == index)
     return left + slot["x"] + 8, top + slot["y"] + 8
 
@@ -143,6 +146,7 @@ def main():
     session = ui.Session(args.game_dir, args.evidence)
     report = {}
     if session.status().get("in_world"):
+        close(session)
         quit_to_title(session)
     session.create_world("571")
     for command in ("gamerule sendCommandFeedback false", "gamerule doDaylightCycle false", "time set 6000",
