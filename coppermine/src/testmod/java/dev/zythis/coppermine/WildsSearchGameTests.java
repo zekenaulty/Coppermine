@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -345,5 +346,43 @@ public final class WildsSearchGameTests {
         h.assertTrue(NearbyWildsHomes.fingerprint(level) == NearbyWildsHomes.fingerprint(level),
             "the worldgen fingerprint is not stable");
         h.succeed();
+    }
+
+    /** #560: a chunk taken back into use while its unload was queued must not keep that unload going until it is generated. */
+    @GameTest(template = "test_room", batch = "wilds_search_stale_unload")
+    @SuppressWarnings("unchecked")
+    public static void unloadOfAChunkTakenBackIntoUseIsDroppedAndARealOneIsKept(GameTestHelper h) throws ReflectiveOperationException {
+        var map = h.getLevel().getChunkSource().chunkMap;
+        var pending = (it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap<ChunkHolder>) field(map, "pendingUnloads");
+        var chunks = (it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap<ChunkHolder>) field(map, "updatingChunkMap");
+        var queue = (java.util.Queue<Runnable>) field(map, "unloadQueue");
+        long pos = new ChunkPos(h.absolutePos(BlockPos.ZERO)).toLong();
+        var holder = chunks.get(pos);
+        var schedule = net.minecraft.server.level.ChunkMap.class.getDeclaredMethod("scheduleUnload", long.class, ChunkHolder.class);
+        schedule.setAccessible(true);
+        int before = queue.size();
+        pending.put(pos, holder);
+        try {
+            schedule.invoke(map, pos, holder);
+        } finally {
+            pending.remove(pos);
+        }
+        h.assertTrue(queue.size() == before + 1, "a chunk waiting to unload got no unload task");
+        // Back in use and generating, as when a search asks for it again.
+        holder.increaseGenerationRefCount();
+        try {
+            for (int i = 0; i < before + 50 && !queue.isEmpty(); i++) queue.poll().run();
+            h.assertTrue(queue.isEmpty(), "the old unload kept queuing itself while the chunk was generating");
+        } finally {
+            holder.decreaseGenerationRefCount();
+        }
+        h.assertTrue(chunks.get(pos) == holder, "the chunk in use was unloaded");
+        h.succeed();
+    }
+
+    private static Object field(Object owner, String name) throws ReflectiveOperationException {
+        var field = net.minecraft.server.level.ChunkMap.class.getDeclaredField(name);
+        field.setAccessible(true);
+        return field.get(owner);
     }
 }
