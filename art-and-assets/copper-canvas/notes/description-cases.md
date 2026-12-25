@@ -362,3 +362,27 @@ The first re-shoot still showed magenta because the QA client loads a copy of th
 packs`. Re-run `packs` after changing an edition, and check the client's copy before trusting a shot.
 
 **Check after a batch:** an emissive or overlay layer is judged in game on its model, never only on a sheet.
+
+## 32. Masked repair: repaint only the faulty texels (Dec 25, owner approved)
+
+Small faults in approved masters were being fixed by repainting the whole texture, which risks the parts the owner
+already liked and pays for all of it. `copper_canvas.py repair SPEC` (art/repair.py, from the Skin Lab's refinement)
+sends one request with a work sheet of the faces involved and an aligned black-and-white guide, white where the model
+may repaint. Whatever comes back, only the selected texels are copied into the masters; every other pixel and the
+alpha stay byte-identical. Specs live in `repairs/` (the selection in game texels or model faces, `show` to limit the
+context faces); `--max-requests 0` (the default) only writes the work sheet and guide to `review/repairs/NAME` to look
+at first. The repair is recorded on the master, and a refinish from the same painting applies it again.
+
+First six repairs, one request each:
+- **fire-0-tongues**: frames 16 to 19's loose tongues and flame tops. The model repainted the whole sheet as glowing
+  fire with smooth outlines, which did not matter, since only 102 texels came back: pink texels 17 to 2, flat 16 to 7.
+- **skeleton-heads**: the skeleton's head-underside ring lost its purple corner. The same look found the stray's skull
+  painted across its right, front and left faces (case 30's portrait fault); its sides are now plain frost.
+- **cat-head-sides**, **wolf-head-sides-1 and -2**: ears off the head sides and tops of six cats and eight wolves. One
+  face of 28 (the striped wolf's right side) kept a dark wedge; a second one-face repair (**wolf-striped-right**)
+  naming the wedge cleared it.
+
+Lessons: the guide works when the selection is whole faces or clear shapes; name a leftover feature in the words
+("the dark wedge is a leftover ear") when a first pass keeps it; check the selected cells, not the response sheet,
+because the response is free to wander outside them. A face painted on the front's top corners (wolf ears) is left:
+the front was approved.

@@ -24,7 +24,7 @@ painting is what drifted the sheep's and bogged's faces (Dec 25). Each method fa
    "preserve generated pixels" policy, so only the selected faces are repainted and everything approved stays
    byte-identical. For us: a `repair` mode that sends the current master with a mask over the faulty faces (the
    sheep's head front, a chicken's eye) instead of repainting a whole texture and risking parts the owner already
-   liked. This is the biggest gain for the precision phase the owner described.
+   liked. This is the biggest gain for the precision phase the owner described. **Built Dec 25 (owner approved): `copper_canvas.py repair`, art/repair.py, case 32.**
 2. **A face pass**: the Skin Lab's authoring modes paint `base`, `clothing`, `hair` and `face` as separate layers;
    `face` selects only the head's front. For mobs: paint the body in place (garments keep their run across faces)
    and the head's faces on a face sheet (each face alone in its cell, so no portrait can span them), then pack the

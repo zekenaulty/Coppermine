@@ -603,6 +603,98 @@ class OnModelTest(unittest.TestCase):
         self.assertIs(guides.on_model(clear, [("head", 0, 0, 2, 4, 2)]), clear)
 
 
+class RepairTest(unittest.TestCase):
+    """Masked repair (art/repair.py): only the selected texels change, whatever the model returns."""
+
+    def setUp(self):
+        from art import repair
+        self.repair = repair
+
+    def painted_everywhere(self, colour=(250, 10, 10)):
+        """A response that repainted the whole sheet, the gutters included: the worst a model can do."""
+        return Image.new("RGB", (1024, 1024), colour)
+
+    def test_only_selected_texels_change_and_alpha_is_kept(self):
+        source = texture(16, alpha=True)                 # the top four rows are clear in the game
+        master = texture(64, seed=9)
+        master.putalpha(source.getchannel("A").resize((64, 64), Image.NEAREST))
+        piece = {"target": "minecraft:block/fire_0@16", "texels": [[3, 0], [5, 6]], "rects": [[8, 8, 10, 10]]}
+        mask = self.repair.selection(piece, source)
+        self.assertEqual(int(mask.sum()), 5)            # (3, 0) is clear in the game, so it is never selected
+        cells = self.repair.cells(piece, source, mask)
+        self.assertEqual(cells[0][1], (0, 0, 16, 16))
+        slots = facesheet_slots(cells)
+        out = self.repair.apply(master, self.painted_everywhere(), source, mask, cells, slots)
+        before, after = np.asarray(master), np.asarray(out)
+        changed = (before != after).any(axis=-1)
+        expected = np.asarray(Image.fromarray(mask.astype(np.uint8) * 255).resize((64, 64), Image.NEAREST)) > 0
+        self.assertTrue((changed == expected).all())
+        self.assertTrue((after[..., 3] == before[..., 3]).all())
+        self.assertEqual(after[20, 20].tolist(), before[20, 20].tolist())   # texel (5, 5): not selected
+        self.assertEqual(after[26, 22, :3].tolist(), [250, 10, 10])         # texel (5, 6): selected
+
+    def test_an_entity_piece_shows_the_whole_part_it_touches_and_maps_an_oblong_skin(self):
+        source = Image.new("RGBA", (64, 32), (90, 90, 90, 255))
+        master = Image.new("RGBA", (256, 256), (90, 90, 90, 255))   # masters may be square for a 64 x 32 skin
+        boxes = [("head", 0, 0, 8, 8, 8), ("body", 16, 16, 8, 12, 4)]
+        piece = {"target": "minecraft:entity/skeleton/skeleton", "faces": ["head bottom"]}
+        mask = self.repair.selection(piece, source, boxes)
+        self.assertEqual(int(mask.sum()), 64)
+        cells = self.repair.cells(piece, source, mask, boxes)
+        self.assertEqual(len(cells), 6)
+        self.assertTrue(all(" head " in label for label, _ in cells))
+        work, guide = self.repair.sheets([(piece, master, source, mask, cells)])
+        self.assertEqual(work.size, (1024, 1024))
+        self.assertEqual(np.asarray(guide.convert("L")).max(), 255)
+        out = np.asarray(self.repair.apply(master, self.painted_everywhere(), source, mask, cells,
+                                           facesheet_slots(cells)))
+        changed = (out != np.asarray(master)).any(axis=-1)
+        ys, xs = np.nonzero(changed)
+        # head bottom is texels x 16..24, y 0..8: 4 master pixels a texel across, 8 down
+        self.assertEqual((xs.min(), xs.max() + 1, ys.min(), ys.max() + 1), (64, 96, 0, 64))
+        shown = self.repair.cells(dict(piece, show=["head front"]), source, mask, boxes)
+        self.assertEqual([label.split(" ", 1)[1] for label, _ in shown], ["head bottom", "head front"])
+
+    def test_a_refinish_from_the_same_painting_applies_recorded_repairs_again(self):
+        with tempfile.TemporaryDirectory() as folder:
+            library = canvas.Library(folder)
+            source = texture(16)
+            master = texture(64, seed=2)
+            piece = {"target": "minecraft:block/stone", "rects": [[0, 0, 4, 4]]}
+            mask = self.repair.selection(piece, source)
+            cells = self.repair.cells(piece, source, mask)
+            slots = facesheet_slots(cells)
+            job = "a" * 64
+            (Path(folder) / "jobs" / job).mkdir(parents=True)
+            self.painted_everywhere((0, 200, 0)).save(Path(folder) / "jobs" / job / "raw.png")
+            made = self.repair.entry(job, "test", "green", mask, cells, slots, library)
+            repaired = self.repair.apply(master, self.painted_everywhere((0, 200, 0)), source, mask, cells, slots)
+            library.save_master(piece["target"], repaired, {"job": "painting-1", "repairs": [made]})
+            sources = mock.Mock()
+            sources.image.return_value = source
+            record = {"job": "painting-1"}
+            again = copper_canvas.keep_repairs(master, record, piece["target"], library, sources)
+            self.assertTrue((np.asarray(again) == np.asarray(repaired)).all())
+            self.assertEqual(record["repairs"], [made])
+            record = {"job": "painting-2"}
+            with contextlib.redirect_stdout(io.StringIO()):
+                fresh = copper_canvas.keep_repairs(master, record, piece["target"], library, sources)
+            self.assertIs(fresh, master)
+            self.assertNotIn("repairs", record)
+
+    def test_a_spec_must_select_something(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "empty.json"
+            path.write_text(json.dumps({"words": "x", "pieces": [{"target": "minecraft:block/stone"}]}))
+            with self.assertRaises(ValueError):
+                self.repair.load(path)
+
+
+def facesheet_slots(cells):
+    from art import facesheet
+    return facesheet.layout(cells)[3]
+
+
 class BlackenClearTest(unittest.TestCase):
     """#504 Test 6: the dragon's eyes layer kept the guide's magenta under its clear texels, and the game draws eyes
     additively without alpha, so the whole Ender Dragon glowed magenta."""

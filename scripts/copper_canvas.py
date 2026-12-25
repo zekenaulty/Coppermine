@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_guides as guides, entity_uv, facesheet, tiling
+from art import canvas, canvas_guides as guides, entity_uv, facesheet, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1084,6 +1084,7 @@ def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
                       prompt_sha256=sha(job.prompt.encode("utf-8")), resource=resource,
                       rules=recorded_rules(entry, words, art, on_sheet="cell" in record))
         if out is None:
+            master = keep_repairs(master, record, resource, library, sources)
             path = library.save_master(resource, master, record)
         else:
             namespace, rest = resource.split(":", 1)
@@ -1095,6 +1096,104 @@ def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
         if record["wrap"] is True:
             note = " " + tiling.describe(tiling.seam_report(canvas.shrink(master, 64, wrap=True)))
         print(f"{verb} {resource} -> {path.name}{note}")
+
+
+def keep_repairs(master, record, resource, library, sources):
+    """MASTER with the masked repairs recorded on the saved master applied again, when it is finished from the same
+    painting (a refinish); a new painting drops them, since they were made for the old one."""
+    path = library.master_path(resource).with_suffix(".json")
+    if not path.is_file():
+        return master
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    if not saved.get("repairs"):
+        return master
+    if saved.get("job") != record.get("job"):
+        print(f"{resource}: a new painting replaces one with {len(saved['repairs'])} masked repair(s); they are dropped")
+        return master
+    record["repairs"] = saved["repairs"]
+    return repairs.reapply(master, saved["repairs"], sources.image(resource), library)
+
+
+def plan_boxes(target, folder=None):
+    """The model boxes the paint plans give TARGET (an entity skin), or None."""
+    for path in sorted(Path(folder or ART / "plans/paint").glob("*.json")):
+        for job in json.loads(path.read_text(encoding="utf-8")).get("jobs", []):
+            if job.get("target") == target and job.get("boxes"):
+                return [tuple(box) for box in job["boxes"]]
+    return None
+
+
+def repair(args):
+    """Masked repair (art/repair.py): one request repaints only the selected texels of finished masters."""
+    library, sources = canvas.Library(), Sources()
+    spec_path = Path(args.spec)
+    if not spec_path.is_file():
+        spec_path = ART / "repairs" / f"{args.spec}.json"
+    spec, name = repairs.load(spec_path), spec_path.stem
+    resolved = []
+    for piece in spec["pieces"]:
+        target = piece["target"]
+        master_path = library.master_path(target)
+        if not master_path.is_file():
+            raise SystemExit(f"{target} has no master to repair")
+        source = sources.image(target)
+        boxes = plan_boxes(target)
+        mask = repairs.selection(piece, source, boxes)
+        if any(piece.get(k) for k in ("texels", "rects", "faces")) and not mask.any():
+            raise SystemExit(f"{target}: the selection lies only on texels the game leaves clear")
+        with Image.open(master_path) as opened:
+            master = opened.copy()
+        resolved.append((piece, master, source, mask, repairs.cells(piece, source, mask, boxes)))
+    work, guide = repairs.sheets(resolved)
+    words = spec["words"]
+    job = canvas.Job(prompt=repairs.prompt(resolved, words), images=[("work sheet", canvas.png(work)),
+                                                                      ("selection guide", canvas.png(guide))],
+                     tags={"repair": name, "targets": [p["target"] for p in spec["pieces"]]})
+    review = library.root / "review" / "repairs" / name
+    review.mkdir(parents=True, exist_ok=True)
+    work.save(review / "work.png")
+    guide.save(review / "guide.png")
+    selected = sum(int(mask.sum()) for _, _, _, mask, _ in resolved)
+    cells = sum(len(c) for *_, c in resolved)
+    saved = library.raw(job)
+    print(f"repair {name}: {selected} texels selected over {cells} cells; job {job.name()[:12]}; "
+          + ("response saved, no request needed" if saved else "1 paid request"))
+    print(f"work sheet and guide in {review}")
+    if saved is None:
+        spent, count = library.spent()
+        if args.max_requests < 1 or args.dry_run:
+            print("dry run: no request sent")
+            return 0
+        if spent >= args.budget:
+            raise SystemExit(f"the library's estimated total ${spent:.2f} has reached the budget ${args.budget:.2f}")
+    data, paid = library.paint(job)
+    raw = Image.open(io.BytesIO(data))
+    raw.save(review / "result.png")
+    slots = iter(facesheet.layout([c for *_, piece_cells in resolved for c in piece_cells])[3])
+    before_after = []
+    for piece, master, source, mask, piece_cells in resolved:
+        piece_slots = [next(slots) for _ in piece_cells]
+        if not mask.any():
+            continue
+        target = piece["target"]
+        record_path = library.master_path(target).with_suffix(".json")
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        made = repairs.entry(job.name(), name, words, mask, piece_cells, piece_slots, library)
+        record["repairs"] = [r for r in record.get("repairs", []) if r["job"] != job.name()] + [made]
+        repaired = repairs.apply(master, raw, source, mask, piece_cells, piece_slots)
+        library.save_master(target, repaired, record)
+        before_after.append((master, repaired))
+        print(f"repaired {target}: {int(mask.sum())} texels" + ("" if paid else " (from the saved response)"))
+    if before_after:
+        height = 256
+        strip = Image.new("RGB", (len(before_after) * 2 * (height + 8), height), (24, 27, 34))
+        for n, (before, after) in enumerate(before_after):
+            for k, image in enumerate((before, after)):
+                shown = Image.new("RGBA", image.size, (40, 40, 48, 255))
+                shown.alpha_composite(image.convert("RGBA"))
+                strip.paste(shown.convert("RGB").resize((height, height), Image.LANCZOS), ((2 * n + k) * (height + 8), 0))
+        strip.save(review / "before-after.png")
+    return 0
 
 
 def finished(library, group, job):
@@ -1921,9 +2020,14 @@ def main(argv=None):
     p = sub.add_parser("textures")
     p.add_argument("blocks", nargs="+", help="block or item ids such as create:mechanical_press")
     sub.add_parser("ledger")
+    p = sub.add_parser("repair", help="repaint only the selected texels of finished masters (art/repair.py)")
+    p.add_argument("spec", help="a repair spec: a JSON path, or a name in art-and-assets/copper-canvas/repairs")
+    p.add_argument("--max-requests", type=int, default=0, help="1 allows the one paid request; 0 prepares only")
+    p.add_argument("--budget", type=float, default=5.0, help="stop before the library's estimated total passes this")
+    p.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     return {"paint": paint, "finish": refinish, "pack": pack, "review": review, "ledger": ledger,
-            "textures": textures, "log": source_log}[args.cmd](args)
+            "textures": textures, "log": source_log, "repair": repair}[args.cmd](args)
 
 
 if __name__ == "__main__":

@@ -28,6 +28,7 @@ becomes a case.
 - Does a cut-out sprite cover the game's shape, or has it thinned to twigs or merged into a wall (saplings, sugar cane:
   case 27)? The thin check reports covers under 45%; anything under about 80% deserves a look.
 - Is every cut-out edge crisp against empty space, with no blur, halo or dark rim (wheat, dripstone)?
+- Is the fault small enough for a masked repair (a few faces or texels) rather than a repaint (case 32)?
 - Does an eyes or glow layer light only its eyes in game, not the whole model (the dragon: case 31)?
 - Is guide magenta gone everywhere, including thin frames and the faces nobody looks at (the skeleton's head-bottom
   frame still carries a purple tint)?
