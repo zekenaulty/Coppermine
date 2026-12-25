@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/cat/calico",
+  "name": "Calico",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide"
+  ],
+  "identity": "A calico cat skin for the full Minecraft cat model, with a grey-white base coat, orange patches on the body and head, darker ears and tail accents, and the usual cat proportions and placement kept intact.",
+  "art_direction": {
+    "composition": "Paint the unfolded cat model as a naturalistic calico coat, keeping the head, body, four legs, and tail parts exactly where the game expects them. Use soft form shading, crisp patch edges, and a few darker facial accents so the cat reads clearly at a glance.",
+    "palette": "Cool grey-white fur with warm orange patches, tiny charcoal accents, and muted cream highlights; overall soft and domestic, with gentle contrast rather than strong saturation.",
+    "details": "Keep the face markings, ear colouring, leg striping, and tail split between dark base and pale tip exactly in their observed positions. The coat should feel plush and evenly lit, with small contact shadows under the chin, belly, and limbs.",
+    "character": "A calm, ordinary household cat with a neat calico patchwork and a slightly alert expression.",
+    "surface_finish": "Render the fur as short, soft hide with subtle directional shading rather than painted blobs.",
+    "markings": "Preserve the patch layout as readable calico markings, not symmetrical ornament."
+  },
+  "preserve": [
+    "Cat model proportions and pose layout",
+    "Grey-white dominant coat with orange patches",
+    "Dark tail base with pale tail tip",
+    "Distinct facial and ear markings",
+    "All body parts fully painted, with no new accessories"
+  ],
+  "avoid": [
+    "Adding collars, bells, harnesses, or other gear",
+    "Changing the cat into a different breed pattern",
+    "Introducing stripes, spots, or markings not present in the source"
+  ],
+  "faces": {
+    "minecraft:entity/cat/calico": {
+      "part": "head",
+      "direction": "The head box shows the cat’s face and skull wrapping in pale grey-white fur, with soft darker shading around the cheeks and muzzle, plus calico patching that keeps the face readable from all sides. By part: head: The head is a short-furred calico cat head with pale grey-white fur, darker facial shading, and warm orange patching that keeps the eyes and muzzle placement readable; body: The body is a compact cat torso in soft grey-white fur with one broad orange patch and gentle rounded shading over the flanks and back; left front leg + right front leg: The front legs are slim pale fur legs with subtle grey shadowing and a hint of orange at the upper sections; head 3: This small head piece is a pale matching facial detail patch with cool grey-white fur and slight shading; head 4: This small head piece is a warm orange facial detail patch with a richer amber hue; left hind leg + right hind leg: The hind legs are slender pale fur legs, lightly shaded to show their shape without breaking the cat silhouette; tail1: The first tail segment is the dark base of the tail, charcoal-toned with a small orange accent; tail2: The second tail segment is the pale tail tip, mostly grey-white and softly bright; head 2: This remaining head region is the upper head and cheek wrap, painted in pale fur with faint cream and peach variation."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e982fc0b3374c37ff16b664a5f0fe38b38a4541170cea222bd48ed175ecd8ed4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "2751cbb5079d2c0e96882ef9e5a5857af07e34fe647e5f5dbb7bfcbf0bf1f601",
+      "art_direction": "e6669db7d28df8715beebef109b317fc55bc14228dc21f007f083366412a29e6",
+      "preserve": "bd409bd7fb4379415d4dfb69923f4f0f3a82f5a9d6e9aa2bcc9cda5c54044cf8",
+      "avoid": "e67a3dcf7eeb534b8b136de0d24ed5d1318522c32e27d8c4e7b6bfe5a474c619",
+      "faces": "9c9763c724baebf92c71acdcccf22d3a0482b4779359554a26d406d574c8d0b2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

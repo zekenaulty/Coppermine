@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_woods",
+  "name": "Wolf Woods",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic"
+  ],
+  "identity": "Wolf Woods wolf skin, a seated wolf with the usual head, torso, four legs and tail laid out in Minecraft's creature skin format. The head keeps the snout, ears and face placement, the body remains broad and low, the legs stay slim and vertical, and the tail is a single narrow strip at the rear.",
+  "art_direction": {
+    "composition": "Paint it as a warm woodland wolf with layered brown hide, a pale cream throat and belly, and darker chocolate-brown saddle and limb shading. Keep the silhouette readable and compact, with the muzzle, ear tips and tail stripe as the strongest dark accents.",
+    "palette": "Honey-brown, chestnut and umber hide with pale beige underfur, softened by muted tan highlights and deeper bark-brown shadows.",
+    "details": "The face should read alert and wild, with a light muzzle, dark nose, small bright eyes and a subtle mask of darker fur around the cheeks. Use gentle fur direction and small patchy value shifts rather than stripes or markings, and let the cream underside break up the darker torso.",
+    "character": "A sturdy forest wolf with a calm but watchful expression, like a woodland companion worn by travel and weather.",
+    "fur_flow": "Brush the coat so the grain runs forward over the head, back along the spine and downward on the legs, with heavier dark fur on the back and tail.",
+    "state_read": "Keep the legs and tail cleanly separated from the body so the standing and seated read stays obvious at a glance."
+  },
+  "preserve": [
+    "Wolf body parts and skin layout exactly as a Minecraft wolf: head, body, four legs and tail in their original positions.",
+    "The seated wolf silhouette, including the raised head, compact torso, slim legs and narrow tail.",
+    "Face placement and expression cues on the head, including muzzle, ears and eye positions.",
+    "Clear separation between the pale underside and darker topcoat.",
+    "No new parts, openings, gear or markings."
+  ],
+  "avoid": [
+    "Do not add collars, armor, harnesses or any domestication gear.",
+    "Do not turn the coat into stripes, spots or a different animal pattern.",
+    "Do not alter the model into a different pose or species.",
+    "Do not place face features in new locations or invent extra limbs."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_woods": {
+      "part": "real head",
+      "direction": "The head shows a tan-brown wolf face with a light cream muzzle and jaw, darker browns around the cheeks and crown, small upright ears, and the eye and nose placement kept crisp and readable. By part: real head: The wolf's head, painted with tan-brown fur, a pale muzzle and dark ear tips, keeping the eyes and nose where the game expects them; upper body: The shoulders and upper back, covered in deeper brown fur with subdued lighter side shading and a compact woodland-wolf profile; real head 4: The side of the head and ear region, continuing the warm brown fur and pale facial edge around the corner; real head 2 + real head 3: The narrow facial side strips, showing the muzzle bridge and cheek fur as tight brown bands that keep the head shape continuous; body: The torso and belly, with a dark back, lighter cream underside and soft fur shading across the barrel of the wolf; left front leg + left hind leg + right front leg + right hind leg: All four legs, slender and pale with gentle joint shadows and minimal markings so they read as the wolf's limbs; real tail: The tail, a slim dark furry strip with a tapered end and no extra ornament."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4478ec59598c39db5cb77e47a0ad4377a51dfb4dc918e23c54dae11c4efb4b58",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bdafd78901135279d7f4f6f06a01acdf12973e46077053fa3b1d875982d22a63",
+      "identity": "b151a5da038e68186ed6c29c0bfc7308d0bdaec4522f924ea53d7b3501bb6c3a",
+      "art_direction": "6a7e72608cf78980982334a1e9feb68aabd5b1bfa13250e7d86a0f78eea2d451",
+      "preserve": "a33281f3b8281630b663e1d6521e6e1f652928266b4508fccac0262453519350",
+      "avoid": "513e497404c52ebc278ab1d0c90fd5fc34e161d39a35e9568e79caf116039706",
+      "faces": "5b46e6b9a2c69fcd89caee727cf7fe10abbded51876e9b172a110c4ec2710bd0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

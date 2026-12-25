@@ -7,7 +7,7 @@
     "stained_timber",
     "leather"
   ],
-  "identity": "Villager fletcher profession skin: a villager head with a simple cap and a work robe layer, arranged as an unfolded character texture for the fletcher profession.",
+  "identity": "Villager fletcher profession layer: a felt cap with a narrow brim and a work robe, worn over the villager's own skin, so it has no face of its own.",
   "art_direction": {
     "composition": "Paint the villager base as a front-on folded skin layout, with the head occupying the upper band and the robe pieces below, while the profession layer adds only the fletcher's clothing and gear accents. Keep the silhouette readable as a villager skin: a square head, a small hat, and a long robe with separate limb panels left mostly empty by the overlayer.",
     "palette": "Use muted brown and tan skin tones with dark umber shadows, a slightly lighter hat band, and warm leather-brown robe pieces with coppery highlights. Let the colours stay earthy and subdued, with gentle contrast between the hat, face, and work clothes.",
@@ -25,12 +25,13 @@
   "avoid": [
     "Adding tools, bows, arrows, pockets, belts, or other gear not shown by the texture.",
     "Turning the texture into a whole-body illustration or adding background.",
-    "Inventing extra openings, seams, emblems, or markings on the hat or robe."
+    "Inventing extra openings, seams, emblems, or markings on the hat or robe.",
+    "Painting a face, eyes or nose anywhere on this layer."
   ],
   "faces": {
     "minecraft:entity/villager/profession/fletcher": {
       "part": "head",
-      "direction": "Unfolded villager head faces with warm brown skin tones, a simple shaded face and head wrap areas, and no additional ornament beyond the base facial planes. By part: head: The villager's head is a plain, blocky face and skull area in muted brown skin tones, softly shaded and unadorned; hat: The hat is a small fletcher cap in dark brown cloth tones with a slightly lighter edge, sitting snugly above the head; robe: The robe is a simple work garment in warm brown leather-cloth tones, covering the torso and lower body with sturdy, plain folds.",
+      "direction": "By part: head: this layer's head is only the fletcher's cap: a brown felt crown on top with a lighter stripe, and a narrow brim band running around the front and sides at forehead height; everything below the brim is left empty so the villager's own face shows, and the brim carries no face, eyes or nose; hat: The hat is a small fletcher cap in dark brown cloth tones with a slightly lighter edge, sitting snugly above the head; robe: The robe is a simple work garment in warm brown leather-cloth tones, covering the torso and lower body with sturdy, plain folds.",
       "facesheet": true
     }
   },

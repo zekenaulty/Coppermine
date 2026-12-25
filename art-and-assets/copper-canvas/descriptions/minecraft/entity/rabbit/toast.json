@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/rabbit/toast",
+  "name": "Toast",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide"
+  ],
+  "identity": "A small rabbit skin in the classic Toast layout: compact body, rounded head, two upright ears, short tail, front legs, haunches and hind feet arranged in the standard rabbit model positions.",
+  "art_direction": {
+    "composition": "Naturalistic rabbit markings with a dark body, pale face and underparts, and lighter feet; the silhouette stays compact and recognisable with the ears, tail and four legs kept exactly where the model places them.",
+    "palette": "High-contrast charcoal, warm white and soft grey, with muted midtones and gentle shading to keep the rabbit readable at a glance.",
+    "details": "The head is pale across the face with a darker crown and ear bases, while the body is mostly dark with scattered light patches and the feet stay lighter than the legs. The overall look should feel like a hand-painted field-guide rabbit with crisp markings and soft fur transitions, not a stylised pattern.",
+    "character": "Alert but calm, with a tidy, distinctive piebald coat and a clean, iconic rabbit profile.",
+    "fur_treatment": "Paint the fur in short, soft directional strokes, keeping the dark coat heavy and the white areas slightly creamy rather than stark.",
+    "marking_clarity": "Preserve the Toast-like contrast between dark body and pale facial and limb markings so the rabbit reads instantly in game."
+  },
+  "preserve": [
+    "Standard rabbit model proportions and part placement",
+    "Two upright ears",
+    "Short tail at the rear",
+    "Pale nose and face markings",
+    "Dark body with lighter feet and head accents"
+  ],
+  "avoid": [
+    "Added accessories",
+    "Extra facial features",
+    "Changing the rabbit silhouette",
+    "Turning any part into a different animal"
+  ],
+  "faces": {
+    "minecraft:entity/rabbit/toast": {
+      "part": "body",
+      "direction": "The unfolded body skin shows a mostly charcoal coat with irregular pale grey and off-white patches, broader light areas along the sides and belly, and darker shading gathered around overlaps and edges; it reads as fur, not a flat graphic. By part: body: The body is the main furred torso, painted as a dark rabbit coat with pale mottling and soft fur shading; head: The head is the rabbit's face and skull, with a darker crown and paler muzzle and cheeks; right ear: The right ear is a tall upright furred ear with dark outer fur and a lighter inner plane; left ear: The left ear is the matching upright ear, slim and vertical; tail: The tail is a small fluffy cotton tail, mostly pale white-grey; nose: The nose is the tiny pale muzzle tip at the front of the face; right front leg: The right front leg is a slender pale foreleg with soft joint shading; left front leg: The left front leg is the matching pale foreleg, slightly cooler in tone; right haunch: The right haunch is the dark rear leg mass, thick and charcoal-coloured; left haunch: The left haunch is the other dark rear leg mass, similarly heavy and shadowed; right hind foot: The right hind foot is the compact dark paw at the bottom of the rear leg; left hind foot: The left hind foot is the matching rear paw, with muted grey and charcoal fur."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b06289d78e7eafed4cdc78608808305a084944bf54525721e968edca61fc8800",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "ae040dc7ca27f3ad74970c5678a30a7cf017afe267d9dca22f674faf90e9577c",
+      "art_direction": "15644d90abca66bef9c9d3d9fb1255c350236d497762a74abdc938844d805128",
+      "preserve": "0179e8dd0150e48354181fe24c85fef0c7665643a6e1d42e8d8c371f645ad246",
+      "avoid": "2ca804be44463611ed4f3b919ade8916d06bb27b59755bd6ab945493cf856fd5",
+      "faces": "a05153e7619b4f987091e327c35123dab16d6fe9640b81950cd664f485ffebd9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

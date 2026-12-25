@@ -8,7 +8,7 @@
     "forged_iron",
     "stone"
   ],
-  "identity": "An armorer villager profession skin: a villager head with a dark metal cap, crossed folded arms, a heavy dark robe, and small gloved hands arranged in the standard unfolded villager layout.",
+  "identity": "An armorer villager profession layer: a welding mask over the face, an iron cap, crossed arms in iron-grey sleeves, a heavy dark robe and dark hands, in the standard unfolded villager layout. It is worn over the villager's own skin, so it has no face of its own.",
   "art_direction": {
     "composition": "Paint the villager as a compact front-on folk figure with the profession layer carrying the armourer theme: muted skin on the head, a dark iron cap, grey iron forearms, and a stout brown-black robe. Keep the unfolded box layout readable, with each part matching its own face and the overall silhouette staying broad-shouldered and workmanlike.",
     "palette": "Deep umber, dark brown, muted reddish skin, cool iron grey, and a few restrained pale highlights on worn metal edges.",
@@ -27,12 +27,13 @@
   "avoid": [
     "Do not add tools, weapons, belts, pockets, buttons, straps, or armor plates that are not already implied by the skin.",
     "Do not change the figure into a full helmeted knight or make the hat cover the whole head.",
-    "Do not introduce sleeves or hand shapes that would break the crossed-arm pose."
+    "Do not introduce sleeves or hand shapes that would break the crossed-arm pose.",
+    "Do not paint a face, eyes, nose, brows or skin on the mask."
   ],
   "faces": {
     "minecraft:entity/villager/profession/armorer": {
       "part": "head",
-      "direction": "A villager head with warm reddish-brown skin tones and simple shaded facial planes, topped by the profession layer above it; the face remains readable and uncovered by extra gear. By part: head: The villager head is warm reddish-brown skin with simple painted facial structure and soft shading, plain beneath the profession gear; hat: The hat is a low dark iron cap with grey worn patches and a utilitarian forge-worker feel; folded arms: The folded arms are grey iron-toned sleeves or braced forearms, crossed tightly with blunt mechanical-looking shading; robe: The robe is a thick dark garment in brown-black tones, matte and heavy like smithing cloth or apron fabric; folded hands: The folded hands are compact dark hands at the center, painted in deep brown skin tones with only slight highlights.",
+      "direction": "By part: head: this layer's head is only the armorer's welding mask: a plain dark brown leather visor plate covering the front square, with a lighter worn rim, the narrow gap the game leaves open at its bottom middle, and its straps on the sides; it has no face, eyes, brows or skin of its own, because the villager's face lies beneath; hat: The hat is a low dark iron cap with grey worn patches and a utilitarian forge-worker feel; folded arms: The folded arms are grey iron-toned sleeves or braced forearms, crossed tightly with blunt mechanical-looking shading; robe: The robe is a thick dark garment in brown-black tones, matte and heavy like smithing cloth or apron fabric; folded hands: The folded hands are compact dark hands at the center, painted in deep brown skin tones with only slight highlights.",
       "facesheet": true
     }
   },

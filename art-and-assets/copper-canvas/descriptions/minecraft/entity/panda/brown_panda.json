@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/panda/brown_panda",
+  "name": "Brown Panda",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide"
+  ],
+  "identity": "Brown panda creature skin with the standard panda head, body, four legs and the small rear head-piece detail kept in the original layout and proportions. The face markings, dark limbs and brown panda coloration stay in their usual places so the animal reads clearly in game.",
+  "art_direction": {
+    "composition": "A front-on unfolded animal skin with the head at the top, body across the middle, legs at the lower corners, and the small rear detail isolated on its own strip. Keep the broad white coat, dark eye patches, dark ears and dark limbs, with the brown panda variation replacing the usual black accents.",
+    "palette": "Soft off-white, pale grey, warm brown and deep cocoa-black, with gentle shading and slightly cooler shadows in the creases.",
+    "details": "Paint the head with a pale face, brown eye patches and brown ears, plus a small centered muzzle mark and a light grey snout. The body stays broad and white with soft grey volume shading, while the four legs are dark brown to near-black with a little brown warmth along the outer edges.",
+    "character": "Calm, plush and softly rounded, like a gentle bear with a tidy hand-painted coat.",
+    "readability": "Keep the brown facial patches and dark limbs unmistakable at a glance, preserving the panda silhouette and expression placement.",
+    "surface": "Use soft woolly texture on the pale coat and a denser hide-like finish on the dark markings and paws."
+  },
+  "preserve": [
+    "Standard panda skin layout and proportions.",
+    "Head at the top, body in the center, four legs at the bottom corners, and the small extra rear detail on its own strip.",
+    "Brown patches around the eyes, dark ears, and dark limbs in the original places.",
+    "No new markings, openings, accessories or altered anatomy."
+  ],
+  "avoid": [
+    "Changing the creature into a different bear or altering the panda facial marking placement.",
+    "Adding clothing, props, scars, or decorative patterns.",
+    "Making the coat glossy, shaggy, or heavily spotted."
+  ],
+  "faces": {
+    "minecraft:entity/panda/brown_panda": {
+      "part": "head",
+      "direction": "The head unwrap shows a pale panda face with brown eye patches, dark ears, a small dark nose and a light muzzle, with soft grey shading around the cheeks and jaw. By part: left front leg + left hind leg + right front leg + right hind leg: Four sturdy panda legs painted in deep brown-black, with slightly warmer brown on the upper surfaces and darker paws and lower edges; head: Main panda head with a pale white face, brown eye patches, dark brown ears and a small dark muzzle, softly shaded for a plush look; head 2: Secondary head section continuing the top and side of the panda head in pale grey-white, keeping the wraparound fur shading continuous; body: Large rounded torso in creamy white with gentle grey volume shading and a soft woolly coat; head 3 + head 4: Small rear head-detail piece in dark brown and cocoa tones, kept compact and simple so it reads as part of the panda’s body plan."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b0bfc95f67347692d86ca43d4583afe9f106b642beb374b798dfa4ee7605f16",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "285440016e7e7486e9afce9e910faf5764ffc142ca04a9582f23abcd23a3708d",
+      "identity": "02646f86b078a703d8cf05c8e1bcbb655e8bd375487ca545fdbf527c63d3868a",
+      "art_direction": "5b9a4f939dc2a9b892757b1d9571b86b58c6d4bcd5236cb800f803a022862539",
+      "preserve": "017e892c749db512059ce2064a7a47e76c2a0a886a5bd53b42bbc596ab9c3347",
+      "avoid": "0f87de5e6a1a2cb629d0334d32690098c61764a37db02a8534151f542bdef919",
+      "faces": "460bc25bce3069b12b31e75c9c3923d96a54aa799da4dc456b098eac01027e12",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

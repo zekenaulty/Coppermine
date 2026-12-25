@@ -6,11 +6,11 @@
     "skin",
     "wool"
   ],
-  "identity": "Jungle villager skin: a front-facing villager body with head, torso, arms, legs, and the outer robe layer preserved in the usual unfolded layout.",
+  "identity": "The jungle biome's clothing layer, worn over the villager's own skin: dark earthy cloth over the body, arms and legs, with nothing drawn on the head and no face or skin anywhere.",
   "art_direction": {
-    "composition": "Paint the villager as a dark jungle-clad figure with a mostly deep brown body, brighter earthy accents, and a golden-yellow robe layer. Keep the unfolded skin layout readable, with each body part distinct and the robe pieces separated from the base body.",
+    "composition": "Paint the jungle clothing as dark earthy cloth on the body, arms and legs, with a golden-yellow robe layer; keep each region distinct and the robe pieces separate.",
     "palette": "Use very dark brown and near-black local tones for the body, with warm brown and chestnut mids, and saffron-gold to ochre for the robe accents. Keep the overall look subdued and earthy, with a few brighter yellow notes on the clothing.",
-    "details": "The base skin reads as a dark, shadowed villager with earthy brown shading rather than bright skin tones, while the robe layer carries the jungle palette in gold and honeyed browns. Preserve the standard villager skin structure and the separate outer-clothing layer, with clean empty space where no part is painted.",
+    "details": "The cloth reads dark and shadowed with earthy brown shading, while the robe layer carries the jungle palette in gold and honeyed browns.",
     "character": "Quiet, practical, and woodland-tempered, like a villager dressed in worn jungle cloth dyed by sun and leaf litter.",
     "shading": "Use compact comic-style shadow shapes on the cheeks, robe folds, and under the arms, with gentle hand-painted midtones on flatter planes.",
     "cloth_feel": "Let the robe read as simple woven cloth with warm faded dye, not patterned fabric."
@@ -22,12 +22,13 @@
   ],
   "avoid": [
     "Adding accessories, hats, belts, tools, or facial markings not present in the skin.",
-    "Turning the robe into a different outfit type or covering body parts outside the original UV regions."
+    "Turning the robe into a different outfit type or covering body parts outside the original UV regions.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
   ],
   "faces": {
     "minecraft:entity/villager/type/jungle": {
       "part": "head sides and back",
-      "direction": "Dark brown head skin with earthy shading, mostly near-black and chestnut tones, and no extra ornaments or openings. By part: body: The torso is a dark, earthy villager body with near-black brown shading and a restrained hand-painted finish; left leg + right leg: Both legs are painted as dark, sturdy lower limbs with warm brown accents and subdued highlights; folded arms: The folded arms are marked by brighter golden cloth tones and darker brown shadows, making the crossed pose easy to read; robe: The robe is a separate jungle garment layer in saffron, ochre, and honeyed brown, with simple woven warmth and no extra pattern; folded hands: The folded hands are compact and dark brown, with deeper creases and a slightly lighter worn edge on the knuckles."
+      "direction": "The jungle biome's clothing layer, worn over the villager's own skin: dark earthy cloth over the body, arms and legs, with nothing drawn on the head and no face or skin anywhere. By part: body: The torso is a dark, earthy villager body with near-black brown shading and a restrained hand-painted finish; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both legs are painted as dark, sturdy lower limbs with warm brown accents and subdued highlights; folded arms: The folded arms are marked by brighter golden cloth tones and darker brown shadows, making the crossed pose easy to read; robe: The robe is a separate jungle garment layer in saffron, ochre, and honeyed brown, with simple woven warmth and no extra pattern; folded hands: The folded hands are compact and dark brown, with deeper creases and a slightly lighter worn edge on the knuckles."
     }
   },
   "shared": [],

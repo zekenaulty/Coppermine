@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/horse/armor/horse_armor_leather",
+  "name": "Horse Armor Leather",
+  "family": "creatures.beasts",
+  "materials": [
+    "leather",
+    "wool",
+    "hide",
+    "iron"
+  ],
+  "identity": "Leather horse armour for a horse model: a fitted chest-and-neck harness with ear openings and leg coverage, seen as the horse armor skin rather than an item icon. It keeps the horse’s head plate, ear strip, muzzle band, body cover, mane strip, and four leg wraps in their original placements.",
+  "art_direction": {
+    "composition": "A padded leather harness with pale lining panels and dark strap seams, shaped to the horse’s head, neck, chest, and legs. The silhouette stays broad and readable, with bright trim around the edges and a darker central harness mass.",
+    "palette": "Muted brown leather, soft off-white padding, cool grey fastenings, and a few dark chocolate seams and strap edges; overall warm and worn, with pale highlights catching the trim.",
+    "details": "Keep the armor snug and tailored, with the muzzle band, cheek plates, chest cover, flank wrap, and leg bands all clearly separated by dark seams. The pale lining should read as soft and slightly thick, while the outer leather stays smoother and flatter, with only light wear at edges and joints.",
+    "character": "Practical, sturdy, and slightly ceremonial, like tack built for a dependable workhorse. It should feel hand-stitched and serviceable rather than ornate.",
+    "surface_finish": "Use soft matte leather with restrained highlight bands, and let the pale trim carry the clearest shape cues.",
+    "metal_fittings": "Render the small buckles and straps as simple dark grey hardware, kept minimal and secondary to the leather."
+  },
+  "preserve": [
+    "The horse armor must remain a separate fitted skin over the horse, not a saddle or blanket.",
+    "The head opening, ear holes, chest coverage, and leg wraps must stay in the same positions and proportions as the original layout.",
+    "The silhouette must still read as horse armor at a glance, with no new openings, straps, or ornaments added."
+  ],
+  "avoid": [
+    "Do not turn it into plated metal armor or a decorative barding with extra studs.",
+    "Do not add symbols, patterns, or embroidery that would change the original simple tack read.",
+    "Do not obscure the distinct head, body, mane, and leg regions with one continuous blanket shape."
+  ],
+  "faces": {
+    "minecraft:entity/horse/armor/horse_armor_leather": {
+      "part": "head and ear crown",
+      "direction": "A pale leather cap over the horse’s forehead and cheeks with white ear openings rising above it, plus a small dark brow seam and soft padded edges around the face opening. By part: head: The horse’s head armor is a pale padded cap with brown leather edging, covering the forehead and cheeks while leaving the ear openings clear; left ear + right ear: The ear pieces are two small pale leather openings/guards above the head, simple and bright, with only slight edging; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: The leg pieces are four matching leather wraps painted as narrow pale bands with darker seams and tiny fastening marks, made to sit evenly on all legs; upper mouth: The upper mouth section is a darker brown muzzle band with a pale lining and a firm strapped look across the horse’s snout; body: The body armor is a broad fitted chest-and-rib covering in muted leather grey-brown with pale trim and dark seam divisions, sturdy and smooth; head parts: The head parts layer shows the facial harness details: brow strip, cheek plates, and bordering seams in grey leather and dark brown strap tones; mane: The mane strip is a thin pale crest piece with a dark seam, running as a narrow protected line along the neck.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "13504864727f5ce7dad40e64c11fbf08ce373aabae645ab14447f5b750ee3488",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "014d0777acadfa26be76ea8fd8f369ca5f7b50377bf26e9d30707236f95dd4b1",
+      "identity": "4af7a58dc56de668ec43e282c852a0f7d94e2c81d0dd3e90bb1a9adfaea8d176",
+      "art_direction": "3989a1fecca0afb7d25cde078a974f8c0a1e0103515bd8d941a9bd23d5d69a60",
+      "preserve": "f744b1cb99cb63f182723ddcc66b80fdc0a36bc3863713a02398959c888f70b7",
+      "avoid": "857fb0cd1dec7b4e0c9ce7f0d9bb34f248312be20a1c245427089bdf8b50786d",
+      "faces": "7e6fd36f955a931ac7c334cbadc0c80a6a7f0483d7cc44dcb2d11fd418962450",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

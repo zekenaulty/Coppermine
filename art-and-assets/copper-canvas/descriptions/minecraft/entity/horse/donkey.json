@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/horse/donkey",
+  "name": "Donkey",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather",
+    "wool"
+  ],
+  "identity": "A donkey skin with a strapped saddle and chest harness, keeping the long ears, broad muzzle, stocky torso and black tail of the creature. The tack sits in the same places as the vanilla layout: mouth wrap, head piece, saddle, side straps, chest gear and the small chest panels, with the legs and tail in their usual unfolded positions.",
+  "art_direction": {
+    "composition": "Paint the donkey as a sturdy pack animal with warm brown hide, a darker mane and tail, and leather tack in muted browns with small metal-toned buckles implied by shading. Keep the body shapes broad and readable, with heavier shadow blocks under the belly, around the jaw and inside the ear folds.",
+    "palette": "Earthy tans, taupe browns and near-black accents, with a few pale cream highlights on the muzzle and inner body. The harness should read as worn leather in slightly different browns so the saddle and straps separate clearly from the coat.",
+    "details": "Give the coat a hand-painted, gently mottled finish with soft directional shading and darker creases at joints, neck and chest. Let the tack feel practical and worn, with smooth straps, a simple saddle pad and square chest packs that contrast against the animal's softer fur.",
+    "character": "Calm, dependable and workmanlike, with a modest rustic charm rather than a sleek or noble look. The expression should stay gentle and placid, while the dark tail and sturdy legs sell its hauling role.",
+    "saddle_and_harness": "Keep the strap network clearly attached around the muzzle, neck, chest and back, with the chest packs sitting low and symmetrical on either side.",
+    "fur_treatment": "Use broader painted planes on the body and legs, but sharper contour accents around the face, ears and tail so the silhouette reads instantly in-game."
+  },
+  "preserve": [
+    "Long upright ears.",
+    "Broad donkey muzzle and head shape.",
+    "Saddle and harness parts in their original positions.",
+    "Chest packs on both sides of the body.",
+    "Dark tail and stocky four-legged stance."
+  ],
+  "avoid": [
+    "Adding any new straps, buckles or openings not present in the sprite.",
+    "Changing the donkey into a horse-like silhouette.",
+    "Moving the chest gear or saddle pieces from their laid-out locations."
+  ],
+  "faces": {
+    "minecraft:entity/horse/donkey": {
+      "part": "mouth saddle wrap",
+      "direction": "A narrow leather wrap around the muzzle opening, painted in dark brown hide tones with a few lighter worn edges and a slightly darker underside. By part: mouth saddle wrap: The muzzle wrap is a leather noseband that circles the donkey's mouth, painted as dark brown hide with worn lighter edges and a snug, functional fit; saddle: The saddle is the main riding pad on the back, a compact brown leather seat with darker seams and a slightly padded look; head saddle: The head saddle is the small cap-like harness piece on the top of the head, matching the leather tack and sitting tightly above the face; left saddle line + right saddle line: These are the two long side straps of the harness, narrow leather bands that run down the donkey's flanks with taut, dark shading; left saddle mouth + right saddle mouth: These are the small muzzle-side metal or reinforced fittings, painted as pale grey hardware pieces that secure the mouth wrap; left ear + right ear: These are the donkey's two upright ears, each a pointed fur-covered ear with pale beige-brown outer fur and darker inner folds; head: This is the main head block, showing the donkey's face with a broad muzzle, soft brown hide and a calm, plain expression; left chest + right chest: These are the paired cargo chest bags, square leather packs strapped to the sides and colored as worn brown bundles with simple paneling; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: These are all four legs in their baby and adult skin faces, kept as sturdy pale-brown limbs with darker lower joints and simple shading; upper mouth: This is the top muzzle face, the upper bridge of the nose and nose area, painted lighter than the cheeks with smooth rounded form; body: This is the torso and flank skin, a broad warm brown body with gentle shading and a heavy, working-animal build; head parts: These are the remaining facial side faces around the cheeks and muzzle, continuing the same donkey hide with stronger shadows in the recesses; tail: This is the hanging tail tuft, mostly black and dense, with a small paler base and a compact, brush-like end."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dfe2c5fba291a63f7ef2497304aeec20856299b5c49145433b0155152f13f852",
+    "suggested_materials": [
+      "dark leather"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "68ec9a439003875b510660cea438c4c57aa4033a00c76d20efacf57c9364928d",
+      "identity": "3fcf6ecd1cfb04e994eb8d6904ae6008d4b90567774f36b58baaa89a6578dbef",
+      "art_direction": "e63c02e07352d9197368ba3b7fc68026aebef9caa80deb23855a65b7f240fc96",
+      "preserve": "c43d7b9bbb072ad981b6e67c4a27a55046d3aaa4efdcd162c40516d7c70a3765",
+      "avoid": "2515e9c96ce42d68119fc9d90e98f29120490747ede8e8cee17266d5a8b398ba",
+      "faces": "f49b9944c476a4e1420dafdbe2f44c6c9f56413556a23a6cd95ca8b8d1285b62",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

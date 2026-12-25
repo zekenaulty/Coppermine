@@ -6,28 +6,27 @@
     "organic",
     "foliage"
   ],
-  "identity": "A young jungle sapling, a tiny upright plant with a thin brown stem and clustered green leaves. It reads as a small cross-shaped seedling with transparent background around it.",
+  "identity": "A jungle sapling: a leafy young jungle tree drawn as one cut-out plant sprite, a tall full column of broad green leaf clumps on a short brown stem, as wide as the game's shape, on a transparent background.",
   "art_direction": {
-    "composition": "Keep the sapling narrow and vertical, with one central stem and a few small leaf clusters stepping up the stalk. Preserve the cut-out silhouette and the simple sprite shape that lets it read as a planted sapling at a glance.",
+    "composition": "Keep the sapling upright and full: broad leaf clumps stacked up the stalk and reaching out to both sides, filling the game's shape. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
     "palette": "Deep jungle greens with darker olive shadows and a muted bark-brown stem. Use a lively but natural contrast, with slightly brighter leaf tips and quiet midtones.",
-    "details": "Paint the leaves as simple angular clumps rather than broad fronds, with a few broken dark separations between them. Let the stem stay slim and mostly hidden behind the foliage, only clearly visible in the open gaps.",
-    "character": "Fresh, small, and slightly wild, like a newly sprouted tropical plant in a shaded grove. The mood should be alive and compact, not ornamental.",
+    "details": "Paint the leaves as chunky angular clumps that overlap into a dense column, with a few dark separations between them.",
+    "character": "Fresh and slightly wild, like a newly sprouted tropical plant in a shaded grove, lush rather than spindly.",
     "shape_rhythm": "Stack the leaf masses in a loose zigzag so the sapling feels upward-growing and lightly irregular.",
     "rendering": "Use crisp inked edges and small painted shadow shapes to keep the tiny plant readable against any background."
   },
   "preserve": [
-    "Single sapling silhouette with transparent empty space around it.",
-    "Thin central stem with small leaf clusters extending around it.",
-    "Overall upright orientation and compact size suitable for a planted sapling sprite."
+    "Single sapling silhouette as wide and full as the original, with transparent space around it.",
+    "Upright orientation suitable for a planted sapling sprite."
   ],
   "avoid": [
     "A pot, soil patch, or any ground base.",
-    "Flowers, fruit, vines, or broader jungle leaves that would change the object's identity."
+    "Flowers, fruit, or vines."
   ],
   "faces": {
     "minecraft:block/jungle_sapling": {
       "part": "single sapling sprite",
-      "direction": "A tiny upright sapling with a narrow brown stem and several small green leaf clusters stepping upward around it, shown as a cut-out plant with empty transparency around the silhouette."
+      "direction": "A leafy jungle sapling: broad dark green leaf clumps stacked into a full column filling the square's shape, a short brown stem at the base, on transparent space."
     }
   },
   "shared": [],

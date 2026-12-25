@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_rusty",
+  "name": "Wolf Rusty",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic",
+    "wool"
+  ],
+  "identity": "A seated wolf skin in a rusty, warm-brown palette, with the wolf’s head, torso, four legs and tail laid out in the standard Minecraft box-skin arrangement. The muzzle, ears, paws and tail tip stay readable, and the body proportions and limb placement must still clearly read as a wolf.",
+  "art_direction": {
+    "composition": "Paint it as a compact naturalistic wolf pelt with chunky faceted shading and a slightly worn, dusted coat. Keep the head lighter than the torso, with pale highlights down the chest and muzzle and darker brown massing over the back and tail.",
+    "palette": "Rusty copper-brown, umber and chestnut with pale cream highlights on the muzzle, chest and inner seams. Shadows should be deep brown rather than black, with a sun-faded, weathered look.",
+    "details": "Use coarse short fur texture across the whole skin, with the lightest fur on the face, chest and front of the head. Keep the nose, ears, paw pads and tail end simple and readable, with no extra markings or accessories.",
+    "character": "A sturdy, weathered wolf with a slightly rust-stained coat, like an old trail guardian. The expression should stay alert but calm, not fierce.",
+    "fur_treatment": "Suggest short, flattened fur with a subtle directional flow from head to tail, not fluffy or shaggy.",
+    "shading": "Group the shadows into bold angular blocks along the underside, cheeks and leg sides, leaving broad quiet planes on the back.",
+    "facial_read": "Keep the muzzle lighter and the eyes set dark and clear so the wolf remains instantly recognisable at distance."
+  },
+  "preserve": [
+    "Standard wolf skin layout and proportions.",
+    "Head, body, four legs and tail all present in their usual positions.",
+    "Readable wolf muzzle, ears and paws.",
+    "No added harness, collar, saddle or extra gear.",
+    "The seated wolf silhouette and pose remain unchanged."
+  ],
+  "avoid": [
+    "Cat-like or fox-like face shape.",
+    "Bright saturated colours or patterned markings.",
+    "Extra openings, scars, accessories or armor.",
+    "Overly fluffy cartoon fur or glossy wet shading."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_rusty": {
+      "part": "head and muzzle",
+      "direction": "The head box shows a rusty brown wolf face with a lighter cream muzzle and chin, darker brown around the crown and cheeks, and small upright ears folded into the top edges. By part: real head: The wolf’s head is rusty brown with a pale cream muzzle, darker crown and cheeks, and small upright ears; upper body: The shoulders and upper torso are a deep brown wolf back with warmer side fur and a pale chest stripe; real head 4: The front of the face shows the snout, nose area and cream muzzle highlight, kept small and readable; real head 2 + real head 3: The side head strips show the cheek and neck fur in rusty brown with subtle darker under-shading; body: The main body is a seated wolf torso with dark brown back, lighter belly and compact hindquarter shape; left front leg + left hind leg + right front leg + right hind leg: The four legs are slim brown paws and limbs with lighter front planes and darker inner sides, posed under the seated body; real tail: The tail is a narrow dark-brown furry strip with a slightly lighter middle and a darker tip."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "db414ee4a470c11d57671fe5f68dbb26962541ba7030e379c095146dcc5ef0b2",
+    "suggested_materials": [
+      "rusted_fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3958add305feb84fb553c595e877eb3627b6e415c4deec91aed3daca699886ba",
+      "identity": "5cdf34cd4c2ddf35609760fe13c2edea943f3aba012b52e0f648425edf20cd3b",
+      "art_direction": "8598f15b9ac7e57f25ffd0ac23d64a5ebed1090b94b1b7f4df82ca8d6ec045f6",
+      "preserve": "e4d4a585bb92efded29e59a3d26cd54c0d8b6b12183a2d73549e09d56b58b1fe",
+      "avoid": "ecd56222ae0c7c813ca804eccf3e4e5143941bac84ba62360ea61ab766038892",
+      "faces": "e138d3a58862e1de61a9eed9e0089336098a24858002ec8f240bd7a2df3edc4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

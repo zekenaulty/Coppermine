@@ -141,6 +141,8 @@ def part_colours(image, box):
     rgba = image.convert("RGBA")
     counts, painted, total = {}, 0, 0
     for _, x0, y0, x1, y1 in box_faces(*box):
+        if x0 >= rgba.width or y0 >= rgba.height:
+            continue  # a fin or foot that reaches past the texture's edge (the tropical fish): nothing to read there
         for pixel in rgba.crop((x0, y0, min(x1, rgba.width), min(y1, rgba.height))).getdata():
             total += 1
             if pixel[3]:

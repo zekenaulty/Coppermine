@@ -31,7 +31,8 @@
     },
     "minecraft:block/big_dripleaf_stem": {
       "part": "stem face",
-      "direction": "A thin vertical stem with blocky leaf-green segments and darker inner joints, broken by the plant’s cutout shape on both sides."
+      "direction": "Only the dripleaf's stem and nothing else: a green stalk running the full height of the square as two strands twisting around each other, as broad as the shape shows, with darker joints. No leaf, pad, blade, head or tip anywhere; the leaf is drawn by other textures.",
+      "alone": true
     },
     "minecraft:block/big_dripleaf_tip": {
       "part": "leaf tip band",

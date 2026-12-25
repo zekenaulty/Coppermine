@@ -7,30 +7,28 @@
     "bark",
     "foliage"
   ],
-  "identity": "A small oak sapling seen as a single crossed tuft of stems and leaf clusters, centered in a transparent square with empty space around it. The plant rises from a thin brown stem, with angled green leaf groupings branching left, right, and upward into a compact young-tree silhouette.",
+  "identity": "An oak sapling: a leafy young oak drawn as one cut-out plant sprite, a clump of broad green leaf clusters on a short brown stem, as wide and full as the game's shape, on a transparent background.",
   "art_direction": {
-    "composition": "Keep the sapling as a cut-out sprite with no pot or ground patch, preserving the compact cross-like arrangement of the stem and leaves. Paint it as a young oak with a slim woody core and chunky leaf masses, using the transparent background to define the silhouette.",
+    "composition": "Keep the sapling as a cut-out sprite filling the game's shape edge to edge: a rounded, slightly ragged crown of overlapping leaf clusters reaching left, right and up, on a short stem. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
     "palette": "Fresh spring greens with a muted sapling brown stem, underlit by darker olive shadows and a few brighter leaf tips. Overall it should feel lively and youthful, but still small and understated.",
-    "details": "The leaves should read as several simple clustered fans rather than a single blob, with the stem visible through the center and a few leaf tips extending asymmetrically. Use crisp edges and small shadow pockets where leaves overlap, but keep the sprite airy and readable at inventory scale.",
-    "character": "A healthy, newly sprouted oak with a slightly irregular handmade feel, as if just beginning to fill out in a clockwork forest. It should look natural and modest rather than lush or decorative.",
+    "details": "Paint the leaves as several chunky clustered fans that overlap into one full crown, with small shadow pockets where they overlap and a few leaf tips breaking the outline.",
+    "character": "A healthy, newly sprouted oak that is already filling out, in a clockwork forest. Natural and leafy.",
     "rendering": "Use soft layered shading on the leaves and a darker core along the stem, with no outline around the transparent edges.",
     "silhouette": "Preserve the same small, upright, branching profile so the sapling is instantly recognizable at a glance."
   },
   "preserve": [
     "Transparent background with no ground tile or container.",
     "Single sapling centered in the sprite.",
-    "Thin brown stem with green leaf clusters branching around it.",
-    "Overall small oak sapling silhouette and readable empty space between leaf groups."
+    "Leafy crown as wide and full as the original's shape, on a short brown stem."
   ],
   "avoid": [
     "Do not add flowers, fruit, roots, soil, or a pot.",
-    "Do not turn it into a full tree canopy or a bush.",
     "Do not add repeated patterns or decorative markings."
   ],
   "faces": {
     "minecraft:block/oak_sapling": {
       "part": "entire sapling sprite",
-      "direction": "A cut-out young oak plant with a narrow brown stem and several angular green leaf clusters arranged around it, shown as one centered silhouette on transparent space."
+      "direction": "A leafy young oak: broad overlapping green leaf clusters filling the square's shape, a short brown stem at the base, on transparent space."
     }
   },
   "shared": [],

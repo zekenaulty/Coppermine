@@ -11,7 +11,7 @@ from unittest import mock
 
 try:
     import numpy as np
-    from PIL import Image
+    from PIL import Image, ImageDraw
 except ModuleNotFoundError:
     raise unittest.SkipTest("Copper & Canvas needs NumPy and Pillow") from None
 
@@ -130,6 +130,52 @@ class VariantTest(unittest.TestCase):
         self.assertEqual(out.getpixel((20, 20)), (10, 120, 200, 255))  # far from the difference: the base
         self.assertEqual(out.getpixel((12 * 16 + 8, 12 * 16 + 8)), (200, 30, 30, 255))  # inside it: the member
         self.assertEqual(guides.source_difference(base_src, Image.new("RGBA", (16, 32)))[1], None)
+
+
+    def test_a_mob_state_moves_the_painting_only_where_the_game_changes_it(self):
+        import numpy as np
+        base_src = Image.new("RGBA", (16, 8), (120, 90, 60, 255))
+        base_src.putpixel((3, 2), (240, 240, 240, 255))  # the eye
+        tame = base_src.copy()
+        tame.putpixel((3, 2), (30, 30, 30, 255))  # the eye closes
+        painting = Image.effect_noise((256, 128), 30).convert("RGB")
+        out = np.asarray(guides.state_variant(painting, base_src, tame), dtype=float)
+        paint = np.asarray(painting, dtype=float)
+        self.assertEqual(out.shape, paint.shape)
+        far = (slice(80, 120), slice(150, 250))
+        self.assertLess(np.abs(out[far] - paint[far]).max(), 1.0)  # untouched where the game's skins agree
+        eye = (slice(2 * 16 + 4, 3 * 16 - 4), slice(3 * 16 + 4, 4 * 16 - 4))
+        self.assertLess(out[eye].mean(), paint[eye].mean() - 60)  # darkened where the eye closes
+        self.assertGreater(out[eye].std(), 1.0)  # with the painting's own brushwork kept
+
+
+class FaceDriftTest(unittest.TestCase):
+    """#504: the sheep's face was painted two texels right of its square, so only half of it showed in game."""
+
+    @staticmethod
+    def head(shift=0, scale=8):
+        image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((0, 0, 11, 5), fill=(200, 160, 130, 255))  # the head's unwrap: box (0, 0, 4, 4, 2)
+        for x, y in ((2, 3), (5, 3), (3, 5), (4, 5)):  # two eyes and a mouth on the front square (2..5, 2..5)
+            draw.point((x + shift, y), fill=(30, 20, 20, 255))
+        return image if scale == 1 else image.resize((16 * scale, 16 * scale), Image.NEAREST)
+
+    def test_a_face_painted_off_its_square_is_reported(self):
+        box = ("head", 0, 0, 4, 4, 2)
+        source = self.head(scale=1)
+        kept = guides.face_drift(self.head(), source, box)
+        moved = guides.face_drift(self.head(shift=2), source, box)
+        self.assertEqual(kept[2:], (0, 0))
+        self.assertFalse(guides.face_drifted(kept))
+        self.assertEqual(moved[2:], (2, 0))
+        self.assertTrue(guides.face_drifted(moved))
+
+    def test_a_plain_or_empty_face_has_nothing_to_place(self):
+        plain = Image.new("RGBA", (16, 16), (200, 160, 130, 255))
+        self.assertIsNone(guides.face_drift(plain.resize((128, 128)), plain, ("head", 0, 0, 4, 4, 2)))
+        empty = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        self.assertIsNone(guides.face_drift(empty.resize((128, 128)), empty, ("head", 0, 0, 4, 4, 2)))
 
 
 class FrameTest(unittest.TestCase):
@@ -465,6 +511,14 @@ class PlanTest(unittest.TestCase):
                          {"target": "a:block/x_connected", "kind": "derive", "from": "a:block/x"}]}
         self.assertEqual([e["target"] for e in copper_canvas.selected(plan, None)], ["a:block/x"])
         self.assertEqual(copper_canvas.register_derived(plan, self.library), {"a:block/x_connected": "a:block/x"})
+
+    def test_a_mob_state_is_registered_not_painted(self):
+        plan = {"jobs": [{"target": "a:entity/wolf/wolf", "kind": "guided", "brief": "x"},
+                         {"target": "a:entity/wolf/wolf_tame", "kind": "state", "from": "a:entity/wolf/wolf"}]}
+        self.assertEqual([e["target"] for e in copper_canvas.selected(plan, None)], ["a:entity/wolf/wolf"])
+        copper_canvas.register_derived(plan, self.library)
+        states = json.loads((self.library.root / "states.json").read_text(encoding="utf-8"))
+        self.assertEqual(states, {"a:entity/wolf/wolf_tame": "a:entity/wolf/wolf"})
 
     def test_editions_keep_size_alpha_and_repeat(self):
         master = canvas.seamless(Image.effect_noise((1024, 1024), 60).convert("RGB"))

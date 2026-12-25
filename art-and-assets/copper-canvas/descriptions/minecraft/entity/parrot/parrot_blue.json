@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/parrot/parrot_blue",
+  "name": "Parrot Blue",
+  "family": "creatures.beasts",
+  "materials": [
+    "feathers",
+    "skin"
+  ],
+  "identity": "A blue parrot skin with a compact head, separate beak pieces, rounded body, folded wings, a tapering tail tuft, a small feather piece, and two grey legs laid out as a full unfolded creature skin.",
+  "art_direction": {
+    "composition": "Paint the bird as a clean, front-facing naturalist plate with strong cobalt plumage, near-black beak accents, a pale grey leg block, and a small streak of yellow on the face for the species mark. Keep the silhouette compact and readable, with the wings, tail and head pieces matching across their unfolded edges.",
+    "palette": "Deep cobalt and electric blue dominate, with darker indigo in folds and overlap shadows, a tiny yellow facial accent, black beak shapes, and muted grey legs.",
+    "details": "Use crisp ink edges and broad shadow masses under the head, wings and body, then soften the blue feathers with subtle hand-painted variation and broken strokes. The plumage should feel glossy at the edges but still matte and illustrated, with the feather piece reading as a small accent tuft rather than a separate ornament.",
+    "character": "A lively little aviary bird, bright and alert, with a toy-like charm and clear species markings rather than realistic plumage complexity.",
+    "readability": "Keep the dark eye-and-beak area high contrast so the face reads instantly at inventory size.",
+    "silhouette": "Preserve the stubby body, short wings, and narrow tail tuft so the bird remains instantly recognisable."
+  },
+  "preserve": [
+    "Compact parrot proportions and upright bird identity.",
+    "Separate head, beak halves, body, wings, tail, feather tuft and legs exactly as laid out.",
+    "Small yellow facial stripe and dark beak accents.",
+    "Grey legs and the tapered tail tuft."
+  ],
+  "avoid": [
+    "Adding extra markings, accessories, or any new anatomical parts.",
+    "Making the wings or tail broader than the original silhouette.",
+    "Turning the face mark into a mask or changing the beak shape."
+  ],
+  "faces": {
+    "minecraft:entity/parrot/parrot_blue": {
+      "part": "head2",
+      "direction": "A solid blue head cap with one dark edge and no openings, reading as the crown and back of the bird's head. By part: head2: Head crown and back: a solid bright blue cap with a darker edge, smooth and unreadable except for the bird's rounded skull shape; tail: Tail tuft: a slim, layered blue taper with deeper indigo through the center and a darker end; head: Main head and face: vivid blue plumage with the small yellow cheek stripe and dark facial patch that marks the species; beak1: Upper beak piece: a short black hooked segment with charcoal shading; beak2: Lower beak piece: a second short black beak segment, plain and dark; body: Torso: the parrot's rounded body in stacked blue feather planes, slightly darker in the folds; left wing + right wing: Both folded wings: matching blue wing panels with darker overlap shadows and a few lighter blue facets; feather: Feather tuft: a tiny accent plume in dark and bright blue, used as a small decorative edge of plumage; left leg + right leg: Both legs: small grey legs with simple shading, thin and subdued under the body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b817cb0fb0fb0d2eece12c5ab589902db2b5053e48891cfb6f1b6e3eb28419ed",
+    "suggested_materials": [
+      "feather_sheen"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "a9495b3a4a31a4d24a2cab9d8f57f63705e95eff86fe6d4d6cdcf64e3f577b29",
+      "identity": "b25da816c5a491311c85e56bd62f24f54496bb784b1aac68e3621a914557ea71",
+      "art_direction": "9ed27fc07542a21f538a1fbf5b66b0bbf308dd2ac3f4f0931262b79f77f678d2",
+      "preserve": "69baaa7081f217c4fb24efca625e86d093e9725031e1da9393341dd8cb4777bd",
+      "avoid": "2b76d026724c07b4e2bb2f50b0dc4522944128f2a53bac30dfaa05ccc29f87de",
+      "faces": "0f6a655a933e3dd432743da734d6418323cff91f92d495694663133299e6d4c5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/cat/ocelot",
+  "name": "Ocelot",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide"
+  ],
+  "identity": "An ocelot/cat creature skin: a small crouched feline with a rounded head, compact body, four short legs, and a two-segment tail. The texture keeps the standard Minecraft cat layout with separate head, body, legs, and tail pieces in their usual positions.",
+  "art_direction": {
+    "composition": "Paint it as a warm golden jungle cat with soft striping and pale underfur, using broad hand-painted shading and crisp darker markings to keep the feline readable at a glance.",
+    "palette": "Golden yellow, honey tan, pale cream, and small accents of warm brown for stripes and ear tips.",
+    "details": "Keep the face markings, ears, cheeks, back, legs, and tail segmentation clearly distinct, with the bright underbelly and muzzle lighter than the coat. Use gentle fur clumping and only modest shadow shapes, preserving the cat's alert, lean silhouette.",
+    "character": "An agile, watchful ocelot with a bright coat and tidy markings, more sleek than fluffy, with a wild but approachable jungle-cat feel.",
+    "fur_treatment": "Suggest short, smooth fur with subtle directional strokes rather than long shaggy tufts.",
+    "markings": "Use scattered darker spots and bands sparingly so the body still reads as a clean golden feline."
+  },
+  "preserve": [
+    "Standard cat skin layout and proportions",
+    "Rounded head with muzzle and ears in the usual places",
+    "Body, front legs, hind legs, and two-part tail all present",
+    "Readable feline face placement and tail segmentation"
+  ],
+  "avoid": [
+    "Adding collars, harnesses, harness hardware, or other accessories",
+    "Changing the silhouette into a larger beast or a different species",
+    "Putting any markings or openings that do not already belong to the cat skin layout"
+  ],
+  "faces": {
+    "minecraft:entity/cat/ocelot": {
+      "part": "head",
+      "direction": "The head box shows a golden furred cat head with lighter muzzle and cheek planes, darker ear tips, and compact facial striping that frames the eyes without covering the whole face. By part: head: The feline head, painted with golden fur, a lighter muzzle, and darker ear and face accents; body: The compact torso, painted as a warm tan-gold coat with a paler underside; left front leg + right front leg: The two front legs, slim and furred in the same golden coat with darker lower shading; head 3: A narrow side head strip, showing ear and cheek fur in tight golden-brown bands; head 4: The mirrored narrow side head strip, repeating the ear and cheek fur treatment; left hind leg + right hind leg: The two hind legs, short and sturdy, with golden fur and slight paw shadowing; tail1: The first tail segment, a slim golden tail section with lighter edging; tail2: The second tail segment, a slim tail end with a darker band and pale tip accent; head 2: A smaller head-adjacent panel, showing lighter underside fur and soft warm shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3de9cf7a9bd732f0b0e9fd6e4b37d44bc7d786aed40bc1c0c1eb2f2567afc9eb",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "176087124c584de907fed7a238c2b04de90ceecde7b14c188fdffcfeb6a9333b",
+      "art_direction": "de252f0c723eff4a9b64c679b23b4fccfaa13b09d01e35482db94d1a8a206217",
+      "preserve": "6a2b920a858e3ae5d57bf66cc112325d1d8a3b56d40ca119fe222aa50e5820fa",
+      "avoid": "2985f73328accc7cf7d69f0bed8caa049afe694a113925ee222adc33cf1503c1",
+      "faces": "1a13a58dd8f3512021ee46d4722b7ba42fcafeadd1b145e21ac1d199c28965f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

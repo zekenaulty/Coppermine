@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/breeze/breeze_eyes",
+  "name": "Breeze Eyes",
+  "family": "creatures.monsters",
+  "materials": [
+    "glass",
+    "gold"
+  ],
+  "identity": "A pair of Breeze eyes: two small, separate glowing eye slits near the middle of the sprite, with a curved pale lower eye shape near the bottom. The texture is otherwise transparent and relies on the game model for placement.",
+  "art_direction": {
+    "composition": "Keep the eyes as two compact horizontal marks, evenly spaced, with the lower pale curve split into two mirrored swoops. Preserve the transparent empty space around them and the read as a floating facial overlay.",
+    "palette": "Cool slate-blue and pale white with warm yellow-gold eye glow, restrained and luminous against empty transparency.",
+    "details": "Paint the eye marks as crisp, mechanical slits with a soft lit core and darker rims, while the lower curve reads like a wind-carved, segmented crescent. Let the forms feel airy and precise, with small broken highlights and no extra features.",
+    "character": "A calm, uncanny breeze-spirit expression: minimal, watchful, and lightly glowing rather than aggressive.",
+    "edge_treatment": "Keep the marks cleanly cut-out, with soft antialiased edges and no fill beyond the eye forms themselves.",
+    "glow_behavior": "Make the gold feel like internal light contained within the eye shapes, not a surrounding aura."
+  },
+  "preserve": [
+    "Two separated eye slits in the upper-middle area.",
+    "A pale curved lower eye feature near the bottom, split into left and right halves.",
+    "Large transparent empty space between and around the marks.",
+    "Original sprite orientation and centered placement."
+  ],
+  "avoid": [
+    "Adding a full face, head, or body.",
+    "Adding pupils, brows, teeth, or extra markings.",
+    "Turning the lower curve into a mouth or ornament.",
+    "Filling the empty transparency with background color or pattern."
+  ],
+  "faces": {
+    "minecraft:entity/breeze/breeze_eyes": {
+      "part": "upper eye slits",
+      "direction": "Two short horizontal glowing slits sit apart near the center, each with a pale yellow core and a darker bluish outer edge, reading as narrow mechanical eye openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "034bc5b94bb098a7524b1e1d107c62f02aa098979880a0f99c59403759917091",
+    "suggested_materials": [
+      "aether_glass"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "6e737948fef9e511211c02dca1a49c4ca4bd2624ad86726a394abc347441a8b7",
+      "identity": "c771c0c7e46eab27d33bd816d2ae47612ee40cbf1d1d68ad483d9ce34c3ad5b8",
+      "art_direction": "f0a4c9de7f761830c8ac83290b5deabc5015042e1eb1c290860d0922847cfedc",
+      "preserve": "7e265da21238c264a14802832c9196695c096217e1d22e642e87a99a517ff4e2",
+      "avoid": "23b915498bdbd979d3a882154e4f67399df70f99a7dc00f951b01437a40f9998",
+      "faces": "3e5812cc0065d568759fc7180ddd0eca9fed943fdadf2b1529ba729a3942b34a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

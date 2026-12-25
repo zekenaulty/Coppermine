@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/bat",
+  "name": "Bat",
+  "family": "creatures.monsters",
+  "materials": [
+    "hide"
+  ],
+  "identity": "A small hanging bat creature with a compact body, broad outstretched wings, a tiny head, two pointed ears, and two little feet. The layout must keep the same unfolded creature skin structure and the same visible placement of eyes, ears, wings and feet so the bat reads clearly in-game.",
+  "art_direction": {
+    "composition": "Paint it as a compact nocturnal creature with a roundish torso, narrow wing membranes, and a small face set low in the head. Keep the silhouette light and angular, with the wings reading as thin folded sheets and the ears as small sharp triangles.",
+    "palette": "Use a deep charcoal and umber hide palette with muted warm-brown highlights, a few dusky plum accents in the inner ear and foot areas, and restrained lighter edge catch on folds.",
+    "details": "Emphasise leathery wing membranes, subtle fur texture on the body, and slightly lighter inner surfaces on the ears and feet. Keep the face readable at a glance with tiny pale eye points and modest contrast rather than cute detail.",
+    "character": "A shy cave bat with a quiet, nocturnal feel: small, alert, and slightly scruffy rather than monstrous, with a handmade illustrated natural-history charm.",
+    "surface_treatment": "Let the dark hide break into soft patches and tapered brush strokes, with a few slightly warmer brown planes to suggest worn fur and membrane tension.",
+    "readability": "Preserve the tiny facial features and the separation between body, wings, ears and feet so the mob remains instantly identifiable from a distance."
+  },
+  "preserve": [
+    "Small bat creature identity",
+    "Compact body centered in the skin layout",
+    "Broad wings extending to either side",
+    "Two pointed ears above the head",
+    "Two small feet at the lower area",
+    "Tiny face and eye placement",
+    "Overall dark nocturnal silhouette"
+  ],
+  "avoid": [
+    "Any added accessories or ornaments",
+    "Changing the bat into a bird or mouse",
+    "Bright saturated colours",
+    "Extra limbs or altered anatomy",
+    "Adding visible background or scenery"
+  ],
+  "faces": {
+    "minecraft:entity/bat": {
+      "part": "body",
+      "direction": "A small dark torso with mostly near-black hide, a few warmer brown planes, and soft shading that wraps around the rounded mass; the body is fully painted and has no openings or hollow parts. By part: body: The torso is the main bat body, a small dark hide mass with gentle rounded shading and no exposed openings; right wing: The right wing is a thin folded membrane panel, mostly dark charcoal with a little warmer brown along the folds; right wing tip: The right wing tip is the outer wing sheet, flatter and slightly lighter at the edge to show the span; head: The head is a small rounded dark face block with tiny eye placement and a simple bat muzzle shape; left wing: The left wing is the matching membrane panel on the other side, kept dark and narrow; left wing tip: The left wing tip is the outer extension of that wing, painted as a flat dark sheet with a modest lighter edge; right ear: The right ear is a small pointed flap with a dusky inner tint and crisp silhouette; left ear: The left ear is the matching pointed flap, similarly tinted and sharply triangular; feet: The feet are two small tucked claws, nearly black with slight warm shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "90b0a486e4749c5671dcc49bcf34f7801f1aece7cd1f037e0a0beb20537e6596",
+    "suggested_materials": [
+      "soft_fur"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "2d6a0db5ba2e5552bcc845a16afc2915935675bd598a8b949fbb18fbeb516c41",
+      "art_direction": "71fe104e7a325632ea1c5a53e6842e7e037dfa355b7c97c8541d168458f08028",
+      "preserve": "f0f38a109fa843cfdbc47bf21b99f03f30262e608561840c8d8433a7acd7d1dd",
+      "avoid": "e3773cf597da8572c934a4d82cb4e87471d154139401470f1115b194f5c64965",
+      "faces": "662a893b2f1cfba0750f16a7d04b52ce5d994005075396be2e7947024ec136e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

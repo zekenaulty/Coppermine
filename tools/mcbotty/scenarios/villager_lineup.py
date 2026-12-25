@@ -22,6 +22,11 @@ bogged), and the creeper, both spiders and more sheep (dyed and sheared).
 
 --blocks places block entities on a fourth stage (x 134 to 152): chests (single, double, trapped, ender, Lootr's),
 Coppermine's tiered chests with a bell, a conduit and decorated pots, beds, shulker boxes and a banner, and signs.
+
+--beasts shows every other mob on a fifth stage (x 156 to 174): wolves (tame, angry, armoured), cats, foxes, rabbits,
+parrots, bees, axolotls, frogs, fish, horses, llamas, camel, sniffer, panda, the nether's mobs, the hostiles and a raid.
+--bosses puts the warden, wither, ghast, elder guardian, an end crystal, a phantom and the Ender Dragon in a tall hall
+(x 180 to 210). Shots: bosses-front, bosses-left, bosses-right and dragon.
 """
 import argparse
 import sys
@@ -152,7 +157,45 @@ BLOCK_ROWS = [
                               (0, 2, 0, "mangrove_propagule[hanging=true,age=4]")]),
                  (16, "sand", [(0, 1, 0, "dead_bush")])]),
 ]
-STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS)}
+# Every other mob (#504, Dec 25) on a fifth stage: a row is (name, figures[, spacing]); big animals stand three
+# blocks apart. Tame wolves and cats need an owner to wear their collars; anger, sleep and nectar show their states.
+OWNER = "Owner:[I;1,2,3,4]"
+BEASTS_X0 = 156
+BEASTS = [
+    ("wolves", [("wolf", ""), ("wolf", 'variant:"minecraft:ashen"'),
+                ("wolf", f'variant:"minecraft:black",{OWNER},CollarColor:14b'), ("wolf", 'variant:"minecraft:chestnut"'),
+                ("wolf", 'variant:"minecraft:rusty",AngerTime:999999'), ("wolf", 'variant:"minecraft:snowy"'),
+                ("wolf", 'variant:"minecraft:spotted",body_armor_item:{id:"minecraft:wolf_armor",count:1}'),
+                ("wolf", 'variant:"minecraft:woods"')]),
+    ("cats", [("cat", 'variant:"minecraft:tabby"'), ("cat", f'variant:"minecraft:black",{OWNER},CollarColor:11b'),
+              ("cat", 'variant:"minecraft:red"'), ("cat", 'variant:"minecraft:siamese"'),
+              ("cat", 'variant:"minecraft:british_shorthair"'), ("cat", 'variant:"minecraft:calico"'),
+              ("cat", 'variant:"minecraft:persian"'), ("ocelot", "")]),
+    ("small", [("fox", ""), ("fox", 'Type:"snow",Sleeping:1b'), ("rabbit", "RabbitType:0"), ("rabbit", "RabbitType:3"),
+               ("rabbit", "RabbitType:99"), ("parrot", "Variant:0"), ("bee", "HasNectar:1b"), ("bee", "AngerTime:9999")]),
+    ("water", [("axolotl", "Variant:0"), ("axolotl", "Variant:1"), ("frog", 'variant:"minecraft:warm"'),
+               ("frog", 'variant:"minecraft:cold"'), ("tadpole", ""), ("cod", ""), ("pufferfish", "PuffState:2"),
+               ("tropical_fish", f"Variant:{1 | 1 << 8 | 1 << 16 | 0 << 24}")]),
+    ("horses", [("horse", "Variant:3"), ("horse", f"Variant:{2 | 1 << 8}"), ("horse", f"Variant:{4 | 3 << 8}"),
+                ("horse", 'Variant:0,body_armor_item:{id:"minecraft:diamond_horse_armor",count:1}'),
+                ("donkey", "ChestedHorse:1b"), ("mule", "")], 3),
+    ("big", [("llama", 'Variant:0,body_armor_item:{id:"minecraft:red_carpet",count:1}'), ("trader_llama", ""),
+             ("camel", ""), ("sniffer", ""), ("polar_bear", ""), ("panda", 'MainGene:"playful",HiddenGene:"playful"')], 3),
+    ("nether", [("piglin", ""), ("piglin_brute", ""), ("zombified_piglin", ""), ("hoglin", "IsImmuneToZombification:1b"),
+                ("zoglin", ""), ("strider", "Saddle:1b")], 3),
+    ("hostile", [("enderman", ""), ("witch", ""), ("blaze", ""), ("slime", "Size:1"), ("magma_cube", "Size:1"),
+                 ("silverfish", ""), ("endermite", ""), ("breeze", "")]),
+    ("raid", [("pillager", ""), ("vindicator", ""), ("evoker", ""), ("illusioner", ""), ("vex", ""),
+              ("snow_golem", "Pumpkin:0b"), ("iron_golem", "Health:40f")], 2),
+    ("odd", [("ravager", ""), ("goat", ""), ("turtle", ""), ("dolphin", ""), ("glow_squid", ""), ("guardian", "")], 3),
+]
+# The bosses (#504, Dec 25) in a tall hall of their own: (entity, extra NBT, x offset, height above the floor).
+BOSSES_X0 = 180
+BOSSES = [("warden", "", 3, 0), ("wither", "", 8, 0), ("ghast", "", 14, 0), ("elder_guardian", "", 20, 0),
+          ("end_crystal", "ShowBottom:1b", 24, 0), ("phantom", "Size:0", 27, 2), ("ender_dragon", "", 12, 4)]
+BOSSES_Z = -60
+STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
+          "beasts": (BEASTS_X0, BEASTS)}
 
 
 def place(state, x, y, z):
@@ -193,8 +236,9 @@ def build_stage(stage):
                 f"fill {x0} {GROUND} {z0} {x1} {GROUND} {z1} minecraft:smooth_stone",
                 f"fill {x0} {top} {z0} {x1} {top} {z1} minecraft:ochre_froglight",
                 f"kill @e[type=!minecraft:player,x={x0},y={GROUND},z={z0},dx={x1 - x0},dy=8,dz={z1 - z0}]"]
-    for index, (_, figures) in enumerate(rows):
+    for index, (_, figures, *spacing) in enumerate(rows):
         z = row_z(index)
+        step = spacing[0] if spacing else 2
         commands.append(f"fill {x0} {GROUND + 1} {z - 2} {x1} {top - 1} {z - 2} minecraft:smooth_stone")
         for slot, figure in enumerate(figures):
             if stage == "blocks":
@@ -205,7 +249,7 @@ def build_stage(stage):
                 commands.append(place(state, x0 + 2 + dx, GROUND + 1, z))
                 commands += [place(extra, x0 + 2 + dx + ex, GROUND + 1 + ey, z + ez) for ex, ey, ez, extra in extras]
             else:
-                commands.append(summon_figure(figure, x0 + 2.5 + slot * 2, z + 0.5))
+                commands.append(summon_figure(figure, x0 + 2.5 + slot * step, z + 0.5))
     return commands
 
 
@@ -213,13 +257,41 @@ def stage_shots(stage):
     x0, rows = STAGES[stage]
     eye = GROUND + 2.1
     shots = []
-    for index, (name, figures) in enumerate(rows):
+    for index, (name, figures, *spacing) in enumerate(rows):
         z = row_z(index) + 0.5
-        mid = x0 + 2.5 + (figures[-1][0] / 2 if stage == "blocks" else len(figures) - 1)
+        step = spacing[0] if spacing else 2
+        mid = x0 + 2.5 + (figures[-1][0] / 2 if stage == "blocks" else (len(figures) - 1) * step / 2)
         shots += [(f"{name}-front", (mid, eye, z + 6.3, 180, 8)),
                   (f"{name}-close-left", (x0 + 5.5, eye - 0.3, z + 3.6, 180, 6)),
                   (f"{name}-close-right", (x0 + 13.5, eye - 0.3, z + 3.6, 180, 6))]
     return shots
+
+
+BOSSES_AREA = (BOSSES_X0, BOSSES_Z - 14, BOSSES_X0 + 30, BOSSES_Z + 12)
+
+
+def build_bosses():
+    x0, z0, x1, z1 = BOSSES_AREA
+    top = GROUND + 13
+    commands = [f"fill {x0} {GROUND + 1} {z0} {x1} {top + 1} {z1} minecraft:air",
+                f"fill {x0} {GROUND} {z0} {x1} {GROUND} {z1} minecraft:smooth_stone",
+                f"fill {x0} {top} {z0} {x1} {top} {z1} minecraft:ochre_froglight",
+                f"fill {x0} {GROUND + 1} {BOSSES_Z - 4} {x1} {top - 1} {BOSSES_Z - 4} minecraft:smooth_stone",
+                f"kill @e[type=!minecraft:player,x={x0},y={GROUND},z={z0},dx={x1 - x0},dy=14,dz={z1 - z0}]"]
+    for kind, extra, dx, dy in BOSSES:
+        tags = "NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[0f,0f]" + ("," + extra if extra else "")
+        z = BOSSES_Z + (6 if kind == "ender_dragon" else 0) + 0.5
+        commands.append(f"summon minecraft:{kind} {x0 + dx + 0.5} {GROUND + 1 + dy} {z} {{{tags}}}")
+    return commands
+
+
+def bosses_shots():
+    eye = GROUND + 3
+    x0 = BOSSES_X0
+    return [("bosses-front", (x0 + 15, eye + 3, BOSSES_Z + 22, 180, 12)),
+            ("bosses-left", (x0 + 6, eye, BOSSES_Z + 9, 180, 4)),
+            ("bosses-right", (x0 + 21, eye, BOSSES_Z + 9, 180, 4)),
+            ("dragon", (x0 + 12, eye + 8, BOSSES_Z + 26, 180, 18))]
 
 
 def build():
@@ -277,10 +349,16 @@ def main():
     parser.add_argument("--family", action="store_true", help="the whole villager family on its own stage")
     parser.add_argument("--mobs", action="store_true", help="the common mobs on their own stage")
     parser.add_argument("--blocks", action="store_true", help="block entities (chests, signs, beds, ...) on their own stage")
+    parser.add_argument("--beasts", action="store_true", help="every other mob on its own stage")
+    parser.add_argument("--bosses", action="store_true", help="the bosses in a tall hall")
     args = parser.parse_args()
-    stage = "family" if args.family else "mobs" if args.mobs else "blocks" if args.blocks else None
-    plan = stage_shots(stage) if stage else shots()
-    area = stage_area(stage) if stage else (X0, Z0, X1, Z1)
+    stage = "family" if args.family else "mobs" if args.mobs else "blocks" if args.blocks else \
+        "beasts" if args.beasts else "bosses" if args.bosses else None
+    if stage == "bosses":
+        plan, area = bosses_shots(), BOSSES_AREA
+    else:
+        plan = stage_shots(stage) if stage else shots()
+        area = stage_area(stage) if stage else (X0, Z0, X1, Z1)
     session = ui.Session(args.game_dir, args.evidence)
     join_latest(session)
     time.sleep(3)
@@ -288,7 +366,7 @@ def main():
     session.act("camera", "command", "time set 6000")
     if args.build:
         session.act("setup", "command", "forceload add {} {} {} {}".format(*area))
-        for command in build_stage(stage) if stage else build():
+        for command in build_bosses() if stage == "bosses" else build_stage(stage) if stage else build():
             session.act("setup", "command", command)
             time.sleep(0.3)
     x, y, z, yaw, pitch = plan[0][1]

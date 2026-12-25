@@ -6,30 +6,29 @@
     "foliage",
     "organic"
   ],
-  "identity": "A small birch sapling with a thin central stem and two leafy tiers, seen as a single cut-out plant sprite. The silhouette is narrow at the top, broader through the middle, and ends in a small rootless base with no pot or ground.",
+  "identity": "A birch sapling: a leafy young birch drawn as one cut-out plant sprite, two full tiers of bright leaf clusters around a pale stem, as wide as the game's shape, on a transparent background.",
   "art_direction": {
-    "composition": "Keep the plant as a compact, upright sapling with clustered leaves around a pale stem, preserving the original top-heavy growth and open empty space around the cut-out edges. Paint it as a simple young birch with crisp leaf masses and a light central stalk.",
+    "composition": "Keep the plant upright with two broad, full tiers of clustered leaves, the lower tier widest, filling the game's shape. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
     "palette": "Fresh birch greens with pale yellow-green highlights and a soft cream stem, using slightly muted tones so the silhouette reads clearly against backgrounds.",
-    "details": "Use small angular leaf shapes in layered clusters, with darker inner overlaps and lighter upper edges. The stem should stay narrow and pale, with the overall plant feeling delicate and juvenile rather than bushy.",
-    "character": "A tidy, tender sapling with a clean woodland freshness and a lightly sunlit look.",
+    "details": "Use angular leaf shapes packed into full clusters, darker where they overlap and lighter on upper edges. The pale stem shows only between the tiers and at the base.",
+    "character": "A fresh, sunlit young birch with a clean woodland feel, already leafy.",
     "edge_treatment": "Keep the outer leaf edges crisp against transparency, with no background fill or soil base.",
     "lighting": "Use gentle local shading only, enough to separate leaf layers without making the plant look volumetric."
   },
   "preserve": [
-    "Single sapling silhouette with a thin vertical stem",
-    "Two compact leafy tiers, one higher and one lower",
-    "Small, rootless base and no pot, dirt, or ground",
+    "Single sapling silhouette as wide and full as the original",
+    "Two full leafy tiers, one higher and one lower",
+    "Pale stem, no pot, dirt, or ground",
     "Transparent cut-out background around the plant"
   ],
   "avoid": [
-    "Adding flowers, fruit, vines, or extra branches",
-    "Turning it into a tree canopy or bush",
+    "Adding flowers, fruit or vines",
     "Adding any container, terrain, or frame"
   ],
   "faces": {
     "minecraft:block/birch_sapling": {
       "part": "whole sapling sprite",
-      "direction": "A small birch sapling made of a pale central stem with clustered leaf shapes rising in two loose tiers, each leaf block painted as a simple light green form with darker overlaps and soft cream highlights. The sprite is fully cut out on transparency, with no pot, soil, or other support visible."
+      "direction": "A leafy birch sapling: two full tiers of light green leaf clusters filling the square's shape, a short pale cream stem showing between them, on transparent space."
     }
   },
   "shared": [],

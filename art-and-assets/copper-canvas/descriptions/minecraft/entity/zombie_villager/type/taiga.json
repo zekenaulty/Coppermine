@@ -11,7 +11,7 @@
   "art_direction": {
     "composition": "Paint a compact undead villager in a taiga outfit with a dark, earthy body and a pale, ragged robe layer. Keep the silhouette blocky and readable, with the hat and robe as the main visual accents and the limbs strongly separated by tone.",
     "palette": "Muted swamp-browns, soot black, bruise-charcoal and worn beige, with a few dull olive-grey notes for the hat. Use soft local contrast and restrained highlights rather than bright color.",
-    "details": "Give the face and body an aged, weathered village-cloth feeling, with rough shadow blocks and small worn edges. The robe layer should feel slightly threadbare and heavy, while the limbs stay darker and more decayed in tone.",
+    "details": "Give the hat and clothing an aged, weathered village-cloth feeling, with rough shadow blocks and small worn edges; the robe slightly threadbare and heavy, the trouser legs darker.",
     "character": "A grim, cold-climate undead villager: stoic, worn, and a little ragged, but still clearly a taiga-born villager at a glance.",
     "hat": "Paint the hat as a low, simple taiga cap with muted olive-brown panels and darker shadowed seams; keep it compact and slightly drooped rather than decorative.",
     "robe": "The robe layer should read as an outer garment draped over the torso and legs, with pale beige cloth broken by deeper brown folds and a few dark undershadows.",
@@ -26,12 +26,13 @@
   "avoid": [
     "Do not add new accessories, tools, belts, buttons or extra badges.",
     "Do not turn the robe into a different outfit shape or hide the villager silhouette.",
-    "Do not introduce bright colors, ornate trim, or clean modern clothing."
+    "Do not introduce bright colors, ornate trim, or clean modern clothing.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
   ],
   "faces": {
     "minecraft:entity/zombie_villager/type/taiga": {
       "part": "hat",
-      "direction": "A small taiga cap and hood-like head covering in olive-brown and muted tan blocks, with darker seams and a slightly shadowed underside; no opening or glass. By part: hat: A compact taiga head covering, shaped like a simple villager cap with muted olive-brown panels and dark seam shadows; body: The main torso of the zombie villager, painted as a dark, worn, undead cloth-covered chest and back with heavy shadowing; left leg + right leg: Both lower legs, very dark and weathered, with minimal mottling and strong separation between the two limbs; left arm + right arm: Both arms, narrow and worn-looking, in muted brown-green tones with rough shading and aged cloth-like softness; robe: The outer robe layer, pale beige and brown with deep folds, draped over the body and lower figure while the uncovered areas stay empty."
+      "direction": "A small taiga cap and hood-like head covering in olive-brown and muted tan blocks, with darker seams and a slightly shadowed underside; no opening or glass. By part: hat: A compact taiga head covering, shaped like a simple villager cap with muted olive-brown panels and dark seam shadows; body: The main torso of the zombie villager, painted as a dark, worn, undead cloth-covered chest and back with heavy shadowing; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both lower legs, very dark and weathered, with minimal mottling and strong separation between the two limbs; left arm + right arm: Both arms, narrow and worn-looking, in muted brown-green tones with rough shading and aged cloth-like softness; robe: The outer robe layer, pale beige and brown with deep folds, draped over the body and lower figure while the uncovered areas stay empty."
     }
   },
   "shared": [],

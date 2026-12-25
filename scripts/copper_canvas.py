@@ -728,6 +728,16 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
         # A refill hides a part painted in the wrong place, so large ones are reported for review, never trusted.
         print(f"check {entry['target']}: {found['dark_intrusion']:.1%} near-black where the game's texture is light, "
               f"{found['magenta']:.1%} guide magenta refilled; look at it before using it")
+    for box in entry.get("boxes") or []:
+        if "head" not in box[0] or source is None:
+            continue
+        drift = guides.face_drift(master, source, box)
+        if drift is not None:
+            found.setdefault("face", {})[box[0]] = list(drift)
+        if guides.face_drifted(drift):
+            print(f"check {entry['target']}: the {box[0]}'s face matches the game's best {drift[2]:+d},{drift[3]:+d} "
+                  f"texels off its square ({drift[1]:.2f} against {drift[0]:.2f} in place); look for a face painted "
+                  f"as one portrait across the head, or features moved")
     if found.get("grid", 0) >= 3.0 and kind != "tile":
         print(f"check {entry['target']}: grid {found['grid']:.1f}, its edges follow the game's pixel grid; look for "
               f"pixels copied as squares (straight-line designs score high too)")
@@ -747,7 +757,7 @@ def selected(plan, only, art=None):
                             for e in (art or Art(ART)).entries(entry["object"])]
             except KeyError as exc:
                 print(f"missing description: {exc.args[0]}")
-        elif entry["kind"] not in ("derive", "recolor"):
+        elif entry["kind"] not in ("derive", "recolor", "state"):
             entries.append(entry)
     return [e for e in entries if not only or e["target"] in only or e.get("object") in only]
 
@@ -776,9 +786,10 @@ def retire_rejected(plan, library, art=None, dry_run=False, plan_name=None):
 
 def register_derived(plan, library):
     """Record textures built at pack time from another texture's master: ones a mod composes from pieces of
-    another (derive, in derived.json) and colour variants (recolor, in recolored.json)."""
+    another (derive, in derived.json), colour variants (recolor, in recolored.json) and a mob's states that change
+    a few of its skin's texels (state, in states.json)."""
     found = {}
-    for kind, name in (("derive", "derived.json"), ("recolor", "recolored.json")):
+    for kind, name in (("derive", "derived.json"), ("recolor", "recolored.json"), ("state", "states.json")):
         path = library.root / name
         known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
         for entry in plan["jobs"]:
@@ -1294,6 +1305,24 @@ def pack(args):
         image.save(target)
         copy_meta(target_name, sources, out)
         written += 1
+    states_path = library.root / "states.json"
+    for target_name, base_name in (json.loads(states_path.read_text(encoding="utf-8")).items()
+                                   if states_path.is_file() else []):
+        if (args.only and target_name not in args.only and base_name not in args.only) \
+                or library.master_path(target_name).is_file() or not sources.has(target_name):
+            continue  # a state painted in its own right wins over its base's
+        found = painting(base_name, library, sources, recolored)
+        if found is None:
+            continue
+        target_source = sources.image(target_name)
+        image = dark_faces(guides.state_variant(found[0], sources.image(base_name), target_source), target_name, sources)
+        record = dict(found[1], alpha=target_source.convert("RGBA").getchannel("A").getextrema()[0] < 255)
+        image = edition(image, record, target_source.width * args.size // 16, target_source)
+        target = out / Sources.entry(target_name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        copy_meta(target_name, sources, out)
+        written += 1
     for target_name, partner in twins().items():
         if (args.only and target_name not in args.only and partner not in args.only) \
                 or library.master_path(target_name).is_file() or not sources.has(target_name):
@@ -1357,7 +1386,7 @@ def review(args):
     only = set(args.only or [])
     if args.plan:
         jobs = json.loads(Path(args.plan).read_text(encoding="utf-8"))["jobs"]
-        only |= {job["target"] for job in jobs if "target" in job and job.get("kind") not in ("recolor", "derive")}
+        only |= {job["target"] for job in jobs if "target" in job and job.get("kind") not in ("recolor", "derive", "state")}
     cells = []
     for record, path in masters(library, only or None):
         try:
@@ -1424,6 +1453,12 @@ def source_log(args):
             rows.append({"texture": target, "kind": "derive", "layout": f"traced: texel map of {target} from "
                          f"{sources.origin(target)}", "third_party_layout": "yes", "anchors": base, "job": "",
                          "plan": "", "sha256": ""})
+    states = library.root / "states.json"
+    for target, base in (json.loads(states.read_text(encoding="utf-8")).items() if states.is_file() else []):
+        if library.master_path(base).is_file() and not library.master_path(target).is_file():
+            rows.append({"texture": target, "kind": "state", "layout": f"traced: {base}'s painting moved where the "
+                         f"game's {target} differs ({sources.origin(target)})", "third_party_layout": "yes",
+                         "anchors": base, "job": "", "plan": "", "sha256": ""})
     rows.sort(key=lambda r: r["texture"])
     with open(args.out, "w", newline="", encoding="utf-8") as out:
         writer = csv.DictWriter(out, fieldnames=list(rows[0]) if rows else ["texture"])

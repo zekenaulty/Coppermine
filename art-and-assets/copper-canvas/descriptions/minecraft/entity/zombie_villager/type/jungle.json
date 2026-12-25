@@ -7,13 +7,13 @@
     "zombie_flesh",
     "leather"
   ],
-  "identity": "Jungle zombie villager variant skin for a humanoid undead villager. The layout has a head-sized body area at the upper center, both legs joined in the lower left area, both arms joined in the mid-right area, and a robe layer concentrated over the lower torso and legs.",
+  "identity": "The jungle biome's clothing layer, worn over the zombie villager's own skin: dark, rotted earthy cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere.",
   "art_direction": {
-    "composition": "Keep the classic zombie villager silhouette and UV placement, with the head, torso, arms, legs and robe layer in their original regions. Paint it as a jungle-clad undead with muted, earthy clothing and a damaged, desaturated body.",
-    "palette": "Use sallow green-grey flesh, near-black shadowed cloth, and dim jungle-brown robe tones with a few warmer ochre highlights. Keep the overall look subdued, dry and dusk-lit rather than bright or saturated.",
-    "details": "The body should read as an undead villager torso and head with hollow, bruised, green-grey skin and dark facial recesses. The robe layer should suggest a rough jungle garment with worn brown-gold cloth and heavier shading at folds and hems.",
+    "composition": "Keep the zombie villager's UV placement, with torso, arms, legs and robe layer in their original regions, painted as muted, earthy jungle cloth with a damaged, desaturated finish.",
+    "palette": "Near-black shadowed cloth and dim jungle-brown robe tones with a few warmer ochre highlights; subdued, dry and dusk-lit, with no skin tones on this layer.",
+    "details": "The clothing reads as a rotted jungle garment: worn brown-gold cloth, with heavier shading on the robe.",
     "character": "A weary, shambling jungle undead with stripped-down village clothing and a sun-baked, forest-browed feel. The mood is grim, earthy and weathered, with no bright ceremonial detail.",
-    "surface_treatment": "Use bold shadow blocks and broken contour strokes to separate the parts, but keep most areas simple and flat so the skin remains readable in-game.",
+    "surface_treatment": "Use bold shadow blocks and broken contour strokes to separate the parts, but keep most areas simple and flat so the cloth stays readable in-game.",
     "robe_mood": "Let the robe feel like faded field cloth or rough hide, not ornate fabric, with only subtle tonal variation and no repeating motif."
   },
   "preserve": [
@@ -26,12 +26,13 @@
     "Do not add extra accessories, tools, jewelry, masks, or new garment pieces.",
     "Do not turn any area into a hood, belt, boots, or other clothing item the original layout does not show.",
     "Do not use bright tropical colors or lush leaf motifs that would compete with the villager read.",
-    "Do not copy the source pixels exactly; reinterpret the arrangement and materials in Copper & Canvas style."
+    "Do not copy the source pixels exactly; reinterpret the arrangement and materials in Copper & Canvas style.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
   ],
   "faces": {
     "minecraft:entity/zombie_villager/type/jungle": {
       "part": "base head and torso paint",
-      "direction": "A mostly dark undead villager base with green-grey flesh tones, deep shadowed facial recesses, and a broad near-black torso mass with slight brown-green undertones. By part: body: The torso and head are the undead villager body: mostly black-green skin and shadow, with a tired, sunken, decayed look; left leg + right leg: Both legs are the lower body and read as dark, worn undead legs under the robe, with muted brown-black cloth and age-worn shading; left arm + right arm: Both arms are the upper limbs, painted as dark, grimy zombie-villager arms with subdued jungle-brown and olive shadows; robe: The robe is the outer clothing layer, a faded jungle garment in brown-gold cloth tones with rough fold shading and a dry, worn finish."
+      "direction": "The jungle biome's clothing layer, worn over the zombie villager's own skin: dark, rotted earthy cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere. By part: body: The torso and head are the undead villager body: mostly black-green skin and shadow, with a tired, sunken, decayed look; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both legs are the lower body and read as dark, worn undead legs under the robe, with muted brown-black cloth and age-worn shading; left arm + right arm: Both arms are the upper limbs, painted as dark, grimy zombie-villager arms with subdued jungle-brown and olive shadows; robe: The robe is the outer clothing layer, a faded jungle garment in brown-gold cloth tones with rough fold shading and a dry, worn finish."
     }
   },
   "shared": [],

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/frog/cold_frog",
+  "name": "Cold Frog",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "skin"
+  ],
+  "identity": "A cold frog skin with a squat head, broad body, four legs, small forelimbs and hands, bulging eyes, and a long pink tongue hanging from the mouth. The texture keeps the frog's readable side profile and forward-facing face placement, with separate boxes for head, body, croaking body, limbs, feet and hands.",
+  "art_direction": {
+    "composition": "Paint the frog as a compact marsh creature with chunky blocky forms and clear box seams, using broad flat planes and small shaded overlaps to define the head, body and limbs. Keep the layout faithful to the model unfoldings, but give the surfaces a slightly illustrated, hand-painted liveliness.",
+    "palette": "Use cold green skin in several mossy and olive notes with warm beige underbody panels, a dark brown throat/mouth area, and a bright pink-red tongue. Shadows should be grouped into a few bold shapes, with gentle variation across each face and brighter highlights on the eye bulges and upper planes.",
+    "details": "The eyes are rounded green protrusions with darker rims and lighter mossy centers, while the body panels read as smooth amphibian skin with subtle mottling rather than scales. The tongue is a short vertical strip of wet pink-red, and the legs and feet are deeper olive-green with darker joints and a more grounded, sturdier look.",
+    "character": "Give it a cool, damp, alert personality, like a frog adapted to chilly water and shaded reeds. It should feel calm but watchful, with a slightly stout, chilly-marsh presence rather than a bright tropical one.",
+    "surface_style": "Keep the skin matte and slightly soft-looking, with tiny tonal shifts and no glossy slime.",
+    "readability": "Preserve the strong contrast between the pale underside, green limbs, dark throat area, and pink tongue so the frog reads instantly in-game."
+  },
+  "preserve": [
+    "Bulging eyes positioned as separate raised boxes on the head.",
+    "A long pink tongue hanging straight down from the mouth area.",
+    "A dark mouth/throat strip on the front of the head and body.",
+    "Four limbs with the feet and hands placed at the ends as the model lays them out.",
+    "The frog's squat, compact silhouette and blocky amphibian proportions."
+  ],
+  "avoid": [
+    "Adding spots, stripes, fins, horns, or other markings not shown by the sprite.",
+    "Making the tongue curl outward or adding a second tongue.",
+    "Turning the body into a slim or lizard-like shape.",
+    "Adding armor, clothing, or accessories."
+  ],
+  "faces": {
+    "minecraft:entity/frog/cold_frog": {
+      "part": "right eye",
+      "direction": "A rounded eye bulge painted in layered moss greens, with a darker outer edge and a lighter green center, reading as a small raised sphere on the head. By part: right eye: A raised eye bulge with mottled moss-green skin, darker around the rim and brighter toward the top; body: The frog's pale beige belly and torso, smooth and softly shaded with warm sandy notes; left eye: A matching raised eye bulge in green tones, shaped like the other eye and shaded to read as rounded; croaking body: The full beige central body mass, broad and flat in the unfold, with gentle shadowing and no extra markings; head 2: The top of the head and snout in cool green skin, with blocky planes and subtle olive mottling; tongue: A short hanging tongue in vivid pink-red, slim and vertical with a wet-looking highlight; head: The dark mouth and throat opening area, painted as a shadowed strip that anchors the face; body 2: The continuation of the dark throat and underside shadow, keeping the front of the frog readable; right leg: A thick hind leg in layered green skin, chunky and folded with darker joint shading; left leg: A matching hind leg, slightly varied in green hue but equally stout and folded; left arm: A small forearm in green skin, slimmer and shorter than the legs; left foot: A compact foot end, small and rounded with darker olive shading; right foot: A matching compact foot end, stubby and darkened at the edge; right arm: A second forearm in green skin, blocky and close to the body; right hand: A tiny hand end in dark green, completing the forelimb; left hand: A matching tiny hand end in dark olive green, small and compact."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "68afb48e01a8145813933b97de334299e7b6d65ea8501d5fee235485853d4e71",
+    "suggested_materials": [
+      "slime"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "36b7989ebaf56267cacf468825ea73bf2ff5a89a4970bbff52ff0030333dcebf",
+      "identity": "c48ee19057099d73f9e0c94ba6e9af00b6835dde8fc411873c3ee7a339096144",
+      "art_direction": "79a7be8d99bcece81242e2d7b0f8e925f2c5968f2dc29ec37b2104a6db7b58fa",
+      "preserve": "235dd3c85173f77f7f69555d12764b397405fba1cf2809f62ec1ba9aa61d1fb2",
+      "avoid": "895b753d15b9297455c3e22c3cdb5cadbb12c0d3913ec90e4c62a48c0883f4b2",
+      "faces": "668ec20a70a0f7c9c459fdc548d42189e7ae80680c4208002cf2db2b275c8101",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

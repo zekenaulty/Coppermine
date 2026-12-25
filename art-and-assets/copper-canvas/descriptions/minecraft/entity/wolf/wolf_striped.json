@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_striped",
+  "name": "Wolf Striped",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic"
+  ],
+  "identity": "A wolf skin with a striped pelt, shown as the full unfolded creature texture for the wolf model. It keeps the standard wolf layout: head and snout at the upper left, body across the upper middle and lower middle, four legs in the lower left, and a narrow tail strip at the lower right.",
+  "art_direction": {
+    "composition": "Paint it as a warm, natural wolf hide with soft blocky shading and a clear striped pattern that reads as fur markings rather than painted decoration. Keep the muzzle, ears, paws and tail distinct and readable, with the dark stripe motif breaking across the back and face in the same places the sprite already uses.",
+    "palette": "Muted tan, pale cream and sandy beige with dark brown-black striping, plus small warm pink and black accents for the nose and mouth interior. Shadows should stay soft and earthy, with only modest contrast between the pale fur and the darker markings.",
+    "details": "The head is tan with a pale muzzle, dark ear tips and a small black nose; the body and legs are lighter cream-tan with repeated dark bands and patchy fur shading; the tail is a slim dark strip with a lighter edge. Preserve the wolf’s alert face, compact body proportions and the readable separation between head, torso, legs and tail.",
+    "character": "A lean, alert desert-warm wolf with a lightly weathered coat, more scout than pet, whose striping gives it a wary and agile look.",
+    "fur_treatment": "Use short, directional fur strokes and layered patches to suggest coarse coat texture without making it shaggy.",
+    "striping": "Make the dark stripes irregular and natural, like inherited markings, not symmetrical ornament."
+  },
+  "preserve": [
+    "Wolf model layout and all part positions.",
+    "Distinct head, body, four legs and tail silhouettes.",
+    "Readable facial placement with eyes, ears, nose and muzzle in the original locations.",
+    "Striped pelt pattern and its overall contrast on the body and limbs."
+  ],
+  "avoid": [
+    "Adding accessories, collars, armor or harnesses.",
+    "Changing the wolf into another species or making it look like a wolf statue.",
+    "Inventing new markings, openings or parts not present in the skin layout."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_striped": {
+      "part": "real head",
+      "direction": "Front and top head surfaces painted in pale tan fur, with the face centered by a dark nose and small mouth, lighter muzzle planes, and subtle shadowing under the brow and around the cheeks. By part: real head: The wolf’s head and face, painted with pale tan fur, a lighter muzzle and the dark nose and ear accents that keep the expression readable; upper body: The shoulder and back mass, covered in lighter cream-tan fur with the striped coat pattern flowing across the top; real head 4: The dark side head and ear surface, mostly shadowed fur that anchors the skull shape; real head 2 + real head 3: The remaining side head panels, holding the narrow transitions of fur and shadow around the face; body: The main torso and flank, a broad furred section with the strongest stripe pattern and soft rounded shading; left front leg + left hind leg + right front leg + right hind leg: All four legs together, slim furred limbs with pale tan hair and darker banding near the joints; real tail: The narrow tail, a short dark fur strip that tapers at the end."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6766e7ee2d56c38cce563ee6db2afbbc150830c6bef36bcacf05133147795119",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bdafd78901135279d7f4f6f06a01acdf12973e46077053fa3b1d875982d22a63",
+      "identity": "c4af1a5f759c310d387267204df00fbb6c101a794f3df7ee63c412d7b1898d47",
+      "art_direction": "3b00abffe34e4ed76507ea9381bab581ebc3783e5d49a2061629e2e86c39fca2",
+      "preserve": "bf2de6a2018efb5b317a368c0cb1dab6faf40ca68197885203b1efb18ff3d0b5",
+      "avoid": "7c4b006a3053212223cda2185583efc736891315e61096531449b1c8a23132dd",
+      "faces": "79f64a7a826b11c4d8cb2d323924de145dfc6357e518aabf2ead20049c77d08c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -20,16 +20,16 @@
   "preserve": [
     "Keep the villager head, hat, robe, leg layout and the fisherman hat brim exactly where the original places them in the skin atlas.",
     "Keep both legs, the robe rectangle, the separate hat rectangle and the thin hat-rim strip as distinct regions.",
-    "Keep the layer-over limited to the fisherman gear pieces, with no added parts, openings or markings."
+    "Keep the layer limited to the fisherman gear pieces and the apron's net and fish."
   ],
   "avoid": [
-    "Do not add tools, fish, ropes or other props to the skin itself.",
+    "Tools, ropes or props beyond the apron's net pattern and its one small fish.",
     "Do not turn the hat brim into a full-face mask or expand any clothing beyond its original rectangle."
   ],
   "faces": {
     "minecraft:entity/villager/profession/fisherman": {
       "part": "head",
-      "direction": "A warm villager head with smooth brown skin tones and simple shaded facial planes, front and side faces matching cleanly across the box. The head shows no extra gear and stays unobstructed by the profession layer. By part: head: The head is a plain villager face and skull in warm brown skin tones, smoothly shaded and unadorned; hat: The hat is a small dark brown fisherman cap, fitted close to the head with simple cloth-or-leather shading; left leg + right leg: Both legs are dark brown trouser legs or boots, plain and sturdy with utilitarian shading; robe: The robe is a brown work garment with broad, quiet cloth planes and deeper folds at the edges; hat rim: The hat rim is a separate tan-brown brim strip, broader and lighter than the cap above it."
+      "direction": "The fisherman's profession layer, worn over the villager's own skin: a cap with a brim, an apron with a net pattern and a small fish, and trouser legs; it has no face of its own. By part: head: nothing but the cap's crown, with no face or skin, because the villager's own face lies beneath; hat: The hat is a small dark brown fisherman cap, fitted close to the head with simple cloth-or-leather shading; left leg + right leg: Both legs are dark brown trouser legs or boots, plain and sturdy with utilitarian shading; robe: The robe is a brown work apron with broad, quiet cloth planes and deeper folds at the edges, carrying a fishing-net pattern and one small blue fish on its front, where the game draws them; hat rim: The hat rim is a separate tan-brown brim strip, broader and lighter than the cap above it."
     }
   },
   "shared": [],

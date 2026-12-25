@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/rabbit/black",
+  "name": "Black",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide"
+  ],
+  "identity": "A black rabbit skin, with a compact rounded body, small square head, tall narrow ears, short tail, slim front legs, thicker haunches, and small hind feet in the usual rabbit arrangement.",
+  "art_direction": {
+    "composition": "Small animal skin unfolded into separate box parts, with the head and body reading as dark charcoal fur, the ears slightly lighter at the edges, a tiny pale pink nose, and the feet nearly black.",
+    "palette": "Mostly deep charcoal black with near-black shadows and a few softer grey highlights; the nose is a small pale pink accent.",
+    "details": "The rabbit is plain and naturalistic, with no markings beyond the subtle tonal shifts of fur and the pink nose. The silhouette relies on long ears, a rounded torso, and the low tucked legs.",
+    "character": "Quiet, sleek, and nocturnal, like a rabbit seen at dusk in a shadowed field.",
+    "fur_treatment": "Keep the fur short and smooth, using gentle directional shading rather than visible tufts.",
+    "readability": "Preserve the tiny pink nose as the only warm accent so the face stays easy to recognise."
+  },
+  "preserve": [
+    "Tall ears attached to the top of the head.",
+    "Compact body with separate head, legs, haunches, tail, and feet.",
+    "Small pale pink nose on the front of the head.",
+    "Dark overall coat with the feet slightly darker than the body."
+  ],
+  "avoid": [
+    "Adding collars, spots, scars, or other markings.",
+    "Changing the rabbit into a lop-eared or long-bodied breed.",
+    "Making the coat fluffy, woolly, or glossy."
+  ],
+  "faces": {
+    "minecraft:entity/rabbit/black": {
+      "part": "body skin",
+      "direction": "The unfolded body box is covered in dark charcoal fur with gentle black shading and a slightly lighter grey cast on some planes, keeping the torso smooth and rounded. By part: body: The body is the main torso, painted as a smooth dark charcoal fur mass with rounded shading and no markings; head: The head is a compact dark fur block, slightly lighter than the body on some planes and set up to carry the tiny nose at the front; right ear: The right ear is a tall narrow ear, dark charcoal with a faint lighter edge and no inner pattern; left ear: The left ear is the matching tall narrow ear, equally dark and plain with subtle grey highlight; tail: The tail is a small rounded puff at the rear, nearly black with a soft grey lift; nose: The nose is a tiny pale pink tip on the face, the only warm accent on the skin; right front leg: The right front leg is a slim foreleg, dark and straight with minimal shading; left front leg: The left front leg is the matching slim foreleg, equally dark and narrow; right haunch: The right haunch is a thicker hind leg section, almost black with a charcoal highlight to show its bulk; left haunch: The left haunch is the other thick hind leg section, similarly dark and heavy; right hind foot: The right hind foot is a small dark foot at the base of the hind leg, nearly black; left hind foot: The left hind foot is the matching dark foot, low and compact."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3ed5466d3cc5ce5f2040d83f93521585becb196fc57d1454b84383f36184a809",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "b6e369d2d94002584c8dee18ffcbc2c2bd9e2f1b9b727f4f8962265c0713984b",
+      "art_direction": "75df912a9292da637b425327969c308d2fdbf2e9b64a070952944c604dfa0cac",
+      "preserve": "f32327c374847888510e918c14383628b7bf6abf3eac80e99ba401c8cc8bda44",
+      "avoid": "a38a3fc4a84022dc30a5f7cb41a808b105e75b506394ea4f24cbad75a16f43ec",
+      "faces": "a5e64348d6566fc5972b1fb3072ca4fb83eea5fc1b55322eb8501d99a3750489",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

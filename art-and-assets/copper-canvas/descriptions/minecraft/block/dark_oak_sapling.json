@@ -6,27 +6,25 @@
     "bark",
     "foliage"
   ],
-  "identity": "A dark oak sapling: a tiny planted young tree with a narrow brown stem and a few clustered dark green leaflets sprouting from the top. It reads as a small upright seedling with open transparent background around it.",
+  "identity": "A dark oak sapling: a leafy young dark oak drawn as one cut-out plant sprite, a dense crown of dark green leaf pads on a short stout brown stem, as wide as the game's shape, on a transparent background.",
   "art_direction": {
-    "composition": "Keep the silhouette small and centered, with the stem rising from a slight root flare and the leafy crown branching irregularly above it. Use one clear tufted seedling form rather than a full shrub, with the cut-out empty space doing most of the shape work.",
+    "composition": "Keep the crown dense and wide, filling the game's shape with overlapping dark leaf pads above a short stem with a slight root flare. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
     "palette": "Deep forest greens and earthy brown, with the leaves slightly darker and heavier than a typical sapling. Let the stem be a muted bark brown and keep the foliage compact, shadowed, and dense.",
-    "details": "Paint the stem as a simple woody shaft with a slight fork into the leaf cluster, and shape the leaves as chunky overlapping pads with a few darker gaps between them. Keep the sprite crisp and readable at a glance, with no pot, soil patch, or extra decorative growth.",
+    "details": "Shape the leaves as chunky overlapping pads with a few darker gaps between them; the stem forks once into the crown.",
     "character": "A hardy, subdued woodland sprout with a dense, shade-loving feel rather than a bright fresh-garden look.",
     "style": "Use a few bold leaf masses and restrained highlight accents so the sapling feels compact and legible at inventory scale."
   },
   "preserve": [
-    "Tiny dark oak sapling silhouette with a short brown stem and clustered green leaves.",
-    "Transparent cut-out around the plant with no container, ground, or added base.",
-    "Single upright seedling read, not a mature tree or bush."
+    "Dark oak sapling silhouette as wide and full as the original, with a short brown stem.",
+    "Transparent cut-out around the plant with no container, ground, or added base."
   ],
   "avoid": [
-    "Do not add flowers, fruit, roots, potting soil, or any extra branch structure.",
-    "Do not widen it into a shrub-like canopy or change it into a generic leafy plant."
+    "Do not add flowers, fruit, roots or potting soil."
   ],
   "faces": {
     "minecraft:block/dark_oak_sapling": {
       "part": "entire sapling sprite",
-      "direction": "A compact brown stem rises from the lower center into a small crown of dark green leaf clusters, with irregular leaf blocks spreading left and right and transparent empty space around the plant."
+      "direction": "A leafy dark oak sapling: a dense crown of dark green leaf pads filling the square's shape, a short stout brown stem at the base, on transparent space."
     }
   },
   "shared": [],

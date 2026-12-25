@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/hoglin/hoglin",
+  "name": "Hoglin",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "organic",
+    "bone",
+    "wool"
+  ],
+  "identity": "A hoglin, a squat boar-like monster with a broad blocky body, large square head, two pale tusk horns, pointed ears, a dark bristling mane, and four short legs. The skin is a full creature layout with the head, ears, horns, mane, body and legs kept in their original positions and proportions so the mob reads instantly in game.",
+  "art_direction": {
+    "composition": "Paint the creature as a heavy, low-slung beast with chunky angular planes and clear seams between body parts. Keep the silhouette broad and blunt, with the mane as a dark vertical mass and the horns as bright pale accents against the warm hide.",
+    "palette": "Warm coppery salmon hide, dusky rose shadows, deeper brown-red creases, a near-black slate mane, and creamy yellow horn tips with a little amber shading.",
+    "details": "Use bold comic-like contouring in the overlaps of the jaw, legs and belly, but leave broad calm areas on the body and head. Keep the face fierce but not distorted: small pale eyes, a heavy snout, and tusks that are readable at a glance.",
+    "character": "A stubborn, brutish, tusked swamp-boar feel with a rough hide and an aggressive, animal, bestiary presence.",
+    "surface_treatment": "Let the hide look coarse and slightly clumped, with darker folds under the belly, around the neck and at the leg joints.",
+    "mane": "Make the mane a dense dark strip with jagged bristles that climbs from the head over the back, heavier near the neck and tapering toward the rump.",
+    "horns": "Paint the tusks as pale bone-like arcs with warm shading near the base and brighter tips, so they stand out cleanly from the face."
+  },
+  "preserve": [
+    "Full hoglin creature silhouette with a large rectangular body, blocky head, two ears, two horns, a dark mane, and four legs.",
+    "Head placement, snout, eye placement, ear placement, and horn placement exactly as the original layout.",
+    "The mane stays as a dark bristling strip on the upper body and neck, not as additional clothing or ornament.",
+    "Each leg remains a separate visible limb with the original front and hind placement and proportions."
+  ],
+  "avoid": [
+    "Do not add a saddle, harness, armor, scars, facial markings, or extra appendages.",
+    "Do not change the monster into a pig, boar pet, or mammal with fluffy fur; keep it a rough hostile creature.",
+    "Do not move the eyes, tusks, ears, or mane to new positions or turn the head shape into a different animal."
+  ],
+  "faces": {
+    "minecraft:entity/hoglin/hoglin": {
+      "part": "body skin",
+      "direction": "The body rectangles show a broad warm hide with layered salmon and rose planes, darker folds along the underside and joints, and a heavy dark mane mass rising along the back/neck edge. By part: body: The torso and belly of the hoglin, painted as a heavy hide-covered mass with warm salmon skin, deeper rose-brown folds, and the dark mane rising along the top edge; right ear: The right ear of the hoglin, a small pointed flap of coarse hide with a darker border and a slightly lighter inner plane; head: The hoglin’s head and snout, broad and blunt with small pale eyes, heavy cheek planes, and a fierce boar-like expression; left ear: The left ear of the hoglin, matching the other ear as a small folded hide flap with crisp edges; left horn: The left tusk horn, a pale bone-like curve with creamy yellow tones and warmer shading at the root; right horn: The right tusk horn, the matching pale curve on the other side of the face; mane: The hoglin’s bristling mane, a dark coarse ridge of hair running from the head over the neck and upper back; left front leg: The left front leg, a short thick foreleg with warm hide and a dark hoof; right front leg: The right front leg, the matching foreleg with the same hide shading and blocky hoof; left hind leg: The left hind leg, a sturdy rear leg with darker joint shadows and a compact hoof; right hind leg: The right hind leg, the matching rear leg with the same heavy braced stance."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d6a7587a0b25b9ee8f503f4092484163c65c61837150b0911ab1a57fe962d4fb",
+    "suggested_materials": [
+      "bristle"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "f39e407dbb73e9674eb21fa0f6655390392efd7ec4e8fcac5acca6161613cd65",
+      "identity": "baad99b5ee4721e2b40288577f2c31fd76f679cb9aee128cc3a03298434226c7",
+      "art_direction": "8e5aa31bdf59f37799dafed0644cebe571dc4b8117e1fc0bb09e65f68a703abf",
+      "preserve": "d66bf6fd2ef5cead367dfc5b1d85be08cca421a4ecf6860996c3841fdfd7c0a8",
+      "avoid": "719d5a8da97ec1dcf68bccad1ff310ac88bb2fedea3f436cd95ca539c65ff497",
+      "faces": "9d9be0e4fc7beccb18004ebf327f7582675b7f128ac3daee15fa594ca771a8e6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

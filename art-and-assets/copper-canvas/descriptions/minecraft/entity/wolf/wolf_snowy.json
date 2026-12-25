@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_snowy",
+  "name": "Wolf Snowy",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "wool"
+  ],
+  "identity": "A snowy wolf creature skin with a compact head, barrel body, four slender legs, and a straight tail, all oriented in the standard wolf layout. The face, ears, muzzle, torso, and tail read clearly at game distance, with pale winter fur and darker grey accents.",
+  "art_direction": {
+    "composition": "Broad pale fur masses are laid in blocky planes with darker grey shading at overlaps, giving the body a sturdy carved silhouette while keeping the coat soft and wintery. The marking pattern stays sparse and readable, with the head, body, legs, and tail each separated by gentle tonal shifts rather than hard decoration.",
+    "palette": "Cold snowy whites and soft grey-lilac shadows, with a slightly warmer off-white on the brightest fur planes and deeper slate-grey in the muzzle, ears, and tail shadows.",
+    "details": "Paint the fur as thick winter coat with soft clumps along the cheeks, chest, flanks, and legs, and keep the facial features small and alert. Use restrained comic-like shadow blocks under the jaw, belly, and limbs, with subtle pigment variation instead of busy strand detail.",
+    "character": "Lean, alert, and cold-weather hardy, like a tracked wolf padded with fresh snowlight. It should feel calm but watchful, with a clean northern silhouette and a quiet, practical feral character.",
+    "fur_handling": "Make the coat look plush and winter-thick, but keep the shapes crisp and readable rather than fluffy or shaggy all over.",
+    "shading": "Use only a few bold shadow masses and soft transitions, letting the white fur stay luminous instead of greyed out."
+  },
+  "preserve": [
+    "Standard wolf body plan with a separate head, torso, four legs, and tail.",
+    "Small upright ears, pointed muzzle, and recognizable wolf face placement.",
+    "The pale snowy coat with darker grey facial, limb, and tail accents.",
+    "Readable game-state silhouette for the head, body, legs, and tail."
+  ],
+  "avoid": [
+    "Adding accessories, harnesses, collars, scars, or markings not present in the sprite.",
+    "Turning the fur into long strands, stripes, or spotted patterning.",
+    "Changing the wolf into a chibi, cartoon, or bulky creature shape."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_snowy": {
+      "part": "real head",
+      "direction": "The head box shows the wolf’s face and ears in pale snowy fur, with a small dark nose, tiny eyes, and grey shading gathering around the muzzle and crown. By part: real head: The wolf’s head, painted with pale snowy fur, small eyes, a dark nose, and subtle grey shading around the muzzle and ears; upper body: The top of the shoulders and back, a broad white fur area with soft shadowing to define the wolf’s upper mass; real head 4: One side of the head and ear, a narrow furred strip with cooler grey tones and a tucked shadow edge; real head 2 + real head 3: The side muzzle and cheek transition, painted as a slim pale fur strip with a darker turn of the face; body: The main torso, shown as a thick winter-coated body with pale sides and gentle darker contours under the belly and along the back; left front leg + left hind leg + right front leg + right hind leg: All four legs, each a slim snowy limb with cool shading at joints and a compact paw end; real tail: The tail, a narrow tapered fur piece with pale grey-white colour and slightly darker shadowing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "365feb52fb9d6b11f1ffde32181498b40a577b43b23f430bea158f7c6dbf876a",
+    "suggested_materials": [
+      "frost fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "82f7c8666ae8848f959e1f1437e4da287728ebc75d318736754c995bff9315be",
+      "identity": "5a1d5c597c4d3c72ef1868c1231da38801dac8833e65466ca9636d4c0c7618b8",
+      "art_direction": "196da2a108612ddde7e9c34ddb94cc3087156e9c7aec8ff97728faaa9f32fa22",
+      "preserve": "c9b1a71608f8a55a342103ae34441fabb852d75fa4565d68bcd6f94ae35cac35",
+      "avoid": "793b10941e051402aa0bfacd98bffa72e5b573338d4fafc9b70cd55545091da8",
+      "faces": "c54d04b0fc5a7670c5c3353e0873d2763cd3d680f84ff92c7a7f74028ae5ff41",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

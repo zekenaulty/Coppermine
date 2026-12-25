@@ -5,18 +5,18 @@
   "materials": [
     "foliage"
   ],
-  "identity": "A slender sugar cane stalk made of stacked jointed segments with no leaves, roots, flowers, or other attachments. The block sprite is a flat repeating stem texture for the four vertical sides, while the item sprite is a small diagonal bundle of cane segments.",
+  "identity": "Sugar cane: a clump of three or four separate upright cane reeds made of stacked jointed segments, with no leaves, roots or flowers. The block texture is a cut-out drawn on two crossed planes, showing the separate reeds standing apart with clear gaps of empty space between them; the item icon is a small diagonal bundle of cane segments.",
   "art_direction": {
-    "composition": "Paint the stalk as a simple upright reed with alternating segment bands and narrow nodes that read cleanly at voxel scale. Keep the block texture as an even wrap of repeating vertical sections, and the item as a compact angled sprig with a few offset leaves implied by faceted shapes only if they stay within the cane silhouette.",
+    "composition": "Paint the block texture as three or four separate upright reeds standing side by side with clear transparent gaps between them, each running the full height with alternating segment bands and narrow nodes, as the game draws them; never one solid wall. The item is a compact angled sprig.",
     "palette": "Use fresh spring greens from pale lime to medium leaf-green, with slightly darker olive seams and soft shaded nodes. Keep the look bright and living, but not neon or glossy.",
-    "details": "For the block texture, show alternating pale and deeper green vertical bands that repeat cleanly, with the nodes and joint breaks stepping across the width in a regular rhythm. For the item icon, show a small cut cane cluster with stacked angled segments and one or two darker shadow pockets, preserving the airy cut-out silhouette.",
-    "character": "A light, reed-like plant with a crisp, buoyant farm-grown feel, more practical than wild. It should read as thin, juicy stalks rather than wood or grass.",
+    "details": "Each reed of the block texture is its own rounded green cane with paler and deeper green bands and node breaks at its own heights, as broad as the game draws it. For the item icon, show a small cut cane cluster with stacked angled segments and one or two darker shadow pockets.",
+    "character": "A crisp, buoyant farm-grown reed clump, more practical than wild: juicy green stalks, not wood or grass.",
     "finish": "Use soft hand-painted shading with clear segment edges and minimal noise, so the cane stays readable from a distance.",
     "silhouette": "Keep the icon compact and slightly leaning, with an irregular but clearly plant-like outline and empty space around it."
   },
   "preserve": [
-    "It is sugar cane, a tall segmented plant with no extra attachments.",
-    "The block texture is a repeating side texture for the four vertical sides only.",
+    "It is sugar cane, a clump of separate segmented reeds with no extra attachments.",
+    "The block texture keeps the game's separate reeds and the empty gaps between them.",
     "The item icon is a small diagonal cane bundle on transparent background."
   ],
   "avoid": [
@@ -26,8 +26,9 @@
   ],
   "faces": {
     "minecraft:block/sugar_cane": {
-      "part": "side stalk wrap",
-      "direction": "A repeating vertical cane surface made of alternating green panels and lighter green bands, with darker node seams stepping through the column and no separate top or base cap shown."
+      "part": "reed clump",
+      "direction": "Three or four separate upright sugar cane reeds standing apart across the square with clear transparent gaps between them, each a rounded green cane running the full height with paler bands and darker node seams at its own heights. Not a solid wall, panel or wrap; empty space shows between every reed.",
+      "alone": true
     },
     "minecraft:item/sugar_cane": {
       "part": "inventory icon",

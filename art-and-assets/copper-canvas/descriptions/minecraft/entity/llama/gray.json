@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/llama/gray",
+  "name": "Gray",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide",
+    "leather"
+  ],
+  "identity": "A gray llama skin with a pale woolly head and body, a small muzzle and ears, four pale legs, and a pair of chest packs strapped to the sides. The silhouette and part placement stay exactly where the llama model expects them, with the chests fixed to the flanks and no added features.",
+  "art_direction": {
+    "composition": "Front-on unfolded creature skin with broad pale body panels, a slightly darker muzzle and ear accents, and separate chest pack pieces on both sides. The painting should read clearly as a llama at a glance, with each part shaded as a believable animal surface and the cargo packs kept distinct from the body.",
+    "palette": "Soft gray-white wool with cool grey shadows, faint warm beige notes around the face, and dark brown leather straps and chest frames. The packs use muted tan, brass, and black-brown tones to contrast with the light coat without becoming bright.",
+    "details": "The head is long and blocky with two upright ears, a small darker muzzle, and simple face markings that preserve the llama’s expression. The body is compact and rounded, the four legs are straight and pale, and the chest packs hang low and square against each side.",
+    "character": "Calm, sturdy, pack-bearing caravan animal with a practical, weathered look and gentle wool texture.",
+    "surface_treatment": "Use soft felted wool texture on the coat, with a few slightly rougher patches and restrained form shading rather than heavy patterning.",
+    "chest_packs": "Paint the side chests as strapped utility packs with wooden or leather paneling and metal fittings, keeping them readable as attached cargo storage."
+  },
+  "preserve": [
+    "Keep the llama’s head tall and narrow with ears at the top and the muzzle centered low.",
+    "Keep the four legs separate and in the same positions and scale as the original skin.",
+    "Keep the two chest packs on the left and right sides exactly where the model places them.",
+    "Do not add horns, reins, saddle parts, or extra openings."
+  ],
+  "avoid": [
+    "Do not turn the chest packs into boxes with new lids or extra compartments.",
+    "Do not add facial markings that change the llama’s expression or species recognition.",
+    "Do not introduce spots, stripes, or a highly patterned coat."
+  ],
+  "faces": {
+    "minecraft:entity/llama/gray": {
+      "part": "head",
+      "direction": "The llama’s main head panel with pale woolly sides, a small darker muzzle area, and the upright ear forms integrated into the top edge. By part: head: The main head is a pale woolly llama face, long and rectangular with a small darker muzzle and simple, calm features; head 3 + head 4: These are the two ears, painted as short upright wooly ear panels with slight inner shading and warm beige hints at the bases; body: The body is the rounded torso, coated in soft gray-white wool with gentle shading and little surface pattern; head 2: This lower head section shows the jaw and underside of the muzzle, still woolly and pale with a slightly darker contour; right chest: The right chest is a strapped cargo pack, a compact brown box with dark framing and metal fittings hanging against the side; left front leg + left hind leg + right front leg + right hind leg: The four legs are slender, pale wool-covered limbs with simple shading and no decorative markings; left chest: The left chest matches the other side pack, a sturdy brown storage chest with straps and trim fixed to the flank."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "28e6f61af9e7f9d43449f4c2420f4b9fa541ce2b29f1f5a589adb3bbc65e1d33",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "4247798faf0503e903332e4ebb17fe065b06a29d8d4114ec6e9912848c822f06",
+      "identity": "03b5c967d2f7217ef86ee519aafedbda49ca54ac107cf2c44db4e498f0f3bade",
+      "art_direction": "796d651382944baca373df74449a8be9763cc913568acfc8578ac87406eda562",
+      "preserve": "9bbd6381d136d7185ddbff0051f8a92e5fd7f4d59c1dd5c8dcb5ab6832d51753",
+      "avoid": "f33ce4f86124649e6a61e632f6e22c304ce4280fff0dd9370e90e9f24fba32af",
+      "faces": "22419014462a28dc6db09f2a50d74633e15a278cba80e29b786c55c83790189d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

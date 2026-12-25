@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/parrot/parrot_red_blue",
+  "name": "Parrot Red Blue",
+  "family": "creatures.beasts",
+  "materials": [
+    "feathers",
+    "hide"
+  ],
+  "identity": "A small parrot skin with a bright red body, pale face, black beak, blue-yellow tail accents, and grey legs. The layout keeps the bird’s head, body, wings, tail, feather tuft, and feet in their original positions so the sprite reads clearly as a parrot.",
+  "art_direction": {
+    "composition": "A compact tropical bird with blocky, angular feather masses and simple high-contrast markings. Use bold red as the main mass, with small cyan-blue and golden-yellow accents concentrated on the tail and wings.",
+    "palette": "Hot crimson and scarlet dominate, with small strokes of bright blue, warm yellow, black beak pieces, and muted grey-brown feet. The face stays pale and open so the eyes and beak read cleanly at a glance.",
+    "details": "Keep the head round and red with a lighter face patch, a short black beak, a red body, and a tail that carries the strongest blue and yellow accents. The wing and feather shapes should feel layered and lively, with the feet remaining small, grey, and understated.",
+    "character": "Cheerful, vivid, and energetic, like a bright aviary bird in a clockwork jungle. The forms should feel crisp and readable, with a toy-like charm rather than realism.",
+    "surface_treatment": "Paint the red feathers in smooth hand-painted planes with slightly darker overlap shadows and a few lighter highlighted facets.",
+    "silhouette": "Preserve the compact perched shape and the sharp tail and wing protrusions that make the bird instantly recognisable."
+  },
+  "preserve": [
+    "Head and body remain strongly red.",
+    "Beak stays black and centered on the face.",
+    "Tail retains blue and yellow accents.",
+    "Legs stay small and grey-brown.",
+    "Wings and feather tuft keep their original placements and proportions."
+  ],
+  "avoid": [
+    "Adding extra markings, accessories, or anatomy not shown by the sprite.",
+    "Turning the bird into a realistic bird with long feathers or a different head shape.",
+    "Changing the beak into a pale or oversized shape."
+  ],
+  "faces": {
+    "minecraft:entity/parrot/parrot_red_blue": {
+      "part": "head2",
+      "direction": "A small rear head section filled mostly with vivid red feathering, with a slightly lighter red patch and a compact blocky shape that matches the bird’s crown and back-of-head mass. By part: head2: Rear head plumage: a compact red feather mass forming the back and crown area; tail: Tail feathers: a short decorative tail with red, blue, and yellow accents; head: Front head and face: red plumage surrounding the pale facial area; beak1: Upper beak: a small black top beak segment; beak2: Lower beak: a small black bottom beak segment; body: Torso: the main red feathered body of the parrot; left wing + right wing: Wings: folded side feathers with red panels and yellow-highlighted accents; feather: Crest feather: a narrow red tuft on the head; left leg + right leg: Legs and feet: small grey-brown perching feet."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "97eab4a97c7973e11152c253f299b7d931cd97dc1fcc9cab981d603e45992216",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "8148a3ee0af5914c4cce19dbe9e8f826cab26765221a7bc93227e898027e98d5",
+      "identity": "f27f036816aaa0a4b794de69f5287b41ec57f0050835d6d25fe2e0c734121596",
+      "art_direction": "04bba2427d00df02d97506aba0fc62024e0102a2725b08e1ca984cd6982ad648",
+      "preserve": "928d7d32772a3a816041502aa1881a3db3942b11acb78e5c849f76475b98152b",
+      "avoid": "1a2bbd362881561e422c71a7f79b8c8163a3b91ce18baa73aed524f008b8218a",
+      "faces": "30ae3e70ae30a1f0251e1b397659b1ae02943f99872f27183a945d3fc8b93d36",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

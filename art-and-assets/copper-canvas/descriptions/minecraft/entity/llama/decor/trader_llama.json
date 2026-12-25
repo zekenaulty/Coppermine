@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/llama/decor/trader_llama",
+  "name": "Trader Llama",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "Trader llama decorative blanket skin, a wrapped body layer with a matching head wrap and dangling side bands. It keeps the llama's head and body coverage separate, with the blanket wrapping over the back and shoulders and hanging in small fringed strips at the lower edge.",
+  "art_direction": {
+    "composition": "A compact decorative harness of two painted sections: a larger blanket panel for the body and a smaller fitted wrap for the head. The forms are flat, blocky, and symmetrical, with strong edge emphasis and simple colour blocking suited to a readable pack accessory.",
+    "palette": "Deep blue-violet cloth held against warm ochre trim, with darker navy shadows and bright golden accents at the edging. The colours should feel saturated but slightly softened, with the trim providing the clearest contrast.",
+    "details": "The body panel reads as a rectangular blanket with a clean top edge, squared sides, and short fringe tabs hanging below; the head piece is a narrow wrap with a vertical banded edge and a small fitted cap shape. Keep the decorative border motifs concentrated along the outer edges and leave the central cloth areas broad and calm.",
+    "character": "A tidy, merchant-like adornment: practical but festive, with a traveling caravan feel and a slightly ceremonial finish. It should suggest woven cloth and stitched trim rather than armor or hard gear.",
+    "stitching": "Use narrow seam lines and edge binding to imply sewn construction, with the trim slightly brighter where it catches light.",
+    "fringe": "Render the lower fringe as short blocky strips, evenly spaced and clearly attached to the blanket edge."
+  },
+  "preserve": [
+    "Separate body and head coverage exactly as the original layout shows.",
+    "Keep the blanket-like silhouette with hanging lower tabs on the body piece.",
+    "Keep the fitted head wrap narrow and compact, with its decorative edge placement intact.",
+    "Preserve the readable trader-llama accessory identity and its front-facing decorative placement."
+  ],
+  "avoid": [
+    "Do not add new straps, buckles, pockets, or harness hardware.",
+    "Do not turn the wrap into a saddle, armor, or carpet with a repeated motif across every face.",
+    "Do not move the fringe or border to different regions.",
+    "Do not introduce openings, windows, or face features that the layer does not have."
+  ],
+  "faces": {
+    "minecraft:entity/llama/decor/trader_llama": {
+      "part": "body blanket",
+      "direction": "A broad blue-violet blanket section with a darker central field, warm ochre-gold edging, and short blocky fringe hanging from the lower margin; the side edges carry the brightest trim and the centre stays mostly plain cloth. By part: body: The llama's body covering, a decorative blanket layer with a calm blue-violet centre, edged in golden trim and finished with short dangling fringe; head 2: The llama's head covering, a compact fitted wrap with the same cloth colours and border treatment, kept narrow and neatly framed."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "df7f2e73bbfbc9c337270c58813523fae874914acaad0de4a430aded09bc3b09",
+    "suggested_materials": [
+      "dyed_wool"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "83ab07f40426a40bf03adf86cc5fa850c698df1ee2407274e493e2606d7ab226",
+      "art_direction": "3f7f9549cbf52ff6fdec16b1b9aebd6039d6fa55b3efde8d0b1936c4f15468ba",
+      "preserve": "c757dd0a6a6349b07b887a773f5d6f4302f643681f2f25a285ee0f7f7f45e903",
+      "avoid": "3eb21a32f0ffa9eda16fb9a1aeabedc008251815976c0e948aec6f613b17a719",
+      "faces": "a24ff63eecdcea928f348cd71ac17b1a667ed36f82205f3e07ff0d490e41d569",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

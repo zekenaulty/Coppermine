@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/witch",
+  "name": "Witch",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "leather",
+    "wool",
+    "organic"
+  ],
+  "identity": "A witch in the classic Minecraft villager-like pose, with a long hooked nose, a small face mole, a dark dress and jacket, blocky arms and legs, and a tall crooked hat with a folded brim and stacked crown. The silhouette must stay readable as a robed figure with the hat rising above the head and the nose projecting forward.",
+  "art_direction": {
+    "composition": "Front-on unfolded character skin with separate boxes for head, body, legs, arms, and the hat pieces. The jacket is a partial clothing layer over the torso and upper arms, while the hat is painted as its own stacked, angular costume piece.",
+    "palette": "Pale grey-beige skin against deep plum and near-black clothing, with muted brown shadows and a few olive-grey notes on the face. Keep the colours subdued and theatrical, with the hat and clothing reading much darker than the skin.",
+    "details": "Give the face a thin elderly look, with a pronounced crooked nose and a tiny mole on one cheek, and keep the eyes and mouth small and stern. The clothes should feel heavy and simple, with broad dark planes, minimal trim, and only slight shading to separate sleeves, cuffs, boots, and the hat’s folds.",
+    "character": "A severe, sly woodland witch: ancient, pinched, and practical rather than glamorous. The design should feel readable at a glance, with a stubby nose, a dark robe, and a tall awkward hat that gives her a slightly toppled, comic silhouette.",
+    "face_readability": "Keep the nose as the strongest facial landmark, projecting clearly from the profile faces and anchored just below the eyes.",
+    "hat_shape": "Preserve the stacked, irregular hat sections and the slight brim flare, with the crown leaning and narrowing upward rather than forming a smooth cone.",
+    "clothing": "Use large dark cloth shapes with simple folds and only a few crisp seam breaks, so the dress and jacket stay plain and readable."
+  },
+  "preserve": [
+    "Head, body, arms, and legs remain in the classic humanoid villager-like proportions.",
+    "The nose projects from the face and the small mole stays on the face as a tiny marking.",
+    "The outfit stays dark and witch-like, with a jacket over the torso and a tall crooked hat above the head.",
+    "The hat keeps its layered, uneven sections and the silhouette must remain instantly recognisable as a witch."
+  ],
+  "avoid": [
+    "Do not add new accessories, potions, brooms, straps, buckles, or ornate symbols.",
+    "Do not change the figure into a more human or glamorous wizard; keep it squat and villager-like.",
+    "Do not add extra openings, pockets, buttons, or decorative seams that are not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/witch": {
+      "part": "head",
+      "direction": "A pale elderly face with a broad beige-grey skin field, soft shadowing around the brow and cheeks, small dark eyes, and the face mole placed as a tiny brown dot. The nose is attached to the face as a protruding block with warmer brown shading, and the whole head is wrapped by the hat above. By part: head: The head is the witch’s skin-covered face, pale and elderly, with small eyes and a stern expression; mole: The mole is a tiny facial skin mark, a single small brown dot kept visible on the face; nose: The nose is the long hooked facial protrusion, painted as a separate warm brown feature with angular shading; body: The body is the torso under the clothing, a simple blocky villager-like trunk in dark muted tones; left leg + right leg: The legs are the lower body and boots, dark and plain, keeping the witch’s short upright stance; arms + arms 2: These are the upper arm segments, slim and dark, with minimal detail so they read as simple limbs; jacket: The jacket is the outer torso garment, a dark plum layer with broad folds and partial coverage; arms 3: These are the sleeve or upper-arm jacket pieces that continue the coat colour onto the arms; hat: The hat is the main top section of the witch’s crooked hat, a dark heavy cloth crown; hat2: This is the lower hat band or brim-adjacent section, slightly broader and still near-black; hat3: This is the next smaller stacked hat section, keeping the irregular layered hat profile; hat4: This is the tiny hat tip piece, the final small cap at the top or end of the crooked hat shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "207b27e02657bcf31cd0f6baeffd60afea7564b79901b2d1282d41a441d876c3",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "c6bdb71f0e2c892ab6e956a020211ff8703539b8f939607084faf31ccd92da81",
+      "identity": "7bcbe18abbfd915efbe467810f9b5e5fff5b3e5253c8fe77731e2059f6514813",
+      "art_direction": "b0624d6ceb5e1cf175488c12c1119b4a1fe528a1c276300704e904c2d17ebc85",
+      "preserve": "f91b78974011c2080e8bac8894ed50b70df94425ba693c34b8a123a6652a3e33",
+      "avoid": "fc9f79dcab20f59a14f4cacdc70566e6c1a5b17a217c798500eb68e81dca82a3",
+      "faces": "1bde95ba7acbbd3e6f90069de935fb3848cc8a250a479b6a17ef0e95707729d1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 113 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 263 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "twins": {
   "minecraft:entity/villager/profession_level/diamond": "minecraft:entity/zombie_villager/profession_level/diamond",
@@ -9,6 +9,518 @@
   "minecraft:entity/villager/profession_level/stone": "minecraft:entity/zombie_villager/profession_level/stone"
  },
  "jobs": [
+  {
+   "target": "minecraft:entity/allay/allay",
+   "kind": "guided",
+   "object": "minecraft:entity/allay/allay",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     5,
+     5
+    ],
+    [
+     "right arm",
+     23,
+     0,
+     1,
+     4,
+     2
+    ],
+    [
+     "left arm",
+     23,
+     6,
+     1,
+     4,
+     2
+    ],
+    [
+     "body",
+     0,
+     10,
+     3,
+     4,
+     2
+    ],
+    [
+     "left wing + right wing",
+     16,
+     14,
+     0,
+     5,
+     8
+    ],
+    [
+     "body 2",
+     0,
+     16,
+     3,
+     5,
+     2
+    ]
+   ],
+   "model": "AllayModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/armadillo",
+   "kind": "guided",
+   "object": "minecraft:entity/armadillo",
+   "boxes": [
+    [
+     "cube",
+     0,
+     0,
+     10,
+     10,
+     10
+    ],
+    [
+     "right ear cube",
+     43,
+     10,
+     2,
+     5,
+     0
+    ],
+    [
+     "left ear cube",
+     47,
+     10,
+     2,
+     5,
+     0
+    ],
+    [
+     "head cube",
+     43,
+     15,
+     3,
+     5,
+     2
+    ],
+    [
+     "body",
+     0,
+     20,
+     8,
+     8,
+     12
+    ],
+    [
+     "left hind leg",
+     42,
+     31,
+     2,
+     3,
+     2
+    ],
+    [
+     "right hind leg",
+     51,
+     31,
+     2,
+     3,
+     2
+    ],
+    [
+     "body 2",
+     0,
+     40,
+     8,
+     8,
+     12
+    ],
+    [
+     "left front leg",
+     42,
+     43,
+     2,
+     3,
+     2
+    ],
+    [
+     "right front leg",
+     51,
+     43,
+     2,
+     3,
+     2
+    ],
+    [
+     "tail",
+     44,
+     53,
+     1,
+     6,
+     1
+    ]
+   ],
+   "model": "ArmadilloModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/axolotl/axolotl_blue",
+   "kind": "guided",
+   "object": "minecraft:entity/axolotl/axolotl_blue",
+   "boxes": [
+    [
+     "head",
+     0,
+     1,
+     8,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     11,
+     8,
+     4,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     2,
+     13,
+     3,
+     5,
+     0
+    ],
+    [
+     "body 2",
+     2,
+     17,
+     0,
+     5,
+     9
+    ],
+    [
+     "tail",
+     2,
+     19,
+     0,
+     5,
+     12
+    ],
+    [
+     "top gills",
+     3,
+     37,
+     8,
+     3,
+     0
+    ],
+    [
+     "left gills",
+     0,
+     40,
+     3,
+     7,
+     0
+    ],
+    [
+     "right gills",
+     11,
+     40,
+     3,
+     7,
+     0
+    ]
+   ],
+   "model": "AxolotlModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/axolotl/axolotl_cyan",
+   "kind": "guided",
+   "object": "minecraft:entity/axolotl/axolotl_cyan",
+   "boxes": [
+    [
+     "head",
+     0,
+     1,
+     8,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     11,
+     8,
+     4,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     2,
+     13,
+     3,
+     5,
+     0
+    ],
+    [
+     "body 2",
+     2,
+     17,
+     0,
+     5,
+     9
+    ],
+    [
+     "tail",
+     2,
+     19,
+     0,
+     5,
+     12
+    ],
+    [
+     "top gills",
+     3,
+     37,
+     8,
+     3,
+     0
+    ],
+    [
+     "left gills",
+     0,
+     40,
+     3,
+     7,
+     0
+    ],
+    [
+     "right gills",
+     11,
+     40,
+     3,
+     7,
+     0
+    ]
+   ],
+   "model": "AxolotlModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/axolotl/axolotl_gold",
+   "kind": "guided",
+   "object": "minecraft:entity/axolotl/axolotl_gold",
+   "boxes": [
+    [
+     "head",
+     0,
+     1,
+     8,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     11,
+     8,
+     4,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     2,
+     13,
+     3,
+     5,
+     0
+    ],
+    [
+     "body 2",
+     2,
+     17,
+     0,
+     5,
+     9
+    ],
+    [
+     "tail",
+     2,
+     19,
+     0,
+     5,
+     12
+    ],
+    [
+     "top gills",
+     3,
+     37,
+     8,
+     3,
+     0
+    ],
+    [
+     "left gills",
+     0,
+     40,
+     3,
+     7,
+     0
+    ],
+    [
+     "right gills",
+     11,
+     40,
+     3,
+     7,
+     0
+    ]
+   ],
+   "model": "AxolotlModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/axolotl/axolotl_lucy",
+   "kind": "guided",
+   "object": "minecraft:entity/axolotl/axolotl_lucy",
+   "boxes": [
+    [
+     "head",
+     0,
+     1,
+     8,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     11,
+     8,
+     4,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     2,
+     13,
+     3,
+     5,
+     0
+    ],
+    [
+     "body 2",
+     2,
+     17,
+     0,
+     5,
+     9
+    ],
+    [
+     "tail",
+     2,
+     19,
+     0,
+     5,
+     12
+    ],
+    [
+     "top gills",
+     3,
+     37,
+     8,
+     3,
+     0
+    ],
+    [
+     "left gills",
+     0,
+     40,
+     3,
+     7,
+     0
+    ],
+    [
+     "right gills",
+     11,
+     40,
+     3,
+     7,
+     0
+    ]
+   ],
+   "model": "AxolotlModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/axolotl/axolotl_wild",
+   "kind": "guided",
+   "object": "minecraft:entity/axolotl/axolotl_wild",
+   "boxes": [
+    [
+     "head",
+     0,
+     1,
+     8,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     11,
+     8,
+     4,
+     10
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     2,
+     13,
+     3,
+     5,
+     0
+    ],
+    [
+     "body 2",
+     2,
+     17,
+     0,
+     5,
+     9
+    ],
+    [
+     "tail",
+     2,
+     19,
+     0,
+     5,
+     12
+    ],
+    [
+     "top gills",
+     3,
+     37,
+     8,
+     3,
+     0
+    ],
+    [
+     "left gills",
+     0,
+     40,
+     3,
+     7,
+     0
+    ],
+    [
+     "right gills",
+     11,
+     40,
+     3,
+     7,
+     0
+    ]
+   ],
+   "model": "AxolotlModel.createBodyLayer"
+  },
   {
    "target": "minecraft:entity/banner_base",
    "kind": "guided",
@@ -40,6 +552,150 @@
     ]
    ],
    "model": "BannerRenderer.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/bat",
+   "kind": "guided",
+   "object": "minecraft:entity/bat",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     3,
+     5,
+     2
+    ],
+    [
+     "right wing",
+     12,
+     0,
+     2,
+     7,
+     0
+    ],
+    [
+     "right wing tip",
+     16,
+     0,
+     6,
+     8,
+     0
+    ],
+    [
+     "head",
+     0,
+     7,
+     4,
+     3,
+     2
+    ],
+    [
+     "left wing",
+     12,
+     7,
+     2,
+     7,
+     0
+    ],
+    [
+     "left wing tip",
+     16,
+     8,
+     6,
+     8,
+     0
+    ],
+    [
+     "right ear",
+     1,
+     15,
+     3,
+     5,
+     0
+    ],
+    [
+     "left ear",
+     8,
+     15,
+     3,
+     5,
+     0
+    ],
+    [
+     "feet",
+     16,
+     16,
+     3,
+     2,
+     0
+    ]
+   ],
+   "model": "BatModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/bear/polarbear",
+   "kind": "guided",
+   "object": "minecraft:entity/bear/polarbear",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     7,
+     7,
+     7
+    ],
+    [
+     "head 3 + head 4",
+     26,
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     "body 2",
+     39,
+     0,
+     12,
+     12,
+     10
+    ],
+    [
+     "body",
+     0,
+     19,
+     14,
+     14,
+     11
+    ],
+    [
+     "left hind leg + right hind leg",
+     50,
+     22,
+     4,
+     10,
+     8
+    ],
+    [
+     "left front leg + right front leg",
+     50,
+     40,
+     4,
+     10,
+     6
+    ],
+    [
+     "head 2",
+     0,
+     44,
+     5,
+     3,
+     3
+    ]
+   ],
+   "model": "PolarBearModel.createBodyLayer"
   },
   {
    "target": "minecraft:entity/bed/white",
@@ -98,6 +754,78 @@
    "model": "BedRenderer.createHeadLayer+BedRenderer.createFootLayer"
   },
   {
+   "target": "minecraft:entity/bee/bee",
+   "kind": "guided",
+   "object": "minecraft:entity/bee/bee",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     7,
+     7,
+     10
+    ],
+    [
+     "left antenna",
+     2,
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     "front legs",
+     26,
+     1,
+     7,
+     2,
+     0
+    ],
+    [
+     "right antenna",
+     2,
+     3,
+     1,
+     2,
+     3
+    ],
+    [
+     "middle legs",
+     26,
+     3,
+     7,
+     2,
+     0
+    ],
+    [
+     "back legs",
+     26,
+     5,
+     7,
+     2,
+     0
+    ],
+    [
+     "stinger",
+     26,
+     7,
+     0,
+     1,
+     2
+    ],
+    [
+     "left wing + right wing",
+     0,
+     18,
+     9,
+     0,
+     6
+    ]
+   ],
+   "model": "BeeModel.createBodyLayer"
+  },
+  {
    "target": "minecraft:entity/bell/bell_body",
    "kind": "guided",
    "object": "minecraft:entity/bell/bell_body",
@@ -120,6 +848,1188 @@
     ]
    ],
    "model": "BellRenderer.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/blaze",
+   "kind": "guided",
+   "object": "minecraft:entity/blaze",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "part0 + part1 + part10 + part11 + part2 + part3 + part4 + part5 + part6 + part7 + part8 + part9",
+     0,
+     16,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "BlazeModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/breeze/breeze",
+   "kind": "guided",
+   "object": "minecraft:entity/breeze/breeze"
+  },
+  {
+   "target": "minecraft:entity/breeze/breeze_eyes",
+   "kind": "guided",
+   "object": "minecraft:entity/breeze/breeze_eyes"
+  },
+  {
+   "target": "minecraft:entity/camel/camel",
+   "kind": "guided",
+   "object": "minecraft:entity/camel/camel",
+   "boxes": [
+    [
+     "left front leg",
+     0,
+     0,
+     5,
+     21,
+     5
+    ],
+    [
+     "head 2",
+     21,
+     0,
+     7,
+     14,
+     7
+    ],
+    [
+     "left ear",
+     45,
+     0,
+     3,
+     1,
+     2
+    ],
+    [
+     "head 3",
+     50,
+     0,
+     5,
+     5,
+     6
+    ],
+    [
+     "right ear",
+     67,
+     0,
+     3,
+     1,
+     2
+    ],
+    [
+     "hump",
+     74,
+     0,
+     9,
+     5,
+     11
+    ],
+    [
+     "tail",
+     122,
+     0,
+     3,
+     14,
+     0
+    ],
+    [
+     "left hind leg",
+     58,
+     16,
+     5,
+     21,
+     5
+    ],
+    [
+     "right hind leg",
+     94,
+     16,
+     5,
+     21,
+     5
+    ],
+    [
+     "head",
+     60,
+     24,
+     7,
+     8,
+     19
+    ],
+    [
+     "body",
+     0,
+     25,
+     15,
+     12,
+     27
+    ],
+    [
+     "right front leg",
+     0,
+     26,
+     5,
+     21,
+     5
+    ],
+    [
+     "reins + reins 3",
+     98,
+     42,
+     0,
+     7,
+     15
+    ],
+    [
+     "reins 2",
+     84,
+     57,
+     7,
+     7,
+     0
+    ],
+    [
+     "bridle 2",
+     21,
+     64,
+     7,
+     14,
+     7
+    ],
+    [
+     "bridle 3",
+     50,
+     64,
+     5,
+     5,
+     6
+    ],
+    [
+     "saddle",
+     74,
+     64,
+     9,
+     5,
+     11
+    ],
+    [
+     "bridle 4 + bridle 5",
+     74,
+     70,
+     1,
+     2,
+     2
+    ],
+    [
+     "bridle",
+     60,
+     87,
+     7,
+     8,
+     19
+    ],
+    [
+     "saddle 3",
+     0,
+     89,
+     15,
+     12,
+     27
+    ],
+    [
+     "saddle 2",
+     92,
+     114,
+     7,
+     3,
+     11
+    ]
+   ],
+   "model": "CamelModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/cat/all_black",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/all_black",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/black",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/black",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/british_shorthair",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/british_shorthair",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/calico",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/calico",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/cat_collar",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/cat_collar",
+   "tint": true,
+   "boxes": [
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/cat/tabby"
+   ]
+  },
+  {
+   "target": "minecraft:entity/cat/jellie",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/jellie",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/ocelot",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/ocelot",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/persian",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/persian",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/ragdoll",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/ragdoll",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/red",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/red",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/siamese",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/siamese",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/tabby",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/tabby",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/cat/white",
+   "kind": "guided",
+   "object": "minecraft:entity/cat/white",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "body",
+     20,
+     0,
+     4,
+     16,
+     6
+    ],
+    [
+     "left front leg + right front leg",
+     40,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "head 3",
+     0,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "head 4",
+     6,
+     10,
+     1,
+     1,
+     2
+    ],
+    [
+     "left hind leg + right hind leg",
+     8,
+     13,
+     2,
+     6,
+     2
+    ],
+    [
+     "tail1",
+     0,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "tail2",
+     4,
+     15,
+     1,
+     8,
+     1
+    ],
+    [
+     "head 2",
+     0,
+     24,
+     3,
+     2,
+     2
+    ]
+   ],
+   "model": "OcelotModel.createBodyMesh"
   },
   {
    "target": "minecraft:entity/chest/christmas",
@@ -1134,6 +3044,5487 @@
    ]
   },
   {
+   "target": "minecraft:entity/dolphin",
+   "kind": "guided",
+   "object": "minecraft:entity/dolphin",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     7,
+     6
+    ],
+    [
+     "body",
+     22,
+     0,
+     8,
+     7,
+     13
+    ],
+    [
+     "back fin",
+     51,
+     0,
+     1,
+     4,
+     5
+    ],
+    [
+     "nose",
+     0,
+     13,
+     2,
+     2,
+     4
+    ],
+    [
+     "tail",
+     0,
+     19,
+     4,
+     5,
+     11
+    ],
+    [
+     "tail fin",
+     19,
+     20,
+     10,
+     1,
+     6
+    ],
+    [
+     "left fin + right fin",
+     48,
+     20,
+     1,
+     4,
+     7
+    ]
+   ],
+   "model": "DolphinModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/end_crystal/end_crystal",
+   "kind": "guided",
+   "object": "minecraft:entity/end_crystal/end_crystal"
+  },
+  {
+   "target": "minecraft:entity/enderdragon/dragon",
+   "kind": "guided",
+   "object": "minecraft:entity/enderdragon/dragon"
+  },
+  {
+   "target": "minecraft:entity/enderdragon/dragon_eyes",
+   "kind": "guided",
+   "object": "minecraft:entity/enderdragon/dragon_eyes"
+  },
+  {
+   "target": "minecraft:entity/enderman/enderman",
+   "kind": "guided",
+   "object": "minecraft:entity/enderman/enderman",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left arm + left leg + right arm + right leg",
+     56,
+     0,
+     2,
+     30,
+     2
+    ],
+    [
+     "hat",
+     0,
+     16,
+     8,
+     8,
+     8
+    ],
+    [
+     "body",
+     32,
+     16,
+     8,
+     12,
+     4
+    ]
+   ],
+   "model": "EndermanModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/enderman/enderman_eyes",
+   "kind": "guided",
+   "object": "minecraft:entity/enderman/enderman_eyes",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ]
+   ],
+   "model": "EndermanModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/enderman/enderman"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/endermite",
+   "kind": "guided",
+   "object": "minecraft:entity/endermite",
+   "boxes": [
+    [
+     "segment0",
+     0,
+     0,
+     4,
+     3,
+     2
+    ],
+    [
+     "segment1",
+     0,
+     5,
+     6,
+     4,
+     5
+    ],
+    [
+     "segment2",
+     0,
+     14,
+     3,
+     3,
+     1
+    ],
+    [
+     "segment3",
+     0,
+     18,
+     1,
+     2,
+     1
+    ]
+   ],
+   "model": "EndermiteModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/fish/cod",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/cod",
+   "boxes": [
+    [
+     "top fin",
+     20,
+     -6,
+     0,
+     1,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     4,
+     7
+    ],
+    [
+     "nose",
+     0,
+     0,
+     2,
+     3,
+     1
+    ],
+    [
+     "head",
+     11,
+     0,
+     2,
+     4,
+     3
+    ],
+    [
+     "right fin",
+     22,
+     1,
+     2,
+     0,
+     2
+    ],
+    [
+     "tail fin",
+     22,
+     3,
+     0,
+     4,
+     4
+    ],
+    [
+     "left fin",
+     22,
+     4,
+     2,
+     0,
+     2
+    ]
+   ],
+   "model": "CodModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/fish/pufferfish",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/pufferfish",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "right blue fin",
+     24,
+     0,
+     2,
+     1,
+     2
+    ],
+    [
+     "left blue fin",
+     24,
+     3,
+     2,
+     1,
+     2
+    ],
+    [
+     "top middle fin",
+     14,
+     16,
+     8,
+     1,
+     1
+    ],
+    [
+     "left front fin",
+     1,
+     17,
+     1,
+     8,
+     0
+    ],
+    [
+     "right front fin",
+     5,
+     17,
+     1,
+     8,
+     0
+    ],
+    [
+     "left back fin + right back fin",
+     9,
+     17,
+     1,
+     8,
+     0
+    ],
+    [
+     "top front fin",
+     15,
+     17,
+     8,
+     1,
+     0
+    ],
+    [
+     "top back fin",
+     23,
+     18,
+     8,
+     1,
+     0
+    ],
+    [
+     "bottom back fin + bottom front fin + bottom middle fin",
+     15,
+     20,
+     8,
+     1,
+     0
+    ],
+    [
+     "right blue fin",
+     24,
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     "left blue fin",
+     24,
+     3,
+     2,
+     0,
+     2
+    ],
+    [
+     "left front fin",
+     0,
+     16,
+     1,
+     5,
+     1
+    ],
+    [
+     "left back fin",
+     4,
+     16,
+     1,
+     5,
+     1
+    ],
+    [
+     "right back fin + right front fin",
+     8,
+     16,
+     1,
+     5,
+     1
+    ],
+    [
+     "top back fin",
+     10,
+     16,
+     5,
+     1,
+     1
+    ],
+    [
+     "top front fin",
+     15,
+     16,
+     5,
+     1,
+     1
+    ],
+    [
+     "bottom front fin",
+     17,
+     21,
+     5,
+     1,
+     1
+    ],
+    [
+     "bottom back fin",
+     8,
+     22,
+     1,
+     1,
+     1
+    ],
+    [
+     "body",
+     12,
+     22,
+     5,
+     5,
+     5
+    ],
+    [
+     "back fin",
+     -3,
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     "left fin + right fin",
+     25,
+     0,
+     1,
+     0,
+     2
+    ],
+    [
+     "right eye",
+     24,
+     6,
+     1,
+     1,
+     1
+    ],
+    [
+     "left eye",
+     28,
+     6,
+     1,
+     1,
+     1
+    ],
+    [
+     "body",
+     0,
+     27,
+     3,
+     2,
+     3
+    ]
+   ],
+   "model": "PufferfishBigModel.createBodyLayer+PufferfishMidModel.createBodyLayer+PufferfishSmallModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/fish/salmon",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/salmon",
+   "boxes": [
+    [
+     "right fin",
+     -4,
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     "body front",
+     0,
+     0,
+     3,
+     5,
+     8
+    ],
+    [
+     "left fin",
+     0,
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     "head",
+     22,
+     0,
+     2,
+     4,
+     3
+    ],
+    [
+     "top front fin",
+     2,
+     1,
+     0,
+     2,
+     3
+    ],
+    [
+     "top back fin",
+     0,
+     2,
+     0,
+     2,
+     4
+    ],
+    [
+     "back fin",
+     20,
+     10,
+     0,
+     5,
+     6
+    ],
+    [
+     "body back",
+     0,
+     13,
+     3,
+     5,
+     8
+    ]
+   ],
+   "model": "SalmonModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_a",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_a",
+   "tint": true,
+   "boxes": [
+    [
+     "tail",
+     22,
+     -6,
+     0,
+     3,
+     6
+    ],
+    [
+     "top fin",
+     10,
+     -5,
+     0,
+     3,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     3,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ]
+   ],
+   "model": "TropicalFishModelA.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_a_pattern_1",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_a_pattern_1",
+   "tint": true,
+   "boxes": [
+    [
+     "tail",
+     22,
+     -6,
+     0,
+     3,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     3,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ]
+   ],
+   "model": "TropicalFishModelA.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_a"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_a_pattern_2",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_a_pattern_2",
+   "tint": true,
+   "boxes": [
+    [
+     "tail",
+     22,
+     -6,
+     0,
+     3,
+     6
+    ],
+    [
+     "top fin",
+     10,
+     -5,
+     0,
+     3,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     3,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ]
+   ],
+   "model": "TropicalFishModelA.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_a"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_a_pattern_3",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_a_pattern_3",
+   "tint": true,
+   "boxes": [
+    [
+     "tail",
+     22,
+     -6,
+     0,
+     3,
+     6
+    ],
+    [
+     "top fin",
+     10,
+     -5,
+     0,
+     3,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     3,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelA.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_a"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_a_pattern_4",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_a_pattern_4",
+   "tint": true,
+   "boxes": [
+    [
+     "tail",
+     22,
+     -6,
+     0,
+     3,
+     6
+    ],
+    [
+     "top fin",
+     10,
+     -5,
+     0,
+     3,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     3,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ]
+   ],
+   "model": "TropicalFishModelA.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_a"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_a_pattern_5",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_a_pattern_5",
+   "tint": true,
+   "boxes": [
+    [
+     "tail",
+     22,
+     -6,
+     0,
+     3,
+     6
+    ],
+    [
+     "top fin",
+     10,
+     -5,
+     0,
+     3,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     3,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ]
+   ],
+   "model": "TropicalFishModelA.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_a"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_a_pattern_6",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_a_pattern_6",
+   "tint": true,
+   "boxes": [
+    [
+     "tail",
+     22,
+     -6,
+     0,
+     3,
+     6
+    ],
+    [
+     "top fin",
+     10,
+     -5,
+     0,
+     3,
+     6
+    ],
+    [
+     "body",
+     0,
+     0,
+     2,
+     3,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ]
+   ],
+   "model": "TropicalFishModelA.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_a"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_b",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_b",
+   "tint": true,
+   "boxes": [
+    [
+     "top fin",
+     20,
+     11,
+     0,
+     4,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ],
+    [
+     "tail",
+     21,
+     16,
+     0,
+     6,
+     5
+    ],
+    [
+     "body",
+     0,
+     20,
+     2,
+     6,
+     6
+    ],
+    [
+     "bottom fin",
+     20,
+     21,
+     0,
+     4,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelB.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_b_pattern_1",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_b_pattern_1",
+   "tint": true,
+   "boxes": [
+    [
+     "top fin",
+     20,
+     11,
+     0,
+     4,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ],
+    [
+     "tail",
+     21,
+     16,
+     0,
+     6,
+     5
+    ],
+    [
+     "body",
+     0,
+     20,
+     2,
+     6,
+     6
+    ],
+    [
+     "bottom fin",
+     20,
+     21,
+     0,
+     4,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelB.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_b"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_b_pattern_2",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_b_pattern_2",
+   "tint": true,
+   "boxes": [
+    [
+     "top fin",
+     20,
+     11,
+     0,
+     4,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ],
+    [
+     "tail",
+     21,
+     16,
+     0,
+     6,
+     5
+    ],
+    [
+     "body",
+     0,
+     20,
+     2,
+     6,
+     6
+    ],
+    [
+     "bottom fin",
+     20,
+     21,
+     0,
+     4,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelB.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_b"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_b_pattern_3",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_b_pattern_3",
+   "tint": true,
+   "boxes": [
+    [
+     "top fin",
+     20,
+     11,
+     0,
+     4,
+     6
+    ],
+    [
+     "tail",
+     21,
+     16,
+     0,
+     6,
+     5
+    ],
+    [
+     "body",
+     0,
+     20,
+     2,
+     6,
+     6
+    ],
+    [
+     "bottom fin",
+     20,
+     21,
+     0,
+     4,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelB.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_b"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_b_pattern_4",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_b_pattern_4",
+   "tint": true,
+   "boxes": [
+    [
+     "top fin",
+     20,
+     11,
+     0,
+     4,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ],
+    [
+     "tail",
+     21,
+     16,
+     0,
+     6,
+     5
+    ],
+    [
+     "body",
+     0,
+     20,
+     2,
+     6,
+     6
+    ],
+    [
+     "bottom fin",
+     20,
+     21,
+     0,
+     4,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelB.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_b"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_b_pattern_5",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_b_pattern_5",
+   "tint": true,
+   "boxes": [
+    [
+     "top fin",
+     20,
+     11,
+     0,
+     4,
+     6
+    ],
+    [
+     "left fin",
+     2,
+     12,
+     2,
+     2,
+     0
+    ],
+    [
+     "right fin",
+     2,
+     16,
+     2,
+     2,
+     0
+    ],
+    [
+     "tail",
+     21,
+     16,
+     0,
+     6,
+     5
+    ],
+    [
+     "body",
+     0,
+     20,
+     2,
+     6,
+     6
+    ],
+    [
+     "bottom fin",
+     20,
+     21,
+     0,
+     4,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelB.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_b"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fish/tropical_b_pattern_6",
+   "kind": "guided",
+   "object": "minecraft:entity/fish/tropical_b_pattern_6",
+   "tint": true,
+   "boxes": [
+    [
+     "top fin",
+     20,
+     11,
+     0,
+     4,
+     6
+    ],
+    [
+     "tail",
+     21,
+     16,
+     0,
+     6,
+     5
+    ],
+    [
+     "body",
+     0,
+     20,
+     2,
+     6,
+     6
+    ],
+    [
+     "bottom fin",
+     20,
+     21,
+     0,
+     4,
+     6
+    ]
+   ],
+   "model": "TropicalFishModelB.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/fish/tropical_b"
+   ]
+  },
+  {
+   "target": "minecraft:entity/fox/fox",
+   "kind": "guided",
+   "object": "minecraft:entity/fox/fox",
+   "boxes": [
+    [
+     "tail",
+     30,
+     0,
+     4,
+     9,
+     5
+    ],
+    [
+     "right ear",
+     8,
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     "left ear",
+     15,
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     "head",
+     1,
+     5,
+     8,
+     6,
+     6
+    ],
+    [
+     "body",
+     24,
+     15,
+     6,
+     11,
+     6
+    ],
+    [
+     "nose",
+     6,
+     18,
+     4,
+     2,
+     3
+    ],
+    [
+     "left front leg + left hind leg",
+     4,
+     24,
+     2,
+     6,
+     2
+    ],
+    [
+     "right front leg + right hind leg",
+     13,
+     24,
+     2,
+     6,
+     2
+    ]
+   ],
+   "model": "FoxModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/fox/snow_fox",
+   "kind": "guided",
+   "object": "minecraft:entity/fox/snow_fox",
+   "boxes": [
+    [
+     "tail",
+     30,
+     0,
+     4,
+     9,
+     5
+    ],
+    [
+     "right ear",
+     8,
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     "left ear",
+     15,
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     "head",
+     1,
+     5,
+     8,
+     6,
+     6
+    ],
+    [
+     "body",
+     24,
+     15,
+     6,
+     11,
+     6
+    ],
+    [
+     "nose",
+     6,
+     18,
+     4,
+     2,
+     3
+    ],
+    [
+     "left front leg + left hind leg",
+     4,
+     24,
+     2,
+     6,
+     2
+    ],
+    [
+     "right front leg + right hind leg",
+     13,
+     24,
+     2,
+     6,
+     2
+    ]
+   ],
+   "model": "FoxModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/frog/cold_frog",
+   "kind": "guided",
+   "object": "minecraft:entity/frog/cold_frog",
+   "boxes": [
+    [
+     "right eye",
+     0,
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     "body",
+     3,
+     1,
+     7,
+     3,
+     9
+    ],
+    [
+     "left eye",
+     0,
+     5,
+     3,
+     2,
+     3
+    ],
+    [
+     "croaking body",
+     26,
+     5,
+     7,
+     2,
+     3
+    ],
+    [
+     "head 2",
+     0,
+     13,
+     7,
+     3,
+     9
+    ],
+    [
+     "tongue",
+     17,
+     13,
+     4,
+     0,
+     7
+    ],
+    [
+     "head",
+     23,
+     13,
+     7,
+     0,
+     9
+    ],
+    [
+     "body 2",
+     23,
+     22,
+     7,
+     0,
+     9
+    ],
+    [
+     "right leg",
+     0,
+     25,
+     3,
+     3,
+     4
+    ],
+    [
+     "left leg",
+     14,
+     25,
+     3,
+     3,
+     4
+    ],
+    [
+     "left arm",
+     0,
+     32,
+     2,
+     3,
+     3
+    ],
+    [
+     "left foot",
+     2,
+     32,
+     8,
+     0,
+     8
+    ],
+    [
+     "right foot",
+     18,
+     32,
+     8,
+     0,
+     8
+    ],
+    [
+     "right arm",
+     0,
+     38,
+     2,
+     3,
+     3
+    ],
+    [
+     "right hand",
+     2,
+     40,
+     8,
+     0,
+     8
+    ],
+    [
+     "left hand",
+     18,
+     40,
+     8,
+     0,
+     8
+    ]
+   ],
+   "model": "FrogModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/frog/temperate_frog",
+   "kind": "guided",
+   "object": "minecraft:entity/frog/temperate_frog",
+   "boxes": [
+    [
+     "right eye",
+     0,
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     "body",
+     3,
+     1,
+     7,
+     3,
+     9
+    ],
+    [
+     "left eye",
+     0,
+     5,
+     3,
+     2,
+     3
+    ],
+    [
+     "croaking body",
+     26,
+     5,
+     7,
+     2,
+     3
+    ],
+    [
+     "head 2",
+     0,
+     13,
+     7,
+     3,
+     9
+    ],
+    [
+     "tongue",
+     17,
+     13,
+     4,
+     0,
+     7
+    ],
+    [
+     "head",
+     23,
+     13,
+     7,
+     0,
+     9
+    ],
+    [
+     "body 2",
+     23,
+     22,
+     7,
+     0,
+     9
+    ],
+    [
+     "right leg",
+     0,
+     25,
+     3,
+     3,
+     4
+    ],
+    [
+     "left leg",
+     14,
+     25,
+     3,
+     3,
+     4
+    ],
+    [
+     "left arm",
+     0,
+     32,
+     2,
+     3,
+     3
+    ],
+    [
+     "left foot",
+     2,
+     32,
+     8,
+     0,
+     8
+    ],
+    [
+     "right foot",
+     18,
+     32,
+     8,
+     0,
+     8
+    ],
+    [
+     "right arm",
+     0,
+     38,
+     2,
+     3,
+     3
+    ],
+    [
+     "right hand",
+     2,
+     40,
+     8,
+     0,
+     8
+    ],
+    [
+     "left hand",
+     18,
+     40,
+     8,
+     0,
+     8
+    ]
+   ],
+   "model": "FrogModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/frog/warm_frog",
+   "kind": "guided",
+   "object": "minecraft:entity/frog/warm_frog",
+   "boxes": [
+    [
+     "right eye",
+     0,
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     "body",
+     3,
+     1,
+     7,
+     3,
+     9
+    ],
+    [
+     "left eye",
+     0,
+     5,
+     3,
+     2,
+     3
+    ],
+    [
+     "croaking body",
+     26,
+     5,
+     7,
+     2,
+     3
+    ],
+    [
+     "head 2",
+     0,
+     13,
+     7,
+     3,
+     9
+    ],
+    [
+     "tongue",
+     17,
+     13,
+     4,
+     0,
+     7
+    ],
+    [
+     "head",
+     23,
+     13,
+     7,
+     0,
+     9
+    ],
+    [
+     "body 2",
+     23,
+     22,
+     7,
+     0,
+     9
+    ],
+    [
+     "right leg",
+     0,
+     25,
+     3,
+     3,
+     4
+    ],
+    [
+     "left leg",
+     14,
+     25,
+     3,
+     3,
+     4
+    ],
+    [
+     "left arm",
+     0,
+     32,
+     2,
+     3,
+     3
+    ],
+    [
+     "left foot",
+     2,
+     32,
+     8,
+     0,
+     8
+    ],
+    [
+     "right foot",
+     18,
+     32,
+     8,
+     0,
+     8
+    ],
+    [
+     "right arm",
+     0,
+     38,
+     2,
+     3,
+     3
+    ],
+    [
+     "right hand",
+     2,
+     40,
+     8,
+     0,
+     8
+    ],
+    [
+     "left hand",
+     18,
+     40,
+     8,
+     0,
+     8
+    ]
+   ],
+   "model": "FrogModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/ghast/ghast",
+   "kind": "guided",
+   "object": "minecraft:entity/ghast/ghast",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     16,
+     16,
+     16
+    ],
+    [
+     "tentacle0",
+     0,
+     0,
+     2,
+     8,
+     2
+    ],
+    [
+     "tentacle1",
+     0,
+     0,
+     2,
+     13,
+     2
+    ],
+    [
+     "tentacle2 + tentacle7",
+     0,
+     0,
+     2,
+     9,
+     2
+    ],
+    [
+     "tentacle3 + tentacle4",
+     0,
+     0,
+     2,
+     11,
+     2
+    ],
+    [
+     "tentacle5",
+     0,
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     "tentacle6 + tentacle8",
+     0,
+     0,
+     2,
+     12,
+     2
+    ]
+   ],
+   "model": "GhastModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/goat/goat",
+   "kind": "guided",
+   "object": "minecraft:entity/goat/goat",
+   "boxes": [
+    [
+     "body",
+     1,
+     1,
+     9,
+     11,
+     16
+    ],
+    [
+     "right front leg",
+     35,
+     2,
+     3,
+     10,
+     3
+    ],
+    [
+     "left front leg",
+     49,
+     2,
+     3,
+     10,
+     3
+    ],
+    [
+     "body 2",
+     0,
+     28,
+     11,
+     14,
+     11
+    ],
+    [
+     "left hind leg",
+     36,
+     29,
+     3,
+     6,
+     3
+    ],
+    [
+     "right hind leg",
+     49,
+     29,
+     3,
+     6,
+     3
+    ],
+    [
+     "nose",
+     34,
+     46,
+     5,
+     7,
+     10
+    ],
+    [
+     "head 3",
+     23,
+     52,
+     0,
+     7,
+     5
+    ],
+    [
+     "left horn + right horn",
+     12,
+     55,
+     2,
+     7,
+     2
+    ],
+    [
+     "head + head 2",
+     2,
+     61,
+     3,
+     2,
+     1
+    ]
+   ],
+   "model": "GoatModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/guardian",
+   "kind": "guided",
+   "object": "minecraft:entity/guardian",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     12,
+     12,
+     16
+    ],
+    [
+     "spike0 + spike1 + spike10 + spike11 + spike2 + spike3 + spike4 + spike5 + spike6 + spike7 + spike8 + spike9",
+     0,
+     0,
+     2,
+     9,
+     2
+    ],
+    [
+     "eye",
+     8,
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     "tail0",
+     40,
+     0,
+     4,
+     4,
+     8
+    ],
+    [
+     "tail2 2",
+     25,
+     19,
+     1,
+     9,
+     9
+    ],
+    [
+     "head 2 + head 3",
+     0,
+     28,
+     2,
+     12,
+     12
+    ],
+    [
+     "tail2",
+     41,
+     32,
+     2,
+     2,
+     6
+    ],
+    [
+     "head 4 + head 5",
+     16,
+     40,
+     12,
+     2,
+     12
+    ],
+    [
+     "tail1",
+     0,
+     54,
+     3,
+     3,
+     7
+    ]
+   ],
+   "model": "GuardianModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/guardian_elder",
+   "kind": "guided",
+   "object": "minecraft:entity/guardian_elder",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     12,
+     12,
+     16
+    ],
+    [
+     "spike0 + spike1 + spike10 + spike11 + spike2 + spike3 + spike4 + spike5 + spike6 + spike7 + spike8 + spike9",
+     0,
+     0,
+     2,
+     9,
+     2
+    ],
+    [
+     "eye",
+     8,
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     "tail0",
+     40,
+     0,
+     4,
+     4,
+     8
+    ],
+    [
+     "tail2 2",
+     25,
+     19,
+     1,
+     9,
+     9
+    ],
+    [
+     "head 2 + head 3",
+     0,
+     28,
+     2,
+     12,
+     12
+    ],
+    [
+     "tail2",
+     41,
+     32,
+     2,
+     2,
+     6
+    ],
+    [
+     "head 4 + head 5",
+     16,
+     40,
+     12,
+     2,
+     12
+    ],
+    [
+     "tail1",
+     0,
+     54,
+     3,
+     3,
+     7
+    ]
+   ],
+   "model": "GuardianModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/hoglin/hoglin",
+   "kind": "guided",
+   "object": "minecraft:entity/hoglin/hoglin",
+   "boxes": [
+    [
+     "body",
+     1,
+     1,
+     16,
+     14,
+     26
+    ],
+    [
+     "right ear",
+     1,
+     1,
+     6,
+     1,
+     4
+    ],
+    [
+     "head",
+     61,
+     1,
+     14,
+     6,
+     19
+    ],
+    [
+     "left ear",
+     1,
+     6,
+     6,
+     1,
+     4
+    ],
+    [
+     "left horn",
+     1,
+     13,
+     2,
+     11,
+     2
+    ],
+    [
+     "right horn",
+     10,
+     13,
+     2,
+     11,
+     2
+    ],
+    [
+     "mane",
+     90,
+     33,
+     0,
+     10,
+     19
+    ],
+    [
+     "left front leg",
+     41,
+     42,
+     6,
+     14,
+     6
+    ],
+    [
+     "right front leg",
+     66,
+     42,
+     6,
+     14,
+     6
+    ],
+    [
+     "left hind leg",
+     0,
+     45,
+     5,
+     11,
+     5
+    ],
+    [
+     "right hind leg",
+     21,
+     45,
+     5,
+     11,
+     5
+    ]
+   ],
+   "model": "HoglinModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/hoglin/zoglin",
+   "kind": "guided",
+   "object": "minecraft:entity/hoglin/zoglin",
+   "boxes": [
+    [
+     "body",
+     1,
+     1,
+     16,
+     14,
+     26
+    ],
+    [
+     "right ear",
+     1,
+     1,
+     6,
+     1,
+     4
+    ],
+    [
+     "head",
+     61,
+     1,
+     14,
+     6,
+     19
+    ],
+    [
+     "left ear",
+     1,
+     6,
+     6,
+     1,
+     4
+    ],
+    [
+     "left horn",
+     1,
+     13,
+     2,
+     11,
+     2
+    ],
+    [
+     "right horn",
+     10,
+     13,
+     2,
+     11,
+     2
+    ],
+    [
+     "left front leg",
+     41,
+     42,
+     6,
+     14,
+     6
+    ],
+    [
+     "right front leg",
+     66,
+     42,
+     6,
+     14,
+     6
+    ],
+    [
+     "left hind leg",
+     0,
+     45,
+     5,
+     11,
+     5
+    ],
+    [
+     "right hind leg",
+     21,
+     45,
+     5,
+     11,
+     5
+    ]
+   ],
+   "model": "HoglinModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/horse/armor/horse_armor_diamond",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/armor/horse_armor_diamond",
+   "boxes": [
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/armor/horse_armor_gold",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/armor/horse_armor_gold",
+   "boxes": [
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/armor/horse_armor_iron",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/armor/horse_armor_iron",
+   "boxes": [
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/armor/horse_armor_leather",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/armor/horse_armor_leather",
+   "tint": true,
+   "boxes": [
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/donkey",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/donkey",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "left ear + right ear",
+     0,
+     12,
+     2,
+     7,
+     1
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left chest + right chest",
+     26,
+     21,
+     8,
+     8,
+     3
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ]
+   ],
+   "model": "ChestedHorseModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_black",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_black",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_brown",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_brown",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_chestnut",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_chestnut",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_creamy",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_creamy",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_darkbrown",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_darkbrown",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_gray",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_gray",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_markings_blackdots",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_markings_blackdots",
+   "boxes": [
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/horse_markings_white",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_markings_white",
+   "boxes": [
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/horse_markings_whitedots",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_markings_whitedots",
+   "boxes": [
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/horse_markings_whitefield",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_markings_whitefield",
+   "boxes": [
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh",
+   "anchors": [
+    "minecraft:entity/horse/horse_brown"
+   ]
+  },
+  {
+   "target": "minecraft:entity/horse/horse_skeleton",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_skeleton",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_white",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_white",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/horse_zombie",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/horse_zombie",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left ear + right ear",
+     19,
+     16,
+     2,
+     3,
+     1
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ],
+    [
+     "mane",
+     56,
+     36,
+     2,
+     16,
+     2
+    ]
+   ],
+   "model": "HorseModel.createBodyMesh"
+  },
+  {
+   "target": "minecraft:entity/horse/mule",
+   "kind": "guided",
+   "object": "minecraft:entity/horse/mule",
+   "boxes": [
+    [
+     "mouth saddle wrap",
+     19,
+     0,
+     4,
+     5,
+     2
+    ],
+    [
+     "saddle",
+     26,
+     0,
+     10,
+     9,
+     9
+    ],
+    [
+     "head saddle",
+     1,
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     "left saddle line + right saddle line",
+     32,
+     2,
+     0,
+     3,
+     16
+    ],
+    [
+     "left saddle mouth + right saddle mouth",
+     29,
+     5,
+     1,
+     2,
+     2
+    ],
+    [
+     "left ear + right ear",
+     0,
+     12,
+     2,
+     7,
+     1
+    ],
+    [
+     "head",
+     0,
+     13,
+     6,
+     5,
+     7
+    ],
+    [
+     "left chest + right chest",
+     26,
+     21,
+     8,
+     8,
+     3
+    ],
+    [
+     "left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg",
+     48,
+     21,
+     4,
+     11,
+     4
+    ],
+    [
+     "upper mouth",
+     0,
+     25,
+     4,
+     5,
+     5
+    ],
+    [
+     "body",
+     0,
+     32,
+     10,
+     10,
+     22
+    ],
+    [
+     "head parts",
+     0,
+     35,
+     4,
+     12,
+     7
+    ],
+    [
+     "tail",
+     42,
+     36,
+     3,
+     14,
+     4
+    ]
+   ],
+   "model": "ChestedHorseModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/illager/evoker",
+   "kind": "guided",
+   "object": "minecraft:entity/illager/evoker",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "nose",
+     24,
+     0,
+     2,
+     4,
+     2
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "folded arms",
+     44,
+     22,
+     4,
+     8,
+     4
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "folded hands",
+     40,
+     38,
+     8,
+     4,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     46,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "IllagerModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/illager/evoker_fangs",
+   "kind": "guided",
+   "object": "minecraft:entity/illager/evoker_fangs",
+   "boxes": [
+    [
+     "base",
+     0,
+     0,
+     10,
+     12,
+     10
+    ],
+    [
+     "lower jaw + upper jaw",
+     40,
+     0,
+     4,
+     14,
+     8
+    ]
+   ],
+   "model": "EvokerFangsModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/illager/illusioner",
+   "kind": "guided",
+   "object": "minecraft:entity/illager/illusioner",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "nose",
+     24,
+     0,
+     2,
+     4,
+     2
+    ],
+    [
+     "hat",
+     32,
+     0,
+     8,
+     12,
+     8
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "folded arms",
+     44,
+     22,
+     4,
+     8,
+     4
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "folded hands",
+     40,
+     38,
+     8,
+     4,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     46,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "IllagerModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/illager/pillager",
+   "kind": "guided",
+   "object": "minecraft:entity/illager/pillager",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "nose",
+     24,
+     0,
+     2,
+     4,
+     2
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "left arm + right arm",
+     40,
+     46,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "IllagerModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/illager/ravager",
+   "kind": "guided",
+   "object": "minecraft:entity/illager/ravager",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     16,
+     20,
+     16
+    ],
+    [
+     "head 2",
+     0,
+     0,
+     4,
+     8,
+     4
+    ],
+    [
+     "left front leg + right front leg",
+     64,
+     0,
+     8,
+     37,
+     8
+    ],
+    [
+     "left hind leg + right hind leg",
+     96,
+     0,
+     8,
+     37,
+     8
+    ],
+    [
+     "mouth",
+     0,
+     36,
+     16,
+     3,
+     16
+    ],
+    [
+     "body",
+     0,
+     55,
+     14,
+     16,
+     20
+    ],
+    [
+     "left horn + right horn",
+     74,
+     55,
+     2,
+     14,
+     4
+    ],
+    [
+     "neck",
+     68,
+     73,
+     10,
+     10,
+     18
+    ],
+    [
+     "body 2",
+     0,
+     91,
+     12,
+     13,
+     18
+    ]
+   ],
+   "model": "RavagerModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/illager/vex",
+   "kind": "guided",
+   "object": "minecraft:entity/illager/vex",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     5,
+     5,
+     5
+    ],
+    [
+     "right arm",
+     23,
+     0,
+     2,
+     4,
+     2
+    ],
+    [
+     "left arm",
+     23,
+     6,
+     2,
+     4,
+     2
+    ],
+    [
+     "body",
+     0,
+     10,
+     3,
+     4,
+     2
+    ],
+    [
+     "left wing + right wing",
+     16,
+     14,
+     0,
+     5,
+     8
+    ],
+    [
+     "body 2",
+     0,
+     16,
+     3,
+     5,
+     2
+    ]
+   ],
+   "model": "VexModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/illager/vindicator",
+   "kind": "guided",
+   "object": "minecraft:entity/illager/vindicator",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "nose",
+     24,
+     0,
+     2,
+     4,
+     2
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "folded arms",
+     44,
+     22,
+     4,
+     8,
+     4
+    ],
+    [
+     "robe",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "folded hands",
+     40,
+     38,
+     8,
+     4,
+     4
+    ],
+    [
+     "left arm + right arm",
+     40,
+     46,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "IllagerModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/iron_golem/iron_golem_crackiness_high",
+   "kind": "guided",
+   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_high",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "right leg",
+     37,
+     0,
+     6,
+     16,
+     5
+    ],
+    [
+     "left leg",
+     60,
+     0,
+     6,
+     16,
+     5
+    ],
+    [
+     "right arm",
+     60,
+     21,
+     4,
+     30,
+     6
+    ],
+    [
+     "body",
+     0,
+     40,
+     18,
+     12,
+     11
+    ],
+    [
+     "left arm",
+     60,
+     58,
+     4,
+     30,
+     6
+    ],
+    [
+     "body 2",
+     0,
+     70,
+     9,
+     5,
+     6
+    ]
+   ],
+   "model": "IronGolemModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/iron_golem/iron_golem"
+   ]
+  },
+  {
+   "target": "minecraft:entity/iron_golem/iron_golem_crackiness_low",
+   "kind": "guided",
+   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_low",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "right leg",
+     37,
+     0,
+     6,
+     16,
+     5
+    ],
+    [
+     "left leg",
+     60,
+     0,
+     6,
+     16,
+     5
+    ],
+    [
+     "right arm",
+     60,
+     21,
+     4,
+     30,
+     6
+    ],
+    [
+     "body",
+     0,
+     40,
+     18,
+     12,
+     11
+    ],
+    [
+     "left arm",
+     60,
+     58,
+     4,
+     30,
+     6
+    ],
+    [
+     "body 2",
+     0,
+     70,
+     9,
+     5,
+     6
+    ]
+   ],
+   "model": "IronGolemModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/iron_golem/iron_golem"
+   ]
+  },
+  {
+   "target": "minecraft:entity/iron_golem/iron_golem_crackiness_medium",
+   "kind": "guided",
+   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_medium",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "right leg",
+     37,
+     0,
+     6,
+     16,
+     5
+    ],
+    [
+     "left leg",
+     60,
+     0,
+     6,
+     16,
+     5
+    ],
+    [
+     "right arm",
+     60,
+     21,
+     4,
+     30,
+     6
+    ],
+    [
+     "body",
+     0,
+     40,
+     18,
+     12,
+     11
+    ],
+    [
+     "left arm",
+     60,
+     58,
+     4,
+     30,
+     6
+    ],
+    [
+     "body 2",
+     0,
+     70,
+     9,
+     5,
+     6
+    ]
+   ],
+   "model": "IronGolemModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/iron_golem/iron_golem"
+   ]
+  },
+  {
+   "target": "minecraft:entity/llama/brown",
+   "kind": "guided",
+   "object": "minecraft:entity/llama/brown",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     4,
+     4,
+     9
+    ],
+    [
+     "head 3 + head 4",
+     17,
+     0,
+     3,
+     3,
+     2
+    ],
+    [
+     "body",
+     29,
+     0,
+     12,
+     18,
+     10
+    ],
+    [
+     "head 2",
+     0,
+     14,
+     8,
+     18,
+     6
+    ],
+    [
+     "right chest",
+     45,
+     28,
+     8,
+     8,
+     3
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     29,
+     29,
+     4,
+     14,
+     4
+    ],
+    [
+     "left chest",
+     45,
+     41,
+     8,
+     8,
+     3
+    ]
+   ],
+   "model": "LlamaModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/llama/creamy",
+   "kind": "guided",
+   "object": "minecraft:entity/llama/creamy",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     4,
+     4,
+     9
+    ],
+    [
+     "head 3 + head 4",
+     17,
+     0,
+     3,
+     3,
+     2
+    ],
+    [
+     "body",
+     29,
+     0,
+     12,
+     18,
+     10
+    ],
+    [
+     "head 2",
+     0,
+     14,
+     8,
+     18,
+     6
+    ],
+    [
+     "right chest",
+     45,
+     28,
+     8,
+     8,
+     3
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     29,
+     29,
+     4,
+     14,
+     4
+    ],
+    [
+     "left chest",
+     45,
+     41,
+     8,
+     8,
+     3
+    ]
+   ],
+   "model": "LlamaModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/trader_llama",
+   "kind": "guided",
+   "object": "minecraft:entity/llama/decor/trader_llama",
+   "boxes": [
+    [
+     "body",
+     29,
+     0,
+     12,
+     18,
+     10
+    ],
+    [
+     "head 2",
+     0,
+     14,
+     8,
+     18,
+     6
+    ]
+   ],
+   "model": "LlamaModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/llama/creamy"
+   ]
+  },
+  {
+   "target": "minecraft:entity/llama/decor/white",
+   "kind": "guided",
+   "object": "minecraft:entity/llama/decor/white",
+   "boxes": [
+    [
+     "body",
+     29,
+     0,
+     12,
+     18,
+     10
+    ],
+    [
+     "head 2",
+     0,
+     14,
+     8,
+     18,
+     6
+    ]
+   ],
+   "model": "LlamaModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/llama/creamy"
+   ]
+  },
+  {
+   "target": "minecraft:entity/llama/gray",
+   "kind": "guided",
+   "object": "minecraft:entity/llama/gray",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     4,
+     4,
+     9
+    ],
+    [
+     "head 3 + head 4",
+     17,
+     0,
+     3,
+     3,
+     2
+    ],
+    [
+     "body",
+     29,
+     0,
+     12,
+     18,
+     10
+    ],
+    [
+     "head 2",
+     0,
+     14,
+     8,
+     18,
+     6
+    ],
+    [
+     "right chest",
+     45,
+     28,
+     8,
+     8,
+     3
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     29,
+     29,
+     4,
+     14,
+     4
+    ],
+    [
+     "left chest",
+     45,
+     41,
+     8,
+     8,
+     3
+    ]
+   ],
+   "model": "LlamaModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/llama/spit",
+   "kind": "guided",
+   "object": "minecraft:entity/llama/spit",
+   "boxes": [
+    [
+     "main + main 2 + main 3 + main 4 + main 5 + main 6 + main 7",
+     0,
+     0,
+     2,
+     2,
+     2
+    ]
+   ],
+   "model": "LlamaSpitModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/llama/white",
+   "kind": "guided",
+   "object": "minecraft:entity/llama/white",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     4,
+     4,
+     9
+    ],
+    [
+     "head 3 + head 4",
+     17,
+     0,
+     3,
+     3,
+     2
+    ],
+    [
+     "body",
+     29,
+     0,
+     12,
+     18,
+     10
+    ],
+    [
+     "head 2",
+     0,
+     14,
+     8,
+     18,
+     6
+    ],
+    [
+     "right chest",
+     45,
+     28,
+     8,
+     8,
+     3
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     29,
+     29,
+     4,
+     14,
+     4
+    ],
+    [
+     "left chest",
+     45,
+     41,
+     8,
+     8,
+     3
+    ]
+   ],
+   "model": "LlamaModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/panda/brown_panda",
+   "kind": "guided",
+   "object": "minecraft:entity/panda/brown_panda",
+   "boxes": [
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     40,
+     0,
+     6,
+     9,
+     6
+    ],
+    [
+     "head",
+     0,
+     6,
+     13,
+     10,
+     9
+    ],
+    [
+     "head 2",
+     45,
+     16,
+     7,
+     5,
+     2
+    ],
+    [
+     "body",
+     0,
+     25,
+     19,
+     26,
+     13
+    ],
+    [
+     "head 3 + head 4",
+     52,
+     25,
+     5,
+     4,
+     1
+    ]
+   ],
+   "model": "PandaModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/panda/panda",
+   "kind": "guided",
+   "object": "minecraft:entity/panda/panda",
+   "boxes": [
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     40,
+     0,
+     6,
+     9,
+     6
+    ],
+    [
+     "head",
+     0,
+     6,
+     13,
+     10,
+     9
+    ],
+    [
+     "head 2",
+     45,
+     16,
+     7,
+     5,
+     2
+    ],
+    [
+     "body",
+     0,
+     25,
+     19,
+     26,
+     13
+    ],
+    [
+     "head 3 + head 4",
+     52,
+     25,
+     5,
+     4,
+     1
+    ]
+   ],
+   "model": "PandaModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/parrot/parrot_blue",
+   "kind": "guided",
+   "object": "minecraft:entity/parrot/parrot_blue",
+   "boxes": [
+    [
+     "head2",
+     10,
+     0,
+     2,
+     1,
+     4
+    ],
+    [
+     "tail",
+     22,
+     1,
+     3,
+     4,
+     1
+    ],
+    [
+     "head",
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    [
+     "beak1",
+     11,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "beak2",
+     16,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "body",
+     2,
+     8,
+     3,
+     6,
+     3
+    ],
+    [
+     "left wing + right wing",
+     19,
+     8,
+     1,
+     5,
+     3
+    ],
+    [
+     "feather",
+     2,
+     18,
+     0,
+     5,
+     4
+    ],
+    [
+     "left leg + right leg",
+     14,
+     18,
+     1,
+     2,
+     1
+    ]
+   ],
+   "model": "ParrotModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/parrot/parrot_green",
+   "kind": "guided",
+   "object": "minecraft:entity/parrot/parrot_green",
+   "boxes": [
+    [
+     "head2",
+     10,
+     0,
+     2,
+     1,
+     4
+    ],
+    [
+     "tail",
+     22,
+     1,
+     3,
+     4,
+     1
+    ],
+    [
+     "head",
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    [
+     "beak1",
+     11,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "beak2",
+     16,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "body",
+     2,
+     8,
+     3,
+     6,
+     3
+    ],
+    [
+     "left wing + right wing",
+     19,
+     8,
+     1,
+     5,
+     3
+    ],
+    [
+     "feather",
+     2,
+     18,
+     0,
+     5,
+     4
+    ],
+    [
+     "left leg + right leg",
+     14,
+     18,
+     1,
+     2,
+     1
+    ]
+   ],
+   "model": "ParrotModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/parrot/parrot_grey",
+   "kind": "guided",
+   "object": "minecraft:entity/parrot/parrot_grey",
+   "boxes": [
+    [
+     "head2",
+     10,
+     0,
+     2,
+     1,
+     4
+    ],
+    [
+     "tail",
+     22,
+     1,
+     3,
+     4,
+     1
+    ],
+    [
+     "head",
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    [
+     "beak1",
+     11,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "beak2",
+     16,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "body",
+     2,
+     8,
+     3,
+     6,
+     3
+    ],
+    [
+     "left wing + right wing",
+     19,
+     8,
+     1,
+     5,
+     3
+    ],
+    [
+     "feather",
+     2,
+     18,
+     0,
+     5,
+     4
+    ],
+    [
+     "left leg + right leg",
+     14,
+     18,
+     1,
+     2,
+     1
+    ]
+   ],
+   "model": "ParrotModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/parrot/parrot_red_blue",
+   "kind": "guided",
+   "object": "minecraft:entity/parrot/parrot_red_blue",
+   "boxes": [
+    [
+     "head2",
+     10,
+     0,
+     2,
+     1,
+     4
+    ],
+    [
+     "tail",
+     22,
+     1,
+     3,
+     4,
+     1
+    ],
+    [
+     "head",
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    [
+     "beak1",
+     11,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "beak2",
+     16,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "body",
+     2,
+     8,
+     3,
+     6,
+     3
+    ],
+    [
+     "left wing + right wing",
+     19,
+     8,
+     1,
+     5,
+     3
+    ],
+    [
+     "feather",
+     2,
+     18,
+     0,
+     5,
+     4
+    ],
+    [
+     "left leg + right leg",
+     14,
+     18,
+     1,
+     2,
+     1
+    ]
+   ],
+   "model": "ParrotModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/parrot/parrot_yellow_blue",
+   "kind": "guided",
+   "object": "minecraft:entity/parrot/parrot_yellow_blue",
+   "boxes": [
+    [
+     "head2",
+     10,
+     0,
+     2,
+     1,
+     4
+    ],
+    [
+     "tail",
+     22,
+     1,
+     3,
+     4,
+     1
+    ],
+    [
+     "head",
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    [
+     "beak1",
+     11,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "beak2",
+     16,
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     "body",
+     2,
+     8,
+     3,
+     6,
+     3
+    ],
+    [
+     "left wing + right wing",
+     19,
+     8,
+     1,
+     5,
+     3
+    ],
+    [
+     "feather",
+     2,
+     18,
+     0,
+     5,
+     4
+    ],
+    [
+     "left leg + right leg",
+     14,
+     18,
+     1,
+     2,
+     1
+    ]
+   ],
+   "model": "ParrotModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/phantom",
+   "kind": "guided",
+   "object": "minecraft:entity/phantom",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     7,
+     3,
+     5
+    ],
+    [
+     "body",
+     0,
+     8,
+     5,
+     3,
+     9
+    ],
+    [
+     "left wing base + right wing base",
+     23,
+     12,
+     6,
+     2,
+     9
+    ],
+    [
+     "tail base",
+     3,
+     20,
+     3,
+     2,
+     6
+    ],
+    [
+     "left wing tip + right wing tip",
+     16,
+     24,
+     13,
+     1,
+     9
+    ],
+    [
+     "tail tip",
+     4,
+     29,
+     1,
+     1,
+     6
+    ]
+   ],
+   "model": "PhantomModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/phantom_eyes",
+   "kind": "guided",
+   "object": "minecraft:entity/phantom_eyes",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     7,
+     3,
+     5
+    ]
+   ],
+   "model": "PhantomModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/phantom"
+   ],
+   "facesheet": true
+  },
+  {
    "target": "minecraft:entity/pig/pig",
    "kind": "guided",
    "object": "minecraft:entity/pig/pig",
@@ -1191,6 +8582,1102 @@
    "anchors": [
     "minecraft:entity/pig/pig"
    ]
+  },
+  {
+   "target": "minecraft:entity/piglin/piglin",
+   "kind": "guided",
+   "object": "minecraft:entity/piglin/piglin",
+   "boxes": [
+    [
+     "cloak",
+     0,
+     0,
+     10,
+     32,
+     2
+    ],
+    [
+     "head",
+     0,
+     0,
+     10,
+     8,
+     8
+    ],
+    [
+     "head 4",
+     2,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     "ear",
+     24,
+     0,
+     6,
+     6,
+     1
+    ],
+    [
+     "head 2",
+     31,
+     1,
+     4,
+     4,
+     1
+    ],
+    [
+     "head 3",
+     2,
+     4,
+     1,
+     2,
+     1
+    ],
+    [
+     "right ear",
+     39,
+     6,
+     1,
+     5,
+     4
+    ],
+    [
+     "left ear",
+     51,
+     6,
+     1,
+     5,
+     4
+    ],
+    [
+     "right leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "right arm",
+     40,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "left leg",
+     16,
+     48,
+     4,
+     12,
+     4
+    ],
+    [
+     "left arm",
+     32,
+     48,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "PiglinModel.createMesh"
+  },
+  {
+   "target": "minecraft:entity/piglin/piglin_brute",
+   "kind": "guided",
+   "object": "minecraft:entity/piglin/piglin_brute",
+   "boxes": [
+    [
+     "cloak",
+     0,
+     0,
+     10,
+     32,
+     2
+    ],
+    [
+     "head",
+     0,
+     0,
+     10,
+     8,
+     8
+    ],
+    [
+     "head 4",
+     2,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     "ear",
+     24,
+     0,
+     6,
+     6,
+     1
+    ],
+    [
+     "head 2",
+     31,
+     1,
+     4,
+     4,
+     1
+    ],
+    [
+     "head 3",
+     2,
+     4,
+     1,
+     2,
+     1
+    ],
+    [
+     "right ear",
+     39,
+     6,
+     1,
+     5,
+     4
+    ],
+    [
+     "left ear",
+     51,
+     6,
+     1,
+     5,
+     4
+    ],
+    [
+     "right leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "right arm",
+     40,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "right pants",
+     0,
+     32,
+     4,
+     12,
+     4
+    ],
+    [
+     "jacket",
+     16,
+     32,
+     8,
+     12,
+     4
+    ],
+    [
+     "left pants",
+     0,
+     48,
+     4,
+     12,
+     4
+    ],
+    [
+     "left leg",
+     16,
+     48,
+     4,
+     12,
+     4
+    ],
+    [
+     "left arm",
+     32,
+     48,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "PiglinModel.createMesh"
+  },
+  {
+   "target": "minecraft:entity/piglin/zombified_piglin",
+   "kind": "guided",
+   "object": "minecraft:entity/piglin/zombified_piglin",
+   "boxes": [
+    [
+     "cloak",
+     0,
+     0,
+     10,
+     32,
+     2
+    ],
+    [
+     "head",
+     0,
+     0,
+     10,
+     8,
+     8
+    ],
+    [
+     "head 4",
+     2,
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     "ear",
+     24,
+     0,
+     6,
+     6,
+     1
+    ],
+    [
+     "head 2",
+     31,
+     1,
+     4,
+     4,
+     1
+    ],
+    [
+     "head 3",
+     2,
+     4,
+     1,
+     2,
+     1
+    ],
+    [
+     "left ear",
+     51,
+     6,
+     1,
+     5,
+     4
+    ],
+    [
+     "right leg",
+     0,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "body",
+     16,
+     16,
+     8,
+     12,
+     4
+    ],
+    [
+     "right arm",
+     40,
+     16,
+     4,
+     12,
+     4
+    ],
+    [
+     "right pants",
+     0,
+     32,
+     4,
+     12,
+     4
+    ],
+    [
+     "left pants",
+     0,
+     48,
+     4,
+     12,
+     4
+    ],
+    [
+     "left leg",
+     16,
+     48,
+     4,
+     12,
+     4
+    ],
+    [
+     "left arm",
+     32,
+     48,
+     4,
+     12,
+     4
+    ]
+   ],
+   "model": "PiglinModel.createMesh"
+  },
+  {
+   "target": "minecraft:entity/rabbit/black",
+   "kind": "guided",
+   "object": "minecraft:entity/rabbit/black",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     6,
+     5,
+     10
+    ],
+    [
+     "head",
+     32,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "right ear",
+     52,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "left ear",
+     58,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "tail",
+     52,
+     6,
+     3,
+     3,
+     2
+    ],
+    [
+     "nose",
+     32,
+     9,
+     1,
+     1,
+     1
+    ],
+    [
+     "right front leg",
+     0,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "left front leg",
+     8,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "right haunch",
+     16,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "left haunch",
+     30,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "right hind foot",
+     8,
+     24,
+     2,
+     1,
+     7
+    ],
+    [
+     "left hind foot",
+     26,
+     24,
+     2,
+     1,
+     7
+    ]
+   ],
+   "model": "RabbitModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/rabbit/brown",
+   "kind": "guided",
+   "object": "minecraft:entity/rabbit/brown",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     6,
+     5,
+     10
+    ],
+    [
+     "head",
+     32,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "right ear",
+     52,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "left ear",
+     58,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "tail",
+     52,
+     6,
+     3,
+     3,
+     2
+    ],
+    [
+     "nose",
+     32,
+     9,
+     1,
+     1,
+     1
+    ],
+    [
+     "right front leg",
+     0,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "left front leg",
+     8,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "right haunch",
+     16,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "left haunch",
+     30,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "right hind foot",
+     8,
+     24,
+     2,
+     1,
+     7
+    ],
+    [
+     "left hind foot",
+     26,
+     24,
+     2,
+     1,
+     7
+    ]
+   ],
+   "model": "RabbitModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/rabbit/gold",
+   "kind": "guided",
+   "object": "minecraft:entity/rabbit/gold",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     6,
+     5,
+     10
+    ],
+    [
+     "head",
+     32,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "right ear",
+     52,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "left ear",
+     58,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "tail",
+     52,
+     6,
+     3,
+     3,
+     2
+    ],
+    [
+     "nose",
+     32,
+     9,
+     1,
+     1,
+     1
+    ],
+    [
+     "right front leg",
+     0,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "left front leg",
+     8,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "right haunch",
+     16,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "left haunch",
+     30,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "right hind foot",
+     8,
+     24,
+     2,
+     1,
+     7
+    ],
+    [
+     "left hind foot",
+     26,
+     24,
+     2,
+     1,
+     7
+    ]
+   ],
+   "model": "RabbitModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/rabbit/salt",
+   "kind": "guided",
+   "object": "minecraft:entity/rabbit/salt",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     6,
+     5,
+     10
+    ],
+    [
+     "head",
+     32,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "right ear",
+     52,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "left ear",
+     58,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "tail",
+     52,
+     6,
+     3,
+     3,
+     2
+    ],
+    [
+     "nose",
+     32,
+     9,
+     1,
+     1,
+     1
+    ],
+    [
+     "right front leg",
+     0,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "left front leg",
+     8,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "right haunch",
+     16,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "left haunch",
+     30,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "right hind foot",
+     8,
+     24,
+     2,
+     1,
+     7
+    ],
+    [
+     "left hind foot",
+     26,
+     24,
+     2,
+     1,
+     7
+    ]
+   ],
+   "model": "RabbitModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/rabbit/toast",
+   "kind": "guided",
+   "object": "minecraft:entity/rabbit/toast",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     6,
+     5,
+     10
+    ],
+    [
+     "head",
+     32,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "right ear",
+     52,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "left ear",
+     58,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "tail",
+     52,
+     6,
+     3,
+     3,
+     2
+    ],
+    [
+     "nose",
+     32,
+     9,
+     1,
+     1,
+     1
+    ],
+    [
+     "right front leg",
+     0,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "left front leg",
+     8,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "right haunch",
+     16,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "left haunch",
+     30,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "right hind foot",
+     8,
+     24,
+     2,
+     1,
+     7
+    ],
+    [
+     "left hind foot",
+     26,
+     24,
+     2,
+     1,
+     7
+    ]
+   ],
+   "model": "RabbitModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/rabbit/white",
+   "kind": "guided",
+   "object": "minecraft:entity/rabbit/white",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     6,
+     5,
+     10
+    ],
+    [
+     "head",
+     32,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "right ear",
+     52,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "left ear",
+     58,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "tail",
+     52,
+     6,
+     3,
+     3,
+     2
+    ],
+    [
+     "nose",
+     32,
+     9,
+     1,
+     1,
+     1
+    ],
+    [
+     "right front leg",
+     0,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "left front leg",
+     8,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "right haunch",
+     16,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "left haunch",
+     30,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "right hind foot",
+     8,
+     24,
+     2,
+     1,
+     7
+    ],
+    [
+     "left hind foot",
+     26,
+     24,
+     2,
+     1,
+     7
+    ]
+   ],
+   "model": "RabbitModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/rabbit/white_splotched",
+   "kind": "guided",
+   "object": "minecraft:entity/rabbit/white_splotched",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     6,
+     5,
+     10
+    ],
+    [
+     "head",
+     32,
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     "right ear",
+     52,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "left ear",
+     58,
+     0,
+     2,
+     5,
+     1
+    ],
+    [
+     "tail",
+     52,
+     6,
+     3,
+     3,
+     2
+    ],
+    [
+     "nose",
+     32,
+     9,
+     1,
+     1,
+     1
+    ],
+    [
+     "right front leg",
+     0,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "left front leg",
+     8,
+     15,
+     2,
+     7,
+     2
+    ],
+    [
+     "right haunch",
+     16,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "left haunch",
+     30,
+     15,
+     2,
+     4,
+     5
+    ],
+    [
+     "right hind foot",
+     8,
+     24,
+     2,
+     1,
+     7
+    ],
+    [
+     "left hind foot",
+     26,
+     24,
+     2,
+     1,
+     7
+    ]
+   ],
+   "model": "RabbitModel.createBodyLayer"
   },
   {
    "target": "minecraft:entity/sheep/sheep",
@@ -1363,6 +9850,94 @@
     ]
    ],
    "model": "SignRenderer.createSignLayer"
+  },
+  {
+   "target": "minecraft:entity/silverfish",
+   "kind": "guided",
+   "object": "minecraft:entity/silverfish",
+   "boxes": [
+    [
+     "segment0",
+     0,
+     0,
+     3,
+     2,
+     2
+    ],
+    [
+     "segment5",
+     11,
+     0,
+     2,
+     1,
+     2
+    ],
+    [
+     "layer0",
+     20,
+     0,
+     10,
+     8,
+     3
+    ],
+    [
+     "segment1",
+     0,
+     4,
+     4,
+     3,
+     2
+    ],
+    [
+     "segment6",
+     13,
+     4,
+     1,
+     1,
+     2
+    ],
+    [
+     "segment2",
+     0,
+     9,
+     6,
+     4,
+     3
+    ],
+    [
+     "layer1",
+     20,
+     11,
+     6,
+     4,
+     3
+    ],
+    [
+     "segment3",
+     0,
+     16,
+     3,
+     3,
+     3
+    ],
+    [
+     "layer2",
+     20,
+     18,
+     6,
+     5,
+     2
+    ],
+    [
+     "segment4",
+     0,
+     22,
+     2,
+     2,
+     3
+    ]
+   ],
+   "model": "SilverfishModel.createBodyLayer"
   },
   {
    "target": "minecraft:entity/skeleton/bogged",
@@ -1635,6 +10210,302 @@
    "model": "SkeletonModel.createBodyLayer"
   },
   {
+   "target": "minecraft:entity/slime/magmacube",
+   "kind": "guided",
+   "object": "minecraft:entity/slime/magmacube",
+   "boxes": [
+    [
+     "cube0",
+     0,
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     "cube1",
+     0,
+     1,
+     8,
+     1,
+     8
+    ],
+    [
+     "cube4",
+     0,
+     4,
+     8,
+     1,
+     8
+    ],
+    [
+     "cube5",
+     0,
+     5,
+     8,
+     1,
+     8
+    ],
+    [
+     "cube6",
+     0,
+     6,
+     8,
+     1,
+     8
+    ],
+    [
+     "cube7",
+     0,
+     7,
+     8,
+     1,
+     8
+    ],
+    [
+     "cube2",
+     24,
+     10,
+     8,
+     1,
+     8
+    ],
+    [
+     "inside cube",
+     0,
+     16,
+     4,
+     4,
+     4
+    ],
+    [
+     "cube3",
+     24,
+     19,
+     8,
+     1,
+     8
+    ]
+   ],
+   "model": "LavaSlimeModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/slime/slime",
+   "kind": "guided",
+   "object": "minecraft:entity/slime/slime",
+   "boxes": [
+    [
+     "cube",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "right eye",
+     32,
+     0,
+     2,
+     2,
+     2
+    ],
+    [
+     "left eye",
+     32,
+     4,
+     2,
+     2,
+     2
+    ],
+    [
+     "mouth",
+     32,
+     8,
+     1,
+     1,
+     1
+    ],
+    [
+     "cube",
+     0,
+     16,
+     6,
+     6,
+     6
+    ]
+   ],
+   "model": "SlimeModel.createOuterBodyLayer+SlimeModel.createInnerBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/sniffer/sniffer",
+   "kind": "guided",
+   "object": "minecraft:entity/sniffer/sniffer",
+   "boxes": [
+    [
+     "left ear",
+     2,
+     0,
+     1,
+     19,
+     7
+    ],
+    [
+     "right ear",
+     48,
+     0,
+     1,
+     19,
+     7
+    ],
+    [
+     "body 2",
+     62,
+     0,
+     25,
+     24,
+     40
+    ],
+    [
+     "head 2",
+     8,
+     4,
+     13,
+     0,
+     11
+    ],
+    [
+     "head",
+     8,
+     15,
+     13,
+     18,
+     11
+    ],
+    [
+     "nose",
+     10,
+     45,
+     13,
+     2,
+     9
+    ],
+    [
+     "lower beak",
+     10,
+     57,
+     13,
+     12,
+     9
+    ],
+    [
+     "body",
+     62,
+     68,
+     25,
+     29,
+     40
+    ],
+    [
+     "body 3",
+     87,
+     68,
+     25,
+     0,
+     40
+    ],
+    [
+     "left front leg",
+     0,
+     87,
+     7,
+     10,
+     8
+    ],
+    [
+     "right front leg",
+     32,
+     87,
+     7,
+     10,
+     8
+    ],
+    [
+     "left mid leg",
+     0,
+     105,
+     7,
+     10,
+     8
+    ],
+    [
+     "right mid leg",
+     32,
+     105,
+     7,
+     10,
+     8
+    ],
+    [
+     "left hind leg",
+     0,
+     123,
+     7,
+     10,
+     8
+    ],
+    [
+     "right hind leg",
+     32,
+     123,
+     7,
+     10,
+     8
+    ]
+   ],
+   "model": "SnifferModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/snow_golem",
+   "kind": "guided",
+   "object": "minecraft:entity/snow_golem",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left arm + right arm",
+     32,
+     0,
+     12,
+     2,
+     2
+    ],
+    [
+     "upper body",
+     0,
+     16,
+     10,
+     10,
+     10
+    ],
+    [
+     "lower body",
+     0,
+     36,
+     12,
+     12,
+     12
+    ]
+   ],
+   "model": "SnowGolemModel.createBodyLayer"
+  },
+  {
    "target": "minecraft:entity/spider/cave_spider",
    "kind": "guided",
    "object": "minecraft:entity/spider/cave_spider",
@@ -1732,6 +10603,225 @@
    "anchors": [
     "minecraft:entity/spider/spider"
    ]
+  },
+  {
+   "target": "minecraft:entity/squid/glow_squid",
+   "kind": "guided",
+   "object": "minecraft:entity/squid/glow_squid",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     12,
+     16,
+     12
+    ],
+    [
+     "tentacle0 + tentacle1 + tentacle2 + tentacle3 + tentacle4 + tentacle5 + tentacle6 + tentacle7",
+     48,
+     0,
+     2,
+     18,
+     2
+    ]
+   ],
+   "model": "SquidModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/squid/squid",
+   "kind": "guided",
+   "object": "minecraft:entity/squid/squid",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     12,
+     16,
+     12
+    ],
+    [
+     "tentacle0 + tentacle1 + tentacle2 + tentacle3 + tentacle4 + tentacle5 + tentacle6 + tentacle7",
+     48,
+     0,
+     2,
+     18,
+     2
+    ]
+   ],
+   "model": "SquidModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/strider/strider",
+   "kind": "guided",
+   "object": "minecraft:entity/strider/strider",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     16,
+     14,
+     16
+    ],
+    [
+     "right leg",
+     0,
+     32,
+     4,
+     16,
+     4
+    ],
+    [
+     "left top bristle + right top bristle",
+     16,
+     33,
+     12,
+     0,
+     16
+    ],
+    [
+     "left middle bristle + right middle bristle",
+     16,
+     49,
+     12,
+     0,
+     16
+    ],
+    [
+     "left leg",
+     0,
+     55,
+     4,
+     16,
+     4
+    ],
+    [
+     "left bottom bristle + right bottom bristle",
+     16,
+     65,
+     12,
+     0,
+     16
+    ]
+   ],
+   "model": "StriderModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/strider/strider_saddle",
+   "kind": "guided",
+   "object": "minecraft:entity/strider/strider_saddle",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     16,
+     14,
+     16
+    ]
+   ],
+   "model": "StriderModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/strider/strider"
+   ]
+  },
+  {
+   "target": "minecraft:entity/tadpole/tadpole",
+   "kind": "guided",
+   "object": "minecraft:entity/tadpole/tadpole",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     "tail",
+     0,
+     0,
+     0,
+     2,
+     7
+    ]
+   ],
+   "model": "TadpoleModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/turtle/big_sea_turtle",
+   "kind": "guided",
+   "object": "minecraft:entity/turtle/big_sea_turtle",
+   "boxes": [
+    [
+     "head",
+     3,
+     0,
+     6,
+     5,
+     6
+    ],
+    [
+     "body 2",
+     31,
+     1,
+     11,
+     18,
+     3
+    ],
+    [
+     "left hind leg",
+     1,
+     12,
+     4,
+     1,
+     10
+    ],
+    [
+     "right hind leg",
+     1,
+     23,
+     4,
+     1,
+     10
+    ],
+    [
+     "left front leg",
+     27,
+     24,
+     13,
+     1,
+     5
+    ],
+    [
+     "right front leg",
+     27,
+     30,
+     13,
+     1,
+     5
+    ],
+    [
+     "egg belly",
+     70,
+     33,
+     9,
+     18,
+     1
+    ],
+    [
+     "body",
+     7,
+     37,
+     19,
+     20,
+     6
+    ]
+   ],
+   "model": "TurtleModel.createBodyLayer"
   },
   {
    "target": "minecraft:entity/villager/profession/armorer",
@@ -2758,6 +11848,1223 @@
     ]
    ],
    "model": "VillagerModel.createBodyModel"
+  },
+  {
+   "target": "minecraft:entity/warden/warden",
+   "kind": "guided",
+   "object": "minecraft:entity/warden/warden",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     18,
+     21,
+     11
+    ],
+    [
+     "left tendril",
+     58,
+     0,
+     16,
+     16,
+     0
+    ],
+    [
+     "left ribcage + right ribcage",
+     90,
+     11,
+     9,
+     21,
+     0
+    ],
+    [
+     "head",
+     0,
+     32,
+     16,
+     16,
+     10
+    ],
+    [
+     "right tendril",
+     52,
+     32,
+     16,
+     16,
+     0
+    ],
+    [
+     "right leg",
+     76,
+     48,
+     6,
+     13,
+     6
+    ],
+    [
+     "right arm",
+     44,
+     50,
+     8,
+     28,
+     8
+    ],
+    [
+     "left arm",
+     0,
+     58,
+     8,
+     28,
+     8
+    ],
+    [
+     "left leg",
+     76,
+     76,
+     6,
+     13,
+     6
+    ]
+   ],
+   "model": "WardenModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/warden/warden_bioluminescent_layer",
+   "kind": "guided",
+   "object": "minecraft:entity/warden/warden_bioluminescent_layer",
+   "boxes": [
+    [
+     "head",
+     0,
+     32,
+     16,
+     16,
+     10
+    ],
+    [
+     "right leg",
+     76,
+     48,
+     6,
+     13,
+     6
+    ],
+    [
+     "right arm",
+     44,
+     50,
+     8,
+     28,
+     8
+    ],
+    [
+     "left arm",
+     0,
+     58,
+     8,
+     28,
+     8
+    ],
+    [
+     "left leg",
+     76,
+     76,
+     6,
+     13,
+     6
+    ]
+   ],
+   "model": "WardenModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/warden/warden"
+   ]
+  },
+  {
+   "target": "minecraft:entity/warden/warden_heart",
+   "kind": "guided",
+   "object": "minecraft:entity/warden/warden_heart",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     18,
+     21,
+     11
+    ]
+   ],
+   "model": "WardenModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/warden/warden"
+   ],
+   "facesheet": true
+  },
+  {
+   "target": "minecraft:entity/warden/warden_pulsating_spots_1",
+   "kind": "guided",
+   "object": "minecraft:entity/warden/warden_pulsating_spots_1",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     18,
+     21,
+     11
+    ],
+    [
+     "head",
+     0,
+     32,
+     16,
+     16,
+     10
+    ],
+    [
+     "right leg",
+     76,
+     48,
+     6,
+     13,
+     6
+    ],
+    [
+     "right arm",
+     44,
+     50,
+     8,
+     28,
+     8
+    ],
+    [
+     "left arm",
+     0,
+     58,
+     8,
+     28,
+     8
+    ],
+    [
+     "left leg",
+     76,
+     76,
+     6,
+     13,
+     6
+    ]
+   ],
+   "model": "WardenModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/warden/warden"
+   ]
+  },
+  {
+   "target": "minecraft:entity/warden/warden_pulsating_spots_2",
+   "kind": "guided",
+   "object": "minecraft:entity/warden/warden_pulsating_spots_2",
+   "boxes": [
+    [
+     "body",
+     0,
+     0,
+     18,
+     21,
+     11
+    ],
+    [
+     "head",
+     0,
+     32,
+     16,
+     16,
+     10
+    ],
+    [
+     "right leg",
+     76,
+     48,
+     6,
+     13,
+     6
+    ],
+    [
+     "right arm",
+     44,
+     50,
+     8,
+     28,
+     8
+    ],
+    [
+     "left arm",
+     0,
+     58,
+     8,
+     28,
+     8
+    ],
+    [
+     "left leg",
+     76,
+     76,
+     6,
+     13,
+     6
+    ]
+   ],
+   "model": "WardenModel.createBodyLayer",
+   "anchors": [
+    "minecraft:entity/warden/warden"
+   ]
+  },
+  {
+   "target": "minecraft:entity/witch",
+   "kind": "guided",
+   "object": "minecraft:entity/witch",
+   "boxes": [
+    [
+     "head",
+     0,
+     0,
+     8,
+     10,
+     8
+    ],
+    [
+     "mole",
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     "nose",
+     24,
+     0,
+     2,
+     4,
+     2
+    ],
+    [
+     "body",
+     16,
+     20,
+     8,
+     12,
+     6
+    ],
+    [
+     "left leg + right leg",
+     0,
+     22,
+     4,
+     12,
+     4
+    ],
+    [
+     "arms + arms 2",
+     44,
+     22,
+     4,
+     8,
+     4
+    ],
+    [
+     "jacket",
+     0,
+     38,
+     8,
+     20,
+     6
+    ],
+    [
+     "arms 3",
+     40,
+     38,
+     8,
+     4,
+     4
+    ],
+    [
+     "hat",
+     0,
+     64,
+     10,
+     2,
+     10
+    ],
+    [
+     "hat2",
+     0,
+     76,
+     7,
+     4,
+     7
+    ],
+    [
+     "hat3",
+     0,
+     87,
+     4,
+     4,
+     4
+    ],
+    [
+     "hat4",
+     0,
+     95,
+     1,
+     2,
+     1
+    ]
+   ],
+   "model": "WitchModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/wither/wither",
+   "kind": "guided",
+   "object": "minecraft:entity/wither/wither",
+   "boxes": [
+    [
+     "center head",
+     0,
+     0,
+     8,
+     8,
+     8
+    ],
+    [
+     "left head + right head",
+     32,
+     0,
+     6,
+     6,
+     6
+    ],
+    [
+     "shoulders",
+     0,
+     16,
+     20,
+     3,
+     3
+    ],
+    [
+     "ribcage",
+     0,
+     22,
+     3,
+     10,
+     3
+    ],
+    [
+     "tail",
+     12,
+     22,
+     3,
+     6,
+     3
+    ],
+    [
+     "ribcage 2 + ribcage 3 + ribcage 4",
+     24,
+     22,
+     11,
+     2,
+     2
+    ]
+   ],
+   "model": "WitherBossModel.createBodyLayer"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_armor",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_armor",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition",
+   "anchors": [
+    "minecraft:entity/wolf/wolf"
+   ]
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_armor_crackiness_high",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_armor_crackiness_high",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition",
+   "anchors": [
+    "minecraft:entity/wolf/wolf_armor"
+   ]
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_armor_crackiness_low",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_armor_crackiness_low",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition",
+   "anchors": [
+    "minecraft:entity/wolf/wolf_armor"
+   ]
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_armor_crackiness_medium",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_armor_crackiness_medium",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition",
+   "anchors": [
+    "minecraft:entity/wolf/wolf_armor"
+   ]
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_armor_overlay",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_armor_overlay",
+   "tint": true,
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition",
+   "anchors": [
+    "minecraft:entity/wolf/wolf_armor"
+   ]
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_ashen",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_ashen",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_black",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_black",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_chestnut",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_chestnut",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_collar",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_collar",
+   "tint": true,
+   "boxes": [
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition",
+   "anchors": [
+    "minecraft:entity/wolf/wolf"
+   ]
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_rusty",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_rusty",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_snowy",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_snowy",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_spotted",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_spotted",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_striped",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_striped",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_woods",
+   "kind": "guided",
+   "object": "minecraft:entity/wolf/wolf_woods",
+   "boxes": [
+    [
+     "real head",
+     0,
+     0,
+     6,
+     6,
+     4
+    ],
+    [
+     "upper body",
+     21,
+     0,
+     8,
+     6,
+     7
+    ],
+    [
+     "real head 4",
+     0,
+     10,
+     3,
+     3,
+     4
+    ],
+    [
+     "real head 2 + real head 3",
+     16,
+     14,
+     2,
+     2,
+     1
+    ],
+    [
+     "body",
+     18,
+     14,
+     6,
+     9,
+     6
+    ],
+    [
+     "left front leg + left hind leg + right front leg + right hind leg",
+     0,
+     18,
+     2,
+     8,
+     2
+    ],
+    [
+     "real tail",
+     9,
+     18,
+     2,
+     8,
+     2
+    ]
+   ],
+   "model": "WolfModel.createMeshDefinition"
   },
   {
    "target": "minecraft:entity/zombie/drowned",
@@ -3977,6 +14284,81 @@
    "from": "minecraft:entity/chest/normal_right"
   },
   {
+   "target": "minecraft:entity/llama/decor/black",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/brown",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/cyan",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/green",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/light_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/light_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/lime",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/magenta",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/orange",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/pink",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/purple",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/red",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/yellow",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
    "target": "minecraft:entity/shulker/shulker",
    "kind": "recolor",
    "from": "minecraft:entity/shulker/shulker_white"
@@ -4157,9 +14539,174 @@
    "from": "minecraft:entity/signs/oak"
   },
   {
+   "target": "minecraft:entity/strider/strider_cold",
+   "kind": "recolor",
+   "from": "minecraft:entity/strider/strider"
+  },
+  {
+   "target": "minecraft:entity/wither/wither_invulnerable",
+   "kind": "recolor",
+   "from": "minecraft:entity/wither/wither"
+  },
+  {
    "target": "minecraft:entity/decorated_pot/miner_pottery_pattern",
    "kind": "derive",
    "from": "minecraft:entity/decorated_pot/shelter_pottery_pattern"
+  },
+  {
+   "target": "minecraft:entity/bee/bee_angry",
+   "kind": "state",
+   "from": "minecraft:entity/bee/bee"
+  },
+  {
+   "target": "minecraft:entity/bee/bee_angry_nectar",
+   "kind": "state",
+   "from": "minecraft:entity/bee/bee"
+  },
+  {
+   "target": "minecraft:entity/bee/bee_nectar",
+   "kind": "state",
+   "from": "minecraft:entity/bee/bee"
+  },
+  {
+   "target": "minecraft:entity/fox/fox_sleep",
+   "kind": "state",
+   "from": "minecraft:entity/fox/fox"
+  },
+  {
+   "target": "minecraft:entity/fox/snow_fox_sleep",
+   "kind": "state",
+   "from": "minecraft:entity/fox/snow_fox"
+  },
+  {
+   "target": "minecraft:entity/ghast/ghast_shooting",
+   "kind": "state",
+   "from": "minecraft:entity/ghast/ghast"
+  },
+  {
+   "target": "minecraft:entity/illager/vex_charging",
+   "kind": "state",
+   "from": "minecraft:entity/illager/vex"
+  },
+  {
+   "target": "minecraft:entity/panda/aggressive_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/lazy_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/playful_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/weak_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/worried_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/rabbit/caerbannog",
+   "kind": "state",
+   "from": "minecraft:entity/rabbit/white"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_ashen_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_ashen"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_ashen_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_ashen"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_black_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_black"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_black_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_black"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_chestnut_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_chestnut"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_chestnut_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_chestnut"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_rusty_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_rusty"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_rusty_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_rusty"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_snowy_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_snowy"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_snowy_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_snowy"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_spotted_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_spotted"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_spotted_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_spotted"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_striped_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_striped"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_striped_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_striped"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_woods_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_woods"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_woods_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_woods"
   }
  ]
 }

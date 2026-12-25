@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/cat/red",
+  "name": "Red",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic"
+  ],
+  "identity": "A red-orange cat skin with upright ears, pale muzzle and chest, slim body, four legs and a long tail, shown in the standard Minecraft cat layout.",
+  "art_direction": {
+    "composition": "Hand-painted feline hide with warm ginger fur mapped cleanly across the head, torso, legs and tail. The silhouette stays lean and alert, with the pale chest and muzzle breaking up the dominant orange coat.",
+    "palette": "Mostly golden ginger and apricot fur, with brighter straw highlights and small pale cream areas on the face, chest and paws. The shading is soft and warm, with only modest contrast at overlaps and edges.",
+    "details": "Keep the pointed ears, cat face placement, long narrow tail and slim limbs exactly where the game places them. The coat reads as short fur with a few lighter patches on the chest, muzzle and lower legs, while the back and flanks stay more even and sunlit.",
+    "character": "A lively, tidy tabby-like domestic cat with a warm autumn coat and a calm, alert expression.",
+    "surface": "Use soft fur flow and small patch transitions rather than stripes or spots, with gentle highlight bands on the cheeks, shoulders and tail.",
+    "contrast": "Let the face and chest be the clearest pale accents so the cat remains readable at inventory size."
+  },
+  "preserve": [
+    "Standard cat skin layout and proportions.",
+    "Upright ears and forward-facing face placement.",
+    "Slim body, four legs and long tail.",
+    "Pale muzzle/chest/paw accents in their original positions.",
+    "All parts fully painted; none are empty."
+  ],
+  "avoid": [
+    "Adding collars, tags, markings or accessories not present in the skin.",
+    "Changing the silhouette into a broader or fluffier breed.",
+    "Turning the coat into stripes, rosettes or heavy patterning."
+  ],
+  "faces": {
+    "minecraft:entity/cat/red": {
+      "part": "head",
+      "direction": "Front, back, top and sides of the cat head show warm orange fur with pale cream on the muzzle, cheeks and ear interiors, plus small darker shading around the eyes and jaw. By part: head: The cat's head, including ears and facial markings, is painted as warm ginger fur with a pale muzzle and inner-ear accents; body: The torso is a slim short-furred body in orange-gold tones with a lighter underside and soft form shading; left front leg + right front leg: The front legs are narrow furred legs with pale paws and a lighter inner-leg transition; head 3: A small head-side strip that carries a matching ginger fur transition with a pale accent; head 4: A second small head-side strip that mirrors the same ginger-and-cream fur treatment; left hind leg + right hind leg: The hind legs are painted as slim orange legs with cream near the lower ends and paws; tail1: The first tail segment is a tapered orange fur section with a warm highlight; tail2: The second tail segment continues the tail with the same orange coat and a softer pale accent; head 2: The muzzle and lower face block is a compact ginger-and-cream section that completes the cat's face shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact breed is stylized and not intended to match a real-world cat breed precisely."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d851d0291ae18efa1ea66068f1bd4fb486bdbdd12fda0850b143bfeaa7efaa5e",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bdafd78901135279d7f4f6f06a01acdf12973e46077053fa3b1d875982d22a63",
+      "identity": "6e85b819d5b2d494d4e273f0e5922f7f7aa851fff9ecc70263a4ebb881fd7489",
+      "art_direction": "1b6b3b2ef53da801a48315abac918badad419ef1eeeda95518f1c09eb7772c10",
+      "preserve": "2cfa6df44ce5c2e9b7e8fc929ea7c000751740017f495aff08f34b08a44645d3",
+      "avoid": "943fce602785de139f3ee8837a3a5b435cf09ccd95fbcc1d46e3a15d41b17eda",
+      "faces": "9253578b28240539fbfb2f6d677ff1dc151d8fd47bcdab37a592ccee9fd441f4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6210e848a6a1defa5ab16d41da3172d1f69f418e3cbb5b808e0232a764f44107"
+    }
+  }
+}

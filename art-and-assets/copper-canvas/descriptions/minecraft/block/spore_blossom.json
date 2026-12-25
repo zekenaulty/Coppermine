@@ -30,7 +30,8 @@
   "faces": {
     "minecraft:block/spore_blossom": {
       "part": "blossom head",
-      "direction": "A rounded pink flower crown with a lighter central dome, darker lower lobes, and a small hanging point below; the sprite reads as a soft suspended bloom with no opening or glass."
+      "direction": "Only the pink blossom and nothing else: a rounded pink flower crown with a lighter central dome, darker lower lobes and a small hanging point below. No leaves, stem or base; the green base is drawn by another texture.",
+      "alone": true
     },
     "minecraft:block/spore_blossom_base": {
       "part": "leaf base",

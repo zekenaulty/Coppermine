@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_spotted",
+  "name": "Wolf Spotted",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "wool"
+  ],
+  "identity": "A spotted wolf creature skin with a square muzzle, upright ears, four separate legs, and a pale tail, built on the standard wolf model layout. The head, body, legs, and tail keep their usual positions and readable proportions so the animal still reads instantly as a wolf.",
+  "art_direction": {
+    "composition": "Paint it as a grounded, field-guide wolf with a dark charcoal coat broken by warm tan spotting and a pale underside. Keep the forms blocky and clear, with bold shadow masses under the chest, around the jaw, and along the back.",
+    "palette": "Deep charcoal, muted grey-brown, warm tan, and pale cream-white accents on the chest, muzzle, and tail tip. Let the highlights stay subdued and hand-painted rather than glossy.",
+    "details": "The face is dark with a lighter snout, small bright eyes, and warm tan patches over the cheeks and forehead. The body carries darker saddle-like shading across the back, while the legs are lighter and the tail is a soft pale plume.",
+    "character": "A hardy, alert wolf with a mottled coat that feels wild but familiar, like an alpine companion with winter-light markings. The overall mood is calm, vigilant, and sturdy rather than fierce.",
+    "coat_pattern": "Use irregular spotted banding and patchy transitions instead of clean stripes, so the fur feels natural and individual.",
+    "shading": "Group the shadowing into compact, angular masses under overlaps and at the underside, leaving quieter midtone areas across the flanks."
+  },
+  "preserve": [
+    "Square wolf head with upright ears and forward-facing muzzle.",
+    "Four-leg wolf body layout with the same limb positions and proportions.",
+    "Pale tail kept separate and clearly readable.",
+    "No added accessories, collars, harnesses, scars, or missing anatomy."
+  ],
+  "avoid": [
+    "Do not turn the wolf into a different species or a fantasy beast.",
+    "Do not add fur tufts, armor, straps, or extra markings not present in the original layout.",
+    "Do not move the eyes, snout, ears, legs, or tail from their standard wolf positions."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_spotted": {
+      "part": "real head",
+      "direction": "The head texture shows the wolf’s face and crown in dark charcoal fur with warm tan patches, a lighter cream muzzle, and small bright eyes set in a compact square muzzle layout. By part: real head: The head is the wolf’s square muzzle and crown, painted in dark charcoal fur with warm tan patches, lighter cream on the snout, and a readable eye placement; upper body: The upper body is the shoulders and back, painted as a dark grey-black fur mass with blocky shadow planes and brownish spotting; real head 4: This is the side of the head, including cheek and ear side, painted in layered dark fur with a few tan accents and a lighter muzzle edge; real head 2 + real head 3: This is the back and remaining side of the head, painted in very dark charcoal fur with compact shadow shapes and minimal patterning; body: The body is the torso, painted in warm brown-grey fur with darker back shading and a lighter underside so the wolf’s barrel remains clear; left front leg + left hind leg + right front leg + right hind leg: These are all four legs, painted as slender pale tan limbs with warm brown shading at the joints and small darker paws; real tail: The tail is a pale cream-grey plume, softly shaded with layered fur and a bright, wintery look."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8df849f3e4a0e4a56d1cc30e1b4adeb8d5b04dfa4dc795a3acfb45a71c15dcc3",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "82f7c8666ae8848f959e1f1437e4da287728ebc75d318736754c995bff9315be",
+      "identity": "351669fbe9940b08b745cd2cb0681d4bd776fcf9e08d6c2296c56df819332ee2",
+      "art_direction": "5d6c816a774df64e24cc55ed966c6fcd76e05b45fde0dbc508bde567a275180c",
+      "preserve": "838727dffc45691ccd6c12ddc967373548ca4639ee1273ceeddee5fb5cc11571",
+      "avoid": "5e9272946edde78a58ce0529fc59ad18c0458a40a640246878244fb51a482d25",
+      "faces": "e02be624ebe291ae81c62d0f2d5e1ccb90525a774b3c5afeef7a659f27d61294",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

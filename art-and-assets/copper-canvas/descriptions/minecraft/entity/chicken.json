@@ -24,12 +24,13 @@
   "avoid": [
     "Adding horns, comb spurs, feathers that resemble armor, or any extra appendages.",
     "Turning the beak into a long snout or changing the bird into another species.",
-    "Decorative markings that obscure the chicken's simple vanilla shape."
+    "Decorative markings that obscure the chicken's simple vanilla shape.",
+    "One bird's head painted across the head's strip, or an eye on its sides."
   ],
   "faces": {
     "minecraft:entity/chicken": {
       "part": "head",
-      "direction": "A small rounded head in pale white-grey feathers with soft cool shading and a clean face area for the beak and eye placement. By part: head: The head is a rounded pale-feathered bird head with soft grey-white shading and clear placement for the face; beak: The beak is short, blunt and warm brown-tan, sitting neatly on the front of the head; left leg + right leg: The legs are thin straw-gold chicken legs with simple jointed forms and no extra adornment; red thing: The red thing is a small bright wattle hanging under the beak, the strongest color accent on the bird; body: The body is a compact plump torso of pale white-grey feathers with gentle shading and a soft underside; left wing + right wing: The wings are small folded side wings, pale and feathered, tucked close to the body."
+      "direction": "By part: head: each face of the head is its own flat square of white feathers. The front square is the chicken's face: a small dark eye in each of its two upper corners and a small red patch at its bottom middle, where the game places them; the top, back and sides are plain white feathers with no eye; beak: The beak is short, blunt and warm brown-tan, sitting neatly on the front of the head; left leg + right leg: The legs are thin straw-gold chicken legs with simple jointed forms and no extra adornment; red thing: The red thing is a small bright wattle hanging under the beak, the strongest color accent on the bird; body: The body is a compact plump torso of pale white-grey feathers with gentle shading and a soft underside; left wing + right wing: The wings are small folded side wings, pale and feathered, tucked close to the body."
     }
   },
   "shared": [],

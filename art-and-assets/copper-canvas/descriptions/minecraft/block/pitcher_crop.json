@@ -35,19 +35,23 @@
     },
     "minecraft:block/pitcher_crop_bottom_stage_1": {
       "part": "first growth stage",
-      "direction": "A tiny upright cluster of pale yellow-green leaves around a darker green stem, sparse and airy with a few outward points. The shape is delicate and cut-out, with no opening or glass."
+      "direction": "Only the lower half of a growing pitcher plant, seen from the side: a small cluster of pale yellow-green leaves around a short green stem near the bottom of the square. No flower head, pot, soil or ground.",
+      "alone": true
     },
     "minecraft:block/pitcher_crop_bottom_stage_2": {
       "part": "second growth stage",
-      "direction": "A taller leaf cluster with more layered olive and green blades, widening slightly at the sides and tapering to a darker base. The sprite remains open and botanical, with no opening or glass."
+      "direction": "Only the lower half of a growing pitcher plant, seen from the side: a taller leafy cluster of olive and green blades with a small dark bud forming at its top. No flower head, pot, soil or ground.",
+      "alone": true
     },
     "minecraft:block/pitcher_crop_bottom_stage_3": {
       "part": "third growth stage",
-      "direction": "A fuller upward spray of green leaves with a stronger central stalk and brighter yellow-green tips, reading as a mid-grown crop. The silhouette is denser than earlier stages but still clearly a plant, with no opening or glass."
+      "direction": "Only the lower half of a growing pitcher plant, seen from the side: a full upward spray of green leaves around a strong central stalk that runs off the top edge into the upper half. No flower head, pot, soil or ground.",
+      "alone": true
     },
     "minecraft:block/pitcher_crop_bottom_stage_4": {
       "part": "mature bottom stage",
-      "direction": "A broad leafy plant form with olive-green limbs and a cool blue accent at the top edge, implying the final pre-harvest bottom state. The sprite is the most developed lower-stage form, still organic and open, with no opening or glass."
+      "direction": "Only the lower half of a growing pitcher plant, seen from the side: broad olive-green leaves spreading wide around a stalk that runs off the top edge into the upper half, with a cool blue tinge where it leaves the square. No flower head, pot, soil or ground.",
+      "alone": true
     },
     "minecraft:block/pitcher_crop_side": {
       "part": "side growth strip",
@@ -59,11 +63,13 @@
     },
     "minecraft:block/pitcher_crop_top_stage_3": {
       "part": "top stage three",
-      "direction": "A top-down rosette of cyan and mint leaves around a dark center, more vivid and expanded than the earlier top. The sprite suggests a developing crown, with no opening or glass."
+      "direction": "Only the upper half of a growing pitcher plant, seen from the side: a green stem rising from the bottom edge with a few leaves and a closed mint and teal bud with a dark purple centre at its top. No pot, soil or ground; the stem continues below the square.",
+      "alone": true
     },
     "minecraft:block/pitcher_crop_top_stage_4": {
       "part": "top mature crown",
-      "direction": "A larger top-down mature plant crown with a blue-violet upper mass, cyan side growth, and a darker central core. The layout reads as the final top stage and remains fully organic, with no opening or glass."
+      "direction": "Only the upper half of a grown pitcher plant, seen from the side: a teal stem rising from the bottom edge with a few leaves and a large open blue-violet pitcher flower with a dark centre at its top. No pot, soil or ground; the stem continues below the square.",
+      "alone": true
     }
   },
   "shared": [],

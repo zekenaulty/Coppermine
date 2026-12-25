@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/axolotl/axolotl_wild",
+  "name": "Axolotl Wild",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A wild axolotl skin unfolded into a boxy creature atlas, with a broad head, short body, four small legs, a rear body segment, a tapering tail, and three pairs of gills placed exactly where the model expects them. The silhouette reads as a squat salamander with external gills and a long thin tail, with no added parts or markings.",
+  "art_direction": {
+    "composition": "Paint the animal in warm brown and umber bands, using darker chocolate in the recessed lines and underplanes, with lighter sandy highlights along the back and body ridges. Keep the forms compact and readable, with chunky faceted shading and only small contact shadows around the legs, gills and tail root.",
+    "palette": "Muted tan, cocoa, olive-brown and pale sand, with deeper sepia in the folds and a slightly darker tail and gill set.",
+    "details": "Give the head a broad blunt front with a pale face patch and a small dark mouth mark, while the body stays smooth and banded with subtle segment shading. The gills should be dark, feathery and branch-like, reading as the creature’s signature fins rather than decorative frills.",
+    "character": "Earthy and cave-adapted, with a calm, rugged look instead of bright aquatic coloration; the finish should feel like a naturalist plate translated into a clockwork fantasy bestiary.",
+    "surface_treatment": "Use soft hand-painted gradients inside each face, but keep the edge breaks and panel joins crisp so the boxed skin stays readable at a glance.",
+    "contrast": "Let the darkest tones gather under the head, along the belly, at the leg bases and in the gill recesses, while the top surfaces remain lighter and dustier."
+  },
+  "preserve": [
+    "Keep the axolotl’s unfolded box skin layout exactly as drawn: separate head, body, leg, rear body, tail and three gill sets.",
+    "Preserve the creature’s squat side-on proportions, small legs, long tapering tail and prominent external gills.",
+    "Do not add fins, armor, straps, eyes on the wrong panels, or any new openings or features."
+  ],
+  "avoid": [
+    "Do not make it brightly pink, neon, or glossy.",
+    "Do not add scales, spikes, or fishlike fins beyond the existing gill shapes.",
+    "Do not change the model layout or leave any painted part empty."
+  ],
+  "faces": {
+    "minecraft:entity/axolotl/axolotl_wild": {
+      "part": "head",
+      "direction": "A blunt squared head block with a pale face panel, darker brow and cheek shading, and small dark mouth marks on the front; the rest is warm brown mottling and smooth organic shading. By part: head: The head is the blunt front body part, painted as a warm brown amphibian head with a pale face area, darker eye and snout shading, and a compact readable expression; body: The body is the main torso, a short smooth section with earthy tan-brown striping and gentle shading that keeps the axolotl looking stout and rounded; left front leg + left hind leg + right front leg + right hind leg: The four legs are small stubby limbs, each painted in deep brown with lighter transitions at the joints and darker ends so they read as short grounded supports; body 2: The rear body segment is the continuation behind the torso, a lighter sandy-brown bridge that leads cleanly into the tail; tail: The tail is the long tapering rear finless tail, painted in darker brown with a soft gradient and a narrow pointed end; top gills: The top gills are the crown-like gill stalks, dark feathery lobes with thin branch tips that stand out against the lighter body; left gills: The left gills are the side gill frill, a compact fan of dark brown branching feathers attached beside the head; right gills: The right gills are the mirrored side gill frill, matching the left with the same dark branching shape and compact silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eeb202379e4b31029b3c0732f4263d7655051ba3a67c3118ced0a1e9ac52c4fc",
+    "suggested_materials": [
+      "mud"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "84153bb3fe2dc8119cd916eaf0e989b8776880ddfca484111cc35d78ccfbd9b2",
+      "art_direction": "edd73483a01e1c187bc8047cfedad310ec49dea15a9ad32baf14ec4ed1cc814a",
+      "preserve": "9abf14fe8689624971f34bbafa751111abcd7a1dfd2786e6c0c23d12c7b2452f",
+      "avoid": "6ccf0dfb582a08628d65a32c805cf541a2d12c28ab76d7ea556d455bae708a01",
+      "faces": "ada6fe1ac13bd2f9b5413cef2fef3bb6b966070dfb2239b0c6c57f41e7434ffc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

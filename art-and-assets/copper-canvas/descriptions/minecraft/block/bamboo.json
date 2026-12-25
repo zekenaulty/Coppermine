@@ -30,11 +30,13 @@
   "faces": {
     "minecraft:block/bamboo_large_leaves": {
       "part": "large leaf cluster",
-      "direction": "A broad cut-out spray of overlapping bamboo leaves filling the square, with darker green masses and small transparent gaps between blades; no stem or pot, just foliage on transparent background."
+      "direction": "Only a spray of bamboo leaves and nothing else: long tapered green blades fanning out and overlapping across most of the square, darker where they overlap, with small gaps between blades. No cane, stalk, stem or node bands anywhere; the cane is drawn by another texture.",
+      "alone": true
     },
     "minecraft:block/bamboo_small_leaves": {
-      "part": "small leaf cluster",
-      "direction": "A slimmer hanging spray of narrow bamboo leaves, sparser than the large version, with thin pointed forms and open transparent space around them."
+      "part": "spray of small leaves",
+      "direction": "A sparse spray of small, narrow, pointed green leaves in two or three loose clumps across the square, each leaf a separate tapered blade angled outward, with empty space between the clumps where the shape leaves it; leaves only, each one as wide as the shape shows",
+      "alone": true
     },
     "minecraft:block/bamboo_stalk": {
       "part": "stalk sides",

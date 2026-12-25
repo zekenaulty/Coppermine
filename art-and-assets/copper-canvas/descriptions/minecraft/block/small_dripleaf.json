@@ -34,7 +34,8 @@
     },
     "minecraft:block/small_dripleaf_stem_bottom": {
       "part": "lower stem",
-      "direction": "A slim stem segment running vertically through the center, with a few stepped green facets suggesting the lower stalk and its transition upward."
+      "direction": "Only the lower stem and nothing else: two green stalks winding around each other up the full height of the square, as broad as the shape shows, with darker joints. No leaf, pad or head anywhere; the leaves are drawn by other textures.",
+      "alone": true
     },
     "minecraft:block/small_dripleaf_stem_top": {
       "part": "upper stem",

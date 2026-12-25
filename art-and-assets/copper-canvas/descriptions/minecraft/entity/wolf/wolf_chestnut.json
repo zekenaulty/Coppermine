@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_chestnut",
+  "name": "Wolf Chestnut",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "hide"
+  ],
+  "identity": "A chestnut wolf skin for the Minecraft wolf model, with the head, body, four legs and tail laid out as a standard creature texture. The face, back, sides and underside keep the wolf's readable silhouette, with darker ear tips, a pale muzzle and a dark tail.",
+  "art_direction": {
+    "composition": "Warm chestnut hide in layered tan, peach and brown bands, with a darker mask and tail against a lighter body. The paint is softly shaded and keeps the wolf's forms clear without extra markings or gear.",
+    "palette": "Chestnut, tan, peach and muted brown, with deep charcoal-brown accents for the ears, face mask and tail. Highlights stay warm and creamy rather than bright white.",
+    "details": "The head reads as a pale tan wolf face with a darker crown, ears and cheek mask, while the body is a lighter sandy chestnut with broad gentle shading. Legs are slim and pale, and the tail is a compact dark brown brush that anchors the silhouette.",
+    "character": "A calm, rustic wolf with a soft chestnut coat and a slightly stoic woodland look. It should feel natural and grounded rather than stylized or ornate.",
+    "fur_treatment": "Use short, directional fur shading and soft blocky transitions, with darker overlap shadows at the ears, muzzle, shoulders and tail base.",
+    "readability": "Keep the muzzle, ears and tail tip distinct at a glance, and preserve the wolf's default proportions and pose layout."
+  },
+  "preserve": [
+    "Wolf creature skin layout for head, body, four legs and tail.",
+    "Dark ear tips, dark facial mask, pale muzzle, lighter torso and dark tail.",
+    "Standard Minecraft wolf proportions and readable front/back orientation."
+  ],
+  "avoid": [
+    "Adding collars, harnesses, scars or other gear.",
+    "Changing the body plan, adding new openings or accessories.",
+    "Using glossy, spotted or striped markings that would hide the wolf identity."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_chestnut": {
+      "part": "head",
+      "direction": "The unfolded head skin shows a pale chestnut wolf face with a darker brown top and ear areas, a lighter muzzle front, and small dark eyes and nose placement kept clear. Side and top faces carry the same warm fur in slightly different value bands so the head reads as furred and rounded from every angle. By part: real head: The head is a furred wolf head with a pale muzzle, darker crown and ear tips, and warm chestnut shading around the cheeks; upper body: The upper body is the neck and shoulder mass, painted in light sandy chestnut with soft brown volume shading; real head 4: This small head detail is the wolf's dark ear and facial shadow area, concentrated into a compact dark fur patch; real head 2 + real head 3: This paired detail is the tiny snout-and-ear accent area, kept as a dark fur feature with a narrow transition tone; body: The body is the main torso, a broad chestnut-furred section with gentle tan and brown shading over the flanks; left front leg + left hind leg + right front leg + right hind leg: The four legs are slim wolf legs with pale chestnut fur and slightly darker joint shading, matching the coat but staying narrower and simpler; real tail: The tail is a short bushy fur tail, darker brown than the body with a charcoal-rich tip and base shadow."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c531686d2af917a61c7e0edcbe9b893abfd823dd2190266a4270cff5d85a01fd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "c666c6ac3a22dec22a04e743dda057dbad790d64324d1277e714e95f6f49233a",
+      "identity": "5c17582aa30cd49f66d9700366e335a3ca9659aa1d793de58703f13ed042af1e",
+      "art_direction": "b6012602600335d0844ac0532f400ee2b1c974f136ecf71f7efe40205dfc1857",
+      "preserve": "ac51a88356aafaecb84de6498c497e73294e9f4444751ba40e7a363f60363792",
+      "avoid": "adbe435c712574b059f9e133e07cd295e66472349f383641f095b8b6515562c7",
+      "faces": "66b8bedb638859c30dd4ecd146b819d9f6793e69e91c3999d13b4b7280b08faf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

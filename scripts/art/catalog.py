@@ -278,6 +278,7 @@ def production(plans, out, art, sources):
                 if (record["family"] in INDIVIDUAL_FAMILIES or entry["kind"] in INDIVIDUAL_KINDS or entry.get("individual")
                         or entry.get("sprite")
                         or entry.get("regions") or entry.get("boxes") or entry.get("anchors")
+                        or entity_uv.is_entity(entry["target"])  # a skin is never cut from a shared sheet
                         or source.width != source.height):
                     alone.append(entry)
                 else:
@@ -315,22 +316,59 @@ ENTITY_SCOPE = ("entity/villager/", "entity/zombie_villager/", "entity/wandering
                 "entity/creeper/creeper.", "entity/spider/", "entity/spider_eyes",
                 # block entities (#504, Dec 23)
                 "entity/chest/", "entity/signs/", "entity/bed/", "entity/bell/", "entity/shulker/shulker",
-                "entity/decorated_pot/", "entity/conduit/", "entity/banner_base")
+                "entity/decorated_pot/", "entity/conduit/", "entity/banner_base",
+                # every other mob and the bosses (#504, Dec 25)
+                "entity/horse/", "entity/wolf/", "entity/llama/", "entity/cat/", "entity/rabbit/", "entity/panda/",
+                "entity/parrot/", "entity/bee/", "entity/axolotl/", "entity/fox/", "entity/frog/", "entity/tadpole/",
+                "entity/turtle/", "entity/goat/", "entity/camel/", "entity/sniffer/", "entity/armadillo.",
+                "entity/bear/", "entity/allay/", "entity/dolphin.", "entity/squid/", "entity/fish/", "entity/bat.",
+                "entity/strider/", "entity/illager/", "entity/witch.", "entity/enderman/", "entity/slime/",
+                "entity/ghast/", "entity/blaze.", "entity/guardian.", "entity/guardian_elder.", "entity/phantom.",
+                "entity/phantom_eyes.", "entity/silverfish.", "entity/endermite.", "entity/piglin/", "entity/hoglin/",
+                "entity/breeze/", "entity/warden/", "entity/snow_golem.", "entity/iron_golem/iron_golem_crackiness",
+                "entity/enderdragon/", "entity/wither/", "entity/end_crystal/")
 # Entity textures outside textures/entity/ (or outside the scope) that a vanilla model draws: Lootr's loot chests,
 # shulker and pot (entity_uv.DRAWN_AS). The "old" look Lootr offers as an option is left as it is.
 ENTITY_EXTRA = tuple(entity_uv.DRAWN_AS)
-# Inside the scope but not painted: the conduit's break particle (a particle) and its wind (an animated strip).
-ENTITY_SKIP = ("entity/conduit/break_particle", "entity/conduit/wind")
+# Inside the scope but not painted: the conduit's break particle (a particle) and its wind (an animated strip); the
+# scrolling energy of the wither's armour and the breeze's wind, the end crystal's beam and the dragon's death
+# dissolve (effect textures the game scrolls or masks); the bee's stinger and the dragon's fireball (billboards).
+ENTITY_SKIP = ("entity/conduit/break_particle", "entity/conduit/wind", "entity/wither/wither_armor",
+               "entity/breeze/breeze_wind", "entity/end_crystal/end_crystal_beam", "entity/enderdragon/dragon_exploding",
+               "entity/bee/bee_stinger", "entity/enderdragon/dragon_fireball")
 # Colour and wood variants of a block entity built from one painting by a recolour (as the pack's planks are from
-# oak): only the base is painted. Beds and shulker boxes recolour only what the dye changes (guides.recolor masked).
+# oak): only the base is painted. Beds and shulker boxes recolour only what the dye changes (guides.recolor masked),
+# and so do a llama's carpets.
 ENTITY_RECOLOR = ("minecraft:entity/bed/#", "minecraft:entity/shulker/shulker_#", "minecraft:entity/signs/#",
-                  "minecraft:entity/signs/hanging/#")
+                  "minecraft:entity/signs/hanging/#", "minecraft:entity/llama/decor/#")
 # The trapped chest is the plain chest with a red trim (14 to 28 texels differ): a dye of it, so the two match and the
-# latch stays the plain chest's (painted on its own, the trapped chest's latch came out black).
+# latch stays the plain chest's (painted on its own, the trapped chest's latch came out black). The wither's
+# invulnerable glow and the cold strider are the same skins in other colours.
 ENTITY_RECOLOR_EXTRA = {"minecraft:entity/shulker/shulker": "minecraft:entity/shulker/shulker_white",
                         "minecraft:entity/chest/trapped": "minecraft:entity/chest/normal",
                         "minecraft:entity/chest/trapped_left": "minecraft:entity/chest/normal_left",
-                        "minecraft:entity/chest/trapped_right": "minecraft:entity/chest/normal_right"}
+                        "minecraft:entity/chest/trapped_right": "minecraft:entity/chest/normal_right",
+                        "minecraft:entity/wither/wither_invulnerable": "minecraft:entity/wither/wither",
+                        "minecraft:entity/strider/strider_cold": "minecraft:entity/strider/strider"}
+
+# A mob's states that change only a few of its skin's texels (tame and angry eyes, a sleeping fox, a panda's moods,
+# a bee's anger and pollen, a ghast's open mouth): built from the base's painting by guides.state_variant, which
+# moves the painting's colour only where the game's texels change, so the states match exactly and cost nothing.
+WOLF_COATS = ("wolf", "wolf_ashen", "wolf_black", "wolf_chestnut", "wolf_rusty", "wolf_snowy", "wolf_spotted",
+              "wolf_striped", "wolf_woods")
+ENTITY_STATE = {f"minecraft:entity/wolf/{coat}_{state}": f"minecraft:entity/wolf/{coat}"
+                for coat in WOLF_COATS for state in ("tame", "angry")}
+ENTITY_STATE.update({
+    "minecraft:entity/fox/fox_sleep": "minecraft:entity/fox/fox",
+    "minecraft:entity/fox/snow_fox_sleep": "minecraft:entity/fox/snow_fox",
+    **{f"minecraft:entity/panda/{mood}_panda": "minecraft:entity/panda/panda"
+       for mood in ("lazy", "worried", "aggressive", "playful", "weak")},
+    "minecraft:entity/bee/bee_angry": "minecraft:entity/bee/bee",
+    "minecraft:entity/bee/bee_nectar": "minecraft:entity/bee/bee",
+    "minecraft:entity/bee/bee_angry_nectar": "minecraft:entity/bee/bee",
+    "minecraft:entity/ghast/ghast_shooting": "minecraft:entity/ghast/ghast",
+    "minecraft:entity/illager/vex_charging": "minecraft:entity/illager/vex",
+    "minecraft:entity/rabbit/caerbannog": "minecraft:entity/rabbit/white"})
 
 
 # Rebuilt texel by texel from another painting with the same palette (guides.derive) instead of painted: the miner
@@ -365,9 +403,12 @@ def entity_plans(sources, out, scope=ENTITY_SCOPE):
                     recolors[texture] = base
         recolors.update({t: b for t, b in ENTITY_RECOLOR_EXTRA.items() if t in names and b in names})
         derives = {t: b for t, b in ENTITY_DERIVE.items() if t in names and b in names}
-        jobs[:] = [job for job in jobs if job["object"] not in recolors and job["object"] not in derives]
+        states = {t: b for t, b in ENTITY_STATE.items() if t in names and b in names}
+        jobs[:] = [job for job in jobs if job["object"] not in recolors and job["object"] not in derives
+                   and job["object"] not in states]
         jobs += [{"target": t, "kind": "recolor", "from": b} for t, b in sorted(recolors.items())]
         jobs += [{"target": t, "kind": "derive", "from": b} for t, b in sorted(derives.items())]
+        jobs += [{"target": t, "kind": "state", "from": b} for t, b in sorted(states.items())]
     for namespace, jobs in sorted(found.items()):
         about = (f"Entity textures of {namespace} in the #504 entity phase so far ({', '.join(s.rstrip('.') for s in scope)}), written by "
                  "scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the "

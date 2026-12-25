@@ -500,6 +500,54 @@ def spill_mask(rgba):
     return (a > 0) & (g < 0.3 * np.minimum(r, b)) & (np.abs(r - b) < 0.25 * np.maximum(r, b)) & (np.minimum(r, b) > 40)
 
 
+def face_drift(master, source, box):
+    """Whether a painted head keeps the game's face where the game draws it (#504: the sheep's face was painted as
+    one portrait across the head's strip, two texels right of its square, and only half of it showed in game).
+    box is a rig box (part, u, v, w, h, d) in the game texture's texels. The painting is reduced to the game's grid
+    and its front square's light-and-dark pattern correlated with the game's at shifts of up to three texels across
+    and two up, within the head's unwrap. Returns (correlation in place, best correlation, dx, dy), or None for a
+    face with no features to place (plain, or mostly empty in a layer)."""
+    _, u, v, w, h, d = box
+    game = np.asarray(source.convert("RGBA"), dtype=np.float64)
+    paint = np.asarray(master.convert("RGBA").resize(source.size, Image.BOX), dtype=np.float64)
+    x0, y0 = u + d, v + d
+    front = game[y0:y0 + h, x0:x0 + w]
+    if front.shape[:2] != (h, w) or (front[..., 3] > 0).mean() < 0.9:
+        return None
+    weights = np.array([.2126, .7152, .0722])
+    g = front[..., :3] @ weights
+    g = g - g.mean()
+    if g.std() < 8:
+        return None
+    best, in_place = (-2.0, 0, 0), None
+    for dy in range(-2, 3):
+        for dx in range(-3, 4):
+            ys, xs = y0 + dy, x0 + dx
+            if ys < v or xs < u or ys + h > v + d + h or xs + w > u + 2 * (w + d):
+                continue  # stay on the head's own unwrap
+            p = paint[ys:ys + h, xs:xs + w, :3] @ weights
+            if p.shape != (h, w):
+                continue
+            p = p - p.mean()
+            score = float((g * p).sum() / (np.sqrt((g ** 2).sum() * (p ** 2).sum()) + 1e-9))
+            if (dx, dy) == (0, 0):
+                in_place = score
+            if score > best[0]:
+                best = (score, dx, dy)
+    if in_place is None:
+        return None
+    return round(in_place, 3), round(best[0], 3), best[1], best[2]
+
+
+def face_drifted(found):
+    """face_drift's verdict: the best match lies off the square, and the face in place matches poorly or much worse
+    (the sheep -0.07 in place against 0.26 two texels right; a well-placed pig 0.43 in place and nowhere better)."""
+    if found is None:
+        return False
+    in_place, best, dx, dy = found
+    return (dx, dy) != (0, 0) and (in_place < 0.3 or best - in_place > 0.15)
+
+
 def checks(master, source):
     """What a finish should not hide (after the lantern study in the tile lab): the share of the game's drawn
     pixels that came out near-black where the game's texture isn't dark (paint missing or moved, background
@@ -632,6 +680,33 @@ def source_difference(base, member):
     visible = (a[..., 3] > 0) | (b[..., 3] > 0)
     differ = visible & (np.abs(a - b).max(axis=-1) > 8)
     return float(differ.sum()) / max(int(visible.sum()), 1), differ
+
+
+def state_variant(painting, base, variant):
+    """A mob's state that changes a few texels of its skin (tame or angry eyes, a sleeping fox, a bee's pollen, a
+    ghast's open mouth) built from the base skin's PAINTING, at the painting's size. Where the game's BASE and VARIANT
+    textures agree it is the painting; where they differ, the painting's own brushwork with its colour moved by the
+    game's change (in Lab, softened over a sixth of a texel), so the eyes close or redden without a new painting.
+    Texels the base leaves clear and the variant fills take the variant's colour flat; the variant's own alpha
+    is applied at edition time, as for any cut-out."""
+    size = painting.size
+    paint = np.asarray(painting.convert("RGB"), dtype=np.float64)
+    b = np.asarray(base.convert("RGBA"), dtype=np.float64)
+    v = np.asarray(variant.convert("RGBA").resize(base.size, Image.NEAREST), dtype=np.float64)
+    differ = (np.abs(b - v).sum(axis=-1) > 0) & (v[..., 3] > 0)
+    delta = np.where(differ[..., None], _lab(v[..., :3]) - _lab(b[..., :3]), 0.0)
+    rows = (np.arange(size[1]) * b.shape[0] // size[1]).clip(0, b.shape[0] - 1)
+    cols = (np.arange(size[0]) * b.shape[1] // size[0]).clip(0, b.shape[1] - 1)
+    up = delta[rows][:, cols]
+    cell = size[0] / b.shape[1]
+    # Pillow blurs only 8-bit images: each Lab channel's change goes through one at half scale (+-254 Lab units).
+    soft = np.stack([(np.asarray(Image.fromarray(np.clip(up[..., k] / 2 + 128, 0, 255).round().astype(np.uint8), "L")
+                                 .filter(ImageFilter.GaussianBlur(max(cell / 6, 0.5))), dtype=np.float64) - 128) * 2
+                     for k in range(3)], axis=-1)
+    out = _rgb(_lab(paint) + soft)
+    filled = ((b[..., 3] == 0) & (v[..., 3] > 0))[rows][:, cols]
+    out[filled] = v[..., :3][rows][:, cols][filled]
+    return Image.fromarray((out + .5).astype(np.uint8), "RGB")
 
 
 def compose_variant(base_painting, member_painting, differ):

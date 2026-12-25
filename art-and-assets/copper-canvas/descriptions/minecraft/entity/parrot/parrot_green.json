@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/parrot/parrot_green",
+  "name": "Parrot Green",
+  "family": "creatures.folk",
+  "materials": [
+    "organic",
+    "feathers",
+    "bone"
+  ],
+  "identity": "A green parrot skin in the classic Minecraft pose, with a rounded head, compact body, folded wings, a long narrow tail, a small beak split into two pieces, two dark eyes, and thin grey legs. The sprite keeps the bird’s front-facing head layout and the separate unfolded parts exactly where the game expects them.",
+  "art_direction": {
+    "composition": "Paint it as a bright tropical bird with clear feather masses and simple graphic shading, using bold lime and olive planes broken by small pale face patches. Keep the silhouette crisp and readable, with the head, wings, tail and legs distinct as separate boxes.",
+    "palette": "Fresh lime greens, yellow-green highlights, deeper olive shadows, a creamy pale face patch, black beak and eyes, and muted grey-pink feet. Use only a little contrast outside the face and wing edges so the bird stays lively but clean.",
+    "details": "The head is a rounded green cap with a pale cream cheek and a tiny black eye mark, while the beak is a two-piece black wedge beneath the face. The body and wings are layered green feather blocks with softer shadowing, the tail is a slim darker green fan, and the feet are small grey-pink stubs.",
+    "character": "A bright, alert little parrot with a tidy cartoon silhouette and a cheerful, perched posture.",
+    "feather_treatment": "Suggest feather rows through simple green shape changes and a few darker bands, not by adding detailed plumage everywhere.",
+    "readability": "Keep the beak, eyes and tail distinct at a glance so the bird remains instantly recognisable in inventory and on a stand."
+  },
+  "preserve": [
+    "Keep the separate head, body, wing, tail, beak and leg parts in their original positions.",
+    "Keep the front-facing eye placement on the head and the two-piece beak directly below it.",
+    "Keep the long narrow tail extending off to one side and the thin legs as a small separate lower piece.",
+    "Keep the silhouette compact and birdlike, with no new accessories or markings."
+  ],
+  "avoid": [
+    "No added harness, collar, perch, nest or background.",
+    "No change to the parrot’s basic pose or part layout.",
+    "No extra facial features beyond the existing eye and beak shapes."
+  ],
+  "faces": {
+    "minecraft:entity/parrot/parrot_green": {
+      "part": "head2",
+      "direction": "A small rear/upper head section painted as a flat green cap, mostly solid lime green with minimal shadow and no facial features. By part: head2: The back/top head cap, a smooth bright-green feathered section with no face details; tail: The long tail feathers, a narrow stacked plume of darker greens with a pointed finish; head: The main head, rounded and birdlike with the pale cheek patch, black eye and green crown feathers; beak1: The upper beak, a small black hooked piece; beak2: The lower beak, a separate black mouth piece beneath the upper beak; body: The torso, a compact green feather mass with simple shading and a rounded parrot shape; left wing + right wing: The folded wings, slim green feather panels tucked close to the body; feather: A small stray feather accent, drawn as a thin green strip; left leg + right leg: The legs and feet, tiny grey-pink perches that support the bird."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ec2f6cbb6512fe5818ab0687b73474fcd0d2b3c3591dd6c61226f86da6268ea0",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "658760cb80a066c1a1e928b09e7a8c15f0ff0d70cdd96984b35c56e577f163b1",
+      "identity": "f37a08e2d7cde1d80c5683038296f7063efb94a9e928942aecab6d70377ef947",
+      "art_direction": "d643c313b8025c092e5f29cc7e09fee426a5c326c8e57b22abb326b2c31411b7",
+      "preserve": "2c5a254cb4ee57b235b334f9eae895296a3022410ee344a26dec54d9505999b2",
+      "avoid": "cc19f275310d1dbd897a3cb8e9bd19f149999a26d7e106b95abe5e0d322194f2",
+      "faces": "8c36351d37d5013ca4efc6e83cd6ee074b20f99417a0ca073da9abc3aa598daa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

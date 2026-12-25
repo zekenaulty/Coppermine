@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/warden/warden_pulsating_spots_1",
+  "name": "Warden Pulsating Spots 1",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "The Warden pulsating spots overlay: a sparse pattern of glowing teal specks scattered across the creature skin, meant to sit over the Warden’s body, head, arms, and legs without changing their shapes.",
+  "art_direction": {
+    "composition": "Keep the overlay nearly empty, with only tiny clustered pulses and isolated dots placed asymmetrically across the unfolded skin. Let the marks feel like faint bioluminescent seepage rather than a dense pattern, with plenty of negative space between them.",
+    "palette": "Very dark blue-green dots with a few brighter cyan-teal highlights, subdued against the base skin so the pulses read as intermittent glow.",
+    "details": "Use small irregular specks, short broken streaks, and tiny clustered constellations rather than rings or motifs. The marks should feel alive but restrained, with most of the texture left blank.",
+    "character": "Subtle, eerie, and organic, like a low heartbeat of light under stone-like flesh.",
+    "spacing": "Leave most of the atlas empty; the bright marks should be rare and scattered, not banded or repeated.",
+    "shape_language": "Keep each pulse soft-edged and uneven, with no hard symbols, seams, or decorative patterning."
+  },
+  "preserve": [
+    "This is an overlay for the Warden skin, not a standalone body texture.",
+    "The texture must stay sparse and place only the pulsating spots; the rest remains empty.",
+    "The distribution should be irregular across the body, head, arms, and legs as laid out by the original skin."
+  ],
+  "avoid": [
+    "Dense coverage or a repeating pattern.",
+    "Adding new facial features, armor, or body markings beyond the faint spots.",
+    "Turning the specks into cracks, veins, or other structural details."
+  ],
+  "faces": {
+    "minecraft:entity/warden/warden_pulsating_spots_1": {
+      "part": "body overlay regions",
+      "direction": "A mostly empty body overlay with a few tiny teal pulses and scattered dot clusters floating across the torso areas, each mark isolated and irregular, with no full-panel fill. By part: body: The torso overlay is a dark, nearly empty field with just a few scattered pulsating specks; head: The head overlay carries the brightest little cyan-teal pulses, arranged as sparse irregular dots rather than a mask or pattern; right leg: The right leg overlay is almost bare, with only a couple of faint dark-teal spots; right arm: The right arm overlay shows a few small glowing specks and short pulse-like marks in layered blue-green tones; left arm: The left arm overlay has sparse, uneven teal pulses with slightly darker accents, still leaving most of the surface clear; left leg: The left leg overlay is minimally marked, with only isolated dim teal dots."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7234333c8d96e614c7b96944947f167bc323b3dafbbd5111bb315c1983bbff3",
+    "suggested_materials": [
+      "luminescent_organic"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "721d3f992ee78811524c47bff32610fc0b47d966a7a0fbf708b1293858147f76",
+      "art_direction": "f9df9f2950318f2fd2b9dbd93c53d9f02e620a8fd864e31d9f594df25fa37526",
+      "preserve": "3b82e1737e59d9e7d456c6bbe0b5f1002256a02c9b9ae8c8aed279241f8024e3",
+      "avoid": "9fe2b05bef1825b144fd9f3ffe58b3070354af87ba3a5a860662fa24db60f006",
+      "faces": "6a8f421f668f077eb310c6250ba6a1dbdeb2259bfcd4c1339d1c3193f49d47e6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

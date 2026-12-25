@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/axolotl/axolotl_lucy",
+  "name": "Axolotl Lucy",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "A Lucy axolotl, seen as a flat unfolded creature skin with a rounded head, long body, four small legs, a tapering tail, and three pairs of external gills. The head sits at the upper left of the atlas, the body runs beside and below it, the leg strips are separate below, the tail is a narrow vertical piece, and the gills are thin fin-like pieces around the lower and upper right areas.",
+  "art_direction": {
+    "composition": "Soft, compact amphibian forms with a simple blocky silhouette and clear separation of head, torso, limbs, tail, and frilly gills. Paint the body in broad pink skin planes with gentle darker folds and brighter highlights, keeping the creature cute, readable, and calm rather than realistic.",
+    "palette": "Pale pink skin, deeper rose shadows, and bright peach-pink highlights, with tiny darker accents for facial features and limb joints. Keep the overall look luminous and soft, with only a few strong shadow shapes.",
+    "details": "The head is broad and square-rounded with small dark eyes and a tiny mouth, while the body is short and thick with a paler underside and slightly darker back and sides. The legs are stubby, the tail narrows toward the tip, and the three gill pairs read as delicate pink fronds that flare from the sides and crown.",
+    "character": "Sweet, delicate, and slightly surreal, like a laboratory-bred amphibian rendered as an elegant specimen plate. Emphasise the translucent softness of the gills and the plush, rounded feel of the body.",
+    "surface_treatment": "Use soft hand-painted gradation across the skin, with gentle facet-like shading instead of smooth airbrush blur.",
+    "silhouette": "Keep the gills thin and feathery, but still broad enough to read clearly as fin-like external frills at sprite scale."
+  },
+  "preserve": [
+    "Keep the unfolded axolotl structure: head, body, separate limbs, separate tail, and the three gill pairs in their original positions.",
+    "Keep the face placement, body proportions, and the readable front-facing creature layout used by the game model.",
+    "Keep the gills distinct from the body and clearly attached to the head region rather than merging into the torso."
+  ],
+  "avoid": [
+    "Do not add clothing, accessories, scars, fins beyond the existing gills, or any new openings or markings.",
+    "Do not turn the axolotl into a fish, salamander with scales, or any other creature with a different silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/axolotl/axolotl_lucy": {
+      "part": "head",
+      "direction": "A rounded pink head panel with a pale face, darker rose side shading, tiny dark eyes, and a small mouth area, laid out as the axolotl’s face and skull sides on the unfolded skin. By part: head: The axolotl’s rounded head, with a pale pink face, tiny dark eyes, and soft rose shading around the cheeks and skull; body: The main torso, short and plush, with a pale underside and deeper pink along the back and sides; left front leg + left hind leg + right front leg + right hind leg: All four small legs, each a stubby pink limb with darker joint accents and compact amphibian proportions; body 2: The rear body continuation and back mass, painted as a brighter pink wraparound section that reinforces the torso’s volume; tail: The long tapering tail, narrow and flexible, shaded from deeper rose at the root to lighter pink at the tip; top gills: The top gill crown, a small set of frilly pink fins sitting above the head; left gills: The left-side gill fronds, thin but broad enough to read as layered external fins; right gills: The right-side gill fronds, matching the left in shape and brightness, framing the head with delicate pink branches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cf603ae50e1295319f8a52e907ccd27410161843a51360690e430f6f2cd8d1c0",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "39eea0a32f068e9c011e0dae3f078dfe91ecb5cb2ca0154e8c0c2f315e6843f3",
+      "art_direction": "276939fe4d74d410c010e80c56f51db99843dbf1af0a17c435b15c3deeb96649",
+      "preserve": "18024324c767be87a5eef8ca9fe723e091f86675c2f34070ecaa91be3ad41d8a",
+      "avoid": "a87a77d3bceec08faf5dbedda3ec815329b6dded406447582321f7a1a58c5989",
+      "faces": "5e79e1b341042dd267a4c81b027ec576769b9473c97191fe19e7d27d8b5c7f35",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

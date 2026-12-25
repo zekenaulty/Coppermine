@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/horse/armor/horse_armor_gold",
+  "name": "Horse Armor Gold",
+  "family": "creatures.beasts",
+  "materials": [
+    "gold",
+    "iron",
+    "organic"
+  ],
+  "identity": "A gold horse-armor skin for the horse model, wrapping the head, muzzle, body, legs, ears and mane while leaving the horse itself visible beneath the overlay. It reads as a segmented chamfered harness with a bright crest, side skirt, leg guards and a strapped muzzle piece.",
+  "art_direction": {
+    "composition": "Broad gold plates and trim form the main armor, with a few dark strap or joint accents and the horse's underlying brown coat showing only where the layer does not cover. Keep the silhouette of the harness pieces exactly as laid out: a head cap, muzzle band, body cover, leg bands, ear tips and a narrow mane strip.",
+    "palette": "Rich yellow gold dominates, with lighter lemon highlights and deeper amber shadows; tiny dark grey fittings break up the shine, while the exposed horse beneath stays warm brown.",
+    "details": "Make the metal feel polished and ceremonial rather than heavy, with crisp bright edges, shallow bevels and a few small inset dark fasteners. The armor should look segmented and fitted to the horse, with no extra ornament beyond the original layout's clean bands and plates.",
+    "character": "Regal, bright and slightly ornate, like a tournament barding that has been carefully maintained and burnished by use.",
+    "finish": "Use luminous gold facets with bold shadow blocks and restrained wear on contact edges, keeping the look readable at a glance.",
+    "contrast": "Let the dark connectors and the horse-colored gaps provide the strongest separation between the armor pieces."
+  },
+  "preserve": [
+    "Overlay-only horse armor shape and placement on the horse model.",
+    "Head coverage, muzzle piece, body cover, leg armor, ear tips and the thin mane strip exactly where the original places them.",
+    "Open gaps and uncovered areas that reveal the horse beneath.",
+    "The armor's clear front-facing horse shape and its decorative but functional segmentation."
+  ],
+  "avoid": [
+    "Adding buckles, studs, rivets or straps not present in the sprite layout.",
+    "Changing the armor into a full horse body or adding extra plates beyond the original silhouette.",
+    "Covering areas that are meant to remain open or shifting the existing armor pieces."
+  ],
+  "faces": {
+    "minecraft:entity/horse/armor/horse_armor_gold": {
+      "part": "head cap",
+      "direction": "A bright gold hood-like cap for the horse's forehead and poll, with yellow-gold panels and a few darker inset accents; the shape wraps the top of the head and stops cleanly at the original edges. By part: head: The horse's head is wrapped in a golden cap with faceted highlights and darker seam accents, leaving the animal recognizable beneath the overlay; left ear + right ear: Two small ear-tip covers in pale gold, delicate and separate, sitting only on the ear shapes; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: All four legs carry matching gold guards with bright stripes and compact shadows, reading as fitted protective bands rather than full sleeves; upper mouth: The upper mouth gets a short gold muzzle plate with a darker hinge-like accent, keeping the snout opening and horse profile intact; body: The torso is covered by a broad ceremonial gold harness panel with a dark strap through the middle and gleaming lower trim; head parts: The smaller facial armor pieces around the cheeks and brow are painted as layered gold plates with crisp edges and a few dark connector marks; mane: The mane is reduced to a thin pale-gold strip, a narrow decorative guard that sits cleanly along the spine line."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15d067a188bf016d46e65d79ee52da31dc698a35402b43a5e410d7829314be40",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "e35bbe405da7448bd2165c3088bfd114abfd8c82d7f09d767ccbedfbf8030f7f",
+      "identity": "b2fb32991fea45dded415e7776346b90a8c89e6b7963f2b0b1d4b6b43d49ffed",
+      "art_direction": "fca365c9337b23cbc73e0e309c650bec1ebf4c226347970290cbd2ea3d10f196",
+      "preserve": "7ef83b109698384f217ffb1249ef993a4a4a6582a21803512ffc8805f9e39a1c",
+      "avoid": "4d66533dd11fc002a9863bb285dc340964970a9c59f233aa20aaf007dccb1866",
+      "faces": "350485f68152f9faa3b66031379575dde0c3a9c39b4a1c923465c3a1656562b8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

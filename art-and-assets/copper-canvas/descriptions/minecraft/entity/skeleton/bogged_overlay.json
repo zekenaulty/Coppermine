@@ -6,7 +6,7 @@
     "organic",
     "bone"
   ],
-  "identity": "Bogged skeleton overlay: a sparse layer of swamp fungus draped over the skull, ribcage, and arms of the mob, with two small mushrooms attached to the top and mossy growth hanging in ragged strips. It keeps the classic skeleton overlay layout, with empty space left between the scattered patches and no added parts.",
+  "identity": "Bogged skeleton outer layer: the bogged's face and a ragged coat of pale lichen and olive moss over the skull, ribcage and arms, with gaps where the game leaves them empty. The head's front square carries the mob's face.",
   "art_direction": {
     "composition": "Paint the overlay as thin, broken clumps of marsh growth rather than a full covering, with the head reading as pale lichen and the body and arms as dark green hanging moss. Keep the form lightweight and patchy so the base skeleton still reads clearly through the empty pixels.",
     "palette": "Pale bone-grey, muted yellow-grey, swamp olive, deep moss green, and near-black recesses, with soft olive highlights on the fungus and darker shadow masses under the hanging strands.",
@@ -26,12 +26,13 @@
     "Adding any new straps, armor plates, bones, or clothing.",
     "Turning the overlay into a solid shell or cape.",
     "Moving the mushrooms to the lower body or arms.",
-    "Adding faces, eyes, teeth, or other creature features."
+    "A second face, or eyes and mouth moved off the head's front square.",
+    "Mushrooms painted on the head's faces."
   ],
   "faces": {
     "minecraft:entity/skeleton/bogged_overlay": {
       "part": "head growth cluster",
-      "direction": "A small pale-grey fungus patch wraps the skull area, with irregular olive edges and a compact mushroom cap shape perched near the top, while most of the head remains transparent. By part: head: A pale lichen-and-fungus cluster over the skull area, with a small mushroom cap and uneven mossy edges; body: A sparse hanging skirt of swamp moss and dark green drips across the ribcage; left arm + right arm: Thin moss strips and small clumps wrapped around both arms, tapering into ragged hanging points; brown mushroom 1 + brown mushroom 2: Two small dark mushroom caps with short stems, perched as separate fungal growths near the top."
+      "direction": "The bogged's face and lichen coat. By part: head: the head's front square is the bogged's face and fills that square: pale grey-green lichen-crusted bone with two small glowing pale-green eyes side by side across its middle and a dark mouth line below them, where the game places them; the head's top, back and sides are pale lichen and olive moss in ragged patches, with gaps where the game leaves them empty, and no mushrooms; body: A sparse hanging skirt of swamp moss and dark green drips across the ribcage; left arm + right arm: Thin moss strips and small clumps wrapped around both arms, tapering into ragged hanging points; brown mushroom 1 + brown mushroom 2: Two small dark mushroom caps with short stems, in their own small boxes only."
     }
   },
   "shared": [],

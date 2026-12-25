@@ -241,6 +241,24 @@ OVERLAY_BASES = {"entity/villager/": "minecraft:entity/villager/villager",
                  "entity/pig/pig_saddle": "minecraft:entity/pig/pig",
                  "entity/sheep/sheep_fur": "minecraft:entity/sheep/sheep",
                  "entity/spider_eyes": "minecraft:entity/spider/spider",
+                 # the rest of the mobs (#504, Dec 25): markings, armour, collars, saddles, eyes, cracks and carpets
+                 # drawn over a coat; a fish's patterns over its body
+                 "entity/horse/horse_markings_": "minecraft:entity/horse/horse_brown",
+                 "entity/horse/armor/": "minecraft:entity/horse/horse_brown",
+                 "entity/wolf/wolf_collar": "minecraft:entity/wolf/wolf",
+                 "entity/wolf/wolf_armor_": "minecraft:entity/wolf/wolf_armor",  # its dye layer and cracks
+                 "entity/wolf/wolf_armor": "minecraft:entity/wolf/wolf",
+                 "entity/cat/cat_collar": "minecraft:entity/cat/tabby",
+                 "entity/llama/decor/": "minecraft:entity/llama/creamy",
+                 "entity/strider/strider_saddle": "minecraft:entity/strider/strider",
+                 "entity/enderman/enderman_eyes": "minecraft:entity/enderman/enderman",
+                 "entity/phantom_eyes": "minecraft:entity/phantom",
+                 "entity/breeze/breeze_eyes": "minecraft:entity/breeze/breeze",
+                 "entity/enderdragon/dragon_eyes": "minecraft:entity/enderdragon/dragon",
+                 "entity/warden/warden_": "minecraft:entity/warden/warden",
+                 "entity/iron_golem/iron_golem_crackiness": "minecraft:entity/iron_golem/iron_golem",
+                 "entity/fish/tropical_a_pattern": "minecraft:entity/fish/tropical_a",
+                 "entity/fish/tropical_b_pattern": "minecraft:entity/fish/tropical_b",
                  # block entities: a double chest's halves and the trapped chest match the single chest they pair
                  # with; Coppermine's tiered trims are drawn over the plain chest's wood (TieredStorageClient)
                  "entity/chest/normal_": "minecraft:entity/chest/normal",
@@ -303,8 +321,10 @@ def layer_base(texture):
 def plan_extras(texture, image, rigs):
     """What a paint-plan entry for an entity texture needs from the model: its face-legend boxes (painted boxes only)
     and, for a layer, its base as anchor. None when no model covers the texture."""
-    rig_list, recall, _, how = match(texture, image, rigs)
-    if how != "name" or recall < 0.6:
+    rig_list, recall, precision, how = match(texture, image, rigs)
+    # A named model whose faces nearly all land on painted texels is the right one even when the texture paints more
+    # than the model draws (the parrots carry an unused second layout: 27% recall, 88% precision).
+    if how != "name" or (recall < 0.6 and precision < 0.85):
         return None
     found = []
     for rig in rig_list:

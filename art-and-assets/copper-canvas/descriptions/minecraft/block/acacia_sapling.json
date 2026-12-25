@@ -6,33 +6,31 @@
     "organic",
     "foliage"
   ],
-  "identity": "A small acacia sapling tuft seen as a single cut-out plant sprite: a thin brown stem with several angular leaf clusters branching upward and outward, tapering to a pointed top and staying compact within the square. The background is fully transparent.",
+  "identity": "An acacia sapling: a leafy young acacia drawn as one cut-out plant sprite, broad flat-topped clusters of olive-green leaves spreading wide on a short brown stem, as full as the game's shape, on a transparent background.",
   "art_direction": {
-    "composition": "Paint it as a sparse young sapling with a narrow trunk and a few chunky leaf sprays, keeping the silhouette upright, irregular, and delicate. Use simple layered masses with little internal clutter so the plant reads clearly at a glance.",
+    "composition": "Keep the sapling as a full, wide crown of chunky leaf clusters that spreads to both sides and fills the game's shape, on a short stem. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
     "palette": "Dry acacia greens with olive and yellow-green shifts, anchored by a warm brown stem and a few muted ochre notes in shadow. Keep the colours natural and slightly dusty, with clear separation between leaf masses and stem.",
-    "details": "The sprite is a small centered sapling made of overlapping leaf lumps around a central trunk, with no pot, soil patch, or extra decoration. Preserve the cut-out transparency and the modest, upward-reaching shape.",
-    "character": "Young, hardy, and slightly scrubby, like a freshly sprouted desert tree with angular leaves and a warm sun-baked tone.",
+    "details": "The leaf clusters overlap into broad flat masses with dusty highlights and darker undersides, with a few small gaps showing the stem.",
+    "character": "Young, hardy and scrubby, like a freshly sprouted savanna tree with a warm sun-baked tone, already leafy.",
     "shadowing": "Use two or three bold contact-shadow shapes inside the foliage clusters, leaving the rest airy and readable.",
     "silhouette": "Keep the outline irregular but compact, with a slightly taller crown than base and a clear taper toward the top."
   },
   "preserve": [
-    "Single acacia sapling plant silhouette",
+    "Single acacia sapling silhouette as wide and full as the original",
     "Transparent cut-out background",
-    "Brown central stem",
-    "Leaf clusters arranged around the stem",
+    "Short brown stem",
     "No container, ground, or added parts"
   ],
   "avoid": [
     "Pot or planter",
     "Visible soil base",
     "Flowers, fruit, or seed pods",
-    "Thick trunk or tree-like bark",
     "Any non-transparent background"
   ],
   "faces": {
     "minecraft:block/acacia_sapling": {
       "part": "entire sapling sprite",
-      "direction": "A compact young sapling with a narrow brown stem and several blocky leaf clusters branching around it, painted as a single upright cut-out with empty space around the plant."
+      "direction": "A leafy acacia sapling: broad olive and yellow-green leaf clusters spreading wide to fill the square's shape, a short warm brown stem at the base, on transparent space."
     }
   },
   "shared": [],

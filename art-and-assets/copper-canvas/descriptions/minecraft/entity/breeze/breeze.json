@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/breeze/breeze",
+  "name": "Breeze",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "The Breeze mob face texture: a small square head-and-torso skin with a dark square eye socket near the upper right, two narrow yellow eye slits across the middle, a blue-grey body mass below, and a bright white curved mouth or plume at the bottom edge. The silhouette is asymmetrical and airy, with empty transparent space around the parts.",
+  "art_direction": {
+    "composition": "Paint it as a cool, wind-leaning creature plate with broad pale planes and crisp dark outlines, keeping the head-top socket, midface eyes, lower body block and bottom white curve exactly where they read now. Use light angular shading and a slightly spectral, feathered feel without adding extra anatomy.",
+    "palette": "Pale lavender, blue-grey, slate-blue and soft violet with tiny accents of warm yellow in the eyes and a clean white highlight at the base.",
+    "details": "Let the upper form feel like a smooth compressed cloud-shell, the middle read as a narrow mask with glowing slits, and the lower mass stay rounded but spare, with the white curve like a gust or mustache. Keep the transparent background generous and the whole face calm rather than aggressive.",
+    "character": "Airy, elusive and slightly uncanny, like a breeze given a focused face.",
+    "shading": "Group the form into two or three bold shadow shapes, with heavier ink under the eye line and around the lower edge.",
+    "surface": "Use subtle pigment variation inside each color field so the blue-grey body feels hand-painted and alive, not flat noise."
+  },
+  "preserve": [
+    "Transparent empty pixels around the figure.",
+    "Dark square eye socket near the upper right.",
+    "Two small yellow horizontal eye slits across the middle.",
+    "Blue-grey lower body mass occupying the lower half.",
+    "White curved mouth or gust shape along the bottom edge."
+  ],
+  "avoid": [
+    "Adding limbs, horns, weapons or extra facial features.",
+    "Turning the empty space into background scenery or mist that fills the square.",
+    "Moving the eye socket or eye slits from their current positions."
+  ],
+  "faces": {
+    "minecraft:entity/breeze/breeze": {
+      "part": "upper head socket",
+      "direction": "A dark recessed square opening with a soft pale rim, set near the upper right of the sprite like a hollow in the head mass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "25acaeb07a0e725501b553d23bcc615cb3645616508dad2db0ef0762a087613b",
+    "suggested_materials": [
+      "aether_vapor"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "0563b848b0a2f4cbb7a3a386c3c614bc01a5913ba51360716b99409120257e76",
+      "art_direction": "f04b97a23ec86c4e2e01200f4f34888e8529d19ba50a7a859234e329cb49d300",
+      "preserve": "04def018e9997fdc3357ce2f456154f01f81669bb0cca7f986b48106cef3947c",
+      "avoid": "82e1e92129097e570ebe9037e59a83114b00b516f57bfdd628df68e1e5a3dcb3",
+      "faces": "6ac2b18e5155f9ee8851813facf68a1f28ff285388d7077707beb777d23f6a60",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -6,7 +6,7 @@
     "wool",
     "hide"
   ],
-  "identity": "A sheep skin for the base creature model, with a pale head, a larger wool-covered body and four matching legs. It is oriented as a standard Minecraft sheep texture with no extra gear, markings or overlay layer.",
+  "identity": "A sheep skin for the base creature model: a bare-faced head whose sides and top are white fleece, a wool-covered body and four legs with bare lower shins. The game lays a separate tinted fleece layer over the body and head, so the face's front square is the only bare skin that always shows.",
   "art_direction": {
     "composition": "Paint it as a soft, believable field-animal skin: the head stays light and tidy, the body reads as thicker wool, and the legs are slimmer and simpler. Keep the vanilla part layout and the woolly, blocky silhouette, but give the finish richer hand-painted shading and more character in the fibre flow.",
     "palette": "Mostly cool off-white and light grey on the head, with warmer beige and pinkish-tan undertones in the body and legs. Use gentle shadow shapes and a few brighter flecks so the fleece feels dense but not flat.",
@@ -23,12 +23,13 @@
   "avoid": [
     "Do not add horns, a saddle, harness, clothing or any other equipment.",
     "Do not turn the wool into fur, scales or a different animal silhouette.",
-    "Do not move the eyes, muzzle or ear placement."
+    "Do not move the eyes, muzzle or ear placement.",
+    "Do not paint wool, fleece or a fringe on the face's front square, and no small whole-sheep portrait there."
   ],
   "faces": {
     "minecraft:entity/sheep/sheep": {
       "part": "head",
-      "direction": "A pale sheep head with white fleece, pink inner ears, dark eyes and a small dark muzzle, shaded softly around the cheeks and forehead. By part: head: The head is the sheep’s face and ears, painted as a pale woolly mask with a small dark nose and clear eyes; body: The body is the main wool-covered torso, fuller and warmer in tone, with clustered fleece texture across its sides; left front leg + left hind leg + right front leg + right hind leg: These are the four legs, each a short slim limb with the same wool-and-hide palette, kept plain and readable."
+      "direction": "By part: head: the head's front square is the sheep's bare face and nothing else: pale beige skin filling that whole square edge to edge, two small dark eyes in its upper half and a small pink nose and mouth at its lower middle, with no wool, fringe or ears on the front square. The head's top, back and two sides are white fleece, each with a small pink ear at the front edge of the side. Paint each face of the head as its own flat square, not one picture of a sheep's head across the strip; body: the main wool-covered torso in warm cream fleece with clustered texture; left front leg + left hind leg + right front leg + right hind leg: short legs, fleece at the top and bare beige skin on the lower shins, plain and readable."
     }
   },
   "shared": [],

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/rabbit/salt",
+  "name": "Salt",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "skin",
+    "organic"
+  ],
+  "identity": "A small salt rabbit with upright ears, a compact body, short front legs, taller haunches, a tiny pale nose, and a stubby dark tail. Its parts are laid out in the standard rabbit skin arrangement and must stay clearly readable as a rabbit in motionless front-and-back body pieces.",
+  "art_direction": {
+    "composition": "Paint the rabbit as a soft, low-contrast field animal with broad mottled body planes and clean separations between head, ears, legs, haunches and tail. Keep the silhouette slim and natural, with the hind feet bright against the darker legs.",
+    "palette": "Salt-bunny neutrals: dusty taupe, warm grey, pale stone-beige and soft cream, with a tiny blush-pink nose and slightly darker brown-grey tail and leg accents.",
+    "details": "Use gentle fur direction and patchy shading rather than crisp striping, with a light raking highlight on the ears, back and hind feet. Keep the face understated and calm, with the nose as the only distinctly warm tint.",
+    "character": "Quiet, alert and winter-tough, like a rabbit dusted in salt and road-mist.",
+    "fur_treatment": "Paint short, smooth fur with soft clumped transitions at joints and a little brighter fleece on the hind feet.",
+    "readability": "Keep each body part distinct in value so the head, body and haunches are easy to read at inventory scale."
+  },
+  "preserve": [
+    "Rabbit anatomy with two upright ears, compact head, body, front legs, haunches, hind feet and tail in their original positions.",
+    "Tiny pale pink nose on the face.",
+    "Dark, compact tail and brighter hind feet.",
+    "Standard unfolded rabbit skin layout and orientation."
+  ],
+  "avoid": [
+    "Adding markings, harnesses or accessories.",
+    "Turning the ears floppy or changing the rabbit silhouette.",
+    "Introducing fur tufts, scars or extra body parts."
+  ],
+  "faces": {
+    "minecraft:entity/rabbit/salt": {
+      "part": "body",
+      "direction": "A full body wrap in dusty taupe and grey-beige fur, with soft mottling and a slightly paler underside; the body surface reads as dense fur rather than smooth skin. By part: body: The body is the main furred torso, painted in dusty taupe and grey-beige with soft mottled shading; head: The head is a compact rounded furred head with muted grey-brown tones and a calm rabbit muzzle; right ear: The right ear is a slim upright ear with muted taupe fur and a faint pale edge; left ear: The left ear is a matching upright ear with slightly lighter grey-beige fur; tail: The tail is a small dark puff of fur, compact and darker than the body; nose: The nose is a tiny pale pink muzzle tip; right front leg: The right front leg is a narrow dark furred foreleg with subtle joint shading; left front leg: The left front leg is a matching narrow foreleg in the same dark brown-grey range; right haunch: The right haunch is a rounded pale hindquarter with soft volume shading; left haunch: The left haunch is the matching rounded hindquarter, slightly varied in tone for depth; right hind foot: The right hind foot is a bright pale paw at the lower rear, reading as a small light-colored foot; left hind foot: The left hind foot is the matching bright pale paw, kept crisp and clearly separated."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-game face placement on the unseen underside pixels is not fully legible from the sprite preview."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cc8162ddb78f99f8c2fb0f8cc68633330f42e4caeb2f7d6acafa56cdad83a8a3",
+    "suggested_materials": [
+      "soft fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "63ddf0b0af5a880a2592c1cfec95f63051f41009f5965c241a5360a9665adcc3",
+      "identity": "5a71d90eaee59e1a7d49a269fd2cbce0eef80b38f1b21e7a6167649cc6834a78",
+      "art_direction": "5f458aa2086ca5ca47d63d876bcabee7e713a12e56f4258982a2f5201a5425b0",
+      "preserve": "ca32860d0d6d72a0a60095872e0c49952aad0c2e2ff7cabb5130aba38179f9db",
+      "avoid": "8cb04cef545daa62d5c9adc1e320889f315fc2b4a3b699cc9d0de36112620b4d",
+      "faces": "928a8318fa8bb2c441f513f2a026d53403be41a4ce71daa111f6fadcf243eac6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4fd6f10d56e7a82c8af05c058cf60e001af6dd57528d8a95cb5f018b56b97c3a"
+    }
+  }
+}

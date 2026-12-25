@@ -7,14 +7,14 @@
     "leather",
     "organic"
   ],
-  "identity": "Zombie villager plains variant skin, with a blocky head, torso, two arms, two legs, and a long robe layer. The robe hangs from the torso and legs, and the skin keeps the standard villager-like head and limb layout used by the model.",
+  "identity": "The plains biome's clothing layer, worn over the zombie villager's own skin: worn brown cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere.",
   "art_direction": {
-    "composition": "Paint the figure front-on and unfolded as a character skin, keeping each box face legible and aligned to the model's head, body, arms, legs, and over-robe layer. Use broad, muddy shadow shapes and quiet midtones, with the robe and limbs broken into simple angular planes rather than fine pattern.",
-    "palette": "Sallow green-grey flesh, deep brown-black shadows, and muted olive-brown cloth and hide tones. Keep the palette low-chroma and weathered, with slightly warmer brown notes in the robe and cooler dark accents in recesses.",
-    "details": "The head is dark and decayed-looking with a subdued village-born expression shape implied by the model, while the torso and limbs are heavily muted and mottled. The robe layer reads as a worn, ragged outer garment that falls in blocky strips and darker folds, leaving the base body visible where the model exposes it.",
+    "composition": "Paint each box face legible and aligned to the model's body, arms, legs and over-robe layer, with broad, muddy shadow shapes and quiet midtones.",
+    "palette": "Deep brown-black shadows and muted olive-brown cloth and hide tones; low-chroma and weathered, warmer in the robe and cooler in recesses, with no skin tones on this layer.",
+    "details": "The torso and limbs are cloth, heavily muted and mottled; the robe layer is a worn, ragged outer garment. Nothing is drawn on the head.",
     "character": "An exhausted, earth-stained reanimated villager with a simple peasant robe and a dried, worn surface. It should feel muted, slow, and slightly threadbare rather than gruesome.",
     "shading": "Use only a few bold contact shadows under overlaps and along inner seams, with softer hand-painted transitions on the rest.",
-    "texture": "Suggest coarse cloth and dry skin through colour variation and shape, not through busy noise or repetitive pattern."
+    "texture": "Suggest coarse cloth through colour variation and shape, not through busy noise or repetitive pattern."
   },
   "preserve": [
     "Standard zombie villager body proportions and the full six-part skin layout.",
@@ -23,12 +23,13 @@
   ],
   "avoid": [
     "Bright village clothing colours or decorative trim.",
-    "Any extra openings, straps, emblems, or props not present in the source layout."
+    "Any extra openings, straps, emblems, or props not present in the source layout.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
   ],
   "faces": {
     "minecraft:entity/zombie_villager/type/plains": {
       "part": "head",
-      "direction": "A dark, desaturated villager head with sallow zombie flesh tones, a muted face area, and blocky hair/hood-like top planes; the back and sides stay mostly brown-green and heavily shadowed. By part: body: The torso is a decayed villager body, painted as sallow zombie flesh under muted grime-dark cloth shadows; left leg + right leg: Both legs are wrapped in dark, worn robe and flesh tones, with simple vertical folds and heavy muted shading; left arm + right arm: Both arms are bare or nearly bare under the robe, shown as dull green-brown limbs with soft damage-like mottling; robe: The robe is a threadbare outer garment in dark brown-olive cloth, with blocky folds, long hanging shapes, and ragged lower edges."
+      "direction": "The plains biome's clothing layer, worn over the zombie villager's own skin: worn brown cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere. By part: body: The torso is a decayed villager body, painted as sallow zombie flesh under muted grime-dark cloth shadows; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both legs are wrapped in dark, worn robe and flesh tones, with simple vertical folds and heavy muted shading; left arm + right arm: Both arms are bare or nearly bare under the robe, shown as dull green-brown limbs with soft damage-like mottling; robe: The robe is a threadbare outer garment in dark brown-olive cloth, with blocky folds, long hanging shapes, and ragged lower edges."
     }
   },
   "shared": [],

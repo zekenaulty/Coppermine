@@ -8,7 +8,7 @@
     "iron",
     "stone"
   ],
-  "identity": "Zombie villager armorer profession skin: a zombified villager with a dark robe, green head, and an armorer's gear layer laid over the head and clothing. The texture is an unfolded character skin with separate painted regions for head, hat, both arms, and robe, including the small upper-body gear pieces the profession layer adds.",
+  "identity": "Zombie villager armorer profession layer: a welding mask over the face, a work cap, grey gear on the arms and a dark robe, laid over the zombie villager's own skin, so it has no face of its own.",
   "art_direction": {
     "composition": "Front-on skin layout with compact head and hat regions at the top, narrow arm strips to the right, and a large robe block below. The profession layer paints only the hat and gear pieces, leaving the rest of the body beneath to read as the zombie villager base.",
     "palette": "Sallow green zombie flesh against muddy brown robe tones, with muted iron-grey and charcoal accents in the armorer gear. Keep the colours dark, worn, and subdued, with only small cool highlights on metal-like areas.",
@@ -26,12 +26,13 @@
   "avoid": [
     "Do not add a helmet, weapons, belt, apron, or extra pockets not present in the sprite.",
     "Do not turn the robe into a full armor set or add new openings or fasteners.",
-    "Do not use bright, clean metal or ornate decorative motifs."
+    "Do not use bright, clean metal or ornate decorative motifs.",
+    "Do not paint a face, eyes, brows or skin on the mask."
   ],
   "faces": {
     "minecraft:entity/zombie_villager/profession/armorer": {
       "part": "head",
-      "direction": "The head area shows the zombie villager's green face and head skin, mostly dark olive green with deeper shadow blocks and a slightly grim, undead look. By part: head: The head is the zombie villager face and skull skin, painted in muddy green undead tones with darker hollows and an exhausted expression; hat: The hat is the armorer's overlayer on the head, a compact dark work cap with grey metal-like patches and worn brown fabric or leather areas; left arm + right arm: The arms are both sleeves and forearms in narrow strips, painted with muted grey and charcoal gear tones over the base skin; robe: The robe is the main villager garment, a dark brown tunic-like body wrap with simple folds and worn shading."
+      "direction": "By part: head: this layer's head is only the armorer's welding mask: a plain dark mossy-green leather visor plate covering the front square with a worn rim, the narrow gap the game leaves open at its bottom middle, and straps on the sides; it has no face, eyes, brows or skin of its own, because the zombie villager's face lies beneath; hat: The hat is the armorer's overlayer on the head, a compact dark work cap with grey metal-like patches and worn brown fabric or leather areas; left arm + right arm: The arms are both sleeves and forearms in narrow strips, painted with muted grey and charcoal gear tones over the base skin; robe: The robe is the main villager garment, a dark brown tunic-like body wrap with simple folds and worn shading."
     }
   },
   "shared": [],

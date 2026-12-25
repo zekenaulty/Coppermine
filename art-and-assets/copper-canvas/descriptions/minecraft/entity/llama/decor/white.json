@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/llama/decor/white",
+  "name": "White",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "organic"
+  ],
+  "identity": "White llama carpet/decor: a strapped decorative textile laid over the llama’s back, with a larger body piece and a separate smaller head piece in the skin layout.",
+  "art_direction": {
+    "composition": "Keep the two-part llama decor skin layout exactly: a main body piece and a smaller head piece, both front-on in the unfolded creature skin arrangement. The design reads as a bright pale white carpet with bold green and cream banding, while the head piece stays a softer grey-white with the same decorative treatment.",
+    "palette": "Mostly pale white and cream with vivid grassy green stripes, plus cool grey-white shading and tiny dark separators for the skin seams.",
+    "details": "Paint the body as broad horizontal decorative bands with clean light field areas and two strong green stripes, using crisp blocky transitions and a little hand-painted softness in the fills. The head piece should be simpler and paler, with restrained grey-white banding that still matches the same llama tack set.",
+    "character": "Fresh, festive and slightly rustic, like a woven caravan rug with cheerful stripe work.",
+    "readability": "Make the green bands the main recognition cue, with the pale white base staying dominant and calm.",
+    "surface": "Suggest woven wool rather than cloth paint, with subtle fibre texture and no repeating motif beyond the stripes."
+  },
+  "preserve": [
+    "Two separate skin parts: the larger body section and the smaller head section.",
+    "Llama decor layout and scale, with the body and head pieces in their original positions.",
+    "White-and-green striped decorative appearance and the pale base tone.",
+    "Empty surrounding transparency outside the skin pieces."
+  ],
+  "avoid": [
+    "Adding any new straps, buckles, openings or hardware.",
+    "Turning the decor into a saddle, blanket item, or full llama body skin.",
+    "Introducing complex patterns, emblems or extra ornaments not present in the simple stripe layout."
+  ],
+  "faces": {
+    "minecraft:entity/llama/decor/white": {
+      "part": "body panel",
+      "direction": "A broad rectangular textile section for the llama’s back decoration, painted as pale white wool with horizontal green and cream stripes and small seam breaks at the unfolded edges. By part: body: The back decoration is a bright woven carpet panel, mostly pale white with vivid green striping and cream accents, meant to read as draped tack rather than body fur; head 2: The smaller matching carpet panel is a lighter grey-white banded textile piece, keeping the same decorative identity in a reduced, compact form."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f174c9dd2ca9784984f8f0800536474deb27c24e4e2931e03d5213d18b61a96f",
+    "suggested_materials": [
+      "wool"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bb0cf51c0e214df05fbebbaef8f8b5c57662ed2e9d9033301a423ed30c2a7ff0",
+      "identity": "379541dddcd7b236ca50791ee1b353e01601b26c705aa90a3ac47c3964b3991c",
+      "art_direction": "1cc65948efb1d339e638f69b0e78693462b32a6ec3c5c0b559c3d62c9464d2c2",
+      "preserve": "7606110a7ca2fd615722ae73881592baa23da8e616743f01f29dfd6cd0e8b4c9",
+      "avoid": "dd81d1bc3f4585571be9dd85d6b9405ac38635958c6e56985928927e4050a525",
+      "faces": "9dfacee33abcbab0f9a7f0b34885f49d64b847d974abc891b81307664ea34556",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

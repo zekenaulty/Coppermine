@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/warden/warden_pulsating_spots_2",
+  "name": "Warden Pulsating Spots 2",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "An overlay of the Warden’s pulsating bioluminescent spots, scattered as tiny glowing flecks across the creature’s body and limbs. It must stay a sparse, irregular constellation of marks with no added shapes, edges, or large patches.",
+  "art_direction": {
+    "composition": "Keep the texture as an airy field of minute spotlets and pinprick streaks, placed as separate accent marks rather than continuous bands. Let the glow feel embedded in living tissue, with a few brighter nodes and many dimmer satellites.",
+    "palette": "Deep teal, cyan, and blue-green with a few darker shadow notes, all on transparent empty space.",
+    "details": "Paint the spots as small clustered pulses with soft-edged centers and occasional slightly brighter cores, leaving most of the sprite clear. The marks should read as living glow rather than paint, with irregular spacing and no repeating pattern.",
+    "character": "Eerie, subterranean, and faintly electric, like dim heartbeat-light under skin.",
+    "opacity": "Keep the marks translucent and scattered, so the underlying Warden skin still reads through the empty space around them.",
+    "distribution": "Place the spots unevenly, with a few tighter clusters and several lone flecks, never forming borders or symmetrical bands."
+  },
+  "preserve": [
+    "Only the existing tiny pulsating spots and their sparse placement.",
+    "Transparent background with large empty gaps between marks.",
+    "The overlay nature: no body silhouette, no new anatomy, no added openings or features."
+  ],
+  "avoid": [
+    "Any solid fill or continuous pattern.",
+    "Large eyes, runes, veins, or cracks.",
+    "Changing the Warden’s outline or adding new visible parts."
+  ],
+  "faces": {
+    "minecraft:entity/warden/warden_pulsating_spots_2": {
+      "part": "spot overlay",
+      "direction": "A scattered constellation of tiny teal and cyan pulses, each a small isolated mark with soft glow and darker teal accents, leaving most of the square transparent. By part: body: The body overlay is only a sparse scatter of pulsating spots, mostly deep teal with a few brighter cyan flecks, floating across transparent space; head: The head overlay adds a few tiny clustered glow points in the same teal palette, irregularly spaced and not forming a mask or pattern; right leg: The right leg overlay is nearly empty, with only one or two minute dark-teal pulses placed as isolated accents; right arm: The right arm overlay shows a few brighter cyan-tinted dots with darker teal companions, loosely grouped but still widely separated; left arm: The left arm overlay carries a small uneven cluster of spots, slightly denser than the others, but still airy and transparent overall; left leg: The left leg overlay is a sparse set of tiny teal marks, with no banding or continuous coverage."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b074548b646c098dc19ee7ebde4a888b80ce4764ea4ea32f20ad8c9332697dc",
+    "suggested_materials": [
+      "glow"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "370cb38a1e7d26f6ed5bb964d01fc4b0191cdd8c2b8ed94c2808a7267b8cd718",
+      "art_direction": "25c4d2ce8203055ef85829daf971f0451251b524b598ecbbecd368db85adace9",
+      "preserve": "059424f611d9e0acc4ee6cf65da952fa81b89a4ce6186bae0d1809c93253b6b4",
+      "avoid": "31e3d6f0a61bc517ff1654522ca4755fe07f856f32e35652c341559be8120314",
+      "faces": "ddc2202f4350472bc7894c98d2a328a0130bb8510df3bdaa98cb328946c35f6e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

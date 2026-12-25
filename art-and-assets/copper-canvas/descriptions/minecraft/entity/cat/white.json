@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/cat/white",
+  "name": "White",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "skin"
+  ],
+  "identity": "A white cat skin for the Minecraft cat model, with separate painted areas for the head, body, both front legs, both hind legs, two tail segments, and the small ear/muzzle pieces of the head. The layout keeps the cat’s recognisable silhouette and feature placement, including the face markings and the long tail split into two segments.",
+  "art_direction": {
+    "composition": "Paint the cat as a compact, front-facing field-guide skin with soft rounded volumes and crisp facial placement, keeping the model’s parts clearly separated across the atlas. Use gentle shading and a few cooler grey notes to suggest fur depth while preserving the bright white coat.",
+    "palette": "Predominantly white fur with cool grey shading and pale ivory transitions, plus tiny muted pink notes in the nose and inner-ear area.",
+    "details": "The coat should read as plush and short-haired, with smooth white planes broken by soft grey under-shadows around the joints, cheeks, and tail base. Keep the face readable at a glance with small dark eye and nose accents, while the overall impression stays clean, pale, and lightly luminous.",
+    "character": "A calm, tidy domestic cat with a soft winter-white coat and minimal markings, more refined than fluffy, and quietly alert.",
+    "fur_treatment": "Use short, even fur texture with restrained strand hints, not long fluff.",
+    "markings": "Preserve the subtle pink nose detail and the small darker facial accents without enlarging them.",
+    "model_readability": "Keep the body and legs clearly separated in shading so the cat’s crouched shape remains easy to read."
+  },
+  "preserve": [
+    "The model must remain a white cat with the same body parts and their positions.",
+    "Keep the split tail segments, the small ear pieces, and the face placement exactly where the vanilla layout expects them.",
+    "Preserve the overall compact cat silhouette and the bright white coat with only slight grey shading."
+  ],
+  "avoid": [
+    "Do not add collars, harnesses, stripes, spots, or other new markings.",
+    "Do not change the cat into another breed, animal, or fantasy creature.",
+    "Do not add accessories, fabric, or armor."
+  ],
+  "faces": {
+    "minecraft:entity/cat/white": {
+      "part": "head",
+      "direction": "The head skin shows a rounded white cat head with soft grey form shading, small dark facial accents, and pale ear/cheek transitions; it reads as fur and includes the face openings and muzzle placement the model expects. By part: head: Rounded white cat head with soft grey fur shading, small dark facial details, and a tiny pink nose note; body: Compact white torso with smooth fur planes and understated grey depth; left front leg + right front leg: Paired front legs, slim and white with subtle joint shading; head 3: One small side-head fur piece with cool grey edging; head 4: The matching side-head fur piece with pale shading; left hind leg + right hind leg: Paired hind legs, short and sturdy, with white fur and grey contouring; tail1: Long first tail segment with soft grey gradation; tail2: Tail tip segment, mostly pure white with minimal shading; head 2: Small muzzle and facial-detail piece, mostly white with a tiny pink accent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d38483dd8f8f4c071c7f4000fc6bb5aa1c1e94dd5ab80c844e934e4782e19457",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "e91bb53e25fb4ff318d036ea9a728c8fb7d7f4aac5159de4f3d63e90819c2357",
+      "identity": "c299e473e1b3ecb9f6b5b7f409c3d1cb1995b092d506110720d6f3776fc3cc5c",
+      "art_direction": "63fe183457a63d031572a8edbe9fa3c1961f007f114da9f0f43990fabebd935e",
+      "preserve": "81f9914d1eea988436296231a5db9aca8092b67fae8eb382abab5ae433a3e729",
+      "avoid": "5a055212fc6c25a74b4af15a7c0a32e848580fd74635aff4918366194b5675d4",
+      "faces": "d71c2a5140785452ee93ac92a4ff5f7c7ef6e9639145c4316628eb50ffc9a439",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

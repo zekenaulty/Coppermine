@@ -10,11 +10,11 @@
   "identity": "Savanna zombie villager skin: a humanoid zombie villager with a broad savanna hat, blocky head and torso, separate arms and legs, plus an outer robe layer. The hat sits on the head, the body is the main torso, the arms hang at the sides, and the legs are two separate lower pieces, all following the standard villager-zombie skin layout.",
   "art_direction": {
     "composition": "Paint it as a worn frontier undead villager in layered cloth and hide, with compact shapes and heavy dark seams that read clearly in the box UV layout. Keep the hat, torso, arms, legs and robe layer distinct, but reinterpret their surfaces with copper-age, dust-stained textures and dry, weathered shading.",
-    "palette": "Use muted savanna browns, dried umber, olive-brown, dusty mauve and sallow green-grey skin tones. Let the robe be the darkest mass, the hat a sun-faded brown, and the exposed flesh dull and bruised rather than vivid.",
-    "details": "The figure should feel sun-baked, desiccated and stubbornly upright, with patchy coloration and a little raggedness at cuffs and hems. Keep the face and limb volumes readable with simple form shading, broad shadow masses and only small bright accents on worn edges.",
+    "palette": "Muted savanna browns, dried umber, olive-brown and dusty mauve cloth; the robe the darkest mass and the hat a sun-faded brown; no skin tones on this layer.",
+    "details": "The clothing feels sun-baked and desiccated, with patchy colouration and a little raggedness at cuffs and hems, simple form shading and broad shadow masses.",
     "character": "A parched, weathered undead villager from a dry grassland settlement, more leathery than rotten. The mood is grim but not grotesque, with a practical, travel-worn silhouette.",
     "rendering": "Keep the UV islands crisp and separate, with each box face painted as a believable side of the 3D part rather than a flat icon.",
-    "material_feel": "Make the cloth read as coarse and sun-faded, while the exposed skin stays matte, dry and slightly mottled."
+    "material_feel": "Make the cloth read as coarse and sun-faded."
   },
   "preserve": [
     "Standard zombie villager skin layout with distinct head, torso, arms, legs and outer robe layer.",
@@ -25,12 +25,13 @@
   "avoid": [
     "Adding new accessories, tools, belts, pouches or facial hardware.",
     "Changing the creature into a different species or pose.",
-    "Drawing any background, text, borders or scene elements."
+    "Drawing any background, text, borders or scene elements.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
   ],
   "faces": {
     "minecraft:entity/zombie_villager/type/savanna": {
       "part": "hat",
-      "direction": "A broad, low savanna hat with a dark crown and a lighter worn brim, shaded as faded leather or cloth with simple blocky folds and sun-bleached edges. By part: hat: A broad savanna hat in faded leather-brown cloth, with a darker crown and a worn, sunlit brim; body: The torso and exposed upper body read as dry zombie flesh under a dark, worn tunic, with subdued mottling and firm block shading; left leg + right leg: Both legs are wrapped in dusty, weathered cloth and sallow flesh tones, giving the lower body a stiff, travel-worn look; left arm + right arm: The arms are thin, bruised zombie limbs with dark sleeve shading and no accessories, hanging close to the body; robe: The robe is a deep maroon-brown outer garment with heavy folds and a slightly ragged hem, darker than the rest of the outfit."
+      "direction": "A broad, low savanna hat with a dark crown and a lighter worn brim, shaded as faded leather or cloth with simple blocky folds and sun-bleached edges. By part: hat: A broad savanna hat in faded leather-brown cloth, with a darker crown and a worn, sunlit brim; body: The torso and exposed upper body read as dry zombie flesh under a dark, worn tunic, with subdued mottling and firm block shading; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both legs are wrapped in dusty, weathered cloth and sallow flesh tones, giving the lower body a stiff, travel-worn look; left arm + right arm: The arms are thin, bruised zombie limbs with dark sleeve shading and no accessories, hanging close to the body; robe: The robe is a deep maroon-brown outer garment with heavy folds and a slightly ragged hem, darker than the rest of the outfit."
     }
   },
   "shared": [],

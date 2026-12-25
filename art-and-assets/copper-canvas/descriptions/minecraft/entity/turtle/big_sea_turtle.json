@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/turtle/big_sea_turtle",
+  "name": "Big Sea Turtle",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic",
+    "bone"
+  ],
+  "identity": "A large sea turtle creature skin with a separate head, shell body, four legs, and a pale belly patch for the egg-carrying state. The head sits apart from the torso, the legs are long narrow strips, and the shell reads as a broad domed back with a lighter underside panel.",
+  "art_direction": {
+    "composition": "Paint the turtle as a sturdy naturalist plate with broad shell facets, soft rounded limbs, and clear seam breaks between head, body, legs, and belly. Keep the silhouette bulky and low, with the shell dominating the body and the head and limbs staying compact and readable.",
+    "palette": "Deep sea-green and bright moss greens on the head, legs, and shell edges, balanced by sandy beige and pale cream across the underside and egg belly. Use darker olive shadows in overlaps and cooler light flecks on raised shell plates.",
+    "details": "Make the shell feel tiled and pebbled rather than smooth, with the head and legs showing mottled green hide and subtle lighter striping on the face and limbs. The egg belly should be noticeably paler and flatter than the rest, signaling the breeding state without adding any new markings.",
+    "character": "Calm, heavy, and ancient-looking, like a patient ocean grazer with a weathered carapace and sturdy paddling limbs.",
+    "shell": "Emphasize the broad green carapace with irregular scale plates and darker seam lines, keeping the shell the visual anchor of the creature.",
+    "belly": "Paint the underside patch as a smooth pale oval panel with gentle shading, clearly distinct from the darker shell and limbs."
+  },
+  "preserve": [
+    "Keep the separate head, shell body, four legs, and egg belly exactly in their original positions and proportions.",
+    "Keep the turtle's low, squat sea-turtle silhouette and the clear distinction between the green upper shell and pale underside.",
+    "Do not add horns, fins, extra openings, or any markings not already implied by the turtle skin layout."
+  ],
+  "avoid": [
+    "Do not turn the shell into a hard mechanical carapace or add armor plates with rivets.",
+    "Do not add text, symbols, or face details that change the creature's expression beyond the existing turtle look."
+  ],
+  "faces": {
+    "minecraft:entity/turtle/big_sea_turtle": {
+      "part": "head",
+      "direction": "The head unwrap shows a compact turtle head with green hide, darker olive patches around the sides, and a lighter strip across the snout and lower face; the eye placement stays small and forward-looking. By part: head: Head with green mottled hide and a small turtle snout, compact and rounded; body 2: Upper shell body with a broad pale-sandy carapace and soft green edging; left hind leg: Left rear leg as a narrow green flipper with a pale inner band; right hind leg: Right rear leg as a matching narrow green flipper with a rounded end; left front leg: Left front leg as a longer moss-green flipper with sandy underside accents; right front leg: Right front leg as a matching moss-green flipper with a tapered tip; egg belly: Egg belly as a pale cream underside panel, smooth and clearly lighter than the shell; body: Lower body and shell base in darker olive green with mottled scaling."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4b33abfdacf547ea02329efbe5b9e10cabb072dd0d53c2fb100ee32ec373dec3",
+    "suggested_materials": [
+      "shell"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "1313867fe2324e14ff220d545d81bc9493d4dce71092b7a36d57eea51bd40ed7",
+      "identity": "81b45af1999b1d52d3077b7ef61d98030daf88178e9a33135510407cf722a6fd",
+      "art_direction": "2dfb1ac9ce626bd6703da03e5b62816e395196c52f8352b9f8b4ff4bbcad116b",
+      "preserve": "d2a02c51dcc56e7520ee74e347b1c6ea236d93825caea1abba2f650ada08def1",
+      "avoid": "8f91eb29debfe7a4d43d4e1e4d286ee75531220874261913096ab5c018992704",
+      "faces": "5493f42483c87bc9720b6d0f643176f9f760acf9a50059ecf642ce9fc4285141",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

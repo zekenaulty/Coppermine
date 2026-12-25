@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_armor_crackiness_high",
+  "name": "Wolf Armor Crackiness High",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "leather",
+    "hide"
+  ],
+  "identity": "A cracked wolf armour overlay for the wolf's head and body, with the damage marks broken into a few small clusters rather than covering the whole skin. The cracks sit on the same mapped parts as the base armour layer and must stay sparse, jagged, and readable as severe wear.",
+  "art_direction": {
+    "composition": "Paint only the crack overlay shapes on transparent ground, keeping the broken clusters compact and uneven so the underlying armour can still read through the empty space. Use heavy dark ink for the deepest fractures with a few pale worn flecks at the chipped edges.",
+    "palette": "Near-black fracture lines with a few cool grey chips, kept restrained and high-contrast against empty transparency.",
+    "details": "The sprite is mostly empty, with only several disconnected crack clusters: a tiny mark near the upper left, a broader split near the upper right, one small broken cluster low left, and a larger fractured patch low right. The marks should feel like chipped seams and snapped stress lines, not decorative patterning.",
+    "character": "Severely damaged and brittle, like armour that has taken repeated impacts and is starting to flake apart.",
+    "damage_language": "Keep the cracks angular and abrupt, with no soft misting, glow, or dirt buildup.",
+    "readability": "Leave generous transparent space around each crack cluster so the overlay remains legible at small scale."
+  },
+  "preserve": [
+    "This is the wolf armour crackiness high overlay, not the armour itself.",
+    "Only the crack marks are drawn; the rest of the texture remains empty transparency.",
+    "The damage is sparse, broken into separated clusters, and concentrated on the mapped head and body regions."
+  ],
+  "avoid": [
+    "Do not fill the sprite with coverage or turn the cracks into a full surface pattern.",
+    "Do not add straps, plates, seams, fur, or new armour parts.",
+    "Do not soften the fractures into smoke, scratches, or decorative speckles."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_armor_crackiness_high": {
+      "part": "overlay cracks on head and upper body",
+      "direction": "A transparent sprite with a few small jagged crack clusters in dark charcoal and pale grey, laid as disconnected damage marks over the mapped armour regions; no solid panel, no openings, and no extra hardware. By part: real head: A sparse cluster of fracture marks that reads as damage on the wolf's head area, with tiny snapped lines and chipped corners; upper body: A slightly larger cracked patch for the upper body armour area, built from broken dark seams and a few pale wear flecks; body: A broken stress cluster for the torso/body area, irregular and angular, with the same severe crack treatment and lots of empty space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f364ab5645712744dc2fcdb635e42ea4c4744978fcefcaea01aafbbe2b0899af",
+    "suggested_materials": [
+      "cracked leather"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "fa965bb38c0adb5b042a6ccb47cd0820fc1c3aac06bd37886899862fd7fe16e7",
+      "identity": "a3bbbfcc042bb34fbf19500a1bd4473cdd00daf0f1824b7c87617039afab566f",
+      "art_direction": "f125d38c6add056a428e413674066f5415fe77a66b44805a20e601e122604aeb",
+      "preserve": "d9fb1eaeb6f17d02e55fb91beec15e9ec7ac281d5ab48bea233eca5d934eb193",
+      "avoid": "ccfcfa86bfc753c1e6c7c86056098e6deea3525df3f876fe6a3e15755b013904",
+      "faces": "ee007dccd6e8183e5a35577585bbfbfdfda574aa212478e9da0132578a5d1124",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

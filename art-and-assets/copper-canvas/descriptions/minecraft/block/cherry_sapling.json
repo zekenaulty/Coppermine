@@ -6,30 +6,28 @@
     "organic",
     "foliage"
   ],
-  "identity": "A tiny cherry sapling, seen as a cut-out plant sprite with a slim dark stem and several delicate pink leaf clusters branching from it. It reads as a young cherry shoot rather than a full bush, with open air between the leaves and no pot, soil, or ground attached.",
+  "identity": "A cherry sapling: a leafy young cherry drawn as one cut-out plant sprite, full clusters of pink leaves spreading in a broad Y on a dark stem, as wide as the game's shape, on a transparent background.",
   "art_direction": {
-    "composition": "Keep the sapling centered and compact, with the stem rising upward and the leaf clusters stepping out to either side in a loose Y-shaped silhouette. Preserve the transparent background and the small gaps between leaves so the plant stays airy and recognisable at a glance.",
+    "composition": "Keep the sapling centered, with full pink leaf clusters spreading to both sides and upward in a broad Y that fills the game's shape. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
     "palette": "Soft blossom pinks, pale blush highlights, and a deep plum-brown stem, with a few darker pink and mauve shadows to separate overlapping leaves. The overall feeling should be spring-bright but subdued, with gentle tonal shifts rather than strong contrast.",
-    "details": "Paint the leaf masses as simplified cherry foliage clusters, each one a few rounded, angular leaf shapes with soft highlights on the upper edges and darker undersides. The stem should be thin, dark, and slightly forked near the center, with only a few tiny offshoots and no extra marks or ornaments.",
-    "character": "Fresh, fragile, and ornamental, like the first flush of spring growth. It should feel hand-painted and slightly whimsical, but still compact and legible as a sapling icon.",
+    "details": "Paint the leaf masses as full cherry foliage clusters of rounded, angular leaves with soft highlights on the upper edges and darker undersides. The dark plum stem forks once near the centre.",
+    "character": "Fresh and ornamental, like the first flush of spring growth, hand-painted and full.",
     "outline": "Use crisp cut-out edges with a little irregularity in the leaf silhouette, keeping the overall form light and vertical.",
     "shading": "Group shadows into a few bold dark shapes under overlapping leaves, leaving most surfaces in quiet flat colour."
   },
   "preserve": [
     "Single sapling sprite with transparent background.",
-    "Slim central stem with branching leaf clusters.",
-    "Overall pink cherry foliage silhouette and dark trunk-like stem.",
-    "No pot, ground, or additional plant parts beyond the sapling itself."
+    "Pink cherry foliage as wide and full as the original.",
+    "Dark stem, no pot, ground, or additional plant parts."
   ],
   "avoid": [
-    "Adding blossoms, fruit, or a thicker tree trunk.",
-    "Turning it into a bush, crop, or potted plant.",
-    "Filling the empty spaces so the sprite becomes a solid blob."
+    "Adding blossoms, fruit, or a thick tree trunk.",
+    "Turning it into a crop or potted plant."
   ],
   "faces": {
     "minecraft:block/cherry_sapling": {
       "part": "entire sprite",
-      "direction": "A small cherry sapling made of a dark slender stem with clustered pink leaves branching around the upper half, all on a transparent cut-out background."
+      "direction": "A leafy cherry sapling: full clusters of pink leaves spreading in a broad Y to fill the square's shape, a short dark plum stem at the base, on transparent space."
     }
   },
   "shared": [],

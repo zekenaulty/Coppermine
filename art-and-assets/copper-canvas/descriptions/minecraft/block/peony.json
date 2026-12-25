@@ -29,11 +29,13 @@
   "faces": {
     "minecraft:block/peony_bottom": {
       "part": "lower stem and leaf cluster",
-      "direction": "A dark green vertical plant mass with angled leaf shapes and a few pale pink petal patches embedded through the middle and upper areas, all cut out against transparency."
+      "direction": "Only the lower half of a tall peony: a dense mass of dark green leafy stems filling the shape, with a few pale pink petal patches among the leaves. The stems run off the top edge into the upper half; there is no single large bloom and no ground.",
+      "alone": true
     },
     "minecraft:block/peony_top": {
       "part": "upper blossom cluster",
-      "direction": "A rounded floral crown with soft lilac-pink petals grouped around a darker green center, with transparent gaps around the petal edges and no pot or ground."
+      "direction": "Only the upper half of a tall peony: a rounded crown of soft lilac-pink blossoms among green leaves, its stems running off the bottom edge into the lower half. No ground, soil or pot.",
+      "alone": true
     }
   },
   "shared": [],
