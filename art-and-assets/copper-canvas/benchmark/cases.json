@@ -698,6 +698,45 @@
         "six of the 54 quilted faces were seen in game; the rest were checked as 2 x 2 walls of the 64 px edition",
         "melon side keeps a horizontal band that quilting does not remove; grass-style sides were not quilted (they must not wrap top to bottom)"
       ]
+    },
+    {
+      "id": "layers-dec25",
+      "class": "faces the game draws as a base plus a layer (ores, moss, cracks, soil sides, block states) composed over our own base edition (layers.json)",
+      "textures": [
+        "minecraft:block/iron_ore",
+        "minecraft:block/deepslate_diamond_ore",
+        "minecraft:block/mossy_stone_bricks",
+        "minecraft:block/grass_block_side",
+        "minecraft:block/nether_gold_ore",
+        "minecraft:block/cracked_stone_bricks",
+        "minecraft:block/mossy_cobblestone",
+        "minecraft:block/redstone_ore",
+        "minecraft:block/crying_obsidian",
+        "minecraft:block/stone",
+        "minecraft:block/deepslate",
+        "minecraft:block/stone_bricks",
+        "minecraft:block/dirt",
+        "minecraft:block/netherrack",
+        "minecraft:block/cobblestone",
+        "minecraft:block/obsidian"
+      ],
+      "editions": [
+        "canvas-64-test8",
+        "canvas-64-test9"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-layers1",
+          "glob": "layers*",
+          "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+          "stage": "3 x 3 walls of a base, the layered face in the middle"
+        }
+      ],
+      "gaps": [
+        "9 of the 140 layered faces were seen in game; the rest were checked as 3 x 3 walls of the 64 px edition on contact sheets",
+        "119 pairs the graph found (machine fronts on their casings, Create palette cuts) wait under review in layers.json, left as painted",
+        "recoloured variants of a layered face (oxidised copper bulbs, Create palette stone types) still take the painting, not the layered edition"
+      ]
     }
   ]
 }

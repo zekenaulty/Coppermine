@@ -1626,6 +1626,50 @@ def seam_fixed(resource, record, image, source, quilt):
     return image, record
 
 
+# Layers (#504 layer graph, notes/layers.md). The game draws many faces as another face plus a layer: an ore is stone
+# plus ore, mossy bricks are bricks plus moss, a grass side is dirt plus grass, a cracked brick is the brick plus
+# cracks, and one block's states (a crafter triggered, a dispenser beside a dropper) share most of their pixels. Each
+# was painted on its own, so the iron ore's stone was not our stone. layers.json is the dependency graph: each face,
+# its base and how its layer is found (guides.layer_over). At pack time a layered face is its base's edition with only
+# its own layer on top, so a vein sits in the very stone around it; it takes its tiling from its base and is never
+# quilted itself. Faces the graph found but that need a look first (a machine's front on its casing) wait under
+# "review" and are left as painted.
+LAYERS = ART / "layers.json"
+
+
+def layer_graph():
+    """{texture: {"base", "method", ...}} from layers.json."""
+    return json.loads(LAYERS.read_text(encoding="utf-8"))["layers"] if LAYERS.is_file() else {}
+
+
+def layer_dependents(names, graph=None):
+    """NAMES and every face layered on any of them, however deep: what to rebuild when they change."""
+    graph = layer_graph() if graph is None else graph
+    found, grew = set(names), True
+    while grew:
+        more = {face for face, spec in graph.items() if spec["base"] in found} - found
+        found |= more
+        grew = bool(more)
+    return found
+
+
+def layered(resource, image, spec, library, sources, size, variants, cache, layers):
+    """IMAGE (RESOURCE's edition) laid over its base's edition as SPEC says (guides.layer_over); IMAGE as it was when
+    the base is not painted, or either is not a plain opaque face of one size."""
+    base = spec["base"]
+    path = library.master_path(base)
+    if image.mode != "RGB" or not path.is_file() or not sources.has(base) or base == resource:
+        return image
+    record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+    under = still_edition(base, record, path, library, sources, size, variants, cache=cache, layers=layers)
+    if under.size != image.size:
+        return image
+    options = {key: (tuple(value) if key == "key" else value) for key, value in spec.items()
+               if key in ("key", "follows", "depth")}
+    return guides.layer_over(image, under.convert("RGB"), sources.image(resource), sources.image(base),
+                             method=spec["method"], **options)
+
+
 # Faces the game keeps still, made to glow from their painted stills (guides.glow_frames; pack --glow-addon writes them
 # as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Trial 3 (owner,
 # Dec 25):
@@ -1963,17 +2007,24 @@ def write_alternates(out, size, library, sources, path=ALTERNATES):
     return written, names
 
 
-def still_edition(resource, record, path, library, sources, size, variants, quilt=None):
+def still_edition(resource, record, path, library, sources, size, variants, quilt=None, cache=None, layers=None):
     """A still texture's edition as the main pack writes it: its painting (or its family's, for a variant), colour
-    fixes, seam fixes (QUILT: the faces to make wrap, seamless.json's by default), the edition at SIZE, and the
-    per-texture finishes."""
+    fixes, seam fixes (QUILT: the faces to make wrap, seamless.json's by default), the edition at SIZE, the
+    per-texture finishes, and for a layered face (LAYERS, layers.json's by default) its base's edition under its own
+    layer. CACHE, a dict, keeps editions already made in one build, so a base under many faces is made once."""
+    if cache is not None and (resource, size) in cache:
+        return cache[resource, size]
+    layers = layer_graph() if layers is None else layers
+    quilt = seamless_faces() if quilt is None else quilt
+    if resource in layers:
+        quilt = quilt - {resource}  # a layered face takes its tiling from its base
     source = sources.image(resource)
     drawn = Image.open(path)
     if resource in variants:  # a near-identical state shares its family's painting except where it differs
         base, differ = variants[resource]
         drawn = guides.compose_variant(Image.open(library.master_path(base)), drawn, differ)
     drawn = colour_fixed(resource, drawn, source)
-    drawn, record = seam_fixed(resource, record, drawn, source, seamless_faces() if quilt is None else quilt)
+    drawn, record = seam_fixed(resource, record, drawn, source, quilt)
     # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
     width = source.width * size // 16
     if "gui/title/background/" in resource:
@@ -1988,19 +2039,23 @@ def still_edition(resource, record, path, library, sources, size, variants, quil
         image = image.convert("L").convert("RGB")
         if alpha is not None:
             image.putalpha(alpha)
+    if resource in layers:
+        image = layered(resource, image, layers[resource], library, sources, size, variants, cache, layers)
+    if cache is not None:
+        cache[resource, size] = image
     return image
 
 
 def write_glow(out, size, library, sources, variants):
     """The glow trial's textures (GLOW): each still's edition made to glow (guides.glow_frames), stacked as a strip,
     with an .mcmeta of our own (the game keeps these faces still, so it has none to copy). Returns the count."""
-    written = 0
+    written, cache = 0, {}
     for resource, spec in GLOW.items():
         path = library.master_path(resource)
         if not path.is_file() or not sources.has(resource) or animated(resource, sources):
             continue
         record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
-        still = still_edition(resource, record, path, library, sources, size, variants)
+        still = still_edition(resource, record, path, library, sources, size, variants, cache=cache)
         make = guides.sway_frames if spec.get("sway") else guides.glow_frames
         frames = make(still, resource, **{k: v for k, v in spec.items() if k not in ("frametime", "sway")})
         width, height = still.size
@@ -2042,6 +2097,9 @@ def pack(args):
         print(f"{written} glowing textures at {args.size} px in {out}")
         return 0
     leave_out = alternate_names()  # they belong to the add-on
+    layers, cache = layer_graph(), {}
+    if args.only:  # a changed base changes every face layered on it
+        args.only = sorted(layer_dependents(args.only, layers))
     for record, path in masters(library, args.only):
         resource = record["resource"]
         if resource in leave_out:
@@ -2054,7 +2112,8 @@ def pack(args):
             # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
             skipped.append(resource)
             continue
-        image = still_edition(resource, record, path, library, sources, args.size, variants)
+        image = still_edition(resource, record, path, library, sources, args.size, variants, cache=cache,
+                              layers=layers)
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)

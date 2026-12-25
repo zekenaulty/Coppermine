@@ -1187,6 +1187,88 @@ class PlanTest(unittest.TestCase):
             self.assertIs(copper_canvas.seam_fixed("test:block/face", skip, image, source, {"test:block/face"})[0], image)
         self.assertIs(copper_canvas.seam_fixed("test:item/face", record, image, source, set())[0], image)
 
+    def test_a_layered_face_keeps_our_base_and_only_its_painted_layer(self):
+        import numpy as np
+        rng = np.random.default_rng(7)
+        game_base = rng.integers(110, 150, (16, 16, 3)).astype(np.uint8)
+        game_ore = game_base.copy()
+        game_ore[5:9, 5:9] = (210, 140, 90)  # the game's vein, on its own stone
+        ours = rng.integers(100, 160, (64, 64, 1)).repeat(3, axis=2).astype(np.uint8)  # our stone
+        painted = rng.integers(60, 200, (64, 64, 1)).repeat(3, axis=2).astype(np.uint8)  # the ore's own, other stone
+        painted[20:36, 20:36] = (220, 130, 80)
+        out = np.asarray(guides.layer_over(Image.fromarray(painted), Image.fromarray(ours),
+                                                  Image.fromarray(game_ore), Image.fromarray(game_base))).astype(int)
+        far = np.ones((64, 64), bool)
+        far[12:44, 12:44] = False  # two game texels clear of the vein
+        self.assertLessEqual(np.abs(out - ours)[far].max(), 2)  # our stone everywhere else
+        self.assertLess(np.abs(out[24:32, 24:32] - (220, 130, 80)).max(), 8)  # and the painted vein on it
+        same = guides.layer_over(Image.fromarray(painted), Image.fromarray(ours), Image.fromarray(game_ore),
+                                        Image.fromarray(game_base), method="same")
+        self.assertEqual(same.tobytes(), Image.fromarray(ours).tobytes())
+
+    def test_cracks_shade_our_base_and_a_shifted_base_falls_back_to_colour(self):
+        import numpy as np
+        rng = np.random.default_rng(8)
+        game_base = rng.integers(110, 150, (16, 16, 3)).astype(np.uint8)
+        game_cracked = game_base.copy()
+        game_cracked[8, 3:13] = game_cracked[8, 3:13] // 2  # a crack: the same brick, darker
+        ours = Image.fromarray(rng.integers(120, 180, (64, 64, 1)).repeat(3, axis=2).astype(np.uint8))
+        out = np.asarray(guides.layer_over(ours, ours, Image.fromarray(game_cracked),
+                                                  Image.fromarray(game_base), method="shade")).astype(float)
+        base = np.asarray(ours).astype(float)
+        self.assertLess(out[33:35, 16:48].mean() / base[33:35, 16:48].mean(), 0.7)  # the crack darkens our brick
+        self.assertLessEqual(np.abs(out[:28] - base[:28]).max(), 2)  # and nothing else
+        shifted = np.roll(game_base, 1, axis=0)  # the game redrew the stone under this ore
+        shifted[4:7, 4:7] = (40, 60, 220)
+        region = guides.layer_region(Image.fromarray(shifted), Image.fromarray(game_base))
+        self.assertTrue(region[4:7, 4:7].all())
+        self.assertLess(region.mean(), 0.2)
+
+    def test_the_layer_graph_is_sound_and_lays_a_face_over_its_base(self):
+        import numpy as np
+        graph = copper_canvas.layer_graph()
+        self.assertGreater(len(graph), 100)
+        quilted = copper_canvas.seamless_faces()
+        for face, spec in graph.items():
+            self.assertIn(spec["method"], ("paint", "region", "shade", "tint", "same"))
+            self.assertIn(spec["family"], ("ore", "moss", "crack", "soil", "stone", "suspicious", "state", "same"))
+            self.assertNotIn(face, quilted)  # a layered face tiles with its base
+            seen, at = set(), face
+            while at in graph:  # every chain ends at a face that is no one's layer
+                self.assertNotIn(at, seen)
+                seen.add(at)
+                at = graph[at]["base"]
+        self.assertEqual(graph["minecraft:block/iron_ore"]["base"], "minecraft:block/stone")
+        self.assertIn("minecraft:block/deepslate_iron_ore", copper_canvas.layer_dependents({"minecraft:block/deepslate"}))
+        rng = np.random.default_rng(9)
+        game_stone = rng.integers(110, 150, (16, 16, 3)).astype(np.uint8)
+        game_ore = game_stone.copy()
+        game_ore[6:10, 6:10] = (210, 140, 90)
+        sources = FakeSources({"test:block/stone": Image.fromarray(game_stone).convert("RGBA"),
+                               "test:block/ore": Image.fromarray(game_ore).convert("RGBA")})
+        with tempfile.TemporaryDirectory() as folder:
+            library = canvas.Library(folder)
+            for name, low, high in (("stone", 120, 170), ("ore", 40, 90)):
+                path = library.master_path(f"test:block/{name}")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                face = rng.integers(low, high, (160, 160, 1)).repeat(3, axis=2).astype(np.uint8)
+                if name == "ore":
+                    face[60:100, 60:100] = (220, 130, 80)
+                Image.fromarray(face).save(path)
+                path.with_suffix(".json").write_text(json.dumps({"resource": f"test:block/{name}", "kind": "tile",
+                                                                 "wrap": True}), encoding="utf-8")
+            layers = {"test:block/ore": {"base": "test:block/stone", "method": "paint", "family": "ore"}}
+            cache = {}
+            make = lambda name: copper_canvas.still_edition(
+                f"test:block/{name}", json.loads(library.master_path(f"test:block/{name}").with_suffix(".json")
+                                                 .read_text(encoding="utf-8")),
+                library.master_path(f"test:block/{name}"), library, sources, 32, {}, quilt=set(), cache=cache,
+                layers=layers)
+            ore, stone = np.asarray(make("ore")).astype(int), np.asarray(make("stone")).astype(int)
+            self.assertIn(("test:block/stone", 32), cache)  # the base was made once, under the ore
+            self.assertLessEqual(np.abs(ore[:6] - stone[:6]).max(), 2)  # the ore's stone is our stone
+            self.assertGreater(ore[14:18, 14:18, 0].mean() - ore[14:18, 14:18, 2].mean(), 60)  # with its vein
+
     def test_a_keyed_glow_moves_only_the_ore_and_a_soft_glow_wraps(self):
         import numpy as np
         from art import canvas_guides, tiling

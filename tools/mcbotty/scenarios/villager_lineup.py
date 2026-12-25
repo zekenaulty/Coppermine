@@ -248,6 +248,17 @@ ANIMATED = [
               for x, b in ((0, "redstone_ore"), (4, "deepslate_redstone_ore"), (8, "nether_gold_ore"))]),
     ("ores2", [(x, b, [(dx, dy, 0, b) for dx in range(3) for dy in range(3) if dx or dy])
                for x, b in ((0, "nether_quartz_ore"), (4, "soul_soil"))]),
+    # The layer graph (#504, layers.json): 3 x 3 walls of a base with a face layered on it in the middle, so the
+    # middle block's stone, bricks or dirt should run on from its neighbours with only the layer standing out.
+    ("layers", [(x, b, [(dx, dy, 0, c if (dx, dy) == (1, 1) else b) for dx in range(3) for dy in range(3) if dx or dy])
+                for x, b, c in ((0, "stone", "iron_ore"), (4, "deepslate", "deepslate_diamond_ore"),
+                                (8, "stone_bricks", "mossy_stone_bricks"))]),
+    ("layers2", [(x, b, [(dx, dy, 0, c if (dx, dy) == (1, 1) else b) for dx in range(3) for dy in range(3) if dx or dy])
+                 for x, b, c in ((0, "dirt", "grass_block"), (4, "netherrack", "nether_gold_ore"),
+                                 (8, "stone_bricks", "cracked_stone_bricks"))]),
+    ("layers3", [(x, b, [(dx, dy, 0, c if (dx, dy) == (1, 1) else b) for dx in range(3) for dy in range(3) if dx or dy])
+                 for x, b, c in ((0, "cobblestone", "mossy_cobblestone"), (4, "stone", "redstone_ore"),
+                                 (8, "obsidian", "crying_obsidian"))]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
           "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}

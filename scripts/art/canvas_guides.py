@@ -314,6 +314,160 @@ def _wrap_components(mask):
     return labels, count
 
 
+def _nearest_distance(points, palette, limit=1500, seed=0):
+    """Each of POINTS' (n x 3) distance to the nearest of PALETTE's (m x 3), PALETTE thinned to LIMIT."""
+    if len(palette) > limit:
+        palette = palette[np.random.default_rng(seed).choice(len(palette), limit, replace=False)]
+    out = np.empty(len(points))
+    for i in range(0, len(points), 2048):
+        out[i:i + 2048] = np.min(np.linalg.norm(points[i:i + 2048, None, :] - palette[None, :, :], axis=-1), axis=1)
+    return out
+
+
+def _spread(palette, seed=0):
+    """How far a held-out half of PALETTE lies from the other half: the material's own colour spread."""
+    rng = np.random.default_rng(seed)
+    pick = rng.permutation(len(palette))
+    half = len(pick) // 2
+    return max(float(np.percentile(_nearest_distance(palette[pick[:half]], palette[pick[half:]]), 95)), 3.0)
+
+
+def _epx(mask):
+    """Scale2x (EPX) of a 2-D label array: twice the size, diagonals rounded, edges crisp."""
+    p = np.pad(mask, 1, mode="wrap")
+    c, a, b, l, d = p[1:-1, 1:-1], p[:-2, 1:-1], p[1:-1, 2:], p[1:-1, :-2], p[2:, 1:-1]
+    e0 = np.where((a == l) & (a != d) & (l != b), a, c)
+    e1 = np.where((b == a) & (b != l) & (a != d), b, c)
+    e2 = np.where((l == d) & (l != b) & (d != a), l, c)
+    e3 = np.where((d == b) & (d != a) & (b != l), d, c)
+    out = np.empty((mask.shape[0] * 2, mask.shape[1] * 2), dtype=mask.dtype)
+    out[0::2, 0::2], out[0::2, 1::2], out[1::2, 0::2], out[1::2, 1::2] = e0, e1, e2, e3
+    return out
+
+
+def _grow_wrap(mask, texels, n):
+    """MASK (n x n, 0-1) grown by TEXELS game texels, wrapping with the tile."""
+    r = max(1, int(round(texels * n / 16)))
+    out = mask.copy()
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            out = np.maximum(out, np.roll(mask, (dy, dx), (0, 1)))
+    return out
+
+
+def _blur(mask, sigma):
+    """A gaussian blur on the torus, by FFT, so a softened mask still wraps with the tile."""
+    if sigma <= 0:
+        return mask
+    h, w = mask.shape
+    fy, fx = np.fft.fftfreq(h)[:, None], np.fft.fftfreq(w)[None, :]
+    return np.real(np.fft.ifft2(np.fft.fft2(mask) * np.exp(-2 * (np.pi * sigma) ** 2 * (fx ** 2 + fy ** 2))))
+
+
+def layer_region(game_derived, game_base):
+    """Where (16 x 16, 0-1) the game draws GAME_DERIVED's layer over GAME_BASE: the texels they differ in. When the
+    two share almost nothing (the game shifted or redrew the base under the layer, as for copper and lapis ore), the
+    texels whose colour lies outside the base's own."""
+    gd = np.asarray(game_derived.convert("RGB"), dtype=np.float64)
+    gb = np.asarray(game_base.convert("RGB"), dtype=np.float64)
+    differ = (gd != gb).any(-1).astype(np.float64)
+    if differ.mean() > 0.85:
+        dl, bl = _lab(gd.reshape(-1, 3)), _lab(gb.reshape(-1, 3))
+        differ = (_nearest_distance(dl, bl) > _spread(bl)).reshape(differ.shape).astype(np.float64)
+    return differ
+
+
+def layer_over(derived, base, game_derived, game_base, method="paint", key=None, follows=True, depth=None,
+               report=None):
+    """DERIVED's edition remade as BASE's edition with only DERIVED's layer on top (#504 layer graph).
+
+    The game draws many faces as another face plus a layer: an ore is stone plus ore, mossy bricks are bricks plus
+    moss, a grass side is dirt plus grass. Painted on their own, ours did not share their base, so a vein of iron sat
+    in a different stone from the stone around it. Here the base comes from our own BASE edition and only the layer
+    from our painting of DERIVED, where the game draws it (layer_region of GAME_DERIVED over GAME_BASE).
+
+    METHOD "paint" (ores, moss, grass, nylium): our painting's own version of the base material is learnt from its
+    texels where the game face is pure base, kept only where it also resembles BASE (so a misplaced vein is not
+    learnt as stone). The layer is whatever departs from it, within the game's layer region grown by a texel. With
+    KEY, an (r, g, b) hue (the purple of crying obsidian, gilded blackstone's gold), the layer is instead the texels
+    that lean toward that hue beyond the base's own lean. FOLLOWS says whether our painting keeps the game's layout
+    (a sheet painting does; a free tile does not): only then is its layer held to the game's region.
+    METHOD "region" (podzol's and mycelium's top band, states of one block): our painting is kept exactly where the
+    game's layer is, softened at its edge, for a layer too close to the base in colour for "paint" to find.
+    METHOD "shade" (cracks): the layer is the game's own change of lightness, deepened by DEPTH (1.6), scaled up
+    crisply (EPX) and laid over BASE: a crack is a darker line in the same material, which no colour test finds.
+    METHOD "tint" (coarse dirt's pebbles, rooted dirt's roots, a suspicious block's buried find): as "shade", but the
+    game's whole change of colour (lightness as a ratio, hue as a shift, DEPTH 1.0), for a layer our painting lost.
+    METHOD "same": the game draws the two alike, so BASE's edition is DERIVED's.
+    Returns an RGB image at BASE's size."""
+    b = np.asarray(base.convert("RGB"), dtype=np.float64)
+    n = b.shape[0]
+    if method == "same":
+        if report is not None:
+            report.update(method="same")
+        return Image.fromarray(b.astype(np.uint8), "RGB")
+    gd = np.asarray(game_derived.convert("RGB"), dtype=np.float64)
+    gb = np.asarray(game_base.convert("RGB"), dtype=np.float64)
+    g = gd.shape[0]
+    differ = layer_region(game_derived, game_base)
+    region = np.asarray(Image.fromarray((differ * 255).astype(np.uint8)).resize((n, n), Image.NEAREST)) / 255.0
+    if method in ("shade", "tint"):
+        gdl, gbl = _lab(gd), _lab(gb)
+        step = (1.6 if method == "shade" else 1.0) if depth is None else depth
+        ratio = ((gdl[..., 0] + 5) / (gbl[..., 0] + 5)) ** step
+        shift = (gdl[..., 1:] - gbl[..., 1:]) * step if method == "tint" else np.zeros((g, g, 2))
+        change = np.concatenate([ratio[..., None], shift], -1) * differ[..., None] + \
+            np.array([1.0, 0.0, 0.0]) * (1 - differ[..., None])
+        # One label per distinct change, scaled up by EPX: the change keeps the game's crisp shapes, rounded at
+        # diagonals, and its channels stay together.
+        keys, labels = np.unique(np.round(change * np.array([64, 1, 1])).reshape(-1, 3), axis=0, return_inverse=True)
+        labels = labels.reshape(g, g)
+        while labels.shape[0] < n:
+            labels = _epx(labels)
+        labels = np.asarray(Image.fromarray(labels.astype(np.int32)).resize((n, n), Image.NEAREST))
+        change = keys[labels] / np.array([64, 1, 1])
+        change = np.stack([_blur(change[..., c] - (c == 0), n / 320) + (c == 0) for c in range(3)], -1)
+        lab = _lab(b)
+        out = _rgb(np.concatenate([lab[..., :1] * change[..., :1], lab[..., 1:] + change[..., 1:]], -1))
+        if report is not None:
+            report.update(method=method, changed=round(float(
+                ((np.abs(change[..., 0] - 1) > 0.03) | (np.abs(change[..., 1:]) > 2).any(-1)).mean()), 3))
+        return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), "RGB")
+    d = np.asarray(derived.convert("RGB").resize((n, n), Image.LANCZOS), dtype=np.float64)
+    if method == "region":
+        m = np.clip(_blur(region, n / 128), 0, 1)
+        out = b * (1 - m[..., None]) + d * m[..., None]
+        if report is not None:
+            report.update(method="region", layer=round(float(m.mean()), 3))
+        return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), "RGB")
+    # The layer is found at no more than 128 px (colour tests are costly at 512) and its mask scaled to the edition.
+    s = min(n, 128)
+    small = lambda a: np.asarray(Image.fromarray(a.astype(np.uint8)).resize((s, s), Image.BOX), dtype=np.float64)
+    dl, bl = _lab(small(d).reshape(-1, 3)), _lab(small(b).reshape(-1, 3))
+    zone = np.asarray(Image.fromarray((differ * 255).astype(np.uint8)).resize((s, s), Image.NEAREST)) / 255.0
+    if key is not None:
+        aim = _lab(np.array(key, dtype=np.float64))[1:]
+        aim = aim / (np.linalg.norm(aim) + 1e-6)
+        lean, base_lean = dl[:, 1:] @ aim, bl[:, 1:] @ aim
+        far = np.clip((lean - float(np.percentile(base_lean, 99))) / max(float(np.std(base_lean)) * 2, 3.0), 0, 1)
+    else:
+        own = dl[(1 - _grow_wrap(zone, 1, s)).ravel() > 0.5]
+        if len(own) >= 64:  # keep only what also resembles our base: a vein in the pure region is not stone
+            own = own[_nearest_distance(own, bl) <= 3 * _spread(bl)]
+        if len(own) < 64:
+            own = bl
+        far = np.clip((_nearest_distance(dl, own) - _spread(own)) / _spread(own), 0, 1)
+    far = far.reshape(s, s)
+    if follows:
+        far = far * _grow_wrap(zone, 1, s)
+    far = np.asarray(Image.fromarray((far * 255).astype(np.uint8)).resize((n, n), Image.BILINEAR)) / 255.0
+    m = np.clip(_blur(far, n / 90), 0, 1)
+    out = b * (1 - m[..., None]) + d * m[..., None]
+    if report is not None:
+        report.update(method="paint" if key is None else "key", layer=round(float(m.mean()), 3))
+    return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), "RGB")
+
+
 def sway_frames(still, seed, frames=32, band=0.25, shift=1.0, lift=0.25, slant=(1, 1), wobble=0.08, blur=0.035):
     """Frames of a gust of wind crossing a face of blades (a grass top), wrapping with the tile (#504).
 
