@@ -5,6 +5,7 @@ and a silhouette is only the outline of a game texture's alpha channel, so no th
 request (mod art whose UV layout must survive) enlarges the mod's own texture, and says so in its source log.
 """
 import re
+import zlib
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -290,6 +291,65 @@ def painted_cutout(master, source, band=1.0, limit=0.5, report=None, faces=None,
                       closed=int((~game & alpha).sum()), outside_band_changed=int(((alpha != game) & ~zone).sum()),
                       flags=flags)
     return alpha
+
+
+def _wrap_components(mask):
+    """(labels, count): the 4-connected regions of MASK on a torus. A tiling face continues past each edge on the
+    opposite one, so a crystal the edge cuts is one region."""
+    h, w = mask.shape
+    labels = np.zeros((h, w), np.int32)
+    count = 0
+    for y, x in zip(*np.nonzero(mask)):
+        if labels[y, x]:
+            continue
+        count += 1
+        labels[y, x] = count
+        stack = [(y, x)]
+        while stack:
+            cy, cx = stack.pop()
+            for ny, nx in (((cy + 1) % h, cx), ((cy - 1) % h, cx), (cy, (cx + 1) % w), (cy, (cx - 1) % w)):
+                if mask[ny, nx] and not labels[ny, nx]:
+                    labels[ny, nx] = count
+                    stack.append((ny, nx))
+    return labels, count
+
+
+def glow_frames(still, seed, frames=16, amplitude=0.16, lo=45, hi=97, groups=None, min_group=1, wave=0.0,
+                heat=0.35):
+    """A glow made from a painted still, for a face the game keeps still (#504 glow trial): FRAMES images, nothing
+    painted and nothing taken from another pack.
+
+    Only light texels move: each texel's weight rises from the LO to the HI percentile of the face's own luminance, so
+    dark mortar and shadow stay byte-identical. With GROUPS (a luminance percentile), the light falls into regions
+    (a glowstone's crystals) that each pulse on their own phase, drawn from SEED; regions under MIN_GROUP texels (light
+    specks in the mortar) stay still. WAVE adds a phase that travels across the face. Regions and the wave both wrap
+    with the tile, so neighbouring blocks join without a seam. A texel brightens toward a hotter, whiter light (HEAT)
+    and dims toward its own shade, by up to AMPLITUDE."""
+    rgba = np.asarray(still.convert("RGBA"), dtype=np.float64)
+    rgb, alpha = rgba[..., :3], rgba[..., 3:]
+    h, w = rgb.shape[:2]
+    lum = rgb @ np.array([0.299, 0.587, 0.114])
+    low, high = np.percentile(lum, lo), np.percentile(lum, hi)
+    weight = np.clip((lum - low) / max(high - low, 1e-6), 0, 1) ** 1.2
+    phase = np.zeros((h, w))
+    if groups is not None:
+        labels, count = _wrap_components(lum > np.percentile(lum, groups))
+        sizes = np.bincount(labels.ravel(), minlength=count + 1)
+        weight = np.where((labels > 0) & (sizes[labels] >= min_group), weight, 0.0)
+        rng = np.random.default_rng(zlib.crc32(seed.encode("utf-8")))
+        phase = rng.random(count + 1)[labels]
+    if wave:
+        yy, xx = np.mgrid[0:h, 0:w]
+        phase = phase + wave * (np.sin(2 * np.pi * xx / w) + np.sin(2 * np.pi * (yy / h + 0.25))) / 4
+    hot = rgb + (255 - rgb) * np.array([1.0, 0.9, 0.6]) * heat
+    out = []
+    for k in range(frames):
+        a = amplitude * np.sin(2 * np.pi * (k / frames + phase)) * weight
+        up, down = np.clip(a, 0, None)[..., None], np.clip(-a, 0, None)[..., None]
+        frame = rgb + (hot - rgb) * up * 2.2 - rgb * down * 0.9
+        frame = np.where(weight[..., None] > 0, np.clip(np.round(frame), 0, 255), rgb)
+        out.append(Image.fromarray(np.dstack([frame, alpha]).astype(np.uint8), "RGBA"))
+    return out
 
 
 def cutout_edition(master, alpha, size, sharpen=True):

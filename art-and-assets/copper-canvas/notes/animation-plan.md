@@ -100,6 +100,26 @@ PureBDcraft's frames are not a source: it stays local and is never traced, edite
 - **Paid frame sheets with no game frames to follow**, for real movement (soul sand drift, nylium, the jukebox). That
   is untested: every sheet so far followed game frames.
 
+**Glow trial 1 (owner: "Try the glow", Dec 25).** It ships as its own add-on, `Copper-and-Canvas-64x-Glow-Trial-1.zip`,
+to place above the main pack, so it can be switched off to compare. Built by `pack OUT --glow-addon` from `GLOW` and
+`guides.glow_frames`, with no paint requests:
+
+- **What it moves.** Only light texels move: each texel's weight rises from a low to a high percentile of the face's
+  own luminance. Dark mortar and shadow stay byte-identical. Peaks lean toward a hotter, whiter light; troughs dim
+  toward the texel's own shade.
+- **Glowstone.** The crystals are regions of the light. Each pulses on its own phase, seeded from the texture name,
+  so the block shimmers rather than blinks. Light specks under 12 texels in the mortar stay still. 16 frames, 3
+  ticks each, blended (2.4 s).
+- **Redstone block.** A wave of light travels over its brighter patches; its dark heart stays still. 16 frames, 5
+  ticks each, blended (4 s).
+- **Seams.** Regions and the wave wrap with the tile: a crystal the edge cuts is one region, and the wave has whole
+  periods across the face. In game, 2 × 2 walls show no seams.
+- **`.mcmeta`.** Ours, the first the pack writes rather than copies: `frametime` plus `interpolate: true`.
+- **Strength.** The first in-game pass (amplitude 0.16 each) was too faint on the redstone block: a mean change of
+  1.7 levels against glowstone's 4.7. It was raised to 0.22 for glowstone and 0.30 for redstone.
+- **The still.** `still_edition` makes the still exactly as the main pack does. The refactor that shares it gave
+  byte-identical output on eight reference textures, one for each finishing branch.
+
 ## Three methods
 
 **1. Fixed light (one painting, frames composed locally).** For textures whose shape stays put while light or colour

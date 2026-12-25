@@ -1600,6 +1600,12 @@ def identical(one, other):
 # Adopted by the owner after the #504 pilot (McBotty against five walls, Dec 25): the flour loses the guide-ground band
 # under its pile, the skeleton horse's bones keep their painted edges. Always on.
 CUTOUT_ADOPTED = {"create:item/wheat_flour", "minecraft:entity/horse/horse_skeleton"}
+# Faces the game keeps still, made to glow from their painted stills (guides.glow_frames; pack --glow-addon writes them
+# as a trial add-on, #504). Nothing is painted or taken from another pack; the .mcmeta is our own. Glowstone: each
+# crystal pulses on its own phase (16 frames, 3 ticks each, blended: 2.4 s). Redstone block: a slow wave of light
+# across its brighter patches (16 frames, 5 ticks: 4 s).
+GLOW = {"minecraft:block/glowstone": dict(lo=45, hi=97, groups=45, min_group=12, amplitude=0.22, frametime=3),
+        "minecraft:block/redstone_block": dict(lo=25, hi=98, wave=1.0, amplitude=0.30, heat=0.35, frametime=5)}
 # Texel boxes that keep the game's alpha inside a painted cutout. The skeleton horse's muzzle box (upper_mouth, UV
 # 0,25-18,35): its painting fills the side's enclosed hole with a dark recess, closed 43% (under the 50% guard; the
 # mirror hole, 56%, was reverted), which showed in game as a rust patch where the game sees through (#504, Dec 25).
@@ -1904,6 +1910,56 @@ def write_alternates(out, size, library, sources, path=ALTERNATES):
     return written, names
 
 
+def still_edition(resource, record, path, library, sources, size, variants):
+    """A still texture's edition as the main pack writes it: its painting (or its family's, for a variant), colour
+    fixes, the edition at SIZE, and the per-texture finishes."""
+    source = sources.image(resource)
+    drawn = Image.open(path)
+    if resource in variants:  # a near-identical state shares its family's painting except where it differs
+        base, differ = variants[resource]
+        drawn = guides.compose_variant(Image.open(library.master_path(base)), drawn, differ)
+    drawn = colour_fixed(resource, drawn, source)
+    # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
+    width = source.width * size // 16
+    if "gui/title/background/" in resource:
+        width = 512 if size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
+    image = edition(drawn, record, width, source, resource)
+    if resource in FRINGE_FIX:
+        image = guides.despill(image, rounds=16, mask=guides.guide_pink)
+    if resource in MARKS:
+        image = guides.keep_marks(image, source, MARKS[resource])
+    if resource in GREY_OVERLAYS:  # the game multiplies the cracks over the block, so they carry no colour
+        alpha = image.getchannel("A") if image.mode == "RGBA" else None
+        image = image.convert("L").convert("RGB")
+        if alpha is not None:
+            image.putalpha(alpha)
+    return image
+
+
+def write_glow(out, size, library, sources, variants):
+    """The glow trial's textures (GLOW): each still's edition made to glow (guides.glow_frames), stacked as a strip,
+    with an .mcmeta of our own (the game keeps these faces still, so it has none to copy). Returns the count."""
+    written = 0
+    for resource, spec in GLOW.items():
+        path = library.master_path(resource)
+        if not path.is_file() or not sources.has(resource) or animated(resource, sources):
+            continue
+        record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        still = still_edition(resource, record, path, library, sources, size, variants)
+        frames = guides.glow_frames(still, resource, **{k: v for k, v in spec.items() if k != "frametime"})
+        width, height = still.size
+        strip = Image.new("RGBA", (width, height * len(frames)))
+        for n, frame in enumerate(frames):
+            strip.paste(frame, (0, n * height))
+        target = out / Sources.entry(resource)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        strip.save(target)
+        meta = {"animation": {"frametime": spec.get("frametime", 3), "interpolate": True}}
+        (out / (Sources.entry(resource) + ".mcmeta")).write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        written += 1
+    return written
+
+
 def pack(args):
     library, sources = canvas.Library(), Sources()
     out = Path(args.out)
@@ -1920,6 +1976,15 @@ def pack(args):
                                                     indent=2), encoding="utf-8")
         print(f"{alternates} weighted alternatives at {args.size} px in {out}")
         return 0
+    if getattr(args, "glow_addon", False):
+        # A trial: glow for faces the game keeps still, as its own small pack above the main one, so the owner can
+        # switch it off and compare (#504).
+        written = write_glow(out, args.size, library, sources, variants)
+        description = f"Copper & Canvas {args.name}: glow trial add-on ({args.size}x), above Copper & Canvas"
+        (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
+                                                    indent=2), encoding="utf-8")
+        print(f"{written} glowing textures at {args.size} px in {out}")
+        return 0
     leave_out = alternate_names()  # they belong to the add-on
     for record, path in masters(library, args.only):
         resource = record["resource"]
@@ -1933,26 +1998,7 @@ def pack(args):
             # Only textures the game draws, and only still ones: an animated texture keeps the game's own frames.
             skipped.append(resource)
             continue
-        source = sources.image(resource)
-        drawn = Image.open(path)
-        if resource in variants:  # a near-identical state shares its family's painting except where it differs
-            base, differ = variants[resource]
-            drawn = guides.compose_variant(Image.open(library.master_path(base)), drawn, differ)
-        drawn = colour_fixed(resource, drawn, source)
-        # A texture keeps its proportion to the game's own: a 32-pixel atlas is twice an ordinary face.
-        width = source.width * args.size // 16
-        if "gui/title/background/" in resource:
-            width = 512 if args.size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
-        image = edition(drawn, record, width, source, resource)
-        if resource in FRINGE_FIX:
-            image = guides.despill(image, rounds=16, mask=guides.guide_pink)
-        if resource in MARKS:
-            image = guides.keep_marks(image, source, MARKS[resource])
-        if resource in GREY_OVERLAYS:  # the game multiplies the cracks over the block, so they carry no colour
-            alpha = image.getchannel("A") if image.mode == "RGBA" else None
-            image = image.convert("L").convert("RGB")
-            if alpha is not None:
-                image.putalpha(alpha)
+        image = still_edition(resource, record, path, library, sources, args.size, variants)
         target = out / Sources.entry(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
@@ -2257,6 +2303,8 @@ def main(argv=None):
     p.add_argument("--only", nargs="+")
     p.add_argument("--name", default="pilot")
     p.add_argument("--no-variants", action="store_true", help="paint each near-identical variant from its own master")
+    p.add_argument("--glow-addon", action="store_true", help="instead: write only the glow trial (GLOW), faces the "
+                   "game keeps still made to glow from their painted stills, as an add-on pack to place above the main one")
     p.add_argument("--alternates-addon", action="store_true", help="instead: write only the weighted alternatives of "
                    "alternates.json, with their models and blockstates, as an add-on pack to place above the main one")
     p.add_argument("--zip", metavar="FILE", help="also write the finished pack as this resource-pack ZIP")

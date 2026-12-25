@@ -2262,7 +2262,7 @@ minecraft:block/glass,blocks,custom,False,painted,,True,True,True,True,False,Fal
 minecraft:block/glass_pane_top,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,a94d229983e50bbd73223067648a01728a609d32a07dd822825067397ee35308
 minecraft:block/glow_item_frame,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,7214d0e88b90dfd81f45f75d052890959c4f424de444791ebf8c5e9a338d6672
 minecraft:block/glow_lichen,blocks,custom,False,painted,,True,False,False,False,False,False,True,True,False,False,0,8bd3c356693809e4617f722ce56b78203ab95e4f577b721762c5cc1b94bf8844
-minecraft:block/glowstone,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,34f38d6888be51dacc1d2afcb792f0722f4ce9ebd4de8feee6e1308779768bf0
+minecraft:block/glowstone,blocks,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,34f38d6888be51dacc1d2afcb792f0722f4ce9ebd4de8feee6e1308779768bf0
 minecraft:block/gold_block,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,0cf20af7a987def2b45442fa097b3a1452d1c0a06dae58a81063d6a40838d23e
 minecraft:block/gold_ore,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,af8d7b570ac2b3e3ff3107da2ff6f0ebcb75b9aae0daae8eeb810b74d6b54053
 minecraft:block/granite,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,6d736405a6f8488b371d19426696d370b8f619ed3f5ff419d52ba168547d06a2
@@ -2592,7 +2592,7 @@ minecraft:block/red_stained_glass_pane_top,blocks,custom,False,inherited,minecra
 minecraft:block/red_terracotta,blocks,custom,False,inherited,minecraft:block/white_terracotta,True,True,True,False,False,False,False,False,True,False,0,e1601231c1040ddb961739bba2a550ce4f04e03bba07c5902eb0389fb0e5bd46
 minecraft:block/red_tulip,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,69abcf0627657cf11f949fda5c9e7f9a21ba001e26720ea0079a5b4b6ef499a5
 minecraft:block/red_wool,blocks,custom,False,inherited,minecraft:block/white_wool,True,True,True,False,False,False,False,False,True,False,0,1112868b22e64bbc8ec342a415193e53a9e3e1ccbcc760382796e80137c4ecf4
-minecraft:block/redstone_block,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,f5ac78c29a347f0fad1649a5a68692ae2202b99797b027aa246c6d0e55fdcf22
+minecraft:block/redstone_block,blocks,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,f5ac78c29a347f0fad1649a5a68692ae2202b99797b027aa246c6d0e55fdcf22
 minecraft:block/redstone_dust_dot,blocks,custom,False,painted,,True,True,False,False,False,False,True,True,False,False,0,f9b3ff5fe29499d2c061fa5a21a5f52aadb593a54c45ddc33523fb5051bbb6ff
 minecraft:block/redstone_dust_line0,blocks,custom,False,painted,,True,True,False,False,False,False,True,True,False,False,0,59ff948b93f963400213461e7b26b9ea7798f95030e7bcfa733fea90559c63b7
 minecraft:block/redstone_dust_line1,blocks,custom,False,painted,,True,True,False,False,False,False,True,True,False,False,0,8df4b556897189184a06a49b4bad1233db70f6d1e47ae0220e23725f7daef1ca

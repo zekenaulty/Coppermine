@@ -1132,6 +1132,26 @@ class PlanTest(unittest.TestCase):
         self.assertFalse(cut[68, 68])  # the game's hole is kept
         self.assertEqual([f["kind"] for f in report["flags"]], ["opening mostly closed"])
 
+    def test_a_glow_moves_only_the_light_and_wraps_with_the_tile(self):
+        import numpy as np
+        from art import canvas_guides
+        rgb = np.full((32, 32, 3), 60.0)  # dark mortar
+        rgb[8:16, 8:16] = (250, 210, 90)  # a crystal inside the face
+        rgb[20:26, 28:32] = rgb[20:26, 0:3] = (245, 205, 85)  # a crystal the right edge cuts, continued at the left
+        rgb[2, 2] = (240, 200, 80)  # a light speck in the mortar
+        still = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+        frames = canvas_guides.glow_frames(still, "test:block/crystals", frames=8, groups=60, min_group=4)
+        self.assertEqual(len(frames), 8)
+        arrays = [np.asarray(f.convert("RGB")).astype(int) for f in frames]
+        base = np.asarray(still).astype(int)
+        for a in arrays:
+            self.assertTrue((a[0:6, 20:28] == base[0:6, 20:28]).all())  # mortar stays byte-identical
+            self.assertTrue((a[2, 2] == base[2, 2]).all())  # so does a speck under MIN_GROUP
+            self.assertTrue((a[22, 31] == a[22, 0]).all())  # one crystal across the seam: one phase
+        self.assertGreater(max(abs(a[12, 12] - base[12, 12]).sum() for a in arrays), 20)  # the crystal glows
+        again = canvas_guides.glow_frames(still, "test:block/crystals", frames=8, groups=60, min_group=4)
+        self.assertTrue(all(x.tobytes() == y.tobytes() for x, y in zip(frames, again)))  # the same every build
+
     def test_a_kept_box_holds_the_games_alpha_in_a_painted_cutout(self):
         import numpy as np
         from art import canvas_guides

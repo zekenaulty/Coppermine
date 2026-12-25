@@ -600,6 +600,34 @@
       "notes": [
         "The rust patch was the muzzle box's closed pixels (proved by the diagnostic colours), fixed by keeping the game's alpha there. canvas-test8-muzzle-STALE-* is not evidence: the client had the old copy."
       ]
+    },
+    {
+      "id": "glow-trial-dec25",
+      "class": "procedural animation for a face the game keeps still",
+      "textures": [
+        "minecraft:block/glowstone",
+        "minecraft:block/redstone_block"
+      ],
+      "editions": [
+        "canvas-64-glow-trial"
+      ],
+      "captures": [
+        {
+          "dir": "canvas-glow-trial",
+          "glob": "glow-*",
+          "pack": "Test 8 + glow trial, amplitude 0.16 each",
+          "stage": "first pass"
+        },
+        {
+          "dir": "canvas-glow-trial2",
+          "glob": "glow-*",
+          "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+          "stage": "delivered"
+        }
+      ],
+      "gaps": [
+        "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge"
+      ]
     }
   ]
 }

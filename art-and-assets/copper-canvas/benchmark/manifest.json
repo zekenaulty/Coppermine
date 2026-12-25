@@ -1,6 +1,6 @@
 {
  "set": "visual-qa",
- "updated": "2026-12-25T12:09:36",
+ "updated": "2026-12-25T12:37:01",
  "root": "private library: benchmark/visual-qa",
  "packs": {
   "canvas-64-test5": {
@@ -15989,6 +15989,594 @@
    "view": "undead-horses-oblique-magenta",
    "wall": "2026-12-25T12:07:59",
    "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "texture": "minecraft:block/glowstone",
+   "label": "game",
+   "kind": "game art",
+   "file": "glow-trial-dec25/minecraft/block/glowstone/game.png",
+   "sha256": "f0550cd2e2a5a338ce72e0580996234a1ca7228586a12ba22e658ad08b90a981"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "texture": "minecraft:block/glowstone",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "glow-trial-dec25/minecraft/block/glowstone/v1-live.png",
+   "sha256": "34f38d6888be51dacc1d2afcb792f0722f4ce9ebd4de8feee6e1308779768bf0",
+   "source": "masters/minecraft/block/glowstone.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T15:33:00",
+   "job": "20b8b162056302428fb44153e6bd2354884cd16e0abcb8946a555351d130141b",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T12:35:55",
+     "note": "glow trial 1 add-on (procedural glow from the painted still, own .mcmeta): glowstone crystals pulse on their own phases,"
+    }
+   ]
+  },
+  {
+   "case": "glow-trial-dec25",
+   "texture": "minecraft:block/redstone_block",
+   "label": "game",
+   "kind": "game art",
+   "file": "glow-trial-dec25/minecraft/block/redstone_block/game.png",
+   "sha256": "d329d33c0e4012eb99ba1eea2e03abe056755a0675d9fbcdb73a11dcd5609be1"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "texture": "minecraft:block/redstone_block",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "glow-trial-dec25/minecraft/block/redstone_block/v1-live.png",
+   "sha256": "f5ac78c29a347f0fad1649a5a68692ae2202b99797b027aa246c6d0e55fdcf22",
+   "source": "masters/minecraft/block/redstone_block.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T15:35:35",
+   "job": "1dabf85f551e63157c7b4929d74233de772503a3fa2b997829c5aa98a726c450",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T12:35:55",
+     "note": "glow trial 1 add-on (procedural glow from the painted still, own .mcmeta): glowstone crystals pulse on their own phases,"
+    }
+   ]
+  },
+  {
+   "case": "glow-trial-dec25",
+   "texture": "minecraft:block/glowstone",
+   "label": "packed-canvas-64-glow-trial",
+   "kind": "packed",
+   "file": "glow-trial-dec25/minecraft/block/glowstone/packed-canvas-64-glow-trial.png",
+   "sha256": "f4960b74e468b337ae7a96c7ae9b1ae1296b356072d582bf8932ed1d4395e80e",
+   "pack": null
+  },
+  {
+   "case": "glow-trial-dec25",
+   "texture": "minecraft:block/redstone_block",
+   "label": "packed-canvas-64-glow-trial",
+   "kind": "packed",
+   "file": "glow-trial-dec25/minecraft/block/redstone_block/packed-canvas-64-glow-trial.png",
+   "sha256": "2920a718507db39d792c0a727210efa680c1b5b451150e8d7522288e45d199f4",
+   "pack": null
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-left-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-left-f1.png",
+   "sha256": "aaa50b877ce1c7bbcd5697e181725f67dec65078e1b9b0a4760f20f6a7d2b952",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-left-f1",
+   "wall": "2026-12-25T12:32:44",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-left-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-left-f2.png",
+   "sha256": "4399f3df99baac9b537700f131b344e3ea98f52d6640dfd47fd730f1c19fb58a",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-left-f2",
+   "wall": "2026-12-25T12:32:47",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-left-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-left-f3.png",
+   "sha256": "666dc4638b609d6cbac967390d039578f5a2876e58aff0e905377bf2b1fc9384",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-left-f3",
+   "wall": "2026-12-25T12:32:48",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-left-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-left-f4.png",
+   "sha256": "d1bde4056b8a088b02b68fca9de62d442417cf6de0faaabb8f0ad19d22c74792",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-left-f4",
+   "wall": "2026-12-25T12:32:48",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-left-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-left-f5.png",
+   "sha256": "c2169f81ad23428f7e364d22028f1c0202240f97f091f593bfe9a234c42eb20a",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-left-f5",
+   "wall": "2026-12-25T12:32:49",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-left-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-left-f6.png",
+   "sha256": "c1c0b60607576208e9421118dc51cbc4fc770eac9bc181ca8448deb2bd20d047",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-left-f6",
+   "wall": "2026-12-25T12:32:49",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-right-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-right-f1.png",
+   "sha256": "8992dc06664fab658d7ff57512f215456732406e4d33a64bd5815ca3c398a7af",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-right-f1",
+   "wall": "2026-12-25T12:32:49",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-right-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-right-f2.png",
+   "sha256": "5dd9b2b724f7bacf054c2abe92b3b2c891b2c3c248fdf9f793d94b34eff02687",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-right-f2",
+   "wall": "2026-12-25T12:32:53",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-right-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-right-f3.png",
+   "sha256": "3dc069016dd39486ac7d2ea7feb42431e35e9c0b0ed24d4e2f1054b047ba00f6",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-right-f3",
+   "wall": "2026-12-25T12:32:54",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-right-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-right-f4.png",
+   "sha256": "d04541d7da43b27af6fd5f6060314f7e653ffb03536311a8b04c8656956d73ec",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-right-f4",
+   "wall": "2026-12-25T12:32:54",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-right-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-right-f5.png",
+   "sha256": "bed352eabaaf0d9ac7c4bf5a54803c6b285a71337b20436b53106949fe44890a",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-right-f5",
+   "wall": "2026-12-25T12:32:55",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-close-right-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-close-right-f6.png",
+   "sha256": "460f08fa28494b6610d75c7c6b4b5d1e533421424351382e3f92d4fc6306b1cb",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-close-right-f6",
+   "wall": "2026-12-25T12:32:55",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-front-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-front-f1.png",
+   "sha256": "8643bf9a3cb700c6af1d3950afccbfea05fe996d4d3253ed5247f9e38a8e3bd0",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-front-f1",
+   "wall": "2026-12-25T12:32:38",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-front-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-front-f2.png",
+   "sha256": "d4f98f408514be4eb5e2fa91ca8991abb71455e0df5f3b8f25019fcccdfe98cc",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-front-f2",
+   "wall": "2026-12-25T12:32:41",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-front-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-front-f3.png",
+   "sha256": "a87cf342d50cecd5cbb7c5a98d8ae83c61703dce5d3dfaee0504a2616eb38ba9",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-front-f3",
+   "wall": "2026-12-25T12:32:42",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-front-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-front-f4.png",
+   "sha256": "d9b4237631112ff5a4cd59bfb2d833a3d1530550180d4289088b56ce5d172fd9",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-front-f4",
+   "wall": "2026-12-25T12:32:42",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-front-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-front-f5.png",
+   "sha256": "309af09fe15644c145b65219e2ce20014a313afa086b6fa76de76941199077f7",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-front-f5",
+   "wall": "2026-12-25T12:32:43",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial/glow-front-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial/glow-front-f6.png",
+   "sha256": "bef925e3652fbde2a39c7a8ed5bda30cccdcfc2b08d856b9f9c3533bf2fab591",
+   "pack": "Test 8 + glow trial, amplitude 0.16 each",
+   "stage": "first pass",
+   "view": "glow-front-f6",
+   "wall": "2026-12-25T12:32:43",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f1.png",
+   "sha256": "a3590303026f692a0be01e7fb4506bc782111f1a9aa3fe57a762e0583a7b2de9",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f1",
+   "wall": "2026-12-25T12:35:55",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f2.png",
+   "sha256": "cc9338f90a87c6f5680931eebc343fe1d197b790220a81510b0e0e014b6e8a9b",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f2",
+   "wall": "2026-12-25T12:35:58",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f3.png",
+   "sha256": "8462bef2701f65accb55cbd82ef85055a77b78a0ebf38b43c46439c739064b24",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f3",
+   "wall": "2026-12-25T12:35:59",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f4.png",
+   "sha256": "6a6aabe688e4fbe4e07bc99d1e2b7a459dcb7f91b8010403ed254655070f2f0a",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f4",
+   "wall": "2026-12-25T12:35:59",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f5.png",
+   "sha256": "c3dcb16b914a82a6ce95bceb690371fd8788f227ebe4b377a3458018e9fe67a8",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f5",
+   "wall": "2026-12-25T12:36:00",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f6.png",
+   "sha256": "abceea9e1a770f4d1078dfd300c8ced2ffc7d946ed77e26ff430b40b7456d890",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f6",
+   "wall": "2026-12-25T12:36:00",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f7.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f7.png",
+   "sha256": "f22b06fa3c2fcfaec42259c143e799a79fc8b4856a95be364c4546b440dfce32",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f7",
+   "wall": "2026-12-25T12:36:01",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-left-f8.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-left-f8.png",
+   "sha256": "e3ede7b54493841ad53228579e3cee4665ce6db5f95893057bb064a1dea33c75",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-left-f8",
+   "wall": "2026-12-25T12:36:01",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f1.png",
+   "sha256": "f689a6192bd4d1e5ac94ec785c81f270ef5727d45249f39c382a806d8c31b26e",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f1",
+   "wall": "2026-12-25T12:36:02",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f2.png",
+   "sha256": "15e08af77b3fa1c5f99321506e200ab631fca062fa448d77b1f1c147378a47fd",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f2",
+   "wall": "2026-12-25T12:36:05",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f3.png",
+   "sha256": "d5202c82376e2384e8e29c1a4fa7e0cfef9e7b14d4afc377f47795ccad33b56d",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f3",
+   "wall": "2026-12-25T12:36:06",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f4.png",
+   "sha256": "7d32d4b8fa0c13fc34a1af039c7dfd301f8e39984e9adc550abf4846175c4bc7",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f4",
+   "wall": "2026-12-25T12:36:06",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f5.png",
+   "sha256": "3c7d1a5a74c37e36aa36a495dc2b28556312ee904de996da7729e5b6cc8e1775",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f5",
+   "wall": "2026-12-25T12:36:07",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f6.png",
+   "sha256": "a39a46a126d17b93f31a389295eff78725f968ead05d59b6daee09e407761033",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f6",
+   "wall": "2026-12-25T12:36:07",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f7.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f7.png",
+   "sha256": "3073562683480da715fc48e22338fe9648715775bed9be83d17e6854331d98d8",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f7",
+   "wall": "2026-12-25T12:36:08",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-close-right-f8.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-close-right-f8.png",
+   "sha256": "1f4e183910033f3187ff37c10abab4c0c7f7f4433d0e20fb071b1674ef144b83",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-close-right-f8",
+   "wall": "2026-12-25T12:36:08",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f1.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f1.png",
+   "sha256": "dc6b62bbad042558b01b9286746f082c1bc5200f17247788528c6b2c9398930b",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f1",
+   "wall": "2026-12-25T12:35:48",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f2.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f2.png",
+   "sha256": "ba9f308fd0fc4518c6c91bb8e407deb9c38dcc77460a11fc30bfe3ec4f9ee2f7",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f2",
+   "wall": "2026-12-25T12:35:51",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f3.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f3.png",
+   "sha256": "1806782daf7061b9e5a7408816bd3dffbdd9b1afc0b285cf236f6cccc3db0644",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f3",
+   "wall": "2026-12-25T12:35:52",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f4.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f4.png",
+   "sha256": "ead199203044c6d039defe418f2c527100cf0d4d8dea1734f983f9aebca26126",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f4",
+   "wall": "2026-12-25T12:35:52",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f5.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f5.png",
+   "sha256": "8e72002a1aa0d2f1d0f9bda7923a045afbdca3679ad925e22ee4e890a41939c9",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f5",
+   "wall": "2026-12-25T12:35:53",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f6.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f6.png",
+   "sha256": "d67213537b76811976ff79517f306b3ec8e76916fc53630d428c660923ea8837",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f6",
+   "wall": "2026-12-25T12:35:53",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f7.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f7.png",
+   "sha256": "4acf9f5e4be21f874337baaa36ec9d570e0df65871978ad19681e89a8b6c2aa5",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f7",
+   "wall": "2026-12-25T12:35:54",
+   "window": "1280x720"
+  },
+  {
+   "case": "glow-trial-dec25",
+   "label": "canvas-glow-trial2/glow-front-f8.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-glow-trial2/glow-front-f8.png",
+   "sha256": "aa1d97a5e6233f9d1aa5a1265c7acdb77f0d57c7cba5ea058a61d8490ad2f12a",
+   "pack": "Test 8 + Glow Trial 1 (glowstone 0.22, redstone 0.30)",
+   "stage": "delivered",
+   "view": "glow-front-f8",
+   "wall": "2026-12-25T12:35:54",
+   "window": "1280x720"
   }
  ],
  "gaps": {
@@ -16031,6 +16619,9 @@
   "cutout-pilot-dec25": [
    "no blind independent review of the candidates; flour, trapdoor and spyglass stay unresolved until one is run",
    "fire captured at four matched frames, not the full 32-step loop"
+  ],
+  "glow-trial-dec25": [
+   "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge"
   ]
  },
  "labels": "labels.json in the private folder (expected findings, kept from reviewers)"
