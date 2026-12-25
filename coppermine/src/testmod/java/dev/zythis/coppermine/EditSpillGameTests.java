@@ -100,18 +100,7 @@ public final class EditSpillGameTests {
     @GameTest(template = "test_room", timeoutTicks = 100)
     public static void movingALoadedBeltLeavesNoItemsBehind(GameTestHelper h) {
         var level = h.getLevel();
-        movesWithoutSpilling(h, at -> {
-            var start = at.west();
-            var end = at.east();
-            var shaft = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
-            level.setBlockAndUpdate(start, shaft);
-            level.setBlockAndUpdate(end, shaft);
-            BeltConnectorItem.createBelts(level, start, end);
-            var item = new TransportedItemStack(new ItemStack(Items.EMERALD, 5));
-            item.beltPosition = item.prevBeltPosition = 1.5f;
-            var belt = ((BeltBlockEntity) level.getBlockEntity(start)).getControllerBE();
-            belt.getInventory().addItem(item);
-        }, at -> riding(level, at.west()) + riding(level, at.east()) == 5);
+        movesWithoutSpilling(h, at -> belt(level, at.west(), at.east()), at -> riding(level, at.west()) + riding(level, at.east()) == 5);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 100)
@@ -169,5 +158,66 @@ public final class EditSpillGameTests {
                 && found.getFirst() instanceof ItemEntity item && item.getItem().is(AllBlocks.LARGE_WATER_WHEEL.asItem())
                 && item.getItem().getCount() == 1, "expected the broken wheel once, found " + found);
         }).thenSucceed();
+    }
+
+    /** The same wheel, with its hub inside the edit but left as it is: it still breaks, and still pays out once. */
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void cuttingIntoAWheelWhoseHubTheEditKeepsStillDropsItOnce(GameTestHelper h) {
+        var level = h.getLevel();
+        var hub = h.absolutePos(ORIGIN);
+        HydraulicRigGameTests.putWheel(level, hub, true, false);
+        h.startSequence().thenIdle(10).thenExecute(() -> {
+            h.assertTrue(wheel(level, hub), "the wheel was not built");
+            var session = EditSession.copy(level);
+            session.set(hub.offset(0, 1, 1), Blocks.STONE.defaultBlockState());
+            session.set(hub, level.getBlockState(hub));
+            session.commit();
+        }).thenIdle(10).thenExecute(() -> {
+            var found = drops(level, hub, hub);
+            h.assertTrue(!level.getBlockState(hub).is(AllBlocks.LARGE_WATER_WHEEL.get()) && found.size() == 1,
+                "expected the broken wheel once, found " + level.getBlockState(hub) + " and " + found);
+        }).thenSucceed();
+    }
+
+    /** One end of a belt replaced: its items go to the ground when the recorded blocks do not hold them, and only then. */
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void cuttingEitherEndOfALoadedBeltAccountsForItsItemsOnce(GameTestHelper h) {
+        var level = h.getLevel();
+        var start = h.absolutePos(ORIGIN).west();
+        var end = start.east(2);
+        belt(level, start, end);
+        h.startSequence().thenIdle(5).thenExecute(() -> {
+            var first = ((BeltBlockEntity) level.getBlockEntity(start)).getControllerBE().getBlockPos();
+            var last = first.equals(start) ? end : start;
+            var tail = EditSession.copy(level);
+            tail.set(last, Blocks.STONE.defaultBlockState());
+            tail.commit();
+            var found = drops(level, start, end);
+            h.assertTrue(found.stream().mapToInt(entity -> ((ItemEntity) entity).getItem().is(Items.EMERALD)
+                ? ((ItemEntity) entity).getItem().getCount() : 0).sum() == 5, "cutting the far end left " + found);
+            found.forEach(Entity::discard);
+            BlockPos.betweenClosed(start, end).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
+            drops(level, start, end).forEach(Entity::discard);
+            belt(level, start, end);
+        }).thenIdle(5).thenExecute(() -> {
+            var first = ((BeltBlockEntity) level.getBlockEntity(start)).getControllerBE().getBlockPos();
+            var session = EditSession.copy(level);
+            session.set(first, Blocks.STONE.defaultBlockState());
+            var edit = session.commit();
+            h.assertTrue(drops(level, start, end).stream().noneMatch(entity -> ((ItemEntity) entity).getItem().is(Items.EMERALD)),
+                "cutting the first segment dropped items that undo also holds");
+            h.assertTrue(edit.changes().getFirst().beforeData().getCompound("Inventory").getList("Items", 10).size() == 1,
+                "the undo record lost the belt's items: " + edit.changes().getFirst().beforeData());
+        }).thenSucceed();
+    }
+
+    private static void belt(ServerLevel level, BlockPos start, BlockPos end) {
+        var shaft = AllBlocks.SHAFT.getDefaultState().setValue(BlockStateProperties.AXIS, Direction.Axis.Z);
+        level.setBlockAndUpdate(start, shaft);
+        level.setBlockAndUpdate(end, shaft);
+        BeltConnectorItem.createBelts(level, start, end);
+        var item = new TransportedItemStack(new ItemStack(Items.EMERALD, 5));
+        item.beltPosition = item.prevBeltPosition = 1.5f;
+        ((BeltBlockEntity) level.getBlockEntity(start)).getControllerBE().getInventory().addItem(item);
     }
 }

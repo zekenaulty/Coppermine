@@ -363,6 +363,21 @@ final class HomeRelocation {
         carryPlayers(level, record.owner, box(record.targetMin(), record.targetMax()), back);
     }
 
+    /**
+     * What already stops this base from moving, asked before the long destination search. The move asks again.
+     * A base that is not fully loaded yet is left to that later check.
+     */
+    static Optional<String> refusalBeforeSearch(ServerLevel level, UUID owner, BlockPos min, BlockPos max) {
+        for (var pos : chunks(min, max))
+            if (level.getChunkSource().getChunkNow(pos.x, pos.z) == null || !level.areEntitiesLoaded(pos.toLong())) return Optional.empty();
+        var site = box(min, max);
+        return golems(level, site)
+            .or(() -> level.players().stream().anyMatch(p -> site.contains(p.position()) && !HubContent.owner(p).equals(owner))
+                ? Optional.of("another team's player is inside the base") : Optional.empty())
+            .or(() -> HomeLinks.refusal(level, min, max))
+            .or(() -> HomeClaimTransfer.forceLoaded(level, min, max));
+    }
+
     private static Optional<String> refusal(ServerLevel level, Record record) {
         var owner = record.owner;
         var source = box(record.min, record.max);

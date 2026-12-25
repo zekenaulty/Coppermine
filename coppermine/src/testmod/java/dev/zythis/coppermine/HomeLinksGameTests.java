@@ -41,6 +41,9 @@ public final class HomeLinksGameTests {
                 && level.getBlockState(copy).is(Blocks.DIAMOND_BLOCK)
                 && !HomeRelocation.hasRecord(level.getServer(), owner),
             "a split pair modified a site or published a move");
+        h.assertTrue(HomeRelocation.refusalBeforeSearch(level, owner, a, b.west()).filter(m -> m.contains("unlink")).isPresent()
+                && HomeRelocation.refusalBeforeSearch(level, owner, a, b).isEmpty(),
+            "the check before searching disagreed with the move about a split pair");
         paired(h, a, b);
         h.assertTrue(HomeClone.cloneBlocks(level, a, b, a, copy).isEmpty(), "complete pair refused");
         paired(h, a, b);
