@@ -12,10 +12,10 @@ index c9087b6..026c747 100644
              AbstractContainerMenu menu = containerScreen.getMenu();
 diff --git a/src/main/java/io/github/campione01/mineclientbridge/JeiControls.java b/src/main/java/io/github/campione01/mineclientbridge/JeiControls.java
 new file mode 100644
-index 0000000..3629a7d
+index 0000000..0f18aaa
 --- /dev/null
 +++ b/src/main/java/io/github/campione01/mineclientbridge/JeiControls.java
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,140 @@
 +package io.github.campione01.mineclientbridge;
 +
 +import com.google.gson.JsonArray;
@@ -48,7 +48,9 @@ index 0000000..3629a7d
 +        }
 +        JsonObject jei = new JsonObject();
 +        JsonArray controls = new JsonArray();
++        JsonArray shown = new JsonArray();
 +        jei.add("controls", controls);
++        jei.add("recipes", shown);
 +        obj.add("jei", jei);
 +        try {
 +            Object parent = field(screen, "parentScreen");
@@ -64,14 +66,14 @@ index 0000000..3629a7d
 +            Object viewport = field(layouts, "viewport");
 +            jei.addProperty("recipes_total", recipes.size());
 +            for (Object recipe : recipes.subList(0, Math.min(recipes.size(), MAX_RECIPES))) {
-+                describeRecipe(recipe, viewport, controls);
++                describeRecipe(recipe, viewport, controls, shown);
 +            }
 +        } catch (ReflectiveOperationException | RuntimeException e) {
 +            jei.addProperty("error", e.toString());
 +        }
 +    }
 +
-+    private static void describeRecipe(Object entry, Object viewport, JsonArray controls)
++    private static void describeRecipe(Object entry, Object viewport, JsonArray controls, JsonArray shown)
 +            throws ReflectiveOperationException {
 +        Object layout = call(entry, "getRecipeLayout");
 +        Object recipe = call(layout, "getRecipe");
@@ -94,6 +96,7 @@ index 0000000..3629a7d
 +        context.add("outputs", outputs);
 +        Rect2i area = (Rect2i) call(layout, "getRect");
 +        context.add("bounds", bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
++        shown.add(context); // Pages of notes have no buttons, so their category is only here.
 +
 +        Object transfer = field(entry, "transferButton");
 +        for (Object button : (List<?>) field(entry, "buttons")) {

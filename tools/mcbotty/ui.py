@@ -212,7 +212,7 @@ class Session:
         time.sleep(2)
         if self.screen_class().endswith("ConfirmScreen"):
             self.click("world", "Yes")
-        self.wait_for("world", lambda s: s["in_world"] and not s["screen"].get("present"), timeout=600)
+        self.wait_for("world", lambda s: s.get("in_world") and not s["screen"].get("present"), timeout=600)
 
     def chat_mark(self):
         """A place in the client's log; chat_since(mark) returns the chat lines written after it."""

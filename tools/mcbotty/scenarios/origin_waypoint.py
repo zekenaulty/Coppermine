@@ -80,7 +80,7 @@ def join_latest(session):
     session.act("join", "mouse", "click", "--x", screen.get("gui_width", 640) // 2, "--y", 68)
     time.sleep(0.8)
     session.click("join", "Play Selected World")
-    session.wait_for("join", lambda s: s["in_world"] and not s["screen"].get("present"), timeout=600)
+    session.wait_for("join", lambda s: s.get("in_world") and not s["screen"].get("present"), timeout=600)
 
 
 def make(session, report):

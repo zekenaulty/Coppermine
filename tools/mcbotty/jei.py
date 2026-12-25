@@ -29,6 +29,14 @@ def report(session):
     return screen["jei"]
 
 
+def categories(session):
+    """The categories of the recipes on JEI's screen. Pages of notes have no buttons, so find() can't tell theirs."""
+    shown = (report(session) or {"recipes": []}).get("recipes")
+    if shown is None:
+        raise SystemExit("this bridge doesn't list JEI's recipes; rebuild it with the current bridge/jei-controls.patch")
+    return {recipe["category"] for recipe in shown}
+
+
 def find(session, role, recipe=None, output=None, category=None):
     """Visible controls with this role and recipe context, as {"state", "matches"}. Hidden ones count as absent."""
     def fits(control):
