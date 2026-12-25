@@ -319,4 +319,49 @@ public final class CompressedFuelGameTests {
         }
         h.succeed();
     }
+
+    /** Stock a companion packed itself is ordinary compressed stock: it fuels a furnace and pays for gear (#379). */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void stockACompanionPackedFuelsAFurnaceAndPaysForGear(GameTestHelper h) {
+        var kit = CompanionContent.TYPE.get().create(h.getLevel()).workshop();
+        // 81 of each: nine storage blocks, then one compressed block.
+        var loose = new Item[] {Items.COAL, Items.COPPER_INGOT};
+        for (int i = 0; i < loose.length; i++) {
+            kit.cargo.setStackInSlot(2 * i, new ItemStack(loose[i], 64));
+            kit.cargo.setStackInSlot(2 * i + 1, new ItemStack(loose[i], 17));
+        }
+        int turns = 0;
+        while (CompanionLogistics.compress(kit)) h.assertTrue(++turns <= 4, "the companion packed more than four batches");
+        var dest = new ProjectTableGameTests.Bench(h).table;
+        while (CompanionLogistics.unload(kit, dest)) h.assertTrue(++turns <= 8, "the companion never finished unloading");
+        var coal = take(h, dest, block(Items.COAL_BLOCK, 1));
+        var copper = take(h, dest, block(Items.COPPER_BLOCK, 1));
+
+        // A hopper loads the coal, and it burns as nine coal blocks.
+        var kiln = Kiln.at(h, new BlockPos(6, 2, 6), Blocks.FURNACE, Items.RAW_IRON);
+        h.assertTrue(HopperBlockEntity.addItem(null, kiln.furnace, coal, Direction.NORTH).isEmpty(), "a hopper refused the companion's coal");
+        for (int n = 1; n <= 9; n++) {
+            int burn = kiln.draw();
+            h.assertTrue(burn == 16000 && kiln.reserve() == 9 - n, "coal block " + n + " burned " + burn + ", reserve " + kiln.reserve());
+        }
+        h.assertTrue(kiln.draw() == 0, "the companion's coal burned past its nine coal blocks");
+
+        // The bench takes the copper for what 81 ingots would buy, and quotes the rest as change.
+        var gear = new ItemStack(FlintlockContent.PISTOL.get());
+        PistolProgression.identify(gear);
+        var byIngot = ToolmakingMenu.quote(gear, new ItemStack(Items.COPPER_INGOT, 81), null, true, true, false);
+        var byBlock = ToolmakingMenu.quote(gear, copper, null, true, true, false);
+        h.assertTrue(byIngot.materialUse() > 0 && ItemStack.matches(byBlock.result(), byIngot.result()) && byBlock.materialUse() == 1
+                && byBlock.change() == 81 - byIngot.materialUse(),
+            "the companion's copper used " + byBlock.materialUse() + " and returned " + byBlock.change() + " after " + byIngot.materialUse());
+        h.succeed();
+    }
+
+    /** The one item like {@code wanted} the table holds, taken out the way automation does. */
+    private static ItemStack take(GameTestHelper h, ProjectTableEntity table, ItemStack wanted) {
+        h.assertTrue(table.physicalSupply(wanted) == 1, "the table holds " + table.physicalSupply(wanted) + " of " + wanted);
+        for (int s = table.nextSupplySlot(ProjectTableEntity.GRID); s >= 0; s = table.nextSupplySlot(s + 1))
+            if (ItemStack.isSameItemSameComponents(wanted, table.drawerPreview(s))) return table.withdrawAutomated(s, 1, false);
+        throw new AssertionError("no slot shows " + wanted);
+    }
 }
