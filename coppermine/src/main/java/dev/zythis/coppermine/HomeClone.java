@@ -39,11 +39,18 @@ final class HomeClone {
                 .executes(ctx->start(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"down"),IntegerArgumentType.getInteger(ctx,"up"),move,false));
             home.then(literal.then(Commands.argument("down",IntegerArgumentType.integer(19,127)).then(up)));
         }
-        home.then(Commands.literal("revert").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException())));
+        home.then(Commands.literal("revert").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException(),false))
+            .then(Commands.literal("confirm").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException(),true))));
         e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("rtp").then(home)));
     }
     static void ask(ServerPlayer p,HubContent.Homestead address,int down,int up,int now) {
         ASKED.put(p.getUUID(),new Asked(address,down,up,now+CONFIRM_TICKS));
+    }
+    /** The clickable answer under a question that waits {@link #CONFIRM_TICKS}. */
+    static void offer(ServerPlayer p,String label,String command) {
+        p.sendSystemMessage(Component.empty().append(Component.literal(label).withStyle(s->s.withColor(ChatFormatting.GOLD).withUnderlined(true)
+            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,command))))
+            .append(Component.literal("  Nothing changes until you click this or run "+command+" within a minute.").withStyle(ChatFormatting.GRAY)));
     }
     /** The move this player was asked about, once, unless it has expired. */
     static Optional<Asked> answer(ServerPlayer p) {
@@ -91,10 +98,7 @@ final class HomeClone {
                 Copperline.say(p,"Move your whole base? Everything from "+min.toShortString()+" to "+max.toShortString()
                     +" goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it."
                     +" You can undo it"+(HomeRelocation.hasRecord(p.server,HubContent.owner(p))?", but you can no longer undo your last move.":"."));
-                p.sendSystemMessage(Component.empty().append(Component.literal("[Move base]").withStyle(s->s.withColor(ChatFormatting.GOLD).withUnderlined(true)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/coppermine rtp home move confirm"))))
-                    .append(Component.literal("  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute.")
-                        .withStyle(ChatFormatting.GRAY)));
+                offer(p,"[Move base]","/coppermine rtp home move confirm");
                 return 1;
             }
         }

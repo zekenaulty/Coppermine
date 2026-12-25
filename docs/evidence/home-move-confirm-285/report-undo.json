@@ -1,0 +1,60 @@
+{
+ "move_confirm_unasked": [
+  "Coppermine  There is no base move to confirm, or it waited longer than a minute. Run /coppermine rtp home move first."
+ ],
+ "move_asked": [
+  "Coppermine  Move your whole base? Everything from 11295, 40, -2355 to 11342, 88, -2308 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it.",
+  "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute."
+ ],
+ "move_after_20_s": {
+  "new_chat": [],
+  "moved": false
+ },
+ "move_clicked": [
+  "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home."
+ ],
+ "move_result": [
+  "Coppermine  Your base moved to 15559, 71, -5275, beside the native village at 15509, 72, -5113. /coppermine rtp home revert moves it back."
+ ],
+ "move_arrived": [
+  15559.5,
+  70.94,
+  -5274.5
+ ],
+ "asked_again": [
+  "Coppermine  Move your whole base? Everything from 15535, 47, -5299 to 15582, 95, -5252 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it, but you can no longer undo your last move.",
+  "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute."
+ ],
+ "too_late": [
+  "Coppermine  There is no base move to confirm, or it waited longer than a minute. Run /coppermine rtp home move first."
+ ],
+ "still_there": true,
+ "undo_confirm_unasked": [
+  "Coppermine  There is no undo to confirm, or it waited longer than a minute. Run /coppermine rtp home revert first."
+ ],
+ "undo_asked": [
+  "Coppermine  Undo your last base move? Your base goes back to 11295, 40, -2355 to 11342, 88, -2308, and both sites return to how they were before the move. Anything built, stored or used at either site since then is lost, and this can't be undone.",
+  "[Undo move]  Nothing changes until you click this or run /coppermine rtp home revert confirm within a minute."
+ ],
+ "undo_after_20_s": {
+  "new_chat": [],
+  "moved": false
+ },
+ "undo_clicked": [
+  "Coppermine  Moving your base back: loading both sites. Both are restored exactly as they were before the move, so anything built at either site since then is replaced.",
+  "Coppermine  Your base is back where it was. The other site is as it was before the move.",
+  "Home in the Wilds.",
+  "Coppermine  Nearby village: 11209, 65, -2379 \u00b7 120 blocks from your team's first arrival. Village compass bearings include this settlement."
+ ],
+ "undo_result": [
+  "Coppermine  Your base is back where it was. The other site is as it was before the move."
+ ],
+ "undo_arrived": [
+  11319.5,
+  63.94,
+  -2330.5
+ ],
+ "undo_twice": [
+  "Coppermine  Your team has no base move to revert."
+ ]
+}

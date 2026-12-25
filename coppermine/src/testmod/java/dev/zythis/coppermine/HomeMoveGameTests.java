@@ -226,6 +226,39 @@ public final class HomeMoveGameTests {
         h.succeed();
     }
 
+    /** #285: undoing a move only asks. One confirmation starts it, for the move it was asked about. */
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void undoingAMoveWaitsForAConfirmation(GameTestHelper h) throws Exception {
+        var server = h.getLevel().getServer();
+        var wilds = server.getLevel(WildsContent.WILDS);
+        var origin = new BlockPos(52_000, 150, 52_000);
+        var player = CopperlineGameTests.actor(wilds, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "undoer"));
+        player.setPos(origin.getX() + .5, origin.getY(), origin.getZ() + .5);
+        var owner = HubContent.owner(player);
+        var dispatcher = server.getCommands().getDispatcher();
+        var source = player.createCommandSourceStack().withPermission(2);
+        String undo = "coppermine rtp home revert", confirm = undo + " confirm";
+        h.assertTrue(dispatcher.execute(undo, source) == 0, "there was a move to undo before any move");
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) wilds.getChunk((origin.getX() >> 4) + x, (origin.getZ() >> 4) + z);
+        HubContent.Registry.of(server).register(owner, HubContent.Home.WILDS, origin);
+        wilds.setBlockAndUpdate(origin, Blocks.COPPER_BLOCK.defaultBlockState());
+        var failure = HomeRelocation.move(wilds, owner, origin, origin.west(), origin.east(), origin.above(10), null);
+        h.assertTrue(failure.isEmpty(), "could not set up the move " + failure);
+
+        h.assertTrue(dispatcher.execute(confirm, source) == 0, "an undo was confirmed that nobody asked for");
+        h.assertTrue(dispatcher.execute(undo, source) == 1 && !HomeRelocation.reverting(server, owner), "asking for an undo started it");
+        // Another move is saved between the question and the answer.
+        var file = HomeRelocation.file(server, owner);
+        Files.setLastModifiedTime(file, java.nio.file.attribute.FileTime.fromMillis(Files.getLastModifiedTime(file).toMillis() + 5000));
+        h.assertTrue(dispatcher.execute(confirm, source) == 0 && !HomeRelocation.reverting(server, owner),
+            "a confirmation undid a move the player was not asked about");
+        h.assertTrue(dispatcher.execute(undo, source) == 1 && dispatcher.execute(confirm, source) == 1
+            && HomeRelocation.reverting(server, owner), "a confirmed undo did not start");
+        // The undo itself stops here, since this player never joined the server. home_move_confirm.py covers a real one.
+        Files.delete(file);
+        h.succeed();
+    }
+
     private static BlockState joined(ServerLevel level, BlockPos pos, Block block) {
         return Block.updateFromNeighbourShapes(block.defaultBlockState(), level, pos);
     }

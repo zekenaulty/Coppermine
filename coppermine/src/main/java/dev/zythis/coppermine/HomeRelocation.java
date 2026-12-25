@@ -6,6 +6,7 @@ import dev.zythis.coppermine.worldedit.server.undo.EditSession;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -501,8 +502,13 @@ final class HomeRelocation {
         return REVERTS.getOrDefault(server, List.of()).stream().anyMatch(job -> job.owner.equals(owner));
     }
 
-    /** Loads both sites of the team's last move, then reverts it. */
-    static int startRevert(ServerPlayer player) {
+    /** An undo waiting for its player to confirm it. A later move saves a new file, so its time tells the two apart. */
+    private record AskedUndo(UUID owner, FileTime saved, int deadline) {}
+    private static final Map<UUID, AskedUndo> ASKED = new HashMap<>();
+
+    /** Asks first; once {@code confirmed}, loads both sites of the team's last move, then reverts it. */
+    static int startRevert(ServerPlayer player, boolean confirmed) {
+        var asked = ASKED.remove(player.getUUID());
         var owner = HubContent.owner(player);
         var level = player.server.getLevel(WildsContent.WILDS);
         if (level == null || !hasRecord(player.server, owner)) {
@@ -519,7 +525,9 @@ final class HomeRelocation {
             return 0;
         }
         Record record;
+        FileTime saved;
         try {
+            saved = Files.getLastModifiedTime(file(player.server, owner));
             record = read(player.server, owner, level.holderLookup(Registries.BLOCK));
         } catch (IOException | RuntimeException failure) {
             LogUtils.getLogger().error("Could not read a home move record", failure);
@@ -527,6 +535,18 @@ final class HomeRelocation {
             return 0;
         }
         if (record == null || !record.owner.equals(owner) || !record.dimension.equals(level.dimension())) return 0;
+        if (!confirmed) {
+            ASKED.put(player.getUUID(), new AskedUndo(owner, saved, player.server.getTickCount() + HomeClone.CONFIRM_TICKS));
+            Copperline.say(player, "Undo your last base move? Your base goes back to " + record.min.toShortString() + " to "
+                + record.max.toShortString() + ", and both sites return to how they were before the move. Anything built,"
+                + " stored or used at either site since then is lost, and this can't be undone.");
+            HomeClone.offer(player, "[Undo move]", "/coppermine rtp home revert confirm");
+            return 1;
+        }
+        if (asked == null || player.server.getTickCount() > asked.deadline || !asked.owner.equals(owner) || !asked.saved.equals(saved)) {
+            Copperline.say(player, "There is no undo to confirm, or it waited longer than a minute. Run /coppermine rtp home revert first.");
+            return 0;
+        }
         var wanted = new ArrayList<>(chunks(record.min, record.max));
         wanted.addAll(chunks(record.targetMin(), record.targetMax()));
         active.add(new Revert(level, owner, player.getUUID(), wanted, level.getGameTime() + REVERT_TICKS));
@@ -606,6 +626,7 @@ final class HomeRelocation {
 
     @SubscribeEvent
     static void stopping(ServerStoppingEvent event) {
+        ASKED.clear();
         var active = REVERTS.remove(event.getServer());
         if (active != null) active.forEach(Revert::release);
     }
