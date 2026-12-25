@@ -64,5 +64,19 @@ public abstract class StationInventoryMenu extends AbstractContainerMenu impleme
         super.removed(player);
     }
 
+    /** Vanilla's Shift-click in a player's own inventory: main inventory to hotbar and back. The hotbar is the last nine slots. */
+    protected final net.minecraft.world.item.ItemStack moveWithinPlayer(net.minecraft.world.entity.player.Player player, int index, int first, int end) {
+        var source = getSlot(index);
+        if (!source.mayPickup(player) || !source.hasItem()) return net.minecraft.world.item.ItemStack.EMPTY;
+        var stack = source.getItem();
+        var before = stack.copy();
+        int hotbar = end - 9;
+        boolean main = index < hotbar;
+        if (!moveItemStackTo(stack, main ? hotbar : first, main ? end : hotbar, false)) return net.minecraft.world.item.ItemStack.EMPTY;
+        if (stack.isEmpty()) source.setByPlayer(net.minecraft.world.item.ItemStack.EMPTY); else source.setChanged();
+        source.onTake(player, stack);
+        return before;
+    }
+
     protected final boolean countsHeld() { return countsHeld; }
 }
