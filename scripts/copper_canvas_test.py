@@ -1269,6 +1269,37 @@ class PlanTest(unittest.TestCase):
             self.assertLessEqual(np.abs(ore[:6] - stone[:6]).max(), 2)  # the ore's stone is our stone
             self.assertGreater(ore[14:18, 14:18, 0].mean() - ore[14:18, 14:18, 2].mean(), 60)  # with its vein
 
+    def test_magenta_slivers_at_cut_out_edges_are_refilled_but_the_games_own_pinks_kept(self):
+        import numpy as np
+        game = np.zeros((16, 16, 4), np.uint8)
+        game[2:10, 2:10] = (235, 232, 225, 255)  # a white fur box on clear ground
+        fur = np.zeros((64, 64, 4), np.uint8)
+        fur[8:40, 8:40] = (240, 236, 228, 255)
+        fur[8:10, 12:30] = (255, 120, 230, 255)  # a guide-magenta sliver along the box's top edge
+        fur[20:24, 20:24] = (230, 40, 210, 255)  # and a magenta spot inside it
+        image, source = Image.fromarray(fur), Image.fromarray(game)
+        edge, inside = guides.stray_magenta(image, source)
+        self.assertTrue(edge[8:10, 12:30].all() and not edge[20:24, 20:24].any())
+        self.assertTrue(inside[20:24, 20:24].all())
+        out = np.asarray(guides.unmagenta(image, source)).astype(int)
+        self.assertLess(np.abs(out[8:10, 12:30, :3] - (240, 236, 228)).max(), 6)  # filled from the fur beside it
+        self.assertTrue((out[20:24, 20:24] == fur[20:24, 20:24]).all())  # a painted part is only reported
+        self.assertTrue((out[..., 3] == fur[..., 3]).all())
+        pink_game = game.copy()
+        pink_game[2:10, 2:10] = (200, 90, 200, 255)  # the game's own art is magenta: left alone
+        self.assertFalse(guides.stray_magenta(image, Image.fromarray(pink_game))[0].any())
+
+    def test_a_nose_painted_over_two_faces_moves_onto_the_front(self):
+        import numpy as np
+        fur = np.full((256, 256, 4), (150, 90, 50, 255), np.uint8)
+        fur[124:136, 30:42] = 20  # nostrils centred on the line between the muzzle's front (x 5-9) and side (9-14)
+        out = np.asarray(guides.move_face(Image.fromarray(fur), (64, 64), (5, 30, 14, 35), (5, 30, 9, 35),
+                                          ((0, 30, 5, 35), (9, 30, 14, 35)))).astype(int)
+        front, side = out[120:140, 20:36, :3], out[120:140, 36:56, :3]
+        self.assertLess(front.mean(axis=-1).min(), 40)  # the nose is on the front face
+        self.assertGreater(side.mean(axis=-1).min(), 80)  # and the side is plain fur
+        self.assertTrue((out[:120] == fur[:120]).all())  # nothing else moves
+
     def test_a_keyed_glow_moves_only_the_ore_and_a_soft_glow_wraps(self):
         import numpy as np
         from art import canvas_guides, tiling

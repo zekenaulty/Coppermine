@@ -3046,7 +3046,7 @@ minecraft:entity/end_crystal/end_crystal,entities,custom,False,painted,,True,Tru
 minecraft:entity/end_crystal/end_crystal_beam,entities,missing,False,game,,False,,False,False,False,False,False,False,False,False,0,
 minecraft:entity/end_gateway_beam,miscellaneous,missing,False,game,,False,,False,False,False,False,False,False,False,False,0,
 minecraft:entity/end_portal,miscellaneous,missing,False,game,,False,,False,False,False,False,False,False,False,False,0,
-minecraft:entity/enderdragon/dragon,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,df5d42bee3cc2311770a1e57298551bad0f36a3f62a23d9e415c6de6c4d2f8f6
+minecraft:entity/enderdragon/dragon,entities,custom,False,painted,,True,True,True,True,False,False,True,False,False,False,0,df5d42bee3cc2311770a1e57298551bad0f36a3f62a23d9e415c6de6c4d2f8f6
 minecraft:entity/enderdragon/dragon_exploding,entities,missing,False,game,,False,,False,False,False,False,False,False,False,False,0,
 minecraft:entity/enderdragon/dragon_eyes,entity overlays,custom,False,painted,,True,False,True,True,False,False,False,True,False,False,0,80fbf10bbdf791e656120d86d1dac3848116ace367ea62dc717963127d0632ac
 minecraft:entity/enderdragon/dragon_fireball,entities,missing,False,game,,False,,False,False,False,False,False,False,False,False,0,
@@ -3086,7 +3086,7 @@ minecraft:entity/guardian,entities,custom,False,painted,,True,False,True,True,Fa
 minecraft:entity/guardian_beam,entities,missing,False,game,,False,,False,False,False,False,False,False,False,False,0,
 minecraft:entity/guardian_elder,entities,custom,False,painted,,True,False,True,True,False,False,False,False,False,False,0,bff4af68c10860337a892c69d4b784e7a7098697ce3bfefc9ec0ef5a6df55dc2
 minecraft:entity/hoglin/hoglin,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,219158a6a98110d6aff9f1f8f34b49e4f9c74b823c56707798971396ed6c5916
-minecraft:entity/hoglin/zoglin,entities,custom,False,painted,,True,False,True,True,False,False,False,False,False,False,1,39fa1dad3d52850c59c77135ed203b9badde18f37856d78e3bcf4e3b5a374691
+minecraft:entity/hoglin/zoglin,entities,custom,False,painted,,True,False,True,True,False,False,True,False,False,False,1,39fa1dad3d52850c59c77135ed203b9badde18f37856d78e3bcf4e3b5a374691
 minecraft:entity/horse/armor/horse_armor_diamond,entity overlays,custom,False,painted,,True,False,True,True,False,False,False,False,False,False,0,1f23fd9317397e9b282f4d825068563fa801b345cad3b27fd026fceb9e8e0041
 minecraft:entity/horse/armor/horse_armor_gold,entity overlays,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,756ee825f65a80bbe163cf2c306906dddd07007f824e7e65f08734020e91e2ed
 minecraft:entity/horse/armor/horse_armor_iron,entity overlays,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,0,85dce6dbbcc1d361f71fbf97fefee01898369300d648a42ee48a125975bab279
@@ -3095,16 +3095,16 @@ minecraft:entity/horse/donkey,entities,custom,False,painted,,True,False,False,Tr
 minecraft:entity/horse/horse_black,entities,custom,False,painted,,True,False,False,True,False,False,True,True,False,False,6,3dd44ec29af0906adffa8fd45cda3e72ba00beb08e313c1e28afea05647f74b6
 minecraft:entity/horse/horse_brown,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,6,710506d99677ffb9cad3b947b9e9806127341aaecbca135fba9d2dd553059391
 minecraft:entity/horse/horse_chestnut,entities,custom,False,painted,,True,False,False,True,False,False,True,True,False,False,6,a01c2b40f95d3217690390460feae80f8e14994a751a85a12860e5930342b2a2
-minecraft:entity/horse/horse_creamy,entities,custom,False,painted,,True,False,False,False,False,False,True,True,False,False,2,16da62cba55faa5b0b4fd23537e61b760bf8ba13b5609d51837d275e942c6530
-minecraft:entity/horse/horse_darkbrown,entities,custom,False,painted,,True,True,False,False,False,False,True,True,False,False,2,c1623a9773989726a5c76135c87be076d576f43f3c1d7feac90ce5b8d828b163
-minecraft:entity/horse/horse_gray,entities,custom,False,painted,,True,False,False,False,False,False,True,True,False,False,2,1e48b38e7aa924e030f30ddf0d82008cc028fe05c4fedeea2139231018a9af51
+minecraft:entity/horse/horse_creamy,entities,custom,False,painted,,True,False,False,True,False,False,True,True,False,False,2,16da62cba55faa5b0b4fd23537e61b760bf8ba13b5609d51837d275e942c6530
+minecraft:entity/horse/horse_darkbrown,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,2,c1623a9773989726a5c76135c87be076d576f43f3c1d7feac90ce5b8d828b163
+minecraft:entity/horse/horse_gray,entities,custom,False,painted,,True,False,False,True,False,False,True,True,False,False,2,1e48b38e7aa924e030f30ddf0d82008cc028fe05c4fedeea2139231018a9af51
 minecraft:entity/horse/horse_markings_blackdots,entities,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,3d909c698a6e62bd1f3178582f61be09ecb8f1ea319b0b8c64ae990f57e333c4
 minecraft:entity/horse/horse_markings_white,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,0a988927c4bae6bbe2592b912f84552b0b2ef3ad88e364490050a0734957c96c
 minecraft:entity/horse/horse_markings_whitedots,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,3b15a7576661a4c47f46ec2754149db826edeb503706ebd81e78157beae7e42f
 minecraft:entity/horse/horse_markings_whitefield,entities,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,1a70b36402c160869b35327e12c1143e5dd21b4a6f136fdccbd681e10d36daed
 minecraft:entity/horse/horse_skeleton,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,2,508b8d0f9cd0b50b6d039302a519103729317dc878ed8e224410a5cd47e2d240
 minecraft:entity/horse/horse_white,entities,custom,False,painted,,True,False,False,True,False,False,True,True,False,False,6,baf6ce40718ec372e27f9a397d20e737895d30490c89f051940df98fd10783fd
-minecraft:entity/horse/horse_zombie,entities,custom,False,painted,,True,True,False,False,False,False,True,True,False,False,2,413ac4661c424be61cc7f4dcb0927517e0be4c090324bded276d7aa8590c49eb
+minecraft:entity/horse/horse_zombie,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,2,413ac4661c424be61cc7f4dcb0927517e0be4c090324bded276d7aa8590c49eb
 minecraft:entity/horse/mule,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,6,917aac98c92e437d9fea07cc0aef92992c01aacadc4d5797503257fd976b961e
 minecraft:entity/illager/evoker,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,645a2f0f869d809c0766a9352ed9bf04e9e6a003757b884c0bccdf64817c98ca
 minecraft:entity/illager/evoker_fangs,entities,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,895930eba54696fadf3a31be999e8ddf56ed743903e7b2537a1af31e516f64f2
@@ -3123,7 +3123,7 @@ minecraft:entity/llama/brown,entities,custom,False,painted,,True,True,False,Fals
 minecraft:entity/llama/creamy,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,6,59fc989a98c12da1046ac25f73a49c7418500aad929342b981f84561a77754f4
 minecraft:entity/llama/decor/black,entity overlays,custom,False,inherited,minecraft:entity/llama/decor/white,True,True,True,False,False,False,False,False,True,False,0,4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000
 minecraft:entity/llama/decor/blue,entity overlays,custom,False,inherited,minecraft:entity/llama/decor/white,True,True,True,False,False,False,False,False,True,False,0,4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000
-minecraft:entity/llama/decor/brown,entity overlays,custom,False,inherited,minecraft:entity/llama/decor/white,True,True,True,False,False,False,False,False,True,False,0,4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000
+minecraft:entity/llama/decor/brown,entity overlays,custom,False,inherited,minecraft:entity/llama/decor/white,True,True,True,True,False,False,True,False,True,False,0,4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000
 minecraft:entity/llama/decor/cyan,entity overlays,custom,False,inherited,minecraft:entity/llama/decor/white,True,True,True,False,False,False,False,False,True,False,0,4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000
 minecraft:entity/llama/decor/gray,entity overlays,custom,False,inherited,minecraft:entity/llama/decor/white,True,True,True,False,False,False,False,False,True,False,0,4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000
 minecraft:entity/llama/decor/green,entity overlays,custom,False,inherited,minecraft:entity/llama/decor/white,True,True,True,False,False,False,False,False,True,False,0,4e1374adcc34a062de95ea10275d58762aa6f12a4c2098e5e366100d30db0000
@@ -3275,10 +3275,10 @@ minecraft:entity/signs/hanging/spruce,miscellaneous,custom,False,inherited,minec
 minecraft:entity/signs/hanging/warped,miscellaneous,custom,False,inherited,minecraft:entity/signs/hanging/oak,True,True,True,False,False,False,False,False,True,False,0,6f4b30126295fbc02416088971c6acd7ab8cc89bb74a170938252ce7f6a2af4e
 minecraft:entity/signs/jungle,miscellaneous,custom,False,inherited,minecraft:entity/signs/oak,True,True,True,False,False,False,False,False,True,False,0,1ea925c98c14dfddcd71435abe025f56227a197250181ca4b2eefa4328a14eb7
 minecraft:entity/signs/mangrove,miscellaneous,custom,False,inherited,minecraft:entity/signs/oak,True,True,True,False,False,False,False,False,True,False,0,1ea925c98c14dfddcd71435abe025f56227a197250181ca4b2eefa4328a14eb7
-minecraft:entity/signs/oak,miscellaneous,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,1ea925c98c14dfddcd71435abe025f56227a197250181ca4b2eefa4328a14eb7
+minecraft:entity/signs/oak,miscellaneous,custom,False,painted,,True,True,True,True,False,False,True,False,False,False,0,1ea925c98c14dfddcd71435abe025f56227a197250181ca4b2eefa4328a14eb7
 minecraft:entity/signs/spruce,miscellaneous,custom,False,inherited,minecraft:entity/signs/oak,True,True,True,False,False,False,False,False,True,False,0,1ea925c98c14dfddcd71435abe025f56227a197250181ca4b2eefa4328a14eb7
 minecraft:entity/signs/warped,miscellaneous,custom,False,inherited,minecraft:entity/signs/oak,True,True,True,False,False,False,False,False,True,False,0,1ea925c98c14dfddcd71435abe025f56227a197250181ca4b2eefa4328a14eb7
-minecraft:entity/silverfish,entities,custom,False,painted,,True,False,True,True,False,False,False,False,False,False,0,fad43e3449f97ac9b879eac68590e8a9610a03f0641d48dee79fd96ab0142ef1
+minecraft:entity/silverfish,entities,custom,False,painted,,True,False,True,True,False,False,True,False,False,False,0,fad43e3449f97ac9b879eac68590e8a9610a03f0641d48dee79fd96ab0142ef1
 minecraft:entity/skeleton/bogged,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,1,6e3bcaffdbeef12f0004e94894b8c0500d00725590e57b9432f321c19d664d0b
 minecraft:entity/skeleton/bogged_overlay,entity overlays,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,1,8fbd89c31bc42f47daf6fbc5db9535c7e34f241e9e706839271ef7334e02c3be
 minecraft:entity/skeleton/skeleton,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,3,4777bd0680f06871ae810f0810aa6d7d6f0599591fb1f47b4add02b7b62541a1
@@ -3348,7 +3348,7 @@ minecraft:entity/wolf/wolf_armor_overlay,entity overlays,custom,False,painted,,T
 minecraft:entity/wolf/wolf_ashen,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,10,47b4344e9e3f79f5dffd2bfeab4e5002a92a5ac832e9a8bb0b120791419d493f
 minecraft:entity/wolf/wolf_ashen_angry,entities,custom,False,inherited,minecraft:entity/wolf/wolf_ashen,True,True,True,False,False,False,True,False,True,False,0,47b4344e9e3f79f5dffd2bfeab4e5002a92a5ac832e9a8bb0b120791419d493f
 minecraft:entity/wolf/wolf_ashen_tame,entities,custom,False,inherited,minecraft:entity/wolf/wolf_ashen,True,True,True,False,False,False,True,False,True,False,0,47b4344e9e3f79f5dffd2bfeab4e5002a92a5ac832e9a8bb0b120791419d493f
-minecraft:entity/wolf/wolf_black,entities,custom,False,painted,,True,False,False,False,False,False,True,True,False,False,8,a9cfeebd1e2fee2c5b176743dbde8814c29ed61fcfc79489276e6f408d9f73f4
+minecraft:entity/wolf/wolf_black,entities,custom,False,painted,,True,False,False,True,False,False,True,True,False,False,8,a9cfeebd1e2fee2c5b176743dbde8814c29ed61fcfc79489276e6f408d9f73f4
 minecraft:entity/wolf/wolf_black_angry,entities,custom,False,inherited,minecraft:entity/wolf/wolf_black,True,False,True,False,False,False,True,False,True,False,1,a9cfeebd1e2fee2c5b176743dbde8814c29ed61fcfc79489276e6f408d9f73f4
 minecraft:entity/wolf/wolf_black_tame,entities,custom,False,inherited,minecraft:entity/wolf/wolf_black,True,False,True,True,False,False,True,False,True,False,8,a9cfeebd1e2fee2c5b176743dbde8814c29ed61fcfc79489276e6f408d9f73f4
 minecraft:entity/wolf/wolf_chestnut,entities,custom,False,painted,,True,False,False,True,False,False,True,True,False,False,10,5dddb4cf5dc4483c3d076636bdb5fdc7f4f1143f18641d6b87ae3518330ca472

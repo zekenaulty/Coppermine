@@ -744,6 +744,35 @@ def texel_colour(paint, game, soften=0.25):
     return Image.fromarray((_rgb(out) + .5).astype(np.uint8))
 
 
+def move_face(image, uv_size, search, front, mirror=None):
+    """IMAGE (an entity texture, any size, laid out as UV_SIZE game texels) with a feature painted across two of a
+    box's faces moved onto the one face it belongs on (#504, the horses' noses, Dec 25): the painter drew the muzzle
+    as one portrait over its front and side faces, so in game half the nose sat on the muzzle's side.
+    SEARCH, a texel box (x0, y0, x1, y1), holds the feature. Its darkest texels (the nostrils) give its centre. A
+    window as tall as FRONT around that centre, and half again as wide, is scaled into FRONT. MIRROR, a pair of
+    texel boxes (source, target), then fills the side the feature spilled onto with the other side, flipped, so both
+    sides are plain fur. Returns a new image."""
+    out = image.convert("RGBA").copy()
+    sx, sy = image.width / uv_size[0], image.height / uv_size[1]
+    px = lambda box: (round(box[0] * sx), round(box[1] * sy), round(box[2] * sx), round(box[3] * sy))
+    area = np.asarray(image.convert("L").crop(px(search)), dtype=np.float64)
+    dark = area <= np.percentile(area, 12)
+    ys, xs = np.nonzero(dark)
+    cx = search[0] + (xs.mean() + 0.5) / sx if len(xs) else (front[0] + front[2]) / 2
+    width = (front[2] - front[0]) * 1.5
+    x0 = min(max(cx - width / 2, search[0]), search[2] - width)
+    window = (x0, front[1], x0 + width, front[3])
+    box = (window[0] * sx, window[1] * sy, window[2] * sx, window[3] * sy)
+    target = px(front)
+    patch = image.convert("RGBA").resize((target[2] - target[0], target[3] - target[1]), Image.LANCZOS, box=box)
+    if mirror is not None:
+        source, spill = px(mirror[0]), px(mirror[1])
+        side = image.convert("RGBA").crop(source).transpose(Image.FLIP_LEFT_RIGHT)
+        out.paste(side.resize((spill[2] - spill[0], spill[3] - spill[1]), Image.LANCZOS), spill[:2])
+    out.paste(patch, target[:2])
+    return out
+
+
 def keep_marks(image, source, colours):
     """IMAGE with the game's texels of exactly COLOURS (RGB tuples) stamped back over it, enlarged without smoothing:
     lettering the game draws pixel by pixel (the light block item's level digits) stays crisp and in its colours."""
@@ -1122,6 +1151,72 @@ def guide_pink(rgba):
     # ... and the muted pinks and violets blending leaves at its edges (a pale pink rim under the flour)
     muted = (hue >= 250) & (hue <= 350) & (span / np.maximum(high, 1e-6) > 0.15) & (high > 50)
     return ((r - g > 45) & (b - g > 30) | muted) & (rgba[..., 3] > 0)
+
+
+def _hue(rgba):
+    """Hue (0-360), saturation and value (0-255) of RGB(A) texels."""
+    rgba = np.asarray(rgba, dtype=np.float64)
+    r, g, b = rgba[..., 0], rgba[..., 1], rgba[..., 2]
+    high, low = np.maximum(np.maximum(r, g), b), np.minimum(np.minimum(r, g), b)
+    span = np.maximum(high - low, 1e-6)
+    hue = np.where(high == r, ((g - b) / span) % 6, np.where(high == g, (b - r) / span + 2, (r - g) / span + 4)) * 60
+    return hue, span / np.maximum(high, 1e-6), high
+
+
+def stray_magenta(image, game, near=2, allowed=0.01):
+    """Guide magenta the game's own art does not explain (#504 magenta check), as two masks at IMAGE's size: EDGE, a
+    sliver where the painting met the guide's ground at a cut-out's edge (within a game texel of a clear one: the
+    polar bear's ear tips), and INSIDE, strong magenta painted within a face. Only pinks and magentas (hue 280 to
+    350) that no pink or purple of the game's lies within NEAR game texels of count, and only in textures whose game
+    art puts pinks and purples on under ALLOWED of its texels: amethyst, chorus, magenta wool or the dragon's eyes are
+    left to the eye, and so are violet-blues (a blue shulker, a black cat's sheen)."""
+    rgba = np.asarray(image.convert("RGBA"), dtype=np.float64)
+    hue, _, _ = _hue(rgba)
+    pink = guide_pink(rgba) & (hue >= 280) & (hue <= 350)
+    none = np.zeros(pink.shape, bool)
+    if not pink.any():
+        return none, none
+    g = np.asarray(game.convert("RGBA"), dtype=np.float64)
+    ghue, gsat, gval = _hue(g)
+    shown = g[..., 3] > 0
+    family = shown & (ghue >= 260) & (ghue <= 355) & (gsat > 0.12) & (gval > 40)
+    if not shown.any() or family[shown].mean() >= allowed:
+        return none, none
+
+    def around(mask, reach):  # MASK grown by REACH game texels, at IMAGE's size
+        padded = np.pad(mask, reach, mode="edge")
+        h, w = mask.shape
+        out = np.zeros_like(mask)
+        for dy in range(-reach, reach + 1):
+            for dx in range(-reach, reach + 1):
+                out |= padded[reach + dy:reach + dy + h, reach + dx:reach + dx + w]
+        return np.asarray(Image.fromarray(out.astype(np.uint8) * 255).resize(image.size, Image.NEAREST)) > 0
+
+    stray = pink & ~around(family, near)
+    edge = stray & around(~shown, 1)
+    strong = (rgba[..., 0] - rgba[..., 1] > 60) & (rgba[..., 2] - rgba[..., 1] > 60)
+    return edge, stray & ~edge & strong
+
+
+def unmagenta(image, game, report=None):
+    """IMAGE with the guide magenta at its cut-out edges (stray_magenta's EDGE) refilled from the paint beside it.
+    Where the refill only spread more of it (a band wider than a sliver, beside mauve paint: a sign's side, a barrel's
+    rim), those texels take the game's colour there with the painting's own light and shade (texel_colour). Magenta
+    inside a face is left for review: a part painted in it needs a look, not a guess."""
+    edge, _ = stray_magenta(image, game)
+    if not edge.any():
+        return image
+    out = despill(image.convert("RGBA"), rounds=32, mask=lambda _: edge)
+    rgba = np.asarray(out).copy()
+    hue, _, _ = _hue(rgba)
+    left = edge & guide_pink(rgba) & (hue >= 280) & (hue <= 350)
+    left &= np.asarray(game.convert("RGBA").getchannel("A").resize(image.size, Image.NEAREST)) > 0
+    if left.any():
+        rgba[left, :3] = np.asarray(texel_colour(image.convert("RGB"), game))[left]
+        out = Image.fromarray(rgba, "RGBA")
+    if report is not None:
+        report.update(magenta=int(edge.sum()), recoloured=int(left.sum()))
+    return out if image.mode == "RGBA" else out.convert(image.mode)
 
 
 def despill(image, rounds=128, mask=None):

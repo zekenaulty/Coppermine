@@ -1,6 +1,6 @@
 {
  "set": "visual-qa",
- "updated": "2026-12-25T14:08:44",
+ "updated": "2026-12-25T15:09:35",
  "root": "private library: benchmark/visual-qa",
  "packs": {
   "canvas-64-test5": {
@@ -19474,6 +19474,1273 @@
    "view": "grass-low-f6",
    "wall": "2026-12-25T14:08:02",
    "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/iron_ore",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/iron_ore/game.png",
+   "sha256": "8df4ed3a9d0525e34324eb8bd0789d4820a28c3548b6f60bc120178948d9eb18"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/iron_ore",
+   "label": "v1-replaced-20261223-081137",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/iron_ore/v1-replaced-20261223-081137.png",
+   "sha256": "89af5786ef69bb6b6950372fea8bc8e8f8117c30e93c3e08f152ce803b377a93",
+   "source": "history/minecraft/block/iron_ore-20261223-081137.png",
+   "replaced_at": "20261223-081137",
+   "saved": "2026-12-23T06:31:52",
+   "job": "0df7b828b24ee7697e3a581fa5d8384ba4d2d5ff2cafc4a5101e8aae029b92f0",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/iron_ore",
+   "label": "v2-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/iron_ore/v2-live.png",
+   "sha256": "dfe922d20b7324f55f356d32358c0aa5830a8ed8f9f43d95a486d4f304df9dda",
+   "source": "masters/minecraft/block/iron_ore.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:35:08",
+   "job": "1052c4cc56ee681b2d9f6ab29df1f1d9cc363a64bdbcbbbbe798cb6d642c03ce",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate_diamond_ore",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/deepslate_diamond_ore/game.png",
+   "sha256": "a495ddfff10ba919a8b9c4260acd70f6d39e3276ee06c64030a7832749ce99e3"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate_diamond_ore",
+   "label": "v1-replaced-20261223-135757",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/deepslate_diamond_ore/v1-replaced-20261223-135757.png",
+   "sha256": "ea8378259653567e9027d71f307b0e06deddf8d294f9162d683677bf41ba52f3",
+   "source": "history/minecraft/block/deepslate_diamond_ore-20261223-135757.png",
+   "replaced_at": "20261223-135757",
+   "saved": "2026-12-23T11:42:27",
+   "job": "3aa57506b7e19f8bb2315c961c4c41cd29cc5fa38cae7efc197d33d1927d5a45",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate_diamond_ore",
+   "label": "v2-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/deepslate_diamond_ore/v2-live.png",
+   "sha256": "6e723f54befa1a2c5168d3f9a0b480c8b6903249c457abbaac8698ff6975358f",
+   "source": "masters/minecraft/block/deepslate_diamond_ore.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:26:14",
+   "job": "e53701263515609eb712a06d91873593bbfad817ece9acc9b91ce31e20fe18a5",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_stone_bricks",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/mossy_stone_bricks/game.png",
+   "sha256": "9928c592b1948d3e481f48170110734bd42bd2921fb75bbe0d77e7f5cf0ff676"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_stone_bricks",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/mossy_stone_bricks/v1-live.png",
+   "sha256": "418ec052ec7501d4a0ac44b327a27c9985b2423e0c5f30ee08114623bb170bf0",
+   "source": "masters/minecraft/block/mossy_stone_bricks.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:49:05",
+   "job": "f0088699c9ac532700bfaded164009876123e6aa2da013701cfbe39ac33d872b",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/grass_block_side",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/grass_block_side/game.png",
+   "sha256": "df2f5d2a330d199365c7bdac97c42a17e2dcd6587b6cb2b731c58ec81fc61747"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/grass_block_side",
+   "label": "v1-replaced-20261223-143813",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/grass_block_side/v1-replaced-20261223-143813.png",
+   "sha256": "4077438a1c40613a50a64ccb7cbabb6bfccbda304a6639c11ac377dbc3462ac3",
+   "source": "history/minecraft/block/grass_block_side-20261223-143813.png",
+   "replaced_at": "20261223-143813",
+   "saved": "2026-12-23T11:50:41",
+   "job": "ec25a396500d88051d3dc55faa88a93fb62c4694d7d4ac5a0060acf493b437ca",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/grass_block_side",
+   "label": "v2-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/grass_block_side/v2-live.png",
+   "sha256": "0e20c2c94fe9d2ac1644889fa4170be430f78b89e6423a493cc358b9de801b44",
+   "source": "masters/minecraft/block/grass_block_side.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:31:47",
+   "job": "13aa21e286624672c996c7b1cc7c3e18cbcdbc47d2f902de9ac1685ac0963880",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T09:40:00",
+     "note": "no fault seen at contact-sheet size (low-severity notes in notes/description-cases.md case 34)"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/nether_gold_ore",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/nether_gold_ore/game.png",
+   "sha256": "77850358d7db5afcf8f1f95f1ef56f2c4fccec1a9356e675b6aa32670cb5e95b"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/nether_gold_ore",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/nether_gold_ore/v1-live.png",
+   "sha256": "99f122254f4cf7f87ac6bd1c64d361cfd0bf9a9dc396c08987cd99b42227d66d",
+   "source": "masters/minecraft/block/nether_gold_ore.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:49:28",
+   "job": "a7044e457378ffcee891119f4aaf5fb6548c65b39e451906262a34d8cf1c1242",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:59:55",
+     "note": "Glow Trial 3: glowstone band at 0.75 of its loop; subtle per-crystal and per-gem shimmer on the redstone block and redst"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cracked_stone_bricks",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/cracked_stone_bricks/game.png",
+   "sha256": "66098c116901ffc885d4d6ba201dd36fcc1c228d78554e4fc4b40d4208dc8181"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cracked_stone_bricks",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/cracked_stone_bricks/v1-live.png",
+   "sha256": "252d5aebe9a0bb16f4983c0c0d5d6913eef55c40537f9ab22f39f6ae42fa82e6",
+   "source": "masters/minecraft/block/cracked_stone_bricks.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:02:42",
+   "job": "ddf659c42e98b273a1415b8276bf3bf58223073a838c7e414e0645474c0e9da7",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_cobblestone",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/mossy_cobblestone/game.png",
+   "sha256": "ab8187dbcefe2edbba75d4bc48d67b2dae1ac7f6e80fedfdb951c1a74faea1fb"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_cobblestone",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/mossy_cobblestone/v1-live.png",
+   "sha256": "27a0e9468d893bac1a9b4ef61d23b4aa912066d19fdad1f8cf9704eea1b60996",
+   "source": "masters/minecraft/block/mossy_cobblestone.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:49:04",
+   "job": "22bb59de6ba9fe33e7a84d40b8a6ea43589800d765aa948b27254ee4e9c30e39",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/redstone_ore",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/redstone_ore/game.png",
+   "sha256": "0ae25e27da0f46bd69aee843a8fb41d8b8d03e84e626ab35c1999de23b151538"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/redstone_ore",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/redstone_ore/v1-live.png",
+   "sha256": "c292a1b3407ad32cc5414aafad5c8050f60dddbf2985455d30e7d5574991800c",
+   "source": "masters/minecraft/block/redstone_ore.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T14:35:34",
+   "job": "bd63a3368b363c9d1aed00cc8252ed64bb180cf2906010a672c18495714d380d",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T13:15:31",
+     "note": "seams: a block grid on walls of natural and building faces painted on a sheet (never made to wrap; gutter slivers; paint"
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T13:40:14",
+     "note": "quilted against itself so it wraps, after the gutter trim; checked before and after as 2 x 2 walls; master untouched"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:45:44",
+     "note": "3 x 3 walls show no block seams"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T13:59:55",
+     "note": "Glow Trial 3: glowstone band at 0.75 of its loop; subtle per-crystal and per-gem shimmer on the redstone block and redst"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/crying_obsidian",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/crying_obsidian/game.png",
+   "sha256": "de27e9f2aa109f63bea29aad467d46c5b1d5a4dd5241ca58467556e6e0db7377"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/crying_obsidian",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/crying_obsidian/v1-live.png",
+   "sha256": "7bdac4feaadf63d1721071ab8809f6e6b5196eb15412fff80862a11e950d3ce8",
+   "source": "masters/minecraft/block/crying_obsidian.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:07:15",
+   "job": "f91b8b37b7d80b393cbeb2e3a1c83d7236342603a2d3392a3bb9751b1433d464",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T14:43:39",
+     "note": "owner: faces drawn as another face plus a layer (ores, mossy and cracked bricks...) were painted on their own, so their "
+    },
+    {
+     "stage": "repair",
+     "time": "2026-12-25T15:04:37",
+     "note": "each layered face is now its base's edition with only its own layer on top (layers.json, canvas_guides.layer_over: paint"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T15:08:15",
+     "note": "3 x 3 walls of each base with the layered face in the middle: ore, moss, crack, grass side and crying obsidian run on fr"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/stone/game.png",
+   "sha256": "b7a8a4a5aedb5403fedadb13fc31652222b6167a082eba1088dc8a6a3b31f272"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone",
+   "label": "v1-replaced-20261223-060701",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/stone/v1-replaced-20261223-060701.png",
+   "sha256": "de31388c607631455c0a27233b60ccfc63bf534da06ab02fe49add30dafd468f",
+   "source": "history/minecraft/block/stone-20261223-060701.png",
+   "replaced_at": "20261223-060701",
+   "saved": "2026-12-23T05:57:46",
+   "job": "27fa0d7b2e7735a560e469054287861eccebe51bfc2c586be8e6c0cc52eee979",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone",
+   "label": "v2-replaced-20261223-064101",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/stone/v2-replaced-20261223-064101.png",
+   "sha256": "64ec6a8d448ad84125b4b13782614d78d28a55556d9ea04600ced9dfef758c61",
+   "source": "history/minecraft/block/stone-20261223-064101.png",
+   "replaced_at": "20261223-064101",
+   "saved": "2026-12-23T06:07:01",
+   "job": "3be1b5efdfbb7261374f8e9ee2122a44f3c655460675ebb64e77ba90eedecb85",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone",
+   "label": "v3-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/stone/v3-live.png",
+   "sha256": "247c364f11fa85a71ddb88f2e1a028c720b0ac7b3ccf44834d37afbdf92b4529",
+   "source": "masters/minecraft/block/stone.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T14:49:51",
+   "job": "39ef6096b1c903c39e03357e5fb325601b0cc96a5df1de78c99c4caaca0b890a",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/deepslate/game.png",
+   "sha256": "8c7032b7da38bd4fe64c34d0b275ac289289d62a4daf2cfb5d8a0686e45df6c7"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate",
+   "label": "v1-replaced-20261223-062438",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/deepslate/v1-replaced-20261223-062438.png",
+   "sha256": "04fdee8381490e7a26b5e94b6237b93af29f750396625b0a7a3830e98ff5686a",
+   "source": "history/minecraft/block/deepslate-20261223-062438.png",
+   "replaced_at": "20261223-062438",
+   "saved": "2026-12-23T06:13:26",
+   "job": "5b32878210a1149a56b30f51693fa3186546e7a878b659437b5d2aa9ec815bb3",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate",
+   "label": "v2-replaced-20261223-081053",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/deepslate/v2-replaced-20261223-081053.png",
+   "sha256": "01247da20bd69a00969b21ab568887764cf08dda972bb5d5356935143fe68d0b",
+   "source": "history/minecraft/block/deepslate-20261223-081053.png",
+   "replaced_at": "20261223-081053",
+   "saved": "2026-12-23T06:24:38",
+   "job": "932d4dedfdb2e975c03a4fc411d6ca9b4449d8faa47ea644bca31b1a74512c7b",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate",
+   "label": "v3-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/deepslate/v3-live.png",
+   "sha256": "59d0d5224a44d9deb8bda584ee5f8ee89183a4af5b09c557c58e97c04d13683d",
+   "source": "masters/minecraft/block/deepslate.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:26:04",
+   "job": "b48e671ab96b79e9cd91431c01f2d36ac2595c77f8efa61d454b9f717449b382",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone_bricks",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/stone_bricks/game.png",
+   "sha256": "fbd4ef79b24c519adcde8723708951a27b14b39cf7f0f683e81c454e2ed90ee1"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone_bricks",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/stone_bricks/v1-live.png",
+   "sha256": "20a69c44cbcad135bc8c74a23d7a577f65ab5eb840033074c0aa497055fad2bc",
+   "source": "masters/minecraft/block/stone_bricks.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T14:49:52",
+   "job": "7a40de915c98a1815347e7bbd2e65225fabbb93afda03da26adc3ebdbfd88d85",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/dirt/game.png",
+   "sha256": "3003f7590e172b9afd61ced4ae3a512044c1be2a51482be85d971760578bf481"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "v1-replaced-20261223-060707",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/dirt/v1-replaced-20261223-060707.png",
+   "sha256": "54e00384537d373502ffba25c968419899111813f172e870c2ceae4279e7f011",
+   "source": "history/minecraft/block/dirt-20261223-060707.png",
+   "replaced_at": "20261223-060707",
+   "saved": "2026-12-23T05:59:14",
+   "job": "590a9d9bc49f5920f86327f32a23dde1191e8d76f255c060c57d11786c9cd7e5",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "v2-replaced-20261223-064107",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/dirt/v2-replaced-20261223-064107.png",
+   "sha256": "668714a7bced502e62d9655692e4e0af878e5e85b58151f620ef52333b692280",
+   "source": "history/minecraft/block/dirt-20261223-064107.png",
+   "replaced_at": "20261223-064107",
+   "saved": "2026-12-23T06:07:07",
+   "job": "590a9d9bc49f5920f86327f32a23dde1191e8d76f255c060c57d11786c9cd7e5",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "v3-replaced-20261223-070230",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/dirt/v3-replaced-20261223-070230.png",
+   "sha256": "6438c602fcf318d00e21767ece16e578a151f8310c3e97a5c5f1a50b6fe3d9d9",
+   "source": "history/minecraft/block/dirt-20261223-070230.png",
+   "replaced_at": "20261223-070230",
+   "saved": "2026-12-23T06:47:43",
+   "job": "ce49fc5812a0787eeee81244156f336d96c1e599da81a6377ca78597a231613f",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "v4-replaced-20261223-070812",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/dirt/v4-replaced-20261223-070812.png",
+   "sha256": "d3b4c35d6170507c5d07390b5e7aec6e1bcc90cdd10e7fa21bf3f8a6793a686d",
+   "source": "history/minecraft/block/dirt-20261223-070812.png",
+   "replaced_at": "20261223-070812",
+   "saved": "2026-12-23T07:02:30",
+   "job": "dfce395c9e701723240091bd82649b2f69630e7f4e52d5f14dd6a939c583ddf1",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "v5-replaced-20261223-090043",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/dirt/v5-replaced-20261223-090043.png",
+   "sha256": "f0d8eb225a6df6a3278a6767b63b2799ffabd8c08a937ffd62edaff5da46654a",
+   "source": "history/minecraft/block/dirt-20261223-090043.png",
+   "replaced_at": "20261223-090043",
+   "saved": "2026-12-23T08:59:17",
+   "job": "514f66392da7c64283e3815a767f2917253ab96acc8675fe0002a52e0784729e",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "v6-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/dirt/v6-live.png",
+   "sha256": "60ca21f7a96b9ffa9b0eac7c61c25a0d9bef1531e5292dde2a766ef940ce14a4",
+   "source": "masters/minecraft/block/dirt.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:26:37",
+   "job": "82daa51fcb88cbb5fc7ca2854ec79865614576a02d1db3532571354e36184f37",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/netherrack",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/netherrack/game.png",
+   "sha256": "19bbeeb18f30b8966c16ac5befc39493392c4117ad117f08b1aaaa0f889760d9"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/netherrack",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/netherrack/v1-live.png",
+   "sha256": "4b8e0a76fdf2291f01000b76b97419a8530619042bda666370af5558015f7ea5",
+   "source": "masters/minecraft/block/netherrack.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T13:58:21",
+   "job": "5c5b0d7911e89e46b1d0dcd42bb54af633b81ee0b22653fbae1ffc42f4e03459",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T02:11:00",
+     "note": "pilot edition, animated stage"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:47:00",
+     "note": "Test 6, animated stage, 3 frames"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:34:00",
+     "note": "Test 7, animated stage, 3 frames"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:57:54",
+     "note": "Test 8, animated, 3 frames, fluids and cutouts rows"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cobblestone",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/cobblestone/game.png",
+   "sha256": "14f8dcfd09af6d17e78a4e4582c5ca2c399954f043842fc17e563025dd5306d5"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cobblestone",
+   "label": "v1-replaced-20261223-081047",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/cobblestone/v1-replaced-20261223-081047.png",
+   "sha256": "43b6b51674f485a5fc0023e9e09549eb64929e27679486fc42693d3be6e8f7a5",
+   "source": "history/minecraft/block/cobblestone-20261223-081047.png",
+   "replaced_at": "20261223-081047",
+   "saved": "2026-12-23T06:12:19",
+   "job": "c2e36fdd7eacf3baf0b7dd08d55d3dd4cd1e4ed9c85602dbcda7d08aea4f8feb",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cobblestone",
+   "label": "v2-replaced-20261223-113305",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/cobblestone/v2-replaced-20261223-113305.png",
+   "sha256": "44a5afdde38c8ad3fc98140729d2366339b801db97e485440b909045794a8631",
+   "source": "history/minecraft/block/cobblestone-20261223-113305.png",
+   "replaced_at": "20261223-113305",
+   "saved": "2026-12-23T09:17:46",
+   "job": "07652a8ea3b8bdd49f4b50f3bdac5b642662a907d03e5b89675f5bcc68032522",
+   "repairs": [],
+   "ledger": []
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cobblestone",
+   "label": "v3-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/cobblestone/v3-live.png",
+   "sha256": "1e7c4bc3caa79ccd6561c163084a50f9f8a68cc1a358a291fcec808358b106d9",
+   "source": "masters/minecraft/block/cobblestone.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T12:59:22",
+   "job": "edc94240c245e79ba5d3d3fb7dc1a11b1001ea71e40ad22fa0ac1537f12edd12",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T02:11:00",
+     "note": "pilot edition, animated stage"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:47:00",
+     "note": "Test 6, animated stage, 3 frames"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:34:00",
+     "note": "Test 7, animated stage, 3 frames"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:57:54",
+     "note": "Test 8, animated, 3 frames, fluids and cutouts rows"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/obsidian",
+   "label": "game",
+   "kind": "game art",
+   "file": "layers-dec25/minecraft/block/obsidian/game.png",
+   "sha256": "482c442897b1fb2c777088bb7cdb4b2b5c9dc783feb165eb7fc2c5d0a9c10807"
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/obsidian",
+   "label": "v1-live",
+   "kind": "painting",
+   "file": "layers-dec25/minecraft/block/obsidian/v1-live.png",
+   "sha256": "2de08534bef8d46fff2273a69e95593b4bda108e9579dbc8871ebc318e6f1ecc",
+   "source": "masters/minecraft/block/obsidian.png",
+   "replaced_at": null,
+   "saved": "2026-12-24T14:00:05",
+   "job": "3c49375bd3493a8c74ffb3d6d3d210bc93172b71bd29e26437766edab4d721c6",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-23T13:20:00",
+     "note": "full review of every master painted by then; patterns logged as notes cases 13-19"
+    }
+   ]
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/iron_ore",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/iron_ore/packed-canvas-64-test8.png",
+   "sha256": "6422f2b85f696f4f07267491bc631c16561cf1f8abe6f849ea0639acef203bde",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/iron_ore",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/iron_ore/packed-canvas-64-test9.png",
+   "sha256": "e6e965079c291d6c31de994a24c2b27b124ae0cfb7c0bd1cd4000ac9cd3b19fc",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate_diamond_ore",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/deepslate_diamond_ore/packed-canvas-64-test8.png",
+   "sha256": "ab2ea9ec0ba1129520a1c55ac3607492a5eef57b6786a8432cbb913bd868e610",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate_diamond_ore",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/deepslate_diamond_ore/packed-canvas-64-test9.png",
+   "sha256": "62f8ac97874edff82253e1280ea2385ecbd910d41da18389733dcccccde2081a",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_stone_bricks",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/mossy_stone_bricks/packed-canvas-64-test8.png",
+   "sha256": "7e4af85e58b04beffa33c4db85ed44c701f89be3c5ed701f305ff109cb5a4333",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_stone_bricks",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/mossy_stone_bricks/packed-canvas-64-test9.png",
+   "sha256": "12382dd7076b1235afc4894d24e86b12dc189b87beaabb5e90850db0d64b4aff",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/grass_block_side",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/grass_block_side/packed-canvas-64-test8.png",
+   "sha256": "a9360ee3f427fc0546be4b07933e676d26435243147acbdc8e7839ce6094fa11",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/grass_block_side",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/grass_block_side/packed-canvas-64-test9.png",
+   "sha256": "c47f29923882de64a60d79a0f96295a1f90b05143978993a64db2bbc501323c4",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/nether_gold_ore",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/nether_gold_ore/packed-canvas-64-test8.png",
+   "sha256": "3b05b67b02daf4311e78426f8127de93e0eb6a6c427fb72f8e1b7629e496c503",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/nether_gold_ore",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/nether_gold_ore/packed-canvas-64-test9.png",
+   "sha256": "8715bd3252895f6aaaefe81f605c6e0eac6b3b99ca11cdb4dff48eb249594f89",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cracked_stone_bricks",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/cracked_stone_bricks/packed-canvas-64-test8.png",
+   "sha256": "a19d19549776195d5b4d87dfc3b8ac8a83ff2799c29c007097904f8128c768e3",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cracked_stone_bricks",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/cracked_stone_bricks/packed-canvas-64-test9.png",
+   "sha256": "45738783cb6cc588753fa06249a4fd338651352d7d863e614e1bc413cd4b442d",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_cobblestone",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/mossy_cobblestone/packed-canvas-64-test8.png",
+   "sha256": "4faa17d71a0bb4f664c3b1fbd220e93fde0066f976b5bce855aee515f87c83ce",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/mossy_cobblestone",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/mossy_cobblestone/packed-canvas-64-test9.png",
+   "sha256": "350dbca931fbb421437ddae10302e2e374e51c0647e2b22e157d262483105658",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/redstone_ore",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/redstone_ore/packed-canvas-64-test8.png",
+   "sha256": "3ff7c3d0cb70758da72afec62937029017be0fc92dbc7321b208870589ab385a",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/redstone_ore",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/redstone_ore/packed-canvas-64-test9.png",
+   "sha256": "97e4b6a0238326a0bd869b526068c0af20310793557760e66030d25032a218de",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/crying_obsidian",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/crying_obsidian/packed-canvas-64-test8.png",
+   "sha256": "2518e422c3b6075ed97b6e3b7c8855614c0250b39c3b95a070561e0b8f7bf67f",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/crying_obsidian",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/crying_obsidian/packed-canvas-64-test9.png",
+   "sha256": "26ebd475c0a7419abc7361a11f1e7f2b5d6d8a95396a560785762d570e91f006",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/stone/packed-canvas-64-test8.png",
+   "sha256": "67788a9e89542eea317c9e11238b4684cb19add11f4efe0b40b6a85b0783929a",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/stone/packed-canvas-64-test9.png",
+   "sha256": "67788a9e89542eea317c9e11238b4684cb19add11f4efe0b40b6a85b0783929a",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/deepslate/packed-canvas-64-test8.png",
+   "sha256": "7599a6d937865bf10aaf017ff4dee01cdc352cec9c1bfb87b7b8109944ccb9e0",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/deepslate",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/deepslate/packed-canvas-64-test9.png",
+   "sha256": "7599a6d937865bf10aaf017ff4dee01cdc352cec9c1bfb87b7b8109944ccb9e0",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone_bricks",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/stone_bricks/packed-canvas-64-test8.png",
+   "sha256": "37805942116e1a75ad74739601bbd92de1b0817c4b9bf1732ab7d7c39dbc7822",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/stone_bricks",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/stone_bricks/packed-canvas-64-test9.png",
+   "sha256": "37805942116e1a75ad74739601bbd92de1b0817c4b9bf1732ab7d7c39dbc7822",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/dirt/packed-canvas-64-test8.png",
+   "sha256": "09342b11dd24fb82460561207ece6cbfd337752cbc1c3a7df7e310dca830a659",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/dirt",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/dirt/packed-canvas-64-test9.png",
+   "sha256": "09342b11dd24fb82460561207ece6cbfd337752cbc1c3a7df7e310dca830a659",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/netherrack",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/netherrack/packed-canvas-64-test8.png",
+   "sha256": "349d81e17c88291850e9d6e0cea793ff72cb06d7ed3ba47dfae81dfe0eb6924c",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/netherrack",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/netherrack/packed-canvas-64-test9.png",
+   "sha256": "349d81e17c88291850e9d6e0cea793ff72cb06d7ed3ba47dfae81dfe0eb6924c",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cobblestone",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/cobblestone/packed-canvas-64-test8.png",
+   "sha256": "76b52a664f0745ef907bfbce6f6747b9eb5c753425eadf92281bbef80cfe873e",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/cobblestone",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/cobblestone/packed-canvas-64-test9.png",
+   "sha256": "76b52a664f0745ef907bfbce6f6747b9eb5c753425eadf92281bbef80cfe873e",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/obsidian",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/obsidian/packed-canvas-64-test8.png",
+   "sha256": "32ff9d72c35df96810793a18c5b692a6ad315507dc461abf10494bcda7244192",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "texture": "minecraft:block/obsidian",
+   "label": "packed-canvas-64-test9",
+   "kind": "packed",
+   "file": "layers-dec25/minecraft/block/obsidian/packed-canvas-64-test9.png",
+   "sha256": "32ff9d72c35df96810793a18c5b692a6ad315507dc461abf10494bcda7244192",
+   "pack": null
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers-close-left.png",
+   "sha256": "5c78ccdb03370f0698acedfd36c54854711380db197e538f80099ca5d2faeb81",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers-close-left",
+   "wall": "2026-12-25T15:07:56",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers-close-right.png",
+   "sha256": "45c9441bff3c2aa96d1a50f988838d9dbc8dc24466e2e83d53ec582c9e490b62",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers-close-right",
+   "wall": "2026-12-25T15:07:59",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers-front.png",
+   "sha256": "88f016207be253e45d9c4d3799bdabd01605fe3ff57ef9baf13a9f50bfed3740",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers-front",
+   "wall": "2026-12-25T15:07:52",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers2-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers2-close-left.png",
+   "sha256": "72f130d2d04e72d4ecfc7c5fd6095937adcff9b8c63f693a4c05a1921c1825bd",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers2-close-left",
+   "wall": "2026-12-25T15:08:05",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers2-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers2-close-right.png",
+   "sha256": "a9ed9dfcbcbde8afe9be4144819ffb13e9eeff994f6bd246f41be0e1421377ac",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers2-close-right",
+   "wall": "2026-12-25T15:08:09",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers2-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers2-front.png",
+   "sha256": "5e7af84ab0c2c092c0e1d568ec9b5264763a045856065ec599f0222822eac644",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers2-front",
+   "wall": "2026-12-25T15:08:02",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers3-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers3-close-left.png",
+   "sha256": "ec14ec628011d2179defd5cd67065790c68f412fff0eb6a3065043a1dcfe1884",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers3-close-left",
+   "wall": "2026-12-25T15:08:15",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers3-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers3-close-right.png",
+   "sha256": "d13b4c44856f01db7030c16ca5b031803bd56bcc023dd85e641d43f5adfdb649",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers3-close-right",
+   "wall": "2026-12-25T15:08:19",
+   "window": "1280x720"
+  },
+  {
+   "case": "layers-dec25",
+   "label": "canvas-layers1/layers3-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-layers1/layers3-front.png",
+   "sha256": "9734ccba0b306a8c6c5d5e1fc1997461e04b54799d3b247ae35f690f3c5ccb5b",
+   "pack": "Test 9 (Test 8 + the layer graph) + Glow Trial 4",
+   "stage": "3 x 3 walls of a base, the layered face in the middle",
+   "view": "layers3-front",
+   "wall": "2026-12-25T15:08:12",
+   "window": "1280x720"
   }
  ],
  "gaps": {
@@ -19525,6 +20792,11 @@
    "frames are a quarter second apart on the client clock, not locked to the animation; the in-game look in motion is the owner's to judge",
    "Trial 1 (canvas-glow-trial2 captures) was judged almost imperceptible by the owner; its 2 x 2 walls also showed the stills' seams, which the first report missed.",
    "Trial 2's band was wrong on the redstone block (owner): trial 3 gives it and the ores a subtle per-crystal shimmer instead."
+  ],
+  "layers-dec25": [
+   "9 of the 140 layered faces were seen in game; the rest were checked as 3 x 3 walls of the 64 px edition on contact sheets",
+   "119 pairs the graph found (machine fronts on their casings, Create palette cuts) wait under review in layers.json, left as painted",
+   "recoloured variants of a layered face (oxidised copper bulbs, Create palette stone types) still take the painting, not the layered edition"
   ]
  },
  "labels": "labels.json in the private folder (expected findings, kept from reviewers)"

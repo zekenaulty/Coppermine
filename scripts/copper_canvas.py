@@ -1829,6 +1829,21 @@ MARKS = {f"minecraft:item/light_{n:02d}": ((238, 190, 70), (82, 80, 78)) for n i
 # which came back as a terracotta pot and stayed one through two masked repairs (the trunk's stepped outline reads as
 # a pot to the model). TEXTURE: rows from which the game's brown texels are taken.
 TRUNKS = {"minecraft:block/potted_azalea_bush_plant": 10, "minecraft:block/potted_flowering_azalea_bush_plant": 10}
+# The magenta check (#504, Dec 25): guide magenta that the game's own art does not explain (guides.stray_magenta).
+# The owner saw it on the polar bear's ear tips: a sliver where the painting met the guide's ground at a cut-out's
+# edge. At pack time those edge slivers are refilled from the paint beside them (guides.unmagenta); magenta painted
+# inside a face is only reported, for a look. Textures whose game art uses pinks and purples are left alone.
+# `copper_canvas.py magenta PACK` reports both kinds left in a built pack. MAGENTA_KEEP opts a texture out.
+MAGENTA_KEEP = set()
+# Features painted across two faces of a box, moved onto the face they belong on (guides.move_face): the horses' noses
+# (owner, Dec 25, "the sheep face/camel problem"). Each muzzle was painted as one portrait over its front face
+# (texels 5,30 to 9,35) and its right side (9,30 to 14,35), so in game half the nose sat on the muzzle's side. The
+# nostrils move into the front, and the right side takes the plain left side (0,30 to 5,35), flipped. The skeleton
+# horse is left out: its muzzle is an open frame, fixed on its own (CUTOUT_GAME_ALPHA).
+HORSE_MUZZLE = ((5, 30, 14, 35), (5, 30, 9, 35), ((0, 30, 5, 35), (9, 30, 14, 35)))
+FACE_MOVES = {f"minecraft:entity/horse/{name}": HORSE_MUZZLE for name in (
+    "horse_white", "horse_brown", "horse_black", "horse_chestnut", "horse_creamy", "horse_darkbrown", "horse_gray",
+    "horse_zombie", "donkey", "mule")}
 # Guide magenta left in a few textures, outside despill's hue test: the warped window's glass strokes and trapdoor's
 # hole edges, the flour's underside, the spyglass's cap. Refilled from their neighbours in the edition (guide_pink).
 FRINGE_FIX = {"minecraft:block/sculk_vein", "minecraft:block/warped_trapdoor", "create:block/palettes/warped_window",
@@ -2039,6 +2054,10 @@ def still_edition(resource, record, path, library, sources, size, variants, quil
         image = image.convert("L").convert("RGB")
         if alpha is not None:
             image.putalpha(alpha)
+    if resource in FACE_MOVES:
+        image = guides.move_face(image, source.size, *FACE_MOVES[resource])
+    if resource not in MAGENTA_KEEP and resource not in GREY_OVERLAYS:
+        image = guides.unmagenta(image, source)
     if resource in layers:
         image = layered(resource, image, layers[resource], library, sources, size, variants, cache, layers)
     if cache is not None:
@@ -2261,12 +2280,33 @@ def pack(args):
         flagged = sum(len(r["flags"]) for r in CUTOUT["report"].values())
         print(f"painted cutouts: {len(CUTOUT['report'])} masters cut from their paintings; {flagged} openings or "
               "pieces left to the game's alpha (see cutouts.json)")
+    refilled = unmagenta_pack(out, sources)
+    if refilled:
+        print(f"{refilled} textures had guide magenta at cut-out edges; refilled from the paint beside them")
     cleared = blacken_clear(out)
     if cleared:
         print(f"{cleared} textures had colour under clear texels; now black")
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
+
+
+def unmagenta_pack(folder, sources):
+    """guides.unmagenta over every texture of a built pack that the game also draws, whichever way it was made (a
+    painting, a recolour, a derived or state texture, a twin, a frame strip); returns how many files changed."""
+    changed = 0
+    for path in sorted((Path(folder) / "assets").rglob("*.png")):
+        namespace, _, rest = path.relative_to(Path(folder) / "assets").as_posix().partition("/textures/")
+        resource = f"{namespace}:{rest[:-4]}"
+        if resource in MAGENTA_KEEP or resource in GREY_OVERLAYS or not sources.has(resource):
+            continue
+        with Image.open(path) as image:
+            image.load()
+        fixed = guides.unmagenta(image, sources.image(resource))
+        if fixed is not image:
+            fixed.save(path)
+            changed += 1
+    return changed
 
 
 def blacken_clear(folder):
@@ -2286,6 +2326,29 @@ def blacken_clear(folder):
             Image.fromarray(rgba, "RGBA").save(path)
             changed += 1
     return changed
+
+
+def magenta(args):
+    """Report the guide magenta left in a built pack that the game's own art does not explain (guides.stray_magenta),
+    texture by texture, most first. Returns 1 when any is left, so a build script can stop on it."""
+    sources, root = Sources(), Path(args.pack)
+    found = []
+    for path in sorted((root / "assets").rglob("*.png")):
+        namespace, _, rest = path.relative_to(root / "assets").as_posix().partition("/textures/")
+        resource = f"{namespace}:{rest[:-4]}"
+        if not sources.has(resource):
+            continue
+        with Image.open(path) as image:
+            edge, inside = guides.stray_magenta(image, sources.image(resource))
+        if edge.any() or inside.sum() >= 4:
+            found.append((int(edge.sum()) + int(inside.sum()), int(edge.sum()), int(inside.sum()), resource))
+    found.sort(reverse=True)
+    print("  edge  inside  texture")
+    for _, edge, inside, resource in found[:args.top]:
+        print(f"{edge:6d}  {inside:6d}  {resource}")
+    print(f"{len(found)} textures with stray magenta: {sum(f[1] for f in found)} texels at cut-out edges, "
+          f"{sum(f[2] for f in found)} inside faces")
+    return 1 if found else 0
 
 
 def zip_pack(folder, target):
@@ -2440,9 +2503,12 @@ def main(argv=None):
     p.add_argument("--max-requests", type=int, default=0, help="1 allows the one paid request; 0 prepares only")
     p.add_argument("--budget", type=float, default=5.0, help="stop before the library's estimated total passes this")
     p.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("magenta", help="report guide magenta the game's art does not explain, in a built pack")
+    p.add_argument("pack", help="a built pack folder")
+    p.add_argument("--top", type=int, default=40, help="textures to list")
     args = parser.parse_args(argv)
     return {"paint": paint, "finish": refinish, "pack": pack, "review": review, "ledger": ledger,
-            "textures": textures, "log": source_log, "repair": repair}[args.cmd](args)
+            "textures": textures, "log": source_log, "repair": repair, "magenta": magenta}[args.cmd](args)
 
 
 if __name__ == "__main__":
