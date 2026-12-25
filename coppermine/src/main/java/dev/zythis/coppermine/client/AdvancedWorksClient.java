@@ -204,7 +204,7 @@ public final class AdvancedWorksClient {
                     StationUi.slot(g,x,topPos+32);
                     var kind=RefineryMesh.forSlot(i);String name=meshCaption(kind);
                     g.drawString(font,name,x+8-font.width(name)/2,topPos+20,
-                            menu.activeMesh()==kind?StationUi.SUCCESS:StationUi.MUTED,false);
+                            menu.activeMesh()==kind?StationUi.SUCCESS:StationUi.PAPER,false);
                     if(menu.activeMesh()==kind)g.fill(x,topPos+49,x+16,topPos+51,StationUi.SUCCESS);
                 }
                 String fluids="Water "+menu.value(0)+" / Lava "+menu.value(1)+" mB";
