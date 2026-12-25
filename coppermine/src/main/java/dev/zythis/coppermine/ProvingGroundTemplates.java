@@ -147,7 +147,8 @@ public final class ProvingGroundTemplates {
         var out = new HashMap<BlockPos, Cell>();
         for (var block : blocks.blocks()) {
             var state = block.blockState(blocks.palette());
-            out.put(block.pos().offset(shift), new Cell(state, compare ? normal(level, state, block.data()) : block.data()));
+            // Placement works out how fences and panes join, so a plot built before a template was joined isn't an edit (#573).
+            out.put(block.pos().offset(shift), new Cell(compare ? BlockConnections.unjoined(state) : state, compare ? normal(level, state, block.data()) : block.data()));
         }
         return out;
     }

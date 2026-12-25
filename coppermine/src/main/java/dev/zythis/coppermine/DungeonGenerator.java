@@ -75,6 +75,8 @@ public final class DungeonGenerator extends FlatLevelSource {
                     piece.postProcess(level, structures, this, RandomSource.create(seed ^ cp.toLong()), clip, cp, center);
                 }
             }
+            for (var piece : buildings) if (piece.getBoundingBox().intersects(clip))
+                BlockConnections.joinPieces(level, piece.getBoundingBox(), clip);
         }
     }
 
