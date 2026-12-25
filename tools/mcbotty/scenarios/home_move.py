@@ -35,6 +35,7 @@ from two_players import WILDS, Pair, everyone, found_wilds, join_party, say  # n
 
 PHASES = ("base", "refuse", "move", "after", "mate", "blocked", "revert", "mate_back")
 BRAVO_ONLY = ("mate", "mate_back")
+MOVE = "coppermine rtp home move"
 LOW, HIGH = (-24, -24, -24), (23, 24, 23)  # HomeClone's default area around the base's origin
 # From the origin. The flume and wheels are wheel_preview.py's.
 WHEEL, FLOOR = (-20, 3, -12), 1
@@ -217,9 +218,13 @@ class Move:
         self.report["base_look"] = self.look(origin)
         self.frame("1-base", origin)
 
-    def request(self, name, ends, command="coppermine rtp home move", limit=600):
+    def request(self, name, ends, command=MOVE, limit=600):
         alpha, mark, started = self.pair.alpha, self.pair.alpha.chat_mark(), time.monotonic()
         alpha.act(name, "command", command)
+        if command == MOVE:  # it asks first, unless something blocks it
+            time.sleep(3)
+            if any("Move your whole base?" in line for line in alpha.chat_since(mark)):
+                alpha.act(name, "command", MOVE + " confirm")
         while time.monotonic() - started < limit:
             lines = alpha.chat_since(mark)
             if any(end in line for line in lines for end in ends):
