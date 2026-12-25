@@ -1,0 +1,623 @@
+{
+ "gate": "Test passed",
+ "gate_chat": [
+  "Coppermine  Preparing a Wilds home. Stay near this gate until your home is ready.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 9s \u00b7 3 active \u00b7 village start for 9s, 0/1 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 19s \u00b7 3 active \u00b7 village start for 19s, 0/1 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 29s \u00b7 3 active \u00b7 residents and beds for 9s, 31/120 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 39s \u00b7 3 active \u00b7 residents and beds for 19s, 49/99 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 49s \u00b7 3 active \u00b7 fresh clearing for 4s, 74/81 chunks ready \u00b7 26 rejected, last reason Clearing overlaps village or world border. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 59s \u00b7 3 active \u00b7 fresh clearing for 1s, 125/129 chunks ready \u00b7 51 rejected, last reason Predicted clearing below sea level. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Wilds 69s \u00b7 3 active \u00b7 fresh clearing for 0s, 99/105 chunks ready \u00b7 72 rejected, last reason The clearing changed after generation. Stay near the gate.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"minecraft:overworld\"",
+  "Coppermine  Your Wilds home is ready, with a native village 160 blocks away at 8933, 65, -839.",
+  "Home in the Wilds.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"coppermine:wilds\"",
+  "Coppermine  Nearby village: 8933, 65, -839 \u00b7 160 blocks from your team's first arrival. Village compass bearings include this settlement.",
+  "Gamerule sendCommandFeedback is now set to: true",
+  "QA_Alpha has the following entity data: \"coppermine:wilds\""
+ ],
+ "arrival": [
+  9046,
+  71,
+  -952
+ ],
+ "origin": [
+  9046,
+  71,
+  -952
+ ],
+ "clone": "Successfully cloned 2541 block(s)",
+ "pour": "Successfully filled 7 block(s)",
+ "large_build": [
+  "Successfully filled 192 block(s)",
+  "Successfully filled 96 block(s)",
+  "Successfully filled 108 block(s)",
+  "Successfully filled 28 block(s)",
+  "Changed the block at 9026, 74, -964",
+  "Changed the block at 9027, 74, -964",
+  "Changed the block at 9028, 74, -964",
+  "Changed the block at 9029, 74, -964",
+  "Successfully filled 4 block(s)"
+ ],
+ "original": {
+  "small": {
+   "9052 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0"
+   },
+   "9053 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     9052,
+     72,
+     -944
+    ]
+   },
+   "9054 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     9053,
+     72,
+     -944
+    ]
+   },
+   "9055 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     9054,
+     72,
+     -944
+    ]
+   }
+  },
+  "large": {
+   "9026 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0"
+   },
+   "9027 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     9026,
+     74,
+     -964
+    ]
+   },
+   "9028 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     9027,
+     74,
+     -964
+    ]
+   },
+   "9029 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     9028,
+     74,
+     -964
+    ]
+   }
+  }
+ },
+ "previews": [
+  {
+   "seconds": 168,
+   "chat": [
+    "Coppermine  Searching for a Wilds village for your test clone.",
+    "Coppermine  Wilds 9s \u00b7 3 active \u00b7 village start for 9s, 0/1 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 19s \u00b7 3 active \u00b7 residents and beds for 4s, 25/99 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 30s \u00b7 3 active \u00b7 residents and beds for 14s, 57/110 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 39s \u00b7 3 active \u00b7 residents and beds for 24s, 88/99 chunks ready \u00b7 22 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 49s \u00b7 2 active \u00b7 fresh clearing for 2s, 132/138 chunks ready \u00b7 86 rejected, last reason The clearing is occupied. Stay near your home.",
+    "Coppermine  Wilds 60s \u00b7 2 active \u00b7 fresh clearing for 0s, 131/138 chunks ready \u00b7 109 rejected, last reason Clearing overlaps village or world border. Stay near your home.",
+    "Coppermine  Wilds 69s \u00b7 2 active \u00b7 fresh clearing for 3s, 130/138 chunks ready \u00b7 121 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+    "Coppermine  Wilds 80s \u00b7 2 active \u00b7 fresh clearing for 2s, 131/134 chunks ready \u00b7 139 rejected, last reason The clearing overlaps another native structure. Stay near your home.",
+    "Coppermine  Wilds 89s \u00b7 4 active \u00b7 village start for 0s, 0/1 chunks ready \u00b7 179 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 99s \u00b7 4 active \u00b7 village start for 10s, 0/1 chunks ready \u00b7 179 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 110s \u00b7 4 active \u00b7 residents and beds for 3s, 25/110 chunks ready \u00b7 179 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 119s \u00b7 4 active \u00b7 residents and beds for 12s, 29/110 chunks ready \u00b7 179 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 130s \u00b7 4 active \u00b7 residents and beds for 23s, 45/110 chunks ready \u00b7 179 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 140s \u00b7 4 active \u00b7 residents and beds for 33s, 85/110 chunks ready \u00b7 179 rejected, last reason No village can start here. Stay near your home.",
+    "Coppermine  Wilds 150s \u00b7 4 active \u00b7 fresh clearing for 5s, 122/138 chunks ready \u00b7 208 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+    "Coppermine  Wilds 160s \u00b7 4 active \u00b7 fresh clearing for 3s, 122/138 chunks ready \u00b7 247 rejected, last reason Predicted clearing below sea level. Stay near your home.",
+    "Coppermine  Wilds test clone created. Original home unchanged."
+   ]
+  }
+ ],
+ "shift": [
+  1414,
+  -1,
+  6214
+ ],
+ "distance": 6373,
+ "copy_biome": {
+  "minecraft:snowy_plains": false,
+  "minecraft:plains": true,
+  "minecraft:snowy_taiga": false
+ },
+ "items_after_preview": [],
+ "copy": {
+  "small": {
+   "10466 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0"
+   },
+   "10467 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     10466,
+     71,
+     5270
+    ]
+   },
+   "10468 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     10467,
+     71,
+     5270
+    ]
+   },
+   "10469 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     10468,
+     71,
+     5270
+    ]
+   }
+  },
+  "large": {
+   "10440 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0"
+   },
+   "10441 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     10440,
+     73,
+     5250
+    ]
+   },
+   "10442 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     10441,
+     73,
+     5250
+    ]
+   },
+   "10443 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     10442,
+     73,
+     5250
+    ]
+   }
+  }
+ },
+ "copy_gauge": {
+  "speed": "256.0",
+  "id": "2876872195661895",
+  "capacity": "1024.0",
+  "stress": "0.0",
+  "source": [
+   10474,
+   76,
+   5271
+  ]
+ },
+ "original_with_copy": {
+  "small": {
+   "9052 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0"
+   },
+   "9053 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     9052,
+     72,
+     -944
+    ]
+   },
+   "9054 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     9053,
+     72,
+     -944
+    ]
+   },
+   "9055 72 -944": {
+    "speed": "-8.0",
+    "id": "2488469687697480",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     9054,
+     72,
+     -944
+    ]
+   }
+  },
+  "large": {
+   "9026 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0"
+   },
+   "9027 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     9026,
+     74,
+     -964
+    ]
+   },
+   "9028 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     9027,
+     74,
+     -964
+    ]
+   },
+   "9029 74 -964": {
+    "speed": "-4.0",
+    "id": "2481322862035018",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     9028,
+     74,
+     -964
+    ]
+   }
+  }
+ },
+ "stop": [
+  "Successfully filled 33 block(s)",
+  "Successfully filled 28 block(s)"
+ ],
+ "original_stopped": {
+  "small": {
+   "9052 72 -944": {
+    "speed": "0.0"
+   },
+   "9053 72 -944": {
+    "speed": "0.0"
+   },
+   "9054 72 -944": {
+    "speed": "0.0"
+   },
+   "9055 72 -944": {
+    "speed": "0.0"
+   }
+  },
+  "large": {
+   "9026 74 -964": {
+    "speed": "0.0"
+   },
+   "9027 74 -964": {
+    "speed": "0.0"
+   },
+   "9028 74 -964": {
+    "speed": "0.0"
+   },
+   "9029 74 -964": {
+    "speed": "0.0"
+   }
+  }
+ },
+ "copy_after_stop": {
+  "small": {
+   "10466 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0"
+   },
+   "10467 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     10466,
+     71,
+     5270
+    ]
+   },
+   "10468 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     10467,
+     71,
+     5270
+    ]
+   },
+   "10469 71 5270": {
+    "speed": "-8.0",
+    "id": "2876872195661895",
+    "capacity": "1024.0",
+    "stress": "0.0",
+    "source": [
+     10468,
+     71,
+     5270
+    ]
+   }
+  },
+  "large": {
+   "10440 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0"
+   },
+   "10441 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     10440,
+     73,
+     5250
+    ]
+   },
+   "10442 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     10441,
+     73,
+     5250
+    ]
+   },
+   "10443 73 5250": {
+    "speed": "-4.0",
+    "id": "2869725369999433",
+    "capacity": "2048.0",
+    "stress": "0.0",
+    "source": [
+     10442,
+     73,
+     5250
+    ]
+   }
+  }
+ },
+ "freeze": [
+  "294 biome entry/entries set between 10452, 60, 5256 and 10476, 80, 5280",
+  "294 biome entry/entries set between 10432, 64, 5240 and 10456, 84, 5264",
+  "Gamerule randomTickSpeed is now set to: 300",
+  "Set the time to 18000"
+ ],
+ "copy_frozen": {
+  "small": {
+   "10466 71 5270": {
+    "speed": "0.0"
+   },
+   "10467 71 5270": {
+    "speed": "0.0"
+   },
+   "10468 71 5270": {
+    "speed": "0.0"
+   },
+   "10469 71 5270": {
+    "speed": "0.0"
+   }
+  },
+  "large": {
+   "10440 73 5250": {
+    "speed": "0.0"
+   },
+   "10441 73 5250": {
+    "speed": "0.0"
+   },
+   "10442 73 5250": {
+    "speed": "0.0"
+   },
+   "10443 73 5250": {
+    "speed": "0.0"
+   }
+  }
+ },
+ "items_after_freeze": [
+  "1 minecraft:sugar_cane at (10454, 70, 5263)",
+  "1 minecraft:sugar_cane at (10452, 70, 5262)",
+  "2 minecraft:sugar_cane at (10453, 70, 5261)",
+  "1 minecraft:sugar_cane at (10453, 70, 5263)",
+  "1 minecraft:sugar_cane at (10455, 70, 5260)",
+  "1 minecraft:sugar_cane at (10456, 70, 5259)",
+  "1 minecraft:sugar_cane at (10453, 70, 5261)",
+  "1 minecraft:sugar_cane at (10452, 70, 5261)",
+  "1 minecraft:sugar_cane at (10455, 70, 5265)",
+  "2 minecraft:sugar_cane at (10453, 70, 5265)"
+ ],
+ "ice": {
+  "large": "Successfully filled 4 block(s)",
+  "small": "Successfully filled 7 block(s)"
+ },
+ "summary": {
+  "original small": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2488469687697480"
+   ],
+   "expected": 4
+  },
+  "original large": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2481322862035018"
+   ],
+   "expected": 4
+  },
+  "copy small": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2876872195661895"
+   ],
+   "expected": 4
+  },
+  "copy large": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2869725369999433"
+   ],
+   "expected": 4
+  },
+  "original_with_copy small": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2488469687697480"
+   ],
+   "expected": 4
+  },
+  "original_with_copy large": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2481322862035018"
+   ],
+   "expected": 4
+  },
+  "original_stopped small": {
+   "wheels": 4,
+   "turning": 0,
+   "networks": [],
+   "expected": 4
+  },
+  "original_stopped large": {
+   "wheels": 4,
+   "turning": 0,
+   "networks": [],
+   "expected": 4
+  },
+  "copy_after_stop small": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2876872195661895"
+   ],
+   "expected": 4
+  },
+  "copy_after_stop large": {
+   "wheels": 4,
+   "turning": 4,
+   "networks": [
+    "2869725369999433"
+   ],
+   "expected": 4
+  },
+  "copy_frozen small": {
+   "wheels": 4,
+   "turning": 0,
+   "networks": [],
+   "expected": 4
+  },
+  "copy_frozen large": {
+   "wheels": 4,
+   "turning": 0,
+   "networks": [],
+   "expected": 4
+  }
+ }
+}

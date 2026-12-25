@@ -91,6 +91,11 @@ def hub(session, report):
         quit_to_title(session)
     session.create_world("299", "Coppermine Hub (multiplayer)")
     time.sleep(5)
+    settle(session, report)
+
+
+def settle(session, report):
+    """Hold the time, weather and mobs still, and check the gate is there."""
     for command in ("gamerule sendCommandFeedback true", "time set 6000", "weather clear", "gamerule doDaylightCycle false",
                     "gamerule doWeatherCycle false", "gamerule doMobSpawning false"):
         say(session, "hub", command)

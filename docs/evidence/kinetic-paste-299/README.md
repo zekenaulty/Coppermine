@@ -21,6 +21,8 @@ The world is a fresh "Coppermine Hub (multiplayer)" world, seed 299, played in C
 The overview was retaken in the same world after the run, from a higher perch. The scenario's first perch was beside a hill, and a ".5" tp misplaced it on negative coordinates; both are fixed in the script.
 
 ## Not covered here
+The later [preview check](../wheel-preview-299/README.md) covers the first two, and freezing.
+
 - **The Wilds preview itself** (`/coppermine rtp home preview`). On this seed, two tries each timed out safely after 300 s, with 334 and 448 clearings rejected. The reasons sampled were below sea level, overlapping a native structure, no fresh terrain provenance, and no village start. `--preview` tries it once more.
 - **Adjacent large water wheels.** The client rig has four small wheels. `KineticPasteGameTests.adjacentLargeWaterWheelsSurviveACloneAndDriveTheirOwnNetwork` covers four large wheels in a row through `HomeClone.cloneBlocks`.
 - **Snowy biomes** (the original report's village). Freezing wasn't tested.
