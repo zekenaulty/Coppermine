@@ -46,7 +46,11 @@ public final class EmptyWorkshopStorageGameTests {
                 .findFirst().orElseThrow().index;
     }
     private static void shift(AbstractContainerMenu menu,ServerPlayer player,int inventoryIndex){
-        menu.clicked(playerSlot(menu,player,inventoryIndex),0,ClickType.QUICK_MOVE,player);menu.broadcastChanges();
+        int index=playerSlot(menu,player,inventoryIndex);
+        // Beside belt supplies, plain Shift-click stays within the player's inventory (#128), so use the storage gesture.
+        if(menu instanceof BeltSupplyMenu supplies&&supplies.beltPlayerSlot(index))menu.clickMenuButton(player,BeltSupplyMenu.STORE_PLAYER_SLOT+index);
+        else menu.clicked(index,0,ClickType.QUICK_MOVE,player);
+        menu.broadcastChanges();
     }
     private static long count(ServerPlayer player,ItemStack belt,ItemStack key){
         return BeltContent.storage(BeltContent.read(belt),player.registryAccess()).exactCount(key);
@@ -105,6 +109,37 @@ public final class EmptyWorkshopStorageGameTests {
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"missing workshop");
         var m=new ProjectTableMenu(26,p.getInventory(),BeltWorkshop.live(p,belt).table());attach(p,m);
         return m;
+    }
+
+    /** #128 on a belt with no workbench: Shift-click swaps hotbar and inventory, and only the storage gesture fills the belt. */
+    @GameTest(template="test_room")
+    public static void plainBeltHotbarAndExplicitStorage(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);var inv=p.getInventory();
+        var m=new BeltMenu(27,inv,BeltContent.identify(belt),null,null);attach(p,m);
+        int main=playerSlot(m,p,9),bar=playerSlot(m,p,0);
+        var stone=new ItemStack(Items.STONE);var named=stone.copy();
+        named.set(DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Keepsake"));
+        inv.setItem(9,stone.copyWithCount(64));
+        m.clicked(main,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(inv.getItem(0).getCount()==64&&inv.getItem(9).isEmpty()&&count(p,belt,stone)==0,"Shift-click left the player's inventory for the belt");
+        m.clicked(bar,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(inv.getItem(9).getCount()==64&&inv.getItem(0).isEmpty()&&count(p,belt,stone)==0,"Shift-click on the hotbar did not return the stack");
+        for(int i=0;i<9;i++)inv.setItem(i,new ItemStack(Items.DIRT,64));
+        m.clicked(main,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(inv.getItem(9).getCount()==64&&count(p,belt,stone)==0,"a full hotbar leaked the stack into the belt");
+
+        inv.setItem(10,stone.copyWithCount(20));inv.setItem(11,named.copyWithCount(5));m.setCarried(new ItemStack(Items.APPLE));
+        h.assertTrue(m.clickMenuButton(p,BeltSupplyMenu.STORE_PLAYER_SLOT+main)&&inv.getItem(9).isEmpty()&&inv.getItem(10).getCount()==20
+                &&count(p,belt,stone)==64,"the storage click did not store just its own stack");
+        h.assertTrue(m.clickMenuButton(p,BeltSupplyMenu.STORE_MATCHING+main)&&inv.getItem(10).isEmpty()&&inv.getItem(11).getCount()==5
+                &&count(p,belt,stone)==84&&count(p,belt,named)==0,"the storage double-click missed a match or took another variant");
+        h.assertTrue(m.getCarried().is(Items.APPLE),"storing disturbed the cursor");m.setCarried(ItemStack.EMPTY);
+        int capacity=BeltContent.storage(BeltContent.read(belt),p.registryAccess()).capacity(stone);
+        stock(p,belt,stone,capacity-84-3);inv.setItem(9,stone.copyWithCount(10));
+        h.assertTrue(m.clickMenuButton(p,BeltSupplyMenu.STORE_PLAYER_SLOT+main)&&count(p,belt,stone)==capacity&&inv.getItem(9).getCount()==7,
+                "a nearly full belt lost or duplicated the excess");
+        h.assertFalse(m.clickMenuButton(p,BeltSupplyMenu.STORE_PLAYER_SLOT+main)||inv.getItem(9).getCount()!=7,"a full belt changed the stack");
+        h.succeed();
     }
 
     /** #482: Ctrl+Shift+double-click stores every matching player stack, even after the first click emptied its slot. */

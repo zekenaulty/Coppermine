@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.nbt.CompoundTag;
 
-public final class BeltMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
+public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMenu, StorageTransferMenu, StationNavigationMenu {
     // Includes the scrollbar gutter, so the Transfer and worn gear slots share one column.
     public static final StationPlayerInventory.Layout LAYOUT = new StationPlayerInventory.Layout(184, 8, 142, 200, 92);
     public static final int GROUPS = 27;
@@ -37,6 +37,7 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
     private final TransientCraftingContainer grid=new TransientCraftingContainer(this,2,2);
     private final ResultContainer output=new ResultContainer();
     private final Player owner;
+    private final BeltSupplyMenu.Store store=new BeltSupplyMenu.Store();
     private final TransferDock transferDock;
     private final StationPlayerInventory playerInventory;
     private final StationNavigationState navigation;
@@ -160,6 +161,8 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
 
     @Override public StationNavigationState navigation(){return navigation;}
     public boolean showingSupplies(){return !hasWorkbench()&&!editingFilters();}
+    /** The supplies are on screen, so the storage key with Shift stores a player stack in them, as at a fitted belt's workbench. */
+    @Override public boolean beltPlayerSlot(int index){return showingSupplies()&&index>=GROUPS&&index<PLAYER_END;}
     public int water(){return reservoirs.get(0)&0xffff;}
     public int lava(){return reservoirs.get(1)&0xffff;}
     public int pageIndex() { return state.get(0); }
@@ -347,31 +350,42 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
             if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
             source.onTake(player,stack);broadcastChanges();return before;
         }
-        if(!showingSupplies())return ItemStack.EMPTY;
+        // Plain Shift-click keeps its vanilla meaning (#128). Storing takes the storage key too: see beltPlayerSlot.
+        if(index >= GROUPS && index < PLAYER_END) return moveWithinPlayer(player, index, GROUPS, PLAYER_END);
+        if(!showingSupplies() || index >= GROUPS)return ItemStack.EMPTY;
         var belt = belt();
         var data = BeltContent.read(belt);
         var drawer = BeltContent.storage(data, owner.registryAccess());
-        if (index < GROUPS) {
-            if(playerInventory.showingBelt()&&playerInventory.sameAsHost())return ItemStack.EMPTY;
-            int group = group(index);
-            if (group < 0) return ItemStack.EMPTY;
-            var stack = drawer.withdraw(group, 64, true);
-            int before = stack.getCount();
-            boolean moved=playerInventory.showingBelt()?playerInventory.moveToBelt(stack)
-                :moveItemStackTo(stack, GROUPS, PLAYER_END, true);
-            if (!moved) return ItemStack.EMPTY;
-            drawer.withdraw(group, before - stack.getCount(), false);
-        } else {
-            var source = slots.get(index);
-            var stack = source.getItem();
-            var remainder = deposit(drawer, stack);
-            StationNotice.leftOver(player, remainder);
-            if (remainder == stack) return ItemStack.EMPTY;
-            source.set(remainder);
-        }
+        if(playerInventory.showingBelt()&&playerInventory.sameAsHost())return ItemStack.EMPTY;
+        int group = group(index);
+        if (group < 0) return ItemStack.EMPTY;
+        var stack = drawer.withdraw(group, 64, true);
+        int before = stack.getCount();
+        boolean moved=playerInventory.showingBelt()?playerInventory.moveToBelt(stack)
+            :moveItemStackTo(stack, GROUPS, PLAYER_END, true);
+        if (!moved) return ItemStack.EMPTY;
+        drawer.withdraw(group, before - stack.getCount(), false);
         BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         broadcastChanges();
         return ItemStack.EMPTY;
+    }
+
+    /** Ctrl+Shift-click a player stack, or double-click for every matching one: the fitted belt's gesture (#128, #482). */
+    private boolean storePlayerStacks(ServerPlayer player, int index, boolean matching) {
+        var belt = belt();
+        if (belt.isEmpty()) return false;
+        var data = BeltContent.read(belt);
+        var drawer = BeltContent.storage(data, owner.registryAccess());
+        resetQuickCraft();
+        boolean moved = store.run(player, this, GROUPS, PLAYER_END, index, matching, stack -> {
+            int stored = stack.getCount() - deposit(drawer, stack).getCount();
+            if (stored > 0) stack.shrink(stored);
+            return stored > 0;
+        });
+        if (!moved) return false;
+        BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
+        broadcastChanges();
+        return true;
     }
 
     /** Belt stock left on the cursor returns only to the belt it came from, while this menu can still reach it (#542). */
@@ -407,6 +421,8 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
         if(StationPlayerInventory.handlesAction(id))return playerInventory.click(player,id);
         if(TransferDock.handles(id))return transferDock.click(player,id);
         if (!(player instanceof ServerPlayer) || player.containerMenu != this || !stillValid(player)) return false;
+        if(beltPlayerSlot(id-STORE_PLAYER_SLOT))return storePlayerStacks((ServerPlayer)player,id-STORE_PLAYER_SLOT,false);
+        if(beltPlayerSlot(id-STORE_MATCHING))return storePlayerStacks((ServerPlayer)player,id-STORE_MATCHING,true);
         var belt = belt();
         var data = BeltContent.read(belt);
         if(id>=OPEN_WORKBENCH&&id<=TRANSFER_FLUID){

@@ -291,7 +291,7 @@ public final class StationPlayerInventoryGameTests {
                     case "belt gone"->wear(b.p,ItemStack.EMPTY);
                     default->{
                         bag.setItem(0,new ItemStack(Items.COAL));
-                        if(surface.equals("supplies"))m.clicked(hotbar,0,ClickType.QUICK_MOVE,b.p);
+                        if(surface.equals("supplies"))m.clickMenuButton(b.p,BeltSupplyMenu.STORE_PLAYER_SLOT+hotbar);
                         else m.clicked(cell,0,ClickType.SWAP,b.p);
                         h.assertTrue(count(b.p,belt,Items.COAL)==1&&m.getCarried().getCount()==40,at+": the last free cell was not taken");
                     }

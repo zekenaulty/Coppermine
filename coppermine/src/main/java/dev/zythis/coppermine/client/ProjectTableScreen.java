@@ -362,7 +362,6 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         boolean top=x>=leftPos+4&&x<leftPos+171&&y>=topPos+2&&y<topPos+15;
         boolean was=finding;
         if(was&&!top&&getFocused()==findText){findText.setFocused(false);setFocused(null);}
-        if(button==0&&storeClick())return true;
         boolean eaten=super.mouseClicked(x,y,button);
         // ContainerEventHandler focuses the button after its onPress callback returns.
         if(finding&&!was)focusFind();
@@ -371,33 +370,6 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     private void sendAction(int id) {
         stationButton(id);
-    }
-
-    private long storeClickAt;
-    private int storeClickSlot=-1;
-    private boolean swallowRelease;
-    /**
-     * Ctrl+Shift-click a player stack on a belt workbench to store it in supplies (#132), and Ctrl+Shift+double-click to
-     * store every matching stack (#482). Ctrl is the default storage key, which players rebind in Controls (BeltStoreKey).
-     * Handled here rather than through vanilla's quick move: its double-click sweep
-     * matches what it saw in the slot at the second click, which the first click has usually emptied by then, and it
-     * only runs with a carried stack, which the store refused. Either way the carried stack stays on the cursor.
-     */
-    private boolean storeClick(){
-        if(!BeltStoreKey.held())return false;
-        var slot=hoveredSlot;
-        if(slot==null||!menu.beltPlayerSlot(slot.index))return false;
-        long now=net.minecraft.Util.getMillis();
-        boolean twice=storeClickSlot==slot.index&&now-storeClickAt<250L; // vanilla's double-click window
-        if(!twice&&!slot.hasItem())return false;
-        sendAction((twice?ProjectTableMenu.STORE_MATCHING:ProjectTableMenu.STORE_PLAYER_SLOT)+slot.index);
-        storeClickAt=twice?0L:now;storeClickSlot=twice?-1:slot.index;
-        swallowRelease=true;return true;
-    }
-    @Override public boolean mouseReleased(double x,double y,int button){
-        // The press was a store click: vanilla's release would quick-move or place the carried stack.
-        if(button==0&&swallowRelease){swallowRelease=false;return true;}
-        return super.mouseReleased(x,y,button);
     }
 
     static boolean isDrawer(Slot slot) {
@@ -473,10 +445,6 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.GRID_TO_OTHER+index-GRID_START);
             return;
         }
-        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE && menu.beltPlayerSlot(index) && BeltStoreKey.held()){
-            if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.STORE_PLAYER_SLOT+index);
-            return;
-        }
         super.slotClicked(slot,index,button,type);
     }
     private static Component gridHint(){
@@ -505,17 +473,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(!menu.gridSource(hoveredSlot.index))return vanilla;
             var hints=new ArrayList<>(vanilla);
             if(details){
-                if(menu.beltPlayerSlot(hoveredSlot.index)){
-                    hints.add(hint("hotbar","Shift-click: hotbar ↔ inventory"));
-                    if(BeltStoreKey.usable()){
-                        var key=BeltStoreKey.label(); // the key bound in Controls (#482)
-                        hints.add(Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.STORE_KEY,
-                            dev.zythis.coppermine.BeltStoreKeys.STORE,key));
-                        hints.add(Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.STORE_ALL_KEY,
-                            dev.zythis.coppermine.BeltStoreKeys.STORE_ALL,key));
-                    }else hints.add(Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.UNUSABLE_KEY,
-                        dev.zythis.coppermine.BeltStoreKeys.UNUSABLE));
-                }
+                if(menu.beltPlayerSlot(hoveredSlot.index))hints.addAll(storeHints());
                 hints.add(gridHint());
             }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
             return hints;

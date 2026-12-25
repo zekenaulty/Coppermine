@@ -230,6 +230,10 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             if (menu.editingFilters()) result.add(label("sample_help", "Filter sample · right-click to clear").copy().withStyle(ChatFormatting.GOLD));
             else result.add(label("stored", "%s stored", String.format(java.util.Locale.ROOT, "%,d", menu.count(hoveredSlot.index))).copy()
                 .withStyle(ChatFormatting.AQUA));
+        } else if (hoveredSlot != null && menu.beltPlayerSlot(hoveredSlot.index)) {
+            if (hasShiftDown()) result.addAll(storeHints());
+            else result.add(Component.translatableWithFallback("gui.coppermine.project_table.hint.more", "Hold Shift for shortcuts")
+                .withStyle(ChatFormatting.DARK_GRAY));
         }
         return result;
     }

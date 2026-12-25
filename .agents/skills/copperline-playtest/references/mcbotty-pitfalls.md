@@ -30,7 +30,8 @@ Check an entry against current source before relying on it. A bridge or mod upda
   - Ctrl+F focuses JEI's search, but the bridge can't type into it.
   - *Found in:* #500, for #390 and #399. Fixed for #389.
   - *Recheck:* `key_key.coppermine.sort_hovered` in `coppermine/overrides/config/defaultoptions/keybindings.txt`.
-- **Shift-click doesn't put an item in the belt workbench's drawer.** In the belt workbench, plain Shift-click moves stacks between hotbar and backpack (#132). Ctrl+Shift-click stores into the drawer.
+- **Shift-click doesn't put an item in a belt's supplies.** On every belt screen, with or without a workbench, plain Shift-click moves stacks between hotbar and backpack (#132, #571). Ctrl+Shift-click stores.
+- **Station panels aren't centred.** The side rail shifts them, so measure slots from a visible widget. Hidden widgets can share its label: the lower Belt tab has its own "‹".
   - *Found in:* #500, for #390.
 
 ## World setup

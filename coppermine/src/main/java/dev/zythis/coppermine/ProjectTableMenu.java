@@ -23,7 +23,7 @@ import dev.zythis.coppermine.MachineItemSides.Face;
 import dev.zythis.coppermine.ProjectTableEntity.PortMode;
 
 /** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
-public final class ProjectTableMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
+public final class ProjectTableMenu extends StationInventoryMenu implements BeltSupplyMenu, StorageTransferMenu, StationNavigationMenu {
     // Includes the scrollbar gutter, so the Transfer and worn gear slots share one column.
     public static final StationPlayerInventory.Layout LAYOUT = new StationPlayerInventory.Layout(184, 8, 158, 216, 92);
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
@@ -31,17 +31,11 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
-    public static final int STORE_PLAYER_SLOT=128;
-    /** Ctrl+Shift+double-click (#482): store every stack in the player area that matches the clicked one. Add the clicked
-     *  menu slot's index. When the first click emptied that slot, the stack it stored is the one matched. */
-    public static final int STORE_MATCHING=512;
-    /** Ticks a single store stays the template for a double-click on its slot (#482). */
-    private static final int STORE_MATCHING_WINDOW=20;
     /** Alt-click (#243) puts the clicked ingredient into the crafting grid: add the clicked menu slot's index. */
     public static final int TO_GRID=1<<16, TO_GRID_ONE=1<<17;
     /** Ctrl+Shift-click (#243) sends a grid square to the inventory Shift does not: add the square, 0 to 8. */
     public static final int GRID_TO_OTHER=256;
-    public boolean beltPlayerSlot(int index){return beltWorkshop() && index>=PLAYER && index<END_PLAYER;}
+    @Override public boolean beltPlayerSlot(int index){return beltWorkshop() && index>=PLAYER && index<END_PLAYER;}
     public static final int SELECT_DRAWER_PAGE = 1024; // Above side, sort and transfer actions
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
@@ -63,9 +57,6 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     private final SimpleContainer bufferView = new SimpleContainer(1);
     private final DataSlot plant = DataSlot.standalone();
     /** The stack the last single store took, from which slot and when (#482): a double-click's first click may empty it. */
-    private ItemStack lastStored=ItemStack.EMPTY;
-    private int lastStoredSlot=-1;
-    private long lastStoredAt;
     public boolean hasPlant(){return plant.get()!=0;}
     /** Fitted station modules, one bit per {@link StationModule}. */
     private final DataSlot fitted = DataSlot.standalone();
@@ -127,6 +118,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     private ProjectPlayerIngredients observedIngredients;
     private ProjectCrafting.Plan preview;
     private boolean ready, crafting;
+    private final BeltSupplyMenu.Store store=new BeltSupplyMenu.Store();
     private final DataSlot portable=DataSlot.standalone();
     public static final int OPEN_COMPANION=15, OPEN_REQUEST=16;
     private DataSlot requestable;
@@ -695,13 +687,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         if(playerInventory.handlesQuickMove(index))return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(beltPlayerSlot(index)){
-            var source=getSlot(index);
-            if(!source.mayPickup(p)||!source.hasItem())return ItemStack.EMPTY;
-            var stack=source.getItem();var before=stack.copy();
-            int hotbar=END_PLAYER-9;
-            if(!moveItemStackTo(stack,index<hotbar?hotbar:PLAYER,index<hotbar?END_PLAYER:hotbar,false))return ItemStack.EMPTY;
-            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
-            source.onTake(p,stack);return before;
+            return moveWithinPlayer(p,index,PLAYER,END_PLAYER);
         }
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {
@@ -808,26 +794,8 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
      */
     private boolean storePlayerStacks(ServerPlayer p,int index,boolean matching){
         if(showingSides())return false;
-        var clicked=getSlot(index);
-        if(!clicked.isActive())return false;
-        long now=p.level().getGameTime();
-        ItemStack like=clicked.hasItem()?clicked.getItem().copyWithCount(1)
-                :matching&&index==lastStoredSlot&&now-lastStoredAt<=STORE_MATCHING_WINDOW?lastStored:ItemStack.EMPTY;
-        if(like.isEmpty())return false;
         clearGroupDrag();resetQuickCraft();
-        boolean moved=false;var left=ItemStack.EMPTY;
-        for(int i=matching?PLAYER:index;i<(matching?END_PLAYER:index+1);i++){
-            var source=getSlot(i);
-            if(!source.isActive()||!source.mayPickup(p)||!source.hasItem()||!ItemStack.isSameItemSameComponents(source.getItem(),like))continue;
-            var stack=source.getItem();
-            boolean stored=storeInDrawer(stack);
-            if(!stack.isEmpty())left=stack;
-            if(!stored)continue;
-            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
-            source.onTake(p,stack);moved=true;
-        }
-        lastStored=matching||!moved?ItemStack.EMPTY:like;lastStoredSlot=matching||!moved?-1:index;lastStoredAt=now;
-        StationNotice.leftOver(p,left);
+        boolean moved=store.run(p,this,PLAYER,END_PLAYER,index,matching,this::storeInDrawer);
         if(moved)broadcastChanges();
         return moved;
     }
