@@ -1,6 +1,6 @@
 {
  "set": "visual-qa",
- "updated": "2026-12-25T11:11:52",
+ "updated": "2026-12-25T11:28:13",
  "root": "private library: benchmark/visual-qa",
  "packs": {
   "canvas-64-test5": {
@@ -17,1448 +17,6 @@
   }
  },
  "entries": [
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf/game.png",
-   "sha256": "0ae84f64adb0bd649d6b269f124a806c92b136a929cd9405dfd9f24fabc5a703"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf",
-   "label": "v1-replaced-20261225-034510",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf/v1-replaced-20261225-034510.png",
-   "sha256": "5dda2727c89e1549872ad6bd948fffbea1f9d43445563bd5612552ea79ee38ed",
-   "source": "history/minecraft/entity/wolf/wolf-20261225-034510.png",
-   "replaced_at": "20261225-034510",
-   "saved": "2026-12-25T03:07:08",
-   "job": "cde58a4744493bd1ebf0ba58a27bf2dd76a5328b508344893f003dad8e559ac0",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf",
-   "label": "v2-replaced-20261225-090748",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf/v2-replaced-20261225-090748.png",
-   "sha256": "a4ddc23d6e369ff8ad93afd45161e46f334cd91c2e1248e158b8f91a82efee87",
-   "source": "history/minecraft/entity/wolf/wolf-20261225-090748.png",
-   "replaced_at": "20261225-090748",
-   "saved": "2026-12-25T03:45:10",
-   "job": "54380b047716125e5bea75ac72be0ceca39eff2e58a99f12e701670acf26afae",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:50:31",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:45:00",
-     "note": "Test 6, beasts, front"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:59:00",
-     "note": "Test 6, beasts from behind"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T05:01:00",
-     "note": "Test 6, beasts as babies"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T08:36:00",
-     "note": "Test 7, beasts"
-    },
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf",
-   "label": "v3-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf/v3-live.png",
-   "sha256": "dbc0cc8806c2ef9ebdb51702fb3d8ba9391e8ec56975ee7cbecbdda8537bb9a2",
-   "source": "masters/minecraft/entity/wolf/wolf.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:07:48",
-   "job": "54380b047716125e5bea75ac72be0ceca39eff2e58a99f12e701670acf26afae",
-   "repairs": [
-    "wolf-front-ears-1"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_ashen",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/game.png",
-   "sha256": "e293210ea846b2d59cba65917a47aa8ddacacc0af0ddf95ed1e89909462b2e6f"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_ashen",
-   "label": "v1-replaced-20261225-040513",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v1-replaced-20261225-040513.png",
-   "sha256": "5659f28ccbf9c5e28082582efeba98ba21fc4a877407b5f8fd0308fc479acf9e",
-   "source": "history/minecraft/entity/wolf/wolf_ashen-20261225-040513.png",
-   "replaced_at": "20261225-040513",
-   "saved": "2026-12-25T03:07:44",
-   "job": "37d4431ac5ef60ebbba5389133384ad0015d3ddf9706f25b58413de56e8f29e2",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_ashen",
-   "label": "v2-replaced-20261225-082134",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v2-replaced-20261225-082134.png",
-   "sha256": "5dddf9135bc1773e59e19690f325b372cb341797d35333f99eb9bad05fb92bea",
-   "source": "history/minecraft/entity/wolf/wolf_ashen-20261225-082134.png",
-   "replaced_at": "20261225-082134",
-   "saved": "2026-12-25T04:05:13",
-   "job": "4a6b88d947e7135d8305f89d13d17c04299372a73d5fbe74fdc317928dae5ffc",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:45:00",
-     "note": "Test 6, beasts, front"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:59:00",
-     "note": "Test 6, beasts from behind"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T05:01:00",
-     "note": "Test 6, beasts as babies"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_ashen",
-   "label": "v3-replaced-20261225-090748",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v3-replaced-20261225-090748.png",
-   "sha256": "5084965ee126b48fa9ab166eda5ca767bd94cb8259b36f3773ab6b075e25b89c",
-   "source": "history/minecraft/entity/wolf/wolf_ashen-20261225-090748.png",
-   "replaced_at": "20261225-090748",
-   "saved": "2026-12-25T08:21:34",
-   "job": "4a6b88d947e7135d8305f89d13d17c04299372a73d5fbe74fdc317928dae5ffc",
-   "repairs": [
-    "wolf-head-sides-1"
-   ],
-   "ledger": [
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T08:36:00",
-     "note": "Test 7, beasts"
-    },
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_ashen",
-   "label": "v4-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v4-live.png",
-   "sha256": "47b4344e9e3f79f5dffd2bfeab4e5002a92a5ac832e9a8bb0b120791419d493f",
-   "source": "masters/minecraft/entity/wolf/wolf_ashen.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:07:48",
-   "job": "4a6b88d947e7135d8305f89d13d17c04299372a73d5fbe74fdc317928dae5ffc",
-   "repairs": [
-    "wolf-head-sides-1",
-    "wolf-front-ears-1"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_black",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/game.png",
-   "sha256": "af18675a6f2aa1b485287113b663a20840f1dd6555035fd7aef73339a44471b2"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_black",
-   "label": "v1-replaced-20261225-040604",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v1-replaced-20261225-040604.png",
-   "sha256": "fa72eee2390f180298c83d02e03ae85ddddd5af4ca474215d84cff52dd346924",
-   "source": "history/minecraft/entity/wolf/wolf_black-20261225-040604.png",
-   "replaced_at": "20261225-040604",
-   "saved": "2026-12-25T03:08:05",
-   "job": "9703e9ec2a77c3448979941a6d4c8e85fa24cec3cebb2724c9552c44738f06e8",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_black",
-   "label": "v2-replaced-20261225-082224",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v2-replaced-20261225-082224.png",
-   "sha256": "3b5901b75624f864b027438a0948604bd2b908930cb7e4fc15f9d4f2162c0caa",
-   "source": "history/minecraft/entity/wolf/wolf_black-20261225-082224.png",
-   "replaced_at": "20261225-082224",
-   "saved": "2026-12-25T04:06:04",
-   "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_black",
-   "label": "v3-replaced-20261225-090748",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v3-replaced-20261225-090748.png",
-   "sha256": "51333432173628c235c6448bd575a9c3a242b8eabc57c97c2c929bb8564a3e23",
-   "source": "history/minecraft/entity/wolf/wolf_black-20261225-090748.png",
-   "replaced_at": "20261225-090748",
-   "saved": "2026-12-25T08:22:24",
-   "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
-   "repairs": [
-    "wolf-head-sides-2"
-   ],
-   "ledger": [
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_black",
-   "label": "v4-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v4-live.png",
-   "sha256": "535044c762edfeab6acfec89c820ba39caa4049482ba147cd019ecce21effc74",
-   "source": "masters/minecraft/entity/wolf/wolf_black.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:07:48",
-   "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
-   "repairs": [
-    "wolf-head-sides-2",
-    "wolf-front-ears-1"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_chestnut",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/game.png",
-   "sha256": "a6fbb886cbef12678c67c7eeb49b39479538da095d6d58ae1b98ed97bc418353"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_chestnut",
-   "label": "v1-replaced-20261225-040615",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v1-replaced-20261225-040615.png",
-   "sha256": "b9fd7e92c5b7d750cea056a218752cd97cfadb80cc9c051916e737599a406382",
-   "source": "history/minecraft/entity/wolf/wolf_chestnut-20261225-040615.png",
-   "replaced_at": "20261225-040615",
-   "saved": "2026-12-25T03:08:41",
-   "job": "ecb6986a5ed97d5b0f8fdfd6b0c435c0ba8e4ab6e7f1afc9b22aecbf61aa5438",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_chestnut",
-   "label": "v2-replaced-20261225-082135",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v2-replaced-20261225-082135.png",
-   "sha256": "c3b82f3f54b0b718a326c03f559b60b2418b3fa3ba8e227ad00c9464f7f036cf",
-   "source": "history/minecraft/entity/wolf/wolf_chestnut-20261225-082135.png",
-   "replaced_at": "20261225-082135",
-   "saved": "2026-12-25T04:06:15",
-   "job": "8bff65451b486df51ab10027a37e3cffafdbe69eb04be36c9b6da29df4d72c56",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:45:00",
-     "note": "Test 6, beasts, front"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:59:00",
-     "note": "Test 6, beasts from behind"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T05:01:00",
-     "note": "Test 6, beasts as babies"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_chestnut",
-   "label": "v3-replaced-20261225-090749",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v3-replaced-20261225-090749.png",
-   "sha256": "efe311a6a28fd11328588f1c02e8df638eb941cbff00bda1e05d08987b00c0cc",
-   "source": "history/minecraft/entity/wolf/wolf_chestnut-20261225-090749.png",
-   "replaced_at": "20261225-090749",
-   "saved": "2026-12-25T08:21:35",
-   "job": "8bff65451b486df51ab10027a37e3cffafdbe69eb04be36c9b6da29df4d72c56",
-   "repairs": [
-    "wolf-head-sides-1"
-   ],
-   "ledger": [
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T08:36:00",
-     "note": "Test 7, beasts"
-    },
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_chestnut",
-   "label": "v4-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v4-live.png",
-   "sha256": "5dddb4cf5dc4483c3d076636bdb5fdc7f4f1143f18641d6b87ae3518330ca472",
-   "source": "masters/minecraft/entity/wolf/wolf_chestnut.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:07:49",
-   "job": "8bff65451b486df51ab10027a37e3cffafdbe69eb04be36c9b6da29df4d72c56",
-   "repairs": [
-    "wolf-head-sides-1",
-    "wolf-front-ears-1"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_rusty",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/game.png",
-   "sha256": "e8e3a0737350a7316f58a917d81105c9429997e357862e839093d427aeea4407"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_rusty",
-   "label": "v1-replaced-20261225-040709",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v1-replaced-20261225-040709.png",
-   "sha256": "a763ec7d4d25246a676a378dfd7383f75a3c1b766b94611c81b198946600647a",
-   "source": "history/minecraft/entity/wolf/wolf_rusty-20261225-040709.png",
-   "replaced_at": "20261225-040709",
-   "saved": "2026-12-25T03:09:05",
-   "job": "81280ee42f155c11bf28ae828259fc40f5f970c6d20f997680fb3bf9e9051b93",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_rusty",
-   "label": "v2-replaced-20261225-082135",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v2-replaced-20261225-082135.png",
-   "sha256": "2a6c36725038d37e7ce67ae66ed4487073649761113db8c2b909fbd23e799e7e",
-   "source": "history/minecraft/entity/wolf/wolf_rusty-20261225-082135.png",
-   "replaced_at": "20261225-082135",
-   "saved": "2026-12-25T04:07:09",
-   "job": "bf03ae951d9d8292b5d3b4205c721fa80e237c0622cdcfe457fc948c6dbf15eb",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_rusty",
-   "label": "v3-replaced-20261225-090749",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v3-replaced-20261225-090749.png",
-   "sha256": "c9aa8109a068b1cff6ff8c73a244342f937eca08157a3c6af94685dcc70a15c7",
-   "source": "history/minecraft/entity/wolf/wolf_rusty-20261225-090749.png",
-   "replaced_at": "20261225-090749",
-   "saved": "2026-12-25T08:21:35",
-   "job": "bf03ae951d9d8292b5d3b4205c721fa80e237c0622cdcfe457fc948c6dbf15eb",
-   "repairs": [
-    "wolf-head-sides-1"
-   ],
-   "ledger": [
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_rusty",
-   "label": "v4-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v4-live.png",
-   "sha256": "b44c1e9a9664342ae50ed7afa1a1bacce5333c2d72fc935cd398ed233a39058c",
-   "source": "masters/minecraft/entity/wolf/wolf_rusty.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:07:49",
-   "job": "bf03ae951d9d8292b5d3b4205c721fa80e237c0622cdcfe457fc948c6dbf15eb",
-   "repairs": [
-    "wolf-head-sides-1",
-    "wolf-front-ears-1"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_snowy",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/game.png",
-   "sha256": "9b0dd08452118105e6e85f824e77a97729d2f0c66efdf7b4fd3b485e0c9dc3a5"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_snowy",
-   "label": "v1-replaced-20261225-040717",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v1-replaced-20261225-040717.png",
-   "sha256": "6fe668ce5b75045714571ede06687f9f521911a939d3cc286756b70cb846dd40",
-   "source": "history/minecraft/entity/wolf/wolf_snowy-20261225-040717.png",
-   "replaced_at": "20261225-040717",
-   "saved": "2026-12-25T03:09:44",
-   "job": "ca3253d6943fd46b6a65365142de32480011852228c752d7bc531dd6bd48278b",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_snowy",
-   "label": "v2-replaced-20261225-082135",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v2-replaced-20261225-082135.png",
-   "sha256": "a2005fa01a81616c60c2fad98f3b6f7920239f8641cdcc7f60558d4fe1347005",
-   "source": "history/minecraft/entity/wolf/wolf_snowy-20261225-082135.png",
-   "replaced_at": "20261225-082135",
-   "saved": "2026-12-25T04:07:17",
-   "job": "a560b3602668ba866d4eda03d3536c1a4809a051e1de148dccf6df32ab576e4a",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:45:00",
-     "note": "Test 6, beasts, front"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:59:00",
-     "note": "Test 6, beasts from behind"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T05:01:00",
-     "note": "Test 6, beasts as babies"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_snowy",
-   "label": "v3-replaced-20261225-090834",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v3-replaced-20261225-090834.png",
-   "sha256": "6f54a8e98065a277633f3eaa46040f2c3b3b658dc406cc57f1ce79b0b1d0cd89",
-   "source": "history/minecraft/entity/wolf/wolf_snowy-20261225-090834.png",
-   "replaced_at": "20261225-090834",
-   "saved": "2026-12-25T08:21:35",
-   "job": "a560b3602668ba866d4eda03d3536c1a4809a051e1de148dccf6df32ab576e4a",
-   "repairs": [
-    "wolf-head-sides-1"
-   ],
-   "ledger": [
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T08:36:00",
-     "note": "Test 7, beasts"
-    },
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_snowy",
-   "label": "v4-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v4-live.png",
-   "sha256": "67a5cb4f6b9bb85d87c0eb304f160e74ecca521ca60376e8424d432850f10961",
-   "source": "masters/minecraft/entity/wolf/wolf_snowy.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:08:34",
-   "job": "a560b3602668ba866d4eda03d3536c1a4809a051e1de148dccf6df32ab576e4a",
-   "repairs": [
-    "wolf-head-sides-1",
-    "wolf-front-ears-2"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_spotted",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/game.png",
-   "sha256": "a4d89ba65afccfc4cf76a2e94c443d85367217fa4e9852dac9b59013294788a1"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_spotted",
-   "label": "v1-replaced-20261225-040813",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v1-replaced-20261225-040813.png",
-   "sha256": "0b2839b7666c832ffbdc8325ba9887d4274124821545adbec619504c557b26b8",
-   "source": "history/minecraft/entity/wolf/wolf_spotted-20261225-040813.png",
-   "replaced_at": "20261225-040813",
-   "saved": "2026-12-25T03:10:08",
-   "job": "f034ed1a7224837a3ef0a6e2fb0b3864677a60d9bff5ee8ba484e24a8995b457",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_spotted",
-   "label": "v2-replaced-20261225-082223",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v2-replaced-20261225-082223.png",
-   "sha256": "c2ee2ef2ed187cafe18869f622d1a7bb4b5f1e812fb5278b51157cbc40cf0bb9",
-   "source": "history/minecraft/entity/wolf/wolf_spotted-20261225-082223.png",
-   "replaced_at": "20261225-082223",
-   "saved": "2026-12-25T04:08:13",
-   "job": "bb7c7480706d9e8dcd75ddeb6d125e02eda2d11515c450c82ad7e84999e94dbb",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:45:00",
-     "note": "Test 6, beasts, front"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:59:00",
-     "note": "Test 6, beasts from behind"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T05:01:00",
-     "note": "Test 6, beasts as babies"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_spotted",
-   "label": "v3-replaced-20261225-090834",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v3-replaced-20261225-090834.png",
-   "sha256": "f74a2295bf1093fafe7e4ecc106bfc4e0935e07a64c2af1fed18a4e95bb895ce",
-   "source": "history/minecraft/entity/wolf/wolf_spotted-20261225-090834.png",
-   "replaced_at": "20261225-090834",
-   "saved": "2026-12-25T08:22:23",
-   "job": "bb7c7480706d9e8dcd75ddeb6d125e02eda2d11515c450c82ad7e84999e94dbb",
-   "repairs": [
-    "wolf-head-sides-2"
-   ],
-   "ledger": [
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T08:36:00",
-     "note": "Test 7, beasts"
-    },
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_spotted",
-   "label": "v4-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v4-live.png",
-   "sha256": "4c1d58d8bbb80410e0cfd2c649463e2bac30f71c81d59a897955ca2529600b5e",
-   "source": "masters/minecraft/entity/wolf/wolf_spotted.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:08:34",
-   "job": "bb7c7480706d9e8dcd75ddeb6d125e02eda2d11515c450c82ad7e84999e94dbb",
-   "repairs": [
-    "wolf-head-sides-2",
-    "wolf-front-ears-2"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/game.png",
-   "sha256": "da0a676d91d234be279cfc12efa3893da73c0ed5ce7b9eba858d92fd6eddaf64"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "v1-replaced-20261225-040817",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v1-replaced-20261225-040817.png",
-   "sha256": "f941c4d1adcd614273d422b27aa8a2c53f8152662131c52bbb48abd89d687054",
-   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-040817.png",
-   "replaced_at": "20261225-040817",
-   "saved": "2026-12-25T03:10:42",
-   "job": "204b4bb40ef1d5078d6402e493852fe67a1df367d9589973c29af0a0bd11b166",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "v2-replaced-20261225-082223",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v2-replaced-20261225-082223.png",
-   "sha256": "06fd149a80fc5bab36f06bf24ec1b99a0370c7fd6dd1beb2893b966405e4d21f",
-   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-082223.png",
-   "replaced_at": "20261225-082223",
-   "saved": "2026-12-25T04:08:17",
-   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "v3-replaced-20261225-082341",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v3-replaced-20261225-082341.png",
-   "sha256": "be039a7be9d8686e54691b92b482fd3f5d018f93bc33ea574a5665fea8a93b76",
-   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-082341.png",
-   "replaced_at": "20261225-082341",
-   "saved": "2026-12-25T08:22:23",
-   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
-   "repairs": [
-    "wolf-head-sides-2"
-   ],
-   "ledger": []
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "v4-replaced-20261225-090834",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v4-replaced-20261225-090834.png",
-   "sha256": "e4ec2e36aeba328239761def8ab8bcff74762173d73641bea4a1bec5b5fdadc5",
-   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-090834.png",
-   "replaced_at": "20261225-090834",
-   "saved": "2026-12-25T08:23:41",
-   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
-   "repairs": [
-    "wolf-head-sides-2",
-    "wolf-striped-right"
-   ],
-   "ledger": [
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "v5-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v5-live.png",
-   "sha256": "c6d43403f79dd2bb848cbd032804c8553dce6ce193789d451b5f799762ba4fae",
-   "source": "masters/minecraft/entity/wolf/wolf_striped.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:08:34",
-   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
-   "repairs": [
-    "wolf-head-sides-2",
-    "wolf-striped-right",
-    "wolf-front-ears-2"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_woods",
-   "label": "game",
-   "kind": "game art",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/game.png",
-   "sha256": "95b278b07a41cef253763431a5e65d39d81050e320cab1dc21f4850317178f20"
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_woods",
-   "label": "v1-replaced-20261225-040912",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v1-replaced-20261225-040912.png",
-   "sha256": "959dde9b58d9ccae834aa05c784cfdb94b3f94dcd0075c8f4ffb86e79c3ab505",
-   "source": "history/minecraft/entity/wolf/wolf_woods-20261225-040912.png",
-   "replaced_at": "20261225-040912",
-   "saved": "2026-12-25T03:11:09",
-   "job": "f66fa66b5a48ad51724e9f52436170dd05082005cf96ce417ba81a4eec202358",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T03:38:51",
-     "note": "contact sheet after the run"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_woods",
-   "label": "v2-replaced-20261225-082224",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v2-replaced-20261225-082224.png",
-   "sha256": "154787cf74525a393b5fccfdf863d9851a3ccc3d1504ba42ad9cf93496819dcf",
-   "source": "history/minecraft/entity/wolf/wolf_woods-20261225-082224.png",
-   "replaced_at": "20261225-082224",
-   "saved": "2026-12-25T04:09:12",
-   "job": "19910b18f50e0b1dd2a61a532322383d0c091c58dbf7676755dbed79763a23e6",
-   "repairs": [],
-   "ledger": [
-    {
-     "stage": "visual",
-     "time": "2026-12-25T04:14:12",
-     "note": "contact sheet after the run"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:45:00",
-     "note": "Test 6, beasts, front"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T04:59:00",
-     "note": "Test 6, beasts from behind"
-    },
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T05:01:00",
-     "note": "Test 6, beasts as babies"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T07:00:00",
-     "note": "ears painted on head sides and tops"
-    },
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T08:20:00",
-     "note": "masked repairs checked on before/after sheets (case 32)"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_woods",
-   "label": "v3-replaced-20261225-090835",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v3-replaced-20261225-090835.png",
-   "sha256": "e30767f7b2acc9473cac3b45024e6644f6f738975b67ef3657d9a883e10ff274",
-   "source": "history/minecraft/entity/wolf/wolf_woods-20261225-090835.png",
-   "replaced_at": "20261225-090835",
-   "saved": "2026-12-25T08:22:24",
-   "job": "19910b18f50e0b1dd2a61a532322383d0c091c58dbf7676755dbed79763a23e6",
-   "repairs": [
-    "wolf-head-sides-2"
-   ],
-   "ledger": [
-    {
-     "stage": "in_game",
-     "time": "2026-12-25T08:36:00",
-     "note": "Test 7, beasts"
-    },
-    {
-     "stage": "owner",
-     "time": "2026-12-25T08:54:59",
-     "note": "owner looked at wolves and the camel in game"
-    },
-    {
-     "stage": "defect",
-     "time": "2026-12-25T08:54:59",
-     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_woods",
-   "label": "v4-live",
-   "kind": "painting",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v4-live.png",
-   "sha256": "28833ecafb3048d9c303cac47ebb70181e2e55676b8a331000b57f37b4d10eef",
-   "source": "masters/minecraft/entity/wolf/wolf_woods.png",
-   "replaced_at": null,
-   "saved": "2026-12-25T09:08:35",
-   "job": "19910b18f50e0b1dd2a61a532322383d0c091c58dbf7676755dbed79763a23e6",
-   "repairs": [
-    "wolf-head-sides-2",
-    "wolf-front-ears-2"
-   ],
-   "ledger": [
-    {
-     "stage": "reverified",
-     "time": "2026-12-25T09:18:54",
-     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
-    }
-   ]
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf/packed-canvas-64-test6.png",
-   "sha256": "206b95e5e534db71bb2166cd050e4e03c4d2b86c6293ecc4251e63a300bd4381",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf/packed-canvas-64-test7.png",
-   "sha256": "206b95e5e534db71bb2166cd050e4e03c4d2b86c6293ecc4251e63a300bd4381",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_ashen",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/packed-canvas-64-test6.png",
-   "sha256": "b418fab4a1f0f6b81e432c02a55742b8a05021e74f1fea9945b15bc3acb04ab8",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_ashen",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/packed-canvas-64-test7.png",
-   "sha256": "3e0076e3757b6af330344c2543395ebdc36e481cdedfe343b28c553dc446db8f",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_black",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/packed-canvas-64-test6.png",
-   "sha256": "5dd472f5ea8cd98b1798f3b5c7f6cab8c61f6e9aa1d5e9cd1e0b2237bfb04cf8",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_black",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/packed-canvas-64-test7.png",
-   "sha256": "c9ea2989f5927ee5b58bf03bceeed6248b3923ba9b92a021284c31faa46283b8",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_chestnut",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/packed-canvas-64-test6.png",
-   "sha256": "63340fdca49a1aabc3b043c3d7ca93800474095253fc58de3c56728596e05543",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_chestnut",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/packed-canvas-64-test7.png",
-   "sha256": "f8cca80658a7e744f5176feb43e61223cb749e3cf6f5d93a408985e4243f158f",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_rusty",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/packed-canvas-64-test6.png",
-   "sha256": "a9e771c429344a5b81bc5400ee96b2584b9712229bbf6ce894ab3cbe0de42f00",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_rusty",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/packed-canvas-64-test7.png",
-   "sha256": "692c006276497010a9e555cf41dcf522013011961330aaad8ce95e4072d9b39d",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_snowy",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/packed-canvas-64-test6.png",
-   "sha256": "3d694449fa6cca177933d80f5c361809fe7ef0183a0c7a3c6cb2a5ac7c82f039",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_snowy",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/packed-canvas-64-test7.png",
-   "sha256": "73c73e7bcd51c1df5a62fc4be31a44ffbaab6d17fe2d582fad1489e9b80b4c63",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_spotted",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/packed-canvas-64-test6.png",
-   "sha256": "3ae3ec734a6e060d4e89d9f38b99583c57b229db5e4575603bebdbc4d6414fb3",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_spotted",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/packed-canvas-64-test7.png",
-   "sha256": "e4ac7cf5c18212b113a1a7ef1696f47d915cc3051db4e86d985082b78a89b245",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/packed-canvas-64-test6.png",
-   "sha256": "8190773e99d28c157a523f339b25621d5d78d12baa619c8b3d428d2d9cdac2b6",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_striped",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/packed-canvas-64-test7.png",
-   "sha256": "63eb01243f58d557779b26cc806f2808293acf30d0daeae0b1052e8d80962664",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_woods",
-   "label": "packed-canvas-64-test6",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/packed-canvas-64-test6.png",
-   "sha256": "d7fa4072dabed789b95f67f9c4d5c23924f3e07dcfb23cacb6ddea1adbde712b",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
-    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "texture": "minecraft:entity/wolf/wolf_woods",
-   "label": "packed-canvas-64-test7",
-   "kind": "packed",
-   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/packed-canvas-64-test7.png",
-   "sha256": "7bb4b0c18d55586bcaee7729dbd760f615ea92ce87ae7a076d543607c1887d8c",
-   "pack": {
-    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
-    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
-   }
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6/wolves-close-left.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6/wolves-close-left.png",
-   "sha256": "efc9797ef7adab9240e3663c50f648e07003c764030f43c35484752f09c3c45d",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-close-left",
-   "wall": "2026-12-25T04:44:14",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6/wolves-close-right.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6/wolves-close-right.png",
-   "sha256": "19ed717abbad71913df6d31d959038d17b4f64da695367958d11353cb11ff4e8",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-close-right",
-   "wall": "2026-12-25T04:44:17",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6/wolves-front.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6/wolves-front.png",
-   "sha256": "9b96a8b7e8c5d6a3cc00790aeb38f4e3e5e73da6a901e719390df57257e3d96a",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-front",
-   "wall": "2026-12-25T04:44:11",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6-turned/wolves-close-left-turned.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6-turned/wolves-close-left-turned.png",
-   "sha256": "663fea371ba5250abd9912b004372974e072598a4024c7d04f14877d749b4a08",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-close-left-turned",
-   "wall": "2026-12-25T04:57:46",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6-turned/wolves-close-right-turned.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6-turned/wolves-close-right-turned.png",
-   "sha256": "497cc5ad43e996a64ecb0884c1397d31ae53e757a4c1e2ef2568b448fa375cf4",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-close-right-turned",
-   "wall": "2026-12-25T04:57:49",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6-turned/wolves-front-turned.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6-turned/wolves-front-turned.png",
-   "sha256": "c2041245bf6922381585d8675b9288df53e0afd92a53c285e4e31d55192f763f",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-front-turned",
-   "wall": "2026-12-25T04:57:43",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6-babies/wolves-close-left-babies.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6-babies/wolves-close-left-babies.png",
-   "sha256": "68bf9ab9a55b77533ab1d9c7d8f2d515dbfae548ebc31e18a8d15df07c09a8d4",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-close-left-babies",
-   "wall": "2026-12-25T05:00:21",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6-babies/wolves-close-right-babies.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6-babies/wolves-close-right-babies.png",
-   "sha256": "26a1693dfb35f3e3f2014f3d127e3515e4c3288ea2612b492999a4272d7cfce5",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-close-right-babies",
-   "wall": "2026-12-25T05:00:24",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test6-babies/wolves-front-babies.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test6-babies/wolves-front-babies.png",
-   "sha256": "b7d215b5a3544b916fbc421bfed64871814b44c68f4de9e91076ea030cd977f7",
-   "pack": "Test 6",
-   "stage": "beasts",
-   "view": "wolves-front-babies",
-   "wall": "2026-12-25T05:00:18",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test7-beasts/wolves-close-left.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test7-beasts/wolves-close-left.png",
-   "sha256": "401cc981ccab14a2724254a159e96de20ae335d13763a72968de1222a61a3547",
-   "pack": "Test 7",
-   "stage": "beasts",
-   "view": "wolves-close-left",
-   "wall": "2026-12-25T08:35:12",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test7-beasts/wolves-close-right.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test7-beasts/wolves-close-right.png",
-   "sha256": "d1ba10e2d08c4c997c444ba468ec379901ebbf654ad35f801412e85abe7d5ef0",
-   "pack": "Test 7",
-   "stage": "beasts",
-   "view": "wolves-close-right",
-   "wall": "2026-12-25T08:35:15",
-   "window": "1280x720"
-  },
-  {
-   "case": "wolf-ears",
-   "label": "canvas-test7-beasts/wolves-front.png",
-   "kind": "mcbotty capture",
-   "file": "captures/canvas-test7-beasts/wolves-front.png",
-   "sha256": "bb756764bd92432755b37ee23fc7df9ff6f89962e32187cf45476e597bd7dfbd",
-   "pack": "Test 7",
-   "stage": "beasts",
-   "view": "wolves-front",
-   "wall": "2026-12-25T08:35:08",
-   "window": "1280x720"
-  },
   {
    "case": "sheep-face",
    "texture": "minecraft:entity/sheep/sheep",
@@ -15113,13 +13671,1925 @@
    "view": "big-front",
    "wall": "2026-12-25T11:00:41",
    "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/game.png",
+   "sha256": "0ae84f64adb0bd649d6b269f124a806c92b136a929cd9405dfd9f24fabc5a703"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "v1-replaced-20261225-034510",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/v1-replaced-20261225-034510.png",
+   "sha256": "5dda2727c89e1549872ad6bd948fffbea1f9d43445563bd5612552ea79ee38ed",
+   "source": "history/minecraft/entity/wolf/wolf-20261225-034510.png",
+   "replaced_at": "20261225-034510",
+   "saved": "2026-12-25T03:07:08",
+   "job": "cde58a4744493bd1ebf0ba58a27bf2dd76a5328b508344893f003dad8e559ac0",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "v2-replaced-20261225-090748",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/v2-replaced-20261225-090748.png",
+   "sha256": "a4ddc23d6e369ff8ad93afd45161e46f334cd91c2e1248e158b8f91a82efee87",
+   "source": "history/minecraft/entity/wolf/wolf-20261225-090748.png",
+   "replaced_at": "20261225-090748",
+   "saved": "2026-12-25T03:45:10",
+   "job": "54380b047716125e5bea75ac72be0ceca39eff2e58a99f12e701670acf26afae",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:50:31",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:45:00",
+     "note": "Test 6, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:59:00",
+     "note": "Test 6, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T05:01:00",
+     "note": "Test 6, beasts as babies"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:36:00",
+     "note": "Test 7, beasts"
+    },
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "v3-replaced-20261225-112411",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/v3-replaced-20261225-112411.png",
+   "sha256": "dbc0cc8806c2ef9ebdb51702fb3d8ba9391e8ec56975ee7cbecbdda8537bb9a2",
+   "source": "history/minecraft/entity/wolf/wolf-20261225-112411.png",
+   "replaced_at": "20261225-112411",
+   "saved": "2026-12-25T09:07:48",
+   "job": "54380b047716125e5bea75ac72be0ceca39eff2e58a99f12e701670acf26afae",
+   "repairs": [
+    "wolf-front-ears-1"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:46:46",
+     "note": "Test 8, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:49:16",
+     "note": "Test 8, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:51:46",
+     "note": "Test 8, beasts upside down (head and body undersides)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:54:16",
+     "note": "Test 8, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T11:21:31",
+     "note": "painted ear left on a head side cell (black, spotted, woods: one side, after wolf-head-sides-2 cleared the other; pale w"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "v4-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/v4-live.png",
+   "sha256": "8de64ddf2b07550bbc6a27debca9c1838be6c75dad50d84a3500f15327a77db2",
+   "source": "masters/minecraft/entity/wolf/wolf.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T11:24:11",
+   "job": "54380b047716125e5bea75ac72be0ceca39eff2e58a99f12e701670acf26afae",
+   "repairs": [
+    "wolf-front-ears-1",
+    "wolf-side-ears-pale"
+   ],
+   "ledger": [
+    {
+     "stage": "repair",
+     "time": "2026-12-25T11:24:11",
+     "note": "masked repair of the top three rows of both head sides, 1 request"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T11:25:33",
+     "note": "head strips viewed after the fix: plain fur on both sides, no ears"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T11:27:25",
+     "note": "Test 8 with the wolf side fixes: wolves front, from behind and upside down"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/game.png",
+   "sha256": "e293210ea846b2d59cba65917a47aa8ddacacc0af0ddf95ed1e89909462b2e6f"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "v1-replaced-20261225-040513",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v1-replaced-20261225-040513.png",
+   "sha256": "5659f28ccbf9c5e28082582efeba98ba21fc4a877407b5f8fd0308fc479acf9e",
+   "source": "history/minecraft/entity/wolf/wolf_ashen-20261225-040513.png",
+   "replaced_at": "20261225-040513",
+   "saved": "2026-12-25T03:07:44",
+   "job": "37d4431ac5ef60ebbba5389133384ad0015d3ddf9706f25b58413de56e8f29e2",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "v2-replaced-20261225-082134",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v2-replaced-20261225-082134.png",
+   "sha256": "5dddf9135bc1773e59e19690f325b372cb341797d35333f99eb9bad05fb92bea",
+   "source": "history/minecraft/entity/wolf/wolf_ashen-20261225-082134.png",
+   "replaced_at": "20261225-082134",
+   "saved": "2026-12-25T04:05:13",
+   "job": "4a6b88d947e7135d8305f89d13d17c04299372a73d5fbe74fdc317928dae5ffc",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:45:00",
+     "note": "Test 6, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:59:00",
+     "note": "Test 6, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T05:01:00",
+     "note": "Test 6, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "v3-replaced-20261225-090748",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v3-replaced-20261225-090748.png",
+   "sha256": "5084965ee126b48fa9ab166eda5ca767bd94cb8259b36f3773ab6b075e25b89c",
+   "source": "history/minecraft/entity/wolf/wolf_ashen-20261225-090748.png",
+   "replaced_at": "20261225-090748",
+   "saved": "2026-12-25T08:21:34",
+   "job": "4a6b88d947e7135d8305f89d13d17c04299372a73d5fbe74fdc317928dae5ffc",
+   "repairs": [
+    "wolf-head-sides-1"
+   ],
+   "ledger": [
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:36:00",
+     "note": "Test 7, beasts"
+    },
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "v4-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/v4-live.png",
+   "sha256": "47b4344e9e3f79f5dffd2bfeab4e5002a92a5ac832e9a8bb0b120791419d493f",
+   "source": "masters/minecraft/entity/wolf/wolf_ashen.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T09:07:48",
+   "job": "4a6b88d947e7135d8305f89d13d17c04299372a73d5fbe74fdc317928dae5ffc",
+   "repairs": [
+    "wolf-head-sides-1",
+    "wolf-front-ears-1"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:46:46",
+     "note": "Test 8, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:49:16",
+     "note": "Test 8, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:51:46",
+     "note": "Test 8, beasts upside down (head and body undersides)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:54:16",
+     "note": "Test 8, beasts as babies"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T11:27:25",
+     "note": "Test 8 with the wolf side fixes: wolves front, from behind and upside down"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/game.png",
+   "sha256": "af18675a6f2aa1b485287113b663a20840f1dd6555035fd7aef73339a44471b2"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "v1-replaced-20261225-040604",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v1-replaced-20261225-040604.png",
+   "sha256": "fa72eee2390f180298c83d02e03ae85ddddd5af4ca474215d84cff52dd346924",
+   "source": "history/minecraft/entity/wolf/wolf_black-20261225-040604.png",
+   "replaced_at": "20261225-040604",
+   "saved": "2026-12-25T03:08:05",
+   "job": "9703e9ec2a77c3448979941a6d4c8e85fa24cec3cebb2724c9552c44738f06e8",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "v2-replaced-20261225-082224",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v2-replaced-20261225-082224.png",
+   "sha256": "3b5901b75624f864b027438a0948604bd2b908930cb7e4fc15f9d4f2162c0caa",
+   "source": "history/minecraft/entity/wolf/wolf_black-20261225-082224.png",
+   "replaced_at": "20261225-082224",
+   "saved": "2026-12-25T04:06:04",
+   "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "v3-replaced-20261225-090748",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v3-replaced-20261225-090748.png",
+   "sha256": "51333432173628c235c6448bd575a9c3a242b8eabc57c97c2c929bb8564a3e23",
+   "source": "history/minecraft/entity/wolf/wolf_black-20261225-090748.png",
+   "replaced_at": "20261225-090748",
+   "saved": "2026-12-25T08:22:24",
+   "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
+   "repairs": [
+    "wolf-head-sides-2"
+   ],
+   "ledger": [
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "v4-replaced-20261225-112324",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v4-replaced-20261225-112324.png",
+   "sha256": "535044c762edfeab6acfec89c820ba39caa4049482ba147cd019ecce21effc74",
+   "source": "history/minecraft/entity/wolf/wolf_black-20261225-112324.png",
+   "replaced_at": "20261225-112324",
+   "saved": "2026-12-25T09:07:48",
+   "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-front-ears-1"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T11:21:31",
+     "note": "painted ear left on a head side cell (black, spotted, woods: one side, after wolf-head-sides-2 cleared the other; pale w"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "v5-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/v5-live.png",
+   "sha256": "a9cfeebd1e2fee2c5b176743dbde8814c29ed61fcfc79489276e6f408d9f73f4",
+   "source": "masters/minecraft/entity/wolf/wolf_black.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T11:23:24",
+   "job": "0e6a82c109813c12cffdeecb8468975cafd68af2e63504214dc006d11f8feb3e",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-front-ears-1",
+    "wolf-side-mirror"
+   ],
+   "ledger": [
+    {
+     "stage": "repair",
+     "time": "2026-12-25T11:23:24",
+     "note": "deterministic: the clean head side mirrored onto the eared one"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T11:25:33",
+     "note": "head strips viewed after the fix: plain fur on both sides, no ears"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/game.png",
+   "sha256": "a6fbb886cbef12678c67c7eeb49b39479538da095d6d58ae1b98ed97bc418353"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "v1-replaced-20261225-040615",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v1-replaced-20261225-040615.png",
+   "sha256": "b9fd7e92c5b7d750cea056a218752cd97cfadb80cc9c051916e737599a406382",
+   "source": "history/minecraft/entity/wolf/wolf_chestnut-20261225-040615.png",
+   "replaced_at": "20261225-040615",
+   "saved": "2026-12-25T03:08:41",
+   "job": "ecb6986a5ed97d5b0f8fdfd6b0c435c0ba8e4ab6e7f1afc9b22aecbf61aa5438",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "v2-replaced-20261225-082135",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v2-replaced-20261225-082135.png",
+   "sha256": "c3b82f3f54b0b718a326c03f559b60b2418b3fa3ba8e227ad00c9464f7f036cf",
+   "source": "history/minecraft/entity/wolf/wolf_chestnut-20261225-082135.png",
+   "replaced_at": "20261225-082135",
+   "saved": "2026-12-25T04:06:15",
+   "job": "8bff65451b486df51ab10027a37e3cffafdbe69eb04be36c9b6da29df4d72c56",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:45:00",
+     "note": "Test 6, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:59:00",
+     "note": "Test 6, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T05:01:00",
+     "note": "Test 6, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "v3-replaced-20261225-090749",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v3-replaced-20261225-090749.png",
+   "sha256": "efe311a6a28fd11328588f1c02e8df638eb941cbff00bda1e05d08987b00c0cc",
+   "source": "history/minecraft/entity/wolf/wolf_chestnut-20261225-090749.png",
+   "replaced_at": "20261225-090749",
+   "saved": "2026-12-25T08:21:35",
+   "job": "8bff65451b486df51ab10027a37e3cffafdbe69eb04be36c9b6da29df4d72c56",
+   "repairs": [
+    "wolf-head-sides-1"
+   ],
+   "ledger": [
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:36:00",
+     "note": "Test 7, beasts"
+    },
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "v4-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/v4-live.png",
+   "sha256": "5dddb4cf5dc4483c3d076636bdb5fdc7f4f1143f18641d6b87ae3518330ca472",
+   "source": "masters/minecraft/entity/wolf/wolf_chestnut.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T09:07:49",
+   "job": "8bff65451b486df51ab10027a37e3cffafdbe69eb04be36c9b6da29df4d72c56",
+   "repairs": [
+    "wolf-head-sides-1",
+    "wolf-front-ears-1"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:46:46",
+     "note": "Test 8, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:49:16",
+     "note": "Test 8, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:51:46",
+     "note": "Test 8, beasts upside down (head and body undersides)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:54:16",
+     "note": "Test 8, beasts as babies"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T11:27:25",
+     "note": "Test 8 with the wolf side fixes: wolves front, from behind and upside down"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/game.png",
+   "sha256": "e8e3a0737350a7316f58a917d81105c9429997e357862e839093d427aeea4407"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "v1-replaced-20261225-040709",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v1-replaced-20261225-040709.png",
+   "sha256": "a763ec7d4d25246a676a378dfd7383f75a3c1b766b94611c81b198946600647a",
+   "source": "history/minecraft/entity/wolf/wolf_rusty-20261225-040709.png",
+   "replaced_at": "20261225-040709",
+   "saved": "2026-12-25T03:09:05",
+   "job": "81280ee42f155c11bf28ae828259fc40f5f970c6d20f997680fb3bf9e9051b93",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "v2-replaced-20261225-082135",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v2-replaced-20261225-082135.png",
+   "sha256": "2a6c36725038d37e7ce67ae66ed4487073649761113db8c2b909fbd23e799e7e",
+   "source": "history/minecraft/entity/wolf/wolf_rusty-20261225-082135.png",
+   "replaced_at": "20261225-082135",
+   "saved": "2026-12-25T04:07:09",
+   "job": "bf03ae951d9d8292b5d3b4205c721fa80e237c0622cdcfe457fc948c6dbf15eb",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "v3-replaced-20261225-090749",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v3-replaced-20261225-090749.png",
+   "sha256": "c9aa8109a068b1cff6ff8c73a244342f937eca08157a3c6af94685dcc70a15c7",
+   "source": "history/minecraft/entity/wolf/wolf_rusty-20261225-090749.png",
+   "replaced_at": "20261225-090749",
+   "saved": "2026-12-25T08:21:35",
+   "job": "bf03ae951d9d8292b5d3b4205c721fa80e237c0622cdcfe457fc948c6dbf15eb",
+   "repairs": [
+    "wolf-head-sides-1"
+   ],
+   "ledger": [
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "v4-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/v4-live.png",
+   "sha256": "b44c1e9a9664342ae50ed7afa1a1bacce5333c2d72fc935cd398ed233a39058c",
+   "source": "masters/minecraft/entity/wolf/wolf_rusty.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T09:07:49",
+   "job": "bf03ae951d9d8292b5d3b4205c721fa80e237c0622cdcfe457fc948c6dbf15eb",
+   "repairs": [
+    "wolf-head-sides-1",
+    "wolf-front-ears-1"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/game.png",
+   "sha256": "9b0dd08452118105e6e85f824e77a97729d2f0c66efdf7b4fd3b485e0c9dc3a5"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "v1-replaced-20261225-040717",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v1-replaced-20261225-040717.png",
+   "sha256": "6fe668ce5b75045714571ede06687f9f521911a939d3cc286756b70cb846dd40",
+   "source": "history/minecraft/entity/wolf/wolf_snowy-20261225-040717.png",
+   "replaced_at": "20261225-040717",
+   "saved": "2026-12-25T03:09:44",
+   "job": "ca3253d6943fd46b6a65365142de32480011852228c752d7bc531dd6bd48278b",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "v2-replaced-20261225-082135",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v2-replaced-20261225-082135.png",
+   "sha256": "a2005fa01a81616c60c2fad98f3b6f7920239f8641cdcc7f60558d4fe1347005",
+   "source": "history/minecraft/entity/wolf/wolf_snowy-20261225-082135.png",
+   "replaced_at": "20261225-082135",
+   "saved": "2026-12-25T04:07:17",
+   "job": "a560b3602668ba866d4eda03d3536c1a4809a051e1de148dccf6df32ab576e4a",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:45:00",
+     "note": "Test 6, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:59:00",
+     "note": "Test 6, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T05:01:00",
+     "note": "Test 6, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "v3-replaced-20261225-090834",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v3-replaced-20261225-090834.png",
+   "sha256": "6f54a8e98065a277633f3eaa46040f2c3b3b658dc406cc57f1ce79b0b1d0cd89",
+   "source": "history/minecraft/entity/wolf/wolf_snowy-20261225-090834.png",
+   "replaced_at": "20261225-090834",
+   "saved": "2026-12-25T08:21:35",
+   "job": "a560b3602668ba866d4eda03d3536c1a4809a051e1de148dccf6df32ab576e4a",
+   "repairs": [
+    "wolf-head-sides-1"
+   ],
+   "ledger": [
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:36:00",
+     "note": "Test 7, beasts"
+    },
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "v4-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/v4-live.png",
+   "sha256": "67a5cb4f6b9bb85d87c0eb304f160e74ecca521ca60376e8424d432850f10961",
+   "source": "masters/minecraft/entity/wolf/wolf_snowy.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T09:08:34",
+   "job": "a560b3602668ba866d4eda03d3536c1a4809a051e1de148dccf6df32ab576e4a",
+   "repairs": [
+    "wolf-head-sides-1",
+    "wolf-front-ears-2"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:46:46",
+     "note": "Test 8, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:49:16",
+     "note": "Test 8, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:51:46",
+     "note": "Test 8, beasts upside down (head and body undersides)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:54:16",
+     "note": "Test 8, beasts as babies"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T11:27:25",
+     "note": "Test 8 with the wolf side fixes: wolves front, from behind and upside down"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/game.png",
+   "sha256": "a4d89ba65afccfc4cf76a2e94c443d85367217fa4e9852dac9b59013294788a1"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "v1-replaced-20261225-040813",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v1-replaced-20261225-040813.png",
+   "sha256": "0b2839b7666c832ffbdc8325ba9887d4274124821545adbec619504c557b26b8",
+   "source": "history/minecraft/entity/wolf/wolf_spotted-20261225-040813.png",
+   "replaced_at": "20261225-040813",
+   "saved": "2026-12-25T03:10:08",
+   "job": "f034ed1a7224837a3ef0a6e2fb0b3864677a60d9bff5ee8ba484e24a8995b457",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "v2-replaced-20261225-082223",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v2-replaced-20261225-082223.png",
+   "sha256": "c2ee2ef2ed187cafe18869f622d1a7bb4b5f1e812fb5278b51157cbc40cf0bb9",
+   "source": "history/minecraft/entity/wolf/wolf_spotted-20261225-082223.png",
+   "replaced_at": "20261225-082223",
+   "saved": "2026-12-25T04:08:13",
+   "job": "bb7c7480706d9e8dcd75ddeb6d125e02eda2d11515c450c82ad7e84999e94dbb",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:45:00",
+     "note": "Test 6, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:59:00",
+     "note": "Test 6, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T05:01:00",
+     "note": "Test 6, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "v3-replaced-20261225-090834",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v3-replaced-20261225-090834.png",
+   "sha256": "f74a2295bf1093fafe7e4ecc106bfc4e0935e07a64c2af1fed18a4e95bb895ce",
+   "source": "history/minecraft/entity/wolf/wolf_spotted-20261225-090834.png",
+   "replaced_at": "20261225-090834",
+   "saved": "2026-12-25T08:22:23",
+   "job": "bb7c7480706d9e8dcd75ddeb6d125e02eda2d11515c450c82ad7e84999e94dbb",
+   "repairs": [
+    "wolf-head-sides-2"
+   ],
+   "ledger": [
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:36:00",
+     "note": "Test 7, beasts"
+    },
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "v4-replaced-20261225-112325",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v4-replaced-20261225-112325.png",
+   "sha256": "4c1d58d8bbb80410e0cfd2c649463e2bac30f71c81d59a897955ca2529600b5e",
+   "source": "history/minecraft/entity/wolf/wolf_spotted-20261225-112325.png",
+   "replaced_at": "20261225-112325",
+   "saved": "2026-12-25T09:08:34",
+   "job": "bb7c7480706d9e8dcd75ddeb6d125e02eda2d11515c450c82ad7e84999e94dbb",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-front-ears-2"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:46:46",
+     "note": "Test 8, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:49:16",
+     "note": "Test 8, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:51:46",
+     "note": "Test 8, beasts upside down (head and body undersides)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:54:16",
+     "note": "Test 8, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T11:21:31",
+     "note": "painted ear left on a head side cell (black, spotted, woods: one side, after wolf-head-sides-2 cleared the other; pale w"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "v5-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/v5-live.png",
+   "sha256": "728b00bebd02c04cd4af4c4a776eb0cced3e63ffdd0549cee50dfaeca59a3d51",
+   "source": "masters/minecraft/entity/wolf/wolf_spotted.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T11:23:25",
+   "job": "bb7c7480706d9e8dcd75ddeb6d125e02eda2d11515c450c82ad7e84999e94dbb",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-front-ears-2",
+    "wolf-side-mirror"
+   ],
+   "ledger": [
+    {
+     "stage": "repair",
+     "time": "2026-12-25T11:23:24",
+     "note": "deterministic: the clean head side mirrored onto the eared one"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T11:25:33",
+     "note": "head strips viewed after the fix: plain fur on both sides, no ears"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T11:27:25",
+     "note": "Test 8 with the wolf side fixes: wolves front, from behind and upside down"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/game.png",
+   "sha256": "da0a676d91d234be279cfc12efa3893da73c0ed5ce7b9eba858d92fd6eddaf64"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "v1-replaced-20261225-040817",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v1-replaced-20261225-040817.png",
+   "sha256": "f941c4d1adcd614273d422b27aa8a2c53f8152662131c52bbb48abd89d687054",
+   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-040817.png",
+   "replaced_at": "20261225-040817",
+   "saved": "2026-12-25T03:10:42",
+   "job": "204b4bb40ef1d5078d6402e493852fe67a1df367d9589973c29af0a0bd11b166",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "v2-replaced-20261225-082223",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v2-replaced-20261225-082223.png",
+   "sha256": "06fd149a80fc5bab36f06bf24ec1b99a0370c7fd6dd1beb2893b966405e4d21f",
+   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-082223.png",
+   "replaced_at": "20261225-082223",
+   "saved": "2026-12-25T04:08:17",
+   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "v3-replaced-20261225-082341",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v3-replaced-20261225-082341.png",
+   "sha256": "be039a7be9d8686e54691b92b482fd3f5d018f93bc33ea574a5665fea8a93b76",
+   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-082341.png",
+   "replaced_at": "20261225-082341",
+   "saved": "2026-12-25T08:22:23",
+   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
+   "repairs": [
+    "wolf-head-sides-2"
+   ],
+   "ledger": []
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "v4-replaced-20261225-090834",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v4-replaced-20261225-090834.png",
+   "sha256": "e4ec2e36aeba328239761def8ab8bcff74762173d73641bea4a1bec5b5fdadc5",
+   "source": "history/minecraft/entity/wolf/wolf_striped-20261225-090834.png",
+   "replaced_at": "20261225-090834",
+   "saved": "2026-12-25T08:23:41",
+   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-striped-right"
+   ],
+   "ledger": [
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "v5-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/v5-live.png",
+   "sha256": "c6d43403f79dd2bb848cbd032804c8553dce6ce193789d451b5f799762ba4fae",
+   "source": "masters/minecraft/entity/wolf/wolf_striped.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T09:08:34",
+   "job": "53928032c7e869bfab5288493bd007b88ebf0859232623e56c34b4a7d878b4fa",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-striped-right",
+    "wolf-front-ears-2"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "game",
+   "kind": "game art",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/game.png",
+   "sha256": "95b278b07a41cef253763431a5e65d39d81050e320cab1dc21f4850317178f20"
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "v1-replaced-20261225-040912",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v1-replaced-20261225-040912.png",
+   "sha256": "959dde9b58d9ccae834aa05c784cfdb94b3f94dcd0075c8f4ffb86e79c3ab505",
+   "source": "history/minecraft/entity/wolf/wolf_woods-20261225-040912.png",
+   "replaced_at": "20261225-040912",
+   "saved": "2026-12-25T03:11:09",
+   "job": "f66fa66b5a48ad51724e9f52436170dd05082005cf96ce417ba81a4eec202358",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T03:38:51",
+     "note": "contact sheet after the run"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "v2-replaced-20261225-082224",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v2-replaced-20261225-082224.png",
+   "sha256": "154787cf74525a393b5fccfdf863d9851a3ccc3d1504ba42ad9cf93496819dcf",
+   "source": "history/minecraft/entity/wolf/wolf_woods-20261225-082224.png",
+   "replaced_at": "20261225-082224",
+   "saved": "2026-12-25T04:09:12",
+   "job": "19910b18f50e0b1dd2a61a532322383d0c091c58dbf7676755dbed79763a23e6",
+   "repairs": [],
+   "ledger": [
+    {
+     "stage": "visual",
+     "time": "2026-12-25T04:14:12",
+     "note": "contact sheet after the run"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:45:00",
+     "note": "Test 6, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T04:59:00",
+     "note": "Test 6, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T05:01:00",
+     "note": "Test 6, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T07:00:00",
+     "note": "ears painted on head sides and tops"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T08:20:00",
+     "note": "masked repairs checked on before/after sheets (case 32)"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "v3-replaced-20261225-090835",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v3-replaced-20261225-090835.png",
+   "sha256": "e30767f7b2acc9473cac3b45024e6644f6f738975b67ef3657d9a883e10ff274",
+   "source": "history/minecraft/entity/wolf/wolf_woods-20261225-090835.png",
+   "replaced_at": "20261225-090835",
+   "saved": "2026-12-25T08:22:24",
+   "job": "19910b18f50e0b1dd2a61a532322383d0c091c58dbf7676755dbed79763a23e6",
+   "repairs": [
+    "wolf-head-sides-2"
+   ],
+   "ledger": [
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T08:36:00",
+     "note": "Test 7, beasts"
+    },
+    {
+     "stage": "owner",
+     "time": "2026-12-25T08:54:59",
+     "note": "owner looked at wolves and the camel in game"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T08:54:59",
+     "note": "ears painted on the front of the head as well as the modelled ears; the earlier approval of the fronts does not cover th"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "v4-replaced-20261225-112325",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v4-replaced-20261225-112325.png",
+   "sha256": "28833ecafb3048d9c303cac47ebb70181e2e55676b8a331000b57f37b4d10eef",
+   "source": "history/minecraft/entity/wolf/wolf_woods-20261225-112325.png",
+   "replaced_at": "20261225-112325",
+   "saved": "2026-12-25T09:08:35",
+   "job": "19910b18f50e0b1dd2a61a532322383d0c091c58dbf7676755dbed79763a23e6",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-front-ears-2"
+   ],
+   "ledger": [
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T09:18:54",
+     "note": "masked repairs: painted duplicates of modelled ears, gills, tack and faces removed; in-game check to follow"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:46:46",
+     "note": "Test 8, beasts, front"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:49:16",
+     "note": "Test 8, beasts from behind"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:51:46",
+     "note": "Test 8, beasts upside down (head and body undersides)"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T10:54:16",
+     "note": "Test 8, beasts as babies"
+    },
+    {
+     "stage": "defect",
+     "time": "2026-12-25T11:21:31",
+     "note": "painted ear left on a head side cell (black, spotted, woods: one side, after wolf-head-sides-2 cleared the other; pale w"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "v5-live",
+   "kind": "painting",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/v5-live.png",
+   "sha256": "77aed36a0c693283dbab67653bd9d5da1badc55bc1764558384bc2df76946251",
+   "source": "masters/minecraft/entity/wolf/wolf_woods.png",
+   "replaced_at": null,
+   "saved": "2026-12-25T11:23:25",
+   "job": "19910b18f50e0b1dd2a61a532322383d0c091c58dbf7676755dbed79763a23e6",
+   "repairs": [
+    "wolf-head-sides-2",
+    "wolf-front-ears-2",
+    "wolf-side-mirror"
+   ],
+   "ledger": [
+    {
+     "stage": "repair",
+     "time": "2026-12-25T11:23:24",
+     "note": "deterministic: the clean head side mirrored onto the eared one"
+    },
+    {
+     "stage": "reverified",
+     "time": "2026-12-25T11:25:33",
+     "note": "head strips viewed after the fix: plain fur on both sides, no ears"
+    },
+    {
+     "stage": "in_game",
+     "time": "2026-12-25T11:27:25",
+     "note": "Test 8 with the wolf side fixes: wolves front, from behind and upside down"
+    }
+   ]
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/packed-canvas-64-test6.png",
+   "sha256": "206b95e5e534db71bb2166cd050e4e03c4d2b86c6293ecc4251e63a300bd4381",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/packed-canvas-64-test7.png",
+   "sha256": "206b95e5e534db71bb2166cd050e4e03c4d2b86c6293ecc4251e63a300bd4381",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf/packed-canvas-64-test8.png",
+   "sha256": "b177d2473b0c39bd2c08536bff6b7ebe95ee481049edcae159c0bbaaa2644b38",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/packed-canvas-64-test6.png",
+   "sha256": "b418fab4a1f0f6b81e432c02a55742b8a05021e74f1fea9945b15bc3acb04ab8",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/packed-canvas-64-test7.png",
+   "sha256": "3e0076e3757b6af330344c2543395ebdc36e481cdedfe343b28c553dc446db8f",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_ashen",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_ashen/packed-canvas-64-test8.png",
+   "sha256": "2d0e54b91728092db5c62566058d5a199ce6ea5c841aa9bd839e02c57d3c05c3",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/packed-canvas-64-test6.png",
+   "sha256": "5dd472f5ea8cd98b1798f3b5c7f6cab8c61f6e9aa1d5e9cd1e0b2237bfb04cf8",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/packed-canvas-64-test7.png",
+   "sha256": "c9ea2989f5927ee5b58bf03bceeed6248b3923ba9b92a021284c31faa46283b8",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_black",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_black/packed-canvas-64-test8.png",
+   "sha256": "c7ebf504c80895dcf3826a16b973ba7fdf065f559014296b6ab4d068be462e72",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/packed-canvas-64-test6.png",
+   "sha256": "63340fdca49a1aabc3b043c3d7ca93800474095253fc58de3c56728596e05543",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/packed-canvas-64-test7.png",
+   "sha256": "f8cca80658a7e744f5176feb43e61223cb749e3cf6f5d93a408985e4243f158f",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_chestnut",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_chestnut/packed-canvas-64-test8.png",
+   "sha256": "d00a868ef74e47c9c641f1c7b258c6808775fea53302a3815475a78c5b46be2b",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/packed-canvas-64-test6.png",
+   "sha256": "a9e771c429344a5b81bc5400ee96b2584b9712229bbf6ce894ab3cbe0de42f00",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/packed-canvas-64-test7.png",
+   "sha256": "692c006276497010a9e555cf41dcf522013011961330aaad8ce95e4072d9b39d",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_rusty",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_rusty/packed-canvas-64-test8.png",
+   "sha256": "a66b5930781aa2c35e853a80062b6fce9b0cbc1f14d86a21b4d2fe0b826d4285",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/packed-canvas-64-test6.png",
+   "sha256": "3d694449fa6cca177933d80f5c361809fe7ef0183a0c7a3c6cb2a5ac7c82f039",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/packed-canvas-64-test7.png",
+   "sha256": "73c73e7bcd51c1df5a62fc4be31a44ffbaab6d17fe2d582fad1489e9b80b4c63",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_snowy",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_snowy/packed-canvas-64-test8.png",
+   "sha256": "24299de257860bb5da7616c4af6d7613c10529af73a9cf5077abf8f5c1fde806",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/packed-canvas-64-test6.png",
+   "sha256": "3ae3ec734a6e060d4e89d9f38b99583c57b229db5e4575603bebdbc4d6414fb3",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/packed-canvas-64-test7.png",
+   "sha256": "e4ac7cf5c18212b113a1a7ef1696f47d915cc3051db4e86d985082b78a89b245",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_spotted",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_spotted/packed-canvas-64-test8.png",
+   "sha256": "b01bec10ab625e1d914591191f747e97abf121980a53fae9b817227782ebf5f7",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/packed-canvas-64-test6.png",
+   "sha256": "8190773e99d28c157a523f339b25621d5d78d12baa619c8b3d428d2d9cdac2b6",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/packed-canvas-64-test7.png",
+   "sha256": "63eb01243f58d557779b26cc806f2808293acf30d0daeae0b1052e8d80962664",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_striped",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_striped/packed-canvas-64-test8.png",
+   "sha256": "3e67e1587b93ceb57965e6e0e1bc1ea1fc5fec3b5f74cecfb83625b44bf1d26f",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "packed-canvas-64-test6",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/packed-canvas-64-test6.png",
+   "sha256": "d7fa4072dabed789b95f67f9c4d5c23924f3e07dcfb23cacb6ddea1adbde712b",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-6.zip",
+    "sha256": "3af3f4ee6f93447ff798bdeddecf7f375d45150a39d170566899d329f13ca741"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "packed-canvas-64-test7",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/packed-canvas-64-test7.png",
+   "sha256": "7bb4b0c18d55586bcaee7729dbd760f615ea92ce87ae7a076d543607c1887d8c",
+   "pack": {
+    "zip": "packs/Copper-and-Canvas-64x-Test-7.zip",
+    "sha256": "5f751f37f94c3cc2996b44e085b2b252f78829e29ffc5e22d6e31c8edb5c49b5"
+   }
+  },
+  {
+   "case": "wolf-ears",
+   "texture": "minecraft:entity/wolf/wolf_woods",
+   "label": "packed-canvas-64-test8",
+   "kind": "packed",
+   "file": "wolf-ears/minecraft/entity/wolf/wolf_woods/packed-canvas-64-test8.png",
+   "sha256": "57b296f036ac2e2a2fe402b307bda6a38fafdf9fa83d24ec34a5ce09a198808e",
+   "pack": null
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6/wolves-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6/wolves-close-left.png",
+   "sha256": "efc9797ef7adab9240e3663c50f648e07003c764030f43c35484752f09c3c45d",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-close-left",
+   "wall": "2026-12-25T04:44:14",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6/wolves-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6/wolves-close-right.png",
+   "sha256": "19ed717abbad71913df6d31d959038d17b4f64da695367958d11353cb11ff4e8",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-close-right",
+   "wall": "2026-12-25T04:44:17",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6/wolves-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6/wolves-front.png",
+   "sha256": "9b96a8b7e8c5d6a3cc00790aeb38f4e3e5e73da6a901e719390df57257e3d96a",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-front",
+   "wall": "2026-12-25T04:44:11",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6-turned/wolves-close-left-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6-turned/wolves-close-left-turned.png",
+   "sha256": "663fea371ba5250abd9912b004372974e072598a4024c7d04f14877d749b4a08",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-close-left-turned",
+   "wall": "2026-12-25T04:57:46",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6-turned/wolves-close-right-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6-turned/wolves-close-right-turned.png",
+   "sha256": "497cc5ad43e996a64ecb0884c1397d31ae53e757a4c1e2ef2568b448fa375cf4",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-close-right-turned",
+   "wall": "2026-12-25T04:57:49",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6-turned/wolves-front-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6-turned/wolves-front-turned.png",
+   "sha256": "c2041245bf6922381585d8675b9288df53e0afd92a53c285e4e31d55192f763f",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-front-turned",
+   "wall": "2026-12-25T04:57:43",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6-babies/wolves-close-left-babies.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6-babies/wolves-close-left-babies.png",
+   "sha256": "68bf9ab9a55b77533ab1d9c7d8f2d515dbfae548ebc31e18a8d15df07c09a8d4",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-close-left-babies",
+   "wall": "2026-12-25T05:00:21",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6-babies/wolves-close-right-babies.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6-babies/wolves-close-right-babies.png",
+   "sha256": "26a1693dfb35f3e3f2014f3d127e3515e4c3288ea2612b492999a4272d7cfce5",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-close-right-babies",
+   "wall": "2026-12-25T05:00:24",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test6-babies/wolves-front-babies.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test6-babies/wolves-front-babies.png",
+   "sha256": "b7d215b5a3544b916fbc421bfed64871814b44c68f4de9e91076ea030cd977f7",
+   "pack": "Test 6",
+   "stage": "beasts",
+   "view": "wolves-front-babies",
+   "wall": "2026-12-25T05:00:18",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test7-beasts/wolves-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test7-beasts/wolves-close-left.png",
+   "sha256": "401cc981ccab14a2724254a159e96de20ae335d13763a72968de1222a61a3547",
+   "pack": "Test 7",
+   "stage": "beasts",
+   "view": "wolves-close-left",
+   "wall": "2026-12-25T08:35:12",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test7-beasts/wolves-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test7-beasts/wolves-close-right.png",
+   "sha256": "d1ba10e2d08c4c997c444ba468ec379901ebbf654ad35f801412e85abe7d5ef0",
+   "pack": "Test 7",
+   "stage": "beasts",
+   "view": "wolves-close-right",
+   "wall": "2026-12-25T08:35:15",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test7-beasts/wolves-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test7-beasts/wolves-front.png",
+   "sha256": "bb756764bd92432755b37ee23fc7df9ff6f89962e32187cf45476e597bd7dfbd",
+   "pack": "Test 7",
+   "stage": "beasts",
+   "view": "wolves-front",
+   "wall": "2026-12-25T08:35:08",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-close-left-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-close-left-turned.png",
+   "sha256": "b65496068b8cf0562d2b28d65cf34185336d082e9ffa76b97e4996a8e639a999",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-close-left-turned",
+   "wall": "2026-12-25T11:26:59",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-close-left-upside.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-close-left-upside.png",
+   "sha256": "3e1e502ed485472dafbe78a3f5ce57382269b06a32b00dbb02393149d1484905",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-close-left-upside",
+   "wall": "2026-12-25T11:27:25",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-close-left.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-close-left.png",
+   "sha256": "5c1c7ab038592128e94c5581f5ffd778ae4d03850a66f258f2f802a8aa30e455",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-close-left",
+   "wall": "2026-12-25T11:26:34",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-close-right-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-close-right-turned.png",
+   "sha256": "5b782173630a9727a8c8b9c7f7927549ffcb01ba9a659a88cd2883a60a6cf8cc",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-close-right-turned",
+   "wall": "2026-12-25T11:27:03",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-close-right-upside.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-close-right-upside.png",
+   "sha256": "83e3eb8a75d1a7052512e07e300165a298e34b9cf5b896dc6117c491f0e874b3",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-close-right-upside",
+   "wall": "2026-12-25T11:27:28",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-close-right.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-close-right.png",
+   "sha256": "392eba03d2fcafa8b67e90ff07d2d4387cb26ec53a319b360885d7ab072bfb40",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-close-right",
+   "wall": "2026-12-25T11:26:37",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-front-turned.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-front-turned.png",
+   "sha256": "42a339c4bac0df98d56c9b06b0e90e23e28a45f66958867c7ad9193c1ee69e87",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-front-turned",
+   "wall": "2026-12-25T11:26:56",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-front-upside.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-front-upside.png",
+   "sha256": "b8b381c5b7b15e29328203680fc76b8c92b8642b03f4b657f5f4bb62d845eaae",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-front-upside",
+   "wall": "2026-12-25T11:27:22",
+   "window": "1280x720"
+  },
+  {
+   "case": "wolf-ears",
+   "label": "canvas-test8-wolves/wolves-front.png",
+   "kind": "mcbotty capture",
+   "file": "captures/canvas-test8-wolves/wolves-front.png",
+   "sha256": "af718c10d96e656fa8f456bb48944f658f22cd3af87f1d496a95d11bfd9cce49",
+   "pack": "Test 8 + wolf side fixes",
+   "stage": "beasts",
+   "view": "wolves-front",
+   "wall": "2026-12-25T11:26:30",
+   "window": "1280x720"
   }
  ],
  "gaps": {
-  "wolf-ears": [
-   "no McBotty capture yet of the live (front-ear repaired) versions: Test 8 pass pending",
-   "the owner's own playtest views (monitor photos) are not in the library"
-  ],
   "sheep-face": [
    "the half-faced black sheep was shot only by the owner (Test 5); no McBotty capture of the defective version"
   ],
@@ -15155,6 +15625,10 @@
   "camel-face": [
    "no capture of the live (repaired) camel yet",
    "packed-canvas-64-test8 is the edition after the camel-muzzle-end patch (v3); captures/canvas-test8-beasts show v2, from Test 8 before the patch; captures/canvas-test8-camel show v3"
+  ],
+  "wolf-ears": [
+   "no McBotty capture yet of the live (front-ear repaired) versions: Test 8 pass pending",
+   "the owner's own playtest views (monitor photos) are not in the library"
   ]
  },
  "labels": "labels.json in the private folder (expected findings, kept from reviewers)"

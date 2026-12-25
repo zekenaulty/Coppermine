@@ -455,6 +455,12 @@ Most faults fell into classes, and most classes had a deterministic fix at pack 
   now take the game's colour per texel (`TEXEL_COLOUR`). Left open: the three turtle-egg stages paint a grey-white
   haze in their top cells (the egg tops) instead of shell, and Create's reversed saw blade is a plain white dome,
   without the game's checker glint.
+- **Wolf head sides, again (Test 8 recheck).** The owner's front ears were gone, but a master-by-master look at the
+  head strips found ears on the side cells. `wolf-head-sides-2` had cleared one side of the black, spotted and woods
+  wolves and left the ear on the other: its result sheet was judged as a whole, not cell by cell. The clean side
+  mirrored onto the eared one fixed all three deterministically, since a wolf's head sides are mirror images. The pale
+  wolf, never in that repair, had brown ear triangles on both sides: masked repair `wolf-side-ears-pale`, one request.
+  After a repair, check every selected cell against its neighbours, and run the class check on the whole family again.
 
 **Rule:** before trusting a family of textures, ask what the game does to it at render time. If it tints, dyes,
 grafts states or draws lettering, that is a pipeline rule, not words to the painter, and a coverage scan across the

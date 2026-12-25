@@ -24,7 +24,8 @@
       "editions": [
         "canvas-64-test5",
         "canvas-64-test6",
-        "canvas-64-test7"
+        "canvas-64-test7",
+        "canvas-64-test8"
       ],
       "captures": [
         {
@@ -49,6 +50,12 @@
           "dir": "canvas-test7-beasts",
           "glob": "wolves-*",
           "pack": "Test 7",
+          "stage": "beasts"
+        },
+        {
+          "dir": "canvas-test8-wolves",
+          "glob": "wolves-*",
+          "pack": "Test 8 + wolf side fixes",
           "stage": "beasts"
         }
       ],
