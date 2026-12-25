@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/experience_block",
+  "name": "Block of Experience",
+  "family": "machinery.create",
+  "materials": [
+    "crystal",
+    "redstone"
+  ],
+  "identity": "A cubic experience block: a bright green translucent-ish energy cube with a darker central spiral or whirl visible through the face. It reads as a single solid block with no openings, fittings or separate parts.",
+  "art_direction": {
+    "composition": "A full-square block face built from layered angular bands that orbit inward toward a darker core, with a softly stepped edge all around. The design should feel like a contained rotating energy field rather than a mechanical device with hardware.",
+    "palette": "Fresh lime and spring green over deeper emerald and teal-green shadows, with pale yellow-green glints and a few darker forest-green accents at the centre. Keep the overall mood luminous and lively, but still grounded in the pack's hand-painted, engineered finish.",
+    "details": "Use broad faceted swathes with inked boundaries between the swirling bands, and keep the centre denser and darker so the spiral reads at a glance. The face should feel animated and internally lit, with subtle colour variation rather than glitter or sparkles.",
+    "character": "An energized, alchemical core with a steady, contained pulse; vivid and technical rather than magical ornament.",
+    "surface": "Paint the swirl as a continuous inward-turning flow that nearly reaches the corners, leaving only a thin bright rim of calmer green around the block.",
+    "motion": "Imply rotation through the banding and asymmetrical shading, not through streaks or particle effects."
+  },
+  "preserve": [
+    "Cubic block silhouette with a single square face texture.",
+    "A central spiral/whorl motif visible across the face.",
+    "No visible openings, seams, straps, latches or hardware.",
+    "Bright green energy-like coloration with darker green centre and lighter outer zones."
+  ],
+  "avoid": [
+    "Any literal machinery parts such as gears, pipes or bolts.",
+    "Text, symbols, runes or visible particles.",
+    "Glass transparency strong enough to reveal a background scene.",
+    "A flat single-colour fill with no spiral structure."
+  ],
+  "faces": {
+    "create:block/experience_block": {
+      "part": "entire block face",
+      "direction": "A square field of layered lime-to-emerald bands spirals inward around a darker green core, with angular painted facets and a thin pale highlight near the outer edge. The surface reads as animated energy rather than a physical mechanism, and there are no openings or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0ea3efb2997556abc11a2702f66ab34bb57e6119f140d0032f87a4f45f87c462",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e42ffebab5383421edf39805eff13c10d3d74fbb03a24fba0230a32fd956cd3b",
+      "identity": "bd65200588577d581b59cfe00903fd8acc1d108d1eb77661471e13f0eb28fe52",
+      "art_direction": "b85805e9dbef04fb9ed9abad84fb08f7ec6eb8e1bd3c9aafb010f2f4e5874def",
+      "preserve": "c6e8ed8d11dc8d6725e638dc478240d97a6ebb08ac3a6eabc8cb5b5b7bbc85f3",
+      "avoid": "a3f46246442caf30f4d10a7ec3969e72289b7c005d442369c1510e262c0b8399",
+      "faces": "ed5905c35f4454d49c04f97c7373217989073eceab800351345461f5162edf3a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

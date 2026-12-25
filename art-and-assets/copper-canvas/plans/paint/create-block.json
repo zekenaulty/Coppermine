@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for create-block (#504 full pack), written by scripts/art/catalog.py --paint from create-block.json and the descriptions: 95 individual, 515 on 3x3 sheets of 2048, 2 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for create-block (#504 full pack), written by scripts/art/catalog.py --paint from create-block.json and the descriptions: 95 individual, 519 on 3x3 sheets of 2048, 2 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [
   "create:block/content_observer",
   "create:block/stock_link"
@@ -1804,6 +1804,14 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "create:block/saw_reversed",
+   "kind": "silhouette",
+   "object": "create:block/saw_reversed",
+   "sheet": "create-block-items.tools-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "create:block/froggles",
    "kind": "silhouette",
    "object": "create:block/froggles",
@@ -1938,6 +1946,15 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "create:block/bell_anim",
+   "kind": "guided",
+   "object": "create:block/bell_anim",
+   "calibrate": 0.5,
+   "sheet": "create-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "create:block/bell_frame",
    "kind": "guided",
    "object": "create:block/bell_frame",
@@ -1969,7 +1986,7 @@
    "kind": "guided",
    "object": "create:block/belt/brass_belt_casing",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-002",
+   "sheet": "create-block-machinery.create-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2050,7 +2067,7 @@
    "kind": "guided",
    "object": "create:block/bogey/frame2",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-003",
+   "sheet": "create-block-machinery.create-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2131,7 +2148,7 @@
    "kind": "guided",
    "object": "create:block/brass_encased_cogwheel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-004",
+   "sheet": "create-block-machinery.create-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2212,7 +2229,7 @@
    "kind": "guided",
    "object": "create:block/chain_signal_box_top",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-005",
+   "sheet": "create-block-machinery.create-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2293,7 +2310,7 @@
    "kind": "guided",
    "object": "create:block/cogwheel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-006",
+   "sheet": "create-block-machinery.create-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2374,7 +2391,7 @@
    "kind": "guided",
    "object": "create:block/contraption_controls",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-007",
+   "sheet": "create-block-machinery.create-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2455,7 +2472,7 @@
    "kind": "guided",
    "object": "create:block/copper_redstone_plate_powered",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-008",
+   "sheet": "create-block-machinery.create-guided-009",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2536,7 +2553,7 @@
    "kind": "guided",
    "object": "create:block/crushing_wheel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-009",
+   "sheet": "create-block-machinery.create-guided-010",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2617,7 +2634,7 @@
    "kind": "guided",
    "object": "create:block/diodes/powered_toggle_latch/powering",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-010",
+   "sheet": "create-block-machinery.create-guided-011",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2698,7 +2715,7 @@
    "kind": "guided",
    "object": "create:block/elevator_pulley",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-011",
+   "sheet": "create-block-machinery.create-guided-012",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2766,11 +2783,29 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "create:block/experience_block",
+   "kind": "guided",
+   "object": "create:block/experience_block",
+   "calibrate": 0.5,
+   "sheet": "create-block-machinery.create-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "create:block/factory_panel",
    "kind": "guided",
    "object": "create:block/factory_panel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-012",
+   "sheet": "create-block-machinery.create-guided-013",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "create:block/factory_panel_connections_animated",
+   "kind": "guided",
+   "object": "create:block/factory_panel_connections_animated",
+   "calibrate": 0.5,
+   "sheet": "create-block-machinery.create-guided-013",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2779,7 +2814,7 @@
    "kind": "guided",
    "object": "create:block/factory_panel_dotted_connections",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-012",
+   "sheet": "create-block-machinery.create-guided-013",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2842,7 +2877,7 @@
    "kind": "guided",
    "object": "create:block/flap_display_side",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-013",
+   "sheet": "create-block-machinery.create-guided-014",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2851,7 +2886,7 @@
    "kind": "guided",
    "object": "create:block/flap_display_top",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-013",
+   "sheet": "create-block-machinery.create-guided-014",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2860,7 +2895,7 @@
    "kind": "guided",
    "object": "create:block/fluid_chute_powered",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-013",
+   "sheet": "create-block-machinery.create-guided-014",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2923,7 +2958,7 @@
    "kind": "guided",
    "object": "create:block/fluid_valve",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-014",
+   "sheet": "create-block-machinery.create-guided-015",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2932,7 +2967,7 @@
    "kind": "guided",
    "object": "create:block/flywheel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-014",
+   "sheet": "create-block-machinery.create-guided-015",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2941,7 +2976,7 @@
    "kind": "guided",
    "object": "create:block/andesite_funnel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-014",
+   "sheet": "create-block-machinery.create-guided-015",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3004,7 +3039,7 @@
    "kind": "guided",
    "object": "create:block/brass_funnel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-015",
+   "sheet": "create-block-machinery.create-guided-016",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3013,7 +3048,7 @@
    "kind": "guided",
    "object": "create:block/brass_funnel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-015",
+   "sheet": "create-block-machinery.create-guided-016",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3022,7 +3057,7 @@
    "kind": "guided",
    "object": "create:block/brass_funnel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-015",
+   "sheet": "create-block-machinery.create-guided-016",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3085,7 +3120,7 @@
    "kind": "guided",
    "object": "create:block/funnel/funnel_open",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-016",
+   "sheet": "create-block-machinery.create-guided-017",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3094,7 +3129,7 @@
    "kind": "guided",
    "object": "create:block/funnel_closed",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-016",
+   "sheet": "create-block-machinery.create-guided-017",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3103,7 +3138,7 @@
    "kind": "guided",
    "object": "create:block/funnel_open",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-016",
+   "sheet": "create-block-machinery.create-guided-017",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3166,7 +3201,7 @@
    "kind": "guided",
    "object": "create:block/gearbox_top",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-017",
+   "sheet": "create-block-machinery.create-guided-018",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3175,7 +3210,7 @@
    "kind": "guided",
    "object": "create:block/gearshift",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-017",
+   "sheet": "create-block-machinery.create-guided-018",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3184,7 +3219,7 @@
    "kind": "guided",
    "object": "create:block/gearshift",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-017",
+   "sheet": "create-block-machinery.create-guided-018",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3247,7 +3282,7 @@
    "kind": "guided",
    "object": "create:block/hose_pulley",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-018",
+   "sheet": "create-block-machinery.create-guided-019",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3256,7 +3291,7 @@
    "kind": "guided",
    "object": "create:block/indicator/1",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-018",
+   "sheet": "create-block-machinery.create-guided-019",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3265,7 +3300,7 @@
    "kind": "guided",
    "object": "create:block/industrial_iron_block",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-018",
+   "sheet": "create-block-machinery.create-guided-019",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3328,7 +3363,7 @@
    "kind": "guided",
    "object": "create:block/linear_chassis",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-019",
+   "sheet": "create-block-machinery.create-guided-020",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3337,7 +3372,7 @@
    "kind": "guided",
    "object": "create:block/linear_chassis",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-019",
+   "sheet": "create-block-machinery.create-guided-020",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3346,7 +3381,7 @@
    "kind": "guided",
    "object": "create:block/linear_chassis",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-019",
+   "sheet": "create-block-machinery.create-guided-020",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3409,7 +3444,7 @@
    "kind": "guided",
    "object": "create:block/mechanical_bearing",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-020",
+   "sheet": "create-block-machinery.create-guided-021",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3418,7 +3453,7 @@
    "kind": "guided",
    "object": "create:block/mechanical_drill",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-020",
+   "sheet": "create-block-machinery.create-guided-021",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3427,7 +3462,7 @@
    "kind": "guided",
    "object": "create:block/mechanical_press",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-020",
+   "sheet": "create-block-machinery.create-guided-021",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3490,7 +3525,7 @@
    "kind": "guided",
    "object": "create:block/mechanical_saw_top_vertical",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-021",
+   "sheet": "create-block-machinery.create-guided-022",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3499,7 +3534,7 @@
    "kind": "guided",
    "object": "create:block/millstone",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-021",
+   "sheet": "create-block-machinery.create-guided-022",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3508,7 +3543,7 @@
    "kind": "guided",
    "object": "create:block/mixer_base_side",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-021",
+   "sheet": "create-block-machinery.create-guided-022",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3571,7 +3606,7 @@
    "kind": "guided",
    "object": "create:block/packager",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-022",
+   "sheet": "create-block-machinery.create-guided-023",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3580,7 +3615,7 @@
    "kind": "guided",
    "object": "create:block/packager",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-022",
+   "sheet": "create-block-machinery.create-guided-023",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3589,7 +3624,7 @@
    "kind": "guided",
    "object": "create:block/packager",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-022",
+   "sheet": "create-block-machinery.create-guided-023",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3652,7 +3687,7 @@
    "kind": "guided",
    "object": "create:block/pipes",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-023",
+   "sheet": "create-block-machinery.create-guided-024",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3661,7 +3696,7 @@
    "kind": "guided",
    "object": "create:block/piston_bottom",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-023",
+   "sheet": "create-block-machinery.create-guided-024",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3670,7 +3705,7 @@
    "kind": "guided",
    "object": "create:block/piston_inner",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-023",
+   "sheet": "create-block-machinery.create-guided-024",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3733,7 +3768,7 @@
    "kind": "guided",
    "object": "create:block/portal_track_mip",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-024",
+   "sheet": "create-block-machinery.create-guided-025",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3742,7 +3777,7 @@
    "kind": "guided",
    "object": "create:block/post_box/post_box_white",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-024",
+   "sheet": "create-block-machinery.create-guided-025",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3751,7 +3786,7 @@
    "kind": "guided",
    "object": "create:block/pulley_magnet",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-024",
+   "sheet": "create-block-machinery.create-guided-025",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3814,7 +3849,7 @@
    "kind": "guided",
    "object": "create:block/railway_casing",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-025",
+   "sheet": "create-block-machinery.create-guided-026",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3823,7 +3858,7 @@
    "kind": "guided",
    "object": "create:block/redstone_antenna_powered",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-025",
+   "sheet": "create-block-machinery.create-guided-026",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3832,7 +3867,7 @@
    "kind": "guided",
    "object": "create:block/refined_radiance_casing",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-025",
+   "sheet": "create-block-machinery.create-guided-026",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3895,7 +3930,7 @@
    "kind": "guided",
    "object": "create:block/rotation_speed_controller",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-026",
+   "sheet": "create-block-machinery.create-guided-027",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3904,7 +3939,7 @@
    "kind": "guided",
    "object": "create:block/rotation_speed_controller",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-026",
+   "sheet": "create-block-machinery.create-guided-027",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3913,7 +3948,7 @@
    "kind": "guided",
    "object": "create:block/rotation_speed_controller",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-026",
+   "sheet": "create-block-machinery.create-guided-027",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3976,7 +4011,7 @@
    "kind": "guided",
    "object": "create:block/sequenced_gearshift",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-027",
+   "sheet": "create-block-machinery.create-guided-028",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3985,7 +4020,7 @@
    "kind": "guided",
    "object": "create:block/sequenced_gearshift",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-027",
+   "sheet": "create-block-machinery.create-guided-028",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3994,7 +4029,7 @@
    "kind": "guided",
    "object": "create:block/sequenced_gearshift",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-027",
+   "sheet": "create-block-machinery.create-guided-028",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4057,7 +4092,7 @@
    "kind": "guided",
    "object": "create:block/smart_observer",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-028",
+   "sheet": "create-block-machinery.create-guided-029",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4066,7 +4101,7 @@
    "kind": "guided",
    "object": "create:block/smart_observer_bottom",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-028",
+   "sheet": "create-block-machinery.create-guided-029",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4075,7 +4110,7 @@
    "kind": "guided",
    "object": "create:block/smart_observer_front",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-028",
+   "sheet": "create-block-machinery.create-guided-029",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4138,7 +4173,7 @@
    "kind": "guided",
    "object": "create:block/spout",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-029",
+   "sheet": "create-block-machinery.create-guided-030",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4147,7 +4182,7 @@
    "kind": "guided",
    "object": "create:block/spout",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-029",
+   "sheet": "create-block-machinery.create-guided-030",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4156,7 +4191,7 @@
    "kind": "guided",
    "object": "create:block/standard_track",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-029",
+   "sheet": "create-block-machinery.create-guided-030",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4219,7 +4254,7 @@
    "kind": "guided",
    "object": "create:block/stock_ticker",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-030",
+   "sheet": "create-block-machinery.create-guided-031",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4228,7 +4263,7 @@
    "kind": "guided",
    "object": "create:block/symmetry_mirror",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-030",
+   "sheet": "create-block-machinery.create-guided-031",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4237,7 +4272,7 @@
    "kind": "guided",
    "object": "create:block/terrain_zapper_mesh",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-030",
+   "sheet": "create-block-machinery.create-guided-031",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4300,7 +4335,7 @@
    "kind": "guided",
    "object": "create:block/toolbox/magenta",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-031",
+   "sheet": "create-block-machinery.create-guided-032",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4309,7 +4344,7 @@
    "kind": "guided",
    "object": "create:block/toolbox/pink",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-031",
+   "sheet": "create-block-machinery.create-guided-032",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4318,7 +4353,7 @@
    "kind": "guided",
    "object": "create:block/toolbox/purple",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-031",
+   "sheet": "create-block-machinery.create-guided-032",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4381,7 +4416,7 @@
    "kind": "guided",
    "object": "create:block/brass_tunnel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-032",
+   "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4390,7 +4425,7 @@
    "kind": "guided",
    "object": "create:block/brass_tunnel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-032",
+   "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4399,7 +4434,7 @@
    "kind": "guided",
    "object": "create:block/brass_tunnel",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-032",
+   "sheet": "create-block-machinery.create-guided-033",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4462,7 +4497,7 @@
    "kind": "guided",
    "object": "create:block/valve_handle/valve_handle_green",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-033",
+   "sheet": "create-block-machinery.create-guided-034",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4471,7 +4506,7 @@
    "kind": "guided",
    "object": "create:block/valve_handle/valve_handle_orange",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-033",
+   "sheet": "create-block-machinery.create-guided-034",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4480,7 +4515,7 @@
    "kind": "guided",
    "object": "create:block/valve_handle/valve_handle_red",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-033",
+   "sheet": "create-block-machinery.create-guided-034",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4543,7 +4578,7 @@
    "kind": "guided",
    "object": "create:block/vault/vault_top_medium",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-034",
+   "sheet": "create-block-machinery.create-guided-035",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4552,7 +4587,7 @@
    "kind": "guided",
    "object": "create:block/waterwheel_metal",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-034",
+   "sheet": "create-block-machinery.create-guided-035",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4561,7 +4596,7 @@
    "kind": "guided",
    "object": "create:block/weighted_ejector",
    "calibrate": 0.5,
-   "sheet": "create-block-machinery.create-guided-034",
+   "sheet": "create-block-machinery.create-guided-035",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

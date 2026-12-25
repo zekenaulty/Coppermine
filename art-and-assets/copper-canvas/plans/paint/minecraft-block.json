@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 482 individual, 414 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-block (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-block.json and the descriptions: 473 individual, 443 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -299,11 +299,6 @@
    "target": "minecraft:block/blackstone_top",
    "kind": "tile",
    "object": "minecraft:block/blackstone"
-  },
-  {
-   "target": "minecraft:block/blast_furnace_front_on",
-   "kind": "guided",
-   "object": "minecraft:block/blast_furnace"
   },
   {
    "target": "minecraft:block/blue_concrete_powder",
@@ -1252,11 +1247,6 @@
    }
   },
   {
-   "target": "minecraft:block/lantern",
-   "kind": "guided",
-   "object": "minecraft:block/lantern"
-  },
-  {
    "target": "minecraft:block/lapis_block",
    "kind": "guided",
    "object": "minecraft:block/lapis_block"
@@ -1350,6 +1340,11 @@
    "target": "minecraft:block/magenta_glazed_terracotta",
    "kind": "guided",
    "object": "minecraft:block/magenta_glazed_terracotta"
+  },
+  {
+   "target": "minecraft:block/magma",
+   "kind": "tile",
+   "object": "minecraft:block/magma"
   },
   {
    "target": "minecraft:block/mangrove_door_top",
@@ -1828,6 +1823,11 @@
    "object": "minecraft:block/powder_snow"
   },
   {
+   "target": "minecraft:block/prismarine",
+   "kind": "tile",
+   "object": "minecraft:block/prismarine"
+  },
+  {
    "target": "minecraft:block/prismarine_bricks",
    "kind": "guided",
    "object": "minecraft:block/prismarine_bricks"
@@ -1986,11 +1986,6 @@
    "object": "minecraft:block/reinforced_deepslate"
   },
   {
-   "target": "minecraft:block/respawn_anchor_top",
-   "kind": "guided",
-   "object": "minecraft:block/respawn_anchor"
-  },
-  {
    "target": "minecraft:block/rooted_dirt",
    "kind": "tile",
    "object": "minecraft:block/rooted_dirt"
@@ -2052,6 +2047,11 @@
    }
   },
   {
+   "target": "minecraft:block/sculk",
+   "kind": "tile",
+   "object": "minecraft:block/sculk"
+  },
+  {
    "target": "minecraft:block/sculk_catalyst_bottom",
    "kind": "guided",
    "object": "minecraft:block/sculk_catalyst"
@@ -2075,26 +2075,6 @@
    "target": "minecraft:block/sculk_catalyst_top_bloom",
    "kind": "guided",
    "object": "minecraft:block/sculk_catalyst"
-  },
-  {
-   "target": "minecraft:block/sculk_sensor_tendril_active",
-   "kind": "guided",
-   "object": "minecraft:block/sculk_sensor"
-  },
-  {
-   "target": "minecraft:block/sculk_sensor_tendril_inactive",
-   "kind": "guided",
-   "object": "minecraft:block/sculk_sensor"
-  },
-  {
-   "target": "minecraft:block/sculk_shrieker_can_summon_inner_top",
-   "kind": "guided",
-   "object": "minecraft:block/sculk_shrieker"
-  },
-  {
-   "target": "minecraft:block/sculk_shrieker_inner_top",
-   "kind": "guided",
-   "object": "minecraft:block/sculk_shrieker"
   },
   {
    "target": "minecraft:item/sea_pickle",
@@ -2138,11 +2118,6 @@
    "sprite": true
   },
   {
-   "target": "minecraft:block/smoker_front_on",
-   "kind": "guided",
-   "object": "minecraft:block/smoker"
-  },
-  {
    "target": "minecraft:block/smooth_basalt",
    "kind": "tile",
    "object": "minecraft:block/smooth_basalt"
@@ -2161,21 +2136,6 @@
    "target": "minecraft:block/snow",
    "kind": "tile",
    "object": "minecraft:block/snow"
-  },
-  {
-   "target": "minecraft:block/soul_campfire_fire",
-   "kind": "guided",
-   "object": "minecraft:block/soul_campfire"
-  },
-  {
-   "target": "minecraft:block/soul_campfire_log_lit",
-   "kind": "guided",
-   "object": "minecraft:block/soul_campfire"
-  },
-  {
-   "target": "minecraft:block/soul_lantern",
-   "kind": "guided",
-   "object": "minecraft:block/soul_lantern"
   },
   {
    "target": "minecraft:block/soul_sand",
@@ -2227,11 +2187,6 @@
    "target": "minecraft:block/stone_bricks",
    "kind": "guided",
    "object": "minecraft:block/stone_bricks"
-  },
-  {
-   "target": "minecraft:block/stonecutter_saw",
-   "kind": "guided",
-   "object": "minecraft:block/stonecutter"
   },
   {
    "target": "minecraft:block/stripped_acacia_log",
@@ -2740,6 +2695,14 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:block/blast_furnace_front_on",
+   "kind": "guided",
+   "object": "minecraft:block/blast_furnace",
+   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:block/blast_furnace_side",
    "kind": "guided",
    "object": "minecraft:block/blast_furnace",
@@ -2759,7 +2722,7 @@
    "target": "minecraft:block/bookshelf",
    "kind": "guided",
    "object": "minecraft:block/bookshelf",
-   "sheet": "minecraft-block-architecture.furnishing-guided-001",
+   "sheet": "minecraft-block-architecture.furnishing-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2831,7 +2794,7 @@
    "target": "minecraft:block/crafting_table_top",
    "kind": "guided",
    "object": "minecraft:block/crafting_table",
-   "sheet": "minecraft-block-architecture.furnishing-guided-002",
+   "sheet": "minecraft-block-architecture.furnishing-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2903,7 +2866,7 @@
    "target": "minecraft:block/grindstone_pivot",
    "kind": "guided",
    "object": "minecraft:block/grindstone",
-   "sheet": "minecraft-block-architecture.furnishing-guided-003",
+   "sheet": "minecraft-block-architecture.furnishing-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -2975,7 +2938,7 @@
    "target": "minecraft:block/lectern_sides",
    "kind": "guided",
    "object": "minecraft:block/lectern",
-   "sheet": "minecraft-block-architecture.furnishing-guided-004",
+   "sheet": "minecraft-block-architecture.furnishing-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3047,7 +3010,7 @@
    "target": "minecraft:block/smithing_table_side",
    "kind": "guided",
    "object": "minecraft:block/smithing_table",
-   "sheet": "minecraft-block-architecture.furnishing-guided-005",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3069,6 +3032,14 @@
   },
   {
    "target": "minecraft:block/smoker_front",
+   "kind": "guided",
+   "object": "minecraft:block/smoker",
+   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/smoker_front_on",
    "kind": "guided",
    "object": "minecraft:block/smoker",
    "sheet": "minecraft-block-architecture.furnishing-guided-006",
@@ -3111,7 +3082,7 @@
    "target": "minecraft:block/trial_spawner_side_active_ominous",
    "kind": "guided",
    "object": "minecraft:block/trial_spawner",
-   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3119,7 +3090,7 @@
    "target": "minecraft:block/trial_spawner_side_inactive",
    "kind": "guided",
    "object": "minecraft:block/trial_spawner",
-   "sheet": "minecraft-block-architecture.furnishing-guided-006",
+   "sheet": "minecraft-block-architecture.furnishing-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3183,7 +3154,7 @@
    "target": "minecraft:block/vault_bottom",
    "kind": "guided",
    "object": "minecraft:block/vault",
-   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3191,7 +3162,7 @@
    "target": "minecraft:block/vault_bottom_ominous",
    "kind": "guided",
    "object": "minecraft:block/vault",
-   "sheet": "minecraft-block-architecture.furnishing-guided-007",
+   "sheet": "minecraft-block-architecture.furnishing-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3255,7 +3226,7 @@
    "target": "minecraft:block/vault_side_off_ominous",
    "kind": "guided",
    "object": "minecraft:block/vault",
-   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "sheet": "minecraft-block-architecture.furnishing-guided-009",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3263,7 +3234,7 @@
    "target": "minecraft:block/vault_side_on",
    "kind": "guided",
    "object": "minecraft:block/vault",
-   "sheet": "minecraft-block-architecture.furnishing-guided-008",
+   "sheet": "minecraft-block-architecture.furnishing-guided-009",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3532,6 +3503,22 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:block/fire_0",
+   "kind": "guided",
+   "object": "minecraft:block/fire",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/fire_1",
+   "kind": "guided",
+   "object": "minecraft:block/fire",
+   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:block/glowstone",
    "kind": "guided",
    "object": "minecraft:block/glowstone",
@@ -3559,7 +3546,7 @@
    "target": "minecraft:block/green_candle",
    "kind": "guided",
    "object": "minecraft:block/green_candle",
-   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3567,7 +3554,7 @@
    "target": "minecraft:block/green_candle_lit",
    "kind": "guided",
    "object": "minecraft:block/green_candle",
-   "sheet": "minecraft-block-architecture.lighting-guided-002",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3575,6 +3562,14 @@
    "target": "minecraft:block/jack_o_lantern",
    "kind": "guided",
    "object": "minecraft:block/jack_o_lantern",
+   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/lantern",
+   "kind": "guided",
+   "object": "minecraft:block/lantern",
    "sheet": "minecraft-block-architecture.lighting-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
@@ -3623,7 +3618,7 @@
    "target": "minecraft:block/lime_candle_lit",
    "kind": "guided",
    "object": "minecraft:block/lime_candle",
-   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3631,7 +3626,7 @@
    "target": "minecraft:block/ochre_froglight_side",
    "kind": "guided",
    "object": "minecraft:block/ochre_froglight",
-   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3639,7 +3634,7 @@
    "target": "minecraft:block/ochre_froglight_top",
    "kind": "guided",
    "object": "minecraft:block/ochre_froglight",
-   "sheet": "minecraft-block-architecture.lighting-guided-003",
+   "sheet": "minecraft-block-architecture.lighting-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3692,10 +3687,26 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:block/sea_lantern",
+   "kind": "guided",
+   "object": "minecraft:block/sea_lantern",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:block/shroomlight",
    "kind": "guided",
    "object": "minecraft:block/shroomlight",
-   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/soul_lantern",
+   "kind": "guided",
+   "object": "minecraft:block/soul_lantern",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3703,7 +3714,7 @@
    "target": "minecraft:block/soul_torch",
    "kind": "guided",
    "object": "minecraft:block/soul_torch",
-   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -3711,7 +3722,7 @@
    "target": "minecraft:block/torch",
    "kind": "guided",
    "object": "minecraft:block/torch",
-   "sheet": "minecraft-block-architecture.lighting-guided-004",
+   "sheet": "minecraft-block-architecture.lighting-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4268,10 +4279,18 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "minecraft:block/respawn_anchor_top_off",
+   "target": "minecraft:block/respawn_anchor_top",
    "kind": "guided",
    "object": "minecraft:block/respawn_anchor",
    "sheet": "minecraft-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/respawn_anchor_top_off",
+   "kind": "guided",
+   "object": "minecraft:block/respawn_anchor",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4292,9 +4311,41 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:block/sculk_sensor_tendril_active",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_sensor",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_sensor_tendril_inactive",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_sensor",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:block/sculk_sensor_top",
    "kind": "guided",
    "object": "minecraft:block/sculk_sensor",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/soul_campfire_fire",
+   "kind": "guided",
+   "object": "minecraft:block/soul_campfire",
+   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/soul_campfire_log_lit",
+   "kind": "guided",
+   "object": "minecraft:block/soul_campfire",
    "sheet": "minecraft-block-architecture.metal-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
@@ -4311,7 +4362,15 @@
    "target": "minecraft:block/stonecutter_bottom",
    "kind": "guided",
    "object": "minecraft:block/stonecutter",
-   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "sheet": "minecraft-block-architecture.metal-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/stonecutter_saw",
+   "kind": "guided",
+   "object": "minecraft:block/stonecutter",
+   "sheet": "minecraft-block-architecture.metal-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4319,7 +4378,7 @@
    "target": "minecraft:block/stonecutter_side",
    "kind": "guided",
    "object": "minecraft:block/stonecutter",
-   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "sheet": "minecraft-block-architecture.metal-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4327,7 +4386,7 @@
    "target": "minecraft:block/stonecutter_top",
    "kind": "guided",
    "object": "minecraft:block/stonecutter",
-   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "sheet": "minecraft-block-architecture.metal-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4335,7 +4394,7 @@
    "target": "minecraft:block/white_shulker_box",
    "kind": "guided",
    "object": "minecraft:block/white_shulker_box",
-   "sheet": "minecraft-block-architecture.metal-guided-005",
+   "sheet": "minecraft-block-architecture.metal-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -4476,9 +4535,26 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:block/sculk_vein",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_vein",
+   "sheet": "minecraft-block-effects.overlay-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:block/water_overlay",
    "kind": "guided",
    "object": "minecraft:block/water_overlay",
+   "sheet": "minecraft-block-effects.overlay-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/water_still",
+   "kind": "guided",
+   "object": "minecraft:block/water",
+   "tint": true,
    "sheet": "minecraft-block-effects.overlay-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
@@ -5428,6 +5504,78 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:block/command_block_back",
+   "kind": "guided",
+   "object": "minecraft:block/command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/command_block_conditional",
+   "kind": "guided",
+   "object": "minecraft:block/command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/command_block_front",
+   "kind": "guided",
+   "object": "minecraft:block/command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/command_block_side",
+   "kind": "guided",
+   "object": "minecraft:block/command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/repeating_command_block_back",
+   "kind": "guided",
+   "object": "minecraft:block/repeating_command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/repeating_command_block_conditional",
+   "kind": "guided",
+   "object": "minecraft:block/repeating_command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/repeating_command_block_front",
+   "kind": "guided",
+   "object": "minecraft:block/repeating_command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/repeating_command_block_side",
+   "kind": "guided",
+   "object": "minecraft:block/repeating_command_block",
+   "calibrate": 0.5,
+   "sheet": "minecraft-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:block/activator_rail",
    "kind": "guided",
    "object": "minecraft:block/activator_rail",
@@ -5468,10 +5616,42 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "minecraft:block/chain_command_block_back",
+   "kind": "guided",
+   "object": "minecraft:block/chain_command_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chain_command_block_conditional",
+   "kind": "guided",
+   "object": "minecraft:block/chain_command_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chain_command_block_front",
+   "kind": "guided",
+   "object": "minecraft:block/chain_command_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/chain_command_block_side",
+   "kind": "guided",
+   "object": "minecraft:block/chain_command_block",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "minecraft:block/comparator",
    "kind": "guided",
    "object": "minecraft:block/comparator",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5479,7 +5659,7 @@
    "target": "minecraft:block/comparator_on",
    "kind": "guided",
    "object": "minecraft:block/comparator",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5487,7 +5667,7 @@
    "target": "minecraft:block/crafter_bottom",
    "kind": "guided",
    "object": "minecraft:block/crafter",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5495,7 +5675,7 @@
    "target": "minecraft:block/crafter_east",
    "kind": "guided",
    "object": "minecraft:block/crafter",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-001",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5543,7 +5723,7 @@
    "target": "minecraft:block/crafter_south_triggered",
    "kind": "guided",
    "object": "minecraft:block/crafter",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5551,7 +5731,7 @@
    "target": "minecraft:block/crafter_top",
    "kind": "guided",
    "object": "minecraft:block/crafter",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5559,7 +5739,7 @@
    "target": "minecraft:block/crafter_top_crafting",
    "kind": "guided",
    "object": "minecraft:block/crafter",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5567,7 +5747,7 @@
    "target": "minecraft:block/crafter_top_triggered",
    "kind": "guided",
    "object": "minecraft:block/crafter",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5615,7 +5795,7 @@
    "target": "minecraft:block/daylight_detector_top",
    "kind": "guided",
    "object": "minecraft:block/daylight_detector",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5623,7 +5803,7 @@
    "target": "minecraft:block/detector_rail",
    "kind": "guided",
    "object": "minecraft:block/detector_rail",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5631,7 +5811,7 @@
    "target": "minecraft:block/detector_rail_on",
    "kind": "guided",
    "object": "minecraft:block/detector_rail",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5639,7 +5819,7 @@
    "target": "minecraft:block/dispenser_front",
    "kind": "guided",
    "object": "minecraft:block/dispenser",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-003",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5687,7 +5867,7 @@
    "target": "minecraft:block/hopper_top",
    "kind": "guided",
    "object": "minecraft:block/hopper",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5695,7 +5875,7 @@
    "target": "minecraft:block/jigsaw_bottom",
    "kind": "guided",
    "object": "minecraft:block/jigsaw",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5703,7 +5883,7 @@
    "target": "minecraft:block/jigsaw_lock",
    "kind": "guided",
    "object": "minecraft:block/jigsaw",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5711,7 +5891,7 @@
    "target": "minecraft:block/jigsaw_side",
    "kind": "guided",
    "object": "minecraft:block/jigsaw",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5759,7 +5939,7 @@
    "target": "minecraft:block/observer_side",
    "kind": "guided",
    "object": "minecraft:block/observer",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5767,7 +5947,7 @@
    "target": "minecraft:block/observer_top",
    "kind": "guided",
    "object": "minecraft:block/observer",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5775,7 +5955,7 @@
    "target": "minecraft:block/piston_bottom",
    "kind": "guided",
    "object": "minecraft:block/piston",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5783,7 +5963,7 @@
    "target": "minecraft:block/piston_inner",
    "kind": "guided",
    "object": "minecraft:block/piston",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5831,7 +6011,7 @@
    "target": "minecraft:block/rail",
    "kind": "guided",
    "object": "minecraft:block/rail",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5839,7 +6019,7 @@
    "target": "minecraft:block/rail_corner",
    "kind": "guided",
    "object": "minecraft:block/rail",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5847,7 +6027,7 @@
    "target": "minecraft:block/redstone_dust_dot",
    "kind": "guided",
    "object": "minecraft:block/redstone_dust_dot",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5855,7 +6035,7 @@
    "target": "minecraft:block/redstone_dust_line0",
    "kind": "guided",
    "object": "minecraft:block/redstone_dust_line0",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5892,10 +6072,26 @@
    "canvas": "2048x2048"
   },
   {
-   "target": "minecraft:block/sculk_shrieker_side",
+   "target": "minecraft:block/sculk_shrieker_can_summon_inner_top",
    "kind": "guided",
    "object": "minecraft:block/sculk_shrieker",
    "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_shrieker_inner_top",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_shrieker",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "minecraft:block/sculk_shrieker_side",
+   "kind": "guided",
+   "object": "minecraft:block/sculk_shrieker",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5903,7 +6099,7 @@
    "target": "minecraft:block/sculk_shrieker_top",
    "kind": "guided",
    "object": "minecraft:block/sculk_shrieker",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5911,7 +6107,7 @@
    "target": "minecraft:block/structure_block",
    "kind": "guided",
    "object": "minecraft:block/structure_block",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5919,7 +6115,7 @@
    "target": "minecraft:block/structure_block_corner",
    "kind": "guided",
    "object": "minecraft:block/structure_block",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5927,7 +6123,7 @@
    "target": "minecraft:block/structure_block_data",
    "kind": "guided",
    "object": "minecraft:block/structure_block",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-007",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -5959,7 +6155,7 @@
    "target": "minecraft:block/tripwire_hook",
    "kind": "guided",
    "object": "minecraft:block/tripwire_hook",
-   "sheet": "minecraft-block-mechanisms.redstone-guided-008",
+   "sheet": "minecraft-block-mechanisms.redstone-guided-009",
    "grid": "3x3",
    "canvas": "2048x2048"
   },

@@ -7,10 +7,10 @@
     "iron",
     "crystal"
   ],
-  "identity": "A floating end crystal with a transparent central glass core, a dark base socket, and a short top mount beneath a faceted crystal star. The sprite is laid out as separate atlas regions for the base, stem, glass body, top prongs, and the crystal itself, all aligned for a centered hovering object.",
+  "identity": "An end crystal: a clear glass cube turning around a glowing pink rune cube, which sits over a slab of bedrock. The atlas lays out the glass cube's faces, the rune cube's faces and the bedrock slab's faces as separate regions.",
   "art_direction": {
     "composition": "Reimagine it as a refined clockwork arcane crystal: a pale glass core held by a compact iron mount, with crisp faceted crystal above and below. Keep the object centered, vertically stacked, and visibly hovering, with no added parts or openings.",
-    "palette": "Pale cool glass, graphite iron, and a bright crystal heart with restrained lavender and cyan glints. Use dark contours and a few luminous highlights to separate the facets from the metal frame.",
+    "palette": "Pale cool glass, a glowing magenta-pink core with deep red runes, and a bedrock base of rough dark grey and black stone with pale grey flecks.",
     "details": "The lower mount should read as a dark, sturdy support with a compact square base and a narrow central stem rising into the glass body. The crystal body itself stays clear and gem-like, with angular reflections and a subtle inner glow; the top crystal cap is small, sharp, and centered.",
     "character": "Delicate but engineered, like an enclosed power core suspended in a laboratory relic. It should feel precise, fragile, and mysterious rather than ornate.",
     "readability": "Preserve the crystal’s unmistakable stacked silhouette: base below, clear central chamber, and faceted topper above.",
@@ -31,7 +31,7 @@
   "faces": {
     "minecraft:entity/end_crystal/end_crystal": {
       "part": "base and stem regions",
-      "direction": "A compact dark support block and rising central shaft, painted as dense graphite iron with subtle worn edges and a hard mechanical finish."
+      "direction": "By part: glass: each face of the outer cube is a thin border of clear pale glass around an empty middle; core: each face of the inner cube is the glowing crystal, magenta-pink with one deep red rune; base: the slab under the crystal is bedrock, rough dark grey and black stone with pale grey flecks, the same stone as the game's bedrock block."
     }
   },
   "shared": [],

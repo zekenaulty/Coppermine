@@ -29,7 +29,8 @@
   "faces": {
     "minecraft:entity/sheep/sheep": {
       "part": "head",
-      "direction": "By part: head: the head's front square is the sheep's bare face and nothing else: pale beige skin filling that whole square edge to edge, two small dark eyes in its upper half and a small pink nose and mouth at its lower middle, with no wool, fringe or ears on the front square. The head's top, back and two sides are white fleece, each with a small pink ear at the front edge of the side. Paint each face of the head as its own flat square, not one picture of a sheep's head across the strip; body: the main wool-covered torso in warm cream fleece with clustered texture; left front leg + left hind leg + right front leg + right hind leg: short legs, fleece at the top and bare beige skin on the lower shins, plain and readable."
+      "direction": "By part: head: the head's front square is the sheep's bare face and nothing else: pale beige skin filling that whole square edge to edge, two small dark eyes in its upper half and a small pink nose and mouth at its lower middle, with no wool, fringe or ears on the front square. The head's top, back and two sides are white fleece, each with a small pink ear at the front edge of the side. Paint each face of the head as its own flat square, not one picture of a sheep's head across the strip; body: the main wool-covered torso in warm cream fleece with clustered texture; left front leg + left hind leg + right front leg + right hind leg: short legs, fleece at the top and bare beige skin on the lower shins, plain and readable.",
+      "facesheet": true
     }
   },
   "shared": [],

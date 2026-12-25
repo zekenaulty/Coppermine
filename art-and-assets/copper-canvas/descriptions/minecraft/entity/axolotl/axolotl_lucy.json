@@ -17,7 +17,7 @@
   },
   "preserve": [
     "Keep the unfolded axolotl structure: head, body, separate limbs, separate tail, and the three gill pairs in their original positions.",
-    "Keep the face placement, body proportions, and the readable front-facing creature layout used by the game model.",
+    "Keep the face on the head's front square and every part on its own panels where the game's unwrap puts them, with the body proportions unchanged.",
     "Keep the gills distinct from the body and clearly attached to the head region rather than merging into the torso."
   ],
   "avoid": [
@@ -27,7 +27,7 @@
   "faces": {
     "minecraft:entity/axolotl/axolotl_lucy": {
       "part": "head",
-      "direction": "A rounded pink head panel with a pale face, darker rose side shading, tiny dark eyes, and a small mouth area, laid out as the axolotl’s face and skull sides on the unfolded skin. By part: head: The axolotl’s rounded head, with a pale pink face, tiny dark eyes, and soft rose shading around the cheeks and skull; body: The main torso, short and plush, with a pale underside and deeper pink along the back and sides; left front leg + left hind leg + right front leg + right hind leg: All four small legs, each a stubby pink limb with darker joint accents and compact amphibian proportions; body 2: The rear body continuation and back mass, painted as a brighter pink wraparound section that reinforces the torso’s volume; tail: The long tapering tail, narrow and flexible, shaded from deeper rose at the root to lighter pink at the tip; top gills: The top gill crown, a small set of frilly pink fins sitting above the head; left gills: The left-side gill fronds, thin but broad enough to read as layered external fins; right gills: The right-side gill fronds, matching the left in shape and brightness, framing the head with delicate pink branches."
+      "direction": "By part: head: the head's front square is the axolotl's face: pale pink skin filling that whole square edge to edge, two small dark eyes set wide apart in its upper half and a small mouth at its lower middle. The head's top, back and two sides are plain pale pink skin with soft rose shading. Paint each face of the head as its own flat square, not one picture of an axolotl's head across the strip; body: the torso is a plain box of pale pink skin: its top, its two long sides, its front and its back are each a flat panel of smooth skin with soft rose shading, lighter and darker where the game's texture is. Paint each face of the torso as its own flat panel, not one picture of an axolotl across the strip; left front leg + left hind leg + right front leg + right hind leg: All four small legs, each a stubby pink limb with darker joint accents and compact amphibian proportions; body 2: The rear body continuation and back mass, painted as a brighter pink wraparound section that reinforces the torso’s volume; tail: The long tapering tail, narrow and flexible, shaded from deeper rose at the root to lighter pink at the tip; top gills: The top gill crown, a small set of frilly pink fins sitting above the head; left gills: The left-side gill fronds, thin but broad enough to read as layered external fins; right gills: The right-side gill fronds, matching the left in shape and brightness, framing the head with delicate pink branches."
     }
   },
   "shared": [],

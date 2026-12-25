@@ -574,6 +574,35 @@ class FrameSources(FakeSources):
         return json.dumps({"animation": {"frametime": 2}}).encode("utf-8")
 
 
+class OnModelTest(unittest.TestCase):
+    """#504: the parrots' skins are opaque white off the model; their blue came back lavender because calibration
+    pulled it toward that white."""
+
+    def test_an_entity_skin_is_measured_on_its_model_not_on_the_opaque_white_around_it(self):
+        source = Image.new("RGBA", (32, 32), (255, 255, 255, 255))
+        boxes = [("head", 0, 0, 8, 8, 4)]  # a quarter of the sheet, as the parrot's model covers about 30%
+        for _, x0, y0, x1, y1 in guides.box_faces(0, 0, 8, 8, 4):
+            source.paste((30, 60, 200, 255), (x0, y0, x1, y1))
+        seen = guides.on_model(source, boxes)
+        self.assertEqual(seen.getpixel((6, 6))[3], 255)    # the head's front is shown
+        self.assertEqual(seen.getpixel((20, 20))[3], 0)    # the white beside the model is not
+        self.assertEqual(seen.getpixel((0, 0))[3], 0)      # nor the corner a box's unfold leaves empty
+        painting = Image.new("RGB", (256, 256), (40, 70, 210))
+        whole = np.asarray(guides.calibrate(painting, source)).reshape(-1, 3).mean(axis=0)
+        model = np.asarray(guides.calibrate(painting, seen)).reshape(-1, 3).mean(axis=0)
+        self.assertGreater(whole[0], 120)                  # pulled toward the white: lavender
+        self.assertLess(model[0], 70)                      # kept blue
+        self.assertGreater(model[2] - model[0], 120)
+
+    def test_a_skin_the_boxes_barely_cover_or_cover_whole_is_measured_as_it_is(self):
+        source = Image.new("RGBA", (64, 64), (200, 100, 50, 255))
+        self.assertIs(guides.on_model(source, [("nub", 0, 0, 1, 1, 1)]), source)
+        clear = Image.new("RGBA", (16, 16), (0, 0, 0, 0))  # a skin already clear off its model
+        for _, x0, y0, x1, y1 in guides.box_faces(0, 0, 2, 4, 2):
+            clear.paste((200, 100, 50, 255), (x0, y0, x1, y1))
+        self.assertIs(guides.on_model(clear, [("head", 0, 0, 2, 4, 2)]), clear)
+
+
 class FrameSheetTest(unittest.TestCase):
     """#504, animation method 2: frames painted together on 4 x 3 sheets, each frame its own master."""
     water = "minecraft:block/water_still"
@@ -598,6 +627,16 @@ class FrameSheetTest(unittest.TestCase):
         self.assertEqual(sheets[2]["anchors"], [self.water + "@00", self.water + "@12"])
         self.assertEqual([e["loop"] for e in sheets], [[], [], [0, 1]])
         self.assertEqual(found[-1]["target"], "minecraft:block/stone")  # anything else passes through
+
+    def test_a_texture_planned_on_a_shared_sheet_still_gets_every_frame_sheet(self):
+        sources = FrameSources(self.water, 32)
+        entry = {"target": self.water, "kind": "guided", "brief": "water", "sheet": "effects.overlay-guided-002",
+                 "grid": "3x3", "canvas": "2048x2048"}
+        found = copper_canvas.frame_batches([entry], sources)
+        self.assertTrue(all("sheet" not in e and "grid" not in e and "canvas" not in e for e in found))
+        units = copper_canvas.units(found)
+        self.assertEqual([[e["target"] for e in group] for _, group in units],
+                         [[self.water + "@00"], [self.water + "@12"], [self.water + "@22"]])
 
     def paint_sheet(self, entry, sources, colour):
         job, finisher = copper_canvas.build_frames(entry, self.library, sources, self.words)

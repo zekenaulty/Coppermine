@@ -122,6 +122,11 @@ Each of these went wrong on a still texture first; a frame strip multiplies the 
   - The words live in `profiles.json` under `frames`.
   - Pilot cost: 3 sheets each for the 32-frame water and fire, so 6 requests, after the `water` and `fire` objects
     are described.
+  - Once described, the catalog put water_still on a shared overlay sheet and fire_0 on a lighting sheet like any
+    still texture. `frame_batches` copied that `sheet` key into every batch, so `units()` grouped the three batches
+    as one sheet and `prepare()` built only the first: twenty of each texture's thirty-two frames would never have
+    been painted. The batches now drop the sheet keys (test: a texture planned on a shared sheet still gets every
+    frame sheet). Caught on the dry run, before any request; read a frame pilot's dry run for one line per batch.
 
 ## Order and checks
 

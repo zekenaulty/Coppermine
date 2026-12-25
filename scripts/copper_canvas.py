@@ -46,8 +46,9 @@ FRAME_SETS = {"minecraft:item/clock": 64, "minecraft:item/compass": 32, "minecra
 # Animated textures whose shape moves (water, fire): their frames are painted together, up to twelve to a 4 x 3 sheet
 # (#504, notes/animation-plan.md, method 2, after MazeQuestTileLab's temporal sheets). The first sheet establishes the
 # painting; each later sheet starts from its predecessor's last two frames and the first frame, and the last closes the
-# loop. Each frame is its own master, TEXTURE@NN; pack stacks them as the game's strip. The pilot pair first.
-FRAME_SHEETS = {"minecraft:block/water_still", "minecraft:block/fire_0"}
+# loop. Each frame is its own master, TEXTURE@NN; pack stacks them as the game's strip. The pilot pair first; fire_1
+# with fire_0, since a burning block shows both and a painted one beside the game's would clash.
+FRAME_SHEETS = {"minecraft:block/water_still", "minecraft:block/fire_0", "minecraft:block/fire_1"}
 FRAME_SHEET = {"grid": "4x3", "canvas": "1536x1024", "overlap": 2}
 # Animated machine faces whose first frame is the painted idle face: a drum's flutes scroll under the face's fixed
 # shading. Each frame is that painting rolled by the game's scroll, its colour then moved where the game's frame still
@@ -622,6 +623,9 @@ def frame_batches(entries, sources):
             continue
         frames, meta = sources.frames(texture)
         order = frame_order(meta, len(frames))
+        # A plan may have put the texture's still cell on a shared sheet; its frame sheets are requests of their
+        # own, so the sheet keys go, or units() would group every batch as one sheet and paint only the first.
+        entry = {k: v for k, v in entry.items() if k not in ("sheet", "grid", "canvas")}
         batches, start = [], 0
         while start < len(order):
             kept = order[max(0, start - overlap):start]
@@ -938,8 +942,12 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
         master = guides.apply_alpha(master, source, size)
     elif master.mode == "RGBA":  # asked for as a sprite, but the game's texture is solid
         master = master.convert("RGB")
-    found = guides.checks(master, source)
-    solid_spill = (not alpha and found["magenta"] > 0 and source is not None
+    # An entity skin is measured where its model shows it: off the model a skin may be opaque (the parrots),
+    # which would skew the colour pulled toward and raise false checks. The game's alpha still makes the edition.
+    seen = guides.on_model(source, entry["boxes"]) if source is not None and entry.get("boxes") else source
+    found = guides.checks(master, seen)
+    spilled = found["magenta"] if seen is source else guides.checks(master, source)["magenta"]
+    solid_spill = (not alpha and spilled > 0 and source is not None
                    and not guides.spill_mask(np.asarray(source.convert("RGBA"))).any())
     if kind in ("guided", "silhouette", "face") and (alpha or solid_spill):  # kinds whose guide is drawn on magenta
         # Before any colour change: calibration would shift leftover magenta out of reach and skew its statistics.
@@ -951,7 +959,7 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
     if tint or strength:
         rgb = master.convert("RGB")
         own = np.asarray(master.getchannel("A")) >= 128 if sprite else None  # measure the subject, not clear space
-        rgb = guides.neutral(rgb, source, own) if tint else guides.calibrate(rgb, source, strength, own)
+        rgb = guides.neutral(rgb, seen, own) if tint else guides.calibrate(rgb, seen, strength, own)
         if sprite:
             rgb.putalpha(master.getchannel("A"))
             master = rgb

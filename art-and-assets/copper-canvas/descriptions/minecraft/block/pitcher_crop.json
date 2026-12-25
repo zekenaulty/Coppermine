@@ -45,12 +45,12 @@
     },
     "minecraft:block/pitcher_crop_bottom_stage_3": {
       "part": "third growth stage",
-      "direction": "Only the lower half of a growing pitcher plant, seen from the side: a full upward spray of green leaves around a strong central stalk that runs off the top edge into the upper half. No flower head, pot, soil or ground.",
+      "direction": "Only the lower half of a tall crop, seen from the side: a fan of long narrow green leaves spreading up and outward from one point at the bottom middle, widest at the top, around a strong central stalk that runs off the top edge into the upper half, with plain clear space around the fan.",
       "alone": true
     },
     "minecraft:block/pitcher_crop_bottom_stage_4": {
       "part": "mature bottom stage",
-      "direction": "Only the lower half of a growing pitcher plant, seen from the side: broad olive-green leaves spreading wide around a stalk that runs off the top edge into the upper half, with a cool blue tinge where it leaves the square. No flower head, pot, soil or ground.",
+      "direction": "Only the lower half of a tall crop, seen from the side: a wide fan of broad olive-green leaves spreading up and outward from one point at the bottom middle, around a stalk that runs off the top edge into the upper half with a cool blue tinge where it leaves the square, and plain clear space around the fan.",
       "alone": true
     },
     "minecraft:block/pitcher_crop_side": {

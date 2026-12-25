@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for coppermine-block (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-block.json and the descriptions: 11 individual, 176 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for coppermine-block (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-block.json and the descriptions: 9 individual, 178 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -50,16 +50,6 @@
    "kind": "silhouette",
    "object": "coppermine:block/flax",
    "sprite": true
-  },
-  {
-   "target": "coppermine:block/hydraulic_washing_chamber_front_active",
-   "kind": "guided",
-   "object": "coppermine:block/hydraulic_washing_chamber"
-  },
-  {
-   "target": "coppermine:block/thermal_exchanger_front_active",
-   "kind": "guided",
-   "object": "coppermine:block/thermal_exchanger"
   },
   {
    "target": "coppermine:block/project_table_front",
@@ -734,6 +724,14 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "coppermine:block/hydraulic_washing_chamber_front_active",
+   "kind": "guided",
+   "object": "coppermine:block/hydraulic_washing_chamber",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "coppermine:block/hydraulic_washing_chamber_shell",
    "kind": "guided",
    "object": "coppermine:block/hydraulic_washing_chamber",
@@ -761,7 +759,7 @@
    "target": "coppermine:block/hydraulic_washing_chamber_top",
    "kind": "guided",
    "object": "coppermine:block/hydraulic_washing_chamber",
-   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -833,7 +831,7 @@
    "target": "coppermine:block/integrated_kiln_front_lit",
    "kind": "guided",
    "object": "coppermine:block/integrated_kiln",
-   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -905,7 +903,7 @@
    "target": "coppermine:block/power/battery_shell",
    "kind": "guided",
    "object": "coppermine:block/battery",
-   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -977,7 +975,7 @@
    "target": "coppermine:block/power/glowstone_core_generator_band",
    "kind": "guided",
    "object": "coppermine:block/glowstone_core_generator",
-   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1049,7 +1047,7 @@
    "target": "coppermine:block/power/master_solar_generator_top",
    "kind": "guided",
    "object": "coppermine:block/master_solar_generator",
-   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1121,7 +1119,7 @@
    "target": "coppermine:block/power/solar_generator_top",
    "kind": "guided",
    "object": "coppermine:block/solar_generator",
-   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1193,7 +1191,7 @@
    "target": "coppermine:block/refinery_brass_weave",
    "kind": "guided",
    "object": "coppermine:block/refinery_brass_weave",
-   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1265,7 +1263,7 @@
    "target": "coppermine:block/storage/gold_rose_gold_barrel_top",
    "kind": "guided",
    "object": "coppermine:block/storage/gold_rose_gold_barrel_top",
-   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
@@ -1279,6 +1277,14 @@
   },
   {
    "target": "coppermine:block/thermal_exchanger_front",
+   "kind": "guided",
+   "object": "coppermine:block/thermal_exchanger",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_front_active",
    "kind": "guided",
    "object": "coppermine:block/thermal_exchanger",
    "sheet": "coppermine-block-machinery.coppermine-guided-012",
@@ -1484,6 +1490,31 @@
    "sheet": "coppermine-block-mechanisms.redstone-silhouette-001",
    "grid": "3x3",
    "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_east_active",
+   "kind": "derive",
+   "from": "coppermine:block/crusher_flutes_east"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_west_active",
+   "kind": "derive",
+   "from": "coppermine:block/crusher_flutes_west"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_front_active",
+   "kind": "derive",
+   "from": "coppermine:block/hydraulic_washing_chamber_front"
+  },
+  {
+   "target": "coppermine:block/quarry_millstone_active",
+   "kind": "derive",
+   "from": "coppermine:block/quarry_millstone"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_front_active",
+   "kind": "derive",
+   "from": "coppermine:block/thermal_exchanger_front"
   }
  ]
 }

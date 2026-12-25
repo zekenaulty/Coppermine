@@ -27,6 +27,11 @@ Coppermine's tiered chests with a bell, a conduit and decorated pots, beds, shul
 parrots, bees, axolotls, frogs, fish, horses, llamas, camel, sniffer, panda, the nether's mobs, the hostiles and a raid.
 --bosses puts the warden, wither, ghast, elder guardian, an end crystal, a phantom and the Ender Dragon in a tall hall
 (x 180 to 210). Shots: bosses-front, bosses-left, bosses-right and dragon.
+--animated shows animated textures on a sixth stage (x 214 to 232): Coppermine's running machines beside their idle
+twins, then lanterns, lit furnaces, campfires, the stems, sculk, water and fire. With --frames N each view is shot N
+times a quarter second apart (NAME-f1 ...), to see whether a texture moves and whether any shows the missing texture.
+--turned, --upside and --babies pose every summoned figure for the review battery's other sides: facing away, drawn
+upside down (named Dinnerbone) to show undersides, or young. Give each pose its own --suffix.
 """
 import argparse
 import sys
@@ -194,16 +199,44 @@ BOSSES_X0 = 180
 BOSSES = [("warden", "", 3, 0), ("wither", "", 8, 0), ("ghast", "", 14, 0), ("elder_guardian", "", 20, 0),
           ("end_crystal", "ShowBottom:1b", 24, 0), ("phantom", "Size:0", 27, 2), ("ender_dragon", "", 12, 4)]
 BOSSES_Z = -60
+# Animated textures (#504, notes/animation-plan.md): running machines beside their idle twins, then the fixed-light
+# blocks. Shot with --frames N to see the motion.
+ANIMATED_X0 = 214
+MACHINES = ["coppermine:hydraulic_washing_chamber[active={a},facing=south]", "coppermine:thermal_exchanger[active={a},facing=south]",
+            "coppermine:milling_column[facing=south,active={a}]", "coppermine:cobble_crucible[active={a},core=none,facing=south]",
+            "coppermine:paired_roll_crusher[facing=south,active={a},right_head=false,integrated=true]",
+            "coppermine:quarry_refinery[facing=south,active={a}]"]
+ANIMATED = [
+    ("running", [(2 * n, state.format(a="true"), []) for n, state in enumerate(MACHINES)]),
+    ("idle", [(2 * n, state.format(a="false"), []) for n, state in enumerate(MACHINES)]),
+    ("lights", [(0, "lantern[hanging=false]", []), (2, "soul_lantern[hanging=false]", []), (4, "sea_lantern", []),
+                (6, "prismarine", []), (8, "magma_block", []), (10, "smoker[facing=south,lit=true]", []),
+                (12, "blast_furnace[facing=south,lit=true]", []), (14, "campfire[facing=south,lit=true]", []),
+                (16, "stonecutter[facing=south]", [])]),
+    ("living", [(0, "crimson_stem", []), (2, "warped_stem", []), (4, "sculk", []),
+                (6, "sculk_catalyst[bloom=true]", []), (8, "soul_campfire[facing=south,lit=true]", []),
+                (10, "water_cauldron[level=3]", []), (12, "fire", [(0, -1, 0, "netherrack")])]),
+]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
-          "beasts": (BEASTS_X0, BEASTS)}
+          "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}
 
 
 def place(state, x, y, z):
     return f"setblock {x} {y} {z} {state if ':' in state.split('[')[0] else 'minecraft:' + state} replace"
 
 
+# Poses for the review battery (notes/review-questions.md, Part 2): --turned faces every figure away to show its back,
+# --upside names it Dinnerbone so the game draws it upside down and shows its undersides, --babies asks for the young.
+POSE = {"yaw": 0, "extra": ""}
+
+
+def figure_tags():
+    tags = f"NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[{POSE['yaw']}f,0f]"
+    return tags + ("," + POSE["extra"] if POSE["extra"] else "")
+
+
 def summon(kind, x, z, biome=None, job=None, level=None, extra=""):
-    tags = "NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[0f,0f]"
+    tags = figure_tags()
     if biome:
         job = job if ":" in job else f"minecraft:{job}"
         tags += f',VillagerData:{{type:"minecraft:{biome}",profession:"{job}",level:{level}}}'
@@ -241,7 +274,7 @@ def build_stage(stage):
         step = spacing[0] if spacing else 2
         commands.append(f"fill {x0} {GROUND + 1} {z - 2} {x1} {top - 1} {z - 2} minecraft:smooth_stone")
         for slot, figure in enumerate(figures):
-            if stage == "blocks":
+            if stage in ("blocks", "animated"):
                 dx, state, extras = figure
                 if state.startswith("summon "):  # a hanging entity on the row's back wall (an item frame)
                     commands.append(state.format(x=x0 + 2 + dx, y1=GROUND + 2, back=z - 1))
@@ -260,7 +293,7 @@ def stage_shots(stage):
     for index, (name, figures, *spacing) in enumerate(rows):
         z = row_z(index) + 0.5
         step = spacing[0] if spacing else 2
-        mid = x0 + 2.5 + (figures[-1][0] / 2 if stage == "blocks" else (len(figures) - 1) * step / 2)
+        mid = x0 + 2.5 + (figures[-1][0] / 2 if stage in ("blocks", "animated") else (len(figures) - 1) * step / 2)
         shots += [(f"{name}-front", (mid, eye, z + 6.3, 180, 8)),
                   (f"{name}-close-left", (x0 + 5.5, eye - 0.3, z + 3.6, 180, 6)),
                   (f"{name}-close-right", (x0 + 13.5, eye - 0.3, z + 3.6, 180, 6))]
@@ -279,7 +312,7 @@ def build_bosses():
                 f"fill {x0} {GROUND + 1} {BOSSES_Z - 4} {x1} {top - 1} {BOSSES_Z - 4} minecraft:smooth_stone",
                 f"kill @e[type=!minecraft:player,x={x0},y={GROUND},z={z0},dx={x1 - x0},dy=14,dz={z1 - z0}]"]
     for kind, extra, dx, dy in BOSSES:
-        tags = "NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Rotation:[0f,0f]" + ("," + extra if extra else "")
+        tags = figure_tags() + ("," + extra if extra else "")
         z = BOSSES_Z + (6 if kind == "ender_dragon" else 0) + 0.5
         commands.append(f"summon minecraft:{kind} {x0 + dx + 0.5} {GROUND + 1 + dy} {z} {{{tags}}}")
     return commands
@@ -315,10 +348,18 @@ def shots():
             ("angle", (X0 - 2.5, eye + 0.6, ROW_Z + 4.5, 225, 14))]
 
 
-def capture(session, suffix="", plan=None):
+def capture(session, suffix="", plan=None, frames=1):
+    """Each shot of PLAN; with FRAMES above one, that many a quarter second apart (NAME-f1, -f2, ...), so an
+    animated texture shows whether it moves."""
     for name, (x, y, z, yaw, pitch) in plan or shots():
         session.act("camera", "command", f"tp @s {x} {y} {z} {yaw} {pitch}")
-        session.frame(name + suffix, 60)
+        if frames <= 1:
+            session.frame(name + suffix, 60)
+            continue
+        session.frame(f"{name}-f1{suffix}", 60)
+        for n in range(2, frames + 1):
+            time.sleep(0.25)
+            session.frame(f"{name}-f{n}{suffix}", 1)
 
 
 def contact(evidence, suffix="", width=480, plan=None):
@@ -351,9 +392,17 @@ def main():
     parser.add_argument("--blocks", action="store_true", help="block entities (chests, signs, beds, ...) on their own stage")
     parser.add_argument("--beasts", action="store_true", help="every other mob on its own stage")
     parser.add_argument("--bosses", action="store_true", help="the bosses in a tall hall")
+    parser.add_argument("--animated", action="store_true", help="running machines and lit blocks on their own stage")
+    parser.add_argument("--frames", type=int, default=1, help="shots of each view a quarter second apart")
+    parser.add_argument("--turned", action="store_true", help="figures face away, to show their backs")
+    parser.add_argument("--upside", action="store_true", help="figures named Dinnerbone, drawn upside down")
+    parser.add_argument("--babies", action="store_true", help="the young of every mob that has them")
     args = parser.parse_args()
+    POSE["yaw"] = 180 if args.turned else 0
+    POSE["extra"] = ",".join(([r"""CustomName:'"Dinnerbone"'"""] if args.upside else []) +
+                             (["Age:-24000", "IsBaby:1b"] if args.babies else []))
     stage = "family" if args.family else "mobs" if args.mobs else "blocks" if args.blocks else \
-        "beasts" if args.beasts else "bosses" if args.bosses else None
+        "beasts" if args.beasts else "bosses" if args.bosses else "animated" if args.animated else None
     if stage == "bosses":
         plan, area = bosses_shots(), BOSSES_AREA
     else:
@@ -373,10 +422,11 @@ def main():
     session.act("camera", "command", f"tp @s {x} {y} {z} {yaw} {pitch}")
     time.sleep(8)
     session.act("camera", "raw-key", "key.keyboard.f1", "click")
-    capture(session, args.suffix, plan)
+    capture(session, args.suffix, plan, args.frames)
     session.act("camera", "raw-key", "key.keyboard.f1", "click")
     session.act("done", "release-all")
-    contact(args.evidence, args.suffix, plan=plan)
+    contact(args.evidence, args.suffix, plan=plan if args.frames <= 1 else
+            [(f"{name}-f{n}", view) for name, view in plan for n in range(1, args.frames + 1)])
     print("scenario complete")
 
 

@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 263 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for minecraft-entity (#504 full pack), written by scripts/art/catalog.py --paint from minecraft-entity.json and the descriptions: 260 individual, 0 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "twins": {
   "minecraft:entity/villager/profession_level/diamond": "minecraft:entity/zombie_villager/profession_level/diamond",
@@ -1143,6 +1143,7 @@
    "target": "minecraft:entity/cat/black",
    "kind": "guided",
    "object": "minecraft:entity/cat/black",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1223,6 +1224,7 @@
    "target": "minecraft:entity/cat/british_shorthair",
    "kind": "guided",
    "object": "minecraft:entity/cat/british_shorthair",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1303,6 +1305,7 @@
    "target": "minecraft:entity/cat/calico",
    "kind": "guided",
    "object": "minecraft:entity/cat/calico",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1403,6 +1406,7 @@
    "target": "minecraft:entity/cat/jellie",
    "kind": "guided",
    "object": "minecraft:entity/cat/jellie",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1483,6 +1487,7 @@
    "target": "minecraft:entity/cat/ocelot",
    "kind": "guided",
    "object": "minecraft:entity/cat/ocelot",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1563,6 +1568,7 @@
    "target": "minecraft:entity/cat/persian",
    "kind": "guided",
    "object": "minecraft:entity/cat/persian",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1635,6 +1641,7 @@
    "target": "minecraft:entity/cat/ragdoll",
    "kind": "guided",
    "object": "minecraft:entity/cat/ragdoll",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1715,6 +1722,7 @@
    "target": "minecraft:entity/cat/red",
    "kind": "guided",
    "object": "minecraft:entity/cat/red",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1795,6 +1803,7 @@
    "target": "minecraft:entity/cat/siamese",
    "kind": "guided",
    "object": "minecraft:entity/cat/siamese",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1875,6 +1884,7 @@
    "target": "minecraft:entity/cat/tabby",
    "kind": "guided",
    "object": "minecraft:entity/cat/tabby",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -1955,6 +1965,7 @@
    "target": "minecraft:entity/cat/white",
    "kind": "guided",
    "object": "minecraft:entity/cat/white",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -2271,6 +2282,7 @@
    "target": "minecraft:entity/chicken",
    "kind": "guided",
    "object": "minecraft:entity/chicken",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -5252,6 +5264,7 @@
    "target": "minecraft:entity/hoglin/zoglin",
    "kind": "guided",
    "object": "minecraft:entity/hoglin/zoglin",
+   "facesheet": true,
    "boxes": [
     [
      "body",
@@ -7426,207 +7439,6 @@
    "model": "IllagerModel.createBodyLayer"
   },
   {
-   "target": "minecraft:entity/iron_golem/iron_golem_crackiness_high",
-   "kind": "guided",
-   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_high",
-   "boxes": [
-    [
-     "head",
-     0,
-     0,
-     8,
-     10,
-     8
-    ],
-    [
-     "right leg",
-     37,
-     0,
-     6,
-     16,
-     5
-    ],
-    [
-     "left leg",
-     60,
-     0,
-     6,
-     16,
-     5
-    ],
-    [
-     "right arm",
-     60,
-     21,
-     4,
-     30,
-     6
-    ],
-    [
-     "body",
-     0,
-     40,
-     18,
-     12,
-     11
-    ],
-    [
-     "left arm",
-     60,
-     58,
-     4,
-     30,
-     6
-    ],
-    [
-     "body 2",
-     0,
-     70,
-     9,
-     5,
-     6
-    ]
-   ],
-   "model": "IronGolemModel.createBodyLayer",
-   "anchors": [
-    "minecraft:entity/iron_golem/iron_golem"
-   ]
-  },
-  {
-   "target": "minecraft:entity/iron_golem/iron_golem_crackiness_low",
-   "kind": "guided",
-   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_low",
-   "boxes": [
-    [
-     "head",
-     0,
-     0,
-     8,
-     10,
-     8
-    ],
-    [
-     "right leg",
-     37,
-     0,
-     6,
-     16,
-     5
-    ],
-    [
-     "left leg",
-     60,
-     0,
-     6,
-     16,
-     5
-    ],
-    [
-     "right arm",
-     60,
-     21,
-     4,
-     30,
-     6
-    ],
-    [
-     "body",
-     0,
-     40,
-     18,
-     12,
-     11
-    ],
-    [
-     "left arm",
-     60,
-     58,
-     4,
-     30,
-     6
-    ],
-    [
-     "body 2",
-     0,
-     70,
-     9,
-     5,
-     6
-    ]
-   ],
-   "model": "IronGolemModel.createBodyLayer",
-   "anchors": [
-    "minecraft:entity/iron_golem/iron_golem"
-   ]
-  },
-  {
-   "target": "minecraft:entity/iron_golem/iron_golem_crackiness_medium",
-   "kind": "guided",
-   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_medium",
-   "boxes": [
-    [
-     "head",
-     0,
-     0,
-     8,
-     10,
-     8
-    ],
-    [
-     "right leg",
-     37,
-     0,
-     6,
-     16,
-     5
-    ],
-    [
-     "left leg",
-     60,
-     0,
-     6,
-     16,
-     5
-    ],
-    [
-     "right arm",
-     60,
-     21,
-     4,
-     30,
-     6
-    ],
-    [
-     "body",
-     0,
-     40,
-     18,
-     12,
-     11
-    ],
-    [
-     "left arm",
-     60,
-     58,
-     4,
-     30,
-     6
-    ],
-    [
-     "body 2",
-     0,
-     70,
-     9,
-     5,
-     6
-    ]
-   ],
-   "model": "IronGolemModel.createBodyLayer",
-   "anchors": [
-    "minecraft:entity/iron_golem/iron_golem"
-   ]
-  },
-  {
    "target": "minecraft:entity/llama/brown",
    "kind": "guided",
    "object": "minecraft:entity/llama/brown",
@@ -8052,6 +7864,7 @@
    "target": "minecraft:entity/parrot/parrot_blue",
    "kind": "guided",
    "object": "minecraft:entity/parrot/parrot_blue",
+   "facesheet": true,
    "boxes": [
     [
      "head2",
@@ -8955,6 +8768,7 @@
    "target": "minecraft:entity/rabbit/black",
    "kind": "guided",
    "object": "minecraft:entity/rabbit/black",
+   "facesheet": true,
    "boxes": [
     [
      "body",
@@ -9267,6 +9081,7 @@
    "target": "minecraft:entity/rabbit/salt",
    "kind": "guided",
    "object": "minecraft:entity/rabbit/salt",
+   "facesheet": true,
    "boxes": [
     [
      "body",
@@ -9371,6 +9186,7 @@
    "target": "minecraft:entity/rabbit/toast",
    "kind": "guided",
    "object": "minecraft:entity/rabbit/toast",
+   "facesheet": true,
    "boxes": [
     [
      "body",
@@ -9579,6 +9395,7 @@
    "target": "minecraft:entity/rabbit/white_splotched",
    "kind": "guided",
    "object": "minecraft:entity/rabbit/white_splotched",
+   "facesheet": true,
    "boxes": [
     [
      "body",
@@ -9683,6 +9500,7 @@
    "target": "minecraft:entity/sheep/sheep",
    "kind": "guided",
    "object": "minecraft:entity/sheep/sheep",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -12122,6 +11940,7 @@
    "target": "minecraft:entity/witch",
    "kind": "guided",
    "object": "minecraft:entity/witch",
+   "facesheet": true,
    "boxes": [
     [
      "head",
@@ -12282,6 +12101,7 @@
    "target": "minecraft:entity/wolf/wolf",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -12538,6 +12358,7 @@
    "target": "minecraft:entity/wolf/wolf_ashen",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_ashen",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -12602,6 +12423,7 @@
    "target": "minecraft:entity/wolf/wolf_black",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_black",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -12666,6 +12488,7 @@
    "target": "minecraft:entity/wolf/wolf_chestnut",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_chestnut",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -12750,6 +12573,7 @@
    "target": "minecraft:entity/wolf/wolf_rusty",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_rusty",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -12814,6 +12638,7 @@
    "target": "minecraft:entity/wolf/wolf_snowy",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_snowy",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -12878,6 +12703,7 @@
    "target": "minecraft:entity/wolf/wolf_spotted",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_spotted",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -12942,6 +12768,7 @@
    "target": "minecraft:entity/wolf/wolf_striped",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_striped",
+   "facesheet": true,
    "boxes": [
     [
      "real head",
@@ -13006,6 +12833,7 @@
    "target": "minecraft:entity/wolf/wolf_woods",
    "kind": "guided",
    "object": "minecraft:entity/wolf/wolf_woods",
+   "facesheet": true,
    "boxes": [
     [
      "real head",

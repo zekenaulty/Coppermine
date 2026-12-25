@@ -270,3 +270,80 @@ The owner saw a black sheep in game (Dec 25) whose face was "only half there". A
 `guides.face_drift` now runs on every painted head when its master is kept: it correlates the front square's light-and-dark pattern with the game's at shifts of up to three texels across and two up, and reports a face whose best match lies off its square (the sheep: -0.07 in place against 0.26 two texels right). It cannot see an eye moved to a corner of its own square, so the contact sheet stays.
 
 **Check after a describe run:** for each entity layer, read its game texture's head front: if the game draws a face there, the words must place it on the front square; if the game draws none (a hat, a mask, an overlay that is empty there), the words must say this layer has no face. For a part sprite, describe the shape wanted, and leave out both the whole plant's name and the parts it should not show.
+
+## 29. A name that means a different thing to the model, and a strip described as one picture (Dec 25)
+
+- **A plant named after another plant.** The pitcher crop's lower stages were worded "the lower half of a growing
+  pitcher plant", and both came back with brown cupped pouches. Those are the traps of the carnivorous pitcher plant,
+  which the game's plant (the sniffer's pitcher, a fan of leaves under a purple trumpet flower) does not have. Their
+  words now say "a tall crop" and describe the fan of leaves; the name stays out of the face words. The mature top
+  stage kept its name and painted the right flower, because there the flower is the subject.
+- **An animated texture described from its strip.** The describer saw the whole strip of an animated texture. The
+  smoker's lit front was described as "three stacked lit stages of the same front face", and the stonecutter's saw as
+  "three stacked pale metal saw forms". The painter now gets the first frame alone, so a face painted from those
+  words would have stacked three copies into one square. Both were reworded from their first frame. The describer
+  now sees that frame too (`Sources.image`).
+
+**Check after a describe run:** search face words of animated textures for "stacked", "stages", "frames" or "three";
+and for a plant or creature named after something else (pitcher plant, snapdragon, bat flower), describe the shape
+the game draws rather than the name.
+
+## 30. Small heads painted as portraits, a face moved onto another part, and two checks that could not see it (Dec 25)
+
+The mob run's first forty paintings, on the head contact sheet:
+
+- **Small heads painted as one portrait.** All eleven cats came back with one cat face across the head's strip: the
+  eyes on or across the front square's edges, whiskers running onto the sides, and ears painted on the head's top
+  although the ears are their own boxes. A cat's front is five texels by four, with the game's eyes at its corners,
+  so a face only a little wider puts half an eye on the side, the sheep's fault (case 28) again.
+- **Parts painted where the game has plain skin.** The axolotls drew their gills on the head's sides, and the gold
+  one a crown of gill petals on its top. Lucy got outstretched arms and hands along the body's side strip, and the
+  blue one two feet on its back. Lucy's preserve line asked for "the readable front-facing creature layout", which
+  is a picture. Their words now give each face of the head and body its own flat panel of plain skin.
+- **A face moved onto another part.** The chicken, reworded in case 28's pattern ("the front square is the
+  chicken's face: a small dark eye in each of its two upper corners ..."), came back with a plain feathered front
+  square and its eyes painted on the beak's box, above the wattle. The face legend labels every face, yet the
+  painter put the face where the subject words place the front of the head ("the beak projecting from the front
+  of the head"). Words alone did not hold the face on small heads. The chicken and the black cat are the first
+  pilots for the face-work sheet on a whole skin (`"facesheet": true` on the face): every face in its own cell,
+  so no portrait can span two of them. The villager A/B found that sheet loses a garment running across faces;
+  fur and feathers carry less of that.
+- **Two checks that could not see it.** `face_drift` flagged the black cat, ocelot, Siamese and cyan axolotl but
+  passed the faceless chicken (0.45 in place: on a front five texels wide, a plain painting still correlates with
+  the game's light and dark). A prototype that correlated the game's front at larger scales, to find a face
+  painted too wide, picked scale 1.0 for good and bad cats alike. The head contact sheet stays the check.
+- **A global finishing rule tried and dropped.** The skeleton's head-bottom frame (one grey texel around a hole)
+  kept a faint purple cast, (107, 88, 110), that despill does not count as magenta. Capping such casts beside
+  every cut-out would have changed 884 masters, and 452 when limited to the game's neutral texels, most of them
+  painted purple on purpose (netherite's sheen, potions, the end crystal). A fault on one texture is fixed on that
+  texture.
+
+**The face-sheet pilot (Dec 25, six mobs).** On the face sheet the face came back inside its square on the black cat,
+the chicken (eyes in the upper corners, the beak and wattle painted on the front below them), the sheep (ears on the
+sides, where the game has them), the grey wolf and the witch. The witch's earlier painting had rebuilt the whole
+layout around an old man's portrait. The reworded axolotls, painted the ordinary way, also kept their faces on the
+front, though the cyan and Lucy still put gills on the head's sides and the gold its crown of petals on the top.
+Two things the pilot did not fix:
+
+- **Each cell its own portrait.** The black cat's two head sides each came back as a cat's head in profile, with
+  its own ear and eye, and its back as the back of a cat's head with ears. A cell labelled "head, left side" reads
+  to the painter as a request for a picture of the head from the left. The cats' and rabbits' words now say the
+  front square holds the whole face and the sides, back and top are plain fur, because the ears are their own boxes.
+- **The parrots were never the painter's fault.** The blue parrot came back lavender on the face sheet too, with
+  "73% refilled" reported. Its raw return was a deep cobalt bird with a yellow eye patch, and the other four
+  parrots' returns were as clean. The finish made them pale. A parrot's game texture is opaque white off the model,
+  70% of the sheet, and calibration took its target colour from every opaque texel, so it pulled each bird toward
+  white. The checks counted that white too. Entity skins are now measured where their model's boxes show them
+  (`canvas_guides.on_model`), and the five parrots were refinished from their saved returns with no new request.
+  Look at the raw return before rewording: a fault the finish adds is invisible in the words.
+
+`face_drift` flagged the face-sheet cat (-3,-1 against its game face) with the face centred in its square, so on a
+face-sheet painting its flag is a prompt to look, not a verdict. The rest of the run on the contact sheet: four
+rabbits (black, salt, toast, white splotched) with eyes on the sides or a cat-like face off-centre, and eight of
+the nine wolves with one wide wolf portrait across the head. Those, the other ten cats and the zoglin (tusks across
+the face) went to the face sheet next.
+
+**Check after a batch:** build the head contact sheet for every mob whose head front is under eight texels wide and
+look at each one: eyes inside the front square, nothing face-like on the sides, top or a neighbouring part, and
+separate boxes (ears, gills, beak) not painted again on the head. On a face-sheet painting, look at the side and
+back cells as closely as the front: a profile there is the same fault one cell over.

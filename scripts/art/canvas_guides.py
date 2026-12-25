@@ -409,6 +409,28 @@ def box_faces(u, v, w, h, d):
             ("left", u + d + w, v + d, u + 2 * d + w, v + d + h), ("back", u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h)]
 
 
+def on_model(source, boxes, least=0.1):
+    """SOURCE with every texel that no face of BOXES covers made clear: the part of an entity skin the game can
+    show. Some skins are opaque off the model (the parrots are 70% white there), and that white must not count
+    as the creature's colour or as paint gone missing. SOURCE itself when the boxes cover under LEAST of its
+    solid texels, so a rig that misses parts never narrows the measure to a corner."""
+    rgba = source.convert("RGBA")
+    covered = Image.new("L", rgba.size, 0)
+    for _, u, v, w, h, d in boxes:
+        for _, x0, y0, x1, y1 in box_faces(u, v, w, h, d):
+            if x1 > x0 and y1 > y0:
+                covered.paste(255, (x0, y0, x1, y1))
+    alpha = np.asarray(rgba.getchannel("A")) >= 128
+    inside = np.asarray(covered) > 0
+    if not alpha.any() or (alpha & inside).sum() < least * alpha.sum():
+        return source
+    if (alpha & ~inside).sum() == 0:
+        return source
+    seen = np.asarray(rgba).copy()
+    seen[~inside, 3] = 0
+    return Image.fromarray(seen, "RGBA")
+
+
 def uv_legend(source, boxes):
     """A face-ID legend for an entity atlas: each face of each named box filled with its side's colour and
     labelled with the part and side, on magenta. boxes is a list of (part, u, v, w, h, d) in texels."""

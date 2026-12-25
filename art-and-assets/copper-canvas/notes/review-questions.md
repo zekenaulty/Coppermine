@@ -12,6 +12,10 @@ becomes a case.
   portrait painted over a whole strip (the sheep, the bogged, the chicken: case 28). `face_drift` checks heads; the
   contact sheet checks everything else.
 - Does every region keep its place and size against the game's layout (UV islands, a chest's latch, a bed's pillow)?
+- On a small head (a cat's is five texels by four), is the face no wider than its square, and is a part with its own
+  box (ears, gills, a beak) left off the head and not given the face (the cats, the axolotls, the chicken: case 30)?
+- On a face sheet, is every cell only the face it names: the face on the front, and the sides, back and top plain,
+  not the creature seen from that side (the black cat's profiles: case 30)?
 
 **Layers and parts**
 - Does this layer draw only what the game's layer draws? A face on a mask or brim that has none, or no face where the
@@ -30,7 +34,10 @@ becomes a case.
 **Colour**
 - Is a texture the game tints (grass, leaves, sheep fur, collars, leather, tropical fish) neutral enough for the game's
   colour to apply? Does it still read in the darkest dye (a black sheep) and the lightest?
-- Is the game's colour identity kept (asurine blue, crimsite red, a creeper's green)?
+- Is the game's colour identity kept (asurine blue, crimsite red, a creeper's green, the blue parrot that came back
+  lavender: case 30)?
+- Is a fault in the master also in the raw return? Calibration, despill and packing change a painting after the
+  painter; the parrots' raw returns were clean and their masters pale (case 30).
 - Does a state (angry wolf, sleeping fox, nectar bee) stay the same animal with only the game's change?
 
 **Words**

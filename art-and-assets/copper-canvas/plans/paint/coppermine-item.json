@@ -1,5 +1,5 @@
 {
- "about": "Paint plan for coppermine-item (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-item.json and the descriptions: 12 individual, 296 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "about": "Paint plan for coppermine-item (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-item.json and the descriptions: 12 individual, 297 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
  "undescribed": [],
  "jobs": [
   {
@@ -2361,6 +2361,15 @@
    "canvas": "2048x2048"
   },
   {
+   "target": "coppermine:item/omni/drive_fixed",
+   "kind": "silhouette",
+   "object": "coppermine:item/omni/drive_fixed",
+   "calibrate": 0.5,
+   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
    "target": "coppermine:item/omni/engineering_fixed",
    "kind": "silhouette",
    "object": "coppermine:item/omni/engineering_fixed",
@@ -2410,7 +2419,7 @@
    "kind": "silhouette",
    "object": "coppermine:item/steel_storage_matrix",
    "calibrate": 0.5,
-   "sheet": "coppermine-item-machinery.create-silhouette-001",
+   "sheet": "coppermine-item-machinery.create-silhouette-002",
    "grid": "3x3",
    "canvas": "2048x2048"
   },
