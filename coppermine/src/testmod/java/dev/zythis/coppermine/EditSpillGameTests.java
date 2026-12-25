@@ -10,6 +10,7 @@ import dev.zythis.coppermine.worldedit.server.undo.WorldEditUndoOps;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -56,7 +57,12 @@ public final class EditSpillGameTests {
     }
 
     /** Builds with {@code setup}, moves the base up and back, and expects no loose items or experience at either site. */
-    private static void movesWithoutSpilling(GameTestHelper h, Consumer<BlockPos> setup, java.util.function.Predicate<BlockPos> intact) {
+    private static void movesWithoutSpilling(GameTestHelper h, Consumer<BlockPos> setup, Predicate<BlockPos> intact) {
+        movesWithoutSpilling(h, setup, at -> { }, intact);
+    }
+
+    private static void movesWithoutSpilling(GameTestHelper h, Consumer<BlockPos> setup, Consumer<BlockPos> stock,
+            Predicate<BlockPos> intact) {
         var level = h.getLevel();
         var origin = h.absolutePos(ORIGIN);
         var min = origin.offset(-2, -2, -2);
@@ -65,7 +71,7 @@ public final class EditSpillGameTests {
         var owner = UUID.randomUUID();
         HubContent.Registry.of(level.getServer()).register(owner, HubContent.Home.WILDS, origin);
         setup.accept(origin);
-        h.startSequence().thenIdle(10).thenExecute(() -> {
+        h.startSequence().thenIdle(10).thenExecute(() -> stock.accept(origin)).thenIdle(2).thenExecute(() -> {
             h.assertTrue(intact.test(origin) && drops(level, min, max.offset(shift)).isEmpty(), "the base was not ready");
             var failure = HomeRelocation.move(level, owner, origin, min, max, origin.offset(shift), null);
             h.assertTrue(failure.isEmpty(), "the move was refused: " + failure);
@@ -100,7 +106,8 @@ public final class EditSpillGameTests {
     @GameTest(template = "test_room", timeoutTicks = 100)
     public static void movingALoadedBeltLeavesNoItemsBehind(GameTestHelper h) {
         var level = h.getLevel();
-        movesWithoutSpilling(h, at -> belt(level, at.west(), at.east()), at -> riding(level, at.west()) + riding(level, at.east()) == 5);
+        movesWithoutSpilling(h, at -> belt(level, at.west(), at.east()), at -> load(level, at.west()),
+            at -> riding(level, at.west()) + riding(level, at.east()) == 5);
     }
 
     @GameTest(template = "test_room", timeoutTicks = 100)
@@ -186,7 +193,7 @@ public final class EditSpillGameTests {
         var start = h.absolutePos(ORIGIN).west();
         var end = start.east(2);
         belt(level, start, end);
-        h.startSequence().thenIdle(5).thenExecute(() -> {
+        h.startSequence().thenIdle(5).thenExecute(() -> load(level, start)).thenIdle(2).thenExecute(() -> {
             var first = ((BeltBlockEntity) level.getBlockEntity(start)).getControllerBE().getBlockPos();
             var last = first.equals(start) ? end : start;
             var tail = EditSession.copy(level);
@@ -199,7 +206,7 @@ public final class EditSpillGameTests {
             BlockPos.betweenClosed(start, end).forEach(pos -> level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState()));
             drops(level, start, end).forEach(Entity::discard);
             belt(level, start, end);
-        }).thenIdle(5).thenExecute(() -> {
+        }).thenIdle(5).thenExecute(() -> load(level, start)).thenIdle(2).thenExecute(() -> {
             var first = ((BeltBlockEntity) level.getBlockEntity(start)).getControllerBE().getBlockPos();
             var session = EditSession.copy(level);
             session.set(first, Blocks.STONE.defaultBlockState());
@@ -216,8 +223,12 @@ public final class EditSpillGameTests {
         level.setBlockAndUpdate(start, shaft);
         level.setBlockAndUpdate(end, shaft);
         BeltConnectorItem.createBelts(level, start, end);
+    }
+
+    /** Create picks a belt's first segment on its first tick, so load it after that. */
+    private static void load(ServerLevel level, BlockPos start) {
         var item = new TransportedItemStack(new ItemStack(Items.EMERALD, 5));
-        item.beltPosition = item.prevBeltPosition = 1.5f;
+        item.beltPosition = item.prevBeltPosition = 2.5f;
         ((BeltBlockEntity) level.getBlockEntity(start)).getControllerBE().getInventory().addItem(item);
     }
 }

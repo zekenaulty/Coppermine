@@ -36,9 +36,9 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
  * point at the place they were copied from, so they rejoin by propagation as Create's schematics do, and
  * generators re-derive their own speed (a wheel against its neighbours pops, as when a player places it).
  * Some machines still drop themselves or their contents when overwritten: a large water wheel breaks when any of
- * its outer blocks goes, a belt or depot throws out its items, a furnace pays its experience. The edit records
- * every block it replaces before the first write, so drops from those blocks are refused. A block the edit leaves
- * alone is in no record: if losing a neighbour breaks it, it breaks and drops as usual.
+ * its outer blocks goes, and a used furnace pays out its experience. The edit records every block it replaces
+ * before the first write, so drops from those blocks are refused. A block the edit leaves alone is in no record:
+ * if losing a neighbour breaks it, it breaks and drops as usual.
  */
 @EventBusSubscriber(modid = "coppermine")
 public final class EditSession {
@@ -115,7 +115,10 @@ public final class EditSession {
         return new EditOperation(level.dimension(), changes);
     }
 
-    /** A belt's first segment holds the items for its whole length, so the record has them only if that segment is in it. */
+    /**
+     * A belt's first segment holds the items for its whole length, so the record has them only if that segment is in
+     * it. Settle this before replacing any segment, since each one empties the whole belt when it goes.
+     */
     private void emptyBelts() {
         for (BlockPos pos : originals.keySet()) {
             if (level.getBlockEntity(pos) instanceof BeltBlockEntity belt && belt.getControllerBE() instanceof BeltBlockEntity first

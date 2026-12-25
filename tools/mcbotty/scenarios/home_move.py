@@ -316,7 +316,8 @@ class Move:
     def open_chest(self, origin):
         """Whether Bravo's own client can open the base's chest, as a teammate without operator rights."""
         x, y, z = add(origin, add(CHEST, (0, 0, 2)))
-        self.wilds("chest", f"tp {self.b} {x + 0.5} {y} {z + 0.5} facing {x + 0.5} {y + 0.5} {z - 1.5}")
+        self.wilds("chest", f"tp {self.b} {x + 0.5} {y} {z + 0.5} facing {x + 0.5} {y - 1.12} {z - 1.5}")  # aimed from the feet, seen from the eyes
+        self.server.run("chest", f"item replace entity {self.b} weapon.mainhand with minecraft:air")
         time.sleep(3)
         self.pair.bravo.act("chest", "key", "key.use", "click")
         time.sleep(2)
@@ -366,7 +367,7 @@ class Move:
         self.report["record_left"] = [p.name for p in (self.world / "data/coppermine_home_moves").glob("*")]
 
 
-MOVE_ENDS = ("Your base moved to", "move stopped", "timed out", "cancelled", "No safe", "Stand within", "stopped")
+MOVE_ENDS = ("Your base moved to", "move not started", "move stopped", "timed out", "cancelled", "No safe", "Stand within", "stopped")
 REVERT_ENDS = ("is back where it was", "was not moved back", "failed", "stopped", "no base move")
 
 
