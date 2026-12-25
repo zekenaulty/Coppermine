@@ -17,6 +17,10 @@ repairs are adequate and nobody travels. Results are per hour.
 | `forge_companion_copper_omni` | One linked companion with a fresh copper Omni-Tool, default talent auto-buy, a rank 1 operator | The companion's own work loop, tick by tick |
 | `forge_hand_copper_omni_held_buying_talents` | The copper Omni-Tool player, buying the companion's Mining nodes as soon as allowed | Held attack |
 | `forge_companion_copper_omni_talents_held` | The companion, with its talent auto-buy held for the hour | The companion's own work loop |
+| `forge_companion_copper_omni_operator_rank_5` | The fresh companion under a Mining rank 5 operator | The companion's own work loop |
+| `forge_companion_copper_omni_rank_15_no_proofs` | A companion and operator who both start at Mining rank 15, with no proofs | The same |
+| `forge_companion_copper_omni_rank_15_proofs` | The same pair, with the operator's gold and carbon proofs | The same |
+| `companion_feeds_quarry_128rpm`, `companion_feeds_quarry_256rpm` | The fresh companion, feeding a Quarry Refinery on its Full line | Both machines' own ticks |
 
 **Held attack** follows vanilla's client loop. The break takes `ceil(1 / progress)` ticks, counted in floats as the
 client counts them. Then five ticks pass before the next start, plus one to restart on the same face. A face that breaks
@@ -204,9 +208,46 @@ A mesh changes what the rolls pay, not how fast they work. At 256 RPM every mesh
 A fitted mesh replaces the ordinary roll payout, so a mesh line pays no iron, copper or zinc fines and no clay dust.
 The Quarry benchmark doesn't yet price the feed or the processing after the outlet. See the gaps below.
 
+## Operator ranks and proofs
+
+The same companion hour, with a fresh copper Omni-Tool each time. Expert caps a companion's pocket rank at its operator's
+Mining rank, opens raw metals at rank 5, minerals at 7, gold fines at 9 and coal dust at 15. Gold and coal dust also need
+the operator's own proof.
+
+| Run | Cuts | Pockets | New finds in the hour | Repairs (copper) |
+|---|---:|---:|---|---:|
+| Fresh companion, rank 1 operator | 4,515 | 818 | None: nuggets, coal, flint and andesite only | 72 |
+| Fresh companion, rank 5 operator | 4,515 | 965 | 281 raw copper, 214 raw iron, 149 raw zinc | 72 |
+| Both at rank 15, no proofs | 5,043 | 1,849 | 877 raw copper, 586 raw iron, 540 raw zinc; 958 lapis, 795 redstone, 548 quartz | 80 |
+| Both at rank 15, both proofs | 5,043 | 1,848 | As above, plus 115 coal dust and 61 gold fines | 80 |
+
+- **The operator's rank changes the finds, not the cuts.** A fresh companion passes rank 5 within the hour, so a rank 5
+  operator holds it at 5.
+- **A veteran cuts about 12% more** in the hour. It starts with its talents bought and its Mining level high, but with a
+  new tool.
+- **Proofs add rare finds without adding pockets.** The one-pocket difference and the small shifts in other finds are
+  random draws.
+- Rank 15 starts from the least Mining practice that reaches it. Its talents are the ones the companion's auto-buy picks.
+
+## A companion feeding a Quarry
+
+Every cobblestone the fresh companion stores goes to the refinery's intake on the same tick, and the outlet is emptied
+every tick. This is the best case: a real line loses time to delivery and full storage. The forge's own gravel and sand
+(322 and 208) don't enter the line.
+
+| Line, no mesh | Batches | Same line, always supplied | Cobblestone left over | Ticks with no feed |
+|---|---:|---:|---:|---:|
+| 128 RPM, 3,072 SU | 2,179 | 2,180 | 2,270, plus a full intake | 26 |
+| 256 RPM, 6,144 SU | 4,044 | 4,233 | 405, plus a full intake | 3,223 |
+
+- **One fresh companion nearly fills a 256 RPM line:** 96% of its supplied rate. The shortfall comes early, before the
+  companion's speed grows. By the end of the hour it cuts faster than the line mills.
+- **At 128 RPM one companion is about twice what the line needs.**
+- **By hand, for comparison:** a held copper Omni-Tool cuts 4,715 an hour and a held Stone Hammer 3,428, which already
+  leaves the forge as gravel. The Full line starts from cobblestone.
+
 ## Not yet covered
 
-- A worker feeding a Quarry, rank 5 operators and late-game proofs (slice 3).
-- Quarry lines fed by a real cobblestone source and drained into real storage, and the cost of washing or smelting what
-  they pay.
+- Quarry lines with real delivery between the companion and the intake, or drained into real storage, and the cost of
+  washing or smelting what they pay.
 - Profiles other than Expert.
