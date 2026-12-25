@@ -347,3 +347,18 @@ the face) went to the face sheet next.
 look at each one: eyes inside the front square, nothing face-like on the sides, top or a neighbouring part, and
 separate boxes (ears, gills, beak) not painted again on the head. On a face-sheet painting, look at the side and
 back cells as closely as the front: a profile there is the same fault one cell over.
+
+## 31. A clear texel's hidden colour lit a whole model (Dec 25, Test 6 in game)
+
+The Ender Dragon rendered solid glowing magenta in McBotty's boss hall, and the phantom pink, while both textures
+looked right on every contact sheet. The game draws eyes layers (the dragon's, the phantom's, the enderman's) with
+additive blending and no alpha test, so a texel's colour is added even where it is fully clear. After the finish
+applied the game's alpha, the clear texels of those layers still held the guide's magenta, (233, 0, 247) on the
+dragon's. Contact sheets composite alpha first, so they cannot show it. `pack` now writes black under every fully
+clear texel (`blacken_clear`), as vanilla does; Minecraft's mipmaps take colour only from texels that are not clear,
+so nothing else changes. Test 6 had 2,258 such textures; the dragon and phantom were dark again in the next shot.
+
+The first re-shoot still showed magenta because the QA client loads a copy of the pack taken by `coppermine_client.py
+packs`. Re-run `packs` after changing an edition, and check the client's copy before trusting a shot.
+
+**Check after a batch:** an emissive or overlay layer is judged in game on its model, never only on a sheet.

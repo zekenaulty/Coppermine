@@ -1751,9 +1751,31 @@ def pack(args):
     print(f"{written} textures at {args.size} px in {out}" + (f" ({composed} item frames composed)" if composed else "")
           + (f" ({len(variants)} variants share their family's painting)" if variants else "")
           + (f"; left to the game: {', '.join(skipped)}" if skipped else ""))
+    cleared = blacken_clear(out)
+    if cleared:
+        print(f"{cleared} textures had colour under clear texels; now black")
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
+
+
+def blacken_clear(folder):
+    """Black under every fully clear texel of the pack's textures; returns how many files changed. The game draws
+    eyes layers (the dragon's, the enderman's, the phantom's) additively without their alpha, so a clear texel's
+    colour still lights the model: the guide's magenta left under them lit the whole Ender Dragon magenta in Test 6
+    (#504). Vanilla keeps black there, and the game's mipmaps take colour only from texels that are not clear."""
+    changed = 0
+    for path in sorted(Path(folder).rglob("*.png")):
+        with Image.open(path) as image:
+            if image.mode not in ("RGBA", "LA", "PA") and "transparency" not in image.info:
+                continue
+            rgba = np.asarray(image.convert("RGBA")).copy()
+        hidden = (rgba[..., 3] == 0) & rgba[..., :3].any(axis=-1)
+        if hidden.any():
+            rgba[hidden, :3] = 0
+            Image.fromarray(rgba, "RGBA").save(path)
+            changed += 1
+    return changed
 
 
 def zip_pack(folder, target):

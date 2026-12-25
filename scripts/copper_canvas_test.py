@@ -603,6 +603,30 @@ class OnModelTest(unittest.TestCase):
         self.assertIs(guides.on_model(clear, [("head", 0, 0, 2, 4, 2)]), clear)
 
 
+class BlackenClearTest(unittest.TestCase):
+    """#504 Test 6: the dragon's eyes layer kept the guide's magenta under its clear texels, and the game draws eyes
+    additively without alpha, so the whole Ender Dragon glowed magenta."""
+
+    def test_clear_texels_carry_black_and_everything_else_is_untouched(self):
+        with tempfile.TemporaryDirectory() as folder:
+            eyes = np.zeros((8, 8, 4), np.uint8)
+            eyes[...] = (250, 0, 250, 0)          # clear, with magenta left under it
+            eyes[3, 3] = (200, 40, 220, 255)      # the eye itself
+            eyes[4, 4] = (90, 30, 120, 100)       # a half-clear texel keeps its colour
+            path = Path(folder) / "assets/minecraft/textures/entity/enderdragon/dragon_eyes.png"
+            path.parent.mkdir(parents=True)
+            Image.fromarray(eyes, "RGBA").save(path)
+            solid = Path(folder) / "assets/minecraft/textures/block/stone.png"
+            solid.parent.mkdir(parents=True)
+            Image.new("RGB", (4, 4), (120, 120, 120)).save(solid)
+            self.assertEqual(copper_canvas.blacken_clear(folder), 1)
+            out = np.asarray(Image.open(path).convert("RGBA"))
+            self.assertEqual(out[0, 0].tolist(), [0, 0, 0, 0])
+            self.assertEqual(out[3, 3].tolist(), [200, 40, 220, 255])
+            self.assertEqual(out[4, 4].tolist(), [90, 30, 120, 100])
+            self.assertEqual(copper_canvas.blacken_clear(folder), 0)   # a second pass changes nothing
+
+
 class FrameSheetTest(unittest.TestCase):
     """#504, animation method 2: frames painted together on 4 x 3 sheets, each frame its own master."""
     water = "minecraft:block/water_still"
