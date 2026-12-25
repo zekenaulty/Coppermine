@@ -182,12 +182,14 @@ class Pair:
         self.server = Server(args.server, evidence, args.digest, args.heap)
         self.players = {}
         for key in ("alpha", "bravo"):
+            if key == "bravo" and not args.bravo:  # a scenario may let its caller leave the second player out
+                continue
             game_dir = Path(getattr(args, key))
             user = coppermine_client.client_user(game_dir)
             if not user:
                 raise SystemExit(f"{game_dir} has no player name; prepare it with --user")
             self.players[key] = ui.Session(game_dir, evidence / key, user)
-        self.alpha, self.bravo = self.players["alpha"], self.players["bravo"]
+        self.alpha, self.bravo = self.players["alpha"], self.players.get("bravo")
 
     def join(self):
         ui.together(*(lambda s=s: s.join_server(self.server.address) for s in self.players.values()))

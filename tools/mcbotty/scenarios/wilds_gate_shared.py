@@ -12,8 +12,9 @@ launched clients at the title screen. Players use the gate from their own client
 Or, with --fresh and a server prepared with reserveSize = 0:
   together  both use the gate within a second and search afresh side by side
 Or, with --stops N and reserveSize = 0 (#560):
-  stops     N times over, both use the gate and the server stops --stop-after seconds later, in the middle of both
-            searches, then starts again. Records how long each stop took, or its hang
+  stops     N times over, the players use the gate and the server stops --stop-after seconds later, in the middle of
+            their searches, then starts again. Records how long each stop took, or its hang. One player is enough:
+            leave out --bravo
 report.json holds each player's chat with times, positions and the server's own line for every finished search.
 """
 import argparse
@@ -137,7 +138,7 @@ class Shared:
         rows = self.report["stops"] = []
         for number in range(count):
             self.ready()
-            marks, started = self.use_gate("alpha", "bravo")
+            marks, started = self.use_gate(*self.pair.players)
             seen = self.watch(marks, started, after, lambda seen, now: any(s["arrived"] for s in seen.values()))
             row = {"searches": seen}
             rows.append(row)
@@ -162,13 +163,16 @@ class Shared:
 
 def main():
     parser = argparse.ArgumentParser()
-    for name in ("--alpha", "--bravo", "--server", "--digest", "--log", "--evidence"):
+    for name in ("--alpha", "--server", "--digest", "--log", "--evidence"):
         parser.add_argument(name, required=True)
+    parser.add_argument("--bravo")
     parser.add_argument("--heap")
     parser.add_argument("--fresh", action="store_true")
     parser.add_argument("--stops", type=int, default=0)
     parser.add_argument("--stop-after", type=float, default=20)
     args = parser.parse_args()
+    if not args.bravo and not args.stops:
+        parser.error("--bravo is needed except with --stops")
     shared = Shared(args)
     shared.pair.join()
     shared.ready()
