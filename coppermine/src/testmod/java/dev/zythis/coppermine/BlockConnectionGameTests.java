@@ -118,6 +118,11 @@ public final class BlockConnectionGameTests {
         }
         h.assertTrue(checked > 10_000, "only " + checked + " fences and panes were found in the shipped templates");
         h.assertTrue(problems.isEmpty(), "shipped templates with unjoined fences or panes: " + problems);
+        // The Proving Ground reads the file as stored; a plot that only joins its fences must not read as an owner's edit.
+        var commons = Copperline.id("landfall/commons");
+        var edits = ProvingGroundTemplates.diff(level, ProvingGroundTemplates.shipped(level.getServer(), commons).orElseThrow(),
+            level.getStructureManager().get(commons).orElseThrow(), BlockPos.ZERO);
+        h.assertTrue(edits.isEmpty(), "joined fences read as edits: " + edits.stream().limit(3).toList());
         h.succeed();
     }
 }

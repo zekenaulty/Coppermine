@@ -68,6 +68,12 @@ public final class BlockConnections {
         return state.getBlock() instanceof FenceBlock || state.getBlock() instanceof IronBarsBlock;
     }
 
+    /** The same block with no side joined, for comparing buildings by what was built. */
+    static BlockState unjoined(BlockState state) {
+        if (joins(state)) for (var side : Direction.Plane.HORIZONTAL) state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side), false);
+        return state;
+    }
+
     private static boolean joined(BlockState state, BlockState other, Direction side) {
         boolean sturdy = other.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, side.getOpposite());
         return state.getBlock() instanceof FenceBlock fence ? fence.connectsTo(other, sturdy, side.getOpposite())

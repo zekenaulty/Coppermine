@@ -130,10 +130,7 @@ public final class ProvingGroundTemplates {
         var resource = server.getResourceManager().getResource(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "structure/" + id.getPath() + ".nbt"));
         if (resource.isEmpty()) return Optional.empty();
         try (var in = resource.get().open()) {
-            var template = server.getStructureManager().readStructure(NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap()));
-            // The world holds joined fences and panes, so an untouched building must compare equal to its file (#573).
-            if (id.getNamespace().equals("coppermine")) BlockConnections.connect(template);
-            return Optional.of(template);
+            return Optional.of(server.getStructureManager().readStructure(NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap())));
         } catch (IOException failed) {
             return Optional.empty();
         }
@@ -150,7 +147,8 @@ public final class ProvingGroundTemplates {
         var out = new HashMap<BlockPos, Cell>();
         for (var block : blocks.blocks()) {
             var state = block.blockState(blocks.palette());
-            out.put(block.pos().offset(shift), new Cell(state, compare ? normal(level, state, block.data()) : block.data()));
+            // Placement works out how fences and panes join, so a plot built before a template was joined isn't an edit (#573).
+            out.put(block.pos().offset(shift), new Cell(compare ? BlockConnections.unjoined(state) : state, compare ? normal(level, state, block.data()) : block.data()));
         }
         return out;
     }
@@ -514,7 +512,6 @@ public final class ProvingGroundTemplates {
             if (shipped.isPresent()) {
                 try {
                     var live = server.getStructureManager().readStructure(NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap()));
-                    if (id.getNamespace().equals("coppermine")) BlockConnections.connect(live);
                     same = sameBlocks(level, shipped.get(), live);
                 } catch (IOException unreadable) {
                     same = false;
