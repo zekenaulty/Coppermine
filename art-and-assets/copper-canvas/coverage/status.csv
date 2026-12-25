@@ -877,10 +877,10 @@ create:block/hose,blocks,custom,False,painted,,True,True,True,False,False,False,
 create:block/hose_pulley,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,1bd8558661dc3522f01563202b9fd62a5c19fe04296c90c1470d793d62458af4
 create:block/hose_pulley_coil,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,3d3a22d8c091e11cd79dbfa84b4b2d1fdbe9c388a5ef222f116b055fc67f4e68
 create:block/hose_pulley_coil_scroll,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,2be7f5704e6ffd8cb6e26f04fc30c8d194a134afcf83262c3e5e43124f018ff8
-create:block/indicator/0,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,3a68883c734ee52732721aba96a897df5c6e5f575b1984f1ebafb4939bfbbc59
-create:block/indicator/1,blocks,custom,False,inherited,create:block/indicator/0,True,True,True,False,False,False,False,False,True,False,1,3a68883c734ee52732721aba96a897df5c6e5f575b1984f1ebafb4939bfbbc59
+create:block/indicator/0,blocks,custom,False,painted,,True,True,True,True,False,False,True,False,False,False,1,3a68883c734ee52732721aba96a897df5c6e5f575b1984f1ebafb4939bfbbc59
+create:block/indicator/1,blocks,custom,False,inherited,create:block/indicator/0,True,True,True,True,False,False,True,False,True,False,1,3a68883c734ee52732721aba96a897df5c6e5f575b1984f1ebafb4939bfbbc59
 create:block/indicator/2,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,dea063c36172c6a917c6041d8816c3a8018d7c492df7bf40098808331175516a
-create:block/indicator/3,blocks,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,1,43153754c1a3b473c666020a4f7d9d57e239af6ad2caafcff8e21cbeb97bad85
+create:block/indicator/3,blocks,custom,False,painted,,True,False,True,True,False,False,True,False,False,False,1,43153754c1a3b473c666020a4f7d9d57e239af6ad2caafcff8e21cbeb97bad85
 create:block/indicator/4,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,b79934568922a747191447b34619cb2ff700b8b5d518f5f18d80c7dc17802cbc
 create:block/indicator/5,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,e07fb4c0501eeddd11aff27dc5917ca0e3f64900dbb5113a78110d4dc6d11cb8
 create:block/indicator/6,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,777ff636b6b06b830dff54f044f0659e01f2ce075dbb17d2a1bab542b28459ad
@@ -922,7 +922,7 @@ create:block/mixer_base_side,blocks,custom,False,painted,,True,False,True,False,
 create:block/mixer_head,blocks,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,0,01e216a0e7046d7e9ebf9ff37010c39ebda588d10fdb661d05a7c9196d8d42b8
 create:block/net,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,2b1b66a18469b9245d318d677fb7e81eaddcaa746d795000b9fc07ef524b4354
 create:block/netherite_backtank,blocks,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,0,06260ac2a661c04b394622e5e6c3b489547e039f002467667ea3e6b479b85db0
-create:block/nixie_tube,blocks,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,1,c398c5ec63bd8b54a62cdb61e187b0c3fdd9f7b99acb2228384cada26dec0462
+create:block/nixie_tube,blocks,custom,False,painted,,True,False,True,True,False,False,True,False,False,False,1,c398c5ec63bd8b54a62cdb61e187b0c3fdd9f7b99acb2228384cada26dec0462
 create:block/observer_box,blocks,custom,False,painted,,True,False,True,False,False,False,True,False,False,False,1,2634462dbfda035af007cf82c7e8dfcc916f56348a39557a4f8203b4f8380863
 create:block/observer_box_powered,blocks,custom,False,inherited,create:block/observer_box,True,False,True,False,False,False,True,False,True,False,1,2634462dbfda035af007cf82c7e8dfcc916f56348a39557a4f8203b4f8380863
 create:block/observer_indicator,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,1befa6a27cbc290e82a82aa1185e7855f4cf419f44bb8e6a33f3f7b3b1327ada
@@ -1611,7 +1611,7 @@ create:item/chocolate_bucket,items,custom,False,painted,,True,True,True,False,Fa
 create:item/chocolate_glazed_berries,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,239ac1a141390683955585ad01e0dd07c66e41fa3b25d77541d87130b330cada
 create:item/chromatic_compound_0,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,b0dbe089da9e808aecae456307bae0f6fe25570581e3913911d3dda03a4cd575
 create:item/chromatic_compound_1,items,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,0,0520d7cacabbf56fccfdc0b4efe03d8799a8ab236d69af47ed8fd9dbf603bd3a
-create:item/chromatic_compound_2,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,776af1d5ad54ea0b861e9212d8452b27fc2cf943217e91e7b52a201390a86c0a
+create:item/chromatic_compound_2,items,custom,False,painted,,True,True,True,False,False,False,True,False,False,False,0,776af1d5ad54ea0b861e9212d8452b27fc2cf943217e91e7b52a201390a86c0a
 create:item/cinder_flour,items,custom,False,painted,,True,False,True,False,False,False,False,False,False,False,0,e0e825cbfaada801cf244171461d811884c8e33dc830a3be78529faab97d714c
 create:item/clipboard,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,760e5aac9e8747b78c595b597b86bccaf393a1a02c68027b37afb4efa995198d
 create:item/clipboard_and_quill,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,8214054826d292aae063b3a4f3355ffcea2a33a4d112c852294d57acc6859b8d
@@ -1963,7 +1963,7 @@ minecraft:block/blue_concrete_powder,blocks,custom,False,painted,,True,True,True
 minecraft:block/blue_glazed_terracotta,blocks,custom,False,painted,,True,False,True,False,False,False,True,False,False,False,1,c9d03b9b9dd2b042848291812e9b42c491497cd52de8af44215e577baa810a56
 minecraft:block/blue_ice,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,fc5b658b201857c2bffc548d5054637cbd6d69ffb61db9f9ff0c65b3d359b206
 minecraft:block/blue_orchid,blocks,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,79773702692396ec6b3134d3e38f4ff848e9cd6eb7f8efae919999f3f287b7da
-minecraft:block/blue_shulker_box,blocks,custom,False,inherited,minecraft:block/white_shulker_box,True,True,True,False,False,False,False,False,True,False,0,16e132c3d2d98b97145ad36870c77c9bbd41d4da313d4b86bb4b6a420ff70200
+minecraft:block/blue_shulker_box,blocks,custom,False,inherited,minecraft:block/white_shulker_box,True,True,True,True,False,False,True,False,True,False,0,16e132c3d2d98b97145ad36870c77c9bbd41d4da313d4b86bb4b6a420ff70200
 minecraft:block/blue_stained_glass,blocks,custom,False,inherited,minecraft:block/white_stained_glass,True,True,True,False,False,False,False,False,True,False,0,6ae4551c0538ed659c6ed5476c9df661f5dcbb6dc66924ff21f66fba8bec7757
 minecraft:block/blue_stained_glass_pane_top,blocks,custom,False,inherited,minecraft:block/white_stained_glass_pane_top,True,True,True,False,False,False,False,False,True,False,0,a32574c9da15920c91f6e9fd07a466a1274f9f4fb188b934bd2c67339853ccb1
 minecraft:block/blue_terracotta,blocks,custom,False,inherited,minecraft:block/white_terracotta,True,True,True,False,False,False,False,False,True,False,0,e1601231c1040ddb961739bba2a550ce4f04e03bba07c5902eb0389fb0e5bd46
@@ -3108,7 +3108,7 @@ minecraft:entity/horse/horse_zombie,entities,custom,False,painted,,True,True,Fal
 minecraft:entity/horse/mule,entities,custom,False,painted,,True,True,False,True,False,False,True,True,False,False,6,917aac98c92e437d9fea07cc0aef92992c01aacadc4d5797503257fd976b961e
 minecraft:entity/illager/evoker,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,645a2f0f869d809c0766a9352ed9bf04e9e6a003757b884c0bccdf64817c98ca
 minecraft:entity/illager/evoker_fangs,entities,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,0,895930eba54696fadf3a31be999e8ddf56ed743903e7b2537a1af31e516f64f2
-minecraft:entity/illager/illusioner,entities,custom,False,painted,,True,False,True,True,False,False,False,False,False,False,0,4c0c2c6c469150d8e40e8260fe5cb963b559fb6be00b6b4c7e5f2788658eedc4
+minecraft:entity/illager/illusioner,entities,custom,False,painted,,True,False,True,True,False,False,True,False,False,False,0,4c0c2c6c469150d8e40e8260fe5cb963b559fb6be00b6b4c7e5f2788658eedc4
 minecraft:entity/illager/pillager,entities,custom,False,painted,,True,False,True,True,False,False,False,False,False,False,0,eceee0eebac07a6e2d507dc2d2e32d021baedf0b8b6de1dad21f5aaa06cc9bac
 minecraft:entity/illager/ravager,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,6aa09ca86e7dfe4b3ec8a7de8b947f9386ca4cc869ed4f25ca9ee14fd9fa14ce
 minecraft:entity/illager/vex,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,d66decb8be3f9d80c86e5e41dac9c973fcd6cae3b6ea3c868898fa3fca4c5487
@@ -3153,7 +3153,7 @@ minecraft:entity/parrot/parrot_blue,entities,custom,False,painted,,True,False,Tr
 minecraft:entity/parrot/parrot_green,entities,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,9e87ccb6fac66cc9db8c2c1bac4ec9cb763c7b8ae5559a446c9f88f99724e562
 minecraft:entity/parrot/parrot_grey,entities,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,c98768d99e300e791e75e5896eb34c86284638ac0eac6783d48fb82973d4abe2
 minecraft:entity/parrot/parrot_red_blue,entities,custom,False,painted,,True,False,False,True,False,False,False,False,False,False,1,d84e566d2175645def67e1f7b01bf87ce8db983eca7e3abe2cb8053b8972335a
-minecraft:entity/parrot/parrot_yellow_blue,entities,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,a77c3d533b632249d0f47208699e025b37bd187c37ca2ed3e0399abd7245f619
+minecraft:entity/parrot/parrot_yellow_blue,entities,custom,False,painted,,True,True,True,False,False,False,True,False,False,False,1,a77c3d533b632249d0f47208699e025b37bd187c37ca2ed3e0399abd7245f619
 minecraft:entity/phantom,entities,custom,False,painted,,True,False,True,True,False,False,False,False,False,False,0,23e0bfb2bc827f23f97f8d690b1c2443e122bcbdbf42cc52c0e21052413e5be6
 minecraft:entity/phantom_eyes,entity overlays,custom,False,painted,,True,False,True,True,False,False,False,True,False,False,0,1d17b60e1f6c84006c7efe979d09f6a9098b4e5e50f0d10c8c9940dc1a65e46d
 minecraft:entity/pig/pig,entities,custom,False,painted,,True,True,True,True,False,False,False,False,False,False,0,b54013b6e252549c8dbdad14dc90c5f46e3e1393d1a7fb800aef2b1e12970288
@@ -4294,7 +4294,7 @@ minecraft:item/music_disc_chirp,items,custom,False,painted,,True,True,True,False
 minecraft:item/music_disc_creator,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,b92dd27d2c0addbc974a5546495ecef4be739f785b257b06b76514245a7cfdb5
 minecraft:item/music_disc_creator_music_box,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,4c2853d4ac82999ff3661bce25895a1b04f23412616300c5a4fa372f77dfd433
 minecraft:item/music_disc_far,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,df926a929e46cfafe79707e9845dffea227fdd1ff39d86066dfa3696cf21c6dd
-minecraft:item/music_disc_mall,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,2baaa161f1fce4c9ab1f5794c1a12a4f35d1208177e643389a16b09cad4dda1c
+minecraft:item/music_disc_mall,items,custom,False,painted,,True,True,True,True,False,False,True,False,False,False,1,2baaa161f1fce4c9ab1f5794c1a12a4f35d1208177e643389a16b09cad4dda1c
 minecraft:item/music_disc_mellohi,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,3c1f203b18ddfe539bb38d95508345c92a804c9e209dc36aa971715d4dba9006
 minecraft:item/music_disc_otherside,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,fb7234a13981032ad78f0f371e37946760a9d2c9a9d0c0619154f8bc42e10b41
 minecraft:item/music_disc_pigstep,items,custom,False,painted,,True,True,True,False,False,False,False,False,False,False,1,cb184d8fa1d22f1094999ed1a8c1fc5ae33453cceae0511813838c3017cb6010

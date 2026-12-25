@@ -259,6 +259,10 @@ ANIMATED = [
     ("layers3", [(x, b, [(dx, dy, 0, c if (dx, dy) == (1, 1) else b) for dx in range(3) for dy in range(3) if dx or dy])
                  for x, b, c in ((0, "cobblestone", "mossy_cobblestone"), (4, "stone", "redstone_ore"),
                                  (8, "obsidian", "crying_obsidian"))]),
+    # The magenta check (#504, Test 11): faces whose painted pinks now take the game's own hue.
+    ("magenta", [(0, "create:nixie_tube[facing=south]", []), (2, "blue_shulker_box[facing=up]", []),
+                 (4, "summon minecraft:item_frame {x} {y1} {back} {{Facing:3b,Item:{{id:\"minecraft:music_disc_mall\",count:1}}}}", []),
+                 (6, "create:track_signal", []), (8, "polished_andesite", [(0, 1, 0, "create:nixie_tube[facing=south]")])]),
 ]
 STAGES = {"family": (FAMILY_X0, FAMILY), "mobs": (MOBS_X0, MOBS), "blocks": (BLOCKS_X0, BLOCK_ROWS),
           "beasts": (BEASTS_X0, BEASTS), "animated": (ANIMATED_X0, ANIMATED)}

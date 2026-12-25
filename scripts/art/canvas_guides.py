@@ -1163,6 +1163,43 @@ def _hue(rgba):
     return hue, span / np.maximum(high, 1e-6), high
 
 
+def _rgb_from_hsv(hue, sat, val):
+    """RGB (0-255 floats) from hue (degrees), saturation (0-1) and value (0-255) arrays: _hue's inverse."""
+    h = (np.asarray(hue, dtype=np.float64) % 360) / 60
+    c = val * sat
+    x = c * (1 - np.abs(h % 2 - 1))
+    zero = np.zeros_like(c)
+    sector = np.floor(h).astype(int) % 6
+    r = np.choose(sector, [c, x, zero, zero, x, c])
+    g = np.choose(sector, [x, c, c, x, zero, zero])
+    b = np.choose(sector, [zero, zero, x, c, c, x])
+    m = val - c
+    return np.stack([r + m, g + m, b + m], axis=-1)
+
+
+def _magenta_ground(image, game, near=2, allowed=0.01):
+    """(explained, shown) for stray_magenta, both at IMAGE's size: texels within NEAR game texels of a pink or purple
+    of the game's own, and texels the game shows (alpha above zero). None when the game's art puts pinks and
+    purples on ALLOWED or more of its texels, or shows nothing."""
+    g = np.asarray(game.convert("RGBA"), dtype=np.float64)
+    ghue, gsat, gval = _hue(g)
+    shown = g[..., 3] > 0
+    family = shown & (ghue >= 260) & (ghue <= 355) & (gsat > 0.12) & (gval > 40)
+    if not shown.any() or family[shown].mean() >= allowed:
+        return None
+
+    def around(mask, reach):  # MASK grown by REACH game texels, at IMAGE's size
+        padded = np.pad(mask, reach, mode="edge")
+        h, w = mask.shape
+        out = np.zeros_like(mask)
+        for dy in range(-reach, reach + 1):
+            for dx in range(-reach, reach + 1):
+                out |= padded[reach + dy:reach + dy + h, reach + dx:reach + dx + w]
+        return np.asarray(Image.fromarray(out.astype(np.uint8) * 255).resize(image.size, Image.NEAREST)) > 0
+
+    return around(family, near), ~around(~shown, 1)
+
+
 def stray_magenta(image, game, near=2, allowed=0.01):
     """Guide magenta the game's own art does not explain (#504 magenta check), as two masks at IMAGE's size: EDGE, a
     sliver where the painting met the guide's ground at a cut-out's edge (within a game texel of a clear one: the
@@ -1174,48 +1211,81 @@ def stray_magenta(image, game, near=2, allowed=0.01):
     hue, _, _ = _hue(rgba)
     pink = guide_pink(rgba) & (hue >= 280) & (hue <= 350)
     none = np.zeros(pink.shape, bool)
-    if not pink.any():
+    ground = _magenta_ground(image, game, near, allowed) if pink.any() else None
+    if ground is None:
         return none, none
-    g = np.asarray(game.convert("RGBA"), dtype=np.float64)
-    ghue, gsat, gval = _hue(g)
-    shown = g[..., 3] > 0
-    family = shown & (ghue >= 260) & (ghue <= 355) & (gsat > 0.12) & (gval > 40)
-    if not shown.any() or family[shown].mean() >= allowed:
-        return none, none
-
-    def around(mask, reach):  # MASK grown by REACH game texels, at IMAGE's size
-        padded = np.pad(mask, reach, mode="edge")
-        h, w = mask.shape
-        out = np.zeros_like(mask)
-        for dy in range(-reach, reach + 1):
-            for dx in range(-reach, reach + 1):
-                out |= padded[reach + dy:reach + dy + h, reach + dx:reach + dx + w]
-        return np.asarray(Image.fromarray(out.astype(np.uint8) * 255).resize(image.size, Image.NEAREST)) > 0
-
-    stray = pink & ~around(family, near)
-    edge = stray & around(~shown, 1)
+    explained, inner = ground
+    stray = pink & ~explained
+    edge = stray & ~inner
     strong = (rgba[..., 0] - rgba[..., 1] > 60) & (rgba[..., 2] - rgba[..., 1] > 60)
     return edge, stray & ~edge & strong
 
 
+def retint(image, game, mask, reach=3):
+    """IMAGE with MASK's texels in the game's own hue (#504, magenta inside a face): each takes the hue of the game
+    texel nearest its own hue among the game's coloured texels within REACH game texels of it (or anywhere in the
+    texture when none are that close), and keeps its own value and, up to that texel's, its saturation. So the
+    illusioner's orchid dots take the game's indigo dots' hue, not the robe's blue; a music disc's magenta band takes
+    its label's violet; an indicator's pink gleam turns red. With no coloured game texel at all, MASK's texels take
+    the hue and saturation of the game's grey or off-white under them. Returns RGBA."""
+    rgba = np.asarray(image.convert("RGBA"), dtype=np.float64).copy()
+    if not mask.any():
+        return Image.fromarray(rgba.astype(np.uint8), "RGBA")
+    hue, sat, val = _hue(rgba)
+    g = np.asarray(game.convert("RGBA"), dtype=np.float64)
+    ghue, gsat, gval = _hue(g)
+    gh, gw = g.shape[:2]
+    cy, cx = np.nonzero((g[..., 3] > 0) & (gsat > 0.15) & (gval > 40))
+    ys, xs = np.nonzero(mask)
+    ty = np.minimum((ys * gh) // rgba.shape[0], gh - 1)
+    tx = np.minimum((xs * gw) // rgba.shape[1], gw - 1)
+    new_hue, new_sat = hue[ys, xs].copy(), sat[ys, xs].copy()
+    for key in np.unique(ty * gw + tx):
+        at = np.nonzero(ty * gw + tx == key)[0]
+        y, x = divmod(int(key), gw)
+        if not len(cy):
+            new_hue[at], new_sat[at] = ghue[y, x], np.minimum(new_sat[at], gsat[y, x])
+            continue
+        close = np.nonzero((np.abs(cy - y) <= reach) & (np.abs(cx - x) <= reach))[0]
+        pool = close if len(close) else np.arange(len(cy))
+        far = np.abs((ghue[cy[pool], cx[pool]][None, :] - hue[ys[at], xs[at]][:, None] + 180) % 360 - 180)
+        pick = pool[np.argmin(far, axis=1)]
+        new_hue[at] = ghue[cy[pick], cx[pick]]
+        new_sat[at] = np.minimum(new_sat[at], gsat[cy[pick], cx[pick]])
+    rgba[ys, xs, :3] = _rgb_from_hsv(new_hue, new_sat, val[ys, xs])
+    return Image.fromarray(np.clip(np.rint(rgba), 0, 255).astype(np.uint8), "RGBA")
+
+
 def unmagenta(image, game, report=None):
-    """IMAGE with the guide magenta at its cut-out edges (stray_magenta's EDGE) refilled from the paint beside it.
-    Where the refill only spread more of it (a band wider than a sliver, beside mauve paint: a sign's side, a barrel's
-    rim), those texels take the game's colour there with the painting's own light and shade (texel_colour). Magenta
-    inside a face is left for review: a part painted in it needs a look, not a guess."""
-    edge, _ = stray_magenta(image, game)
-    if not edge.any():
+    """IMAGE with the guide magenta stray_magenta finds put right. Slivers at its cut-out edges (EDGE) are refilled
+    from the paint beside them; where the refill only spread more of it (a band wider than a sliver, beside mauve
+    paint: a sign's side, a barrel's rim), those texels take the game's colour there with the painting's own light
+    and shade (texel_colour). Where magenta was painted inside a face (INSIDE), every violet, purple, pink and
+    pinkish red there (hue 265 round to 360) that the game's art does not explain, faint ones included, takes the
+    game's own hue (retint): the nixie tube's pink rim turns the brown of its base."""
+    edge, inside = stray_magenta(image, game)
+    if not edge.any() and not inside.any():
         return image
-    out = despill(image.convert("RGBA"), rounds=32, mask=lambda _: edge)
-    rgba = np.asarray(out).copy()
-    hue, _, _ = _hue(rgba)
-    left = edge & guide_pink(rgba) & (hue >= 280) & (hue <= 350)
-    left &= np.asarray(game.convert("RGBA").getchannel("A").resize(image.size, Image.NEAREST)) > 0
-    if left.any():
-        rgba[left, :3] = np.asarray(texel_colour(image.convert("RGB"), game))[left]
-        out = Image.fromarray(rgba, "RGBA")
+    out = image.convert("RGBA")
+    left = np.zeros(edge.shape, bool)
+    if edge.any():
+        out = despill(out, rounds=32, mask=lambda _: edge)
+        rgba = np.asarray(out).copy()
+        hue, _, _ = _hue(rgba)
+        left = edge & guide_pink(rgba) & (hue >= 280) & (hue <= 350)
+        left &= np.asarray(game.convert("RGBA").getchannel("A").resize(image.size, Image.NEAREST)) > 0
+        if left.any():
+            rgba[left, :3] = np.asarray(texel_colour(image.convert("RGB"), game))[left]
+            out = Image.fromarray(rgba, "RGBA")
+    region = np.zeros(edge.shape, bool)
+    if inside.any():
+        rgba = np.asarray(out)
+        hue, sat, _ = _hue(rgba)
+        explained, _ = _magenta_ground(image, game)
+        region = (rgba[..., 3] > 0) & (hue >= 265) & (sat > 0.15) & ~explained  # violet round to pinkish red
+        out = retint(out, game, region)
     if report is not None:
-        report.update(magenta=int(edge.sum()), recoloured=int(left.sum()))
+        report.update(magenta=int(edge.sum()), recoloured=int(left.sum()), retinted=int(region.sum()))
     return out if image.mode == "RGBA" else out.convert(image.mode)
 
 

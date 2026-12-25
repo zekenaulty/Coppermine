@@ -1831,8 +1831,10 @@ MARKS = {f"minecraft:item/light_{n:02d}": ((238, 190, 70), (82, 80, 78)) for n i
 TRUNKS = {"minecraft:block/potted_azalea_bush_plant": 10, "minecraft:block/potted_flowering_azalea_bush_plant": 10}
 # The magenta check (#504, Dec 25): guide magenta that the game's own art does not explain (guides.stray_magenta).
 # The owner saw it on the polar bear's ear tips: a sliver where the painting met the guide's ground at a cut-out's
-# edge. At pack time those edge slivers are refilled from the paint beside them (guides.unmagenta); magenta painted
-# inside a face is only reported, for a look. Textures whose game art uses pinks and purples are left alone.
+# edge. At pack time those edge slivers are refilled from the paint beside them (guides.unmagenta). Where magenta was
+# painted inside a face (the illusioner's dots, the "mall" disc's band, Create's indicators and nixie tube), its pinks
+# and purples take the game's own nearest hue there, with the painting's light kept (guides.retint). Textures whose
+# game art uses pinks and purples are left alone.
 # `copper_canvas.py magenta PACK` reports both kinds left in a built pack. MAGENTA_KEEP opts a texture out.
 MAGENTA_KEEP = set()
 # Features painted across two faces of a box, moved onto the face they belong on (guides.move_face): the horses' noses

@@ -1283,11 +1283,29 @@ class PlanTest(unittest.TestCase):
         self.assertTrue(inside[20:24, 20:24].all())
         out = np.asarray(guides.unmagenta(image, source)).astype(int)
         self.assertLess(np.abs(out[8:10, 12:30, :3] - (240, 236, 228)).max(), 6)  # filled from the fur beside it
-        self.assertTrue((out[20:24, 20:24] == fur[20:24, 20:24]).all())  # a painted part is only reported
+        self.assertTrue((guides._hue(out[20:24, 20:24].astype(float))[1] < 0.05).all())  # the spot takes the fur's off-white
         self.assertTrue((out[..., 3] == fur[..., 3]).all())
         pink_game = game.copy()
         pink_game[2:10, 2:10] = (200, 90, 200, 255)  # the game's own art is magenta: left alone
         self.assertFalse(guides.stray_magenta(image, Image.fromarray(pink_game))[0].any())
+
+    def test_magenta_painted_inside_a_face_takes_the_games_nearest_hue(self):
+        import numpy as np
+        game = np.zeros((16, 16, 4), np.uint8)
+        game[..., :] = (19, 88, 147, 255)  # a blue robe
+        game[4:6, 4:6] = (92, 78, 147, 255)  # with an indigo dot
+        robe = np.zeros((64, 64, 4), np.uint8)
+        robe[..., :] = (20, 90, 150, 255)
+        robe[16:24, 16:24] = (190, 96, 186, 255)  # painted as an orchid dot
+        out = np.asarray(guides.unmagenta(Image.fromarray(robe), Image.fromarray(game))).astype(float)
+        hue, sat, val = guides._hue(out[16:24, 16:24])
+        self.assertTrue(((hue > 240) & (hue < 262)).all())  # the dot's indigo, not the robe's blue
+        self.assertTrue((np.abs(val - 190) <= 1).all())  # its own light kept
+        self.assertTrue((out[:16] == robe[:16]).all())
+        self.assertFalse(guides.stray_magenta(Image.fromarray(out.astype(np.uint8)), Image.fromarray(game))[1].any())
+        grey = np.full((16, 16, 4), (120, 120, 120, 255), np.uint8)  # no colour in the game at all: greys
+        out = np.asarray(guides.retint(Image.fromarray(robe), Image.fromarray(grey), robe[..., 0] > 100)).astype(int)
+        self.assertLessEqual(np.ptp(out[16:24, 16:24, :3], axis=-1).max(), 2)
 
     def test_a_nose_painted_over_two_faces_moves_onto_the_front(self):
         import numpy as np
