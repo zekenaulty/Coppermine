@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "baf71603f5c646becf1db2762f4638603054ec0134b97b400f727b8492baaf34",
+  "checks": {
+    "dark_intrusion": 0.0143,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fb5b08a8adac7a884f73d8568611235643003564c6e1f01f3ee09ef8f036f9e9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/clockwork_chopper from coppermine",
+  "object": "coppermine:item/clockwork_chopper",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a4d756abd20bc10529fc043fd3064b79edee20f8b2c4c8fe25d3dc99e7e698fb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/clockwork_chopper",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/clockwork_chopper.json",
+      "1176eb243248d8bb9158947b1b8f30d0d2634d654b4400490cc9344c7613621d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/clockwork_chopper.json",
+      "6bcea8a19ac1b4c936ee87d593d139c49e5b5a935de2fb5d4b5c762b5b512998"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/clockwork_chopper.json",
+      "9c802b23414a7c3f2fc2efbf5826e3683a5e2912a3e95ae816efe2c9d3bbfbf4"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/clockwork_chopper.json",
+      "a6a412560cb0d69d209bdd394ca66ab676dec0cb8985a7e60c39aa0fbef986b0"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:35",
+  "sha256": "f26abe8aeab842940ff6e1e06f8da0bcd2cb4c739d4707434973e30b90e3c403",
+  "sheet": "coppermine-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/clockwork_chopper",
+  "tint": false,
+  "wrap": false
+}

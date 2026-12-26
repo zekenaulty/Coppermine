@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "b7570174211c731ea83ad7dd590f47a31fb2806c22a9850c48a64817f58ec446",
+  "checks": {
+    "dark_intrusion": 0.021,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "704d0a00cdc08fcd0eafc191734d5fdaa86ad9f1db7b2e0a47546b355d7232af",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/drive_fixed from coppermine",
+  "object": "coppermine:item/omni/drive_fixed",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "9eb83177524d5fd125a11bfbb64490259a366a9cb0f837fd87185d2eb5d948a8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/drive_fixed",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/drive_fixed.json",
+      "26a9b2a3a10cf212921616716db66808a0686369d53e3a6d702e6d41b36bd306"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/drive_fixed.json",
+      "0fdc478c3008e2d2226d018716df827299bd092a41d6abc5c72b05ab01781734"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/drive_fixed.json",
+      "e5b4359e5e999a029aad26b5858f2f44a15ee7a70ea6e65f767b56460a533d42"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/drive_fixed.json",
+      "676f504be68589562e4b86b399c36bdcf79cb1613b4be2a92d30b8424f5801aa"
+    ]
+  ],
+  "saved": "2026-12-25T09:44:25",
+  "sha256": "67cfe5c8955983e8dcc16151fc211615e87b70eb5bf0bd082b3826591b92adfe",
+  "sheet": "coppermine-item-machinery.create-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/drive_fixed",
+  "tint": false,
+  "wrap": false
+}

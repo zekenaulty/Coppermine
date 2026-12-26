@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "2ac380d3a5dfba188ed97eec23e9eee7ad203b97faa7473153271bb619f75a9d",
+  "checks": {
+    "dark_intrusion": 0.0098,
+    "grid": 0.91,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e5c4678c98816bef464cd7c3c660e02eaec03926c9705d0e26250bf24ba2258c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/cock_up from coppermine",
+  "object": "coppermine:item/flintlock/cock_up",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dadc4f7b3a533d82a6fcc76b57af30da3c0535e0534c6e2ad530840c21613a6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/cock_up",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/cock_up.json",
+      "39b0bdb2356ba7df098dc1d8c13a812ea977b1e296cacd1e0302e87c12c8be05"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/cock_up.json",
+      "f5a94843f5a9518b69f2b7e0795365a6f6fd2bae2df757f274e84ae8bbbe9ba6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/cock_up.json",
+      "3af07f98ebfb06c8485426486f1dfb40d3791078bc7f8e49123bd336861158c1"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/cock_up.json",
+      "27b53c566594e3e7debfb521b370e85ad5cc7db0bb38c0c789d6dc54b7a64fb3"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:49",
+  "sha256": "38c54f3fbfa2fdc40b7ada6a70db3b83ced9973beac95d72132a360d39fdf39e",
+  "sheet": "coppermine-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/cock_up",
+  "tint": false,
+  "wrap": false
+}

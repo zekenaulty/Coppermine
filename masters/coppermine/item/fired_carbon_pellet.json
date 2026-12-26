@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "3797cc901a6271a7dd92eb357717ee69528e3c36262ea3a7a66a8eb2d5517b98",
+  "checks": {
+    "dark_intrusion": 0.0043,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "61fedd61a5d1502598c9ebe5d1e3425d70565785faf378c50213d84718ea8608",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/fired_carbon_pellet from coppermine",
+  "object": "coppermine:item/fired_carbon_pellet",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "6778c94f89de30188b39a4bca4790ee15c17234c6e588160d64cb5320b34b777",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/fired_carbon_pellet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/fired_carbon_pellet.json",
+      "1d87387e8be43feb46f6f60db85f4e665e463c82941e5709f29b98083a9225b3"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/fired_carbon_pellet.json",
+      "73681bb0ad4bb2889f628fdeafb7dd9a5b73703d2d42dfea3ca037fbcfa07a10"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/fired_carbon_pellet.json",
+      "161bbe3fa9572fba9e3ab32cc5ec6bf30a7218e6c139350809b507fde09d850c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/fired_carbon_pellet.json",
+      "699b4349e5deb23bba5fbcadefe6a4848360109a859c249d3adffc2697ddc709"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:07",
+  "sha256": "14af59f28bedf4c36a20f57fd7e8f46af6135bba6e22a50fd074060c74fc2524",
+  "sheet": "coppermine-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/fired_carbon_pellet",
+  "tint": false,
+  "wrap": false
+}

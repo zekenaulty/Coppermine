@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "d7a2260f8349c38e12859ba2eeb16cadb63215891b7335bccc97d029926566bd",
+  "checks": {
+    "dark_intrusion": 0.0271,
+    "grid": 0.82,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e5c4678c98816bef464cd7c3c660e02eaec03926c9705d0e26250bf24ba2258c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flight_governor from coppermine",
+  "object": "coppermine:item/flight_governor",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dadc4f7b3a533d82a6fcc76b57af30da3c0535e0534c6e2ad530840c21613a6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flight_governor",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flight_governor.json",
+      "cda9c0d139577322cbd40ffd62d05047487ce8bee3dbb295715bf9a77c0597a2"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flight_governor.json",
+      "ecfd516cb09ca58745ccfcb9c1ba6c60a2dcc7b4295e91e3de1278c444b65cb4"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flight_governor.json",
+      "d0115dfdee16d5fdf77069b1284e2fae7a8ea3ebb7af5459efa407766d90ce4c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flight_governor.json",
+      "082127172e915984b2403bd5e400b0734ced1ea29c4483968915511739d0594b"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:48",
+  "sha256": "5ae3868f4cafa076834b2858d7c469a4a92a834912de01a937694ba9170af910",
+  "sheet": "coppermine-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flight_governor",
+  "tint": false,
+  "wrap": false
+}

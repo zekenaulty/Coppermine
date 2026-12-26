@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "59fd19c77fd17cff1ef64ec60b914627c258123f08f29c97543a820d5a943c92",
+  "checks": {
+    "dark_intrusion": 0.436,
+    "grid": 1.42,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5fd79f16e1d34f27b7913667b8a625d3db8dca5d6cbca7064a3ea3ac699ccbdf",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/core_iron from coppermine",
+  "object": "coppermine:item/flintlock/core_iron",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "5fff9d8f4fcb5b0c11799d0ea9ec223b9b4ce9a5a5db4fd75915140cc0070142",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/core_iron",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/core_iron.json",
+      "02901075bfd6ea903f168fe864799ef4ee908b1f1c830aca028174db977266c0"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/core_iron.json",
+      "813e1e63c0b2fb39db9bb2ca97982134603ea30976fb41c2890705fb81359cd3"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/core_iron.json",
+      "664c37424194822a0c24d047f34234de174c34e5269e434f5c7bd01ab2e32080"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/core_iron.json",
+      "66e9f2cee5e0836ebe16ca05ee6339cc1ae16b54e58327ea7ad0b49da4fbe991"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:00",
+  "sha256": "ec7beefd5e4a34dee8880e0b028b4932beaf6bf8bda74bef6acd032f5dd683ab",
+  "sheet": "coppermine-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/core_iron",
+  "tint": false,
+  "wrap": false
+}

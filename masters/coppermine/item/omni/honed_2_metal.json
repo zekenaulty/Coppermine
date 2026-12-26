@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "37464345560b41fc5e5e9fb6f27acac14b4d044a7dbb72a1af3c20afb073997c",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.35,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "1c00032740d28c75b2aeba1009471a65d6a6826dafce8d84aa1d8d57cf50dce5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/honed_2_metal from coppermine",
+  "object": "coppermine:item/omni/honed_2_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a5f4d133351bcb33539cb67f6199d35a6d0248dda5a3392dbc1d0ad68c0674fc",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/honed_2_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/honed_2_metal.json",
+      "8e1c3a2d35ef8306400b88865bdf5e28475388ca130c8cf12dc57203cab4c9f9"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/honed_2_metal.json",
+      "7f80f835fa38ed28b6763f33c94ecff338f17f0580efc229fb66aa8f5c3b3dc6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/honed_2_metal.json",
+      "296c4470a15405e697fcbf32136a689c7e32baa75c2941a6b4770336c6d08f82"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/honed_2_metal.json",
+      "9c9d9295f5825748a6025cdd2f47ec9ad844001256ccd77f077f5a291a05622a"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:16",
+  "sha256": "ee71c7fb6ae510d5d77449f4425652b34a76b014a43cfc0fae3d063fc8afe0c9",
+  "sheet": "coppermine-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/honed_2_metal",
+  "tint": true,
+  "wrap": false
+}

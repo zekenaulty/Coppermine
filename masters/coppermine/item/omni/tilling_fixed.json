@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "16a3f4bb5647817d8e1d0b9b1d3a99aff7f9cf017a088a74f9d4d0cb16a1e5d5",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b9c0515f127723f826b8d8d53e351451e063909a5a92a03691b5df43f096c35d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/tilling_fixed from coppermine",
+  "object": "coppermine:item/omni/tilling_fixed",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "f007707a0bdced7a31bcea46d1a7997e2e5ccb5d1048b407388d77e7c2d14266",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/tilling_fixed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/tilling_fixed.json",
+      "b15be3ae8bb245a09ec64409b4b561a1300a761b7020be5e952fa34bfbd7ba43"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/tilling_fixed.json",
+      "b889aa8cfcd7013a50de35fa55b4e7a3c41cb15c32bbffbb6e633d56716dc248"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/tilling_fixed.json",
+      "4621c1df0a99834125314115791e6a527c7c9821e58c75763e9d16e454470b31"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/tilling_fixed.json",
+      "c4a5a0c91e656497aad56212324456851f87443875cc0355594b898bdbe8207f"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:07",
+  "sha256": "d9c720c07bcbcc3bc2327d422dd760a9f7a0de6999c4b241da65c3a288b45f64",
+  "sheet": "coppermine-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/tilling_fixed",
+  "tint": false,
+  "wrap": false
+}

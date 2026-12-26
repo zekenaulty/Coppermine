@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "1443ce64f156598eab0c7e0be3296a4f1cf5fab62b16072d9fb870076ef21317",
+  "checks": {
+    "dark_intrusion": 0.0082,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "61fedd61a5d1502598c9ebe5d1e3425d70565785faf378c50213d84718ea8608",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/fiber_mesh from coppermine",
+  "object": "coppermine:item/fiber_mesh",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "6778c94f89de30188b39a4bca4790ee15c17234c6e588160d64cb5320b34b777",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/fiber_mesh",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/fiber_mesh.json",
+      "fc06478bd5988ee8a90fde94d5122ac6b0a735c67d8c2be6b99f322d3600bccc"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/fiber_mesh.json",
+      "90eab7144b2d2248f1c2aa8567e096e35e00ea8fb58dec0610d5fb50d58b1171"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/fiber_mesh.json",
+      "f680e449a7a59795787fc9eab82fd82beb2f0ce2154df66da9663396d7256d3c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/fiber_mesh.json",
+      "6fb2c6683a10f5948d26882e49482936fe5bdec54beff9b399214eca27c5b95e"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:07",
+  "sha256": "9e34a1712b8d26415728a82d8eac0ed6f5f75d7b052a4df5bea9898a4595b3b6",
+  "sheet": "coppermine-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/fiber_mesh",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "6ebf178c2c0e9d3b0cef913b9b451e15a08fdbbe03a1cd04f1549ee7350dc6fa",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e5c4678c98816bef464cd7c3c660e02eaec03926c9705d0e26250bf24ba2258c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/broken from coppermine",
+  "object": "coppermine:item/flintlock/broken",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dadc4f7b3a533d82a6fcc76b57af30da3c0535e0534c6e2ad530840c21613a6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/broken",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/broken.json",
+      "45e3efb4e38e59c06d7ce80159c5a836029c4856cdb03faa2864ef85f338920c"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/broken.json",
+      "0074f9b6ac7e1992dbe663a29aec73c284a5f5961ee0d9ddca5ea5549155c3f4"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/broken.json",
+      "6178da1a32261367851268a53686ea3e0e0d66ae48c66c10b3e87d4a6c8a2086"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/broken.json",
+      "5d200a63283db8beaa445faa017495db75184ad0123a8fa38de7cf38340c277d"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:49",
+  "sha256": "b5df1a5de48df7684cb64701769ff1d0dfbe3e057a421052ef167e9dadcd27ed",
+  "sheet": "coppermine-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/broken",
+  "tint": false,
+  "wrap": false
+}

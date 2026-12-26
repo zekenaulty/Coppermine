@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "b7c36f42ad222ad3f4b87666406a0637701ebd92284c25f6f2d700f39ae6b106",
+  "checks": {
+    "dark_intrusion": 0.0119,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "c5775a79922b58d0d55fe5ed17478cbf992553e9fda489e55e607512c6a4ec94",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/base_1_metal from coppermine",
+  "object": "coppermine:item/omni/base_1_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "2eb23ecb13000f00d06dbca51de8d27e67f3ecb59fdd07240ef1e83362561a01",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/base_1_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/base_1_metal.json",
+      "5f787f75ea220a7975aecb2fc6643a427f4432dccd5e2c847f9807a9cb07c2be"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/base_1_metal.json",
+      "406fe7cd659c586cffeb867b4ba170c39ed1eb22c5a4024baef20025ec8ca491"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/base_1_metal.json",
+      "93c663c395ebcf2862f84b1860674bb39390ea566e9c5cd2766551c448d15fc6"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/base_1_metal.json",
+      "66139a2f6b229f1fddaabe585857f9ce6e5b5abbff755b335899cc4871a73084"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:12",
+  "sha256": "2c816b9145fe06291b6bbab3e8f9f3aca143bf0c343fb1043b98c46a6c92546d",
+  "sheet": "coppermine-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/base_1_metal",
+  "tint": true,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "6f5559194ee8e7a224b55c6c0a983dc9392a82b36bb995bbf5e4738682369f45",
+  "checks": {
+    "dark_intrusion": 0.0427,
+    "grid": 1.48,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3975fb359baf3cd0e6a66eeabed4578b008a3954984e30c96d65c909b34da3f0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/action from coppermine",
+  "object": "coppermine:item/flintlock/action",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "201d74f7531ff3334dc05a5e8406686f57d8c305a2a766d840ac0dce7327fd85",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/action",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/action.json",
+      "4f57def7e89c829d0f2d85febd0dbed07e800f291617be662079f832333517a4"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/action.json",
+      "be9facca14cdab7e358db0640222690e87de2390e07380721905e6864320c77f"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/action.json",
+      "f1c22e460c7443f2b33a2a2c5a77067da5077b0f1f2942664535805ecb937fea"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/action.json",
+      "9cf339d05480ee6311bfe2138fa1acb514523aa83d3a1c8e40f64e075bc14fad"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:19",
+  "sha256": "653d0dbe731b72dfcc10e9605691763c64cac7f606a66ae71b2292a4d18400b9",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/action",
+  "tint": false,
+  "wrap": false
+}

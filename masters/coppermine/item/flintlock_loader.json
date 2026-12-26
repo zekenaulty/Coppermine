@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "8745ae54b04c5e3556a651e00171bd28ee98db5a800735300afe3986064c7008",
+  "checks": {
+    "dark_intrusion": 0.0218,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "fb5b08a8adac7a884f73d8568611235643003564c6e1f01f3ee09ef8f036f9e9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock_loader from coppermine",
+  "object": "coppermine:item/flintlock_loader",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a4d756abd20bc10529fc043fd3064b79edee20f8b2c4c8fe25d3dc99e7e698fb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock_loader",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock_loader.json",
+      "a8d3ff731200751e7e74e22e730a2d3d4c89eb31544e6192a623b9ed8d64009e"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock_loader.json",
+      "8b52ae01f5c016498adc242f61b31c2882f75f042710b45d437def339c0afd24"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock_loader.json",
+      "4bba806676da27be6afe9b9c60747857904403b1bb3a8d7f7869e2550de41db3"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock_loader.json",
+      "25b42f795840e7ff3194847078b0e59652990158dddc51792590e33e91c1aa81"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:37",
+  "sha256": "65a1371186219d11713d29356f4fe18dc4f68b038669dabb6b0107edef79914f",
+  "sheet": "coppermine-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock_loader",
+  "tint": false,
+  "wrap": false
+}

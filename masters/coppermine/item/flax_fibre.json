@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "0b841a7951ab356c47c9e75a2f3266feca4efb554daf8c42e5d1da71ba36270a",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "61fedd61a5d1502598c9ebe5d1e3425d70565785faf378c50213d84718ea8608",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flax_fibre from coppermine",
+  "object": "coppermine:item/flax_fibre",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "6778c94f89de30188b39a4bca4790ee15c17234c6e588160d64cb5320b34b777",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flax_fibre",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flax_fibre.json",
+      "8a09a48a2382c49bb531b2dbcb153ca741ed4c552adfa5ab03eb8f7c18ba5a0d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flax_fibre.json",
+      "b01640f5b8d1ce2263119fe13c3f00726afb3853f531880f78469146526254ff"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flax_fibre.json",
+      "d43d3554e6e8a8fba9fbc0f369b178ebd37fc5c193e8228d2dd4d7f29078bdb5"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flax_fibre.json",
+      "18186debc8473679d5027cf03830f5597d561a845c52e287a79073e1b1b684cf"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:08",
+  "sha256": "7e8563185325a5ef0eb6704727cd646face9f5be7cc9c6ed558783aa0ff15426",
+  "sheet": "coppermine-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flax_fibre",
+  "tint": false,
+  "wrap": false
+}

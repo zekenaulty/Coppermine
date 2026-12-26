@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "11cd98ab09552e45b2e5ad4a11e4cd511ca4fbecfe132fcc4c2ee2e037bdf00c",
+  "checks": {
+    "dark_intrusion": 0.001,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "c5775a79922b58d0d55fe5ed17478cbf992553e9fda489e55e607512c6a4ec94",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/netherite_fleck from coppermine",
+  "object": "coppermine:item/netherite_fleck",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "2eb23ecb13000f00d06dbca51de8d27e67f3ecb59fdd07240ef1e83362561a01",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/netherite_fleck",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/netherite_fleck.json",
+      "3c1bec685b64ca21eaf3466c084e3c861c7f66a8f5246fa18a9335ea4a859f33"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/netherite_fleck.json",
+      "000ced3861348891b0441a6a5b6f9e56d862dcc51856b342d2f57ec732f1f0f9"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/netherite_fleck.json",
+      "e4b7a97d18f272043b8bff495ac83a5fd945fbe7fde007bd040d0b7e4f71ab5c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/netherite_fleck.json",
+      "44fb76769808ba2164cdbdbe15280e056b12076c298cab2fe2a027f828620c93"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:12",
+  "sha256": "5064c8979af18f60f00fb9019435947fa27e96076bd187b1e169dd6b2f0ca782",
+  "sheet": "coppermine-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/netherite_fleck",
+  "tint": false,
+  "wrap": false
+}

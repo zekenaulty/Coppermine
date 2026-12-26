@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "626b9bb00b8b316cdb064be6e5a796a2d1a77c9894c0b3956d823297992e7289",
+  "checks": {
+    "dark_intrusion": 0.0119,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "c5775a79922b58d0d55fe5ed17478cbf992553e9fda489e55e607512c6a4ec94",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/iron_fines_pile from coppermine",
+  "object": "coppermine:item/iron_fines_pile",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "2eb23ecb13000f00d06dbca51de8d27e67f3ecb59fdd07240ef1e83362561a01",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/iron_fines_pile",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/iron_fines_pile.json",
+      "0eb5d7a3f1b51ebd1c152eda3f8abfa7642ce670cd8b057be1862ee05785043a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/iron_fines_pile.json",
+      "ec1097561bcc4f37f68712df9255507bbe15f99b016ea666adae134f4cdda0f8"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/iron_fines_pile.json",
+      "a46eacd5e1c6fa16250bfbd10e11fc613a3c64e852bb227b25bf3522267900dd"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/iron_fines_pile.json",
+      "53f7bb8f734bc9fff7df7ed23eb39dc1b090dc12a2b2a31dcca6f52ea59f30fb"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:11",
+  "sha256": "5bf1b90b527f1cff1e4597171897f3b53cc97856b70aab99db33fecfe8328dac",
+  "sheet": "coppermine-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/iron_fines_pile",
+  "tint": false,
+  "wrap": false
+}

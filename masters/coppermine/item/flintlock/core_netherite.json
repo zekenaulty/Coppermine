@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "da00bb8330fc01cdda4548d3847e1c69abd8d7c84b037a14450e57e35ff263cb",
+  "checks": {
+    "dark_intrusion": 0.4345,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5fd79f16e1d34f27b7913667b8a625d3db8dca5d6cbca7064a3ea3ac699ccbdf",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/core_netherite from coppermine",
+  "object": "coppermine:item/flintlock/core_netherite",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "5fff9d8f4fcb5b0c11799d0ea9ec223b9b4ce9a5a5db4fd75915140cc0070142",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/core_netherite",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/core_netherite.json",
+      "ab95706f13be8185a152ae00736ad631a4568720f2e1be708a75adcdfe476f3b"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/core_netherite.json",
+      "f05d7adc56c5aef9d43ad02ea61f5b1162333523ce5c95bd3c4339be61559fd0"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/core_netherite.json",
+      "df58a002b0cbf9014dfa0386f8fac91148f45b3752a26891ed2a9a22de683c45"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/core_netherite.json",
+      "ce3803686a7e9f62f272b9f5a56ffeabf065e2cb291e40ed2fe5c48138dedefb"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:00",
+  "sha256": "f751b5bf72186e7c0eed4978ec68c0d8c8989918da7ea72359cf942adea93344",
+  "sheet": "coppermine-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/core_netherite",
+  "tint": false,
+  "wrap": false
+}

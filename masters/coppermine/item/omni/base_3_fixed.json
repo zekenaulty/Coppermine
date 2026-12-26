@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "296a570c09103e95e0de1c44f8c0310a5ecc33083e5d727fda2182a786d686db",
+  "checks": {
+    "dark_intrusion": 0.0408,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "47859517a7b86300838ab2d1760afbb78cc51ee863436215de5c22ee06577fe9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/base_3_fixed from coppermine",
+  "object": "coppermine:item/omni/base_3_fixed",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "74c5fcb9c2624ee56822ee79141ee8d09dd14b78b6d8d49c94218b58be0e7ac6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/base_3_fixed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/base_3_fixed.json",
+      "24af06dfa51f19a2bc6c4ec813012c5962d8e1031dc26cf702e8e9b6b3b88945"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/base_3_fixed.json",
+      "3f591818d5a15a5e4181bfa55b5865807e994cae34fd90a507329e42e279970d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/base_3_fixed.json",
+      "cc3539cba1d395c58506eb16e664c9ce4b9cb540f16418260b229a59f99dcb93"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/base_3_fixed.json",
+      "58839219699bae245dd09606ae6f04530b17392a25097af61c19a0f266919e6c"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:04",
+  "sha256": "a0ab86163797141cf9aa04e04ec106c8d274ab43f9dd7d7942bc37988ee295eb",
+  "sheet": "coppermine-item-items.tools-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/base_3_fixed",
+  "tint": false,
+  "wrap": false
+}

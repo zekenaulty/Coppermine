@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "84148fee7d36e0e62e62d51a5ee03ecdd5bb409464eb82fb19a03c675abf187e",
+  "checks": {
+    "dark_intrusion": 0.0165,
+    "grid": 1.53,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3f72532054a46161b12d6e2191672846e4ec56438f263af87553f13421c05e0a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/golem_radio from coppermine",
+  "object": "coppermine:item/golem_radio",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "ed2340f0ccfaa4a0f96d13c7db014aba557131ee67f54def78922227c4a08dc1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/golem_radio",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/golem_radio.json",
+      "7888d739187d2f36f068496bd14c489237267b9e4035df0c2bfb08a0a6af29bd"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/golem_radio.json",
+      "69c533985491d5d77fb337376e37ae178720c42291896a45d8733fe63e79cc28"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/golem_radio.json",
+      "372ab79b7029052a9345c82d57ef917a08c566c830dfbafa00aa959f6177f978"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/golem_radio.json",
+      "4732b37a6567022290b1a6c057d702fff98ded59b43b9a3e6884c9bfa1c3b4aa"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:52",
+  "sha256": "51f7802abec4b744586f85acb1d47c846defadce0121088a78fdccb15d071949",
+  "sheet": "coppermine-item-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/golem_radio",
+  "tint": false,
+  "wrap": false
+}

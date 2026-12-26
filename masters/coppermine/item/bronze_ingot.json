@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "b39ffac12a09fed9d0b939177ed2cdb74f3ee4d744ee514578bcfccd1bec104b",
+  "checks": {
+    "dark_intrusion": 0.0024,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "162091cdd6f0177ddeb827ea3140d254e312c45f46e90dcef14ece9c8ce0d8aa",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/bronze_ingot from coppermine",
+  "object": "coppermine:item/bronze_ingot",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "2b4d0ca3255caeb700b4f7c07d098ccdda431a3ec4411d0e753e40e78120bdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/bronze_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/bronze_ingot.json",
+      "49119441a1604f84214224aa861527a7b2bab6c2d5e6b185662ed6e596111ea8"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/bronze_ingot.json",
+      "fd132fdaed646203aabfec0d357c135c3177245e5cb034ed7ede3747321feece"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/bronze_ingot.json",
+      "f475ce6defcfc2c641e8165542e8ca3669487463c18877a4f06de3920fb752c0"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/bronze_ingot.json",
+      "16b56b21e1e0a077b1cf47814f4d6316d944969fca6e5e50e51c0547767a480c"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:03",
+  "sha256": "6704128ff017fc2d4c9bb7663755deaf0fabfb0e054606157eb8198e9da979be",
+  "sheet": "coppermine-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/bronze_ingot",
+  "tint": false,
+  "wrap": false
+}

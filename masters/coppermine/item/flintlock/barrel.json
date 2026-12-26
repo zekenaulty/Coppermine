@@ -1,0 +1,65 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0693,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "job": "176adeb5db97dd09f42aeb7e6134dc3696c1ea0383d7a678f93b4ea827eebd94",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/barrel from coppermine",
+  "object": "coppermine:item/flintlock/barrel",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d0d699bb7633387caf89d36debd594f669f98a3d929404734e07f12d151d76fd",
+  "resource": "coppermine:item/flintlock/barrel",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/barrel.json",
+      "a1988d6a8209b15bd9138dfdf3f49267cedd4e08af0311aebffc45fc4f9d064d"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/barrel.json",
+      "6d407709cde771b617582782460670814b88f987c2433050d20bb7dd871c47e6"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:26",
+  "sha256": "4fcf22a30ad05fc13fd52e5607549d0643c7fa1549ee9fdef638c1df4fd8793d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/barrel",
+  "tint": false,
+  "wrap": false
+}

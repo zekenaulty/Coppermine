@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "dcedc7ed852e8ce18b06a85287ff6551733622a0194591cdee78014703bd131a",
+  "checks": {
+    "dark_intrusion": 0.0219,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "0b43f1890f196bd8dbdae93dbd53cb1f8f499265f649a1b3de42213c74031b7c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/shearing_metal from coppermine",
+  "object": "coppermine:item/omni/shearing_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "bb6ff8fe29f9eb02bdb547bb76aea6d93d73eb06e8862d7ee9109dc6efbf3ef1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/shearing_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/shearing_metal.json",
+      "b23f382fca3b72c50551a5c1962d07710cd89f1c73b0266d6280bbbec69eab79"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/shearing_metal.json",
+      "1ae0fa4b117c532bb84f9a6cdd64a3b98aef977c05123015f6023bb91816d47e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/shearing_metal.json",
+      "982816bdcd921be914001faf6f0c50678f03da95888a9cf418dfff52eafa8f3f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/shearing_metal.json",
+      "a42ec35b7b9d5c9bbe5706dc6e904c0ecdcb495b4e9cb31124ae9946d4dd538a"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:17",
+  "sha256": "db0735b6496b2f152d2bcc3dd930c2803d9ba156ba28f088ed0809e31545bd9e",
+  "sheet": "coppermine-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/shearing_metal",
+  "tint": true,
+  "wrap": false
+}

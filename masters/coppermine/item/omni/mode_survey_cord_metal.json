@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "1a47af9b4263e6aafabb387ec564011f5111476bb351431dc8044f06b158a887",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.74,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "62dcb8fa58cb1895c26ab81eb28db1834540d90016dc030e13487dd360844a18",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/mode_survey_cord_metal from coppermine",
+  "object": "coppermine:item/omni/mode_survey_cord_metal",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "fcda5e59c0748d5226210220fd55d9828aae5d3edb2fce16d41ed13b3dc66fef",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/mode_survey_cord_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/mode_survey_cord_metal.json",
+      "fbc09c7e304bd8e3ddc1f0d1c2d676a3643ddb4f7edbf28f630cfb1a8679803a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/mode_survey_cord_metal.json",
+      "c19186de1d353b1ba5f291f99c5c3f752db84ac42bd085b4c8f61821c1ecf0b2"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/mode_survey_cord_metal.json",
+      "ddab75a85a25ac0535cdc3c49dfcfb961250878f86b0ea872567d97a67a95f68"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/mode_survey_cord_metal.json",
+      "87259279d5ce72c51ea33626f1466ddedf1db00fb5f481b25ffd1c90bad9d4eb"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:56",
+  "sha256": "4143bd8daf13d3f367298721b6c27c62ba49a99373a1feda13ef4648caccc666",
+  "sheet": "coppermine-item-items.goods-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/mode_survey_cord_metal",
+  "tint": true,
+  "wrap": false
+}

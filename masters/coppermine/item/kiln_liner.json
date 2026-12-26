@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "769cd7d95401de9cf8efc2d85d7ac484c466b88215447ee2cc8734622b637dab",
+  "checks": {
+    "dark_intrusion": 0.0203,
+    "grid": 1.32,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e464d702bd905788e79e01df5aed98684cffd4efafbca8cd4cb4cc5316f8f51b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/kiln_liner from coppermine",
+  "object": "coppermine:item/kiln_liner",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "a71d32b6206fad3ca6811a353099ade4ab66003077a505317c7ae6e669600e37",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/kiln_liner",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/kiln_liner.json",
+      "6017bd9f4e2a53c1195bb094c7d99ef8013ab8776ff5f41ab49e3d091dfbebc1"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/kiln_liner.json",
+      "fee66d6e10be93b473b15d08a67425836b03de235a1c7ff0215f0e342a28aa9b"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/kiln_liner.json",
+      "386d90227d6b750aba90ab2c3ffc9762663d1ff130bab002ede32a9ce99a8caa"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/kiln_liner.json",
+      "4455d2f6ca9b1bb4b408ef7ff6396bf5b9f8db3da9ace9b91447c8012e3f9287"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:21",
+  "sha256": "9161fa3b4b87549a98c99692327e19c9b258e1c330e78b42860c70c871418568",
+  "sheet": "coppermine-item-machinery.coppermine-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/kiln_liner",
+  "tint": false,
+  "wrap": false
+}

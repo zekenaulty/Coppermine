@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "b23be80a7727f0e191958d827a10a82b347034bcac07c661db29e6aabc3b5e6d",
+  "checks": {
+    "dark_intrusion": 0.0144,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "47859517a7b86300838ab2d1760afbb78cc51ee863436215de5c22ee06577fe9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/impact_damper from coppermine",
+  "object": "coppermine:item/impact_damper",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "74c5fcb9c2624ee56822ee79141ee8d09dd14b78b6d8d49c94218b58be0e7ac6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/impact_damper",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/impact_damper.json",
+      "c2a6ad49c91840bb1c1a9704be2bbd6c7ada3534b6b3aa4d4c096dbb07f07fad"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/impact_damper.json",
+      "78b745f242f4be4ca959810563ba7ec1d63c855419dcbfc8b04f5225ed954125"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/impact_damper.json",
+      "46e35f5a5378f28b75bf418e41dd05dbca0e493d47011b0d4b50bc5fab97b833"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/impact_damper.json",
+      "650d7676e65291f4412ee08eca78faea723c4787381e89351b87bcc5e0e07bfd"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:03",
+  "sha256": "fe6b19a9a3112da7e482a70cd9cedf15b5e27497ace2d4b0e2fa2db0e413bbf1",
+  "sheet": "coppermine-item-items.tools-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/impact_damper",
+  "tint": false,
+  "wrap": false
+}

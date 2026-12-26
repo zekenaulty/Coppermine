@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "911b714415911efef92409d9b1fa82ed5022eda64ee46019eab4d87e3af5d727",
+  "checks": {
+    "dark_intrusion": 0.0405,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e5c4678c98816bef464cd7c3c660e02eaec03926c9705d0e26250bf24ba2258c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/drive_cog_core from coppermine",
+  "object": "coppermine:item/drive_cog_core",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "dadc4f7b3a533d82a6fcc76b57af30da3c0535e0534c6e2ad530840c21613a6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/drive_cog_core",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/drive_cog_core.json",
+      "4baf63ac8ae319e7a9ba26a70417af4ab3eba01f5e44aa9c2924915a2402d53e"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/drive_cog_core.json",
+      "356aa327c1f6befae256d5078024b9a8d0279a6c5b169d74ff1fc83250c3f36b"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/drive_cog_core.json",
+      "9e9f592805320f6cbbd851df6ef133efd55b05ad6673b06abf454cc2dd5067cd"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/drive_cog_core.json",
+      "334ec68773521fddf2def9047cf2ee52a8c1c7dc087064bdb180487d628307aa"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:47",
+  "sha256": "9187def347cbb96fc935d16fdd851597c7d456b06dc91a3ea3fae31b1740aded",
+  "sheet": "coppermine-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/drive_cog_core",
+  "tint": false,
+  "wrap": false
+}

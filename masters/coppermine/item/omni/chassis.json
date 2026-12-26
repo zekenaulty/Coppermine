@@ -1,0 +1,88 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "0a6ab85cfdfef20854be7232b31b257f148c19adb5dec51853c00718c763307a",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "job": "70d7822fc44a9fe6404b16441a70c9be176c31632d013eafdbf73938750312fb",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:item/omni/chassis from coppermine",
+  "object": "coppermine:item/omni/chassis",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "08748e6b1d73b3e23449155edfd801ff7256e451d861e54486692787503f274e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/chassis",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/chassis.json",
+      "1f6f22d28417a8f43fbe84151b385f7c01ffdff9917de726fd1b5b7b8c912dee"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/chassis.json",
+      "50c270124d24ecd088f316a42228d4255d77aa1679e6e35502b79d9c531a5b19"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/chassis.json",
+      "09cd8c8028e83c6fcab00c64ccb2548bb4f2fc2961cadd108d74b69c50c76af9"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/chassis.json",
+      "07fe4f245359909498ec875945334ef01f66fec367caf4b93e505f5551f85aff"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:03",
+  "sha256": "fbd4e2b263ccabead3ca11f5b7fb8b89fceaef9439b326c473b6af248eca69ba",
+  "sheet": "coppermine-item-machinery.create-guided-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/chassis",
+  "tint": false,
+  "wrap": false
+}

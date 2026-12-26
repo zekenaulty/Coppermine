@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "0c0244b3ec79aea731941eef489c4573d046afecf9b658a2f0819088bd31a166",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "61fedd61a5d1502598c9ebe5d1e3425d70565785faf378c50213d84718ea8608",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/copper_fines from coppermine",
+  "object": "coppermine:item/copper_fines",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "6778c94f89de30188b39a4bca4790ee15c17234c6e588160d64cb5320b34b777",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/copper_fines",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/copper_fines.json",
+      "93229b94a9940eaa6e1323bcdb10d237ba59122956a6a600d8db41ff49a68c52"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/copper_fines.json",
+      "e2af8ee104c00330e53d9ebce47f8cd27122b62632ba78be3e549c08aaa14f7f"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/copper_fines.json",
+      "9892776f028d243e48f1500a06a916793cd8651d2a2dcf2b51cbdbe157f1eec6"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/copper_fines.json",
+      "2a2e332e83ba6dd0a0d3361496817e8f5c2400ea5c53b55f3bbab00b37e8ac3c"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:06",
+  "sha256": "b895d49328cb1ab54a044821074fad18f3f7b32e4ecffe29d2be7b3afaf9bb7a",
+  "sheet": "coppermine-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/copper_fines",
+  "tint": false,
+  "wrap": false
+}

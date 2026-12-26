@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "8de381bb686527cc00905d3e061c9e4343ecd786b6b570bb17bb3fe838ccba25",
+  "checks": {
+    "dark_intrusion": 0.0514,
+    "grid": 1.55,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5e85bccf684da67f2f34af6d4a1b574adc4ed17398dceb4db14bf01bd3e2ce0f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/omni/engineering_fixed from coppermine",
+  "object": "coppermine:item/omni/engineering_fixed",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "91aa2bebec6c5c66bba11375d3ee5039d8802cd9cfec0d3afd679384e43cafe8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/omni/engineering_fixed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/omni/engineering_fixed.json",
+      "068bd8cef4d963f6c68b5712ffa892714a4037e26e3b2f78878705d24416372a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/omni/engineering_fixed.json",
+      "3fe39971da77c99314f276aa194d0a820b33c4d43898790b0826e3e3a054b024"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/omni/engineering_fixed.json",
+      "1346f7d84c43655765d97d03fa7cfea24280bab5e4cf1f5f7eef9f9cf1b1441a"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/omni/engineering_fixed.json",
+      "e6884f640967eaf0392411be271b794327d1760f4944698fa8c3657a2166da1b"
+    ]
+  ],
+  "saved": "2026-12-23T16:05:21",
+  "sha256": "eb8428b94a0db3ab342be7e9551ccb0594e859dd5a9a2114ad3e2c8c6bb7abd9",
+  "sheet": "coppermine-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/omni/engineering_fixed",
+  "tint": false,
+  "wrap": false
+}

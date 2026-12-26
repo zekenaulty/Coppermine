@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "2f7f8bc602721e35391fd2134e421222b69e631dc0f2fb8f65c154435717f7f1",
+  "checks": {
+    "dark_intrusion": 0.0147,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "47859517a7b86300838ab2d1760afbb78cc51ee863436215de5c22ee06577fe9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/focused_belt_magnet from coppermine",
+  "object": "coppermine:item/focused_belt_magnet",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "74c5fcb9c2624ee56822ee79141ee8d09dd14b78b6d8d49c94218b58be0e7ac6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/focused_belt_magnet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/focused_belt_magnet.json",
+      "4cfca208c3fff76e8b1328042f4bb86787ad04c6776cc0564c8bbf6637f2bc35"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/focused_belt_magnet.json",
+      "c84ea43932528683731021f73db41c4235588fb48ce6a5f9f3a8a2dc85306c74"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/focused_belt_magnet.json",
+      "ed8c3c94f5a9c4f005e6527ba8924266c316724a4a3e7a1793c03f251cfc2020"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/focused_belt_magnet.json",
+      "4be4bdfcf5d29f4286eb9f920fc7dfa23865f3e15d0e3aff241b94bce6cc8cce"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:02",
+  "sha256": "51ca4332ed31c27e348e0b21765568c36ae3d85abed4ab8fb24af2f219ad96b9",
+  "sheet": "coppermine-item-items.tools-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/focused_belt_magnet",
+  "tint": false,
+  "wrap": false
+}

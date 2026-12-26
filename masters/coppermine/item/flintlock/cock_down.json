@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "65954e4d8d5772b1dd24e4e4de2c4c9086d32a9c38804932490983d787e7f1db",
+  "checks": {
+    "dark_intrusion": 0.0104,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "61fedd61a5d1502598c9ebe5d1e3425d70565785faf378c50213d84718ea8608",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/flintlock/cock_down from coppermine",
+  "object": "coppermine:item/flintlock/cock_down",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "6778c94f89de30188b39a4bca4790ee15c17234c6e588160d64cb5320b34b777",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/flintlock/cock_down",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/flintlock/cock_down.json",
+      "c343b53dbb43f97253437c9b82ef2742e8dc979a9710d8f3895deba51ee2ca18"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/flintlock/cock_down.json",
+      "3457dbcdf3360ed8dfafab998c93c4c4d629ac7b10cbe7ee46e38541ce8a7241"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/flintlock/cock_down.json",
+      "e59469fb37b3729806fe9551cba025c21c5737eec89f036a674fd7f55a3a62c7"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/flintlock/cock_down.json",
+      "871ffa1e0b88941daa52e442a1ec16c92738e8c5e1be81ecd894f15cdf1bf351"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:08",
+  "sha256": "314da4c7433bc3c549fd2b2b589b2d50609429aea7cd0512db414db0278f6839",
+  "sheet": "coppermine-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/flintlock/cock_down",
+  "tint": false,
+  "wrap": false
+}

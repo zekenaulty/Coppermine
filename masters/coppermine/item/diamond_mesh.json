@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "408219a4933f3506cdc27f2eb2802a05796d162b210602a358815ba71d3bb76a",
+  "checks": {
+    "dark_intrusion": 0.0196,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "686c8acd674da6b57af0433c4b3d7e9cddca15b13163ca8f9fc81087d381fe9a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/diamond_mesh from coppermine",
+  "object": "coppermine:item/diamond_mesh",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "09ca625c5fbcf2e736e6e3dd04dbc01617963e554b522270956c8bc3874dcaf8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/diamond_mesh",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/diamond_mesh.json",
+      "a4dbf2acdefbd8a7456b24437d611136bbbb02763e91bc3c203ce2d873daa77f"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/diamond_mesh.json",
+      "c5cf93322f8fc4c4e2f114b823e67b3bab42a4dc10865ea0df4892c806348219"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/diamond_mesh.json",
+      "c8648edb6a59682959c3533e8dc5319ef924c8126aec1ffcd27406991f7cffeb"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/diamond_mesh.json",
+      "6d73ada901b17a458b6594fa4d1773f80dd4c9b9a63239bc0433dde8d8f8b001"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:46",
+  "sha256": "ad47e100d9a49d9392bc5b96d836c3b347856bef813e5ab180bcdc5555721ec7",
+  "sheet": "coppermine-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/diamond_mesh",
+  "tint": false,
+  "wrap": false
+}
