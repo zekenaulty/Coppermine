@@ -4,6 +4,10 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Workshop checkpoint recovery (#484)
+
+NeoForge 21.1.268 serializes the server player's `coppermine:workshop_cursor` attachment with player NBT. `WorkshopCursor` reads the live menu when writing a save. It keeps only a loaded stack pending until `PlayerLoggedInEvent`, after the inventory has loaded. It uses vanilla inventory return and overflow handling. Check that the attachment stays server-only and never copies to a player clone on loader upgrades. Ordinary logout drops and the [shutdown path](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopShutdown.java) remain separate. See [the disposable checkpoint replay](evidence/factory-limits-484#restart-sequence).
+
 ## Local basin incidents (#402)
 
 The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` after a successful hand crank. `MiningBasinProofMixin` observes the two-argument `BasinRecipe.apply` before and after the commit attempt. It does not invoke recipe matching or any simulated application. Create 6.0.10 may roll random outputs while simulating a match. Recipe IDs come from identity checks against a short list of known holders. `BasinOverflowAccess` reads the pinned `BasinBlockEntity.spoutputBuffer` list for pending spout counts. On a Create upgrade verify this field, both injection targets, the typed recipe IDs, crank speed and output accounting with the integrated McBotty scenario. No new dependency, protocol or save format is required.
@@ -41,6 +45,14 @@ The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` aft
   - `scripts/check_demo_export.py` verifies `config/ftbquests/quests/`, `config/invtweaks-client.toml`, `config/ftbchunks-client.snbt`, `config/defaultoptions/{keybindings,options}.txt`, and `journeymap/server/6.0/journeymap.server.global.config` in the exported pack archive.
 - **Client-only files (#520, #521)**: `"side": "client"` in the lock keeps a mod out of the `server` and `gameTestServer` runs and out of the servers `check_demo_export.py` and `skyblock_trial.py` build. The client run gets those JARs in its `mods/` folder, because Sodium's JAR does not unpack itself from the classpath. `shaderpacks` in the lock become CurseForge references in the export manifest, never packaged files: Complementary's license forbids carrying the ZIP.
 - **Networking**: All `RegisterPayloadHandlersEvent` registries in `coppermine/src/main/java`, in **19** files, use pure NeoForge payloads (`BeltContent.java`, `BuildersWandContent.java` (crouch-scroll mode and which previewed spots are refused, #222), `ChopperContent.java`, `CompanionMenu.java`, `ConduitContent.java`, `CoordinatorContent.java`, `FlightHarness.java`, `FlintlockContent.java`, `GalleryView.java`, `GardenContent.java`, `GolemContent.java`, `IndustrialProfile.java`, `OmniAttachments.java`, `PrecisionContent.java`, `ProjectTableContent.java`, `QuestClaims.java`, `SurveyContent.java`, `TieredStorageContent.java`, and `worldedit/common/network/WorldEditNetwork.java`). Zero Architectury, FTB, or JEI networking dependencies.
+
+### Work Belt page confirmation (#250)
+
+Use matching client and server builds. The required Work Belt registrar in `BeltContent` uses version 2. Older peers lack the page confirmation and interpret the workshop and page data slots differently. NeoForge must reject that pairing at login.
+
+On NeoForge 21.1.268, `ContainerScreenEvent.Render.Foreground` fires after the slots and labels are drawn. `BeltPageConfirmation` then sends the displayed revision once through `MultiPlayerGameMode.handleInventoryButtonClick`. The server must process that native button in order with ordinary slot clicks on the same connection. `BeltMenu` checks the viewer, current menu and belt, and keeps supply slots inactive on the server until the new revision matches. The confirmation conveys no inventory authority.
+
+On Minecraft or NeoForge upgrades, recheck the foreground event order, signed data-slot values and VarInt button IDs. Run `BeltPageGameTests` and the inventory sync budget test. On a matching client and dedicated server, try Next and immediately click the still-visible first supply, then click again after the new page draws. Only the second click should withdraw from the new page. Repeat with added latency, rapid return trips, Shift-click and concurrent magnet pickups. Verify cursor and saved counts through reopen, and check that an earlier client cannot join.
 
 ### Foldstone gallery boundary (#478)
 
