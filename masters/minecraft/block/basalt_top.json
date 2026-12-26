@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "job": "fb19fe20204f6b353a74ffc312475ab343a30e0327cea0d3e6217f34593e10b1",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/basalt",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "43c6518913f60598beac74894b86a4826fbe098f601cd889d3299ee066a4e4de",
+  "resource": "minecraft:block/basalt_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/basalt.json",
+      "b718f55f936dac32ffb13d36bfd57c42a407e6a58ddcb932b5bbed7a78641ece"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/basalt.json",
+      "08cc3a0fc522edf26695694edb414addea761f34f7ee7d5c024f969f0531fe92"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/basalt.json",
+      "ca667d1f6e4037b665e4c0d27b3ced13404c90d1a2c8106f5148c70581698e67"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/basalt.json",
+      "d5baf5bfb56f951cf69d667967c50fd87e6b8bec4fd0ba429ecce6b3aff9d703"
+    ]
+  ],
+  "saved": "2026-12-24T12:30:55",
+  "sha256": "7fde2b6a42673de657a584922979dbd6f6f0bd6cd97d6f7df81c223df1236840",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/basalt_top",
+  "tint": false,
+  "wrap": true
+}

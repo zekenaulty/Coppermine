@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 0.56,
+    "magenta": 0.0
+  },
+  "job": "166f26018c8ad92974ef4d01d066ef83880b3d0095877b2caa7f40decb02b6e8",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/birch_door_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/birch_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0d9fdb807c6171eae7b36c4ae5f4eed6e6a23383663c1e0ce949bb08271f1fe6",
+  "resource": "minecraft:block/birch_door_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/birch_door.json",
+      "543c1093f68fe3c5eff3bd742c9589146195cb9addf1496cac3f58fbf2a85c5f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_door.json",
+      "08c724ae31d390a1c7f53eafbde544727944617d03956bb2c60d8a43cbf9ce00"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_door.json",
+      "826d5a84589de9fb3f1d3195b8f05b15d6ab086df4201894a1ba5bbf26118ded"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_door.json",
+      "1400c8ff33e13df49cb15675d898fc25ebcefa5c8ba9fdfe1946e080932d5528"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_door.json",
+      "498f7ed45f9bc1b89d03782b6e5d466652bbd09eb82b873cd31d1658e0d976f1"
+    ]
+  ],
+  "saved": "2026-12-24T12:40:05",
+  "sha256": "82e21dbc08931a6c4867c52c3282026db3251e95f499b3d33ea16432c368dbfc",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/birch_door_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.84,
+    "magenta": 0.0
+  },
+  "job": "245eec1c59edfa7c5339df36999ee72ebb9a5d3bdded32827a85f05e220b4d9d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/birch_log from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/birch_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "44907c8ba8c94f0fa409bcd4443ea795a543fc6cabfd8c6a0f7561214ec3a386",
+  "resource": "minecraft:block/birch_log",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_log.json",
+      "8db611a47e0503c6524b83f44b0690b5e3caeaf1c4163dfa7f2098da345aa302"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_log.json",
+      "b82bef46144d2259ce9b25f0c9cf87257ce43e244d850d0d47f7309e195598e4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_log.json",
+      "8bfe031032d3738bd2b79441c4124b35899fe8f3e9e34ed62d2c34b1276354a7"
+    ]
+  ],
+  "saved": "2026-12-24T12:40:07",
+  "sha256": "1c0766314a2fa4fec18295cd1a8d799986fa998ab39df77030bbcb6ff4da2cf6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/birch_log",
+  "tint": false,
+  "wrap": false
+}

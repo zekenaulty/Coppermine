@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "d647cc5d3c989cb8c01f035c344566c9394a656d4f2c93f66b6526c08e974353",
+  "checks": {
+    "dark_intrusion": 0.0152,
+    "grid": 1.63,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "32ec8ad2303a1831c1fcd8510e48fd1a260200199bf94ee950780a170cf2cb8e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/bookshelf from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bookshelf",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b9787d55f0149c41a72723f67c46ae1c2c91d77bf93224e1658676b17bb6ff6e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/bookshelf",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bookshelf.json",
+      "e228c099c91c9ccb8477da2cf2c7c37eb85fce7cab3b8c6b2c172373ed0d353c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bookshelf.json",
+      "1fe390fd7b4783acce1d097bf56c7900ad9a95f6506cebe743d648dd162dfefe"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bookshelf.json",
+      "95c11527815ac6a5a06e9b5e15f79e11801f77676846dabd32cb4867336f7e1a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bookshelf.json",
+      "a31284ee5136d5342e13ec4faa87cb3ead663352551a0ef8d19503a502b5f4e0"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:18",
+  "sha256": "a3c6cbc981f85a5fe795c148876ba33164a07b8c55ace9e19d57252d9ebae7f5",
+  "sheet": "minecraft-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bookshelf",
+  "tint": false,
+  "wrap": false
+}

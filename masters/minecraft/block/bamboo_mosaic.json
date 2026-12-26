@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 0.89,
+    "magenta": 0.0
+  },
+  "job": "f98150dbbe06014e5dcce6b151e51a63ec4a2d66b83c86cb5dd5c2e47d0ce41e",
+  "kind": "layout",
+  "layout": "own guide planks",
+  "object": "minecraft:block/bamboo_mosaic",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "de4c617e2b6e185b9672470a47c88161dbe86051344b149ebd5bb260c3f92aa4",
+  "resource": "minecraft:block/bamboo_mosaic",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#layout",
+      "283e30bcb16b89f3804edf4a012ace948796037d4b8e248b46af2ae82a48409b"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bamboo_mosaic.json",
+      "f992c01b9639f83b5d6141b7ff88bfc3c391a57a4fdd183a1b277bb6d1ff83b5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bamboo_mosaic.json",
+      "21388ad6c7e0745ce04758f4f9923178f15463d9eca62739f4a52a57674e190e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bamboo_mosaic.json",
+      "ff97f3519fe193f7528bb0a5099489165811051789b833bdf8a29c59a3ba2f0d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bamboo_mosaic.json",
+      "042cb5f884c605725f11d218db8faaad11723e08cdef3ea1fb9920f0308173f5"
+    ]
+  ],
+  "saved": "2026-12-24T12:27:47",
+  "sha256": "5d1dd46066d9ace4f7a92fcee799502ff8d002d283f64b656af43e1d1f991377",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bamboo_mosaic",
+  "tint": false,
+  "wrap": true
+}

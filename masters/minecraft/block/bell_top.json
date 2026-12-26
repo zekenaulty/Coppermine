@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "40c9a91cdd21420152d10442d09f83e7038dc20bbc7685e553d0204d2012bb72",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "73af32bb749f901d84ab942eae7354936c41de5b7d0986188fe8ed6df7bc8871",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/bell_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bell_top",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "47fcd03f13c1ab6e599d7dcd6c15005bd444bc19f65f0b7a0c41bb62347e03a1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/bell_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bell_top.json",
+      "53602155fd3695d8a6e91c0a206337f36fe85c7798775f7581a43771da80263e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bell_top.json",
+      "ad4c164eb4bc186955dec66607dca4736920fd9bcdba04d9978744d3e0198005"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bell_top.json",
+      "3fd6ac223bae1060542012204f1b2cf292dae7865b1d5c69ed35b274f9bd466e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bell_top.json",
+      "d2b0fe5f5c24fb57c2cf82a3b0d0e7bc5159ac81ffc8f6aa678134acc0170179"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:28",
+  "sha256": "323f9d2ab1506811bc7a1d285d7b3eb0c91483b7bce4f7753a6f4c1f34314501",
+  "sheet": "minecraft-block-architecture.metal-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bell_top",
+  "tint": false,
+  "wrap": false
+}

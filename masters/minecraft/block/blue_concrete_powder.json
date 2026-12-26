@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "job": "b163350a593c52f3234446bff58887e628d93288ec5b7200ab1db3fc7dc695c5",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/blue_concrete_powder",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5570c4a8e668cb33f2ffdb4054ee00d2682645c9d7cacf0d62c36c5c9d227f90",
+  "resource": "minecraft:block/blue_concrete_powder",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/blue_concrete_powder.json",
+      "86aad6d3028c396c8e0fc055f7005faf778887faace4ca55154c015a81d7291b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/blue_concrete_powder.json",
+      "69c09e27a7966141a325b9dd3a73b1de8aa5ac50e0cd7e0404013142f4b3779a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/blue_concrete_powder.json",
+      "9111b7aaa8ee60eb0ebb6a67b65c0b852a37f712e85ff78c5544f3d35e0d5870"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/blue_concrete_powder.json",
+      "d9044e475215922d83ae25b5f36c7323add83749840422a6ec48c280968baf9b"
+    ]
+  ],
+  "saved": "2026-12-24T12:41:58",
+  "sha256": "2ee54fd803ab29c7ad09436ad3bfe682b1164aca82723fc2fed30ce9ef2c60ea",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/blue_concrete_powder",
+  "tint": false,
+  "wrap": true
+}

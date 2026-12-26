@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "1a29929238c7a519d79cbfed0f117c78801bcd84e8c41c5f367c1fd5ee360ac6",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "7ff2f20bf8aef8631210d8dbf96ed67bc2b2da438391f779fb5ea2b72bab80e8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/brain_coral_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/brain_coral_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "143a76c6935842685bcde5fda698eb004c745fbd638a7f83b77cbb4b07015958",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/brain_coral_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/brain_coral_block.json",
+      "e03a8c87934938f148f27b938823267b3dc443abc826c2d9040a8f26a64f803c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/brain_coral_block.json",
+      "03de47b65200cc65193a786ded84121665bb41cf6d812feed1d3fc981747ecf4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/brain_coral_block.json",
+      "84148dfa0ec19364842090486f705d1760011fb4a0034b447aa60a130108e009"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/brain_coral_block.json",
+      "68c5ad471e76b20b26002683dfcbdff492910856916a69824dc7fea5721ff2db"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:53",
+  "sha256": "270c1e2897ebcb5609b3cced0e0b1b31973708ecdc56b8dd4d92e85fdecb97b0",
+  "sheet": "minecraft-block-flora.blocks-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/brain_coral_block",
+  "tint": false,
+  "wrap": false
+}

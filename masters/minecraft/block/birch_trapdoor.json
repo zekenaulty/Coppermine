@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "32e2f0a48349b889985e740aadde291d6cba7644d6fc9a6399a4eccdb569ef62",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/birch_trapdoor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/birch_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c167769e359a17cd5b8d99ef95743b342bcfc5f8627cdbbc28b254664c9da1d2",
+  "resource": "minecraft:block/birch_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/birch_trapdoor.json",
+      "1ba999681c075683eb38f2a04c3224d2bd891cba3fa81f4a19139fccacd12189"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_trapdoor.json",
+      "e29b43197ed0c278206d0a8e0e000ac6b7fea719ba5879c7494ad387d27c77b4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_trapdoor.json",
+      "754934c7602d1655270ad381f228beedb43aa852f956373576aff8e031bd143f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_trapdoor.json",
+      "02f7d063cdbd413a5aa4a161ef72e8aa99f453412e4fc02db332debb5c09ebc1"
+    ]
+  ],
+  "saved": "2026-12-24T12:41:36",
+  "sha256": "03914de0c868aaef21c5193a2b7e5fbc32cca7e9a566d4dd7872ee61c9622989",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/birch_trapdoor",
+  "tint": false,
+  "wrap": false
+}
