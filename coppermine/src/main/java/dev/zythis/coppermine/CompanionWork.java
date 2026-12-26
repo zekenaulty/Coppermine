@@ -89,8 +89,7 @@ final class CompanionWork {
             }
             if (job.progress < 1) { job.crack(level, golem, (int) (job.progress * 10)); return Status.WORKING; }
             if (!(level.getBlockEntity(job.pos) instanceof CobbleforgeEntity forge)) return Status.GONE;
-            if (owner.level() == level && !IntegrationContent.mayModify(owner, job.pos, InteractionHand.MAIN_HAND))
-                return Status.FORBIDDEN;
+            if (!IntegrationContent.mayWorkAt(owner, level, job.pos)) return Status.FORBIDDEN;
             boolean[] honed = {false};
             // An unpaid roll may outlive its profile or operator. Recheck it without another random draw.
             job.pocket = job.pocket == null
@@ -249,10 +248,9 @@ final class CompanionWork {
         else if (!level.isLoaded(pos)) next = Status.UNLOADED;
         else if (!site.accepts(level, pos)) next = Status.GONE;
         else if (owner == null || !owner.getUUID().equals(golem.operator())) next = Status.FORBIDDEN;
-        // The claim API takes its world from the player. Never authorize a delivery against another dimension.
+        // Only the forge can work while its owner is in another world.
         else if (site != COBBLEFORGE && owner.level() != level) next = Status.OWNER_AWAY;
-        else if (owner.level() == level && accessDue(golem)
-                && !IntegrationContent.mayModify(owner, pos, InteractionHand.MAIN_HAND)) next = Status.FORBIDDEN;
+        else if (accessDue(golem) && !IntegrationContent.mayWorkAt(owner, level, pos)) next = Status.FORBIDDEN;
         else if (inReach(golem, level)) {
             golem.getNavigation().stop();
             golem.getLookControl().setLookAt(Vec3.atCenterOf(pos));

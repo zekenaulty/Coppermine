@@ -32,10 +32,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** One shared expedition cache and a fixed roster. Only using a generated vault can commission its guards. */
 @EventBusSubscriber(modid="coppermine")
@@ -62,6 +65,18 @@ public class SurveyVault extends BaseEntityBlock {
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    static void witnessAtBars(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || event.getUseBlock() == TriState.FALSE
+                || event.getUseItem() == TriState.FALSE || player.level().getDifficulty() != Difficulty.PEACEFUL
+                || !SurveyCompass.canReadPostmarks(event.getItemStack())) return;
+        if (SurveyVaultEntity.witnessAtGate(player, event.getHand(), event.getHitVec())) {
+            event.setCancellationResult(InteractionResult.CONSUME);
+            event.setCanceled(true);
+        }
+    }
+
     static final class Encounter {
         int roster, issued, fallen;
         boolean claimed;

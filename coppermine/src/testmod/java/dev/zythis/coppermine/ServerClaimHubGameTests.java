@@ -20,6 +20,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInfo;
@@ -37,6 +38,7 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.LecternMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -49,6 +51,8 @@ import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.network.connection.ConnectionType;
@@ -65,6 +69,7 @@ public final class ServerClaimHubGameTests {
         if (!Boolean.getBoolean("copperline.serverClaimsHubReview")) return List.of();
         return List.of(
             test("protectedHubManualAndAssayStayReadOnly", 100, ServerClaimHubGameTests::protectedHubManualAndAssayStayReadOnly),
+            test("protectedHubTravelLeavesTheSixteenthChunkUnspent", 100, ServerClaimHubGameTests::protectedHubTravelLeavesTheSixteenthChunkUnspent),
             test("protectedHubCopperAndOmniReadWorkingHydraulics", 600, ServerClaimHubGameTests::protectedHubCopperAndOmniReadWorkingHydraulics),
             test("protectedHubEmptyHandGatesRetainPersonalDestinations", 200, ServerClaimHubGameTests::protectedHubEmptyHandGatesRetainPersonalDestinations),
             test("protectedHubRejectsEditsBucketsWrenchesAndFakeAccess", 100, ServerClaimHubGameTests::protectedHubRejectsEditsBucketsWrenchesAndFakeAccess),
@@ -73,6 +78,47 @@ public final class ServerClaimHubGameTests {
 
     private static TestFunction test(String name, int ticks, Consumer<GameTestHelper> action) {
         return new TestFunction("server_claim_hub", name.toLowerCase(Locale.ROOT), "coppermine:test_room", ticks, 0, true, action);
+    }
+
+    public static void protectedHubTravelLeavesTheSixteenthChunkUnspent(GameTestHelper h) {
+        var scope = new Scope(h);
+        var player = scope.actor(scope.hub);
+        var helmet = new ItemStack(EquipmentContent.HELMET.get());
+        var harness = new ItemStack(EquipmentContent.HARNESS.get());
+        player.setItemSlot(EquipmentSlot.HEAD, helmet);
+        player.setItemSlot(EquipmentSlot.CHEST, harness);
+        int east = ServerClaims.footprint(scope.hub, ServerClaims.hubBounds()).stream()
+                .mapToInt(chunk -> chunk.x()).max().orElseThrow();
+        for (int i = 0; i < 15; i++) ExplorationSkill.travel(player, east + 2 + i, 0);
+        var before = ExplorationSkill.atlas(player).copy();
+        int xp = player.totalExperience;
+        h.assertTrue(before.getLong("Charted") == 15, "Unclaimed Hub Overworld chunks lost travel credit");
+
+        player.setPos(.5, WorldStarts.START_Y, .5);
+        ExplorationSkill.arrived(new PlayerEvent.PlayerLoggedInEvent(player));
+        long origin = SectionPos.asLong(player.blockPosition());
+        // The outermost block is beyond the paving, but still inside the claimed column.
+        player.setPos((east + 1) * 16 - .5, WorldStarts.START_Y, .5);
+        long edge = SectionPos.asLong(player.blockPosition());
+        ExplorationSkill.moved(new EntityEvent.EnteringSection(player, origin, edge));
+        ExplorationSkill.arrived(new PlayerEvent.PlayerLoggedInEvent(player));
+        h.assertTrue(!ExplorationSkill.discover(player, ExplorationSites.Type.LANDFORM, ORIGIN, "Hub")
+                && before.equals(ExplorationSkill.atlas(player)) && player.totalExperience == xp
+                && SkillTrees.earned(player, SkillTrees.Skill.EXPLORATION) == 60
+                && EquipmentProgress.data(helmet).getLong("Travel") == 15
+                && EquipmentProgress.data(harness).getLong("Travel") == 15,
+                "Campus login, movement or discovery changed the atlas, practice, XP or equipment");
+
+        // Leave the actor on the edge to check that travel uses the incoming section's coordinates.
+        long outside = SectionPos.asLong(east + 1, SectionPos.y(edge), 0);
+        ExplorationSkill.moved(new EntityEvent.EnteringSection(player, edge, outside));
+        ExplorationSkill.moved(new EntityEvent.EnteringSection(player, edge, outside));
+        h.assertTrue(ExplorationSkill.atlas(player).getLong("Charted") == 16 && player.totalExperience == xp + 2
+                && SkillTrees.earned(player, SkillTrees.Skill.EXPLORATION) == 64
+                && EquipmentProgress.data(helmet).getLong("Travel") == 16
+                && EquipmentProgress.data(harness).getLong("Travel") == 16,
+                "First unclaimed chunk should pay once and retain prior progress");
+        h.succeed();
     }
 
     public static void protectedHubManualAndAssayStayReadOnly(GameTestHelper h) {
