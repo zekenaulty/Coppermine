@@ -1,0 +1,243 @@
+{
+ "trials": {
+  "belt": {
+   "case": "belt",
+   "gesture": "+",
+   "pass": true,
+   "before": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 64,
+     "minecraft:iron_ingot": 64,
+     "minecraft:redstone": 64,
+     "minecraft:cobblestone": 64
+    },
+    "grid": {
+     "minecraft:gold_ingot": 9
+    },
+    "belt": {},
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "control": "enabled",
+   "tooltip": [],
+   "still_in_jei": false,
+   "after": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 61,
+     "minecraft:iron_ingot": 63,
+     "minecraft:redstone": 63,
+     "minecraft:cobblestone": 60
+    },
+    "grid": {
+     "minecraft:oak_planks": 3,
+     "minecraft:cobblestone": 4,
+     "minecraft:iron_ingot": 1,
+     "minecraft:redstone": 1
+    },
+    "belt": {
+     "minecraft:gold_ingot": 9
+    },
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "closed": "matches after",
+   "reopened": "matches after"
+  },
+  "drawer": {
+   "case": "drawer",
+   "gesture": "+",
+   "pass": true,
+   "before": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 64,
+     "minecraft:iron_ingot": 64,
+     "minecraft:redstone": 64,
+     "minecraft:cobblestone": 64
+    },
+    "grid": {
+     "minecraft:gold_ingot": 9
+    },
+    "belt": null,
+    "drawer_groups": 0,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "control": "enabled",
+   "tooltip": [],
+   "still_in_jei": false,
+   "after": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 61,
+     "minecraft:iron_ingot": 63,
+     "minecraft:redstone": 63,
+     "minecraft:cobblestone": 60
+    },
+    "grid": {
+     "minecraft:oak_planks": 3,
+     "minecraft:cobblestone": 4,
+     "minecraft:iron_ingot": 1,
+     "minecraft:redstone": 1
+    },
+    "belt": null,
+    "drawer_groups": 1,
+    "drawer_gold": 9,
+    "ground_clear": true
+   },
+   "closed": "matches after",
+   "reopened": "matches after"
+  },
+  "blocked": {
+   "case": "blocked",
+   "gesture": "+",
+   "pass": true,
+   "before": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 64,
+     "minecraft:iron_ingot": 64,
+     "minecraft:redstone": 64,
+     "minecraft:cobblestone": 64
+    },
+    "grid": {
+     "minecraft:gold_ingot": 9
+    },
+    "belt": null,
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "control": "enabled",
+   "tooltip": [],
+   "still_in_jei": false,
+   "after": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 64,
+     "minecraft:iron_ingot": 64,
+     "minecraft:redstone": 64,
+     "minecraft:cobblestone": 64
+    },
+    "grid": {
+     "minecraft:gold_ingot": 9
+    },
+    "belt": null,
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "closed": "matches after",
+   "reopened": "matches after"
+  },
+  "blocked-shift": {
+   "case": "blocked",
+   "gesture": "Shift+",
+   "pass": true,
+   "before": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 64,
+     "minecraft:iron_ingot": 64,
+     "minecraft:redstone": 64,
+     "minecraft:cobblestone": 63
+    },
+    "grid": {
+     "minecraft:gold_ingot": 9
+    },
+    "belt": null,
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "control": "enabled",
+   "tooltip": [],
+   "still_in_jei": false,
+   "after": {
+    "bag": {
+     "minecraft:glass": 1984,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 64,
+     "minecraft:iron_ingot": 64,
+     "minecraft:redstone": 64,
+     "minecraft:cobblestone": 63
+    },
+    "grid": {
+     "minecraft:gold_ingot": 9
+    },
+    "belt": null,
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "closed": "matches after",
+   "reopened": "matches after"
+  },
+  "relieved": {
+   "case": "relieved",
+   "gesture": "+",
+   "pass": true,
+   "before": {
+    "bag": {
+     "minecraft:glass": 1920,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 64,
+     "minecraft:iron_ingot": 64,
+     "minecraft:redstone": 64,
+     "minecraft:cobblestone": 63
+    },
+    "grid": {
+     "minecraft:gold_ingot": 9
+    },
+    "belt": null,
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "control": "enabled",
+   "tooltip": [],
+   "still_in_jei": false,
+   "after": {
+    "bag": {
+     "minecraft:glass": 1920,
+     "minecraft:gold_ingot": 9,
+     "minecraft:piston": 1,
+     "minecraft:oak_planks": 61,
+     "minecraft:iron_ingot": 63,
+     "minecraft:redstone": 63,
+     "minecraft:cobblestone": 59
+    },
+    "grid": {
+     "minecraft:oak_planks": 3,
+     "minecraft:cobblestone": 4,
+     "minecraft:iron_ingot": 1,
+     "minecraft:redstone": 1
+    },
+    "belt": null,
+    "drawer_groups": 27,
+    "drawer_gold": 0,
+    "ground_clear": true
+   },
+   "closed": "matches after",
+   "reopened": "matches after"
+  }
+ },
+ "restored": true,
+ "inspect_feedback": [
+  "blocked-hover.png",
+  "blocked-result.png",
+  "blocked-shift-hover.png",
+  "blocked-shift-result.png"
+ ]
+}
