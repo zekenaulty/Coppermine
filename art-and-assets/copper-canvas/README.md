@@ -93,6 +93,9 @@ The owner's rule for #504: reference images are labelled examples and reference 
 
 This is the whole workflow for one block, from the list of its textures to the block in game.
 
+To find a block worth repairing, `python -m art.face_audit --pack ZIP --out DIR` (from `scripts`) ranks the faces that
+look least like the game's texture.
+
 1. **Describe it.** `python scripts/art_descriptions.py generate --target minecraft:block/oak_door` writes its record. Read it, fix anything wrong (materials and family first), and check the result with `preview`. Skip this for an old-style entry with a hand-written brief.
 
 2. **List its textures.** `textures` follows blockstates, models, parents and partial models across namespaces, so a Create block shows the vanilla logs it borrows:
@@ -121,6 +124,60 @@ This is the whole workflow for one block, from the list of its textures to the b
    ```
 
 7. **Repair it.** If a finish or a guide that is never sent changes, `finish PLAN` rebuilds the masters for free. If the painting itself is wrong, edit the description, a material or the brief, check it with `preview`, and paint again.
+
+8. **Prove nothing else changed.** Build the edition again with the same `--name` and `--size` as the one before the change, then compare the two folders file by file. `compare` lists every changed, added or removed file and fails if any is outside `--expect`:
+
+   ```powershell
+   python scripts/copper_canvas.py compare BEFORE_FOLDER AFTER_FOLDER --expect assets/NAMESPACE/textures/block/NAME.png
+   ```
+
+   McBotty's `one_block.py` scenario shows the block placed, framed, held and enlarged on an item display, so the same views can be taken before and after.
+
+### Worked example: the conduit hallmark (Dec 26)
+
+Every step above, run once on a real repair for #504. Evidence: [docs/evidence/504-one-block](../../docs/evidence/504-one-block/).
+
+1. **Find it.** The face audit on Test 26 ranked `coppermine:block/conduit_hallmark` worst by far (166.9; the next was
+   86.7). Its description read the 16 px plate as a round medallion, so the painting was a gem. The game's plate is a
+   brass hooked glyph around a turquoise line that runs to the right edge, on navy, framed brass and copper.
+2. **List its textures.** `textures coppermine:conduit_hallmark` finds nothing: no block's state draws it. Searching
+   the models shows `models/block/remote_conduit.json` uses it as `#mark`, and only the Ender Conduit's item model
+   (`textures coppermine:remote_conduit`) and the conduit cog renderer load that model. It's a 3 px plate at the
+   core, on the north and south.
+3. **Correct the description** by hand: identity, art direction, preserve, avoid, the face's text, and materials
+   (brass, copper and glass; the andesite alloy came off). The provenance keeps the generated hashes, so a later
+   `accept` sees the fields as edited. `preview --target coppermine:block/conduit_hallmark` showed the brief.
+4. **Dry run, then one request.** The texture was already in `plans/full/coppermine-block.json`:
+
+   ```powershell
+   python scripts/copper_canvas.py paint art-and-assets/copper-canvas/plans/full/coppermine-block.json --only coppermine:block/conduit_hallmark --dry-run
+   python scripts/copper_canvas.py paint art-and-assets/copper-canvas/plans/full/coppermine-block.json --only coppermine:block/conduit_hallmark --max-requests 1 --budget 165.80
+   ```
+
+   The dry run planned one guided request (2 images). `--budget` was set just above the library's total, so it
+   allowed that request and no other. One request, about $0.07 (reported privately).
+5. **Review.** The new master is the hooked glyph and the line in the game's places (`textures-game-old-new.png`).
+6. **Pack it** with the same name and size as the edition before:
+
+   ```powershell
+   python scripts/copper_canvas.py pack .local/copper-canvas/demo-hallmark-64 --size 64 --name "Test 26"
+   ```
+
+7. **See it.** The same McBotty views before and after, on Test 26 and on the new build:
+
+   ```powershell
+   python tools/mcbotty/scenarios/one_block.py --game-dir runs/qa-client-NAME --evidence EVIDENCE --block coppermine:remote_conduit --name after
+   ```
+
+   The plate is too small to read in a frame or the hand, so the scenario's enlarged item display (`--zoom 3`) is
+   the view that shows it (`hallmark-before-after.jpg`).
+8. **Prove nothing else changed:**
+
+   ```powershell
+   python scripts/copper_canvas.py compare .local/copper-canvas/test-26-64 .local/copper-canvas/demo-hallmark-64 --expect assets/coppermine/textures/block/conduit_hallmark.png
+   ```
+
+   `4453 files; 1 changed, 0 added, 0 removed; everything else byte-identical`, exit 0.
 
 ## The full pack
 

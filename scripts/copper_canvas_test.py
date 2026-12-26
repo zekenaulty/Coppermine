@@ -1514,6 +1514,24 @@ class PlanTest(unittest.TestCase):
         self.assertTrue(abs(arrow - (128, 86, 42)).max() < 40, arrow)  # the arrow inlaid in dark brass
         self.assertGreater(built[100:110, 60:70, 0].mean(), 150)  # and the board round it
 
+    def test_compare_lists_what_a_one_block_change_touched(self):
+        import argparse, contextlib, io, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            before, after = Path(tmp, "a"), Path(tmp, "b")
+            for root in (before, after):
+                (root / "assets/x").mkdir(parents=True)
+                (root / "assets/x/same.png").write_bytes(b"same")
+            (before / "assets/x/mark.png").write_bytes(b"old")
+            (after / "assets/x/mark.png").write_bytes(b"new")
+            (before / "assets/x/gone.png").write_bytes(b"gone")
+            self.assertEqual(copper_canvas.compare_packs(before, after),
+                             (["assets/x/mark.png"], [], ["assets/x/gone.png"]))
+            args = lambda expect: argparse.Namespace(before=before, after=after, expect=expect)
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(copper_canvas.compare(args(["assets/x/mark.png", "assets/x/gone.png"])), 0)
+                self.assertEqual(copper_canvas.compare(args(["assets/x/mark.png"])), 1)
+            self.assertIn("(unexpected)", out.getvalue())
+
     def test_the_source_log_names_each_source_its_terms_and_what_to_replace(self):
         row = lambda layout, texture="minecraft:block/stone": copper_canvas.log_row({"texture": texture,
                                                                                      "layout": layout})

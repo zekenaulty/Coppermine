@@ -1,9 +1,11 @@
 # What's left for a complete pack (Dec 26)
 
-Counted with `scripts/art/coverage.py` on Test 25. Of the 4,974 textures Minecraft, Create and Coppermine draw, the
-pack changes 4,174 (4,184 with the metal armour since), keeps 122 of the game's on purpose (group 1 below) and
-leaves 636 to the game with no plan (Test 21: 4,060 and 866). The face audit lists 20
-suspects (Test 24: 47), each a texel or a 1-pixel rim. Blocks, items, the interface and most mobs are done. What's left falls into three groups.
+Counted with `scripts/art/coverage.py` on Test 26 (64×). Of the 4,974 textures Minecraft, Create and Coppermine
+draw, the pack changes 4,203, keeps 122 of the game's on purpose (group 1 below) and leaves 607 to the game, 327
+of them particles (Test 25: 4,174 and 636; Test 21: 4,060 and 866). The 16× edition changes 3,778: it has no
+interface, since the interface passes need 32× or more. The face audit lists 20 suspects, each a texel or a
+1-pixel rim but one: the conduit hallmark, painted as a gem from a wrong description, is the one-block demo's
+repair. Blocks, items, the interface and most mobs are done. What's left falls into three groups.
 
 ## 1. Kept on purpose (Zeke's decision, Dec 26)
 

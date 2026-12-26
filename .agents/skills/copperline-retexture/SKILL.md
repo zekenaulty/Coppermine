@@ -20,12 +20,15 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 
 [Copper & Canvas](../../../art-and-assets/copper-canvas/README.md) ([#504](https://github.com/zekenaulty/Coppermine/issues/504)) is the original pack painted from full-size masters into 16× to 512× editions. Use it for a new or repaired block texture unless a procedural script owns the asset.
 
+To pick a repair, run `python -m art.face_audit --pack ZIP --out DIR` from `scripts`: it ranks the faces that look least like the game's texture. The README's [worked example](../../../art-and-assets/copper-canvas/README.md#worked-example-the-conduit-hallmark-dec-26) runs every step below on one real repair, with exact commands and before/after evidence.
+
 1. Describe the object first ([#506](https://github.com/zekenaulty/Coppermine/issues/506)). Run `python scripts/art_descriptions.py generate --target <namespace:block/name>` with `PYTHONPATH=scripts`. It makes one small text request and only for a missing record. Correct the record by hand, especially family and materials, and check it with `preview`. Shared materials and families live in their own files; `affected` lists what a change to one reaches.
-2. Run `python scripts/copper_canvas.py textures <block>`. It lists every texture the block's states, partial models and item draw, including textures borrowed from other namespaces, with size, alpha, animation and biome tint.
+2. Run `python scripts/copper_canvas.py textures <block>`. It lists every texture the block's states, partial models and item draw, including textures borrowed from other namespaces, with size, alpha, animation and biome tint. If it finds nothing, no block's state draws the texture: search the models for it, since an item model or a block entity renderer may be what loads it.
 3. Add `{"object": "<asset>"}` to a plan under `art-and-assets/copper-canvas/plans/`; the description supplies each face's [job kind](../../../art-and-assets/copper-canvas/README.md#job-kinds) and text. Add a `derive` entry for each Create connected or short variant.
-4. Run `paint` with `--dry-run` first, then with `--max-requests` and `--budget`. A saved job is never paid for twice.
-5. Check `review`, write an edition with `pack --size 64`, and see it in game: McBotty's `pack_scene.py` captures fixed views ([visual QA](../copperline-playtest/SKILL.md)).
-6. Rebuild finishes for free with `finish`. Repaint only after editing the description, a shared rule or the anchors; `validate` lists masters painted from rules that have since changed.
+4. Run `paint` with `--dry-run` first, then with `--max-requests 1` and a `--budget` just above the library's running total, which the dry run prints, so no second request can slip through. A saved job is never paid for twice.
+5. Check `review`, write an edition with `pack --size 64` and the same `--name` as the edition before the change, and see it in game. McBotty's `pack_scene.py` captures fixed views ([visual QA](../copperline-playtest/SKILL.md)); `scenarios/one_block.py --block ID` shows one block placed, framed, held and enlarged, and the same command before and after the change gives a matching pair.
+6. Prove nothing else changed: `copper_canvas.py compare BEFORE AFTER --expect <the changed texture's path>` compares the two edition folders file by file and fails on anything else that changed.
+7. Rebuild finishes for free with `finish`. Repaint only after editing the description, a shared rule or the anchors; `validate` lists masters painted from rules that have since changed.
 
 Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
 

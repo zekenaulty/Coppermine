@@ -3522,6 +3522,37 @@ def log_row(row):
     return row
 
 
+def compare_packs(before, after):
+    """The files of two built pack folders, by bytes: (changed, added, removed), each a sorted list of paths
+    relative to the folder, written with forward slashes."""
+    import hashlib
+
+    def files(root):
+        root = Path(root)
+        return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in root.rglob("*") if p.is_file()}
+
+    a, b = files(before), files(after)
+    changed = sorted(k for k in a.keys() & b.keys() if a[k] != b[k])
+    return changed, sorted(b.keys() - a.keys()), sorted(a.keys() - b.keys())
+
+
+def compare(args):
+    """The one-block workflow's last check: every file of AFTER byte for byte against BEFORE (two pack folders
+    built with the same name and size). Lists what changed, was added or was removed; exits 1 if anything outside
+    --expect changed."""
+    changed, added, removed = compare_packs(args.before, args.after)
+    expected = set(args.expect or [])
+    total = sum(1 for p in Path(args.after).rglob("*") if p.is_file())
+    for label, paths in (("changed", changed), ("added", added), ("removed", removed)):
+        for path in paths:
+            print(f"{label:<8} {path}{'' if path in expected else '  (unexpected)'}")
+    others = [p for p in changed + added + removed if p not in expected]
+    print(f"{total} files; {len(changed)} changed, {len(added)} added, {len(removed)} removed; "
+          + ("everything else byte-identical" if not others else f"{len(others)} unexpected"))
+    return 1 if others else 0
+
+
 def source_log(args):
     """#504's source log. OUT (CSV) has one row per texture in the library: how its layout was found, its anchors
     and its job, and, from LOG_SOURCES and LOG_USES, the source's name, version and terms, how it was used and
@@ -3616,6 +3647,10 @@ def main(argv=None):
     p.add_argument("--only", nargs="+")
     p.add_argument("--plan", help="review this paint plan's targets")
     p.add_argument("--per-page", type=int, default=0, help="masters per page; 0 puts all on one sheet")
+    p = sub.add_parser("compare", help="two built pack folders, file by file: what a one-block change touched")
+    p.add_argument("before", help="the pack folder built before the change")
+    p.add_argument("after", help="the pack folder built after it, with the same --name and --size")
+    p.add_argument("--expect", nargs="+", help="paths (as listed) the change should touch; others fail the check")
     p = sub.add_parser("log")
     p.add_argument("out", help="CSV file to write")
     p = sub.add_parser("textures")
@@ -3638,7 +3673,7 @@ def main(argv=None):
     p.add_argument("--json", help="write the full report here")
     args = parser.parse_args(argv)
     return {"audit": audit, "paint": paint, "finish": refinish, "pack": pack, "review": review, "ledger": ledger,
-            "textures": textures, "log": source_log, "repair": repair, "magenta": magenta,
+            "textures": textures, "log": source_log, "compare": compare, "repair": repair, "magenta": magenta,
             "text": text_report}[args.cmd](args)
 
 
