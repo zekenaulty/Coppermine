@@ -29,7 +29,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-# Open-licence faces (SIL Open Font License), first match wins: Zilla Slab's slab serifs read as stamped plate
+# Open-licence faces (Zilla Slab under the SIL Open Font License 1.1, Noto Serif 1.02 under the Apache License 2.0;
+# their texts and a notice go into the pack's licenses/, from art-and-assets/copper-canvas/licences), first match
+# wins: Zilla Slab's slab serifs read as stamped plate
 # lettering; Noto Serif covers the accented, Greek and Cyrillic letters Zilla Slab lacks. Bold, because the game
 # draws text with nearest sampling: at GUI scale 2 it keeps every other sheet pixel, and the regular weights' thin
 # strokes broke up (compared Dec 26). Rendering them into

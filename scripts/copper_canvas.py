@@ -2733,6 +2733,12 @@ def pack(args):
         drawn = font_pass(out, sources, args.size)
         if drawn:
             print(f"font: {drawn} glyphs drawn from {', '.join(canvas_font.FACES)}; the rest left to the game's own")
+            # The sheets are derived from the two faces: their licences and notice go with the pack (#584).
+            notices = out / "licenses"
+            notices.mkdir(exist_ok=True)
+            for source in sorted(FONT_LICENCES.iterdir()):
+                shutil.copyfile(source, notices / source.name)
+            print(f"font notices: {', '.join(sorted(p.name for p in FONT_LICENCES.iterdir()))} in licenses/")
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
@@ -3277,6 +3283,8 @@ AUDIT_KITS = {"Coppermine station kit": "assets/coppermine/textures/gui/sprites/
               "FTB Library": "assets/ftblibrary/textures/gui/", "FTB Quests": "assets/ftbquests/textures/gui/",
               "Create": "assets/create/textures/gui/"}
 FONT_SHEETS = f"assets/{canvas_font.NAMESPACE}/textures/font/"
+# The fonts' licence texts and the notice on what the sheets took from each (art-and-assets/copper-canvas/licences).
+FONT_LICENCES = Path(__file__).resolve().parents[1] / "art-and-assets" / "copper-canvas" / "licences"
 
 
 def audit_targets(sources):
