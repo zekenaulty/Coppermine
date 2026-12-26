@@ -118,9 +118,7 @@ final class FilterOverlay {
 
     void render(GuiGraphics g, Font font) {
         if (!open) return;
-        g.fill(x, y, x + WIDTH, y + HEIGHT, 0xff22403e);
-        g.fill(x, y, x + WIDTH, y + 1, 0xff607c6d);
-        g.fill(x, y + HEIGHT - 1, x + WIDTH, y + HEIGHT, 0xff607c6d);
+        StationUi.cover(g, x, y, WIDTH, HEIGHT);
         int hidden = hiddenCount.getAsInt();
         Component title = hidden > 0 ? label("title_hidden", "Filters · %s hidden", hidden) : label("title", "Filters");
         StationUi.line(g, font, title, x + 4, y + 4, 90, hidden > 0 ? StationUi.WARNING : StationUi.PANEL_TEXT);
@@ -147,11 +145,8 @@ final class FilterOverlay {
             boolean on = view.active();
             if (on != shownActive) tip();
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-            boolean focus = active && isHoveredOrFocused();
-            g.fill(x, y, x + w, y + h, focus ? StationUi.WARNING : StationUi.EDGE);
-            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, on ? 0xff166357 : active ? 0xff304e4d : 0xffb6ae98);
-            if (active) g.fill(x + 1, y + 1, x + w - 1, y + 2, focus ? StationUi.PAPER_LIGHT : 0xffb98657);
-            int ink = active ? StationUi.PANEL_TEXT : StationUi.MUTED;
+            StationUi.buttonFace(g, x, y, w, h, active, isHoveredOrFocused(), on, false);
+            int ink = StationUi.buttonInk(active, on);
             y += (h - 14) / 2; // the funnel stays centred on taller toolbars
             g.fill(x + 2, y + 4, x + 10, y + 5, ink);
             g.fill(x + 3, y + 5, x + 9, y + 6, ink);
@@ -190,10 +185,8 @@ final class FilterOverlay {
             var mode = view.mode(category);
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             boolean focus = isHoveredOrFocused();
-            int fill = switch (mode) { case ANY -> 0xff304e4d; case ONLY -> 0xff166357; case HIDE -> 0xff6b2f2a; };
-            g.fill(x, y, x + w, y + h, focus ? StationUi.WARNING : StationUi.EDGE);
-            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
-            g.fill(x + 1, y + 1, x + w - 1, y + 2, focus ? StationUi.PAPER_LIGHT : mode == ItemFilters.Mode.HIDE ? 0xffc0736a : 0xffb98657);
+            if (mode == ItemFilters.Mode.HIDE) StationUi.dangerFace(g, x, y, w, h, focus);
+            else StationUi.buttonFace(g, x, y, w, h, true, focus, mode == ItemFilters.Mode.ONLY, false);
             renderString(g, Minecraft.getInstance().font, mode == ItemFilters.Mode.ANY ? StationUi.PANEL_TEXT : 0xffffffff);
         }
     }

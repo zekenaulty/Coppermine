@@ -116,6 +116,25 @@ All 22 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar li
 - **Jade, Lootr, FTB Ultimine & Pack-Convenience Mods**: All optional at runtime. `CopperlineJade` adds crosshair info, including a furnace's compressed fuel reserve from Jade's server data (#379); `SurveyVault.java:166` falls back to vanilla chest loot without Lootr; `StorageUpgrade` (#392) refuses any container still holding a loot table and accepts only plain vanilla chests and barrels, so Lootr containers are never upgraded; `ftbultimine` has only `excluded_blocks.json` in `src/main` resources (`testmod` tests real connected harvests); `controlling`, `searchables`, `defaultoptions`, `balm`, and `kuma_api` carry zero Java coupling.
 - **JourneyMap (`journeymap`, #394)**: Added alongside FTB Chunks and FTB Teams (FTB keeps claiming, claim protection, and chunk force-loading; `hasOtherMinimapMod()` in FTB Chunks 2101.1.24 auto-suppresses FTB's minimap when `journeymap` is loaded, reinforced by `coppermine/overrides/config/ftbchunks-client.snbt` setting `minimap.enabled: false` and `waypoints.death_waypoints: false`). Server defaults in `coppermine/overrides/journeymap/server/6.0/journeymap.server.global.config` keep `caveMapping="ALL"`, `surfaceMapping="ALL"`, `minimapEnabled="true"`, `allowWaypoints="true"`, `allowDeathPoints="true"`, and `teleport="OPS"`, while capping `caveRenderRange="2"`, disabling `mobRadarEnabled="false"` and `seeUndergroundPlayers="NONE"`, and tightening radar range to `96` lateral / `32` vertical so unexplored caverns and Survey Vaults are not disclosed. JourneyMap 6.0.11 client defaults keep `mapCaveLighting=true`, `caveModeThreshold=2`, and `webmap=false`. Keybindings in `coppermine/overrides/config/defaultoptions/keybindings.txt` keep FTB Chunks map on `M`, bind FTB Claim Manager to `Shift+M`, unbind FTB minimap zoom, and put JourneyMap on `J` (fullscreen), `Ctrl+J` (minimap toggle), `[` / `]` (map type / preset), `=` / `-` (zoom), `B` (waypoint), and `N` (waypoint manager).
 
+### Station kit sprites and theme (#504)
+
+**NeoForge 21.1.268, client only.** [StationTheme](../coppermine/src/main/java/dev/zythis/coppermine/client/StationTheme.java) adds two hooks, both in `@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)` classes, so a dedicated server never loads them.
+- **Resource reload (mod bus).** `StationTheme.Reload` registers a `ResourceManagerReloadListener` on `RegisterClientReloadListenersEvent`.
+  - Each reload reads the top `coppermine:station_theme.json`: the kit's six text colours and an optional `tooltip` object, in `#rrggbb` or `#aarrggbb`.
+  - A broken file logs a warning naming the pack, and keeps the defaults.
+  - [StationUi](../coppermine/src/main/java/dev/zythis/coppermine/client/StationUi.java) draws from GUI sprites under `assets/coppermine/textures/gui/sprites/station/`, which join the GUI atlas as `coppermine:station/<name>`. Each `.mcmeta` sets `nine_slice` or `tile` scaling in GUI pixels, with nine-slice border sides that may be zero, so a pack can ship larger textures and its own sizes. `scripts/station_sprites.py --check` keeps the mod's own copies equal to the old flat fills.
+- **Tooltip colours (game bus).** `StationTheme.Tooltips` handles `RenderTooltipEvent.Color` at `EventPriority.LOW`.
+  - It sets the background and both border colours only when the theme has a `tooltip` object, and only while all four of the event's colours still equal its `getOriginal…` values.
+  - A tooltip that another mod has already recoloured keeps that mod's colours.
+  - The mod's own file has no `tooltip` object, so without a resource pack tooltips keep the game's colours.
+
+**On a Minecraft or NeoForge upgrade**, check:
+- that `RenderTooltipEvent.Color` still has `setBackground`, `setBorderStart`, `setBorderEnd` and the four `getOriginal…` getters;
+- that `RegisterClientReloadListenersEvent` still runs the listener on the first resource load and on F3+T;
+- that the GUI sprite `.mcmeta` scaling still parses as above.
+
+Then run `scripts/station_sprites.py --check`. Run McBotty's `tools/mcbotty/scenarios/station_gallery.py` on the old and new jars, both without a pack and with a pack that ships `station_theme.json` and station sprites, such as Copper & Canvas Test 18. Compare the frames.
+
 ### Work Belt charging (#313)
 
 **NeoForge 21.1.268.** [BeltChargingTarget](../coppermine/src/main/java/dev/zythis/coppermine/BeltChargingTarget.java) accepts one nonstackable item with a receive-only `Capabilities.EnergyStorage.ITEM` of exactly `ComponentEnergyStorage`. It skips block items, belts, containers and item or fluid handlers. Reflection must prove that `parent` is the staged stack and `energyComponent` is a registered, persistent, non-vanilla integer component. Inaccessible fields, subclasses and shared storage disable that transfer. Simulation must leave the copy unchanged. The actual gain must match the quote, survive an NBT round trip and be the sole change. Each accepted FE costs one FE. Optional winding uses `DriveBattery.receive` at four FE per drive unit for Spring Cells and Rotor Harnesses. Active flight is excluded.
@@ -223,7 +242,7 @@ On upgrade, verify the replacement JARs against the lock and recheck SNBT syntax
 3. Compile main + testmod sources locally (`-Pcoppermine -PcopperTests compileJava processResources`). Run `-PcopperNoCurios` as well when changing Curios integration points.
 4. Run full `Coppermine GameTests` in GitHub Actions on the PR and compare required-test counts against current `main`.
 5. Run `python3 scripts/check_demo_export.py --eula-file <path>` when changing lockfiles, overrides, or pack export layout.
-6. Verify client UI, rendering, keybinds, and side-specific optionality in a real Minecraft client when changing client integrations (`invtweaks`, `jei`, `curios`, `ftblibrary` sidebars, `jade`, `flywheel`, `ponder`, or `journeymap`).
+6. Verify client UI, rendering, keybinds, and side-specific optionality in a real Minecraft client when changing client integrations (the station kit's sprites, theme and tooltip colours, #504; `invtweaks`, `jei`, `curios`, `ftblibrary` sidebars, `jade`, `flywheel`, `ponder`, or `journeymap`).
 
 ### What remains untested
 
