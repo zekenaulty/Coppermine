@@ -24,6 +24,13 @@ final class ConduitTransfer {
         return port.selfFeed ? new BlockPos[0] : new BlockPos[]{source};
     }
 
+    // Receiver order is fixed for a pull. Advancing per slot or tank can skip the same receiver forever.
+    private static void delivered(ServerLevel level, CopperlineConduitEntity be, Direction side, ConduitPort port, int interval) {
+        port.cursor++;
+        be.setChanged();
+        be.extracted(level, side, interval);
+    }
+
     /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
         var pos = be.getBlockPos();
@@ -32,7 +39,8 @@ final class ConduitTransfer {
         if (source == null) return;
         // Poll once, and share one receiver order across all eligible offers in this pull.
         List<ConduitItemRouting.Target> ordered = null;
-        int budget = port.itemBatch();
+        int batch = port.itemBatch();
+        int budget = batch;
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
             var offered = source.extractItem(slot, budget, true);
             if (offered.isEmpty()) continue;
@@ -53,13 +61,11 @@ final class ConduitTransfer {
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
                 if (moved < 0) break;
                 budget -= moved;
-                port.cursor++;
-                be.setChanged();
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
                 break;
             }
         }
-        if (budget < port.itemBatch()) be.extracted(l, side, port.itemInterval());
+        if (budget < batch) delivered(l, be, side, port, port.itemInterval());
     }
 
     /**
@@ -96,7 +102,8 @@ final class ConduitTransfer {
         if (source == null) return;
         // A nonempty tank may refuse extraction. Wait for a simulated drain before walking.
         List<FluidTarget> ordered = null;
-        int budget = port.rate() * ConduitPort.FLUID_INTERVAL;
+        int batch = port.rate() * ConduitPort.FLUID_INTERVAL;
+        int budget = batch;
         for (int tank = 0; tank < source.getTanks() && budget > 0; tank++) {
             var inTank = source.getFluidInTank(tank);
             if (inTank.isEmpty()) continue;
@@ -133,12 +140,10 @@ final class ConduitTransfer {
                         c.fluidMoved(drained.getFluid(), filled, in, out);
                     }
                 }
-                port.cursor++;
-                be.setChanged();
                 break;
             }
         }
-        if (budget < port.rate() * ConduitPort.FLUID_INTERVAL) be.extracted(l, side, ConduitPort.FLUID_INTERVAL);
+        if (budget < batch) delivered(l, be, side, port, ConduitPort.FLUID_INTERVAL);
     }
 
     /**
