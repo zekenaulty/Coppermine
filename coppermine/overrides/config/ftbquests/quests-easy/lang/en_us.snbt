@@ -263,7 +263,7 @@
   "quest.565BA1DB129C5F0C.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Witness four stone from a chest, hopper and furnace stack.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Opens for you: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Gardener Golem, Integrated Kiln, Kiln Liner, Lava Well at the Project Table.\"}]}",
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Electric Kiln Heater, Thermal Exchanger, which need other lessons as well.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Fuel Generator (Concentrated, Radiant, Master), Electric Kiln Heater, Thermal Exchanger, which need other lessons as well.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"16 builder marks, 10 XP and an engineering dividend, once per player.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"The Integrated Kiln packs the feed, furnace and output chest into one block for tight workshops.\"}]}",
     "",

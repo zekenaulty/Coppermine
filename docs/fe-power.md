@@ -1,6 +1,6 @@
 # FE power from the solar line
 
-Coppermine makes Forge Energy (FE) from the same solar parts as its heat. The generators and batteries compress in the same tiers as the panels, cells and hearths. Coppermine Conduits carry FE on the same segments as heat and items.
+Generate Forge Energy (FE) with sunlight, glowstone, water or fuel. Generators and batteries compress into higher tiers. Coppermine Conduits carry FE on the same segments as heat and items.
 
 Electric lights and the optional Electric Kiln Heater use this power. A factory can still run on shafts and furnace fuel alone.
 
@@ -21,7 +21,11 @@ A **solar generator** is a photovoltaic panel. Like a thermal panel, it needs op
 
 The Project Table plans need the **Solar array** lesson, like the other solar tiers.
 
-**Every generator also turns a shaft.** A Create shaft below a generator turns at 32 RPM while the generator makes power. It gets 32 SU of capacity for every FE/t, so a first glowstone core generator supplies 1,920 SU and a Master solar generator up to 40,960 SU in full sun. The FE is made in full alongside the rotation. A solar generator's capacity follows the sun in eighths, and its shaft stops at night. A generator fitted inside the Advanced Refinery makes FE only.
+**Solar and glowstone generators also turn a shaft.** A Create shaft below one turns at 32 RPM while the generator makes power. It gets 32 SU of capacity for every FE/t, so a first glowstone core generator supplies 1,920 SU and a Master solar generator up to 40,960 SU in full sun. The FE is made in full alongside the rotation. A solar generator's capacity follows the sun in eighths, and its shaft stops at night. A generator fitted inside the Advanced Refinery makes FE only.
+
+## Dispatchable fuel
+
+A [Fuel Generator](fuel-generators.md) supplies 40 FE/t from coal or charcoal. Its concentrated tier supplies 160 FE/t, enough for one electric kiln at its 128 FE/t peak. Connect a horizontal face and apply redstone to pause it. A full buffer stops fuel use. Higher tiers increase the rate at the same energy per coal. Fuel units make FE only.
 
 ## Water dynamos
 
@@ -103,7 +107,7 @@ Lights take power from wire, conduits, batteries and generators they touch. A la
 
 ## Turn the refinery into a power plant
 
-Crouch-use a generator on the Advanced Refinery, or install it from **Components**, to fit it. The rack holds up to 16 generators of any kind and tier, and their output adds up. The refinery then sends FE out of its four sides and bottom into conduits, batteries and machines. A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. Generators run whether or not the refinery is working, and they work alongside an installed Solar Hearth.
+Crouch-use a generator on the Advanced Refinery, or install it from **Components**, to fit it. The rack holds up to 16 generators of any kind and tier, and their output adds up. The refinery then sends FE out of its four sides and bottom into conduits, batteries and machines. A glowstone core generator works anywhere. A solar generator in the refinery still needs open sky above the refinery. Solar and glowstone generators run even while production is paused. A fitted Fuel Generator uses its own stock and pauses with the station. All three can work alongside an installed Solar Hearth.
 
 Batteries fit the same way, up to 16 of any tier, and keep their charge. They store what the generators make that nobody on the line takes, and conduits and other sources can charge them. They power the line's machines and lights when the generators can't, but never fill another battery. A battery comes back out with its charge, as when you break a placed one.
 

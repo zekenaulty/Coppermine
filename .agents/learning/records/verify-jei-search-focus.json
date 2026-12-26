@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "verify-jei-search-focus",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "candidate",
+  "title": "Verify JEI search with a focused field and a filtered list",
+  "trigger": "McBotty text input, JEI search, focus, bridge mouse click or recipe discovery",
+  "guidance": "Open inventory on a disposable QA client. Use the patched press inside JEI's visible search box, then send a neutral term. Verify the rendered term and changed ingredients before declaring success or replacing the input path. A stock mouse click and an HTTP response alone cannot establish focus.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/401#issuecomment-8084601962",
+      "revision": "95e33566",
+      "note": "Integrated Survival control at GUI scale 2 with adapter 651fe15e. The search for stick narrowed 25 pages to one."
+    }
+  ],
+  "recheck": "Repeat after a change to JEI, NeoForge, key bindings, scale or bridge input delivery.",
+  "tags": ["mcbotty", "jei", "search", "focus"],
+  "recorded_on": "2026-12-25"
+}
