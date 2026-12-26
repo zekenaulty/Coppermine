@@ -18,7 +18,13 @@ offhand slot, the effect frames, boss bars in all colours and notches, the jump 
 menus' veils and separators, and each wood's hanging sign editor, all made from our paintings (`art/canvas_hud.py`,
 `hud_pass`). The crosshair stays the game's (it is drawn inverting). See `notes/interface.md`, "Phase 2". The
 menus' 95 small icons (server and world lists, statistics, spectator, social, notifications) followed in Test 16,
-so every game GUI sprite folder is now covered. Next: Phase 3, which needs the owner's OK.
+so every game GUI sprite folder is now covered.
+
+**Phase 3 steps 1 to 3 done (Dec 26), carried by Test 17 with Coppermine PR #622:** the owner said "Start Phase 3".
+`StationUi` draws its kit from `coppermine:station/` sprites, and its text and tooltip colours come from
+`station_theme.json`. The pack makes its copies from our pieces (`art/canvas_station.py`, `station_pass`). Without
+the pack, the PR's screens match main's pixel for pixel. See `notes/interface.md`, "Phase 3". Next: step 4, the
+screens' own direct fills.
 
 Before Phase 1 (Dec 25):
 
@@ -174,7 +180,6 @@ title-side screens. They get the retint pass once it exists, after everything ab
 
 ## Questions for the owner
 
-1. Coppermine change: is making `StationUi` draw from sprites (Phase 3) welcome? It is the only way our screens
-   can join the style, and it changes nothing without the pack.
+1. ~~Coppermine change~~: answered Dec 26, "Start Phase 3" (PR #622).
 2. Title logo: keep the game's, or one in the pack's style?
 3. Create: try the retint pilot, or leave Create's look alone?

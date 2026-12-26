@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_sprites, entity_uv, facesheet, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_sprites, canvas_station, entity_uv, facesheet, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2628,8 +2628,8 @@ def interface_pass(out, sources, size, library=None):
     (guides.progress_overlay), so their opaque boxes match the panel; nine-slice widgets get a middle that repeats
     and the pack's own borders, and their highlighted and disabled states are made from the plain one; Create's menu
     panorama is the pack's own; the HUD's and menus' variants and extras are made from the pack's paintings (hud_pass);
-    the small sprites of the game and the mods are retinted into the pack's materials (sprites_pass). Returns how
-    many files it wrote."""
+    the small sprites of the game and the mods are retinted into the pack's materials (sprites_pass), and Coppermine's
+    station kit is drawn in them (station_pass). Returns how many files it wrote."""
     out = Path(out)
     library = library or canvas.Library()
     where = lambda resource: out / Sources.entry(resource)
@@ -2707,7 +2707,36 @@ def interface_pass(out, sources, size, library=None):
         written += 1
     if panel.is_file() and socket.is_file() and library.master_path(NINE_SLICE_BUTTON).is_file():
         written += sprites_pass(out, sources, size, library, pieces, socket_image)
+        written += station_pass(out, size, library, pieces, socket_image)
     return written
+
+
+STATION_THEME = "assets/coppermine/station_theme.json"
+
+
+def station_pass(out, size, library, pieces, socket):
+    """Coppermine's station kit (its StationUi sprites, coppermine:gui/sprites/station/) and its theme file, in the
+    pack's materials (canvas_station). They follow the game's built screens, the copper button and its lit state,
+    which must be written first. Returns how many files it wrote."""
+    scale = size / 16
+    if scale < 2:
+        return 0  # a 16x edition keeps the mod's own pixel kit
+    out = Path(out)
+    edition = lambda resource: Image.open(out / Sources.entry(resource)).convert("RGBA")
+    materials = sprite_materials(library, pieces, socket)
+    written = 0
+    for name, (image, meta) in canvas_station.sprites(edition, pieces, socket, materials, scale).items():
+        target = out / Sources.entry(canvas_station.NAMESPACE + name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        mcmeta = Path(str(target) + ".mcmeta")
+        if meta is None:
+            mcmeta.unlink(missing_ok=True)
+        else:
+            mcmeta.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        written += 1
+    (out / STATION_THEME).write_text(json.dumps(canvas_station.theme(materials), indent=2) + "\n", encoding="utf-8")
+    return written + 1
 
 
 NINE_SLICE_BUTTON = "minecraft:gui/sprites/widget/button"

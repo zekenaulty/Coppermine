@@ -2139,6 +2139,42 @@ class EntityPaintTest(unittest.TestCase):
 
 
 
+class StationKitTest(unittest.TestCase):
+    """Coppermine's station kit in the pack's materials (canvas_station, Phase 3, Dec 26)."""
+
+    def test_a_small_button_keeps_the_wide_buttons_ends_and_takes_its_middle(self):
+        from art import canvas_station
+        wide = np.zeros((20, 200, 4), dtype=np.uint8)
+        wide[..., 3] = 255
+        wide[:, :3, :3] = (10, 10, 10)  # the left end
+        wide[:, 197:, :3] = (250, 250, 250)  # the right end
+        wide[:, 3:197, :3] = (120, 60, 30)
+        wide[:, 9:12, :3] = (0, 255, 0)  # a rivet near each end must not reach the middle
+        wide[:, 188:191, :3] = (0, 255, 0)
+        made = np.asarray(canvas_station.small_button(Image.fromarray(wide, "RGBA"), 1))
+        self.assertEqual(made.shape[:2], (18, 20))
+        self.assertTrue((made[:, :3, 0] == 10).all() and (made[:, 17:, 0] == 250).all())
+        self.assertFalse((made[..., 1] == 255).any())
+
+    def test_a_disabled_button_is_pale_enough_for_the_mods_dark_label(self):
+        from art import canvas_station
+        copper = Image.new("RGBA", (20, 18), (170, 90, 50, 255))
+        made = np.asarray(canvas_station.pale(copper)).astype(float)
+        muted = np.array([0x51, 0x46, 0x38], dtype=float)  # StationUi.MUTED
+        self.assertGreater(made[..., :3].mean() - muted.mean(), 90)
+
+    def test_the_theme_colours_the_tooltip_and_keeps_the_mods_text(self):
+        from art import canvas_sprites, canvas_station
+        materials = canvas_sprites.Materials(Image.new("RGB", (8, 8), (170, 90, 50)),
+                                             Image.new("RGB", (8, 8), (198, 160, 110)),
+                                             Image.new("RGB", (8, 8), (70, 44, 30)))
+        theme = canvas_station.theme(materials)
+        self.assertEqual(set(theme), {"tooltip"})
+        for value in theme["tooltip"].values():
+            self.assertRegex(value, r"^#[0-9a-f]{8}$")
+        self.assertTrue(theme["tooltip"]["background"].startswith("#f0"))
+
+
 class HudTest(unittest.TestCase):
     """The HUD's colour variants and extras made from the pack's own paintings (canvas_hud, Dec 26)."""
 

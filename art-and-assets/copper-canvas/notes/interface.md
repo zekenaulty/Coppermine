@@ -290,3 +290,44 @@ statistics, transferable_list and world_list.
 The game's GUI sprite folders are now all covered. The 16x edition keeps the game's pixel sprites. Left as the
 game's: the crosshair, the realms and preset pictures, the demo background and the book page (the plan's Phase 5,
 paint at the owner's word).
+
+## Phase 3: Coppermine's station kit (Dec 26)
+
+The owner said "Start Phase 3". Steps 1 to 3 of the plan are done.
+
+**The mod side** is Coppermine PR #622, on its own branch off main.
+- **Sprites:** `StationUi` draws its rim, panels, slots, ghost slots, progress bars and buttons from 15 GUI sprites
+  under `coppermine:station/`.
+- **Button states:** plain, highlighted, disabled, primary, primary highlighted, selected, selected highlighted and
+  selected disabled. A selected tab is usually also disabled.
+- **Exact copies:** the mod's own sprites replay the old fills (`scripts/station_sprites.py`).
+- **Theme:** the six text colours, and tooltips, come from `assets/coppermine/station_theme.json`.
+
+**The pack side** is `art/canvas_station.py`, called as `station_pass` at the end of `interface_pass`.
+
+| Sprite | Made from |
+|---|---|
+| frame | the painted panel's copper frame, 3.5 GUI px, round walnut (`compose_screen` on a dark 64 px panel with the game's cut corners) |
+| panel | see-through walnut (alpha 228) with a brass line along the top, where the mod has its light line |
+| slot, slot_disabled, ghost_slot | the painted socket; dimmed; darkened with brass corner brackets |
+| progress_background, progress_fill | a sunken walnut track; a near-white grained bar that the mod tints with the bar's colour |
+| button, button_highlighted | the copper button and its lit state, cut to 3 px caps, so small square buttons keep whole corners and no rivet is halved |
+| button_disabled | the same button in pale pewter, because the mod writes a disabled label in dark brown (`MUTED`) |
+| button_primary(_highlighted) | the copper button with a brass rim inside its edge |
+| button_selected(_highlighted, _disabled) | pressed walnut in a brass rim, like a socket |
+
+- **Theme:** the pack's file has only a `tooltip`: walnut at alpha 0xf0, with a border from light to dark copper.
+  The text colours stay the mod's, which read both on walnut and on the station art's parchment.
+- **Plates:** the station art plates stay Coppermine's own.
+
+**Checked with McBotty's `station_gallery.py`**, on a QA client in the PR's worktree. It framed the Project Table,
+Advanced Refinery, Compact Reactor, Integrated Kiln and Precision Chute screens, a button with its tooltip, and an
+item tooltip.
+- **Main's jar against the PR's jar, both without a pack:** inside the screens, the only differences are the moving
+  sparks and a fading chat line.
+- **Test 17 with the PR's jar:** the kit is in the pack's style.
+
+**Left for step 4:** the screens' own direct fills (216 calls) keep the mod's colours. Examples are the Project
+Table's small side buttons and filter icon, the kiln's header band, the chute's ghost row, the crafting grid
+buttons, the Conduit icons and the village board. The compact water mill and milling column didn't open from a bare
+block, so they weren't framed.
