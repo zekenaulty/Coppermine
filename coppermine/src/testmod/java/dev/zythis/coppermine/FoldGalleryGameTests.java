@@ -1,0 +1,108 @@
+package dev.zythis.coppermine;
+
+import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** Use real protected cells and native travel with the same FTB players as the arena tests. */
+@GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
+public final class FoldGalleryGameTests {
+    private FoldGalleryGameTests() {}
+
+    private static BlockPos place(ServerPlayer p) {
+        var pos = p.blockPosition().south(2);
+        p.serverLevel().setBlockAndUpdate(pos, TieredStorageContent.barrel(StorageTier.COPPER).defaultBlockState());
+        p.getInventory().setItem(12, new ItemStack(Items.DIAMOND, 23));
+        return pos;
+    }
+
+    @GameTest(template = "test_room", batch = "gallery")
+    public static void emptyShellReturnsTheActualPlayerAndRejectsRemoteActions(GameTestHelper h) {
+        var scope = new MonsterArenaProtectionGameTests.Scope(h);
+        var p = scope.actor();
+        var pos = place(p);
+        var origin = p.position();
+        var source = FoldGallery.source(p, pos);
+        p.inventoryMenu.setCarried(new ItemStack(Items.BRICK));
+        h.assertFalse(FoldGallery.enter(p, source), "cursor allowed");
+        p.inventoryMenu.setCarried(ItemStack.EMPTY);
+        h.assertTrue(FoldGallery.enter(p, source) && FoldGallery.inside(p), "protected entry failed");
+        h.assertFalse(FoldGallery.enter(p, source), "recursive return overwrite");
+        h.assertFalse(p.connection.shouldHandleMessage(new ServerboundSetCarriedItemPacket(2)), "inventory packet accepted");
+        var world = p.serverLevel();
+        var dropped = new ItemEntity(world, p.getX(), p.getY(), p.getZ(), new ItemStack(Items.DIAMOND));
+        h.assertFalse(world.addFreshEntity(dropped), "collectible item in aisle");
+        p.hurt(world.damageSources().genericKill(), 10000);
+        h.assertTrue(p.isAlive() && FoldGallery.inside(p), "visitor died");
+        h.assertTrue(FoldGallery.leave(p) && p.level() == h.getLevel() && p.position().equals(origin), "departure lost");
+        h.assertFalse(FoldGallery.leave(p), "double return");
+        h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 23
+                && p.getInventory().getItem(12).getCount() == 23, "inventory changed");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "gallery")
+    public static void removalAndBlockedReturnUseNearbyFooting(GameTestHelper h) {
+        var scope = new MonsterArenaProtectionGameTests.Scope(h);
+        var p = scope.actor();
+        var pos = place(p);
+        var feet = p.blockPosition();
+        var site = FoldGallery.source(p, pos);
+        h.assertTrue(FoldGallery.enter(p, site), "entry failed");
+        var outside = h.getLevel();
+        outside.setBlockAndUpdate(feet.east().below(), Blocks.STONE.defaultBlockState());
+        outside.setBlockAndUpdate(feet.east(), Blocks.AIR.defaultBlockState());
+        outside.setBlockAndUpdate(feet.east().above(), Blocks.AIR.defaultBlockState());
+        outside.setBlockAndUpdate(feet, Blocks.STONE.defaultBlockState());
+        outside.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        outside.setBlockAndUpdate(pos, TieredStorageContent.barrel(StorageTier.COPPER).defaultBlockState());
+        FoldGallery.tick(p, p.server.getTickCount());
+        h.assertTrue(p.level() == outside && !p.blockPosition().equals(feet)
+                && HubContent.safeHome(outside, p.blockPosition()), "blocked origin was unsafe");
+        h.assertFalse(site.valid(p), "replacement inherited a lease");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "gallery")
+    public static void twoVisitorsSeparateAndRecoverAfterLogoutAndRevocation(GameTestHelper h) {
+        var scope = new MonsterArenaProtectionGameTests.Scope(h);
+        var p = scope.actor();
+        var pos = place(p);
+        var q = scope.actor();
+        q.moveTo(p.getX() + 1, p.getY(), p.getZ(), 0, 0);
+        h.getLevel().setBlockAndUpdate(q.blockPosition().below(), Blocks.STONE.defaultBlockState());
+        h.getLevel().setBlockAndUpdate(q.blockPosition(), Blocks.AIR.defaultBlockState());
+        h.getLevel().setBlockAndUpdate(q.blockPosition().above(), Blocks.AIR.defaultBlockState());
+        var source = FoldGallery.source(p, pos);
+        var second = FoldGallery.source(q, pos);
+        h.assertTrue(FoldGallery.enter(p, source) && FoldGallery.enter(q, second), "second visit failed");
+        h.assertTrue(p.distanceTo(q) > 1500, "visitors share tracking range");
+        FoldGallery.logout(new PlayerEvent.PlayerLoggedOutEvent(p));
+        FoldGallery.tick(p, 20);
+        h.assertTrue(p.level() == h.getLevel() && FoldGallery.inside(q), "disconnect affected other visitor");
+        var api = FTBChunksAPI.api().getManager();
+        var chunk = new ChunkDimPos(h.getLevel(), pos);
+        h.assertTrue(api.getChunk(chunk) == null, "source fixture must be public");
+        scope.newClaims.add(chunk);
+        h.assertTrue(api.getOrCreateData(p).claim(scope.source().withLevel(h.getLevel()), chunk, false).isSuccess(),
+                "could not change access");
+        FoldGallery.tick(q, q.server.getTickCount());
+        h.assertTrue(q.level() == h.getLevel() && !second.valid(q), "guest survived revocation");
+        var unloaded = new BlockPos(25_000_000, 80, 25_000_000);
+        h.assertFalse(new FoldGallery.Source(h.getLevel(), unloaded, source.barrel(), source.lifetime(), null).valid(p),
+                "unloaded source still valid");
+        h.assertFalse(Postmark.loaded(h.getLevel(), unloaded), "authorization loaded a chunk");
+        h.succeed();
+    }
+}
