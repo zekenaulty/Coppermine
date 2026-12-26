@@ -4,40 +4,36 @@
   "family": "machinery.create",
   "materials": [
     "brass",
-    "andesite_alloy",
-    "glass",
-    "copper"
+    "copper",
+    "glass"
   ],
-  "identity": "A circular conduit hallmark medallion or badge with a square outer silhouette, centered on an axle-like core and a strong ringed insignia. It reads as a mechanical emblem rather than a full block, with the same face serving both north and south.",
+  "identity": "The conduit's hallmark: a square maker's plate on the remote conduit's faces, bearing a brass hook-shaped glyph that curls around a turquoise conduit line. The line runs from the glyph's centre out to the plate's right edge. The same face serves north and south.",
   "art_direction": {
-    "composition": "Build it as a flat, centered round plaque with a squared border, a dark ring, and a small bright core set into the middle. Keep the emblem-like symmetry and the layered rim-to-center structure, with only mild irregular wear on the metal edges.",
-    "palette": "Warm brass, pale alloy grey, deep blue-green shadow tones, and a vivid turquoise inner glow with small copper accents. Let the brightest notes sit in the central inset and the warmest metal around the outer rim.",
-    "details": "The sprite shows a circular rim enclosing a broad dark ring and a small luminous center, with the outer corners reading as squared metal framing around the round form. Paint the metal with crisp beveled edges and the inner inset as a smooth glossy plate or glassy element, not as an opening.",
-    "character": "Give it the feel of a polished clockwork seal, ceremonial but practical, like a machine mark used to certify or activate a conduit assembly. Keep the contrast bold and readable, with confident comic-like contouring and restrained wear.",
-    "surface_treatment": "Use hammered brass and alloy planes with sharp inked separations, plus a controlled turquoise highlight in the core to suggest energy or polished enamel.",
-    "silhouette": "Preserve the compact square footprint and the circular emblem centered inside it, so the object reads clearly at a glance."
+    "composition": "A square plate on a dark navy ground. A brass glyph like a hooked C opens toward the right: its stroke runs along the top, down the left and along the bottom, about two texels wide. In its centre a bright turquoise core, palest at its left end, continues as a turquoise bar to the plate's right edge. Keep every part in the game's positions.",
+    "palette": "Deep navy for the ground, warm pale brass for the glyph and the plate's left and top rim, copper for the right and bottom rim, and turquoise for the conduit line, whitest where it starts.",
+    "details": "A two-texel frame: brass along the left and top, copper along the right and bottom, with dark corners. The glyph's ends taper. The turquoise bar sits level across the middle, a little below centre.",
+    "character": "A maker's stamp struck into enamel: crisp, flat and bold, readable at a glance.",
+    "surface_treatment": "Polished brass and copper with sharp inked edges; the navy ground and the turquoise line as smooth glossy enamel.",
+    "silhouette": "A full square plate, edge to edge, with the glyph and the line inside it."
   },
   "preserve": [
-    "Square 16x16 badge silhouette with a centered circular emblem.",
-    "Outer rim, inner dark ring, and bright central inset must stay in the same positions.",
-    "The same face is used for both north and south, with no extra openings or fittings added."
+    "The hooked brass glyph opening to the right, around the turquoise core.",
+    "The turquoise line running from the core to the right edge.",
+    "Brass rim on the left and top, copper on the right and bottom, navy ground."
   ],
   "avoid": [
-    "Do not turn the center into a hole or socket.",
-    "Do not add knobs, screws, text, or new mechanical ports.",
-    "Do not break the symmetrical medallion layout."
+    "Do not paint a round medallion, a gem or a ring: the emblem is a hooked glyph and a line.",
+    "Do not add text, screws or new fittings.",
+    "Do not move the turquoise line off the middle row."
   ],
   "faces": {
     "coppermine:block/conduit_hallmark": {
       "part": "north and south",
-      "direction": "The full north-facing badge face, including the outer square frame, circular brass rim, dark ring, and glowing central inset."
+      "direction": "The whole plate face: its brass and copper frame, the navy ground, the brass hooked glyph and the turquoise line running to the right edge."
     }
   },
   "shared": [],
-  "uncertain": [
-    "Whether the inner bright region is intended as enamel, glass, or a lit inset; treat it as a glossy energy-filled center.",
-    "Exact material read of the dark ring is ambiguous, so paint it as darkened metal or enamelled alloy."
-  ],
+  "uncertain": [],
   "provenance": {
     "method": "generated",
     "model": "gpt-5.4-mini",
