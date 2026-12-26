@@ -14,7 +14,7 @@ from typing import Callable
 
 @dataclass(frozen=True)
 class Match:
-    """An eligibility decision. The host retains lineage, attribution, evidence and text."""
+    """Original source scope. The host retains lineage, attribution, evidence and text."""
     scope: str
     status: str
     owner_approved: bool
@@ -22,6 +22,7 @@ class Match:
 
 @dataclass(frozen=True)
 class Snapshot:
+    """A view for the granted project. Each match keeps its own source scope."""
     scope: str
     version: int
     published: datetime
@@ -37,6 +38,7 @@ class Host:
     minimum_version: int
     lookup: Callable[[str, tuple[str, ...]], Snapshot]
     deliver: Callable[[Snapshot, tuple[int, ...]], bool]
+    allow_global: bool = False
 
 
 def receipt(store, host, terms=(), limit=0):
@@ -88,9 +90,11 @@ def _check(store, host, terms, limit):
         return dict(info, status="current")
     # Positions are meaningful only within this exact lookup. The host rechecks
     # the grant and withdrawals at delivery and keeps the result in private context.
+    sources = (scope, "global") if host.allow_global is True else (scope,)
     eligible = (i for i, match in enumerate(snap.matches)
-                if match.scope == scope and match.status == "accepted" and match.owner_approved is True)
+                if match.scope in sources and match.status == "accepted" and match.owner_approved is True)
     selected = tuple(islice(eligible, limit))
     if selected and host.deliver(snap, selected) is not True:
         return unavailable
-    return dict(info, status="current", matches=len(selected))
+    return dict(info, status="current", matches=len(selected),
+                global_matches=sum(snap.matches[i].scope == "global" for i in selected))

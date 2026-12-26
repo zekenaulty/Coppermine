@@ -142,6 +142,37 @@ class LearningTest(unittest.TestCase):
         self.assertEqual(wl.receipt(store, None)["status"], "no-grant")
         lookup.assert_not_called()
 
+    def test_global_entitlement_is_additional_and_preserves_source_scope(self):
+        now = datetime.now(timezone.utc)
+        scope = "coppermine"
+        store = Mock(scope=scope, root=self.root)
+        shared = Match("global", "accepted", True)
+        view = Snapshot(scope, 7, now - DAY, now + DAY,
+                        (Match("demo", "accepted", True), replace(shared, owner_approved=False),
+                         replace(shared, status="withdrawn"), shared, Match(scope, "accepted", True)))
+        lookup, deliver = Mock(return_value=view), Mock(return_value=True)
+        host = Host(self.root, scope, 7, lookup, deliver)
+
+        def request(caller):
+            return wl.receipt(store, caller, ("export",), 2)
+
+        self.assertEqual(request(host)["global_matches"], 0)
+        deliver.assert_called_once_with(view, (4,))
+        deliver.reset_mock()
+        granted = replace(host, allow_global=True)
+        answer = request(granted)
+        self.assertEqual((answer["scope"], answer["matches"], answer["global_matches"]), (scope, 2, 1))
+        deliver.assert_called_once_with(view, (3, 4))
+        self.assertIs(deliver.call_args.args[0].matches[3], shared)
+        self.assertEqual(shared.scope, "global")
+        lookup.reset_mock()
+        deliver.reset_mock()
+        self.assertEqual(request(replace(granted, grant=""))["status"], "no-grant")
+        self.assertEqual(request(replace(granted, grant="global"))["status"], "wrong-scope")
+        self.assertEqual(request(replace(granted, root=self.root.parent))["status"], "wrong-scope")
+        lookup.assert_not_called()
+        deliver.assert_not_called()
+
     def test_start_and_status_with_synthetic_host_do_not_publish_private_content(self):
         scope = "coppermine"
         (self.files.parent / "scope.json").write_bytes(wl.encode({"schema_version": 1, "scope": scope}))
@@ -179,7 +210,7 @@ class LearningTest(unittest.TestCase):
                                     published_utc=data.published.isoformat(), expires_utc=data.expires.isoformat()))
         lookup.assert_called_once_with(scope, ())
         deliver.assert_not_called()
-        self.assertEqual(run("start", "export", "--limit", "1"), dict(meta, matches=1))
+        self.assertEqual(run("start", "export", "--limit", "1"), dict(meta, matches=1, global_matches=0))
         lookup.assert_called_with(scope, ("export",))
         deliver.assert_called_once_with(data, (6,))
         deliver.reset_mock()
