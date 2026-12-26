@@ -14,11 +14,14 @@ World seed 484245, Normal, Survival, empty offhands, standard playtest equipment
 scenarios=tools/mcbotty/scenarios
 clients=(--alpha runs/qa-client-astra --bravo runs/qa-client-bravo --server runs/qa-server-belts)
 python3 "$scenarios/refinery_two_players.py" "${clients[@]}" --evidence evidence/direct take carry leave
+# The old build exits nonzero for the right-drag mismatch. Check report.json before continuing.
 python3 "$scenarios/belt_lower_drag.py" "${clients[@]}" --evidence evidence/lower
 # Retrieve the two test stacks, verify both totals, then remove those markers.
 python3 "$scenarios/refinery_two_players.py" "${clients[@]}" --evidence evidence/delay --rtt-ms 200 take carry
 # The relay disconnects both clients. Rejoin directly for JEI.
 python3 "$scenarios/belt_jei_mixed.py" --game-dir runs/qa-client-astra --server runs/qa-server-belts --evidence evidence/jei
+# With the empty refinery at (3, -60, 3), check the mechanical category separately.
+python3 "$scenarios/refinery_jei_grid.py" --game-dir runs/qa-client-astra --server runs/qa-server-belts --evidence evidence/wheel
 ```
 
 ## A shared refinery
