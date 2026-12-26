@@ -49,7 +49,8 @@ FRAME_SETS = {"minecraft:item/clock": 64, "minecraft:item/compass": 32, "minecra
 # painting; each later sheet starts from its predecessor's last two frames and the first frame, and the last closes the
 # loop. Each frame is its own master, TEXTURE@NN; pack stacks them as the game's strip. The pilot pair first; fire_1
 # with fire_0, since a burning block shows both and a painted one beside the game's would clash.
-FRAME_SHEETS = {"minecraft:block/water_still", "minecraft:block/fire_0", "minecraft:block/fire_1"}
+FRAME_SHEETS = {"minecraft:block/water_still", "minecraft:block/fire_0", "minecraft:block/fire_1",
+                "minecraft:block/nether_portal", "minecraft:block/kelp"}  # the animated pilot (Dec 26)
 FRAME_SHEET = {"grid": "4x3", "canvas": "1536x1024", "overlap": 2}
 # Animated machine faces whose first frame is the painted idle face: a drum's flutes scroll under the face's fixed
 # shading. Each frame is that painting rolled by the game's scroll, its colour then moved where the game's frame still
