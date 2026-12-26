@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/horse/horse_brown"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0047,
+    "grid": 1.85,
+    "magenta": 0.0
+  },
+  "job": "3518a5f8bf6d4c84d2f2f6f3aa673b12392a87565932407e3c1bc8451e706a75",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/armor/horse_armor_gold from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/armor/horse_armor_gold",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "debb3858ff0370b0f6333634355cec3e815e8662eaa85d4e1c55c55bcb6a5572",
+  "resource": "minecraft:entity/horse/armor/horse_armor_gold",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_gold.json",
+      "2bff295c56a226a993c66ef789dab008e5327b861e94462ea56d95c93a96f986"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_gold.json",
+      "dd3ab22110ecd49ba2f752b069cabbfc60ef027bd74181f17cf98ba57585fba1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_gold.json",
+      "7ef83b109698384f217ffb1249ef993a4a4a6582a21803512ffc8805f9e39a1c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_gold.json",
+      "4d66533dd11fc002a9863bb285dc340964970a9c59f233aa20aaf007dccb1866"
+    ]
+  ],
+  "saved": "2026-12-25T03:24:07",
+  "sha256": "756ee825f65a80bbe163cf2c306906dddd07007f824e7e65f08734020e91e2ed",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/armor/horse_armor_gold",
+  "tint": false,
+  "wrap": false
+}

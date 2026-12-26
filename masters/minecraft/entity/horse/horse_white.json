@@ -1,0 +1,214 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.003,
+    "face": {
+      "head": [
+        -0.066,
+        0.04,
+        -2,
+        0
+      ]
+    },
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "job": "8b8b57add249986173a5048b8eb74c33cec99da029c3c5b28d3b47ed371b2819",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/horse_white from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/horse_white",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "4370123206b4fded3120c66bb16e77bec661f4912034179b6863eb7e39dd4d35",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "white horse head top",
+          [
+            7,
+            13,
+            13,
+            20
+          ],
+          [
+            31,
+            15,
+            193,
+            225
+          ]
+        ],
+        [
+          "white horse head right",
+          [
+            0,
+            20,
+            7,
+            25
+          ],
+          [
+            271,
+            47,
+            225,
+            161
+          ]
+        ],
+        [
+          "white horse head front",
+          [
+            7,
+            20,
+            13,
+            25
+          ],
+          [
+            527,
+            34,
+            225,
+            188
+          ]
+        ],
+        [
+          "white horse head left",
+          [
+            13,
+            20,
+            20,
+            25
+          ],
+          [
+            783,
+            47,
+            225,
+            161
+          ]
+        ],
+        [
+          "white horse upper mouth top",
+          [
+            5,
+            25,
+            9,
+            30
+          ],
+          [
+            38,
+            271,
+            180,
+            225
+          ]
+        ],
+        [
+          "white horse upper mouth right",
+          [
+            0,
+            30,
+            5,
+            35
+          ],
+          [
+            271,
+            271,
+            225,
+            225
+          ]
+        ],
+        [
+          "white horse upper mouth front",
+          [
+            5,
+            30,
+            9,
+            35
+          ],
+          [
+            550,
+            271,
+            180,
+            225
+          ]
+        ],
+        [
+          "white horse upper mouth left",
+          [
+            9,
+            30,
+            14,
+            35
+          ],
+          [
+            783,
+            271,
+            225,
+            225
+          ]
+        ]
+      ],
+      "job": "a690110998c2dbd85d87a324534175513dbdb43ec14eb9d9aff044e7947bdd08",
+      "mask": "bef75471ab025fddb83dd6b56b2cd9bbac6c8d82f5ea5d5601db218c564f76ea",
+      "spec": "horse-tack-4",
+      "time": "2026-12-25T09:13:33",
+      "words": "Each horse's head is a block (head) with a shorter muzzle block (upper mouth) below its front. Its ears are separate small boxes standing on top of the head, and its halter and bridle are separate pieces the game draws only when it is saddled. In the selected texels paint that horse's own bare head: its coat colour, markings, fur and lighting continuing from the unselected parts, with no leather strap, browband, cheek strap, noseband, buckle, ring, bit or metal anywhere, and no ear shapes on the head top (a lock of its mane may fall over the forehead). The upper mouth front keeps two soft nostrils above the lips. Keep each horse's eyes exactly where they are."
+    }
+  ],
+  "resource": "minecraft:entity/horse/horse_white",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/horse_white.json",
+      "2cd4ad47d8491dc75dc43b18f9cb0edccf8205c9de3dd67abb87edfa55b8f47b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/horse_white.json",
+      "969a1d0fcc723584b855c146442015470ef00b2a0b0e35318a4ac3b0cba9d15a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/horse_white.json",
+      "424c28dffb34f719b7d04c41991bd4ceed6dcc21a32629969ad81609a66d3d05"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/horse_white.json",
+      "bc29ea83065ef2dae7800a328d2525c99182b58f931edbb270fc47bf32577b2c"
+    ]
+  ],
+  "saved": "2026-12-25T09:13:34",
+  "sha256": "baf6ce40718ec372e27f9a397d20e737895d30490c89f051940df98fd10783fd",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/horse_white",
+  "tint": false,
+  "wrap": false
+}

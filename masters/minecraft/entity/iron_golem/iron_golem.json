@@ -1,0 +1,37 @@
+{
+  "alpha": true,
+  "anchors": [
+    "create:block/andesite_casing",
+    "minecraft:block/stone"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "magenta": 0.0
+  },
+  "job": "50acd82af7487db1e28bbbc2150eb9b0ada4ba5568c12d36bab3b3776ed9a0c8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/iron_golem/iron_golem from minecraft_1.21.1_client.jar",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "pilot-scene-characters.json",
+  "prompt_sha256": "95b10bbebae606deac57123e802bb7cc93c8bf5b1580db22a6b09320dbaf753c",
+  "resource": "minecraft:entity/iron_golem/iron_golem",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas-v1.json",
+      "b5b64b96c14c55f1a4253f18cb32d577f3731c078386231a4dfd284bd21efd58"
+    ]
+  ],
+  "saved": "2026-12-23T08:28:15",
+  "sha256": "520d0ea1fd2ba892782e44bc763a05befa6bc587df4ce5ed6ac58f394a598cf7",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas-v1",
+  "target": "minecraft:entity/iron_golem/iron_golem",
+  "tint": false,
+  "wrap": false
+}

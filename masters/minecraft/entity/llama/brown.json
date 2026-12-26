@@ -1,0 +1,134 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0024,
+    "face": {
+      "head": [
+        0.941,
+        0.941,
+        0,
+        0
+      ],
+      "head 2": [
+        0.912,
+        0.912,
+        0,
+        0
+      ]
+    },
+    "magenta": 0.0
+  },
+  "job": "da19457eee8cd63d778ce7c2d601b633a421df7e9a7dca16484f70ef5aef0233",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/llama/brown from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/llama/brown",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "f6a55aab9bdf7ef8a987f1d5498935b161413f20d9329b4862ae0e4b5ea97da5",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "brown llama head 2 top",
+          [
+            6,
+            14,
+            14,
+            20
+          ],
+          [
+            624,
+            646,
+            180,
+            135
+          ]
+        ],
+        [
+          "brown llama head 2 front",
+          [
+            6,
+            20,
+            14,
+            38
+          ],
+          [
+            878,
+            624,
+            80,
+            180
+          ]
+        ]
+      ],
+      "job": "a91b43f89ecbbf7b06c1a467557c77d8315603a2ee9c45af14a25eb8afc887e2",
+      "mask": "806c1560c98e402286f9a6dbefffab78de321dd6aab2e06f3e926f9b8535d1fa",
+      "spec": "llama-snouts",
+      "time": "2026-12-25T09:10:12",
+      "words": "Each llama's head is built from boxes: a long muzzle block (llama head) jutting forward from the top of a tall head-and-neck block (llama head 2). Its ears are separate small boxes on top of the tall block and its eyes are painted on the front of the tall block beside the muzzle (llama head 2 front, which stays as it is). In each llama's head top, head bottom, head right and head left cell, paint plain llama fur along the muzzle in that llama's own coat colour and lighting: no ear, inner-ear pink, eye or eyelash. Only the muzzle's front end (llama head front, unchanged) carries the nose and mouth. In the brown llama head 2 top cell paint the top of its head block as plain brown fur with no ears."
+    }
+  ],
+  "resource": "minecraft:entity/llama/brown",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/llama/brown.json",
+      "a7b43fb506507095c3ed626c150bb6d062fbc0878b2afcd785ae7de22af3cd6d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/llama/brown.json",
+      "5f7133eb79294caf5e0e70c341f053d68f8d447c08e0a482cdf15b744036df48"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/llama/brown.json",
+      "172edc201d8b77e5e808f760815b935b0a949a1432c9ad761a9f76080ba3b26b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/llama/brown.json",
+      "144595edef9bb34a45ab3cc5d0d9b1c034140683824cf1181164620e292ea9bd"
+    ]
+  ],
+  "saved": "2026-12-25T09:10:12",
+  "sha256": "658f265418c7711c41fdf8b5811eabbe7c91f1173ccc9ce0fc5101be1633df58",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/llama/brown",
+  "tint": false,
+  "wrap": false
+}

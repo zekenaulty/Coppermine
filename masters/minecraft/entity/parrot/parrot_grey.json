@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.006,
+    "grid": 1.35,
+    "magenta": 0.0
+  },
+  "job": "06c4832e5206a3b1f47bebe3d84ea52ec8575beb7d1a2208f530ba62f5f27c38",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/parrot/parrot_grey from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/parrot/parrot_grey",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "7c183a442952add2435fe06e37d10adec105e67b411f95f5827c028593f77a75",
+  "resource": "minecraft:entity/parrot/parrot_grey",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/feathers.json",
+      "b047852834d81c63d2127b1c62ba5b3dcfb4a005fb3fc6c6343189e7ef55d8e2"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/parrot/parrot_grey.json",
+      "3aa7ebc1477fdf889eba2f5c39f68fe195eae2c478b906b27ae5487387bc34c8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/parrot/parrot_grey.json",
+      "98791038f58c7a65081d7056c648244cabe2ab1b8b60e368611026ff36bf89cd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/parrot/parrot_grey.json",
+      "4606559bab363d31009a096bb3a87f5b1a847e5c07debb96082f8913235a7872"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/parrot/parrot_grey.json",
+      "c4fd431cc50968207534b8256b0c38d942bb351c852f1b317fff565d118f9f82"
+    ]
+  ],
+  "saved": "2026-12-25T03:58:50",
+  "sha256": "c98768d99e300e791e75e5896eb34c86284638ac0eac6783d48fb82973d4abe2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/parrot/parrot_grey",
+  "tint": false,
+  "wrap": false
+}

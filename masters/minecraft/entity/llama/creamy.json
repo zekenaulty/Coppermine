@@ -1,0 +1,249 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "face": {
+      "head": [
+        0.603,
+        0.603,
+        0,
+        0
+      ],
+      "head 2": [
+        0.808,
+        0.808,
+        0,
+        0
+      ],
+      "head 3 + head 4": [
+        0.565,
+        0.565,
+        0,
+        0
+      ]
+    },
+    "magenta": 0.0
+  },
+  "job": "459eaf376010d04826afdee11e26ede90c0c29c029bb422df867c4bbb202ae18",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/llama/creamy from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/llama/creamy",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "ab8e2b066596bd333e5af858b7fcd90660ba73c6cdc73b6db51ac31e9b0c4978",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "creamy llama head top",
+          [
+            9,
+            0,
+            13,
+            9
+          ],
+          [
+            62,
+            12,
+            80,
+            180
+          ]
+        ],
+        [
+          "creamy llama head bottom",
+          [
+            13,
+            0,
+            17,
+            9
+          ],
+          [
+            266,
+            12,
+            80,
+            180
+          ]
+        ],
+        [
+          "creamy llama head right",
+          [
+            0,
+            9,
+            9,
+            13
+          ],
+          [
+            420,
+            62,
+            180,
+            80
+          ]
+        ],
+        [
+          "creamy llama head front",
+          [
+            9,
+            9,
+            13,
+            13
+          ],
+          [
+            624,
+            12,
+            180,
+            180
+          ]
+        ],
+        [
+          "creamy llama head left",
+          [
+            13,
+            9,
+            22,
+            13
+          ],
+          [
+            828,
+            62,
+            180,
+            80
+          ]
+        ],
+        [
+          "creamy llama head 2 front",
+          [
+            6,
+            20,
+            14,
+            38
+          ],
+          [
+            62,
+            216,
+            80,
+            180
+          ]
+        ]
+      ],
+      "job": "a91b43f89ecbbf7b06c1a467557c77d8315603a2ee9c45af14a25eb8afc887e2",
+      "mask": "fda41be8e4174161cf090705329c52dc56aaf20e7587c43c88a4e7248997e4fb",
+      "spec": "llama-snouts",
+      "time": "2026-12-25T09:10:10",
+      "words": "Each llama's head is built from boxes: a long muzzle block (llama head) jutting forward from the top of a tall head-and-neck block (llama head 2). Its ears are separate small boxes on top of the tall block and its eyes are painted on the front of the tall block beside the muzzle (llama head 2 front, which stays as it is). In each llama's head top, head bottom, head right and head left cell, paint plain llama fur along the muzzle in that llama's own coat colour and lighting: no ear, inner-ear pink, eye or eyelash. Only the muzzle's front end (llama head front, unchanged) carries the nose and mouth. In the brown llama head 2 top cell paint the top of its head block as plain brown fur with no ears."
+    },
+    {
+      "cells": [
+        [
+          "creamy llama head top",
+          [
+            9,
+            0,
+            13,
+            9
+          ],
+          [
+            104,
+            20,
+            133,
+            300
+          ]
+        ],
+        [
+          "creamy llama head bottom",
+          [
+            13,
+            0,
+            17,
+            9
+          ],
+          [
+            445,
+            20,
+            133,
+            300
+          ]
+        ],
+        [
+          "creamy llama head right",
+          [
+            0,
+            9,
+            9,
+            13
+          ],
+          [
+            702,
+            104,
+            300,
+            133
+          ]
+        ]
+      ],
+      "job": "9443f069e1fdcc128276b91b194ecbc6ea4e5ec6e8b1ff0e370c1ddfe7235cb1",
+      "mask": "79e8159bea0f892f602b1ba4bab3e3655cf8f71ea4ac6d84e2ef27be5fc96f82",
+      "spec": "llama-muzzle-strips",
+      "time": "2026-12-25T09:17:56",
+      "words": "Each llama head top and llama head bottom cell is one long narrow strip: the upper side or the underside of that llama's muzzle, seen straight on. Fill each strip with plain, even llama fur in that llama's own coat colour, the strands running along the strip's length from one end to the other, lit like its head right cell, the same fur from edge to edge."
+    }
+  ],
+  "resource": "minecraft:entity/llama/creamy",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/llama/creamy.json",
+      "6a0ff7e970c6e2731637113489e8057106197d18ca7d31024846859f3f27992d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/llama/creamy.json",
+      "9d955508f3e2746258bd6b0439d5b1981da8ce1a9e41b0ee4dceabeca644b23f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/llama/creamy.json",
+      "b40b003e8cebce4c839a57c2f2b033621bd8f3d83c7345dbeac459f16c54eff6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/llama/creamy.json",
+      "1beed2fd598c6d6694abd35e9fa19c3beb5678dcc5aca34cbaaa4acebd915994"
+    ]
+  ],
+  "saved": "2026-12-25T09:17:56",
+  "sha256": "59fc989a98c12da1046ac25f73a49c7418500aad929342b981f84561a77754f4",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/llama/creamy",
+  "tint": false,
+  "wrap": false
+}

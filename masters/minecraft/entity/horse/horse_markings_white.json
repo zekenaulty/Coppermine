@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/horse/horse_brown"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "job": "463a0aebcc5d1256dda7fac8304fb10e3b2a9b0d5c70773ea0f5f58bfa0a0d2e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/horse_markings_white from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/horse_markings_white",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "6e83ff2ca7032d5d2071afaaa11d250770423d122fdbb514c2ca361fa23694a7",
+  "resource": "minecraft:entity/horse/horse_markings_white",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/horse_markings_white.json",
+      "4683c086ba086a40447d8773d4b125d4c23051d8af28411f73cf2d9b025cfd38"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/horse_markings_white.json",
+      "78e434e33199ce294e7a51f04bae9e98c8a064e7ff0c34ec28be3e930e4298fa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/horse_markings_white.json",
+      "bdcbfe0f0750af42fdf33cc45700aaf4ca297aca5d0820edfd463d5b2d349d54"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/horse_markings_white.json",
+      "9d236c5ba73a74b05e69a76f3421b818a44b1e6c5729efdfaa32cb21c3852a36"
+    ]
+  ],
+  "saved": "2026-12-25T03:25:51",
+  "sha256": "0a988927c4bae6bbe2592b912f84552b0b2ef3ad88e364490050a0734957c96c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/horse_markings_white",
+  "tint": false,
+  "wrap": false
+}

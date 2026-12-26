@@ -1,0 +1,219 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "face": {
+      "head": [
+        0.127,
+        0.694,
+        2,
+        0
+      ]
+    },
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "job": "18c488e3628761da735adcca384d0f52f9ffbd585a606bbaee298a9ddeed07a0",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/horse_chestnut from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/horse_chestnut",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "670c881396803e747481cf0c367bf99e5228bf54970a0b9bbfa6675dbfddd715",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "chestnut horse head top",
+          [
+            7,
+            13,
+            13,
+            20
+          ],
+          [
+            31,
+            15,
+            193,
+            225
+          ]
+        ],
+        [
+          "chestnut horse head right",
+          [
+            0,
+            20,
+            7,
+            25
+          ],
+          [
+            271,
+            47,
+            225,
+            161
+          ]
+        ],
+        [
+          "chestnut horse head front",
+          [
+            7,
+            20,
+            13,
+            25
+          ],
+          [
+            527,
+            34,
+            225,
+            188
+          ]
+        ],
+        [
+          "chestnut horse head left",
+          [
+            13,
+            20,
+            20,
+            25
+          ],
+          [
+            783,
+            47,
+            225,
+            161
+          ]
+        ],
+        [
+          "chestnut horse upper mouth top",
+          [
+            5,
+            25,
+            9,
+            30
+          ],
+          [
+            38,
+            271,
+            180,
+            225
+          ]
+        ],
+        [
+          "chestnut horse upper mouth right",
+          [
+            0,
+            30,
+            5,
+            35
+          ],
+          [
+            271,
+            271,
+            225,
+            225
+          ]
+        ],
+        [
+          "chestnut horse upper mouth front",
+          [
+            5,
+            30,
+            9,
+            35
+          ],
+          [
+            550,
+            271,
+            180,
+            225
+          ]
+        ],
+        [
+          "chestnut horse upper mouth left",
+          [
+            9,
+            30,
+            14,
+            35
+          ],
+          [
+            783,
+            271,
+            225,
+            225
+          ]
+        ]
+      ],
+      "job": "ba8845af9f999646f6dd8145c3aebd3dada2b58f1d7b915a5c0545bf280932d1",
+      "mask": "bef75471ab025fddb83dd6b56b2cd9bbac6c8d82f5ea5d5601db218c564f76ea",
+      "spec": "horse-tack-2",
+      "time": "2026-12-25T09:11:52",
+      "words": "Each horse's head is a block (head) with a shorter muzzle block (upper mouth) below its front. Its ears are separate small boxes standing on top of the head, and its halter and bridle are separate pieces the game draws only when it is saddled. In the selected texels paint that horse's own bare head: its coat colour, markings, fur and lighting continuing from the unselected parts, with no leather strap, browband, cheek strap, noseband, buckle, ring, bit or metal anywhere, and no ear shapes on the head top (a lock of its mane may fall over the forehead). The upper mouth front keeps two soft nostrils above the lips. Keep each horse's eyes exactly where they are."
+    }
+  ],
+  "resource": "minecraft:entity/horse/horse_chestnut",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/horse_chestnut.json",
+      "fdf04f9d91ab06e48d3cb7984263dd9e73acb7ab7e428f68a52d921ab60d00c5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/horse_chestnut.json",
+      "45de013010c51fc696fa624e313e42e116397560fff429bc0f0fd7f0c21d5382"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/horse_chestnut.json",
+      "661f6c7a0e87194ef105f060a9313cd7dbd64093579a4d0294d11efa39457647"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/horse_chestnut.json",
+      "14c60109b432c39162c7eea149bbbddb8358ddbed036de2d426e487d4c907098"
+    ]
+  ],
+  "saved": "2026-12-25T09:11:53",
+  "sha256": "a01c2b40f95d3217690390460feae80f8e14994a751a85a12860e5930342b2a2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/horse_chestnut",
+  "tint": false,
+  "wrap": false
+}

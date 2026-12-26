@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/horse/horse_brown"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0322,
+    "grid": 1.45,
+    "magenta": 0.0
+  },
+  "job": "36f9b189de9625da0bd7da11b51a27b0d3e553e5022bf7aa7e4f71c3cb5df4ec",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/armor/horse_armor_diamond from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/armor/horse_armor_diamond",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "04d0ac894a6d9c5923108fe7c4ac701a4f9c997869bb77065ca786f95b0efe8b",
+  "resource": "minecraft:entity/horse/armor/horse_armor_diamond",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_diamond.json",
+      "c272c5f6d69da779eb1c88344d85dc7d9757652ed8762561a9ae856da702b089"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_diamond.json",
+      "fbda2019f58d126bcabeb13ee5b5f553176a4717d726aad9b82731e5fbcf8de9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_diamond.json",
+      "995664e8159f917ad479d7df96465c9aa217898d083f9f40e90dcbb76fc944d3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/armor/horse_armor_diamond.json",
+      "c2ca5afe1fb5d95339f7be360b2b66883f30c6da2b83a0642ce1c03a59767f71"
+    ]
+  ],
+  "saved": "2026-12-25T03:23:44",
+  "sha256": "1f23fd9317397e9b282f4d825068563fa801b345cad3b27fd026fceb9e8e0041",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/armor/horse_armor_diamond",
+  "tint": false,
+  "wrap": false
+}

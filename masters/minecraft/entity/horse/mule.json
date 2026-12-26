@@ -1,0 +1,219 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0068,
+    "face": {
+      "head": [
+        0.82,
+        0.82,
+        0,
+        0
+      ]
+    },
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "job": "17ba80460ed6603833b3961daa5a4afd7d974449332a3499acd46d9d3e9fc41d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/mule from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/mule",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "04ab00b3a8466883ca627261de82d097ddfda885010da5a012e113b3b008b145",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "mule head top",
+          [
+            7,
+            13,
+            13,
+            20
+          ],
+          [
+            42,
+            20,
+            257,
+            300
+          ]
+        ],
+        [
+          "mule head right",
+          [
+            0,
+            20,
+            7,
+            25
+          ],
+          [
+            361,
+            63,
+            300,
+            214
+          ]
+        ],
+        [
+          "mule head front",
+          [
+            7,
+            20,
+            13,
+            25
+          ],
+          [
+            702,
+            45,
+            300,
+            250
+          ]
+        ],
+        [
+          "mule head left",
+          [
+            13,
+            20,
+            20,
+            25
+          ],
+          [
+            20,
+            404,
+            300,
+            214
+          ]
+        ],
+        [
+          "mule upper mouth top",
+          [
+            5,
+            25,
+            9,
+            30
+          ],
+          [
+            391,
+            361,
+            240,
+            300
+          ]
+        ],
+        [
+          "mule upper mouth right",
+          [
+            0,
+            30,
+            5,
+            35
+          ],
+          [
+            702,
+            361,
+            300,
+            300
+          ]
+        ],
+        [
+          "mule upper mouth front",
+          [
+            5,
+            30,
+            9,
+            35
+          ],
+          [
+            50,
+            702,
+            240,
+            300
+          ]
+        ],
+        [
+          "mule upper mouth left",
+          [
+            9,
+            30,
+            14,
+            35
+          ],
+          [
+            361,
+            702,
+            300,
+            300
+          ]
+        ]
+      ],
+      "job": "efab4888a07ac4861e3f9512b7da91a137ef86dbcd3f91f6b8e35b3334f51585",
+      "mask": "bef75471ab025fddb83dd6b56b2cd9bbac6c8d82f5ea5d5601db218c564f76ea",
+      "spec": "horse-tack-6",
+      "time": "2026-12-25T09:15:18",
+      "words": "Each horse's head is a block (head) with a shorter muzzle block (upper mouth) below its front. Its ears are separate small boxes standing on top of the head, and its halter and bridle are separate pieces the game draws only when it is saddled. In the selected texels paint that horse's own bare head: its coat colour, markings, fur and lighting continuing from the unselected parts, with no leather strap, browband, cheek strap, noseband, buckle, ring, bit or metal anywhere, and no ear shapes on the head top (a lock of its mane may fall over the forehead). The upper mouth front keeps two soft nostrils above the lips. Keep each horse's eyes exactly where they are."
+    }
+  ],
+  "resource": "minecraft:entity/horse/mule",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/mule.json",
+      "7730e3ddf80f049b5ff57b4a21dccd1d743267faa01b2cd1d4d8400d91a302eb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/mule.json",
+      "ee8bd9b393b285f2eeef5878ec40533b34513b0345fd48fcd0e0cbe0b31a9266"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/mule.json",
+      "9f7bd80b942e62b7e1db02a1f1eab1d21b2168f4b54fa4f36446aeb299414952"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/mule.json",
+      "fc9318b56cb700e8dc1928d446e4b7d080497361d1344296eec1eea49a07aaa1"
+    ]
+  ],
+  "saved": "2026-12-25T09:15:18",
+  "sha256": "917aac98c92e437d9fea07cc0aef92992c01aacadc4d5797503257fd976b961e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/mule",
+  "tint": false,
+  "wrap": false
+}

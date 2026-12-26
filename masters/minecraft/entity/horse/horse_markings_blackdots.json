@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/horse/horse_brown"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "5ce3aff3ae425bb6663759884a789551b5dcba38008d017ffed9921fc2e02c48",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/horse/horse_markings_blackdots from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/horse/horse_markings_blackdots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "c71bee23769c5d27f3e010fd05270991f1179af5c43ad59be6f3c22295f04ab8",
+  "resource": "minecraft:entity/horse/horse_markings_blackdots",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/horse/horse_markings_blackdots.json",
+      "98c6a0b237b223b5fd42a27042f68126982ae4b5290e980e03029126e6ef403b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/horse/horse_markings_blackdots.json",
+      "b42ec559c1ec95896c71e44bc2df4860f62ad9882b127038f6ca28e95e52bac7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/horse/horse_markings_blackdots.json",
+      "ca10b79cded6bff3b3ad3e189cd7250675428c9939f6cab0e72b5b918ac6a7fd"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/horse/horse_markings_blackdots.json",
+      "4040df1eae8944aca2cff4b93b359a2e07418179222bf0182b1e53a80feb49d9"
+    ]
+  ],
+  "saved": "2026-12-25T03:25:34",
+  "sha256": "3d909c698a6e62bd1f3178582f61be09ecb8f1ea319b0b8c64ae990f57e333c4",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/horse/horse_markings_blackdots",
+  "tint": false,
+  "wrap": false
+}

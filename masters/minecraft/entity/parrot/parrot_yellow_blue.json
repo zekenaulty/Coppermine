@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0157,
+    "grid": 1.49,
+    "magenta": 0.0
+  },
+  "job": "f29433151b4fd4c9cdcbd2c0bf4b6224989537eab4383e931cbf1a37f8c110e3",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/parrot/parrot_yellow_blue from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/parrot/parrot_yellow_blue",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "63f21a94c781a27e121a87252220f776adcb264db1b447ca56d9cc4696f0975e",
+  "resource": "minecraft:entity/parrot/parrot_yellow_blue",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/feathers.json",
+      "b047852834d81c63d2127b1c62ba5b3dcfb4a005fb3fc6c6343189e7ef55d8e2"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/parrot/parrot_yellow_blue.json",
+      "d33ce418c3886fffb0e7e11ed01a2e7bf8ad87725d97e6ac1878a03d1cdc5a25"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/parrot/parrot_yellow_blue.json",
+      "22d112d9079c6569dcd68212911ea149b2cacaadeaf70de600e8039ed79ba7c0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/parrot/parrot_yellow_blue.json",
+      "7031168d7a184824bdccd1c02bf642ef7bf16ee9a4d060e90b2a929668e20530"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/parrot/parrot_yellow_blue.json",
+      "e4e44a0acf1966ca82fa05ab1f5b2f30f56998f9963222f3fb83e0a7a1a08018"
+    ]
+  ],
+  "saved": "2026-12-25T03:59:12",
+  "sha256": "a77c3d533b632249d0f47208699e025b37bd187c37ca2ed3e0399abd7245f619",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/parrot/parrot_yellow_blue",
+  "tint": false,
+  "wrap": false
+}

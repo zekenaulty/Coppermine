@@ -1,0 +1,76 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/llama/creamy"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "magenta": 0.0
+  },
+  "job": "96e4f74f8db6e71b70ce4f522b0ee89b1036536e72d86603382f5fc705cfd415",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/llama/decor/trader_llama from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/llama/decor/trader_llama",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "3d0327398cc1fd5be97e54f0b993d0b8fc297dc903b6c1872fa86c30b4788b78",
+  "resource": "minecraft:entity/llama/decor/trader_llama",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/llama/decor/trader_llama.json",
+      "41de1546a61ce2f15c614a427d656a5786e5cf3c6db20165639a5287fb783842"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/llama/decor/trader_llama.json",
+      "9ad0d4330c4e2de4b76025235642ac45f07de1b12762714e525de8343b91f818"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/llama/decor/trader_llama.json",
+      "c757dd0a6a6349b07b887a773f5d6f4302f643681f2f25a285ee0f7f7f45e903"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/llama/decor/trader_llama.json",
+      "3eb21a32f0ffa9eda16fb9a1aeabedc008251815976c0e948aec6f613b17a719"
+    ]
+  ],
+  "saved": "2026-12-25T03:27:12",
+  "sha256": "46f6074e7cf476664124da7dd5f707b766dbe12961cb62397400d3a748a1b5d1",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/llama/decor/trader_llama",
+  "tint": false,
+  "wrap": false
+}
