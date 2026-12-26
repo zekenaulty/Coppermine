@@ -49,7 +49,7 @@ def _count(text, item, key="count"):
     """Only plain stacks are seeded. Reject unfamiliar or truncated stack layouts."""
     needle = f'id: "{item}"'
     entries = [s for s in re.findall(r"\{[^{}]*\}", text) if needle in s]
-    amounts = [re.search(rf"\b{key}: (\d+)\b", s) for s in entries]
+    amounts = [re.search(rf"\b{key}: (\d+)(?=[,}}])", s) for s in entries]
     _require(len(entries) == text.count(needle) and all(amounts), f"unreadable {item} in {text}")
     return sum(int(match[1]) for match in amounts)
 
@@ -58,7 +58,7 @@ def _sample(text, portable):
     """One server snapshot covers the tray, paid kiln bay, products and stock."""
     expected = PORTABLE if portable else STATIONARY
     _require(text.startswith("{") and text.endswith("}"), f"incomplete snapshot {text}")
-    _require(_count(text, MILL) == 1 and "Rpm: 16" in text, f"engine missing or changed {text}")
+    _require(_count(text, MILL) == 1 and re.search(r"\bRpm: 16(?=[,}])", text), f"engine missing or changed {text}")
     for fluid in ("water", "lava"):
         _require(_count(text, "minecraft:" + fluid, "amount") == 1000, f"lost {fluid}: {text}")
     row = {"raw": _count(text, RAW), "dried": _count(text, DONE), "rpm": 16, "mills": 1,

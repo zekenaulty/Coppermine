@@ -103,7 +103,10 @@ To exercise the fix on a staged digest, start the following two preparations con
 a=$!
 ./gradlew --offline -Pcoppermine -PcopperPlay="$digest" -PqaClient=bravo -PqaUser=QA_Bravo -PqaHeap=3320M prepareClientRun &
 b=$!
-wait "$a" && wait "$b"
+result=0
+wait "$a" || result=1
+wait "$b" || result=1
+if [ "$result" -ne 0 ]; then exit "$result"; fi
 for name in astra bravo; do
     dir=build/copper-play-qa-client-$name/moddev
     grep -A1 -- --username "$dir/clientRunProgramArgs.txt"

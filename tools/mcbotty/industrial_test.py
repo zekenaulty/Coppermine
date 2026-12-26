@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scenarios"))
 import industrial_line as line  # noqa: E402
+import industrial_portable as portable  # noqa: E402
 import industrial_wheels as wheels  # noqa: E402
 
 
@@ -43,6 +44,18 @@ class IronTest(unittest.TestCase):
                 'Water: {id: "minecraft:water", amount: 1000}, '
                 'WaterEngines: {Mills: [{id: "coppermine:industrial_heavy_water_mill", count: 1}]}}}')
         self.assertEqual(line.stocks(data), {})
+
+
+class PortableTest(unittest.TestCase):
+    def test_engine_speed_must_match_the_full_value(self):
+        tray = ('{WaterEngines: {Rpm: 16, Mills: [{id: "coppermine:industrial_heavy_water_mill", count: 1}]}, '
+                'Water: {Fluid: {id: "minecraft:water", amount: 1000}}, '
+                'Lava: {Fluid: {id: "minecraft:lava", amount: 1000}}, '
+                'TrayIn: {Items: [{id: "minecraft:kelp", count: 29}]}}')
+        self.assertEqual(portable._sample(tray, False)["rpm"], 16)
+        for changed in (tray.replace("Rpm: 16", "Rpm: 160"), tray.replace("count: 29", "count: 29.5")):
+            with self.assertRaises(RuntimeError):
+                portable._sample(changed, False)
 
 
 class WheelsTest(unittest.TestCase):
