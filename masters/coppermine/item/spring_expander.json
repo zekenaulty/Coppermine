@@ -1,0 +1,100 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "bbcedf73ced667bd37a2ef393e80d0a75153f65195c8f5a12ebcb0d9e53c8cbd",
+  "checks": {
+    "dark_intrusion": 0.0726,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "f616c0086a04753246cfbe8ed653fd8db4876a40f12becab8c7d5663dc1b6af9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/spring_expander from coppermine",
+  "object": "coppermine:item/spring_expander",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d0a3832708b6af68689aa7d9361e6b89ae48f4e9b12fbfd77e0630522eb1a5e2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/spring_expander",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/spring_expander.json",
+      "cf3f3c5902bc732b79ed45ef7f9c0a424ce94f7e4a7d9fb82c1c67a46fdad1e2"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/spring_expander.json",
+      "766dff8b5576652f61c8bca85124643a4a61b387d3e77f50df14e41a443e62c6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/spring_expander.json",
+      "73ab4b6ea5797286c8421cd01c497bd59af76dcd3eae0719ec955fdb0d885480"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/spring_expander.json",
+      "af8372f9d46c9b44c405d2ae5b199b2725705e5fd58beeacb94a27e4b5d4fc80"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:09",
+  "sha256": "7ad12db10f287a308054bcf550c7167d6ac3ea3a610a46551f96c01d4c8dd13a",
+  "sheet": "coppermine-item-items.tools-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/spring_expander",
+  "tint": false,
+  "wrap": false
+}

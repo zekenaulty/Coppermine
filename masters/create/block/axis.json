@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "3a17b102238af75fcd8a4bd29c5e319b40878ac789d678ecc19f42758fcae10d",
+  "checks": {
+    "dark_intrusion": 0.0191,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4906fb7a9be87404fb2923f22052d7449f45cdd119db3a572a5ebe0190435aa8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/axis from create-1.21.1-6.0.10.jar",
+  "object": "create:block/axis",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "44c1eb66b42e467d4b6bbaac22bcc87dbe46342cc2d4ec6991f8b40c0cb3baec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/axis",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/axis.json",
+      "a4a97842d28dda6666670251805993bb282fd0b04942aa20317a9f9b6e853501"
+    ],
+    [
+      "face",
+      "descriptions/create/block/axis.json",
+      "4ddc4a587336b9e26ce68454d6a2230997edaa557d1402edf35597eb022f9381"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/axis.json",
+      "5c26d662bedc023f2819ab892d2a74562d51fca7723924f410544974fcb159d3"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/axis.json",
+      "c571811a0516f74a4a0f002f8e29c53868983534c47bdfc933d06137cf0d8f7d"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:01",
+  "sha256": "716c5fbecb3066f281fc42c615284fd3f06abe295e1028e2fc39dfd3102117c0",
+  "sheet": "create-block-machinery.create-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/axis",
+  "tint": false,
+  "wrap": false
+}

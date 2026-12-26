@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "7cff51b137bb83dd995b390f66ebf79a85adb1b9113f45e5e4b1c4db6b75eda3",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "0e6aa687c62e85f5a1628adf1ac703eec42635b27ef1d4aa462ee90c4941291b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/uncured_leather from coppermine",
+  "object": "coppermine:item/uncured_leather",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "8ab0d742fc5868244a610ee5ee518b9a9d6a48ce5a28d60d2a07dd52eae4f995",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/uncured_leather",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/uncured_leather.json",
+      "2c08c391e97375ea6018bc9f2c2d5f21c28aad44fdecd206ec5d03ded8547517"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/uncured_leather.json",
+      "ed233ce7146ff760da8daf34fa6ae1d6b49f815e8243d2896cd6c0f0d1da622c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/uncured_leather.json",
+      "2dca062ecdce9de08ec6a7a84df8c40a7bfdc1037193a4e20dcf0d215bd8d7a7"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/uncured_leather.json",
+      "0e1c95d7576f3a474d830b13f8fd52c3511b1f3ef2cce88b05bc3c0aeb5c904f"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:00",
+  "sha256": "a9aeda036b0670431d06ae71234edfec3dbfa0c84993c8118374656d2d43cea3",
+  "sheet": "coppermine-item-items.goods-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/uncured_leather",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "d90e1370f2fc2567afc31ef3d7497dd112347ea661ece8e4f64bcd79b0364ecd",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "0b43f1890f196bd8dbdae93dbd53cb1f8f499265f649a1b3de42213c74031b7c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/redstone_grit from coppermine",
+  "object": "coppermine:item/redstone_grit",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "bb6ff8fe29f9eb02bdb547bb76aea6d93d73eb06e8862d7ee9109dc6efbf3ef1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/redstone_grit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/redstone_grit.json",
+      "399df8efdd7a281f92c3728a1a4cec43288edad87372f5eb420c2c5c1c330ad9"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/redstone_grit.json",
+      "53dc4256b8749d1f31dced6fcec4ecd37578dcd6fc68faa6a431bcbc6185a403"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/redstone_grit.json",
+      "689f3fcc7e2af7aa26989cf5222e78971e926e472c7d8f4336e7d6452139a01a"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/redstone_grit.json",
+      "c6ede39da8d0393bdacfd2705f37862f563479b8695d818e6d282a04d0451520"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:18",
+  "sha256": "681480abdf76ecd00d081f07c2519188b3fd14b4247ab4cade42938eb112dd0c",
+  "sheet": "coppermine-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/redstone_grit",
+  "tint": false,
+  "wrap": false
+}

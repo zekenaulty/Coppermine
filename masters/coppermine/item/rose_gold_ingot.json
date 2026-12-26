@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "19d98d744cf0a891791e4e49eb7503df204b2032e5b994b14f1db16713471967",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "0b43f1890f196bd8dbdae93dbd53cb1f8f499265f649a1b3de42213c74031b7c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/rose_gold_ingot from coppermine",
+  "object": "coppermine:item/rose_gold_ingot",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "bb6ff8fe29f9eb02bdb547bb76aea6d93d73eb06e8862d7ee9109dc6efbf3ef1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/rose_gold_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/rose_gold_ingot.json",
+      "2a025660ba9d93527e020f496ef7a2ef7f1393e1091dd0a307a7785475d0d36c"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/rose_gold_ingot.json",
+      "eec0474f9afdfe7a3f5e028585ec3636d015d5a81e38af8c89595ed47173282c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/rose_gold_ingot.json",
+      "eb4092d49ffdb2efdda91f8cb427137486cf60d7534feff15735a419b30eb0a8"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/rose_gold_ingot.json",
+      "8ceffb14d0a33951790c04f968353292dcec167b2bdfd48fdce40e46f3200b32"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:18",
+  "sha256": "1c3e96799101982e97d0071bb8725b0bb7ebbc5f7691874213b290ba161cb281",
+  "sheet": "coppermine-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/rose_gold_ingot",
+  "tint": false,
+  "wrap": false
+}

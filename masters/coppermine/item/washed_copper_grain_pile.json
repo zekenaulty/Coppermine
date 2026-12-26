@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "7f8dee0ba4e827b0941275214ba0c1a116aad0293af495c65f2b4a6f67b158d1",
+  "checks": {
+    "dark_intrusion": 0.002,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "c141401d8c6c0dbb25f23ffeccacf8c062e9ea5c1c0734f48db09de32ddae021",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/washed_copper_grain_pile from coppermine",
+  "object": "coppermine:item/washed_copper_grain_pile",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "07a188dbb0c8b0f3403404777a2b4c09671a63618bca3b67ab5ac998712a209b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/washed_copper_grain_pile",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/washed_copper_grain_pile.json",
+      "4f562a97eeafc61712c89b06ffe7a3ca4e6695a7d2e333c81384fd2ef6a3217a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/washed_copper_grain_pile.json",
+      "49a646b5d78fb528b1c585b6e79c546aa8d59bf9d956a53b2b77f6061faec27e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/washed_copper_grain_pile.json",
+      "580a23b2be2c664cc0975a09abd2c1c15d87cd709e225579f535fdd9a2bc1c2f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/washed_copper_grain_pile.json",
+      "aa4b4e89ca1617e0794c754c8ae8acc2730ffc23fcc8dd723205141c42f0e60c"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:28",
+  "sha256": "d830a2a6eda3d1d09c7c71f2f77ae54a08c47d438df8c7bf1d01075b9ec072ae",
+  "sheet": "coppermine-item-items.materials-silhouette-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/washed_copper_grain_pile",
+  "tint": false,
+  "wrap": false
+}

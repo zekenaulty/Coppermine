@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "e826717442d7c644a1854d90499a7db5e5e7aa027a8ce4039fb5d6eb2bbc39f5",
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b9c0515f127723f826b8d8d53e351451e063909a5a92a03691b5df43f096c35d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/saw_arbor from coppermine",
+  "object": "coppermine:item/saw_arbor",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "f007707a0bdced7a31bcea46d1a7997e2e5ccb5d1048b407388d77e7c2d14266",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/saw_arbor",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/saw_arbor.json",
+      "48885973b14c0c61861850dd56ddd3c38a2fc64792b7e18f43188c65bd713399"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/saw_arbor.json",
+      "2cfc96afdd3a19f804f04e1d2426222dae27ebf3d8ace13b1e26e9ecd55a296a"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/saw_arbor.json",
+      "9869709d389af6d1ec2f2f12904752f8a0a8a2cc608e12c46ba93a3e613ca14f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/saw_arbor.json",
+      "fb1940e2032295f11aa10895b0ff71778a46dfacf243ebb76eafb0e639ea9f71"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:08",
+  "sha256": "2904240cff8f8ac81940a8436784fd2d34916876643c2f286e8cb7cc35ab90b4",
+  "sheet": "coppermine-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/saw_arbor",
+  "tint": false,
+  "wrap": false
+}

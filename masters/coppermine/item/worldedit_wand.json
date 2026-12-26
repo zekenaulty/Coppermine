@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "a9adb7e2c79b1e82d6e2217f6fc7a2567943335cd4eee9dfb84e6fdfdfa15ec6",
+  "checks": {
+    "dark_intrusion": 0.0031,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "f616c0086a04753246cfbe8ed653fd8db4876a40f12becab8c7d5663dc1b6af9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/worldedit_wand from coppermine",
+  "object": "coppermine:item/worldedit_wand",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d0a3832708b6af68689aa7d9361e6b89ae48f4e9b12fbfd77e0630522eb1a5e2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/worldedit_wand",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/worldedit_wand.json",
+      "f169044db7dad1be636dc1c2ce6625021ede9c221772d54c4a6d985e53a020a5"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/worldedit_wand.json",
+      "687efa76e57311d239a5178dc06433643f5f32db565b252a22589a3a7f23e9fa"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/worldedit_wand.json",
+      "9dd27cb7722f566a4398b86786fb2c5476a1e8509106db9f262a4e0bc09f4e90"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/worldedit_wand.json",
+      "378ba797e0fecc1f97b77a7567a1e6d28eb983cd74ef7f8670e98f640100d8a1"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:11",
+  "sha256": "96762891fdae50fc3c685b7b937aadad346516531d5e975653d88b09d8c47b50",
+  "sheet": "coppermine-item-items.tools-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/worldedit_wand",
+  "tint": false,
+  "wrap": false
+}

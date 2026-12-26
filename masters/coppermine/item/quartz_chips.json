@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "a00fda8463ff46c6a2c7dbe6bae761a0df9a1f5938190deeeafdb19792202d33",
+  "checks": {
+    "dark_intrusion": 0.0009,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "0b43f1890f196bd8dbdae93dbd53cb1f8f499265f649a1b3de42213c74031b7c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/quartz_chips from coppermine",
+  "object": "coppermine:item/quartz_chips",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "bb6ff8fe29f9eb02bdb547bb76aea6d93d73eb06e8862d7ee9109dc6efbf3ef1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/quartz_chips",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/quartz_chips.json",
+      "cc687195d9ffe2b2197d9a30f8aeead00910fa708817ea0682bfa470fb20a1da"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/quartz_chips.json",
+      "8a9830c3f056dd147dcd2a30688d60b297a824ef20e8008657228c24e66b8904"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/quartz_chips.json",
+      "8b7f6f9cf139959c6f20879ff2fea80cdaecb85f3f84fb4e9563802a45e94cb9"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/quartz_chips.json",
+      "0d15396fe9c9501a2366c01ac2a8d1b7ac8c8dbf9c8d9fe5f3ec4a8176828a7a"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:17",
+  "sha256": "70ca7d6abab279c91a104def4485dc0163064a1b65aae4f1fe44cc9e4ca391d6",
+  "sheet": "coppermine-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/quartz_chips",
+  "tint": false,
+  "wrap": false
+}

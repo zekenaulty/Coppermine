@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "38d613265f3cb429502cfb9c94592abd90c36bb3d8d9e52d38a61c79d54d1d0e",
+  "checks": {
+    "dark_intrusion": 0.0032,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "f616c0086a04753246cfbe8ed653fd8db4876a40f12becab8c7d5663dc1b6af9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/stone_hammer from coppermine",
+  "object": "coppermine:item/stone_hammer",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d0a3832708b6af68689aa7d9361e6b89ae48f4e9b12fbfd77e0630522eb1a5e2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/stone_hammer",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/stone_hammer.json",
+      "247ed7cb239d7d0e01de27ef86a957c7584f49247be89e3f6cd98840f4ea1966"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/stone_hammer.json",
+      "4d6323b4752e1cd40efdf67f92d5833af8a8d4e8e634fc9cb265119a8c7d762b"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/stone_hammer.json",
+      "4d040e69f4dbc485ede10a45fe285214f197e9674e1aa935fc78021524a9b7a0"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/stone_hammer.json",
+      "d840db0e75a9e5de120ccf062a36311f710e7c6ffe58ebaead1ac3fe57333554"
+    ]
+  ],
+  "saved": "2026-12-23T13:40:10",
+  "sha256": "0a73786b776c8a917a3a73f69c5d7d42ee8ee2a891d5654470c299f1e4744f07",
+  "sheet": "coppermine-item-items.tools-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/stone_hammer",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "ea9ddf99582b98584f766e5376f18d4aeee358ab0be479604b0f35f05ec34a41",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "87afa81a1f26c55196c0b1c5bedac370146757faeb97eb485caf08fe213f4a52",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/gear from coppermine",
+  "object": "coppermine:item/shotgun/gear",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "0e32ffbc3f9d66df8de089c0480d8704efd72c4b6deeb53b358c58536e52f52d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/shotgun/gear",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/shotgun/gear.json",
+      "c433d3ce9dff25b877d45179756386ce7af5c210049ad6845850d0070e9828fd"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/gear.json",
+      "810b2be7ce37cb3656361d5b058fd991c67d56731385791ae8237df92177ac77"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/shotgun/gear.json",
+      "81885405eea2b269983b4fccd85c5b4c947c6f7fd05a18c65f79329f9db06855"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/gear.json",
+      "83a2c47342dd4850c95984b2d05c9e4468e161b792bb5f985546bc53292148e2"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:22",
+  "sha256": "4fa3047c3e367ede7452edb0af0257665d8bcb12e609005941361d40386b52af",
+  "sheet": "coppermine-item-items.materials-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/gear",
+  "tint": false,
+  "wrap": false
+}

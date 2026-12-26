@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "d70c441bd3fc57eed5a5ec0538d8fe97004e476b8c5a4811477bad0c6e58afa8",
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d6afe7be4841f8c7af3b6a4f578e60d9bfadb439aae8c6b99ffc912d0c7656d8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/steel_nugget from coppermine",
+  "object": "coppermine:item/steel_nugget",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "37e319c1d5612e6e081d9fee836f9ff61f9c6a0cea028d08ada3487552e81987",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/steel_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/steel_nugget.json",
+      "f7f7c9b071b4304635df1f12530350b6e157ffba29879270ee00d023fd8d609c"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/steel_nugget.json",
+      "d60f055245a526c1b94dbbb8878d017ea777a2580ca20f01d275479232b105e2"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/steel_nugget.json",
+      "bee0548865119225e5a8cfd77e5cba8f2cb781a9365d9d53d14fd13cfa411f32"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/steel_nugget.json",
+      "e2ef2cc3d39600cb71cd4c212b21ba6f4bd7a196774855aa4253a8cb44431a87"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:25",
+  "sha256": "30a668462d8c59d6a55e7d316273cab5288424bf090f45fed76ed331663eed34",
+  "sheet": "coppermine-item-items.materials-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/steel_nugget",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,65 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0253,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "acf31b7609d6c6ef2227cc0d55b2f98c471f62b092dbde191a65ea2192782168",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/barrel from coppermine",
+  "object": "coppermine:item/shotgun/barrel",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "4344f3390d5a57d7162c2ac3052db1f9504bb95c718b02d26e88bfea586d3c9d",
+  "resource": "coppermine:item/shotgun/barrel",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/barrel.json",
+      "d4d441697bd70c6d03969935a7f02732c224fbde90d648f77e450afd6234e568"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/barrel.json",
+      "6c4450331546c459cb386d11fc723e6f30a4f2338b30923b0ce6afcdc887c99e"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:31",
+  "sha256": "6f41326f000a87bf2dac64f725213e44d5c470d1567fc18dc58de24cec9575fb",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/barrel",
+  "tint": false,
+  "wrap": false
+}

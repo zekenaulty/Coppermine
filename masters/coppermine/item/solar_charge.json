@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "1f10d70313feed9f917be2dc7d82e00f7343e084c25617dfb20de715a5b12db2",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d6afe7be4841f8c7af3b6a4f578e60d9bfadb439aae8c6b99ffc912d0c7656d8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/solar_charge from coppermine",
+  "object": "coppermine:item/solar_charge",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "37e319c1d5612e6e081d9fee836f9ff61f9c6a0cea028d08ada3487552e81987",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/solar_charge",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/solar_charge.json",
+      "7e64e9b9c58898ac644ca9663fdd49a76dbd95c5fb05aa65f163842359b263fb"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/solar_charge.json",
+      "df264525837014ec85a4e7eedeefbac463eabea4023ec134b6cdf2f1938bd02c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/solar_charge.json",
+      "4d439287c61c7a281d6c2e3752ce9c08a9273c5c3c0e53c454c9c825f605b0e5"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/solar_charge.json",
+      "d1ab0a5200709724e3efa374bf0ce8c853714309b04f64fbbaa4dee51e69d0f9"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:24",
+  "sha256": "c1ddb3a6717926456df4ea3b542eb83a839fcad98746408246619014c0d511ba",
+  "sheet": "coppermine-item-items.materials-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/solar_charge",
+  "tint": false,
+  "wrap": false
+}

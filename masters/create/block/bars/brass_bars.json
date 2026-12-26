@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "2f58a152d4b144f89b05e20f7a26c260f34097bae5c9fc0a2c2127c1c66f5f7e",
+  "checks": {
+    "dark_intrusion": 0.0013,
+    "grid": 2.51,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "c2919c77b84abb119326e6f3fd849b0de3af830434079181a05719c36d337c74",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bars/brass_bars from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_bars",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "34df5c3814d5e1c3a279235faa5e8d4780c86a18fff12eeb7ce837da21706958",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bars/brass_bars",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/brass_bars.json",
+      "bd2d1053fd403e7521cd0d43198332c4384505ba6e7017a457cc439ee1a99ff8"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_bars.json",
+      "d6078a37fc0f446b9e2b4b934bdceb03c9f3ffce8a96dbd49959e0d8005c8e2d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_bars.json",
+      "4334c607f55216dce5f7abb3ee5591185d82c3f865a411d5455b0e65dea2a3c3"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_bars.json",
+      "31e8e64cda3f1bb80cf6df761a0ceaab9e6260151da2deb04d498e6ab1b3987d"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:33",
+  "sha256": "b185ded42857aec84dd538e74396e3d0e5ea9ccef4f3b3d57813f7d0e101312a",
+  "sheet": "create-block-architecture.metal-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bars/brass_bars",
+  "tint": false,
+  "wrap": false
+}

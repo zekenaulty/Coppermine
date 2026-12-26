@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "210c01cfdcab5f655d9f99a67f50187b697273a03a130778f8c5afb4e20ee0f4",
+  "checks": {
+    "dark_intrusion": 0.0352,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b790f92f282099e05a326b9fda97b1bf78c8ee7882ff3f472e71cef82f91590f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shock_cartridge from coppermine",
+  "object": "coppermine:item/shock_cartridge",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "7a756f7191a01cb09ad82265dbc42fba0f7b50de972f96e994a9da36dd559a18",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/shock_cartridge",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/shock_cartridge.json",
+      "61865eb053312b2a51c7081568b4890131d7a40d7ce79867c048296bc2567d0f"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shock_cartridge.json",
+      "4f5b47586b114ba6b3cafd018058b72cfd44fc4b874c014ec705b8315e2f2d26"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/shock_cartridge.json",
+      "f505d6f3e156b706d8be36270d489a68865c9c61e53cf550f3357697a815357e"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shock_cartridge.json",
+      "8e03a514e587bcf0dd56b0f64f1221b512c96aa3ad1609c98b188bc3231d616f"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:58",
+  "sha256": "4fe27757d5c735ae5170aa2fe93ebd1cada96cf5637ee0d663215bda5419c7a5",
+  "sheet": "coppermine-item-items.goods-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shock_cartridge",
+  "tint": false,
+  "wrap": false
+}

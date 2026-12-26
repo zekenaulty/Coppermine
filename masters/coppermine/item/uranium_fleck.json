@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "19b6effe668d2ef7db6294c482fdfdc11bb0564d2d68bab79d7a75abdfd2b69f",
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "c141401d8c6c0dbb25f23ffeccacf8c062e9ea5c1c0734f48db09de32ddae021",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/uranium_fleck from coppermine",
+  "object": "coppermine:item/uranium_fleck",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "07a188dbb0c8b0f3403404777a2b4c09671a63618bca3b67ab5ac998712a209b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/uranium_fleck",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/uranium_fleck.json",
+      "db623e8214d8f7e3d4a82230381c3286794f833aefa613626e60ee4567d30c64"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/uranium_fleck.json",
+      "2fc1758089475b7707902d2fc153036b571c236094c885a77e507055a797e2ee"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/uranium_fleck.json",
+      "06e0cb88ef4cf3b25491aded5b37e5a08aa20ff474a81d3ed3951a797d3a2fba"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/uranium_fleck.json",
+      "dfa6a3572dc9e4fa11a328cbfdf75ab21bcb5f1c614dba18e2a8e5e42dfb81c6"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:28",
+  "sha256": "048d1a2a2dfec94c97f327e2ebeec25ae16f73c8d4dff5a7cd1491a41006b0cf",
+  "sheet": "coppermine-item-items.materials-silhouette-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/uranium_fleck",
+  "tint": false,
+  "wrap": false
+}

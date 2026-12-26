@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "25f00540dbdfdc0e40fa094e2a13fb483a98957b2f65998bfbf221a005b08e12",
+  "checks": {
+    "dark_intrusion": 0.014,
+    "grid": 0.91,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "87afa81a1f26c55196c0b1c5bedac370146757faeb97eb485caf08fe213f4a52",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/shotgun/core_iron from coppermine",
+  "object": "coppermine:item/shotgun/core_iron",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "0e32ffbc3f9d66df8de089c0480d8704efd72c4b6deeb53b358c58536e52f52d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/shotgun/core_iron",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/shotgun/core_iron.json",
+      "6bc00024de7cde05315460b70cfd8c471711c868d4e773ee9d06fbdeb0a97a42"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/shotgun/core_iron.json",
+      "2c183b48c998a1303b4d693548b34cb341fb797cb277ffe708598cd938271a86"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/shotgun/core_iron.json",
+      "ba4ce32b5c12fc0f3e77c5ba4e673261ed99e01b33600c0e7441e20d2509d5a9"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/shotgun/core_iron.json",
+      "a1b2b740eb85a63a8d77eb1e9f8065f4ce00ba62d24e3f3e2cd202e0e82dc4af"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:21",
+  "sha256": "600316046856acb2382c2edb3d10db7dcab21ba1866f15e067fa529af99af939",
+  "sheet": "coppermine-item-items.materials-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/shotgun/core_iron",
+  "tint": false,
+  "wrap": false
+}
