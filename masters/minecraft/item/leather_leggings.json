@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "49845f661121784fdf2fd2c4020f0570faeadfe5ecd0e63680b1a716e2e68575",
+  "checks": {
+    "dark_intrusion": 0.0119,
+    "grid": 2.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "176c13fe755f7057ac8fdeaed7080e0c060330c37b1eb500396bc3a49f713695",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/leather_leggings from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/leather_leggings",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a986ad8939bde4c5a07f7a5677ac3cedcb2f00ecf3e85fe1a512b3f153ea42a2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/leather_leggings",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/leather_leggings.json",
+      "176c9fa640746857d7a64d3a0927e299dfbe868994c9cf9daf39067ab5ebef0e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/leather_leggings.json",
+      "043afd76170928eea9e65ee02e8a2af34ec9585407cbff124ace4a6370c7fea9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/leather_leggings.json",
+      "679a6f7a180a10b9ff296f9354846de1b27a5f7a4cd340d08b46ef2057821eda"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/leather_leggings.json",
+      "582bd201a43d46f5f249293f79f8985489e1f4c61f2a8c181f6f519c5c40e400"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:16",
+  "sha256": "970fddab020704e6eb6aadf1262c3db5615a81195199640d4647ef208bd2a92f",
+  "sheet": "minecraft-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/leather_leggings",
+  "tint": true,
+  "wrap": false
+}

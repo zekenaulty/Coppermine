@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "9ee8bdfd574047ee23a9c3a7368214fc865cbfe90ac3aadfa05662e249b9079d",
+  "checks": {
+    "dark_intrusion": 0.0473,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "315ee514b54c352122e4a8a5a0678dd8f65b75ab7bc74c3e692c63d0a0474b61",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/light_14 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/light",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ed7f910930a3d81cbcabf0129024573475cff4a7704a2eb389bef3cfd52ed5da",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/light_14",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/light.json",
+      "cd29ed20806b7acd1ded80f813ce9390c5dd4c30ffe0589fb18922e49b6f8c20"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/light.json",
+      "39f2c67fd6dee3e9a8a7b17b44f65e964bd75ff06d3063568f8121292306b139"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/light.json",
+      "4ac4684167695c578d50e63650d2e48e85fc64fcf9fb189d97b746ce63d7a808"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/light.json",
+      "5c6b249c6a899967b13a88abc25cf5a3434de777676bd19481ea558ad3d50594"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:22",
+  "sha256": "689de51886428033de8ff1ccf5f913ec39662359dd19e41e35d42c380f18a703",
+  "sheet": "minecraft-block-architecture.lighting-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/light_14",
+  "tint": false,
+  "wrap": false
+}

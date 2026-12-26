@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "7713920c54706b6a3d569d679db5d6aceb31865adadf63d06b1097af8e7134d3",
+  "checks": {
+    "dark_intrusion": 0.0153,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "412bfb4fa13413bf71c016338afce11e0d5fc565443849b84170b87eadf7677c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_pickaxe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_pickaxe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "7607fa9a50444ec0e50c448ff84a7eca602032feed632e55cb7391ca70d7cb5d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_pickaxe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_pickaxe.json",
+      "c6ff47ccdb371030ffb0b55f1be92e8ddf1cbe238610a5fc9b95bbf77406e3a4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_pickaxe.json",
+      "0f98218c44995e16f754c41a8efd7315f13873d248026234b840a7d051b3fdc9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_pickaxe.json",
+      "94663451914cb27617c232e2f643982e502ddfd6cc09c5f318c81852e3be9ec4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_pickaxe.json",
+      "e30d910885e0b18234e940da809c44a8dd6eb66d15fb356507923e3b1d0428f4"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:04",
+  "sha256": "8be9a4d44d541494d36df8e1248dbd0c9df4ebae8208a25fcc29ac5ae4d3ec9f",
+  "sheet": "minecraft-item-items.tools-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_pickaxe",
+  "tint": false,
+  "wrap": false
+}

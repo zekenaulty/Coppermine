@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.497,
+    "dark_intrusion": 0.0001,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "ee7a968fdcf1e0f9cb7e903ab25d37e777153979b0e955e8e205ba6e6f54bc96",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/mangrove_propagule from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/mangrove_propagule",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b29f80fb9bd64ef1aa4d84e3f55a7aab6a53d0291243c5f662a9541ff96e4982",
+  "resource": "minecraft:item/mangrove_propagule",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/mangrove_propagule.json",
+      "9ac9e67181ac24d0121d32a71b66d85e78c24ddc174f8d2fa03c5851fd5337ca"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mangrove_propagule.json",
+      "d1d7968664369af8338fad018904278804be2f4e73afbfb323aef39773eeaaef"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/mangrove_propagule.json",
+      "2057e8cbc5b5023f110c1b5cef8f292218257253316499a18db9e537d09ea6f6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/mangrove_propagule.json",
+      "8795a9d940d9fcb19264dbcfa3759148f5aa63905e7cf5d98d47212c1c1c424f"
+    ]
+  ],
+  "saved": "2026-12-24T13:47:27",
+  "sha256": "f3cf5c448a6c9a45c2a41704f2b0d741e0258d17b8ab89bf5e7a6d9523b2b23b",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:item/mangrove_propagule",
+  "tint": false,
+  "wrap": false
+}

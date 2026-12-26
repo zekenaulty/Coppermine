@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "da6dd90ddb8403d1dda0c1e41082fdbdf1e2fa7ecb98f96aa71d10bc6e1d8025",
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "grid": 1.55,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "176c13fe755f7057ac8fdeaed7080e0c060330c37b1eb500396bc3a49f713695",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_chestplate from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_chestplate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a986ad8939bde4c5a07f7a5677ac3cedcb2f00ecf3e85fe1a512b3f153ea42a2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_chestplate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_chestplate.json",
+      "de3eedaa16462436bf0a0f9d0ab554306547cf4a9a26d8d5348bbca74c1e3ae5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_chestplate.json",
+      "038c37017ecb87f1424996fd69203f4621dba6dd32c6caa3812234b704a0152c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_chestplate.json",
+      "d90b85ae9294c596be6cd4311eed5ec0920e02c307d8c3a580adc60649a4bed5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_chestplate.json",
+      "a3051241e604bfa3b0bcffe004ae2d324ae78fe5591ba1b3696a5a2021354bb0"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:17",
+  "sha256": "021a018d2cb67690f1383596644049650f37d35d477daab05bb4b5e5f9ad626e",
+  "sheet": "minecraft-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_chestplate",
+  "tint": false,
+  "wrap": false
+}

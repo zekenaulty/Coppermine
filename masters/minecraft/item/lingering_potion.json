@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "4ef4a8dd87047982f87f4c2e64ef04158a7c8bce4289006b71a0adc01f2dbdd1",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "job": "e4e2e09b7123aa0812b73d51cd67212b24c0363923d1fa966a3ff07bb2faf740",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/lingering_potion from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/lingering_potion",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "ea070ff8d8ee95897827465df55d0d26f079e0e74fb80882cd6c19f4163db536",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/lingering_potion",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/lingering_potion.json",
+      "891081fbb8f1fa756a93a4309353dcf5852d3046ed37a65b4fbd3018c1a4c659"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/lingering_potion.json",
+      "d481f03350e61c603b93b579c0aa402c336ddbb3fe2352b7de2855661fce30db"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/lingering_potion.json",
+      "0749b854a5851cbcf162530ad1144d463c7105af5af1ba49025ad6851d0f320a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/lingering_potion.json",
+      "c3a9fbcf665aace610e9d3fa957e490fb25f73aa508274a499d0314813ad1183"
+    ]
+  ],
+  "saved": "2026-12-23T16:10:35",
+  "sha256": "edf66838a6285e69f88e8dc00e787a6cf387809800aa2c2ec86072635967557b",
+  "sheet": "minecraft-item-items.goods-silhouette-018",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/lingering_potion",
+  "tint": false,
+  "wrap": false
+}

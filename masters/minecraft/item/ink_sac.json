@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "e148c0e6f012a4c83eabe6c35390aa342e0b897034ba429cb54074e2411e7bd6",
+  "checks": {
+    "dark_intrusion": 0.0016,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b10b7f7dd7737524006924b9d480b4fd9f619d7da9f4930fc74fcd57468119bc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/ink_sac from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/ink_sac",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f5abd88b02c745c9039d48e56be258515a88d51e49fa2fc50acff2a16ada059b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/ink_sac",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/ink_sac.json",
+      "849b3edc4200df45cba0046a26ebc953e54873b601da0244ee91112969da212d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/ink_sac.json",
+      "8757f034cc89a13c0e9569b4b255bc5ab3a2312e80814ad28103a49c3efd8d3f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/ink_sac.json",
+      "29a8c961f30b1ed7310fca8f00e6370e9087caf3ffd712731f81355b10740685"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/ink_sac.json",
+      "f6e5914b7e8ddcfe25104360549b46787404c8fe92cc6eb9b5221350e5368792"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:31",
+  "sha256": "635c00248eb415a8c0db8028898524346bdf487b6960e6dc826bacf7f4d1a466",
+  "sheet": "minecraft-item-items.goods-silhouette-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/ink_sac",
+  "tint": false,
+  "wrap": false
+}

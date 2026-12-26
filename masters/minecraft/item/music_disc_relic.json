@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "8eecad5a3d57da39a9ed17ccb748005c3af85827ef32a172736be8d7117928c3",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 0.91,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "64862f4be3a7270bbff8706d48e38d9cb8f0d630bdd082722c5b1df9a026437b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/music_disc_relic from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/music_disc_relic",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1a5566e4bf6b3f7555a6d14229092c09ca1b0b0d0a105475d41ce4e0278f198",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/music_disc_relic",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/music_disc_relic.json",
+      "cf70d32034f91241ff11e6e85aefbf971b130999a72a5d9d0fc32e441f459665"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/music_disc_relic.json",
+      "7b62dda498386a55e68a1278847cb290c57cf93e7b75be451c37947e6b6c8163"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/music_disc_relic.json",
+      "c46630a7a187f2a00ea5877e499bfbcb1eab8ed57285a18520ae265acd29a0c2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/music_disc_relic.json",
+      "14e768fc0734e09bf3bb0e30f9f573d5461f6390e6519ab2e329e488039a882d"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:36",
+  "sha256": "160b6c6a9151e6fd6a9c8e4d7676082b4dd42e65e3ade5d17d3bb12234889cdd",
+  "sheet": "minecraft-item-items.goods-silhouette-020",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/music_disc_relic",
+  "tint": false,
+  "wrap": false
+}

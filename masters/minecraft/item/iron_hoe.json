@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "35be836b7518e36cf753aeab0f66cd858b201f899debebd2a5640ad6742ba914",
+  "checks": {
+    "dark_intrusion": 0.0145,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "412bfb4fa13413bf71c016338afce11e0d5fc565443849b84170b87eadf7677c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/iron_hoe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/iron_hoe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "7607fa9a50444ec0e50c448ff84a7eca602032feed632e55cb7391ca70d7cb5d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/iron_hoe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/iron_hoe.json",
+      "3ddd5c741a7daf1889be0a115e9e4354f6bc8f6650e0aa4ca2db7b73806d9918"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/iron_hoe.json",
+      "386bca69facfebfa8943b2cf0425a5310d5a297f4c805fcef6dce6396fd757d1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/iron_hoe.json",
+      "b1f74bb9cfb992f9c095f74eb0d158c9e7fd4fdbdd2ee050a71b66aa1528411f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/iron_hoe.json",
+      "1099c4ede06b3b7051bfc3dae9fa58c927de30961c175f0de060d8a3eafb9be2"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:02",
+  "sha256": "0512bc8480d07cb84c30a728ac039853d723e5c653d3a4ef9182d41a97ce0c1f",
+  "sheet": "minecraft-item-items.tools-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/iron_hoe",
+  "tint": false,
+  "wrap": false
+}

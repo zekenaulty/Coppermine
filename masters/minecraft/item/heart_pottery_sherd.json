@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "158ba3bed15cc57847aaa41012c4b33f1f3514ab087eaf2bf905e65b02545b68",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.41,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b10b7f7dd7737524006924b9d480b4fd9f619d7da9f4930fc74fcd57468119bc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/heart_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/heart_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f5abd88b02c745c9039d48e56be258515a88d51e49fa2fc50acff2a16ada059b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/heart_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/heart_pottery_sherd.json",
+      "362e9992332afeccb076e6c56396d24d792a3334824c206a65e546c0ce98dae6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/heart_pottery_sherd.json",
+      "937143486c7539a9110ff4c86129a1e88e60fdc115823cd709fcfa26c3108c65"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/heart_pottery_sherd.json",
+      "b974317350b51a2eb630a5af80be9f6ba0ef4683ec3cf2557f43dc0a7146a677"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/heart_pottery_sherd.json",
+      "869d2e90d4c61344a4a178b98452259f810be13d309180560e06c5fdbb59e760"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:29",
+  "sha256": "12396accc21561df303a563e7d619c3036eca65ca55ad9311aa019a6033e593a",
+  "sheet": "minecraft-item-items.goods-silhouette-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/heart_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

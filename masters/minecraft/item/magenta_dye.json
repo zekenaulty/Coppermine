@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "148a395e525e215d03a0a01a57fdc5e4e30714064c37058c62ea6c7c79353ddf",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.03,
+    "magenta": 0.0133
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "906c841218241d0f57bac28fa32c90c024bafab71a5217f450b2fc99d54ef7b9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/magenta_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/magenta_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "553525bba4202191eab91ce5a6c060222969bf1ef4be546acc7677a1388beb44",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/magenta_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/magenta_dye.json",
+      "652bdbc62e94fcd23fd067a235667dd2dc84c8fde21e38fdbc168feaeae41994"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/magenta_dye.json",
+      "d7754a70920f16772f2092b8f1470ecae1764c0dad97ee75638e68f0fc8d8c86"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/magenta_dye.json",
+      "da0a604b23fc0cee713fdd1152c203228c5dfe25a1a0ff08cd76c767c697d1fa"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/magenta_dye.json",
+      "b136c8957b6b67d9a07039228cddc0b9f50514b5ef33f5289a04a381631b3dfa"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:30",
+  "sha256": "32bee527131627cbcd130ecf67a69f0d8f4ee4a8d596d9257d55d7d7e58b1f4a",
+  "sheet": "minecraft-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/magenta_dye",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0067,
+    "grid": 1.42,
+    "magenta": 0.0
+  },
+  "job": "845aaae1c92052992f4fb6c9b070874e4ed3070e793a3254e57c8e740dfd6088",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/jungle_door from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/jungle_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5c0f1bbac2697b080ca1dfacedbb974b78d8f4884b1b9fbd4d61124999e5ef9f",
+  "resource": "minecraft:item/jungle_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/jungle_door.json",
+      "188bc9d4d36bcdf97684c82723d1a7249f452666f98a7070438a6e5f4a5c9891"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/jungle_door.json",
+      "b7f256f19961a60649e24afe991831e213b2d34cdff9bdd888323e6b756dcb8c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/jungle_door.json",
+      "0c4ac0def15ef1af49fa9e98c53dd135e1b4a8b83a9cc95c5a30f3c9dfb903e3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/jungle_door.json",
+      "986a9d5c513e709ed613e2bba9c898b060aeb66d327b66b93913f1337e775d37"
+    ]
+  ],
+  "saved": "2026-12-24T13:35:12",
+  "sha256": "65393e1cc3da5030608bb001f591883bf4d2bdfda312fbc41086bbbdeda54bea",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/jungle_door",
+  "tint": false,
+  "wrap": false
+}

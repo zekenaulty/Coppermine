@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "01d4d54b3e6aed4c55cb45ffe99f4b40639a6156248f2787a99e31f6f254f197",
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "05454addd8d050c849a50ddb95e125bc911a6cc6a7b633a75cb011408ed7d331",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_scrap from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_scrap",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f865edfa26672b4f1a3da07be19fe6906e71dedda3e78860ac4c5684301b05a5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_scrap",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_scrap.json",
+      "2828ed250c29347dedc31cc514282aabaece3bf6035f2b521e9435cbd6852e4d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_scrap.json",
+      "5219d9fb5ec3e773a49ae5b1772fee66b5e425457dfea27388177f2cd69d8b55"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_scrap.json",
+      "48f6c91e90a9f0856cfdc9719fdef5d2204d36bb2e277634aeacf6424bcbf5d6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_scrap.json",
+      "abfe53f8ce51b6dc5f05503ac2c2eb6f9c0d100465d0c708a3d9e5d982bb7ff7"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:34",
+  "sha256": "44e03bf5ed508d3e9894055a05bf25df10b204454b624039f3873392ce334321",
+  "sheet": "minecraft-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_scrap",
+  "tint": false,
+  "wrap": false
+}

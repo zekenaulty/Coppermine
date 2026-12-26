@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "1aea2c78ae908cc3c61914243368346472d48a004b631659068b6d324088e631",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "64862f4be3a7270bbff8706d48e38d9cb8f0d630bdd082722c5b1df9a026437b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/music_disc_precipice from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/music_disc_precipice",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1a5566e4bf6b3f7555a6d14229092c09ca1b0b0d0a105475d41ce4e0278f198",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/music_disc_precipice",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/music_disc_precipice.json",
+      "875b8f6a0630e726cd278f346001e5a7bc98abda720e4d137db54f89e57a1596"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/music_disc_precipice.json",
+      "3761c0b25be64dfb5143c417c5da5882bc857b6a896034f5a25cae2deb1c9c82"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/music_disc_precipice.json",
+      "83ca7f637bb289e02b049042afee1688e46eefbc46328eba85b66322fde53011"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/music_disc_precipice.json",
+      "ad0bc8f4b7e1248de66f0b95b4fa828f4ea3139520ffefc7e05d38fdae2997b3"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:35",
+  "sha256": "dc6e58d618c9e963c79e89cd3c6d929a4d6362aebd22f8408e92cc581a334d0d",
+  "sheet": "minecraft-item-items.goods-silhouette-020",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/music_disc_precipice",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "547d3b5eb2fcf4177ac13f7f4ca6c27285863c86c5d451178693002e5307d9c6",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.65,
+    "magenta": 0.0
+  },
+  "job": "6489430305d7afb6b2a631833113d6e9d584c0ccc70f173702c48e7120057aa9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/item_frame from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/item_frame",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ef5e9726263741121352cfb1db8cd2090e93d9017ac25ec17b9663a8ed7e6928",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/item_frame",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/item_frame.json",
+      "492839d600262a184ab0ee8f2d4e4165e1b85763388d0ced0a769b7bf4cac8e6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/item_frame.json",
+      "01892bbf112ec91637f5749529a36cbf256c78e2b58509b066d10e4c783814e3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/item_frame.json",
+      "cc241e6e7a27bebd664d631669d368e1f76f61d2abb2ea3d0a8730ff1a9c8942"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/item_frame.json",
+      "c3be2ee365ea1cfbae361052222c3728b5401d55400ea6ddc178d38906030653"
+    ]
+  ],
+  "saved": "2026-12-24T01:04:00",
+  "sha256": "3f071a7a33bbb068f3e7aebdb719139499053f1d4c9481fa3bffc9df4e8725e8",
+  "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/item_frame",
+  "tint": false,
+  "wrap": false
+}

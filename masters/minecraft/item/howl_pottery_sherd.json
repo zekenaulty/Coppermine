@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "e1daa410eed1dea5f8d722a41c249531de5d348f861bd2777bc63364714bbc31",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.54,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "b10b7f7dd7737524006924b9d480b4fd9f619d7da9f4930fc74fcd57468119bc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/howl_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/howl_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f5abd88b02c745c9039d48e56be258515a88d51e49fa2fc50acff2a16ada059b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/howl_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/howl_pottery_sherd.json",
+      "33feac5f34ac30a34f31894bab73e238976620e74414e18073250fa08e2aec09"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/howl_pottery_sherd.json",
+      "23acab1f4e21bb1fab0065e902cac5a28aaa7efe4a024c3e1daef94000bee99e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/howl_pottery_sherd.json",
+      "d8c38589bd88b363059148abb8553a21c646a7243a6ca5f9cb81c2866bde0131"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/howl_pottery_sherd.json",
+      "333f3e1220042dac8689935ff19a12f34f2a8498f4d6a6492e4addd541424882"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:31",
+  "sha256": "6d67a9b3c250b84ca6fcac582d5b42f14150f2bd0cdf31e8e577ca21a71eb173",
+  "sheet": "minecraft-item-items.goods-silhouette-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/howl_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

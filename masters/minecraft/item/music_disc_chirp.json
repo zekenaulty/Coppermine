@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "26213ab7110f1e3438379b363c81886cbbad64d4cd03e4bec4ea506e0915b883",
+  "checks": {
+    "dark_intrusion": 0.0062,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fc4e72adf3898165335c52f186f4fb1f61433ef8ba5a03a5f90a422bddbb6a9a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/music_disc_chirp from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/music_disc_chirp",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "8b9cabdc2b45873bf2a496061f1bedf73eb16b6d5112c3a83b34684fc237ec79",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/music_disc_chirp",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/music_disc_chirp.json",
+      "31fffcbf6fccacfb448f48d7453fe55b0f879645c609940d2d0d07ff8753586d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/music_disc_chirp.json",
+      "903b27364a34fc7b92ab7bd0ecf033ddcb10d5b60b3eed0fb51bda0b1f14b29a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/music_disc_chirp.json",
+      "adc79b35ba60252bf78193b4416c522f25fa358e134d771c2a928f3fe342a0d5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/music_disc_chirp.json",
+      "7e14fe8f17c0ad10324f75886a887e20b07663fea50cbc23e9e7bf1baad909bc"
+    ]
+  ],
+  "saved": "2026-12-23T16:11:27",
+  "sha256": "6591c2d3d08d83852091544223e9d0475c5216358749f7a179dae1728768521b",
+  "sheet": "minecraft-item-items.goods-silhouette-019",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/music_disc_chirp",
+  "tint": false,
+  "wrap": false
+}

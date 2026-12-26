@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "2c1879703cca90f389835f4e01f4d0443d17a43801665c526c57804bad329183",
+  "checks": {
+    "dark_intrusion": 0.0238,
+    "grid": 1.5,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "176c13fe755f7057ac8fdeaed7080e0c060330c37b1eb500396bc3a49f713695",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_helmet from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_helmet",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a986ad8939bde4c5a07f7a5677ac3cedcb2f00ecf3e85fe1a512b3f153ea42a2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_helmet.json",
+      "3ae087ec8c5b999d377291745edda443031c1e0785a2b665bc42bfde04e57952"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_helmet.json",
+      "3d82ffbab223b41b23ed6322e4296a9da2a948aaf6a77bebf445b21494577adb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_helmet.json",
+      "6dcfb3b59061608587d02db88156364c69e2ca87172612b73b3546077e0c611e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_helmet.json",
+      "be24168deb40b47c96e25f037226ca45047a7f4b57714f8a1cc2eb988495586d"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:17",
+  "sha256": "b54d67dc7226b1f66eedc98f07cbdc00f06eb55041b13afe7312c3abfade70f5",
+  "sheet": "minecraft-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_helmet",
+  "tint": false,
+  "wrap": false
+}

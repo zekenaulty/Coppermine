@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "e15d2cbebebbcfa083df9addd7ef9eba2cc1edc898ea9b105337ef8c2bf389f7",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "906c841218241d0f57bac28fa32c90c024bafab71a5217f450b2fc99d54ef7b9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/magma_cream from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/magma_cream",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "553525bba4202191eab91ce5a6c060222969bf1ef4be546acc7677a1388beb44",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/magma_cream",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/magma_cream.json",
+      "4b386ec471b7c9a6a82b50dbf30fd68d5d2c0dce0b5430373b1742fdfa0126ce"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/magma_cream.json",
+      "80dc7c8ca9d821e659cae1087b5aafe1144a075ceddac1000ef77b9ca1856966"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/magma_cream.json",
+      "8da4f58277ba7da0b0344833e0364d1bdc0a6d627225d697379bf0fa9504309b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/magma_cream.json",
+      "e7ec77df366b0411fabced8a5efb531397628774b422d5aba3d269d3bb73d19b"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:30",
+  "sha256": "828cbd2bf1dafc019db1cd8ec2244cc7dbbc611f50cf620ea5829caeef6041aa",
+  "sheet": "minecraft-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/magma_cream",
+  "tint": false,
+  "wrap": false
+}

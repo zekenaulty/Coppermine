@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "f89871abd156b5597df08e54f647f2cf0fe115e9065b830f4e515ac7fd1c28da",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "906c841218241d0f57bac28fa32c90c024bafab71a5217f450b2fc99d54ef7b9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/lapis_lazuli from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/lapis_lazuli",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "553525bba4202191eab91ce5a6c060222969bf1ef4be546acc7677a1388beb44",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/lapis_lazuli",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/lapis_lazuli.json",
+      "266b9bb880d5a47da3e1e9daa3451df17f6d86c68b682bee42f7cbe59beaa9c6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/lapis_lazuli.json",
+      "2005bd190daaf88d463c33603b73bd6b4b0cad96f1d4ab3c6552af7a67f02eda"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/lapis_lazuli.json",
+      "554790071a16a02e79fbe0279f49b709b4b04d47b77900a27fb445fdc9ee0943"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/lapis_lazuli.json",
+      "b7832b61bf479ff30a3d9e74cc83c44d3e10cf9e2ee6d0ccb261ba8c58cd4317"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:29",
+  "sha256": "87772c7e02b33cb5a508b9cde3a06be3ab1cd2db64feecc2f6ce20216fceb41c",
+  "sheet": "minecraft-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/lapis_lazuli",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "941b9efd857d19b5807ca0b7215dca210f0e489891ffe5536811faad9fcf1b7b",
+  "checks": {
+    "dark_intrusion": 0.0009,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "ce6e80c10e1bac5ce670450927e1bf82e66a1d9722a2924a05731bb16a1a4589",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/netherite_upgrade_smithing_template from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/netherite_upgrade_smithing_template",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "6f2c4c6b673b01c6b6e1e221a30d0493043ec345ef6322fb68c1c87defc57c71",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/netherite_upgrade_smithing_template",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/netherite_upgrade_smithing_template.json",
+      "3bbc5ba3901243135c3fa3c937567f840ee991cbf55d26c3af0362ccc5004ed6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/netherite_upgrade_smithing_template.json",
+      "6e64deb8961cdde81104ac296025e3b397b975f19c8b64448633a3b57c8a7611"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/netherite_upgrade_smithing_template.json",
+      "881261f1e961546669c8468756236f74ff3bc7879a70d6cb4130f1d7830f5fe1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/netherite_upgrade_smithing_template.json",
+      "71b032396c8d7e089511d9fe5cdafef6ccbcc9ea68cde1bb8c1dcc986bdee99f"
+    ]
+  ],
+  "saved": "2026-12-23T13:00:54",
+  "sha256": "bf8ecad9f1b6f337ccfaf99b5862aa18db6afa2e3fb9f036026b9385105c8935",
+  "sheet": "minecraft-item-items.goods-silhouette-021",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/netherite_upgrade_smithing_template",
+  "tint": false,
+  "wrap": false
+}

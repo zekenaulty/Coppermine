@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "fc6760cceb9c9fd9f99301eb002e88d297c0b80be4cafba752114fb4185d82de",
+  "checks": {
+    "dark_intrusion": 0.0379,
+    "grid": 1.46,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "176c13fe755f7057ac8fdeaed7080e0c060330c37b1eb500396bc3a49f713695",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/leather_helmet from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/leather_helmet",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a986ad8939bde4c5a07f7a5677ac3cedcb2f00ecf3e85fe1a512b3f153ea42a2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/leather_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/leather_helmet.json",
+      "81d9049d02d480ea99a033a95d64290d7f4756a038af7f793a9f48fe854733e9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/leather_helmet.json",
+      "3dd10925a7a2f2f6dc9fb2e3b77e2efd5c385a438154ec41d52101f179caf241"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/leather_helmet.json",
+      "271f2d73e8da8b1819f12b33c175d665a699cfe8461a8b3dbdeb940900f79063"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/leather_helmet.json",
+      "7a653adc819a0317f2fc11ca9ef59d7072a9294270ad983f973f8dd0834e0612"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:16",
+  "sha256": "9bde645450d5501bd780dcc747f6f32ee6783c0805ec1a729e28439e695c7b5e",
+  "sheet": "minecraft-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/leather_helmet",
+  "tint": true,
+  "wrap": false
+}
