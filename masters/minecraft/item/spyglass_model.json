@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "6f410f33f9af410acbd0d4b6aa0d56349e6688e014e81319c3a8e3bb9538866d",
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 1.09,
+    "magenta": 0.0446
+  },
+  "job": "2ee67d5f409881026e53acc8916ee435ea35b8ce65100a6d24d2b2cbdc0627ec",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:item/spyglass_model from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/spyglass_model",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "bb25f4edc67a66cd2b57bcba61d395490330a4e726a538b7c5c287cbd06b5790",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/spyglass_model",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/spyglass_model.json",
+      "5143fe1f6fed950b810cb8a168cbd23431120b3162ad221c331ea08353c902e2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/spyglass_model.json",
+      "3f21660d7fb01891fed2a6a623b01245774e8e32f8107932840890bea08ef672"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/spyglass_model.json",
+      "be7db26681fc32d8828830d93b0111afbca4a7cd9fe7add77a8153979bef26e3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/spyglass_model.json",
+      "e6c030439bb39d9f90abf3137e6427314207608c42e5e4d38c79b7ec54506305"
+    ]
+  ],
+  "saved": "2026-12-23T16:11:56",
+  "sha256": "77fe2937ce7f0a1dd4f151ffeff62de092d6fc8816b836d9f59217fd2bd34998",
+  "sheet": "minecraft-item-items.tools-guided-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/spyglass_model",
+  "tint": false,
+  "wrap": false
+}

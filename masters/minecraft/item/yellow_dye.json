@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "83101127accbe6a4ae1561eafae20c7a7cb65b0aa2c748e912f83f0e4b659a30",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "ce1833e3f54e49996257c36f938a67d465893285ae52f2aa480296b12890baa9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/yellow_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/yellow_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c6db789fe602e34dfb45e2b57b47d38985c66aad23226da642d14d872ca805d8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/yellow_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/yellow_dye.json",
+      "5c81f0c1d4a62bac46a433f1be3684e08a657384ebde6630ac9ffdc7ad03ff69"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/yellow_dye.json",
+      "48ad705135d462c9b33d54532a678d5c1d70c87aba64f7ab2ca78cc8ea5f9c4c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/yellow_dye.json",
+      "ac6780e4f3659e94220ef35869cf34198951f97a69dc1c60c0df15d3164e7ee6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/yellow_dye.json",
+      "e0394d781f1b4c62a4922f476a8706a42efbd9dd75bfa157fa414726cce4a89c"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:42",
+  "sha256": "608db750a8cd4b505aef070e94de9789271ca6778ccee702f1ed291cf1cfca03",
+  "sheet": "minecraft-item-items.materials-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/yellow_dye",
+  "tint": false,
+  "wrap": false
+}

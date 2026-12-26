@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "6774cecdf44d5093a1cbf5be546591bb9964164d0076e3f637cd00a24b152b3f",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.43,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5a95dbedaadf042b77a3e8b5fcb3f69aed358a674e96871e193b3944592c1d97",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/totem_of_undying from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/totem_of_undying",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "7ee22ee8c12753a8e5b95e125474ad994e9df9bc18b12de6e92c3f6cc4dbbaec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/totem_of_undying",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/totem_of_undying.json",
+      "6b800f3da230fb114734f80d9838314f81c4484e5e94baff115602b0c655e617"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/totem_of_undying.json",
+      "d5f02c60acc2d3a44c5b1ec8bf72cada0ea965f5ad9fc20c31fb61fec05a00c6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/totem_of_undying.json",
+      "4c425476e2c624d4ae37a2f40e683349c87db155cbab0387284d09c8cb7d5a22"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/totem_of_undying.json",
+      "428836b1090b962fd921b89dffe72932bdfb30f78a329ee0b65814385e7a85a8"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:03",
+  "sha256": "79196749667d995cfaf4843a9bd48693de79477461aeb57061810b3e0860876d",
+  "sheet": "minecraft-item-items.goods-silhouette-029",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/totem_of_undying",
+  "tint": false,
+  "wrap": false
+}

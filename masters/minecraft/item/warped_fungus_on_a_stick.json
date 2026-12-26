@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "a93d6c9645391936f5f7164719bc04a72bc729c80110e7bb1d59a32831f19fe0",
+  "checks": {
+    "dark_intrusion": 0.0166,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "25d253afcd0a730bb250b062a8d3cf7c9f0f1750e1495646ee382686509c9b13",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/warped_fungus_on_a_stick from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/warped_fungus_on_a_stick",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "6c4fb9c2e6c7d65880540bc250f4054e4b1a0be0115d08acd3a71bc757932762",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/warped_fungus_on_a_stick",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/warped_fungus_on_a_stick.json",
+      "351399fb1e66d0fe0c66a67bd6e18ea7e058b80aae64918b5afb675be1bc7280"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/warped_fungus_on_a_stick.json",
+      "2466e1d94459df625cd201b4c4938a48016266cd32f637aa1d041f2803dbb3c7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/warped_fungus_on_a_stick.json",
+      "7768e6376a98c940a8d75d29e1842e5afb3aacaccb1cc52e1e185bc1b9812e51"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/warped_fungus_on_a_stick.json",
+      "d020574dc115fb76b5b1c173987cbd31ff5402d84e11cda41de246033f00fc03"
+    ]
+  ],
+  "saved": "2026-12-23T13:10:08",
+  "sha256": "b39fa0ba92626ea465e4062d5e33e3a848a8656789ec18905c371b425140be66",
+  "sheet": "minecraft-item-items.tools-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/warped_fungus_on_a_stick",
+  "tint": false,
+  "wrap": false
+}

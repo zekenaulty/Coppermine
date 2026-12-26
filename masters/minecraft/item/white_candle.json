@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "9b65aa53d5201a6e715e1dcc06c9913da061a926c823a18f23f4d86c19389244",
+  "checks": {
+    "dark_intrusion": 0.006,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b9fc854a180112d9df370c87b016d4f9ba368c41d5f96efa0cc3f1b205ec5569",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/white_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/white_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "97b7e2c7633d2320627678f78e346da5e66be57aed7b8dc52e9372f4775903e4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/white_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/white_candle.json",
+      "2ea221426702529b2a693938200bb4ce34b6bdd85828b85cf9bb539bdde0f582"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/white_candle.json",
+      "ea00ab0cffffca2d9d6c786d1c26828871cd4be8f8646be294e1c70832185af8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/white_candle.json",
+      "6393119bef81b7c3531a158ee0025980973f99caa1691e5d682ab37ff913bd70"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/white_candle.json",
+      "0f3346f2ee618233f9b92de627a6bbf9f12de7336f20d0d10cae1736e4e6670e"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:25",
+  "sha256": "6d0e73caa177cc869745a12ff63adcaebc2609ab8cb8c3ca226011e6d0b56e4e",
+  "sheet": "minecraft-block-architecture.lighting-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/white_candle",
+  "tint": false,
+  "wrap": false
+}

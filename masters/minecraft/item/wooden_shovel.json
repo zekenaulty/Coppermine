@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "86f5a31dd461601d19a9de9ea851515a5cd1a0412ec5041191b1f66f9cc83588",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "483817de2ab38994dd85950fc5a9d11bb73c4f8a5af4d2000b17c247cfc87a4a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wooden_shovel from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wooden_shovel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "9c21d94d67e291d401115b37f0df9b41946e18d5e385387be89c16214cbbd4fa",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wooden_shovel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wooden_shovel.json",
+      "441dd770a96e221bcdd3649d39654e98c13c8d59572cffd72913d014925354fc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wooden_shovel.json",
+      "7da3230d7268f25fdd297a9bb280713d712b22212f98980c10bb2c6a2d912cce"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wooden_shovel.json",
+      "01b0f9af599d5ea2a071cf8553b972a7f90624a002fa9ade13f3a89c3e0d0596"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wooden_shovel.json",
+      "2954ead2cff5c792ddaca2375d3b1a5a9cb34fea703343062765770e95ea1909"
+    ]
+  ],
+  "saved": "2026-12-23T13:09:39",
+  "sha256": "c33704eb17ae6a88a1af658ac36afe9ded4079c51c831ed147c5e6cf8f6d77b6",
+  "sheet": "minecraft-item-items.tools-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wooden_shovel",
+  "tint": false,
+  "wrap": false
+}

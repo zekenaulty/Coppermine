@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "2a8989cf96b2dcfca070e2f62a110202a0f3adbf70f8132f10bed201fad774a1",
+  "checks": {
+    "dark_intrusion": 0.0407,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "job": "0abc808f0c28a37b7042cb786fc8ab4fecb164428a48ef9478d54bb65577871d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/wooden_hoe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/wooden_hoe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "ae4f9d4e0e35419f755c78574ce0df2a586463dbc65339b68cf70f747d68b3a9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/wooden_hoe",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/wooden_hoe.json",
+      "1ee84b461943b5383ab1f9887079d358d5eda05e3c7d9a4a9e9f8a974bba43fb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/wooden_hoe.json",
+      "a1a44366cb85265f4d205479a20ddade0570108ea2448dd73806ea503c879f14"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/wooden_hoe.json",
+      "23a9c36aeb26bbc1030b1d56687e2a3f461bb74c645bb09074859e5cf1824e71"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/wooden_hoe.json",
+      "a2d039c5e24abcc7ff5cba3079148a5bf2104a7c3e0e3c78d355ae307a2f1f2e"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:17",
+  "sha256": "6ff94970f87a780b66392c98f261d4e780e5158690408f3d8693b93de24329a2",
+  "sheet": "minecraft-item-items.tools-silhouette-008",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/wooden_hoe",
+  "tint": false,
+  "wrap": false
+}
