@@ -47,6 +47,8 @@ FE leaves through its top and the two sides beside the shaft. A dynamo makes pow
 | Industrial Battery | 5 Reinforced, 2 redstone blocks, 2 lapis blocks | 5M FE | 10k FE/t |
 | Master Battery | 5 Industrial, **2 diamonds**, 2 obsidian | 25M FE | 50k FE/t |
 
+Take a charged base Battery with you in a [Work Belt charger](belt-workshop.md#charge-equipment-from-the-belt). Choose the slots to supply and a reserve. A shared 32 FE/t can power compatible equipment or wind a Spring Cell or Rotor Harness at up to eight drive units per tick.
+
 A battery is a rewired thermal cell with brass trim. Its lamp gauge brightens as it fills, and a comparator reads its charge. A redstone signal holds the charge in reserve, but the battery still accepts charge. **A battery keeps its charge** when it is mined. When you compress charged batteries, the new battery holds their combined charge.
 
 ## Connecting

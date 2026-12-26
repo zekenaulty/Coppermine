@@ -7,7 +7,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.LockCode;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
@@ -313,6 +315,74 @@ public final class BeltChargerGameTests {
             BeltWorkshop.forget(p);
             h.succeed();
         });
+    }
+
+    @GameTest(template = "test_room")
+    public static void portableTableNeedsItsKeyForEveryChargingTick(GameTestHelper h) {
+        var p = actor(h);
+        var belt = wear(h, p, 100, ENABLED, BELT, WIND);
+        var donor = new ItemStack(ProjectTableContent.ITEM.get());
+        donor.set(DataComponents.LOCK, new LockCode("Service key"));
+        h.assertTrue(BeltWorkshop.fit(belt, donor, p) == 1, "locked table rejected");
+        var table = BeltWorkshop.live(p, belt).table();
+        h.assertTrue(table.depositDrawer(-1, cell(), false).isEmpty()
+                && table.collectComponents().has(DataComponents.LOCK), "missing lock or test cell");
+        var charged = cell();
+        DriveBattery.set(charged, 8);
+        p.getInventory().setItem(0, ProjectTableGameTests.marked(Items.TRIPWIRE_HOOK, "Wrong key", 1));
+        tick(p);
+        h.assertTrue(energy(belt) == 100 && table.physicalSupply(cell()) == 1, "wrong key changed locked stock");
+        h.startSequence().thenIdle(2).thenExecute(() -> {
+            p.getInventory().setItem(0, ProjectTableGameTests.marked(Items.TRIPWIRE_HOOK, "Service key", 1));
+            tick(p);
+            h.assertTrue(energy(belt) == 68 && table.physicalSupply(charged) == 1, "correct key did not allow charging");
+            p.getInventory().setItem(0, ItemStack.EMPTY);
+        }).thenIdle(2).thenExecute(() -> {
+            tick(p);
+            h.assertTrue(energy(belt) == 68 && table.physicalSupply(charged) == 1, "removing the key left access open");
+            BeltWorkshop.forget(p);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void bareDrawerRechecksReplacedStockAndLeavesMalformedDataIntact(GameTestHelper h) {
+        var p = actor(h);
+        var belt = wear(h, p, 100, ENABLED, BELT, WIND);
+        h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()), p) == 1, "drawer rejected");
+        var regs = p.registryAccess();
+        var data = BeltContent.read(belt);
+        var drawer = BeltContent.storage(data, regs);
+        BeltContent.insert(drawer, new ItemStack(Items.IRON_INGOT));
+        BeltContent.saveStorage(belt, data, drawer, regs);
+        tick(p);
+        h.assertTrue(energy(belt) == 100, "idle stock consumed FE");
+        var replacement = ProjectTableGameTests.marked(EquipmentContent.CELL.get(), "Replacement", 1);
+        h.startSequence().thenIdle(2).thenExecute(() -> {
+            drawer.withdraw(0, 1, false);
+            BeltContent.insert(drawer, replacement);
+            BeltContent.saveStorage(belt, data, drawer, regs);
+            tick(p);
+            var charged = replacement.copy();
+            DriveBattery.set(charged, 8);
+            var saved = BeltContent.storage(BeltContent.read(belt), regs);
+            h.assertTrue(energy(belt) == 68 && saved.occupiedGroups() == 1 && saved.exactCount(charged) == 1,
+                    "charger used the previous contents of a replaced drawer");
+        }).thenIdle(2).thenExecute(() -> {
+            var broken = BeltContent.read(belt);
+            broken.getList("Stock", Tag.TAG_COMPOUND).getCompound(0).putInt("Quantity", 0);
+            BeltContent.write(belt, broken);
+            var before = belt.copy();
+            tick(p);
+            h.assertTrue(ItemStack.matches(before, belt), "malformed stock was overwritten or billed");
+        }).thenIdle(2).thenExecute(() -> {
+            BeltContent.write(belt, data);
+            tick(p);
+            var charged = replacement.copy();
+            DriveBattery.set(charged, 8);
+            h.assertTrue(energy(belt) == 36 && BeltContent.storage(BeltContent.read(belt), regs).exactCount(charged) == 1,
+                    "repair did not invalidate the malformed drawer or revived a stale charge");
+            BeltWorkshop.forget(p);
+        }).thenSucceed();
     }
 
     @GameTest(template = "test_room")

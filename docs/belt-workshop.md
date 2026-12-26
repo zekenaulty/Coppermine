@@ -97,6 +97,19 @@ Quest objectives that ask you to collect or own items also count matching suppli
 
 The earlier reward-delivery consistency fix is included in **The Copperline 0.36.2**. The equipped-item bench workflow below was added later; its exact source and validation are recorded in the [equipped bench and mastery receipt](evidence/equipped-bench-masteries/README.md). The 0.36.2 label alone does not identify a build containing that workflow. Check the version shown in Minecraft's Mods list after rebuilding and restarting the game. Several earlier PR builds all used the name `mycraft-copperline-0.36.1.jar` despite having different contents, so that older version label does not identify a particular PR. A merged GitHub change reaches your game after its launcher or installation has rebuilt and loaded it.
 
+## Charge equipment from the belt
+
+A **Belt Charger** is an optional fitting. At a crafting table put a shaft in the middle, an electron tube above it, a brass sheet below it and Red Alloy Wire on either side. Hold your Work Belt offhand and crouch-use the fitting on a Project Table. The charger stays fitted. Its Battery comes out.
+
+1. Charge a base [Battery](fe-power.md) on your FE line, then break it to take the charge along. Reinforced and larger batteries do not fit.
+2. Wear the belt. Press **E** and choose **Belt** if you start in the Workbench. Open **Charger**. Pick up one Battery from inventory and click **Insert**.
+3. Use **+** and **−** to keep a reserve in steps of 4,000 FE. Select target groups. **Hands** covers the selected hotbar slot and offhand. **Hotbar** covers the other eight. **Inventory** covers the 27 main slots. **Belt** uses unreserved supplies. **Armor** and **Curios** cover worn equipment and active accessories.
+4. For Spring Cells or a grounded Rotor Harness, enable **Wind**. Click **Off** to turn charging on. All switches start off. Use **Eject** with an empty cursor to get the Battery back with its remaining FE.
+
+All groups share **32 FE per game tick**. The belt rotates through eligible items, paying for one actual fill per tick. A compatible FE tool gets one FE per FE spent. Winding costs four FE per drive unit and works in one direction. A single empty 24,000-unit Spring Cell costs 96,000 FE and takes 3,000 ticks at full speed, or 150 seconds at 20 TPS. A 100,000 FE Battery with a 4,000 FE reserve covers that exactly.
+
+Charging pauses with an item on your cursor or while modifying the belt at the bench. It skips active flight, locked stock, items being modified, cosmetic slots and the contents of bags or machines. Only [verified receive-only FE tools](dependency-integrations.md#work-belt-charging-313) qualify. The pack's Spring Cells and Rotor Harness use **Wind** even when no compatible FE tools are installed.
+
 ## Fit a Project Table
 
 Open **Equipment** at a Project Table. Choose **Placed item**, put the Work Belt in the equipment slot and an actual Project Table item in the material slot, then take the result. Or choose **Equipped item**, select the worn belt, add the Project Table to Material and click **Apply**. Both paths install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.

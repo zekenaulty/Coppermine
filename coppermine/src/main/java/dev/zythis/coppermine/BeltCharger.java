@@ -110,9 +110,17 @@ public final class BeltCharger {
         ItemStack belt=ItemStack.EMPTY;
         CustomData snapshot;
         UUID id;
+        CountedTableDrawer stock;
+
+        // A bare belt has no live drawer. Decode a read-only view once per stock snapshot.
+        CountedTableDrawer stock(ServerPlayer player){
+            if(stock==null)stock=BeltContent.storage(BeltContent.read(belt),player.registryAccess());
+            return stock;
+        }
 
         UUID identify(ItemStack worn){
             if(worn!=belt||snapshot!=worn.get(DataComponents.CUSTOM_DATA)){
+                stock=null;
                 id=BeltContent.identify(worn);
                 belt=worn;
                 snapshot=belt.get(DataComponents.CUSTOM_DATA);
@@ -239,13 +247,18 @@ public final class BeltCharger {
         }
 
         boolean drawer(){
-            var workshop=BeltWorkshop.live(player,belt);
-            if(!workshop.accessible(player))return false;
+            try{
+                return checkStock(BeltWorkshop.live(player,belt));
+            }catch(IllegalArgumentException invalidStock){
+                // Missing optional item types or malformed stock must never cost FE or log a player out.
+                return false;
+            }
+        }
+        boolean checkStock(BeltWorkshop workshop){
             var table=workshop.table();
+            if(!workshop.accessible(player)||table!=null&&!StorageTransfer.tableUnlocked(player,table))return false;
             long revision=table==null?0:table.revision();
-            var data=BeltContent.read(belt);
-            if(BeltContent.pages(data)==0)return false;
-            var drawer=BeltContent.storage(data,player.registryAccess());
+            var drawer=table==null?cursor.stock(player):table.beltStorage();
             // Scan a bounded number of occupied addresses. Never charge a counted group's representative.
             int first=-1;
             for(int checked=0;checked<8;checked++){
@@ -258,11 +271,15 @@ public final class BeltCharger {
                 var unit=drawer.withdraw(i,1,true);
                 var result=BeltChargingTarget.stage(unit,budget,source.on(WIND));
                 if(result==null||!BeltContent.fits(result.stack()))continue;
-                if(drawer.withdraw(i,1,false).isEmpty()||!drawer.deposit(i,result.stack(),false).isEmpty())return false;
+                // Work on a private copy only after finding a receiver. Splitting a counted
+                // group may need a free address, and the charged group may already be full.
+                var staged=drawer.resize(drawer.size());
+                if(!ItemStack.matches(unit,staged.withdraw(i,1,false))||!staged.deposit(i,result.stack(),false).isEmpty())continue;
+                var data=BeltContent.read(belt);
+                data.put("Stock",staged.save(player.registryAccess()));
                 if(!current()||!workshop.accessible(player)||workshop.table()!=table
-                        ||table!=null&&table.revision()!=revision)return false;
+                        ||table!=null&&(table.revision()!=revision||!StorageTransfer.tableUnlocked(player,table)))return false;
                 var replacement=paid(source,result.cost());
-                data.put("Stock",drawer.save(player.registryAccess()));
                 belt.set(POWER.get(),replacement);
                 BeltContent.write(belt,data);
                 return true;
