@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "118c40cbddf3f151d27d77d89d6a629e07ee6b7d1e4a4a1688c89a947cd43a82",
+  "checks": {
+    "dark_intrusion": 0.0215,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "718a9f2a56f198a337e49998bcbaee98537079faf1c1b63b13679680ea55457a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/station from create-1.21.1-6.0.10.jar",
+  "object": "create:block/station",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "95d6753b825738b7d5ea882a7a893793b7c21ca951fb7fc0182defe0afd88736",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/station",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/station.json",
+      "c578b07f2cc5f193e12b7c632d5f831b6a3a26437e6db90834d00f789f823d81"
+    ],
+    [
+      "face",
+      "descriptions/create/block/station.json",
+      "54bb0836796388b456a3619354e6c8a41b4c93bc13634cbf1becca8bf2a61dcd"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/station.json",
+      "81abdf7e39bed2e269f6c7ef8a8a7948b85749167b8cf1b5f832d225306040d8"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/station.json",
+      "a6e73ebfc2dddc1c52525a6d11e5427797d62ee593af973aeeee80c5121006be"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:34",
+  "sha256": "103e3a5ce1c7992bf34ea4ed7ee39c3a96c82900551c6c6c2c2ecc043397f3df",
+  "sheet": "create-block-machinery.create-guided-030",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/station",
+  "tint": false,
+  "wrap": false
+}

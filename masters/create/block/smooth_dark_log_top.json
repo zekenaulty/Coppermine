@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.56,
+    "magenta": 0.0
+  },
+  "job": "ff886ec33fba03284d1debe3d8a8b310d48e281b0d124829b637ce3e620265a2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/smooth_dark_log_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/smooth_dark_log_top",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c27acfc3f82aa60a906f79d0c5c671ddda00fc49124b6287d140241bc01fe4c3",
+  "resource": "create:block/smooth_dark_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/create/block/smooth_dark_log_top.json",
+      "bfb12153c0b4f078af44a5483d4af7e4411c604f24ce522b30cf064cd80f5ee4"
+    ],
+    [
+      "face",
+      "descriptions/create/block/smooth_dark_log_top.json",
+      "0802f5985d1f467561179f50b65e96ad1a0c1a58fdd6fb61d7921fbec8b4d459"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/smooth_dark_log_top.json",
+      "c93fc46390aae878c5935963383c04d0f04ee2c5984df34112a01d55a6b42940"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/smooth_dark_log_top.json",
+      "db34235d1e5ceb8ebae987c619df1490bea12aef4cf8c89c9d3771f88e2fc633"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:29",
+  "sha256": "f158eeff0f0bec407b629c76b284cefa71432442624e1a7e26ec2a9337e178c7",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/smooth_dark_log_top",
+  "tint": false,
+  "wrap": false
+}

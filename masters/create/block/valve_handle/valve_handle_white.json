@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "31b969c9e0186123929d693be5bd0be62a4ff122b301a8b859feb24910d483bf",
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "grid": 2.39,
+    "magenta": 0.0
+  },
+  "job": "f6288f2e2dec3abb435eb94868cbb647ce0292aab60d3679e8a6f5c0b64d4b6a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/valve_handle/valve_handle_white from create-1.21.1-6.0.10.jar",
+  "object": "create:block/valve_handle/valve_handle_white",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cc72dfe7194d42f5984d8d88549a6dcf2cb677a6c8a95dc7943963ef78a1e5b9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/valve_handle/valve_handle_white",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/valve_handle/valve_handle_white.json",
+      "c2e176d9f98189188255cb8e4ac04b9cb6c9ae40740b9bda24140a29207aaf5a"
+    ],
+    [
+      "face",
+      "descriptions/create/block/valve_handle/valve_handle_white.json",
+      "287dba19b8b182944533add570a64f6200fc322cc24f85e861f7220b10cd0bc5"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/valve_handle/valve_handle_white.json",
+      "e845166f8da2bddec2a1e17acbda064a56ceb64d5ff5cc3299c3a4df500913b1"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/valve_handle/valve_handle_white.json",
+      "484b276a77a41318cb764adaf3951465203480cf406ddf4dd3f9f3fc059b2bec"
+    ]
+  ],
+  "saved": "2026-12-23T15:57:40",
+  "sha256": "0cee1a9940f1538be0d6a324dba91d80376da28cefcaecb7b713e50f202c2f50",
+  "sheet": "create-block-machinery.create-guided-034",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/valve_handle/valve_handle_white",
+  "tint": false,
+  "wrap": false
+}

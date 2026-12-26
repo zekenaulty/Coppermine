@@ -1,0 +1,100 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "e7bded722e730d6f2f02b252b0ee3f4f13d626891bee8d70c42a46f4067583d3",
+  "checks": {
+    "dark_intrusion": 0.0145,
+    "magenta": 0.0388
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "718a9f2a56f198a337e49998bcbaee98537079faf1c1b63b13679680ea55457a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/terrain_zapper_mesh from create-1.21.1-6.0.10.jar",
+  "object": "create:block/terrain_zapper_mesh",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "95d6753b825738b7d5ea882a7a893793b7c21ca951fb7fc0182defe0afd88736",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/terrain_zapper_mesh",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/terrain_zapper_mesh.json",
+      "5d7c9774898d75dd2dc5342e934ee8a52747a42874a2fd6d3ffaa10b6cfd68ba"
+    ],
+    [
+      "face",
+      "descriptions/create/block/terrain_zapper_mesh.json",
+      "8deb95bfdec9bd7eeaeb3ecd793807aac8bbefcc67e3fb4fe525a7ad1b3e35f4"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/terrain_zapper_mesh.json",
+      "4f477ae72f4a15a619e14a9498cde61c687249d310dfd4fb4c763c48cc457772"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/terrain_zapper_mesh.json",
+      "b110e2c327ca4f88d308af9dd71206f71f7afe13e4a62f370184ffee9ae17350"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:35",
+  "sha256": "31fd0a44a7c4088b304e96bbc0f24d67e61525cd5d724ec121c23dd8023318b4",
+  "sheet": "create-block-machinery.create-guided-030",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/terrain_zapper_mesh",
+  "tint": false,
+  "wrap": false
+}

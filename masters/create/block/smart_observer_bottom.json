@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "ce5cb2793c11837e3cb3fcca8e1c2ee787bb90db87437a16df9b1e711d7441c7",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "15bd745b234eca8fc212b60e5ff6e51dc18a1f2ccee60023fbf4d22aa6959b13",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/smart_observer_bottom from create-1.21.1-6.0.10.jar",
+  "object": "create:block/smart_observer_bottom",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "00e734e5543e90f601136cdf41699fe00f93cd64d89ac6a5a7837380ea76f484",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/smart_observer_bottom",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/smart_observer_bottom.json",
+      "f5dc3b4b723c9590e3e5aafb21f4547a246924d71f96bd5df332124d5c7e985b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/smart_observer_bottom.json",
+      "99387b908eceb29ac82ed7777af72d7b3199af179b82a6de8d4246768d496fed"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/smart_observer_bottom.json",
+      "b2087d04bf2282f66211d64065de260090d786fb482e1b09ae2e4dc6bdd5b467"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/smart_observer_bottom.json",
+      "d1be22e5f8330356fd0d1394843a0b017505547ee3f49fa38d722e8ad806d945"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:26",
+  "sha256": "0171040e9dd78c7aeec7cba838d2ba786fe1ea93adba6a9e7ade2e53c96d05e4",
+  "sheet": "create-block-machinery.create-guided-028",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/smart_observer_bottom",
+  "tint": false,
+  "wrap": false
+}

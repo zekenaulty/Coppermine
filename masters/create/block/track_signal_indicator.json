@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "0f36ec14c2ba062e0bdb290f5a1d931ce9cc0f60a1d5608d02fa2e7498d0e8a0",
+  "checks": {
+    "dark_intrusion": 0.0183,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5c8862b919ea93ded1292a2d4826e2cde1ad34153292ab4e33884daf0cbe8e7c",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/track_signal_indicator from create-1.21.1-6.0.10.jar",
+  "object": "create:block/track_signal_indicator",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1619b79659f1e3f65738cde2c704fdb50f1e124d814b3b12dd854c5810ad1554",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/track_signal_indicator",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/track_signal_indicator.json",
+      "2102218378f0549cdbfb97e0803915aa9b7d78399219d147177856a33e78204f"
+    ],
+    [
+      "face",
+      "descriptions/create/block/track_signal_indicator.json",
+      "16ea091bc702c0cf3c7536e89e4b2762e77d8d7858d1d335c8f157c32106635d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/track_signal_indicator.json",
+      "16c3f5947537864c5ea5e73b016231de3379d34921f8593f0e6c923c9f6b32bf"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/track_signal_indicator.json",
+      "74f8cbb4c2a9221a10ce1925b8f190445638d84837f70be694d876ed34017cb9"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:13",
+  "sha256": "e6686a183aa6f7a9b0e223cc5338cf2930da052b0532959c088058d5b18d38af",
+  "sheet": "create-block-mechanisms.redstone-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/track_signal_indicator",
+  "tint": false,
+  "wrap": false
+}

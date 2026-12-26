@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "ff3073dbc3dfa4034bf887c8121952f0f33a6438faed3ef8d8581a604d517bba",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "21ab663f8d77f8ff89418502f94ed92b6a687b2924b461e85ebf4f17b1d57790",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:block/table_cloth/price_tag from create-1.21.1-6.0.10.jar",
+  "object": "create:block/table_cloth/price_tag",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "4054e9d6df275416bbb60819443f51d09d5fb7cc507ead103c5c911694853133",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/table_cloth/price_tag",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/block/table_cloth/price_tag.json",
+      "a20d008a3d85903540dd3bc2ce9e720178c61edf7df7aa2fa30d11bfefefad2c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/table_cloth/price_tag.json",
+      "58fbedc3bcdf234aaeb5c9458778389253e5acda2be8a3da28255624c2d7b664"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/table_cloth/price_tag.json",
+      "ae4cece89cb018cd119cdf1bd82f1ce0761701e9d956b1f54ec481d202c9401e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/table_cloth/price_tag.json",
+      "1a2dd82ae8a271a81d369fbe2b9e50138750a6b0de33aa6aef8dc030395ac9f9"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:54",
+  "sha256": "dd4bfa2f3405d2df8ed40314fb6f6a488ec1866dd94099a073083a53619757d8",
+  "sheet": "create-block-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/table_cloth/price_tag",
+  "tint": false,
+  "wrap": false
+}

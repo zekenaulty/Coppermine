@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "e5ece09e35914bf01f06c8558714574e052b21726a90f0c74d9bdfe5e5fc1d94",
+  "checks": {
+    "dark_intrusion": 0.006,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "718a9f2a56f198a337e49998bcbaee98537079faf1c1b63b13679680ea55457a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/symmetry_mirror from create-1.21.1-6.0.10.jar",
+  "object": "create:block/symmetry_mirror",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "95d6753b825738b7d5ea882a7a893793b7c21ca951fb7fc0182defe0afd88736",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/symmetry_mirror",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/symmetry_mirror.json",
+      "10a1df8fcd6ad6dd7d55503a43c9ac28fe2d932ada41856a99ab3fcc15e5c909"
+    ],
+    [
+      "face",
+      "descriptions/create/block/symmetry_mirror.json",
+      "acba9182b6a0a9fa766364c1f2503720c8c6ee5f734814a6a86c5600790234cb"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/symmetry_mirror.json",
+      "c6097f7dee21610b72de6c855ca145fb852e6e380930fa7ef4a71fda29d56cce"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/symmetry_mirror.json",
+      "5374e1ec85523cb754475f890ea3047e3a23de6e22f4c381dc6ea3d9c08e44a5"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:35",
+  "sha256": "46a7f502051b45f26c98c0e7b6537adc628d9c4179f5acdd4389a0d11547ed88",
+  "sheet": "create-block-machinery.create-guided-030",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/symmetry_mirror",
+  "tint": false,
+  "wrap": false
+}

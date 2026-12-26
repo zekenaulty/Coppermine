@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "9a9260dba516fbbf2e5e4647f712aef043b42df9f9c302c963a4c79df6a717ec",
+  "checks": {
+    "dark_intrusion": 0.0305,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "436b30c56e02a5cc48b955ddf6a158dd4f0fb7f5564d65b9ae797de8218f84d5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/toolbox/cyan from create-1.21.1-6.0.10.jar",
+  "object": "create:block/toolbox/cyan",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "6b0a58befe245ec7d1a9e4efbc58fd859e5341a52d5f2486f839ba7c3b6fd0b1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/toolbox/cyan",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/toolbox/cyan.json",
+      "c7e2949d5fab6d192eb710ac8e86a6e7a84575faf1d2c069f3c875867164b636"
+    ],
+    [
+      "face",
+      "descriptions/create/block/toolbox/cyan.json",
+      "0d5ba085b4e0d84544ed111e5f75b3f86abe622edc620839bccaf8bfc615548b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/toolbox/cyan.json",
+      "5cbd8058662ad90058aeb6bdc9c92583881356aee0500e77db9b3c1ee3bbcea5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/toolbox/cyan.json",
+      "b2d1ab25e4245f071f2a4babaa15f135b781b163a645df2b7b5c4e6a37377b32"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:13",
+  "sha256": "4b5f392c0abbc7919813882ecefdd529de42d4bf74896f23ae384304397bb157",
+  "sheet": "create-block-architecture.furnishing-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/toolbox/cyan",
+  "tint": false,
+  "wrap": false
+}

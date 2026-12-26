@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0135,
+    "grid": 2.06,
+    "magenta": 0.0
+  },
+  "job": "d359efac314334bf2890d6dadf1c3268fbf968b636b75b944de2fd5e79a4d956",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/train_trapdoor from create-1.21.1-6.0.10.jar",
+  "object": "create:block/train_trapdoor",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c4ee8a0c9d1ec9634a59bd9c2ed834ab8c302919ad2157d8daca391b63654662",
+  "resource": "create:block/train_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/create/block/train_trapdoor.json",
+      "c75bb380c10b5d84176332e1b183ff66e22d41771d3da649ef6a54a45ae35ef9"
+    ],
+    [
+      "face",
+      "descriptions/create/block/train_trapdoor.json",
+      "9ed0fb712f0bd4fd3e7e2bcb8b653cde565278454c758a02ff2b47ecd27e4381"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/train_trapdoor.json",
+      "e6080f8617775c9abb9ff51ec5a9f1d7aba999adddd9240696d6da0737330696"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/train_trapdoor.json",
+      "7149d22a419980527fff29f7dd6013c40a9d7f93bf99978612f270ea1c3a3090"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:34",
+  "sha256": "cfff00ce977ab97b207c929f0aded7fe3006a4fecadfd1545778ea4321d9afbc",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/train_trapdoor",
+  "tint": false,
+  "wrap": false
+}

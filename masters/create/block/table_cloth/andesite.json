@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "08afe0d5d2c0cf162c16b6855e5e0967b846998002e884ab998ec9008ac7a7eb",
+  "checks": {
+    "dark_intrusion": 0.0331,
+    "grid": 1.62,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "472b856b4cfa7d21850372c869ed58569ca2acb5ca1f709fc0de0d80c8af8f06",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/table_cloth/andesite from create-1.21.1-6.0.10.jar",
+  "object": "create:block/table_cloth/andesite",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "787dce160f6d8e725cf5c2e1b8b712db87d0a45dedf0990a9ab6e8767cc5946d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/table_cloth/andesite",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.cloth.json",
+      "0339ea303d5287131d4746c28aee5fccfe07d7e86ad598eec209d0ef3bda1f33"
+    ],
+    [
+      "object",
+      "descriptions/create/block/table_cloth/andesite.json",
+      "f5ca071e51080739ba5bc8cb9b04a33a67fded26edbd0a69aeecb8d6991857f4"
+    ],
+    [
+      "face",
+      "descriptions/create/block/table_cloth/andesite.json",
+      "e3c9f59333faf51889b96e90914785a6899d21332db35cdc3bae3675eb69815c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/table_cloth/andesite.json",
+      "50a0e44bc3e17dc92697e69e8d48ed099a4de8a18cca77bfb9de00eb233e45e6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/table_cloth/andesite.json",
+      "ed6957254e1ca2bf8e8b092670a22f4c80323520e279cf081b8d2beb2bb999be"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:00",
+  "sha256": "1b8487043beabb48c7c582d56e6cbda41d491320864707d4e4d28a2ae1664a55",
+  "sheet": "create-block-architecture.cloth-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/table_cloth/andesite",
+  "tint": false,
+  "wrap": false
+}

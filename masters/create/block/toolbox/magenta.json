@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "0bf921c6b0884a0bcf92d5a310dd6a7f0bf6b999459216552e25e4bcc208cdda",
+  "checks": {
+    "dark_intrusion": 0.0141,
+    "grid": 1.81,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "1bf62ef699eda5454cb99e5adb786695da36c66cf8c723b65910fc3d26e365ee",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/toolbox/magenta from create-1.21.1-6.0.10.jar",
+  "object": "create:block/toolbox/magenta",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c774edeacfc40b9ec458ece139f19a1f5b3912d9d81a5df2f762a713a50ab6b1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/toolbox/magenta",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/toolbox/magenta.json",
+      "1b1e8566a4392d45de6e4a763bcf3c8cd6ff89e4bb53e666bbbd38fdd20475d8"
+    ],
+    [
+      "face",
+      "descriptions/create/block/toolbox/magenta.json",
+      "6907a8e156484b735499842f665d4116e8498f767e3ffc01585d89aad6bacd8b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/toolbox/magenta.json",
+      "e41861a036b61b37a33b630e91f5ddbeee4d3e35180cb14130d23b66e9f48ce4"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/toolbox/magenta.json",
+      "1e7c23bd431a68a98f1a42aa75abcc9a1e3372c005c9fe6eeaa1936b5fa19135"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:40",
+  "sha256": "d18c9652fad1b95824b3bebf4e0b04790072ae2c6dc59e5a25f985a221382720",
+  "sheet": "create-block-machinery.create-guided-031",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/toolbox/magenta",
+  "tint": false,
+  "wrap": false
+}

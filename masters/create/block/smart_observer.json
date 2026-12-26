@@ -1,0 +1,105 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "d1e0b7ad7d66fbc3ef4f0d4b3cce63076769c178141b930f51fdd0753c91a6ac",
+  "checks": {
+    "dark_intrusion": 0.006,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "15bd745b234eca8fc212b60e5ff6e51dc18a1f2ccee60023fbf4d22aa6959b13",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/smart_observer from create-1.21.1-6.0.10.jar",
+  "object": "create:block/smart_observer",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "00e734e5543e90f601136cdf41699fe00f93cd64d89ac6a5a7837380ea76f484",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/smart_observer",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/smart_observer.json",
+      "55169a54a80cea16afb15ee2f393493398bbe633949b67f88f55a26b62ca8068"
+    ],
+    [
+      "face",
+      "descriptions/create/block/smart_observer.json",
+      "32c698421c5735151d61672ccdb5c47e9c223a547179d9ac91e8942171075eaf"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/smart_observer.json",
+      "e256733153bc82dace019f4ec696366c5710af2cf0b12d9f9b75ae84ff3cced5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/smart_observer.json",
+      "a179fad6aa451d26e606f65e4e376df3060c884c6372e35209ca3bf48b710178"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:26",
+  "sha256": "fa3f2048113c026d1a16e4b5ec43176b4f6fb2a58c916ea3a45407aedfa22c62",
+  "sheet": "create-block-machinery.create-guided-028",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/smart_observer",
+  "tint": false,
+  "wrap": false
+}

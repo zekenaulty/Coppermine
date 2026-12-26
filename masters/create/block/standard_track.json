@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "42e5e2aed587987d5039cb31988b636c28836883feab14f29cb3d472ec20b747",
+  "checks": {
+    "dark_intrusion": 0.0253,
+    "grid": 1.31,
+    "magenta": 0.017
+  },
+  "job": "e518b3f38247944301e9ea7a523448669f1627dd5b07434edb7f648c5f528bed",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/standard_track from create-1.21.1-6.0.10.jar",
+  "object": "create:block/standard_track",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "67d14917e9efc9af43e10d127ac32b143ee60ae10a5d78ee3da757199288d6cd",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/standard_track",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/standard_track.json",
+      "443df89146a724abc0d546a9de7d4f28c4eb29cf8baefef924c1074470a10de4"
+    ],
+    [
+      "face",
+      "descriptions/create/block/standard_track.json",
+      "982910b3794f37eaf26672960fdf94fd52e25c0b9934740d67feb56b1097e130"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/standard_track.json",
+      "e8007bbdc6b0e9d01cc30351fd35b5eeda6ff16219102c209ed39c5449155074"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/standard_track.json",
+      "1a1600834863f7a1e1fa6c323cc7fba4250ae6014a4e332dca546e4ffb067fa3"
+    ]
+  ],
+  "saved": "2026-12-23T15:57:08",
+  "sha256": "ce698b0950322f0a6edd076bed91604555de560e69a8f47f2aa5dbfa457cd0fe",
+  "sheet": "create-block-machinery.create-guided-029",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/standard_track",
+  "tint": false,
+  "wrap": false
+}

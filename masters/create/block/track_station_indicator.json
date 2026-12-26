@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "373ada1a08a43c45dc55f8aef54f463d6b91a8128ee954b8faa666023b8b5c12",
+  "checks": {
+    "dark_intrusion": 0.008,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "583e0dabd08066602de7d77edf0f65abbf981a41b5f7e2ab174b493a0e1311ab",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/track_station_indicator from create-1.21.1-6.0.10.jar",
+  "object": "create:block/track_station_indicator",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "6f8b72fddc805e804b016c84536a661854c1fdbc6ae41f94e62b2b60f6424298",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/track_station_indicator",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/track_station_indicator.json",
+      "8b4241e056f4419627320fd2a9a6395bc01f38ac25e9a9f645a1f4acd93c27b7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/track_station_indicator.json",
+      "957a3850bf04688e0550006260ac07220814a30b5ab515c85e2c3ef0a8f3a6e2"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/track_station_indicator.json",
+      "04eb8dafce66104b5e802d066f15452f7e6f3cc48628ce968c81b4238088168d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/track_station_indicator.json",
+      "31884e35f8e4e3742046885acaac06c76f5b4fde10b24ee2a47093de2c3d4acb"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:41",
+  "sha256": "af2daf6aface6fb2ebb42353109b28e3b4d73d1a7ef1481003fdc6d636c384d9",
+  "sheet": "create-block-machinery.create-guided-032",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/track_station_indicator",
+  "tint": false,
+  "wrap": false
+}

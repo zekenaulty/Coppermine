@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "cd73999be49aada39af27bb809b1d0a974ee2501df13e8c8410f7e87f241a0f4",
+  "checks": {
+    "dark_intrusion": 0.0079,
+    "grid": 2.6,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1bf62ef699eda5454cb99e5adb786695da36c66cf8c723b65910fc3d26e365ee",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/threshold_switch_back from create-1.21.1-6.0.10.jar",
+  "object": "create:block/threshold_switch_back",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c774edeacfc40b9ec458ece139f19a1f5b3912d9d81a5df2f762a713a50ab6b1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/threshold_switch_back",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/threshold_switch_back.json",
+      "b719f68734f8b70d89e67567a1d5d2ba4309d1c5ef0ac882c8032c5b97dc7aa5"
+    ],
+    [
+      "face",
+      "descriptions/create/block/threshold_switch_back.json",
+      "ef74482ca576471995aaa8112761464c6721624216c6e07f72a6a9e532a22e26"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/threshold_switch_back.json",
+      "322cfa7551b8f54dfb1bd50f6fa806247d0203902d913690bdd9d7c0a01990a0"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/threshold_switch_back.json",
+      "b7104783410010e201ce8268e53021fcd54b77fbe5d20ee3beaf7b42ff97e87f"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:39",
+  "sha256": "1766c521a2929a5fabb0d7ad7f4ffa60c151854d131e35ed38f6a8829e605203",
+  "sheet": "create-block-machinery.create-guided-031",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/threshold_switch_back",
+  "tint": false,
+  "wrap": false
+}
