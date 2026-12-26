@@ -283,6 +283,23 @@ changed 389 pixels outside it. Only the box changes now (404 px; same 43 flags).
 - `coppermine_client.py packs` copies the pack into the client. Patch a library edition, then rerun `packs` before
   launching, or McBotty photographs the old copy (the first muzzle check did; its folder is marked STALE).
 
+## 10. Interfaces: paint the materials, build the screen (Dec 25)
+
+Lumina asked for this lesson on #504 (comment 8079611676); it was also copied to MazeTileLab#11. It applies to any layout the game fixes to the pixel.
+
+- **Why.** In the pilot the painter followed a screen closely but never exactly. The frame came out about 10 game pixels thick, over the edge slots. The player window drifted about 4 pixels. Painted sockets sat off the game's slots, so the game's own items and highlights landed on doubled rims. Repainting cannot fix a drift that comes from how the painter works.
+- **What runs now.** The game's layout is the source of truth.
+  - The painter makes materials only: one plain panel (oak board in a riveted copper frame) and one socket.
+  - `guides.compose_screen` measures the game's screen and builds it: slots from `find_slots`, black windows, and the marks (arrows, flame).
+  - It lays planks, lines the panel with the frame (one scale, corners once, strips repeated), puts a bezel around each window, inlays the marks and stamps the socket on every slot.
+  - Progress overlays are cut from the built screen. Half icons are cut from the full ones.
+  - Buttons keep their rivets on fixed caps (`NINE_SLICE`), and the bare middle is evened so it repeats (`tile_middle`).
+- **The negative-space guide** (Lumina, comment 8079530729) is still the right tool for one-off decoration. It is a per-screen guide from the same layout, reserving sockets, labels, arrows, the full travel of progress bars and the viewport, with quiet wood under all of them. Moving a slot never needs a repaint.
+- **Checks.** In McBotty: items in corner slots, readable labels, hover highlights, and progress at empty, partial and full. Resized buttons at narrow and wide widths, for clipped hardware or repeated seams.
+- **Atlas.** The pack also checks the GUI atlas, which can silently drop a sprite (`guides.atlas_drops`, `ATLAS_ANCHOR`).
+- **Verified in Test 12:** furnace (lit), chest, crafting table, HUD, pause and title screens.
+- **Not yet verified:** blast furnace, smoker, shulker box, dispenser and hopper, which are built the same way. Also brewing progress, and progress at empty and full.
+
 ## 9. Decisions that stay human
 
 - Approving art. The owner's eye is the acceptance test, and the rendered model is what is approved, not the sheet.
