@@ -118,6 +118,25 @@ public final class FoldGalleryGameTests {
     }
 
     @GameTest(template = "test_room", batch = "gallery")
+    public static void openTrapdoorCannotServeAsReturnFooting(GameTestHelper h) {
+        var p = new MonsterArenaProtectionGameTests.Scope(h).actor();
+        var site = FoldGallery.source(p, place(p));
+        var feet = p.blockPosition();
+        h.assertTrue(FoldGallery.enter(p, site), "entry failed");
+        var outside = h.getLevel();
+        outside.setBlockAndUpdate(feet.below(), Blocks.OAK_TRAPDOOR.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN, true));
+        outside.setBlockAndUpdate(feet.east().below(), Blocks.STONE.defaultBlockState());
+        outside.setBlockAndUpdate(feet.east(), Blocks.AIR.defaultBlockState());
+        outside.setBlockAndUpdate(feet.east().above(), Blocks.AIR.defaultBlockState());
+        h.assertTrue(outside.getBlockState(feet.below()).getValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN),
+                "trapdoor closed before the return");
+        h.assertTrue(FoldGallery.leave(p) && p.level() == outside && !p.blockPosition().equals(feet)
+                && HubContent.safeHome(outside, p.blockPosition()), "returned above the open shaft");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "gallery")
     public static void twoVisitorsSeparateAndRecoverAfterLogoutAndRevocation(GameTestHelper h) {
         var scope = new MonsterArenaProtectionGameTests.Scope(h);
         var p = scope.actor();
@@ -133,7 +152,15 @@ public final class FoldGalleryGameTests {
         h.assertTrue(FoldGallery.enter(p, source) && FoldGallery.enter(q, second), "second visit failed");
         h.assertTrue(p.distanceTo(q) > 1500, "visitors share tracking range");
         FoldGallery.logout(new PlayerEvent.PlayerLoggedOutEvent(p));
+        // Model the stale saved coordinates of someone connecting after their room was reassigned.
+        var stillVisiting = q.position();
+        p.moveTo(q.getX() + .1, q.getY(), q.getZ(), 0, 0);
+        FoldGallery.login(new PlayerEvent.PlayerLoggedInEvent(p));
+        FoldGallery.tick(p, 19);
+        h.assertTrue(!p.broadcastToPlayer(q) && !q.broadcastToPlayer(p)
+                && !p.isPushable() && !q.isPushable(), "a reconnect could see or push the next visitor");
         FoldGallery.tick(p, 20);
+        h.assertTrue(p.isPushable() && q.position().equals(stillVisiting), "recovery changed other visitor or collisions");
         h.assertTrue(p.level() == h.getLevel() && FoldGallery.inside(q), "disconnect affected other visitor");
         var api = FTBChunksAPI.api().getManager();
         var chunk = new ChunkDimPos(h.getLevel(), pos);

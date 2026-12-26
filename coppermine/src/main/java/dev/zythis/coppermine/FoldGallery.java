@@ -200,6 +200,13 @@ public final class FoldGallery {
         if (!level.getWorldBorder().isWithinBounds(feet) || level.isOutsideBuildHeight(feet)
                 || !HubContent.safeHome(level, feet) || !level.getBlockState(feet).isAir()
                 || !level.getBlockState(feet.above()).isAir()) return false;
+        // A dry open trapdoor has full height but no floor underneath a centered player.
+        // Also reject a return above a low ledge when the saved feet would miss it.
+        var below = feet.below();
+        var floor = level.getBlockState(below).getCollisionShape(level, below);
+        double x = pos.x - below.getX(), z = pos.z - below.getZ();
+        if (floor.toAabbs().stream().noneMatch(b -> b.maxY >= .5 && b.maxY <= 1
+                && b.minX <= x && b.maxX >= x && b.minZ <= z && b.maxZ >= z)) return false;
         var box = p.getBoundingBox().move(pos.subtract(p.position()));
         return level.noCollision(p, box) && level.getEntities(p, box, e -> e instanceof Player).isEmpty();
     }
