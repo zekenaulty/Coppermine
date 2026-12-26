@@ -57,7 +57,7 @@ public final class FoundryStructureGameTests {
         return player;
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void foundryEndsFollowAllFourFacingsAndForgetRemovedControllers(GameTestHelper h) {
         var level = h.getLevel();
         var center = h.absolutePos(new BlockPos(3, 2, 3));
@@ -103,7 +103,7 @@ public final class FoundryStructureGameTests {
         level.setBlockAndUpdate(pos, original);
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void foundryIdentifiesFaultsAndResumesOnlyWithACompleteFrame(GameTestHelper h) {
         var level = h.getLevel();
         var center = h.absolutePos(new BlockPos(3, 2, 3));
@@ -132,7 +132,7 @@ public final class FoundryStructureGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void foundriesCannotShareAControllerSpanEvenAtARotatedCorner(GameTestHelper h) {
         var level = h.getLevel();
         var first = h.absolutePos(new BlockPos(2, 2, 1));
@@ -160,7 +160,7 @@ public final class FoundryStructureGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 160)
+    @GameTest(template = "test_room", batch = "foundry", timeoutTicks = 160)
     public static void foundryBoundaryChecksLeaveAColdChunkCold(GameTestHelper h) {
         var level = h.getLevel();
         var start = new ChunkPos(h.absolutePos(new BlockPos(4, 2, 4)));

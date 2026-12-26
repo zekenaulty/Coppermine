@@ -35,7 +35,7 @@ public final class FoundryRecipeGameTests {
                 recipes.getFirst().value().assemble(input, level.registryAccess())), "Expected one recipe for " + expected);
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void supportsAndMoldUseOrdinaryStockButTheBedplateHasNoCraft(GameTestHelper h) {
         ordinary(h, grid(Items.IRON_BLOCK, AllBlocks.SHAFT.asItem(), Items.IRON_BLOCK),
                 new ItemStack(FoundryContent.SUPPORT.get(), 2));
@@ -51,7 +51,7 @@ public final class FoundryRecipeGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void onlyTheKilnLessonAndEmptyPartsAreNeededAtTheProjectTable(GameTestHelper h) {
         var b = new ProjectTableGameTests.Bench(h);
         var frame = part("pressure_frame");

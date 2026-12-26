@@ -51,7 +51,7 @@ public final class FoundryCycleGameTests {
         p.setItemInHand(HAND, ItemStack.EMPTY);
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void onePaidBatchSurvivesTwoLoadsAndRejectsConflictingRecords(GameTestHelper h) {
         var regs = h.getLevel().registryAccess();
         var job = new FoundryCharge();
@@ -89,7 +89,7 @@ public final class FoundryCycleGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room", timeoutTicks = 1100)
+    @GameTest(template = "test_room", batch = "foundry", timeoutTicks = 1100)
     public static void aRealShaftAndOneHearthCastWithoutARefineryAndPauseWithoutDuplicating(GameTestHelper h) {
         var level = h.getLevel();
         var pos = h.absolutePos(CENTER);
@@ -137,7 +137,7 @@ public final class FoundryCycleGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void packingTheControllerPreservesTheChargeButNeverAStaleMenu(GameTestHelper h) {
         var level = h.getLevel();
         var pos = h.absolutePos(CENTER);
@@ -169,7 +169,7 @@ public final class FoundryCycleGameTests {
         h.succeed();
     }
 
-    @GameTest(template = "test_room")
+    @GameTest(template = "test_room", batch = "foundry")
     public static void bedplateInstallationRequiresBothEndsAndAnActualAdvancedRefinery(GameTestHelper h) {
         var level = h.getLevel();
         var pos = h.absolutePos(CENTER);
