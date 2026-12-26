@@ -3,11 +3,15 @@ package dev.zythis.coppermine;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -34,6 +38,154 @@ public final class RefineryEnergyRackGameTests {
         var copy = refinery(h, local);
         copy.applyComponentsFromItemStack(packed);
         return copy;
+    }
+
+    private static ItemStack burner(GameTestHelper h, int index) {
+        int tier = index % 4;
+        var store = new FuelGeneratorStore(tier);
+        var item = new ItemStack(PowerContent.FUEL_GENERATORS.get(tier).get());
+        item.set(DataComponents.CUSTOM_NAME, Component.literal("Backup " + index));
+        var fuel = switch (index % 3) {
+            case 0 -> Items.COAL;
+            case 1 -> Items.CHARCOAL;
+            default -> Items.COAL_BLOCK;
+        };
+        h.assertTrue(store.insert(new ItemStack(fuel, index + 2), false).isEmpty(), "could not preload generator");
+        for (int i = 0; i <= index; i++) store.generate();
+        return store.writeItem(item, h.getLevel().registryAccess());
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void sixteenFuelGeneratorsPackAndEjectTheirOwnBalancesAfterSharedPulls(GameTestHelper h) {
+        var plant = refinery(h, new BlockPos(3, 1, 3));
+        var regs = h.getLevel().registryAccess();
+        var originals = new java.util.ArrayList<ItemStack>();
+        int energy = 0, capacity = 0, available = 0;
+        for (int i = 0; i < 16; i++) {
+            var item = burner(h, i);
+            originals.add(item.copy());
+            var state = FuelGeneratorStore.fromItem(item, regs);
+            energy += state.energy();
+            capacity += state.capacity();
+            available += Math.min(state.energy(), state.rate() * FeNetwork.STEP);
+            h.assertTrue(RefineryComponents.install(plant.table(), null, item, false) == 1, "refused socket " + i);
+        }
+        h.assertTrue(!plant.installGenerator(burner(h, 0)) && plant.generator.capacity() == capacity
+                && plant.generator.rate() * 20 == capacity, "wrong rack limit or a shared buffer was added");
+        var copy = packedCopy(h, plant, new BlockPos(6, 1, 3));
+        var side = h.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, copy.getBlockPos(), Direction.EAST);
+        var other = h.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, copy.getBlockPos(), Direction.SOUTH);
+        h.assertTrue(side != null && other != null && side.extractEnergy(Integer.MAX_VALUE, true) == available
+                && other.extractEnergy(Integer.MAX_VALUE, true) == available && copy.generator.stored() == energy,
+                "two simulations changed stored FE");
+        h.assertTrue(side.extractEnergy(23, false) == 23 && other.extractEnergy(Integer.MAX_VALUE, false) == available - 23
+                && copy.generator.stored() == energy - available, "two pulls spent the same FE or exceeded a generator's rate");
+        var reloaded = new CompoundTag();
+        copy.generator.write(reloaded, regs);
+        copy.generator.read(reloaded, regs);
+        h.assertTrue(copy.generator.stored() > 0 && other.extractEnergy(Integer.MAX_VALUE, false) == 0,
+                "a reload reopened the five-tick dispatch allowance");
+        for (int i = 15; i >= 0; i--) {
+            var item = originals.get(i);
+            var expected = FuelGeneratorStore.fromItem(item, regs);
+            expected.dispatch(Math.floorDiv(h.getLevel().getGameTime(), FeNetwork.STEP), Integer.MAX_VALUE, false);
+            var preview = copy.generator.sample();
+            var out = RefineryComponents.eject(copy.table(), null, RefineryComponents.ComponentId.FE_GENERATOR);
+            h.assertTrue(ItemStack.matches(preview, out) && ItemStack.matches(expected.writeItem(item, regs), out),
+                    "name, unburned stock, credit or charge moved between generators at socket " + i);
+        }
+        h.assertTrue(copy.generator.empty() && copy.generator.capacity() == 0
+                && side.extractEnergy(1, false) == 0, "empty rack retained power");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void refittingAPaidGeneratorDoesNotRefreshItsOutputLimit(GameTestHelper h) {
+        var source = refinery(h, new BlockPos(3, 1, 3));
+        var other = refinery(h, new BlockPos(6, 1, 3));
+        var full = burner(h, 12); // base generator with 520 FE
+        h.assertTrue(source.installGenerator(full) && source.power.extractEnergy(71, false) == 71,
+                "first rack failed to discharge");
+        var removed = source.generator.remove();
+        h.assertTrue(other.installGenerator(removed) && other.power.extractEnergy(999, true) == 129
+                && other.power.extractEnergy(999, false) == 129 && source.installGenerator(other.generator.remove())
+                && source.power.extractEnergy(999, false) == 0 && source.generator.stored() == 320,
+                "moving the same generator refreshed its output allowance");
+        h.startSequence().thenIdle(FeNetwork.STEP).thenExecute(() -> {
+            var item = source.generator.remove();
+            h.assertTrue(!item.get(FanModuleContent.CARGO.get()).copyTag().contains("Dispatched")
+                    && other.installGenerator(item) && other.power.extractEnergy(999, false) == 200,
+                    "expired dispatch history followed the item or held the next window");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void fuelRackHonoursBackpressureRedstoneAndBothBatteryDestinations(GameTestHelper h) {
+        var at = new BlockPos(3, 1, 3);
+        var plant = refinery(h, at);
+        var regs = h.getLevel().registryAccess();
+        var initial = burner(h, 0);
+        h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(plant.installGenerator(initial) && plant.power.extractEnergy(1, false) == 0,
+                "a cable pulled under redstone before the first station tick");
+        h.startSequence().thenIdle(7).thenExecute(() -> {
+            h.assertTrue(ItemStack.matches(plant.generator.sample(), initial), "paused generator spent fuel");
+            h.setBlock(at.west(), Blocks.AIR);
+        }).thenIdle(26).thenExecute(() -> {
+            var full = FuelGeneratorStore.fromItem(plant.generator.sample(), regs);
+            h.assertTrue(full.energy() == full.capacity() && full.credit() + full.energy() == FuelGeneratorStore.COAL_FE
+                    && full.stock().getCount() == 1, "blocked output consumed more fuel than the buffer holds");
+            h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
+            h.assertTrue(plant.installBattery(new ItemStack(PowerContent.BATTERIES.getFirst().get())), "battery refused");
+        }).thenIdle(7).thenExecute(() -> {
+            h.assertTrue(plant.batteries.stored() == 0 && plant.power.extractEnergy(1, true) == 0,
+                    "redstone allowed a battery top-up or cable pull");
+            h.setBlock(at.west(), Blocks.AIR);
+        }).thenWaitUntil(() -> h.assertTrue(plant.batteries.stored() > 0, "internal battery did not charge"))
+          .thenExecute(() -> h.setBlock(at.east(), PowerContent.BATTERIES.getFirst().get()))
+          .thenWaitUntil(() -> h.assertTrue(((PowerBatteryEntity) h.getBlockEntity(at.east())).energy() > 0,
+                  "external battery did not charge"))
+          .thenExecute(() -> {
+              int outside = ((PowerBatteryEntity) h.getBlockEntity(at.east())).energy();
+              h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
+              var returned = FuelGeneratorStore.fromItem(plant.generator.remove(), regs);
+              h.assertTrue(returned.stock().getCount() == 1 && returned.credit() + returned.energy()
+                      + plant.batteries.stored() + outside == FuelGeneratorStore.COAL_FE,
+                      "ejection under redstone lost fuel or paid the line twice");
+          }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void mixedRackKeepsLegacyOutputAndRejectsUnsafeOrPortableInstalls(GameTestHelper h) {
+        var at = new BlockPos(3, 1, 3);
+        var plant = refinery(h, at);
+        var prepaid = burner(h, 2);
+        var malformed = prepaid.copy();
+        CustomData.update(FanModuleContent.CARGO.get(), malformed, tag -> tag.putLong("FuelCredit", 1L));
+        h.assertTrue(!RefineryComponents.checkInstall(plant.table(), malformed).allowed()
+                && !plant.installGenerator(malformed) && plant.generator.empty(), "unsafe generator was fitted");
+        h.setBlock(at.west(), Blocks.REDSTONE_BLOCK);
+        h.assertTrue(plant.installGenerator(prepaid)
+                && plant.installGenerator(new ItemStack(PowerContent.GLOWSTONE_GENERATORS.getFirst().get())), "mix refused");
+        plant.generator.tick(h.getLevel());
+        h.assertTrue(plant.power.extractEnergy(Integer.MAX_VALUE, false) == PowerContent.GLOWSTONE_FE,
+                "redstone changed glowstone output or released fuel FE");
+        plant.generator.remove();
+        h.assertTrue(ItemStack.matches(prepaid, plant.generator.sample()), "shrinking shared buffer trimmed fuel FE");
+        var packed = new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());
+        packed.applyComponents(plant.collectComponents());
+        var before = packed.copy();
+        var player = IntegratedKilnGameTests.actor(h, plant.getBlockPos());
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltContent.identify(belt);
+        BeltWorkshopGameTests.socket(belt); // Exercise the generator restriction after the ordinary socket gate.
+        var companion = CompanionContent.TYPE.get().create(h.getLevel()).workshop();
+        h.assertTrue(BeltWorkshop.fit(belt, packed, player) == 0 && companion.fit(packed, false) == 0
+                && ItemStack.matches(before, packed), "a packed donor bypassed portable rack restrictions");
+        plant.resetMachine(player);
+        h.assertTrue(plant.generator.empty() && player.getInventory().items.stream().anyMatch(s -> ItemStack.matches(s, prepaid)),
+                "reset failed to recover the named, loaded generator");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 40)

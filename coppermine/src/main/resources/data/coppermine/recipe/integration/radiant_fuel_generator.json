@@ -1,0 +1,33 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "GCG",
+      "WTW",
+      "GCG"
+    ],
+    "key": {
+      "G": {
+        "item": "coppermine:concentrated_fuel_generator"
+      },
+      "C": {
+        "item": "minecraft:copper_block"
+      },
+      "W": {
+        "item": "minecraft:redstone_block"
+      },
+      "T": {
+        "item": "create:precision_mechanism"
+      }
+    },
+    "result": {
+      "id": "coppermine:radiant_fuel_generator",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln",
+    "press"
+  ],
+  "receipt": "coppermine:quarry/made_radiant_fuel_generator"
+}
