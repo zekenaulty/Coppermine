@@ -820,6 +820,7 @@
   "gui.coppermine.project_table.back_tip": "Return to the supply drawer (Esc).",
   "gui.coppermine.project_table.reset": "Reset",
   "gui.coppermine.project_table.reset_tip": "Restore Storage on all six faces. Contents and pattern stay in place.",
+  "gui.coppermine.project_table.jei_no_room": "Grid unchanged. Make room in your inventory or Supplies for the items already on the grid, then try again.",
   "gui.coppermine.project_table.no_edit": "You need permission to modify this Project Table.",
   "gui.coppermine.project_table.port.storage": "Store",
   "gui.coppermine.project_table.port.input": "Input",

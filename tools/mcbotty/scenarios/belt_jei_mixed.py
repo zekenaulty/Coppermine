@@ -50,6 +50,9 @@ def open_menu(s, starter):
     else:
         use(s)
     expected = "BeltScreen" if starter else "ProjectTableScreen"
+    # A cold dedicated client may still be waiting for the open-screen packet after use().
+    # Wait without a second click, which could act on an already-open grid.
+    s.wait_for("open " + expected, lambda state: (state.get("screen") or {}).get("present"), timeout=20)
     screen = s.screen()
     require((screen.get("class") or "").endswith("." + expected), f"expected {expected}, opened {screen.get('class')}")
     if not starter and not any(v["menu_index"] == 1 and v["active"] for v in screen["slots"]):
