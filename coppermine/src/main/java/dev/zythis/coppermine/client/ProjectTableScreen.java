@@ -121,7 +121,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                     updateSortTooltip();sortDrawer();
                 }));
         updateSortTooltip();
-        prev = addRenderableWidget(new PageButton(leftPos + 51, topPos + 74, false,
+        prev = addRenderableWidget(new PageButton(leftPos + 52, topPos + 74, false,
                 label("previous_page","Previous drawer page"), b -> requestPage(targetPage()-1)));
         next = addRenderableWidget(new PageButton(leftPos + 95, topPos + 74, true,
                 label("next_page","Next drawer page"), b -> requestPage(targetPage()+1)));
@@ -138,7 +138,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
                         role(PortMode.PRODUCTS,"products")),r->r!=PortMode.PRODUCTS||menu.supportsProducts());
         neighbours=new StationNeighbourView(leftPos+7,topPos+15,this::addRenderableWidget,menu,sideEditor,
                 ProjectTableScreen::roleColour,this::sendAction);
-        request=addRenderableWidget(new TableButton(leftPos+7,topPos+74,42,14,label("request","Request"),
+        // 44 wide: a button keeps two pixels each side of its label, and "Request" is 40 in the default font (#626).
+        request=addRenderableWidget(new TableButton(leftPos+7,topPos+74,44,14,label("request","Request"),
                 b->sendAction(ProjectTableMenu.OPEN_REQUEST)));
         request.setTooltip(Tooltip.create(label("request_tip",
                 "Request items from this station's crew. Drag an item here from JEI to choose it.")));
@@ -607,6 +608,9 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(searching()){
                 Component counter=matches.isEmpty()?label("find_none","No hits")
                         :Component.translatable(KEY+"find_hits",matches.size());
+                // The count sits between the search field and ×; past 999 hits "N hits" no longer fits (#626).
+                int room=2*Math.min(142-(findText.getX()-leftPos+findText.getWidth()),closeFind.getX()-leftPos-142);
+                if(font.width(counter)>room)counter=Component.literal(Integer.toString(matches.size()));
                 g.drawCenteredString(font,counter,142,4,StationUi.INK);
             }
         }
