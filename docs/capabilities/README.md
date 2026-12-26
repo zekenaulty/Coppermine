@@ -14,6 +14,7 @@ Each page links inputs, commands, consumers, evidence and missing checks. **V** 
 
 | Task | Start with this shared skill | Then follow the evidence |
 |---|---|---|
+| Design a structured proposal, revise it or replay a saved decision | [Author](../../.agents/skills/copperline-author/SKILL.md) | [Methods, examples and admission](../content-authoring.md) |
 | Find a house, validate access or rebuild towns | [Villages](../../.agents/skills/copperline-villages/SKILL.md) | [Decoded templates and #606](villages.md) → [builders, exports and paid boundaries](authoring.md) |
 | Change a court, encounter or reward | [Underworks](../../.agents/skills/copperline-underworks/SKILL.md) | [Tide Pump from stairs to seal](encounters.md#walk-tide-pump-from-source-to-reward) and [room identities](encounters.md#library-migration-evidence) |
 | Find which texture is shown | [Retexture](../../.agents/skills/copperline-retexture/SKILL.md) | [Inventory, model references, UVs, defaults and packs](art.md) |

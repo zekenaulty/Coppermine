@@ -1,6 +1,6 @@
 # Author a room or village design
 
-Start from the repository root. [Find the source](capabilities/README.md), then choose one method in [author_content.py](../scripts/author_content.py). Every output is a **candidate**. This command has no admission, merge or installation step.
+Start with [the authoring skill](../.agents/skills/copperline-author/SKILL.md) from the repository root. [Find the source](capabilities/README.md), then choose one method in [author_content.py](../scripts/author_content.py). Every output is a **candidate**. This command has no admission, merge or installation step.
 
 | Method | What supplies the design | What it can cost |
 |---|---|---|
@@ -45,6 +45,10 @@ When the file could not be read, restore it or start a new attempt. A submitted 
 
 Record the printed **receipt SHA-256** at independent review time. This hashes the parsed receipt using the [canonical encoding](../scripts/authoring_io.py), including field order. Keep the complete folder. For an approved local design, supply that recorded digest externally with `replay room --saved .local/dispatch --receipt-sha256 DIGEST --out .local/recheck`. A newly computed hash of suspect files cannot establish approval. The command verifies the receipt, brief, current context and proposal, then recompiles. The reviewed source files remain sufficient without access to the original author or their credentials. A new context needs fresh review.
 
+### Independent exercises
+
+The fixture operator exports an offline brief with `--blind`. It omits the worked example and, for the first estate edition, earlier proposals and notes. The builder receives the skill, packet and documented command access in a clean session. Keep the exact instruction file with the packet. Repeat the same selectors and `--blind` on submission and local saved replay. Seal attempts, errors and receipt digests before inspecting any solution. Use a separate evaluator to test the candidate in a disposable world.
+
 ## Choose a task
 
 Replace `room` in the examples. The [adapters](../scripts/authoring_tasks.py) select the schema, example and builder. Inputs for the current editions are checked against [saved fingerprints](../scripts/accepted_designs.json). The same validation runs for all three methods. Vary the author only, keeping design, compiler, inputs and environment fixed when comparing outputs.
@@ -64,7 +68,7 @@ For village work review the [navigation checks](capabilities/villages.md#which-c
 
 Preserve offline mode for ordinary work. **Only after separate spending approval**, select `provider TASK`, the same brief options, `--model terra` or `--model astra`, `--allow-paid` and a fresh `--out`. The process also needs offline mode off and a credential in its environment. A key alone never selects this method. The flag confirms existing authorization. Inspect what will be sent first, including examples, prior proposals, feedback and context. Do not supply secrets, private assets or unapproved material.
 
-[Transport](../scripts/underworks/provider.py) requests structured text with storage disabled. The common command makes at most one request, with no model switch, implicit correction or fallback. Limits are 3,200 output tokens for rooms and ordinary studies, 9,000 for islands and 12,000 for ordered batches. Historic queue and island scripts now only replay. Older room generation commands also require explicit spending permission. See [batch limits](dungeon-studio/README.md#play-and-publish-the-shipped-library). Provider doubles exercise the interface. Live billing, service availability and model quality remain untested.
+[Transport](../scripts/underworks/provider.py) requests structured text with storage disabled. The common command makes at most one request, with no model switch, implicit correction or fallback. Limits are 3,200 output tokens for rooms and ordinary studies, 9,000 for islands and 12,000 for ordered batches. Historic queue and island scripts now only replay. Older room generation commands also require explicit spending permission. See [batch limits](dungeon-studio/README.md#batch-limits). Provider doubles exercise the interface. Live billing, service availability and model quality remain untested.
 
 ## Verify a rebuild
 

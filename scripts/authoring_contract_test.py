@@ -118,6 +118,15 @@ class Contract(unittest.TestCase):
         self.rejected("replay", "room", "corrupt", *options)
         self.rejected("replay", "room", "unverified", "--saved", second)
 
+    def test_blind_packet_hides_the_worked_design_and_previous_choices(self):
+        path = self.invoke("brief", "astra", "blind.json", "--batch", 6, "--blind")
+        brief = load(path)
+        self.assertNotIn("example", brief)
+        self.assertIn("example_sha256", brief)
+        self.assertNotIn('"prior":', brief["instructions"])
+        self.assertNotIn('"notes":', brief["instructions"])
+        self.assertIn("cottage", brief["schema"]["properties"]["designs"]["required"])
+
     def test_missing_dependencies_block_transport(self):
         with patch.dict(os.environ, COPPERMINE_OFFLINE="0"), patch.object(provider, "respond") as call, \
                 patch("village_landmarks.ROOT", self.tmp):
