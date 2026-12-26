@@ -4,7 +4,7 @@ Small, dated lessons that would save the next agent real time, with the evidence
 
 ## Use a lesson
 
-- Search the records by your task's words: `rg -i "wand|reserve" .agents/learning/records`. Read only the matches that change what you'll do next.
+- Use [work learning](../skills/copperline-work-learning/SKILL.md) and `python3 scripts/work_learning.py find wand reserve`. Fall back to `rg -i "wand|reserve" .agents/learning/records` and check supersessions if the helper is unavailable.
 - Before relying on a lesson, read its `recheck` and check the source it cites. Current source, a newer owner decision or a later record can make it stale.
 - A `candidate` is a lead, not an instruction. Only `accepted` lessons guide work, and only at their stated evidence level.
 
@@ -22,7 +22,7 @@ Write one JSON file per lesson in `records/`, named after its `id`. Never rewrit
 
 ## Record format
 
-The fields follow version 1 of the lesson record that Codex's work-learning store uses, so a lesson can move between stores unchanged. Codex's helper has its own fixed scope list, so it can't read these records until `coppermine` is added there.
+The fields follow version 1 of the lesson record that Codex's work-learning store uses, so a lesson can move between stores unchanged. The repository helper reads the scope marker directly, including in a fresh cloud checkout. The separate desktop helper may still need its own scope and locator update.
 
 | Field | Meaning |
 | --- | --- |

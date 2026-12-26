@@ -189,12 +189,14 @@ def lesson_problems(root):
     return problems
 
 
-def lesson_record_problems(record, stem, scope, root):
+def lesson_record_problems(record, stem, scope, root, *, foreign=False):
     problems = []
     unknown = set(record) - LESSON_FIELDS
     if unknown:
         problems.append("unknown fields " + ", ".join(sorted(unknown)))
     missing = LESSON_REQUIRED - set(record)
+    if foreign:
+        missing.discard("recorded_on")
     if missing:
         return problems + ["missing fields " + ", ".join(sorted(missing))]
     if record["schema_version"] != 1:
@@ -231,7 +233,7 @@ def lesson_record_problems(record, stem, scope, root):
         reference = item.get("reference")
         if not isinstance(reference, str) or not reference.strip():
             problems.append("each evidence item needs a reference")
-        elif reference.startswith(ROOTS) and not (root / reference.split("#", 1)[0]).exists():
+        elif not foreign and reference.startswith(ROOTS) and not (root / reference.split("#", 1)[0]).exists():
             problems.append(f"evidence path {reference} is missing")
         for key in ("revision", "note"):
             if key in item and (not isinstance(item[key], str) or not item[key].strip()):
@@ -250,7 +252,8 @@ def lesson_record_problems(record, stem, scope, root):
     elif record["status"] == "retracted" and not supersedes:
         problems.append("a retraction must name the lessons it retracts")
     try:
-        date.fromisoformat(record["recorded_on"])
+        if not foreign or "recorded_on" in record:
+            date.fromisoformat(record["recorded_on"])
     except (TypeError, ValueError):
         problems.append("recorded_on must be a YYYY-MM-DD date")
     return problems

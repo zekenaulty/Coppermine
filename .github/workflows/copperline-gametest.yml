@@ -33,6 +33,7 @@ jobs:
           PYTHONPATH=scripts python -m unittest profile_costs_test shop_pricing_test materials_shop_test quests_test coppermine_release_test publish_builds_test production_benchmark_test storage_finish_textures_test
           python scripts/quests.py check
           python scripts/agent_skills.py check
+          PYTHONPATH=scripts python -m unittest agent_skills_test work_learning_test
           python -m unittest discover -s art-and-assets -p convert_pack_test.py
           python -m unittest discover -s tools/mcbotty -p "*_test.py"
       - name: Run required headless tests

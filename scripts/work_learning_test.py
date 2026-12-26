@@ -1,0 +1,201 @@
+"""Offline reconciliation tests using disposable stores and independent CLI processes."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import work_learning as wl
+
+
+START = datetime(2026, 12, 1, tzinfo=timezone.utc)
+DAY = timedelta(days=1)
+
+
+def lesson(key, *, status="accepted", replaces=(), **changes):
+    return dict({"schema_version": 1, "id": key, "scope": "demo", "kind": "practice",
+                 "status": status, "title": f"Verify {key}", "trigger": "export checks",
+                 "guidance": f"Check the {key} path before exporting.", "tags": ["export"],
+                 "recheck": "Revisit when the exporter changes.", "supersedes": list(replaces),
+                 "evidence": [{"kind": "offline_test", "reference": f"fixture-{key}"}],
+                 "recorded_on": "2026-12-01"}, **changes)
+
+
+class LearningTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.files = self.root / ".agents/learning/records"
+        self.files.mkdir(parents=True)
+        (self.files.parent / "scope.json").write_bytes(wl.encode({"schema_version": 1, "scope": "demo"}))
+        self.store = wl.Store(self.root)
+
+    def add(self, key, **kwargs):
+        self.store.capture(wl.encode(lesson(key, **kwargs)))
+
+    def reconcile(self, now=START, **kwargs):
+        return self.store.run("reconcile", now=now, **kwargs)
+
+    def cli(self, *args):
+        cmd = [sys.executable, str(Path(wl.__file__).resolve()), "--repo", str(self.root), *args]
+        return json.loads(subprocess.check_output(cmd, cwd=self.root, timeout=30))
+
+    def test_two_cli_writers_and_a_fresh_process_publish_only_once(self):
+        self.add("first")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(self.cli, ["reconcile", "reconcile"]))
+        self.assertCountEqual([r["result"] for r in results], ["published", "current"])
+        first, second = results
+        fresh = self.cli("reconcile")
+        self.assertEqual(first["cursor"], second["cursor"])
+        self.assertEqual(fresh["cursor"], first["cursor"])
+        self.assertEqual((fresh["result"], fresh["revision"]), ("current", 1))
+
+    def test_unchanged_pass_skips_records_even_after_cooldown(self):
+        self.add("first")
+        self.reconcile()
+        before = self.store.path.read_bytes()
+        original = Path.open
+
+        def guard(path, *args, **kwargs):
+            self.assertNotEqual(path.parent, self.files, "reopened the ledger")
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "open", guard):
+            for action in ("status", "reconcile"):
+                result = wl.Store(self.root).run(action, now=START + DAY)
+                self.assertEqual(result["result"], "current")
+        self.assertEqual(self.store.path.read_bytes(), before)
+
+    def test_changed_records_wait_a_day_and_only_review_resets_weekly_reminder(self):
+        self.add("first")
+        first = self.reconcile()
+        self.add("second")
+        deferred = self.reconcile(START + DAY - timedelta(seconds=1))
+        self.assertEqual(deferred["result"], "deferred")
+        self.assertEqual(deferred["cursor"], first["cursor"])
+        second = self.reconcile(START + DAY)
+        self.assertEqual(second["result"], "published")
+        self.assertNotEqual(first["cursor"], second["cursor"])
+        self.assertEqual(second["review_due_at_utc"], first["review_due_at_utc"])
+        due = self.reconcile(START + 7 * DAY, force=True)
+        self.assertTrue(due["review_due"])
+        self.assertEqual(due["revision"], second["revision"])
+        reviewed = self.reconcile(START + 7 * DAY, reviewed=True)
+        self.assertFalse(reviewed["review_due"])
+        self.assertEqual(reviewed["review_due_at_utc"], "2026-12-15T00:00:00Z")
+        self.assertEqual(reviewed["last_reviewed_at_utc"], "2026-12-08T00:00:00Z")
+        self.assertEqual(self.reconcile(START + 7 * DAY, reviewed=True)["result"], "current")
+
+    def test_capture_cannot_replace_even_a_record_named_scope(self):
+        self.add("scope")
+        path = self.files / "scope.json"
+        before = path.read_bytes()
+        with self.assertRaises(FileExistsError):
+            self.add("scope", guidance="Replacement")
+        self.assertEqual(path.read_bytes(), before)
+        self.assertEqual([r["id"] for r in self.store.find("export")], ["scope"])
+
+    def test_find_applies_corrections_immediately_but_not_candidates(self):
+        self.add("old")
+        self.add("idea", status="candidate", replaces=["old"])
+        found = self.store.find("export")
+        self.assertEqual({r["id"]: r["status"] for r in found}, {"old": "accepted", "idea": "pending"})
+        self.add("new", replaces=["old", "idea"])
+        self.assertEqual([r["id"] for r in self.store.find("export")], ["new"])
+        self.add("withdrawn", status="retracted", replaces=["new"])
+        self.assertEqual(self.store.find("export"), [])
+
+    def test_alias_correction_retires_both_and_compact_summary_keeps_pending_work(self):
+        guidance = ("Exercise the public export path with a fresh profile. Compare the exported file's "
+                    "field names and dates with the submitted form, including empty optional fields. "
+                    "Keep both input and output as evidence, and flag incomplete round trips. ")
+        self.add("a", guidance=guidance * 3)
+        self.add("b", guidance=guidance * 3)
+        self.assertEqual(self.reconcile()["duplicates"], {"a": ["b"]})
+        self.add("new", guidance=guidance * 2 + "Use a second reader.", replaces=["b"])
+        self.add("pending", status="candidate", guidance=guidance + "Try an older profile.")
+        self.reconcile(START + DAY)
+        summary = self.store.current()
+        self.assertEqual(summary["active"], ["new"])
+        self.assertEqual(summary["pending"], ["pending"])
+        self.assertEqual(set(summary["retired"]), {"a", "b"})
+        records = sum(p.stat().st_size for p in self.files.glob("*.json"))
+        self.assertLess(len(wl.encode(summary)), records)
+        report = self.store.summary()
+        self.assertEqual(report["summary_bytes"], len(wl.encode(summary)))
+        self.assertEqual(report["total_bytes"], report["source_bytes"] + report["summary_bytes"])
+
+    def test_incomplete_foreign_record_is_pending_and_capture_stays_strict(self):
+        marker = self.files.parent / "scope.json"
+        marker.write_bytes(wl.encode({"schema_version": 1, "scope": "agentica"}))
+        store = wl.Store(self.root)
+        item = lesson("historical", scope="agentica")
+        del item["recorded_on"]
+        with self.assertRaises(ValueError):
+            store.capture(wl.encode(item))
+        (self.files / "historical.json").write_bytes(wl.encode(item))
+        self.assertEqual(store.find("export")[0]["status"], "pending")
+        self.assertIn("historical", store.summary()["gaps"])
+
+    def test_diverging_corrections_stay_pending_until_resolved(self):
+        self.add("old")
+        for key in ("left", "right"):
+            self.add(key, replaces=["old"])
+        self.assertEqual(self.reconcile()["conflicts"], ["old"])
+        self.assertCountEqual([(r["id"], r["status"]) for r in self.store.find("export")],
+                              [("left", "pending"), ("right", "pending")])
+        self.add("resolved", replaces=["left", "right"])
+        self.assertEqual([r["id"] for r in self.store.find("export")], ["resolved"])
+
+    def test_invalid_source_or_cycle_cannot_advance_success(self):
+        self.add("good")
+        self.reconcile()
+        before = self.store.path.read_bytes()
+        path = self.files / "bad.json"
+        path.write_bytes(b"{")
+        with self.assertRaises(ValueError):
+            self.reconcile(START + DAY)
+        self.assertEqual(self.store.path.read_bytes(), before)
+        path.write_bytes(wl.encode(lesson("bad", replaces=["other"])))
+        (self.files / "other.json").write_bytes(wl.encode(lesson("other", replaces=["bad"])))
+        with self.assertRaises(ValueError):
+            self.reconcile(START + DAY)
+        self.assertEqual(self.store.path.read_bytes(), before)
+
+    def test_interrupted_publication_preserves_previous_revision_and_allows_retry(self):
+        self.add("first")
+        self.reconcile()
+        before = self.store.path.read_bytes()
+        self.add("second")
+        with patch.object(wl.os, "replace", side_effect=OSError("interrupted")), self.assertRaises(OSError):
+            self.reconcile(START + DAY)
+        self.assertEqual(self.store.path.read_bytes(), before)
+        self.assertEqual(self.cli("reconcile", "--force")["revision"], 2)
+
+    def test_change_during_pass_is_not_marked_read(self):
+        self.add("first")
+        self.reconcile()
+        before = self.store.path.read_bytes()
+        self.add("second")
+        original = self.store.card
+
+        def read_and_append(path, data, **kwargs):
+            card = original(path, data, **kwargs)
+            (self.files / "late.json").write_bytes(wl.encode(lesson("late")))
+            return card
+
+        with patch.object(self.store, "card", read_and_append), self.assertRaises(ValueError):
+            self.reconcile(START + DAY)
+        self.assertEqual(self.store.path.read_bytes(), before)
+        self.assertEqual(self.reconcile(START + DAY)["revision"], 2)
+        self.assertCountEqual(self.store.current()["active"], ["first", "second", "late"])
+
+
+if __name__ == "__main__":
+    unittest.main()

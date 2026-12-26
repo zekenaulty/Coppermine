@@ -11,6 +11,7 @@ Headless GameTests ([copperline-verify](../copperline-verify/SKILL.md)) can't se
 
 - **Client launches.** Never start the owner's played client, the shared instance or a server built from it without asking. McBotty's disposable clients and QA servers are different:
   - **Claude** has the owner's standing authorization to launch them in `runs/qa-client-<name>` and `runs/qa-server-<name>`. The owner granted it on December 23, 2026 ("use your McBotty you have full permission"), as [recorded on #262](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-7992319820). It doesn't cover played saves, the shared instance or downloads.
+  - **Astra** has the owner's December 25, 2026 approval to use disposable cloud clients and loopback QA servers for #239, #232 and #148. The owner accepted the Minecraft EULA for this setup. Reuse the operator's acceptance when preparing a server. This does not grant desktop, shared install, played save or paid service access.
   - **Other agents** ask the owner first, until the owner extends this to them.
   - Check whether a client is already running first, and stop only the processes you started.
 - **Played worlds are never test fixtures.** Copy a closed world to a new folder before any diagnosis, migration or command.
