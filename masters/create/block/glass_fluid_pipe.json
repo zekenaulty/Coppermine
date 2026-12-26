@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "8999150cdb33cb6f9c386dc86c492d382700b8deef18e42ff950f4f57f854883",
+  "checks": {
+    "dark_intrusion": 0.0055,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4365e4cf5985ab0050e4dd8577fc6c2ef45366a4d8cc8e126e155c11a8bf2b09",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/glass_fluid_pipe from create-1.21.1-6.0.10.jar",
+  "object": "create:block/glass_fluid_pipe",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "949afd64ca71472378767d417925a24d03b94c05699b4c69175a2a2899c70370",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/glass_fluid_pipe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/glass_fluid_pipe.json",
+      "2be6f9ba44f8a0a2f75188a2d41e9d1acc34f14783d29a07b76b485bbe516438"
+    ],
+    [
+      "face",
+      "descriptions/create/block/glass_fluid_pipe.json",
+      "a56383e97c7e42b35c8a01e578248f54ae594bd810d42783080e8ae9cafaaf74"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/glass_fluid_pipe.json",
+      "256e061db3197fe72289b96a4199eaedc8068a6815e0d1b7bbd1077046711f1c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/glass_fluid_pipe.json",
+      "38b7729908367ea207c60c6d8d3e4cb4acebdae94b4a2f3a3f1166e9aebbc5a4"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:20",
+  "sha256": "2bf1027fb7978beed265b848d4ec6a0adbfa7bd8a2b7c4098937a920b423ad69",
+  "sheet": "create-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/glass_fluid_pipe",
+  "tint": false,
+  "wrap": false
+}

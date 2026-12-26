@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "3cbc92a80e65906022083cbc30bcb02ecd94635e18887c8d807afe91b97b22e8",
+  "checks": {
+    "dark_intrusion": 0.0074,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "cdc2bfece73bc4f7055dcc56a7d7cacb529870aee636e6ffde92bfbb201d5923",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/hose from create-1.21.1-6.0.10.jar",
+  "object": "create:block/hose",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cc0d1d009423904efbe6f42d24c89a9706c4601deadba61b0d70f6bc626e3b2e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/hose",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/hose.json",
+      "7868cb2edaa9232a3d6f144a189a52939a3961fa5c3628979194200334fbae80"
+    ],
+    [
+      "face",
+      "descriptions/create/block/hose.json",
+      "c698418574035c31a86de41b3efa7f1a653ad94604ad7e9374563dd27ca7d917"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/hose.json",
+      "977e4e57f42920d5618da8fb5ec93b5543eced3ac92eab1b52c0c906f1614ab6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/hose.json",
+      "151324a811eb3c6684180f73dbd21bfb5cc5eb47318887440704de2a8edd525a"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:04",
+  "sha256": "0621c91f0bb9c97c70950baddba0205b48e9ed348aa02e8b8ba592fec69b4726",
+  "sheet": "create-block-machinery.create-guided-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/hose",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,78 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "6646d4dc5bcf880b54392ad43b477dec362ef16854a2d3ce33d9abf670c1b152",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.8,
+    "magenta": 0.0
+  },
+  "job": "db5cdf9d029a96ef808f4c5b4d90acf6df6fda09c174c0d96cf75533e853d78b",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/experience_block from create-1.21.1-6.0.10.jar",
+  "object": "create:block/experience_block",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "04918c46ac5a36df49feec51a4cf5c6b664b30ad96cbb2007cce312cc4eb7d77",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/experience_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/experience_block.json",
+      "b3c81fddbc54092274d2a3dffc27965eefcd83b5487d6b17fcfacbd9c3b37f2d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/experience_block.json",
+      "a7dfd19d52cfbcf94399a8074fd84dacce27cb0fbed45a1057768b464f8a5756"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/experience_block.json",
+      "c6e8ed8d11dc8d6725e638dc478240d97a6ebb08ac3a6eabc8cb5b5b7bbc85f3"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/experience_block.json",
+      "a3f46246442caf30f4d10a7ec3969e72289b7c005d442369c1510e262c0b8399"
+    ]
+  ],
+  "saved": "2026-12-25T09:42:46",
+  "sha256": "26d92af6e489d76ecc5e079f3116524b023b136551a76f64a1359996db6b779d",
+  "sheet": "create-block-machinery.create-guided-012",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/experience_block",
+  "tint": false,
+  "wrap": false
+}

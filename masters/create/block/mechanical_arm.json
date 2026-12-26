@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "634a7f9382721b672113bb13294d4fb40d17970b70d88e798c4008955fc6d7f4",
+  "checks": {
+    "dark_intrusion": 0.0072,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "09abb7137f19efd8d09267ba9ad901ff98ccb0bfded2c2aa14f0600d05365d8c",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/mechanical_arm from create-1.21.1-6.0.10.jar",
+  "object": "create:block/mechanical_arm",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ebb46e99f229484ac8390c1391fb4fdd14c702637bdda665ac2dcd49fe21a38b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/mechanical_arm",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/mechanical_arm.json",
+      "35f50bc5024556809a0683f07b22b31aa8f0befd51eb2d8d10b595943248063b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/mechanical_arm.json",
+      "deba3d63d798466f9436b8645a002f5ca9613b87295b56ddef902daab2c1b6d0"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/mechanical_arm.json",
+      "e3c7937610cb7b441fb4a4919c584b3fbe4d172f5878dc7901c20ff930c47a78"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/mechanical_arm.json",
+      "165a4b5246c68d370fa38e4d4956b8887dadb4c8271b6bfcf714cd50fa06ae43"
+    ]
+  ],
+  "saved": "2026-12-23T13:50:46",
+  "sha256": "027d083047fd5e8086792bfd08b15a3de58045663c886ef12c64f4cde14cd849",
+  "sheet": "create-block-machinery.create-guided-020",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/mechanical_arm",
+  "tint": false,
+  "wrap": false
+}

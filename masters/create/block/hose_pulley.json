@@ -1,0 +1,106 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "4cdfe13f8a7209fd817184055d450cab7b98517287c532d8c13e9f8c079e17d6",
+  "checks": {
+    "dark_intrusion": 0.0061,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "cdc2bfece73bc4f7055dcc56a7d7cacb529870aee636e6ffde92bfbb201d5923",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/hose_pulley from create-1.21.1-6.0.10.jar",
+  "object": "create:block/hose_pulley",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "cc0d1d009423904efbe6f42d24c89a9706c4601deadba61b0d70f6bc626e3b2e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/hose_pulley",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/hose_pulley.json",
+      "5232aa4389955f1a3b1c10088a484bb47f5a0cab427f12393575bcbcd49761f7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/hose_pulley.json",
+      "9242f6a3118f8b9565da67a9bf9433ca214ee6446e960c74cfca386af5597a5a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/hose_pulley.json",
+      "2af70622a321a472e42b8e7b6c51423a7dbe1bfc2045c7e7bc1797a39a64999d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/hose_pulley.json",
+      "2ee8abd4d15039d36a99a80a047327d7786d63a2833ec587e1f610ef4ffb61f7"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:04",
+  "sha256": "1bd8558661dc3522f01563202b9fd62a5c19fe04296c90c1470d793d62458af4",
+  "sheet": "create-block-machinery.create-guided-018",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/hose_pulley",
+  "tint": false,
+  "wrap": false
+}

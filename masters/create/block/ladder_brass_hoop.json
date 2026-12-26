@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "d2b6ec2b5f09b042b9772b827ef8c7e6ba09b7f92fa5c2c9cf9847f0d8e72087",
+  "checks": {
+    "dark_intrusion": 0.0068,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5ac9f8ea72c54e2ea272ac7b9953a9aa7a866856b44f61b99274b1d3cf9b3318",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/ladder_brass_hoop from create-1.21.1-6.0.10.jar",
+  "object": "create:block/ladder_brass_hoop",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ce3c292f4aebe29c4e2d3d7fdd6d8f823510c82c279644b96628c6c3ab9fbad3",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/ladder_brass_hoop",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/ladder_brass_hoop.json",
+      "844b79a280d39b2db41d8c7165beebc6e478f836cd58b6936d5a84340e6fbf6d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/ladder_brass_hoop.json",
+      "a41ad2454018ab1d3e4426b52f847a65f34f430307450a6d27e34a9f8768b0bf"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/ladder_brass_hoop.json",
+      "bc40c1b6252f9b3ab3c2eb8aa8e2c80d0d45ddfb7be01ed8ba0c0a2c1ffbdb58"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/ladder_brass_hoop.json",
+      "e2903ee5fc67ff8c8bb6498d8169d3cfa2f7550d859c164d1ea9a11ad2854757"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:08",
+  "sha256": "c0d745078ba5dae42cff9f8fdbf811550dde2dd0c86f16ed5c93991f8c85fac8",
+  "sheet": "create-block-machinery.create-guided-019",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/ladder_brass_hoop",
+  "tint": false,
+  "wrap": false
+}

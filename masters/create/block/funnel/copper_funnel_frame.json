@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "e904372b5f4d948aea38bb04fa109f72167d35f71407e443088bad8b60f1a2b4",
+  "checks": {
+    "dark_intrusion": 0.003,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "8c44e5a91f6fb0270446f95bbe809e2b5fee0e14df8cade783354fa817799a16",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/funnel/copper_funnel_frame from create-1.21.1-6.0.10.jar",
+  "object": "create:block/funnel/copper_funnel_frame",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "9308f0af8ad3fe67c9a89cd54afd0b7134b51f4b7955f1ce6731cde9aae8df28",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/funnel/copper_funnel_frame",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/funnel/copper_funnel_frame.json",
+      "1992eaec2e62584e576343bdbd720b72a36f0b1a021e139702cbca4f3951db7d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/funnel/copper_funnel_frame.json",
+      "3752c8636c06407396bfb8a8f4660ee469b8c26b5ef984fc29845664ee80082d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/funnel/copper_funnel_frame.json",
+      "9507e72f140c9a26989f061b87b3c471ef07a6bb21c559f94847556359129f97"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/funnel/copper_funnel_frame.json",
+      "2ab4cd7afda5a0e6b77c85e74b173f3117ff278de5dcfc46d7e1f146fd1a70b0"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:43",
+  "sha256": "6b3031df31e743762e5208589c706ea2738715c2524c95320355a7e9ce4e54fd",
+  "sheet": "create-block-architecture.metal-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/funnel/copper_funnel_frame",
+  "tint": false,
+  "wrap": false
+}

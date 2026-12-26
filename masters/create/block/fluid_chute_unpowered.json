@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "c9951c9b2918b5d2fd7cc92a4e3d5d833b0b84a9823d79675ef6c2fefa4056f5",
+  "checks": {
+    "dark_intrusion": 0.0224,
+    "grid": 1.87,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "12170282e52e02de00de55829e26ca9c436da986a9231433fc55bda636f3f533",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/fluid_chute_unpowered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/fluid_chute_unpowered",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7062337178666eff1cc04983c3c875f98038a9e1cc8a3737aef78ad985c8221e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/fluid_chute_unpowered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/fluid_chute_unpowered.json",
+      "0c6834c6ebd15ed54e4dbe08f1abdabbeb85eecd28dc3349a8fae5bee71b66c5"
+    ],
+    [
+      "face",
+      "descriptions/create/block/fluid_chute_unpowered.json",
+      "ae7007f426d2431dc2975a2468121f30342fce5dc6062c2ee5872fd8bb90cf8d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/fluid_chute_unpowered.json",
+      "592f8c43077ad3f97e56304957c9889d501720a63d0fc7677647a625aa78be28"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/fluid_chute_unpowered.json",
+      "4cb84e787212d07eab397a9f77fa6495af2747e764448d050ee8ee3b8935ba02"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:47",
+  "sha256": "4b703d026a5e76792d19bc67950d78652abfd0b43cf45ade4e8635bdc7cb894f",
+  "sheet": "create-block-machinery.create-guided-014",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/fluid_chute_unpowered",
+  "tint": false,
+  "wrap": false
+}

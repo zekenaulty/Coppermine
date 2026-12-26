@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "210d58825f0999ca89d25b907171a84c5420d5c8d413fa23ea6374a474c774cc",
+  "checks": {
+    "dark_intrusion": 0.0104,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "dabd8f6167e1a13a7eaf38734876a90214cf9ace4d2beb7101af82cfc8747ced",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/gantry_shaft_flipped from create-1.21.1-6.0.10.jar",
+  "object": "create:block/gantry_shaft",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "10406f739ad6d6fd7eaa55c508d40483c2beed0b1ab23df587e7df1e361af62f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/gantry_shaft_flipped",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/gantry_shaft.json",
+      "084e5b4e6ea031e214cb911a85f017cfdbac7c0984f8ebb6123d1302579f6899"
+    ],
+    [
+      "face",
+      "descriptions/create/block/gantry_shaft.json",
+      "c4683b5cd5dded8f8cdd287a9be3e50d7d97bfca28826d4d9c7f6bebf1804b73"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/gantry_shaft.json",
+      "ff7528e1fd4751d046fd77513a50f9c1f5b7161f08161b7a093e125bb505525f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/gantry_shaft.json",
+      "8b75ccec8d2c7e60ccf9f5989a7ab3532c290b4b536d8056b35b7fcb3400b5f7"
+    ]
+  ],
+  "saved": "2026-12-23T13:50:34",
+  "sha256": "a850564ae87df9d9653d1d2e3ec9587f1506490c3a9cb958597d25a30f722327",
+  "sheet": "create-block-machinery.create-guided-017",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/gantry_shaft_flipped",
+  "tint": false,
+  "wrap": false
+}

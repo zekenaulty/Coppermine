@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "964506112701b95a56a85c5f16f5aa786ce9050083b3b38841ba37e3fb1a1d25",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 3.17,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "77c533f21a2b5d241b79c2f8be2e88bff047fb1e2ef3cbb15afa8c24da96fec3",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/funnel/funnel_open from create-1.21.1-6.0.10.jar",
+  "object": "create:block/funnel/funnel_open",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "47b687df2ee3f7fda5ed978247dc433276454e1a35036b6cb99f895f58f3e03c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/funnel/funnel_open",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/funnel/funnel_open.json",
+      "1415823fc0932ef0943d15784b72b36791fc7a0af02b807471324e08f122c0fd"
+    ],
+    [
+      "face",
+      "descriptions/create/block/funnel/funnel_open.json",
+      "643c576ad36b6a08a1712c937a7cd3215e8f37ef29510d7d8e0b7abe108129b7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/funnel/funnel_open.json",
+      "ded23014749cbae5e6e07d5d15491927d5f52c9070b69fdd1d4d1a504e5db3d1"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/funnel/funnel_open.json",
+      "30b8b75cab6f749aa21da877efff6e102fa90f17d8a40767300ef1171c3dcc28"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:58",
+  "sha256": "fd84f80980934d5a58a05d423688e8b4cddfb920e6fd7788a265e0a08ea0aca4",
+  "sheet": "create-block-machinery.create-guided-016",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/funnel/funnel_open",
+  "tint": false,
+  "wrap": false
+}
