@@ -1,0 +1,87 @@
+{
+  "barracks": {
+    "cells": 5685,
+    "materials": 58,
+    "payload": "786a9b9931daaa7d9f214630bbfb950297cdbb38cd93ee1856182a7b60d49d9b"
+  },
+  "crown": {
+    "cells": 109838,
+    "materials": 176,
+    "payload": "290a340af722703810099414ab0f2b708de28fc6871d762550c06dc7c21f6701"
+  },
+  "crushing_house": {
+    "cells": 4794,
+    "materials": 112,
+    "payload": "97392bc8ec54671ce9144d6c2e858dcf37c648f75e6dab638ca1649cc5947cd3"
+  },
+  "dungeon_supply": {
+    "cells": 3690,
+    "materials": 63,
+    "payload": "d5d5076fe091c08c26bd53f3c2f791539b0eb4ccf0429b356038034db698ae3a"
+  },
+  "freight_yard": {
+    "cells": 4164,
+    "materials": 75,
+    "payload": "9d054c87ce5ca9e793e579e2a8af4db312607582e3c9b0d5f20e47ed1103339a"
+  },
+  "gardener_yard": {
+    "cells": 4571,
+    "materials": 80,
+    "payload": "e92a9f663e9d08ad67237173e9af1c6975614d0a1d72e1b77c43acf67f839f5c"
+  },
+  "gate": {
+    "cells": 6478,
+    "materials": 62,
+    "payload": "fd68b28680627124b9f60dfc1fa74eb7afbf36b2d44217350d2c072b8b8059cd"
+  },
+  "highland": {
+    "cells": 106067,
+    "materials": 171,
+    "payload": "c3c3074dd8e8451adfbbadd5095d34f0522edb7dd78835549f96408c3f518787"
+  },
+  "inn": {
+    "cells": 7086,
+    "materials": 65,
+    "payload": "a2187358c01d5e56b895478228993a67031b01fcefd7c2501aac79c6adab84cc"
+  },
+  "lumber_mill": {
+    "cells": 6100,
+    "materials": 87,
+    "payload": "3907b559449a56aa93f233fa7a589f0c5825c10fd82452fcc9162ba6358f7b0a"
+  },
+  "mayor": {
+    "cells": 5763,
+    "materials": 55,
+    "payload": "632b3053328ed08cdad8b15d8db44f12cd1679b54668a032b7fdbe980c515ec4"
+  },
+  "ore_mill": {
+    "cells": 4269,
+    "materials": 77,
+    "payload": "d7ed5ef75c7086c74d08732412cd176dc7e8035dbb2433e340b83ee4c26763fb"
+  },
+  "refinery_crew": {
+    "cells": 4193,
+    "materials": 80,
+    "payload": "4cc197a9b399a2fd8dae673f5d197919e941b1a20720e1d469d048ee2c6f3bcf"
+  },
+  "river": {
+    "cells": 104225,
+    "materials": 172,
+    "payload": "983886a666f5445843c0250832d366115fc4f19469544595f1e2bca9d3b735d6"
+  },
+  "wash_crusher": {
+    "cells": 4857,
+    "materials": 82,
+    "payload": "e4d015962ca8673fae7f59e470ebbaea7ee5168783921f212d0d27af08cbaaf2"
+  },
+  "wash_mill": {
+    "cells": 4455,
+    "materials": 80,
+    "payload": "5c3fc3a1911725f9402856a5c0780c9e1ae7ac24a3d158a6e42d512f144bdfe7"
+  },
+  "washhouse": {
+    "cells": 4271,
+    "materials": 93,
+    "payload": "2900c2ec69cfd7244c4fb8fe2f0d979ced5e6e504d78b15522d2a41ad32e406a"
+  }
+}

@@ -202,10 +202,12 @@ def house(kind,level,plan,design):
         if kind=="barracks" and level>=3:
             kit={"mess":("smoker","crafting_table","barrel"),"library":("bookshelf","lectern","cartography_table"),
                  "guild":("create:depot","stonecutter","coppermine:project_table")}[design["commons"]]
-            for x,block in enumerate(kit,24):
+            # Keep the three-place table and all workstations between the
+            # central aisle at X22 and the stair partition at X26.
+            for x,block in enumerate(kit,23):
                 site.put(x,1,24,block)
-            site.fill(24,1,21,26,1,21,site.wood)
-            site.fill(24,1,20,26,1,20,site.trim,facing="north")
+            site.fill(23,1,21,25,1,21,site.wood)
+            site.fill(23,1,20,25,1,20,site.trim,facing="north")
     site.audit()
     return site.blocks
 
