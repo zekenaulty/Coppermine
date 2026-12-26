@@ -627,6 +627,7 @@ def compare(left, right):
         for key in ("uuid", "dimension", "items", "barrel", "team", "kit", "journal", "manual"):
             check(left[step].get(key) == right[step].get(key), f"different {step} {key}")
     check(left["admission"]["effective"] == right["admission"]["effective"], "different server settings")
+    check(left["admission"]["packs"] == right["admission"]["packs"], "different enabled data packs")
     if addresses[0] != addresses[1]:
         print("Different gate paths and Ocean X coordinates:", *addresses)
     check(left["admission"]["book"] == right["admission"]["book"], "different quest books")
