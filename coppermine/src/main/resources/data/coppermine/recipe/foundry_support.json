@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["IAI"],
+  "key": {
+    "I": {"item": "minecraft:iron_block"},
+    "A": {"item": "create:shaft"}
+  },
+  "result": {"id": "coppermine:foundry_support", "count": 2}
+}

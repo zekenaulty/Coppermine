@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:block/block",
+  "display": {
+    "gui": {
+      "rotation": [
+        40,
+        210,
+        0
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ]
+    }
+  },
+  "textures": {
+    "particle": "#iron",
+    "iron": "minecraft:block/iron_block",
+    "steel": "coppermine:block/steel_block"
+  },
+  "elements": [
+    {"name": "Cast bed", "from": [2, 6, 1], "to": [14, 7.5, 15], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "West way", "from": [3, 7.5, 0], "to": [5.5, 10, 15], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "East way", "from": [10.5, 7.5, 0], "to": [13, 10, 15], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Refinery coupling", "from": [5.5, 7.5, 0], "to": [10.5, 10, 2.5], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Recess", "from": [5.5, 7.5, 2.5], "to": [10.5, 8, 15], "faces": {"south": {"texture": "#steel"}, "up": {"texture": "#steel"}}},
+    {"name": "Front rib", "from": [5.5, 8, 6], "to": [10.5, 9, 7.5], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "up": {"texture": "#iron"}}},
+    {"name": "Rear rib", "from": [5.5, 8, 11.5], "to": [10.5, 9, 13], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "up": {"texture": "#iron"}}}
+  ]
+}

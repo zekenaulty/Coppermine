@@ -1,0 +1,48 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "coppermine:block/foundry_support"
+      }
+    },
+    {
+      "when": {
+        "fitted": "true",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "coppermine:block/foundry_support_fitted"
+      }
+    },
+    {
+      "when": {
+        "fitted": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "coppermine:block/foundry_support_fitted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "fitted": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "coppermine:block/foundry_support_fitted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "fitted": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "coppermine:block/foundry_support_fitted",
+        "y": 270
+      }
+    }
+  ]
+}

@@ -89,11 +89,13 @@ class ProfileCostTest(unittest.TestCase):
                 for part in parts:
                     if f'"coppermine:{part}"' in body:
                         used[part].add(result)
+            foundry = json.loads((data / "coppermine/recipe/integration/industrial_foundry.json").read_text(encoding="utf-8"))
+            fixed = {v["item"] for v in foundry["assembly"]["key"].values()}
             for part, results in used.items():
                 line = text[f"item.coppermine.{part}.mode.{mode}"]
                 with self.subTest(part=part, mode=mode):
                     self.assertTrue(line.split(" • ", 1)[1] + '"' in fallbacks, f"IndustrialParts' fallback differs: {line}")
-                    self.assertEqual(not results, "for stock" in line or "Not required by machines" in line)
+                    self.assertEqual(not results and "coppermine:" + part not in fixed, "for stock" in line or "Not required by machines" in line)
                     for result in results - unnamed:
                         kind = "gearbox" if result.startswith("compound_gearbox") else kinds[result]
                         self.assertIn(kind, line, result)
