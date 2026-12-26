@@ -2464,3 +2464,63 @@ class ModsTest(unittest.TestCase):
         inside = np.abs(np.diff(tile, axis=1)).mean()
         across = np.abs(tile[:, 0] - tile[:, -1]).mean()
         self.assertLess(across, inside * 3 + 1)
+
+
+class AuditTest(unittest.TestCase):
+    """The pack's coverage audit (art/pack_audit.py): every skipped PNG gets a reason and a direct check, every
+    intended target is found or reported missing with whether its original exists, and unmatched masters are named."""
+
+    def test_skipped_files_are_grouped_by_reason_and_checked_directly(self):
+        import tempfile
+        from art import pack_audit
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def put(entry, image):
+                (root / entry).parent.mkdir(parents=True, exist_ok=True)
+                image.save(root / entry)
+            dirty = Image.new("RGBA", (4, 4), (0, 0, 0, 0))
+            dirty.putpixel((0, 0), (255, 0, 255, 255))  # guide magenta, visible
+            dirty.putpixel((1, 0), (90, 40, 20, 0))  # colour under a clear texel
+            put("assets/minecraft/textures/block/stone.png", Image.new("RGB", (4, 4), (120, 120, 120)))
+            put("assets/minecraft/textures/block/destroy_stage_0.png", Image.new("RGBA", (4, 4)))
+            put("assets/othermod/textures/block/lost.png", dirty)
+            put("assets/copper_canvas/textures/gui/sprites/atlas_anchor.png", Image.new("RGBA", (4, 4)))
+            put("assets/copper_canvas/textures/font/ascii.png", Image.new("RGBA", (4, 4), (255, 255, 255, 0)))
+            has = lambda resource: resource.startswith("minecraft:")
+            report = pack_audit.skip_reasons(root, has, overlays={"minecraft:block/destroy_stage_0"},
+                                             late=("assets/copper_canvas/textures/font/",))
+        self.assertEqual(report["total"], 5)
+        self.assertEqual(report["cleanup"]["opaque (no alpha channel, so nothing to clear)"], ["minecraft:block/stone"])
+        self.assertEqual(report["cleanup"]["written after the clean-up"], ["copper_canvas:font/ascii"])
+        self.assertEqual(report["magenta"]["no indexed game original"], ["othermod:block/lost"])
+        self.assertEqual(report["magenta"]["the pack's own texture (no game original)"],
+                         ["copper_canvas:gui/sprites/atlas_anchor"])
+        self.assertEqual(report["magenta"]["grey overlay the game tints (GREY_OVERLAYS)"],
+                         ["minecraft:block/destroy_stage_0"])
+        self.assertEqual(report["checked"]["othermod:block/lost"], {"hidden": 1, "magenta": 1})
+        self.assertEqual(report["checked"]["copper_canvas:font/ascii"], {"hidden": 16, "magenta": 0})
+        self.assertNotIn("minecraft:block/stone", report["checked"])
+
+    def test_targets_are_found_or_reported_missing_with_their_original(self):
+        from art import pack_audit
+        targets = {"jei:gui/sprites/slot": "JEI", "jei:gui/sprites/gone": "JEI",
+                   "assets/jade/jade_themes/dark.json": "Jade", "curios:gui/curios/button": "Curios"}
+        entries = ["assets/jei/textures/gui/sprites/slot.png", "assets/jade/jade_themes/dark.json"]
+        has = lambda resource: resource != "curios:gui/curios/button"
+        report = pack_audit.target_coverage(targets, entries, has)
+        self.assertEqual(report["JEI"], {"present": 1, "missing": [{"target": "jei:gui/sprites/gone", "indexed": True}]})
+        self.assertEqual(report["Jade"], {"present": 1, "missing": []})
+        self.assertEqual(report["Curios"]["missing"], [{"target": "curios:gui/curios/button", "indexed": False}])
+        index = ["assets/jei/textures/gui/sprites/slot.png", "assets/jei/textures/gui/sprites/info.png",
+                 "assets/jei/textures/gui/sprites/info.png.mcmeta"]
+        self.assertEqual(pack_audit.originals_not_replaced("assets/jei/textures/gui/", index, entries),
+                         ["assets/jei/textures/gui/sprites/info.png"])
+        masters = [("minecraft:block/stone", None), ("minecraft:block/fire_0", None), ("minecraft:block/alt1", "guided")]
+        found = pack_audit.unmatched_masters(masters, lambda r: r != "minecraft:block/alt1",
+                                             lambda r: r == "minecraft:block/fire_0")
+        self.assertEqual(found, {"no game texture": ["minecraft:block/alt1 (guided)"],
+                                 "animated (keeps the game's frames)": ["minecraft:block/fire_0"]})
+        text = pack_audit.markdown({"skips": {"total": 0, "cleanup": {}, "magenta": {}, "checked": {}},
+                                    "targets": report, "kits": {}, "masters": found})
+        self.assertIn("`jei:gui/sprites/gone` (original indexed)", text)
+        self.assertIn("`curios:gui/curios/button` (no original)", text)

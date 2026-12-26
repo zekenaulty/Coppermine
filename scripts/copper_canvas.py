@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2042,6 +2042,9 @@ INTERFACE_SPRITES = {
         "icons/history_button_enabled", "icons/list_badge", "icons/tag_badge", "icons/recipe_bookmark",
         "icons/recipe_transfer", "icons/shapeless_icon_v2", "recipe_arrow", "recipe_arrow_filled", "recipe_plus_sign",
         "brewing_stand_arrow", "brewing_stand_bubbles", "brewing_stand_background_v2")},
+    # Found by the Dec 26 audit (copper_canvas.py audit): the search's completion list and the blaze's heat bar.
+    _J + "completion_overlay_background": "inset", _J + "brewing_stand_blaze_heat": "keep",
+    _J + "icons/info": "keep",  # the usual white-on-blue info sign; the brass retint blurred its "i"
     "lootr:gui/sprites/toast/decay": "mark", "lootr:gui/sprites/toast/refresh": "mark",
     "jade:gui/sprites/progress": "mark", "jade:gui/sprites/progress_base": "mark", "jade:gui/sprites/energy": "mark",
     _A + "box_obtained": "keep", _A + "box_unobtained": "plate", _A + "title_box": "inset",
@@ -2361,6 +2364,10 @@ def write_glow(out, size, library, sources, variants):
 
 
 def pack(args):
+    if not any(Path(MOD_CACHE).glob("*.jar")):
+        # Without the mods' jars Sources indexes no mod textures, so every mod texture would be left out with no
+        # warning (the Dec 26 audit, in a worktree whose .local had no mod cache).
+        raise SystemExit(f"no mod jars in {MOD_CACHE}: link or copy the mod cache before building a pack")
     library, sources = canvas.Library(), Sources()
     out = Path(args.out)
     CUTOUT.update(on=bool(getattr(args, "cutout_pilot", False)), report={})
@@ -2627,6 +2634,7 @@ def font_pass(out, sources, size):
     folder.mkdir(parents=True, exist_ok=True)
     for name, sheet in sheets.items():
         sheet.save(folder / f"{name}.png", optimize=True)
+    blacken_clear(folder)  # written after the pack's clean-up, so cleaned here (the Dec 26 audit found colour there)
     target = Path(out) / FONT_INCLUDE
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"providers": providers + game}, indent=1, ensure_ascii=True) + "\n", encoding="utf-8")
@@ -3099,6 +3107,64 @@ def magenta(args):
     return 1 if found else 0
 
 
+# The audit's names for the mods whose interfaces the pack restyles (#504 audit, Dec 26), and each mod's interface
+# folder, whose originals the audit lists when the pack leaves them to the mod.
+AUDIT_MODS = {"curios": "Curios", "invtweaks": "Inventory Tweaks", "jei": "JEI", "jade": "Jade", "lootr": "Lootr",
+              "ftblibrary": "FTB Library", "ftbquests": "FTB Quests", "create": "Create", "coppermine": "Coppermine stations"}
+AUDIT_KITS = {"Coppermine station kit": "assets/coppermine/textures/gui/sprites/station/",
+              "Curios": "assets/curios/textures/gui/", "Inventory Tweaks": "assets/invtweaks/textures/gui/",
+              "JEI": "assets/jei/textures/gui/", "Jade": "assets/jade/textures/gui/", "Lootr": "assets/lootr/textures/gui/",
+              "FTB Library": "assets/ftblibrary/textures/gui/", "FTB Quests": "assets/ftbquests/textures/gui/",
+              "Create": "assets/create/textures/gui/"}
+FONT_SHEETS = f"assets/{canvas_font.NAMESPACE}/textures/font/"
+
+
+def audit_targets(sources):
+    """Every file the pack means to put in another mod's interface: {resource or assets/ path: mod name}."""
+    targets = {}
+    namespace = lambda resource: resource.split(":", 1)[0] if ":" in resource else resource.split("/")[1]
+    for resource in INTERFACE_SPRITES:
+        if namespace(resource) != "minecraft":
+            targets[resource] = AUDIT_MODS.get(namespace(resource), namespace(resource))
+    for table in (canvas_mods.JEI, canvas_mods.LOOTR, canvas_mods.FTB_BUTTONS):
+        for resource in table:
+            targets[resource] = AUDIT_MODS.get(namespace(resource), namespace(resource))
+    targets[canvas_mods.QUEST_BACKGROUND] = "FTB Quests"
+    targets["assets/ftbquests/ftb_quests_theme.txt"] = "FTB Quests"
+    targets["assets/jade/jade_themes/dark.json"] = "Jade"
+    for resource in list(canvas_mods.CREATE_SHEETS) + list(PANORAMA_TWINS):
+        targets[resource] = "Create"
+    targets[STATION_THEME] = "Coppermine stations"
+    return targets
+
+
+def audit(args):
+    """The pack's coverage audit (art/pack_audit.py): the PNGs the clean-up and the magenta scan skipped, by reason,
+    each checked directly; every mod interface target against the ZIP; the mods' interface originals the pack leaves
+    to them; painted masters with nothing to replace. Prints Markdown; --json writes the full report. Returns 1 when
+    a skipped file has hidden colour or magenta, or a target whose original is indexed is missing."""
+    sources, library, root = Sources(), canvas.Library(), Path(args.pack)
+    entries = pack_audit.zip_entries(args.zip) if args.zip else [
+        p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()]
+    report = {"pack": str(root), "zip": args.zip}
+    report["skips"] = pack_audit.skip_reasons(root, sources.has, MAGENTA_KEEP, GREY_OVERLAYS, late=(FONT_SHEETS,))
+    report["targets"] = pack_audit.target_coverage(audit_targets(sources), entries, sources.has)
+    report["kits"] = {name: pack_audit.originals_not_replaced(prefix, sources.index, entries)
+                      for name, prefix in AUDIT_KITS.items()}
+    painted = [(record["resource"], record.get("kind")) for record, _ in masters(library)]
+    for name in ("recolored.json", "derived.json"):
+        listed = library.root / name
+        if listed.is_file():
+            painted += [(target, name[:-len("d.json")]) for target in json.loads(listed.read_text(encoding="utf-8"))]
+    report["masters"] = pack_audit.unmatched_masters(painted, sources.has, lambda r: animated(r, sources))
+    print(pack_audit.markdown(report))
+    if args.json:
+        Path(args.json).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    dirty = any(c["hidden"] or c["magenta"] for c in report["skips"]["checked"].values())
+    lost = any(m["indexed"] for row in report["targets"].values() for m in row["missing"])
+    return 1 if dirty or lost else 0
+
+
 def text_report(args):
     """Report how the game's labels read on a built pack (canvas_text): each container label's contrast over the
     darkest tenth of the panel under it, with the game's grey and with the pack's ink, and each button face's middle
@@ -3313,8 +3379,12 @@ def main(argv=None):
     p = sub.add_parser("text", help="report how the game's labels read on a built pack's screens (art/canvas_text.py)")
     p.add_argument("pack", help="a built pack folder")
     p.add_argument("--frames", nargs="+", help="McBotty evidence folders whose screen frames to check as well")
+    p = sub.add_parser("audit", help="a built pack's coverage audit: skipped files, mod targets, unmatched masters")
+    p.add_argument("pack", help="a built pack folder")
+    p.add_argument("--zip", help="the pack's ZIP, to check its entries rather than the folder's files")
+    p.add_argument("--json", help="write the full report here")
     args = parser.parse_args(argv)
-    return {"paint": paint, "finish": refinish, "pack": pack, "review": review, "ledger": ledger,
+    return {"audit": audit, "paint": paint, "finish": refinish, "pack": pack, "review": review, "ledger": ledger,
             "textures": textures, "log": source_log, "repair": repair, "magenta": magenta,
             "text": text_report}[args.cmd](args)
 
