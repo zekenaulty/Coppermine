@@ -32,20 +32,21 @@ the coverage audit counts these 122 as kept, apart from replacements and outstan
 
 The paint tool's dry run prices each batch before anything is spent.
 
-- **Coppermine's own creatures** (8 textures and the clockwork armour's 5): these aren't skins. Checked Dec 26:
-  - **Material atlases.** The bench golem, chopper, dungeon bestiary, work belt and clockwork armour are banks of
-    flat material cells (brass, steel, leather, glass and so on). The mod's models sample them cube by cube:
-    2,808 faces on the bench golem's 64x64. `TextureProbe.java` now traces them (`-PtextureLayers=coppermine`).
-  - **Liveries.** The assembly golem is a brass weave with a few details. The ratchet marksman, rivet axeman and slag
-    warden are small trim overlays worn over the game's pillager, vindicator and iron golem.
-  - **So they want material grain, not character painting.** The earlier collection did this in
-    `art/crew_materials.py`: each cell keeps its colour and takes the relief of a seamless material swatch.
-    Its swatches come from one painted 3x3 materials sheet.
-  - **Tried with the pack's block paintings as swatches:** brass reads well. But block faces carry frames, and tiling
-    one crop shows a grid or, mirrored, diamonds. The old seamless Workshop sheet would work but brings that pack's
-    angular look.
-  - **The clean route is one paint request:** a 3x3 sheet of seamless materials in this pack's style, then the
-    existing relief pass for all 13 textures. The other choice is to keep the mod's look.
+- **Coppermine's own creatures: done Dec 26 with one paid request** (Zeke approved the quote). They aren't skins
+  but banks of flat material cells (brass, steel, leather, glass and so on) that the mod's models sample cube by
+  cube, or small trims over the game's pillager, vindicator and iron golem. So they want material grain, not
+  character painting:
+  - **One sheet:** `plans/creature-materials.json` painted nine seamless swatches in the old Workshop sheet's order
+    (copper, brass, steel, iron, wood, leather, teal, fabric, stone) as `copper_canvas:material/*` masters. Wood and
+    steel show a faint join when repeated; at the small size they're used at, it doesn't show.
+  - **The pass:** `art/creature_materials.py` keeps each cell's colour and adds its swatch's relief, using the earlier
+    collection's reviewed layouts (`art/crew_materials.py`). 12 textures: the chopper, the dungeon bestiary, the work
+    belt, the clockwork armour (5), the slag warden, the marksman's and axeman's trims and the assembly golem.
+  - **In game** (`scenarios/creatures.py`, `docs/evidence/504-creatures/`): subtle at normal distance, as meant; the
+    clockwork armour's copper and the axeman's helmet show the hammered grain most.
+  - **Left as the mod draws it:** the bench golem (the golem blocks). Its renderer tints white cells per material and
+    samples each cube from a texel or two, so the grain only dulled its lens glint. Not seen: `assembly_golem.png`
+    (no renderer draws it now) and the work belt (drawn only on a player wearing it).
 - **Armour:**
   - the metal armour is done without paint (Dec 26): iron, gold, diamond, netherite and chainmail, both layers, are
     the game's plates and light in the painted metal block's tone and grain (`art/material_entities.py` `ARMOUR`, the
@@ -54,7 +55,7 @@ The paint tool's dry run prices each batch before anything is spent.
   - left: leather (dyed, with its overlay) and the turtle helmet, the elytra and the trident (the shield is done,
     under banners below);
   - Create's cardboard and diving armour (6);
-  - Coppermine's clockwork armour (5) goes with the creatures above: it's a material atlas too.
+  - Coppermine's clockwork armour (5) is done with the creatures above.
 - **Armour trims:** 72 pattern layers and 8 item overlays. The 15 trim palettes could follow the pack's metals
   without paint, but measured Dec 26 only iron (neutral where the game's runs cool) and gold (more muted) would
   visibly change. Do them with the armour.
@@ -104,5 +105,5 @@ The paint tool's dry run prices each batch before anything is spent.
 ## Questions for the owner
 
 Answered Dec 26 (#504, issuecomment-8100566812): group 1 is kept; Create's other 28 sheets are built like the
-pilot; paint order is Coppermine's eight creatures, then animated textures, the remaining armour, then small
-environmental details, each batch priced privately before any spend. The creatures' quote is with Zeke.
+pilot; paint order is Coppermine's eight creatures (done Dec 26), then animated textures, the remaining armour,
+then small environmental details, each batch priced privately before any spend.

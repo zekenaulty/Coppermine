@@ -1,0 +1,77 @@
+{
+  "about": "The creatures' materials (#504): nine seamless swatches on one 3x3 sheet, one request. Coppermine's golems, crews, bestiary, work belt and clockwork armour are banks of flat material cells; each cell keeps the mod's colour and takes the relief of its swatch (scripts/art/creature_materials.py). The order is the old Workshop sheet's, which the crew layouts index: copper, brass, steel, iron, wood, leather, teal, fabric, stone. Priced privately and approved by Zeke on Dec 26.",
+  "jobs": [
+    {
+      "target": "copper_canvas:material/copper",
+      "kind": "tile",
+      "brief": "Hammered copper: salmon copper with fine peach hammer facets and warm handled shine, a few faint turquoise verdigris specks. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/brass",
+      "kind": "tile",
+      "brief": "Polished brass: warm golden brass with fine brushed streaks, small soft bright spots where hands polish it, slightly duller patches between. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/steel",
+      "kind": "tile",
+      "brief": "Bright steel: pale cool silver steel with fine brushed lines and soft polish marks. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/iron",
+      "kind": "tile",
+      "brief": "Dark forged iron: cool grey-black iron with fine pitting, faint hammer facets and soft dark staining. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/wood",
+      "kind": "tile",
+      "brief": "Close-grained hardwood: warm brown wood grain running across the whole square in one direction, fine and even, with no knots or board ends. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/leather",
+      "kind": "tile",
+      "brief": "Supple brown hide: fine pebbled grain, faint creases, lighter where it is worn. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/teal",
+      "kind": "tile",
+      "brief": "Turquoise enamel: a deep teal glaze with fine crazing and small paler verdigris mottles. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/fabric",
+      "kind": "tile",
+      "brief": "Woven canvas: pale tan cloth with a fine even weave and soft slubs. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    },
+    {
+      "target": "copper_canvas:material/stone",
+      "kind": "tile",
+      "brief": "Pale dressed stone: off-white smooth stone like plaster or porcelain, with fine speckle and faint tooling marks. The detail is small and spread evenly over the whole square: no plates, panels, rivets, seams, joints, boards, frames, edges, cracks or any single large mark.",
+      "sheet": "creature-materials",
+      "grid": "3x3",
+      "canvas": "2048x2048"
+    }
+  ]
+}

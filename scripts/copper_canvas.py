@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import banner_cloth, boat_planks, canvas, chest_interior, creature_materials, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2679,6 +2679,16 @@ def pack(args):
             target.parent.mkdir(parents=True, exist_ok=True)
             image.save(target)
             written += 1
+    if not args.only or any(t.startswith(creature_materials.PREFIX) or t in creature_materials.REVIEWED
+                            for t in args.only):
+        # Coppermine's creatures: the mod's material cells with the relief of the painted swatches (one sheet).
+        for resource, image in creature_materials.creatures(sources, library, args.size).items():
+            if library.master_path(resource).is_file():
+                continue  # painted in its own right wins
+            target = out / Sources.entry(resource)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            image.save(target)
+            written += 1
     for cloth_name, prefix in ((banner_cloth.CLOTH, banner_cloth.PREFIX), (banner_cloth.SHIELD, banner_cloth.SHIELD_PREFIX)):
         cloth = out / Sources.entry(cloth_name)
         if not cloth.is_file() or (args.only and not any(t == cloth_name or t.startswith(prefix) or "shield" in t
@@ -3493,6 +3503,9 @@ LOG_BUILT = [
      "sprites smaller than 24 GUI pixels kept as Create drew them, enlarged", "create:gui/*"),
     ("minecraft", "relief entities (armour, chests and others)", "the game's texel lighting kept, times the "
      "painted material's tone and grain", "minecraft:entity/*, minecraft:models/armor/*"),
+    ("coppermine", "Coppermine's creatures and clockwork armour", "the mod's material cells kept, colour for colour, "
+     "with the relief of the pack's nine painted swatches (copper_canvas:material/*)",
+     "coppermine:entity/*, coppermine:models/armor/clockwork_*"),
 ]
 
 
