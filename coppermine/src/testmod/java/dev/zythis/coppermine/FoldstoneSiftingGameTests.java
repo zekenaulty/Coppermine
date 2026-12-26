@@ -160,6 +160,8 @@ public final class FoldstoneSiftingGameTests {
             h.assertTrue(p.getOffhandItem().isEmpty() && after.typeCount(Items.COBBLESTONE) == 0
                     && grains(p) == 0 && after.typeCount(FoldstoneContent.GRAIN.get()) == 1
                     && after.typeCount(Items.ANDESITE) == 2 && after.typeCount(Items.IRON_NUGGET) == 2
+                    && after.typeCount(AllItems.COPPER_NUGGET.get()) == 5
+                    && p.getInventory().countItem(AllItems.COPPER_NUGGET.get()) == 0
                     && after.typeCount(Items.DIRT) == stock.size() - 4 && FoldstoneContent.discovered(p),
                     "a grain did not take the cell vacated by the last three belt cobble");
         });

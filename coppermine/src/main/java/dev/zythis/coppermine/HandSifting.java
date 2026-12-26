@@ -55,10 +55,10 @@ final class HandSifting {
             return InteractionResultHolder.fail(tool);
         }
         if(!level.isClientSide){
-            if(!(player instanceof ServerPlayer sp)||sp instanceof FakePlayer||!sp.isAlive()
+            if(!(player instanceof ServerPlayer sp)||!sp.isAlive()
                     ||!IntegrationContent.mayModify(sp,pos,hand)||player.getCooldowns().isOnCooldown(tool.getItem()))
                 return InteractionResultHolder.fail(tool);
-            boolean grain=!sp.isCreative()&&!ProvingGround.inside(sp)&&!MonsterArena.inside(sp)
+            boolean grain=!(sp instanceof FakePlayer)&&!sp.isCreative()&&!ProvingGround.inside(sp)&&!MonsterArena.inside(sp)
                     &&(!FoldstoneContent.discovered(sp)||material==Items.COBBLESTONE&&sp.isShiftKeyDown());
             if(!pay(sp,material,grain))return InteractionResultHolder.fail(tool);
             double bonus=PassiveSkillEffects.handSiftingYield(sp,false);
