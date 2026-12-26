@@ -57,7 +57,9 @@ The paint tool's dry run prices each batch before anything is spent.
   chest's painted underside, darkened as the game's floor is. Checked as textures; the lid only opens behind the
   chest screen, so not in a shot.
 - **Small entities:**
-  - arrows (4), the minecart, experience orb, fishing hook and lead knot (the armour stand is done: painted oak and smooth stone, `art/material_entities.py`);
+  - arrows (4), experience orb, fishing hook and lead knot (the armour stand is done: painted oak and smooth stone,
+    `art/material_entities.py`; so is the minecart, Dec 26: the game's light in painted iron's tone and grain, so
+    its ribs, floor panel and rivets stay, checked in the game with `scenarios/minecarts.py`);
   - beams, the end portal and the conduit's spark.
 - **Create's entities and helpers:**
   - its entities (7): blueprints, coupling, hats and the glue slime;

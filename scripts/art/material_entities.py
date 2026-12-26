@@ -11,13 +11,18 @@ brightness on that face relative to the game's own texture of the material, so a
   inner part (its painting is framed at the edge). shield_base's canvas is pale birch boards held under CANVAS, so
   the pattern masks the game dyes over it keep the grain (banner_cloth.patterns with the shield prefix).
 - The armour stand: oak sticks and a smooth stone base plate.
+
+The minecart is one material, iron, whose game texture draws its shape in light: ribs on the sides, a rounded panel
+in the floor, wheel rivets. Filling it flat would lose them, so it is built in relief instead (RELIEF): each texel
+keeps the game's light, moved to the painted iron's tone, and carries the painted iron's fine grain (the painting
+less its own blur, cut per face as above).
 """
 import zlib
 
 import numpy as np
 from PIL import Image
 
-from art import boat_planks
+from art import boat_planks, fire_family
 
 ENTITIES = {
     "minecraft:entity/shield_base": ("ShieldModel.createLayer",
@@ -30,8 +35,11 @@ ENTITIES = {
                                          {"w": "minecraft:block/oak_planks", "i": "minecraft:block/smooth_stone",
                                           "d": "minecraft:block/smooth_stone"}),
 }
+RELIEF = {"minecraft:entity/minecart": ("MinecartModel.createBodyLayer", "minecraft:block/iron_block")}
+RELIEF_BLUR = 1.5  # texels: what the grain is measured against
 FRAMED = {"minecraft:block/iron_block"}  # paintings with a frame at the edge: cut from inside it
 GREY, DARK, LIGHT = 28, 45, 200  # channel spread under GREY is grey; grey under DARK is dark, over LIGHT is canvas
+LUMA = np.array([0.2126, 0.7152, 0.0722])
 CANVAS = 215.0  # the canvas's mean, under white so the grain survives
 
 
@@ -97,23 +105,54 @@ def compose(game, rig, materials, name=""):
     return Image.fromarray(np.round(out).astype(np.uint8), "RGBA")
 
 
+def relief(game, rig, painted, game_mean, name=""):
+    """GAME (a PIL image, the rig's size) in PAINTED's tone and grain, keeping the game's light texel by texel.
+    GAME_MEAN is the game's own texture of the material, as an RGB mean."""
+    game = np.asarray(game.convert("RGBA")).astype(float)
+    texel = painted.shape[0] // 16
+    tone = painted[..., :3].reshape(-1, 3).mean(axis=0) / np.maximum(game_mean, 1)
+    big = np.kron(game, np.ones((texel, texel, 1)))
+    out = np.zeros_like(big)
+    for part, face, (x0, y0, x1, y1) in boat_planks.faces(rig):
+        w, h = (x1 - x0) * texel, (y1 - y0) * texel
+        piece = material_cut(painted, w, h, f"{name}{part}{face}").astype(float)
+        lum = piece[..., :3] @ LUMA
+        grain = 1 + (lum - fire_family.blur(lum, RELIEF_BLUR * texel)) / max(lum.mean(), 1)
+        region = big[y0 * texel:y1 * texel, x0 * texel:x1 * texel]
+        out[y0 * texel:y1 * texel, x0 * texel:x1 * texel, :3] = region[..., :3] * tone * grain[..., None]
+        out[y0 * texel:y1 * texel, x0 * texel:x1 * texel, 3] = region[..., 3]
+    out[out[..., 3] == 0, :3] = 0
+    return Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8), "RGBA")
+
+
+def material(sources, edition, resource):
+    """(painted array, game RGB mean) for a material, or None when the edition has not painted it."""
+    painted = edition(resource)
+    if painted is None:
+        return None
+    array = np.asarray(painted.convert("RGBA"))
+    if resource in FRAMED:
+        array = inner(array, array.shape[0] // 16)
+    return array, np.asarray(sources.image(resource).convert("RGB")).astype(float).reshape(-1, 3).mean(axis=0)
+
+
 def entities(sources, edition, rigs):
-    """{resource: image} for the shields and the armour stand, where the edition has painted their materials.
-    EDITION maps a resource to the edition's image of it, or None."""
+    """{resource: image} for the shields, the armour stand and the minecart, where the edition has painted their
+    materials. EDITION maps a resource to the edition's image of it, or None."""
     made = {}
     for resource, (rig_name, classes) in ENTITIES.items():
         if not sources.has(resource) or rig_name not in rigs:
             continue
         materials = {}
-        for kind, material in classes.items():
-            painted = edition(material)
-            if painted is None:
+        for kind, name in classes.items():
+            found = material(sources, edition, name)
+            if found is None:
                 break
-            array = np.asarray(painted.convert("RGBA"))
-            if material in FRAMED:
-                array = inner(array, array.shape[0] // 16)
-            game_mean = np.asarray(sources.image(material).convert("RGB")).astype(float).reshape(-1, 3).mean(axis=0)
-            materials[kind] = (array, game_mean)
+            materials[kind] = found
         else:
             made[resource] = compose(sources.image(resource), rigs[rig_name], materials, name=resource)
+    for resource, (rig_name, name) in RELIEF.items():
+        found = material(sources, edition, name) if sources.has(resource) and rig_name in rigs else None
+        if found is not None:
+            made[resource] = relief(sources.image(resource), rigs[rig_name], *found, name=resource)
     return made

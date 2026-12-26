@@ -154,6 +154,20 @@ class MaterialEntitiesTest(unittest.TestCase):
         self.assertLessEqual(canvas.mean(), material_entities.CANVAS + 1)  # under white, so the grain survives
         self.assertGreater(canvas.mean(), 180)
 
+    def test_relief_keeps_the_games_light_in_the_paintings_tone_and_grain(self):
+        game = np.zeros((32, 64, 4), np.uint8)
+        game[0:10, 0:20] = (120, 120, 120, 255)
+        game[2:8, 4:8] = (70, 70, 70, 255)  # a rib, darker
+        rig = {"size": (64, 32), "assumed": False, "faces": [("/side", 0, "north", (0, 0, 20, 10))]}
+        iron = planks(64, (7, 23, 39, 55), (200, 200, 230))  # its seams are the grain
+        made = np.asarray(material_entities.relief(Image.fromarray(game, "RGBA"), rig, iron,
+                                                   np.array([220.0, 220, 220]), name="t")).astype(float)
+        rib, plate = made[2 * 4:8 * 4, 4 * 4:8 * 4, :3], made[2 * 4:8 * 4, 12 * 4:18 * 4, :3]
+        self.assertLess(rib.mean(), plate.mean() - 30)  # the rib is still drawn in light
+        self.assertGreater(plate[..., 2].mean(), plate[..., 0].mean() + 5)  # the painting's cooler tone
+        self.assertGreater(plate.mean(axis=-1).std(), 5)  # and its grain
+        self.assertEqual(made[20:, 100:, 3].max(), 0)  # clear stays clear
+
 
 if __name__ == "__main__":
     unittest.main()
