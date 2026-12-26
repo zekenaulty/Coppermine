@@ -129,6 +129,7 @@ public final class OmniToolPlayReview {
         var belt=BeltContent.equipped(player);require(!belt.isEmpty(),"Review belt is missing.");
         var data=BeltContent.read(belt);data.putUUID("Tool",OmniTool.id(tool));BeltContent.write(belt,data);
         require(BeltContent.install(belt,new ItemStack(BeltContent.MAGNET.get()))!=null,"Could not fit review magnet.");
+        BeltWorkshopGameTests.socket(belt);
         require(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player)==1,"Could not fit review table.");
         data=BeltContent.read(belt);var stock=BeltContent.storage(data,player.registryAccess());
         for(var item:List.of(new ItemStack(Items.OAK_PLANKS,64),new ItemStack(Items.IRON_INGOT,32),
@@ -142,9 +143,10 @@ public final class OmniToolPlayReview {
         player.getInventory().setItem(12,new ItemStack(ToolmakingContent.MODULE.get()));
         player.getInventory().setItem(13,new ItemStack(Items.WATER_BUCKET));
         player.getInventory().setItem(14,new ItemStack(Items.LAVA_BUCKET));
+        player.getInventory().setItem(15,new ItemStack(FoldstoneContent.FITTING.get()));
         player.getInventory().setChanged();player.inventoryMenu.broadcastChanges();
         player.sendSystemMessage(Component.literal("PORTABLE REVIEW: supplied an Omni without a Belt Terminal, a shared-stock belt workbench, "
-            +"and spare belt/table/refinery/module for Equipment inspection. This is explicit QA stock, not a paid survival transaction."));
+            +"and spare belt/fitting/table/refinery/module for Equipment inspection. This is explicit QA stock, not a paid survival transaction."));
         return 1;
     }
 

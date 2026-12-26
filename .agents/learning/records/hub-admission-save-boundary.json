@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "hub-admission-save-boundary",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "candidate",
+  "title": "Check Hub admission with a normal save and a separate live block read",
+  "trigger": "McBotty first login, save-all flush, chunk generation, inventory or starter barrel persistence",
+  "guidance": "A forced flush during admission stalled a disposable server until its watchdog fired. For this Hub check, request save-all, validate the expected fresh player and team records, then read barrel stock in the loaded dimension. Require a clean stop and independently repeat both reads after reopening before claiming persistence. Discard a watchdog run from the sample.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/446#issuecomment-8083350233",
+      "revision": "faf8c90b",
+      "note": "Single watchdog event on a busy cloud worker. This does not establish the underlying engine cause."
+    }
+  ],
+  "recheck": "Recheck the save path and readback after Minecraft, NeoForge, chunk loader or storage changes. Other state may have independent write queues.",
+  "tags": ["mcbotty", "watchdog", "admission", "persistence", "save-all"],
+  "recorded_on": "2026-12-25"
+}

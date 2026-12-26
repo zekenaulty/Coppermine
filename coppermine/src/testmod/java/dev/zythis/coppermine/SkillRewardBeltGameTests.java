@@ -59,7 +59,8 @@ public final class SkillRewardBeltGameTests {
     private static ServerPlayer sifter(GameTestHelper h,BlockPos stream){
         var p=actor(h,stream);p.setPos(stream.getX()+.5,stream.getY()+1.05,stream.getZ()+.5);p.setXRot(90);p.setYRot(0);
         p.setItemInHand(MAIN,new ItemStack(RefinerContent.FIBER_MESH.get()));
-        // Separate the already-covered first-sift advancement from the seeded trade roll.
+        // Measure the seeded trade roll without the first-sift advancement or Ada's separate copper parcel.
+        Copperline.data(p).putBoolean(FoldstoneContent.RECEIPT,true);
         Copperline.record(p,"quarry/first_hand_sift");return p;
     }
     private static void use(ServerPlayer p){p.gameMode.useItem(p,p.serverLevel(),p.getMainHandItem(),MAIN);}

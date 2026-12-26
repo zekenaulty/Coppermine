@@ -63,7 +63,8 @@ public final class MiningMasteryGameTests {
         player.setXRot(90); player.setYRot(0);
         player.setItemInHand(MAIN, new ItemStack(RefinerContent.FIBER_MESH.get()));
         player.setItemInHand(OFF, new ItemStack(Items.COBBLESTONE, 8));
-        // The first-sift advancement is covered elsewhere; it must not obscure the seeded trade XP.
+        // Keep the first-sift advancement and Ada's one-time copper parcel out of the seeded mastery roll.
+        Copperline.data(player).putBoolean(FoldstoneContent.RECEIPT, true);
         Copperline.record(player, "quarry/first_hand_sift");
         return player;
     }

@@ -220,6 +220,7 @@ public class InventorySyncGameTests {
             "page navigation rewrote the belt or showed stale counts");
         player.containerMenu = player.inventoryMenu;
 
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), player) == 1,
             "the portable refinery did not fit");
         var work = BeltWorkshop.live(player, belt);

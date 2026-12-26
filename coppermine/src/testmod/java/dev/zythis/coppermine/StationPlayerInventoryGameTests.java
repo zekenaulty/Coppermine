@@ -246,6 +246,7 @@ public final class StationPlayerInventoryGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void portableEmbeddedStorageAndCraftingShareOneStockBeforeHostPickup(GameTestHelper h) {
         var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,1);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),b.p)==1,"fixture table did not fit");
         stock(b.p,belt,0,new ItemStack(Items.OAK_PLANKS,8));var work=BeltWorkshop.live(b.p,belt);var table=work.table();
         table.setItem(0,new ItemStack(Items.OAK_PLANKS));table.setItem(3,new ItemStack(Items.OAK_PLANKS));table.setPinned(true);
@@ -338,8 +339,10 @@ public final class StationPlayerInventoryGameTests {
         for(var surface:List.of("supplies","lower tab","belt workbench"))
             for(var ending:List.of("bag full","merged","put down and collected","from the bag","belt gone","belt full")) {
                 var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,1);var bag=b.p.getInventory();String at=surface+", "+ending;
-                if(surface.equals("belt workbench"))
+                if(surface.equals("belt workbench")){
+                    BeltWorkshopGameTests.socket(belt);
                     h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),b.p)==1,"fixture table did not fit");
+                }
                 // A fitted table adds a page, so fill every cell this belt really has.
                 stock(b.p,belt,0,new ItemStack(Items.DIAMOND,40));int cells=BeltContent.pages(BeltContent.read(belt))*27;
                 for(int i=1;i<cells;i++)stock(b.p,belt,i,ProjectTableGameTests.marked(Items.BOOK,"Group "+i,1));

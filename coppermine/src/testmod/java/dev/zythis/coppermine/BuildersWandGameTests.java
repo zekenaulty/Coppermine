@@ -132,6 +132,7 @@ public final class BuildersWandGameTests {
         var wand = p.getMainHandItem();
         for (int x = 2; x <= 4; x++) for (int z = 2; z <= 4; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
         var belt = belt(h, p, ItemStack.EMPTY);
+        BeltWorkshopGameTests.socket(belt);
         BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p);
         var planks = new ItemStack(Items.OAK_PLANKS);
         h.assertTrue(BeltWorkshop.live(p, belt).table().setReserveStacks(planks, 1), "the belt table refused a reserve");

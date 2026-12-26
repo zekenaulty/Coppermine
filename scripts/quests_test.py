@@ -245,6 +245,45 @@ class Authoring(unittest.TestCase):
         self.assertIn("Upgrade at a crafting table: Diamond Mesh + 2 × Netherite Sheet. The recipe is the same in every profile.", netherite)
         self.assertTrue(any("nine flecks craft one Ancient Debris" in line for line in netherite))
 
+    def test_hidden_discoveries_need_a_passive_advancement_and_are_optional(self):
+        self.q["hidden"] = True
+        with self.assertRaisesRegex(quests.Invalid, "hidden discoveries"):
+            self.build()
+        del self.q["hidden"]
+        self.note["hidden"] = True
+        with self.assertRaisesRegex(quests.Invalid, "hidden discoveries"):
+            self.build()
+
+    def test_foldstone_finds_and_workshop_notes_stay_independent_in_every_profile(self):
+        chapters = quests.approved(quests.CHAPTERS)
+        for profile in quests.PROFILES:
+            files, pages = quests.compile_book(chapters, profile=profile)
+            lang = json.loads(files["lang/en_us.snbt"])
+            for chapter, name, path in (("quarryworks", "foldstone_grain", "quarry"),
+                                        ("toolmaking", "belt_socket", "toolmaking"),
+                                        ("toolmaking", "belt_workshop", "toolmaking")):
+                key = chapter + "." + name
+                fact = f"coppermine:{path}/{name}"
+                ident = quests.stable_id("quest/" + key)
+                with self.subTest(card=key, profile=profile):
+                    nodes = json.loads(files[f"chapters/{chapter}.snbt"])["quests"]
+                    node = next(q for q in nodes if q["id"] == ident)
+                    self.assertTrue(node["optional"] and node["invisible"])
+                    self.assertNotIn("dependencies", node)
+                    self.assertNotIn("rewards", node)
+                    self.assertEqual([t["advancement"] for t in node["tasks"]], [fact])
+                    self.assertEqual(next(p["requires"] for p in pages if p["id"] == key), [fact])
+                    if name == "foldstone_grain":
+                        text = json.dumps(lang[f"quest.{ident}.quest_desc"])
+                        self.assertIn("Four copper nuggets", text)
+                        self.assertIn("Stabilized Foldstone Fitting", text)
+                        self.assertIn("Crouch and rinse four cobblestone", text)
+            first = quests.stable_id("quest/quarryworks.fiber_mesh")
+            hint = json.dumps(lang[f"quest.{first}.quest_desc"])
+            self.assertIn("four cobblestone", hint)
+            self.assertIn("flowing water", hint)
+            self.assertNotIn("Foldstone", hint)
+
     def test_world_fact_and_party_book(self):
         files, pages = self.build()
         node = json.loads(files["chapters/journal.snbt"])["quests"][0]

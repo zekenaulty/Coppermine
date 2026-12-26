@@ -4,6 +4,10 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Local basin incidents (#402)
+
+The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` after a successful hand crank. `MiningBasinProofMixin` observes the two-argument `BasinRecipe.apply` before and after the commit attempt. It does not invoke recipe matching or any simulated application. Create 6.0.10 may roll random outputs while simulating a match. Recipe IDs come from identity checks against a short list of known holders. `BasinOverflowAccess` reads the pinned `BasinBlockEntity.spoutputBuffer` list for pending spout counts. On a Create upgrade verify this field, both injection targets, the typed recipe IDs, crank speed and output accounting with the integrated McBotty scenario. No new dependency, protocol or save format is required.
+
 ## Audited Revision & Provenance
 
 - **Issue & research origin**: [#393](https://github.com/zekenaulty/Coppermine/issues/393), transferring the [original research report](https://github.com/zekenaulty/Coppermine/issues/393#issuecomment-7951964644) (originally audited and probed on `35e413dd`).
@@ -160,6 +164,10 @@ Two headless dedicated-server smoke probes were run on `35e413dd` using the ship
   - The bridge drives Minecraft's `KeyboardHandler` and `MouseHandler`, so NeoForge input events fire as for a real device.
   - Virtual Shift and Alt reach `Screen.hasShiftDown()` and `hasAltDown()`.
   - Coppermine's client input has no direct GLFW reads.
+
+### Expert Hub fixture (#446)
+
+The [two-visit check](../tools/mcbotty/expert_hub.md) depends on Minecraft 1.21.1's offline player UUID, gzipped player and saved data, English RCON responses, the dedicated server save and shutdown logs, and the three-row vanilla barrel layout. Curios 9.6.1+1.21.1 stores equipped and cosmetic items under `neoforge:attachments → curios:inventory → Curios → StacksHandler`. FTB Teams 2101.1.12 exposes the personal team through `ftbteams info`. FTB Quests must read the selected Expert bundle. The verification is deliberately sensitive to these formats. Check them against the pinned mod lock and repeat both fresh runs after an upgrade. An unrecognized format, missing receipt or timeout is inconclusive.
 
 ### McBotty's own rules
 - **Matching locks.** A tested revision must match the launching checkout's `pack.lock.json` and `coppermine/mods.lock.json`, because `-PcopperPlay` takes its other mods from that checkout.
