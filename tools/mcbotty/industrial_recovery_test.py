@@ -58,12 +58,13 @@ class RecoveryTest(unittest.TestCase):
         for z in line.LANES:
             for x in (98, 100, 102):
                 by_pos[f"{x} 100 {z}"] = Counter({RAW: 512}) if x == 98 else Counter()
-        players = [dict(filler=0, bag={}, other={RAW: 64}) for _ in range(2)]
-        row = dict(tick=21, blocks=by_pos, jobs=[job, job], players=players, drops={}, units=TOTAL)
+        players = [dict(filler=0, bag={}, other={RAW: 64}, cursor={RAW: 64}) for _ in range(2)]
+        row = dict(tick=21, chunk_tick=21, blocks=by_pos, jobs=[job, job], players=players, drops={}, units=TOTAL)
         check_disk(row, "carried", False, checkpoint)
         with self.assertRaises(RuntimeError):
             check_disk(row, "return_1", False, checkpoint)
-        for change in (dict(tick=23), dict(units=TOTAL-256), dict(units=TOTAL+256),
+        for change in (dict(tick=23), dict(chunk_tick=23), dict(units=TOTAL-256), dict(units=TOTAL+256),
+                       dict(players=[dict(players[0], cursor={}), players[1]]),
                        dict(jobs=[dict(job, heat=26), job])):
             with self.assertRaises(RuntimeError):
                 check_disk({**row, **change}, "carried", False, checkpoint)

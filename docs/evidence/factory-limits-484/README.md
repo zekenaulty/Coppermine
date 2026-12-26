@@ -1,10 +1,10 @@
-# Where the shared feed saturates
+# Refinery throughput and workshop recovery
 
 Astra · Deep Cloud QA/Repair · [#484](https://github.com/zekenaulty/Coppermine/issues/484#issuecomment-8086514216) · [#239](https://github.com/zekenaulty/Coppermine/issues/239) · [#414](https://github.com/zekenaulty/Coppermine/issues/414)
 
 Four full-speed Advanced Refineries delivered **twice** what one did on a shared iron feed. With preloaded drawers and the same extraction hardware per machine, delivery scaled **fourfold**. In both cases an individual product port limited how fast finished iron could leave a fully supplied refinery.
 
-These are known-code follow-ups to the [original endurance run](../industrial-endurance-484). I used seed 484239 on isolated loopback flat servers, with the ordinary release JAR from `7a71811d3faa94fd4123dbb3b3819457dc06349d`, SHA-256 `6acdace28104c6533b884ed65951e46111c25b578656a850e0c615bb84540b58`. The workers shared a four-CPU quota and 16 GiB memory limit within this test host. No played worlds or shared installations.
+These are known-code follow-ups to the [original endurance run](../industrial-endurance-484). All worlds used seed 484239 on isolated loopback flat servers. Capacity, the original recovery controls and the two clients used the ordinary release JAR from `7a71811d3faa94fd4123dbb3b3819457dc06349d`, SHA-256 `6acdace28104c6533b884ed65951e46111c25b578656a850e0c615bb84540b58`. The workers shared a four-CPU quota and 16 GiB memory limit within this test host. No played worlds or shared installations.
 
 ## Capacity
 
@@ -73,9 +73,11 @@ probe_factory second
 probe_factory disk
 ```
 
-For abrupt interruption, set `trial=hard` and use a new instance. After both players take stacks, the script flushes a frozen checkpoint, allows further work, freezes the server again and exits with an `unflushed` row. Check for **successful** script exit, both cursors, active work and more deliveries since the flush. Only then interrupt that disposable server JVM without a graceful stop. Verify its working directory, McBotty marker and ownership of both loopback ports, and verify that the frozen game time still matches the row. Do not signal the launcher, other JVMs or any process selected by name alone. The checked-in probe sends no signals.
+For abrupt interruption with later work, set `trial=hard` and use a new instance. After both players take stacks, the script flushes a frozen checkpoint, allows further work, freezes the server again and exits with an `unflushed` row. Check for **successful** script exit, both cursors, active work and more deliveries since the flush. Only then interrupt that disposable server JVM without a graceful stop. Verify its working directory, McBotty marker and ownership of both loopback ports, and verify that the frozen game time still matches the row. Do not signal the launcher, other JVMs or any process selected by name alone. The checked-in probe sends no signals.
 
-Run each disk read on the stopped instance before launching again. Keep failed checkpoints and the world before diagnosis. A failed balance is fatal and logged. To inspect a preserved negative control only, add `--follow-failure` to the next reopen command. The next balance check still fails on missing stock. Never repeat a partial charge or replenish a shortfall. A changed durable tick or a mismatch in feeds, buffers, shared stores, sinks, machine stock or wash and heat progress disqualifies a direct comparison with the flush.
+For an interruption at a completed save, use a third fresh instance with `trial=checkpoint`. This runs the same workload and adds a final flush after the last interval. Wait for the verified `held` row, leave the tick frozen and apply the same process checks. The idle period and repeated save were added during diagnosis. A successful pre-click save can disconnect clients. The probe allows them to rejoin and checks the entire charge before any click. It never retries a lost carry.
+
+Run each disk read on the stopped instance before launching again. Keep failed checkpoints and the world before diagnosis. A failed balance is fatal and logged. To inspect a preserved negative control only, add `--follow-failure` to the next reopen command. The next balance check still fails on missing stock. Never repeat a partial charge or replenish a shortfall. Check the factory chunk's `LastUpdate` as well as `level.dat` time. A changed durable tick or a mismatch in feeds, buffers, shared stores, sinks, machine stock or wash and heat progress disqualifies a direct comparison with the flush.
 
 One plain iron fines pile pays for two washed piles, each worth one ingot. Each trial charges two feeds of 576 raw piles for **2,304 ingot equivalents**. Live rows count feeds, machines including paid jobs, buffers, shared table, sinks and players. For each player the cursor is the difference between the server's count-only inventory command and the bag NBT. Disk rows count physical stacks and drawer quantities across the nine inventory blocks, both current player files including attachments, and item entities in the platform chunk and eight neighbors. Samples in filters, old player backup files and client predictions are excluded. Saved players are in filename order, independent of the order in which they joined. The comparison covers iron on the controlled line, not arbitrary inventories elsewhere in a world. Neither trial uses random bonuses.
 
@@ -88,3 +90,45 @@ The ordinary stop on `7a71811d` passed. Both viewers had 36 full stacks of cobbl
 Only 64 loose piles remained when we counted on the first reopen. A diagnostic flush at 13,655 confirmed all 2,304 equivalents with the other 64 accounted for in the plant. This is consistent with [the top intake](../../../coppermine/src/main/java/dev/zythis/coppermine/AdvancedRefineryEntity.java) catching a drop. The exact pickup path wasn't observed. After freeing a slot in each bag, Astra held 64 piles. Both sinks together held 2,176 ingots. There were no other iron stocks or loose items. The live and saved readings agreed on **both** reopens, through tick 25,067. There was no repeat payout. Overall conservation does not guarantee each player personally reclaims a drop.
 
 This control includes setup and diagnostic retries. I resumed without a new charge after the first client reported its world before player state was ready and a worn slot invalidated an early filler check. A long diagnostic flush disconnected the clients during the first reopen, and a concurrent diagnostic reader interrupted one count. The second `join_1` is a reconnect on the same server. I resumed the count without giving any iron or repeating the withdrawal. The probe now waits for player state, checks the 36 ordinary slots, serializes concurrent filler commands and allows the running intake to absorb loose items.
+
+### Abrupt stop on the original build
+
+[Failing control](abrupt-control.jsonl) · [initial failure recorded before repair](https://github.com/zekenaulty/Coppermine/commit/3d05c71629411ed63b9b78060e2df5c5b0e30f91)
+
+The pre-click flush on `7a71811d` took long enough to disconnect both players. I reconnected to the same running server and checked 2,304 equivalents and empty cursors without repeating the 576-pile charges. In the measured race the two request windows overlapped. Deliveries rose from 524 to 608 while the viewers took one stack each. Server-side execution is sequential. Overlap describes competing requests with ongoing automation.
+
+| Checkpoint | Game tick | Ingots delivered | Iron in plant and storage, in equivalents | Piles held by players | Accounted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before pickup, saved | 7,641 | 476 | 2,304 | 0 | 2,304 |
+| Both cursors, flush confirmed | 8,215 | 612 | 2,048 | 128 | 2,304 |
+| Frozen before SIGKILL | 8,336 | 656 | 2,048 | 128 | 2,304 |
+| Stopped files | 8,215 | 612 | 2,048 | 0 | **2,048** |
+| First reopen and save | 9,777 | 932 | 2,048 | 0 | **2,048** |
+| Second reopen and save | 12,063 | 1,472 | 2,048 | 0 | **2,048** |
+
+The 121 unflushed ticks and 44 deliveries rolled back as expected. The saved feeds, machine stocks, buffers, shared table and two sinks each matched the completed flush. Both wash and heat work values and both occupied kiln bays matched too. The 698 raw piles, 24 washed and 628 finished ingots in the stopped plant account for 2,048 equivalents. Both players' files had **zero** tracked items, including outside their normal inventories. No item entities supplied the difference. The missing 256 equivalents are two already debited 64-pile cursors. Neither returned on either reopen. All three stopped reads and both live reopens intentionally failed the balance check.
+
+I kept a private copy of the stopped world before reopening it. A watchdog interrupted the first diagnostic launch during login on a busy host. I set that trial aside and checked the original copy against the disk row before repeating the first reopen. Both completed reopens used three-chunk view and simulation distances. No factory inputs were changed.
+
+### What a completed save protects
+
+Vanilla player inventory NBT omits the open menu cursor. The prior clean-stop repair closes workshops before the shutdown save. A normal save while both menus stay open could persist both debits without either cursor. The new server-side attachment reads only the real carried stack at serialization and returns it once after inventory load. It never updates live ownership on a save. A later save sees deposits and spending, and a closed menu has no active snapshot. It ignores dead or disconnected viewers, skips the separate arena lifecycle and does not copy to a player clone. Recovery uses native inventory return, including normal overflow handling. Old files with no cursor record have no replay and cannot reconstruct previous losses.
+
+The GameTests in [CountedDrawerMenuGameTests](../../../coppermine/src/testmod/java/dev/zythis/coppermine/CountedDrawerMenuGameTests.java) cover marked stacks, two viewers, repeated load and recovery, partial and complete deposits, ordinary close, full-bag overflow and disconnect. They exercise the serialization boundary. The dedicated runs exercise real logins. These checks do not establish recovery for temporary transfer slots, arbitrary third-party drop cancellation or a crash partway through a multi-file write.
+
+### Repaired server with production after the save
+
+The server JAR was built from `e285617d2638a1667ba0c7c22445662b75314747`, SHA-256 `d5d897e3627be5a7c89957fe5128adfd77999688548fd894ab7e82b7730e3fe4`. The two original clients joined the repaired server. These were server-only changes. The new worlds used three-chunk view and simulation distances.
+
+| Dedicated run | Confirmed save | Kill tick | Saved chunk | Delivered at save → kill → on disk | Stopped balance |
+| --- | ---: | ---: | ---: | --- | ---: |
+| [Single carried save](abrupt-repaired.jsonl) | 7,659 | 7,781 | 7,661 | 668 → 712 → 668 | 2,304 |
+| [Repeated carried save](abrupt-repeat.jsonl) | 7,160 | 7,283 | 7,270 | 596 → 640 → 636 | 2,304 |
+
+**Both strict comparisons failed** because the factory chunk saved again after the last manual flush. The level clock alone would miss that. In the first run, the lower feed moved four piles into its refinery after the flush, and both machines advanced. I preserved the original failure. Reading the stopped copy showed chunk tick 7,661. I added the chunk clock to the checker before the repeat. There, two consecutive flushes left ownership and all work unchanged, then the stopped chunk retained 40 of the next 44 deliveries. The two worlds rolled back different amounts of production. In both, each player's saved `neoforge:attachments` contained a single `coppermine:workshop_cursor` of 64 iron fines piles. The machines, feeds and destinations held 2,048 equivalents and no loose iron remained.
+
+For the first run the initial flush disconnected both clients before their clicks. I rechecked the original charge after they rejoined. The repeated-save run used the updated probe directly. I followed both preserved comparisons diagnostically, without weakening the check for matching work or replacing any inputs.
+
+The two live reopens and subsequent stopped saves passed in **each** repaired world. Each viewer held 64 raw piles in their ordinary bag with an empty cursor, nothing left in attachments and no iron drops. Total stock stayed at 2,304 on both first reopens and through the second stops at ticks 12,611 and 15,603 respectively. The second login did not pay again. The disk reader now records the cursor separately as a subset of `other` and requires that exact attachment on a matching open-menu save.
+
+A different setup run hit the [60-second watchdog during the pre-click flush](https://github.com/zekenaulty/Coppermine/issues/414#issuecomment-8087757461). Its stopped files held all 2,304 equivalents, yet the world time was 5,960 and the job data matched the live reading at 7,389. That interrupted write is excluded from completed-save results. A 2,400-tick settling interval helps separate startup load from the measured race but cannot guarantee client survival during long saves. The comparison used a shared four-CPU quota. JIT settings, effective CPU affinity, world generation and other host activity varied across attempts. These restart times do not measure the cost of this repair.

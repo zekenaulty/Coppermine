@@ -1,7 +1,7 @@
 """Factory shutdown and two-reopen ledger for #484. Only for fresh McBotty flat QA servers.
 
-See docs/evidence/factory-limits-484. Never repeat a partial charge. The hard case
-leaves the server frozen for the operator to interrupt only that disposable process.
+See docs/evidence/factory-limits-484. Never repeat a partial charge. The hard and
+checkpoint cases leave the server frozen for the operator to interrupt that disposable process.
 """
 import argparse
 from collections import Counter
@@ -13,7 +13,7 @@ from threading import Lock
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from industrial_endurance import Factory, line, require, RAW
+from industrial_endurance import Factory, HOME, line, require, RAW
 import world_files
 
 TOTAL = 2304
@@ -24,6 +24,7 @@ class Recovery(Factory):
     def __init__(self, args):
         super().__init__(args)
         self.full = args.case == "full"
+        self.checkpoint = args.case == "checkpoint"
         self.world = args.server / "world"
         self.fill_lock = Lock()
 
@@ -61,14 +62,28 @@ class Recovery(Factory):
 
     def start(self):
         self.build()
-        self.note("case", dict(full=self.full, expected=TOTAL))
+        self.note("case", dict(full=self.full, checkpoint=self.checkpoint, expected=TOTAL))
         self.load_pair()
 
     def load_pair(self):
         self.arrival(fresh=True)
+        # First login can still have background terrain generation queued. A flush
+        # waits for that work and may hit the watchdog on a shared test host.
+        self.bench("login_settle", 2400)
         self.charge(0, None)
         with self.frozen():
             self.flush("before_click")
+        # A completed initial flush can take longer than the clients' read timeout.
+        # Only at this boundary is it safe to reconnect without changing a cursor.
+        self.wait(40)
+        if not all(s.status().get("in_world") for s in self.players):
+            with self.frozen():
+                self.join_pair()
+                for s, stand in zip(self.players, HOME):
+                    require("Teleported" in self.cmd(f"tp {s.name} {stand}"), "cannot restore viewpoint")
+                    require(not self.player(s.name)["cursor"], "unexpected pre-click cursor")
+                self.ledger("pre_resume", TOTAL, self.names)
+            self.wait(40)
         self.withdraw()
 
     def withdraw(self):
@@ -78,7 +93,12 @@ class Recovery(Factory):
             if self.full:
                 self.check_bag(s.name)
         with self.frozen():
+            if not self.full:
+                # Confirm that saving the same still-live carry twice is idempotent.
+                repeat = self.flush("repeat")
             row = self.flush("carried")
+            if not self.full:
+                require(repeat == row, "repeated save changed live ownership or work")
             require(all(v["cursor"] == {RAW: 64} for v in row["players"].values()), "lost carry")
             require(all(m["heat"] or m["wash"] for m in row["machines"]), "no paid work")
         if self.full:
@@ -89,6 +109,11 @@ class Recovery(Factory):
         last = self.ledger("unflushed", TOTAL, self.names)
         require(last["delivered"] > row["delivered"] and all(
             p["cursor"] == {RAW: 64} for p in last["players"].values()), "no pending work")
+        if self.checkpoint:
+            # Chunks may save independently after the earlier flush. In this separate
+            # control, establish one final comparison point without another ticking interval.
+            self.flush("final")
+            require(self.ledger("held", TOTAL, self.names) == last, "work changed across final save")
         print("Held for external termination of this disposable QA server only", flush=True)
 
     def reopen(self, number):
@@ -128,20 +153,19 @@ class Recovery(Factory):
                                                accounted=accounted, **row))
         # Preserve even a failing control for the second restart. Never refill a deficit.
         require(self.rcon.stop(), "stop failed")
-        picked = sum(p["bag"][RAW] for p in players.values())
-        # A running intake can also catch a stack between counting drops and pickup.
-        expected = 128
-        if self.full and number == 1:
+        require(accounted == TOTAL and all(not p["cursor"] for p in players.values()),
+                f"unexpected balance: {accounted}, {players}")
+        if not self.full:
+            require(all(p["bag"] == {RAW: 64} for p in players.values()), "wrong per-player return")
+        elif number == 1:
+            # A running intake can catch a stack between counting drops and pickup.
+            picked = sum(p["bag"][RAW] for p in players.values())
             require(picked <= loose[RAW] and all(p["bag"] in ({}, {RAW: 64}) for p in players.values()),
                     "unexpected pickup")
-            expected = picked
-        if self.full and number == 2:
+        else:
             rows = [json.loads(v) for v in self.log.read_text().splitlines()]
             prior = next(r for r in rows if r["phase"] == "return_1")
             require(players == prior["players"], "player balance changed on second reopen")
-            expected = sum(p["bag"].get(RAW, 0) for p in prior["players"].values())
-        require(accounted == TOTAL and picked == expected
-                and all(not p["cursor"] for p in players.values()), f"unexpected balance: {accounted}, {players}")
 
 
 def saved_stock(tag):
@@ -164,7 +188,8 @@ def saved_stock(tag):
 
 def disk(world):
     """Read only the current checkpoint. Ignore .dat_old, filters and item type samples."""
-    blocks = world_files.chunk(world / "region", 6, 6)["block_entities"]
+    chunk = world_files.chunk(world / "region", 6, 6)
+    blocks = chunk["block_entities"]
     by_pos = {(b["x"], b["y"], b["z"]): b for b in blocks}
     # Conduit filters are configuration, not stock. This line uses instantaneous ports.
     stock = {pos: saved_stock(by_pos[tuple(map(int, pos.split()))]) for pos in
@@ -182,11 +207,15 @@ def disk(world):
         data = world_files.read(path)
         bag = data.pop("Inventory")
         filler = sum(s["count"] for s in bag if s["id"] == FILL)
-        players.append(dict(bag=saved_stock(bag), other=saved_stock(data), filler=filler))
+        pending = data.get("neoforge:attachments", {}).get("coppermine:workshop_cursor")
+        # The cursor is a subset of "other", never a third contribution to the total.
+        players.append(dict(bag=saved_stock(bag), other=saved_stock(data), cursor=saved_stock(pending),
+                            filler=filler))
     require(len(players) == 2, "expected two saved players")
     items = saved_stock(entities)
     total = sum(stock.values(), Counter()) + items + sum((p["bag"] + p["other"] for p in players), Counter())
-    return dict(tick=world_files.read(world / "level.dat")["Data"]["Time"], blocks=stock, jobs=jobs,
+    return dict(tick=world_files.read(world / "level.dat")["Data"]["Time"], chunk_tick=chunk["LastUpdate"],
+                blocks=stock, jobs=jobs,
                 players=players, drops=items, total=total, units=line.units(total))
 
 
@@ -194,6 +223,7 @@ def check_disk(row, stage, full, checkpoint):
     """Require the checkpoint, not the unflushed tail, after an abrupt exit."""
     if stage == "carried" and not full:
         require(row["tick"] == checkpoint["tick"], "different durable tick")
+        require(row["chunk_tick"] == checkpoint["tick"], "factory chunk saved at a different tick")
         saved = row["blocks"]
         for i, z in enumerate(line.LANES):
             require(all(row["jobs"][i][key] == checkpoint["machines"][i][key] for key in ("wash", "heat", "bay")),
@@ -208,13 +238,13 @@ def check_disk(row, stage, full, checkpoint):
     require(row["drops"] == ({RAW: 128} if overflow else {}), "wrong overflow")
     for player in row["players"]:
         require(player["filler"] == (2304 if overflow else 2240 if full else 0), "unexpected filler")
-        held = Counter(player["bag"]) + Counter(player["other"])
-        if full and not overflow:
-            require(not player["other"] and held in ({}, {RAW: 64}), "unexpected recovered inventory")
-        elif stage != "carried":
-            require(not player["other"] and player["bag"] == {RAW: 64}, "cursor did not return to bag")
+        if stage == "carried" and not full:
+            require(not player["bag"] and player["cursor"] == player["other"] == {RAW: 64}, "wrong saved cursor")
+        elif full:
+            require(not player["other"] and player["bag"] in ({}, {RAW: 64})
+                    and not (overflow and player["bag"]), "unexpected recovered inventory")
         else:
-            require(held == ({} if overflow else {RAW: 64}), "wrong saved player stock")
+            require(not player["other"] and player["bag"] == {RAW: 64}, "cursor did not return to bag")
     if full and not overflow:
         bags = sorted(p["bag"].get(RAW, 0) for p in row["players"])
         require(bags == sorted(p["bag"].get(RAW, 0) for p in checkpoint["players"].values()),
@@ -231,7 +261,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("alpha", "bravo", "server", "evidence"):
         parser.add_argument("--" + name, required=True, type=Path)
-    parser.add_argument("case", choices=("full", "hard"))
+    parser.add_argument("case", choices=("full", "hard", "checkpoint"))
     parser.add_argument("phase", choices=("start", "disk", "first", "second"))
     parser.add_argument("--follow-failure", action="store_true",
                         help="reopen a preserved failed checkpoint for diagnosis only")
@@ -239,18 +269,20 @@ def main():
     f = Recovery(args)
     if args.phase != "start":
         rows = [json.loads(s) for s in f.log.read_text(encoding="utf-8").splitlines()]
-        require([r["full"] for r in rows if r["phase"] == "case"] == [f.full], "case mismatch")
+        require([(r["full"], r.get("checkpoint", False)) for r in rows if r["phase"] == "case"]
+                == [(f.full, f.checkpoint)], "case mismatch")
         previous = rows[-1]["phase"]
         if args.phase == "disk":
             with socket.socket() as check:
                 check.settimeout(3)
                 require(check.connect_ex(f.rcon.address) != 0, "wait for the QA server to stop")
-            stage = {"carried_saved" if f.full else "unflushed": "carried",
-                     "return_1": "return_1", "return_2": "return_2"}.get(previous)
+            stop = {"full": "carried_saved", "hard": "unflushed", "checkpoint": "held"}[args.case]
+            stage = {stop: "carried", "return_1": "return_1", "return_2": "return_2"}.get(previous)
             require(stage, "unexpected checkpoint")
+            reference = "final" if previous == "held" else stage
             row = disk(f.world)
             try:
-                check_disk(row, stage, f.full, next(r for r in rows if r["phase"] == stage))
+                check_disk(row, stage, f.full, next(r for r in rows if r["phase"] == reference))
             except RuntimeError as error:
                 f.note("disk_" + stage, dict(row, error=str(error)))
                 raise
