@@ -9,6 +9,8 @@ A headless run proves server-side behaviour: transactions, recipes, saves, quest
 
 Use the [balancing guidance](../../../AGENTS.md#balance-recipes-and-machines) to choose profile baselines and live measurements for recipes, machines and progression.
 
+For generator checks, client-only inputs, uncovered suites and release rehearsal see [the verification map](../../../docs/capabilities/verification.md) and [upgrade checklist](../../../docs/capabilities/README.md#rehearse-a-minecraft-and-neoforge-upgrade).
+
 ## CI runs the tests
 
 This is owner policy, set on issue #262 (December 18, 2026):
