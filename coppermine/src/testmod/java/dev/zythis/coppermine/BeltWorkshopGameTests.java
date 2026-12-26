@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -24,9 +25,16 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /** Real portable inventory, native menu payments and right-click dispatch, with one persisted owner of stock. */
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class BeltWorkshopGameTests {
+    /** Fixtures outside the socket payment tests supply a real fitting before the first workshop. */
+    static void socket(ItemStack belt) {
+        if (BeltContent.install(belt, new ItemStack(FoldstoneContent.FITTING.get())) == null)
+            throw new IllegalStateException("Could not seat the fixture belt's workshop socket");
+    }
+
     private static ItemStack belt(ServerPlayer player){
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
         BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        socket(belt);
         player.setItemInHand(InteractionHand.OFF_HAND,belt);return belt;
     }
     private static BeltMenu menu(ServerPlayer player,ItemStack belt){
@@ -66,6 +74,97 @@ public final class BeltWorkshopGameTests {
         var reopened=menu(p,belt);
         h.assertTrue(p.getInventory().countItem(Items.OAK_LOG)==2&&!reopened.getSlot(BeltMenu.GRID).hasItem()
                 &&!reopened.getSlot(BeltMenu.RESULT).hasItem(),"close/reopen lost or duplicated ingredients");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void equipmentChargesOneGiftedSocketOnlyOnPickup(GameTestHelper h){
+        var bench=new ProjectTableGameTests.Bench(h);var player=bench.p;
+        var belt=new ItemStack(BeltContent.BELT.get());var original=belt.copy();
+        var menu=equipment(bench);
+        menu.getSlot(ToolmakingMenu.TOOL).set(belt);
+        menu.getSlot(ToolmakingMenu.MATERIAL).set(new ItemStack(ProjectTableContent.ITEM.get()));
+        menu.clicked(ToolmakingMenu.RESULT,0,ClickType.PICKUP,player);
+        h.assertTrue(menu.status()==ToolmakingMenu.SOCKET_NEEDED&&menu.getCarried().isEmpty()
+                &&menu.getSlot(ToolmakingMenu.MATERIAL).hasItem()&&ItemStack.matches(original,belt),
+                "a bare Work Belt took a table or changed its identity during a refused preview");
+        var gift=new ItemStack(FoldstoneContent.FITTING.get(),2);
+        menu.getSlot(ToolmakingMenu.MATERIAL).set(gift);
+        h.assertTrue(menu.materialCost()==1&&BeltWorkshop.hasSocket(BeltContent.read(menu.preview()))
+                &&ItemStack.matches(original,belt)&&gift.getCount()==2&&!Copperline.has(player,"toolmaking/belt_socket"),
+                "quoting a socket charged a fitting, changed a blank belt or taught a lesson");
+        menu.clicked(ToolmakingMenu.RESULT,0,ClickType.PICKUP,player);
+        var paid=menu.getCarried();menu.setCarried(ItemStack.EMPTY);
+        var data=BeltContent.read(paid);
+        h.assertTrue(paid.is(BeltContent.BELT.get())&&data.getBoolean(BeltWorkshop.SOCKET)&&!BeltWorkshop.hasTable(data)
+                &&BeltContent.pages(data)==0&&menu.getSlot(ToolmakingMenu.MATERIAL).getItem().getCount()==1
+                &&Copperline.has(player,"toolmaking/belt_socket")&&!Copperline.has(player,FoldstoneContent.DISCOVERY),
+                "socket payment, capacity or gifted discovery was wrong");
+        menu.getSlot(ToolmakingMenu.TOOL).set(paid);
+        h.assertTrue(menu.status()==ToolmakingMenu.SOCKET_INSTALLED&&menu.preview().isEmpty()&&menu.materialCost()==0,
+                "a duplicate socket was payable");
+        var recipient=bench.viewer("Recipient");
+        var restored=ItemStack.parse(recipient.registryAccess(),paid.save(recipient.registryAccess())).orElseThrow();
+        h.assertTrue(BeltWorkshop.fit(restored,new ItemStack(ProjectTableContent.ITEM.get()),recipient)==1
+                &&BeltWorkshop.hasTable(BeltContent.read(restored))&&!Copperline.has(recipient,FoldstoneContent.DISCOVERY),
+                "a gifted socket stopped working after serialization or granted discovery");
+        h.succeed();
+    }
+
+    private static void useOnBench(ProjectTableGameTests.Bench bench,ItemStack stack){
+        bench.p.setItemInHand(InteractionHand.MAIN_HAND,stack);
+        var hit=new BlockHitResult(Vec3.atCenterOf(bench.at),Direction.UP,bench.at,false);
+        var event=new PlayerInteractEvent.RightClickBlock(bench.p,InteractionHand.MAIN_HAND,bench.at,hit);
+        NeoForge.EVENT_BUS.post(event);
+        bench.h.assertTrue(event.isCanceled(),"belt fitting reached the world block");
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void bareBeltCannotSkipSocketWithDirectRefinery(GameTestHelper h){
+        var bench=new ProjectTableGameTests.Bench(h);var p=bench.p;
+        var belt=new ItemStack(BeltContent.BELT.get());
+        p.setItemInHand(InteractionHand.OFF_HAND,belt);p.setShiftKeyDown(true);
+        bench.table.installModule(new ItemStack(ToolmakingContent.MODULE.get()));
+        var donor=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());
+        var before=belt.copy();
+        useOnBench(bench,donor);
+        h.assertTrue(ItemStack.matches(belt,before)&&donor.getCount()==1&&!Copperline.has(p,"toolmaking/belt_workshop"),
+                "Toolmaking bypassed payment for a direct refinery");
+        var parts=new ItemStack(FoldstoneContent.FITTING.get(),2);
+        useOnBench(bench,parts);useOnBench(bench,parts);
+        h.assertTrue(parts.getCount()==1&&BeltWorkshop.hasSocket(BeltContent.read(belt))
+                &&Copperline.has(p,"toolmaking/belt_socket"),"hand fitting charged zero or twice");
+        useOnBench(bench,donor);
+        h.assertTrue(donor.isEmpty()&&BeltWorkshop.hasRefinery(BeltContent.read(belt))
+                &&Copperline.has(p,"toolmaking/belt_workshop")&&!Copperline.has(p,FoldstoneContent.DISCOVERY)
+                &&h.getLevel().getBlockEntity(bench.at)==bench.table,"the direct refinery lost its donor or paid a sift");
+        p.setShiftKeyDown(false);h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void oldWorkshopsCarryTheirSocketThroughUpgradeAndRecovery(GameTestHelper h){
+        var p=new ProjectTableGameTests.Bench(h).p;
+        for(boolean refinery:new boolean[]{false,true}){
+            var belt=belt(p);
+            var donor=refinery?AdvancedWorksContent.REFINERY_ITEM.get():ProjectTableContent.ITEM.get();
+            h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(donor),p)==1,"legacy workshop fixture failed");
+            stock(p,belt,new ItemStack(Items.IRON_INGOT,29));
+            CustomData.update(DataComponents.CUSTOM_DATA,belt,data->data.remove(BeltWorkshop.SOCKET));
+            var before=belt.copy();
+            h.assertTrue(BeltWorkshop.hasSocket(BeltContent.read(belt))
+                    &&BeltWorkshop.fit(belt,new ItemStack(FoldstoneContent.FITTING.get()),p)==0&&ItemStack.matches(belt,before),
+                    "legacy workshop lost entitlement or a refused payment changed its tags");
+            if(!refinery)h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,
+                    "legacy table needed a second fitting to upgrade");
+            var work=BeltWorkshop.live(p,belt);
+            BeltWorkshop.flushForRemoval(p,belt);BeltWorkshop.retireAfterRemoval(p,belt);
+            var restored=ItemStack.parse(p.registryAccess(),belt.save(p.registryAccess())).orElseThrow();
+            p.setItemInHand(InteractionHand.OFF_HAND,restored);
+            h.assertTrue(BeltContent.read(restored).getBoolean(BeltWorkshop.SOCKET)
+                    &&BeltWorkshop.live(p,restored).table().countItem(Items.IRON_INGOT)==29
+                    &&!work.accessible(p)&&p.getInventory().countItem(FoldstoneContent.FITTING.get())==0,
+                    "legacy upgrade or belt swap lost stock, kept a stale session or refunded a fitting");
+        }
         h.succeed();
     }
 

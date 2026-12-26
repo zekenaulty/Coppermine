@@ -658,6 +658,10 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="
                 entry["hide_details_until_startable"] = True
             if q.get("optional"):
                 entry["optional"] = True
+            if q.get("hidden"):
+                need(q.get("optional") and all(t["type"] == "advancement" for t in q["tasks"]),
+                     f"{k}: hidden discoveries must be optional and use only advancement tasks")
+                entry["invisible"] = True
             lang[f"quest.{q_id}.title"] = q["title"]
             if "subtitle" in q:
                 lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
@@ -795,8 +799,9 @@ def reward_inventory(chapters, bundles):
             rows += [f"## {chapter['title']}", "",
                      "| Card | ID | Requires | Reward | Easy | Normal | Expert | Extreme | Claimed |",
                      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |", *table, ""]
-    rows += ["## Cards with no reward", "",
-             f"{len(quiet)} cards guide or record progress without a claimable reward:", ""]
+    rows += ["## Cards with no claimable reward", "",
+             f"These {len(quiet)} cards guide or record progress. Some activities pay the player directly. "
+             "For example, Ada sends four copper nuggets on the player's first personal Foldstone find.", ""]
     rows += [f"- {name}" for name in quiet]
     return ("\n".join(rows) + "\n").encode()
 

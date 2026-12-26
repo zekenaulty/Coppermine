@@ -76,6 +76,7 @@ public final class BeltInventoryKeyGameTests {
         var p = recorder(h, opened);
         var belt = belt();
         p.setItemSlot(EquipmentSlot.CHEST, belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p) == 1, "the Project Table did not fit");
         h.assertTrue(BeltContent.openFromInventoryKey(p) && opened.size() == 1, "the inventory key opened nothing");
         var table = BeltWorkshop.live(p, belt).table();
@@ -95,6 +96,7 @@ public final class BeltInventoryKeyGameTests {
         p.setItemSlot(EquipmentSlot.CHEST, belt);
         h.assertTrue(BeltContent.openFromInventoryKey(p) && opened.size() == 1, "the worn belt did not open");
         h.assertTrue(HubContent.personal(opened.get(0).createMenu(1, p.getInventory(), p)), "the Hub would close a visitor's own belt");
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p) == 1, "the Project Table did not fit");
         h.assertTrue(BeltContent.openFromInventoryKey(p) && opened.size() == 2, "the belt's workbench did not open");
         var workbench = opened.get(1).createMenu(2, p.getInventory(), p);
@@ -131,7 +133,9 @@ public final class BeltInventoryKeyGameTests {
         l.setBlockAndUpdate(at, ProjectTableContent.BLOCK.get().defaultBlockState());
         var part = new ItemStack(ProjectTableContent.ITEM.get());
         String name = part.getHoverName().getString();
-        p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(BeltContent.BELT.get()));
+        var belt = new ItemStack(BeltContent.BELT.get());
+        BeltWorkshopGameTests.socket(belt);
+        p.setItemInHand(InteractionHand.OFF_HAND, belt);
         p.setItemInHand(InteractionHand.MAIN_HAND, part);
         p.setShiftKeyDown(true);
         var event = new PlayerInteractEvent.RightClickBlock(p, InteractionHand.MAIN_HAND, at,

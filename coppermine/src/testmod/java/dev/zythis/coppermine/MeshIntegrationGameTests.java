@@ -151,6 +151,7 @@ public final class MeshIntegrationGameTests {
     @GameTest(template="test_room",timeoutTicks=60)
     public static void newMeshesFitPortableRefineriesAndKeepTheirNamesOnReopen(GameTestHelper h){
         var player=actor(h.getLevel());var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);player.setItemInHand(InteractionHand.OFF_HAND,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player)==1,"portable refinery fixture failed");
         var companion=CompanionContent.TYPE.get().create(h.getLevel());h.assertTrue(companion!=null,"companion fixture missing");var workshop=companion.workshop();
         h.assertTrue(workshop.fit(new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),false)==1,"companion refinery fixture failed");

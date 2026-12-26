@@ -246,6 +246,7 @@ public final class StationFluidsGameTests {
         var belt = new ItemStack(BeltContent.BELT.get());
         BeltContent.identify(belt);
         BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), player) == 1,
             "belt table fixture failed");
         h.assertTrue(BeltWorkshop.fit(belt, AllBlocks.FLUID_TANK.asStack(), player) == 0,

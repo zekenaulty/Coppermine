@@ -106,6 +106,7 @@ public final class BeltCursorTransitionGameTests {
         BeltWorkshop work=null;
         if(view>0) {
             var fitting=view==1?ProjectTableContent.ITEM.get():AdvancedWorksContent.REFINERY_ITEM.get();
+            BeltWorkshopGameTests.socket(belt);
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(fitting),player)==1,"Portable fixture did not fit");
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ToolmakingContent.MODULE.get()),player)==1,"Fixture Toolmaking did not fit");
             if(view==3)h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(GridCraftingContent.MODULE.get()),player)==1,"Fixture grid did not fit");

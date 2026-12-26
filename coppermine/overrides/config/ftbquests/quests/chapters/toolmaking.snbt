@@ -633,6 +633,42 @@
           "advancement": "coppermine:quarry/made_assembly_golem"
         }
       ]
+    },
+    {
+      "id": "7CA637AF3C56B020",
+      "x": -7,
+      "y": 7,
+      "icon": {
+        "id": "coppermine:foldstone_fitting",
+        "count": 1
+      },
+      "optional": true,
+      "invisible": true,
+      "tasks": [
+        {
+          "id": "7C8B83209ABCAF23",
+          "type": "advancement",
+          "advancement": "coppermine:toolmaking/belt_socket"
+        }
+      ]
+    },
+    {
+      "id": "7121C2B65FFB5939",
+      "x": -5,
+      "y": 7,
+      "icon": {
+        "id": "coppermine:project_table",
+        "count": 1
+      },
+      "optional": true,
+      "invisible": true,
+      "tasks": [
+        {
+          "id": "247ECA72647489BD",
+          "type": "advancement",
+          "advancement": "coppermine:toolmaking/belt_workshop"
+        }
+      ]
     }
   ]
 }
