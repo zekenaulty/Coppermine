@@ -4,7 +4,7 @@ Use with the [retexture skill](../SKILL.md) before diagnosing missing art or con
 
 ## Find the inputs
 
-1. Read [asset provenance](https://github.com/zekenaulty/Coppermine/issues/584#issuecomment-8104252648), the latest [production checklist](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8104300064) and the relevant build record on [#516](https://github.com/zekenaulty/Coppermine/pull/516). Record the edition, known changes since publication and unknowns. Preserve credit for the original work and checks.
+1. Check [asset provenance](https://github.com/zekenaulty/Coppermine/issues/584#issuecomment-8104252648), the [production checklist](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8104300064) and the relevant build record on [#516](https://github.com/zekenaulty/Coppermine/pull/516). Check for later reports. Record the edition, known changes since publication and unknowns. Preserve credit for the original work and checks.
 2. In the code checkout list remote **names** with `git remote`. Choose the Coppermine remote, e.g. `remote=team` in Git Bash. Check both the orphan base and pending imports. A single-branch clone may have neither locally. Use the PR, upload report and advertised full commit IDs to identify the latest complete accessible checkpoint. A partial upload, larger suffix or newer timestamp alone proves nothing.
 
 ```bash
@@ -68,11 +68,12 @@ For full verification when authorized, materialize the clean clone with `git -C 
 
 Record separately the asset SHA and manifest ID, uploader SHA, production code SHA and local code SHA (plus any local differences). The uploader's `pipeline_commit` comes from its own checkout. Find the actual production code in a build receipt or maintainer report. Check the pinned reader, configuration formats, plans, required passes and dependencies. An unknown pairing blocks exact reproduction. An incompatible reader blocks the affected task. A newer tip cannot supply an unpublished input.
 
-For example, [Snapshot 1](https://github.com/zekenaulty/Coppermine/pull/662) at `c4ba44c5` lists `states.json`. [Uploader `08c5365e`](https://github.com/zekenaulty/Coppermine/blob/08c5365e/scripts/copper_canvas.py) lacks that handling. The [Test 26 reader](https://github.com/zekenaulty/Coppermine/blob/5dd805c9/scripts/copper_canvas.py) supports it. Test 26 used newer artwork. Its historical ZIP identifies that edition only. Check later reports before relying on these examples.
+For example, [Snapshot 1](https://github.com/zekenaulty/Coppermine/pull/662) at `c4ba44c5` lists `states.json`. [Uploader `08c5365e`](https://github.com/zekenaulty/Coppermine/blob/08c5365e86da6e0f2620f1f18d8534c03d874797/scripts/copper_canvas.py) lacks that handling. The [Test 26 reader](https://github.com/zekenaulty/Coppermine/blob/5dd805c9eee39594df6710764d00a9299f86c153/scripts/copper_canvas.py#L2594) supports it. Test 26 used newer artwork. Its historical ZIP identifies that edition only.
 
 - Check the actual `Sources` paths on the selected revision. At `5dd805c9` the client defaults to `~/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar` even with a different Gradle home. Mods come from that checkout's `.local/mod-cache/coppermine`. Verify the Minecraft version, client hash and relevant JAR names and hashes against the matching build inputs and `coppermine/mods.lock.json`. Check for extras and duplicate providers.
-- At that pin the first matching JAR wins, client first then sorted mods. Project resources override both. A missing client may silently drop vanilla entries. One stale JAR may mask the intended provider. Verify the required entries and provider before trusting an empty scan. If a cache is absent, use only approved matching inputs in an isolated workspace or defer that check. Continue source-only work.
-- Check the configured library root (`COPPER_CANVAS`), fonts and licences, dependent masters, records and metadata. Use the selected code's actual path conventions. A checkpoint omits private job history and some reference inputs. A missing receipt cannot authorize another request.
+- At that pin the first matching JAR wins, client first then sorted mods. Project resources override both. A missing client can silently drop vanilla entries. Even a complete result with matching lock files can use stale bytes. Check `Sources.index` for the provider of each required resource and verify its digest. Supply only approved matching inputs in an isolated workspace or defer the affected checks.
+- Verify the configured library root (`COPPER_CANVAS`), dependent masters, records and metadata. The checkpoint omits private job history and some references. A missing receipt cannot authorize another request.
+- For font sheets, [the Test 26 font lookup](https://github.com/zekenaulty/Coppermine/blob/5dd805c9eee39594df6710764d00a9299f86c153/scripts/art/canvas_font.py#L61-L75) searches installed font directories. Having the snapshot's font files under the library alone is insufficient. Verify the selected bytes against the manifest and the packaged notices against the licences. Report missing faces without changing shared installations.
 
 ## Continue without a sync
 
@@ -80,11 +81,11 @@ Keep the verified checkpoint immutable. Make a small task list with input paths 
 
 If the producer is unavailable for four days, the same rule holds each day. Continue approved checks on verified inputs. Defer a result specific to a later edition until its material is available. Record any unpublished changes as reported or unknown. No wait for chat history, parity sweep or forced upload. Claude retains production until the owner explicitly hands off the named scope to a fallback and the handoff is recorded. Confirm responsibility before any overlapping edit.
 
-When another checkpoint arrives, pin and verify it separately. Compare the previous manifest, incoming manifest and local draft by path and hash, including additions and deletions. For two available commits use `git diff --no-renames --name-status OLD NEW -- <paths>` as a starting point.
+Pin the next checkpoint in a separate clean clone. Compare the previous manifest, incoming manifest and local draft by path and hash, including additions and deletions. If both commits are in one repository, start with `git diff --no-renames --name-status OLD NEW -- <paths>`. Confirm removals against a complete delivery. An absence in a partial transfer stays unknown.
 
 | Change since the shared base | Next action |
 | --- | --- |
-| Incoming only | Use the verified incoming version, including removals. |
+| Incoming only | Stage the verified incoming change separately, including confirmed removals. |
 | Local only | Carry the authorized draft separately after checking its dependencies against the incoming revision. |
 | Both agree | Keep one result and retain both sources of evidence. |
 | Different edits, deletion versus edit, or changed dependency | Preserve both versions and isolate the conflict. Have the responsible owner decide before applying either. |
@@ -93,9 +94,14 @@ When another checkpoint arrives, pin and verify it separately. Compare the previ
 
 When the assignment permits verification builds, build a local baseline from verified inputs. Record the revisions above, game and mod versions, settings, size, enabled passes, output digest, entry hashes, audit and known skips. For a historical match compare against the matching edition's evidence. A different baseline gets its own identity and clearance.
 
-Reuse the baseline when the consumer and settings still match and dependencies are known. Include derived layers, variants, models, animation frames and sidecars, shared atlas inputs and removals. A higher pack cannot remove a stale lower entry by omission. Use a clean full rebuild if dependencies are uncertain, deleted entries persist, a shared generator or format changed, or a complete comparison is required. Treat proposed incremental support as unverified until exercised against a clean build.
+Reuse the baseline when the consumer and settings still match and dependencies are known. Work on a separate copy.
 
-Follow [playtest](../../copperline-playtest/SKILL.md) for client evidence. Record the actual loaded pack order, selected edition's digest, successful reload, relevant warnings and the specific view or resource observed. A file on disk alone cannot prove it won. Retain versioned inputs and compact reproducible build records. No permanent ZIP per iteration is required. Preserve existing archives.
+1. Trace changed inputs through **both old and new dependencies**, transitively. Include old and new names, derived layers, variants, models, states, shared atlas inputs, animation frames and `.mcmeta` files. A timing change can leave the PNG unchanged.
+2. List outputs to refresh and retire. Check fallback providers and unchanged entry hashes. A higher pack cannot remove a lower file by omission. At [this revision](https://github.com/zekenaulty/Coppermine/blob/5dd805c9eee39594df6710764d00a9299f86c153/scripts/copper_canvas.py#L2456-L2478), `--only` expands current layers. [ZIP creation](https://github.com/zekenaulty/Coppermine/blob/5dd805c9eee39594df6710764d00a9299f86c153/scripts/copper_canvas.py#L3397-L3408) includes leftover files.
+3. Compare outputs with the same pack name, size and settings. Where available, [`compare BEFORE AFTER --expect PATH ...`](https://github.com/zekenaulty/Coppermine/blob/30432d8d130202dd004e5efb1e27ecba0495702e/scripts/copper_canvas.py#L3525-L3555) rejects unexpected differences. Separately verify each required change actually occurred, including metadata and removals. A zero exit also permits no changes at all. See [Claude's example](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8104868254).
+4. Use a clean full rebuild for an untrusted baseline, unknown dependencies, persistent obsolete entries, global scale, format or pipeline changes, or a complete comparison. Treat incremental equivalence as unverified until compared with a clean build.
+
+Follow [playtest](../../copperline-playtest/SKILL.md) for client evidence. Record installed copies' hashes separately from the mod JAR, pack priority low to high including add-ons, successful reload and fallback warnings from that run's `--log`, then a targeted frame or atlas check. The configured list alone proves intent. Retain versioned inputs and compact reproducible build records. Preserve existing archives without requiring a permanent ZIP per iteration.
 
 ## Leave a dated handoff on the owning issue
 
