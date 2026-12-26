@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "check-round-robin-across-fragmented-offers",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-26",
+  "title": "Vary source fragmentation when checking receiver fairness",
+  "trigger": "Transport round robin, conduit cursor, multiple source slots or tanks, throughput comparisons",
+  "guidance": "Keep the same per-pull budget and two equal receivers. Compare a single offer with two half-sized offers that together fill the budget. Check each receiver, source loss and saved cursor over the same number of eligible pulls. A fixed receiver order and two cursor advances per pull can preserve full throughput while starving one receiver. Include a partial fill, a blocked pull and a restart after an odd number of successful pulls.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/655#issuecomment-8101889747",
+      "revision": "ea24da15"
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java",
+      "revision": "23dc7127"
+    }
+  ],
+  "recheck": "Revisit the expected distribution and cursor when the unit of rotation, receiver ordering or transfer budget changes.",
+  "tags": ["conduit", "round-robin", "fairness", "cursor", "fluid", "inventory", "fragmentation"]
+}
