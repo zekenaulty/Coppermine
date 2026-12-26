@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.7,
+    "magenta": 0.0
+  },
+  "job": "8768c4732809afc035b40cc5fbd33516ebeeb58bfa59c63f48551fa3a5b32b94",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_acacia_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_acacia_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a3bfb8a5ae773325c843ddbebe4fe08377c63af4c895e02c38b4a7084e4dbcfb",
+  "resource": "minecraft:block/stripped_acacia_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/stripped_acacia_log.json",
+      "95d466eaf7f6e64da359be43cdc1054fb13d65d20de20e53f89a62bb676d1384"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_acacia_log.json",
+      "46c44ed140a50bea587c38f78b324fa6f8247e889eff9b4d18eb4dfd210526c3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_acacia_log.json",
+      "3c3a6255087dcf4091c822f6c331ea9b5dfc284261f639ff2c94f62e4e2fe38b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_acacia_log.json",
+      "b2390766d32a43a1dd8f5f2f407d33059e71064cfb8e2a0b3443cd6166e76e11"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:54",
+  "sha256": "61dcaa736a8d85fed385715b9ab2563103154fa4bd92d933f5b49fe381191310",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_acacia_log_top",
+  "tint": false,
+  "wrap": false
+}

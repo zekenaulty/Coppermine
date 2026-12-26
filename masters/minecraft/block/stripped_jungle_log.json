@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.35,
+    "magenta": 0.0
+  },
+  "job": "a2846c16a76643ddfb1b7ed22dd72441f1f81dba570e6da5bf179b78f45c50d1",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_jungle_log from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_jungle_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "002a426d1df2a8b64cb06e810a1e31c7728c63a07b274b56d3d909d5fa7242db",
+  "resource": "minecraft:block/stripped_jungle_log",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_jungle_log.json",
+      "a838027f2ba6923eae8b3190c0fc1636edef082d0d53045d380014e72b796c7d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_jungle_log.json",
+      "c5bfb0e5ef91f863b7a13d35c8c7fba03ebe7dcec8b47ffe96bf9e571f2a65f8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_jungle_log.json",
+      "00707be136dd504f74aad3ee5edbee87cfe65cca1378c1481129a540b5162132"
+    ]
+  ],
+  "saved": "2026-12-24T14:50:02",
+  "sha256": "80419a4c49c255ea7dc4cc37b4e3f54f1ff17a9ae811895f67b59bad8867e48b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_jungle_log",
+  "tint": false,
+  "wrap": false
+}

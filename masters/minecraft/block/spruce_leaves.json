@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "cef2e6bfc595413e19622f26c277c719656affb9fb5c3109d907bbedc1974ad1",
+  "checks": {
+    "dark_intrusion": 0.0323,
+    "grid": 0.93,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d93c5bd547dcf9ca122e90bec3bdc8c052b0021e037d58285509aaafec3a1b98",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/spruce_leaves",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "65c8977436db69860110e45f6fb84847a9870707875f0e3755f794cdbec361c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/spruce_leaves",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.leaves.json",
+      "057478bb241e601bc751bb4e6ff609667f85daa3cde1c84b184e549cf13748e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/spruce_leaves.json",
+      "e0eee6437db5d9de40d783265ed020b1020e36af0d8f7246c28d79d94f425eee"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/spruce_leaves.json",
+      "6b7c341e8c2ca6fdb1749c2cc50b690296ca229a3c8a35f4f087e6bc1ca941c2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/spruce_leaves.json",
+      "bf486a574c7f232669b8ff64f3f04befb932a9cc2daab9d4a30668a42371afe6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/spruce_leaves.json",
+      "65d9fccc44906bf95b3aba65d89d446268294deff5cb7b59f85926c8827e5ed2"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:16",
+  "sha256": "63f27a5c557fe84baf0f8fcabfe4acd95643d2390ee88f9dd62cb52fa761550b",
+  "sheet": "minecraft-block-flora.leaves-tile-002",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/spruce_leaves",
+  "tint": true,
+  "wrap": true
+}

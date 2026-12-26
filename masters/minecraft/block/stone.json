@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "job": "39ef6096b1c903c39e03357e5fb325601b0cc96a5df1de78c99c4caaca0b890a",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/stone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "e5a202f11904bedf2c58ae23e60031d13be9be6bba800345e2d1abf265eabe3f",
+  "resource": "minecraft:block/stone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/stone.json",
+      "47d6629844acfb933690282b5c18a253a8def7b9cde7d0347763a93aa2ced429"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stone.json",
+      "8767cdd999f6c80adc5788f106148d17cac9e604a798be7e462510f034a399d7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stone.json",
+      "82467d1fe6b7fb69bd66b3f8eaaaaf61f7094e31526e9a66e07179910174183b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stone.json",
+      "90aba54a6df739a3a154632fecfae272f286d6b4dddc39fdefd7e271898f239c"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:51",
+  "sha256": "247c364f11fa85a71ddb88f2e1a028c720b0ac7b3ccf44834d37afbdf92b4529",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stone",
+  "tint": true,
+  "wrap": true
+}

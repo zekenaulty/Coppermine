@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "2ff7a2d1322847f0b59274225bc56254af2cd3021f63c983d416d5ac5b8dcd31",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/suspicious_gravel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d0779651ceb537d8c8e776ec570d2e4151078337d75c33b3dd63830148e964ba",
+  "resource": "minecraft:block/suspicious_gravel_2",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/suspicious_gravel.json",
+      "d5f04ea8f288f7f695a94574ed49a6633ccb99cc9b6d550d24e1e4c22944ac63"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/suspicious_gravel.json",
+      "5467a1669e2fc4bf99a3d2453062cfa05130b2e086f3b8aa83f0b95fcda64747"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/suspicious_gravel.json",
+      "a53352e4c5298a71545819292870bdb6bf40c1081606f42b73399f776bf71535"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/suspicious_gravel.json",
+      "be07586f19d0cb568848caaace19d47c6185862bf3b1e5134b667505f8c36b49"
+    ]
+  ],
+  "saved": "2026-12-24T14:53:19",
+  "sha256": "a75830e9200e58e7222fc26a5f215f74d798a4efa7395adab08d1a33cd0007b0",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/suspicious_gravel_2",
+  "tint": false,
+  "wrap": true
+}

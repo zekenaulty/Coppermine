@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "e306c79714684cf52dcd00b4a05377d94c08a3109cc2929e93b67202dbccb6d1",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_mangrove_log from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_mangrove_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b52b2f93d54072dad108b79d7ade7bdb32582247295afe96aef14902b83ae1dc",
+  "resource": "minecraft:block/stripped_mangrove_log",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_mangrove_log.json",
+      "b9459ade71eedd6deb6758a9c5153ae129a2219bac14b788cf193a81ed341334"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_mangrove_log.json",
+      "c5bfb0e5ef91f863b7a13d35c8c7fba03ebe7dcec8b47ffe96bf9e571f2a65f8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_mangrove_log.json",
+      "8b6c3cdf1a60a8e54c60c8f86cfc14458c661daff719aa04c556b1880b0d0655"
+    ]
+  ],
+  "saved": "2026-12-24T14:50:04",
+  "sha256": "7b8b419756cdc78ab99af0d1165bffdfb45c9be831285bbfa6533b32757485d6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_mangrove_log",
+  "tint": false,
+  "wrap": false
+}

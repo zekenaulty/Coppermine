@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.74,
+    "magenta": 0.0
+  },
+  "job": "0a8f39d00065ffda5d0832107ac95c4bb8eda5f596a05628749953f0182d59a5",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stripped_cherry_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stripped_cherry_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1cf39956cd1163a937706fc7e719300069448c3f71fb5496545f4b159a278680",
+  "resource": "minecraft:block/stripped_cherry_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/stripped_cherry_log.json",
+      "64a28a8b88e5db58ea99cf7e46f80b791562f7a516e10b0139ffadc61eb8c79c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stripped_cherry_log.json",
+      "9443717d8144d856f549ccae643d5b175c8be9175892d2970574d14020677721"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stripped_cherry_log.json",
+      "8807eaab9acf1ea3d2df14705e5567cf3bc7bd71d659b8cea5c50b373b02742f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stripped_cherry_log.json",
+      "4e9ba94a5f596c58047d91eb6afe2bc5aa565bc9675ec86f1e3f0381a7232a2f"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:59",
+  "sha256": "8d069551fb57ab2492752ce045146a551a6108502bb76eb876838e91abcfc20d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stripped_cherry_log_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.82,
+    "magenta": 0.0
+  },
+  "job": "7a40de915c98a1815347e7bbd2e65225fabbb93afda03da26adc3ebdbfd88d85",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/stone_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/stone_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f740ca914406fbc7a5dd09f32364f0f60caedefbad0d2174d70909f964dd3d76",
+  "resource": "minecraft:block/stone_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/stone_bricks.json",
+      "5df58d02e306a2c44756cf421bae04a0092693766da1ab15ecbf47e4b4b62791"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/stone_bricks.json",
+      "d741c416d032f2bac7d79a8bcf3313ed09a5c7547b38b53663eca5dd8b3bc92f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/stone_bricks.json",
+      "79e9ca4eb9793de8fd944de066cdc7f5ea80fba4cecb028f39dc8aed33e2f188"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/stone_bricks.json",
+      "015d06d580273890f2f2b16a49cc33784fb6acc2a0591f6eb488d898ed3d9641"
+    ]
+  ],
+  "saved": "2026-12-24T14:49:52",
+  "sha256": "20a69c44cbcad135bc8c74a23d7a577f65ab5eb840033074c0aa497055fad2bc",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/stone_bricks",
+  "tint": false,
+  "wrap": false
+}
