@@ -62,12 +62,15 @@ public final class FuelGeneratorGameTests {
                 int delivered = cap + 7;
                 while (delivered < value) {
                     int expected = Math.min(rate, value - delivered);
-                    h.assertTrue(restored.generate() == expected && restored.extract(rate, false) == expected,
+                    h.assertTrue(restored.generate() == expected && restored.dispatch(delivered / rate, rate, false) == expected,
                             "wrong final output for tier " + tier + " at " + delivered + " FE");
                     delivered += expected;
                 }
                 h.assertTrue(restored.empty() && restored.generate() == 0 && restored.extract(rate, false) == 0,
                         "exhausted fuel produced extra FE");
+                var cold = new ItemStack(PowerContent.FUEL_GENERATORS.get(tier).get());
+                h.assertTrue(ItemStack.matches(cold, restored.writeItem(cold, regs)),
+                        "a cold empty unit retained dispatch metadata");
                 h.assertTrue(restored.insert(new ItemStack(Items.CHARCOAL), false).isEmpty()
                         && restored.generate() == rate && restored.credit() == COAL - rate, "refill failed after exhaustion");
             }
@@ -199,6 +202,10 @@ public final class FuelGeneratorGameTests {
                 && placed.store().generate() == 160 && placed.store().energy() == 283
                 && placed.store().credit() == 10 * COAL - 320 && placed.store().stock().getCount() == 2,
                 "relocation changed the item or spent a second block of coal");
+        for (int i = 0; i < 4; i++) placed.store().generate();
+        var movedSide = level.getCapability(Capabilities.EnergyStorage.BLOCK, dest, Direction.WEST);
+        h.assertTrue(movedSide.extractEnergy(999, false) == 800 - 37 && movedSide.extractEnergy(1, false) == 0,
+                "mining and placing a charged generator reset the current output allowance");
         h.succeed();
     }
 
@@ -231,6 +238,7 @@ public final class FuelGeneratorGameTests {
             var plan = (IntegrationPlan) level.getRecipeManager().byKey(key).orElseThrow().value();
             var items = new ArrayList<ItemStack>();
             var base = PowerContent.FUEL_GENERATORS.get(tier).get();
+            long window = Math.floorDiv(level.getGameTime(), FeNetwork.STEP);
             int machines = 0, last = -1, energy = 0, credit = 0;
             for (var ingredient : plan.getIngredients()) {
                 var item = ingredient.isEmpty() ? ItemStack.EMPTY : ingredient.getItems()[0].copy();
@@ -240,7 +248,7 @@ public final class FuelGeneratorGameTests {
                     var store = new FuelGeneratorStore(tier);
                     store.insert(new ItemStack(Items.COAL_BLOCK, 17), false);
                     for (int i = 0; i < machines; i++) store.generate();
-                    store.extract(machines, false);
+                    store.dispatch(machines == 1 ? window - 1 : window, machines, false);
                     energy += store.energy();
                     credit += store.credit();
                     item = store.writeItem(item, regs);
@@ -256,6 +264,9 @@ public final class FuelGeneratorGameTests {
                     && name.equals(product.get(DataComponents.CUSTOM_NAME)) && result != null && result.energy() == energy
                     && result.credit() == credit && ItemStack.matches(result.stock(), new ItemStack(Items.COAL_BLOCK, 64))
                     && ItemStack.matches(product, plan.assemble(input, regs)), "compression lost a balance or name for " + key);
+            for (int i = 0; i < 3; i++) result.generate();
+            h.assertTrue(result.dispatch(window, Integer.MAX_VALUE, false) == result.rate() * FeNetwork.STEP - 9
+                    && result.dispatch(window, 1, false) == 0, "compression refreshed or double-counted dispatch for " + key);
 
             var part = items.get(last);
             var renamed = part.copy();

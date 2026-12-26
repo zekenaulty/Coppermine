@@ -10,6 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.Level;
 
 /** One physical coal slot, a nonrefundable FE balance, and one second of dispatchable power. */
 public final class FuelGeneratorStore {
@@ -17,6 +18,8 @@ public final class FuelGeneratorStore {
     static final int COAL_FE = BASE_RATE * 1_600;
     private final int rate;
     private int credit, energy;
+    private long window = Long.MIN_VALUE;
+    private int dispatched;
     private ItemStack stock = ItemStack.EMPTY;
 
     public FuelGeneratorStore(int tier) {
@@ -69,11 +72,34 @@ public final class FuelGeneratorStore {
         return sent;
     }
 
+    /** The five-tick output allowance belongs to this machine, even when it changes racks. */
+    int dispatch(long now, int request, boolean simulate) {
+        int used = window == now ? dispatched : 0;
+        int sent = extract(Math.min(request, rate * FeNetwork.STEP - used), simulate);
+        if (!simulate && sent > 0) {
+            window = now;
+            dispatched = used + sent;
+        }
+        return sent;
+    }
+
+    void restoreDispatch(long step, int used) {
+        window = step;
+        dispatched = Math.clamp(used, 0, rate * FeNetwork.STEP);
+    }
+
     public CompoundTag save(HolderLookup.Provider regs) {
+        return save(regs, null);
+    }
+    CompoundTag save(HolderLookup.Provider regs, Level level) {
         var tag = new CompoundTag();
         if (energy > 0) tag.putInt("StoredEnergy", energy);
         if (credit > 0) tag.putInt("FuelCredit", credit);
         if (!stock.isEmpty()) tag.put("Fuel", stock.save(regs));
+        if (dispatched > 0 && (level == null || window == Math.floorDiv(level.getGameTime(), FeNetwork.STEP))) {
+            tag.putLong("LastWindow", window);
+            tag.putInt("Dispatched", dispatched);
+        }
         return tag;
     }
 
@@ -90,6 +116,7 @@ public final class FuelGeneratorStore {
         stock = fuel;
         energy = stored;
         credit = remaining;
+        restoreDispatch(tag.getLong("LastWindow"), tag.getInt("Dispatched"));
         return true;
     }
 
@@ -109,9 +136,12 @@ public final class FuelGeneratorStore {
     }
 
     public ItemStack writeItem(ItemStack template, HolderLookup.Provider regs) {
+        return writeItem(template, regs, null);
+    }
+    ItemStack writeItem(ItemStack template, HolderLookup.Provider regs, Level level) {
         var result = template.copyWithCount(1);
         if (empty()) result.remove(FanModuleContent.CARGO.get());
-        else result.set(FanModuleContent.CARGO.get(), CustomData.of(save(regs)));
+        else result.set(FanModuleContent.CARGO.get(), CustomData.of(save(regs, level)));
         return result;
     }
 
@@ -140,6 +170,10 @@ public final class FuelGeneratorStore {
             if (store == null || !combined.insert(store.stock, false).isEmpty()) return ItemStack.EMPTY;
             combined.energy += store.energy;
             combined.credit += store.credit;
+            // Only the newest window can still be live. Add all four machines' debits for it.
+            if (store.dispatched > 0 && store.window >= combined.window)
+                combined.restoreDispatch(store.window, store.dispatched
+                        + (store.window == combined.window ? combined.dispatched : 0));
         }
         if (count != 4) return ItemStack.EMPTY;
         var product = combined.writeItem(result, regs);

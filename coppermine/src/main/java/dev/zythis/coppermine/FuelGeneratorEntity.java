@@ -33,8 +33,7 @@ public final class FuelGeneratorEntity extends BlockEntity implements Nameable, 
     private final IItemHandler input = new StockPort(true), recovery = new StockPort(false);
     private final IEnergyStorage output = new Output();
     private Component customName;
-    private long window = Long.MIN_VALUE;
-    private int dispatched, lastComparator = -1;
+    private int lastComparator = -1;
     private boolean pushing, paused, sync = true;
 
     public FuelGeneratorEntity(BlockPos pos, BlockState state) {
@@ -97,18 +96,9 @@ public final class FuelGeneratorEntity extends BlockEntity implements Nameable, 
         return side != null && side.getAxis().isHorizontal() ? output : null;
     }
 
-    private int limit() { return store.rate() * FeNetwork.STEP; }
-    private long now() { return Math.floorDiv(level.getGameTime(), FeNetwork.STEP); }
-    private int remaining() { return limit() - (window == now() ? dispatched : 0); }
-
-    private int dispatch(int amount) {
-        int sent = store.extract(amount, false);
-        if (sent > 0) {
-            long step = now();
-            dispatched = (step == window ? dispatched : 0) + sent;
-            window = step;
-            changed();
-        }
+    private int dispatch(int amount, boolean simulate) {
+        int sent = store.dispatch(Math.floorDiv(level.getGameTime(), FeNetwork.STEP), amount, simulate);
+        if (!simulate && sent > 0) changed();
         return sent;
     }
 
@@ -120,18 +110,17 @@ public final class FuelGeneratorEntity extends BlockEntity implements Nameable, 
         @Override public boolean canExtract() { return !pushing && current() && !held(); }
         @Override public int extractEnergy(int max, boolean simulate) {
             if (max <= 0 || !canExtract()) return 0;
-            int amount = Math.min(max, remaining());
-            return simulate ? store.extract(amount, true) : dispatch(amount);
+            return dispatch(max, simulate);
         }
     }
 
     private void push(ServerLevel server) {
-        int offer = Math.min(store.energy(), remaining());
+        int offer = dispatch(store.energy(), true);
         if (offer <= 0) return;
         // A receiver may probe or pull from this same generator in its receiveEnergy callback.
         pushing = true;
         try {
-            dispatch(FeNetwork.push(server, worldPosition, offer, false));
+            dispatch(FeNetwork.push(server, worldPosition, offer, false), false);
         } finally {
             pushing = false;
         }
@@ -194,16 +183,12 @@ public final class FuelGeneratorEntity extends BlockEntity implements Nameable, 
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider regs) {
         super.saveAdditional(tag, regs);
-        tag.merge(store.save(regs));
-        tag.putLong("LastWindow", window);
-        tag.putInt("Dispatched", dispatched);
+        tag.merge(store.save(regs, level));
         if (customName != null) tag.putString("CustomName", Component.Serializer.toJson(customName, regs));
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider regs) {
         super.loadAdditional(tag, regs);
         store.load(tag, regs);
-        window = tag.contains("LastWindow") ? tag.getLong("LastWindow") : Long.MIN_VALUE;
-        dispatched = Math.clamp(tag.getInt("Dispatched"), 0, limit());
         customName = tag.contains("CustomName", 8) ? parseCustomNameSafe(tag.getString("CustomName"), regs) : null;
         paused = tag.getBoolean("Paused");
     }
@@ -218,7 +203,7 @@ public final class FuelGeneratorEntity extends BlockEntity implements Nameable, 
     @Override protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
         if (customName != null) builder.set(DataComponents.CUSTOM_NAME, customName);
-        if (!store.empty()) builder.set(FanModuleContent.CARGO.get(), CustomData.of(store.save(registries())));
+        if (!store.empty()) builder.set(FanModuleContent.CARGO.get(), CustomData.of(store.save(registries(), level)));
     }
     @Override protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);

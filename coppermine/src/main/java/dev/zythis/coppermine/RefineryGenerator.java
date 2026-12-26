@@ -1,7 +1,6 @@
 package dev.zythis.coppermine;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
@@ -12,21 +11,21 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 /** Placed generator rack. Only solar and glowstone share the original, disposable buffer. */
 public final class RefineryGenerator {
     public static final int LIMIT = 16;
     private final AdvancedRefineryEntity host;
     private final List<Unit> fitted = new ArrayList<>();
-    private final int[] dispatched = new int[LIMIT];
-    private long window = Long.MIN_VALUE;
     private int passiveEnergy, lastOutput;
     private boolean dispatching;
 
     /** Keep the actual item, including its name, and one authoritative fuel balance per socket. */
     private record Unit(ItemStack item, PowerGeneratorBlock passive, FuelGeneratorStore fuel) {
-        ItemStack packed(HolderLookup.Provider regs) { return fuel == null ? item.copy() : fuel.writeItem(item, regs); }
-        int limit() { return fuel == null ? 0 : fuel.rate() * FeNetwork.STEP; }
+        ItemStack packed(HolderLookup.Provider regs, Level level) {
+            return fuel == null ? item.copy() : fuel.writeItem(item, regs, level);
+        }
     }
 
     RefineryGenerator(AdvancedRefineryEntity host) { this.host = host; }
@@ -39,7 +38,7 @@ public final class RefineryGenerator {
         return false;
     }
     /** The most recently fitted generator: the one Eject returns next. */
-    public ItemStack sample() { return empty() ? ItemStack.EMPTY : fitted.getLast().packed(registries()); }
+    public ItemStack sample() { return empty() ? ItemStack.EMPTY : fitted.getLast().packed(registries(), host.getLevel()); }
     private HolderLookup.Provider registries() {
         return host.getLevel() == null ? RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY)
                 : host.getLevel().registryAccess();
@@ -88,7 +87,6 @@ public final class RefineryGenerator {
         if (dispatching || empty()) return ItemStack.EMPTY;
         var result = sample();
         fitted.removeLast();
-        dispatched[count()] = 0;
         passiveEnergy = Math.min(passiveEnergy, passiveCapacity());
         if (empty()) lastOutput = 0;
         host.powerChanged();
@@ -141,19 +139,9 @@ public final class RefineryGenerator {
         if (enabled && sent < max) {
             // Cable pulls and the scheduled push spend the same five-tick allowance per fuel generator.
             long now = Math.floorDiv(host.getLevel().getGameTime(), FeNetwork.STEP);
-            for (int i = 0; i < count() && sent < max; i++) {
-                var unit = fitted.get(i);
-                if (unit.fuel == null) continue;
-                int left = unit.limit() - (window == now ? dispatched[i] : 0);
-                int taken = unit.fuel.extract(Math.min(max - sent, left), simulate);
-                sent += taken;
-                if (!simulate && taken > 0) {
-                    if (window != now) {
-                        Arrays.fill(dispatched, 0);
-                        window = now;
-                    }
-                    dispatched[i] += taken;
-                }
+            for (var unit : fitted) {
+                if (sent >= max) break;
+                if (unit.fuel != null) sent += unit.fuel.dispatch(now, max - sent, simulate);
             }
         }
         if (!simulate && sent > 0) host.setChanged();
@@ -164,13 +152,9 @@ public final class RefineryGenerator {
         if (empty()) return;
         var data = new CompoundTag();
         var items = new ListTag();
-        for (var unit : fitted) items.add(unit.packed(regs).save(regs));
+        for (var unit : fitted) items.add(unit.packed(regs, host.getLevel()).save(regs));
         data.put("Items", items);
         if (passiveEnergy > 0) data.putInt("Energy", passiveEnergy);
-        if (hasFuelGenerator() && window != Long.MIN_VALUE) {
-            data.putLong("LastWindow", window);
-            data.putIntArray("Dispatched", Arrays.copyOf(dispatched, count()));
-        }
         tag.put("InstalledGenerator", data);
     }
 
@@ -181,11 +165,14 @@ public final class RefineryGenerator {
         if (data.contains("Item", Tag.TAG_COMPOUND)) add(ItemStack.parseOptional(regs, data.getCompound("Item")), regs);
         for (var entry : data.getList("Items", Tag.TAG_COMPOUND)) add(ItemStack.parseOptional(regs, (CompoundTag) entry), regs);
         passiveEnergy = Math.clamp(data.getInt("Energy"), 0, passiveCapacity());
-        window = data.contains("LastWindow", Tag.TAG_LONG) ? data.getLong("LastWindow") : Long.MIN_VALUE;
-        Arrays.fill(dispatched, 0);
-        var amounts = data.getIntArray("Dispatched");
-        for (int i = 0; i < Math.min(count(), amounts.length); i++)
-            dispatched[i] = Math.clamp(amounts[i], 0, fitted.get(i).limit());
+        // Early racks kept the output budget by socket instead of with each generator.
+        if (data.contains("LastWindow", Tag.TAG_LONG)) {
+            var amounts = data.getIntArray("Dispatched");
+            for (int i = 0; i < Math.min(count(), amounts.length); i++) {
+                var fuel = fitted.get(i).fuel;
+                if (fuel != null) fuel.restoreDispatch(data.getLong("LastWindow"), amounts[i]);
+            }
+        }
         lastOutput = 0;
     }
     private void add(ItemStack stack, HolderLookup.Provider regs) {

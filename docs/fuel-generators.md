@@ -7,7 +7,7 @@ A Fuel Generator converts ordinary coal, charcoal or coal blocks into Forge Ener
 Craft one with a furnace in the middle, a copper sheet on either side, an electron tube above and Red Alloy Wire below. The sheets and wire form the winding. There is no separate coil item.
 
 - Use plain fuel on the generator or feed it from the top. One slot holds up to a stack of one kind. Take unburned stock from below or crouch and use an empty hand. Inspect with an empty hand or goggles.
-- Attach wire, a conduit or a load to a horizontal face. The four sides share one output budget every five ticks. A comparator reads the output buffer.
+- Attach wire, a conduit or a load to a horizontal face. The four sides share one output budget every five ticks. Moving a loaded generator preserves the remaining allowance for those ticks. A comparator reads the output buffer.
 - Apply a redstone signal to hold both generation and discharge. You can still retrieve unburned stock. When the buffer fills, the generator stops using fuel. A generator connected to an empty Battery will try to charge it.
 - Once a piece starts burning it becomes an FE balance. Every FE added to the buffer costs one FE of this credit. One coal or charcoal buys 64,000 FE and one coal block buys 640,000 FE. No partially spent piece comes back as fuel. Mining returns the unburned stock, unused credit, buffered FE and name with the machine.
 
@@ -28,7 +28,7 @@ The [kiln trials](audits/kiln-measurements-311.md) measured 128 FE/t peak and 9,
 
 ## What the trial measured
 
-A disposable NeoForge server ran the [heater protocol](audits/kiln-measurements-311.md) at `a126cc01`, Normal, with immediate refill unless stated. Over world ticks 48–1,687, 1,640 stepped production ticks, the final server sample averaged 10.6 ms per tick. The temporary counter reported no wrong-size glass stacks. The recorded opening buffers were empty.
+A disposable NeoForge server ran the [heater protocol](audits/kiln-measurements-311.md) at local build `a126cc01` before the transfer-limit follow-up, Normal, with immediate refill unless stated. Over world ticks 48–1,687, 1,640 stepped production ticks, the final server sample averaged 10.6 ms per tick. The temporary counter reported no wrong-size glass stacks. The recorded opening buffers were empty.
 
 | Supply | Delivered | Progress into next cycle | Fuel and electricity left |
 |---|---:|---:|---|

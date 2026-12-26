@@ -88,7 +88,7 @@ public final class RefineryEnergyRackGameTests {
         for (int i = 15; i >= 0; i--) {
             var item = originals.get(i);
             var expected = FuelGeneratorStore.fromItem(item, regs);
-            expected.extract(expected.rate() * FeNetwork.STEP, false);
+            expected.dispatch(Math.floorDiv(h.getLevel().getGameTime(), FeNetwork.STEP), Integer.MAX_VALUE, false);
             var preview = copy.generator.sample();
             var out = RefineryComponents.eject(copy.table(), null, RefineryComponents.ComponentId.FE_GENERATOR);
             h.assertTrue(ItemStack.matches(preview, out) && ItemStack.matches(expected.writeItem(item, regs), out),
@@ -97,6 +97,26 @@ public final class RefineryEnergyRackGameTests {
         h.assertTrue(copy.generator.empty() && copy.generator.capacity() == 0
                 && side.extractEnergy(1, false) == 0, "empty rack retained power");
         h.succeed();
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void refittingAPaidGeneratorDoesNotRefreshItsOutputLimit(GameTestHelper h) {
+        var source = refinery(h, new BlockPos(3, 1, 3));
+        var other = refinery(h, new BlockPos(6, 1, 3));
+        var full = burner(h, 12); // base generator with 520 FE
+        h.assertTrue(source.installGenerator(full) && source.power.extractEnergy(71, false) == 71,
+                "first rack failed to discharge");
+        var removed = source.generator.remove();
+        h.assertTrue(other.installGenerator(removed) && other.power.extractEnergy(999, true) == 129
+                && other.power.extractEnergy(999, false) == 129 && source.installGenerator(other.generator.remove())
+                && source.power.extractEnergy(999, false) == 0 && source.generator.stored() == 320,
+                "moving the same generator refreshed its output allowance");
+        h.startSequence().thenIdle(FeNetwork.STEP).thenExecute(() -> {
+            var item = source.generator.remove();
+            h.assertTrue(!item.get(FanModuleContent.CARGO.get()).copyTag().contains("Dispatched")
+                    && other.installGenerator(item) && other.power.extractEnergy(999, false) == 200,
+                    "expired dispatch history followed the item or held the next window");
+        }).thenSucceed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 100)
