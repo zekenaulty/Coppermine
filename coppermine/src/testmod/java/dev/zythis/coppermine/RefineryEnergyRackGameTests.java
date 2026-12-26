@@ -178,6 +178,7 @@ public final class RefineryEnergyRackGameTests {
         var player = IntegratedKilnGameTests.actor(h, plant.getBlockPos());
         var belt = new ItemStack(BeltContent.BELT.get());
         BeltContent.identify(belt);
+        BeltWorkshopGameTests.socket(belt); // Exercise the generator restriction after the ordinary socket gate.
         var companion = CompanionContent.TYPE.get().create(h.getLevel()).workshop();
         h.assertTrue(BeltWorkshop.fit(belt, packed, player) == 0 && companion.fit(packed, false) == 0
                 && ItemStack.matches(before, packed), "a packed donor bypassed portable rack restrictions");
