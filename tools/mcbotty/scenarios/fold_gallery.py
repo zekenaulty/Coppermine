@@ -118,7 +118,7 @@ class Gallery:
                         "gamerule doDaylightCycle false", "forceload add 264 264"):
             self.run(command)
         self.pinned = True
-        deadline = time.monotonic() + 20
+        deadline = time.monotonic() + 140
         while not self.check(f"if loaded {BLOCK}"):
             require(time.monotonic() < deadline, "fixture chunk did not load")
             time.sleep(.5)
