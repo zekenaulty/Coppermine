@@ -78,6 +78,7 @@ public final class StationPlayerInventory {
     public StationPlayerInventory(AbstractContainerMenu menu,Inventory inventory,int playerStart,Layout layout,
                                   Supplier<ItemStack> hostBelt,Predicate<ItemStack> storeInHost){
         this.menu=menu;owner=inventory.player;this.playerStart=playerStart;this.layout=layout;
+        if(owner instanceof ServerPlayer player)WorkshopCursor.watch(player);
         this.hostBelt=hostBelt;this.storeInHost=storeInHost;
         for(int i=0;i<GROUPS;i++)appended.add(new BeltSlot(i));
         for(int i=0;i<ARMOR.length;i++){

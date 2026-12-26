@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "compare-chunk-and-level-ticks",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Check each saved chunk's clock before attributing crash rollback",
+  "trigger": "mcbotty dedicated server crash persistence inventory conservation save-all flush cursor checkpoint rollback",
+  "guidance": "Compare the stopped region chunk LastUpdate with level.dat Data.Time and the frozen live ledger. Even after a successful save-all flush a chunk can save again as production advances. Count the actual saved inputs, paid jobs, sinks, drops and player files separately. Preserve a mismatched run as evidence of independent saves. For an exact comparison, confirm a final flush while frozen and leave ticks frozen through interruption of the authorized disposable server.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/factory-limits-484/abrupt-repeat.jsonl",
+      "revision": "e285617d",
+      "note": "The world clock held at 7160 while the factory chunk saved at 7270. Both cursors were present and all 2304 ingot equivalents reconciled."
+    }
+  ],
+  "recheck": "Repeat the clock comparison after upgrades to Minecraft, the loader, chunk storage or server tick control. This check cannot establish atomicity across files in an interrupted save.",
+  "tags": ["mcbotty", "persistence", "checkpoint", "rollback", "chunk"],
+  "recorded_on": "2026-12-26"
+}

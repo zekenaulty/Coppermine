@@ -1,14 +1,20 @@
 package dev.zythis.coppermine;
 
+import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.List;
 import mezz.jei.common.transfer.BasicRecipeTransferHandlerServer;
 import mezz.jei.common.transfer.TransferOperation;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
@@ -37,9 +43,7 @@ public class CountedDrawerMenuGameTests {
         h.succeed();
     }
 
-    private static void checkShutdown(GameTestHelper h,ProjectTableEntity table,String host){
-        var piles=BuiltInRegistries.ITEM.get(Copperline.id("iron_fines_pile"));
-        var stack=ProjectTableGameTests.marked(piles,host,64);
+    private static List<BeltCursorTransitionGameTests.Viewer> sharedPickups(GameTestHelper h,ProjectTableEntity table,ItemStack stack){
         add(h,table,0,stack,193);
         var at=table.getBlockPos();
         // Connected viewers take the ordinary cursor-return path. A disconnected player drops it.
@@ -52,19 +56,44 @@ public class CountedDrawerMenuGameTests {
         for(var player:viewers){
             player.containerMenu.clicked(slot(0),0,ClickType.PICKUP,player);
             h.assertTrue(ItemStack.matches(player.containerMenu.getCarried(),stack)
-                    &&player.getInventory().countItem(piles)==0,host+" did not put a full stack on each cursor");
+                    &&player.getInventory().countItem(stack.getItem())==0,"expected a full stack on each cursor");
         }
-        h.assertTrue(table.drawerCount(ProjectTableEntity.GRID)==65,host+" did not debit both pickups");
+        h.assertTrue(table.drawerCount(ProjectTableEntity.GRID)==65,"shared drawer did not debit both pickups");
+        return viewers;
+    }
 
-        for(var player:viewers){
+    private static ServerPlayer reload(GameTestHelper h,ServerPlayer player){
+        return recover(h,player,player.saveWithoutId(new CompoundTag()));
+    }
+
+    private static ServerPlayer recover(GameTestHelper h,ServerPlayer player,CompoundTag checkpoint){
+        // Keep the same profile and an in-memory connection for native inventory updates.
+        var loaded=CopperlineGameTests.actor(h.getLevel(),player.getGameProfile());
+        var wire=loaded.connection.getConnection();
+        new EmbeddedChannel(wire);
+        loaded.connection=new ServerGamePacketListenerImpl(loaded.server,wire,loaded,
+                CommonListenerCookie.createInitial(loaded.getGameProfile(),false)){
+            @Override public void send(Packet<?> packet){}
+        };
+        loaded.load(checkpoint);
+        loaded.setPos(player.getX(),player.getY(),player.getZ());
+        WorkshopCursor.recover(loaded);
+        WorkshopCursor.recover(loaded);
+        return loaded;
+    }
+
+    private static void checkShutdown(GameTestHelper h,ProjectTableEntity table,String host){
+        var piles=BuiltInRegistries.ITEM.get(Copperline.id("iron_fines_pile"));
+        var stack=ProjectTableGameTests.marked(piles,host,64);
+        var at=table.getBlockPos();
+        for(var player:sharedPickups(h,table,stack)){
             var menu=player.containerMenu;
             h.assertTrue(ItemStack.matches(menu.getCarried(),stack),host+" closing one viewer disturbed another");
             WorkshopShutdown.close(player);
             WorkshopShutdown.close(player);
             h.assertTrue(player.containerMenu==player.inventoryMenu&&menu.getCarried().isEmpty()
                     &&player.inventoryMenu.getCarried().isEmpty(),host+" kept a cursor outside saved inventory");
-            var reloaded=CopperlineGameTests.actor(h.getLevel(),player.getGameProfile());
-            reloaded.load(player.saveWithoutId(new CompoundTag()));
+            var reloaded=reload(h,player);
             h.assertTrue(reloaded.getInventory().countItem(piles)==64
                     &&reloaded.getInventory().items.stream().anyMatch(item->ItemStack.matches(item,stack)),
                     host+" did not save exactly one intact cursor stack for this viewer");
@@ -72,6 +101,69 @@ public class CountedDrawerMenuGameTests {
         h.assertTrue(table.countItem(piles)==65&&table.drawerCount(ProjectTableEntity.GRID)==65
                 &&h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(at).inflate(4),
                         drop->drop.getItem().is(piles)).isEmpty(),host+" changed the reserve or spilled a cursor");
+    }
+
+    @GameTest(template="test_room")
+    public static void sharedRefineryCursorCheckpointTracksOnlyUnspentItems(GameTestHelper h){
+        var at=h.absolutePos(new BlockPos(3,3,3));
+        h.getLevel().setBlockAndUpdate(at,AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var table=((AdvancedRefineryEntity)h.getLevel().getBlockEntity(at)).table();
+        var piles=BuiltInRegistries.ITEM.get(Copperline.id("iron_fines_pile"));
+        var stack=ProjectTableGameTests.marked(piles,"Refinery checkpoint",64);
+        var viewers=sharedPickups(h,table,stack);
+        for(var player:viewers){
+            ServerPlayer saved=player;
+            for(int pass=0;pass<2;pass++){
+                saved=reload(h,saved);
+                h.assertTrue(saved.getInventory().countItem(piles)==64
+                        &&saved.getInventory().items.stream().anyMatch(item->ItemStack.matches(item,stack)),
+                        "reopening a checkpoint lost, changed or duplicated a viewer's stack");
+            }
+            h.assertTrue(ItemStack.matches(player.containerMenu.getCarried(),stack)
+                    &&player.getInventory().countItem(piles)==0,"saving changed the live cursor or bag");
+        }
+        h.assertTrue(table.countItem(piles)==65,"recovery changed the shared reserve");
+
+        // Continue on the original server. Each new save must supersede the earlier cursor.
+        var first=viewers.getFirst();
+        first.containerMenu.clicked(slot(0),1,ClickType.PICKUP,first);
+        h.assertTrue(table.countItem(piles)==66&&reload(h,first).getInventory().countItem(piles)==63,
+                "a one-item deposit left the old full stack in the checkpoint");
+        first.containerMenu.clicked(slot(0),0,ClickType.PICKUP,first);
+        h.assertTrue(first.containerMenu.getCarried().isEmpty()&&table.countItem(piles)==129
+                &&reload(h,first).getInventory().countItem(piles)==0,"recovered an already deposited stack");
+        var second=viewers.getLast();
+        second.closeContainer();
+        h.assertTrue(reload(h,second).getInventory().countItem(piles)==64
+                &&h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(at).inflate(4),
+                        drop->drop.getItem().is(piles)).isEmpty(),"ordinary close replayed or spilled a cursor");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void workshopCheckpointOverflowAndDisconnectEachDropOnce(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        var stack=ProjectTableGameTests.marked(Items.COPPER_INGOT,"Overflow checkpoint",64);
+        var viewers=sharedPickups(h,b.table,stack);
+        var full=viewers.getFirst();
+        for(int i=0;i<36;i++)full.getInventory().setItem(i,new ItemStack(Items.GLASS,64));
+        var loaded=reload(h,reload(h,full));
+        var area=new AABB(b.at).inflate(4);
+        var drops=h.getLevel().getEntitiesOfClass(ItemEntity.class,area,drop->drop.getItem().is(Items.COPPER_INGOT));
+        h.assertTrue(loaded.getInventory().countItem(Items.GLASS)==36*64&&loaded.getInventory().countItem(Items.COPPER_INGOT)==0
+                &&drops.size()==1&&ItemStack.matches(drops.getFirst().getItem(),stack),"full bag did not spill one intact stack");
+
+        // Native disconnect saves before menu removal drops the cursor.
+        var departing=viewers.getLast();
+        departing.disconnect();
+        var logout=departing.saveWithoutId(new CompoundTag());
+        departing.doCloseContainer();
+        var back=recover(h,departing,logout);
+        drops=h.getLevel().getEntitiesOfClass(ItemEntity.class,area,drop->drop.getItem().is(Items.COPPER_INGOT));
+        h.assertTrue(back.getInventory().countItem(Items.COPPER_INGOT)==0&&b.table.countItem(Items.COPPER_INGOT)==65
+                &&drops.size()==2&&drops.stream().allMatch(drop->ItemStack.matches(drop.getItem(),stack)),
+                "disconnect duplicated or lost the native drop");
+        h.succeed();
     }
 
     @GameTest(template="test_room")
