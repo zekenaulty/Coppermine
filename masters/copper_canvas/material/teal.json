@@ -1,0 +1,55 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "2630accbf0cf48e61a6aad0c3b3abdd908955a4a1bac467e6b2cc01a2728fc40",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "c8a6a11617857a4ad43514cade089756c436c6fce4b2127397a9a39e2d12cff5",
+  "kind": "tile",
+  "layout": "none",
+  "object": null,
+  "origin": null,
+  "plan": "creature-materials.json",
+  "prompt_sha256": "e1df36f6546d95d72d423db92a24dd61a131074b8f2a47803cfe4051f255e23d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "copper_canvas:material/teal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "9d198db5df49ee9c924da067fa8931c84a80f1a656b26d383824895f288730ed"
+    ]
+  ],
+  "saved": "2026-12-26T16:33:30",
+  "sha256": "739154e9573a34ba695b0114010619a47c8a77865506d134a44f2c83a15c2db0",
+  "sheet": "creature-materials",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "copper_canvas:material/teal",
+  "tint": false,
+  "wrap": true
+}

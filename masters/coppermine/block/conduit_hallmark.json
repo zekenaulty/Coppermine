@@ -2,19 +2,18 @@
   "alpha": false,
   "anchors": [],
   "calibrate": 0.5,
-  "cell_sha256": "66ab0fac247f6ec9424d3c8593cef7b5216882cfb9eb4c6aaee639f6b424239c",
   "checks": {
-    "dark_intrusion": 0.0003,
+    "dark_intrusion": 0.0071,
+    "grid": 1.13,
     "magenta": 0.0
   },
-  "job": "9ddfc6c35715377ed57faef955f3fb0494304f1002ed468568c122c033658e6f",
+  "job": "b1709613eb12d1888e42e40f3f4b1202c588e9dc2e47dbbaa45a28aafff102c0",
   "kind": "guided",
   "layout": "traced: enlarged coppermine:block/conduit_hallmark from coppermine",
   "object": "coppermine:block/conduit_hallmark",
   "origin": "coppermine",
   "plan": "coppermine-block.json",
-  "prompt_sha256": "8fd8be42a996673fc451b0268a6f9a870d246ef9963ea1a5930f9ceb8896fc28",
-  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "prompt_sha256": "21e2c215c31f9b930ad6f7e776aeba9cdca17d4e948913b8b373e6a2d6d3b089",
   "resource": "coppermine:block/conduit_hallmark",
   "rules": [
     [
@@ -34,18 +33,13 @@
     ],
     [
       "material",
-      "materials/andesite_alloy.json",
-      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
     ],
     [
       "material",
       "materials/glass.json",
       "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
-    ],
-    [
-      "material",
-      "materials/copper.json",
-      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
     ],
     [
       "family",
@@ -55,27 +49,26 @@
     [
       "object",
       "descriptions/coppermine/block/conduit_hallmark.json",
-      "65d154ac22d7d53f89c015902270eb3f70d2d7712dc073196b6e2c5309626a31"
+      "6f65662d8bb13bb343c85153f972955e35599a86799d2043ebd50c19fe903a98"
     ],
     [
       "face",
       "descriptions/coppermine/block/conduit_hallmark.json",
-      "a889a537425c953416f0a44c568c10f0719443ce3dbf84afe66a3c22499cc7e7"
+      "72a6f3bbcf9982211d3e1da6e5ddebfd570f356a2ee02309f1a18e155224d7de"
     ],
     [
       "preserve",
       "descriptions/coppermine/block/conduit_hallmark.json",
-      "d43d8caf83818d225b6b3a083216f2f08a08c17cb7a70fb4408277fbab31bad8"
+      "6766102b6f994f0333c2e0c6061ac462a47562a035e0a365425608828d11bc7b"
     ],
     [
       "avoid",
       "descriptions/coppermine/block/conduit_hallmark.json",
-      "0250ef891c1ac2af0adbf90c4fee942e6b2f35ce84e144478b5601f8595924e8"
+      "a8d67ad53ea5de2e2693378da609aa5668f2c198b8138e08793b2d3127d7da91"
     ]
   ],
-  "saved": "2026-12-23T10:14:59",
-  "sha256": "e06f8a49feed8b05e33084a0b89ee025f94dabb9dea99dcc0b23722c0211c638",
-  "sheet": "coppermine-block-machinery.create-guided-001",
+  "saved": "2026-12-26T16:05:50",
+  "sha256": "7dd710836de0ec45e4baf9df23ffe4c504fab25df1e954b8c21b9211f4050ea4",
   "size": [
     1024,
     1024
