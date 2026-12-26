@@ -120,6 +120,7 @@ public final class StationInventoryIntegrationGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void embeddedToolmakingPaysFromItsOwnBeltAndStoresOneRepairedIdentity(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var player=b.p;var belt=belt();wear(player,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player)==1,"Fixture workbench did not fit");
         stock(player,belt,new ItemStack(Items.COPPER_INGOT,8));
         var work=BeltWorkshop.live(player,belt);
@@ -190,6 +191,7 @@ public final class StationInventoryIntegrationGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void embeddedMechanicalGridUsesSelectedStorageWithoutInventingRecipePlacement(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var player=b.p;var belt=belt();wear(player,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player)==1,
             "Fixture refinery did not fit");
         var plant=BeltWorkshop.live(player,belt).refinery();

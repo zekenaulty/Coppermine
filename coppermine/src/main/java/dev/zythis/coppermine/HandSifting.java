@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /** A paid handful uses the same loaded feed-and-weave recipe as the powered screens. */
@@ -44,7 +45,7 @@ final class HandSifting {
             return InteractionResultHolder.fail(tool);
         }
         Item material=selectedFeed(player);
-        if(material==Items.AIR||!feed(player,material,false)){
+        if(material==Items.AIR||!hasHandful(player,material)){
             if(!level.isClientSide)player.displayClientMessage(Component.translatable("message.coppermine.sifting.four_feed"),true);
             return InteractionResultHolder.fail(tool);
         }
@@ -54,9 +55,12 @@ final class HandSifting {
             return InteractionResultHolder.fail(tool);
         }
         if(!level.isClientSide){
-            if(!(player instanceof ServerPlayer sp)||!IntegrationContent.mayModify(sp,pos,hand)||player.getCooldowns().isOnCooldown(tool.getItem()))
+            if(!(player instanceof ServerPlayer sp)||!sp.isAlive()
+                    ||!IntegrationContent.mayModify(sp,pos,hand)||player.getCooldowns().isOnCooldown(tool.getItem()))
                 return InteractionResultHolder.fail(tool);
-            if(!feed(sp,material,true))return InteractionResultHolder.fail(tool);
+            boolean grain=!(sp instanceof FakePlayer)&&!sp.isCreative()&&!ProvingGround.inside(sp)&&!MonsterArena.inside(sp)
+                    &&(!FoldstoneContent.discovered(sp)||material==Items.COBBLESTONE&&sp.isShiftKeyDown());
+            if(!pay(sp,material,grain))return InteractionResultHolder.fail(tool);
             double bonus=PassiveSkillEffects.handSiftingYield(sp,false);
             for(var earned:recipe.get().value().roll(level.random)){
                 RewardDelivery.give(sp,PassiveSkillEffects.richer(sp,earned,bonus));
@@ -69,6 +73,7 @@ final class HandSifting {
             if(firstSift)Copperline.record(sp,"quarry/first_hand_sift");
             sp.displayClientMessage(Component.translatable("message.coppermine.sifting.hand_yield",HANDFUL,new ItemStack(material).getHoverName(),tool.getHoverName()),true);
             MiningSkill.onHandSift(sp,pos);
+            if(grain)FoldstoneContent.delivered(sp);
         }
         return InteractionResultHolder.sidedSuccess(tool,level.isClientSide);
     }
@@ -87,37 +92,51 @@ final class HandSifting {
         return Items.AIR;
     }
 
-    /** Plan the complete handful before spending either source; gathering settings do not gate materials. */
-    private static boolean feed(Player player,Item material,boolean consume){
+    private static int fromHand(Player player,Item material){
         var offhand=player.getOffhandItem();
-        int fromHand=offhand.is(material)?Math.min(HANDFUL,offhand.getCount()):0;
+        return offhand.is(material)?Math.min(HANDFUL,offhand.getCount()):0;
+    }
+
+    private static boolean hasHandful(Player player,Item material){
+        int needed=HANDFUL-fromHand(player,material);
+        if(needed==0)return true;
+        var belt=BeltContent.equipped(player);
+        return !belt.isEmpty()&&BeltContent.storage(BeltContent.read(belt),player.registryAccess()).typeCount(material)>=needed;
+    }
+
+    /** Plan the feed and the one guaranteed grain in the same detached drawer. Paying can free its last cell. */
+    private static boolean pay(ServerPlayer player,Item material,boolean grain){
+        int fromHand=fromHand(player,material);
         int needed=HANDFUL-fromHand;
-        if(needed>0){
+        if(needed>0||grain){
             var belt=BeltContent.equipped(player);
-            if(belt.isEmpty())return false;
-            var data=BeltContent.read(belt);var stock=BeltContent.storage(data,player.registryAccess());
-            if(stock.typeCount(material)<needed)return false;
-            if(consume){
-                // Storage is detached. Even component-distinct groups pay only their actual withdrawn counts.
-                for(int i=0;i<stock.size()&&needed>0;i++){
-                    while(needed>0&&stock.preview(i).is(material)){
-                        var paid=stock.withdraw(i,needed,false);
-                        if(paid.isEmpty())return false;
-                        needed-=paid.getCount();
-                    }
+            var data=BeltContent.read(belt);
+            var stock=BeltContent.storage(data,player.registryAccess());
+            boolean changed=needed>0;
+            // Named or single-item groups pay only their actual withdrawn counts.
+            for(int i=0;i<stock.size()&&needed>0;i++){
+                while(needed>0&&stock.preview(i).is(material)){
+                    var paid=stock.withdraw(i,needed,false);
+                    if(paid.isEmpty())return false;
+                    needed-=paid.getCount();
                 }
-                if(needed!=0)return false;
-                BeltContent.saveStorage(belt,data,stock,player.registryAccess());
             }
-        }
-        if(consume){
-            offhand.shrink(fromHand);
-            player.getInventory().setChanged();
-            if(player instanceof ServerPlayer sp){
-                sp.inventoryMenu.broadcastChanges();
-                if(sp.containerMenu!=sp.inventoryMenu)sp.containerMenu.broadcastChanges();
+            if(needed!=0)return false;
+            if(grain){
+                var find=new ItemStack(FoldstoneContent.GRAIN.get());
+                if(BeltContent.insert(stock,find).isEmpty())changed=true;
+                else if(!BuilderSkill.giveToBackpack(player,find)){
+                    // No fallback drop for a discovery. Discard the plan and keep the whole handful.
+                    player.displayClientMessage(Component.translatable("message.coppermine.foldstone.no_room"),true);
+                    return false;
+                }
             }
+            if(changed)BeltContent.saveStorage(belt,data,stock,player.registryAccess());
         }
+        player.getOffhandItem().shrink(fromHand);
+        player.getInventory().setChanged();
+        player.inventoryMenu.broadcastChanges();
+        if(player.containerMenu!=player.inventoryMenu)player.containerMenu.broadcastChanges();
         return true;
     }
 }

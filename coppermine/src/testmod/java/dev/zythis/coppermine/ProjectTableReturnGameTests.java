@@ -223,6 +223,7 @@ public final class ProjectTableReturnGameTests {
         var f = fixture(h); var player = f.player();
         var belt = new ItemStack(BeltContent.BELT.get()); BeltContent.identify(belt);
         player.setItemSlot(EquipmentSlot.CHEST, belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), player) == 1,
             "test belt did not accept its refinery");
         var ticket = leave(h, f); var work = BeltWorkshop.live(player, belt); int closes = player.clientCloses.size();
@@ -264,6 +265,7 @@ public final class ProjectTableReturnGameTests {
 
         var belt = new ItemStack(BeltContent.BELT.get()); BeltContent.identify(belt);
         player.setItemSlot(EquipmentSlot.CHEST, belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), player) == 1,
             "test belt did not accept its table");
         var fitted = BeltWorkshop.live(player, belt).table();
@@ -325,6 +327,7 @@ public final class ProjectTableReturnGameTests {
         var f = fixture(h); var player = f.player();
         var belt = new ItemStack(BeltContent.BELT.get()); BeltContent.identify(belt);
         player.setItemSlot(EquipmentSlot.CHEST, belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), player) == 1,
             "test belt did not accept its table");
         player.closeContainer();

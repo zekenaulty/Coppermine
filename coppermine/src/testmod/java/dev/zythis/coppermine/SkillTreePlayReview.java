@@ -120,6 +120,7 @@ public final class SkillTreePlayReview {
         BeltContent.insert(stock,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT,37));
         BeltContent.insert(stock,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND,3));
         BeltContent.saveStorage(belt,beltData,stock,player.registryAccess());
+        BeltWorkshopGameTests.socket(belt);
         BeltWorkshop.fit(belt,new net.minecraft.world.item.ItemStack(ProjectTableContent.ITEM.get()),player);
         top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("belt")
             .orElseThrow().getStacks().setStackInSlot(0,belt);
