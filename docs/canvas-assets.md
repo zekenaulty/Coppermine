@@ -13,12 +13,30 @@ Manager). Run every command from the Coppermine checkout.
 |---|---|
 | the finished masters (`masters/**.png`) and their records (`.json`), in the library's own layout | raw model output, requests and receipts (`jobs/`) |
 | `derived.json`, `recolored.json`, `states.json` | superseded masters (`history/`) |
-| the fonts, once each one's licence text is beside it (`--ofl-dir`) | built packs (`editions/`), the playable ZIP ships apart |
+| the fonts, once each one's licence text is beside it (`--licence-dir`; see [Fonts](#fonts)) | built packs (`editions/`), the playable ZIP ships apart |
 | `README.md`, `LICENSE-ART.md` (All Rights Reserved for now), `ATTRIBUTION.md`, `.gitattributes` | benchmark and blind review material, contact sheets, McBotty captures |
 | `manifest/snapshot-NNNN.json`: every file's size and SHA-256 | layout guides (`blobs/`), private references, logs, the spend ledger |
 
 A deny list refuses any file shaped like private material, even inside `masters/`. The plan stops on a broken PNG or
 record.
+
+## Fonts
+
+The pack draws its text with Zilla Slab Bold and Noto Serif Bold, the copies Windows installs. Each goes only when
+its own name table declares the licence `FONTS` expects and that licence's text is in `--licence-dir`. Checked Dec 26
+against their upstream releases (#584):
+- **Zilla Slab Bold, Version 1.1** (Copyright 2017, The Mozilla Foundation), under the SIL Open Font License 1.1 with
+  no Reserved Font Name. It's a glyph subset of Mozilla's v1.002 release (975 of 1,056 glyphs), with the same
+  version string and identical hinting and `OS/2` tables. `ZillaSlab-OFL.txt` is that release's `LICENSE`.
+- **Noto Serif Bold, Version 1.02** (Copyright 2012 Google Inc.), under the Apache License 2.0. It's older than any
+  build in Google's public Git history (1.03 onward) and shares their hinting tables. `NotoSerif-LICENSE.txt` is the
+  `LICENSE.txt` Google Fonts kept beside Noto Serif while it was under Apache 2.0. That folder had no NOTICE file.
+
+Both go unmodified. `ATTRIBUTION.md` names each font's version, copyright, licence and source.
+
+```powershell
+py -3 scripts/canvas_assets.py plan --licence-dir D:\Copperline\canvas-uploader\licences
+```
 
 ## The commands
 
