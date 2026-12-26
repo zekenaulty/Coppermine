@@ -535,6 +535,7 @@ public final class StationControlGameTests {
             BeltContent.identify(belt);
             BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
             p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, belt);
+            BeltWorkshopGameTests.socket(belt);
             h.assertTrue(BeltWorkshop.fit(belt, kit, p) == 1, "the station did not fit onto the belt");
             var carried = BeltWorkshop.live(p, belt).table();
             var c = carried.controls().all();
@@ -568,6 +569,7 @@ public final class StationControlGameTests {
         BeltContent.identify(belt);
         BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND, belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, kit, p) == 1, "the station did not fit onto the belt");
         var carried = BeltWorkshop.live(p, belt).table();
         var lever = carried.controls().all().get(0);

@@ -290,6 +290,7 @@ public final class BeltChargerGameTests {
     public static void oneCountedCellChangesWithoutTakingReservedStockOrBeingOverwritten(GameTestHelper h) {
         var p = actor(h);
         var belt = wear(h, p, 100, ENABLED, BELT, WIND);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p) == 1, "table rejected");
         var work = BeltWorkshop.live(p, belt);
         var table = work.table();
@@ -321,6 +322,7 @@ public final class BeltChargerGameTests {
     public static void portableTableNeedsItsKeyForEveryChargingTick(GameTestHelper h) {
         var p = actor(h);
         var belt = wear(h, p, 100, ENABLED, BELT, WIND);
+        BeltWorkshopGameTests.socket(belt);
         var donor = new ItemStack(ProjectTableContent.ITEM.get());
         donor.set(DataComponents.LOCK, new LockCode("Service key"));
         h.assertTrue(BeltWorkshop.fit(belt, donor, p) == 1, "locked table rejected");

@@ -97,6 +97,7 @@ public final class RefineryOverflowGameTests {
                 &&menu.overflow.mode()==RefineryOverflow.Mode.ALL&&!menu.overflow.data().getBoolean("Active"),"mode selection was a toggle or enabled placed XP");
         var packed=new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get());packed.applyComponents(plant.collectComponents());
         var belt=new ItemStack(BeltContent.BELT.get());
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,packed,owner)==1,"packed plant did not fit");
         var saved=ItemStack.parse(owner.registryAccess(),belt.save(owner.registryAccess())).orElseThrow();
         var restored=BeltWorkshop.live(owner,saved).refinery();

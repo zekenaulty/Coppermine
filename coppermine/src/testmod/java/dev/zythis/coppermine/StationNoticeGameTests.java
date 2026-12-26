@@ -75,6 +75,7 @@ public final class StationNoticeGameTests {
         BeltContent.identify(belt);
         p.setItemInHand(InteractionHand.OFF_HAND, belt);
         says(h, belt, p, new ItemStack(AdvancedWorksContent.COG_CORES.getFirst().get()), "Fit a Project Table");
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p) == 1, "no table");
         says(h, belt, p, new ItemStack(ProjectTableContent.ITEM.get()), "already has a Project Table");
         says(h, belt, p, new ItemStack(BeltContent.RESONANT.get()), "Fit a Belt Magnet first");

@@ -61,7 +61,9 @@ public final class HandSiftingGameTests {
             h.assertTrue(p.getMainHandItem().getCount()==12&&ItemStack.matches(p.getOffhandItem(),fiber)&&p.getInventory().countItem(Items.ANDESITE)==0,"reversed hands paid");
             p.setItemInHand(MAIN,fiber.copy());p.setItemInHand(OFF,new ItemStack(Items.COBBLESTONE,3));use(p,MAIN);amounts(h,p,3,0);
             p.setItemInHand(OFF,new ItemStack(Items.COBBLESTONE,12));p.getAbilities().mayBuild=false;use(p,MAIN);amounts(h,p,12,0);
-            h.assertTrue(!Copperline.has(p,"quarry/first_hand_sift")&&!p.getCooldowns().isOnCooldown(fiber.getItem()),"one of the invalid uses paid or armed a cooldown");
+            h.assertTrue(!Copperline.has(p,"quarry/first_hand_sift")&&!p.getCooldowns().isOnCooldown(fiber.getItem())
+                    &&!FoldstoneContent.discovered(p)&&p.getInventory().countItem(FoldstoneContent.GRAIN.get())==0,
+                    "one of the invalid uses paid or armed a cooldown");
             p.getAbilities().mayBuild=true;use(p,MAIN);amounts(h,p,8,1);
             h.assertTrue(ItemStack.matches(p.getMainHandItem(),fiber)&&Copperline.has(p,"quarry/first_hand_sift")&&p.getCooldowns().isOnCooldown(fiber.getItem()),"valid sift lost physical net or omitted cooldown or journal");
             use(p,MAIN);amounts(h,p,8,1);

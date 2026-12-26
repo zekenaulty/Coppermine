@@ -79,6 +79,7 @@ public final class EmptyWorkshopStorageGameTests {
     public static void integratedBeltHotbarAndExplicitStorage(GameTestHelper h){
         for(var item:java.util.List.of(ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get())){
             var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+            BeltWorkshopGameTests.socket(belt);
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(item),p)==1,"missing workshop");
             var table=BeltWorkshop.live(p,belt).table();
             var m=new ProjectTableMenu(25,p.getInventory(),table);attach(p,m);
@@ -106,6 +107,7 @@ public final class EmptyWorkshopStorageGameTests {
     private static ProjectTableMenu beltBench(GameTestHelper h,ServerPlayer p){
         var belt=belt(p);
         Copperline.child(Copperline.data(p),"Building").putLong("LastStroke",p.server.overworld().getGameTime());
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"missing workshop");
         var m=new ProjectTableMenu(26,p.getInventory(),BeltWorkshop.live(p,belt).table());attach(p,m);
         return m;
@@ -213,6 +215,7 @@ public final class EmptyWorkshopStorageGameTests {
         // A bench dividend is delivered to the worn belt first, which here is this table's drawer, so it could take
         // the cell the furnace goes into (#275). Spend this tick's dividend roll up front; the test runs in one tick.
         Copperline.child(Copperline.data(p),"Building").putLong("LastStroke",p.server.overworld().getGameTime());
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"fixture workshop did not fit");
         var table=BeltWorkshop.live(p,belt).table();var menu=new ProjectTableMenu(24,p.getInventory(),table);attach(p,menu);
         for(int i:new int[]{0,1,2,3,5,6,7,8})table.setItem(i,new ItemStack(Items.COBBLESTONE));
@@ -379,6 +382,7 @@ public final class EmptyWorkshopStorageGameTests {
     @GameTest(template="test_room",timeoutTicks=60)
     public static void packedCompanionSurvivesRefineryBeltStorageAndReload(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"no belt refinery");
         var work=BeltWorkshop.live(p,belt);
         var menu=new ProjectTableMenu(27,p.getInventory(),work.table());attach(p,menu);
@@ -424,6 +428,7 @@ public final class EmptyWorkshopStorageGameTests {
     @GameTest(template="test_room",timeoutTicks=60)
     public static void rejectedCompanionDoesNotDisplaceBeltStock(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"no belt refinery");
         var table=BeltWorkshop.live(p,belt).table();
         var menu=new ProjectTableMenu(30,p.getInventory(),table);attach(p,menu);

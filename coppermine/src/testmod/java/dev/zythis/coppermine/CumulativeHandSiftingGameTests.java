@@ -32,9 +32,9 @@ public final class CumulativeHandSiftingGameTests {
             RefineryMesh.COPPER,RefineryMesh.BRASS,RefineryMesh.GOLD,RefineryMesh.DIAMOND,RefineryMesh.NETHERITE);
     private static final List<Item> FEEDS=List.of(Items.COBBLESTONE,Items.SAND,Items.GRAVEL);
     private static Item item(String id){return AdvancedWorksGameTests.item("coppermine:"+id);}
-    private static void use(ServerPlayer p){p.gameMode.useItem(p,p.serverLevel(),p.getMainHandItem(),MAIN);}
-    private static void ready(ServerPlayer p){for(int i=0;i<40;i++)p.getCooldowns().tick();}
-    private static ServerPlayer actor(GameTestHelper h,BlockPos stream){
+    static void use(ServerPlayer p){p.gameMode.useItem(p,p.serverLevel(),p.getMainHandItem(),MAIN);}
+    static void ready(ServerPlayer p){for(int i=0;i<40;i++)p.getCooldowns().tick();}
+    static ServerPlayer actor(GameTestHelper h,BlockPos stream){
         var p=RollCrusherGameTests.actor(h.getLevel());
         p.setPos(stream.getX()+.5,stream.getY()+1.05,stream.getZ()+.5);p.setXRot(90);p.setYRot(0);
         return p;
@@ -44,7 +44,7 @@ public final class CumulativeHandSiftingGameTests {
         HydraulicRigGameTests.flume(h.getLevel(),source,Direction.EAST,1,4);
         return stream;
     }
-    private static void river(GameTestHelper h,Consumer<BlockPos> work){
+    static void river(GameTestHelper h,Consumer<BlockPos> work){
         var stream=makeRiver(h);
         h.startSequence().thenWaitUntil(()->h.assertTrue(h.getLevel().getFluidState(stream).getFlow(h.getLevel(),stream)
                 .horizontalDistanceSqr()>.01,"waiting for real horizontal flow"))
@@ -92,6 +92,8 @@ public final class CumulativeHandSiftingGameTests {
             SiftingRecipe previous=null;
             for(var kind:TIERS){
                 var r=recipe(h,feed,kind);
+                h.assertTrue(r.results().stream().noneMatch(drop->drop.item()==FoldstoneContent.GRAIN.get()),
+                        "hand-only grain leaked into a powered screen recipe");
                 if(previous!=null)for(var drop:previous.results())
                     h.assertTrue(r.results().contains(drop),kind+" lost "+drop+" from "+feed);
                 h.assertTrue(r.results().size()<=SiftingRecipe.MAX_RESULTS,"recipe exceeds supported output capacity");
@@ -165,6 +167,8 @@ public final class CumulativeHandSiftingGameTests {
                     h.assertTrue(p.getInventory().countItem(drop.item())>=drop.count(),kind+" omitted "+drop.item()+" from "+feed);
                 for(var other:TIERS)h.assertTrue(p.getCooldowns().isOnCooldown(other.sample().getItem()),"missing shared cooldown for "+other);
                 h.assertTrue(MiningSkill.marks(p)==2&&Copperline.has(p,"quarry/first_hand_sift"),"paid assay omitted practice/journal receipt");
+                h.assertTrue(p.getInventory().countItem(FoldstoneContent.GRAIN.get())==1&&FoldstoneContent.discovered(p)
+                        &&Copperline.has(p,FoldstoneContent.DISCOVERY),"first paid "+feed+" with "+kind+" did not deliver one grain");
                 use(p);h.assertTrue(p.getOffhandItem().getCount()==2&&MiningSkill.marks(p)==2,"repeat use during cooldown paid again");
             }
         });
@@ -184,7 +188,7 @@ public final class CumulativeHandSiftingGameTests {
         });
     }
 
-    private static ItemStack belt(ServerPlayer p){
+    static ItemStack belt(ServerPlayer p){
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
         BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         CuriosApi.getCuriosInventory(p).orElseThrow().getStacksHandler("belt").orElseThrow().getStacks().setStackInSlot(0,belt);

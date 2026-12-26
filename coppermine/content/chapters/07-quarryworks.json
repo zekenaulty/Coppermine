@@ -376,7 +376,7 @@
         {
           "type": "advancement",
           "value": "coppermine:quarry/first_hand_sift",
-          "title": "Rinse four cobblestone through a Fiber Mesh in flowing water"
+          "title": "Hand-sift four cobblestone, four sand or four gravel in flowing water"
         }
       ],
       "facts": [
@@ -389,6 +389,35 @@
         "Stand at the channel and use the mesh while aiming directly at moving water. Each handful leaves at least one andesite and one iron nugget; Quarry Mastery can add materials. The mesh can be reused after two seconds. Eight handfuls supply the minerals for four andesite alloy. Logs and planks supply the casing, cog and crank.",
         "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
         "Every later mesh still works in your hand. Four matching sand or gravel can also be rinsed: sand starts with two Quartz Chips and one Clay Dust; gravel starts with one Quartz Chips and a flint chance. Each tier adds its cumulative products. Keep the selected feed in your offhand; an equipped Work Belt tops up that same material. With no offhand feed, the belt tries cobblestone, then sand, then gravel. All meshes share the two-second cooldown."
+      ]
+    },
+    {
+      "id": "foldstone_grain",
+      "title": "Two threads, one grain",
+      "subtitle": "A fitting for the Work Belt",
+      "icon": "coppermine:foldstone_grain",
+      "x": -8,
+      "y": 2,
+      "optional": true,
+      "hidden": true,
+      "glance": {
+        "gains": ["Four copper nuggets toward a Work Belt, delivered automatically on your first personal find."],
+        "benefit": "One grain makes a permanent workshop socket for a Work Belt."
+      },
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:quarry/foldstone_grain",
+          "title": "Catch a Foldstone Grain by hand-sifting"
+        }
+      ],
+      "facts": ["coppermine:quarry/foldstone_grain"],
+      "journal": "I stretched the mesh. Two threads a finger apart still ran through one grain. One andesite and one iron nugget will hold it steady.",
+      "text": [
+        "Combine one Foldstone Grain, one andesite and one iron nugget anywhere in your 2×2 crafting grid to make a Stabilized Foldstone Fitting.",
+        "Short of parts? Crouch and rinse four cobblestone in flowing water for another grain, the andesite and the iron nugget. Set aside a ninth handful if you also need eight for the Millstone.",
+        "At a placed Project Table, put the Work Belt and fitting in Equipment. Take the belt to install its permanent socket. Fit a spare Project Table next.",
+        "Each player can make this find by hand. Use a mesh on flowing water with four matching cobblestone, sand or gravel in your offhand. A gift or a teammate’s discovery leaves your own find to you. If your belt and inventory are full, Ada keeps the copper until you make room."
       ]
     },
     {
@@ -793,7 +822,7 @@
       "title": "Weave your first mesh",
       "text": [
         "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
-        "Next, collect four cobblestone and find flowing water."
+        "Hold the mesh in your main hand and four cobblestone in your offhand. Use the mesh on flowing water. Look closely at the threads after the first rinse."
       ],
       "icon": "coppermine:fiber_mesh",
       "x": -10,

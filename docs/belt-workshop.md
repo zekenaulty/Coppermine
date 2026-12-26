@@ -114,15 +114,24 @@ Charging pauses with an item on your cursor or while modifying the belt at the b
 
 ## Fit a Project Table
 
-Open **Equipment** at a Project Table. Choose **Placed item**, put the Work Belt in the equipment slot and an actual Project Table item in the material slot, then take the result. Or choose **Equipped item**, select the worn belt, add the Project Table to Material and click **Apply**. Both paths install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
+Keep one Project Table placed and make a **spare** to carry. A bare belt, its small crafting grid and its ordinary storage upgrades work before you add a workshop. A Barrel Drawer is optional for this job. See the [materials for each start](audits/foldstone-270.md#routes-by-start-and-profile).
 
-Opening the fitted belt now goes directly to **Workbench**, with the native Project Table crafting grid, recipe pinning and supplies interface. Its drawer is the belt's existing stock: gathering, maintenance, manual transfers and crafting use one inventory. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
+1. [Rinse four cobblestone with a mesh](refinery-meshes.md#your-first-foldstone-grain). Combine one Foldstone Grain, one andesite and one iron nugget in your 2×2 grid to make a **Stabilized Foldstone Fitting**.
+2. Open **Equipment** at the placed Project Table. Choose **Placed item**, put your Work Belt on the left and the fitting in Material, then take the belt from the result slot. This uses one fitting and installs the permanent workshop socket.
+3. Put the belt back on the left, put the spare Project Table in Material and take the result. The spare becomes your workbench. No Toolmaking Module is needed.
+4. Wear the belt and press **E** to open its **Workbench**. You can also use the belt while holding it.
+
+For either installation you can select your worn belt under **Equipped item**, add the part and click **Apply**. Another option is to hold the belt offhand and crouch-use each part on the placed table, fitting first.
+
+A belt with a workshop from an older world already has its socket. You can use a gifted fitting or belt immediately. To make your own discovery, try a mesh in flowing water.
+
+The Workbench has the Project Table crafting grid, recipe pinning and supplies. Gathering, maintenance, manual transfers and crafting use the same belt drawer. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
 
 The installed table contributes its own base storage page where room remains. At the 243-group limit, its intrinsic base page can overlap existing space; an additional paid Barrel Drawer is never silently discarded. Combining two filled inventories must fit all of their items within the supported capacity, or the fitting is refused without payment.
 
 ## Fit a refinery through Toolmaking
 
-Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
+You can fit a refinery directly after [installing the socket](#fit-a-project-table) or upgrade the table already on your belt. Both routes use the same permanent socket. Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
 
 Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
 
