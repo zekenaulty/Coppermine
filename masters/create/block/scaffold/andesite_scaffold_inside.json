@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "21d409cc7fa5d97aea7e5f3d9aea9f949dd6c39583eda19f12524e0056ce7ab7",
+  "checks": {
+    "dark_intrusion": 0.0206,
+    "grid": 1.7,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "bfc076a2b5c0655940d45ba170b4762ef6326090743fc0e70f171d085934ae9e",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/scaffold/andesite_scaffold_inside from create-1.21.1-6.0.10.jar",
+  "object": "create:block/scaffold/andesite_scaffold_inside",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c44f19e5e440981c40a0b246fddd98e0b4e3dd14eaf0f505af7d427d5b6eeda4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/scaffold/andesite_scaffold_inside",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/scaffold/andesite_scaffold_inside.json",
+      "07ee984eeb7f01489d64c715e089204384386c937c513f7d1461dda9152320b6"
+    ],
+    [
+      "face",
+      "descriptions/create/block/scaffold/andesite_scaffold_inside.json",
+      "61a9574bcb98012c2a1be1c72c3d5a8845cbb5897e7a5516bf9e1f656c41515b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/scaffold/andesite_scaffold_inside.json",
+      "2aa56ef22d2fcb58fdbc45e0a6460d14928f905c23582ff12d023770855cf96d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/scaffold/andesite_scaffold_inside.json",
+      "7a211d588eb91d794b86946688b41d87cfc5c542a988b02c46b88176d493b84e"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:33",
+  "sha256": "8f4515810c082b9ccd83d371980f357cd62691627f27315997da8563c9ae7428",
+  "sheet": "create-block-machinery.create-guided-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/scaffold/andesite_scaffold_inside",
+  "tint": false,
+  "wrap": false
+}

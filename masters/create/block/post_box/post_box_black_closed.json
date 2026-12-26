@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "2bee20670eac75ceb5e461d54ae8a40f4060c0116e3a14792aa2af312aeb7db6",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "9578a339945595d9310cb08ea8cd80b172cf91a3450d01ba38ad17fa8e006fc5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/post_box/post_box_black_closed from create-1.21.1-6.0.10.jar",
+  "object": "create:block/post_box/post_box_black_closed",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "a921a119c4f95153a15a86a1ecceb724fefe6f76083f9de8baa15c729137b9f8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/post_box/post_box_black_closed",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/post_box/post_box_black_closed.json",
+      "4f535854465981dcb3827439b25c0b10736ce96be19919c8032c2fc00a166d8b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/post_box/post_box_black_closed.json",
+      "f318410914332c53765b3b7050142335b72740e7e55b70649eb89ae1d404cb5a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/post_box/post_box_black_closed.json",
+      "244b3562a7635e33fe98da2e06d86d972b0bb4b2e69fd09af47ea28b7bcbecbe"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/post_box/post_box_black_closed.json",
+      "e17a2dde8279977afa6921c82e73f1841dacfe5ed3c4cf6f2f311790ef46e9ed"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:08",
+  "sha256": "e69ae2c15d240e6a62ab9e2702a95d32d326b84bc9885f9ee009082ac44f100c",
+  "sheet": "create-block-architecture.metal-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/post_box/post_box_black_closed",
+  "tint": false,
+  "wrap": false
+}

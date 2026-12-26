@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "1e7143923106859a1778462cf1a33ec301544a377dbe8c36a223da876979d480",
+  "checks": {
+    "dark_intrusion": 0.0065,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "f4f16207ea85f8d910ae2f7aa920e3bd2374d27065b15d67906de655cb57fddb",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/piston_inner from create-1.21.1-6.0.10.jar",
+  "object": "create:block/piston_inner",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "fc2b82487b28c265b2eaf2cbb8aae59c9800c4ad642b04d123b5349a51beaf5c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/piston_inner",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/piston_inner.json",
+      "2215c76cf4fe778e5e0da92bc09cb0a29bdc6bf3a80eff7474a1115d82768275"
+    ],
+    [
+      "face",
+      "descriptions/create/block/piston_inner.json",
+      "bce7c0d2099f2c38eaa08f2ef9e341f327505430efe37971ae4b586b8453433f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/piston_inner.json",
+      "cb8e07366aa25034b1f7e439f94fb48c5f94809872f6db147718d79fab7e9b86"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/piston_inner.json",
+      "2ea3831a3f6ab87fe04c57d420e00f361b211dd3ea1a4b8cc474b0262de8c331"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:01",
+  "sha256": "b8ab0404d3300e9d9211c80e322a27f553586fefe74bbc292d418636f7e5ccb6",
+  "sheet": "create-block-machinery.create-guided-023",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/piston_inner",
+  "tint": false,
+  "wrap": false
+}

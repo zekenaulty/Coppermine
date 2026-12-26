@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "28c294d038b781bea00ebcb35fd5b4d0d9660ecea2842a6f8db7abb4dddf4b6e",
+  "checks": {
+    "dark_intrusion": 0.0136,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "233d2df4cd127758ecea768a1dda0bdb2c5b34860f974c8883a516f6d39ceb19",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/placard from create-1.21.1-6.0.10.jar",
+  "object": "create:block/placard",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45e9161639e8d84ffad221a936255e7ebf7b42d85139e786831d44c8fb7855d1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/placard",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/placard.json",
+      "951de6e20df8793344e44540a40dea654fd34eb09b5a867dad0271af251081a1"
+    ],
+    [
+      "face",
+      "descriptions/create/block/placard.json",
+      "7bf1904815e9b4c16ce0ba65ee5d86bf9a051206c7383b48cad6343e24946c12"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/placard.json",
+      "f7fa7ec63cd1d483398d1d9a122cd32fb3bbecade226e956134f3320427ae2d8"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/placard.json",
+      "82515d84150c81c94bcfd0e63188969c071a64b1f10df4f06dca24ed587bdb0c"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:02",
+  "sha256": "6692ef4224635567acc7ee0ed4180884811aeb9b58c9b4df9e222cdb04e0ec84",
+  "sheet": "create-block-architecture.furnishing-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/placard",
+  "tint": false,
+  "wrap": false
+}

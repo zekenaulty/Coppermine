@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "765d1bb939270604d94cad360a33a2f1ce3d824d26903c6ba396d60205a3c4bc",
+  "checks": {
+    "dark_intrusion": 0.0103,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1a383836bf601b778dc201b613f20bdf80c5bfa7b42c4445dcff62960b092440",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/roller_metal from create-1.21.1-6.0.10.jar",
+  "object": "create:block/roller_metal",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "42e94b99fd80babc8e8f25587760e454d21fc9178326cb39575d36ac8ad429f7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/roller_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/roller_metal.json",
+      "ba38e369c7736d61e2aae42a8e167b30301eb3a8a55d6eeb4172bcb95e88202d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/roller_metal.json",
+      "0f172cdad576fb0976b3bf22d4679c1bfb9f6c2f894838cd3ae94dd28ff1e2e2"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/roller_metal.json",
+      "e847f55cf806591852552ec1bc820faa8818e2d8bcfb67cbcbd417d32a9580d5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/roller_metal.json",
+      "10fabe9e71346d38d83ab71e0efcd61194db79565dde724c4f2a0d5ed3196b6e"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:29",
+  "sha256": "ffb5c12c1ad27d91597acfcbbdea9c29026de27492cf03402c6e783ddf7b40fa",
+  "sheet": "create-block-machinery.create-guided-026",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/roller_metal",
+  "tint": false,
+  "wrap": false
+}

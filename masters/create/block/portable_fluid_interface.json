@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "7868186e75c0571a873068d60a3a8d5b173ca6db7fd4a107f6b7116d3c4b5d37",
+  "checks": {
+    "dark_intrusion": 0.0152,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1279404fcc41ac2a16a2ace7a9470726677ed19c627b8ca19c8cf48b99554ee8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/portable_fluid_interface from create-1.21.1-6.0.10.jar",
+  "object": "create:block/portable_fluid_interface",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "bf89da7508c90318402ff1cb4d5555fe390c21cd2b0a9c0fe71b91708f841547",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/portable_fluid_interface",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/portable_fluid_interface.json",
+      "e0a3cf48f82a772d474b87a535c550b13bd35d6524f0a33a2c7f8078af4bc4d7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/portable_fluid_interface.json",
+      "5b10740584d9803fe3843b350bf4aca9e50c61686f6af0e2425d64e24e0dee85"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/portable_fluid_interface.json",
+      "9447f118ec975fcd65312ab693f1b9ce58654af867b1c4e13e4ee4597dc8af8a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/portable_fluid_interface.json",
+      "dddd5cb2889f197b40ba67457a7fca34ef50828408ce667a84067521031bcb85"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:04",
+  "sha256": "18765a007d22c7aeea5716d0b49b31e1e650903b2a11d97fc99362270dc6c357",
+  "sheet": "create-block-machinery.create-guided-024",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/portable_fluid_interface",
+  "tint": false,
+  "wrap": false
+}

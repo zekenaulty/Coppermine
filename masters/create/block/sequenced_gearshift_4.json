@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "2d3842f3a0d7f5151284744b61da44bca4d7bcaaded6bf9f97d6b9e81a8f1d06",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "15bd745b234eca8fc212b60e5ff6e51dc18a1f2ccee60023fbf4d22aa6959b13",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/sequenced_gearshift_4 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/sequenced_gearshift",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "00e734e5543e90f601136cdf41699fe00f93cd64d89ac6a5a7837380ea76f484",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/sequenced_gearshift_4",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/sequenced_gearshift.json",
+      "d15ec7723ebd57d06956bea0de1e5d9f00baffe05b14e77f0a2c0a85f978bb3b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/sequenced_gearshift.json",
+      "4714ea07842cd4947bf14166688bce7c2f6bf9ca78ee45fa1c1e345e4745c5f5"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/sequenced_gearshift.json",
+      "b22e3be995f12789ab560fc813ba81b0abbc3d371b36f29e9c74b34044f8b665"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/sequenced_gearshift.json",
+      "7c4a147db0350a475af4f97daf6b3a352d5656380fbe9bafd41d2b0412519ab2"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:25",
+  "sha256": "d19f8773d238f987eaca45dd003553a4deeac478803cd9412562dacf921919b3",
+  "sheet": "create-block-machinery.create-guided-028",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/sequenced_gearshift_4",
+  "tint": false,
+  "wrap": false
+}

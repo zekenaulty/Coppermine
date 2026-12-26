@@ -1,0 +1,73 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "660a566b7c27d024a0e1da403f27bf87a6fc8aac2c20daf3d5253d1adf583b3b",
+  "checks": {
+    "dark_intrusion": 0.0195,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "job": "7030615190fd9b01a9447c6baac577b75930f378a9f3283954a85f9811ebefe5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/signal_glow_2 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/signal_glow_2",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "d7f18aa7173029124dff0acc761952e15fd19f96d3188af04b84c3353d266474",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/signal_glow_2",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/signal_glow_2.json",
+      "49f69578adb0a20df359ee8090978559f7d6f481f7a3daa76d1774f39c01c1cf"
+    ],
+    [
+      "face",
+      "descriptions/create/block/signal_glow_2.json",
+      "296e8c04c928b3c677b6dad76bb17431240defb662847491a4eb36af10fb1e8c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/signal_glow_2.json",
+      "ea33e930dc93936a9216b700459a89e4d8eb5f753f22bceda211c434483c3cc6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/signal_glow_2.json",
+      "f372f4f53f9f5d6cdba5715927bcba2108e8bc85dfd65fcf78b326f0f8040fbc"
+    ]
+  ],
+  "saved": "2026-12-25T09:58:41",
+  "sha256": "dcf11e240016aebd435f8354fec1eb0412caeea6f97eaeebcf360baa42051a73",
+  "sheet": "create-block-machinery.create-guided-028",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/signal_glow_2",
+  "tint": false,
+  "wrap": false
+}

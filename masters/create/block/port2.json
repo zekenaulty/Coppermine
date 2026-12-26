@@ -1,0 +1,100 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "1c87454824f5f8b0fc74a8f2a63b7d0b68fe8e881930481b5ea019adf17d2610",
+  "checks": {
+    "dark_intrusion": 0.0159,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1279404fcc41ac2a16a2ace7a9470726677ed19c627b8ca19c8cf48b99554ee8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/port2 from create-1.21.1-6.0.10.jar",
+  "object": "create:block/port2",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "bf89da7508c90318402ff1cb4d5555fe390c21cd2b0a9c0fe71b91708f841547",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/port2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/port2.json",
+      "9ffd9bd9eee75e839647804d7b91a87b877959c7b02d0b0d5bb8cac4a119fb0a"
+    ],
+    [
+      "face",
+      "descriptions/create/block/port2.json",
+      "2f3f65f347a8276f971457dd779f72b4d966b08bc89dcf8429d84cec6378754d"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/port2.json",
+      "3b8dc78fd0b0fe27d1bbf04c9c7d5e97772e4fefb81a25e4dd261f6f51d90884"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/port2.json",
+      "6d0ffbc4578627b2f945dac2b82ad777fa1d9a4a31b64c48dd22ec08f8397811"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:04",
+  "sha256": "459ba1de57900fe9ef90d02aa2694b36396f9e4ecad653dbe8a5e81f16e343de",
+  "sheet": "create-block-machinery.create-guided-024",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/port2",
+  "tint": false,
+  "wrap": false
+}

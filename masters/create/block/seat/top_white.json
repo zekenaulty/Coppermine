@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "5235e6a16305f723a825ea2461781be6e64a8d3651a4de34f6724a12daf67d88",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "99dc88b22264dd143b8893c8aa0effde7ce8022cd77fe7d2d06a9d319992a1d4",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:block/seat/top_white",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b8dd979056e2883901d958366449ad5e1f889a32020e1da18a293fa0be099467",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/seat/top_white",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/architecture.cloth.json",
+      "0339ea303d5287131d4746c28aee5fccfe07d7e86ad598eec209d0ef3bda1f33"
+    ],
+    [
+      "object",
+      "descriptions/create/block/seat/top_white.json",
+      "4a34731600d626717649bb80d5762c4fad54bab8e5c980f9c6933e770efc86e5"
+    ],
+    [
+      "face",
+      "descriptions/create/block/seat/top_white.json",
+      "722cfe8d64a7ee0858e0604ef860eca8a6465aa6a8cbec284c318ec4239e4077"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/seat/top_white.json",
+      "4903a01462b8984f052b1f38130fdffe3db7e558443c4ecd09dd458ea88f2433"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/seat/top_white.json",
+      "4b15abd608eaf6e86c8d1f771d2e7ca695420c77f9d59386fdc03345aee291a0"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:19",
+  "sha256": "d77c05d3384a05955077794dad498f1159324a1dc6c0361b026291dc674ed925",
+  "sheet": "create-block-architecture.cloth-tile-002",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/seat/top_white",
+  "tint": false,
+  "wrap": true
+}

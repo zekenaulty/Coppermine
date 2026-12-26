@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "32ae1a4e02bde87f555d4796588ac426f647c313a2ddf61f674609d19068c048",
+  "checks": {
+    "dark_intrusion": 0.0222,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "bfc076a2b5c0655940d45ba170b4762ef6326090743fc0e70f171d085934ae9e",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/secondary_linear_chassis_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/secondary_linear_chassis",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "c44f19e5e440981c40a0b246fddd98e0b4e3dd14eaf0f505af7d427d5b6eeda4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/secondary_linear_chassis_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/secondary_linear_chassis.json",
+      "15df75f4ab4b4f7fba9ecd9ae7f0b8f0cb5face0f8fbb75ba83fc5dc52807a72"
+    ],
+    [
+      "face",
+      "descriptions/create/block/secondary_linear_chassis.json",
+      "5aa92e40a4ddefa36d98b9bc4bfacb11be515b9b106bd4124d2460c1cece9686"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/secondary_linear_chassis.json",
+      "e4c0abfdebc96d362a82ca0d9cbae98735489f1be3c0e883afefa2a0b06aefe0"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/secondary_linear_chassis.json",
+      "94ee66500f0046c155806d0d0f4a4c6041b092ba2a79bdf245ab51aee5781006"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:34",
+  "sha256": "7d1d4ff6fccd15d6c916b04782256612e73decfcfd4ea30c94d09d192636d209",
+  "sheet": "create-block-machinery.create-guided-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/secondary_linear_chassis_side",
+  "tint": false,
+  "wrap": false
+}

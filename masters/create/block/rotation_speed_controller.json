@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "9a33b24837b51256be796464ebcc1aec085259757f1c36cf5b90c35e93afbcf2",
+  "checks": {
+    "dark_intrusion": 0.0084,
+    "grid": 2.38,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "1a383836bf601b778dc201b613f20bdf80c5bfa7b42c4445dcff62960b092440",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/rotation_speed_controller from create-1.21.1-6.0.10.jar",
+  "object": "create:block/rotation_speed_controller",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "42e94b99fd80babc8e8f25587760e454d21fc9178326cb39575d36ac8ad429f7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/rotation_speed_controller",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/rotation_speed_controller.json",
+      "9d4c0d0c9cc3bb49ee0020caf1c96aa153c940edf150beb31f8e16fbd67601b1"
+    ],
+    [
+      "face",
+      "descriptions/create/block/rotation_speed_controller.json",
+      "bef17cf3c92f3417342ddeb21358d2997c25cb8268d884ceff9928fcd60f2726"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/rotation_speed_controller.json",
+      "0772dfa221a23aebafc5482cb5df75c46c218cf9785fae321ba6638017a82f4d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/rotation_speed_controller.json",
+      "ef153706d371721441c53fa9f1ea91f1dfc9b45213255c23ce0081fbd711a88b"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:30",
+  "sha256": "4641d3abea235debee2fc6c945a4b04791c043bb0081c74fdf873620ef061781",
+  "sheet": "create-block-machinery.create-guided-026",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/rotation_speed_controller",
+  "tint": false,
+  "wrap": false
+}

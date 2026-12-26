@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "0ea7d62c59237e2259a4498881d05255798e5e7d4013168b978c37c0b1ea98b0",
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 1.79,
+    "magenta": 0.3333
+  },
+  "job": "d9d3b6db57e856d8470c10a7ce3d82f7d1a9dbb728902e6c7b8aecfd178a2f40",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/portal_track_mip from create-1.21.1-6.0.10.jar",
+  "object": "create:block/portal_track_mip",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "82c3dfe9d4d22b138b4958b00cec7e0be2286eda7d8cf382d85a4b67cfc9ca55",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/portal_track_mip",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/portal_track_mip.json",
+      "d43302eb23337722b1bce3433899a8a23e41dca739d72a5c7acf77c56a478a7b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/portal_track_mip.json",
+      "be35349fdadee91ff499b76716b943f3a1e41008279738aca7352f1885960b32"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/portal_track_mip.json",
+      "8efd8faa9b2d9b14388e06e7a2628c56cd2903e0a394ffdb9aefc759fa38f011"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/portal_track_mip.json",
+      "330b6c75394ffc44c48d80f381adc9b4fdbfbad20169f61fe29fa13eeb544b8e"
+    ]
+  ],
+  "saved": "2026-12-23T15:55:24",
+  "sha256": "be963b75eed7d09faa6eb783420e5137ec7a1236fd0abf2c3244d69fe047f935",
+  "sheet": "create-block-machinery.create-guided-024",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/portal_track_mip",
+  "tint": false,
+  "wrap": false
+}

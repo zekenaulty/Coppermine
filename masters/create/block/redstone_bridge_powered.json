@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "201a192b5c90560577aa1be1bb905304a9490a924b911ca70fd1e33ec46ce3bc",
+  "checks": {
+    "dark_intrusion": 0.0055,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "86325b0db169e590f2c9aef4e625346d08691bae68ac013a51eb53b732ba36c7",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/redstone_bridge_powered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/redstone_bridge_powered",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "5fe75d46cbd7cabfe535c18a287ffff7bb5a44dc93b8d9ac793a21d548bcfc79",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/redstone_bridge_powered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/redstone_bridge_powered.json",
+      "adc8b905cac3f4baf39ec10139f9d126ac397ae370e8d5e07f48e775c56be2ea"
+    ],
+    [
+      "face",
+      "descriptions/create/block/redstone_bridge_powered.json",
+      "f8707fc5959abe13066c86658d5bc1e6745f7035de4abea7229d71c88030de33"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/redstone_bridge_powered.json",
+      "7d06964e46b3ee551023365f0de9fe86319c289a68da66d343692ad2265d5bff"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/redstone_bridge_powered.json",
+      "c4fc5aaebec2d5e8fff58cf89db8dac6e9fd009fb3634c6a63df30eff002c6e3"
+    ]
+  ],
+  "saved": "2026-12-23T15:45:00",
+  "sha256": "e20334494c0754f9d11ebe7b95225dc6fbb8ccf64fac1385929eaff7bafa6083",
+  "sheet": "create-block-mechanisms.redstone-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/redstone_bridge_powered",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "be6f828acdc926935d8d2edc06f4871e35d00e3590f5a3b74cd8b33e56c7609f",
+  "checks": {
+    "dark_intrusion": 0.0084,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "233d2df4cd127758ecea768a1dda0bdb2c5b34860f974c8883a516f6d39ceb19",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/post_box/post_box_white_open from create-1.21.1-6.0.10.jar",
+  "object": "create:block/post_box/post_box_white_open",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45e9161639e8d84ffad221a936255e7ebf7b42d85139e786831d44c8fb7855d1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/post_box/post_box_white_open",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/post_box/post_box_white_open.json",
+      "5de02b09ad6c8a4f0c81deab5a0f4e6d6d722be6f32084298df31530563b0227"
+    ],
+    [
+      "face",
+      "descriptions/create/block/post_box/post_box_white_open.json",
+      "d13a70093254a5d4f10df72ff93ff4b6d06dd13781f0336d003c4cded4614972"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/post_box/post_box_white_open.json",
+      "64f6121a62c3c07870cbeacc4ab4fe4b205f0f070193ef09425fe62a5d32fd09"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/post_box/post_box_white_open.json",
+      "0df58411f31852c8a679d4facaddf7e23294dd5e7e2abdea7c78a20f78f78b3a"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:03",
+  "sha256": "db06b3e546a49ef5df549895d57b5b226a21cbed46dca61a58fdac31a9f03a85",
+  "sheet": "create-block-architecture.furnishing-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/post_box/post_box_white_open",
+  "tint": false,
+  "wrap": false
+}

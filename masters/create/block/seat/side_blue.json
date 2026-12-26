@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "0cdac04d589a0e81f64de1e86e06b4f81bb32aeb2dec9b53087d1c384d54a9ee",
+  "checks": {
+    "dark_intrusion": 0.0186,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "233d2df4cd127758ecea768a1dda0bdb2c5b34860f974c8883a516f6d39ceb19",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/seat/side_blue from create-1.21.1-6.0.10.jar",
+  "object": "create:block/seat/side_blue",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45e9161639e8d84ffad221a936255e7ebf7b42d85139e786831d44c8fb7855d1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/seat/side_blue",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/seat/side_blue.json",
+      "da9572ca6ce00bddcb00afd0c01c03d122ec3a05edb2e20a1f5a41784e6ceabc"
+    ],
+    [
+      "face",
+      "descriptions/create/block/seat/side_blue.json",
+      "96a4ec8fe30d1548955a48b93221b2d63fce75cae44734128236c2147b9b2c86"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/seat/side_blue.json",
+      "78e75a9046df4fbd33d76d2796a3b85801894f09cf8fb4b72d7daffe9a9be88e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/seat/side_blue.json",
+      "6d1436c5ec0ce832fb74b47d875500dabdf9482cb8793b07802fe5caab7951cc"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:05",
+  "sha256": "4d5c120f2c5914c521f0d5c4dc52a701ef763a8f4c067f54d289f37e6bb678ed",
+  "sheet": "create-block-architecture.furnishing-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/seat/side_blue",
+  "tint": false,
+  "wrap": false
+}

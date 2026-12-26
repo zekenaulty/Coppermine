@@ -1,0 +1,85 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "69febe4eb652942ffced0eedb9585f063531afb38532baec395229247cea9b3a",
+  "checks": {
+    "dark_intrusion": 0.0048,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "233d2df4cd127758ecea768a1dda0bdb2c5b34860f974c8883a516f6d39ceb19",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/seat/bottom from create-1.21.1-6.0.10.jar",
+  "object": "create:block/seat/bottom",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45e9161639e8d84ffad221a936255e7ebf7b42d85139e786831d44c8fb7855d1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/seat/bottom",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/seat/bottom.json",
+      "d70636630953f9228f8c756945de7c167569152399ab0c810cbb5a11386a360a"
+    ],
+    [
+      "face",
+      "descriptions/create/block/seat/bottom.json",
+      "2041d9e9dcad7eb44855c01e122a855fcf1c891b505a4f3c0ffa6d0fa933ef51"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/seat/bottom.json",
+      "1743c56e90e03d915ab5605d3d3aa97c408b4b9f707915aeb9aab0001c37672b"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/seat/bottom.json",
+      "8e009421a31f629a23b32c3374db26b2af152e8fce90ed1fa76faa0747198662"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:04",
+  "sha256": "0380a1ddf0b81cd74a1049778a50a194a72fdf2e85191e4d0cb178474872122c",
+  "sheet": "create-block-architecture.furnishing-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/seat/bottom",
+  "tint": false,
+  "wrap": false
+}

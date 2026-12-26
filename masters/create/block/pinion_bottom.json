@@ -1,0 +1,78 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "cell_sha256": "29b39c9c060ea37a99ada26b3b510faf2dbb0ea350b206e7c675134ad8190518",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 4.19,
+    "magenta": 0.0
+  },
+  "job": "9fb3fb801fa3806b42d2fe201a073a6c01ec512fcbea8f553dfc006e9f55c5f5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/pinion_bottom from create-1.21.1-6.0.10.jar",
+  "object": "create:block/pinion_bottom",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "f5ea8af90f7e1446134ed94e5ff602dfeed0c7256cc4ba91488737c135aa8497",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/pinion_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/pinion_bottom.json",
+      "c81aec9d20867282a22f1b2df4c607062d33edf293f4225441768a09ad0f1aa3"
+    ],
+    [
+      "face",
+      "descriptions/create/block/pinion_bottom.json",
+      "ca68373d2cbb5fec0e32abe129b5edfec12ba0c6ba58367d3f47934f74c818e3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/pinion_bottom.json",
+      "ef5b616310a798e5ef7fa7f8fa3230ba2a3dbb11c88b69b6d0f38c608adc1076"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/pinion_bottom.json",
+      "5a3b80d64b9672ed69e5a0ec9ad19623939523ed512e596671f1bb872db4e56c"
+    ]
+  ],
+  "saved": "2026-12-23T15:55:26",
+  "sha256": "f72b5b20829229452530b9abb398fc296eeb61fcd5f42339639bb8f6aa0642e7",
+  "sheet": "create-block-machinery.create-guided-023",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/pinion_bottom",
+  "tint": false,
+  "wrap": false
+}
