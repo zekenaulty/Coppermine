@@ -144,6 +144,7 @@ public final class PlacedBeltJeiGameTests {
             var p=b.viewer(hand.name());
             for(int i=0;i<36;i++)p.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
             var host=new ItemStack(BeltContent.BELT.get());BeltContent.identify(host);
+            BeltWorkshopGameTests.socket(host);
             h.assertTrue(BeltWorkshop.fit(host,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"held table did not fit");
             p.setItemInHand(hand,host);
             var work=BeltWorkshop.live(p,host);work.bind(()->p.getItemInHand(hand)==host,user->{});
