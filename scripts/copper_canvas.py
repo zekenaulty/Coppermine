@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, entity_uv, facesheet, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, canvas_sprites, entity_uv, facesheet, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1880,7 +1880,10 @@ INTERFACE_SOCKET = "minecraft:gui/sprites/container/slot"
 INTERFACE_PANEL = "minecraft:gui/container/inventory"
 INTERFACE_SCREENS = [f"minecraft:gui/container/{name}" for name in (
     "inventory", "furnace", "blast_furnace", "smoker", "crafting_table", "generic_54", "shulker_box", "dispenser",
-    "hopper")]
+    "hopper", "anvil", "beacon", "brewing_stand", "cartography_table", "crafter", "enchanting_table", "grindstone",
+    "horse", "loom", "smithing", "stonecutter", "villager", "gamemode_switcher", "creative_inventory/tab_items",
+    "creative_inventory/tab_inventory", "creative_inventory/tab_item_search")] + [
+    "minecraft:gui/recipe_book", "minecraft:gui/advancements/window"]
 INTERFACE_HALVES = {f"minecraft:gui/sprites/hud/{half}": f"minecraft:gui/sprites/hud/{full}" for half, full in (
     ("heart/half", "heart/full"), ("heart/hardcore_half", "heart/hardcore_full"), ("food_half", "food_full"),
     ("armor_half", "armor_full"))}
@@ -1888,14 +1891,123 @@ INTERFACE_PROGRESS = {f"minecraft:gui/sprites/container/{screen}/{part}": f"mine
                       for screen in ("furnace", "blast_furnace", "smoker") for part in ("lit_progress", "burn_progress")}
 INTERFACE_PROGRESS.update({f"minecraft:gui/sprites/container/brewing_stand/{part}": "minecraft:gui/container/brewing_stand"
                            for part in ("brew_progress", "bubbles")})
+INTERFACE_PROGRESS.update({f"minecraft:gui/sprites/container/{sprite}": f"minecraft:gui/container/{screen}"
+                           for sprite, screen in (("brewing_stand/fuel_length", "brewing_stand"),
+                                                  ("anvil/error", "anvil"), ("smithing/error", "smithing"),
+                                                  ("grindstone/error", "grindstone"),
+                                                  ("cartography_table/error", "cartography_table"),
+                                                  ("villager/out_of_stock", "villager"))})
+# Where the game draws an overlay that matches nothing on its screen (BrewingStandScreen draws the fuel bar over the
+# empty gauge at 60, 44); the others are found on the screen.
+OVERLAY_PLACES = {"minecraft:gui/sprites/container/brewing_stand/fuel_length": (60, 44)}
 # The painted button carries a rivet about 9 GUI pixels in from each end, reaching 12.5 in, so its caps are 14 wide:
 # the rivets and the bevelled corners stay on the ends, drawn once, and never fall into the repeating middle.
+# Each is rebuilt as one surface (guides.assemble_widget): the middle's background runs under the caps too, which keep
+# only their frame and, on RIVETED widgets, their rivets; the matte painted round the cut corners is made clear.
 NINE_SLICE = {"minecraft:gui/sprites/widget/button": {"left": 14, "right": 14, "top": 3, "bottom": 3},
               "minecraft:gui/sprites/widget/slider": {"left": 6, "right": 6, "top": 3, "bottom": 3}}
+RIVETED = {"minecraft:gui/sprites/widget/button"}
+# The game's and the mods' small interface sprites, retinted into the pack's materials (canvas_sprites.retint): each
+# sprite's role says what its greys become. "lit" and "dim" states are made from their plain sprite, as the
+# button's are, so a family always matches; "hint" sprites are the socket with the game's hint inlaid; "slots" are
+# sockets only; "bar" cuts the HUD's bar to length. Sprites drawn over a built screen at a fixed place (the error
+# crosses, the fuel bar) are cut from that screen instead (INTERFACE_PROGRESS). Dec 26: the owner asked for every
+# little button and mark the game and the mods draw on our screens, Inventory Tweaks' sort buttons and Curios's
+# panel and toggles among them.
+_C = "minecraft:gui/sprites/container/"
+_W = "minecraft:gui/sprites/widget/"
+_CU = "curios:gui/curios/"
+_R = "minecraft:gui/sprites/recipe_book/"
+_A = "minecraft:gui/sprites/advancements/"
+INTERFACE_SPRITES = {
+    _C + "anvil/text_field": "field", _C + "anvil/text_field_disabled": ("dim", _C + "anvil/text_field"),
+    _C + "beacon/button": "copper", _C + "beacon/button_selected": "copper",
+    _C + "beacon/button_highlighted": ("lit", _C + "beacon/button"),
+    _C + "beacon/button_disabled": ("dim", _C + "beacon/button"),
+    _C + "beacon/cancel": "mark", _C + "beacon/confirm": "mark",
+    _C + "bundle/background": "framed", _C + "bundle/slot": "hint", _C + "bundle/blocked_slot": "hint",
+    _C + "cartography_table/map": "keep", _C + "cartography_table/duplicated_map": "keep",
+    _C + "cartography_table/scaled_map": "keep", _C + "cartography_table/locked": "mark",
+    _C + "crafter/disabled_slot": "hint", _C + "crafter/powered_redstone": "mark",
+    _C + "crafter/unpowered_redstone": "mark",
+    _C + "horse/armor_slot": "hint", _C + "horse/llama_armor_slot": "hint", _C + "horse/saddle_slot": "hint",
+    _C + "horse/chest_slots": "slots",
+    _C + "inventory/effect_background_large": "inset", _C + "inventory/effect_background_small": "inset",
+    _C + "loom/banner_slot": "hint", _C + "loom/dye_slot": "hint", _C + "loom/pattern_slot": "hint",
+    _C + "loom/pattern": "framed", _C + "loom/pattern_selected": "framed",
+    _C + "loom/pattern_highlighted": ("lit", _C + "loom/pattern"),
+    _C + "stonecutter/recipe": "copper", _C + "stonecutter/recipe_selected": "copper",
+    _C + "stonecutter/recipe_highlighted": ("lit", _C + "stonecutter/recipe"),
+    _C + "villager/discount_strikethrough": "mark", _C + "villager/trade_arrow": "mark",
+    _C + "villager/trade_arrow_out_of_stock": "mark",
+    _C + "villager/experience_bar_background": ("bar", "minecraft:gui/sprites/hud/experience_bar_background"),
+    _C + "villager/experience_bar_current": ("bar", "minecraft:gui/sprites/hud/experience_bar_progress"),
+    _C + "villager/experience_bar_result": ("bar", "minecraft:gui/sprites/hud/experience_bar_progress", "lift"),
+    _C + "enchanting_table/enchantment_slot": "framed",
+    _C + "enchanting_table/enchantment_slot_highlighted": ("lit", _C + "enchanting_table/enchantment_slot"),
+    _C + "enchanting_table/enchantment_slot_disabled": ("dim", _C + "enchanting_table/enchantment_slot"),
+    **{_C + f"enchanting_table/level_{n}{state}": "mark" for n in (1, 2, 3) for state in ("", "_disabled")},
+    **{_C + f"{screen}/scroller": "copper" for screen in ("loom", "stonecutter", "villager", "creative_inventory")},
+    **{_C + f"{screen}/scroller_disabled": ("dim", _C + f"{screen}/scroller")
+       for screen in ("loom", "stonecutter", "villager", "creative_inventory")},
+    **{_C + f"creative_inventory/tab_{side}_{state}_{n}": "framed"
+       for side in ("top", "bottom") for state in ("selected", "unselected") for n in range(1, 8)},
+    "minecraft:gui/sprites/gamemode_switcher/slot": "copper", "minecraft:gui/sprites/gamemode_switcher/selection": "mark",
+    _W + "checkbox": "inset", _W + "checkbox_selected": "inset",
+    _W + "checkbox_highlighted": ("lit", _W + "checkbox"),
+    _W + "checkbox_selected_highlighted": ("lit", _W + "checkbox_selected"),
+    _W + "cross_button": "copper", _W + "cross_button_highlighted": ("lit", _W + "cross_button"),
+    **{_W + f"{lock}_button": "copper" for lock in ("locked", "unlocked")},
+    **{_W + f"{lock}_button_highlighted": ("lit", _W + f"{lock}_button") for lock in ("locked", "unlocked")},
+    **{_W + f"{lock}_button_disabled": ("dim", _W + f"{lock}_button") for lock in ("locked", "unlocked")},
+    _W + "page_backward": "mark", _W + "page_forward": "mark",
+    _W + "page_backward_highlighted": ("lit", _W + "page_backward"),
+    _W + "page_forward_highlighted": ("lit", _W + "page_forward"),
+    _W + "scroller": "copper", _W + "scroller_background": "inset",
+    _W + "slider_handle": "copper", _W + "slider_handle_highlighted": ("lit", _W + "slider_handle"),
+    _W + "slot_frame": "copper",
+    _W + "tab": "inset", _W + "tab_selected": "inset", _W + "tab_highlighted": ("lit", _W + "tab"),
+    _W + "tab_selected_highlighted": ("lit", _W + "tab_selected"),
+    _W + "text_field": "inset", _W + "text_field_highlighted": ("lit", _W + "text_field"),
+    _CU + "button": "copper", _CU + "button_small": "copper", _CU + "cosmetic_off": "copper",
+    _CU + "cosmetic_on": "copper",
+    **{_CU + f"{name}_highlighted": ("lit", _CU + name) for name in ("button", "button_small", "cosmetic_off", "cosmetic_on")},
+    _CU + "inventory": "framed",
+    "invtweaks:gui/button_sprites": "copper",
+    _R + "button": "copper", _R + "button_highlighted": ("lit", _R + "button"),
+    **{_R + f"{kind}_overlay": "copper" for kind in ("crafting", "furnace")},
+    **{_R + f"{kind}_overlay_highlighted": ("lit", _R + f"{kind}_overlay") for kind in ("crafting", "furnace")},
+    **{_R + f"{kind}_overlay_disabled": ("warn", _R + f"{kind}_overlay") for kind in ("crafting", "furnace")},
+    **{_R + f"{kind}_overlay_disabled_highlighted": ("lit", _R + f"{kind}_overlay_disabled")
+       for kind in ("crafting", "furnace")},
+    **{_R + f"{kind}filter_{state}": "plate" for kind in ("", "furnace_") for state in ("enabled", "disabled")},
+    **{_R + f"{kind}filter_{state}_highlighted": ("lit", _R + f"{kind}filter_{state}")
+       for kind in ("", "furnace_") for state in ("enabled", "disabled")},
+    _R + "overlay_recipe": "framed", _R + "tab": "framed", _R + "tab_selected": "framed",
+    _R + "page_backward": "mark", _R + "page_forward": "mark",
+    _R + "page_backward_highlighted": ("lit", _R + "page_backward"),
+    _R + "page_forward_highlighted": ("lit", _R + "page_forward"),
+    **{_R + f"slot_{many}{state}": "copper" for many in ("", "many_") for state in ("craftable", "uncraftable")},
+    _A + "box_obtained": "keep", _A + "box_unobtained": "plate", _A + "title_box": "inset",
+    **{_A + f"{kind}_frame_obtained": "keep" for kind in ("challenge", "goal", "task")},
+    **{_A + f"{kind}_frame_unobtained": "copper" for kind in ("challenge", "goal", "task")},
+    **{_A + f"tab_{side}_{place}{state}": "framed" for side, places in (
+        ("above", ("left", "middle", "right")), ("below", ("left", "middle", "right")),
+        ("left", ("top", "middle", "bottom")), ("right", ("top", "middle", "bottom")))
+       for place in places for state in ("", "_selected")},
+}
+# Sheets whose slots get the pack's socket after their retint (Curios's slot column).
+SOCKETED = {_CU + "inventory"}
+
 # Create's own menu (the Create button on the title screen) draws its own cube panorama with the game's renderer;
 # it takes the pack's title panorama, painted once as a 360-degree view (plans/menu-panorama.json).
 PANORAMA_TWINS = {f"create:gui/title/background/panorama_{n}": f"minecraft:gui/title/background/panorama_{n}"
                   for n in range(6)}
+# The advancement tabs' backgrounds are copies of block textures (checked pixel for pixel, Dec 26); they take the
+# pack's painted blocks.
+PANORAMA_TWINS.update({f"minecraft:gui/advancements/backgrounds/{tab}": f"minecraft:block/{block}" for tab, block in (
+    ("adventure", "sandstone_top"), ("end", "end_stone"), ("husbandry", "farmland"), ("nether", "netherrack"),
+    ("stone", "stone"))})
 # The game's atlas stitcher silently leaves out a sprite wider than the atlas is when it next grows downward, and
 # draws the missing-texture check in its place (guides.atlas_drops): the pilot's 4x hotbar met it on Dec 25. A
 # clear sprite wider and taller than any other GUI sprite is stitched first, so the atlas is that wide from the start
@@ -2436,7 +2548,8 @@ def interface_pass(out, sources, size, library=None):
     full ones by the game's own half shapes; the furnaces' flame and arrow are cut from the built screen
     (guides.progress_overlay), so their opaque boxes match the panel; nine-slice widgets get a middle that repeats
     and the pack's own borders, and their highlighted and disabled states are made from the plain one; Create's menu
-    panorama is the pack's own. Returns how many files it wrote."""
+    panorama is the pack's own; the small sprites of the game and the mods are retinted into the pack's materials
+    (sprites_pass). Returns how many files it wrote."""
     out = Path(out)
     library = library or canvas.Library()
     where = lambda resource: out / Sources.entry(resource)
@@ -2465,7 +2578,8 @@ def interface_pass(out, sources, size, library=None):
     for target, screen in INTERFACE_PROGRESS.items():
         if not where(screen).is_file() or not sources.has(target):
             continue
-        made = guides.progress_overlay(Image.open(where(screen)), sources.image(screen), sources.image(target))
+        made = guides.progress_overlay(Image.open(where(screen)), sources.image(screen), sources.image(target),
+                                       OVERLAY_PLACES.get(target))
         if made is not None:
             where(target).parent.mkdir(parents=True, exist_ok=True)
             made.save(where(target))
@@ -2474,8 +2588,13 @@ def interface_pass(out, sources, size, library=None):
     for resource, border in NINE_SLICE.items():
         if not where(resource).is_file():
             continue
-        image = tile_middle(Image.open(where(resource)), round(border["left"] * scale), round(border["right"] * scale),
-                            keep=max(2, round(1.5 * scale)))
+        left, right = round(border["left"] * scale), round(border["right"] * scale)
+        image = tile_middle(Image.open(where(resource)), left, right, keep=max(2, round(1.5 * scale)))
+        if library.master_path(resource).is_file():
+            master = Image.open(library.master_path(resource))
+            across = sources.image(resource).width
+            rivets = guides.find_rivets(master, across, border["left"], border["right"]) if resource in RIVETED else ()
+            image = guides.assemble_widget(image, left, right, scale, guides.widget_outline(master, across), rivets)
         image.save(where(resource))
         Path(str(where(resource)) + ".mcmeta").write_text(json.dumps(nine_slice_meta(resource, border, sources),
                                                                      indent=2) + "\n", encoding="utf-8")
@@ -2498,6 +2617,82 @@ def interface_pass(out, sources, size, library=None):
         meta = Path(str(where(base)) + ".mcmeta")
         if meta.is_file():
             Path(str(where(target)) + ".mcmeta").write_text(meta.read_text(encoding="utf-8"), encoding="utf-8")
+        written += 1
+    if panel.is_file() and socket.is_file() and library.master_path(NINE_SLICE_BUTTON).is_file():
+        written += sprites_pass(out, sources, size, library, pieces, socket_image)
+    return written
+
+
+NINE_SLICE_BUTTON = "minecraft:gui/sprites/widget/button"
+
+
+def sprite_materials(library, pieces, socket):
+    """The painted materials the retinted sprites are drawn in (canvas_sprites.Materials), each at 4 pixels to a GUI
+    pixel, the scale they are painted at in a 64x edition: copper from the button's middle, oak from the panel's
+    board, walnut from the socket's floor."""
+    button = Image.open(library.master_path(NINE_SLICE_BUTTON)).convert("RGB")
+    k = 4 * 20 / button.height
+    copper = button.crop((int(button.width * .2), int(button.height * .3), int(button.width * .8), int(button.height * .7)))
+    copper = copper.resize((max(8, round(copper.width * k)), max(8, round(copper.height * k))), Image.LANCZOS)
+    board = pieces["board"]
+    board = board.resize((max(8, round(board.width * 4 / pieces["texel"])), max(8, round(board.height * 4 / pieces["texel"]))),
+                         Image.LANCZOS)
+    return canvas_sprites.Materials(copper, board, guides.walnut_floor(socket, 128, 128, 4))
+
+
+def sprites_pass(out, sources, size, library, pieces, socket):
+    """The small interface sprites of INTERFACE_SPRITES, in the pack's materials (canvas_sprites); each keeps the
+    game's .mcmeta (its nine-slice borders are in GUI pixels, whatever the texture's size). A sprite with a painted
+    master of its own is left to it. Returns how many were written."""
+    scale = size / 16
+    if scale < 2:
+        return 0  # a 16x edition keeps the game's pixel sprites, which suit it
+    out = Path(out)
+    where = lambda resource: out / Sources.entry(resource)
+    materials = sprite_materials(library, pieces, socket)
+    made = {}
+
+    def make(resource):
+        if resource in made:
+            return made[resource]
+        role = INTERFACE_SPRITES[resource]
+        game = sources.image(resource)
+        if isinstance(role, tuple) and role[0] in ("lit", "dim"):
+            plain = make(role[1])
+            image = None if plain is None else (guides.lit_widget(plain, scale) if role[0] == "lit"
+                                                else guides.dim_widget(plain))
+        elif isinstance(role, tuple) and role[0] == "warn":
+            plain = make(role[1])
+            image = None if plain is None else canvas_sprites.warn(plain)
+        elif isinstance(role, tuple):  # a bar cut from the HUD's
+            hud = where(role[1])
+            image = None
+            if hud.is_file():
+                image = canvas_sprites.bar_from(Image.open(hud), game.width)
+                image = canvas_sprites.lighter(image) if len(role) > 2 else image
+        elif role == "hint":
+            image = canvas_sprites.slot_hint(game, socket, scale, materials)
+        elif role == "slots":
+            image = canvas_sprites.slot_sheet(game, socket, scale)
+        else:
+            image = canvas_sprites.retint(game, role, materials, scale)
+            if resource in SOCKETED:
+                image = guides.lock_screen(image, game, socket)
+        made[resource] = image
+        return image
+
+    written = 0
+    for resource in INTERFACE_SPRITES:
+        if not sources.has(resource) or library.master_path(resource).is_file():
+            continue
+        image = make(resource)
+        if image is None:
+            continue
+        where(resource).parent.mkdir(parents=True, exist_ok=True)
+        image.save(where(resource))
+        meta = sources.read(resource, ".mcmeta")
+        if meta is not None:
+            Path(str(where(resource)) + ".mcmeta").write_bytes(meta)
         written += 1
     return written
 

@@ -293,7 +293,14 @@ Lumina asked for this lesson on #504 (comment 8079611676); it was also copied to
   - `guides.compose_screen` measures the game's screen and builds it: slots from `find_slots`, black windows, and the marks (arrows, flame).
   - It lays planks, lines the panel with the frame (one scale, corners once, strips repeated), puts a bezel around each window, inlays the marks and stamps the socket on every slot.
   - Progress overlays are cut from the built screen. Half icons are cut from the full ones.
-  - Buttons keep their rivets on fixed caps (`NINE_SLICE`), and the bare middle is evened so it repeats (`tile_middle`).
+  - Buttons and sliders are one surface (`assemble_widget`, Dec 26). The repeating middle runs under the caps, and the
+    caps keep only their frame and rivets. The matte round the cut corners is clear, because the owner saw both the
+    seam and the matte.
+  - Recesses (the villager's list, the loom's grid, scroll tracks) are sunken walnut, found as a screen's flat grounds
+    (`screen_grounds`), not taken from one panel colour.
+  - Small sprites are retinted, not painted (`art/canvas_sprites.py`, `INTERFACE_SPRITES`). Each keeps the game's
+    shape and light levels, and its greys move onto copper, oak or walnut with the painted grain. Coloured marks
+    keep their colour. Highlighted and disabled states are made from the plain sprite.
 - **The negative-space guide** (Lumina, comment 8079530729) is still the right tool for one-off decoration. It is a per-screen guide from the same layout, reserving sockets, labels, arrows, the full travel of progress bars and the viewport, with quiet wood under all of them. Moving a slot never needs a repaint.
 - **Checks.** In McBotty: items in corner slots, readable labels, hover highlights, and progress at empty, partial and full. Resized buttons at narrow and wide widths, for clipped hardware or repeated seams.
 - **Atlas.** The pack also checks the GUI atlas, which can silently drop a sprite (`guides.atlas_drops`, `ATLAS_ANCHOR`).

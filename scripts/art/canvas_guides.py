@@ -1566,12 +1566,13 @@ def overlay_place(screen, overlay, least=0.3):
     return (int(x), int(y)) if score[y, x] >= least else None
 
 
-def progress_overlay(ours, game_screen, game_overlay):
+def progress_overlay(ours, game_screen, game_overlay, place=None):
     """The pack's own version of a progress sprite drawn over a screen (the furnace's flame and arrow): cut from the
     painted screen OURS where the game's overlay matches its screen, so its box blends into the painted panel, and
     lit where the overlay differs (the burning flame, the filled arrow): there the painted screen takes the game
-    overlay's colours with its own light and shade (texel_colour). None when the overlay's place isn't found."""
-    place = overlay_place(game_screen, game_overlay)
+    overlay's colours with its own light and shade (texel_colour). PLACE, where the game draws it, is found
+    (overlay_place) unless given: a bar drawn over an empty gauge matches nothing there. None when it isn't found."""
+    place = place or overlay_place(game_screen, game_overlay)
     if place is None:
         return None
     x, y = place
@@ -1591,13 +1592,129 @@ def progress_overlay(ours, game_screen, game_overlay):
 
 def lit_widget(image, scale, lift=0.16, rim=(255, 236, 196)):
     """A widget's highlighted state from its painted plain state: a little lighter, with a one-GUI-pixel (SCALE
-    image pixels) warm rim round its edge, as the game outlines the button under the mouse."""
+    image pixels) warm rim round its edge, as the game outlines the button under the mouse. The rim follows the
+    widget's own outline (its alpha), so a button with cut corners is lit along its cuts, not round a rectangle."""
     rgba = np.asarray(image.convert("RGBA"), dtype=np.float64).copy()
     rgba[..., :3] = rgba[..., :3] + (255 - rgba[..., :3]) * lift
     edge = max(1, int(round(scale)))
-    for part in (np.s_[:edge, :], np.s_[-edge:, :], np.s_[:, :edge], np.s_[:, -edge:]):
-        rgba[part][..., :3] = rim
+    alpha = image.convert("RGBA").getchannel("A")
+    solid = np.pad(np.asarray(alpha) >= 128, edge, constant_values=False)
+    h, w = rgba.shape[:2]
+    inner = np.ones((h, w), bool)
+    for dy in range(-edge, edge + 1):
+        for dx in range(-edge, edge + 1):
+            inner &= solid[edge + dy:edge + dy + h, edge + dx:edge + dx + w]
+    rgba[(np.asarray(alpha) > 0) & ~inner, :3] = rim
     return Image.fromarray(np.clip(np.rint(rgba), 0, 255).astype(np.uint8), "RGBA")
+
+
+def widget_outline(painted, gui_width, dark=55):
+    """Where a painted widget's dark outline runs, in GUI pixels, for a frame with cut corners painted on a matte (the
+    button, the slider): {"inset": {"left": u, "right": u}, "chamfer": {"tl": c, ...}}. The outline's outer edge stands
+    INSET in from each end, and each corner is cut where u + v < its CHAMFER, u counted in from the end and v down
+    from the top or up from the bottom. Measured on the master (GUI_WIDTH GUI pixels across), so every edition is cut
+    alike: each row's first dark pixel within 6 GUI pixels of the end, the middle rows giving the inset and the rows
+    in the cut its line."""
+    lum = np.asarray(painted.convert("RGB"), dtype=np.float64).mean(-1)
+    h, w = lum.shape
+    t = w / gui_width
+    reach = int(6 * t)
+    insets, chamfers = {"left": [], "right": []}, {}
+    for name, img in (("tl", lum), ("tr", lum[:, ::-1]), ("bl", lum[::-1]), ("br", lum[::-1, ::-1])):
+        dark_rows = img[:, :reach] < dark
+        u = np.where(dark_rows.any(1), np.argmax(dark_rows, 1), -1) / t
+        v = np.arange(h) / t
+        straight = u[int(h * .3):int(h * .5)]
+        inset = float(np.median(straight[straight >= 0])) if (straight >= 0).any() else 0.0
+        zone = (v >= 0.3) & (v <= 2.5) & (u > inset + 0.3)
+        chamfers[name] = float(np.median((u + v)[zone])) if zone.any() else inset
+        insets["left" if name[1] == "l" else "right"].append(inset)
+    return {"inset": {side: float(np.mean(values)) for side, values in insets.items()}, "chamfer": chamfers}
+
+
+def find_rivets(painted, gui_width, left, right, rim=4.0):
+    """The rivets painted on a widget's two end caps (LEFT and RIGHT GUI pixels wide), each as (u, v, radius) in GUI
+    pixels, u in from its own end: the circle whose rim is darkest against its bright dome, searched past the
+    frame's RIM and round the middle height. Measured on the master (GUI_WIDTH GUI pixels across)."""
+    lum = np.asarray(painted.convert("RGB"), dtype=np.float64).mean(-1)
+    h, w = lum.shape
+    t = w / gui_width
+    gh = h / t
+    angles = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+    found = []
+    for img, cap in ((lum, left), (lum[:, ::-1], right)):
+        def ring(cu, cv, r):
+            xs = np.clip(((cu + r * np.cos(angles)) * t).astype(int), 0, w - 1)
+            ys = np.clip(((cv + r * np.sin(angles)) * t).astype(int), 0, h - 1)
+            return img[ys, xs].mean()
+        best = None
+        for cu in np.arange(rim + 1.5, cap - 1.0, 0.25):
+            for cv in np.arange(gh / 2 - 2.5, gh / 2 + 2.51, 0.25):
+                for r in np.arange(1.5, min(4.0, cap - cu, gh / 2) + 0.01, 0.25):
+                    score = ring(cu, cv, r * 0.45) - ring(cu, cv, r)
+                    if best is None or score > best[0]:
+                        best = (score, float(cu), float(cv), float(r))
+        if best is not None and best[0] > 25:
+            found.append(best[1:])
+        else:
+            found.append(None)
+    return found
+
+
+def _smooth(x, fade):
+    """0 below 0, 1 past FADE, a smoothstep between."""
+    s = np.clip(x / fade, 0, 1)
+    return s * s * (3 - 2 * s)
+
+
+def assemble_widget(image, left, right, scale, outline, rivets=(), rim=4.0, top=3.75, fade=0.5):
+    """A nine-slice widget (the button, the slider) rebuilt so its caps and middle are one surface: the owner saw the
+    seam where the painted end caps met the repeating middle, and the matte painted round its cut corners (Dec 26).
+    The middle (LEFT and RIGHT image pixels in from the ends) is made to repeat (canvas.seamless_x) and laid over the
+    whole widget, in phase with where the game repeats it, so the caps share its background; from the painting the
+    caps keep only their frame, the outline to RIM GUI pixels in (widget_outline), cut from the top and bottom rails
+    along the frame's mitre (from the outer cut to the inner corner, TOP GUI pixels down), and their RIVETS
+    (find_rivets), each set on a soft shadow. Outside the outline, the corners and the ends, is clear. SCALE is the
+    image's pixels to a GUI pixel."""
+    from art import canvas
+    painted = np.asarray(image.convert("RGB"), dtype=np.float64)
+    h, w = painted.shape[:2]
+    tile = canvas.seamless_x(image.convert("RGB").crop((left, 0, w - right, h)))
+    out = np.asarray(_tile_to(tile, w, h, offset=(-left) % tile.width), dtype=np.float64).copy()
+    def coords(sub=1):
+        ys, xs = np.mgrid[0:h * sub, 0:w * sub]
+        x, y = (xs + 0.5) / sub, (ys + 0.5) / sub
+        leftside, topside = x < w / 2, y < h / 2
+        u = np.where(leftside, x, w - x) / scale
+        v = np.where(topside, y, h - y) / scale
+        inset = np.where(leftside, outline["inset"]["left"], outline["inset"]["right"])
+        chamfer = np.select([topside & leftside, topside & ~leftside, ~topside & leftside],
+                            [outline["chamfer"]["tl"], outline["chamfer"]["tr"], outline["chamfer"]["bl"]],
+                            outline["chamfer"]["br"])
+        return u, v, inset, chamfer
+    u, v, inset, chamfer = coords()
+    inside = np.minimum(u - inset, (u + v - chamfer) / np.sqrt(2))
+    mitre = chamfer + v * (rim * np.sqrt(2) - top) / top
+    keep = _smooth(rim + fade - inside, fade) * _smooth(mitre + fade / 2 - u, fade)
+    out = out * (1 - keep[..., None]) + painted * keep[..., None]
+    yy, xx = np.mgrid[0:h, 0:w]
+    for side, rivet in zip(("left", "right"), rivets):
+        if rivet is None:
+            continue
+        cu, cv, r = rivet
+        cx = cu * scale if side == "left" else w - cu * scale
+        cy = cv * scale
+        far = np.hypot(xx + 0.5 - cx - 0.3 * scale, yy + 0.5 - cy - 0.45 * scale) / scale
+        out *= 1 - 0.45 * _smooth(r + 0.6 - far, 0.8)[..., None]
+        near = np.hypot(xx + 0.5 - cx, yy + 0.5 - cy) / scale
+        take = _smooth(r + 0.3 - near, 0.3)[..., None]
+        out = out * (1 - take) + painted * take
+    sub = 4
+    su, sv, sinset, schamfer = coords(sub)
+    cover = ((su >= sinset) & (su + sv >= schamfer)).reshape(h, sub, w, sub).mean(axis=(1, 3))
+    out[cover < 1] *= 0.35  # an edge pixel the outline only partly covers takes the outline's dark, not the matte
+    rgba = np.dstack([np.clip(np.rint(out), 0, 255), np.rint(cover * 255)]).astype(np.uint8)
+    return Image.fromarray(rgba, "RGBA")
 
 
 def dim_widget(image, grey=0.6, dark=0.45):
@@ -1736,17 +1853,52 @@ def _inlay_colour(lum):
     return np.stack([np.interp(lum, stops, colours[:, c]) for c in range(3)], axis=-1)
 
 
+def screen_grounds(game, slots, least=200, side=10, fill=0.7):
+    """The flat grounds of a game screen: (panel colour, recesses). A ground is a connected area of one colour,
+    outside the slots, at least LEAST texels, SIDE texels each way and filling FILL of its box (so an arrow or a flame
+    is not one; the panel, round its slots, needn't be). The panel colour is the largest light ground's (or the largest ground's on a dark screen such as the
+    gamemode switcher); every other ground of another colour, pure black windows aside, is a recess, as
+    [(mask, rgb)]: the villager's trade list, the loom's and stonecutter's grids, the beacon's effect panels, the
+    enchanting options, the scrollbar tracks. Taking one panel colour for the whole screen read the beacon's two dark
+    panels, larger together than its light one, as its panel (Dec 26)."""
+    rgba = np.asarray(game.convert("RGBA")).astype(np.int32)
+    free = rgba[..., 3] > 0
+    for x0, y0, x1, y1 in slots:
+        free[y0:y1, x0:x1] = False
+    key = (rgba[..., 0] << 16) | (rgba[..., 1] << 8) | rgba[..., 2]
+    grounds = []
+    for colour in np.unique(key[free]):
+        mask = free & (key == colour)
+        if mask.sum() < least:
+            continue
+        labels, count = _components(mask)
+        for n in range(1, count + 1):
+            part = labels == n
+            area = int(part.sum())
+            if area < least:
+                continue
+            ys, xs = np.nonzero(part)
+            w, h = xs.max() - xs.min() + 1, ys.max() - ys.min() + 1
+            boxy = min(w, h) >= side and area >= fill * w * h  # a recess is boxy; the panel, round its slots, isn't
+            grounds.append((area, part, np.array([colour >> 16, (colour >> 8) & 255, colour & 255]), boxy))
+    if not grounds:
+        opaque = (rgba[..., 3] == 255) & free
+        colours, counts = np.unique(rgba[opaque][:, :3], axis=0, return_counts=True)
+        return colours[int(np.argmax(counts))], []
+    light = [g for g in grounds if g[2].mean() >= 128]
+    panel = max(light or grounds, key=lambda g: g[0])[2]
+    recesses = [(part, rgb) for _, part, rgb, boxy in grounds
+                if boxy and np.abs(rgb - panel).sum() > 12 and not (rgb.max() == 0 and (rgba[part][:, 3] == 255).all())]
+    return panel, recesses
+
+
 def screen_marks(game, slots, frame):
-    """The marks the game draws on a screen's panel (arrows, flames, bars, text boxes), as a mask at the game's size:
-    texels inside the panel's FRAME-texel border unlike its panel colour, outside its slots and black windows and a
-    texel round them."""
+    """The marks the game draws on a screen's panel (arrows, flames, bars, text boxes), as a mask at the game's size,
+    with the panel colour and the recesses (screen_grounds): texels inside the panel's FRAME-texel border unlike its
+    panel colour and outside its recesses, its slots and black windows and a texel round them."""
     rgba = np.asarray(game.convert("RGBA")).astype(np.int16)
     opaque = rgba[..., 3] == 255
-    outside = opaque.copy()
-    for x0, y0, x1, y1 in slots:
-        outside[y0:y1, x0:x1] = False
-    colours, counts = np.unique(rgba[outside][:, :3], axis=0, return_counts=True)
-    panel = colours[int(np.argmax(counts))]
+    panel, recesses = screen_grounds(game, slots)
     inside = opaque.copy()
     padded = np.pad(opaque, frame, constant_values=False)
     h, w = opaque.shape
@@ -1754,19 +1906,42 @@ def screen_marks(game, slots, frame):
         for dx in (-frame, 0, frame):
             inside &= padded[frame + dy:frame + dy + h, frame + dx:frame + dx + w]
     marks = inside & (np.abs(rgba[..., :3] - panel).sum(-1) > 12)
+    for part, _ in recesses:
+        marks &= ~part
     taken = np.zeros_like(marks)
     for x0, y0, x1, y1 in slots:
         taken[max(0, y0 - 1):y1 + 1, max(0, x0 - 1):x1 + 1] = True
     window = black_windows(game)
     grown = window.copy()
     grown[1:] |= window[:-1]; grown[:-1] |= window[1:]; grown[:, 1:] |= window[:, :-1]; grown[:, :-1] |= window[:, 1:]
-    return marks & ~taken & ~grown, panel
+    return marks & ~taken & ~grown, panel, recesses
+
+
+def walnut_floor(socket, width, height, scale, grain=2.0):
+    """The painted socket's plain floor (its middle 40%) made to repeat both ways and tiled over WIDTH by HEIGHT
+    pixels: the pack's sunken walnut, for recesses and dark panels. Its grain is GRAIN times as coarse as in a slot
+    (an 18-GUI-pixel socket at SCALE pixels to a GUI pixel), so a wide recess doesn't repeat it in a fine grid."""
+    from art import canvas
+    s = socket.convert("RGB")
+    floor = s.crop((int(s.width * .3), int(s.height * .3), int(s.width * .7), int(s.height * .7)))
+    size = max(16, round(floor.width * 18 * scale / s.width * grain))
+    floor = floor.resize((size, size), Image.LANCZOS)
+    floor = canvas.seamless_x(floor)
+    floor = canvas.seamless_x(floor.transpose(Image.ROTATE_90)).transpose(Image.ROTATE_270)
+    return _tile_to(floor, width, height)
+
+
+def _walnut_tone(rgb):
+    """How bright a recess's walnut is, from its game colour: the game's darker recesses stay darker."""
+    return float(np.clip(0.35 + np.mean(rgb) / 255, 0.45, 1.2))
 
 
 def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
     """A screen built from the pack's own pieces on the game's exact layout (the interface pilot, Dec 25): the
     painted board (panel_pieces) fills the panel, the painted copper frame lines its edge FRAME GUI pixels wide,
-    (its widest side), each black window keeps its size inside a BEZEL-pixel frame, the game's marks are inlaid in the pack's walnut and
+    (its widest side), each black window keeps its size inside a BEZEL-pixel frame, each recess (screen_grounds) is
+    sunken walnut (walnut_floor), a dark see-through panel (the gamemode switcher) is walnut in a slim solid BEZEL
+    frame, the game's marks are inlaid in the pack's walnut and
     brass (screen_marks, INLAY) with their outlines smoothed, and every slot gets the pack's painted socket
     (lock_screen). SIZE is the pack's pixels per 16 game pixels. Painting a screen whole cannot hold the game's
     geometry to a pixel; this does, on every screen alike."""
@@ -1778,9 +1953,22 @@ def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
     if bbox is None:
         return out
     box = tuple(round(v * scale) for v in bbox)
-    out.paste(plank_board(pieces, box[2] - box[0], box[3] - box[1], scale), box[:2])
     slots = find_slots(game)
-    marks, panel = screen_marks(game, slots, int(np.ceil(frame)))
+    marks, panel, recesses = screen_marks(game, slots, int(np.ceil(frame)))
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    dark = np.mean(panel) < 0.4 * 255
+    if dark:  # a dark panel (the gamemode switcher): walnut throughout, the game's alpha kept
+        floor = np.asarray(walnut_floor(socket, bw, bh, scale), dtype=np.float64) * _walnut_tone(panel)
+        out.paste(Image.fromarray(np.clip(floor, 0, 255).astype(np.uint8), "RGB"), box[:2])
+    else:
+        out.paste(plank_board(pieces, bw, bh, scale), box[:2])
+    if recesses:
+        floor = np.asarray(walnut_floor(socket, width, height, scale), dtype=np.float64)
+        base = np.asarray(out, dtype=np.float64)
+        for part, rgb in recesses:
+            big = np.asarray(Image.fromarray(part.astype(np.uint8) * 255).resize((width, height), Image.NEAREST)) > 0
+            base[big, :3] = np.clip(floor[big] * _walnut_tone(rgb), 0, 255)
+        out = Image.fromarray(base.astype(np.uint8), "RGBA")
     if marks.any():
         g = np.asarray(game.convert("RGB"), dtype=np.float64).mean(-1) / 255
         colour = _inlay_colour(g)
@@ -1796,7 +1984,8 @@ def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
         grain = np.clip(lum / np.maximum(blurred, 1), 0.8, 1.2)
         base[mask, :3] = np.clip(big * grain, 0, 255)[mask]
         out = Image.fromarray(base.astype(np.uint8), "RGBA")
-    draw_frame(out, box, pieces, max(2, round(frame * scale)))
+    rim = max(2, round((bezel if dark else frame) * scale))
+    draw_frame(out, box, pieces, rim)
     window = black_windows(game)
     if window.any():
         ys, xs = np.nonzero(window)
@@ -1805,6 +1994,15 @@ def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
     out = lock_screen(out, game, socket, slots)
     rgba = np.asarray(out).copy()
     rgba[..., 3] = np.asarray(alpha.resize((width, height), Image.NEAREST))
+    if not dark:  # a light screen's partly clear texels are the game's shadow (the advancements window's inner edge)
+        game_rgb = np.asarray(game.convert("RGB").resize((width, height), Image.NEAREST))
+        shade = (rgba[..., 3] > 0) & (rgba[..., 3] < 255)
+        rgba[shade, :3] = game_rgb[shade]
+    if dark:  # its frame is solid round the see-through walnut, and slim: the switcher's icons sit 2.5 pixels in
+        ring = np.zeros((height, width), bool)
+        ring[box[1]:box[3], box[0]:box[2]] = True
+        ring[box[1] + rim:box[3] - rim, box[0] + rim:box[2] - rim] = False
+        rgba[ring & (rgba[..., 3] > 0), 3] = 255
     return Image.fromarray(rgba, "RGBA")
 
 

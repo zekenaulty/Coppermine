@@ -116,6 +116,59 @@ class FontTest(unittest.TestCase):
         self.assertIsNone(sheet.crop((self.side, 0, 2 * self.side, 2 * self.side)).getchannel("A").getbbox())
 
 
+class SpritesTest(unittest.TestCase):
+    """The game's small interface sprites retinted into the pack's materials (canvas_sprites, Dec 26)."""
+
+    def materials(self):
+        from art import canvas_sprites
+        swatch = lambda colour: Image.new("RGB", (32, 32), colour)
+        return canvas_sprites.Materials(swatch((180, 100, 55)), swatch((220, 150, 80)), swatch((100, 55, 34)))
+
+    def test_scale2x_rounds_a_diagonal_and_keeps_straight_edges(self):
+        import numpy as np
+        from art import canvas_sprites
+        a = np.zeros((3, 3, 1), np.int64)
+        a[0, 1] = a[1, 0] = 1  # the pixel at (1, 1) has like neighbours above and to its left
+        big = canvas_sprites.scale2x(a)[..., 0]
+        self.assertEqual(big.shape, (6, 6))
+        self.assertEqual(big[2, 2], 1)  # its top-left quarter takes their value
+        self.assertEqual(big[2:4, 2:4].sum(), 1)  # and only that quarter
+        flat = np.zeros((4, 4, 1), np.int64)
+        flat[:, :2] = 1  # a straight edge
+        self.assertTrue((canvas_sprites.scale2x(flat)[..., 0] == flat[..., 0].repeat(2, 0).repeat(2, 1)).all())
+
+    def test_retint_moves_greys_onto_materials_and_keeps_colours(self):
+        import numpy as np
+        from art import canvas_sprites
+        game = np.zeros((10, 10, 4), np.uint8)
+        game[..., 3] = 255
+        game[..., :3] = 139  # the game's button grey
+        game[4:6, 4:6, :3] = (200, 20, 20)  # a red mark
+        game[:2, :2, 3] = 0  # a clear corner (Scale2x rounds a one-pixel notch, as it should)
+        out = np.asarray(canvas_sprites.retint(Image.fromarray(game), "copper", self.materials(), 4)).astype(int)
+        self.assertEqual(out.shape, (40, 40, 4))
+        self.assertTrue(abs(out[30, 30, :3] - (180, 100, 55)).max() <= 2)  # copper at the button grey
+        self.assertTrue((out[18, 18, :3] == (200, 20, 20)).all())  # the red mark kept
+        self.assertTrue((out[:4, :4, 3] == 0).all() and out[8, 8, 3] == 255)  # alpha kept
+        field = np.zeros((6, 6, 4), np.uint8)
+        field[..., 3] = 255
+        field[0, :, :3] = 160  # a light border over a black field
+        inset = np.asarray(canvas_sprites.retint(Image.fromarray(field), "inset", self.materials(), 2)).astype(int)
+        self.assertGreater(inset[8, 8, :3].mean(), 30)  # the black field is walnut, not a hole
+        self.assertGreater(inset[0, 0, 0], inset[0, 0, 2] + 60)  # the border copper
+
+    def test_a_slot_hint_is_the_socket_with_the_hint_inlaid(self):
+        import numpy as np
+        from art import canvas_sprites
+        hint = np.full((16, 16, 4), (139, 139, 139, 255), np.uint8)
+        hint[4:12, 6:10, :3] = 100  # a darker silhouette
+        socket = Image.new("RGBA", (72, 72), (60, 40, 25, 255))
+        out = np.asarray(canvas_sprites.slot_hint(Image.fromarray(hint), socket, 4, self.materials())).astype(int)
+        self.assertEqual(out.shape, (64, 64, 4))
+        self.assertTrue((out[2, 2, :3] == (60, 40, 25)).all())  # the socket's floor
+        self.assertTrue(abs(out[30, 30, :3] - (60, 40, 25)).max() > 20)  # with the hint inlaid
+
+
 class TintTest(unittest.TestCase):
     def test_nearly_grey_vanilla_foliage_with_a_tintindex_is_painted_grey(self):
         noisy = Image.new("RGBA", (16, 16), (120, 122, 119, 255))  # the game's leaves carry a few levels of colour
@@ -1469,6 +1522,73 @@ class PlanTest(unittest.TestCase):
         lit = np.asarray(guides.lit_widget(Image.fromarray(bar), 4)).astype(int)
         self.assertTrue((lit[:4, :, :3] == (255, 236, 196)).all() and lit[40, 400, 0] >= bar[40, 400, 0])
         self.assertLess(np.asarray(guides.dim_widget(Image.fromarray(bar)))[40, 700, 0], bar[40, 700, 0])
+
+    def test_recesses_and_the_panel_colour_come_from_the_screens_grounds(self):
+        # The beacon's two dark effect panels together outnumber its light panel; taking the screen's commonest colour
+        # as its panel made the dark panels wood and inlaid the light one as a mark (Dec 26).
+        import numpy as np
+        game = np.zeros((100, 100, 4), np.uint8)
+        game[2:98, 2:98] = (198, 198, 198, 255)
+        game[4:60, 4:48, :3] = game[4:60, 52:96, :3] = 33  # two dark recesses
+        game[70:90, 10:30, :3] = 0  # a pure black window, which stays a window
+        game[66:70, 60:70, :3] = 139  # a small mark, which is no recess
+        panel, recesses = guides.screen_grounds(Image.fromarray(game), [])
+        self.assertEqual(tuple(panel), (198, 198, 198))
+        self.assertEqual(sorted(tuple(rgb) for _, rgb in recesses), [(33, 33, 33), (33, 33, 33)])
+        painted = np.zeros((256, 256, 4), np.uint8)
+        painted[..., 3] = 255
+        painted[..., :3] = (205, 150, 90)
+        for band in (np.s_[:20, :], np.s_[-20:, :], np.s_[:, :20], np.s_[:, -20:]):
+            painted[band][..., :3] = (190, 100, 60)
+        painted[18:20, 18:238, :3] = painted[236:238, 18:238, :3] = 30
+        painted[18:238, 18:20, :3] = painted[18:238, 236:238, :3] = 30
+        pieces = guides.panel_pieces(Image.fromarray(painted), texel=4)
+        socket = Image.new("RGBA", (72, 72), (120, 80, 50, 255))
+        built = np.asarray(guides.compose_screen(Image.fromarray(game), pieces, 64, socket)).astype(int)
+        self.assertLess(built[60:200, 60:150, :3].max(), 90)  # sunken walnut, darker than the socket it comes from
+        self.assertGreater(built[340:380, 240:380, 0].mean(), 150)  # the light panel stays the board
+
+    def test_widgets_are_one_surface_with_clear_cut_corners(self):
+        # The owner saw the seam where a button's painted caps met its repeating middle, and the matte painted round
+        # its cut corners (Dec 26): the caps take the middle's background, keep their frame and rivets, and the
+        # corners and ends outside the outline are clear.
+        import numpy as np
+        t, rng = 8, np.random.default_rng(3)
+        w, h = 200 * t, 20 * t
+        ys, xs = np.mgrid[0:h, 0:w]
+        u = np.minimum(xs + .5, w - xs - .5) / t
+        v = np.minimum(ys + .5, h - ys - .5) / t
+        inside = np.minimum(u - 0.65, (u + v - 4) / np.sqrt(2))
+        img = np.zeros((h, w, 3), np.float64)
+        img[:] = (120, 80, 40)  # the matte
+        img[inside >= 0] = (190, 110, 60)  # the frame
+        img[(inside >= 0) & (inside < 0.25)] = 10  # its outline
+        middle = (inside >= 4.2) & (v >= 3.75)
+        img[middle & (u < 14)] = (30, 160, 120)  # verdigris painted on the caps
+        img[middle & (u >= 14)] = (200, 100, 50)
+        img[middle & (u >= 14)] += rng.integers(-6, 6, (int((middle & (u >= 14)).sum()), 1))
+        for cx in (9.25, 200 - 9.25):
+            d = np.hypot(xs / t - cx, ys / t - 10)
+            img[d < 3.2] = 10
+            img[d < 2.7] = 240
+        master = Image.fromarray(img.astype(np.uint8), "RGB")
+        outline = guides.widget_outline(master, 200)
+        self.assertTrue(all(abs(c - 4) < 0.35 for c in outline["chamfer"].values()), outline)
+        self.assertTrue(all(abs(i - 0.65) < 0.2 for i in outline["inset"].values()), outline)
+        rivets = guides.find_rivets(master, 200, 14, 14)
+        self.assertTrue(all(abs(r[0] - 9.25) < 0.6 and abs(r[1] - 10) < 0.6 and abs(r[2] - 3) < 0.6 for r in rivets),
+                        rivets)
+        edition = master.resize((800, 80), Image.LANCZOS)
+        built = np.asarray(guides.assemble_widget(edition, 56, 56, 4, outline, rivets)).astype(int)
+        self.assertTrue((built[0, :12, 3] == 0).all() and (built[79, -12:, 3] == 0).all())  # the cut corners
+        self.assertTrue((built[30:50, :2, 3] == 0).all() and (built[30:50, -2:, 3] == 0).all())  # the ends' matte
+        self.assertTrue((built[4:76, 20:780, 3] == 255).all())
+        cap = built[16:24, 50:54, :3].mean(axis=(0, 1))
+        self.assertTrue(abs(cap - (200, 100, 50)).max() < 25, cap)  # the cap has the middle's background
+        self.assertGreater(built[40, 37, :3].mean(), 180)  # and keeps its rivet
+        lit = np.asarray(guides.lit_widget(Image.fromarray(built.astype(np.uint8), "RGBA"), 4)).astype(int)
+        self.assertTrue((lit[40, 3:5, :3] == (255, 236, 196)).all())  # lit along the outline
+        self.assertTrue((lit[0, :12, 3] == 0).all())  # the corners stay clear
 
     def test_a_nose_painted_over_two_faces_moves_onto_the_front(self):
         import numpy as np

@@ -135,3 +135,77 @@ Test 12 (Dec 25) carried the pilot. In game:
 - The HUD showed the copper hotbar, brass selection frame, hearts, hunger, armour and experience bar.
 - The pause and title screens showed copper buttons with a rivet on each cap at every width, and the hovered one lit.
 - Coppermine's Station replaces the player's own inventory screen, so the inventory texture is not drawn there.
+
+## Phase 1 (Dec 26)
+
+The owner's "Start Phase 1" (`notes/interface-plan.md`), with three remarks from the Test 13 check folded in: the
+seam where a button's caps meet its middle, the matte painted round the button's cut corners, and the ask to bring
+in every little button and mark the game and the mods draw, Inventory Tweaks' sort buttons and Curios's panel and
+toggle among them.
+
+**Screens.** The rest of the game's container screens are built on its layout (`compose_screen`):
+anvil, beacon, brewing stand, cartography table, crafter, enchanting table, grindstone, horse, loom, smithing table,
+stonecutter, villager, the gamemode switcher, the three creative screens, the recipe book and the advancements window.
+Three builder fixes made that work:
+- **Grounds.** A screen's flat areas (`screen_grounds`) give its panel colour, the largest light one, and its
+  recesses: other large, boxy areas of one colour, such as the villager's trade list, the loom's and stonecutter's
+  grids, the beacon's effect panels, the enchanting options, scrollbar tracks and the recipe book's well. Recesses
+  are sunken walnut from the socket's floor (`walnut_floor`). Before, one panel colour for the whole screen took
+  the beacon's two dark panels, larger together than its light one, for its panel.
+- **Dark panels.** The gamemode switcher is walnut throughout, the game's see-through alpha kept, in a slim
+  solid frame, because its icons sit 2.5 pixels in from its edge.
+- **Shadows.** On a light screen, partly clear texels keep the game's colour: the advancements window's inner
+  shadow stays a shadow.
+
+**Buttons and sliders** are one surface now (`assemble_widget`):
+- The middle is made to repeat and laid under the whole widget, in phase with where the game repeats it, so the
+  caps share its background.
+- From the painting, the caps keep only their frame (cut from the top and bottom rails along the frame's mitre) and
+  their rivets (`find_rivets`), each set on a soft shadow.
+- The outline and its cut corners are measured on the master (`widget_outline`). Everything outside them is clear,
+  with no matte.
+- The highlighted rim follows the cut corners.
+
+**Sprites.** `art/canvas_sprites.py` retints the game's and the mods' small sprites into the pack's materials. It
+keeps each sprite's shape and light levels, enlarges the pixel shapes with Scale2x, maps greys onto copper (from
+the button), oak (from the board) or walnut (from the socket), and lays the material's painted grain over them.
+Coloured pixels keep their colour, so a red cross, a green tick, the enchanting orbs and Curios's bow still mean
+what they meant. `INTERFACE_SPRITES` gives each sprite a role:
+
+| Role | Covers |
+|---|---|
+| copper | buttons, scrollers, handles, the beacon's buttons, recipe slots, Curios's buttons, Inventory Tweaks' sheet |
+| plate | copper, the coloured body too (the recipe book's green "filter on" plate; the tick says it) |
+| framed | an oak body in a copper rim: creative, recipe book and advancement tabs, the loom's patterns, the enchanting options, Curios's panel |
+| field, inset | walnut in a copper rim, dark enough for white text: text fields, checkboxes, effect backgrounds, title boxes |
+| mark | the inlay's walnut-to-brass ramp: arrows, ticks, level marks, page arrows |
+| keep | colours kept, shape enlarged: the cartography table's paper maps, obtained advancement frames |
+| hint | the socket with the game's hint inlaid: saddle, armour, banner, dye and pattern slots, the crafter's disabled slot |
+| lit, dim, warn | made from the plain sprite, so a family matches (warn is the recipe book's red "missing ingredients") |
+
+- **Over a screen.** Sprites drawn over a built screen at a fixed place are cut from that screen
+  (`progress_overlay`): the anvil's, smithing table's, grindstone's and cartography table's error crosses, the
+  villager's out-of-stock cross and the brewing stand's fuel bar. The fuel bar is drawn over an empty gauge, which
+  matches nothing, so its place comes from the game's code (60, 44). The loom's error sprite is empty in 1.21.1.
+- **Advancement backgrounds.** They are copies of sandstone top, end stone, farmland, netherrack and stone, and
+  take the pack's painted blocks.
+- **Editions.** A 16x edition keeps the game's pixel sprites.
+
+**Test 14** (Dec 26), checked in game with McBotty's `scenarios/screen_gallery.py`, which opens every built screen
+in turn:
+- **Screens:** anvil, beacon, brewing stand (fuel bar, bubbles and progress drawn), cartography table, crafter,
+  enchanting table, grindstone, loom, smithing table and stonecutter. Also a villager's trades (copper trade
+  buttons, brass arrows, the red out-of-stock cross, our experience bar), a chested donkey (sockets on its chest
+  slots, the saddle hint), Curios's slot column and Inventory Tweaks' copper sort buttons beside the chest. Then
+  the effect backgrounds, the recipe book (oak tabs, copper filter plate, red-bordered uncraftable slots), the
+  advancements (oak tabs, gold and copper frames on the pack's stone), the three creative screens, and the
+  gamemode switcher over the world.
+- **Widgets:** in the options and video settings screens, the caps share the middle's background with no seam,
+  the cut corners are clear, the hovered button is lit along its cuts, the disabled one is dimmed, and slider
+  tracks are walnut with copper handles.
+- **Disabled scrollers** (the loom's and stonecutter's with nothing to scroll) are the dimmed copper, mostly grey,
+  as the disabled button is.
+- **Tooltips** are still the game's dark purple. They are drawn by code (plan, Phase 3).
+- **The coverage ledger** counts a texture as generated only when it has a painting of its own or inherits one. The
+  built screens and retinted sprites still count as game art there; the in-game events are recorded on the panel,
+  socket, button and slider they are made from.

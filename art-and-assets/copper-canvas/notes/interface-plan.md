@@ -7,6 +7,15 @@ that almost all of it is deterministic work from materials already painted.
 
 ## Where it stands
 
+**Phase 1 done in code (Dec 26), carried by Test 14:** every remaining container screen, the recipe book and the
+advancements window are built; the builder fixes below are in; the screens' sprites, the creative, recipe book and
+advancement tabs, the game's small widgets (Phase 2's widget list) and Curios's and Inventory Tweaks' sprites are
+retinted (`art/canvas_sprites.py`); buttons and sliders are one surface with clear cut corners. See
+`notes/interface.md`, "Phase 1". Still open from Phase 2: hearts, HUD extras, boss bars, menu backgrounds, toasts and
+hanging-sign editors.
+
+Before Phase 1 (Dec 25):
+
 - **Game textures.** The pack covers 41 of the game's 476 GUI textures.
 - **Built screens:** inventory, furnace, blast furnace, smoker, crafting table, chests, shulker box, dispenser and
   hopper.
