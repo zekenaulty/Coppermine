@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "bee1f5d458163cfa140a96ac8a7d6e76e9765e61d5fcc90137a76df07ba03562",
+  "checks": {
+    "dark_intrusion": 0.0154,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "bf0562485a366e75d1c5f4caa16e97f8b0a0aa320ee13e2e7e1a3c66b03ef647",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/chainmail_chestplate from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/chainmail_chestplate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4312720c8b9aa3771f3a17ce50e29037e93b629a5a99fbcdfb9968230bb75e13",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/chainmail_chestplate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/chainmail_chestplate.json",
+      "c2f8b37e88007fc544cb7d17e8305dc13e418ca7aabd329cea180a8b71f11cef"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/chainmail_chestplate.json",
+      "1e1200013efaafa19082c66ce5e72c4044d3d14371759d65aed05d597bdca3ec"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/chainmail_chestplate.json",
+      "c221bc55670777904c7ea962182febb1c1e3dace008bac5238797bf671b52b3d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/chainmail_chestplate.json",
+      "0ed6cacd78fc5ed2a1984359c74d95e81f8ab1930e720d5a6ef00b474734429c"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:07",
+  "sha256": "ab34dc7bd3a57c50431efb28a3e8077b46e265a2215583f55c980523a6bb26be",
+  "sheet": "minecraft-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/chainmail_chestplate",
+  "tint": true,
+  "wrap": false
+}

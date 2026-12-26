@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "d271836e5c1ce61ba6b845d218c7db90b4eb3e5b68da02fde89bb27862794967",
+  "checks": {
+    "dark_intrusion": 0.0081,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "bf0562485a366e75d1c5f4caa16e97f8b0a0aa320ee13e2e7e1a3c66b03ef647",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/chainmail_helmet from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/chainmail_helmet",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4312720c8b9aa3771f3a17ce50e29037e93b629a5a99fbcdfb9968230bb75e13",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/chainmail_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/chainmail_helmet.json",
+      "c490cf899410a5e6d22fc292d10dfad2c44319d5d757fb236069e9bc7378d0c5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/chainmail_helmet.json",
+      "987918b84636fb1201daf8b26f26c1fcca2551b1eb06832a657e944e39663d9b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/chainmail_helmet.json",
+      "270e13cce3c35c2100af53c0573069ff28fcf821f94302e8dd65375418a7fde1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/chainmail_helmet.json",
+      "6c5a344a51025f946e8b47a2c8cf34a7186cf6b9afac7bee9c1c3cb8d6ecdc6e"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:07",
+  "sha256": "54a5d50de2bee75a91933bbbda46a783299b2ec41ac5deba5da42b1187455360",
+  "sheet": "minecraft-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/chainmail_helmet",
+  "tint": true,
+  "wrap": false
+}

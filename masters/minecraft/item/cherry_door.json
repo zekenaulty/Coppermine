@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.57,
+    "magenta": 0.0
+  },
+  "job": "a7b27d8f0172a0a3c3560a60fe6ebd9fd07ddffc64699446f02fe2c7be5d9094",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/cherry_door from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cherry_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f9367ba95655e74822880e0786ca4266351abd41da71dda54501a5b0af042883",
+  "resource": "minecraft:item/cherry_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cherry_door.json",
+      "5df003aae215a4c57923bf24ab139d4c9b285a5e6cdb70e810fbc96a224ca173"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cherry_door.json",
+      "dca4df2c720931dd6a7ff71eb798ceb1d9232dece5f1da906fb5e23dceae8976"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cherry_door.json",
+      "330bf401f3fcc710eafb0e33f283b177871b83e39e1757d49d91b440bb801c4c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cherry_door.json",
+      "c595f4cf35bfe06a0a16e14ee36c1dc6f2702305e15765438c3536309cb7ac68"
+    ]
+  ],
+  "saved": "2026-12-24T12:57:04",
+  "sha256": "e75901713e7d9dce6e687af6d2942b36dccfa10d1efc38ee017faadcbf4bd1d4",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/cherry_door",
+  "tint": false,
+  "wrap": false
+}

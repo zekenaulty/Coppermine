@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "4873d4fc25778fa4444ab6b1a3ac1b4bf7654cfdba6407cd753659cb061357a8",
+  "checks": {
+    "dark_intrusion": 0.004,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "736913fab137acb4ff6db8ed3819570b808f554cb580d8ec53e86769c6686701",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bucket from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bucket",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0ca601d1d1f9f0decd76098e0193ecff06751846ec8fa6479dc6d84ea89a7f41",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bucket",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bucket.json",
+      "6c04a9276b60b8f5175c4a95fe9486bcec989503a9bb628cff677d52b87fd79c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bucket.json",
+      "4dd962468a46aca195ea83b474f94bd3d4db8942ba54645a213ff5739ba1eec0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bucket.json",
+      "82620a1e933fc5273c30e62e86930659765c89019a4f24ffe23cc2da7eead70b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bucket.json",
+      "6a1045b248b1556927bcffac6b4a368988d0869d1b168128a7cc252951111003"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:26",
+  "sha256": "89eb6c91e8590b32b2e1388e7964b403de751c73aadfa657a58b86e18cbefcad",
+  "sheet": "minecraft-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bucket",
+  "tint": true,
+  "wrap": false
+}

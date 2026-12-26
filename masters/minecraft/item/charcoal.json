@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "abb0a56fc360ce7467a6e4cfae4e9adb67e2bd8d6c5956b1433ef7fe471a25aa",
+  "checks": {
+    "dark_intrusion": 0.0094,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5fc386c5d32deb9abe75978ba3b18b4b0f38c93b490a5174d43217514e265d96",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/charcoal from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/charcoal",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5d4ef386ac8a0d67acd6bd719564cf7054bd44ba129fa008bb4ba42763241b4a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/charcoal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/charcoal.json",
+      "f8d67d312a217c0977852a6c71da71fd5167009808c62cafbf228da6e0ca6924"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/charcoal.json",
+      "ea5795e309464965b70c7fa173fa375a442b85397f3edd89683802012edc2e16"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/charcoal.json",
+      "9886714e39c581ff8bca661554930b7628f04982d2897500e805157805ae9733"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/charcoal.json",
+      "54f9bd559a46b62026d6c70b01b9815185e9847c318f3c11b87396b8d4860b5f"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:16",
+  "sha256": "8893b761483ae656f32fd946deca5d683513b29a9a1e1183dafc02d5f4bc17e5",
+  "sheet": "minecraft-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/charcoal",
+  "tint": false,
+  "wrap": false
+}

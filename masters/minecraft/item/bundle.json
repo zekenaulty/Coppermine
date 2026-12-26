@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "1f62f3040eae465c3db1805f389a6573313328606aa327403b9d56f695ced1d5",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "736913fab137acb4ff6db8ed3819570b808f554cb580d8ec53e86769c6686701",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bundle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bundle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0ca601d1d1f9f0decd76098e0193ecff06751846ec8fa6479dc6d84ea89a7f41",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bundle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bundle.json",
+      "b16f19312b6c8dab5a1f6f7e2b16f84fba8547729d6de0a54ac5b50b4b457bf4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bundle.json",
+      "6575c4b82eb3336592ead35c292821a104e3185df125b372965fcb648fb3ada5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bundle.json",
+      "86f91b39a9540849f6441612c4d3b389998fd54d6d1d7dbab5b4c4e2a2accc08"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bundle.json",
+      "bd618a1b2d1a54bc2b872a106048a699b14639c1df8e9b5bc488594ebdec03ed"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:26",
+  "sha256": "236d3dd4e552ecb2c8aece546bef197576a81d4b5136b611077985f5b033e391",
+  "sheet": "minecraft-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bundle",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "68c0e521aed441db7cdc125e34754344e31948b40863d0b0181721fb4f04b711",
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d1880deef344b9c1414a313893e5e189f8dbfa7e4eec6b14a2a471e42074c507",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/clock_49 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/clock_49",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "a4abfd38cfbb904b206f8fd580287dd51fdad7839b62dd774b8f012c05bdba5e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/clock_49",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/clock_49.json",
+      "15b126328892a836244b3e7aee227ac362a8361771834cbb99105a9cc387fe6f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/clock_49.json",
+      "ac023602d4f9eb35dbe6c8fe09e0d717aa62c697b27e2bcb316e75b520ea4eb2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/clock_49.json",
+      "5d82be1a61eaf2d131d3cbabf1207aebf5e1386a418f1169e384fa93fee2e200"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/clock_49.json",
+      "05833f11981573a229d140d0bb6aa121e40a2e49ba9587c65c32b42762889231"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:53",
+  "sha256": "181a9cef741337d53b3fbc928e136c80b93144b704bb23ee2c897ed251e82cc1",
+  "sheet": "minecraft-item-items.goods-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/clock_49",
+  "tint": false,
+  "wrap": false
+}
