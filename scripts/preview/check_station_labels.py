@@ -56,7 +56,6 @@ MAIN = ROOT / "coppermine/src/main"
 JAVA = MAIN / "java/dev/zythis/coppermine"
 RESOURCES = ROOT / "build/copper-tests/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar"
 KNOWN_MISSES = {
-    ("Table request", "Request", 40, 38),
     ("Find count sample", "1000 hits", 46, 44),
     ("Filter Only machinery", "✔ Machines", 55, 52),
 }

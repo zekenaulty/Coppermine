@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "canvas-gui-label-grey-needs-the-text-shader",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Container labels are drawn in the game's #404040; a pack fixes their contrast with its text shader",
+  "trigger": "label text contrast grey 404040 unreadable container title dark panel",
+  "guidance": "The game draws container titles in a fixed grey that a darker painted panel swallows. Copper & Canvas ships rendertype_text.vsh, which remaps exactly that grey to walnut ink, and only in the interface (ProjMat[3][3] != 0). Measure contrast in game frames with copper_canvas.py text --frames, not on the sheet alone.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/commit/94b7f640",
+      "note": "Test 19 on two clients, Iris shaders on and off."
+    },
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8087126203"
+    }
+  ],
+  "recheck": "Another pack or mod that replaces rendertype_text, or a game version that changes the label colour.",
+  "tags": [
+    "copper-canvas",
+    "gui",
+    "text",
+    "contrast",
+    "shader",
+    "label"
+  ],
+  "recorded_on": "2026-12-26"
+}

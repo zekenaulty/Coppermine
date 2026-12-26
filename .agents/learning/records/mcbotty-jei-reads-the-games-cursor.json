@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "mcbotty-jei-reads-the-games-cursor",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "candidate",
+  "title": "McBotty's mouse moves may not reach JEI's hover and recipe keys",
+  "trigger": "McBotty JEI recipe window R key hover click nothing happens cursor",
+  "guidance": "In mods_gallery.py, R over a hovered hotbar item, a click on JEI's ingredient list and a click on the crafting table's recipe area all failed to open JEI's recipe window. JEI may read the game's own cursor, which a plain McBotty mouse move doesn't set. Try main's tools/mcbotty/jei.py with bridge/jei-controls.patch, as jei_grid_overflow.py does, before concluding JEI is broken.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8087909611",
+      "note": "Test 20, three failed attempts."
+    },
+    {
+      "kind": "hypothesis",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/46dfc083/tools/mcbotty/scenarios/jei_grid_overflow.py",
+      "note": "Uses raw-key R with the bridge's Sort hovered."
+    }
+  ],
+  "recheck": "A bridge build with jei-controls.patch: if R opens the window there, accept with that procedure.",
+  "tags": [
+    "mcbotty",
+    "jei",
+    "cursor",
+    "recipe",
+    "qa"
+  ],
+  "recorded_on": "2026-12-26"
+}

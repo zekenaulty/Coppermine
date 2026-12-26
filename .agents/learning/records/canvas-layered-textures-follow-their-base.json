@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "canvas-layered-textures-follow-their-base",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Build ores, mossy and cracked variants as layers over the pack's own base",
+  "trigger": "ore mossy cracked grass side layer overlay base variant different material",
+  "guidance": "The game draws many faces as another face with something on top. Painting each on its own makes the variant read as a different material. Record the dependency (layers.json) and build the variant by math over the pack's base painting, not by repainting it; a changed base rebuilds every dependent face.",
+  "evidence": [
+    {
+      "kind": "user_instruction",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/layers.md#what-the-owner-found",
+      "revision": "efb60103"
+    },
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/layers.md#checked",
+      "revision": "efb60103"
+    }
+  ],
+  "recheck": "A variant the owner wants painted differently on purpose.",
+  "tags": [
+    "copper-canvas",
+    "layers",
+    "ore",
+    "mossy",
+    "overlay",
+    "dependency"
+  ],
+  "recorded_on": "2026-12-26"
+}
