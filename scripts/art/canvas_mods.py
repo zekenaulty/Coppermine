@@ -307,21 +307,25 @@ def _shrink(rgba, box):
 PANEL_GREY = (198, 198, 198)
 
 
-def light_band(panel, dark=24, least=8):
+def light_band(panel, dark=24, least=8, plain=6):
     """PANEL (one panel cut from a Create sheet) with its title band, if it has one, turned into the panel's own light
     grey: the band is the run of plain rows under the top outline (Create's grey or brass plate, its highlight and
     shade rows included) down to the next black line, judged across the middle of the panel. Create writes its
     titles in a dark colour on that plate; built as it is, the plate would become sunken walnut and the title would
     vanish into it, so it becomes oak. Only each row's own plate colour changes, not the outline or bevel at its
-    ends."""
+    ends. A tab standing above the outline (the postbox's) is passed over, and a plate counts as plain while its
+    colour varies by PLAIN or less across the middle (the postbox's blue band varies by 4.9; Dec 26)."""
     a = np.asarray(panel.convert("RGBA")).copy()
     h, w = a.shape[:2]
     if h < least + 4 or w < 16:
         return panel
     middle = a[:, w // 10:w - w // 10]
-    if middle[0, :, 3].min() == 0 or middle[0, :, :3].max() >= dark:
+    top = 0
+    while top < h and middle[top, :, 3].min() == 0:
+        top += 1  # a tab standing above the outline
+    if top + least + 4 > h or middle[top, :, :3].max() >= dark:
         return panel  # no top outline
-    bottom = 1
+    bottom = top + 1
     while bottom < h:
         row = middle[bottom]
         if row[..., 3].min() == 0:
@@ -329,12 +333,12 @@ def light_band(panel, dark=24, least=8):
         colour = row[:, :3].astype(int)
         if colour.max() < dark:
             break  # the black line under the band
-        if colour.std(0).max() > 2:
+        if colour.std(0).max() > plain:
             return panel  # not a plain plate
         bottom += 1
-    if bottom - 1 < least or bottom >= h:
+    if bottom - 1 - top < least or bottom >= h:
         return panel
-    for y in range(1, bottom):
+    for y in range(top + 1, bottom):
         plate = np.median(middle[y, :, :3], 0)
         same = (np.abs(a[y, :, :3].astype(int) - plate).max(-1) <= 6) & (a[y, :, 3] > 0)
         a[y, same, :3] = PANEL_GREY

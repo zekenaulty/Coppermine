@@ -1527,6 +1527,24 @@ class PlanTest(unittest.TestCase):
         self.assertEqual((own["source"], own["replace_before_commercial_use"]), ("Coppermine", "no"))
         self.assertEqual(row("none")["replace_before_commercial_use"], "no")
 
+    def test_a_title_band_under_a_tab_and_with_a_faint_pattern_turns_light(self):
+        # Dec 26: the postbox's blue band sits under a tab standing above the panel, and varies by 4.9 across; it
+        # stayed a band, was built as walnut, and the postbox's dark title vanished into it in game.
+        from art import canvas_mods
+        rng = np.random.default_rng(6)
+        panel = np.zeros((60, 80, 4), np.uint8)
+        panel[0:4, 70:78] = (198, 198, 198, 255)  # the tab
+        panel[4:60, 0:80] = (198, 198, 198, 255)
+        panel[4, :, :3] = 0  # the top outline
+        panel[5:15, 1:79, :3] = (104, 132, 159) + 3 * rng.choice([-1, 1], (10, 78, 1))  # two shades: spread 3
+        panel[15, :, :3] = 0  # the black line under it
+        out = np.asarray(canvas_mods.light_band(Image.fromarray(panel))).astype(int)
+        self.assertTrue((out[6:14, 10:70, :3] == 198).all())
+        self.assertTrue((out[4, :, :3] == 0).all() and (out[15, :, :3] == 0).all())  # the outlines stay
+        busy = panel.copy()
+        busy[5:15, 1:79, :3] = rng.integers(0, 255, (10, 78, 3))  # not a plate: left alone
+        self.assertTrue((np.asarray(canvas_mods.light_band(Image.fromarray(busy))) == busy).all())
+
     def test_a_small_editions_walnut_tile_still_quilts(self):
         # Dec 26: the 32x edition's recess walnut is 29 texels wide, under the quilt's 16-texel band twice over.
         from art import canvas
