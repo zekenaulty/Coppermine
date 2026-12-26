@@ -44,10 +44,11 @@ def tick():
 
 def advance(n, sprint=False):
     before = tick()
-    cmd(f'tick sprint {n}t' if sprint else f'tick step {n}')
-    deadline = time.monotonic() + 45
+    # On 1.21.1, sprinting from frozen also advances the transition tick.
+    cmd(f'tick sprint {n-1}t' if sprint else f'tick step {n}')
+    deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
-        time.sleep(0.06)
+        time.sleep(0.20 if sprint else 0.06)
         now = tick()
         if now >= before + n:
             assert now == before + n, (n, before, now)
