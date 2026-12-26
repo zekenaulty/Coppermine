@@ -54,7 +54,8 @@ class StationLayoutTests(unittest.TestCase):
                 self.assertTrue(file.is_file(), file)
 
     def test_request_overlaps_arrow_only_when_paged(self):
-        self.changed(layout.SCREEN, "leftPos+7,topPos+74,42", "leftPos+7,topPos+74,45", "request overlaps prev")
+        # Request is 44 wide from x 7 and the previous-page arrow starts at 52 (#636): 46 reaches it.
+        self.changed(layout.SCREEN, "leftPos+7,topPos+74,44", "leftPos+7,topPos+74,46", "request overlaps prev")
 
     def test_bounds_and_active_cells(self):
         for before, after, message in (
