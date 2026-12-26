@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "48445231ab82af8280da83ce696a81f078b4676a79f8ea30834808896cf553f3",
+  "checks": {
+    "dark_intrusion": 0.0185,
+    "grid": 2.94,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "dfb102c522e590087863ee82a63dd4a3b165c2b581134709b8912910ce6e58d9",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/controller_rail_base from create-1.21.1-6.0.10.jar",
+  "object": "create:block/controller_rail",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45c99e51de54d50bf07699ea07ad15aa44983707e4a1f99546824611753469d4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/controller_rail_base",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/controller_rail.json",
+      "12709f81e72f7563d07b6be92a852920ca374094ac3ff71d0e36dbb973d46859"
+    ],
+    [
+      "face",
+      "descriptions/create/block/controller_rail.json",
+      "f815e2baeb857be69576deba88336644d40fbb66877191bbd779c043c9a8f502"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/controller_rail.json",
+      "9cc281281a53b084265b5756bad7743722c45928809512ed7b210aa5410a37b8"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/controller_rail.json",
+      "a7baa7c1e70f2eab209b4c6a970dd35524f893adb2a4554bb95d992c8b4f94d3"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:48",
+  "sha256": "f0015f408717d3029d75e30429ccdfc2a26b895c9a825555d781c0c311ad841a",
+  "sheet": "create-block-mechanisms.redstone-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/controller_rail_base",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "5ec8ae59e9e7ea24dc8acc9e99b64f99ea26860c252d16fdc87b0f2012a9aee7",
+  "checks": {
+    "dark_intrusion": 0.0068,
+    "grid": 2.32,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "06b40eb0b6d2218a99ff0b98fa528a7452595592e1e00aebad3e604aa2d13d03",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/conveyor_port from create-1.21.1-6.0.10.jar",
+  "object": "create:block/conveyor_port",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e01679960b6675bbd3c808c8dd50365596ee2eb6a3f0e0f5f0abdd93752a76f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/conveyor_port",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/conveyor_port.json",
+      "341de71b8ec213f64fd255973633d22be31fc0ccf63a6a7484bc3fde6a0d76b3"
+    ],
+    [
+      "face",
+      "descriptions/create/block/conveyor_port.json",
+      "7a5ea2d154dc342e4a653b67a7ffd88b4e312101550443273462bf3e373bc6d4"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/conveyor_port.json",
+      "8d876686f3d4547f8d26564d2c1ef5cad113ce2abd56a96733f922e058496ddb"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/conveyor_port.json",
+      "e8fcfc7f23addac2333fff389a13496b32edabb4120b61f1f5bb13f30307d703"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:25",
+  "sha256": "1a72cadd4dcfb4d31ae6b11ac93bdffb274aa5ec0bf8e19169e97e03f609c193",
+  "sheet": "create-block-machinery.create-guided-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/conveyor_port",
+  "tint": false,
+  "wrap": false
+}

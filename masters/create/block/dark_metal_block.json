@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "1258455a7a45d1ee8d93dce1f798e7eff9cb3d3b2f0d125c73fb90f8447b6ecb",
+  "checks": {
+    "dark_intrusion": 0.0016,
+    "grid": 2.19,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8c44e5a91f6fb0270446f95bbe809e2b5fee0e14df8cade783354fa817799a16",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/dark_metal_block from create-1.21.1-6.0.10.jar",
+  "object": "create:block/dark_metal_block",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "9308f0af8ad3fe67c9a89cd54afd0b7134b51f4b7955f1ce6731cde9aae8df28",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/dark_metal_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/dark_metal_block.json",
+      "138fc192a9b60b9afe8fec124774174a2e56df1a4d30b2fe26c016837b7c802d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/dark_metal_block.json",
+      "0efe2c3a27f6cd21e162b2a35b26ea5f41d0886821bbf5935b012891b2e6cc8c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/dark_metal_block.json",
+      "db76a35afe8a66e426a565af708a293d846732f1b2f40bff221a8dc9e3a8991d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/dark_metal_block.json",
+      "f1841be887c92a8b4a0ef6e50ae39e0acc5f0a1bc0b00adffd72247f2d1648b5"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:42",
+  "sha256": "e923680e1928f0ca1ed21078c5ac9faa5e00a4b7f09cbe8d8108257d47179c3f",
+  "sheet": "create-block-architecture.metal-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/dark_metal_block",
+  "tint": false,
+  "wrap": false
+}

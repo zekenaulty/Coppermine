@@ -1,0 +1,106 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "d49c69066e8ceb5418f25c54e8988db16ca15a7084a8d68a9d9111a60b3a80c7",
+  "checks": {
+    "dark_intrusion": 0.0153,
+    "grid": 3.3,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "dfb102c522e590087863ee82a63dd4a3b165c2b581134709b8912910ce6e58d9",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/controller_rail_powered from create-1.21.1-6.0.10.jar",
+  "object": "create:block/controller_rail_powered",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "45c99e51de54d50bf07699ea07ad15aa44983707e4a1f99546824611753469d4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/controller_rail_powered",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/controller_rail_powered.json",
+      "9442f9b1ca9dc3c9407a9243aea87f2f2135fa3ad26ab19e5ec98b638b5afb60"
+    ],
+    [
+      "face",
+      "descriptions/create/block/controller_rail_powered.json",
+      "4d8fb54dc5fe99ca141cd355e6012f0df20696c67c6cf592cd672250fdd2a963"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/controller_rail_powered.json",
+      "d080535836dcc52528e5b34403fc05ad1be0f2b45e27bb0536213ad4448d8136"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/controller_rail_powered.json",
+      "05b7552d619bf14527b5bee3860f4a6608555f265253ea4d86518b2ef725f194"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:48",
+  "sha256": "3a65e5e600024bf6a6173e521ab9e9fe300731653646b91be6d8cb132d057b0e",
+  "sheet": "create-block-mechanisms.redstone-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/controller_rail_powered",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "2e4184a6241df36eb68ac30dc0a7981a332254d1e57ba8e9b87665d996a38caa",
+  "checks": {
+    "dark_intrusion": 0.0291,
+    "grid": 1.33,
+    "magenta": 0.0002
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "2af9e14de11d5f310e38e0263e653b01daaf62de835fe720e4dd8cc3f5f8dbbd",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/diodes/pulse_timer/powering from create-1.21.1-6.0.10.jar",
+  "object": "create:block/diodes/pulse_timer/powering",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "33c0f6e60f6fc301875cc474124c28d255facc05a2713839f430a841911a665e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/diodes/pulse_timer/powering",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/block/diodes/pulse_timer/powering.json",
+      "db557d5d277d6ce441b61d6064cc3d78ba97aa57e55756fc805332eea32e1eb7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/diodes/pulse_timer/powering.json",
+      "f8731501deb5df6e9e76e5b00c8e1e9e24618c62b85d0c663c0f0ab1db2ef803"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/diodes/pulse_timer/powering.json",
+      "c3aa575e4f91d6588c9cc4d8b0af0f9808346d0b51c52e5aa3919e88d150c317"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/diodes/pulse_timer/powering.json",
+      "3302e640ff37e30cb6ed06b1c2737d69fc13a955b604f335a339831e1b394031"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:55",
+  "sha256": "eda681ee8e172fa8a13c440fd298684165acfba314db08c592fb9e0f37559519",
+  "sheet": "create-block-mechanisms.redstone-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/diodes/pulse_timer/powering",
+  "tint": false,
+  "wrap": false
+}

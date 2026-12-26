@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "5f01f6dc84e822607df664d5fb5c703d2464dd375aadc195162b7cdd8bc87ac7",
+  "checks": {
+    "dark_intrusion": 0.018,
+    "grid": 1.47,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "ca5d2d4d8f0eefd70d696d6d4913023947f978a4a31face99d1a74a10eea0d0b",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/diodes/pulse_extender/powering from create-1.21.1-6.0.10.jar",
+  "object": "create:block/diodes/pulse_extender/powering",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "dcef8a12e68d8815769ab20b57f161610f06e5bf7bef21d04b4f66ee13dd3594",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/diodes/pulse_extender/powering",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/diodes/pulse_extender/powering.json",
+      "cf0927fb88950ca9fb01d98aca8e91dbe663a172bf1909ccc5542f69d3d2e70f"
+    ],
+    [
+      "face",
+      "descriptions/create/block/diodes/pulse_extender/powering.json",
+      "999c5c688b0f31260d9d8066f26c51e7c857318a06ce533c7438f97792350586"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/diodes/pulse_extender/powering.json",
+      "aecc9bc8eb5cfc9ea83fac835af34658469e8c4e1df53d7a42bae397bbadbc9d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/diodes/pulse_extender/powering.json",
+      "570b248cb21aa4b6fbba8d083eeaa9484636abb0978d12c6adaeefeac06f5175"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:38",
+  "sha256": "90e5763008469bc96565ba7ad636b1312210e026224786be29ac793f9e85a0ab",
+  "sheet": "create-block-machinery.create-guided-011",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/diodes/pulse_extender/powering",
+  "tint": false,
+  "wrap": false
+}

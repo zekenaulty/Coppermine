@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "checks": {
+    "dark_intrusion": 0.0726,
+    "grid": 1.43,
+    "magenta": 0.0
+  },
+  "job": "cdc390aff1dee538a49cbc5c973c1d8be3a64f6dde22027700fc41d5eb27fea4",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/elevator_pulley_coil_scroll from create-1.21.1-6.0.10.jar",
+  "object": "create:block/elevator_pulley_coil_scroll",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "85e4546b41d532ee507b69d3904c322b4068a3bc46ce48b30d9e8dca4cd317c3",
+  "resource": "create:block/elevator_pulley_coil_scroll",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/elevator_pulley_coil_scroll.json",
+      "ff0d77a8032854535d619a53307cf96049bb7b10266b124e1371baf62b8f6a58"
+    ],
+    [
+      "face",
+      "descriptions/create/block/elevator_pulley_coil_scroll.json",
+      "8ed50e16941e68793e48e6e2d29ca1eabe2eaf2a30ce8a1a24f9fcd6ec4a347a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/elevator_pulley_coil_scroll.json",
+      "0c0ef0156493099dccfa3bace0a4e163f4da981c426ad2f3c6cb55791adf6c61"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/elevator_pulley_coil_scroll.json",
+      "fdb8d8f124da36f2bf08d17ee1cd892a9e997faade2bf1a4f4f0e8887981702f"
+    ]
+  ],
+  "saved": "2026-12-23T15:39:31",
+  "sha256": "264eb2f28b58ca74eadab28f7589e359971d93126352483100f1f7adb03e36a2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/elevator_pulley_coil_scroll",
+  "tint": false,
+  "wrap": false
+}

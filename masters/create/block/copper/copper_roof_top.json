@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "32f3f606ff1ea20c27d6149107e3b1d84ca0059f670dae3b5de241095b88136d",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9799a09d89e814d1517aee974d2edbfea22f39ff79805685c0e74dca778291c5",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/copper/copper_roof_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/copper/copper_roof_top",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "80918c50942c83e92924437f9d8a8734b1e6350a59f8ba4c959c099ba4565a93",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/copper/copper_roof_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/create/block/copper/copper_roof_top.json",
+      "76e298a5888c81c6d9d3886a86c474994a999bdd132249d6c6c9213b6ce93cb1"
+    ],
+    [
+      "face",
+      "descriptions/create/block/copper/copper_roof_top.json",
+      "02e70d43f325438b38e938adf48a3e5909757e7ac4daca1c8f9d817e0623abc5"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/copper/copper_roof_top.json",
+      "ed2d40d189d16884e6d79800dbfff228d8b35e8445cfbc59f0f2c775659cd016"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/copper/copper_roof_top.json",
+      "33d57105063391e5a0dc112810d3951a12e431eb3d9539aeac276cb951b5dc10"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:38",
+  "sha256": "bc3ef37b3d2d29feab315e6ae3e49491ca5ccc335053d4ae4864059a248eb1c3",
+  "sheet": "create-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/copper/copper_roof_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "950640a5a5f68c350289c4193eb65d7f8859c0f91516d5ab121466044b03fb4c",
+  "checks": {
+    "dark_intrusion": 0.0038,
+    "grid": 0.72,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "c3e74f09e4cea834d93484bcf68d1712a575c36f6c02a88ab0e2d34c2f2a8e91",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/diodes/powered_toggle_latch/powering from create-1.21.1-6.0.10.jar",
+  "object": "create:block/diodes/powered_toggle_latch/powering",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "df51df22a73bd0b515d8ed85cbf37bfed44af490f5f5425e251bdf8904d97a93",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/diodes/powered_toggle_latch/powering",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/diodes/powered_toggle_latch/powering.json",
+      "edefaef00318a01eeceb7b5bb1eaa56af2e982390defb68de393247d89e8cc1b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/diodes/powered_toggle_latch/powering.json",
+      "d19d80df166125bf059581d82faff4c224c94bd9aedd7f7663ea1f5d6d5a4f52"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/diodes/powered_toggle_latch/powering.json",
+      "a67292a4ee14fde25a563950b900382b58bcd1b9d6326a75dcfc006703aad774"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/diodes/powered_toggle_latch/powering.json",
+      "4772104e0f342c375690ce41dcf12840fb7682af3bd52ef7563d4cb5fae1f18a"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:34",
+  "sha256": "93a5ca00c98fd48d01f95943458c9f160790efe1bb56b463a0699de287f38eb2",
+  "sheet": "create-block-machinery.create-guided-010",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/diodes/powered_toggle_latch/powering",
+  "tint": false,
+  "wrap": false
+}

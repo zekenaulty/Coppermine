@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "b62ea954749bc6f18716af93bcf335eacf8bc0f8ca7e32ee1bd7f0372f7edbac",
+  "checks": {
+    "dark_intrusion": 0.0024,
+    "grid": 0.92,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "c3e74f09e4cea834d93484bcf68d1712a575c36f6c02a88ab0e2d34c2f2a8e91",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/crushing_wheel_plates from create-1.21.1-6.0.10.jar",
+  "object": "create:block/crushing_wheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "df51df22a73bd0b515d8ed85cbf37bfed44af490f5f5425e251bdf8904d97a93",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/crushing_wheel_plates",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/crushing_wheel.json",
+      "596330e87d4116c3b12c316e9086f48640c2c599701be8ff3216d709c446e5d3"
+    ],
+    [
+      "face",
+      "descriptions/create/block/crushing_wheel.json",
+      "275a51eec17fb2207f7ec33206152f6f9cccce4c1bfd94fb34c0223acc61d804"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/crushing_wheel.json",
+      "017d408574ad9dcc8af7097f82cb8240701b01088c829e8a689cec0b13f0af96"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/crushing_wheel.json",
+      "9d9c76280bdfe7eeb0953ddf3b23d2f6edf4051e778e283ba2829417a94798a4"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:33",
+  "sha256": "bb0cbf2844891453c5da6dc03669b50ee6aa1c065ba5923e52f6ed9c4bb3195c",
+  "sheet": "create-block-machinery.create-guided-010",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/crushing_wheel_plates",
+  "tint": false,
+  "wrap": false
+}

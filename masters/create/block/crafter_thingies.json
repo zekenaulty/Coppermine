@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "d12103c0a22a728a8255b6510839fd45e41471fd120a283504f8c8c729b6842a",
+  "checks": {
+    "dark_intrusion": 0.0144,
+    "grid": 1.67,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "ab73dec949f7c1d81caac5c2a3084daa817c7f259940aa077efdd7362dc511ca",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/crafter_thingies from create-1.21.1-6.0.10.jar",
+  "object": "create:block/crafter_thingies",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ecfa45caca0e448a4f7d9118f5e3f79a1ce47e283a75d2fd38b7a6e17cfbe7e7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/crafter_thingies",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/crafter_thingies.json",
+      "b5cb63012e23f7334d0ad9034fb325dcf649b8def6c4386a74e2211e9ccb70be"
+    ],
+    [
+      "face",
+      "descriptions/create/block/crafter_thingies.json",
+      "8984aaa6f9488cadf9acdf2ab3e2820273dcbd6271f5c700b1a67faf4a827804"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/crafter_thingies.json",
+      "a5c5a1d7cf60171c45414009aa7429241f4eb5349147cb4b9aef7425bdea5ca5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/crafter_thingies.json",
+      "b1705c39bb34f36458d0e8002bcaf1b072f36ba33a29a24bd306cdf32a2ddf2c"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:29",
+  "sha256": "abf3ba26f6be034f8911a5e3fd639ddff89ee580ba0a1d50de2f5dcdd663c029",
+  "sheet": "create-block-machinery.create-guided-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/crafter_thingies",
+  "tint": false,
+  "wrap": false
+}
