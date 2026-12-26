@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "afd76fb33894567ac7461ae36b47587d9be2cc8e299bc659b4e8f96139e20ede",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1cb6f3dbd2da76d4cb5bc4040ade6fff27c72bb27d26fc33d4b5cb65415517f9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/horn_coral_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/horn_coral_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9e3f11bdd4f2fe11f8bc12d994997405f813b3eee181478d27c6a12890a334f7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/horn_coral_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/horn_coral_block.json",
+      "47b97350c29720a6b211402a8b99d349be01df11e86cc600b3a50f34d03d53c2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/horn_coral_block.json",
+      "0b7fe2d4f40e7128f54f6251a85b9d2a6313d778445138cf733acac3381e2a6f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/horn_coral_block.json",
+      "f38f0085129d70204910594917b0e584af55b636a3f9cb64291f5c7c6b8e291b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/horn_coral_block.json",
+      "114700838228014eec85d4c07078a06873642f22a4c2bcbb176531e79df51f80"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:57",
+  "sha256": "d475583a9fa9d5aa372e5a346fb8a8730bbc0778717946d9b998e8d26874f9b6",
+  "sheet": "minecraft-block-flora.blocks-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/horn_coral_block",
+  "tint": false,
+  "wrap": false
+}

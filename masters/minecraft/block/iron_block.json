@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "c1ec3738f525c501ffded1c74ed3b0e0d55e75dcc1139f4955e0321e90581f32",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 0.61,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "c9e3cc669bb977adc7f543cf1c039cb9264e887be8cf91c459015ca5f3b5df06",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/iron_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/iron_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "090f18f221d1331e66c70fd51bc7a0efc043abd2cd660681066f989a0c0dbe2d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/iron_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/iron_block.json",
+      "a57e781bbe473f99646962bd69d1f889dadc37763fe93fe0a6015fbc758adf53"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/iron_block.json",
+      "f5c1242bf011fe13da5ce69c481540dbeafb1d37713bbd282eb17e83522b0e6b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/iron_block.json",
+      "54537ddcb8ec1af802f8273446543ba15159b7f4e878e3bdff8e27d91a598bad"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/iron_block.json",
+      "6b05f8c0adff3069c494745ba790ba4f8d7c7d96eeaf1632bb71999869a716e2"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:36",
+  "sha256": "a1f6ba3102c4cec21192fe0d608d90a5ca7c789e63fcf54f373c431200333aff",
+  "sheet": "minecraft-block-architecture.metal-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/iron_block",
+  "tint": false,
+  "wrap": false
+}

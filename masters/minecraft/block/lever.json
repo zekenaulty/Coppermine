@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "30fa99cbeaee021f8cc70c325197dc48ba9220b69ff390ee834a363aa549256b",
+  "checks": {
+    "dark_intrusion": 0.0225,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "41ec30ca05fe321d0e0c5803f73ccda293489ff8f6c3f81182ff9f3e11cc66aa",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/lever from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lever",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "646ea44dea5f9719074355e0254035be7a74e6d96a6e4feec60b63936b46c7e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/lever",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lever.json",
+      "22077650055a3c4d4eb08ca75775cebbc393720b067973397aefcc577805aca2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lever.json",
+      "e8b218fed775c6e4c1b1dc620b7a452d3b2a80c102d0a89a5ac7b5e23da62b29"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lever.json",
+      "876b386ad055d0692d14412a596a8ce01c57abfbe259f42dbeeb530388702f25"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lever.json",
+      "46824cc6292d3d5e343cda4d854d3ab0a67dd2e6af52fb331247cef6eee00028"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:54",
+  "sha256": "1c2c7a2ad8851e794c345e56e2cdbb677c2b9fe5ba73e9d5cea40763d2230a01",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lever",
+  "tint": false,
+  "wrap": false
+}

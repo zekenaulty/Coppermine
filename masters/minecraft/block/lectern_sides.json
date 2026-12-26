@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "3f3e3dc931dacd92ff0db966a208919f76e24e1b249570ac1780fc8b5b78bc62",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 0.77,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "ba8d317608311ca5d514d842c59b6450e5f6d17e6bc2b50b9ecb93f7e6ac91ee",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/lectern_sides from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lectern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1849517cdbf951f1a3d4dfc5155854fb5d9ee0dbcdc1a0edbea39400a61abeea",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/lectern_sides",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lectern.json",
+      "54bc5c1e3c462371c03e84ef46bfa9a358d6e4215d8310fc69e2573162aa63b5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lectern.json",
+      "e53c3a46b4f8bb715ad4e215abeec5965d1d66f3c33b9c6be0b982f5ba56dba6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lectern.json",
+      "de240c6ea0cf18bbda8c17fe744a16cfcddc430acbed4606f4dce8937bcd8006"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lectern.json",
+      "2031ccee8cedcce78132c2f0733f073dd4313f77487c6f66be6541ff388eb984"
+    ]
+  ],
+  "saved": "2026-12-23T17:16:13",
+  "sha256": "0c153dcdbeec3eecff206e677a6411017b93055ce17fa7e585e59b7bf088d6a6",
+  "sheet": "minecraft-block-architecture.furnishing-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lectern_sides",
+  "tint": false,
+  "wrap": false
+}

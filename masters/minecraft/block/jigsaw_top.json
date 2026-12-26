@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "306d57321a09c2d23e3f4e442b924e177d8ac6b2d04e72be4c1e1d4173ff38d6",
+  "checks": {
+    "dark_intrusion": 0.007,
+    "grid": 2.95,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "41ec30ca05fe321d0e0c5803f73ccda293489ff8f6c3f81182ff9f3e11cc66aa",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/jigsaw_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/jigsaw",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "646ea44dea5f9719074355e0254035be7a74e6d96a6e4feec60b63936b46c7e1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/jigsaw_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/jigsaw.json",
+      "68199b68d9253041a09e0176e05f3228b625f2fcfa51f7443c1bc81341bac2de"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/jigsaw.json",
+      "cd4cbfbb02dd0c826aae654e9646d56dfa3d4bd0b3bf7dd83b172509b174bb83"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/jigsaw.json",
+      "c99dad3d310923f0e365898354f93a05a66bf4fe6b3a69a697994fa8b0982652"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/jigsaw.json",
+      "51cc65149017b56793126bde0deb9e70d397ed8a6bc5fdcc425b6747f1890c85"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:53",
+  "sha256": "0ecf9ee050a89645c894f732c9d4c85538032a897b22fe41423fd5e13d77d6dc",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/jigsaw_top",
+  "tint": false,
+  "wrap": false
+}

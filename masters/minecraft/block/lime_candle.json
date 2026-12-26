@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "74ae794800b71c445ed2241f044c5387b52a053ba364e19c834289bfbe62129a",
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "grid": 1.89,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "2762966f64b55c582501d3feece6004148f14398469fc9c7275d8fe9d436d34b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/lime_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/lime_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2e2dc1250e2f812f26429ae5e0fffce45269b7092e0d14d5a6b79cef242a061f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/lime_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/lime_candle.json",
+      "1c849a172c3612e7c112648a69682fc7ca46fd4702e2f93001d13ead95b64f75"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/lime_candle.json",
+      "c926828fd0fad0b70b5662b0a148d10fd94b4eee089f13488dbc409c811f2b4f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/lime_candle.json",
+      "58359acebc86fc63a104c07788790724cbbff2cc2c365bc95a5ac64280261596"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/lime_candle.json",
+      "6ec3a652afcf396000072a84e4b4c86ecb7c063c81f4145bfca7613f0ae44e38"
+    ]
+  ],
+  "saved": "2026-12-23T17:16:58",
+  "sha256": "64ffcd0e7d5830fa50a94372520a51f96a4094202a66299baf6da26c9deeec01",
+  "sheet": "minecraft-block-architecture.lighting-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/lime_candle",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "1be57581c0688cb213025ecab206d2438ada074dd8e44a9873ed5b3c5a1c3f03",
+  "checks": {
+    "dark_intrusion": 0.0134,
+    "grid": 1.63,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "2762966f64b55c582501d3feece6004148f14398469fc9c7275d8fe9d436d34b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/light_blue_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/light_blue_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2e2dc1250e2f812f26429ae5e0fffce45269b7092e0d14d5a6b79cef242a061f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/light_blue_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/light_blue_candle.json",
+      "e29022f14695340364e2476527f16b2c9fabced4f83a80301aca4dc41d5a2dc0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/light_blue_candle.json",
+      "3124d04a5c0449685f46c15479c955af313e026a57b4f95efea4a04fef8ab04a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/light_blue_candle.json",
+      "70bf2a24f277205344fc46190ceb9e7dc73de31b986c905d9d374eaafccb690f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/light_blue_candle.json",
+      "162c47a43a026d7401252e806c4b65c2ff773cd3e76a41099b70e50f14542bcb"
+    ]
+  ],
+  "saved": "2026-12-23T17:16:57",
+  "sha256": "d74a57dd80881ed2d11a47c33f355c3c329af0c6435ea8caef7c8a4aca65a34c",
+  "sheet": "minecraft-block-architecture.lighting-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/light_blue_candle",
+  "tint": false,
+  "wrap": false
+}

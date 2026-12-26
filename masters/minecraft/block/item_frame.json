@@ -1,0 +1,78 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "800f0c75ac6f2404938b5fe546b16cc58844c7bed2800d53ae1a70b76a260f6c",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "job": "ed78e78f258df5f8ea7c60b7086f10079e2ce22f99a8922d35ffe47178d87c00",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/item_frame from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/item_frame",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0eec5fd9dab1b17272b96eee239bc582ee23ac29aeedcd837214f60651cfa328",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/item_frame",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/item_frame.json",
+      "492839d600262a184ab0ee8f2d4e4165e1b85763388d0ced0a769b7bf4cac8e6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/item_frame.json",
+      "3bd13058ad21576afcd2360aefff5467706b55f486d66b87a2a3d8926a458c62"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/item_frame.json",
+      "cc241e6e7a27bebd664d631669d368e1f76f61d2abb2ea3d0a8730ff1a9c8942"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/item_frame.json",
+      "c3be2ee365ea1cfbae361052222c3728b5401d55400ea6ddc178d38906030653"
+    ]
+  ],
+  "saved": "2026-12-24T01:04:11",
+  "sha256": "e4f03f347706f2b2d9c240f3f34113463f2f686b4d731f1d7690f07cb1671535",
+  "sheet": "minecraft-block-architecture.furnishing-guided-004",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/item_frame",
+  "tint": false,
+  "wrap": false
+}

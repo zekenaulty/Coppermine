@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.1,
+    "magenta": 0.0009
+  },
+  "job": "3ada214fd6160df88d5b505bcd4ef6d478082c0a462851ac391a8602a15912ac",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/large_amethyst_bud from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/large_amethyst_bud",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f44e33b7fef507f497bf38771a6e25c459b6b7c61183fa595ab374ac630e3d43",
+  "resource": "minecraft:block/large_amethyst_bud",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/large_amethyst_bud.json",
+      "009437cf1cddcaaf82c0c2b0edd068a0a9e1157dc0c7acb1dc0711f98631f85d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/large_amethyst_bud.json",
+      "08ce77a02f45a65c4543d55b4a27ac7a44e1ca9dda6299dca46c8b59c7a30e9f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/large_amethyst_bud.json",
+      "388cc6fb0522398d0388552da0eed35db3761dd26c089601a881abbbd5e8eb12"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/large_amethyst_bud.json",
+      "722727dadbf97208cd415dbb78caa6f03df0ab8c21734909482661199929acba"
+    ]
+  ],
+  "saved": "2026-12-24T13:38:04",
+  "sha256": "78b1ccaa55d7ece89ac94b53ae6dd6607c33cc031651708d08142d88dcccb380",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/large_amethyst_bud",
+  "tint": false,
+  "wrap": false
+}
