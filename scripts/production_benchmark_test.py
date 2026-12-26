@@ -3,6 +3,7 @@ import json
 import pathlib
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 
 import production_benchmark as bench
 
@@ -56,6 +57,31 @@ class ProductionBenchmarkTest(unittest.TestCase):
         self.assertFalse(all(row[-1] for row in bench.compare(extra, baseline)))
         unknown = bench.reports(line("b", {"strokes": 1}, {}))["b"]
         self.assertFalse(all(row[-1] for row in bench.compare(unknown, baseline)))
+
+    def test_incomplete_log_cannot_pass_or_replace_reviewed_baseline(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log = pathlib.Path(folder, "run.log")
+            target = pathlib.Path(folder, "baseline.json")
+            a, b, c = (line(name, {"strokes": 1}, {}) for name in "abc")
+            original = json.dumps(bench.baseline_from(bench.reports(a + "\n" + b)))
+            target.write_text(original, encoding="utf-8")
+            args = [str(log), "--baseline", str(target)]
+            for command in ("report", "rebaseline"):
+                for text, reason in ((a, "Missing benchmark scenarios: b"),
+                                     (a + "\n" + c, "Missing benchmark scenarios: b"),
+                                     (a + "\n" + a, "Repeated benchmark scenario: a"),
+                                     (a + "\n" + line("b", {}, {}), "No measured values"),
+                                     (a + "\n" + line("b", {"strokes": True}, {}), "Malformed measurements")):
+                    log.write_text(text, encoding="utf-8")
+                    with self.subTest(command=command, reason=reason), redirect_stderr(io.StringIO()) as err:
+                        self.assertNotEqual(bench.main([command, *args]), 0)
+                        self.assertIn(reason, err.getvalue())
+                        self.assertEqual(target.read_text(encoding="utf-8"), original)
+            log.write_text("\n".join([a, b, c]), encoding="utf-8")
+            with redirect_stderr(io.StringIO()):
+                self.assertNotEqual(bench.main(["report", *args]), 0)
+            self.assertEqual(bench.main(["rebaseline", *args]), 0)
+            self.assertEqual(bench.main(["report", *args]), 0)
 
     def test_rebaseline_writes_the_file_the_gametests_read(self):
         with tempfile.TemporaryDirectory() as folder:

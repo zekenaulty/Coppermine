@@ -1,10 +1,16 @@
 """Validate the unfiltered NeoForge server log captured by CI, before log upload."""
+import json
 import re
 import sys
 from pathlib import Path
 
-# Full run on PR #331. Review this floor when retiring tests or adding optional tests.
-MIN_REQUIRED = 1254
+import production_benchmark as benchmark
+
+# Reviewed main ec83a292, Actions 51898543956/job/160456322462. Keep full names including
+# numbered shards. Review both floors when retiring, moving or making tests optional.
+MIN_REQUIRED = 1722
+BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
+BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
     re.compile(r"(\d+) tests are now running at position "),
     re.compile(r"=+ (\d+) GAME TESTS COMPLETE IN "),
@@ -14,22 +20,46 @@ MARKERS = (
 
 def check(lines):
     counts = []
+    sizes = {}
+    reports = []
     for line in lines:
-        _, marker, message = line.partition("[minecraft/GameTestServer]: ")
+        prefix, marker, message = line.partition("]: ")
         if not marker:
             continue
+        message = message.strip()
+        # Keep evidence inside this run. Progress banners and other loggers cannot fill a gap.
+        if len(counts) == 1:
+            if prefix.endswith("[minecraft/GameTestRunner") and message.startswith("Running test batch "):
+                match = BATCH.fullmatch(message)
+                if not match or int(match[2]) == 0:
+                    raise ValueError(f"Malformed GameTest batch: {message}")
+                # A repeat can run a subset (defaultBatch:0 runs 50, then 1 on ec83a292).
+                name = match[1]
+                sizes[name] = max(sizes.get(name, 0), int(match[2]))
+            if prefix.endswith("[de.zy.co.ProductionBenchmarkGameTests/") and message.startswith(benchmark.MARKER):
+                reports.append(message)
+        if not prefix.endswith("[minecraft/GameTestServer"):
+            continue
         if "required tests failed" in message or "Game test server crashed" in message:
-            raise ValueError(message.strip())
+            raise ValueError(message)
         for index, pattern in enumerate(MARKERS):
-            match = pattern.match(message.strip())
+            match = pattern.match(message)
             if match:
                 if index != len(counts):
-                    raise ValueError(f"Repeated or out-of-order GameTest summary: {message.strip()}")
+                    raise ValueError(f"Repeated or out-of-order GameTest summary: {message}")
                 counts.append(int(match[1]))
                 break
     if len(counts) != len(MARKERS) or len(set(counts)) != 1 or counts[0] < MIN_REQUIRED:
         raise ValueError(f"Expected one full run of at least {MIN_REQUIRED} required tests. "
                          f"Observed counts (started, completed, passed): {counts}")
+    short = [f"{name} ({sizes.get(name, 0)}/{minimum})" for name, minimum in BATCHES.items()
+             if sizes.get(name, 0) < minimum]
+    if short:
+        raise ValueError("Missing or smaller GameTest batches: " + ", ".join(short))
+    if sum(sizes.values()) != counts[0]:
+        raise ValueError(f"GameTest batches account for {sum(sizes.values())} of {counts[0]} tests")
+    found = benchmark.reports("\n".join(reports), strict=True)
+    benchmark.require_scenarios(found, json.loads(benchmark.BASELINE.read_text(encoding="utf-8")))
     return counts[0]
 
 
