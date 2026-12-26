@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_wire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "coppermine:red_alloy_wire"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "coppermine:fuel_generator"
+    ]
+  }
+}

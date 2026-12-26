@@ -54,7 +54,9 @@ public final class AdvancedRefineryBlock extends DryRefinerBlock<AdvancedRefiner
         if(PowerContent.isGenerator(stack)){
             if(e.installGenerator(stack)){stack.consume(1,p);p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.generator_fitted"),true);
                 PowerQuests.witness(p,PowerQuests.REFINERY_PLANT,"Power plant · The refinery now makes FE for your line.");}
-            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.generator_full",RefineryGenerator.LIMIT),true);
+            else if(e.generator.count()>=RefineryGenerator.LIMIT)
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.generator_full",RefineryGenerator.LIMIT),true);
+            else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.generator_invalid"),true);
             return ItemInteractionResult.CONSUME;
         }
         if(RefineryBatteries.accepts(stack)||RefineryThermalCells.accepts(stack)){
