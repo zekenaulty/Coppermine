@@ -232,7 +232,7 @@ public final class StationNavigationConsolidationGameTests {
         h.assertTrue(!stale.stillValid(p)&&!stale.clickMenuButton(p,EQUIPMENT.action()),"Same-UUID replacement revived retired held host");
         h.assertTrue(count(p,replacement,Items.IRON_INGOT)==37&&count(p,worn,Items.DIAMOND)==11,"Stale navigation modified paid stock");
         p.closeContainer();openHeld(p,replacement);view(h,p,WORKBENCH,tableMask);p.closeContainer();
-        BeltWorkshopGameTests.socket(replacement);
+        h.assertTrue(BeltWorkshop.hasSocket(BeltContent.read(replacement)), "Copy lost its paid workshop socket");
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"Fixture refinery did not fit");
         openHeld(p,replacement);int plantMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,CHANNELS,REFINE,SMELT,FLUIDS,ENGINES,BELT_SETTINGS);
         view(h,p,WORKBENCH,plantMask);go(h,p,REFINE,plantMask);go(h,p,SMELT,plantMask);go(h,p,ENGINES,plantMask);

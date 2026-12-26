@@ -64,7 +64,7 @@ public final class RefineryFluidPoolGameTests {
 
         // 2. Belt-mounted refinery requires Toolmaking Module, installs tanks via Equipment screen, and preserves fluids.
         var belt = plainBelt.copy();
-        BeltWorkshopGameTests.socket(belt);
+        h.assertTrue(BeltWorkshop.hasSocket(BeltContent.read(belt)), "Copy lost its paid workshop socket");
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), player) == 1,
             "fixture belt refinery failed");
         var plainTablePos = h.absolutePos(new BlockPos(5, 3, 3));

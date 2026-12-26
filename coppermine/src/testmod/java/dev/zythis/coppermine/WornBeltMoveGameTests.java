@@ -110,6 +110,7 @@ public final class WornBeltMoveGameTests {
         var p = new ProjectTableGameTests.Bench(h).p;
         var belt = belt(1);
         wear(p, belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p) == 1, "missing fitted table");
         var work = BeltWorkshop.live(p, belt);
         var table = work.table();
