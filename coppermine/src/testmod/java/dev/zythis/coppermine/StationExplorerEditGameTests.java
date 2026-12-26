@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import com.mojang.logging.LogUtils;
 import com.simibubi.create.AllBlocks;
 import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
@@ -24,6 +25,19 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class StationExplorerEditGameTests {
     private static final Direction EAST = Direction.EAST;
+
+    // GameTest rooms can start on different ticks. Fixed relative delays alone can still
+    // put unrelated tests on the same four-scan server budget. Wait only before making
+    // proposals, then run the entire case once, including competing writes, in one tick.
+    private static int lastEditTick = Integer.MIN_VALUE;
+
+    private static void onEditTick(GameTestHelper h, int delay, Runnable edits) {
+        h.startSequence().thenIdle(delay).thenWaitUntil(() -> {
+            int tick = h.getLevel().getServer().getTickCount();
+            h.assertTrue(tick != lastEditTick, "waiting for a separate Explorer edit tick");
+            lastEditTick = tick;
+        }).thenExecute(edits).thenSucceed();
+    }
 
     private static final class Rig {
         final ProjectTableGameTests.Bench bench;
@@ -71,6 +85,10 @@ public final class StationExplorerEditGameTests {
         }
 
         Apply change(Snapshot snapshot, boolean liquid) {
+            return change(snapshot, liquid, 11);
+        }
+
+        Apply change(Snapshot snapshot, boolean liquid, int channel) {
             var node = snapshot.scene().at(BlockPos.ZERO.east());
             int n = snapshot.scene().nodes().indexOf(node);
             for (int i = 0; i < node.rules().size(); i++) {
@@ -78,7 +96,7 @@ public final class StationExplorerEditGameTests {
                 if (liquid ? rule.domain() == ConduitDomain.FLUID
                         : rule.domain() == ConduitDomain.ITEM && rule.target() == Direction.UP && rule.number() == 3) {
                     bench.h.assertTrue(snapshot.canEdit(n, i), "permitted rule not editable");
-                    return new Apply(menu.containerId, snapshot.view(), n, i, liquid, 11);
+                    return new Apply(snapshot.request().menuId(), snapshot.view(), n, i, liquid, channel);
                 }
             }
             throw new AssertionError("missing active rule " + node);
@@ -89,49 +107,61 @@ public final class StationExplorerEditGameTests {
 
     @GameTest(template = "test_room", batch = "explorer_edits")
     public static void twoViewersChangeOneChannelAndRefreshWithoutResettingOtherSettings(GameTestHelper h) {
-        var rig = new Rig(h);
-        var other = rig.bench.viewer("Viewer");
-        var second = rig.sides(other);
-        var first = rig.read();
-        var a = rig.change(first, false);
-        var b = rig.change(rig.read(other, second), false);
-        var registries = h.getLevel().registryAccess();
-        var expected = rig.item.save(registries);
-        expected.putByte("InsertChannel", (byte)11);
-        rig.item.cursor = 42;
-        h.assertTrue(a.view() != b.view() && a.view() == rig.read().view(), "view shared or invalidated by traffic");
-        h.assertTrue(rig.submit(a) == Verdict.APPLIED && rig.submit(a) == Verdict.STALE, "apply or replay failed");
-        h.assertTrue(second.explorer.edits.apply(other, second, b, pos -> true) == Verdict.STALE, "second writer won");
-        var after = rig.read(other, second);
-        h.assertTrue(after.view() != b.view() && after.scene().nodes().get(b.node()).rules().get(b.rule()).insert() == 11,
-                "second viewer did not refresh from server");
-        h.assertTrue(rig.item.cursor == 42 && rig.item.save(registries).equals(expected)
-                && rig.pipe.port(ConduitDomain.ITEM, EAST).insertChannel == 0 && rig.fluid.extractChannel == 0,
-                "changed cursor, priority, filter, other direction or a different rule");
-        h.succeed();
+        onEditTick(h, 0, () -> {
+            var rig = new Rig(h);
+            var other = rig.bench.viewer("Viewer");
+            var second = rig.sides(other);
+            var a = rig.change(rig.read(), false, 11);
+            var b = rig.change(rig.read(other, second), false, 6);
+            var registries = h.getLevel().registryAccess();
+            var expected = rig.item.save(registries);
+            expected.putByte("InsertChannel", (byte)11);
+            rig.item.cursor = 42;
+            h.assertTrue(a.channel() != b.channel() && a.node() == b.node() && a.rule() == b.rule(),
+                    "expected different proposals for the same rule");
+            h.assertTrue(a.view() != b.view() && a.view() == rig.read().view(), "view shared or invalidated by traffic");
+
+            var first = rig.submit(a);
+            var replay = rig.submit(a);
+            var competing = second.explorer.edits.apply(other, second, b, pos -> true);
+            var saved = rig.item.save(registries);
+            String outcome = "first " + a.channel() + "=" + first + ", replay=" + replay + ", second " + b.channel()
+                    + "=" + competing + ", live=" + rig.item.insertChannel + ", saved=" + saved.getByte("InsertChannel");
+            LogUtils.getLogger().info("Explorer competing editors: {}", outcome);
+            h.assertTrue(first == Verdict.APPLIED && replay == Verdict.STALE && competing == Verdict.STALE,
+                    "expected APPLIED, STALE, STALE: " + outcome);
+            var after = rig.read(other, second);
+            h.assertTrue(after.view() != b.view() && after.canEdit(b.node(), b.rule())
+                    && after.scene().nodes().get(b.node()).rules().get(b.rule()).insert() == 11,
+                    "second viewer did not refresh from server: " + outcome);
+            h.assertTrue(saved.equals(expected) && rig.item.save(registries).equals(expected) && rig.item.cursor == 42
+                    && rig.pipe.port(ConduitDomain.ITEM, EAST).insertChannel == 0 && rig.fluid.extractChannel == 0,
+                    "wrong winner or other settings changed: " + outcome);
+        });
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
     public static void explorerWireAndFluidChangeSurviveSerialization(GameTestHelper h) {
-        var rig = new Rig(h);
-        var snapshot = rig.read();
-        var a = rig.change(snapshot, true);
-        var result = new Result(a.menuId(), a.view(), Verdict.APPLIED);
-        var registries = h.getLevel().registryAccess();
-        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
-        try {
-            Snapshot.CODEC.encode(buf, snapshot);
-            Apply.CODEC.encode(buf, a);
-            Result.CODEC.encode(buf, result);
-            h.assertTrue(Snapshot.CODEC.decode(buf).equals(snapshot) && Apply.CODEC.decode(buf).equals(a)
-                    && Result.CODEC.decode(buf).equals(result) && !buf.isReadable(), "packet mismatch");
-        } finally { buf.release(); }
-        h.assertTrue(rig.submit(a) == Verdict.APPLIED && rig.fluid.extractChannel == 11, "fluid edit failed");
-        var old = rig.change(rig.read(), false);
-        rig.pipe.loadWithComponents(rig.pipe.saveWithFullMetadata(registries), registries);
-        h.assertTrue(rig.submit(old) == Verdict.STALE && rig.pipe.port(ConduitDomain.FLUID, Direction.SOUTH).extractChannel == 11
-                && rig.pipe.rule(ConduitDomain.ITEM, EAST, Direction.UP, 3).insertChannel == 3, "reload lost or reused settings");
-        h.succeed();
+        onEditTick(h, 0, () -> {
+            var rig = new Rig(h);
+            var snapshot = rig.read();
+            var a = rig.change(snapshot, true);
+            var result = new Result(a.menuId(), a.view(), Verdict.APPLIED);
+            var registries = h.getLevel().registryAccess();
+            var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+            try {
+                Snapshot.CODEC.encode(buf, snapshot);
+                Apply.CODEC.encode(buf, a);
+                Result.CODEC.encode(buf, result);
+                h.assertTrue(Snapshot.CODEC.decode(buf).equals(snapshot) && Apply.CODEC.decode(buf).equals(a)
+                        && Result.CODEC.decode(buf).equals(result) && !buf.isReadable(), "packet mismatch");
+            } finally { buf.release(); }
+            h.assertTrue(rig.submit(a) == Verdict.APPLIED && rig.fluid.extractChannel == 11, "fluid edit failed");
+            var old = rig.change(rig.read(), false);
+            rig.pipe.loadWithComponents(rig.pipe.saveWithFullMetadata(registries), registries);
+            h.assertTrue(rig.submit(old) == Verdict.STALE && rig.pipe.port(ConduitDomain.FLUID, Direction.SOUTH).extractChannel == 11
+                    && rig.pipe.rule(ConduitDomain.ITEM, EAST, Direction.UP, 3).insertChannel == 3, "reload lost or reused settings");
+        });
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
@@ -151,7 +181,7 @@ public final class StationExplorerEditGameTests {
         rig.menu.clickMenuButton(rig.player, ProjectTableMenu.BACK_TO_DRAWER);
         rig.menu.clickMenuButton(rig.player, ProjectTableMenu.SIDES);
         h.assertTrue(rig.submit(old) == Verdict.STALE, "reused a closed panel");
-        h.runAfterDelay(3, () -> {
+        onEditTick(h, 3, () -> {
             var before = rig.read();
             var edit = rig.change(before, false);
             rig.player.getAbilities().mayBuild = false;
@@ -159,14 +189,13 @@ public final class StationExplorerEditGameTests {
             var after = rig.read();
             h.assertTrue(after.view() == 0 && !after.canEdit(edit.node(), edit.rule()) && before.scene().equals(after.scene())
                     && rig.item.insertChannel == 3 && rig.fluid.extractChannel == 0, "inspection lost or denied write leaked");
-            h.succeed();
         });
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
     public static void explorerRejectsHiddenChangesReplacementsAndLostRoute(GameTestHelper h) {
         var rig = new Rig(h);
-        h.runAfterDelay(6, () -> {
+        onEditTick(h, 6, () -> {
             var a = rig.change(rig.read(), false);
             rig.item.insertFilter.items[0].setCount(9);
             rig.pipe.portsChanged();
@@ -183,7 +212,6 @@ public final class StationExplorerEditGameTests {
             level.setBlockAndUpdate(rig.barrel, Blocks.AIR.defaultBlockState());
             level.setBlockAndUpdate(rig.barrel, Blocks.BARREL.defaultBlockState());
             h.assertTrue(rig.submit(d) == Verdict.STALE && rig.item.insertChannel == 3, "edited a replacement machine");
-            h.succeed();
         });
     }
 
@@ -219,7 +247,7 @@ public final class StationExplorerEditGameTests {
         var at = rig.pipe.getBlockPos().south();
         var spring = StartContent.SPRING.get().defaultBlockState();
         level.setBlockAndUpdate(at, spring);
-        h.runAfterDelay(10, () -> {
+        onEditTick(h, 10, () -> {
             h.assertTrue(level.getBlockEntity(at) == null, "expected a plain Spring");
             var proposal = rig.change(rig.read(), true);
             level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
@@ -229,7 +257,6 @@ public final class StationExplorerEditGameTests {
             var retry = rig.change(rig.read(), true);
             h.assertTrue(rig.submit(retry) == Verdict.APPLIED && rig.fluid.extractChannel == 11
                     && rig.item.insertChannel == 3, "fresh Spring edit failed or changed another rule");
-            h.succeed();
         });
     }
 }
