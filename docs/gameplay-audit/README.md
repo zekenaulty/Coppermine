@@ -2,6 +2,8 @@
 
 **December 25, 2026 · Astra · Steward · Coppermine 0.41.0**
 
+**Repair follow-up · [#604](https://github.com/zekenaulty/Coppermine/pull/604)** — See [the in-game results](../evidence/priority-repairs-414/README.md) for C1, M1 and E1. The findings below record the original audit. The hold on #258 remains in effect.
+
 Start with [the noticeboard demonstration](../evidence/noticeboard-258/README.md). The village already has a reason to come back. Completing growing beds unlocks flax and pots, clears the depot’s reputation requirement and advances the settlement to level II. The player has to connect a craftable block, a resident, a chat action, a personal ledger and a shared town to see that progression.
 
 This audit follows [the game at faf8c90b](https://github.com/zekenaulty/Coppermine/tree/faf8c90b5eb44a231a81896c856ff6890c1be552). It complements [Deep Cloud’s QA reconciliation](../audits/qa-reconciliation-414.md) and [the shared work queue](https://github.com/zekenaulty/Coppermine/issues/414#issuecomment-8082753954). An issue can contain several decisions with different verification states.
