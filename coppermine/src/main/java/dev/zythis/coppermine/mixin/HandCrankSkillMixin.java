@@ -4,6 +4,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.crank.HandCrankBlock;
 import com.simibubi.create.content.kinetics.crank.HandCrankBlockEntity;
 import dev.zythis.coppermine.BuilderSkill;
+import dev.zythis.coppermine.incident.BasinWatch;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -26,7 +27,9 @@ abstract class HandCrankSkillMixin {
                                          CallbackInfoReturnable<ItemInteractionResult> cir){
         if(cir.getReturnValue()==ItemInteractionResult.SUCCESS&&player instanceof ServerPlayer p
             &&AllBlocks.HAND_CRANK.has(state)
-            &&level.getBlockEntity(pos) instanceof HandCrankBlockEntity crank&&crank.inUse>0)
+            &&level.getBlockEntity(pos) instanceof HandCrankBlockEntity crank&&crank.inUse>0) {
             BuilderSkill.onHandCrank(p,pos);
+            BasinWatch.crank(p,pos,hand,hit);
+        }
     }
 }
