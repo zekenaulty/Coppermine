@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "job": "3ae1615e3e546a442f01ef6f6f5977796aa3c0e8f31a54437ba31fdf44d81dfd",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/budding_amethyst from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/budding_amethyst",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "823b9c7b988598f7396590cb624074130758a159579ac500a2709f19d72768bc",
+  "resource": "minecraft:block/budding_amethyst",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/budding_amethyst.json",
+      "39689dd353d6f9e447749487185d6814b7cec3b15a0794df0c5a05816837091b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/budding_amethyst.json",
+      "0998f196a4faca59cb9ba6da7f1eb3dbe4ff11da1d488eb99ccd6bbc5a766971"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/budding_amethyst.json",
+      "e6fa45b357315be5ad57b48593b4e6f36aa6dcdf158da18ce8ed39ad704398f0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/budding_amethyst.json",
+      "8c2d20ca1395f2217051275da7856b6d3cb46e92a3c160e4f6b0912ac151a753"
+    ]
+  ],
+  "saved": "2026-12-24T12:51:11",
+  "sha256": "17f75d5aee7201e146c0952379e308278b827ba4668cdc81b526594a587862db",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/budding_amethyst",
+  "tint": false,
+  "wrap": false
+}

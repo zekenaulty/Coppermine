@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0016,
+    "grid": 1.32,
+    "magenta": 0.0
+  },
+  "job": "77bab3f74380e99ef03da85fa7f2f6220712e060a5ee432eacf3ba2c145adb3a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b0feddf48ae6daaded7c40d3037ae18249152c7355a39a60947ba4486d45dc98",
+  "resource": "minecraft:block/bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bricks.json",
+      "801c7cbc0c42651c39726049a4500d17c6f94da877452696a7c98a71a72c2d97"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bricks.json",
+      "9bca6d2d6f8287c443cefe32c1a9b7f891abb64a90ebb6acf90ef30675742d8c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bricks.json",
+      "26f8537525234d1e6674552544cd7d143028bb0c73e9d2fa958e3d0db6b30a17"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bricks.json",
+      "dcc850596048b3411bf3dbca10e31da4764db63c501993e01d23e659019e2cf4"
+    ]
+  ],
+  "saved": "2026-12-24T12:46:31",
+  "sha256": "52df7ec61be600d2878a38db5d0024086dae67de7f40c15a11a10661402d4189",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bricks",
+  "tint": false,
+  "wrap": false
+}

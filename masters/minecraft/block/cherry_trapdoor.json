@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "job": "31657d48251b286dda7550d44b6bb87228ed58b8e3c59ad95490488acd388b1b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cherry_trapdoor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cherry_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "2cb8e3d1ea2c93da2d41f70340400e23b736b0c30c3c0b04dfda47cbc0494258",
+  "resource": "minecraft:block/cherry_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cherry_trapdoor.json",
+      "094da8da6e93b26d99a65aa5e39a5efa7da0eb370cecd4e561915731ed7a5a78"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cherry_trapdoor.json",
+      "05b871d5bbe3b688f719e3d17afeb9bd59c4ce72de0a20579042bc9e88cde8d7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cherry_trapdoor.json",
+      "ca338d65d6fc6f88d512f2fca0511c1a21a7e7e55cb08d9c4016b829e78d21b6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cherry_trapdoor.json",
+      "63c38b6f5ab9a0290f623f209b2f09b5dda8cacabda5ed3d9da9d22bb62c1606"
+    ]
+  ],
+  "saved": "2026-12-24T12:58:32",
+  "sha256": "06751aa2628bbd889af21806810980a6de36c2e86f11881a113e947b1746b918",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cherry_trapdoor",
+  "tint": false,
+  "wrap": false
+}

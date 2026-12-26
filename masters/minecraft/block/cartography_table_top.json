@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "6a5a8847e64ae4d6b9deb6c2127a8b60e4b0b4e14ba15411bb50e8f566886875",
+  "checks": {
+    "dark_intrusion": 0.001,
+    "grid": 1.74,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "19dae1362a88076ad39ef33a4ccdb111ac046f47ad89305895d1fde03aef2f6b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cartography_table_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cartography_table",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "326736ec1c2f41945ef79220af28b91484f848d3bbcd80db69fc6544444ed738",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/cartography_table_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cartography_table.json",
+      "d37364245ad274afbe0378889559ff17a17e8c43afced559eb371118dfb1475b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cartography_table.json",
+      "4bd07e88fda4b04f542236f83bc2be93e4fb8892bd85de6041141e0dfe2e317e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cartography_table.json",
+      "00c7e43b3366fd7fdd4a5760512bbae1459b1290278b1f306f552d31f38ba779"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cartography_table.json",
+      "ae5bbb15c4cd6948882570a9458a98cc470ba59902a2e1c29c00313a78c3cb33"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:22",
+  "sha256": "f0e7bb86fd0a4fd20e22a5a4cced6abecf6cdeb7e0f228b78de9381ef2c1c0a1",
+  "sheet": "minecraft-block-architecture.furnishing-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cartography_table_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.374,
+    "dark_intrusion": 0.0141,
+    "grid": 0.95,
+    "magenta": 0.0
+  },
+  "job": "5ac22cb745c561a14b3bba38de2322a1490cb512a2e9f9dd9b25bd82696f8451",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/cave_vines_plant from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cave_vines_plant",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a089b0f2a3c9e8681bc407908957c89720fe7940728c28897e6f59e837925cc9",
+  "resource": "minecraft:block/cave_vines_plant",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cave_vines_plant.json",
+      "9c87125ee961455b4739c37642a0c4221d82b5bb15c1fb24d54aa2c37cc61fa1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cave_vines_plant.json",
+      "03d869a063492fdd2b5ce172b2914c0f63b9582bb3cb82afa677fe2d9ec59a34"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cave_vines_plant.json",
+      "147e438065f132c01a209b5d27952e57c395db09acd2d1d01ba2ad609af20b5d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cave_vines_plant.json",
+      "0eb60716fced7841edfe3ef74bcb622bb8f83bd66650f449f935de7e54a1ed4e"
+    ]
+  ],
+  "saved": "2026-12-24T15:47:20",
+  "sha256": "fe410f5f2d9d5f972dd444bc76115d8490b6a6d43dd9a89dec669295e82a055d",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/cave_vines_plant",
+  "tint": false,
+  "wrap": false
+}

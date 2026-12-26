@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "job": "be3aaaa54216abeacc3fafcc348af90102bceea8aa3af66852c68ffab7e9d74f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chiseled_bookshelf_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chiseled_bookshelf",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0fde009c1d7b5b2ae5d9a85d5c1e9abf850adf475fc7f3613a80b28139063f6e",
+  "resource": "minecraft:block/chiseled_bookshelf_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chiseled_bookshelf.json",
+      "fa0caf5d6c96360ec4235d88ab3b3dbe12d5341e58dd69830c90d9980489448d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chiseled_bookshelf.json",
+      "69465db3ceee12d3d6731683dcd1289ae06f427c620911299e773c3d4d1fcb3a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chiseled_bookshelf.json",
+      "99e4b3b3d8e998ac837dd54ed5ced947985b19276baa3d3aa83358e24bdba975"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chiseled_bookshelf.json",
+      "7c59ecc832791eb6557e2943f799396c82fda96f78b161c34635502060e84f25"
+    ]
+  ],
+  "saved": "2026-12-24T12:58:42",
+  "sha256": "6ce3284e1cf832be80d0504f455bc701afef93ea0842d8eac968d5fb451970e8",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chiseled_bookshelf_top",
+  "tint": false,
+  "wrap": false
+}

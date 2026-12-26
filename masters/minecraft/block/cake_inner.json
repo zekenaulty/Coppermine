@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "d9f9dc3b0a8256e2f0a4503092aab1de0c2acb044a05a7e8d31e7c9c03f057bf",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.41,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "a11c7616ee0826d5022245b27a4d12d98d90b3c1451ef04f41f22ec34aec793f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cake_inner from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cake",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1bdb94d85e4fa81e44c278f542acd74c347a030d008ca731c8168876d461bf6f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/cake_inner",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cake.json",
+      "623c31af8d8b460befd3bd8fbaa90a5a0f5508eecaeae3d5970f7dc63b5ce5f6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cake.json",
+      "661855cd9be30fbb21d2742949e3a97907c47ebbf76058bea1bab74f556ceddf"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cake.json",
+      "1c804f0f7a9036a390f55033a4359d4663d8e7cd36e76f86c82a965bcffd7705"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cake.json",
+      "63cafd69929dae1b149d575ee73d15de7b8ba5945919548933679846cd6f4120"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:20",
+  "sha256": "7898ddf78458beb9f57170f9c3fcafaf9c3e4fabce2559b02e97b00416554a4a",
+  "sheet": "minecraft-block-items.food-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cake_inner",
+  "tint": false,
+  "wrap": false
+}

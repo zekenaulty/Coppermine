@@ -1,0 +1,78 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "0631e5016343d2a9036fd0440a314ee58dad9ab39dc4ed56170562eaaffef694",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "job": "37ff3036c15aa7a28e791880217a8dbc5af4839d66983f3748dad3f999e0adc4",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/carved_pumpkin from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/carved_pumpkin",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5b666640e030e75c88b28dec3fa8bc4340a5962c2f03ce37daf5c1d6537a5199",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/carved_pumpkin",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/carved_pumpkin.json",
+      "43900dd2736c8395c27efaea29a1560cfa7f7983fb09b1e152c2162faa1fde67"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/carved_pumpkin.json",
+      "e8b0a7ec8c7331ef5b9f31533f3d140ba0792bf2bd348b7ca76549e615d6c4b7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/carved_pumpkin.json",
+      "b76f826edb1a73ca94b4ece610f27dff37e6c8846edd8c235f2b8597c5b43784"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/carved_pumpkin.json",
+      "45f27e17bddf5dd05ed746209a4f0e53fa97c487c05d5079ab275e470858ade2"
+    ]
+  ],
+  "saved": "2026-12-24T01:05:11",
+  "sha256": "4deac7c379b0d4aeeaa97c3fea5aee120e43e8c86208525e226d9e4ef4a5d9b0",
+  "sheet": "minecraft-block-flora.blocks-guided-002",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/carved_pumpkin",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "215c2e0490f2e95a0a3434c83982f4030d91408cbec6d901862ae3f077f682a7",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/brown_concrete_powder",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "4c9837422df3b52530a817eb29ecc025306e8ae833810dbd86693ec7f09afa54",
+  "resource": "minecraft:block/brown_concrete_powder",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/brown_concrete_powder.json",
+      "4b66ec44dbe899a92f7c943c719f7cd38c85502d5ed7bc2e6ee00aadedfd84f7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/brown_concrete_powder.json",
+      "421d9bdb1cdb7b1141e3d28ec38e8e459be6d75ae0ec5d41a3f2a832c9acd195"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/brown_concrete_powder.json",
+      "4edca1caed7b92a63c8212198070d7dfac3dce724627ed51d38e4ed1dcede089"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/brown_concrete_powder.json",
+      "bc4c855243509611fcef1096f1390f4d164483701ec430447a0dfee633329be0"
+    ]
+  ],
+  "saved": "2026-12-24T12:46:36",
+  "sha256": "692836890510afe0b620ee8cfa8d87a971d81ce60c83a360b05cf5ef6c3f049a",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/brown_concrete_powder",
+  "tint": false,
+  "wrap": true
+}

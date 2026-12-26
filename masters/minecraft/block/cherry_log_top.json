@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.94,
+    "magenta": 0.0
+  },
+  "job": "174227a93f10204410e068863103be0050f8e226740b42cc4e75a9328ef78e6b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cherry_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cherry_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9a5957226ecce1a04a282a20a073e4551575de6fdf9ba0ce4aead8f39d1f7262",
+  "resource": "minecraft:block/cherry_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cherry_log.json",
+      "c693f84bbdba163c2491be819ad2b3a55e1bdc18dc7a3083ebaf0ee4b83a536e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cherry_log.json",
+      "d29fb02029489d74209a18abbc4f14abda952e1dd1d104b74eabe5dc634486c7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cherry_log.json",
+      "6b21dc7b25369b126c2c5aeae156a183fdb905235336000407b9481d6f7aab29"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cherry_log.json",
+      "e10101e88341a5469916bccdb1d70aa01bbcf5b4a2247dda4ed337d13a24cbd5"
+    ]
+  ],
+  "saved": "2026-12-24T12:57:06",
+  "sha256": "c4e356f5ac5ece67051e6379d7f9ccf5e3711f3bf7e3370b378ef8933d677967",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cherry_log_top",
+  "tint": false,
+  "wrap": false
+}

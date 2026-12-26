@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.937,
+    "dark_intrusion": 0.0,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "6eca9aab8909d97f68640587b8fa9ba8ea6e816df811fd6ebdbcf9fe736a600c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/cherry_sapling from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cherry_sapling",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "475609e8762d407689528dd68f69c8685b7061cacd826de2311db8a14d81190d",
+  "resource": "minecraft:block/cherry_sapling",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cherry_sapling.json",
+      "5889aa2b9229534bc97fee6a1a0aa8dcc4702f6b4828ef16591efc0684fddc2a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cherry_sapling.json",
+      "7c3caaaa7918a37b361b8490284b1074719ed4ff72db319f201f50046749796d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cherry_sapling.json",
+      "7802720910ad66f4405f42a5780dfaa5c64be1dd60767b4912886463db3061b0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cherry_sapling.json",
+      "d71b33c5d05ea7467c20293218cf0417a135a28539db793ad428ac2d3699dc5d"
+    ]
+  ],
+  "saved": "2026-12-25T01:34:12",
+  "sha256": "1fd80421ff0706e1a736b5fdf26e0e893ce41d8ce1b52057000c03c657b0b3c2",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/cherry_sapling",
+  "tint": false,
+  "wrap": false
+}
