@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "9ebdc512228269cb22793ad5f713a1c113be453d3d8c66591b7af04d2de4974c",
+  "checks": {
+    "dark_intrusion": 0.0063,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d0cba0d05ffdcb10b2e6a9e947c33926a2eac7ca68032d5d4495fa48f11c0870",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/builders_tea from create-1.21.1-6.0.10.jar",
+  "object": "create:item/builders_tea",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b495bcdc499a8546268f3fc00e34f381cc851d7f8f0dae4300ab2891e2d8315c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/builders_tea",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/create/item/builders_tea.json",
+      "c61d8756ab96bcb57cff73a30078d2e74e5580036746ce6acd789e91e66099ae"
+    ],
+    [
+      "face",
+      "descriptions/create/item/builders_tea.json",
+      "19f98d00a97fe799dda76398e9f40f50ceca9b0999638955e0a57534fecf45cd"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/builders_tea.json",
+      "23b8e9e26a4edc15ce123170e4a0c9fe6e1b3408d5c6f7a84b1b7a51ba7c8300"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/builders_tea.json",
+      "3f42ac68b8a7d6085e496ce9068bef01a2310cd792f6c1fa97bb079b1a0a4712"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:22",
+  "sha256": "a528b4c3a843dc8c19a1c3788357128245aaf0f4223754f3dae6e67201689fc4",
+  "sheet": "create-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/builders_tea",
+  "tint": false,
+  "wrap": false
+}

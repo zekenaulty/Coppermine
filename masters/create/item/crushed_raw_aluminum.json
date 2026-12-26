@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "6f5bc25ba6efb52c90f9b05c6d6c24292200eacea1db55dd3afc12db2b335872",
+  "checks": {
+    "dark_intrusion": 0.0022,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e832a9d1330cb055427fb529fcd6547e637e2ebd4aa26f794721335ade5eb4b0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_aluminum from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_aluminum",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "f833b9c895a16ad985b893681025c7605bde1298c080b3de3425ea3934cabdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_aluminum",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_aluminum.json",
+      "b2781b9ec15f99bd11700e1df2c1b69cd591ff937aa23269843a6f57bde25b52"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_aluminum.json",
+      "2faf560301a4e06a76906590e960b52b33d9fa38553283f277c56de19d21b3a7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_aluminum.json",
+      "c362888f56a69c93da7efa81b876a5fa8349e8f1a20ccfd4f3851dc490fbed52"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_aluminum.json",
+      "c2e25535ffb9c13a60d485c6c720b7d140ed1bec945c22de34d63aed589c54f2"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:38",
+  "sha256": "f67234e5e1332adbe177e8028dbcd8af6818ea6a57098646722ffba90582da3d",
+  "sheet": "create-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_aluminum",
+  "tint": false,
+  "wrap": false
+}

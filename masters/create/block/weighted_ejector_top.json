@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "4cf1f510b123e778a8dc0e840390e14b531f2a50fe8ab77011c1f907e9b8fa88",
+  "checks": {
+    "dark_intrusion": 0.0107,
+    "grid": 2.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8fb862b0ede36e6470b6a43ad561c5086e6ab61d5e5d579493014657febf041a",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/weighted_ejector_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/weighted_ejector",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "befe472c687c78252556bd10eff57aaa67c09b5d2378ed6c8aa822a14e09c3b4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/weighted_ejector_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/weighted_ejector.json",
+      "0a798e3553fc8fecfe1596924a08ce7c830dcc0982cfcb12e71922d934550014"
+    ],
+    [
+      "face",
+      "descriptions/create/block/weighted_ejector.json",
+      "c4aeaf1f6bda6bfe75aaddb703a4ea7b55431aee87a6455657c4b0685a330413"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/weighted_ejector.json",
+      "51f5fe36cf5010e29eea5f06c48ce8969b3851421abb22995b23ac72d4a288bb"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/weighted_ejector.json",
+      "278206f8d39c5d8c2f5e976981145b0f4b2d3477b829a4977e562bc1a21f43fe"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:44",
+  "sha256": "800b972cecf3b7769a7f509e040023d4404fcece4384b0f32f8ef65f69437274",
+  "sheet": "create-block-machinery.create-guided-035",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/weighted_ejector_top",
+  "tint": false,
+  "wrap": false
+}

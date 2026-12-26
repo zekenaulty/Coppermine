@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "job": "9e3c2449386271eea75817ef019ffc594dd13092c93ce821cf7201c2be0dd088",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/zinc_ore from create-1.21.1-6.0.10.jar",
+  "object": "create:block/zinc_ore",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "f8d1beaf942d5a52dde3d8e22e42cbdc45014e093dbcb3108b5805d055841aef",
+  "resource": "create:block/zinc_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/create/block/zinc_ore.json",
+      "db0adc75b23f812336e425113b1ffa6d6f0c28e0d9e55618f3b8a9a3552cb3d2"
+    ],
+    [
+      "face",
+      "descriptions/create/block/zinc_ore.json",
+      "aa507ca09981b4066ed021253073c66439594211d8aaa54a106c26043d957d77"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/zinc_ore.json",
+      "0d0264d60420ae1f3e2616413d946d4adc78949832252a51bc0337cc3359a6c2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/zinc_ore.json",
+      "94687320b01b6d32edd611ea463c2fa3da56f48336b97de71e6b84dde87f5e48"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:58",
+  "sha256": "eca6138ad10582938cc09900a034c5c268b511c4bc3c4de93613836ccbbe485c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/zinc_ore",
+  "tint": false,
+  "wrap": false
+}

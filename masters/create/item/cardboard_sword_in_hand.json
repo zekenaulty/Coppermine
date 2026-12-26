@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "e9aa7c2f6c92e5bc0d5fd6e6e95decea1bce86b1fb4cd91330adcb8fac1174f2",
+  "checks": {
+    "dark_intrusion": 0.0067,
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8745c0adc69d6c8f9777fb65e32885e09f37a8e21bd4aba7a89513e2ae3c57a7",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/cardboard_sword_in_hand from create-1.21.1-6.0.10.jar",
+  "object": "create:item/cardboard_sword_in_hand",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "a4b98d24caae3b34cd8da988ca6a6cd424ec424dd2996b0e21b9f0b53dcc2e5e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/cardboard_sword_in_hand",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/create/item/cardboard_sword_in_hand.json",
+      "b25411b287848606febbc7dbe5bab7fdaeab5be7064b912aabed75c76ab87505"
+    ],
+    [
+      "face",
+      "descriptions/create/item/cardboard_sword_in_hand.json",
+      "32f9b90e0e6bc792ddef47d4d5d01234f768eb57fc3a595cb5904fea9fd63f1e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/cardboard_sword_in_hand.json",
+      "7da627ffe1db78c8bf464c825e311331c6b9a4503768960f2ade0f3163ca691d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/cardboard_sword_in_hand.json",
+      "d7a31986e928288a9c5499dece9d596e776bae1afbffc50fc43666d7c38393bc"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:32",
+  "sha256": "907e0f76e8b82fb068a8a17cb12fee7c74e499d402d48c71605c40d0b57b6637",
+  "sheet": "create-item-items.tools-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/cardboard_sword_in_hand",
+  "tint": false,
+  "wrap": false
+}

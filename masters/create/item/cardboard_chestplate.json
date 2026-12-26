@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "8c486270f56d5aa5076aa235c54990a916d8bcacc0e32e8c655288f9c410aa50",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "1fbd5df9e195c999772874b81f1240a7e55d55b2b0f9f233ade684e26673f776",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/cardboard_chestplate from create-1.21.1-6.0.10.jar",
+  "object": "create:item/cardboard_chestplate",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "68fe1be92c24ebb33eb3cc4dcee8882c9e197c2356a681c5b16be75bfec45f82",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/cardboard_chestplate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/create/item/cardboard_chestplate.json",
+      "1c42fdd44f28c110487f58fef3f1ddd207ed7536aec179a777277526864eb931"
+    ],
+    [
+      "face",
+      "descriptions/create/item/cardboard_chestplate.json",
+      "e10bc540cb0825639525e181802739daf5c052075cb419740274f311f735ec59"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/cardboard_chestplate.json",
+      "221486bee85b0b941492dac59b6e68a03794b3deac976c5a5e06e7dde481ec94"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/cardboard_chestplate.json",
+      "5b5749f5f7e4a20c2ec9aa73711fd98720e599ca2f27087239f85a59c1323bf7"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:15",
+  "sha256": "9ad2c105331eb2bc29b9435e022a41b6e44731dfc614d7dfbd7c83384ba81e5f",
+  "sheet": "create-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/cardboard_chestplate",
+  "tint": false,
+  "wrap": false
+}

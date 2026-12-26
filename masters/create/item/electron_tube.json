@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "3615ccb5746a73b1daa5bfbdce6930c7f19a12c9af6674dd7e6d83c7318bcf13",
+  "checks": {
+    "dark_intrusion": 0.0039,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "38778008c68f04d37710aea36d3ff0cd509f72bbbb0f8b5609d50b6f284d743e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/electron_tube from create-1.21.1-6.0.10.jar",
+  "object": "create:item/electron_tube",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "78b47d55bd90800a643ea02a67a9391409c0d268ff13c3a69416e72f7039bf29",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/electron_tube",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/electron_tube.json",
+      "cd18fea19c0f5f8156836bae4c2c981eed379fc67d9e1c11e1b7e3bcc0ced47d"
+    ],
+    [
+      "face",
+      "descriptions/create/item/electron_tube.json",
+      "953bd1bb8b90e4668758cfd03f936ecbf06f7f1e0edaf9bdceb2de62524fe89a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/electron_tube.json",
+      "e83d7b737d410e382da3cb6c88d2228e02726185c079857efd8d7de34d3d624a"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/electron_tube.json",
+      "91c20e3f5428f927fa8e3e62e64080d0684bd27d21b90a90c6611653c1588638"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:28",
+  "sha256": "02c49637593bc45041ef0a6aa0f19c5e3bf49ea24cab5683de8b4c9073aecd0e",
+  "sheet": "create-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/electron_tube",
+  "tint": false,
+  "wrap": false
+}

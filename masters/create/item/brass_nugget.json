@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "8fb656a20cb9c1df2e210a0e6c8d0d3d768cb741f84d989a537645e1cd0a0687",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9b82858a321994df24f466b7fd233dcacef11ef10ea2d754890b1cc21355a618",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/brass_nugget from create-1.21.1-6.0.10.jar",
+  "object": "create:item/brass_nugget",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "75e47d49e732dae076b78a5c191b1a3388456ec19d62a32d6116c55aef0d3ba0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/brass_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/brass_nugget.json",
+      "272e4b417f43d64206cfd9097a3db42cffa20b0553095513f0d31f723bc7367b"
+    ],
+    [
+      "face",
+      "descriptions/create/item/brass_nugget.json",
+      "ca082d413b55ed206dc248ef3774b2ad6446ca30b8ffafb22663f5f473b99d05"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/brass_nugget.json",
+      "80c4834db7b791127c19053f8ab7311f2237d14084c330cc1fc57f53298faefa"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/brass_nugget.json",
+      "a19c0b38c3fcd50a6337e8e16901690e9ed5ad302527b596f5a824a43021d44b"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:33",
+  "sha256": "371b78457303b0d9373f9d2800057b5c0ae91e5be91330aedf6d7170453df9a3",
+  "sheet": "create-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/brass_nugget",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "42465dd85576ec5456fb12b79a21f4f6ec4333e492a801acfd53a5c75355b17b",
+  "checks": {
+    "dark_intrusion": 0.0082,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d0cba0d05ffdcb10b2e6a9e947c33926a2eac7ca68032d5d4495fa48f11c0870",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/chocolate_glazed_berries from create-1.21.1-6.0.10.jar",
+  "object": "create:item/chocolate_glazed_berries",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b495bcdc499a8546268f3fc00e34f381cc851d7f8f0dae4300ab2891e2d8315c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/chocolate_glazed_berries",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/create/item/chocolate_glazed_berries.json",
+      "ced2c6a85e81cd85e3db00b8488fa525c2384217b19cfba317b61ea87d285c58"
+    ],
+    [
+      "face",
+      "descriptions/create/item/chocolate_glazed_berries.json",
+      "480ae56c2bec20c714cee3ed25185bbce5d17d4b8a723450132b47f63c58bf4e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/chocolate_glazed_berries.json",
+      "3d072b5f872deb52ce2b979d0c4b2815de76fd872a387a2f5cdda030c43b1171"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/chocolate_glazed_berries.json",
+      "77240167030b078fd2fd4b2d53fac3db21962fd21e4f98d04e3cac546c0ca198"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:22",
+  "sha256": "239ac1a141390683955585ad01e0dd07c66e41fa3b25d77541d87130b330cada",
+  "sheet": "create-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/chocolate_glazed_berries",
+  "tint": false,
+  "wrap": false
+}

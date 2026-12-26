@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "b00a93d27a28de321957ecec007c605d37b25266c2c540865f1d92df892946b9",
+  "checks": {
+    "dark_intrusion": 0.0047,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "70b6e10c3ea6a42f81dcab088dcd95cad451b78868159852a1cd6497cbfbc19e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/glass_door from create-1.21.1-6.0.10.jar",
+  "object": "create:item/glass_door",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "6774533356b076ebb3a3d7765c4e6704950c2bc006c3e083fc79ea3ed5c0c1c9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/glass_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/item/glass_door.json",
+      "6fca84f0e4648c5f8ca5b0baf13e4cafa5291fa90523e038abe80dc96b852869"
+    ],
+    [
+      "face",
+      "descriptions/create/item/glass_door.json",
+      "9cb0f4a727e39f8931c61629c8019e9f0c6dff0cc76d6d739d85d813abc2c940"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/glass_door.json",
+      "af9ce6cdb5033c0229389387eb813e98e6954b20d8f1c0224bd128051f9bd893"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/glass_door.json",
+      "11d47490628167d969ded4ef6fa21e4bf9c560a23c9b05e1a08e8d7fef123fb2"
+    ]
+  ],
+  "saved": "2026-12-23T16:14:18",
+  "sha256": "4864a940eb906877483a9f3b3a7e8ceeb4025fd725f9697a0129be70a7087147",
+  "sheet": "create-item-architecture.glass-silhouette-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/glass_door",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "46b1541613eeb8c6864ceabf841136f52de7bd704959cbcb86203e86c1053b9f",
+  "checks": {
+    "dark_intrusion": 0.0031,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e832a9d1330cb055427fb529fcd6547e637e2ebd4aa26f794721335ade5eb4b0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/copper_ingot from create-1.21.1-6.0.10.jar",
+  "object": "create:item/copper_ingot",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "f833b9c895a16ad985b893681025c7605bde1298c080b3de3425ea3934cabdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/copper_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/copper_ingot.json",
+      "55fdfd4b7572a5795eab580a6e0ee7bd54a5423f853393551c5945c06ab2737f"
+    ],
+    [
+      "face",
+      "descriptions/create/item/copper_ingot.json",
+      "e6f5ab43f98502a8d8e0bbe5127c2d3175197745c57a65a951dd541c8ce2df73"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/copper_ingot.json",
+      "6294deb30a51e5793408ef681702654c9e3a79c2ee13f05b251fc0792d86bc91"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/copper_ingot.json",
+      "85100d727f8ba3ac06494d4d5d33c6ca5dbdf76b81c59c99cbb34a2040e522f9"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:37",
+  "sha256": "52e6888289b49c5f7dc21599dd05b74b2eefcb6305a360e6bb3902af218141b9",
+  "sheet": "create-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/copper_ingot",
+  "tint": false,
+  "wrap": false
+}

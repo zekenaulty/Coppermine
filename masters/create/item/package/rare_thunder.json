@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "64d9c0151d48382a750b682dd083ccc444da786ac4b0c81fda94a8028495da96",
+  "checks": {
+    "dark_intrusion": 0.0012,
+    "grid": 1.9,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "2c67f633f7ddf36b6d452fa8d386b56fff72d029f91a2ff8356478bae3cf663f",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_thunder from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_thunder",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "e1c06b6c88fb9288867ab526e2ce002038f55681bd558e2ff8eaf64c7de36f0c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_thunder",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_thunder.json",
+      "8db6463b2e734686f5acf490f41e35018dd5739a38c9167c9a38513492245b1a"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_thunder.json",
+      "4439442ebe2da35fead8bcb806a9f2d39bb5eb03222c1e531fc7df93767c92eb"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_thunder.json",
+      "709d41667be7e4eedd963c13ed75dfaca8da32f41431ce115ee63888b007d977"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_thunder.json",
+      "fd22f1684489e13de78837af47d977f322184b86c3aec0bea8f67e4e6e9ad107"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:35",
+  "sha256": "0f1c94a4289427c4d292aded17c9d962de6362a73f558c88471694a583b05dfe",
+  "sheet": "create-item-items.goods-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_thunder",
+  "tint": false,
+  "wrap": false
+}

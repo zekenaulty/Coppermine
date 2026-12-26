@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "2c79c8e8ca35af40efc36b2e10d3dff85519ba6e89fffff40ab1b7ebfaca6c04",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.77,
+    "magenta": 0.0011
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d38f71b88519712a0bbf37aadb9ecef1d7463e9c51d715e92b465661cbd9dbb2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_evan from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_evan",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "0c6cdfc1f8c363ec2071401361efc91256e425cf7cb767348eb0869df0f82366",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_evan",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_evan.json",
+      "13a2595a56f37cfd24c75b143f02f6c0c72cac61db77797896df6202d6ca2344"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_evan.json",
+      "4e6905389c9ef0a492e870d486714578089779b889e5e2b7ddd657e771281c90"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_evan.json",
+      "65b258d3650c1c451aaa9950d9f7203fd246566cba5ac7fb206e4b4179c7463e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_evan.json",
+      "e12cdbdad81a93c0a0f420b4dfa20aaf9fdcd024a5645dfee31b87af1b0259fa"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:48",
+  "sha256": "ffd203387d4ea2fe9dd5adddce1337b24bd1867eb1ef972fb23c93c3870a1d8a",
+  "sheet": "create-item-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_evan",
+  "tint": false,
+  "wrap": false
+}

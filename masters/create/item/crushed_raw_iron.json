@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "65eb3e0eb51fd6c668786424ce06ef894e5c10b3df7d238cbd954592e761f57a",
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "e832a9d1330cb055427fb529fcd6547e637e2ebd4aa26f794721335ade5eb4b0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_iron from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_iron",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "f833b9c895a16ad985b893681025c7605bde1298c080b3de3425ea3934cabdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_iron",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_iron.json",
+      "4f0b2ed2be3e351aadb22ddd3e8555567a43c287c3180c30dd4854693b5717c1"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_iron.json",
+      "ee56af520312dc2743fa5301d07b4567e51bcb45658193378c30431975ce28df"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_iron.json",
+      "1304eab52a861ab346357c9e9739fa067336db881d9dd73c4198296d3366f367"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_iron.json",
+      "b41e874785950e1c823a404d4127cc3b3063ede4977f4b342a4f697c37a7050c"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:39",
+  "sha256": "b904ea5e82717ab4b1157578024e6dfbf8d7ac672e3c71ed741f2a02d5b6a70e",
+  "sheet": "create-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_iron",
+  "tint": false,
+  "wrap": false
+}

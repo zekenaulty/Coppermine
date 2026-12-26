@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "ff07e7c20735a3550270c6d2286d226aa4181b61d690a9a4267984784dd5e379",
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e832a9d1330cb055427fb529fcd6547e637e2ebd4aa26f794721335ade5eb4b0",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/copper_sheet from create-1.21.1-6.0.10.jar",
+  "object": "create:item/copper_sheet",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "f833b9c895a16ad985b893681025c7605bde1298c080b3de3425ea3934cabdee",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/copper_sheet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/copper_sheet.json",
+      "02cdf6c734b8dd5b6c015338b7d052a5a17ca6492410e882363412b5de68f850"
+    ],
+    [
+      "face",
+      "descriptions/create/item/copper_sheet.json",
+      "0d7ca8d83d94c3d22df0b9845087ef1e3ba693d89988a111245fdffab51a53ae"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/copper_sheet.json",
+      "cc8beed6bb4f36da1f8e7676771efc5fd085a15a069cee8f0177070342be7d88"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/copper_sheet.json",
+      "0ef1da3175c603187a4335e74ccc96d7f9253b8b661a47d4a913db64a915424f"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:37",
+  "sha256": "bc20544ce7b46122304e070341c171742e3de6de5d617586d7e0a26d0e123958",
+  "sheet": "create-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/copper_sheet",
+  "tint": false,
+  "wrap": false
+}

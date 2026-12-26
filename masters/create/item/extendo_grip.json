@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "4f9a5741d3a9b76d8c4b3aa75cf6aac4a0866046c5a28871a437be186c4fa867",
+  "checks": {
+    "dark_intrusion": 0.0261,
+    "grid": 1.48,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8745c0adc69d6c8f9777fb65e32885e09f37a8e21bd4aba7a89513e2ae3c57a7",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/extendo_grip from create-1.21.1-6.0.10.jar",
+  "object": "create:item/extendo_grip",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "a4b98d24caae3b34cd8da988ca6a6cd424ec424dd2996b0e21b9f0b53dcc2e5e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/extendo_grip",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/create/item/extendo_grip.json",
+      "e9450c5af2d16b683dd2f79abb10208dcce888e00dcb7ff954cd3be6e0709696"
+    ],
+    [
+      "face",
+      "descriptions/create/item/extendo_grip.json",
+      "f6babb26f7998475b4820d88523a83fa24e0b8a95ecd460a9266a5a5bef37ae8"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/extendo_grip.json",
+      "40538601bcbc289e680413661d9bcff98bf18e5df82bf4d17f4f915843d24165"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/extendo_grip.json",
+      "7e66f22a8e9a383f70d3542b0a0f6780efaba5af95b6555b38d9733ef75bdf88"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:33",
+  "sha256": "f5a34c8a6875e48456c8e3eadf6b3c4311846c77b9ef3331c7fb292c181d3e75",
+  "sheet": "create-item-items.tools-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/extendo_grip",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "4cda92a45521c128bf1a56dd5be4123dcbe991b01f8650d69e205d704f275dd5",
+  "checks": {
+    "dark_intrusion": 0.035,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4f71870371e97641f0a45f987a8d61e0fbf1432f22184e06a77af63677e0f968",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/filter from create-1.21.1-6.0.10.jar",
+  "object": "create:item/filter",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "09520949a3cba65cf09cbe9b84f2fd516a95845b3bcbe9cfb1e49f77d7cbdfa2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/filter",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/item/filter.json",
+      "8adc55d4b2e97dabca6803f7de3bf42cc5dcb8d0c1c6387bb8ff27833c9d12b7"
+    ],
+    [
+      "face",
+      "descriptions/create/item/filter.json",
+      "9ca8a007fff479252c17bf74f1ad8e28ebde0220bdf811238ea005bbbaaf3901"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/filter.json",
+      "92afe1fed0867bbbebd9c2fbe0bdf3884e305e0d4b70ca6d27d2067ba1565330"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/filter.json",
+      "1bc3c8600f2461a17255f0b0d147f3830582fe8e187ba911433638f9f8fc379b"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:55",
+  "sha256": "0506e5cbedc4594fb2622d58f65e019e3fa36e6b0cbf41a114e6ae0ca3a75823",
+  "sheet": "create-item-machinery.create-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/filter",
+  "tint": false,
+  "wrap": false
+}

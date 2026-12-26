@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "28aa490169991c2e0c24eeb159e509dbc9d6551c9bfa6712c96ce759f69ed783",
+  "checks": {
+    "dark_intrusion": 0.0389,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3b817db4d4d9bdd64f832811fb94d8aa4bc692e9f23c21ba7747412afbf11550",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/waterwheel_metal from create-1.21.1-6.0.10.jar",
+  "object": "create:block/waterwheel_metal",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "f81ec0ca2384eaf49c4be019baab08f51c5b34de9901decfb18364c7a1baa7a6",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/waterwheel_metal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/waterwheel_metal.json",
+      "21f6a1695e3b0589b9df43d36943e18cd20ca306a019afce33de3417665ba576"
+    ],
+    [
+      "face",
+      "descriptions/create/block/waterwheel_metal.json",
+      "b9a9480611fca9c535c963996b52d3c9d503a98d6f78a4e2d368526a4d3733f3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/waterwheel_metal.json",
+      "f41dd9dec99ed45026abb8522290790810add71235f037fcea15b5310ef37d0e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/waterwheel_metal.json",
+      "a2b790701099d484d6edce259b37bf5662111bfa1d9803a3020a7433f49cbea8"
+    ]
+  ],
+  "saved": "2026-12-23T13:51:52",
+  "sha256": "be3b2526c87ddea819896f385b881da721cc018b4f571592e239f1e4f4efd4ed",
+  "sheet": "create-block-machinery.create-guided-034",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/waterwheel_metal",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "d753cc991b877a0e5ae976a05234bfeed626677a5985650106a83823fc648a70",
+  "checks": {
+    "dark_intrusion": 0.0077,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d8b17fedb950edbfc9b4b5bc5bedc579ce7827f05fc2b2729ed0a2fdfa69157b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_osmium from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_osmium",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "341b8da895655d7730263b443a0a87bce2cd443471d7ca122535edb9a596d835",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_osmium",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_osmium.json",
+      "99cbfadbd1e089d2846bbdda384ce7b7ea2615118453328d8c0ef92939bb7cf2"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_osmium.json",
+      "091e5c27e42d96bac3b536502bf528f25e9df2791e0cc1ea29acea925beaa1ca"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_osmium.json",
+      "04ccda3ef3eab9c79b3ab96e500d140cb39c7c189d42899dd1eddeff525ef0bd"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_osmium.json",
+      "dec10c84ef4576ba93f6e75febcf188798d278743d6bdd7f4849a4036c2dad15"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:42",
+  "sha256": "d0441bd93c293f804f776f96adaa6a64bbe25bcab3e36dba1ff6bb649b631691",
+  "sheet": "create-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_osmium",
+  "tint": false,
+  "wrap": false
+}

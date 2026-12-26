@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "ded998acccdddb8ec4cdfa8072cb0a52e321c7b3c158f08c33d5cf4ca7447984",
+  "checks": {
+    "dark_intrusion": 0.0025,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "1fbd5df9e195c999772874b81f1240a7e55d55b2b0f9f233ade684e26673f776",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/copper_diving_boots from create-1.21.1-6.0.10.jar",
+  "object": "create:item/copper_diving_boots",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "68fe1be92c24ebb33eb3cc4dcee8882c9e197c2356a681c5b16be75bfec45f82",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/copper_diving_boots",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/create/item/copper_diving_boots.json",
+      "5873868adb5b4323119effbb664fc6469633939ccc3e5a522561ca362fb44483"
+    ],
+    [
+      "face",
+      "descriptions/create/item/copper_diving_boots.json",
+      "7f2473dae4abaa5c47d6d56e103b1fd1a1755e1cf45b1fcf4a0e321b307446de"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/copper_diving_boots.json",
+      "5ce1f02f50d725b5bda648939e4c1d272e4e4e74e801b4b370681caf666a2e11"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/copper_diving_boots.json",
+      "2321d48bda2938be46fd55f69a9a17ccbbdfac4720481b7c0a42342477f64068"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:15",
+  "sha256": "2f474422385d8bae88916a126c4a05f53576e4b9df9dcb6a3dadf4d7bc4e441e",
+  "sheet": "create-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/copper_diving_boots",
+  "tint": false,
+  "wrap": false
+}

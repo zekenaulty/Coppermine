@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "d34c710528cd9e7f7440961899c550e06abd0db0ac6f84856343be890190015f",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8e9fd5d6725ba4f20af00f244c03c2b0e0901e4673ac611d9d957857e5235740",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/honey_bucket from create-1.21.1-6.0.10.jar",
+  "object": "create:item/honey_bucket",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "243742f3a8ca8f49982f02acc880af49bb37b054a72e3b9fda043614267727cf",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/honey_bucket",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/honey_bucket.json",
+      "df16f52e88fa67709be0b961e4a502ed4c71dcb0561b840b6b1f72ad3081df09"
+    ],
+    [
+      "face",
+      "descriptions/create/item/honey_bucket.json",
+      "b7c5dd75313eff76f6065add095e9aedc17d50dbf3200280d154efe4355a3c31"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/honey_bucket.json",
+      "025dab184d40071381c452459b5767b0cf6a234b46bbe7c3c717cd1fb5a9f7e9"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/honey_bucket.json",
+      "7e0d43853019ec26696257e875a5b0cc7b85e8979e16d57c3da64a94ab7ee871"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:38",
+  "sha256": "e80b5b35e47edf0b87ae30ba63c17f79802ed41eacd4df4c110f7e232e3b22a5",
+  "sheet": "create-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/honey_bucket",
+  "tint": false,
+  "wrap": false
+}

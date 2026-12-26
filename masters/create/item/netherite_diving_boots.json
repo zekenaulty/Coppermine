@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "97a71a016d9afd7465b5c4417b6b7e306965bae6b9d41bd1389a8232c5015d4c",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "1fbd5df9e195c999772874b81f1240a7e55d55b2b0f9f233ade684e26673f776",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/netherite_diving_boots from create-1.21.1-6.0.10.jar",
+  "object": "create:item/netherite_diving_boots",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "68fe1be92c24ebb33eb3cc4dcee8882c9e197c2356a681c5b16be75bfec45f82",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/netherite_diving_boots",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/create/item/netherite_diving_boots.json",
+      "94af1fc831758a30610b619d2d2d9ea9f7120e7ed6474aaf0ac05afa4cd6e563"
+    ],
+    [
+      "face",
+      "descriptions/create/item/netherite_diving_boots.json",
+      "dd8ca987f51cd647dd9d044cd1b3c76827dbc52bdd4877a208ee633c3e2d1f1b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/netherite_diving_boots.json",
+      "40b23f47e64d4937edb24d8088b99d004d5607249f89ce5208c038721121b8a5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/netherite_diving_boots.json",
+      "2abea4560dd54cc22bf37f4ba7c1a0424c213110df27a184915dc1f9350e9894"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:17",
+  "sha256": "b0fe724627c49f3b4aad91ef1103bcb4456cb3304971588c7cc8588f16b7c8df",
+  "sheet": "create-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/netherite_diving_boots",
+  "tint": false,
+  "wrap": false
+}

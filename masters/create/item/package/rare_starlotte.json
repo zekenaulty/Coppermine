@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "a92835389ac5b5a1ec3524181f6f500cfc25e88be65b5fa4f558c9a64c1eed6c",
+  "checks": {
+    "dark_intrusion": 0.0024,
+    "grid": 1.75,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "2c67f633f7ddf36b6d452fa8d386b56fff72d029f91a2ff8356478bae3cf663f",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_starlotte from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_starlotte",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "e1c06b6c88fb9288867ab526e2ce002038f55681bd558e2ff8eaf64c7de36f0c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_starlotte",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_starlotte.json",
+      "9272582869b93a981c36d6e74d4980bff0ccf6064545adcb078fe0582aac5400"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_starlotte.json",
+      "e910869ad4ad5895cb7e56d3e0bf1c4f6331bdd4d33effe7de8f51fb7d62eedd"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_starlotte.json",
+      "b7814964f874194c6c32b86c5b30772737b4020a68e8d086fbb0af3cc18865ff"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_starlotte.json",
+      "1a19aff3a0b5d424504990ae4a2d9164e340a56bd709d35e96fe16788e0d25b7"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:35",
+  "sha256": "3bff0db0ba05fbba0cdbb4e9ea6c9008b2554407c2ea1d90f11a518855dfef1c",
+  "sheet": "create-item-items.goods-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_starlotte",
+  "tint": false,
+  "wrap": false
+}

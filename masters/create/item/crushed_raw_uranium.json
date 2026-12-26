@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "a45a7388785a0bbe23a7663ef39b6ac051c0cb93ded7fa6812966ee0148ee010",
+  "checks": {
+    "dark_intrusion": 0.002,
+    "grid": 1.19,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d8b17fedb950edbfc9b4b5bc5bedc579ce7827f05fc2b2729ed0a2fdfa69157b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/crushed_raw_uranium from create-1.21.1-6.0.10.jar",
+  "object": "create:item/crushed_raw_uranium",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "341b8da895655d7730263b443a0a87bce2cd443471d7ca122535edb9a596d835",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/crushed_raw_uranium",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/crushed_raw_uranium.json",
+      "443f2fb9a9e0dae4c10b812cf90c9cafca395ffcfccf474ee46f0de13b781cab"
+    ],
+    [
+      "face",
+      "descriptions/create/item/crushed_raw_uranium.json",
+      "8de54a2041e3d7abe2f2e42b0f9af81ffc1f52e5dee09c250b251db36e866144"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/crushed_raw_uranium.json",
+      "e8504b2afd25a64e434d1a1f24c4c37633eabe95b8d807cb6d9334657d2ea389"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/crushed_raw_uranium.json",
+      "07292f50ee9d3a95c1aed1c5bbb3cfd68c56011d5fcd1384dba505d5f530982e"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:43",
+  "sha256": "50bbe1afe2f568b4058c98f4e0353ac54ec5f297bbc1ce37feaceae2a76c6091",
+  "sheet": "create-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/crushed_raw_uranium",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "45574d6f6c5a1cae965496d4761957873679a73f6c5d1d8dd68bd28c2519b270",
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 1.69,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d38f71b88519712a0bbf37aadb9ecef1d7463e9c51d715e92b465661cbd9dbb2",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_darcy from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_darcy",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "0c6cdfc1f8c363ec2071401361efc91256e425cf7cb767348eb0869df0f82366",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_darcy",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_darcy.json",
+      "efdbc7a8c9dfeb55dc90aea7aea97b6e2d8bcfc085922c02770986f32dcfd10c"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_darcy.json",
+      "0189c4996f69d46d42e4734b74fd28f36c760c20716380fadec005355f25c3ae"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_darcy.json",
+      "7ab874498e6a08ae31a1caf4bf461e722be5169dc56eb2bc70b52d955c6849e2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_darcy.json",
+      "c35a5b038a2aa41bc81f250425ca2cffea8c5634d4f581f3fb7a54c88d364932"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:47",
+  "sha256": "34a8bf35419fa28eb2dc7b33a237edbe282086775a834ca07ac82725e5292901",
+  "sheet": "create-item-items.goods-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_darcy",
+  "tint": false,
+  "wrap": false
+}

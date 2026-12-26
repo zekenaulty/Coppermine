@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "f98a2f07e7b33f6ea8e8f7a5a04af4040047e2bc18d120da57b0f99236ac4a4f",
+  "checks": {
+    "dark_intrusion": 0.0012,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "1fbd5df9e195c999772874b81f1240a7e55d55b2b0f9f233ade684e26673f776",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/netherite_diving_helmet from create-1.21.1-6.0.10.jar",
+  "object": "create:item/netherite_diving_helmet",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "68fe1be92c24ebb33eb3cc4dcee8882c9e197c2356a681c5b16be75bfec45f82",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/netherite_diving_helmet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/create/item/netherite_diving_helmet.json",
+      "888fa4746fb18e05e73aee1517e528b65c36f5f00429a45ceb411ea7c4d484f3"
+    ],
+    [
+      "face",
+      "descriptions/create/item/netherite_diving_helmet.json",
+      "33c61dcb812dcb3c5444c8ec54c9d88a75b32af9a22c774547459ca418a84e2c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/netherite_diving_helmet.json",
+      "bea391655d67c2549b9049bd783f2eee1ade13ef2e59573fa5107a5bbc56b57d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/netherite_diving_helmet.json",
+      "1c13872ccbb9c03cd94ede5b07b897062f898840d940f2c674f2352573eca3a4"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:17",
+  "sha256": "369ec2c78a639410683cf88cfd73bb4d2c109314d3589f428751d1caaaef9891",
+  "sheet": "create-item-items.wearables-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/netherite_diving_helmet",
+  "tint": false,
+  "wrap": false
+}

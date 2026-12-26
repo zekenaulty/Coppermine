@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "a362af387b2786b35ed1340d3565fc3f0579cdf364f97edb7c778f05e42458d2",
+  "checks": {
+    "dark_intrusion": 0.0383,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "ee3ce4c89760bc10ca3f98de539272df4e3be22f1eec2ddfdb269df27861869b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/minecart_coupling from create-1.21.1-6.0.10.jar",
+  "object": "create:item/minecart_coupling",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "2a3c2b7239edaaa018755b8bbe83717c64bfbf2997878ac59b65af778a548458",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/minecart_coupling",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/create/item/minecart_coupling.json",
+      "17d40eaec1bfd28de67f6ab5ffaeb19bc72f8241359899ecbb468ee38d15721b"
+    ],
+    [
+      "face",
+      "descriptions/create/item/minecart_coupling.json",
+      "dd4514d22df2974e88f9e9ea85f7f55e44d22185fff86213d2f39e6f8b97c8a8"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/minecart_coupling.json",
+      "da5ab9cc463623cb261192b25e9699e6134700b6ed9c48f2c32e5940119d707b"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/minecart_coupling.json",
+      "24aa9dfafc431156b860aea85b28c502f6f3ba8631b9ce6692327f3850b6257c"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:57",
+  "sha256": "e28dbe54f56395aec326c49662669b5c1fe2eea01724c06d54f7164ec430608d",
+  "sheet": "create-item-mechanisms.redstone-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/minecart_coupling",
+  "tint": false,
+  "wrap": false
+}
