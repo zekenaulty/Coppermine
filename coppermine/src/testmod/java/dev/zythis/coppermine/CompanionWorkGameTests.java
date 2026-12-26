@@ -1,5 +1,10 @@
 package dev.zythis.coppermine;
 
+import dev.ftb.mods.ftbchunks.FTBChunksWorldConfig;
+import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftbchunks.util.DimensionFilter;
+import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -13,6 +18,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -140,6 +146,101 @@ public final class CompanionWorkGameTests {
         owner.setShiftKeyDown(false);
         bare.mobInteract(owner, InteractionHand.MAIN_HAND);
         h.assertTrue(OmniTool.is(bare.workshop().tool()), "an Omni-Tool used without Shift no longer fits the tool slot");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "companion_claims")
+    public static void aRemoteForgeRechecksItsOwnClaimBeforePayingAHeldStroke(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = forge(h);
+        var forge = (CobbleforgeEntity) level.getBlockEntity(pos);
+        var owner = owner(h, pos);
+        var neighbor = owner(h, pos);
+        CommissionRewardGameTests.login(owner);
+        CommissionRewardGameTests.login(neighbor);
+        var manager = FTBChunksAPI.api().getManager();
+        var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+        var chunk = new ChunkDimPos(level, pos);
+        var miner = companion(h, owner, pos.east(), true, false);
+        var other = companion(h, owner, pos.west(), true, false);
+        assign(h, miner, pos);
+        assign(h, other, pos);
+        h.assertTrue(manager.getChunk(chunk) == null, "forge fixture already claimed");
+        try {
+            h.assertTrue(manager.getOrCreateData(owner).claim(source, chunk, false).isSuccess(), "owner claim failed");
+            owner.setServerLevel(level.getServer().getLevel(Level.NETHER));
+            noPocket(miner);
+            cut(h, miner, owner, forge, 1);
+            var kit = miner.workshop();
+            var tool = kit.tool().copy();
+            var ledger = kit.skills.ledger(MiningSkill.GOLEM_POCKETS);
+            // Revoke access between the last periodic check and an unpaid stroke's retry.
+            var job = miner.work();
+            job.pocket = new MiningSkill.GolemPocket(new ItemStack(Items.FLINT, 2), new GolemSkills.Ledger(true, 0));
+            job.progress = 1;
+            job.recovery = 0;
+            manager.getChunk(chunk).unclaim(source, true);
+            h.assertTrue(manager.getOrCreateData(neighbor).claim(source, chunk, false).isSuccess(), "neighbor claim failed");
+            other.tickCount = 100;
+            other.workStep(level, owner);
+            h.assertTrue(other.work() == null, "periodic check ignored the new owner of the forge chunk");
+            miner.tickCount = 101;
+            miner.workStep(level, owner);
+            h.assertTrue(miner.work() == null && forge.xp(FORGING) == 1 && forge.xp(HONING) == 1
+                    && ItemStack.matches(tool, kit.tool()) && kit.skills.experience(GolemSkills.Discipline.MINING) == 1
+                    && ledger.equals(kit.skills.ledger(MiningSkill.GOLEM_POCKETS))
+                    && count(miner, Items.COBBLESTONE) == 1 && count(miner, Items.FLINT) == 0,
+                    "denied retry paid cargo, wear or practice, or kept the link");
+            manager.setBypassProtection(owner.getUUID(), true);
+            h.assertTrue(IntegrationContent.mayWorkAt(owner, level, pos), "FTB bypass ignored");
+            manager.setBypassProtection(owner.getUUID(), false);
+            manager.getChunk(chunk).unclaim(source, true);
+            owner.setServerLevel(level);
+            assign(h, miner, pos);
+            owner.setServerLevel(level.getServer().getLevel(Level.NETHER));
+            cut(h, miner, owner, forge, 1);
+            h.assertTrue(count(miner, Items.FLINT) == 2 && count(miner, Items.COBBLESTONE) == 2
+                    && miner.work().pocket == null, "authorized retry lost or duplicated the held pocket");
+        } finally {
+            owner.setServerLevel(level);
+            manager.setBypassProtection(owner.getUUID(), false);
+            var claim = manager.getChunk(chunk);
+            if (claim != null) claim.unclaim(source, true);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "companion_wilderness")
+    public static void remoteMiningUsesTheForgesWildernessRules(GameTestHelper h) {
+        var level = h.getLevel();
+        var away = level.getServer().getLevel(Level.NETHER);
+        var pos = forge(h);
+        var owner = owner(h, pos);
+        var restrictions = FTBChunksWorldConfig.NO_WILDERNESS_DIMENSIONS;
+        var original = List.copyOf(restrictions.get());
+        var disabled = FTBChunksWorldConfig.DISABLE_PROTECTION;
+        var previous = disabled.get();
+        boolean loaded = away.hasChunkAt(pos);
+        // Exercise both directions in one tick. StringListValue mutates its list in place.
+        try {
+            owner.setServerLevel(away);
+            restrictions.set(List.of(away.dimension().location().toString()));
+            DimensionFilter.clearMatcherCaches();
+            h.assertTrue(IntegrationContent.mayWorkAt(owner, level, pos), "owner's world blocked an open worksite");
+            restrictions.set(List.of(level.dimension().location().toString()));
+            DimensionFilter.clearMatcherCaches();
+            h.assertFalse(IntegrationContent.mayWorkAt(owner, level, pos), "worksite required a claim");
+            h.assertTrue(away.hasChunkAt(pos) == loaded, "permission check loaded the same coordinates in the owner's world");
+            disabled.set(true);
+            h.assertTrue(IntegrationContent.mayWorkAt(owner, level, pos), "disabled protection still refused the worksite");
+            owner.setGameMode(GameType.ADVENTURE);
+            h.assertFalse(IntegrationContent.mayWorkAt(owner, level, pos), "disabled protection bypassed mayBuild");
+        } finally {
+            disabled.set(previous);
+            restrictions.set(original);
+            DimensionFilter.clearMatcherCaches();
+            owner.setServerLevel(level);
+        }
         h.succeed();
     }
 
