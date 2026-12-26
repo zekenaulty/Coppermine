@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "canvas-gui-checker-check-atlas-first",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "A GUI sprite shown as the missing-texture checker was dropped from the atlas, not badly painted",
+  "trigger": "checker missing texture hotbar GUI sprite atlas 728 Copper Canvas widget purple black",
+  "guidance": "When a GUI sprite draws the purple-and-black checker while items still render, check whether the GUI atlas kept it before repainting: the build's 'GUI atlas:' line (guides.atlas_drops replays the 1.21.1 stitcher) or an F3+S dump. In the 64x pilot the 728-wide hotbar was left out because the atlas was only 352 wide (512 as a texture) when it next grew downward, and a downward strip is only as wide as the atlas so far. A clear anchor sprite, at least as wide and tall as any other GUI sprite, stitched first (ATLAS_ANCHOR) fixed it. Keep the failing and passing replay and recheck in game.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/commit/53607da1",
+      "note": "Test 12: hotbar drawn after the anchor, McBotty frames on #504."
+    },
+    {
+      "kind": "source_review",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/interface.md#how-copper--canvas-does-it",
+      "revision": "efb60103",
+      "note": "The stitcher replay and the anchor."
+    },
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/583",
+      "note": "Stitcher replay of Test 20's GUI sprites at 64x to 512x, Dec 26, reported on #583."
+    }
+  ],
+  "recheck": "Replayed on Dec 26 with Test 20's 499 GUI sprites scaled up: the fixed 1024x512 anchor holds through 256x, with or without Curios. Above 256x the GUI atlas passes the 16384 limit the replay assumes (the game uses the GPU's maximum texture size) whatever the anchor, so a 384x or 512x edition needs its interface built at a lower scale. Recheck after a game version or stitcher change, and rerun atlas_drops without the anchor to see whether it is still needed.",
+  "tags": [
+    "copper-canvas",
+    "gui",
+    "atlas",
+    "checker",
+    "missing-texture",
+    "hotbar",
+    "sprite"
+  ],
+  "recorded_on": "2026-12-26"
+}
