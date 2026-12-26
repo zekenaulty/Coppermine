@@ -1,0 +1,438 @@
+{
+  "build": "5282911e0330726dfea11caf859ad9096f08ba34",
+  "mode": "Normal",
+  "afterStop": {
+    "player": {
+      "minecraft:stone": 2112,
+      "coppermine:omni_tool": 2,
+      "create:copper_nugget": 8
+    },
+    "chest": {
+      "create:copper_nugget": 8,
+      "minecraft:stone": 64
+    },
+    "xp": 0,
+    "selected": 6,
+    "off": {
+      "slot": -106,
+      "toolDigest": "b5530420e3be9e8a",
+      "damage": 0
+    },
+    "main": {
+      "slot": 6,
+      "toolDigest": "b9a38b5407979f41",
+      "damage": 0
+    }
+  },
+  "off": [
+    {
+      "step": "00-selected",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 0,
+      "looseIngots": 0,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 0,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 0,
+      "targetMirrorDamage": 1,
+      "previewDamage": null
+    },
+    {
+      "step": "01-equipped",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 2,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 0,
+      "targetMirrorDamage": 1,
+      "previewDamage": null
+    },
+    {
+      "step": "02-no-room",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": null
+    },
+    {
+      "step": "03-disabled",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": null
+    },
+    {
+      "step": "04-ready",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 35,
+      "button": [
+        "Repair · 1",
+        true
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": 0
+    },
+    {
+      "step": "05-full-again",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Repair · 1",
+        true
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": 0
+    },
+    {
+      "step": "06-refused",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": null
+    },
+    {
+      "step": "07-recovered",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 1,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 0,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 35,
+      "button": [
+        "Repair · 1",
+        true
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": 0
+    },
+    {
+      "step": "08-repaired",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 0,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 8,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 0,
+      "targetMirrorDamage": 0,
+      "previewDamage": null
+    },
+    {
+      "step": "09-closed",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 0,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 8,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0
+    },
+    {
+      "step": "10-reopen",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 0,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 8,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 0,
+      "targetMirrorDamage": 0,
+      "previewDamage": null
+    },
+    {
+      "step": "11-done",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 0,
+      "slot": -106,
+      "stone": 2176,
+      "looseIngots": 1,
+      "playerNuggets": 8,
+      "tools": 1,
+      "dropsIn16Blocks": false,
+      "xp": 0
+    },
+    {
+      "step": "12-other-hand",
+      "toolDigest": "b5530420e3be9e8a",
+      "serverDamage": 0,
+      "slot": -106,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 8,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0
+    }
+  ],
+  "main": [
+    {
+      "step": "01-equipped",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 1,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 1,
+      "playerNuggets": 0,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 0,
+      "targetMirrorDamage": 1,
+      "previewDamage": null,
+      "hotbarDamage": 1
+    },
+    {
+      "step": "04-ready",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 1,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 0,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 35,
+      "button": [
+        "Repair · 1",
+        true
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": 0,
+      "hotbarDamage": 1
+    },
+    {
+      "step": "05-full-again",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 1,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 0,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Repair · 1",
+        true
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": 0,
+      "hotbarDamage": 1
+    },
+    {
+      "step": "06-refused",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 1,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 0,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": null,
+      "hotbarDamage": 1
+    },
+    {
+      "step": "07-recovered",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 1,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 0,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 35,
+      "button": [
+        "Repair · 1",
+        true
+      ],
+      "payment": 1,
+      "targetMirrorDamage": 1,
+      "previewDamage": 0,
+      "hotbarDamage": 1
+    },
+    {
+      "step": "08-repaired",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 0,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 8,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 0,
+      "targetMirrorDamage": 0,
+      "previewDamage": null,
+      "hotbarDamage": 0
+    },
+    {
+      "step": "09-closed",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 0,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 8,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0
+    },
+    {
+      "step": "10-reopen",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 0,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 8,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0,
+      "occupied": 36,
+      "button": [
+        "Apply",
+        false
+      ],
+      "payment": 0,
+      "targetMirrorDamage": 0,
+      "previewDamage": null,
+      "hotbarDamage": 0
+    },
+    {
+      "step": "11-done",
+      "toolDigest": "b9a38b5407979f41",
+      "serverDamage": 0,
+      "slot": 6,
+      "stone": 2112,
+      "looseIngots": 0,
+      "playerNuggets": 8,
+      "tools": 2,
+      "dropsIn16Blocks": false,
+      "xp": 0
+    }
+  ]
+}
