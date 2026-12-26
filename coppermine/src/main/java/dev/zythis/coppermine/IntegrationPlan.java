@@ -41,7 +41,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         public String getSerializedName(){return key;}
         public Component description(){return Component.translatable("integration.coppermine.mastery."+key);}
         public static int earned(ServerPlayer player){
-            var data=Copperline.data(player);int mask=data.getInt("FabricationKnowledge");
+            var data=Copperline.data(player);int before=data.getInt("FabricationKnowledge"),mask=before;
             mask |= WorksCommission.previousMaker(player);
             for(var m:values())if(Copperline.has(player,m.advancement))mask|=m.bit;
             // Upgrade existing saves from real fabrication receipts, without repeating their demonstrations.
@@ -52,7 +52,10 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
                         // Changing a world's recipes must not turn an Easy receipt into a machine trial.
                         if(requirement!=CRUSHER_GRIT&&requirement!=QUARRY_FINES)mask|=requirement.bit;
             }
-            if(mask!=data.getInt("FabricationKnowledge"))data.putInt("FabricationKnowledge",mask);
+            if(mask!=before){
+                data.putInt("FabricationKnowledge",mask);
+                PlanUnlocks.changed(player,before,mask);
+            }
             return mask;
         }
         public boolean in(int bits){return (bits&bit)!=0;}

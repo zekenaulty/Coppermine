@@ -573,6 +573,12 @@ def glance(key, q, payouts, data, profile, earlier=frozenset()):
     return lines + ["", ""]
 
 
+def glance_index(chapters):
+    """Stable keys for the client panel. FTB supplies all profile-dependent text, counts and reward state."""
+    return dump({stable_id("quest/" + c["id"] + "." + q["id"]): q["glance"].get("lesson", "")
+                 for c in chapters for q in c["quests"] if q.get("glance")})
+
+
 def lesson_fixture(chapters):
     """Which card teaches which Project Table lesson, for the GameTest that checks it against the game's own table."""
     cards = {}
@@ -852,11 +858,14 @@ def main():
                     archive.writestr(zipfile.ZipInfo(folder + "/" + path), content, compress_type=zipfile.ZIP_DEFLATED)
             archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/journal.json"), dump(journal),
                              compress_type=zipfile.ZIP_DEFLATED)
+            archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/glances.json"), glance_index(chapters),
+                             compress_type=zipfile.ZIP_DEFLATED)
         print(f"Compiled author resources into {args.file}")
         return
     outputs = {bundle_dir(args.out, profile) / rel: data
                for profile, (files, _) in bundles.items() for rel, data in files.items()}
     outputs[args.journal] = dump(journal)
+    outputs[args.journal.with_name("glances.json")] = glance_index(chapters)
     outputs[INVENTORY] = reward_inventory(chapters, bundles)
     outputs[LESSONS] = lesson_fixture(chapters)
     shop_file = args.resources / "coppermine/copperline/shop.json"
