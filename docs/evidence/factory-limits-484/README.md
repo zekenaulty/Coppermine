@@ -132,3 +132,15 @@ For the first run the initial flush disconnected both clients before their click
 The two live reopens and subsequent stopped saves passed in **each** repaired world. Each viewer held 64 raw piles in their ordinary bag with an empty cursor, nothing left in attachments and no iron drops. Total stock stayed at 2,304 on both first reopens and through the second stops at ticks 12,611 and 15,603 respectively. The second login did not pay again. The disk reader now records the cursor separately as a subset of `other` and requires that exact attachment on a matching open-menu save.
 
 A different setup run hit the [60-second watchdog during the pre-click flush](https://github.com/zekenaulty/Coppermine/issues/414#issuecomment-8087757461). Its stopped files held all 2,304 equivalents, yet the world time was 5,960 and the job data matched the live reading at 7,389. That interrupted write is excluded from completed-save results. A 2,400-tick settling interval helps separate startup load from the measured race but cannot guarantee client survival during long saves. The comparison used a shared four-CPU quota. JIT settings, effective CPU affinity, world generation and other host activity varied across attempts. These restart times do not measure the cost of this repair.
+
+### Exact comparison at the frozen save
+
+[Final control](abrupt-frozen.jsonl) · Run with `trial=checkpoint`. Both viewers stayed connected. Two saves at 12,503 left their carried stacks, 612 deliveries and both active lanes unchanged. After 120 more production ticks the script recorded 656 deliveries. I kept the server frozen at **12,623** through another confirmed flush, an unchanged live recount and SIGKILL of the verified disposable process.
+
+The level clock and factory chunk both read 12,623. All nine inventories, both wash and heat work values and both kiln occupancy flags matched the held ledger. The line had 678 raw piles, 20 washed piles and 672 ingots, including 8 ingots in a buffer and 8 at the shared table. It held 2,048 equivalents. Each player file had one pending 64-pile cursor, no tracked bag items, and no other tracked stock. There were no loose items. All **2,304** were accounted for.
+
+Both clients recovered one stack apiece on login. The next save at 14,349 and the second reopen and save at 15,841 had exactly 64 raw piles in each bag, no pending record and no iron drops. Both totals were 2,304 as production continued. This comparison passed all disk checks without a diagnostic override.
+
+### Scope of verification
+
+The factory tests used real survival clients and dedicated loopback server processes. Filler and input setup used operator commands. The experiments preserve the previous endurance fixtures. The Java regression tests run in hosted CI. For targeted offline checks of the live harness, run `python3 tools/mcbotty/industrial_capacity_test.py`, `python3 tools/mcbotty/industrial_recovery_test.py` and `python3 tools/mcbotty/scenario_index.py --strict`. The scripts expect English server responses. No changes to production rates, recipes, controls, dependencies or watchdog thresholds.
