@@ -2,6 +2,17 @@
 
 McBotty pressed **To Belt** in a disposable singleplayer Superflat world, seed 483, with a survival player and JEI 19.76.1.484. The [scenario](../../../tools/mcbotty/scenarios/belt_move_inventory.py) used the release JAR from `2ac4ca83392c` on NeoForge 21.1.268. Its SHA-256 was `cf7eb2a65a6b2e287679dc6d252ee398fd7ec9554ba2fc2a99403fc71314806a`.
 
+## Placement recommendation
+
+Keep **To Belt** on the Inventory row beside Sort. It uses the paging area only while the main inventory is visible. The player sees the source directly below the action. **+ Belt** stays by the cursor controls. I would leave the action unbound. The compact tooltip temporarily covers part of the bag and JEI. Moving the pointer away reveals both, and no persistent panel competes with those slots.
+
+Open the [annotated comparison](placement.html) locally beside the captures to toggle the callouts. On GitHub, compare the marked locations in these originals.
+
+| Regular inventory · GUI 2 | Placed table · compact GUI 2 | Partial result · GUI 3 |
+| --- | --- | --- |
+| ![To Belt between the belt label and Sort](first-page-hover.webp) | ![Table and separate worn belt](station-hover.webp) | ![Partial notice, spare belt and separate cursor action](scale3-compact-after.webp) |
+| The upper supplies belong to the worn belt. The bottom glass row is excluded. | The upper supplies belong to the table. The belt in Curios on the right is still the destination. | The notice clears the header. The spare stays in the fifth slot and + Belt stays at lower right. |
+
 ## Regular layout
 
 At 1280 × 720 and GUI scale 2, the [disabled control](no-belt-hover.webp) explained how to equip a belt. With a two-page belt equipped, [carrying a stack](carrying-hover.webp) disabled **To Belt** and enabled **+ Belt**. Clicking the disabled button and returning the cobblestone restored all 27 source stacks.
