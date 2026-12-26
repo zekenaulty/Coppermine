@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "f04990d0330da63a11a5d329972c7c7f9ffab80b03d1e8423e46398a1a4d4e31",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "518ee1b51d023c03ec7cf50d5bd1036a021db6f0c1b9c3df2d3ad648b8a12d56",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/rabbit from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/rabbit",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c281d2ad7538c003bfccde9fdf796d204562e1a1856d6b9c4bd3d04c2c08fbd9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/rabbit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/rabbit.json",
+      "656091d320566c9876ae2bc3a1988b9267d955dd6e3e2a401187de7738b0119f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/rabbit.json",
+      "99ef3da1a344da25fb4e760a79a4da22e4e8497edab2fd8f2d0344577323ba98"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/rabbit.json",
+      "f7644518f8a26f2cb19b6e919c9b09d0a821a7e360eda4ff162965a30f2489fc"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/rabbit.json",
+      "2800767d79b30ba91235c4a0bfca5c678f4c54eca53c6140245ffb16ad40dfb4"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:14",
+  "sha256": "0e7d16775c1e0d598569d0110a893a535ea1dc0b2c642860e36ee88a6a994b58",
+  "sheet": "minecraft-item-items.food-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/rabbit",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "f27763b2d9b1f63441ec0a9c9a56cb8f028fc4141e907133fa2016c088d0f218",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "05454addd8d050c849a50ddb95e125bc911a6cc6a7b633a75cb011408ed7d331",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/pink_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/pink_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f865edfa26672b4f1a3da07be19fe6906e71dedda3e78860ac4c5684301b05a5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/pink_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/pink_dye.json",
+      "a1cabf65fc310b50b090b060b55ee3ba94087d0eb3221f204b82ea342e2830b1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/pink_dye.json",
+      "ed7f1ca24455a53d3741180bb3e7118791af34e44375c2f2faeea1db47ac3818"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/pink_dye.json",
+      "caa5ffeffd9b1cc0cd8a0bfd463864f84d2b292431327da937a3136cb3970bfa"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/pink_dye.json",
+      "4a109bde08d75be50de7989b4ce1b49402f25350ce2a26129c1252a235911d86"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:34",
+  "sha256": "92e0816f962e5c92fadc5daf493fce65420e58cbecd99264dc7430773dd250ec",
+  "sheet": "minecraft-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/pink_dye",
+  "tint": false,
+  "wrap": false
+}

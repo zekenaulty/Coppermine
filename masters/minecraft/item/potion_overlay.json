@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "bf915b2df87ae6cea5523e26b049f263613d75ec97e93c17f1060d3de564e0d4",
+  "checks": {
+    "dark_intrusion": 0.0095,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "46344a4908cc83e9fa0743068b52248254910bb58d4da69a2135eb1749b8a99c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/potion_overlay from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/potion",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e86447c9f2a64fbc5e66265836378261e6b7506e198f01f472355bd496839a7e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/potion_overlay",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/potion.json",
+      "7070c6dbae088d52f7a3df875e471078f131b959cdb227805e58c9541db667eb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/potion.json",
+      "a4cd5a3ed4a5bdc2918f8dd2805624a409613256eb7ff24ae451f7fed44c7039"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/potion.json",
+      "8b54fd0eb90e48259341b109422642038f28c034863db936dbced7a8147f0b63"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/potion.json",
+      "ace1656b810981989d0ff891540e7e2f5826e3cde1c3c729f77e279c8e6b36f5"
+    ]
+  ],
+  "saved": "2026-12-23T13:01:21",
+  "sha256": "f704dab9ba22a11f4ada1be89c7a0063a6cf5e9f92196e4add22aefc1c92c2bb",
+  "sheet": "minecraft-item-items.goods-silhouette-022",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/potion_overlay",
+  "tint": true,
+  "wrap": false
+}

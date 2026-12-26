@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "6d5d419793b8c312f6a8b267fbd7c127eb2eb84ea9ef53b17f24bc6b8cc91d38",
+  "checks": {
+    "dark_intrusion": 0.0037,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "27026686a9e093dd89c01b625056d67b79bfd5cfdee05043ae6d267dbf0b52aa",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/spyglass from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/spyglass",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c610226b0fe02a56b6eb0802c4cf74d6006ef477727c772584f7e0d2a965131a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/spyglass",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/spyglass.json",
+      "d7e0926cb918d43e98c211b8d16c3abe1c7409eca80e78866d68a2fee7bf68b7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/spyglass.json",
+      "e36f12f04556d1656e539bc1644e110e87eea255a2cab79a1613683dec96c832"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/spyglass.json",
+      "5d4f25263013d554949da58fdc9601ef82de87e9cf52955171e268f835e5aad2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/spyglass.json",
+      "a6379c1b4ed6d238170594625c6b60809bb3420fb7d132d2491efb6aa198b906"
+    ]
+  ],
+  "saved": "2026-12-23T13:08:50",
+  "sha256": "e908cbfcdc89bc31220eca69a212888ad008989f137b0a0830350c58df58c93e",
+  "sheet": "minecraft-item-items.tools-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/spyglass",
+  "tint": false,
+  "wrap": false
+}

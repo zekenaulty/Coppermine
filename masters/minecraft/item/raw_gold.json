@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "a30f1c7b4181cd5a107185b1e15d0db98e8402355804cc0abddf37e81c6e8c55",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.35,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "7a8bacb4bc0de63babc5f96a0391c8601592fa13df1866e99da4d099a4bb99a8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/raw_gold from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/raw_gold",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "7ad6c6510b1b52c78fdf0e5fdec0e97a045744780502284f9f750cb996524f26",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/raw_gold",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/raw_gold.json",
+      "95ef41dbe54912a7aaea53a73f402107b60bfb451df74dc327d2d77262ec6e46"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/raw_gold.json",
+      "78f1581244c579d999eb9f7d16bbc7009eb10487f783f9a1849f66868ee6ee5d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/raw_gold.json",
+      "8fdc2294ebc63153c56477d91f6f7a7b0b386dbef5d68f992b0a90d04b9b8534"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/raw_gold.json",
+      "e682cf41391ff9d9250cd64047008d31ab720106b9dec686362c9b7f2f03799d"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:38",
+  "sha256": "c7520978f63128c345feff30f349332150a1949e50d6584b038e998bc6a0bba5",
+  "sheet": "minecraft-item-items.materials-silhouette-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/raw_gold",
+  "tint": false,
+  "wrap": false
+}

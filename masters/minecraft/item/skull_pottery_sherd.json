@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "c138a045aa36ab6a7d6a8b1898858ce07779eaecf1407cf79f58a84aef57a07a",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "dc47672ee8c1e2b90c69c1323b1e72e535fbda5d992ad49f10ca213562bec9d9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/skull_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/skull_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "154bd7c633b0453efcb3b58cc51446e355e339ea788f4acf2861d1d6df4dcc9a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/skull_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/skull_pottery_sherd.json",
+      "9f51837c7eea83b19544e086fea19ad1fde113f7db4dd0d4b67dda8c86a6c846"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/skull_pottery_sherd.json",
+      "31edaa20bae595fac43e7a159debdd8f83a15cd69c03078acb90ce4fb2ca9520"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/skull_pottery_sherd.json",
+      "e3e86c29031ed3b234f7d5c59d5845ec75b5f12233df5c54c613aa6de27ee155"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/skull_pottery_sherd.json",
+      "ca740250c0aeac6a45458634e5fc9aa35cf207eb66146854d15111eb85468f87"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:00",
+  "sha256": "96d090f8240fb16ccc1e8bc0607f1f0324ce9d63b0cfbcbac56e4997c82b1600",
+  "sheet": "minecraft-item-items.goods-silhouette-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/skull_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

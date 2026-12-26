@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "62bee7e8ea0a43d06aa851badb52d404ada8cc45fbb55c20ab3307a6569ba946",
+  "checks": {
+    "dark_intrusion": 0.0823,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b9fc854a180112d9df370c87b016d4f9ba368c41d5f96efa0cc3f1b205ec5569",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/soul_lantern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/soul_lantern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "97b7e2c7633d2320627678f78e346da5e66be57aed7b8dc52e9372f4775903e4",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/soul_lantern",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/soul_lantern.json",
+      "c828e29ae12a88fe7aedfd02f461ad1f44296746fd8d1d28ecf13c686a2d03af"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/soul_lantern.json",
+      "9dd3b935fd3c34c1d0bbba0f15d17dd10e950c9cdc570980ea8f566a7ebde142"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/soul_lantern.json",
+      "bd627479805662c2a266486442987472ea62207948af44d75dda3cdfc13ab537"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/soul_lantern.json",
+      "34c6729d7f42a4059f263738188976a00cf57c769f4c6a60a85cd54f84d09d9c"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:24",
+  "sha256": "13baa1a2aad87792a37b1cb4bc503b4702a1317b15ab29f08e0807cbc88c300b",
+  "sheet": "minecraft-block-architecture.lighting-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/soul_lantern",
+  "tint": false,
+  "wrap": false
+}

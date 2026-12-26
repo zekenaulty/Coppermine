@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "83817566637aecbac90a5f1e26635a05b2b342284a6b5431df2c089c39ed1bff",
+  "checks": {
+    "dark_intrusion": 0.015,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "dc47672ee8c1e2b90c69c1323b1e72e535fbda5d992ad49f10ca213562bec9d9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/saddle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/saddle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "154bd7c633b0453efcb3b58cc51446e355e339ea788f4acf2861d1d6df4dcc9a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/saddle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/saddle.json",
+      "8ad1d898fa03917e0696e5ed28cc3f366c5897975a1064b81ff5cb5d610d069b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/saddle.json",
+      "a03d08eb8110aa46f1a658c079f942cb52569482505c40b5dcf75810c5dca8f3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/saddle.json",
+      "6008ea1f66b1f80b8e7ca47f0fe8273886327771c89c5a649448cde61f4c7da7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/saddle.json",
+      "8a1d3821d3f6d60fdab130a729c628bd805835c2cdba9ce7c73ad7738cb2c47e"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:58",
+  "sha256": "7d1728035fee0170d43efb883299951e33b40b1d608e318efb6c3d09eb95b2d0",
+  "sheet": "minecraft-item-items.goods-silhouette-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/saddle",
+  "tint": false,
+  "wrap": false
+}

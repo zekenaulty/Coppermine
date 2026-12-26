@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "923df29d3ef5419c7624a3ca76ec9301849c53e9165b5fa631dbd6ae29f1e453",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "dc47672ee8c1e2b90c69c1323b1e72e535fbda5d992ad49f10ca213562bec9d9",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/shelter_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/shelter_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "154bd7c633b0453efcb3b58cc51446e355e339ea788f4acf2861d1d6df4dcc9a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/shelter_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/shelter_pottery_sherd.json",
+      "e1692caf4ed374282a38bda901d4d52027f2655dab50e89e63a973d9da21c9a0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/shelter_pottery_sherd.json",
+      "d0d54e3ce7cd653f91c5158ced5ee63fd612fe54e872d7c7e6f197c3d15a3b15"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/shelter_pottery_sherd.json",
+      "acb7309cfb98806a959fc3cdaf6bf31d8a791292f6844e1d764ef4bebf59dd12"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/shelter_pottery_sherd.json",
+      "43623c78188230655faf6e0cc705e2fe212560520b32813932b464700dc5fa4c"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:59",
+  "sha256": "a2f92fff1f137344bee147d04c9165fee6b9becce30503ce3c57f4f5e65771b1",
+  "sheet": "minecraft-item-items.goods-silhouette-027",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/shelter_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

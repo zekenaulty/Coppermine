@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "29c987c695da040ce5bc2c023e50d39afaa2d4082f1ca0f90dfdafdf3fefcc86",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "518ee1b51d023c03ec7cf50d5bd1036a021db6f0c1b9c3df2d3ad648b8a12d56",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/pumpkin_pie from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/pumpkin_pie",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c281d2ad7538c003bfccde9fdf796d204562e1a1856d6b9c4bd3d04c2c08fbd9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/pumpkin_pie",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/pumpkin_pie.json",
+      "075f4a0b9c762db44c09030727a6bdea713dbf966929603e472418d0cce010a2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/pumpkin_pie.json",
+      "35f574f58daef2609e2729b53eea15b36ba69b0e4903233935999be813b054c1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/pumpkin_pie.json",
+      "ba8487dfcf7660de338f0aa5ed4059fff2857e80f7a0612743b8e696edf30310"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/pumpkin_pie.json",
+      "e59a0552434c03039658ae1c0a8ca9e1bc838865b57323efd6a2bcd45b332c02"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:14",
+  "sha256": "fc4c579afe4e74ef7553275c74364692f90bb261597d2abad99c56bd1b30f4da",
+  "sheet": "minecraft-item-items.food-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/pumpkin_pie",
+  "tint": false,
+  "wrap": false
+}

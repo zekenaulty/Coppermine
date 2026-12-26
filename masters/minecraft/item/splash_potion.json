@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "a8b3e4ffcf4848419bcb37f71eb8d9efd1921605d898117b0f9d9bfbe64a0b44",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.07,
+    "magenta": 0.1203
+  },
+  "job": "f81ea5ae27cf5a86ad4e12a86bc51702c968e38c2b737a6380bec6621eb9ca7f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/splash_potion from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/splash_potion",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "8926e9d2631643b7b9218a4d3c27439362d96182124839c6ac95de976dfb323e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/splash_potion",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/splash_potion.json",
+      "15f568d272cccb3125ebb5b7b747f47ecaf50043ac1a0532515599ab6274e4a9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/splash_potion.json",
+      "a41229fa11ad8ef9df539795933d8d8a22a65437ddb873a84f50a6e2511d3212"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/splash_potion.json",
+      "4f9e5e1fa00a8751675a918e8749cb5eba79e087d8cee79961d4f28792577ea3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/splash_potion.json",
+      "dbd305e2a78a60a50a21b147483131776bbcda0686a298355324b179c58d6ff4"
+    ]
+  ],
+  "saved": "2026-12-23T16:11:48",
+  "sha256": "58d6cc9f3fe83e8d0453d463daa9722d35820ecd9ba161d17dd8b1faad9a6fa1",
+  "sheet": "minecraft-item-items.goods-silhouette-028",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/splash_potion",
+  "tint": false,
+  "wrap": false
+}

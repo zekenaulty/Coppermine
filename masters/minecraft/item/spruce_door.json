@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0187,
+    "grid": 1.51,
+    "magenta": 0.0
+  },
+  "job": "c6bc71b70fdf32585b91e5fec02826fb5bfa4bef2ed3283f37c72c827b51fd4f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/spruce_door from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/spruce_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "aa3506d38d855f38c1f7bb1a82effd61c1327c0c454b153e964141bbcf36d9b9",
+  "resource": "minecraft:item/spruce_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/spruce_door.json",
+      "ae3518a9c982b42ca44f9965d53ae35b35e959b06e8860c7be02bb11dc084a31"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/spruce_door.json",
+      "9f619a5e4b700e0fef64333360935453d83ba2420ff50b4bec3476d5f118b5bb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/spruce_door.json",
+      "2cad2021620d2fc5c1922cfec99d46fc8ef58720c5a0954e2384f04a320234b9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/spruce_door.json",
+      "6c4038d5a3612d1658e780a6d8073ca8a651e33f5018c870b92bb20a09e051a5"
+    ]
+  ],
+  "saved": "2026-12-24T14:48:14",
+  "sha256": "c0ef923f8e296f7db549d28106c0f46da94a5664c509c4c03654b72fb4072cc0",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/spruce_door",
+  "tint": false,
+  "wrap": false
+}

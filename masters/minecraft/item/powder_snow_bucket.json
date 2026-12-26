@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "a52a1bfde7d82418ec4781274f0bc6def150576b976fe1ef1841c61d7ee1ae9d",
+  "checks": {
+    "dark_intrusion": 0.0059,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "46344a4908cc83e9fa0743068b52248254910bb58d4da69a2135eb1749b8a99c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/powder_snow_bucket from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/powder_snow_bucket",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e86447c9f2a64fbc5e66265836378261e6b7506e198f01f472355bd496839a7e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/powder_snow_bucket",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/ice.json",
+      "4829591348dc81a4074e6d16003a9921f3c7614f7499c9190e8bacdf59c47467"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/powder_snow_bucket.json",
+      "1fbfbf7d5027c56fd087f142f58ad03d728ec806c8deb89dc6e27fd9edc17529"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/powder_snow_bucket.json",
+      "07d514f8987735c4d69992613076006f4e920af0b30998555327815904aeb34a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/powder_snow_bucket.json",
+      "81ec0b7c834e4aad23d6c072b88bdae89276e9315f5646ccfe1f5dfdb6f7a587"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/powder_snow_bucket.json",
+      "aded0f067d6a0f4378738d8707127d27833f7c3394ddae429ef668d59da2425c"
+    ]
+  ],
+  "saved": "2026-12-23T13:01:21",
+  "sha256": "c9307684c4c2d9ee032484c1a59a358f6b4687f917c1cdf246eb598d160f695f",
+  "sheet": "minecraft-item-items.goods-silhouette-022",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/powder_snow_bucket",
+  "tint": false,
+  "wrap": false
+}

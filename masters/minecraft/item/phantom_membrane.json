@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "638b56edabd0787d2b13b796bcaf10d250bf1218cddbc35b238978675fced7fa",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "05454addd8d050c849a50ddb95e125bc911a6cc6a7b633a75cb011408ed7d331",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/phantom_membrane from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/phantom_membrane",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "f865edfa26672b4f1a3da07be19fe6906e71dedda3e78860ac4c5684301b05a5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/phantom_membrane",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/phantom_membrane.json",
+      "69f15bf84d091f5f5f8fa8bc201d817c09b76f587abaf085bffabf3a5bf21da0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/phantom_membrane.json",
+      "ad20a4088216e4d9f88145777b2696c014a581265ef6681e783b7e7320369178"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/phantom_membrane.json",
+      "8eec94d9ee66caddac20469bd8724baef99a1fd9b5753848a3751e060a187600"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/phantom_membrane.json",
+      "30e523d90b8251385bc8fe660d2619a7dee876281681e6bb6c737acdeb740cb5"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:34",
+  "sha256": "c46a185f718676c47a8032448d8b2a3e335a38e50c0d7f93fc30c373498e5fb7",
+  "sheet": "minecraft-item-items.materials-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/phantom_membrane",
+  "tint": false,
+  "wrap": false
+}
