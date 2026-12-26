@@ -1,0 +1,230 @@
+{
+  "pass": true,
+  "initial": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 0
+    },
+    "QA_Bravo": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 0
+    }
+  },
+  "opened": {
+    "QA_Astra": {
+      "bag": 10,
+      "cursor": 0,
+      "belt": 0,
+      "visible": {
+        "72": 10
+      },
+      "hotbar": [
+        [
+          "minecraft:diamond_pickaxe",
+          1
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "minecraft:dirt",
+          10
+        ]
+      ],
+      "selected": 1
+    },
+    "QA_Bravo": {
+      "bag": 11,
+      "cursor": 0,
+      "belt": 0,
+      "visible": {
+        "72": 11
+      },
+      "hotbar": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "minecraft:sand",
+          11
+        ]
+      ],
+      "selected": 0
+    }
+  },
+  "held": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 10,
+      "belt": 0,
+      "visible": {},
+      "hotbar": [
+        [
+          "minecraft:diamond_pickaxe",
+          1
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": 1
+    },
+    "QA_Bravo": {
+      "bag": 0,
+      "cursor": 11,
+      "belt": 0,
+      "visible": {},
+      "hotbar": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": 0
+    }
+  },
+  "gestures": {
+    "QA_Astra": {
+      "button": 0,
+      "held_ms": [
+        2299,
+        4021,
+        6101,
+        16958
+      ],
+      "events": 3
+    },
+    "QA_Bravo": {
+      "button": 1,
+      "held_ms": [
+        1999,
+        3501,
+        6099,
+        16614
+      ],
+      "events": 3
+    }
+  },
+  "right_drag": "one per cell",
+  "released": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 10,
+      "visible": {},
+      "hotbar": [
+        [
+          "minecraft:diamond_pickaxe",
+          1
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": 1
+    },
+    "QA_Bravo": {
+      "bag": 0,
+      "cursor": 8,
+      "belt": 3,
+      "visible": {},
+      "hotbar": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": 0
+    }
+  },
+  "closed": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 10
+    },
+    "QA_Bravo": {
+      "bag": 8,
+      "cursor": 0,
+      "belt": 3
+    }
+  },
+  "reopened": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 10,
+      "visible": {},
+      "hotbar": [
+        [
+          "minecraft:diamond_pickaxe",
+          1
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": 1
+    },
+    "QA_Bravo": {
+      "bag": 8,
+      "cursor": 0,
+      "belt": 3,
+      "visible": {
+        "64": 8
+      },
+      "hotbar": [
+        [
+          "minecraft:sand",
+          8
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "selected": 0
+    }
+  },
+  "conserved": true
+}

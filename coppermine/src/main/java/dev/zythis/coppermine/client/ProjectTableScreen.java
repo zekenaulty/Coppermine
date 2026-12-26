@@ -323,6 +323,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         quietTooltips();
         return true;
     }
+    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(isQuickCrafting&&(button==0||button==1)&&!menu.showingSides())
+            return menu.playerInventory().selectBeltDragTargets(()->super.mouseDragged(x,y,button,dx,dy));
+        return super.mouseDragged(x,y,button,dx,dy);
+    }
+
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){
         return drawerWheel(x,y,dx,dy)||super.mouseScrolled(x,y,dx,dy);
     }
