@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "freeze-first-world-packet",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Save the first loose packet before restarting a transfer test",
+  "trigger": "McBotty dedicated server world transfer nozzle hopper fitting claim restart chunk stream water",
+  "guidance": "Verify the actual blocks after water settles. Water can dislodge side conduits before installation. Aim the nozzle down and let a walled stream end on a dry ice cell between the intakes. Start with the installer and visitor clear of the lane. Gate power on the first source decrement, freeze ticks, check the source, sinks, item positions, components and both players, then save-all flush. Verify the tick and item again before stopping. Reconnect the visitor first to separate offline permissions from restart recovery. An early empty entity scan can miss a saved stack. Verify both chunks are loaded, then compare local and world item scans before judging a loss. Keep a named control and count the copied filter sample separately.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/fittings-239",
+      "revision": "b76f4b49",
+      "note": "The source fell from seven named ingots to three. The four-item entity stayed in the release cell at tick 22665 through the flush. After restart two early local reads were empty. A repeat found all four at the dry end."
+    }
+  ],
+  "recheck": "Verify the gate, fluid behavior, claim rules and tick controls again when the pack, loader or Minecraft version changes. This setup measures persistence and item conservation. Use separate real-time runs to measure throughput.",
+  "tags": ["mcbotty", "world", "fitting", "restart", "water", "transfer", "multiplayer"],
+  "recorded_on": "2026-12-25"
+}
