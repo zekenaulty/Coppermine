@@ -60,6 +60,7 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
     private final SimpleContainer visible = new SimpleContainer(GROUPS);
     private final ContainerData state = new SimpleContainerData(PAGE_REVISION+1);
     private int confirmedRevision;
+    private int requestedPage = -1;
     private boolean filters;
     private int page;
     private CustomData shownData;
@@ -183,12 +184,29 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
     public int pageIndex() { return state.get(0); }
     int pageConfirmation() { return CONFIRM_PAGE + state.get(PAGE_REVISION); }
 
+    /** Client only. The old page can still look confirmed between sending Next and receiving its reply. */
+    public void notePageRequest(int action) {
+        if (owner instanceof ServerPlayer || !showingSupplies() || !getCarried().isEmpty()) return;
+        int from = requestedPage < 0 ? pageIndex() : requestedPage;
+        int target = switch (action) {
+            case 0 -> from - 1;
+            case 1 -> from + 1;
+            case SORT_BY_ID, SORT_BY_NAME, SORT_BY_COUNT -> 0;
+            default -> action >= SELECT_PAGE ? action - SELECT_PAGE : -1;
+        };
+        if (target >= 0 && target < pages() && target != from) requestedPage = target;
+    }
+
     /** Send once after drawing the changed page, ahead of subsequent clicks on the same connection. */
     public void confirmRenderedPage(java.util.function.IntConsumer send) {
         int revision = state.get(PAGE_REVISION);
-        if (owner instanceof ServerPlayer || confirmedRevision == revision || !getSlot(0).isActive()) return;
+        if (owner instanceof ServerPlayer) return;
+        // The server refuses page turns with an occupied cursor. A filter can also remove the destination.
+        if (!getCarried().isEmpty() || requestedPage >= pages()) requestedPage = -1;
+        if (confirmedRevision == revision || !getSlot(0).isActive()) return;
         send.accept(pageConfirmation());
         confirmedRevision = revision;
+        if (requestedPage == pageIndex()) requestedPage = -1;
     }
     /** Groups the display filters hide from the supplies, for the panel's count. */
     public int hiddenByFilters() { return hiddenGroups.get(); }
@@ -348,7 +366,7 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
             // Predict only the cursor. The server owns stock, return-on-close and any correction.
             if (type == ClickType.PICKUP && button == 0 && getCarried().isEmpty() && showingSupplies()
                     && player.containerMenu == this && player.isAlive() && !player.isSpectator()
-                    && confirmedRevision == state.get(PAGE_REVISION)) {
+                    && requestedPage < 0 && confirmedRevision == state.get(PAGE_REVISION)) {
                 var key = getSlot(index).getItem();
                 int amount = Math.min(count(index), Math.min(64, key.getMaxStackSize()));
                 if (!key.isEmpty() && amount > 0) setCarried(key.copyWithCount(amount));

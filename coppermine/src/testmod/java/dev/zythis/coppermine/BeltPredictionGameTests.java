@@ -115,7 +115,9 @@ public final class BeltPredictionGameTests {
         var client = h.makeMockPlayer(GameType.SURVIVAL);
         var local = mirror(client, belt.copy(), server.containerId, server.getStateId());
         player.sent.clear();
+        local.notePageRequest(1);
         player.connection.handleContainerButtonClick(new ServerboundContainerButtonClickPacket(server.containerId, 1));
+        h.assertTrue(click(client, local, 0).getCarriedItem().isEmpty(), "Predicted the old page while waiting for Next");
         h.assertTrue(server.pageIndex() == 1 && server.count(0) == 3, "Wrong page fixture");
         for (var packet : player.sent) {
             if (packet instanceof ClientboundContainerSetSlotPacket update && update.getContainerId() == local.containerId
@@ -140,6 +142,48 @@ public final class BeltPredictionGameTests {
         h.assertTrue(ItemStack.matches(fresh.getCarriedItem(), new ItemStack(Items.DIAMOND, 3))
             && ItemStack.matches(server.getCarried(), fresh.getCarriedItem()) && server.count(0) == 0,
             "First confirmed pickup did not predict and withdraw exactly three diamonds");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void beltSwapPredictionDoesNotStickAfterRefusedOrRapidTurns(GameTestHelper h) {
+        var client = h.makeMockPlayer(GameType.SURVIVAL);
+        var belt = BeltCursorTransitionGameTests.stockedBelt(new BeltCursorTransitionGameTests.Viewer(h));
+        var local = mirror(client, belt, 2, 1);
+        var iron = new ItemStack(Items.IRON_INGOT, 37);
+        local.notePageRequest(0); // Already at the first page.
+        local.notePageRequest(BeltMenu.SELECT_PAGE + 2); // Only two pages.
+        h.assertTrue(ItemStack.matches(click(client, local, 0).getCarriedItem(), iron), "Invalid request disabled prediction");
+        local.setCarried(ItemStack.EMPTY);
+        local.notePageRequest(1);
+        local.setCarried(iron.copy()); // An earlier pickup arrived. The server refused to turn.
+        local.confirmRenderedPage(action -> h.fail("Confirmed a refused turn"));
+        local.setCarried(ItemStack.EMPTY);
+        h.assertTrue(ItemStack.matches(click(client, local, 0).getCarriedItem(), iron), "Refused turn disabled prediction");
+
+        local.setCarried(ItemStack.EMPTY);
+        local.notePageRequest(1);
+        local.notePageRequest(BeltMenu.SELECT_PAGE);
+        local.confirmRenderedPage(action -> h.fail("Confirmed the old revision twice"));
+        h.assertTrue(click(client, local, 0).getCarriedItem().isEmpty(), "Predicted before a round trip arrived");
+        // Deliver a real server's two page data updates separately, allowing a render between them.
+        var viewer = new BeltCursorTransitionGameTests.Viewer(h);
+        var stock = BeltCursorTransitionGameTests.stockedBelt(viewer);
+        viewer.openMenu(new SimpleMenuProvider((id, inv, p) ->
+            new BeltMenu(id, inv, BeltContent.identify(stock), null, null), Component.literal("Work Belt")));
+        var server = (BeltMenu) viewer.containerMenu;
+        for (int button : new int[] {1, BeltMenu.SELECT_PAGE}) {
+            viewer.sent.clear();
+            viewer.connection.handleContainerButtonClick(new ServerboundContainerButtonClickPacket(server.containerId, button));
+            for (var packet : viewer.sent)
+                if (packet instanceof ClientboundContainerSetDataPacket data && data.getContainerId() == server.containerId)
+                    local.setData(data.getId(), data.getValue());
+            local.confirmRenderedPage(action -> viewer.connection.handleContainerButtonClick(
+                new ServerboundContainerButtonClickPacket(server.containerId, action)));
+            if (button == 1) h.assertTrue(click(client, local, 0).getCarriedItem().isEmpty(),
+                "Predicted on an intermediate page while another turn was outstanding");
+        }
+        h.assertTrue(ItemStack.matches(click(client, local, 0).getCarriedItem(), iron), "Did not resume on the final page");
         h.succeed();
     }
 
