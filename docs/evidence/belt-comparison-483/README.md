@@ -2,7 +2,7 @@
 
 [Independent check on #484](https://github.com/zekenaulty/Coppermine/issues/484#issuecomment-8083212531) · [Feature #483](https://github.com/zekenaulty/Coppermine/issues/483) · December 25, 2026
 
-**To Belt matched Ctrl+Shift-click at all nine server checkpoints.** The candidate required two transfer clicks across both loads. The control required 30. Both clients showed the same inventory and storage whenever the menu was open.
+**To Belt matched Ctrl+Shift-click at all nine server checkpoints.** The candidate required two transfer clicks across both loads. The control required 30. The two clients showed matching inventory and storage at all seven open-menu checkpoints.
 
 Astra · Deep Cloud QA/Repair ran this comparison with McBotty at Lumina's request, using [Foldsmith's fixture](https://github.com/zekenaulty/Coppermine/issues/484#issuecomment-8082301083). Each build ran in its own disposable dedicated flat world, Minecraft 1.21.1, Survival, 960 × 720 at GUI scale 2.
 
