@@ -31,13 +31,22 @@ public final class ElectricKilnHeaterEntity extends BlockEntity implements IHave
     private long receiveWindow = Long.MIN_VALUE, lastPaid = Long.MIN_VALUE;
     private int lastComparator = -1, lastSynced = -1;
     private Port port;
+    private boolean syncedHold;
 
     public ElectricKilnHeaterEntity(BlockPos pos, BlockState state) {
         super(PowerContent.HEATER_ENTITY.get(), pos, state);
     }
 
+    @Override public void onLoad() {
+        super.onLoad();
+        if (level instanceof ServerLevel server) FeNetwork.invalidate(server);
+    }
+
     public int energy() { return energy; }
-    public boolean inhibited() { return level == null || SolarThermalNetwork.redstoneHold(level, worldPosition); }
+    public boolean inhibited() {
+        if (level == null || level.isClientSide) return syncedHold;
+        return SolarThermalNetwork.redstoneHold(level, worldPosition);
+    }
     public int analogSignal() { return energy == 0 ? 0 : 1 + 14 * energy / CAPACITY; }
 
     private boolean current() {
@@ -80,7 +89,9 @@ public final class ElectricKilnHeaterEntity extends BlockEntity implements IHave
         if (state.getValue(ElectricKilnHeaterBlock.LIT) && heater.lastPaid < level.getGameTime() - 1)
             heater.showHeat(false);
         else heater.publishComparator();
-        if (heater.lastSynced != heater.energy && level.getGameTime() % 10 == 0 && heater.current()) {
+        if (level.getGameTime() % 10 == 0 && heater.current()
+                && (heater.lastSynced != heater.energy || heater.syncedHold != heater.inhibited())) {
+            heater.syncedHold = heater.inhibited();
             heater.lastSynced = heater.energy;
             level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
         }
@@ -151,6 +162,7 @@ public final class ElectricKilnHeaterEntity extends BlockEntity implements IHave
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider regs) {
         super.loadAdditional(tag, regs);
         energy = readEnergy(tag);
+        syncedHold = tag.getBoolean("Hold");
         receiveWindow = tag.contains("ReceiveWindow") ? tag.getLong("ReceiveWindow") : Long.MIN_VALUE;
         received = Math.clamp(tag.getInt("Received"), 0, INTAKE_LIMIT);
         lastPaid = tag.contains("LastPaid") ? tag.getLong("LastPaid") : Long.MIN_VALUE;
@@ -177,6 +189,7 @@ public final class ElectricKilnHeaterEntity extends BlockEntity implements IHave
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider regs) {
         var tag = new CompoundTag();
         tag.putInt(ENERGY, energy);
+        tag.putBoolean("Hold", inhibited());
         return tag;
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() {

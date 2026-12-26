@@ -443,6 +443,7 @@
   "gui.coppermine.kiln.heat_status.5": "Solar heat ready",
   "gui.coppermine.kiln.heat_status.6": "Solar heat cooking this batch",
   "gui.coppermine.kiln.fe": "%s FE",
+  "gui.coppermine.kiln.cycle": "%s FE per cycle",
   "gui.coppermine.kiln.electric_batch": "%s items · %s FE per cycle",
   "gui.coppermine.kiln.electric.fuel_only": "Fuel only bypasses the heater",
   "gui.coppermine.kiln.electric.inhibited": "Redstone pauses heating but allows charging",

@@ -14,6 +14,7 @@ public final class KilnScreen extends StationScreen<IntegratedKilnMenu> {
     private Button heat;
     private MachineItemSidePanel<Mode> sideEditor;
     private int lastState=Integer.MIN_VALUE;
+    private Component lastTip;
     public KilnScreen(IntegratedKilnMenu m,Inventory inv,Component title){
         super(m,inv,title);imageWidth=176;imageHeight=234;inventoryLabelY=141;
     }
@@ -31,7 +32,7 @@ public final class KilnScreen extends StationScreen<IntegratedKilnMenu> {
         sideEditor=new MachineItemSidePanel<>(leftPos+7,topPos+70,this::addRenderableWidget,menu::front,menu::mode,
                 (face,mode)->send(IntegratedKilnMenu.sideButton(face,mode)),
                 MachineItemSidePanel.itemRoles(java.util.List.of(Mode.values()),mode->key("help."+mode.key())));
-        lastState=Integer.MIN_VALUE;sync();
+        lastState=Integer.MIN_VALUE;lastTip=null;sync();
     }
     private void send(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
     private static Component key(String path,Object...args){return Component.translatable("gui.coppermine.kiln."+path,args);}
@@ -46,7 +47,8 @@ public final class KilnScreen extends StationScreen<IntegratedKilnMenu> {
         sideEditor.sync(side);
         int state=(side?1:0)+2*(menu.bank()+3*(menu.page()+3*menu.pages()));
         state=state*32+menu.heatMode()*8+menu.heatState();
-        if(menu.electric()||state!=lastState)heat.setTooltip(Tooltip.create(heatTip()));
+        var tip=heatTip();
+        if(!tip.equals(lastTip)){heat.setTooltip(Tooltip.create(tip));lastTip=tip;}
         if(state==lastState)return;
         lastState=state;
         heat.setMessage(key("heat."+menu.heatMode()));
@@ -87,7 +89,7 @@ public final class KilnScreen extends StationScreen<IntegratedKilnMenu> {
         g.drawString(font,menu.batchStacks()>0?Component.literal("Batch "+menu.progress()/10+"%"):Component.literal("Cook "+menu.progress()/10+"%"),77,33,0xffbce5cc,false);
         if(menu.showingSides())sideEditor.renderLabels(g,font,7,70,0xff44392e);
         else if(menu.electric()&&menu.bank()==0)
-            g.drawString(font,key("electric_batch",menu.batchItems(),menu.cycleCost()),8,74,0xff7a3d16,false);
+            g.drawString(font,menu.batchStacks()==0?key("cycle",menu.cycleCost()):key("electric_batch",menu.batchItems(),menu.cycleCost()),8,74,0xff7a3d16,false);
         else if(menu.bank()==0&&menu.batchStacks()>0)
             g.drawString(font,key("batch",menu.batchStacks(),menu.batchItems()),8,74,0xff7a3d16,false);
         else g.drawString(font,NAMES[menu.bank()]+" bay   "+menu.capacity()+" slots",8,74,0xff44392e,false);

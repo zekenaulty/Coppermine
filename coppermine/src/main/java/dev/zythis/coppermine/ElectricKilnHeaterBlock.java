@@ -81,7 +81,10 @@ public final class ElectricKilnHeaterBlock extends BaseEntityBlock implements Co
     }
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         super.onRemove(state, level, pos, next, moved);
-        if (!next.is(this)) portsChanged(level, pos);
+        if (!next.is(this) && !level.isClientSide) {
+            portsChanged(level, pos);
+            level.updateNeighbourForOutputSignal(pos, this);
+        }
     }
     @Override public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState old, BlockState next) {
         super.onBlockStateChange(level, pos, old, next);
