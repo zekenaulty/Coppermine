@@ -32,6 +32,7 @@ final class IndustrialParts {
     }
 
     static boolean usedInMachines(String name, IndustrialProfile profile) {
+        if (name.equals("pressure_frame") || name.equals("thermal_regulator")) return true;
         if (profile == IndustrialProfile.EXTREME) return true;
         if (profile != IndustrialProfile.EXPERT) return false;
         return !name.equals("frame_bank") && !name.equals("regulator_bank");
@@ -39,10 +40,10 @@ final class IndustrialParts {
 
     static String sharedFallback(String name) {
         return switch (name) {
-            case "pressure_frame" -> "Expert and Extreme • Structural frame for machines and banks; saw one into eight mill bushings.";
+            case "pressure_frame" -> "Fit two frames to a Foundry or saw one into eight mill bushings.";
             case "mill_bushing" -> "Fit one per gear stage on Expert or two on Extreme; also fits Mechanical Crafters and Extreme pumps.";
-            case "ceramic_seal" -> "Expert and Extreme • Basin-pressed from quartz chips and clay dust for pumps, fluid lines and regulators.";
-            case "thermal_regulator" -> "Expert and Extreme • Controls heat and fluid flow in solar, kiln, washing and steam assemblies.";
+            case "ceramic_seal" -> "Press quartz chips and clay dust in a Basin for a regulator seal.";
+            case "thermal_regulator" -> "Controls heat in the Industrial Foundry on every difficulty.";
             case "frame_bank" -> "Extreme • Four pressure frames and two ceramic seals support a heavy assembly.";
             case "regulator_bank" -> "Extreme • Four thermal regulators share a pair of pressure frames.";
             default -> throw new IllegalArgumentException("Unknown industrial part " + name);
@@ -53,7 +54,7 @@ final class IndustrialParts {
         String id = profile.id();
         return switch (name) {
             case "pressure_frame" -> switch (profile) {
-                case EASY, NORMAL -> "Active mode: " + id + " • Not required by machines; craftable into bushings and banks.";
+                case EASY, NORMAL -> "Active mode: " + id + " • Supports the Industrial Foundry and makes bushings and banks.";
                 case EXPERT -> "Active mode: expert • Used in conduits, solar gear, kilns, crushers, Works, engines and bushings.";
                 case EXTREME -> "Active mode: extreme • Sawn into bushings, used in Mechanical Crafters and built into banks.";
             };
@@ -63,12 +64,12 @@ final class IndustrialParts {
                 case EXTREME -> "Active mode: extreme • 2 per gear stage, gearbox upgrade, Mechanical Crafter batch or Mechanical Pump.";
             };
             case "ceramic_seal" -> switch (profile) {
-                case EASY, NORMAL -> "Active mode: " + id + " • Not required by machines; craftable into regulators and frame banks.";
+                case EASY, NORMAL -> "Active mode: " + id + " • Build a Foundry regulator or make frame banks for stock.";
                 case EXPERT -> "Active mode: expert • Seals Mechanical Pumps, conduits, washers, Steam Engines and regulators.";
                 case EXTREME -> "Active mode: extreme • Seals Mechanical Pumps and builds Thermal Regulators and frame banks.";
             };
             case "thermal_regulator" -> switch (profile) {
-                case EASY, NORMAL -> "Active mode: " + id + " • Not required by machines; craftable into regulator banks for stock.";
+                case EASY, NORMAL -> "Active mode: " + id + " • Fit one to an Industrial Foundry or build a regulator bank.";
                 case EXPERT -> "Active mode: expert • Used in solar panels, heat receivers, Integrated Kilns and Thermal Exchangers.";
                 case EXTREME -> "Active mode: extreme • Used in conduits, solar gear, washers, Steam Engines and regulator banks.";
             };

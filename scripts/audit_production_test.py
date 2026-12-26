@@ -1,7 +1,8 @@
 """Focused static checks. No live factory, workshop or world runs."""
 import unittest
 
-from audit_production import BED, CLOSED, PROFILES, Route, check, evaluate, foundry, git, workshop
+from audit_production import (BED, CLOSED, FOUNDRY, MOLD, PROFILES, REFINERY, SUPPORT,
+                              Route, check, evaluate, foundry, git, workshop)
 
 
 class BootstrapTest(unittest.TestCase):
@@ -71,18 +72,20 @@ class BootstrapTest(unittest.TestCase):
                     result = check(target, "normal", self.supplies | seed, {ingot, block}, pair)
                     self.assertEqual(result["status"], "reachable")
 
-    def test_proposed_foundry_cannot_use_a_bedplate_to_buy_its_own_parts(self):
+    def test_first_pour_cannot_depend_on_its_own_output_or_a_refinery(self):
         ref = git("rev-parse", "HEAD").strip()
         for profile in PROFILES:
             supplies, recipes = workshop(ref, profile)
             routes = recipes + foundry()
-            for part in ("controller", "coppermine:kiln_liner", "bed mold"):
-                with self.subTest(profile=profile, part=part):
-                    altered = [Route(r.output, (*r.needs, BED), r.source) if r.output == part else r
-                               for r in routes]
-                    result = check(BED, profile, supplies, CLOSED, altered)
-                    self.assertEqual(result["status"], "blocked")
-                    self.assertIn(part, result["chain"])
+            for part in (FOUNDRY, SUPPORT, MOLD, "coppermine:kiln_liner"):
+                for forbidden in (BED, REFINERY):
+                    with self.subTest(profile=profile, part=part, forbidden=forbidden):
+                        altered = [Route(r.output, (*r.needs, forbidden), r.source) if r.output == part else r
+                                   for r in routes]
+                        result = check(BED, profile, supplies, CLOSED, altered)
+                        self.assertEqual(result["status"], "blocked")
+                        self.assertIn(forbidden, result["chain"])
+                        self.assertIn(part, result["chain"])
             cold = [r for r in routes if r.output != "metered melt"]
             self.assertEqual(check("commissioned", profile, supplies, CLOSED, cold)["status"], "reachable")
             self.assertEqual(check(BED, profile, supplies, CLOSED, cold)["status"], "blocked")
@@ -91,19 +94,24 @@ class BootstrapTest(unittest.TestCase):
         ref = git("rev-parse", "HEAD").strip()
         for profile in PROFILES:
             with self.subTest(profile=profile):
-                result, proposed = evaluate(ref, profile)
-                self.assertEqual(proposed["status"], "reachable", proposed)
+                result, pour = evaluate(ref, profile)
+                self.assertEqual(pour["status"], "reachable", pour)
                 self.assertTrue({"drive", "press", "kindled", "formed", "commissioned", "mold fitted",
                                  "coppermine:kiln_liner", "coppermine:casting_bench", "coppermine:solar_hearth",
-                                 "coppermine:copper_mesh", "minecraft:brick"} <= proposed["chain"].keys())
-                self.assertNotIn("coppermine:advanced_refinery", proposed["chain"])
-                self.assertNotIn("coppermine:stone_crucible", proposed["chain"])
+                                 "coppermine:copper_mesh", "minecraft:brick"} <= pour["chain"].keys())
+                self.assertNotIn(REFINERY, pour["chain"])
+                for item, stem in ((FOUNDRY, "integration/industrial_foundry"), (SUPPORT, "foundry_support"),
+                                   (MOLD, "bed_mold")):
+                    route = pour["chain"][item]["routes"][0]
+                    self.assertTrue(route["source"].endswith("/recipe/" + stem + ".json"), route)
+                self.assertIn("proof:coppermine:field/kiln", pour["chain"][FOUNDRY]["routes"][0]["needs"])
+                self.assertNotIn("coppermine:stone_crucible", pour["chain"])
                 prefix = "/recipe/" if profile == "normal" else f"/industrial_profiles/{profile}/coppermine/"
-                for report, name in ((result, "integration/integrated_kiln"), (proposed, "solar_thermal_panel"),
-                                     (proposed, "solar_heat_receiver")):
+                for report, name in ((result, "integration/integrated_kiln"), (pour, "solar_thermal_panel"),
+                                     (pour, "solar_heat_receiver")):
                     row = report["chain"]["coppermine:" + name.split("/")[-1]]
                     self.assertTrue(row["routes"][0]["source"].endswith(prefix + name + ".json"), row)
-                self.assertEqual("coppermine:frame_bank" in proposed["chain"], profile == "extreme")
+                self.assertEqual("coppermine:frame_bank" in pour["chain"], profile == "extreme")
                 self.assertEqual(result["status"], "reachable", result)
                 chain = result["chain"]
                 self.assertTrue({"proof:coppermine:field/kiln", "armed", "inspector",

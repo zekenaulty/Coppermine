@@ -176,11 +176,16 @@ public final class IndustrialProfileGameTests {
                     }
                 }
                 String recipesBlob = overlayText.toString();
+                String always;
+                try (var in = resources.open(Copperline.id("recipe/integration/industrial_foundry.json"))) {
+                    always = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                }
 
                 for (var part : IndustrialParts.NAMES) {
                     boolean consumedByOverlay = mode != IndustrialProfile.NORMAL
                             && recipesBlob.contains("\"coppermine:" + part + "\"");
-                    h.assertTrue(IndustrialParts.usedInMachines(part, mode) == consumedByOverlay,
+                    boolean inFoundry = always.contains("\"coppermine:" + part + "\"");
+                    h.assertTrue(IndustrialParts.usedInMachines(part, mode) == (consumedByOverlay || inFoundry),
                             "machine-use classification drifted from profile recipes for " + part + " on " + mode);
 
                     var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(Copperline.id(part));

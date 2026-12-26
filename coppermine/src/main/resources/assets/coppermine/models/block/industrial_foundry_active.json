@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/industrial_foundry",
+  "textures": {
+    "heat": "minecraft:block/lava_still"
+  }
+}

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "coppermine:industrial_foundry",
+    "coppermine:foundry_support",
     "coppermine:cobble_crucible",
     "coppermine:cobbleforge",
     "coppermine:lava_well",

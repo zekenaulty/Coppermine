@@ -101,6 +101,7 @@ public class Copperline {
         FoldstoneContent.register(modBus);
         FirstLavaContent.register(modBus);
         SolarThermalContent.register(modBus);
+        FoundryContent.register(modBus);
         CompactReactorContent.register(modBus);
         BuildersWandContent.register(modBus);
         ConduitContent.register(modBus);
