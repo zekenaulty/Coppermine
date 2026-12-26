@@ -81,7 +81,7 @@ public final class StationPlayerInventoryGameTests {
         return preview;
     }
 
-    @GameTest(template="test_room")
+    @GameTest(template="test_room",batch="supply_drag_preview")
     public static void supplyDragPreviewUsesPacketOrderExistingGroupsAndExactComponents(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var m=b.open(b.p);
         var a=m.getSlot(10);var c=m.getSlot(12);var d=m.getSlot(13);
@@ -102,7 +102,7 @@ public final class StationPlayerInventoryGameTests {
         h.succeed();
     }
 
-    @GameTest(template="test_room")
+    @GameTest(template="test_room",batch="supply_drag_preview")
     public static void supplyDragPreviewLeavesRejectedSharesOnTheCursor(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var m=b.open(b.p);
         var a=m.getSlot(10);var c=m.getSlot(11);var hotbar=m.getSlot(65);
@@ -123,7 +123,7 @@ public final class StationPlayerInventoryGameTests {
         h.succeed();
     }
 
-    @GameTest(template="test_room")
+    @GameTest(template="test_room",batch="supply_drag_preview")
     public static void supplyDragPreviewKeepsOverflowAndSeparateMixedShares(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p,2);
         var data=BeltContent.read(belt);data.putInt("Depth",1);BeltContent.write(belt,data);
