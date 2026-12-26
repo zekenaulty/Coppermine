@@ -167,16 +167,16 @@ def test_native(root, names, log):
         stream.write("\n".join(names) + "\n")
     print(f"Running native trials. Follow {log}", flush=True)
     with log.open("x", encoding="utf-8") as stream:
-        subprocess.run([*wrapper, "--offline", "--console=plain", "-Pcoppermine", "-PcopperTests",
+        subprocess.run([*wrapper, "--offline", "-x", "downloadAssets", "--console=plain", "-Pcoppermine", "-PcopperTests",
                         "-I", "gradle/dungeon-studio.gradle", f"-PstudioLibrary={selection.resolve()}",
                         "runGameTestServer"], env=dict(os.environ, COPPERMINE_OFFLINE="1"),
                        cwd=root, stdout=stream, stderr=subprocess.STDOUT, check=True)
     result = log.read_text(encoding="utf-8", errors="replace")
-    for name in names:
-        if not re.search(r"\bSTUDIO_LIBRARY_PASS " + re.escape(name) + r"\b", result):
-            raise ValueError(f"Missing native encounter evidence for {name} in {log}")
-    if not re.search(r"All [1-9][0-9]* required tests passed", result):
-        raise ValueError(f"Missing required test summary in {log}")
+    found = re.findall(r"\bSTUDIO_LIBRARY_PASS ([a-z0-9_]+)\s*$", result, re.MULTILINE)
+    if sorted(found) != sorted(names):
+        raise ValueError(f"Expected exactly one native encounter result for each selected room in {log}")
+    if re.findall(r"All (\d+) required tests passed", result) != [str(len(names))]:
+        raise ValueError(f"Expected {len(names)} required tests to pass in {log}")
     print(f"Native encounter trials passed. Log at {log}", flush=True)
 
 

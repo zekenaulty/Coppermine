@@ -63,6 +63,18 @@ jobs:
           args=()
           if [ -n "$BASE" ]; then args+=(--base "$BASE"); fi
           "$RUNNER_TEMP/studio/bin/python" scripts/verify_authoring.py "${args[@]}"
+      - name: Compile the isolated studio and check draft staging
+        env:
+          COPPERMINE_OFFLINE: '1'
+        run: |
+          draft="$RUNNER_TEMP/studio-draft"
+          "$RUNNER_TEMP/studio/bin/python" scripts/author_content.py replay room --out "$draft"
+          packs=("$draft"/*.zip)
+          test "${#packs[@]}" = 1
+          ./gradlew --offline --console=plain -Pcoppermine -PcopperTests -I gradle/dungeon-studio.gradle \
+            "-PstudioPack=${packs[0]}" compileJava processResources
+          staged=runs/underworks-studio-build/resources/main/data/coppermine/structure/underworks_drafts/v1
+          cmp "$draft/room.nbt" "$staged/$(basename "${packs[0]}" .zip).nbt"
       - name: Retain verification logs
         if: always()
         uses: actions/upload-artifact@v4

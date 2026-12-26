@@ -22,11 +22,14 @@ The directory contains `brief.json`, `proposal.json` and `provenance.json` along
 
 ## Run a native trial
 
-On a configured Coppermine development checkout with Java 21 and the Coppermine mod cache, use the isolated test profile. Keep the ZIP's original name. The profile admits only its named structure resource and puts test data under `runs/underworks-studio`.
+Use the isolated test profile on a provisioned Java 21 checkout. Keep the ZIP's original name. It stages only the named draft, uses the tracked quest data, compiles the full test dependencies and selects just the draft or library batches at runtime. Every launch gets a fresh world under `runs/underworks-studio`. The profile keeps its build under `runs/underworks-studio-build` to avoid adding another client JAR to the ordinary generator search path.
+
+Provision the locked mod cache and ModDev assets first. When reusing a matching prepared headless build on the same host, copy its `build/copper-tests/moddev/minecraft_assets.properties` to `runs/underworks-studio-build/moddev/minecraft_assets.properties`, preserving the real asset root and index. Alternatively run the same profile's `downloadAssets` task during connected setup. The offline run excludes this task because it can request the Mojang index even with Gradle offline. The game itself can still attempt version checks. Verify the staged quests with `python scripts/quests.py check` before launch.
 
 ```powershell
+$env:COPPERMINE_OFFLINE = '1'
 $pack = (Get-Item .local/rooms/bellworks-01/*.zip).FullName
-.\gradlew.bat --offline --console=plain -Pcoppermine -PcopperTests -I gradle/dungeon-studio.gradle "-PstudioPack=$pack" runGameTestServer
+.\gradlew.bat --offline -x downloadAssets --console=plain -Pcoppermine -PcopperTests -I gradle/dungeon-studio.gradle "-PstudioPack=$pack" runGameTestServer
 ```
 
 Look for the `studio_draft` batch and a successful GameTest summary. The dedicated trial resolves the enabled draft, places it in the server, checks the compass sightline, uses native levers, waits for every formation, removes the guardians through their normal death handling, and checks the gate, outlet and unclaimed cache. It moves the test player between interactions. It measures neither pathfinding nor combat balance. Native results belong to the run log. The offline bundle stays marked pending.
@@ -109,7 +112,7 @@ Run a focused native trial only when the isolated harness is needed. Select exac
 python scripts/dungeon_library.py trial maras_dark_seed_363c60eb --log .local/rooms/mara-trial.log
 ```
 
-The helper saves the selection beside the log, runs Gradle offline and requires a `STUDIO_LIBRARY_PASS` marker per room and a passing required-test summary. Keep the log as focused evidence. Publication follows the [normal issue and PR procedure](../../.agents/skills/copperline-issue-flow/SKILL.md), including full CI and review on the final revision. The studio has no publish or merge command.
+The helper saves the selection beside the log, runs Gradle offline and requires exactly one `STUDIO_LIBRARY_PASS` marker per room and a passing summary with the selected count. Keep the log as focused evidence. Publication follows the [normal issue and PR procedure](../../.agents/skills/copperline-issue-flow/SKILL.md), including full CI and review on the final revision. The studio has no publish or merge command.
 
 ## What the compiler owns
 

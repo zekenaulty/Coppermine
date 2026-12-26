@@ -175,12 +175,14 @@ class LibraryTests(unittest.TestCase):
     def test_focused_trial_needs_each_room_witness_and_summary(self):
         def trial(*args, **kwargs):
             self.assertIn("--offline", args[0])
+            self.assertEqual(args[0][args[0].index("-x") + 1], "downloadAssets")
             self.assertEqual("1", kwargs["env"]["COPPERMINE_OFFLINE"])
             kwargs["stdout"].write(result)
 
         witness = f"STUDIO_LIBRARY_PASS {self.first}\n"
-        summary = "All 24 required tests passed\n"
-        incomplete = [witness, summary, witness.rstrip() + "_other\n" + summary]
+        summary = "All 1 required tests passed :)\n"
+        incomplete = [witness, summary, witness.rstrip() + "_other\n" + summary,
+                      witness * 2 + summary, witness + summary * 2, witness + "All 24 required tests passed\n"]
         with patch.object(library, "validate_library", return_value=self.entries), \
                 patch("subprocess.run", side_effect=trial) as external:
             for i, result in enumerate(incomplete):

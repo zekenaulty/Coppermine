@@ -35,7 +35,7 @@ The builder chose Tess Flax, a square river cottage with a garden front, a lante
 
 ## Disposable overnight test
 
-Use a provisioned Java 21 checkout with the quest resources and ModDev dependencies prepared. Only the opt-in [init script](../../../gradle/house-rehearsal.gradle) includes the [single test](../../../coppermine/src/housetest/java/dev/zythis/coppermine/HouseRehearsalGameTests.java). The existing headless suite cannot load an unadmitted template. The focused local server reads this one file outside the game resources and uses a new directory under `runs/house-617`. No client, operator save or shipping world is involved.
+Use a provisioned Java 21 checkout with the quest resources and ModDev dependencies prepared. As for the [studio](../../dungeon-studio/README.md#run-a-native-trial), stage the matching ModDev asset metadata in `runs/house-617/build/moddev/minecraft_assets.properties` before excluding the download task. Only the opt-in [init script](../../../gradle/house-rehearsal.gradle) includes the [single test](../../../coppermine/src/housetest/java/dev/zythis/coppermine/HouseRehearsalGameTests.java). The existing headless suite cannot load an unadmitted template. The focused local server reads this one file outside the game resources and uses a new directory under `runs/house-617`. No client, operator save or shipping world is involved.
 
 ```sh
 bash gradlew --offline --no-problems-report -x downloadAssets --project-cache-dir .gradle/house-617 \

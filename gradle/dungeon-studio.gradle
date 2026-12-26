@@ -17,17 +17,15 @@ gradle.projectsEvaluated {
             from(p.zipTree(archive)) { include path }
         }
     }
-    def selected = ['CopperlineGameTests', 'ProvingGroundGameTests', 'SurveyGameTests',
-                    'SurveyTrialGameTests', 'UnderworksCourtGameTests'] as Set
+    // Test mixins and shared survey helpers need the complete test source set.
+    // Select the focused batch at runtime, using the ordinary GameTestServerMixin.
     p.sourceSets.main.java.srcDir('coppermine/src/studiotest/java')
-    p.sourceSets.main.java.exclude { e ->
-        e.file.path.replace(File.separatorChar, '/' as char).contains('/src/testmod/java/') &&
-            e.name.endsWith('.java') && !(e.name.startsWith('Dungeon') && e.name.endsWith('GameTests.java')) &&
-            !selected.contains(e.name - '.java')
-    }
-    p.layout.buildDirectory = p.file('build/underworks-studio')
+    p.layout.buildDirectory = p.file('runs/underworks-studio-build')
+    // A rehearsal consumes the staged quest data. Never rewrite tracked files here.
+    p.tasks.named('compileCopperlineQuests').configure { enabled = false }
     p.neoForge.runs.named('gameTestServer') {
-        gameDirectory = p.file('runs/underworks-studio')
+        gameDirectory = p.file("runs/underworks-studio/${UUID.randomUUID()}")
+        systemProperty 'coppermine.gameTests', id != null ? 'studio_draft' : 'studio_library_'
         if (id != null) systemProperty 'coppermine.studioDraft', id
         if (library != null) systemProperty 'coppermine.studioLibrary', p.file(library).absolutePath
         jvmArgument '-Xmx2560m'
