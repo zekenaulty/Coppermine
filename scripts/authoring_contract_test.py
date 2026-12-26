@@ -171,6 +171,20 @@ class Contract(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 islands.replay()
 
+    def test_explicit_legacy_revision_cannot_become_a_new_paid_draft(self):
+        import dungeon_studio
+        brief, prior, out = (self.tmp / name for name in ("brief", "prior", "draft"))
+        brief.write_text("Preserve the original approach.")
+        with patch.dict(os.environ, COPPERMINE_OFFLINE="0"), patch.object(provider, "respond") as call:
+            for invalid in ("null", "[]", "{}", ""):
+                prior.write_text(invalid)
+                with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as exc:
+                    dungeon_studio.main(["generate", "--model", "terra", "--allow-paid", "--brief", str(brief),
+                                         "--revise", str(prior), "--out", str(out)])
+                self.assertNotEqual(0, exc.exception.code)
+                call.assert_not_called()
+                self.assertFalse(out.exists())
+
     def test_invalid_data_and_ambiguous_responses_never_retry(self):
         for i, raw in enumerate(('{"slug":1,"slug":2}', '{"version":NaN}', '{}')):
             source = self.tmp / "malformed.json"

@@ -65,6 +65,8 @@ def main(argv=None):
     try:
         previous = (load(args.revise, 32768)
                     if getattr(args, "revise", None) else None)
+        if getattr(args, "revise", None) and not isinstance(previous, dict):
+            raise ValueError("--revise requires a previous blueprint object")
         if args.command == "prompt":
             text = packet(read(args.brief, 6000), previous)
             args.out.parent.mkdir(parents=True, exist_ok=True)
