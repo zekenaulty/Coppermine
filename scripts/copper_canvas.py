@@ -2426,6 +2426,11 @@ def pack(args):
         raise SystemExit(f"no mod jars in {MOD_CACHE}: link or copy the mod cache before building a pack")
     library, sources = canvas.Library(), Sources()
     out = Path(args.out)
+
+    def master_bytes(resource):
+        """A resource's master painting as bytes (the misread-painting fixes key on its hash), or None."""
+        path = library.master_path(resource)
+        return path.read_bytes() if path.is_file() else None
     CUTOUT.update(on=bool(getattr(args, "cutout_pilot", False)), report={})
     written = 0
     skipped = []
@@ -2609,9 +2614,6 @@ def pack(args):
         path = out / Sources.entry(resource)
         return Image.open(path).convert("RGBA") if path.is_file() else None
 
-    def master_bytes(resource):
-        path = library.master_path(resource)
-        return path.read_bytes() if path.is_file() else None
     if not args.only or any(t in sheet_patches.SHEETS for t in args.only):
         # Sheets painted as one picture (turtle eggs, sea pickle, bamboo stalk): each cell from the painting's best patch.
         for resource, image in sheet_patches.sheets(sources, drawn, sheet_patches.rebuild(master_bytes)).items():
