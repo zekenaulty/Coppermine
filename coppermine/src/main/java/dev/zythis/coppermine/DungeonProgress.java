@@ -73,7 +73,7 @@ public final class DungeonProgress {
         if (!eligible(player)) return;
         boolean first = remember(ExplorationSkill.atlas(player), player.level().dimension().location().toString(), seal, CLEARED);
         Copperline.record(player, CONQUERED);
-        if (first) Copperline.say(player, title + " is conquered. Its guardians stay defeated; use the cache to claim its shared contents.");
+        if (first) Copperline.say(player, title + " is conquered. Its guardians stay defeated. Open the cache to collect your loot.");
     }
 
     static String summary(ServerPlayer player) {
