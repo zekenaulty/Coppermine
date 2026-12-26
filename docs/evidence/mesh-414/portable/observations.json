@@ -1,0 +1,562 @@
+{
+  "profile": "normal",
+  "looseCountsIncludeEarlierSpares": true,
+  "belt": {
+    "paid": {
+      "heldLoose": 0,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}"
+    },
+    "duplicate": {
+      "heldLoose": 1,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}"
+    },
+    "initial": {
+      "heldLoose": 1,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}",
+      "screen": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "menu": [
+        [
+          0,
+          "fiber_mesh",
+          1
+        ],
+        [
+          1,
+          "copper_mesh",
+          1
+        ],
+        [
+          2,
+          "brass_mesh",
+          1
+        ],
+        [
+          3,
+          "iron_mesh",
+          1
+        ],
+        [
+          4,
+          "gold_mesh",
+          1
+        ],
+        [
+          5,
+          "diamond_mesh",
+          1
+        ],
+        [
+          6,
+          "netherite_mesh",
+          1
+        ]
+      ]
+    },
+    "beforestop": {
+      "heldLoose": 2,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}"
+    },
+    "rejoined": {
+      "heldLoose": 2,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}"
+    },
+    "reload": {
+      "heldLoose": 2,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}",
+      "screen": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "menu": [
+        [
+          0,
+          "fiber_mesh",
+          1
+        ],
+        [
+          1,
+          "copper_mesh",
+          1
+        ],
+        [
+          2,
+          "brass_mesh",
+          1
+        ],
+        [
+          3,
+          "iron_mesh",
+          1
+        ],
+        [
+          4,
+          "gold_mesh",
+          1
+        ],
+        [
+          5,
+          "diamond_mesh",
+          1
+        ],
+        [
+          6,
+          "netherite_mesh",
+          1
+        ]
+      ]
+    },
+    "final": {
+      "heldLoose": 2,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}"
+    },
+    "retry": {
+      "heldLoose": 2,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}"
+    },
+    "after-retry": {
+      "heldLoose": 2,
+      "identityDigest": "449a1de609d25067",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {components: {\"minecraft:custom_name\": '\"belt-414\"'}, count: 1, Slot: 6, id: \"coppermine:netherite_mesh\"}]}"
+    }
+  },
+  "companion": {
+    "paid": {
+      "heldLoose": 1,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f"
+    },
+    "duplicate": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f"
+    },
+    "initial": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f",
+      "screen": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "menu": [
+        [
+          0,
+          "fiber_mesh",
+          1
+        ],
+        [
+          1,
+          "copper_mesh",
+          1
+        ],
+        [
+          2,
+          "brass_mesh",
+          1
+        ],
+        [
+          3,
+          "iron_mesh",
+          1
+        ],
+        [
+          4,
+          "gold_mesh",
+          1
+        ],
+        [
+          5,
+          "diamond_mesh",
+          1
+        ],
+        [
+          6,
+          "netherite_mesh",
+          1
+        ]
+      ]
+    },
+    "beforestop": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f"
+    },
+    "rejoined": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f"
+    },
+    "reload": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f",
+      "screen": "dev.zythis.coppermine.client.AdvancedWorksClient$PlantScreen",
+      "menu": [
+        [
+          0,
+          "fiber_mesh",
+          1
+        ],
+        [
+          1,
+          "copper_mesh",
+          1
+        ],
+        [
+          2,
+          "brass_mesh",
+          1
+        ],
+        [
+          3,
+          "iron_mesh",
+          1
+        ],
+        [
+          4,
+          "gold_mesh",
+          1
+        ],
+        [
+          5,
+          "diamond_mesh",
+          1
+        ],
+        [
+          6,
+          "netherite_mesh",
+          1
+        ]
+      ]
+    },
+    "final": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f"
+    },
+    "retry": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f"
+    },
+    "after-retry": {
+      "heldLoose": 2,
+      "identityDigest": "241ee54eb907440f",
+      "server": "{Size: 7, Items: [{count: 1, Slot: 0, id: \"coppermine:fiber_mesh\"}, {count: 1, Slot: 1, id: \"coppermine:copper_mesh\"}, {count: 1, Slot: 2, id: \"coppermine:brass_mesh\"}, {count: 1, Slot: 3, id: \"coppermine:iron_mesh\"}, {count: 1, Slot: 4, id: \"coppermine:gold_mesh\"}, {count: 1, Slot: 5, id: \"coppermine:diamond_mesh\"}, {count: 1, Slot: 6, components: {\"minecraft:custom_name\": '\"companion-414\"'}, id: \"coppermine:netherite_mesh\"}]}",
+      "operatorDigest": "7aff85962436944c",
+      "entityDigest": "241ee54eb907440f"
+    }
+  },
+  "spares-beforestop": {
+    "hotbar": [
+      "ArchMesh has the following entity data: {count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"belt-spare\"'}, id: \"coppermine:netherite_mesh\"}",
+      "ArchMesh has the following entity data: {count: 1, Slot: 1b, components: {\"minecraft:custom_name\": '\"companion-spare\"'}, id: \"coppermine:netherite_mesh\"}"
+    ],
+    "droppedNetheriteMeshesWithin10": 0
+  },
+  "spares-rejoined": {
+    "hotbar": [
+      "ArchMesh has the following entity data: {count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"belt-spare\"'}, id: \"coppermine:netherite_mesh\"}",
+      "ArchMesh has the following entity data: {count: 1, Slot: 1b, components: {\"minecraft:custom_name\": '\"companion-spare\"'}, id: \"coppermine:netherite_mesh\"}"
+    ],
+    "droppedNetheriteMeshesWithin10": 0
+  },
+  "spares-final": {
+    "hotbar": [
+      "ArchMesh has the following entity data: {count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"belt-spare\"'}, id: \"coppermine:netherite_mesh\"}",
+      "ArchMesh has the following entity data: {count: 1, Slot: 1b, components: {\"minecraft:custom_name\": '\"companion-spare\"'}, id: \"coppermine:netherite_mesh\"}"
+    ],
+    "droppedNetheriteMeshesWithin10": 0
+  },
+  "spares-after-retry": {
+    "hotbar": [
+      "ArchMesh has the following entity data: {count: 1, Slot: 0b, components: {\"minecraft:custom_name\": '\"belt-spare\"'}, id: \"coppermine:netherite_mesh\"}",
+      "ArchMesh has the following entity data: {count: 1, Slot: 1b, components: {\"minecraft:custom_name\": '\"companion-spare\"'}, id: \"coppermine:netherite_mesh\"}"
+    ],
+    "droppedNetheriteMeshesWithin10": 0
+  },
+  "clientMessages": [
+    "Coppermine  Fitted belt-414 to your Work Belt.",
+    "Coppermine  Your belt has no free place for another belt-spare.",
+    "Coppermine  Fitted companion-414.",
+    "Coppermine  Cannot fit this part. Check the companion's sockets, upgrades, or existing workshop.",
+    "Coppermine  Your belt has no free place for another belt-spare.",
+    "Coppermine  Cannot fit this part. Check the companion's sockets, upgrades, or existing workshop."
+  ],
+  "beltPayment": [
+    {
+      "sample": "initial",
+      "heldLoose": 0,
+      "time": 1798279966.4842074,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "No items were found on player ArchMesh\n"
+    },
+    {
+      "sample": "supplied",
+      "heldLoose": 1,
+      "time": 1798279999.468921,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 1 matching item(s) on player ArchMesh\n"
+    },
+    {
+      "sample": "fitted",
+      "heldLoose": 0,
+      "time": 1798280005.813853,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "No items were found on player ArchMesh\n"
+    },
+    {
+      "sample": "spareSupplied",
+      "heldLoose": 1,
+      "time": 1798280006.3575923,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 1 matching item(s) on player ArchMesh\n"
+    },
+    {
+      "sample": "spareRefused",
+      "heldLoose": 1,
+      "time": 1798280010.1354866,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 1 matching item(s) on player ArchMesh\n"
+    }
+  ],
+  "beltSlotChecks": [
+    {
+      "time": 1798279966.485161,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279969.6998208,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279969.7286303,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279973.3741076,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279973.3924406,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279977.5248873,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279977.6445622,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279981.7633598,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279981.770835,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279986.0018752,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279986.0081465,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279990.203674,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279990.2099876,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279994.6062727,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279994.6280599,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279998.7947752,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798279998.8131387,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280005.7891445,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280005.9231334,
+      "cmd": "execute if items entity ArchMesh hotbar.0 *",
+      "reply": "Test failed\n"
+    }
+  ],
+  "companionPayment": [
+    {
+      "sample": "initial",
+      "heldLoose": 1,
+      "time": 1798280043.6003275,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 1 matching item(s) on player ArchMesh\n"
+    },
+    {
+      "sample": "supplied",
+      "heldLoose": 2,
+      "time": 1798280071.7280056,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 2 matching item(s) on player ArchMesh\n"
+    },
+    {
+      "sample": "fitted",
+      "heldLoose": 1,
+      "time": 1798280073.8627772,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 1 matching item(s) on player ArchMesh\n"
+    },
+    {
+      "sample": "spareSupplied",
+      "heldLoose": 2,
+      "time": 1798280074.3663034,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 2 matching item(s) on player ArchMesh\n"
+    },
+    {
+      "sample": "spareRefused",
+      "heldLoose": 2,
+      "time": 1798280076.6455371,
+      "cmd": "clear ArchMesh coppermine:netherite_mesh 0",
+      "reply": "Found 2 matching item(s) on player ArchMesh\n"
+    }
+  ],
+  "companionSlotChecks": [
+    {
+      "time": 1798280043.6182013,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280047.2577164,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280047.303868,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280052.7446628,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280052.7594454,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280057.4618065,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280057.4647264,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280060.8997133,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280060.9037,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280064.553494,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280064.57018,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280067.7656837,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280067.7670114,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280071.2215219,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280071.2354903,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280073.8459754,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    },
+    {
+      "time": 1798280073.9510536,
+      "cmd": "execute if items entity ArchMesh hotbar.1 *",
+      "reply": "Test failed\n"
+    }
+  ]
+}
