@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "982804d072740b5d9c83bb88ab5bc928d0f55dd0e6d667ddcc6c114a8762eae9",
+  "checks": {
+    "dark_intrusion": 0.0132,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "a317d7c41f3a44b8b84f9d86df2a2e7071a950544a48947aba41cbace03711d6",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/simple_lamp from coppermine",
+  "object": "coppermine:block/simple_lamp",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "0ace2d7ca994760f5a66a6612da73bb2a8afcbf0cee2b51c8c91d60c6ee22cec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/simple_lamp",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/simple_lamp.json",
+      "0387c0598fc500bc284fcc9cbe943c0b3fe306a6a30115637f2c930f556c7a8a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/simple_lamp.json",
+      "5187110967eb0a4aacc53c3cbd0097396c7971c6ba27b20ed4b6975430af00da"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/simple_lamp.json",
+      "ec94871607da741876b5350f12fe4cab612a2ee33e47ff970a2a5064fc13c1db"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/simple_lamp.json",
+      "0963eeaf12b0e37960582eb63f3edd1c6e652735a7acf38b17470e29329a9ac2"
+    ]
+  ],
+  "saved": "2026-12-23T10:10:39",
+  "sha256": "12bdcccde59a44581e2f68700114da0f10a43767b56ec557c5aea0f26dff8036",
+  "sheet": "coppermine-block-architecture.lighting-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/simple_lamp",
+  "tint": false,
+  "wrap": false
+}

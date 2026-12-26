@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "d17d5f4f9bd9f3a9333b80d2572c28ed3fbbc7775f358455b491d197c59f819e",
+  "checks": {
+    "dark_intrusion": 0.0087,
+    "grid": 2.36,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "678ee54f02555710bd89cc9b43376336a6ed0c3f3a5413a35c8f9146fa37b92a",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/power_trim from coppermine",
+  "object": "coppermine:block/power/power_trim",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "a40c2c07f44c462c1fb5df2d0ec88f14b2d0479cb14e927f2b07990ae9f08fab",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/power_trim",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/power/power_trim.json",
+      "c6d8377c033e0895041cb688a4845a2eb470bdfd6087a09040c26e9fdcac047b"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/power/power_trim.json",
+      "ecfbeaf3b9c81cf97cb0a4fd9324f73db6e9ab7e6c7276ef8cb9fdca29c5b4de"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/power/power_trim.json",
+      "91c7bd212de103d47afaa13a5edcd86d92939399e63ebb1e021bef65b0cca837"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/power/power_trim.json",
+      "7e8207044e382a59320b3e22ffb14af296162fc7a242b1ce27ab16910f7dc226"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:41",
+  "sha256": "636e7f4cb2d6dbf612c2e31a195651e2dd196f420157761018e29002df90041e",
+  "sheet": "coppermine-block-machinery.coppermine-guided-009",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/power_trim",
+  "tint": false,
+  "wrap": false
+}

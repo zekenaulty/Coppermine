@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "4d68d313278c86bedc459d77523026b960d279d1d8517c3d03b4b7350d498451",
+  "checks": {
+    "dark_intrusion": 0.042,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "3a9b924065a3c6bb7c86cd772d920df6c097f6417d7aa0e959e119c9da240cf0",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/refinery_diamond_weave from coppermine",
+  "object": "coppermine:block/refinery_diamond_weave",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "47c1d90e3196de5372fa9d1390997744c29d46cb75f3dd497f12c541da4efb08",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/refinery_diamond_weave",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/refinery_diamond_weave.json",
+      "94646c98009c15cc19c1b78d81f9eb5e9590c01e1d3bf4ffabf2bfb7e4bf545f"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/refinery_diamond_weave.json",
+      "9daa25439e921258f633b8e59d7bc1e04ce1d702e087c1660b7aa798ffbe6c25"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/refinery_diamond_weave.json",
+      "a12ca18c2dfe6d26e9e952ba7baa95ee8654880e2ec981806cedf377519f5baf"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/refinery_diamond_weave.json",
+      "4378096f9148221d899fa13b82891dcbdb250024db0d9c4ca775786ebc59b28c"
+    ]
+  ],
+  "saved": "2026-12-23T10:01:38",
+  "sha256": "f003080ec08e52838f0ddeaa2d845a17afb63cba34b7ee990c57fe304d043ad4",
+  "sheet": "coppermine-block-machinery.coppermine-guided-011",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/refinery_diamond_weave",
+  "tint": false,
+  "wrap": false
+}

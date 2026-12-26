@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "60644ae39bfab5b8a17f1b21e58b09d4af949702d95f4590220747d8caf47e78",
+  "checks": {
+    "dark_intrusion": 0.0047,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3929b62d21cdb7479fe1aecc5779c85b3347eec15afc8c64a7977057f7575801",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/refinery_badge_active from coppermine",
+  "object": "coppermine:block/refinery_badge_active",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "274390917541c54af4f654b710c3019eb7cca1d52ba32a47c60b1ef72f75059e",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/refinery_badge_active",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/refinery_badge_active.json",
+      "5687daf2f0590b742bbd480e3a898673343b474ab464f3218fa042bb4f4b2843"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/refinery_badge_active.json",
+      "5d9ac9a41318e4124ebdcb2d37353e491e99e42136780b6fb2fde20a2e2dc5c7"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/refinery_badge_active.json",
+      "250ae27d21c7fde721ec37b50414bf32cef8b8e3da1529faaf250be6566984f4"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/refinery_badge_active.json",
+      "5fc28daa03a737928a02b5b595fd88c03a3d00107818c73b0676b2b9ae226fc7"
+    ]
+  ],
+  "saved": "2026-12-23T10:01:03",
+  "sha256": "fb5c2fcb13d0ff3526be505560bfda613c2d1df8677b867e1851a9aa4cd03ede",
+  "sheet": "coppermine-block-machinery.coppermine-guided-010",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/refinery_badge_active",
+  "tint": false,
+  "wrap": false
+}

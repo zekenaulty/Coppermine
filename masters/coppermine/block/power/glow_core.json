@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "a45d2f99b1033df8cc43c5cb0284259497c35857371035a396772e7cf9d6351c",
+  "checks": {
+    "dark_intrusion": 0.0159,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "469e5752e2128db7d4e07fc0b9b52f22bb08484bb8c697653f1629ffbc1de6fd",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/glow_core from coppermine",
+  "object": "coppermine:block/power/glow_core",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "1f5c0e797251eba19180e2d452daddb2141f078ed665da97eaa5024e07be33b2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/glow_core",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/power/glow_core.json",
+      "147b8b3b6d9391bd1003fd8468c79afbc5c874f9949a788757dfc93074ea2c7c"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/power/glow_core.json",
+      "ba8143522bf080932e934477abbfcd1f30cbc56c5fb7c69aa6c334834da2b18c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/power/glow_core.json",
+      "b95f8740915571f648335c173da3cb7d271dbedfcf137813dbf12302e781fde6"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/power/glow_core.json",
+      "a6994610a1ba67a71fe80d631df89e384216965cfd7326d598c55300a515522d"
+    ]
+  ],
+  "saved": "2026-12-23T09:59:23",
+  "sha256": "e6515098807791c0ac247db324b7f4680b32e164115ca5c77dcb28fe21db98ef",
+  "sheet": "coppermine-block-machinery.coppermine-guided-007",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/glow_core",
+  "tint": false,
+  "wrap": false
+}

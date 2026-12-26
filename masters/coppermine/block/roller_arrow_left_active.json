@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "9e2572e95aba6651481b9acc0bac892274d3f592c37696c02d02bf048b7e66f5",
+  "checks": {
+    "dark_intrusion": 0.0206,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "6692b14e0c061bfec921a1a4c30f9ca8abc1d1bad9474981d675b63187e0e4b1",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/roller_arrow_left_active from coppermine",
+  "object": "coppermine:block/roller_arrow_left_active",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "5d711001eef59993b06a98548556b1f2ac3a646ebacf9d0bfa3075dbc78b399b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/roller_arrow_left_active",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/roller_arrow_left_active.json",
+      "5dc5e292bd83ec5afbbc8f1f35dd6ee861d30bff41b27ce9b7fdee80aa950568"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/roller_arrow_left_active.json",
+      "a6cceba662c8a1fe0cf68eaebb44e07071c5273ad521f13487314a0d46fda49f"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/roller_arrow_left_active.json",
+      "34bae779f8188466aa637dd4c7e5d16e6d97cdbb0c010e5b14522169db2539ee"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/roller_arrow_left_active.json",
+      "0dfe7e7b136dd21a368cdaee45a39c2301d6c64a81b912449ce629194bdb9f44"
+    ]
+  ],
+  "saved": "2026-12-23T10:02:48",
+  "sha256": "79fc985c16fae0284f9a317274d369488ef1c904e4d8109d938c4a8f140b50d6",
+  "sheet": "coppermine-block-machinery.create-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/roller_arrow_left_active",
+  "tint": false,
+  "wrap": false
+}

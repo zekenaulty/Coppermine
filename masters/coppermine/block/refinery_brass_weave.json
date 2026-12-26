@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "c874da7a510b3763c05a5e400f62cc13c14ebbdb0cdbb3fdd574d096f0df3f20",
+  "checks": {
+    "dark_intrusion": 0.0171,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "3a9b924065a3c6bb7c86cd772d920df6c097f6417d7aa0e959e119c9da240cf0",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/refinery_brass_weave from coppermine",
+  "object": "coppermine:block/refinery_brass_weave",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "47c1d90e3196de5372fa9d1390997744c29d46cb75f3dd497f12c541da4efb08",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/refinery_brass_weave",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/refinery_brass_weave.json",
+      "8fa09bb176ac262726037bb52f6e90f49590669e1f5901fb986fd3f2b017cf58"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/refinery_brass_weave.json",
+      "81ef3af115fb101c27949aa13c003085bc2e990e0193d7539875620b2445421d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/refinery_brass_weave.json",
+      "564297f7db505ccda5a61b657d015c095b0f757b7b6b60fc30b724387e0a0804"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/refinery_brass_weave.json",
+      "c78657654248fa8826acc8f1069fc1b3a3ea6c612e8bc2383ff1071da96ce591"
+    ]
+  ],
+  "saved": "2026-12-23T10:01:38",
+  "sha256": "3e308656e1b027ddf7a71c483b44c3d30b22751f1d722fd3c602dcca95386fcb",
+  "sheet": "coppermine-block-machinery.coppermine-guided-011",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/refinery_brass_weave",
+  "tint": false,
+  "wrap": false
+}
