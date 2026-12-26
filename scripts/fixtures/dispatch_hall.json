@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "slug": "night_dispatch",
+  "title": "The Night Dispatch",
+  "hook": "The mail lift kept ringing after the night train left. Follow the brass tally, the parcels that never moved and the last two sorters to find who kept calling it back.",
+  "palette": "ivory",
+  "bays": [
+    {"cell":"A2","name":"Ticket Window","roof":"low","feature":"clear"},
+    {"cell":"B2","name":"Clock Lobby","roof":"lantern","feature":"bell"},
+    {"cell":"B1","name":"Waybill Shelf","roof":"low","feature":"stacks"},
+    {"cell":"C1","name":"Flywheel House","roof":"vault","feature":"columns"},
+    {"cell":"C2","name":"Silent Platform","roof":"vault","feature":"clear"},
+    {"cell":"C3","name":"Sorting Rack","roof":"low","feature":"stacks"},
+    {"cell":"D3","name":"Lift Well","roof":"lantern","feature":"bell"},
+    {"cell":"D2","name":"Dispatch Office","roof":"vault","feature":"clear"}
+  ],
+  "links": ["A2-B2","B2-B1","B1-C1","C1-C2","B2-C2","C2-C3","C3-D3","D3-D2","C2-D2"],
+  "puzzle": {
+    "rule": "sequence",
+    "controls": [{"cell":"B1","label":"LOG MAIL"},{"cell":"C3","label":"SORT MAIL"},{"cell":"D3","label":"CALL LIFT"}],
+    "inscription": ["INK BEFORE SACK","SACK BEFORE","THE LAST BELL"]
+  },
+  "waves": [
+    {"warning":80,"cast":[{"post":"C1","role":"runner","name":"Sorter Lyle"},{"post":"D3","role":"cutter","name":"Sorter Wynn"}]},
+    {"warning":100,"cast":[{"post":"D2","role":"warden","name":"The Returned Passenger"}]}
+  ]
+}

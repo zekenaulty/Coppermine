@@ -13,12 +13,17 @@ The [saved proposal](landmarks.json) came from one Terra request using written d
 
 ## Reproduce the trial
 
-From the repository root with the Java 21 Coppermine setup and the [studio dependencies](../../scripts/underworks/requirements.txt), use a fresh output directory.
+From the repository root with the [studio dependencies](../../scripts/underworks/requirements.txt), use a fresh output directory. The [authoring guide](../content-authoring.md) explains how to submit a different `landmarks` design offline. Keep the hedge maze at the inn and the copper dome at Meridian College.
 
 ~~~powershell
-python scripts/village_landmarks.py build docs/village-studio/landmarks.json .local/district
-python scripts/village_landmarks_test.py
-$trial = @('--offline','-Pcoppermine','-PcopperTests','-Plandmarks','-I','gradle/village-pilot.gradle','-PvillagePack=.local/district/landmarks.zip')
+$env:COPPERMINE_OFFLINE = '1'
+python scripts/author_content.py replay landmarks --out .local/district
+~~~
+
+For an isolated [native review](README.md#native-review) use Java 21 and the prepared Coppermine caches. The review pack is under `compiled`.
+
+~~~powershell
+$trial = @('--offline','-Pcoppermine','-PcopperTests','-Plandmarks','-I','gradle/village-pilot.gradle','-PvillagePack=.local/district/compiled/landmarks.zip')
 .\gradlew.bat @trial runGameTestServer
 .\gradlew.bat @trial runClient
 ~~~
@@ -33,8 +38,6 @@ Set-Content $request 'show1 display' -Encoding ascii
 ~~~
 
 Use `/village_workshop_review view 3` for the completed mill and `/village_workshop_review view 3 back` to look from behind. Each view places the building once in its own plot in **Copperline Landmark District**. F1 toggles the HUD. Use creative mode for interaction. Revisions require a fresh review save because a previous plot is retained once the entrance marker exists. The pack supplies structures only. A full template placed over a working site can overwrite inventory.
-
-To request new design choices explicitly, use `python scripts/village_landmarks.py generate .local/new-district` with OPENAI_API_KEY. This sends one paid request and records the brief, response receipt and design. Compile the resulting street.json offline. An untested combination can fail validation or need visual work.
 
 ## Construction boundary
 

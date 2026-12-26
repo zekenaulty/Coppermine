@@ -1,0 +1,77 @@
+{
+  "designs": {
+    "cottage": {
+      "name": "Weaver's Rest",
+      "resident": "Tess Flax",
+      "daily": "Weaves red banners at the downstairs loom, then takes the stairs to bed.",
+      "handoff": "Delivers signal banners to Orla, the expedition outfitter, for marking safe shafts.",
+      "palette": "river",
+      "ridge": "street",
+      "front": "garden",
+      "room": "bunkhouse",
+      "crown": "lantern",
+      "shape": "square"
+    },
+    "farm": {
+      "name": "Clover Fold",
+      "resident": "Iris Rye",
+      "daily": "Shears the red flock and bales wheat for the packhorses.",
+      "handoff": "Carries red wool to Tess, the weaver, for shaft banners.",
+      "palette": "orchard",
+      "ridge": "cross",
+      "front": "freight",
+      "room": "guild_store",
+      "crown": "spire",
+      "shape": "round"
+    },
+    "stables": {
+      "name": "Brass Bit",
+      "resident": "Hal Tack",
+      "daily": "Balances pairs of ore panniers on freshly shod mules.",
+      "handoff": "Leads saddled mules to Mira, the ore dresser, for concentrate runs.",
+      "palette": "copper",
+      "ridge": "street",
+      "front": "freight",
+      "room": "bunkhouse",
+      "crown": "lantern",
+      "shape": "octagon"
+    },
+    "mayor": {
+      "name": "Seal House",
+      "resident": "Eve Penn",
+      "daily": "Checks the bridge ledger and seals permits for heavy carts.",
+      "handoff": "Gives signed crossings to Ada, the dispatcher, for route planning.",
+      "palette": "slate",
+      "ridge": "cross",
+      "front": "garden",
+      "room": "library",
+      "crown": "spire",
+      "shape": "octagon"
+    },
+    "barracks": {
+      "name": "Red Watch",
+      "resident": "Ren Ward",
+      "daily": "Patrols the mill bridge and chalks cracks on its stone piers.",
+      "handoff": "Brings damage reports to Eve, the mayor, before she issues permits.",
+      "palette": "highland",
+      "ridge": "street",
+      "front": "market",
+      "room": "guild_store",
+      "crown": "merlons",
+      "shape": "square"
+    },
+    "townhall": {
+      "name": "Scales Hall",
+      "resident": "Gil Mark",
+      "daily": "Tests market scales against the council weights before the guild supper.",
+      "handoff": "Sends stamped weights to Bram, the freight cartographer, for matching loads.",
+      "palette": "crown",
+      "ridge": "cross",
+      "front": "market",
+      "room": "banquet",
+      "crown": "merlons",
+      "shape": "round"
+    }
+  },
+  "continuity": "Keep the cottage garden entrance, hallway, stairs and landings clear. Tess needs a downstairs loom and an upstairs bedroom with a bed beside the landing. Verify that Tess and a player can walk both ways without jumping. Keep pack traffic on the freight side and extend the marked shaft route beyond the bridge."
+}

@@ -1,5 +1,6 @@
-"""Offline Copperline workshop renovations. Only the explicit generate command calls Terra."""
+"""Offline pilot compiler. New proposals use author_content.py."""
 import argparse
+from authoring_io import ReviewZip, load, validate
 import gzip
 import hashlib
 import io
@@ -9,7 +10,8 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 import nbtlib as n
-from underworks.provider import respond, write_json, MODELS
+from underworks.provider import respond, write_json
+from village_parents import PARENTS, check_sources, payload_digest as digest
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "coppermine/src/main/resources/data/coppermine/structure/village"
@@ -36,8 +38,14 @@ def source(key):
     return BASE / ("v1" if key == "dispatch_post" else "jobs") / (key + ".nbt")
 
 
-def digest(path):
-    return hashlib.sha256(gzip.decompress(path.read_bytes())).hexdigest()
+PILOT_PARENTS = {key: PARENTS["workshops"][source(key).relative_to(BASE.parent).as_posix()]
+                 for key in LOTS}
+
+
+def reviewed_sources():
+    """Bind new designs to verified sources. Keep the original proposal and its hashes intact."""
+    edition = check_sources({key: source(key) for key in LOTS}, PILOT_PARENTS)
+    return {key: pins[edition] for key, pins in PILOT_PARENTS.items()}
 
 
 def record(fields):
@@ -62,22 +70,10 @@ the choices. Avoid promises of new functional machinery. Existing structures and
 """ + "\n".join(rows)
 
 
-def generate(folder):
+def design_schema():
     fields = {k: dict(type="string", enum=v) for k, v in OPTIONS.items()}
     fields.update(title=dict(type="string"), intent=dict(type="string"))
-    schema = record({key: record(fields) for key in LOTS})
-    folder.mkdir(parents=True, exist_ok=False)
-    message = brief()
-    (folder / "brief.txt").write_text(message, encoding="utf-8")
-    write_json(folder / "receipt.json", dict(model=MODELS["terra"], status="submitted"))
-    result = respond("terra", message, schema=schema, name="village_renovations")
-    write_json(folder / "receipt.json", {k: result.get(k) for k in ("model", "id", "usage", "status")})
-    if result.get("status") != "completed":
-        raise ValueError("Incomplete response. No automatic retry.")
-    raw, = [part["text"] for item in result["output"] if item["type"] == "message"
-            for part in item["content"] if part["type"] == "output_text"]
-    write_json(folder / "plan.json", dict(mode="renovation", sources={k: digest(source(k)) for k in LOTS},
-                                          buildings=json.loads(raw)))
+    return record({key: record(fields) for key in LOTS})
 
 
 def xyz(pos):
@@ -322,28 +318,30 @@ def changes(before, after):
 
 
 def build(plan, folder):
+    validate(design_schema(), plan["buildings"])
     if plan.get("mode") != "renovation" or set(plan["buildings"]) != set(LOTS):
         raise ValueError("Expected three renovations")
+    sources = reviewed_sources()
+    if plan.get("sources") not in (sources, {key: pins["mycraft"] for key, pins in PILOT_PARENTS.items()}):
+        raise ValueError("Unreviewed Pilot Street source hashes")
     compiled = {}
     for key in LOTS:
         design = plan["buildings"][key]
         if set(design) != set(OPTIONS) | {"title", "intent"} or any(
                 design.get(k) not in values for k, values in OPTIONS.items()):
             raise ValueError("Unknown design choice for " + key)
-        if plan["sources"][key] != digest(source(key)):
-            raise ValueError("Source changed. Recheck protected cells for " + key)
         t, before, after, size = renovate(key, design)
         compiled[key] = encode(t, after, size), changes(before, after)
     folder.mkdir(parents=True, exist_ok=False)
     write_json(folder / "plan.json", plan)
-    with ZipFile(folder / "village-pilot.zip", "w", ZIP_DEFLATED) as pack:
+    with ReviewZip(folder / "village-pilot.zip", "w", ZIP_DEFLATED) as pack:
         pack.writestr("pack.mcmeta", json.dumps({"pack":{"pack_format":48,"description":"Copperline village trials"}}))
         for key, (data, delta) in compiled.items():
             path = f"data/coppermine/structure/village_pilot/{key}.nbt"
             pack.writestr(path, data)
             w, d, floor, _, trade = LOTS[key]
             write_json(folder / (key + ".json"), dict(
-                mode="renovation", source=plan["sources"][key], target=hashlib.sha256(gzip.decompress(data)).hexdigest(),
+                mode="renovation", source=sources[key], target=hashlib.sha256(gzip.decompress(data)).hexdigest(),
                 footprint=[w, d], paving_y=floor, protect=trade, **delta))
             print(key, len(delta["keep"]), "retained,", len(delta["remove"]), "removed,", len(delta["place"]), "placed")
 
@@ -351,12 +349,8 @@ def build(plan, folder):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
-    commands.add_parser("generate", help="One paid Terra request").add_argument("folder", type=Path)
     offline = commands.add_parser("build", help="Compile a saved proposal offline")
     offline.add_argument("plan", type=Path)
     offline.add_argument("folder", type=Path)
     args = cli.parse_args()
-    if args.command == "generate":
-        generate(args.folder)
-    else:
-        build(json.loads(args.plan.read_text(encoding="utf-8")), args.folder)
+    build(load(args.plan), args.folder)

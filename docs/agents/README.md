@@ -8,6 +8,8 @@ See [work learning](work-learning.md) for per-repository lesson discovery, recon
 
 Use the [capability map](../capabilities/README.md) to find a generator, follow its outputs into gameplay, choose a test or rehearse an upgrade. Start with [village stairs](../capabilities/villages.md) for a worked example.
 
+For structured content start with [copperline-author](../../.agents/skills/copperline-author/SKILL.md) and the [offline replay and authoring guide](../content-authoring.md). For QA, [find a McBotty scenario](../../tools/mcbotty/README.md#find-a-scenario) after clearing any blind-review restrictions.
+
 ## Layout
 
 | Path | Scope | Read by |

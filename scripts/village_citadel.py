@@ -1,14 +1,15 @@
-"""Copperline fortified districts. Only 'generate' makes a single paid design request."""
+"""Offline citadel compiler. New proposals use author_content.py."""
 import argparse
+from authoring_io import ReviewZip, load, validate
 from functools import lru_cache
 import gzip
 import hashlib
 import json
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED
 
 import nbtlib as n
-from village_landmarks import Site, OPTIONS, record, respond, write_json
+from village_landmarks import Site, OPTIONS, record, write_json
 from village_studio import encode, changes
 
 FAMILIES = ("keep","townhall","barracks","mayor","stables","farm","tower")
@@ -33,18 +34,11 @@ frontage and staple crop for each. Pick coordinated materials. Give each of keep
 mayor's residence, stables, farm, and watchtower an individual evocative place name per tradition.
 The builder will preserve a north entrance through five upgrades. Towers integrate with walkable
 curtain walls, stepped corner circuits and gates. Keep the silhouettes visible above the battlements."""
-def propose(out):
+def design_schema():
     fields = {k:dict(type="string",enum=v) for k,v in CHOICES.items()}
     fields["names"] = record({k:dict(type="string") for k in FAMILIES})
-    out.mkdir(parents=True)
-    (out/"brief.txt").write_text(BRIEF)
-    result=respond("terra",BRIEF,name="citadel",schema=record({k:record(fields) for k in STYLES}))
-    write_json(out/"receipt.json",{k:result.get(k) for k in ("id","status","model","usage")})
-    if result["status"]!="completed":
-        raise ValueError("Incomplete response")
-    raw,=[p["text"] for i in result["output"] if i["type"]=="message"
-          for p in i["content"] if p["type"]=="output_text"]
-    write_json(out/"citadel.json",json.loads(raw))
+    return record({k: record(fields) for k in STYLES})
+
 
 DIR = {"n":(0,-1),"e":(1,0),"s":(0,1),"w":(-1,0)}
 FACE = dict(n="north",e="east",s="south",w="west")
@@ -564,9 +558,10 @@ def structure(blocks,w,d):
 
 
 def build(plan,out):
+    validate(design_schema(), plan)
     out.mkdir(parents=True)
     write_json(out/"plan.json",plan)
-    with ZipFile(out/"citadel.zip","w",ZIP_DEFLATED) as pack:
+    with ReviewZip(out/"citadel.zip","w",ZIP_DEFLATED) as pack:
         pack.writestr("pack.mcmeta",json.dumps({"pack":{"pack_format":48,"description":"Copperline | The Wards"}}))
         for style in STYLES:
             design=dict(plan[style],forecourt="market")
@@ -607,12 +602,8 @@ def build(plan,out):
 if __name__=="__main__":
     cmd=argparse.ArgumentParser(description=__doc__)
     sub=cmd.add_subparsers(dest="action",required=True)
-    sub.add_parser("generate").add_argument("out",type=Path)
     offline=sub.add_parser("build")
     offline.add_argument("plan",type=Path)
     offline.add_argument("out",type=Path)
     args=cmd.parse_args()
-    if args.action=="generate":
-        propose(args.out)
-    else:
-        build(json.loads(args.plan.read_text()),args.out)
+    build(load(args.plan), args.out)

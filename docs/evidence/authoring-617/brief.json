@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "task": "astra",
+  "batch": 6,
+  "instructions": "You are the architect of a living Copperline Minecraft settlement. Design the CURRENT batch only.\nThink from the ground datum, door and worker through the whole town. Existing machine volumes, water,\nentrances, original trades and their paths are protected. New workshops get a larger attached two-storey\nhouse, supported jetties, working stairs, dormers, furnished interiors, a connector yard and a street.\nPick a distinct combination for each. Vary roof axes, massing and materials like player-built medieval\nand steampunk villages. Highland dark stone/red standards, River oak/tile, Crown octagonal/prismarine,\ncopper warm metal, slate pale walls/black tile, orchard green. A resident needs a name, a concrete daily\ntask and a progression hand-off to another actual trade. No quest triggers. Use the last batch and earlier\ncast to connect work. Keep names short, daily task and handoff each under 14 words.\nFor civic and landmark lots choose annex role and public garden, forecourt or freight frontage.\nFor networks design a large town with 195x195 double circuit, 28 occupied towers and four water mills,\nsatellite districts and a common service road. Coordinate placement, style, division of labor and sequence\nacross hundreds of blocks. Choose district order by supply relationships, one each of craft, farm, civic\nand works. Assign corner, flank, gate, inner, annex and west towers six distinct functions. Keep the\ncontinuity note under 65 words. State what the next designer should retain or change.\n{\"batch\": 6, \"kind\": \"civic\", \"current\": [{\"id\": \"cottage\"}, {\"id\": \"farm\"}, {\"id\": \"stables\"}, {\"id\": \"mayor\"}, {\"id\": \"barracks\"}, {\"id\": \"townhall\"}], \"cast\": {\"washhouse\": [\"Nell Reed\", \"Carries clean ore samples to Pia, the assay cartographer.\", \"river\"], \"dungeon_cache\": [\"Otto Flint\", \"Wheels numbered sacks downhill to Nell, the washer.\", \"highland\"], \"dungeon_supply\": [\"Orla Moss\", \"Gives matching sack tallies to Otto, the cache keeper.\", \"orchard\"], \"fitters_shop\": [\"Kit Splice\", \"Delivers fitted lines to Tavi, the winch maker.\", \"slate\"], \"assay_archive\": [\"Pia Quill\", \"Sends measured shaft depths to Kit, the line fitter.\", \"crown\"], \"contraption_bench\": [\"Tavi Bell\", \"Sends tested winches to Orla, the expedition outfitter.\", \"copper\"], \"dispatch_post\": [\"Ada Pike\", \"Hands marked route maps to Bram, the freight cartographer.\", \"crown\"], \"freight_yard\": [\"Bram Holt\", \"Delivers paired ingot crates to Bess, the mixer toolsmith.\", \"highland\"], \"gardener_yard\": [\"Fenn Alder\", \"Carries oak planks to Ned, the gearbox keeper, for cogwheels.\", \"orchard\"], \"mixer_shed\": [\"Bess Clay\", \"Carries cooled brass ingots to Linn, the press armorer.\", \"copper\"], \"power_gallery\": [\"Ned Bevel\", \"Delivers tested cogwheels to Tavi, the winch maker.\", \"river\"], \"press_shed\": [\"Linn Rivet\", \"Supplies Kit, the line fitter, with brass blanks for ferrules.\", \"slate\"], \"quarry_station\": [\"Joss Crag\", \"Sends separate copper and zinc loads to Rusk, the crusher fitter.\", \"highland\"], \"refinery_crew\": [\"Eda Cole\", \"Delivers matched ingot crates to Bram, the freight cartographer.\", \"copper\"], \"watch_store\": [\"Mara Chert\", \"Carries finished guides to Joss, the quarry line fitter.\", \"crown\"], \"ore_crusher\": [\"Rusk Bale\", \"Wheels graded ore chips to Ivo, the mill fitter.\", \"slate\"], \"ore_mill\": [\"Ivo Rill\", \"Delivers labeled sacks of fine ore to Bryn, the wash armorer.\", \"orchard\"], \"wash_crusher\": [\"Bryn Ash\", \"Takes dried concentrate to Eda, the refinery toolsmith.\", \"river\"], \"wash_mill\": [\"Els Fen\", \"Carries recovered iron nuggets to Tor, the smelter.\", \"river\"], \"blast_house\": [\"Tor Beck\", \"Delivers cooled iron ingots to Una, the presswright.\", \"copper\"], \"sand_mill\": [\"Perr Vale\", \"Wheels sifted molding sand to Tor, the smelter.\", \"slate\"], \"pressing_house\": [\"Una Brass\", \"Supplies iron sheets to Tavi, the winch maker, for drum guards.\", \"crown\"], \"crushing_house\": [\"Garr Pike\", \"Carts graded gravel to Els, the wash armorer.\", \"highland\"], \"lumber_mill\": [\"Mae Knot\", \"Delivers paired ingot crate kits to Eda, the refinery toolsmith.\", \"orchard\"], \"dressing_works\": [\"Mira Silt\", \"Wheels dried iron concentrate downhill to Tor, the smelter.\", \"copper\"]}}\n",
+  "constraints": "Return just the complete design object. No wrapper, credentials, commands or extra keys.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "designs": {
+        "type": "object",
+        "properties": {
+          "cottage": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "resident": {
+                "type": "string"
+              },
+              "daily": {
+                "type": "string"
+              },
+              "handoff": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "highland",
+                  "river",
+                  "crown",
+                  "copper",
+                  "slate",
+                  "orchard"
+                ]
+              },
+              "ridge": {
+                "type": "string",
+                "enum": [
+                  "street",
+                  "cross"
+                ]
+              },
+              "front": {
+                "type": "string",
+                "enum": [
+                  "garden",
+                  "freight",
+                  "market"
+                ]
+              },
+              "room": {
+                "type": "string",
+                "enum": [
+                  "library",
+                  "bunkhouse",
+                  "guild_store",
+                  "banquet"
+                ]
+              },
+              "crown": {
+                "type": "string",
+                "enum": [
+                  "spire",
+                  "lantern",
+                  "merlons"
+                ]
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "square",
+                  "octagon"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "resident",
+              "daily",
+              "handoff",
+              "palette",
+              "ridge",
+              "front",
+              "room",
+              "crown",
+              "shape"
+            ],
+            "additionalProperties": false
+          },
+          "farm": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "resident": {
+                "type": "string"
+              },
+              "daily": {
+                "type": "string"
+              },
+              "handoff": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "highland",
+                  "river",
+                  "crown",
+                  "copper",
+                  "slate",
+                  "orchard"
+                ]
+              },
+              "ridge": {
+                "type": "string",
+                "enum": [
+                  "street",
+                  "cross"
+                ]
+              },
+              "front": {
+                "type": "string",
+                "enum": [
+                  "garden",
+                  "freight",
+                  "market"
+                ]
+              },
+              "room": {
+                "type": "string",
+                "enum": [
+                  "library",
+                  "bunkhouse",
+                  "guild_store",
+                  "banquet"
+                ]
+              },
+              "crown": {
+                "type": "string",
+                "enum": [
+                  "spire",
+                  "lantern",
+                  "merlons"
+                ]
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "square",
+                  "octagon"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "resident",
+              "daily",
+              "handoff",
+              "palette",
+              "ridge",
+              "front",
+              "room",
+              "crown",
+              "shape"
+            ],
+            "additionalProperties": false
+          },
+          "stables": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "resident": {
+                "type": "string"
+              },
+              "daily": {
+                "type": "string"
+              },
+              "handoff": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "highland",
+                  "river",
+                  "crown",
+                  "copper",
+                  "slate",
+                  "orchard"
+                ]
+              },
+              "ridge": {
+                "type": "string",
+                "enum": [
+                  "street",
+                  "cross"
+                ]
+              },
+              "front": {
+                "type": "string",
+                "enum": [
+                  "garden",
+                  "freight",
+                  "market"
+                ]
+              },
+              "room": {
+                "type": "string",
+                "enum": [
+                  "library",
+                  "bunkhouse",
+                  "guild_store",
+                  "banquet"
+                ]
+              },
+              "crown": {
+                "type": "string",
+                "enum": [
+                  "spire",
+                  "lantern",
+                  "merlons"
+                ]
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "square",
+                  "octagon"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "resident",
+              "daily",
+              "handoff",
+              "palette",
+              "ridge",
+              "front",
+              "room",
+              "crown",
+              "shape"
+            ],
+            "additionalProperties": false
+          },
+          "mayor": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "resident": {
+                "type": "string"
+              },
+              "daily": {
+                "type": "string"
+              },
+              "handoff": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "highland",
+                  "river",
+                  "crown",
+                  "copper",
+                  "slate",
+                  "orchard"
+                ]
+              },
+              "ridge": {
+                "type": "string",
+                "enum": [
+                  "street",
+                  "cross"
+                ]
+              },
+              "front": {
+                "type": "string",
+                "enum": [
+                  "garden",
+                  "freight",
+                  "market"
+                ]
+              },
+              "room": {
+                "type": "string",
+                "enum": [
+                  "library",
+                  "bunkhouse",
+                  "guild_store",
+                  "banquet"
+                ]
+              },
+              "crown": {
+                "type": "string",
+                "enum": [
+                  "spire",
+                  "lantern",
+                  "merlons"
+                ]
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "square",
+                  "octagon"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "resident",
+              "daily",
+              "handoff",
+              "palette",
+              "ridge",
+              "front",
+              "room",
+              "crown",
+              "shape"
+            ],
+            "additionalProperties": false
+          },
+          "barracks": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "resident": {
+                "type": "string"
+              },
+              "daily": {
+                "type": "string"
+              },
+              "handoff": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "highland",
+                  "river",
+                  "crown",
+                  "copper",
+                  "slate",
+                  "orchard"
+                ]
+              },
+              "ridge": {
+                "type": "string",
+                "enum": [
+                  "street",
+                  "cross"
+                ]
+              },
+              "front": {
+                "type": "string",
+                "enum": [
+                  "garden",
+                  "freight",
+                  "market"
+                ]
+              },
+              "room": {
+                "type": "string",
+                "enum": [
+                  "library",
+                  "bunkhouse",
+                  "guild_store",
+                  "banquet"
+                ]
+              },
+              "crown": {
+                "type": "string",
+                "enum": [
+                  "spire",
+                  "lantern",
+                  "merlons"
+                ]
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "square",
+                  "octagon"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "resident",
+              "daily",
+              "handoff",
+              "palette",
+              "ridge",
+              "front",
+              "room",
+              "crown",
+              "shape"
+            ],
+            "additionalProperties": false
+          },
+          "townhall": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "resident": {
+                "type": "string"
+              },
+              "daily": {
+                "type": "string"
+              },
+              "handoff": {
+                "type": "string"
+              },
+              "palette": {
+                "type": "string",
+                "enum": [
+                  "highland",
+                  "river",
+                  "crown",
+                  "copper",
+                  "slate",
+                  "orchard"
+                ]
+              },
+              "ridge": {
+                "type": "string",
+                "enum": [
+                  "street",
+                  "cross"
+                ]
+              },
+              "front": {
+                "type": "string",
+                "enum": [
+                  "garden",
+                  "freight",
+                  "market"
+                ]
+              },
+              "room": {
+                "type": "string",
+                "enum": [
+                  "library",
+                  "bunkhouse",
+                  "guild_store",
+                  "banquet"
+                ]
+              },
+              "crown": {
+                "type": "string",
+                "enum": [
+                  "spire",
+                  "lantern",
+                  "merlons"
+                ]
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "square",
+                  "octagon"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "resident",
+              "daily",
+              "handoff",
+              "palette",
+              "ridge",
+              "front",
+              "room",
+              "crown",
+              "shape"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "cottage",
+          "farm",
+          "stables",
+          "mayor",
+          "barracks",
+          "townhall"
+        ],
+        "additionalProperties": false
+      },
+      "continuity": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "designs",
+      "continuity"
+    ],
+    "additionalProperties": false
+  },
+  "example_source": "docs/village-studio/astra/06_civic.json",
+  "validation": "Replace only batch 6 in the reviewed edition for a full isolated preview. Preserve every ID, protected workshop, resident, path and handoff. Verify the compiled lots, tower roles, district assignments and crew. Recheck later continuity before adoption.",
+  "admission": "Review candidate only. Verify independently before admission.",
+  "example_sha256": "6af44ead0b11fd9d73ba978b85e02ee562531fa0d87f740601362026132d1df3",
+  "request": "Design a two-storey village house for the cottage in this batch. Provide a usable upstairs bedroom with a bed, reached by stairs, and a downstairs workstation for an adult villager. The resident should be able to work downstairs, go upstairs to sleep, and return to work the next day. A player should be able to enter from outside and reach the bedroom and return without jumping, climbing or breaking blocks. Keep the entrance, hallway, stairs and landings clear."
+}

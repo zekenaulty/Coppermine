@@ -257,7 +257,10 @@ def main():
     for name, row in rows.items():
         print("PASS" if row["pass"] else "FAIL", name, json.dumps(row))
     good = [row["pass"] for row in rows.values()]
-    print(f"RESULT {'PASS' if all(good) else 'FAIL'} {sum(good)}/{len(good)}")
+    passed = all(good)
+    print(f"RESULT {'PASS' if passed else 'FAIL'} {sum(good)}/{len(good)}")
+    if not passed:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
