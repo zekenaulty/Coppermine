@@ -16,6 +16,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -40,6 +42,8 @@ public final class FoldGallery {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, Copperline.id("fold_gallery"));
     private static final String RETURN = "coppermine_gallery_return";
     private static final int DURATION = 90 * 20;
+    // Radius zero is FULL (level 33), below block/entity ticking. Each visitor releases only their own lease.
+    private static final TicketType<UUID> SOURCE = TicketType.create("coppermine_gallery_source", UUID::compareTo, DURATION);
     private static final Map<UUID, Visit> VISITS = new HashMap<>();
     private static final Map<UUID, Invitation> OFFERS = new HashMap<>();
     private static ServerPlayer crossing;
@@ -67,6 +71,13 @@ public final class FoldGallery {
     }
     private record Invitation(Source source, int expires) {}
     private record Visit(Source source, BlockPos center, int expires) {}
+
+    private static void release(UUID id) {
+        var visit = VISITS.remove(id);
+        if (visit == null) return;
+        var source = visit.source();
+        source.level().getChunkSource().removeRegionTicket(SOURCE, new ChunkPos(source.pos()), 0, id);
+    }
 
     static Source source(ServerPlayer p, BlockPos pos) {
         var level = p.serverLevel();
@@ -151,9 +162,10 @@ public final class FoldGallery {
         address.putLong("Rescue", BlockPos.containing(rescue.at()).asLong());
         address.putUUID("Visit", UUID.randomUUID());
         p.getPersistentData().put(RETURN, address);
+        source.level().getChunkSource().addRegionTicket(SOURCE, new ChunkPos(source.pos()), 0, p.getUUID());
         VISITS.put(p.getUUID(), new Visit(source, center, p.server.getTickCount() + DURATION));
         if (!move(p, gallery, Vec3.atBottomCenterOf(center.offset(0, 0, -9)), 0, 0)) {
-            VISITS.remove(p.getUUID());
+            release(p.getUUID());
             if (!inside(p)) p.getPersistentData().remove(RETURN);
             return fail(p, "The crossing was interrupted.");
         }
@@ -234,7 +246,7 @@ public final class FoldGallery {
 
     static boolean leave(ServerPlayer p) {
         if (!inside(p) || !p.isAlive() || crossing != null) return false;
-        VISITS.remove(p.getUUID());
+        release(p.getUUID());
         var address = p.getPersistentData().getCompound(RETURN);
         var to = landing(p, address);
         float yaw = address.getFloat("Yaw"), pitch = address.getFloat("Pitch");
@@ -249,7 +261,7 @@ public final class FoldGallery {
     static void tick(ServerPlayer p, int now) {
         var visit = VISITS.get(p.getUUID());
         if (!inside(p)) {
-            if (visit != null) VISITS.remove(p.getUUID());
+            if (visit != null) release(p.getUUID());
             p.getPersistentData().remove(RETURN);
             return;
         }
@@ -275,12 +287,16 @@ public final class FoldGallery {
     }
     @SubscribeEvent static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         var id = event.getEntity().getUUID();
-        VISITS.remove(id);
+        release(id);
         OFFERS.remove(id);
     }
     @SubscribeEvent static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && !inside(p)) p.getPersistentData().remove(RETURN);
     }
+    @SubscribeEvent static void stopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
+        java.util.List.copyOf(VISITS.keySet()).forEach(FoldGallery::release);
+    }
+
     @SubscribeEvent static void stopped(ServerStoppedEvent event) { VISITS.clear(); OFFERS.clear(); }
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(Copperline.COMMAND)

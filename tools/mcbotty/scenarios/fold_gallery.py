@@ -5,7 +5,7 @@ Defaults to runs/qa-server-visit478 and runs/qa-client-visit478. Add --bravo run
 for a second visitor. The server prepares a platform, an empty barrel and a known Survival inventory.
 Only the clients request visits, accept and leave. No barrel stock is inspected. Use a fresh evidence
 folder per run. Repeat --phase to select checks. The default runs roundtrip, blocked, removed, revoked, denied,
-logout and (with --bravo) pair. Optional unload releases the last source ticket. Optional protected checks a denied inventory screen and remote journal.
+logout and (with --bravo) pair. Use residency to verify a solo visit without independent chunk loading. The historical unload phase targets the pre-ticket build only. Optional protected checks a denied inventory screen and remote journal.
 For restart recovery, use --phase park, stop the server promptly while the client stays inside, restart
 it with the same build, then run --phase recover against the same evidence folder and client(s).
 """
@@ -213,7 +213,22 @@ class Gallery:
             self.run(f'data merge block {BLOCK} {{Lock:"closed-for-visit"}}')
             require(self.check(f'if data block {BLOCK} {{Lock:"closed-for-visit"}}'), "barrel did not lock")
         self.enter()
-        if self.phase == "unload":
+        if self.phase == "residency":
+            self.run("forceload remove 264 264")
+            # The initial build returned in 1.87 s after release. Wait beyond the vanilla unload delay.
+            def now():
+                return int(re.search(r"\d+", self.run("time query gametime")).group())
+            start = now()
+            deadline = time.monotonic() + 80
+            while now() - start < 380:
+                require(time.monotonic() < deadline, "server did not reach the residency check")
+                self.world(s.name, GALLERY, timeout=0)
+                time.sleep(1)
+            self.world(s.name, GALLERY, timeout=0)
+            self.record("solo-resident", ticks=now() - start)
+            self.exit()
+            self.run("forceload add 264 264")
+        elif self.phase == "unload":
             start = time.monotonic()
             self.run("forceload remove 264 264")
             self.world(s.name, WORLD, timeout=60)
@@ -304,7 +319,7 @@ def main():
     parser.add_argument("--server", default="runs/qa-server-visit478")
     parser.add_argument("--digest", help="revision under test, recorded with the evidence")
     parser.add_argument("--evidence", type=Path, required=True)
-    parser.add_argument("--phase", action="append", choices=(*SOLO, "protected", "unload", "pair", "park", "recover"))
+    parser.add_argument("--phase", action="append", choices=(*SOLO, "protected", "unload", "residency", "pair", "park", "recover"))
     args = parser.parse_args()
     args.heap = None  # Pair connects to the running loopback server. The operator owns its lifetime.
     phases = args.phase or [*SOLO, *(["pair"] if args.bravo else [])]
