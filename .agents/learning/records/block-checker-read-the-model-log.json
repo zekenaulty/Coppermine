@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "block-checker-read-the-model-log",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "A block face showing the checker: read the model log; copper_canvas.py textures hides missing textures",
+  "trigger": "block face missing texture checker purple black placed block no resource pack model slot unresolved",
+  "guidance": "If a placed block or item shows the purple-and-black checker even with no resource pack, the mod's own model names a texture nothing supplies or leaves a #slot undefined. The client log names both ('Missing textures in model <id>', 'Unable to resolve texture reference: #<slot>'). Don't take an empty or short `copper_canvas.py textures` result as proof: Sources.textures_of_model returns only textures that exist and skips unresolved slots, and a missing client jar empties it. This is not the GUI atlas problem (canvas-gui-checker-check-atlas-first), which only affects GUI sprites a pack made larger. The fix is free: define the slot or add the base PNG; no paint request.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/46dfc083/scripts/copper_canvas.py#L114-L127",
+      "note": "textures_of_model keeps only textures Sources has."
+    },
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/583#issuecomment-8084199055",
+      "note": "Archivist: a relocated client jar gave zero rows."
+    }
+  ],
+  "recheck": "If copper_canvas.py textures learns to report missing inputs, it becomes the first check.",
+  "tags": [
+    "texture",
+    "model",
+    "missing-texture",
+    "checker",
+    "block",
+    "log",
+    "retexture"
+  ],
+  "recorded_on": "2026-12-26"
+}
