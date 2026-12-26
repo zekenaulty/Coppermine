@@ -80,6 +80,8 @@ public final class FoldstoneSiftingGameTests {
                         && inventory.countItem(Items.ANDESITE) == n + 1 && inventory.countItem(Items.IRON_NUGGET) == n + 1
                         && Copperline.has(p, FoldstoneContent.DISCOVERY), "repeat lost a binder, grain, payment or fact");
             }
+            h.assertTrue(inventory.countItem(AllItems.COPPER_NUGGET.get()) == 4,
+                    "the original sift and two replacements must pay Ada's four nuggets just once");
         });
     }
 
