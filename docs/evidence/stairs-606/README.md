@@ -91,3 +91,42 @@ Upper rails alone still let a resident exit sideways at the third tread. The wid
 The outer flight passed twice but the second villager spent 4,235 ticks between dusk and sleep. A nearer flight at X20–21 beside the dining area shortens that path in wide cottages, inns and mayors’ halls. Keep the outer position in barracks and workshops to clear workstations and the attic. Both first trials with the closer flight took 163 ticks from dusk to sleep. In one, the observer kept tracking the resident's later wandering after all six descent contacts and flagged another approach as a shortcut. The final observer requires the exit landing itself before ending the traversal. Fall distance and health remain under observation until the second work event. The final trip took 171 ticks from dusk to sleep with support at (20,6,21) on arrival and (20,0,28) on return.
 
 The overnight trial measures one adult and one bed/job pair. Timing varies with autonomous pathfinding. A temporary path search failure can precede a complete trip. The test requires ordered ground support on six stair blocks and rejects drops above one block. It permits the villager's normal movement between contacts. These are server collision and AI observations. They do not measure client input, rendering, crowds, every town's AI schedule or every seed.
+
+## Survival client
+
+One farmer cottage, no rotation. The disposable McBotty pair ran Coppermine 0.41.0 at [7a71811d](https://github.com/zekenaulty/Coppermine/tree/7a71811d3faa94fd4123dbb3b3819457dc06349d) with an intermediate structure overlay. JAR SHA-256 `827867492530790fd75afcc67584ae9aecd64b217c0262f1c1019e35ad45e4b0`. The farmer bytes match this change exactly. Other layouts changed later. Use the server trials for those. This client test does not establish how often the building generates or how the stairs feel.
+
+A separate observer judged ground, west, east and loft views of two plots before opening the [blind mapping](../../../tools/mcbotty/blind.py). They identified A's straight enclosed stair, the fence beside the upper opening and B's ladder near the bed. They could not establish head clearance or the route from the frames alone. Each linked view looks at that plot's access from below.
+
+| Plot and view | Farmer NBT SHA-256 | Frame action | Game ticks |
+|---|---|---|---|
+| [B, east ladder](B-east.png) · 456bdf71 | `f4acb5c9493dcfff1c0d8b5c992f4c7078ba38487d35e18082934a401c712c74` | `e188d3500a1a` | 10422–10449 |
+| [A, west stair](A-west.png) · repaired | `54dd1a7af490685dfffc45b082c56f908d6dbc519687e53792a1a3bf6919e27d` | `9267813d9cf9` | 9954–9962 |
+
+### Repeat the walk
+
+1. Start a new disposable [McBotty pair](../../../tools/mcbotty/README.md#two-players) on loopback. Use a superflat server, seed 606, clear noon, Peaceful, daylight cycle and mob spawning off. Disable auto-jump before launch. Join as QA_Steps in Survival. We started with the written book, zero XP and no effects. No quest progression was required or measured.
+2. In loaded chunks on this new server, run `place template coppermine:landfall/farmer 16 -60 0` once. Position the player with `tp QA_Steps 22.5 -59 11.5 180 -8` and wait for grounded feet. Check `attribute QA_Steps minecraft:generic.step_height get` reads 0.6. Placement and starting position are injected setup.
+3. Add fresh scoreboard objectives with criteria `minecraft.custom:minecraft.jump`, `walk_one_cm`, `climb_one_cm`, `fly_one_cm`, `sprint_one_cm`, `fall_one_cm` and `damage_taken` using that same prefix. For example, `scoreboard objectives add qa0 minecraft.custom:minecraft.jump`. Initialize missing scores to zero and record `scoreboard players get QA_Steps qa0` and the other six immediately before and after the walk. Keep control teleports outside those readings.
+4. Run the following from the repository root with a new evidence directory. Keep the private logs, stop the client and server and check both have exited.
+
+```sh
+python tools/mcbotty/scenarios/landfall_loft.py \
+  --game-dir runs/qa-client-stairs606 --evidence .local/mcbotty/farmer-walk
+```
+
+The [script](../../../tools/mcbotty/scenarios/landfall_loft.py) sends only look and forward inputs. Check action receipts, grounded stops and the independent server deltas. The expected path goes north through the arch, west across the aisle, north to the foot, east up five stairs, south onto the loft and across it both ways. Return down the same flight and turn south to the lower aisle. A software-rendered frame can span several game ticks. The pilot overshot small targets and once walked onto a bed when trying to line up with the street again. The script checks regions and ends in the aisle. The server matrix checks the reverse exit.
+
+### Client observations
+
+An early reading included the control teleports, so we discarded it. A bounded pilot then recorded 5,175 cm with zero additional jumps. The final script (SHA-256 `5185cd8bc85f58207b776e4ce03afec79ca183fe7471e84f29d8ffda021da6ad`) completed ten grounded legs with ten forward press/release pairs, 19 looks and nine frames. The [upper landing](08-descent.png) shows the fence, open end and farmer below, action `7ff2b230ccda`, ticks 13769–13809.
+
+| Server counter | Before | After |
+|---|---:|---:|
+| Walk, cm | 14235 | 19862 |
+| Jumps | 2 | 2 |
+| Climb, flight, sprint and fall, cm each | 0 | 0 |
+| Damage taken | 0 | 0 |
+| Health | 20 | 20 |
+
+Client feet at rest, rounded to two decimals, confirm the height change. Start (22.5, −59, 11.5) at tick 12665, foot (19.3, −59, 2.3) at 13014, top (26.7, −54, 2.3) at 13109, far loft (18.3, −54, 8.12) at 13405, same top at 13716, same foot at 13955, lower aisle (19.3, −59, 5.7) at 14134. The counters measure this player's trip. The separate resident test measures each supported row and the actual drop.
