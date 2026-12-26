@@ -70,6 +70,13 @@ The paint tool's dry run prices each batch before anything is spent.
   and the sculk sensor and shrieker parts. Soul fire and both campfire flames are built from the painted fire now
   (Dec 26, `art/fire_family.py`), and the campfire's logs no longer show pictures in their ends and lit bed
   (`art/campfire_logs.py`).
+- **Sheets whose painting misread the layout** (`python -m art.face_audit --pack ZIP --out DIR`, Dec 26): it compares
+  every model face with its painting and lists faces far worse than their texture. Mended without paint so far:
+  the campfire's logs, the three turtle egg stages, the sea pickle and the bamboo stalk (`art/sheet_patches.py`
+  refills each cell from the painting's best-matching patch). Left, all small: the lit candles' wick texel (16
+  colours), 1-pixel tassel and frame rows on Create's table cloths and casings, the inside cell of Create's
+  vertical fluid pipe, a texel of the conduit hallmark, and the hanging mangrove propagule's stem cells
+  (`docs/evidence/504-sheets/audit-test-23.jpg`).
 
 ## Questions for the owner
 

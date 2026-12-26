@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, fire_family, campfire_logs, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, fire_family, campfire_logs, sheet_patches, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2558,11 +2558,8 @@ def pack(args):
         def built_strip(resource):
             path = out / Sources.entry(resource)
             return Image.open(path).convert("RGBA") if path.is_file() else None
-        def master(resource):
-            path = library.master_path(resource)
-            return path.read_bytes() if path.is_file() else None
         # The campfire's logs, where their painting drew pictures in the log end and the lit bed (art/campfire_logs.py).
-        for target_name, image in campfire_logs.logs(sources, built_strip, campfire_logs.rebuild(master)).items():
+        for target_name, image in campfire_logs.logs(sources, built_strip, campfire_logs.rebuild(master_bytes)).items():
             image.save(out / Sources.entry(target_name))
             print(f"rebuilt {target_name}: " + ("its log end from painted oak" if target_name == campfire_logs.LOG
                                                 else "its charred bark, glowing underside and coal bed from the painted bark and ash"))
@@ -2611,6 +2608,15 @@ def pack(args):
     def drawn(resource):
         path = out / Sources.entry(resource)
         return Image.open(path).convert("RGBA") if path.is_file() else None
+
+    def master_bytes(resource):
+        path = library.master_path(resource)
+        return path.read_bytes() if path.is_file() else None
+    if not args.only or any(t in sheet_patches.SHEETS for t in args.only):
+        # Sheets painted as one picture (turtle eggs, sea pickle, bamboo stalk): each cell from the painting's best patch.
+        for resource, image in sheet_patches.sheets(sources, drawn, sheet_patches.rebuild(master_bytes)).items():
+            image.save(out / Sources.entry(resource))
+            print(f"mended {resource}: each cell its models sample, from the painting's best-matching patch")
     if not args.only or any("chest" in t for t in args.only):
         # An open chest shows its lower box's top: the painting's floor is rebuilt dark where it drew it bright.
         floors = chest_interior.floors(sources, drawn, entity_uv.load())
