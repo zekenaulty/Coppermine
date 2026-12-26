@@ -111,18 +111,7 @@ final class PageScrollbar {
         if (!visible()) return;
         boolean live = usable.getAsBoolean(), hot = dragging || contains(mx, my);
         // A recessed brass-edged track and a raised thumb, matching the station slots.
-        g.fill(x, y, x + WIDTH, y + height, 0xff614638);
-        g.fill(x + 1, y + 1, x + WIDTH - 1, y + height - 1, hot ? 0xff3f3128 : 0xff4a3a2f);
-        int top = thumbY(shownPage()), bottom = top + thumbHeight();
-        int face = !live ? 0xff8a8d7c : dragging ? 0xffffe2a6 : hot ? 0xffe8c98a : 0xffcfae72;
-        g.fill(x + 1, top, x + WIDTH - 1, bottom, face);
-        g.fill(x + 1, top, x + WIDTH - 1, top + 1, live ? 0xfffff1cc : 0xffb4b6a6);
-        g.fill(x + 1, bottom - 1, x + WIDTH - 1, bottom, live ? 0xff8d6c3f : 0xff6d6f61);
-        if (thumbHeight() >= 12) {
-            int mid = (top + bottom) / 2;
-            int grip = live ? 0xff8d6c3f : 0xff6d6f61;
-            g.fill(x + 2, mid - 2, x + WIDTH - 2, mid - 1, grip);
-            g.fill(x + 2, mid + 1, x + WIDTH - 2, mid + 2, grip);
-        }
+        StationUi.scrollTrack(g, x, y, WIDTH, height, hot);
+        StationUi.scrollThumb(g, x + 1, thumbY(shownPage()), WIDTH - 2, thumbHeight(), live, hot, dragging);
     }
 }

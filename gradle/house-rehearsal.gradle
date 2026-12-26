@@ -1,11 +1,14 @@
-// Opt-in #617 cottage trial. The reviewed NBT stays outside the classpath and pools.
+// Opt-in #617 and #606 house trials. The reviewed NBT stays outside the classpath and pools.
 gradle.projectsEvaluated {
     def p = gradle.rootProject
-    if (!p.shippingGame || !p.hasProperty('copperTests') || p.findProperty('gameTests') != 'archive617')
-        throw new GradleException('Supply -Pcoppermine -PcopperTests -PgameTests=archive617')
+    def profile = p.findProperty('gameTests')
+    if (!p.shippingGame || !p.hasProperty('copperTests') || !(profile in ['archive617','stairs606']))
+        throw new GradleException('Supply -Pcoppermine -PcopperTests -PgameTests=archive617 or stairs606')
     def template = new File(p.findProperty('houseTemplate') ?: '')
-    if (!template.isAbsolute() || !template.isFile() || !template.name.endsWith('.nbt'))
+    if (profile == 'archive617' && (!template.isAbsolute() || !template.isFile() || !template.name.endsWith('.nbt')))
         throw new GradleException('Supply -PhouseTemplate=/absolute/path/cottage.nbt')
+    def after = p.findProperty('houseAfter') ?: 'false'
+    if (!(after in ['true', 'false'])) throw new GradleException('Use -PhouseAfter=true or false')
     def trial = p.findProperty('houseTrial') ?: Long.toString(System.currentTimeMillis())
     if (trial == 'build' || !(trial ==~ /[a-zA-Z0-9_-]{1,64}/)) throw new GradleException('Choose a short, unique -PhouseTrial name')
     def run = p.file("runs/house-617/${trial}")
@@ -16,7 +19,12 @@ gradle.projectsEvaluated {
     p.tasks.named('compileCopperlineQuests').configure { enabled = false }
     p.neoForge.runs.named('gameTestServer') {
         gameDirectory = run
-        systemProperty 'coppermine.houseTemplate', template.canonicalPath
+        if (profile == 'archive617') {
+            systemProperty 'coppermine.houseTemplate', template.canonicalPath
+            systemProperty 'coppermine.houseAfter', after
+        } else if (p.hasProperty('houseBaseline')) {
+            systemProperty 'coppermine.houseBaseline', p.file(p.property('houseBaseline')).canonicalPath
+        }
         jvmArgument '-Xmx2560m'
     }
 }

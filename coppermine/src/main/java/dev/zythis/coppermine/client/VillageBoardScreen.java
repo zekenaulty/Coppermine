@@ -29,7 +29,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
  */
 @EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoardMenu> {
-    private static final int WOOD_DARK = 0xff3b2817, WOOD = 0xff7a5434, WOOD_LIGHT = 0xff946a43, PIN = 0xffb84f3e;
+    private static final int WOOD_DARK = 0xff3b2817, PIN = 0xffb84f3e;
     private static final int LIST_X = 8, LIST_Y = 50, LIST_W = 140, ROW_H = 15, ROWS = 10;
     private static final int NOTE_X = 156, NOTE_Y = 50, NOTE_W = 152, NOTE_H = ROWS * ROW_H;
     private static final String[] STATUS = {"Open", "Locked", "Waiting", "Accepted", "Active", "Done"};
@@ -187,17 +187,14 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
 
     @Override protected void renderBg(GuiGraphics g, float delta, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, WOOD_DARK);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, WOOD);
-        for (int plank = y + 3 + 18; plank < y + imageHeight - 3; plank += 18) g.fill(x + 3, plank, x + imageWidth - 3, plank + 1, WOOD_LIGHT);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + 28, WOOD_DARK);
+        StationUi.board(g, x, y, imageWidth, imageHeight);
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, title, 8, 6, StationUi.PANEL_TEXT, false);
         var problem = menu.snapshot.getString("Problem");
         if (!problem.isEmpty()) {
-            g.fill(30, 70, imageWidth - 30, 140, StationUi.PAPER);
+            StationUi.paper(g, 30, 70, imageWidth - 60, 70);
             pin(g, imageWidth / 2, 72);
             int line = 0;
             for (var part : font.split(Component.literal(problem), imageWidth - 72)) g.drawString(font, part, 36, 84 + 10 * line++, StationUi.INK, false);
@@ -219,8 +216,8 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
         if (shown.size() > ROWS) {
             int track = ROWS * ROW_H, thumb = Math.max(12, track * ROWS / shown.size());
             int top = (track - thumb) * scroll / Math.max(1, shown.size() - ROWS);
-            g.fill(LIST_X + LIST_W + 2, LIST_Y, LIST_X + LIST_W + 5, LIST_Y + track, WOOD_DARK);
-            g.fill(LIST_X + LIST_W + 2, LIST_Y + top, LIST_X + LIST_W + 5, LIST_Y + top + thumb, StationUi.PAPER);
+            StationUi.scrollTrack(g, LIST_X + LIST_W + 2, LIST_Y, 3, track, false);
+            StationUi.scrollThumb(g, LIST_X + LIST_W + 2, LIST_Y + top, 3, thumb, true, false, false);
         }
         if (shown.isEmpty()) g.drawString(font, "No notices match.", LIST_X + 4, LIST_Y + 6, StationUi.PAPER_LIGHT, false);
         drawNote(g, current());
@@ -247,7 +244,7 @@ public final class VillageBoardScreen extends AbstractContainerScreen<VillageBoa
     }
 
     private void drawNote(GuiGraphics g, Job job) {
-        g.fill(NOTE_X, NOTE_Y, NOTE_X + NOTE_W, NOTE_Y + NOTE_H, StationUi.PAPER_LIGHT);
+        StationUi.paper(g, NOTE_X, NOTE_Y, NOTE_W, NOTE_H);
         g.fill(NOTE_X + 2, NOTE_Y + NOTE_H, NOTE_X + NOTE_W + 2, NOTE_Y + NOTE_H + 2, WOOD_DARK);
         pin(g, NOTE_X + NOTE_W / 2, NOTE_Y + 2);
         if (job == null) return;

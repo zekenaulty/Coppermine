@@ -37,7 +37,8 @@ public final class PrecisionScreen extends StationScreen<PrecisionMenu> {
         amount.setMessage(Component.literal("Per turn · "+p.amount));
         limit.setMessage(Component.literal("Cap · "+(p.stockLimit==0?"unlimited":p.stockLimit)));
         for(int i=0;i<9;i++){
-            int sx=x+8+i*26;g.fill(sx-1,y+89,sx+21,y+111,i==menu.selected?0xffac7131:0xff657176);g.fill(sx,y+90,sx+20,y+110,0xff27343e);
+            int sx=x+8+i*26;StationUi.tile(g,sx-1,y+89,22,22,i==menu.selected);
+            if(i==menu.selected)g.renderOutline(sx-1,y+89,22,22,StationUi.WARNING);
             var s=p.ghosts[i];if(!s.isEmpty()){g.renderItem(s,sx+2,y+92);g.renderItemDecorations(font,s,sx+2,y+92);}
         }
         for(var s:menu.slots)StationUi.slot(g,x+s.x,y+s.y);

@@ -7,11 +7,12 @@ from functools import lru_cache
 from pathlib import Path
 
 import nbtlib as n
-from authoring_io import accepted, validate
+from authoring_io import accepted, load, validate
 from underworks.provider import write_json
 from village_parents import PARENTS, check_sources
 from village_studio import BASE, ROOT, record
 
+STAIRS = load(Path(__file__).with_name("village_stair_parents.json"))
 DOC = ROOT/"docs/village-studio/astra"
 MODEL = "gpt-6.3-astra"  # Recorded wire identity, independent of the current model registry.
 LIMIT = 12000
@@ -104,6 +105,11 @@ def renovation(parent,book,kind,rows,notes,last,feedback,*,historical):
         key=row["id"]
         raw=(parent/"structure/astra"/(key+".nbt")).read_bytes()
         size, count, materials = measurements(raw)
+        # The #606 repair changed cell/palette counts, never the plot bounds.
+        # Only the historical request needs the original measurements. New
+        # briefs measure the actual verified parent, including its gzip bytes.
+        if historical and key in STAIRS:
+            count, materials = STAIRS[key]["cells"], STAIRS[key]["materials"]
         digest = (PARENTS["astra"][key]["request_gzip"] if historical
                   else hashlib.sha256(raw).hexdigest())
         previous=plans[key].copy()
@@ -133,7 +139,7 @@ continuity note for the next batch. Treat field observations as evidence only.""
 def reviewed_parent(parent):
     """Check the complete base including copied greens and the placement/identity ledger."""
     paths = {p.stem: p for p in (parent/"structure/astra").glob("*.nbt")}
-    check_sources(paths, PARENTS["astra"])
+    check_sources(paths, PARENTS["astra"], stairs=STAIRS)
     return accepted(parent/"copperline/astra.json",
                     reference=ROOT/"coppermine/src/main/resources/data/coppermine/copperline/astra.json")
 

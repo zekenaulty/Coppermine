@@ -252,7 +252,7 @@ public final class SkillTreeScreen extends Screen implements MenuAccess<SkillTre
         StationUi.line(graphics, font, general() ? text("general_title", "SKILLS  /  GENERAL ABILITIES")
                 : text("title", "SKILLS  /  TALENTS & MASTERIES"), leftPos + 9, topPos + 10,
                 imageWidth - 18, StationUi.PANEL_TEXT);
-        graphics.fill(leftPos + 96, topPos + 29, leftPos + 97, topPos + imageHeight - 7, 0xffaaa58f);
+        StationUi.rule(graphics, leftPos + 96, topPos + 29, 1, imageHeight - 36);
         StationUi.line(graphics, font, Component.literal(menu.selected().title()), treeX, topPos + 27, treeWidth, StationUi.INK);
         String available = (general() ? "Minecraft XP: " : "Practice XP: ") + shortNumber(menu.available(menu.selected()));
         if (menu.selected() == SkillTrees.Skill.MINING || menu.selected() == SkillTrees.Skill.HARVEST)

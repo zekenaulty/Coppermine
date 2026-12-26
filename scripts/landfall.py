@@ -189,7 +189,7 @@ def cottage(job):
         f(x, 1, 9, x+1, 1, 9, frame+"_planks")
         p(x, 2, 9, "potted_fern" if style == "highland" else "potted_dandelion")
         p(x+1, 2, 9, "potted_poppy")
-    # A jetty above the arcade. Leave an opening for the loft ladder.
+    # A jetty above the arcade.
     f(1, 5, 0, 11, 5, 9, "oak_planks")
     for z in (0, 9):
         f(1, 5, z, 11, 5, z, log, axis="x")
@@ -246,20 +246,92 @@ def cottage(job):
         f(3, 6, 4, 3, 12, 4, "bricks")
         p(3, 11, 4, "stone_bricks")
         p(3, 13, 4, "brick_slab")
-    # Preserve headroom for villagers at beds, occupation block and crossing.
-    for x in (3, 8):
-        p(x, 1, 2, trim+"_bed", part="head", facing="north")
-        p(x, 1, 3, trim+"_bed", part="foot", facing="north")
-    f(9, 1, 2, 9, 6, 2, "ladder", facing="south")
+    # Rise along the back wall. Open the deck one tread early so the body
+    # clears its edge while stepping up. Glaze the side above the stringer.
+    f(5, 5, 2, 7, 5, 2, "air")
+    for y in range(1, 6):
+        x = 3 + y
+        f(x, 1, 2, x, y-1, 3, frame+"_planks")
+        p(x, y, 2, frame+"_stairs", facing="east", half="bottom", shape="straight")
+        if 5 <= x <= 7:
+            f(x, y, 3, x, 4, 3, "glass")
+    for x in (4, 8):
+        f(x, 1, 3, x, 4, 3, log)
+    # Guard the well on the loft side, leaving the east landing open.
+    f(4, 6, 3, 8, 6, 3, frame+"_fence")
+    p(4, 6, 2, frame+"_fence")
+    # Both beds still open onto a common aisle downstairs.
+    for x in (7, 9):
+        p(x, 1, 4, trim+"_bed", part="head", facing="north")
+        p(x, 1, 5, trim+"_bed", part="foot", facing="north")
     p(3, 1, 6, station)
     p(9, 1, 6, detail)
     p(9, 2, 6, "lantern")
     p(6, 4, 4, "lantern", hanging="true")
     p(6, 6, 4, "lantern")
-    for x in (4, 5, 7):
-        p(x, 1, 5, trim+"_carpet")
+    for x, z in ((4, 5), (5, 5), (4, 4)):
+        p(x, 1, z, trim+"_carpet")
     resident(t, 6, 5, name, job)
     return t
+
+
+def audit_cottage(job, t):
+    """Check the fixed, reversible walk from the open street arch to both floors."""
+    _, station, style, _, trim, detail = HOMES[job]
+    _, stone, frame, _ = STYLES[style]
+
+    def require(pos, *names, **props):
+        block = t.blocks.get(pos)
+        state = block[0] if block else {}
+        name = state.get("Name", "minecraft:air").removeprefix("minecraft:")
+        actual = state.get("Properties", {})
+        if name not in names or any(actual.get(k) != v for k, v in props.items()):
+            raise ValueError(f"{job} at {pos} expected {names} {props}, found {name} {actual}")
+
+    def floor(x, y, z, carpet=False):
+        require((x, y, z), "oak_planks", "stone_bricks", stone)
+        feet = ("air", trim+"_carpet") if carpet else ("air",)
+        require((x, y+1, z), *feet)
+        require((x, y+2, z), "air")
+        require((x, y+3, z), "air")
+
+    # Street to resident, then west past the workstation and north to the first tread.
+    for z in range(11, 4, -1):
+        floor(6, 0, z)
+    for x in (5, 4, 3):
+        floor(x, 0, 5, carpet=x in (4, 5))
+    for z in (4, 3, 2):
+        floor(3, 0, z)
+    require((3, 1, 6), station)
+    require((9, 1, 6), detail)
+    floor(7, 0, 6)
+    for z in (6, 5, 4):
+        floor(8, 0, z)
+    for x in (7, 9):
+        for z, part in ((4, "head"), (5, "foot")):
+            require((x, 0, z), "oak_planks")
+            require((x, 1, z), trim+"_bed", part=part, facing="north")
+            for y in (2, 3):
+                require((x, y, z), "air")
+    # A body still overlaps this tread as it rises another half block.
+    # Reserve three cells above each high edge, including the cut through the deck.
+    for x in range(4, 9):
+        y = x - 3
+        require((x, y, 2), frame+"_stairs", facing="east", half="bottom", shape="straight")
+        require((x, y-1, 2), "oak_planks", frame+"_planks")
+        for dy in (1, 2, 3):
+            require((x, y+dy, 2), "air")
+        for h in range(1, 5):
+            require((x, h, 3), frame+"_log", frame+"_planks", "glass")
+        require((x, 5, 3), "oak_planks")
+        require((x, 6, 3), frame+"_fence")
+    require((4, 5, 2), "oak_planks")
+    require((4, 6, 2), frame+"_fence")
+    # Head landing, turn south, then cross the loft away from the stairwell.
+    for z in range(2, 7):
+        floor(9, 5, z)
+    for x in range(8, 2, -1):
+        floor(x, 5, 6)
 
 
 def windmill():
@@ -428,10 +500,7 @@ def build_landfall():
         names = [str(state["Name"]) for state, _ in t.blocks.values()]
         assert sum(s.endswith("_bed") for s in names) == 4
         assert names.count("minecraft:"+HOMES[job][1]) == 1
-        for z in range(5, 12):
-            for y in (1, 2):
-                block = t.blocks.get((6, y, z))
-                assert block is None or block[0]["Name"] == "minecraft:air"
+        audit_cottage(job, t)
     assert all(t.size == (11, 20, 11) for t in regional.values())
     assert all(t.size == (11, 20, 10) for t in rare.values())
     for key, t in {"green":green, **homes, **regional, **rare}.items():
