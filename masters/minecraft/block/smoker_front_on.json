@@ -1,0 +1,83 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "1d9447012b3bb0da0b522a8d0a28df279b7c8090b686f083c535cb08b7e639d3",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.69,
+    "magenta": 0.0
+  },
+  "job": "c0f758b1deb7f385f71d948aa4e7eff5c9d14e0384f84989c1a9ed43bdecd310",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/smoker_front_on from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/smoker",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a6305ca91647f2f5f6a21d36f540689c2fab17b82be6ea8e0f5ce2756a9c076c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/smoker_front_on",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/smoker.json",
+      "990169d81baad76b889b2a25bec846634390490fc2fbd8b2d63e02a91d3a0578"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/smoker.json",
+      "47ea638f2785b9ff163a443c9dce3e2b721a05cb3517215717dd9b962f13fa5a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/smoker.json",
+      "b7515b172560e147d5b1dcf2257cfca51c2a93edbedfd8598e6e0c2e98e719c1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/smoker.json",
+      "915df2c6dbb6609af5d63207f8b45ac454fbb1e4358b54487581a0812b1350f0"
+    ]
+  ],
+  "saved": "2026-12-25T04:16:12",
+  "sha256": "43b0a777314d826acbef7969711d1968b8ebc55493130e8e3b16e8e1efd11b60",
+  "sheet": "minecraft-block-architecture.furnishing-guided-006",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/smoker_front_on",
+  "tint": false,
+  "wrap": false
+}

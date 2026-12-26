@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "e57d01b84f9dddb95b9628219227cae4f4d588ed9c0e48a37c6c3b4de2891adb",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.91,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "3fe8641140f962091c1e0acf3a88c8c67c2f709d90c6ba2add1ab38298acc406",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/shulker_box from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/shulker_box",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "87c3d5e762710c7c50f8f2c6e6f7543e7a5ea2c1f31c4b8f3f93d7fc251e6637",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/shulker_box",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/shulker_box.json",
+      "daafb8825bf92f663588e3f852eab6cfb38aceb30a5f8039362e7e4eccd60879"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/shulker_box.json",
+      "394d0647a7e3588174a03d59edd7f5d2c549361d604162b4e39acd7024598e4a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/shulker_box.json",
+      "580345cfce5521f041c0656ccbd70f8259c830376e7c7c37fedb4807ab7cf4db"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/shulker_box.json",
+      "40ec882feedceaf305a466e97917b1b9dd07fe78aaebea72a4ce27de950fd3cb"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:29",
+  "sha256": "c0742435e023bfeb80c2efaf094fdcd91efeb94b76d46afa4bcf915299274fee",
+  "sheet": "minecraft-block-architecture.furnishing-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/shulker_box",
+  "tint": false,
+  "wrap": false
+}

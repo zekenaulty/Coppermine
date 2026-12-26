@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.713,
+    "dark_intrusion": 0.0004,
+    "grid": 1.0,
+    "magenta": 0.0089
+  },
+  "job": "67c4d6158a8f227fdd12b6e10c4cbae69f3a52f6a2355f4ffced66d19e6ae424",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/small_amethyst_bud from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/small_amethyst_bud",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "69c396ebe14783b8bd2b6288ca4d33462a2943403db017b4a0fece2893269659",
+  "resource": "minecraft:block/small_amethyst_bud",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/small_amethyst_bud.json",
+      "653a7280e169ecdc02a0b64185c8c84de93004472fcc2459af10a496879dfba3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/small_amethyst_bud.json",
+      "03663881bb31bc8bf2ce7a2da412e36483beda2571e4ae4ecc28e86c98c5d160"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/small_amethyst_bud.json",
+      "715c11081d478a44d2b76daa403f043a8b9b552b34e8e09e171609a7302b030d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/small_amethyst_bud.json",
+      "044a76a7c27f9df51d2259deafdc67a509f59c44a0066cbf0e59e410ee6e7a17"
+    ]
+  ],
+  "saved": "2026-12-24T14:44:57",
+  "sha256": "94b247bd6b9e76ddd91c12a68844d2a235ec12dcaa5ffc98f25dbe84f2629915",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/small_amethyst_bud",
+  "tint": false,
+  "wrap": false
+}

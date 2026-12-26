@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "6b2fe3022251ae3099be3346172056e6814dfd1e0cf8e8f0cf90bee06bf2fecc",
+  "checks": {
+    "dark_intrusion": 0.0082,
+    "grid": 0.89,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "14904a2acda3841b63e4fba0be7b0bbc0dfde934f9f9ec27f71c10a39d7628e8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/sculk_sensor_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/sculk_sensor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "76551f5b93bf1e17fb80d53c948d9b6a9b757877efdddfaaefb0f2cc00f94d20",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/sculk_sensor_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/sculk_sensor.json",
+      "ab6aa5a924bb8a41adae4a97fcce4fe6419d8fd2b7866a5feeca2f0fdb715ef8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/sculk_sensor.json",
+      "d49147cb0a15a21167cde991ebc94053b9873bb1b368a48c094b9785529f51f9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/sculk_sensor.json",
+      "2e81c81e9d58deb1493b61c68aec7f239ccef9ad703b0ea5b50b8ff725738283"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/sculk_sensor.json",
+      "dc5e357d126f401acdc84aedfab47c364d328e2f0035ac1dafe6ae284f6dce5c"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:48",
+  "sha256": "4c90a29b180065a5c0268285b338915c638e8b4673a5fff9ccd342cf5d63cacf",
+  "sheet": "minecraft-block-architecture.metal-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/sculk_sensor_side",
+  "tint": false,
+  "wrap": false
+}

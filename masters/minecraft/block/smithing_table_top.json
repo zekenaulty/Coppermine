@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "268078fb440ed6353709fe1f37b9634973eadc5c726329389a4ea51dae7c11e6",
+  "checks": {
+    "dark_intrusion": 0.0115,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "438616f5c8e6688fd9a3ba96e8cabe06aa85445c2c08c881aff777a8116dbdda",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/smithing_table_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/smithing_table",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "e9d087db60a01940bc710ed7c77fbb36b63850cd08f4014f721d8ff00ab7ba00",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/smithing_table_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/smithing_table.json",
+      "43d59bea6435893eb2b4ae78ead11fa2b1125d5ae6625bd3a12ea1aaf1ea01a4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/smithing_table.json",
+      "56419b912913d494e5fcb6219335d25bfaa110f8b91240005f653922a3df92f2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/smithing_table.json",
+      "f9ead1b975f910b9ee9fa84a51599be22178c0a2e15bf0ae5a9e217a2dce69be"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/smithing_table.json",
+      "8c6653f91f4d2a926f0c823549a191f9543c0c89bca5510764836c47729405b9"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:33",
+  "sha256": "824f396d21ba5d84344bfa40425a0b5cd935a4252a8a42d8c4df4b6cb0551629",
+  "sheet": "minecraft-block-architecture.furnishing-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/smithing_table_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "6c95b3ab244f86e1fca4f485489f7ee4a37bed0b100524467b0b212eddb70142",
+  "checks": {
+    "dark_intrusion": 0.006,
+    "grid": 1.47,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "582911c0fc3810469139c9a173a099e8f2ce9c0a590b5c9ea1b4b085d3f7058f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/soul_torch from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/soul_torch",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0c55af54389845212136f3423329771a28759dc8eab818a68cd6bac7551c5481",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/soul_torch",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/soul_torch.json",
+      "ed79e952b5ab4372cd22e5147013221468182c0ea5f4b690a3950512dd565739"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/soul_torch.json",
+      "feacca054d895780a842a252b474c9ae3db10631fc529ce0da08f2ae37ae4b90"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/soul_torch.json",
+      "d6d649238b3ae9de23fc9d2b55ab043a74d7bc778f194c19a95948cee50051ca"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/soul_torch.json",
+      "c98b59a11df1ab07ead3b7aba9e6946b47c5904cfa6de54d6dd6cc1e7f264c83"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:05",
+  "sha256": "47265e47896bc6b01b836563e677d5482bf06452e1b89a1df10d74d0b939cecb",
+  "sheet": "minecraft-block-architecture.lighting-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/soul_torch",
+  "tint": false,
+  "wrap": false
+}
