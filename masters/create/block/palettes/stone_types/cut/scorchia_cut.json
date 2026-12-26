@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "job": "b1893df6f2f943efe75f06a7f0178bb6b290a0456ef09ef6bf764dec0fbf6e4f",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/cut/scorchia_cut from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/cut/scorchia_cut",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1aeec773d91cd84f0017420f061475a516977a189808f67698fb24fed855efb1",
+  "resource": "create:block/palettes/stone_types/cut/scorchia_cut",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cut/scorchia_cut.json",
+      "057b0b1d63fe32ba43ee3828a8748a16cd69aaf5634166bffbaf93ce5c2ffd7c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cut/scorchia_cut.json",
+      "168305041f9f79ff0b8d3454f2eb71680f295d0e3e1c8c45960182535f3eee5f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cut/scorchia_cut.json",
+      "f232fd25b94fbb2d2800c2066b09592880d20e959ef78de6459abb1d43f1a1da"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cut/scorchia_cut.json",
+      "17aefc4f7417ee7acbdc1fed3b79ec97f06138668c8901dcb746020d526de8b3"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:50",
+  "sha256": "136936f200ec8d16f64f12b8fa2ad7dd87385f6fe6473cbfeec738555738496d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cut/scorchia_cut",
+  "tint": false,
+  "wrap": false
+}

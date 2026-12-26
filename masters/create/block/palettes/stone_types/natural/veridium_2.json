@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "e6f4d84b361cd880981caf15a7be4bfadf2e439be8b1710b26f88929126dca1c",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:block/veridium",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "8a97077dc89e02efdc02d390a913c6f860c5640c5caf3c61444a81df97fdce29",
+  "resource": "create:block/palettes/stone_types/natural/veridium_2",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/veridium.json",
+      "68f79aee912669b5bf82b967374698a93b607a1fd830b5738126b4f30536fcb2"
+    ],
+    [
+      "face",
+      "descriptions/create/block/veridium.json",
+      "33183f64c2fdde7b389c98cec3667d90054d41f43c292c89e682b8843873624f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/veridium.json",
+      "3a51a1aee990c4a00a369764cf679aabbb44146d17762906fc58d16149395d36"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/veridium.json",
+      "6856549a33ddcea173d84bec9404a6be709473672e7b6ea686954aa746da2b98"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:51",
+  "sha256": "781e8b3ea07b6d7686039d47539fd325a9b8dc747e6db072e2170375eaab2812",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/natural/veridium_2",
+  "tint": false,
+  "wrap": true
+}

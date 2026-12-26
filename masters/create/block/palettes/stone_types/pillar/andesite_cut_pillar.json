@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 2.46,
+    "magenta": 0.0
+  },
+  "job": "6d29420cbc3f5585e5d98f26eb9388675daa37b245f7b2b772d183364c7dee26",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/pillar/andesite_cut_pillar from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/pillar/andesite_cut_pillar",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "4997771c5c38273d829dbedbe5de997d18c2bbb757692719300157267134ec16",
+  "resource": "create:block/palettes/stone_types/pillar/andesite_cut_pillar",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/pillar/andesite_cut_pillar.json",
+      "f9980c5cd11f67fbc794097703d998d1e3224102e7d68a48790f995f8a9a455d"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/pillar/andesite_cut_pillar.json",
+      "673c782828e5a0c9b81299f3ad283a3bd545b020cbb59e877836150e062f3b3a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/pillar/andesite_cut_pillar.json",
+      "c252d07adeac8fd2939b62f38ed66e24d99250f4018a488e8cc0787ba05d9f40"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/pillar/andesite_cut_pillar.json",
+      "50d3887f1a3572d7b1cac7d1faa1566ba94d920e0f9cdbb490343da753d4415a"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:00",
+  "sha256": "2e44db72873035f47f1fda05ac720c089cf818ff2dc41221ccaaebdb2ef1ba28",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/pillar/andesite_cut_pillar",
+  "tint": false,
+  "wrap": false
+}

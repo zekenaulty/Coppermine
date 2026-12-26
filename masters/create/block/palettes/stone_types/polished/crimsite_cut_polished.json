@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "a3476ed5eb638d8da429ab34d83fc5ccb7d50239dc41217dcde2dc2aaf0fe0d8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/polished/crimsite_cut_polished from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/polished/crimsite_cut_polished",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "b409ccfb84fab2e0e65faa625ba696030440e3dec086559d4c5ace478cd13e52",
+  "resource": "create:block/palettes/stone_types/polished/crimsite_cut_polished",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/polished/crimsite_cut_polished.json",
+      "d5a80f2c13f05ca28f9954b4483d2b63437447b968fd3da1daeb6e33188df35b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/polished/crimsite_cut_polished.json",
+      "31353d7239c42d446f2a27b80712a3f8c102415cad3373292a9b2d6c2415b9e2"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/polished/crimsite_cut_polished.json",
+      "2a78ef49c38e2d70f68edabbd0226894de955cb230854ddc61182edf0b103a84"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/polished/crimsite_cut_polished.json",
+      "47e2571fd7b8abed3cfa50a54ae4e39252698a0c2f3d54b31d55e8502f17f332"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:03",
+  "sha256": "146c6997376ea28e5717a93d8bce7c44591714cf40681f9421a73de732da6b8c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/polished/crimsite_cut_polished",
+  "tint": false,
+  "wrap": false
+}

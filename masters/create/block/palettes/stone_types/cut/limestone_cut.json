@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "job": "f6545053ceccf93c5b58663130b2de356eb18897d00d6aad83a9fefc8cf98b77",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/cut/limestone_cut from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/cut/limestone_cut",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "3141fb82e143b4e868b8b92741b29403de338fcc0f8415ef2ad0db307ce3d47f",
+  "resource": "create:block/palettes/stone_types/cut/limestone_cut",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cut/limestone_cut.json",
+      "cbd371459c18666c276b5b0f6afcffd9204c77aba785004489462b810e7c8408"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cut/limestone_cut.json",
+      "028e05bd1672dc645607dcf4b0ada118bb5798d5afe48f4cbf91afb7f18c6640"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cut/limestone_cut.json",
+      "8264ae12f7fc6740378440fcb6a3bb66e89103bc3cef3cb29e4ba351a80449d2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cut/limestone_cut.json",
+      "556e4616c133fae0a1692a16da28bd00ff36731f2cf77f7f1f32c263ef94304a"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:48",
+  "sha256": "cceae6c4d0ebec4f29dfd27885b8b495afe8e5c098637fd2fbc074bbd936d913",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cut/limestone_cut",
+  "tint": false,
+  "wrap": false
+}

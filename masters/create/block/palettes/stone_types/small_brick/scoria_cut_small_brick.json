@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0094,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "job": "afb87719a0f18d9e6cb81b5999d897d98ba9fad984dc71e942c7fc83615baf84",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/small_brick/scoria_cut_small_brick from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "131e512cda56477b25819eaa1b4cadfeea8c06eb278d6275919f51bc7879b38f",
+  "resource": "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/small_brick/scoria_cut_small_brick.json",
+      "9c5fd22b7726d5a1290c8628eb58a3b68df1e7db07b329e15a002c2515daa353"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/small_brick/scoria_cut_small_brick.json",
+      "3e7ced5aad47ae47553690c793fc9e1f393ffcc43517ed9de65fe237d86efd74"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/small_brick/scoria_cut_small_brick.json",
+      "0bdfadf3fb6fbc60aa8e153f99d29109ca2d55cb63b68122a14ca5743bdb1516"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/small_brick/scoria_cut_small_brick.json",
+      "69f172db2d5410a2366262d7789a5ce73436e4438bde79541fff549e2ffa52b4"
+    ]
+  ],
+  "saved": "2026-12-23T15:41:10",
+  "sha256": "93069182b9fbb47897947bd36fea7d2d6add2e12e63f6ab5534cab6d8ab2cadf",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick",
+  "tint": false,
+  "wrap": false
+}

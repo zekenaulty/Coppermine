@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "0924c3e5ad64a81afa42a5ab2f02699676b2c34be96b386b2ad27285352211f2",
+  "checks": {
+    "dark_intrusion": 0.0101,
+    "magenta": 0.0244
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "02b5ff64a652e29d3da9cb863bae534ab4035475127590a00968f2247dbbfaa0",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/warped_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/warped_window",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "207b6259286b27300523c70fbf6d0bfad2e22c8fb868b185730852a57d6ee702",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/warped_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/warped_window.json",
+      "cf9a02605b5948bb6a09c2448c61a8f9b1f7bdc4783c30b5a804e28d0da3d44e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/warped_window.json",
+      "d6cd836c834037554c7cf5c50ce44ff0a858fbe2cba5aad463ed6b3c44a97891"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/warped_window.json",
+      "c608a44df994a85a84d24ae983bc2ad772ac223d46f6e4ecf557071971c49422"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/warped_window.json",
+      "d93643fcd89e3c65a322b3f6d898056225a4038fefd136cd6a8103e79a044b20"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:30",
+  "sha256": "3b98bf2911cbc83ef1eca508bb0acfa3e258888fff5875523d7188f5a6303999",
+  "sheet": "create-block-architecture.glass-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/warped_window",
+  "tint": false,
+  "wrap": false
+}

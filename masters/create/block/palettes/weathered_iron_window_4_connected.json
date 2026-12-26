@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "8e0466b56bf7422d30afd4a9183658af775c2a210818d15bebf6e611e6bd78a5",
+  "checks": {
+    "dark_intrusion": 0.0753,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fe552368fa2e347b37ec65acead6a49e6ae471229e716978e5e5f162e1d79f68",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/weathered_iron_window_4_connected from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/weathered_iron_window_4_connected",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "11f2af85f4e9dba8a6917e87e3cc6f625af5ec715ad41b1d93b5df6776a25aec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/weathered_iron_window_4_connected",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/weathered_iron_window_4_connected.json",
+      "82b0ad5b4876a1f40008506b0e7b7c9560fb1e4c41b35e4a9fb99c12598a8a5c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/weathered_iron_window_4_connected.json",
+      "2d652941f744d28cc81f103337ad48538f2973ac947ff81211eda8c7fe5afbc2"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/weathered_iron_window_4_connected.json",
+      "7a2cdf46efbb50ce0e8c14eb68d31f59072c8ac9f412d0d648cc58c2a64b979f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/weathered_iron_window_4_connected.json",
+      "4eb50aa932d082e510a529ec2e53703d734a9a8de033f4ec162ab652a5d2a78c"
+    ]
+  ],
+  "saved": "2026-12-23T15:52:55",
+  "sha256": "4984e5357a02afadb0aaf2de9c35eaaf70dc7b8aa020483834017894973162d1",
+  "sheet": "create-block-architecture.glass-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/weathered_iron_window_4_connected",
+  "tint": false,
+  "wrap": false
+}

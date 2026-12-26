@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "1bc78001e6972751de2fd08acfa35967230cfd327b74bc65c1d411c2549d51c6",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:block/ochrum",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "3b593372c7a4f8d42018235b5a973c56bc99ebd4d08b654c97e13d25e88a726f",
+  "resource": "create:block/palettes/stone_types/natural/ochrum_0",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/ochrum.json",
+      "c3cb0924eb93bfccf0b8db7b07919925e11871b66c8e1e3916a468fa92f85a9e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/ochrum.json",
+      "11d972674470ef1e34ec1058e6271be8bdcc261385dac15e5bc5abb17f50688c"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/ochrum.json",
+      "b8b0925599132b7e502461d80d8e825ed78c4b576adaa5c750d82e6ed396ae47"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/ochrum.json",
+      "6bd2f968dcc998ad5b7390e8408590ec3bd4dea3d1a10989274e5b70345cbe26"
+    ]
+  ],
+  "saved": "2026-12-23T15:39:39",
+  "sha256": "edd915c48ff19e8145254ff54a6423a803049a233398102b0bb396e66dbbc02b",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/natural/ochrum_0",
+  "tint": false,
+  "wrap": true
+}
