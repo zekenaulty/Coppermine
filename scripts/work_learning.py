@@ -66,20 +66,23 @@ def stamp(now):
 
 def classify(cards):
     """Only accepted corrections and retractions retire records. Keep disputed forks visible."""
-    seen, visiting, replaced = set(), set(), set()
+    ancestors, visiting, replaced = {}, set(), set()
 
     def visit(key):
         if key not in cards or key in visiting:
             raise ValueError(f"missing or circular supersession: {key}")
-        if key in seen:
+        if key in ancestors:
             return
         visiting.add(key)
+        lineage = set()
         for old in cards[key].get("supersedes", []):
             visit(old)
             if cards[key]["status"] != "candidate":
                 replaced.add(old)
+                lineage.add(cards[old]["match"])
+                lineage.update(ancestors[old])
         visiting.remove(key)
-        seen.add(key)
+        ancestors[key] = lineage
 
     for key in cards:
         visit(key)
@@ -91,13 +94,11 @@ def classify(cards):
         if key in replaced:
             continue
         groups.setdefault(card["match"], []).append(key)
-        if card["status"] != "candidate":
-            for old in card.get("supersedes", []):
-                for alias in cards:
-                    if cards[old]["match"] == cards[alias]["match"]:
-                        branches.setdefault(alias, set()).add(card["match"])
-    conflicts = sorted(k for k, choices in branches.items() if len(choices) > 1)
-    disputed = {sig for k in conflicts for sig in branches[k]}
+        for previous in ancestors[key]:
+            branches.setdefault(previous, set()).add(card["match"])
+    forks = {sig for sig, choices in branches.items() if len(choices) > 1}
+    conflicts = sorted(k for k in replaced if cards[k]["match"] in forks)
+    disputed = {sig for ancestor in forks for sig in branches[ancestor]}
     return {"active": [ids[0] for sig, ids in groups.items() if sig not in disputed
                        and cards[ids[0]]["status"] == "accepted"],
             "pending": [ids[0] for sig, ids in groups.items()
@@ -193,10 +194,12 @@ class Store:
             changed = old.get("metadata") != before
             eligible = not old or now >= datetime.fromisoformat(old["next_eligible_at_utc"])
             review = bool(old and now >= datetime.fromisoformat(old["review_due_at_utc"]))
-            reviewed = reviewed and (changed or review or not old.get("last_reviewed_at_utc"))
+            if reviewed and (changed or (isinstance(reviewed, str) and reviewed != old.get("cursor"))):
+                raise ValueError("review snapshot changed, reconcile and inspect the new summary first")
+            reviewed = reviewed and (review or old.get("reviewed_cursor") != old.get("cursor"))
             if action == "status" or (not reviewed and (not changed or (not eligible and not force))):
                 result = "current" if not changed else "due" if eligible else "deferred"
-                return self.report(old, result, review)
+                return self.report(old, result, review, metadata_only=action == "status" or changed)
             previous = old.get("cards", {})
             cards = {}
             for name, meta in before.items():
@@ -229,19 +232,21 @@ class Store:
                          next_eligible_at_utc=stamp(now + timedelta(hours=self.hours)),
                          review_due_at_utc=stamp(now + timedelta(days=self.days)) if reviewed or not old
                          else old["review_due_at_utc"],
+                         reviewed_cursor=cursor if reviewed else old.get("reviewed_cursor"),
                          last_reviewed_at_utc=stamp(now) if reviewed else old.get("last_reviewed_at_utc"))
             if before != self.snapshot():
                 raise ValueError("source changed before publish, retry")
             publish(self.path, encode(state))
             return self.report(state, "published", review and not reviewed)
 
-    def report(self, state, result, review):
+    def report(self, state, result, review, metadata_only=False):
         fields = ("revision", "cursor", "summary_updated_at_utc", "last_successful_reconciliation_at_utc",
-                  "next_eligible_at_utc", "review_due_at_utc", "last_reviewed_at_utc", "pending",
-                  "conflicts", "retired", "duplicates", "gaps")
-        return dict(scope=self.scope, result=result, review_due=review,
-                    active=len(state.get("active", [])),
-                    **{k: state[k] for k in fields if k in state})
+                  "next_eligible_at_utc", "review_due_at_utc", "last_reviewed_at_utc", "reviewed_cursor")
+        info = {k: state[k] for k in fields if k in state}
+        if not metadata_only:
+            info.update({k: state[k] for k in ("pending", "conflicts", "retired", "duplicates", "gaps")})
+            info["active"] = len(state["active"])
+        return dict(scope=self.scope, result=result, review_due=review, **info)
 
     def summary(self):
         state = self.current()
@@ -263,8 +268,12 @@ class Store:
         terms = set(re.findall(r"[a-z0-9]+", query.lower()))
         ranked = []
         for key in state["active"] + state["pending"]:
-            c = state["cards"][key]
-            words = " ".join([key, c["title"], c["trigger"], *c["tags"]])
+            names = [key] + state["duplicates"].get(key, [])
+            fields = []
+            for name in names:
+                c = state["cards"][name]
+                fields.extend([name, c["title"], c["trigger"], *c["tags"]])
+            words = " ".join(fields)
             hits = terms.intersection(re.findall(r"[a-z0-9]+", words.lower()))
             if hits:
                 ranked.append((-len(hits), key not in state["active"], key))
@@ -291,7 +300,7 @@ def main():
     sub.add_parser("summary")
     rec = sub.add_parser("reconcile")
     rec.add_argument("--force", action="store_true")
-    rec.add_argument("--reviewed", action="store_true")
+    rec.add_argument("--reviewed", metavar="CURSOR", default=False)
     search = sub.add_parser("find")
     search.add_argument("terms", nargs="+")
     search.add_argument("--limit", type=int, choices=range(1, 11), default=3)

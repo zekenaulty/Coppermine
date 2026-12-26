@@ -7,7 +7,7 @@ Build a Create-centered industrial game where players can keep physical machines
 - Check the working directory, branch, status, nested guidance and current main. Inspect the actual source, tests and build configuration. Use an isolated branch or worktree. Preserve unrelated changes and leave other agents' checkouts alone.
 - Use one primary GitHub issue per substantive workstream. Trivial authorized changes can stand alone. Read the issue, comments, owner decisions, reservations, active branches and PRs before claiming work. Coordinate overlapping files. Dependencies are advisory unless a technical prerequisite or owner decision requires waiting.
 - On resumption compare the issue, PR head, diff and test revisions with current main. Recover useful commits and check for superseding work before starting over. Respect the owner's scope, including research and review gates.
-- Before starting, ask what earlier decision, correction or lesson might change what you do here. Check the issue thread and [work learning](.agents/skills/copperline-work-learning/SKILL.md). Run `python3 scripts/work_learning.py status` and search only for lessons that could change your decision. Preserve blind checks before reading implementation details.
+- For blind work, seal the independent verdict before opening code, earlier results or lesson content. For other work, ask what earlier decision, correction or lesson might change what you do here. Check the issue thread and [work learning](.agents/skills/copperline-work-learning/SKILL.md). Run `python3 scripts/work_learning.py status` and search only for lessons that could change your decision.
 
 ## Identify every post
 

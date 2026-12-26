@@ -150,8 +150,30 @@ class LearningTest(unittest.TestCase):
         self.assertEqual(self.reconcile()["conflicts"], ["old"])
         self.assertCountEqual([(r["id"], r["status"]) for r in self.store.find("export")],
                               [("left", "pending"), ("right", "pending")])
-        self.add("resolved", replaces=["left", "right"])
+        self.add("next-left", replaces=["left"])
+        self.assertCountEqual([(r["id"], r["status"]) for r in self.store.find("export")],
+                              [("next-left", "pending"), ("right", "pending")])
+        self.add("resolved", replaces=["next-left", "right"])
         self.assertEqual([r["id"] for r in self.store.find("export")], ["resolved"])
+
+    def test_search_alias_without_duplicate_votes(self):
+        self.add("first", guidance="Same")
+        self.add("second", guidance="Same", tags=["packaging"])
+        self.assertEqual([x["id"] for x in self.store.find("packaging")], ["first"])
+        self.assertEqual([x["also"] for x in self.store.find("export")], [["second"]])
+
+    def test_review_never_acknowledges_unread_records_or_prints_blind_ids(self):
+        self.add("private-verdict", status="candidate")
+        cursor = self.reconcile()["cursor"]
+        self.assertNotIn("private-verdict", str(self.cli("status")))
+        self.add("later")
+        with self.assertRaises(ValueError):
+            self.reconcile(reviewed=cursor)
+        new = self.reconcile(START + DAY)
+        with self.assertRaises(ValueError):
+            self.reconcile(START + DAY, reviewed=cursor)
+        reviewed = self.reconcile(START + DAY, reviewed=new["cursor"])
+        self.assertEqual(reviewed["reviewed_cursor"], new["cursor"])
 
     def test_invalid_source_or_cycle_cannot_advance_success(self):
         self.add("good")
