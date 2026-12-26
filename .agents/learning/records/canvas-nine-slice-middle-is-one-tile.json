@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "canvas-nine-slice-middle-is-one-tile",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "A nine-slice widget repeats its middle at the sprite's logical size",
+  "trigger": "nine-slice button widget stretch seam border mcmeta textured middle",
+  "guidance": "The game draws a sprite's borders once and repeats its middle at the sprite's logical (GUI) size, using borders in GUI pixels from the .mcmeta in the same pack as the png. A textured middle must be one seamless tile at that size, and a pack can set its own borders by shipping its own .mcmeta.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/interface.md#phase-1-dec-26",
+      "revision": "efb60103",
+      "note": "Test 14 buttons at several widths in McBotty."
+    }
+  ],
+  "recheck": "A game version that changes GUI sprite scaling (the 'gui.scaling' metadata).",
+  "tags": [
+    "copper-canvas",
+    "gui",
+    "nine-slice",
+    "button",
+    "mcmeta"
+  ],
+  "recorded_on": "2026-12-26"
+}

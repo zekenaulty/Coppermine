@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "canvas-seamless-tiling-is-the-goal",
+  "scope": "coppermine",
+  "kind": "preference",
+  "status": "accepted",
+  "title": "Copper & Canvas faces must tile without seams unless the game's own face has an edge",
+  "trigger": "seam tiling grid join glowstone terrain block edge Copper Canvas",
+  "guidance": "The owner's stated goal for the pack is seamless tiling. A visible block grid on a field of one block is a defect, except where the game's own face has a border or mortar. Check a 2x2 preview and an in-game field, not only a seam score: a dark gutter line passes tiling.seam_report.",
+  "evidence": [
+    {
+      "kind": "user_instruction",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/seams.md",
+      "revision": "efb60103",
+      "note": "Owner, Dec 25, quoted at the top of the note."
+    }
+  ],
+  "recheck": "A later owner decision for a framed or bordered style on some blocks.",
+  "tags": [
+    "copper-canvas",
+    "seam",
+    "tiling",
+    "preference",
+    "owner"
+  ],
+  "recorded_on": "2026-12-26"
+}
