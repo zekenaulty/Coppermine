@@ -2624,7 +2624,9 @@ def pack(args):
         flagged = sum(len(r["flags"]) for r in CUTOUT["report"].values())
         print(f"painted cutouts: {len(CUTOUT['report'])} masters cut from their paintings; {flagged} openings or "
               "pieces left to the game's alpha (see cutouts.json)")
-    finished_ui = interface_pass(out, sources, args.size, library)
+    # The interface step builds on the whole interface written above, so a narrow --only build leaves it out.
+    finished_ui = interface_pass(out, sources, args.size, library) if not args.only or any(
+        ":gui/" in name for name in args.only) else 0
     if finished_ui:
         print(f"interface: {finished_ui} textures locked to the game's layout or made from the pack's own pieces")
         dropped = guides.atlas_drops(gui_atlas_sizes(out, sources))
