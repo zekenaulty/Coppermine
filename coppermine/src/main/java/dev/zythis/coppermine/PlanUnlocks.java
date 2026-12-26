@@ -79,6 +79,9 @@ final class PlanUnlocks {
                 PENDING.remove(player);
                 continue;
             }
+            if (net.neoforged.fml.ModList.get().isLoaded("ftbquests"))
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                    new QuestClaims.Knowledge(PENDING.get(player).after()));
             var plans = take(player);
             if (!plans.isEmpty()) player.sendSystemMessage(notice(plans));
         }

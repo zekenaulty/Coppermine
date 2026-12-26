@@ -22,6 +22,12 @@ public final class LiveQuestCard {
         if (detail.serial() == sequence) latest = detail;
     }
 
+    public static void learn(int knowledge) {
+        // Replies and knowledge changes arrive in server order. A pending request will read the new mask.
+        if (latest != null && latest.serial() == sequence)
+            latest = new QuestClaims.Detail(sequence, knowledge, latest.mine(), latest.others());
+    }
+
     public Component read(Quest quest) {
         var player = Minecraft.getInstance().player;
         var book = ClientQuestFile.INSTANCE;

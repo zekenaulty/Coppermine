@@ -31,6 +31,14 @@ public interface QuestClaims {
         @Override public Type<Detail> type() { return TYPE; }
     }
 
+    /** Sent only to the player whose fabrication knowledge changed, even on a team-complete card. */
+    record Knowledge(int mask) implements CustomPacketPayload {
+        static final Type<Knowledge> TYPE = new Type<>(Copperline.id("quest_knowledge"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Knowledge> CODEC =
+            StreamCodec.of((b, v) -> b.writeInt(v.mask), b -> new Knowledge(b.readInt()));
+        @Override public Type<Knowledge> type() { return TYPE; }
+    }
+
     static Detail detail(TeamData team, Quest quest, UUID viewer, int serial, int knowledge) {
         int mine = 0, others = 0;
         for (var reward : quest.getRewards()) {
@@ -54,6 +62,8 @@ public interface QuestClaims {
                         Copperline.data(player).getInt("FabricationKnowledge")));
                 });
             })
+            .playToClient(Knowledge.TYPE, Knowledge.CODEC, (update, ctx) ->
+                dev.zythis.coppermine.client.LiveQuestCard.learn(update.mask))
             .playToClient(Detail.TYPE, Detail.CODEC, (detail, ctx) ->
                 dev.zythis.coppermine.client.LiveQuestCard.receive(detail)));
     }
