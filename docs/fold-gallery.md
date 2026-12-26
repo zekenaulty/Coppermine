@@ -30,6 +30,8 @@ A logout releases the cell. Even if another visitor takes it before the original
 
 ## Rehearsal
 
+See the [travel, gravel and two-player evidence](evidence/fold-gallery-478/README.md).
+
 Use the [disposable playtest workflow](../.agents/skills/copperline-playtest/SKILL.md) and the [gallery scenario](../tools/mcbotty/scenarios/fold_gallery.py). Its operator commands replace the test platform and player loadout. Use only the named, isolated flat QA world. Keep the run digest and record the full UUID, inventory including equipment and components, selected slot and experience. A missing player or an inaccessible dimension is a failure. A screenshot alone cannot prove a return.
 
 Run the empty shell before introducing any projection. Check immediate return and spent invitation, blocked feet, replacement or removal, changed lock, denied entry, blocked controls, disconnect, unloading, then save and stop inside. Restart the same QA server and resume the parked evidence folder. Require the original player, safe footing, a consumed return address and an identical inventory after recovery.
