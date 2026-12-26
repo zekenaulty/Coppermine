@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "7dcc6d818df0e14a2f9d907bd5bb2676c8622cc7225497b3138bb156ed4ece9e",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3d1dc58f54a50fc9a9b6ffb121c4df7ff4009fcb1db39386cc2dbcfb9333cd49",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/gold_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/gold_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "995bfe8fe407568868d760ae336933fc72af4d6fbb95ee9f712f31a81ab1b9f2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/gold_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/gold_block.json",
+      "f91997810bccf7a66695a78df713db0a1f8d13a09d7041515a7fcde1eb8f6405"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/gold_block.json",
+      "fdcab90d89f58935d5260fd2efb1738715e7c81839b72bc3d76e2d39afc645bc"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/gold_block.json",
+      "d48055f26531a54a00f9fe651a2c54d4e5b99d21a074edda8f7d0a9e3c7d31b0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/gold_block.json",
+      "ae09ab1c32643edea9fbbfe8b8ca83d018fa221954afa67d8b1a04d8687eb950"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:33",
+  "sha256": "0cf20af7a987def2b45442fa097b3a1452d1c0a06dae58a81063d6a40838d23e",
+  "sheet": "minecraft-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/gold_block",
+  "tint": false,
+  "wrap": false
+}

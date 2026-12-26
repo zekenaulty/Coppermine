@@ -1,0 +1,106 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "137b851a0693b605aba6c067744b13db7a0f3ea6b7173ce39a6f85e0834d1ae0",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.68,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4989ec6474bc4204cf8345a1e61cf25906235d792f656552e35a4bce1907aa57",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/fletching_table_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/fletching_table",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0af5864a1aee1f3d0784d606da63f872be7a30ac523d37f6c16bcbb212277fd5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/fletching_table_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/fletching_table.json",
+      "abd7f50a8b90f9097a2553ca6ad1718b23f71e45c80bdf184df01dcbf6ebc38f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/fletching_table.json",
+      "842f45883c4334dbf6c072f6e3f245ba15d3d2bf9a219dbb4f8b584fe9c92a4e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/fletching_table.json",
+      "0d9787b751d6a68672248857e97ae4fdcedefd8b731f113db31d6080d322da1d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/fletching_table.json",
+      "f5cf5e340fa50790be823da95a3bbcfc0536f104b6b126c185622492fc0ca43a"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:25",
+  "sha256": "34be6952487140e5921ac310a5c3cabf7aaed3d450fdbb752fddc07955fb46c5",
+  "sheet": "minecraft-block-architecture.furnishing-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/fletching_table_top",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    352,
+    352,
+    671,
+    671
+  ],
+  "frame": 21,
+  "grid": "4x3",
+  "job": "152862bd63b0867c639e2099503dfe50f7069d0ed189a56f7c8708340c81f0b2",
+  "kind": "guided",
+  "layout": "frame 21 of minecraft:block/fire_0 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/fire",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f383c9641019faaae7a0d3ac4201680b7231759532cadd270caaaf69425d0599",
+  "resource": "minecraft:block/fire_0@21",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "1be8a8eacd04b46a03d54b6a25430b65c0506afab12606877e130f98c18706d3"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/fire.json",
+      "c9dc3fc26b0253e4da1fde8e2cbf7aa09678176ea5f94e35792009ee8806ea4c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/fire.json",
+      "9a2b87aa29fa9c24df5dedb29e096de8c20fc51d4a062e536f43d97ae9135410"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/fire.json",
+      "f83f81ce336e987b57712b0882c73c67b8af41cb95e65c7dc6a3bc8aa78f72c7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/fire.json",
+      "1b2ea9b6484e5260bd9d4cf77fc107b0f26db085c4da9d1b451b321fadced7a6"
+    ]
+  ],
+  "saved": "2026-12-25T04:17:00",
+  "sha256": "933d42b9c0b76da57ed8cf5d3637bbd283f4bed5288e6603ef07ba4390bcb8ec",
+  "sheet": "minecraft:block/fire_0 frames 1",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/fire_0@16",
+  "texture": "minecraft:block/fire_0",
+  "tint": false,
+  "wrap": false
+}

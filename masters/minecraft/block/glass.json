@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "031b011d20b0493eddda3337e534cc567fe682167f4af5c5f616cdad5334a0a6",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "94d956731941bd2df0a4b836f9e13dea8f0ca698efe383ff218954f6ef8ab479",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/glass from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/glass",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bd142d7bd6808eefbcbfeda71e6cb6da067f3c08f013966afc837aa8575bc28c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/glass",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/glass.json",
+      "85c912fd210913f880144600ee4728ca2f1525781949acf66acef7f464f22513"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/glass.json",
+      "7327632d047e5f4a805cb1e208aa3ab8333db80e294ba9f4a787146f50216c24"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/glass.json",
+      "a0c9095455a81c1a36b933f703b99b0ba963831c4218dee680ba18d484613449"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/glass.json",
+      "da67c60aeb812f1c1d50f5ca3a485dc5fa805e8b37e61d69f30c75ce3575cffa"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:52",
+  "sha256": "3d29fc736758392a7d575994cc05dcaec7af1545f6e19ab8ffd0efb86cb190c9",
+  "sheet": "minecraft-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/glass",
+  "tint": false,
+  "wrap": false
+}

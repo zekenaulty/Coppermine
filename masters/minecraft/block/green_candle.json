@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "aba97a7fac4cbc94a81cedb0b2fdba54ba9af6a7b24af7a19fdaa8f45e3314b1",
+  "checks": {
+    "dark_intrusion": 0.0037,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "20b8b162056302428fb44153e6bd2354884cd16e0abcb8946a555351d130141b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/green_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/green_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5458ddf4700db86caa8c120f08d284dade682c9d14c71dabb9532e3651843d63",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/green_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/green_candle.json",
+      "b275368bc1a6f49e229738d7c8e396e8cf019a4e9780a4f0822426518140b59d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/green_candle.json",
+      "c68a1489942ee6b185801e3d403636cbcc80bed3be55cd87a5843120b1da1cfb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/green_candle.json",
+      "e1e0dcf0254ef592266a66f498a2cb88397a401be725a79205e358813dd47679"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/green_candle.json",
+      "3a2bda7a01a0f258fc454fbbd718c887dd4e4268348994b385589ca3e4348136"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:01",
+  "sha256": "ef76ac75a87ff4c33ac51139466b3379c2e6251d19038720e8c81cca594984e4",
+  "sheet": "minecraft-block-architecture.lighting-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/green_candle",
+  "tint": false,
+  "wrap": false
+}

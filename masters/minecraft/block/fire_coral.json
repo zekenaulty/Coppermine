@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.194,
+    "dark_intrusion": 0.0,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "job": "6eddcbecb043077e090375ccfd5fe70a1fb45f6c5314d73c2129f11aee12e42f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/fire_coral from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/fire_coral",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d5b1e59d610390742c122ba4f8502b664db753cadec802d24517fbf8ba0bf2a0",
+  "resource": "minecraft:block/fire_coral",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/fire_coral.json",
+      "23be6834ef2c36c390308c566a73c7dcfbc14f7141d07d7df456376c137cbe0b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/fire_coral.json",
+      "a6db952d33b15625b29eb5f48847a2c1e29d6848c3c3f4728a83d82a30ab0764"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/fire_coral.json",
+      "2da8bd490d96f4a37f02a99ad6a74425c7a09fbceb0a82eba7496b80556b8a3a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/fire_coral.json",
+      "e4325ac77c7fa4b69fae7a043d7c4f51c77fec07b9e338d745b121a07a4a0858"
+    ]
+  ],
+  "saved": "2026-12-24T13:30:04",
+  "sha256": "1898c77c9dd5a64d7e7318e59a7fb5bf23457d77042ae18973e19a7b3f1fae8d",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/fire_coral",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "job": "a104380bd661a5d53f448523962f864a145b9aa787e152628aece49f4add29e7",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/gravel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7765c080eb7891a80af8bfad774f68e9b4bf17455f3aad2823f8c6e738a327a7",
+  "resource": "minecraft:block/gravel",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/gravel.json",
+      "7b5b3f3d6f73554c3fe15d0ef424d8fefb261216b896f92063c130d75fc2b39f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/gravel.json",
+      "02b4a02ca7970e432b70d2e3ae2817df4819171572675e7d4c4ed4dbb8fbc931"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/gravel.json",
+      "09f0e288a420abc72869c703f83b220ed5587cc75738d282ceba1a4419952977"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/gravel.json",
+      "0db68db43c6f1263040334b2222b0e6387efa3e6c1fadfc2f3aa5d5d26651fed"
+    ]
+  ],
+  "saved": "2026-12-24T13:32:00",
+  "sha256": "6b4b4f5f327a692f63d473301d1fb1225beed2d1fe290c2ca35279af10fd5707",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/gravel",
+  "tint": false,
+  "wrap": true
+}
