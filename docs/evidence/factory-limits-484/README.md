@@ -45,3 +45,36 @@ python3 tools/mcbotty/scenarios/industrial_capacity.py \
 ```
 
 On a fresh instance this runs the x=800 layout. The first successful installation translated every x coordinate by −160 blocks. Both ledgers include setup, charge and chunk ticket commands. The four-machine figures are aggregate rates. Samples separated by whole operating cycles cannot prove fair input distribution across the four lanes. Stop the empty server normally after taking the final reading.
+
+## Two-player recovery
+
+### Restart sequence
+
+Use the [two-player setup](../../../tools/mcbotty/README.md#two-players) with separately named disposable clients, distinct offline profiles and bridge ports, and English server command output. Use a **different fresh** loopback server and evidence directory for each case. Create each server with `prepare-server`, an accepted EULA, `--level-type minecraft:flat --seed 484239` and unused ports. Launch the selected build with `launch-server` and both clients at the title or disconnect screen. The script clears the two QA players, changes gamerules and builds the [two-lane iron line](../../../tools/mcbotty/scenarios/industrial_line.py). Leave RCON to the script.
+
+```sh
+trial=full
+instance=full484
+probe_factory() {
+    python3 tools/mcbotty/scenarios/industrial_recovery.py "$trial" "$@" \
+        --alpha runs/qa-client-north --bravo runs/qa-client-south \
+        --server "runs/qa-server-$instance" --evidence ".local/lab/$instance"
+}
+probe_factory start
+# Wait for process exit. For the hard case see the interruption procedure below.
+probe_factory disk
+# Relaunch the same instance and build. Preserve its world and client profiles.
+probe_factory first
+# Wait for process exit.
+probe_factory disk
+# Relaunch the same instance and build again.
+probe_factory second
+# Wait for process exit.
+probe_factory disk
+```
+
+For abrupt interruption, set `trial=hard` and use a new instance. After both players take stacks, the script flushes a frozen checkpoint, allows further work, freezes the server again and exits with an `unflushed` row. Check for **successful** script exit, both cursors, active work and more deliveries since the flush. Only then interrupt that disposable server JVM without a graceful stop. Verify its working directory, McBotty marker and ownership of both loopback ports, and verify that the frozen game time still matches the row. Do not signal the launcher, other JVMs or any process selected by name alone. The checked-in probe sends no signals.
+
+Run each disk read on the stopped instance before launching again. Keep failed checkpoints and the world before diagnosis. A failed balance is fatal and logged. To inspect a preserved negative control only, add `--follow-failure` to the next reopen command. The next balance check still fails on missing stock. Never repeat a partial charge or replenish a shortfall. A changed durable tick or a mismatch in feeds, buffers, shared stores, sinks, machine stock or wash and heat progress disqualifies a direct comparison with the flush.
+
+One plain iron fines pile pays for two washed piles, each worth one ingot. Each trial charges two feeds of 576 raw piles for **2,304 ingot equivalents**. Live rows count feeds, machines including paid jobs, buffers, shared table, sinks and players. For each player the cursor is the difference between the server's count-only inventory command and the bag NBT. Disk rows count physical stacks and drawer quantities across the nine inventory blocks, both current player files including attachments, and item entities in the platform chunk and eight neighbors. Samples in filters, old player backup files and client predictions are excluded. Saved players are in filename order, independent of the order in which they joined. The comparison covers iron on the controlled line, not arbitrary inventories elsewhere in a world. Neither trial uses random bonuses.
