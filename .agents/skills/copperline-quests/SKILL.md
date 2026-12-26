@@ -43,6 +43,10 @@ The source of truth is `coppermine/content/chapters/*.json`. Everything under `c
 5. Run `py -3 scripts/quests.py preview` if you touched journal text, and read the entry in context.
 6. Run the GameTests that cover quests, per [copperline-verify](../copperline-verify/SKILL.md). A new item-task card moves the pinned count in `BeltQuestDetectionGameTests`; update it in the same commit.
 
+## Recipe and compiler changes
+
+Use [the progression checks](../../../docs/audits/progression-checks.md) for a committed revision. Compare both the book graph and the player's production route. A team task does not establish personal fabrication knowledge or identify the collector. When changing compiler reads or writes, update [the Gradle declarations](../../../gradle/guidance.gradle) and compare warm and clean builds with `python3 scripts/audit_quest_generation.py expert rewards lessons mesh` in a prepared checkout. A skipped task alone gives no evidence that the generated files match.
+
 ## Supply Shelf and shop prices
 
 `coppermine/src/main/resources/data/coppermine/copperline/shop.json` generates the Supply Shelf chapter and its `coppermine:shop/offer/<id>` advancements. To change prices or offers, edit that file and run `build`. The shelf is always the last chapter.
