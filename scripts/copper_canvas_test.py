@@ -1514,6 +1514,46 @@ class PlanTest(unittest.TestCase):
         self.assertTrue(abs(arrow - (128, 86, 42)).max() < 40, arrow)  # the arrow inlaid in dark brass
         self.assertGreater(built[100:110, 60:70, 0].mean(), 150)  # and the board round it
 
+    def test_a_small_editions_walnut_tile_still_quilts(self):
+        # Dec 26: the 32x edition's recess walnut is 29 texels wide, under the quilt's 16-texel band twice over.
+        from art import canvas
+        rng = np.random.default_rng(4)
+        for width in (29, 18, 64):
+            tile = Image.fromarray(rng.integers(0, 255, (width, width, 3), dtype=np.uint8))
+            self.assertEqual(canvas.seamless_x(tile).size, (width, width))
+            self.assertEqual(canvas.seamless(tile).size[0], tile.width - min(16, width // 2))
+        small = Image.fromarray(rng.integers(0, 255, (16, 16, 3), dtype=np.uint8))
+        self.assertEqual(canvas.seamless_x(small).tobytes(), small.tobytes())  # too small to quilt: as it is
+
+    def test_a_create_sheet_keeps_its_cream_fields_paper_and_a_slot_only_part_builds(self):
+        # Dec 26: Create writes dark text on its cream fields; built like any recess they turned walnut. And JEI's
+        # widgets sheet has a part that is all slots, which crashed the ground finder.
+        from art import canvas_mods
+        rng = np.random.default_rng(3)
+        painted = np.zeros((256, 256, 4), np.uint8)
+        painted[..., 3] = 255
+        painted[..., :3] = (205, 150, 90) + rng.integers(-12, 12, (256, 256, 1))
+        for band in (np.s_[:20, :], np.s_[-20:, :], np.s_[:, :20], np.s_[:, -20:]):
+            painted[band][..., :3] = (190, 100, 60)
+        pieces = guides.panel_pieces(Image.fromarray(painted), texel=4)
+        socket = Image.new("RGBA", (18, 18), (40, 30, 20, 255))
+        game = np.zeros((64, 64, 4), np.uint8)
+        game[0:40, 0:64] = (198, 198, 198, 255)  # a panel
+        game[16:28, 12:52, :3] = (248, 248, 236)  # with a cream text field
+        game[16, 12:52, :3] = game[27, 12:52, :3] = 60  # outlined
+        game[44:62, 0:18] = (139, 139, 139, 255)  # and, apart, a part that is one slot
+        game[44, 0:17, :3] = 55
+        game[44:61, 0, :3] = 55
+        game[61, 1:18, :3] = 255
+        game[45:62, 17, :3] = 255
+        built = np.asarray(canvas_mods.build_sheet(Image.fromarray(game), pieces, 64, socket)).astype(int)
+        field, board = built[80:100, 100:150, :3].mean((0, 1)), built[130:150, 100:150, :3].mean((0, 1))
+        self.assertGreater(field.mean(), board.mean() + 15, (field, board))  # paler than the board, not walnut
+        self.assertGreater(field.mean(), 170, field)
+        mask, grey = canvas_mods.paper_fields(Image.fromarray(game[:40]))
+        self.assertEqual(int(mask.sum()), 10 * 40)  # the field inside its outline, nothing else
+        self.assertTrue((np.asarray(grey)[17:27, 12:52, :3] == 198).all())
+
     def test_the_gui_atlas_check_finds_the_sprite_the_game_would_drop(self):
         # Curios's panel and the selection frame set the atlas 512 wide; the 4x hotbar then needs a downward strip
         # wider than that, and the game's stitcher leaves it out (seen in game, Dec 25). The clear anchor fixes it.

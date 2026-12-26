@@ -299,6 +299,10 @@ def trim_gutter(image, limit=0.6, black=0.35, flat=0.15, deepest=12 / 640):
     return cropped.resize(image.size, Image.LANCZOS), cut
 
 
+QUILT_LEAST = 9  # the narrowest band tiling._cyclic_cut can cut (its feather's margin each side); a tile under
+# twice this (a 16x edition's walnut) is too small to quilt and is used as it is
+
+
 def seamless(image, band=0.125):
     """Make one non-repeating painting tile in both directions by quilting it against itself.
 
@@ -308,7 +312,9 @@ def seamless(image, band=0.125):
     """
     rgb = np.asarray(image.convert("RGB"), dtype=np.float64)
     size = rgb.shape[0]
-    width = max(16, int(round(size * band)))
+    width = min(max(16, int(round(size * band))), min(rgb.shape[:2]) // 2)  # a tile under 32 (a small edition's)
+    if width < QUILT_LEAST:
+        return image.convert("RGB")
     x, _ = tiling._quilt_axis(rgb, rgb.shape[1] - width, 0, width)
     y, _ = tiling._quilt_axis(np.transpose(x, (1, 0, 2)), x.shape[0] - width, 0, width)
     result = Image.fromarray(np.clip(np.transpose(y, (1, 0, 2)) + .5, 0, 255).astype(np.uint8))
@@ -319,7 +325,9 @@ def seamless_x(image, band=0.125):
     """Make a painting repeat left to right only, for a side face whose top and bottom differ (grass over dirt):
     quilted against itself across its vertical edges like seamless(), then stretched back to its own width."""
     rgb = np.asarray(image.convert("RGB"), dtype=np.float64)
-    width = max(16, int(round(rgb.shape[1] * band)))
+    width = min(max(16, int(round(rgb.shape[1] * band))), rgb.shape[1] // 2)  # a tile under 32 wide quilts in half
+    if width < QUILT_LEAST:
+        return image.convert("RGB")
     joined, _ = tiling._quilt_axis(rgb, rgb.shape[1] - width, 0, width)
     return resize_wrap_x(Image.fromarray(np.clip(joined + .5, 0, 255).astype(np.uint8)), image.width, image.height)
 

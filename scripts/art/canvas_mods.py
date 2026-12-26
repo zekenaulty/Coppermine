@@ -341,11 +341,32 @@ def light_band(panel, dark=24, least=8):
     return Image.fromarray(a, "RGBA")
 
 
+PAPER_LIGHT = 225  # Create's text fields (248, 248, 236) and clipboard paper (255, 250, 238); its grey is 198
+
+
+def paper_fields(panel, least=24):
+    """Create's cream text fields and paper on PANEL (every channel at least PAPER_LIGHT, LEAST texels or more), as
+    a mask, with PANEL where they were in its grey: the board is drawn under them like the rest of the panel, then
+    paled into the station kit's paper (compose_screen's PAPER), so the dark text Create writes there still reads
+    (Dec 26: built like any recess they turned walnut)."""
+    a = np.asarray(panel.convert("RGBA")).copy()
+    cream = (a[..., 3] == 255) & (a[..., :3].min(-1) >= PAPER_LIGHT)
+    labels, count = guides._components(cream)
+    mask = np.zeros_like(cream)
+    for n in range(1, count + 1):
+        part = labels == n
+        if part.sum() >= least:
+            mask |= part
+    a[mask, :3] = PANEL_GREY
+    return mask, Image.fromarray(a, "RGBA")
+
+
 def build_sheet(game, pieces, size, socket, smallest=24):
     """A Create GUI sheet built from the pack's pieces on its exact layout, each panel on it on its own
-    (guides.compose_screen): the board in the copper frame, recesses in walnut, slots in the socket, marks inlaid.
-    Regions smaller than SMALLEST GUI pixels both ways (loose buttons and marks packed beside the panels) are left
-    as the game drew them, enlarged. Returns the sheet at the edition's size."""
+    (guides.compose_screen): the board in the copper frame, recesses in walnut, cream fields in paper
+    (paper_fields), slots in the socket, marks inlaid. Regions smaller than SMALLEST GUI pixels both ways (loose
+    buttons and marks packed beside the panels) are left as the game drew them, enlarged. Returns the sheet at the
+    edition's size."""
     scale = size / 16
     rgba = game.convert("RGBA")
     s = round(scale)
@@ -354,15 +375,26 @@ def build_sheet(game, pieces, size, socket, smallest=24):
     for x0, y0, x1, y1 in boxes:
         if x1 - x0 < smallest and y1 - y0 < smallest:
             continue
-        built = guides.compose_screen(light_band(rgba.crop((x0, y0, x1, y1))), pieces, size, socket)
+        paper, panel = paper_fields(light_band(rgba.crop((x0, y0, x1, y1))))
+        built = guides.compose_screen(panel, pieces, size, socket, paper=paper)
         region = out.crop((x0 * s, y0 * s, x1 * s, y1 * s))
-        keep = np.asarray(built.getchannel("A")) > 0
+        drawn = np.asarray(built.getchannel("A")) > 0
         a = np.asarray(region).copy()
-        a[keep] = np.asarray(built)[keep]
+        a[drawn] = np.asarray(built)[drawn]
         out.paste(Image.fromarray(a, "RGBA"), (x0 * s, y0 * s))
     return out
 
 
-# Create's sheets built from the pack's pieces (the Phase 4 pilot): the inventory drawn under its screens, and the
-# filter and toolbox screens. The rest of its sheets keep Create's own look until the pilot is judged in game.
-CREATE_SHEETS = ["create:gui/player_inventory", "create:gui/filters", "create:gui/toolbox"]
+# Create's sheets built from the pack's pieces: the Phase 4 pilot (the inventory drawn under its screens, the filter
+# and toolbox screens), and from Dec 26, by Zeke's decision on #504, every other sheet of panels. Create's sheets of
+# loose sprites stay Create's: the builder frames a lone arrow or shadow as if it were a panel (JEI's widgets), and
+# its icons, value bars, train-map markers and widgets are marks it would leave as drawn anyway.
+CREATE_SHEETS = ["create:gui/" + name for name in (
+    "player_inventory", "filters", "toolbox",
+    "assemble", "clipboard", "computer", "curiosities", "curiosities_2", "display_link", "factory_gauge",
+    "filters_2", "frogport_and_mailbox", "requester", "schedule", "schedule_2", "schematics", "schematics_2",
+    "sequencer", "stock_keeper", "stock_keeper_categories", "threshold_switch")]
+
+# Create's advancement tab background is its dripstone cut brick, texel for texel, as the game's tabs are its
+# blocks: the pack's own painting of that block takes its place.
+CREATE_TWINS = {"create:gui/advancements": "create:block/palettes/stone_types/brick/dripstone_cut_brick"}

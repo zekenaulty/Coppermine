@@ -1883,6 +1883,8 @@ def screen_grounds(game, slots, least=200, side=10, fill=0.7):
             grounds.append((area, part, np.array([colour >> 16, (colour >> 8) & 255, colour & 255]), boxy))
     if not grounds:
         opaque = (rgba[..., 3] == 255) & free
+        if not opaque.any():  # a part that is all slots (a mod's 3 x 3 grid packed on its own): its own colours
+            opaque = rgba[..., 3] > 0
         colours, counts = np.unique(rgba[opaque][:, :3], axis=0, return_counts=True)
         return colours[int(np.argmax(counts))], []
     light = [g for g in grounds if g[2].mean() >= 128]
@@ -1936,7 +1938,11 @@ def _walnut_tone(rgb):
     return float(np.clip(0.35 + np.mean(rgb) / 255, 0.45, 1.2))
 
 
-def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
+PARCHMENT = np.array([226, 212, 182])  # the station art's parchment, as canvas_station.oak pales toward it
+PAPER_PALE = 0.4  # how far toward it: the station kit's paper (canvas_station.oak), where dark labels read
+
+
+def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5, paper=None):
     """A screen built from the pack's own pieces on the game's exact layout (the interface pilot, Dec 25): the
     painted board (panel_pieces) fills the panel, the painted copper frame lines its edge FRAME GUI pixels wide,
     (its widest side), each black window keeps its size inside a BEZEL-pixel frame, each recess (screen_grounds) is
@@ -1944,7 +1950,9 @@ def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
     frame, the game's marks are inlaid in the pack's walnut and
     brass (screen_marks, INLAY) with their outlines smoothed, and every slot gets the pack's painted socket
     (lock_screen). SIZE is the pack's pixels per 16 game pixels. Painting a screen whole cannot hold the game's
-    geometry to a pixel; this does, on every screen alike."""
+    geometry to a pixel; this does, on every screen alike. PAPER, a mask at the game's size, marks texels drawn as
+    the station kit's paper (the board PAPER_PALE of the way to PARCHMENT) under the marks and the frame: a mod's
+    light text fields, which it writes on in dark text. The game's own screens pass none."""
     scale = size / 16
     width, height = round(game.width * scale), round(game.height * scale)
     alpha = game.convert("RGBA").getchannel("A")
@@ -1968,6 +1976,11 @@ def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
         for part, rgb in recesses:
             big = np.asarray(Image.fromarray(part.astype(np.uint8) * 255).resize((width, height), Image.NEAREST)) > 0
             base[big, :3] = np.clip(floor[big] * _walnut_tone(rgb), 0, 255)
+        out = Image.fromarray(base.astype(np.uint8), "RGBA")
+    if paper is not None and paper.any():
+        big = np.asarray(Image.fromarray(paper.astype(np.uint8) * 255).resize((width, height), Image.NEAREST)) > 0
+        base = np.asarray(out, dtype=np.float64)
+        base[big, :3] = base[big, :3] * (1 - PAPER_PALE) + PARCHMENT * PAPER_PALE
         out = Image.fromarray(base.astype(np.uint8), "RGBA")
     if marks.any():
         g = np.asarray(game.convert("RGB"), dtype=np.float64).mean(-1) / 255

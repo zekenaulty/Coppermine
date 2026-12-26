@@ -3008,6 +3008,11 @@ def mods_pass(out, sources, size, library, pieces, socket):
         if sources.has(resource):
             write(resource, canvas_mods.build_sheet(sources.image(resource), pieces, size, socket), None)
             written += 1
+    for resource, block in canvas_mods.CREATE_TWINS.items():
+        if sources.has(resource) and where(block).is_file():
+            where(resource).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(where(block), where(resource))
+            written += 1
     theme = mod_file("assets/ftbquests/ftb_quests_theme.txt")
     if theme is not None:
         write(canvas_mods.QUEST_BACKGROUND, canvas_mods.quest_background(socket, scale), None)
@@ -3302,7 +3307,7 @@ def audit_targets(sources):
     targets[canvas_mods.QUEST_BACKGROUND] = "FTB Quests"
     targets["assets/ftbquests/ftb_quests_theme.txt"] = "FTB Quests"
     targets["assets/jade/jade_themes/dark.json"] = "Jade"
-    for resource in list(canvas_mods.CREATE_SHEETS) + list(PANORAMA_TWINS):
+    for resource in list(canvas_mods.CREATE_SHEETS) + list(PANORAMA_TWINS) + list(canvas_mods.CREATE_TWINS):
         targets[resource] = "Create"
     targets[STATION_THEME] = "Coppermine stations"
     return targets
