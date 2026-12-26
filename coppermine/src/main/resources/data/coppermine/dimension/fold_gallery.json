@@ -1,0 +1,13 @@
+{
+  "type": "coppermine:fold_gallery",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "coppermine:fold_gallery",
+      "features": false,
+      "lakes": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}
