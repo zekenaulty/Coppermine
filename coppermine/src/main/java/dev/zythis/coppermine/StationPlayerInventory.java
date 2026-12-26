@@ -70,6 +70,7 @@ public final class StationPlayerInventory {
     private CustomData transferComponent;
     private CountedTableDrawer transferSnapshot;
     private Slot liftingBelt;
+    private boolean selectingBeltDrag;
 
     public StationPlayerInventory(AbstractContainerMenu menu,Inventory inventory,int playerStart,Layout layout,
                                   Supplier<ItemStack> hostBelt,Predicate<ItemStack> storeInHost){
@@ -370,6 +371,13 @@ public final class StationPlayerInventory {
         BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());state.set(SELECTED,0);menu.broadcastChanges();return true;
     }
 
+    /** Only the client's native drag selection may treat these previews as placement targets.
+     * Server clicks, swaps and recipe transfers keep their existing validation. */
+    public boolean selectBeltDragTargets(java.util.function.BooleanSupplier drag){
+        selectingBeltDrag=owner.level().isClientSide&&placedWorkbench()&&showingBelt();
+        try{return drag.getAsBoolean();}finally{selectingBeltDrag=false;}
+    }
+
     private final class BeltSlot extends Slot {
         private final int ordinal;
         BeltSlot(int ordinal){
@@ -387,7 +395,7 @@ public final class StationPlayerInventory {
             var stock=transferStock(transferBelt());return stock==null?0:stock.count(ordinal);
         }
         @Override public boolean isActive(){return showingBelt()&&ordinal/PAGE==beltPage()&&ordinal<beltSlots();}
-        @Override public boolean mayPlace(ItemStack stack){return false;}
+        @Override public boolean mayPlace(ItemStack stack){return selectingBeltDrag&&isActive()&&BeltContent.canStore(owner,stack);}
         @Override public boolean mayPickup(Player player){return transferAvailable(player);}
         @Override public boolean allowModification(Player player){return transferAvailable(player);}
         @Override public ItemStack getItem(){
