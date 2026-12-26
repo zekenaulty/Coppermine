@@ -7,13 +7,15 @@ description: Verifies a Copperline change and reports the evidence. GitHub Actio
 
 A headless run proves server-side behaviour: transactions, recipes, saves, quests and blocked paths. It can't show you screens, models, controls or how something feels. Report those as unverified, or hand them to [copperline-playtest](../copperline-playtest/SKILL.md).
 
+Use the [balancing guidance](../../../AGENTS.md#balance-recipes-and-machines) to choose profile baselines and live measurements for recipes, machines and progression.
+
 ## CI runs the tests
 
 This is owner policy, set on issue #262 (December 18, 2026):
 
 - **GitHub Actions is the default place to run automated tests.** That covers the unit, regression and NeoForge GameTests.
 - **Don't run the test suites locally as a matter of routine.** Push an isolated branch, open the pull request, and use the CI result and job logs. Fix failures and rerun them remotely.
-- **A local automated run needs an explicit reason or owner approval.** Valid reasons include CI being down, or a harness CI can't run, such as the Underworks studio trial. State the reason on the pull request.
+- **Focused isolated checks** follow the [standard engineering authorization](../../../AGENTS.md#standard-engineering-authorization). A local run of the full suite needs an explicit reason or owner approval. Valid reasons include CI being down, or a harness CI can't run, such as the Underworks studio trial. State the reason on the pull request.
 - **Local graphical playtesting is a separate thing** and stays local; see [copperline-playtest](../copperline-playtest/SKILL.md).
 
 [`.github/workflows/copperline-gametest.yml`](../../../.github/workflows/copperline-gametest.yml) runs the full GameTest suite on Temurin 21 on Ubuntu for every pull request and every push to main. It takes about five minutes.

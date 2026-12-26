@@ -2,6 +2,14 @@
 
 Build a Create-centered industrial game where players can keep physical machines or compact them without losing their investment. Start with [README](README.md), the [engineering runbook](docs/handoff/engineering.md) and the [project skills](docs/agents/README.md). Read the procedures relevant to the task.
 
+## Standard engineering authorization
+
+[The owner's standing direction](https://github.com/zekenaulty/Coppermine/pull/588#issuecomment-8082151781) applies to every agent within its assigned scope. You may implement, document, run isolated checks and disposable McBotty clients and loopback QA servers, commit, push and open PRs. You may squash-merge your own PR after required CI and review pass on its final commit. Coordinate claims and overlapping changes, respect branch protections and follow [issue flow](.agents/skills/copperline-issue-flow/SKILL.md). Names and handles identify contributors. No permission list or special wording in a claim or handoff is needed.
+
+Explicit limits take priority. Read-only means no writes, including issue comments. Research-only stays within the investigation requested. No-merge leaves the PR for the owner. An EULA acceptance does not expand an assignment.
+
+Obtain separate authorization for destructive actions, paid services, use of the owner's desktop, played clients or saves, shared installations and servers derived from them. Disposable QA on any host excludes played clients, shared installations and servers copied from them. The limited existing art authorization stays within [copperline-retexture](.agents/skills/copperline-retexture/SKILL.md).
+
 ## Start or resume
 
 - Check the working directory, branch, status, nested guidance and current main. Inspect the actual source, tests and build configuration. Use an isolated branch or worktree. Preserve unrelated changes and leave other agents' checkouts alone.
@@ -25,10 +33,16 @@ The issue holds decisions and acceptance criteria. Git holds implementation. The
 - Reuse storage, installation, crafting, rendering and control infrastructure. Check installed APIs before adding adapters. Preserve meaningful machine use and seek owner decisions on progression changes outside approved scope.
 - Separate routine controls from configuration and diagnostics. Verify interaction and appearance in Minecraft when available.
 
+## Balance recipes and machines
+
+[The owner sets gameplay and economic goals](https://github.com/zekenaulty/Coppermine/issues/311#issuecomment-8083445696). Within an approved implementation, derive, test and tune ordinary ingredient quantities, rates, costs, buffers, conversion ratios and difficulty scaling. Use Coppermine's production costs, progression gates, network limits and difficulty profiles as the baseline. Compare relative economics across packs when useful. Record assumptions, distinguish simulations from live measurements and explain tradeoffs. Bring consequential gameplay or progression changes and unresolved conflicts back to the owner.
+
+For example, size the optional kiln heater's FE buffer by measuring empty starts and sustained production. Compare trickle feeding with staged batches, including useful output per unit of fuel and payback against the mechanical alternative. Making electricity mandatory changes progression and needs the owner's decision. A research-only assignment stops at the authorized analysis.
+
 ## Verify and deliver
 
 - Follow [copperline-verify](.agents/skills/copperline-verify/SKILL.md). Compile locally. Run GameTests in GitHub Actions on the PR. Record the reason for any exceptional local suite. Check quests, Python tools and release packaging where relevant.
-- Use [copperline-playtest](.agents/skills/copperline-playtest/SKILL.md) and [copperline-retexture](.agents/skills/copperline-retexture/SKILL.md). Obtain authorization for paid requests (Claude's limited standing art authorization is in copperline-retexture), launching a client on the owner's desktop, touching played saves or updating the shared installation. See copperline-playtest for disposable McBotty permissions.
+- Use [copperline-playtest](.agents/skills/copperline-playtest/SKILL.md) for disposable QA and [copperline-retexture](.agents/skills/copperline-retexture/SKILL.md) for art work.
 - Review the diff against acceptance criteria. Check multiplayer, migration, persistence and conservation where applicable. Record the exact revision, commands, results, baseline failures and unverified behavior. Keep implementation, verification, merge, deployment and release distinct.
 - When changing mod dependencies, locked versions, mixins, external integration points, or dependency assumptions, review and update the [dependency integrations reference](docs/dependency-integrations.md) (and [installed mods](docs/installed-mods.md) for lock changes) in the same PR.
 - Resolve review findings. Push and merge within authorization and branch protections, following [copperline-issue-flow](.agents/skills/copperline-issue-flow/SKILL.md). Close an issue only when its acceptance conditions are met. Otherwise record what remains, likely failure risks and the next safe action.

@@ -2,6 +2,8 @@
 
 Start with the [project rules](../../AGENTS.md). A new agent should be able to continue from a single issue number with no private chat history.
 
+Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward any narrower instructions. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
+
 ## Reusable handoff
 
 1. Read the primary issue and comments. Identify the decision maker, permitted work, evidence needed for acceptance and neighboring work. Claim the work on the issue when authorized. Record changes to scope there. Start every post with your [identity line](identity.md).
