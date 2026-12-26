@@ -12,6 +12,28 @@ In a fresh checkout, run the helper with Python 3.11+. No user installation is r
 
 The tool preserves the original record files. It stores titles, search triggers, tags, content revisions and resolution state in one compact index. It groups identical guidance with matching scope, kind, trigger, recheck, status and predecessor set. Additional IDs preserve provenance without extra votes. A retraction or accepted correction retires an identical alias too. Competing replacements of one record are withheld. Reviewers resolve meaning, verify applicability and write corrections. The tool cannot infer an unstated conflict. A review date describes a pass, not a verification date for every claim.
 
+## Task start
+
+For non-blind work, run `python3 scripts/work_learning.py status`, then `python3 scripts/work_learning.py start mcbotty payment --limit 1` with public words for the decision. The first command reads metadata only. The second checks changed records and ranks accepted local lessons before applying the limit. Read their evidence and recheck conditions. Use `find` when reviewing pending questions. Its existing list format is unchanged. For blind assignments, withhold all lookups until the independent verdict is sealed.
+
+The `optional` field is separate from repository freshness. An ordinary checkout has no grant. Both commands work without an installation or network. No project file, environment variable or CLI flag can grant access. No private guidance goes into the local index, record files or CLI output.
+
+| Optional status | What to do |
+| --- | --- |
+| `no-grant` or `wrong-scope` | Use local lessons. Check the approved host and intended checkout before trying again. |
+| `unavailable`, `rollback` or `stale` | Continue locally. Do not reuse earlier matches. Report the missing check without private details. |
+| `current` | Check the effective scope, version and UTC validity interval. A lookup reports how many approved matches reached the private host context. Only a successful lookup with zero matches establishes an empty result. |
+
+### Host boundary for #660
+
+The public Python entry point `work_learning.main(host=...)` lets an approved caller run the same CLI in a dedicated process. The standalone command has no binding to a private consumer. This interface has synthetic controls. Compatibility with the actual approved consumer and receipt of guidance on either host require separate evidence.
+
+- The caller supplies a [host](../../scripts/scoped_guidance.py) bound to a resolved checkout and an explicit Coppermine grant. It owns verification, the persistent minimum version, withdrawal checks and bounded offline access. A scope marker alone conveys no permission. Never supply access details in the project or command line.
+- The host receives an empty tuple for metadata and public search terms for a lookup. Return the effective granted scope, a positive monotonic version, timezone-aware publication and expiry, and ordered eligibility decisions. Keep original lineage, owner approval, contributor attribution and evidence distinct in the private host. A contributor or evidence link cannot confer approval.
+- Only accepted, owner-approved matches for this audience may pass. The host must revalidate grant, version and withdrawals when delivering the selected positions from that exact lookup to private context. Return true only on success. Keep private data and diagnostics out of logs. No snapshot or previous answer is cached by the repository helper.
+
+For acceptance, start a fresh task on each authorized host with an ordinary engineering decision and no lookup hint. Record whether the agent independently discovered the path, the sanitized receipt and which decision changed. Separately test a directed topic query, absent grant, other scope, withdrawal, older version and offline failure. Keep fixture results, prompt assembly, directed retrieval and spontaneous use distinct. Never publish private terms, records, locations or source details.
+
 ## Interrupted work and stale guidance
 
 `status` reads the scope, index and file metadata. If unchanged, ordinary reconciliation never opens the lesson files. Changed files are validated and hashed. Writers serialize on an OS lock, released on process exit. The summary and cursor publish together by same-directory replacement. A failed read, cycle, detected change or publication failure leaves the previous success intact. Check status and retry after the source stabilizes. A change after the last metadata check appears on the next check. With all writers stopped, a damaged index can be moved aside and rebuilt. Its local review dates are lost. No service retries in the background.
