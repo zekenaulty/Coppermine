@@ -19,8 +19,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class RoomLoadingGameTests {
     private static final UUID TEAM = id(1), SITE = id(2), PLAYER = id(3), A = id(4), B = id(5);
-    private static final Root FORCE = new Root(SITE, Optional.of(TEAM), true, true, List.of(A));
-    private static final Root VISIT = new Root(PLAYER, Optional.empty(), true, true, List.of(A));
+    private static final Root FORCE = new Exterior(SITE, Optional.of(TEAM), true, true, List.of(A));
+    private static final Root VISIT = new Visit(PLAYER, A, true, true);
     private static final Map<UUID, Interior> PAIR = Map.of(
             A, new Interior(Binding.PLACED, Optional.empty(), true, Set.of(1L), List.of(B, B)),
             B, new Interior(Binding.PLACED, Optional.of(A), true, Set.of(2L), List.of(A)));
@@ -48,7 +48,7 @@ public final class RoomLoadingGameTests {
             doors.add(id(10 + i));
             rooms.put(id(10 + i), new Interior(Binding.PLACED, Optional.empty(), true, Set.of(10L + i), children));
         }
-        var roots = List.of(new Root(SITE, Optional.of(TEAM), true, true, doors));
+        var roots = List.of(new Exterior(SITE, Optional.of(TEAM), true, true, doors));
         var one = plan(roots, quota(1), rooms, 0, 600);
         h.assertTrue(one.chunks().isEmpty() && one.producing().isEmpty() && one.inheritedByTeam().isEmpty()
                 && one.stops().equals(Set.of(Stop.QUOTA)), "One exterior reservation sustained descendants");
@@ -93,13 +93,34 @@ public final class RoomLoadingGameTests {
     }
 
     @GameTest(template = "test_room", batch = "room_loading")
+    public static void roomLoadingNestedVisitDoesNotWakeItsParent(GameTestHelper h) {
+        var inside = new Visit(PLAYER, B, true, true);
+        var together = plan(List.of(FORCE, inside), quota(3), PAIR, 1, 32);
+        h.assertTrue(together.visitChunks() == 0 && together.producing().equals(Set.of(A, B)), "Duplicate visit");
+        var rooms = new HashMap<>(PAIR);
+        rooms.put(A, new Interior(Binding.PLACED, Optional.empty(), false, Set.of(1L), List.of(B)));
+        var alone = plan(List.of(inside), Map.of(), rooms, 1, 32);
+        h.assertTrue(alone.roomSources().equals(Map.of(B, PLAYER)) && alone.visitChunks() == 1
+                && alone.chunks().equals(Set.of(2L)) && alone.producing().equals(Set.of(B))
+                && alone.stops().equals(Set.of(Stop.NOT_CHILD)), "Visit lost B or woke A through a back-edge");
+        var shortcut = new Exterior(SITE, Optional.of(TEAM), true, true, List.of(B));
+        h.assertTrue(plan(List.of(shortcut), quota(3), rooms, 1, 32).chunks().isEmpty()
+                && plan(List.of(inside), Map.of(), rooms, 0, 32).chunks().isEmpty()
+                && plan(List.of(), Map.of(), rooms, 1, 32).chunks().isEmpty(), "Invalid source sustained B");
+        rooms.put(A, new Interior(Binding.PLACED, Optional.of(B), true, Set.of(1L), List.of(B)));
+        var cycle = plan(List.of(inside), Map.of(), rooms, 2, 32);
+        h.assertTrue(cycle.chunks().isEmpty() && cycle.stops().contains(Stop.BINDING), "Cyclic containment ran");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "room_loading")
     public static void roomLoadingSharesTheLimitAcrossRoots(GameTestHelper h) {
         var other = id(6);
         var c = id(7);
         var rooms = new HashMap<>(PAIR);
         // C cannot sponsor B, which belongs to A, even though both parents are at the same depth.
         rooms.put(c, new Interior(Binding.PLACED, Optional.empty(), true, Set.of(3L), List.of(B)));
-        var second = new Root(other, Optional.of(TEAM), true, true, List.of(c));
+        var second = new Exterior(other, Optional.of(TEAM), true, true, List.of(c));
         var budget = Map.of(TEAM, new Allowance(4, Set.of(SITE, other), true));
         var limited = plan(List.of(second, FORCE), budget, rooms, 0, 32);
         h.assertTrue(limited.producing().equals(Set.of(c, A)) && limited.inheritedByTeam().get(TEAM) == 2
@@ -125,8 +146,8 @@ public final class RoomLoadingGameTests {
         var waiting = plan(List.of(FORCE), quota(3), rooms, 0, 32);
         h.assertTrue(waiting.chunks().equals(Set.of(1L)) && waiting.producing().isEmpty(),
                 "Resident parent produced or forwarded");
-        var resident = new Root(SITE, Optional.of(TEAM), true, false, List.of(A));
-        var disconnected = new Root(PLAYER, Optional.empty(), false, true, List.of(A));
+        var resident = new Exterior(SITE, Optional.of(TEAM), true, false, List.of(A));
+        var disconnected = new Visit(PLAYER, A, false, true);
         h.assertTrue(plan(List.of(resident, disconnected), quota(3), PAIR, 2, 32).chunks().isEmpty(),
                 "Residence or disconnected visitor acted as a source");
         rooms.put(A, new Interior(Binding.PLACED, Optional.empty(), true, Set.of(1L, 3L), List.of(B)));

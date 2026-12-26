@@ -17,12 +17,23 @@ final class FoldRoomLoading {
     enum Stop { SOURCE, BINDING, NOT_CHILD, NOT_TICKING, QUOTA, OVERLAP, WORK }
 
     // One canonical ID per exterior chunk (including dimension) or independent physical visit.
-    // Empty team means a visit. Revocation/disconnect invalidates the source even during unload delay.
-    record Root(UUID source, Optional<UUID> team, boolean authorized, boolean ticking, List<UUID> doors) {
-        Root {
+    // Revocation/disconnect invalidates the source even during unload delay.
+    sealed interface Root permits Exterior, Visit {
+        UUID source();
+        boolean authorized();
+        boolean ticking();
+    }
+
+    // Empty team means a player ticking the exterior. Every door here must lead to a top-level room.
+    record Exterior(UUID source, Optional<UUID> team, boolean authorized, boolean ticking,
+                    List<UUID> doors) implements Root {
+        Exterior {
             doors = List.copyOf(doors);
         }
     }
+
+    // Independent physical presence inside one room, possibly nested. Never inferred from a door.
+    record Visit(UUID source, UUID occupied, boolean authorized, boolean ticking) implements Root {}
 
     // Include ALL exterior reservations, even those with no doors. Policy includes offline eligibility.
     record Allowance(int limit, Set<UUID> exterior, boolean policyAllows) {
@@ -51,7 +62,7 @@ final class FoldRoomLoading {
      * restart. A previously requested or still-resident chunk is never an independent source.
      * Work counts sources, links (including duplicates) and inspected chunk keys across all roots.
      */
-    static Plan plan(List<Root> roots, Map<UUID, Allowance> teams, Map<UUID, Interior> rooms,
+    static Plan plan(List<? extends Root> roots, Map<UUID, Allowance> teams, Map<UUID, Interior> rooms,
                      int visitLimit, int work) {
         var sources = new HashMap<UUID, UUID>();
         var charges = new HashMap<UUID, Integer>();
@@ -59,26 +70,47 @@ final class FoldRoomLoading {
         var producing = new HashSet<UUID>();
         var stops = EnumSet.noneOf(Stop.class);
         int visits = 0;
-        for (var root : roots) {
+        origins: for (var root : roots) {
             if (work <= 0) {
                 stops.add(Stop.WORK);
                 break;
             }
             work--;
-            var team = root.team.orElse(null);
+            var team = root instanceof Exterior e ? e.team.orElse(null) : null;
             var allowance = team == null ? null : teams.get(team);
-            if (!root.authorized || !root.ticking || (team != null && (allowance == null
-                    || !allowance.policyAllows || !allowance.exterior.contains(root.source)))) {
+            if (!root.authorized() || !root.ticking() || (team != null && (allowance == null
+                    || !allowance.policyAllows || !allowance.exterior.contains(root.source())))) {
                 stops.add(Stop.SOURCE);
                 continue;
             }
             var queue = new ArrayDeque<Request>();
-            if (root.doors.size() > work) {
-                stops.add(Stop.WORK);
-                continue;
+            if (root instanceof Visit visit) {
+                // Validate containment from the registry without waking, charging or requiring
+                // ticking ancestors. A corrupt cycle must not turn a visit into an upward load.
+                var chain = new HashSet<UUID>();
+                var cursor = Optional.of(visit.occupied);
+                while (cursor.isPresent()) {
+                    if (work == 0) {
+                        stops.add(Stop.WORK);
+                        continue origins;
+                    }
+                    work--;
+                    var room = rooms.get(cursor.get());
+                    if (room == null || room.binding != Binding.PLACED || !chain.add(cursor.get())) {
+                        stops.add(Stop.BINDING);
+                        continue origins;
+                    }
+                    cursor = room.parent;
+                }
+                queue.add(new Request(visit.occupied, rooms.get(visit.occupied).parent));
+            } else if (root instanceof Exterior e) {
+                if (e.doors.size() > work) {
+                    stops.add(Stop.WORK);
+                    continue;
+                }
+                work -= e.doors.size();
+                for (var door : e.doors) queue.add(new Request(door, Optional.empty()));
             }
-            work -= root.doors.size();
-            for (var door : root.doors) queue.add(new Request(door, Optional.empty()));
             while (!queue.isEmpty()) {
                 var request = queue.remove();
                 var id = request.room;
@@ -110,7 +142,7 @@ final class FoldRoomLoading {
                     stops.add(Stop.OVERLAP);
                     continue;
                 }
-                sources.put(id, root.source);
+                sources.put(id, root.source());
                 chunks.addAll(room.chunks);
                 if (team == null) visits += cost;
                 else charges.merge(team, cost, Integer::sum);
