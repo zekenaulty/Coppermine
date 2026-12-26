@@ -66,7 +66,7 @@ public final class PlaytestEquipment {
      */
     static int deliver(ServerPlayer player) {
         if (!CopperlineConfig.playtestEquipmentKit() || player instanceof FakePlayer
-                || player.isSpectator() || !player.isAlive()) return 0;
+                || player.isSpectator() || !player.isAlive() || FoldGallery.inside(player)) return 0;
         var data = Copperline.data(player);
         int delivered = data.getInt(DELIVERED) & ALL;
         if (delivered == ALL) return 0;

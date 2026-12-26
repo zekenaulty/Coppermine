@@ -792,7 +792,7 @@ public final class OmniTool extends Item {
         return Mode.SMART;
     }
     @Override public void inventoryTick(ItemStack s,Level level,Entity holder,int slot,boolean selected){
-        if(level.isClientSide||(level.getGameTime()+slot)%40!=0)return;
+        if(level.isClientSide||level.dimension()==FoldGallery.DIMENSION||(level.getGameTime()+slot)%40!=0)return;
         identify(s);refresh(s);
     }
     @Override public void onCraftedBy(ItemStack s,Level level,Player p){identify(s);refresh(s);}

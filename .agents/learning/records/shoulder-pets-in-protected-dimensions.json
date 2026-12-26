@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "shoulder-pets-in-protected-dimensions",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Shoulder pets can be lost in a dimension that refuses entity spawns",
+  "trigger": "Reviewing protected travel, arenas or visitor rooms that reject EntityJoinLevelEvent for non-player entities.",
+  "guidance": "Before changing dimensions, check both shoulder tags in addition to passenger and vehicle state. A perched parrot travels in the player's data. Jumping can release it and clear that data even if the destination refuses the spawn. Refuse entry with a dismount hint before writing any travel receipt. Check each shoulder on its own.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/608#discussion_r5058667103",
+      "revision": "b50daa5a"
+    },
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/actions/runs/51894371463",
+      "revision": "50c8a0a4",
+      "note": "perchedPetsStayWithTheirOwner checks refusal on each side and retention of the pet."
+    }
+  ],
+  "recheck": "Revisit when upgrading Minecraft or NeoForge, or when changing release behavior or the destination spawn filter.",
+  "tags": [
+    "travel",
+    "dimensions",
+    "gallery",
+    "parrot",
+    "passenger",
+    "spawn",
+    "loss"
+  ],
+  "recorded_on": "2026-12-25"
+}
