@@ -91,6 +91,23 @@ class SheetPatchesTest(unittest.TestCase):
         unlit.paste((150, 150, 150, 255), (0, 20, 4, 24))  # a pale painted wick
         out = np.asarray(sheets.wicks(Game(), paintings.get)["minecraft:block/red_candle"]).astype(float)
         self.assertLessEqual(out[20:24, 0:4, :3].mean(), 30 + sheets.WICK_LIFT + 1)
+    def test_game_cells_keep_the_games_texels_and_the_rest_its_painting(self):
+        class Game:
+            def has(self, resource):
+                return resource == "create:block/pipes_connected"
+
+            def image(self, resource):
+                image = Image.new("RGBA", (32, 32), (200, 120, 80, 255))
+                image.paste((0, 0, 0, 255), (24, 16, 32, 24))
+                image.putpixel((31, 23), (90, 120, 255, 255))  # a marker texel
+                return image
+        painting = Image.new("RGBA", (128, 128), (190, 110, 70, 255))
+        made = sheets.fixed_cells(Game(), {"create:block/pipes_connected": painting}.get)
+        out = np.asarray(made["create:block/pipes_connected"])
+        self.assertEqual(out[64:88, 96:120, :3].max(), 0)  # the hole is black
+        self.assertEqual(out[92:96, 124:128, :3].tolist(), [[[90, 120, 255]] * 4] * 4)
+        self.assertEqual(out[10, 10, :3].tolist(), [190, 110, 70])
+
 
 if __name__ == "__main__":
     unittest.main()

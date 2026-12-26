@@ -16,6 +16,11 @@ every model face with its painting (docs/evidence/504-sheets).
 A candle's wick is one texel (WICK), dark in the game whether lit or not (the flame is a particle). Most lit
 paintings drew a flame there and some unlit ones a pale wick, so both states take the unlit painting's wick,
 darkened where needed to at most WICK_LIFT above the game's own wick (wicks).
+
+A few thin cells are off in paintings that are otherwise right (cells): Create's table cloths drew the hem's bottom
+row, the rail's lower row and the fold column in the cloth's light tone (CELL_MENDS: each such cell is mended from
+the painting's best patch, as above), and the fluid pipe's family painting covers the black hole an open pipe end
+shows (GAME_CELLS: kept as the game draws it).
 """
 import hashlib
 
@@ -34,6 +39,11 @@ CANDLES = ["candle"] + [f"{colour}_candle" for colour in (
     "blue", "brown", "green", "red", "black")]
 WICK = (0, 5)  # the wick's texel (x, y) in every candle texture
 WICK_LIFT = 24  # how much brighter than the game's wick a painted wick may be
+CLOTHS = [f"create:block/table_cloth/{colour}" for colour in (
+    "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple",
+    "blue", "brown", "green", "red", "black", "andesite", "brass", "copper")]
+CELL_MENDS = {cloth: [(0, 31, 16, 32), (0, 17, 16, 18), (19, 18, 20, 29), (19, 17, 20, 18)] for cloth in CLOTHS}
+GAME_CELLS = {"create:block/pipes_connected": [(24, 16, 32, 24)]}
 MATCH = (0.6, 1.6)  # the most a channel's mean is scaled to meet the game cell's
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 SOLID = 250  # a patch must be opaque everywhere the game's cell is (alpha, after shrinking)
@@ -170,4 +180,30 @@ def wicks(sources, edition):
             mended = painting.convert("RGBA").copy()
             mended.paste(Image.fromarray(np.round(scaled).astype(np.uint8), "RGBA"), box[:2])
             made[resource] = mended
+    return made
+
+
+def fixed_cells(sources, edition):
+    """{resource: image} for CELL_MENDS (each cell mended from the painting's best patch) and GAME_CELLS (each cell
+    as the game draws it, a texel to k x k pixels). EDITION maps a resource to the edition's image of it, or None."""
+    made = {}
+    for resource, rects in CELL_MENDS.items():
+        painting = edition(resource)
+        if painting is None or not sources.has(resource):
+            continue
+        game = np.asarray(sources.image(resource).convert("RGBA"))
+        if painting.width % game.shape[1] == 0:
+            made[resource] = mend(painting, game, rects)
+    for resource, rects in GAME_CELLS.items():
+        painting = edition(resource)
+        if painting is None or not sources.has(resource):
+            continue
+        game = np.asarray(sources.image(resource).convert("RGBA"))
+        k = painting.width // game.shape[1]
+        if k < 1 or painting.width % game.shape[1]:
+            continue
+        out = np.asarray(painting.convert("RGBA")).copy()
+        for x0, y0, x1, y1 in rects:
+            out[y0 * k:y1 * k, x0 * k:x1 * k] = np.kron(game[y0:y1, x0:x1], np.ones((k, k, 1), np.uint8))
+        made[resource] = Image.fromarray(out, "RGBA")
     return made

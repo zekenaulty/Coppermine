@@ -2635,6 +2635,11 @@ def pack(args):
         for resource, image in sheet_patches.sheets(sources, drawn, sheet_patches.rebuild(master_bytes)).items():
             image.save(out / Sources.entry(resource))
             print(f"mended {resource}: each cell its models sample, from the painting's best-matching patch")
+    if not args.only or any(t in sheet_patches.CELL_MENDS or t in sheet_patches.GAME_CELLS for t in args.only):
+        # Thin cells off in otherwise right paintings: the table cloths' hem rows, the open pipe end's hole.
+        for resource, image in sheet_patches.fixed_cells(sources, drawn).items():
+            image.save(out / Sources.entry(resource))
+            print(f"mended {resource}: the thin cells its painting drew off")
     if not args.only or any("candle" in t for t in args.only):
         # The candles' wick: the unlit painting's, kept dark, as the game draws it lit or not.
         mended = sheet_patches.wicks(sources, drawn)
