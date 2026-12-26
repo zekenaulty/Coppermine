@@ -821,7 +821,8 @@ class Runner:
         self.inputs_unchanged()
         base_head, staging_head = self.remote_heads(remote)
         todo = self.pending(commits, base_head, staging_head)
-        if self.checkpoint.get("snapshot_id") != self.plan["snapshot_id"]:
+        if (self.checkpoint.get("snapshot_id"), self.checkpoint.get("remote")) != (self.plan["snapshot_id"], shown(remote)):
+            # A new snapshot or another remote (a rehearsal before the live run): start the record afresh.
             self.checkpoint = {"snapshot_id": self.plan["snapshot_id"], "retries": 0}
         rate = self.args.rate_mbps * 1e6 / 8
         confirmed = [n for n in range(len(commits)) if n not in todo]

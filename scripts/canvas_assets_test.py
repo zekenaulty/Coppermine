@@ -203,6 +203,13 @@ class CanvasAssetsTest(unittest.TestCase):
         self.assertIn("complete", self.f.cli("status", check=0).stdout)
         self.f.cli("verify", "--remote", str(self.f.remote), check=0)
         self.assertEqual(list(self.f.state.glob("verify-*")), [])
+        second = Path(self.temp.name) / "second.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(second)], check=True)
+        self.f.cli("run", "--remote", str(second), "--rate-mbps", "1000", "--backoff", "0.01",
+                   env={"CANVAS_ASSETS_FAULT": "exit-after-push:1"}, check=70)
+        checkpoint = self.f.checkpoint()
+        self.assertEqual((checkpoint["state"], checkpoint["remote"]), ("running", str(second)))
+        self.assertNotIn("verified", checkpoint)  # the rehearsal's record didn't carry over
 
     def test_a_lost_acknowledgement_resumes_without_duplicate_commits(self):
         self.f.plan()
