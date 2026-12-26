@@ -391,7 +391,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             var control = panelControl(i);
             if (control == null) break;
             int x = leftPos + rowX(i), y = topPos + rowY(i);
-            g.fill(x, y, x + COL_W - 3, y + ROW_H - 1, 0xff142d2b);
+            StationUi.tile(g, x, y, COL_W - 3, ROW_H - 1, false);
             int lamp = control.held() ? StationUi.WARNING : control.on() ? 0xffff4a3a : 0xff3a3a36;
             g.fill(x + 3, y + 4, x + 9, y + 10, lamp);
             g.renderOutline(x + 2, y + 3, 8, 8, control.firstOutput() == StationSignals.UNBOUND ? 0xff4a4a44 : 0xff52776c);
@@ -402,8 +402,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         for (int i = 0; i < TABS.length; i++) {
             var tab = TABS[i];
             int tx = leftPos + tabX(i), ty = topPos + TAB_Y, w = tabWidth(i);
-            g.fill(tx, ty, tx + w, ty + TAB_H, tab == face ? 0xff226559 : 0xff142d2b);
-            g.renderOutline(tx, ty, w, TAB_H, tab == face ? StationUi.WARNING : 0xff52776c);
+            StationUi.tile(g, tx, ty, w, TAB_H, tab == face);
+            if (tab == face) g.renderOutline(tx, ty, w, TAB_H, StationUi.WARNING);
             g.fill(tx + 2, ty + TAB_H - 3, tx + w - 2, ty + TAB_H - 1, menu.linked(tab) ? StationUi.SUCCESS : 0xff4a4a44);
         }
         boolean linked = menu.linked(face);
@@ -411,8 +411,8 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             int cx = leftPos + GRID_X + ch % 4 * (CELL_W + 1), cy = topPos + GRID_Y + ch / 4 * (CELL_H + 1);
             int driven = menu.driven(face, ch), seen = menu.observed(face, ch);
             boolean on = Math.max(driven, seen) > 0;
-            g.fill(cx, cy, cx + CELL_W, cy + CELL_H, on ? 0xff2f5642 : 0xff142d2b);
-            g.renderOutline(cx, cy, CELL_W, CELL_H, ch == channel ? StationUi.WARNING : 0xff52776c);
+            StationUi.tile(g, cx, cy, CELL_W, CELL_H, on);
+            if (ch == channel) g.renderOutline(cx, cy, CELL_W, CELL_H, StationUi.WARNING);
             int dye = DyeColor.byId(ch).getTextureDiffuseColor() | 0xff000000;
             g.fill(cx + 3, cy + 3, cx + 12, cy + 12, linked ? dye : dye & 0x60ffffff);
             g.renderOutline(cx + 2, cy + 2, 11, 11, on ? 0xffff4a3a : 0xff3a3a36);

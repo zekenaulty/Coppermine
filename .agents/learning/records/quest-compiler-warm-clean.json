@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "quest-compiler-warm-clean",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Check the quest task against a build without generated files or task history",
+  "trigger": "Gradle compileCopperlineQuests UP-TO-DATE stale quest recipe profile override pricing compiler inputs outputs",
+  "guidance": "When adding a compiler read or output, update gradle/guidance.gradle. Change one input or remove one output in disposable copies. Compare the warmed task to a copy without task history or generated files, including failures. Gradle clean can leave tracked outputs behind. Run scripts/audit_quest_generation.py expert rewards lessons mesh and keep scripts/quests.py check independent.",
+  "evidence": [
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/626#issuecomment-8086836043",
+      "note": "7a71811d skipped after Expert kiln override removal. The repaired task matched a clean build on all 208 outputs and both rejected a missing Iron Mesh recipe."
+    },
+    {
+      "kind": "source_review",
+      "reference": "scripts/audit_quest_generation.py"
+    }
+  ],
+  "recheck": "Review the probes and prepared client JAR path when quest outputs, industrial profiles, Gradle or pricing evidence change.",
+  "tags": ["quests", "gradle", "compiler", "profiles"],
+  "recorded_on": "2026-12-26"
+}

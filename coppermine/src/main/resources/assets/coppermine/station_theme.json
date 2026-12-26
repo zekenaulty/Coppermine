@@ -1,0 +1,10 @@
+{
+  "text": {
+    "ink": "#302e28",
+    "muted": "#514638",
+    "panel_text": "#fff0d3",
+    "success": "#90c4a7",
+    "warning": "#ffce79",
+    "error": "#b84f3e"
+  }
+}

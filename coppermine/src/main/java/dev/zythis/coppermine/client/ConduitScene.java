@@ -129,9 +129,9 @@ final class ConduitScene {
             StationUi.rim(g, x, y, 160, 238);
             StationArt.PORTS.draw(g, x + 3, y + 3, 154, 37);
             StationLoop.draw(g::fill, Util.getMillis(), x + 3, y + 3, 154, 37, StationArt.PORTS.sparkColor(), true);
-            g.fill(x + 64, y + 12, x + 157, y + 29, 0xec172e2b);
+            StationUi.panel(g, x + 64, y + 12, 93, 17);
             g.drawCenteredString(mc.font, focus < 0 ? "Port map" : "Block faces", x + 110, y + 17, StationUi.PANEL_TEXT);
-            g.fill(x + 3, y + 196, x + 157, y + 235, StationUi.PANEL);
+            StationUi.panel(g, x + 3, y + 196, 154, 39);
             StationUi.line(g, mc.font, Component.literal(target), x + 9, y + 200, 142, StationUi.WARNING);
             if (focus < 0 && !menu.hasTarget())
                 StationUi.line(g, mc.font, Component.literal(status), x + 9, y + 216, 142, StationUi.PANEL_TEXT);
@@ -239,8 +239,8 @@ final class ConduitScene {
             int i = face.ordinal(), x = cx + dx[i], y = cy + dy[i];
             boolean active = menu.conduit.configured(menu.domain(), menu.side(), face);
             int ink = i == focus ? StationUi.WARNING : active ? 0xff87ffe3 : StationUi.PANEL_TEXT;
-            g.fill(x-20, y-7, x+20, y+7, i == focus ? 0xff226559 : 0xff142d2b);
-            g.renderOutline(x-20, y-7, 40, 14, i == hover ? StationUi.PAPER_LIGHT : active || i == focus ? ink : 0xff52776c);
+            StationUi.tile(g, x-20, y-7, 40, 14, i == focus);
+            if (i == hover || active || i == focus) g.renderOutline(x-20, y-7, 40, 14, i == hover ? StationUi.PAPER_LIGHT : ink);
             g.drawCenteredString(mc.font, ConduitScreen.FACES[i], x, y-4, ink);
         }
         g.pose().popPose();

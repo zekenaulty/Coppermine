@@ -50,11 +50,11 @@ public final class MillingOutletScreen extends StationScreen<MillingOutletMenu> 
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
         stationFrame(g, StationArt.COLUMN);
-        g.fill(x+4,y+4,x+W-4,y+18,0xe0354f48);
+        StationUi.panel(g,x+4,y+4,W-8,14);
         for(int i=1;i<=5;i++)if(menu.order()==i&&orders[i]!=null)
             g.fill(orders[i].getX(),y+48,orders[i].getX()+orders[i].getWidth(),y+50,0xff267054);
-        g.fill(x+6,y+53,x+W-6,y+91,0x90e1d6b9);
-        g.fill(x+6,y+106,x+175,y+H-5,0xffa69a81);
+        StationUi.wash(g,x+6,y+53,W-12,38);
+        StationUi.well(g,x+6,y+106,169,H-111);
         for(var slot:menu.slots)tray(g,x+slot.x,y+slot.y);
         tray(g,x+12,y+65);g.renderItem(menu.sample(),x+12,y+65);
     }
