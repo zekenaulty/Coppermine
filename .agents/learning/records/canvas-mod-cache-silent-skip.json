@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "canvas-mod-cache-silent-skip",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Without the mod cache, Copper & Canvas silently skips every mod texture",
+  "trigger": "mod textures missing Create missing pack build new worktree mod cache no indexed original audit",
+  "guidance": "Sources indexes mod textures from .local/mod-cache/coppermine, which a new git worktree doesn't have. Without it the pack build, the magenta scan and the audit all skip mod textures with no warning. Link or copy the cache into a new worktree before building or auditing; pack now stops when the cache is empty.",
+  "evidence": [
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/commit/efb60103",
+      "note": "The audit run in a worktree without the cache listed 1171 'no indexed original'; with it, none."
+    },
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8088066221"
+    }
+  ],
+  "recheck": "Recheck if Sources finds the mods another way (a configured path or the Gradle cache).",
+  "tags": [
+    "copper-canvas",
+    "mod-cache",
+    "worktree",
+    "sources",
+    "audit",
+    "pack"
+  ],
+  "recorded_on": "2026-12-26"
+}

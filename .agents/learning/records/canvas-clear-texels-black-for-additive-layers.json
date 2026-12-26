@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "canvas-clear-texels-black-for-additive-layers",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "Keep black under clear texels: eyes layers are drawn additively without alpha",
+  "trigger": "model glows tint magenta eyes layer emissive ender dragon enderman phantom clear texel",
+  "guidance": "The game draws eyes layers additively and ignores their alpha, so colour left under fully clear texels lights the model. Copper & Canvas blackens every clear texel at pack time (blacken_clear); anything written after that pass must be cleaned too.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/description-cases.md#31-a-clear-texels-hidden-colour-lit-a-whole-model-dec-25-test-6-in-game",
+      "revision": "efb60103",
+      "note": "Test 6: the Ender Dragon lit magenta."
+    }
+  ],
+  "recheck": "A renderer or shader that respects alpha on emissive layers.",
+  "tags": [
+    "copper-canvas",
+    "alpha",
+    "emissive",
+    "eyes",
+    "magenta",
+    "entity"
+  ],
+  "recorded_on": "2026-12-26"
+}
