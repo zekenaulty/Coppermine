@@ -26,8 +26,6 @@ import java.util.List;
 
 public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMenu> {
     private static final String KEY = "gui.coppermine.project_table.";
-    private static final int INK = StationUi.INK;
-    private static final int CREAM = StationUi.PANEL_TEXT;
     private static final int GRID_START = 1; // menu slot 0 is the result
     private Button pin;
     private Button sort, prev, next;
@@ -561,14 +559,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,170,57);
         if(!menu.showingSides()){
-            g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
-            g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
+            StationUi.paper(g,leftPos+75,topPos+14,56,57);
+            StationUi.well(g,leftPos+134,topPos+30,30,24);
             StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
             g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
         }
         if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,176,16);
-        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+179,topPos+145,0x90c6bea6);
-        g.fill(leftPos+5,topPos+211,leftPos+179,topPos+212,0xffb5ac95);
+        if (!menu.showingSides()) StationUi.wash(g,leftPos+5,topPos+88,174,57);
+        StationUi.rule(g,leftPos+5,topPos+211,174,1);
         for (var slot : menu.slots) {
             if (!slot.isActive() || isStationInventorySlot(slot) || slot == menu.transferDock().slot()) continue;
             if (slot.x >= 0 && slot.y >= 0) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
@@ -578,7 +576,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
             neighbours.render(g,font,mouseX,mouseY);
         }
-        if(finding)g.fill(leftPos+5,topPos+2,leftPos+179,topPos+14,0xffd5c6a6);
+        if(finding)StationUi.paper(g,leftPos+5,topPos+2,174,12);
         if (!menu.isPinned() || menu.showingSides()) return;
         for (int i = 0; i < 9; i++) {
             Slot slot = menu.getSlot(GRID_START + i);
@@ -603,24 +601,24 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         if(!finding){
-            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,INK);
-            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,INK,false);
+            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,StationUi.INK);
+            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,StationUi.INK,false);
         }else {
             if(searching()){
                 Component counter=matches.isEmpty()?label("find_none","No hits")
                         :Component.translatable(KEY+"find_hits",matches.size());
-                g.drawCenteredString(font,counter,142,4,INK);
+                g.drawCenteredString(font,counter,142,4,StationUi.INK);
             }
         }
-        if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
+        if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,StationUi.INK);
         else if(!filterPanel.open()){
-            if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
-            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
+            if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,StationUi.PANEL_TEXT,false);
+            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,StationUi.PANEL_TEXT);
         }
         if(menu.showingSides())return;
-        g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
+        g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, StationUi.PANEL_TEXT);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");
-        g.drawString(font, mode, 89, 18, INK, false);
+        g.drawString(font, mode, 89, 18, StationUi.INK, false);
         // A pinned plan has a filled diamond. A loose grid has an open diamond.
         int c = menu.isPinned() ? 0xff275c51 : 0xff775d46;
         g.fill(79, 19, 82, 20, c);
@@ -639,11 +637,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         }
         @Override protected void renderWidget(GuiGraphics g,int mx,int my,float partialTick){
             int x=getX(),y=getY();
-            boolean focus=active&&isHoveredOrFocused();
-            g.fill(x,y,x+14,y+14,focus?0xffffedbc:0xff2d4239);
-            g.fill(x+1,y+1,x+13,y+13,active?0xff456b60:0xff43594e);
-            g.fill(x+1,y+1,x+13,y+2,active?0xff87a38b:0xff5b7061);
-            int arrow=active?0xffffedd1:0xff9ca897;
+            StationUi.buttonFace(g,x,y,14,14,active,isHoveredOrFocused(),false,false);
+            int arrow=StationUi.buttonInk(active,false);
             for(int i=0;i<4;i++){
                 int ax=x+(right?5+i:8-i);
                 g.fill(ax,y+3+i,ax+2,y+5+i,arrow);

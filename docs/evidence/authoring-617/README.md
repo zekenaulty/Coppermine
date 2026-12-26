@@ -2,6 +2,8 @@
 
 [Assignment #617](https://github.com/zekenaulty/Coppermine/issues/617) asked a fresh coding agent to design a two-storey house. A second evaluator tested the unmodified result in disposable worlds. This is a candidate only. Keep it out of village pools, reviewed batches and the shipping build.
 
+Run the historical commands below in an isolated checkout at [456bdf71](https://github.com/zekenaulty/Coppermine/tree/456bdf718761539665beb2cf4d3c372b7c82dc89). Later builders produce a different stairwell. For the original and repaired routes on a current checkout, use the [#606 comparison](../stairs-606/README.md#reproduce-the-server-trials).
+
 ## Sealed first attempt
 
 Astra · Builder received only the [skill](../../../.agents/skills/copperline-author/SKILL.md), [offline brief](brief.json) and documented tools in a session with no inherited conversation. The [task](task.txt) asked for an upstairs bedroom with a bed, stairs and a downstairs workstation. The brief omitted previous proposals and the worked example. The skill and packet generator were at cb6ee57081cf2292907f8688dc9d561108681212 on the PR. The [first and final design](design-01.json) compiled on the first attempt. No hints, revisions, model requests, admission or publication were needed.

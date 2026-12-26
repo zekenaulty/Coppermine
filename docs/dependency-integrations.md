@@ -46,6 +46,14 @@ The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` aft
 - **Client-only files (#520, #521)**: `"side": "client"` in the lock keeps a mod out of the `server` and `gameTestServer` runs and out of the servers `check_demo_export.py` and `skyblock_trial.py` build. The client run gets those JARs in its `mods/` folder, because Sodium's JAR does not unpack itself from the classpath. `shaderpacks` in the lock become CurseForge references in the export manifest, never packaged files: Complementary's license forbids carrying the ZIP.
 - **Networking**: All `RegisterPayloadHandlersEvent` registries in `coppermine/src/main/java`, in **19** files, use pure NeoForge payloads (`BeltContent.java`, `BuildersWandContent.java` (crouch-scroll mode and which previewed spots are refused, #222), `ChopperContent.java`, `CompanionMenu.java`, `ConduitContent.java`, `CoordinatorContent.java`, `FlightHarness.java`, `FlintlockContent.java`, `GalleryView.java`, `GardenContent.java`, `GolemContent.java`, `IndustrialProfile.java`, `OmniAttachments.java`, `PrecisionContent.java`, `ProjectTableContent.java`, `QuestClaims.java`, `SurveyContent.java`, `TieredStorageContent.java`, and `worldedit/common/network/WorldEditNetwork.java`). Zero Architectury, FTB, or JEI networking dependencies.
 
+### Work Belt page confirmation (#250)
+
+Use matching client and server builds. The required Work Belt registrar in `BeltContent` uses version 2. Older peers lack the page confirmation and interpret the workshop and page data slots differently. NeoForge must reject that pairing at login.
+
+On NeoForge 21.1.268, `ContainerScreenEvent.Render.Foreground` fires after the slots and labels are drawn. `BeltPageConfirmation` then sends the displayed revision once through `MultiPlayerGameMode.handleInventoryButtonClick`. The server must process that native button in order with ordinary slot clicks on the same connection. `BeltMenu` checks the viewer, current menu and belt, and keeps supply slots inactive on the server until the new revision matches. The confirmation conveys no inventory authority.
+
+On Minecraft or NeoForge upgrades, recheck the foreground event order, signed data-slot values and VarInt button IDs. Run `BeltPageGameTests` and the inventory sync budget test. On a matching client and dedicated server, try Next and immediately click the still-visible first supply, then click again after the new page draws. Only the second click should withdraw from the new page. Repeat with added latency, rapid return trips, Shift-click and concurrent magnet pickups. Verify cursor and saved counts through reopen, and check that an earlier client cannot join.
+
 ### Foldstone gallery boundary (#478)
 
 The gallery uses the pinned FTB Chunks manager to recheck the **original** dimension and chunk every tick. Missing authority, a changed claim or another team closes the visit. Each cell uses the same server-team protection as monster arenas. Neither the player’s team nor its claim quota owns a gallery cell.
@@ -119,6 +127,25 @@ All 22 locked JARs from `coppermine/mods.lock.json`, plus 7 embedded JarInJar li
   - **Attribution.** In 2101.1.39, `QuestKey.forReward` replaces the collector with `NIL_UUID` for shared rewards. `QuestClaimMixin` records the collector and claim time after a successful `TeamData.markRewardAsClaimed`, and saves them in `coppermine_collectors` via FTB’s SNBT hooks. Old or unmatched claims say “Claimed by team”. A Coppermine request for an authored card returns the viewer’s own knowledge and claim counts for their visible team card. It carries no target player or team. A separate personal knowledge update at tick end refreshes the lesson even if the team already completed the quest. The FTB network codec is unchanged. `QuestClaims.register` only runs with FTB Quests present. Recheck these injection points, optional loading, team sync and both GUI scales on upgrade.
 - **Jade, Lootr, FTB Ultimine & Pack-Convenience Mods**: All optional at runtime. `CopperlineJade` adds crosshair info, including a furnace's compressed fuel reserve from Jade's server data (#379); `SurveyVault.java:166` falls back to vanilla chest loot without Lootr; `StorageUpgrade` (#392) refuses any container still holding a loot table and accepts only plain vanilla chests and barrels, so Lootr containers are never upgraded; `ftbultimine` has only `excluded_blocks.json` in `src/main` resources (`testmod` tests real connected harvests); `controlling`, `searchables`, `defaultoptions`, `balm`, and `kuma_api` carry zero Java coupling.
 - **JourneyMap (`journeymap`, #394)**: Added alongside FTB Chunks and FTB Teams (FTB keeps claiming, claim protection, and chunk force-loading; `hasOtherMinimapMod()` in FTB Chunks 2101.1.24 auto-suppresses FTB's minimap when `journeymap` is loaded, reinforced by `coppermine/overrides/config/ftbchunks-client.snbt` setting `minimap.enabled: false` and `waypoints.death_waypoints: false`). Server defaults in `coppermine/overrides/journeymap/server/6.0/journeymap.server.global.config` keep `caveMapping="ALL"`, `surfaceMapping="ALL"`, `minimapEnabled="true"`, `allowWaypoints="true"`, `allowDeathPoints="true"`, and `teleport="OPS"`, while capping `caveRenderRange="2"`, disabling `mobRadarEnabled="false"` and `seeUndergroundPlayers="NONE"`, and tightening radar range to `96` lateral / `32` vertical so unexplored caverns and Survey Vaults are not disclosed. JourneyMap 6.0.11 client defaults keep `mapCaveLighting=true`, `caveModeThreshold=2`, and `webmap=false`. Keybindings in `coppermine/overrides/config/defaultoptions/keybindings.txt` keep FTB Chunks map on `M`, bind FTB Claim Manager to `Shift+M`, unbind FTB minimap zoom, and put JourneyMap on `J` (fullscreen), `Ctrl+J` (minimap toggle), `[` / `]` (map type / preset), `=` / `-` (zoom), `B` (waypoint), and `N` (waypoint manager).
+
+### Station kit sprites and theme (#504)
+
+**NeoForge 21.1.268, client only.** [StationTheme](../coppermine/src/main/java/dev/zythis/coppermine/client/StationTheme.java) adds two hooks, both in `@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)` classes, so a dedicated server never loads them.
+- **Resource reload (mod bus).** `StationTheme.Reload` registers a `ResourceManagerReloadListener` on `RegisterClientReloadListenersEvent`.
+  - Each reload reads the top `coppermine:station_theme.json`: the kit's six text colours and an optional `tooltip` object, in `#rrggbb` or `#aarrggbb`.
+  - A broken file logs a warning naming the pack, and keeps the defaults.
+  - [StationUi](../coppermine/src/main/java/dev/zythis/coppermine/client/StationUi.java) draws from GUI sprites under `assets/coppermine/textures/gui/sprites/station/`, which join the GUI atlas as `coppermine:station/<name>`. Each `.mcmeta` sets `nine_slice` or `tile` scaling in GUI pixels, with nine-slice border sides that may be zero, so a pack can ship larger textures and its own sizes. `scripts/station_sprites.py --check` keeps the mod's own copies equal to the old flat fills.
+- **Tooltip colours (game bus).** `StationTheme.Tooltips` handles `RenderTooltipEvent.Color` at `EventPriority.LOW`.
+  - It sets the background and both border colours only when the theme has a `tooltip` object, and only while all four of the event's colours still equal its `getOriginal…` values.
+  - A tooltip that another mod has already recoloured keeps that mod's colours.
+  - The mod's own file has no `tooltip` object, so without a resource pack tooltips keep the game's colours.
+
+**On a Minecraft or NeoForge upgrade**, check:
+- that `RenderTooltipEvent.Color` still has `setBackground`, `setBorderStart`, `setBorderEnd` and the four `getOriginal…` getters;
+- that `RegisterClientReloadListenersEvent` still runs the listener on the first resource load and on F3+T;
+- that the GUI sprite `.mcmeta` scaling still parses as above.
+
+Then run `scripts/station_sprites.py --check`. Run McBotty's `tools/mcbotty/scenarios/station_gallery.py` on the old and new jars, both without a pack and with a pack that ships `station_theme.json` and station sprites, such as Copper & Canvas Test 18. Compare the frames.
 
 ### Work Belt charging (#313)
 
@@ -227,7 +254,7 @@ On upgrade, verify the replacement JARs against the lock and recheck SNBT syntax
 3. Compile main + testmod sources locally (`-Pcoppermine -PcopperTests compileJava processResources`). Run `-PcopperNoCurios` as well when changing Curios integration points.
 4. Run full `Coppermine GameTests` in GitHub Actions on the PR and compare required-test counts against current `main`.
 5. Run `python3 scripts/check_demo_export.py --eula-file <path>` when changing lockfiles, overrides, or pack export layout.
-6. Verify client UI, rendering, keybinds, and side-specific optionality in a real Minecraft client when changing client integrations (`invtweaks`, `jei`, `curios`, `ftblibrary` sidebars, `jade`, `flywheel`, `ponder`, or `journeymap`).
+6. Verify client UI, rendering, keybinds, and side-specific optionality in a real Minecraft client when changing client integrations (the station kit's sprites, theme and tooltip colours, #504; `invtweaks`, `jei`, `curios`, `ftblibrary` sidebars, `jade`, `flywheel`, `ponder`, or `journeymap`).
 
 ### What remains untested
 

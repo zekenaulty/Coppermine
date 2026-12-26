@@ -59,6 +59,8 @@ With a powered running refinery, compare linked and unlinked workers while the o
 
 ### C3 · Verify return and reclaim on a real server
 
+**Follow-up · [Two-player recovery](../evidence/recovery-rewards-414/README.md#companion-recovery).** The blocked Sky to Stone transfer, source unload, reconnect, restart, rotor round trip, paid delivery, true loss and stale-ticket checks passed. The itinerary below still includes untested Exchange and equipment cases.
+
 **P1 · Implemented with verification outstanding · M · Deep Cloud and disposable Hub · No owner decision.**
 
 [Travel tests](https://github.com/zekenaulty/Coppermine/blob/faf8c90b5eb44a231a81896c856ff6890c1be552/coppermine/src/testmod/java/dev/zythis/coppermine/CompanionTravelGameTests.java#L16-L101) exercise water beside lava, blocked air and two Nether round trips, including an air-only arrival, identity, health and saved stores. They call the transfer routine directly. [#131](https://github.com/zekenaulty/Coppermine/pull/131) left a real Hub trip and stopped source unrun.

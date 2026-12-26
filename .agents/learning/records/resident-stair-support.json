@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "resident-stair-support",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-26",
+  "title": "Track which stairs actually support a returning villager",
+  "trigger": "Village stairs, loft pathfinding, villager job resumption, sleeping or work-sleep-work GameTests",
+  "guidance": "Separate reaching the destination from walking the route. In the #617 control the same adult slept and worked again at full health after a three-block drop onto just the middle stair. Sample the grounded supporting block each tick, check distinct treads in order and record both peak fall distance and height lost before contact. Check a new work timestamp at the intended job separately. Rerun after adding guards because eliminating a shortcut can expose a navigation failure.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/606#issuecomment-8086472093",
+      "revision": "456bdf718761539665beb2cf4d3c372b7c82dc89",
+      "note": "Sealed control geometry with instrumented #606 observer."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/authoring-617/overnight.txt"
+    }
+  ],
+  "recheck": "Repeat on fresh placements after edits to floor plans, pathfinding, step height or the server version.",
+  "tags": ["villager", "navigation", "stairs", "gametest"]
+}

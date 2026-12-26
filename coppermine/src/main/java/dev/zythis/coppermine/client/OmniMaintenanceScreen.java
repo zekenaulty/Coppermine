@@ -131,7 +131,7 @@ final class OmniMaintenanceScreen extends Screen {
         StationUi.panel(graphics, left + 6, top + 32, panelWidth - 12, 61);
         StationUi.line(graphics, font, Component.translatable("gui.coppermine.omni.repair_source"),
             left + 10, top + 36, panelWidth - 20, StationUi.PANEL_TEXT);
-        graphics.fill(left + 6, top + 98, left + panelWidth - 6, top + 173, StationUi.PAPER_LIGHT);
+        StationUi.paper(graphics, left + 6, top + 98, panelWidth - 12, 75);
         for (int index = 0; index < 3; index++) {
             String key = new String[]{"xp_floor", "xp_allowance", "material_reserve"}[index];
             StationUi.line(graphics, font, Component.translatable("gui.coppermine.omni." + key),

@@ -4,6 +4,8 @@
 
 **First reproduce the template ID.** At [fc7c0a37](https://github.com/zekenaulty/Coppermine/tree/fc7c0a3786d5832afe7140482720e0cbd153d6a0) the nine starter cottages share one loft ladder. The Astra inn has beds on ladder-served tower floors. The similarly named Astra cottage has a stair flight and no ladder. The issue gives no seed, coordinates or view identifying a particular bad flight. These are static findings for the repair worker. No resident, player or placed-world pass is claimed.
 
+For current placements use the [#606 repair inventory, controls and in-game route checks](../evidence/stairs-606/README.md). The survey and ladder counts below describe the earlier release.
+
 ## From street to floor plan
 
 | Where the building appears | Follow these inputs to their consumer | V · Observed in shipped structures |

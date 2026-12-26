@@ -2,6 +2,7 @@ package dev.zythis.coppermine;
 
 import java.util.Comparator;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
@@ -524,7 +525,7 @@ final class VillageCommissions {
         increment(Copperline.child(data, "Trust"), resident, plan.trust);
         villager.getGossips().add(player.getUUID(), GossipType.MINOR_POSITIVE, Math.min(15, plan.trust));
         VillageIndustry.civicContribution(registry, id, villager, plan.reputation, plan.trust);
-        TradeRanks.add(Copperline.child(Copperline.data(player), plan.skill), project.getInt("Marks"));
+        var guidance = commissionMarks(player, plan.skill, project.getInt("Marks"));
         player.giveExperiencePoints(plan.xp);
         plots.putLongArray(player.getUUID() + "/" + plan.name(), positions);
         registry.setDirty();
@@ -533,7 +534,28 @@ final class VillageCommissions {
         data.remove(PROJECT);
         Copperline.record(player, "village/" + plan.name().toLowerCase(Locale.ROOT));
         boards(player, villager, id);
+        guidance.ifPresent(player::sendSystemMessage);
+        if (plan == VillageBlueprint.GARDEN)
+            Copperline.say(player, "Flax seeds are in the shop. Field finds require Harvesting level 15 and Harvest Discoveries II.");
         return 1;
+    }
+
+    /** Return the hint so the caller can show it after the resident's other offers. */
+    static Optional<Component> commissionMarks(ServerPlayer player, String ledger, int marks) {
+        var trade = Copperline.child(Copperline.data(player), ledger);
+        long before = trade.getLong("Marks");
+        long after = TradeRanks.add(trade, marks);
+        int rank = SkillTrees.tradeRank(after);
+        if (after <= before || (before > 0 && rank == SkillTrees.tradeRank(before))) return Optional.empty();
+        for (var skill : SkillTrees.Skill.values()) {
+            if (!skill.ledger().equals(ledger)) continue;
+            var link = Component.literal("[Open " + skill.title() + " · level " + rank + "/" + SkillTrees.tradeMaxRank() + "]")
+                .withStyle(style -> style.withColor(ChatFormatting.AQUA)
+                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine skills " + skill.id())));
+            return Optional.of(Component.empty().append(link)
+                .append(" Spend marks as Practice XP here. Use Minecraft XP for General perks or shop goods."));
+        }
+        return Optional.empty();
     }
 
     static void increment(CompoundTag values, String key, int amount) {

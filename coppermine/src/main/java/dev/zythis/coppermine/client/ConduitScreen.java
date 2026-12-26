@@ -471,7 +471,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 port.insert&&port.extract?"Both directions":port.insert?"To block":port.extract?"From block":"Off";
             scene.draw(graphics,menu,hover,menu.blockFace<0?heading():FACES[menu.face]+" · "+neighbor+" · "+state,TABS[menu.tab]+" · "+state);
         }
-        if(compactHeader)graphics.fill(x+1,y+2,x+60,y+51,StationUi.PANEL);
+        if(compactHeader)StationUi.panel(graphics,x+1,y+2,59,49);
         StationUi.panel(graphics,x+84,y+43,104,68);
         StationUi.panel(graphics,x+192,y+43,100,68);
         for(var slot:menu.slots)if(slot.isActive())StationUi.slot(graphics,x+slot.x,y+slot.y,flow());
@@ -562,13 +562,11 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         protected void background(GuiGraphics graphics){
             int x=getX(),y=getY(),width=getWidth(),height=getHeight();
-            graphics.fill(x,y,x+width,y+height,active&&isHoveredOrFocused()?StationUi.WARNING:StationUi.EDGE);
-            graphics.fill(x+1,y+1,x+width-1,y+height-1,!active?0xffa29e8c:selected?0xff226559:0xff40544e);
-            if(selected)graphics.fill(x+2,y+height-2,x+width-2,y+height-1,StationUi.WARNING);
+            StationUi.buttonFace(graphics,x,y,width,height,active,isHoveredOrFocused(),selected,false);
         }
         @Override protected void renderWidget(GuiGraphics graphics,int mouseX,int mouseY,float partial){
             background(graphics);
-            int x=getX(),y=getY(),ink=active?StationUi.PANEL_TEXT:StationUi.MUTED;
+            int x=getX(),y=getY(),ink=StationUi.buttonInk(active,selected);
             if(icon==null){
                 var font=Minecraft.getInstance().font;
                 graphics.drawString(font,label,x+(getWidth()-font.width(label))/2,y+5,ink,false);

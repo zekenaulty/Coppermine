@@ -35,7 +35,7 @@ public final class GardenPotScreen extends StationScreen<GardenPotMenu> {
     }
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         stationFrame(g, StationArt.GARDEN);
-        g.fill(leftPos+4,topPos+15,leftPos+imageWidth-4,topPos+109,0xe03d5236);
+        StationUi.panel(g,leftPos+4,topPos+15,imageWidth-8,94);
         int lx=leftPos+GardenPotMenu.LOCK_X-1,ly=topPos+GardenPotMenu.LOCK_Y-1;
         StationUi.ghostSlot(g,lx+1,ly+1);
         for(var slot:menu.slots)StationUi.slot(g,leftPos+slot.x,topPos+slot.y);

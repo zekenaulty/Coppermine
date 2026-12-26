@@ -166,10 +166,10 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
 
         // Outer slate-brass workshop frame & parchment body
         stationFrame(g, StationArt.ASSEMBLY);
-        g.fill(x + 4, y + 4, x + W - 4, y + 19, 0xe0354f48);
+        StationUi.panel(g, x + 4, y + 4, W - 8, 15);
 
         // Target & Progress upper panel
-        g.fill(x + 6, y + 22, x + W - 6, y + 60, 0x90e1d6b9);
+        StationUi.wash(g, x + 6, y + 22, W - 12, 38);
         drawSlotTray(g, x + AssemblyGolemMenu.GHOST_SLOT_X, y + AssemblyGolemMenu.GHOST_SLOT_Y, true);
         ItemStack target = menu.targetStack();
         if (!target.isEmpty()) {
@@ -180,17 +180,16 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
         int barX = x + 38;
         int barY = y + 35;
         int barW = menu.recipeCount() > 1 ? 124 : 160;
-        g.fill(barX - 1, barY - 1, barX + barW + 1, barY + 8, 0xff4b4c40);
         int totalSteps = menu.totalSteps();
         double fraction=totalSteps<=0?0:(menu.completedSteps()*1000.0+menu.stepPermille())/(totalSteps*1000.0);
         StationUi.progress(g,barX,barY,barW,7,fraction,
                 menu.status()==AssemblyGolemEntity.Status.WORKING?StationUi.COPPER:0xff8d7b52);
 
         // Required Ingredients vs Project Table Stock card
-        g.fill(x + 6, y + 63, x + W - 6, y + 123, 0x90ece2c8);
+        StationUi.wash(g, x + 6, y + 63, W - 12, 60);
 
         // Player inventory backing & slots
-        g.fill(x + 38, y + 133, x + 210, y + H - 5, 0xffa69a81);
+        StationUi.well(g, x + 38, y + 133, 172, H - 138);
         for (var slot : menu.slots) {
             drawSlotTray(g, x + slot.x, y + slot.y, false);
         }
