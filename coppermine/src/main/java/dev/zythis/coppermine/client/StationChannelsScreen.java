@@ -65,6 +65,9 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     protected void init() {
         super.init();
         positionStationInventory();
+        // The reactor has no navigation rail. Center the page and worn gear together before
+        // placing any widgets, so the real slots, their backgrounds and JEI agree at 320 px.
+        if (menu.reactor()) leftPos = Math.max(0, (width - imageWidth - 4 - StationPlayerInventoryUi.WIDTH) / 2);
         initStationInventory();
         rail = menu.reactor() ? null : StationNavigation.forStation(leftPos - StationNavigation.WIDTH - StationNavigation.GAP, topPos,
             this::addRenderableWidget, () -> menu.getCarried().isEmpty(), menu.navigation(), this::send);
@@ -413,7 +416,10 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        StationUi.line(g, font, menu.reactor() ? text("reactor.heading") : text("heading"), 7, 6, 155, StationUi.INK);
+        // At minimum scale leave the upper-left toolbar clear of the reactor title.
+        int headingX = menu.reactor() && topPos < 18 ? Math.max(7, StationNavigation.WIDTH - leftPos) : 7;
+        StationUi.line(g, font, menu.reactor() ? text("reactor.heading") : text("heading"),
+                headingX, 6, 162 - headingX, StationUi.INK);
         if (panel()) renderPanelLabels(g);
         else renderWiringLabels(g);
     }
