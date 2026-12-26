@@ -56,7 +56,7 @@ These run locally because CI doesn't cover them, or because they are builds and 
 | Python authoring scripts you changed | That script's own test file, for example `python -m unittest discover -s scripts -p 'village_studio_test.py'`. Needs `scripts/underworks/requirements.txt`; on the owner's workstation only `python` has those packages, and under `py -3` the village tests fail to import `nbtlib`. |
 | A release package | `scripts/guidance.py build` and then `scripts/check_demo_export.py`, as in the [engineering runbook](../../../docs/handoff/engineering.md) |
 
-**The Python tests aren't in CI yet.** The workflow sets up Python but runs only the GameTests; CI changes are coordinated in #264. Until then, running the tests of the scripts you touched is the stated reason. Say so in the pull request's evidence.
+Check the current workflow before a local Python run. It includes skill, work-learning and McBotty tests. Document any missing coverage that requires a local exception in the PR.
 
 ## An approved local GameTest run
 

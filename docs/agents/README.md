@@ -2,6 +2,8 @@
 
 Coppermine is maintained by several coding agents: Claude Code, Codex (Astra) and Antigravity. This folder explains where their shared, repository-level guidance lives and how each provider finds it.
 
+See [work learning](work-learning.md) for per-repository lesson discovery, reconciliation and recovery.
+
 ## Layout
 
 | Path | Scope | Read by |
@@ -25,7 +27,7 @@ A skill holds the procedure: what to run, in what order, what to check and what 
    - every relative link, and every repository path written in backticks or code blocks;
    - that every entry point is current;
    - every lesson in `.agents/learning/records/` against the record rules in [its README](../../.agents/learning/MEMORY.md).
-4. Run `py -3 -m unittest discover -s scripts -p 'agent_skills_test.py'`, which also runs `check` on the real repository. CI doesn't run the Python tests yet, so this is a local run with a stated reason under the policy in [copperline-verify](../../.agents/skills/copperline-verify/SKILL.md).
+4. Run `py -3 -m unittest discover -s scripts -p 'agent_skills_test.py'`, which also runs `check` on the real repository. The PR workflow runs the skill and learning tests. Use [copperline-verify](../../.agents/skills/copperline-verify/SKILL.md) for local exceptions.
 
 A new skill needs:
 
