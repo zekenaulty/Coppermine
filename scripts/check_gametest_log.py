@@ -6,9 +6,9 @@ from pathlib import Path
 
 import production_benchmark as benchmark
 
-# Reviewed main 80065057, Actions 51901790279/job/160466719838. Keep full names including
+# Reviewed #615 (118447ea), Actions 51901955143/job/160467247667. Keep full names including
 # numbered shards. Review both floors when retiring, moving or making tests optional.
-MIN_REQUIRED = 1767
+MIN_REQUIRED = 1777
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
