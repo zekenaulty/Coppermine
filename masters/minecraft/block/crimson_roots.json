@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.805,
+    "dark_intrusion": 0.0046,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "job": "20d4d8b79c0fe052474dc150431d1e2829c854d093f7a8ee0c18ca598af06459",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/crimson_roots from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/crimson_roots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0fb257f72a19a3816f0d2333fe060514d863162b4ce21acc1d4491ddbb25f156",
+  "resource": "minecraft:block/crimson_roots",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/crimson_roots.json",
+      "bb1050e3d6241739eb37ff5f0713cda4fa97ef83aeee26a657e902138d003a17"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crimson_roots.json",
+      "ca8d5e9f73342d06ae1aae8ac858860a27ff9d655d585b5a07844308512f9615"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/crimson_roots.json",
+      "7705cb14a3c501a9e4571578fa4e124982c034917afd7dccc9ccac01e5d7fe55"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/crimson_roots.json",
+      "432fc0fa2fa0db498434e2fb225b917e4aeea478f7109aaf349ea445fe15244b"
+    ]
+  ],
+  "saved": "2026-12-24T13:05:43",
+  "sha256": "36dfe74041602ee069480d2d4aa60100450a4cb7624730e866599c9ce3c53d10",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/crimson_roots",
+  "tint": false,
+  "wrap": false
+}

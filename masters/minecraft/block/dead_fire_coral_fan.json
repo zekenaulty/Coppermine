@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.915,
+    "dark_intrusion": 0.0008,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "job": "23751d83fdaf32899501e674af9e934a640943b23cd9ffa36d413d186f77c5de",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/dead_fire_coral_fan from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dead_fire_coral_fan",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "3026bf3db7697caa4f39ed832b5e8c4bf00a63ad64063baaf0405944ea40f251",
+  "resource": "minecraft:block/dead_fire_coral_fan",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dead_fire_coral_fan.json",
+      "d3fb2c7c73ec913f082eea78a03a6f900b134b6637608e960eb0dff09d2c8d6a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dead_fire_coral_fan.json",
+      "d126acfff6296cf6b917a4aca76003fe4de3938d63b43ca57807d67dddf32e20"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dead_fire_coral_fan.json",
+      "4cd1a5db938039daf0a28405ef04b884197d34584c41a6ffd68cc3acdeb160df"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dead_fire_coral_fan.json",
+      "5ba3f27ea4767ce2227c6d1962e51e4655607e2d70242e78b2302ad70e07b3be"
+    ]
+  ],
+  "saved": "2026-12-24T13:20:18",
+  "sha256": "f95614d6d4b450d8b67ea1bad20eb62676881fef415b7af51eb905693774f1af",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/dead_fire_coral_fan",
+  "tint": false,
+  "wrap": false
+}

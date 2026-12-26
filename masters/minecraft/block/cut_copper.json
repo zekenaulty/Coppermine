@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "fe7adf45ade9973a25d6a447d56b38e8c1f4286a4fc1ee8b9bfc58e5fd71eeb6",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3d1dc58f54a50fc9a9b6ffb121c4df7ff4009fcb1db39386cc2dbcfb9333cd49",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cut_copper from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cut_copper",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "995bfe8fe407568868d760ae336933fc72af4d6fbb95ee9f712f31a81ab1b9f2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/cut_copper",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cut_copper.json",
+      "b4485c60997ec699997f4ea9a99007c0ffc6b1f71fe4450cba8a96f872125307"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cut_copper.json",
+      "ebc8958210a72d1db9af218c9e788b4a829c4bcde7991fed698d0d5c9f56f119"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cut_copper.json",
+      "cfa9100c29c73fdd7783774acc2b1d83ce913bbec511b592006179b7cb9f4f2d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cut_copper.json",
+      "44baf30aee3a01b1ff420135058e8089214e41f7f65c10907e26e5e83fe7e85b"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:33",
+  "sha256": "338abfb2367143826c5dd02571dc32a3672e0c94cf12db3f8f6d6f8c1d7e9074",
+  "sheet": "minecraft-block-architecture.metal-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cut_copper",
+  "tint": false,
+  "wrap": false
+}

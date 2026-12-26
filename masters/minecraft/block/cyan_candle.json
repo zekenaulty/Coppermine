@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "7b64e52859be1674c26351dcc2f365d4365de8bb112f1d4cb4cf19652108e84a",
+  "checks": {
+    "dark_intrusion": 0.025,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "20b8b162056302428fb44153e6bd2354884cd16e0abcb8946a555351d130141b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cyan_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cyan_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "5458ddf4700db86caa8c120f08d284dade682c9d14c71dabb9532e3651843d63",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/cyan_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cyan_candle.json",
+      "350f46e38409aa07948b0ecc37197974aae9899788b961d830c758ad305afbc4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cyan_candle.json",
+      "dcfbe043258933b8ec734ff922d2d3193e7327f9d0cbb7d5e21f26e6d2bc732e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cyan_candle.json",
+      "5a49f3c2641793c33cfbca231efeb737f62ef9105dc4cacd3ebb635f8e7f2268"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cyan_candle.json",
+      "8885662a15c71e8a37621f415644c3cc5c05ed6ae74f02ffc97b934387371c74"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:00",
+  "sha256": "e87bc85da4621e5cdaa11fab970fdb217b15ec9ef74e37dec6e4feb89fd5fe0d",
+  "sheet": "minecraft-block-architecture.lighting-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cyan_candle",
+  "tint": false,
+  "wrap": false
+}

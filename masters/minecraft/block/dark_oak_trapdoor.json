@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0028,
+    "grid": 0.87,
+    "magenta": 0.0
+  },
+  "job": "8f4f206801a93a91523f96097a2c7872a232bc1d752776b62d6933982c62a1b3",
+  "kind": "layout",
+  "layout": "own guide planks",
+  "object": "minecraft:block/dark_oak_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "55d8983ca3d78293aef01e4288c8ec58aa2d753318d8be94d9920e242b907cee",
+  "resource": "minecraft:block/dark_oak_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#layout",
+      "283e30bcb16b89f3804edf4a012ace948796037d4b8e248b46af2ae82a48409b"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dark_oak_trapdoor.json",
+      "84cdc05f63dc716bebaaff56ffde7eb864affb79bbab065a9b0b4653331b86d7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dark_oak_trapdoor.json",
+      "187d1ee67225a5a90c9730ed24fd17afab85a6deb086486234cfdb7068192181"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dark_oak_trapdoor.json",
+      "31b7cb608644369085ef33882b8e61241c7ebb1653299bf006f41bf55232c1a0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dark_oak_trapdoor.json",
+      "7432b48ad30592c8e609dbcda42f3cf634e0e15fc3a02510f20378176422970c"
+    ]
+  ],
+  "saved": "2026-12-24T13:10:25",
+  "sha256": "2acb2316c1649f54cdcbab44462e690453d2d6609157321923d711bc3d448fd5",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dark_oak_trapdoor",
+  "tint": false,
+  "wrap": true
+}

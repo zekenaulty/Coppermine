@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "job": "505911bf013cec6536b7deb18e417753b829be7cddb8f581977a24743d0633e1",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dark_oak_log_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dark_oak_log",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f612780ecd51039401896fd5aeeb2c804236720a3cd4e5b04a2511f2b4ce7935",
+  "resource": "minecraft:block/dark_oak_log_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/flora.wood.json",
+      "b01f1b0eadca96dbadcb371bb79218aa172bf9a9924ff0e68200b55725d308ea"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dark_oak_log.json",
+      "3689d4a9a5537cf116a02bb9074fe8569da2046f7cca1781c9271b8300bda603"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dark_oak_log.json",
+      "5a195def6762c6dfaef61cc6d27c6c5a9121e83e337aab26ac994bdebac4166e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dark_oak_log.json",
+      "f77e58e175a20d8eda37547cab97c05141567f64a2df0f545ecd2febbb73287d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dark_oak_log.json",
+      "0c734ddc1da383cb2f18ab66da1da78111734405d5ee6e780b1da9b51480dbd3"
+    ]
+  ],
+  "saved": "2026-12-24T13:08:57",
+  "sha256": "df745e9c46687543effcc47ad5632c42dbb82f2ce3c6c11b5339f2651e6b3507",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dark_oak_log_top",
+  "tint": false,
+  "wrap": false
+}

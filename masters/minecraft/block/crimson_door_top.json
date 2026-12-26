@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0045,
+    "grid": 0.59,
+    "magenta": 0.0
+  },
+  "job": "5b7bbdf8644bc82a2094165abb3e1a045c4baae56168a1f855fc10a97dc62839",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/crimson_door_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/crimson_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a91f53cd909c1ec801a4101e430af482d44f73356196a408b0e3a51038fcd473",
+  "resource": "minecraft:block/crimson_door_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/crimson_door.json",
+      "f2f153222e67e8a15fcf5e7036f76c5418414be7eec959bce6384553f8c61ddc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crimson_door.json",
+      "d1b67c34bbdce89e78c83474d0be2ca278d5c9ada9eb45f0184d7e83f5b97cfa"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crimson_door.json",
+      "1290f9b0ddd6f88296c2517954169427fcd551bef4edd129a3f3d9bff3dae3c3"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/crimson_door.json",
+      "9db0611d19abc1a5235faff07a8de92af4c60684875c90336a8d360c314b151b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/crimson_door.json",
+      "287c5999e06916835dcc5973181ef575138f79d4f586ce71a3310eadcb6f24e8"
+    ]
+  ],
+  "saved": "2026-12-24T13:02:43",
+  "sha256": "a3378e22153a98a86ff334aa6e997891264f72b1ee857fd26d9e423be135fb8d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/crimson_door_top",
+  "tint": false,
+  "wrap": false
+}

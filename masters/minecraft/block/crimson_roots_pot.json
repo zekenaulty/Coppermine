@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.238,
+    "dark_intrusion": 0.0123,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "job": "76d876b86c23ad19d31e6d119fbcfa6810b28777da2b42e6b80cd813bae57a59",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/crimson_roots_pot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/crimson_roots_pot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "9856243401eab5257c61fcea78fc5686946f3dec6f4855157f1bb39b889f68a2",
+  "resource": "minecraft:block/crimson_roots_pot",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/crimson_roots_pot.json",
+      "699efc7ae119c8c044a6384b693d95499bcb662ee85feba9d14334ab638d417b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crimson_roots_pot.json",
+      "88edc8a84fcd64eb711d90d14cf6610c3afc169e6044bfb38a7f23d50c9d9148"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/crimson_roots_pot.json",
+      "c8106f8867f98d6a18eb5adc104d79eacaed9846533964b0fa2952b546a92109"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/crimson_roots_pot.json",
+      "f2e855105fd439c85da2030dc65fa4ad686a43c47b12b051b430d5ceee90a506"
+    ]
+  ],
+  "saved": "2026-12-24T13:07:08",
+  "sha256": "2897fb61ddc5efd6935b6e2f333018eb09c99f69c02a37304465681a0a701052",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/crimson_roots_pot",
+  "tint": false,
+  "wrap": false
+}

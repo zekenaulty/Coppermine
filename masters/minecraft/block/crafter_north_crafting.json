@@ -1,0 +1,106 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "ecefc1e436e60b4ee12d0712d7d857193c6ed9ebc5c4c3bfc7c147bdd18f8c15",
+  "checks": {
+    "dark_intrusion": 0.006,
+    "grid": 1.32,
+    "magenta": 0.0022
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fab4fcda84d172d7fa314abb0e9ae49d17d822ec8633b72eeeb65d79fab995e2",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/crafter_north_crafting from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/crafter",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f4bb136df65860828e01a5e7e60d703dd9ab29623e91c8e4bfd75355509fc1f2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/crafter_north_crafting",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/crafter.json",
+      "304f0f604ef62cdf01a3a86766d38f517bab41324b44447ec11e304d1afc9683"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crafter.json",
+      "25a3fe86f790afacaec7c8984fc51a2e8a6830fd3879b9d9c5be04588502ebe6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/crafter.json",
+      "9f19ec884aa891ed58af0aa1f1ef1e2029982eb2ff721aa4121394bcaafac22c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/crafter.json",
+      "4f7a62ab13dad157ab834714cba0042e8d5e1e13b8043c4c99243de810ee42f7"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:43",
+  "sha256": "7295c0f88e85bdd950fa22e4a97197c13a4f97091c924f78f39af1b7af846de2",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/crafter_north_crafting",
+  "tint": false,
+  "wrap": false
+}

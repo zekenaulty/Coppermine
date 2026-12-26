@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0061,
+    "grid": 1.48,
+    "magenta": 0.0
+  },
+  "job": "e7bdd42fe82faa834a8d6de0bc5f639eaf269f9d9d6a60eaef9e8fe8109c21b6",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/crimson_trapdoor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/crimson_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1dbeeaa19bda78c07197a22589ae0eefa8ca4b8797fa71a7c73a24f4a7f07484",
+  "resource": "minecraft:block/crimson_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/crimson_trapdoor.json",
+      "63bea9e692c51b2678f44a002091553aa2a06471a624507c269a52186f80efa8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/crimson_trapdoor.json",
+      "59bf22a332c6c54d19057495ceb16b245a271e79b8759b72c6e550d333105880"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/crimson_trapdoor.json",
+      "b65b512fd9892a69612c3261f16786ab82b038d274c15a68e45420c06aa5ae2f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/crimson_trapdoor.json",
+      "18d049ba30bb932fb4f15720d16e1a6093a878b4c45cc8c2c23e6b023e892d12"
+    ]
+  ],
+  "saved": "2026-12-24T13:07:10",
+  "sha256": "4b567f325e0eade99570f152062cdb657227f9101104219cf10772fbba9e58b2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/crimson_trapdoor",
+  "tint": false,
+  "wrap": false
+}

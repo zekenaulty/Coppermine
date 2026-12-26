@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "2bf0e4d5871e7a560a88d3294e22a3daa77a0a789c64ed65b1e354ad5717cebc",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.93,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "8eb0697a599279b6025b6cc089555de561e56268fd15d83f5f6a2820969c8e18",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dead_brain_coral_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dead_brain_coral_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d0cd98303383f54beef861090e82283629322fa5f797d613d9d35fcd5fe625f0",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/dead_brain_coral_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.blocks.json",
+      "89fa0c4ce0cfc4144418614e37bde1e14ca9a168a49a7ceec01ccc1573f84435"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dead_brain_coral_block.json",
+      "c03047aa8bf4d5fda1f457d9569d627bc3766d1197f5c298d0a24586a62c171b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dead_brain_coral_block.json",
+      "6a8935c97f42330ada0d0ee7cc1eb2d8fbac7ae708ddb78d194a80fbf71e6c48"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dead_brain_coral_block.json",
+      "ac824237dab21b4f46df388498efe78cb3744d926b5cb4510e3f786ea1fcfdc2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dead_brain_coral_block.json",
+      "a4c1dce37825e684d8a372b1ecc5905c8198a6be8a33e851649e7b02be104377"
+    ]
+  ],
+  "saved": "2026-12-23T17:19:09",
+  "sha256": "dc0bb58d43bb094ce407b6c4c2bf4f28640b6a33c7176d614be5d41089868289",
+  "sheet": "minecraft-block-flora.blocks-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dead_brain_coral_block",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.21,
+    "magenta": 0.0
+  },
+  "job": "5a6a93e2ab2269a7ad067e07d074ba5e582fe587983140103640afa44a2cc4b1",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/cut_sandstone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/cut_sandstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "73b992077c2179ef2d0c97621c8bb9802cd7f09ae4f7ce2a1e4eda357642339d",
+  "resource": "minecraft:block/cut_sandstone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/cut_sandstone.json",
+      "49c6f34b53adc55b974e59804aaa4e1456a9a26fd89fa8890a2c47dd2a70b254"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/cut_sandstone.json",
+      "76b84c4e44f1fcb21ba0b7c1d97b7e32e263a0c50c79751351188c8b057c50f6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/cut_sandstone.json",
+      "255f844604002c7e8bfeb660bef71d6d82bea46ea24291aa34190a19398b471b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/cut_sandstone.json",
+      "e6320467ff6a49129da22494a92284d431ac5854fcac636a8fa5c1c2297e85c8"
+    ]
+  ],
+  "saved": "2026-12-24T13:07:17",
+  "sha256": "d74921f2e041e702b87af298047a741f841b5f5e2cdb1f31fdcad336c4e8c78d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/cut_sandstone",
+  "tint": false,
+  "wrap": false
+}
