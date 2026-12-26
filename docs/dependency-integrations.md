@@ -2,7 +2,7 @@
 
 > **Policy (#393 owner decision):** Retain the full curated dependency stack — including Create, Curios, the FTB mods, JEI, Inventory Tweaks ReFoxed, Jade, and Lootr. The research and minimal server boots recorded here are **diagnostic evidence only**. No dependency removal, standalone conversion, belt replacement, or no-Create implementation is authorized. **JourneyMap** (#394) is installed as an addition alongside FTB Chunks and FTB Teams, not as a replacement.
 
-This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md).
+This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
 ## Audited Revision & Provenance
 
