@@ -6,9 +6,9 @@ from pathlib import Path
 
 import production_benchmark as benchmark
 
-# Reviewed main ec83a292, Actions 51898543956/job/160456322462. Keep full names including
+# Reviewed main 80065057, Actions 51901790279/job/160466719838. Keep full names including
 # numbered shards. Review both floors when retiring, moving or making tests optional.
-MIN_REQUIRED = 1722
+MIN_REQUIRED = 1767
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (
@@ -33,7 +33,7 @@ def check(lines):
                 match = BATCH.fullmatch(message)
                 if not match or int(match[2]) == 0:
                     raise ValueError(f"Malformed GameTest batch: {message}")
-                # A repeat can run a subset (defaultBatch:0 runs 50, then 1 on ec83a292).
+                # A repeat can run a subset (defaultBatch:0 runs 50, then 1 on 80065057).
                 name = match[1]
                 sizes[name] = max(sizes.get(name, 0), int(match[2]))
             if prefix.endswith(benchmark.LOGGER) and message.startswith(benchmark.MARKER):
