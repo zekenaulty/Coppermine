@@ -3,6 +3,7 @@ package dev.zythis.coppermine.client;
 import dev.zythis.coppermine.ProjectTableMenu;
 import dev.zythis.coppermine.ProjectTableEntity.PortMode;
 import dev.zythis.coppermine.IntegrationPlan;
+import dev.zythis.coppermine.mixin.client.SupplyDragAccess;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -37,6 +38,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private int hiddenByFilters;
     private Button resetSides, take, request;
     private StationNavigation capabilities;
+    private ProjectTableMenu.DragPreview dragPreview;
     @Override protected StationNavigation navigation() { return capabilities; }
     private MachineItemSidePanel<PortMode> sideEditor;
     private StationNeighbourView neighbours;
@@ -496,15 +498,44 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         return Component.translatableWithFallback(KEY+"hint."+key,fallback);
     }
     @Override protected void renderSlotContents(GuiGraphics g,ItemStack stack,Slot slot,String vanillaCount){
-        if(!ProjectTableMenu.isDrawerSlot(slot)||stack.isEmpty()){super.renderSlotContents(g,stack,slot,vanillaCount);return;}
-        int n=ProjectTableMenu.storedCount(slot);
-        String text=n<100_000?Integer.toString(n):n<10_000_000?(n/1000)+"k":n<1_000_000_000?(n/1_000_000)+"M":(n/1_000_000_000)+"G";
-        if(n<=99){super.renderSlotContents(g,stack,slot,n>1?text:"");return;}
-        // Preserve the native durability bar, foil and cooldown. Fit every digit inside this cell.
-        super.renderSlotContents(g,stack,slot,"");
-        float scale=Math.min(1f,16f/font.width(text));
-        var pose=g.pose();pose.pushPose();pose.translate(slot.x+16,slot.y+16,220);pose.scale(scale,scale,1);
-        g.drawString(font,text,-font.width(text),-8,0xffffffff,true);pose.popPose();
+        Integer projected=dragPreview==null?null:dragPreview.totals().get(slot);
+        if(projected!=null){
+            // Keep vanilla's selection highlight, but draw a stack only where it would land.
+            if(projected==0)return;
+            var cursor=menu.getCarried();
+            if(ProjectTableMenu.isDrawerSlot(slot)||isPersonalBeltSlot(slot)){
+                stack=cursor.copyWithCount(Math.min(projected,cursor.getMaxStackSize()));
+                renderStoredStack(g,stack,slot,projected);
+                return;
+            }
+            // Preserve vanilla's yellow count on capped ordinary slots.
+            if(stack.getCount()!=projected){
+                stack=cursor.copyWithCount(projected);
+                vanillaCount=null;
+            }
+        }
+        if(ProjectTableMenu.isDrawerSlot(slot)&&!stack.isEmpty())
+            renderStoredStack(g,stack,slot,ProjectTableMenu.storedCount(slot));
+        else super.renderSlotContents(g,stack,slot,vanillaCount);
+    }
+
+    private void renderWorkbench(GuiGraphics g,int mouseX,int mouseY,float partialTick){
+        if(isQuickCrafting&&quickCraftSlots.size()>1){
+            var access=(SupplyDragAccess)(Object)this;
+            dragPreview=menu.previewDrag(quickCraftSlots,access.coppermine$dragKind());
+            if(dragPreview!=null){
+                int original=access.coppermine$dragRemainder();
+                try{
+                    access.coppermine$dragRemainder(dragPreview.remainder());
+                    super.render(g,mouseX,mouseY,partialTick);
+                }finally{
+                    access.coppermine$dragRemainder(original);
+                    dragPreview=null;
+                }
+                return;
+            }
+        }
+        super.render(g,mouseX,mouseY,partialTick);
     }
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
@@ -518,7 +549,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         findControls();
         request.visible=!showingSides&&!covered&&menu.requestable();
         request.active=menu.getCarried().isEmpty();
-        super.render(g, mouseX, mouseY, partialTick);
+        renderWorkbench(g,mouseX,mouseY,partialTick);
         renderTooltip(g, mouseX, mouseY);
         if(menu.showingSides()){
             var tip=neighbours.tooltip(mouseX,mouseY);

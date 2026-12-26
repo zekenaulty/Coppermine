@@ -61,6 +61,89 @@ public final class StationPlayerInventoryGameTests {
         menu.clicked(-999,AbstractContainerMenu.getQuickcraftMask(2,kind),ClickType.QUICK_CRAFT,player);
     }
 
+    /** Use exactly the same ordered selection for the held frame and the native release packets. */
+    private static ProjectTableMenu.DragPreview previewAndRelease(GameTestHelper h,ServerPlayer p,
+            ProjectTableMenu menu,int kind,Slot... cells){
+        var selection=new java.util.LinkedHashSet<>(List.of(cells));
+        var held=menu.getCarried().copy();
+        var preview=menu.previewDrag(selection,kind);
+        h.assertTrue(preview!=null&&ItemStack.matches(held,menu.getCarried()),"preview spent or replaced the cursor");
+        beginDrag(p,menu,kind,selection.stream().mapToInt(cell->cell.index).toArray());
+        release(p,menu,kind);
+        h.assertTrue(ItemStack.matches(menu.getCarried(),held.copyWithCount(preview.remainder())),"wrong drag remainder");
+        for(var entry:preview.totals().entrySet()){
+            var cell=entry.getKey();
+            int actual=ProjectTableMenu.isDrawerSlot(cell)?ProjectTableMenu.storedCount(cell)
+                    :menu.playerInventory().isBeltSlot(cell)?menu.playerInventory().beltCount(cell):cell.getItem().getCount();
+            h.assertTrue(actual==entry.getValue()&&(actual==0||ItemStack.isSameItemSameComponents(held,cell.getItem())),
+                    "preview disagreed with release at slot "+cell.index);
+        }
+        return preview;
+    }
+
+    @GameTest(template="test_room")
+    public static void supplyDragPreviewUsesPacketOrderExistingGroupsAndExactComponents(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var m=b.open(b.p);
+        var a=m.getSlot(10);var c=m.getSlot(12);var d=m.getSlot(13);
+        var sand=new ItemStack(Items.SAND,11);
+        m.setCarried(sand.copy());
+        h.assertTrue(m.previewDrag(java.util.Set.of(a),0)==null&&m.previewDrag(java.util.Set.of(a,c),2)==null
+                &&m.previewDrag(java.util.Set.of(m.getSlot(37),m.getSlot(38)),0)==null,
+                "single, creative or ordinary-only gesture stopped using vanilla");
+        var left=previewAndRelease(h,b.p,m,0,c,a,d);
+        h.assertTrue(left.totals().equals(java.util.Map.of(c,11,a,0,d,0))&&left.remainder()==0,
+                "eleven sand should land together in the first reported cell");
+        m.setCarried(sand.copy());
+        var right=previewAndRelease(h,b.p,m,1,a,d,m.getSlot(11));
+        h.assertTrue(right.totals().get(c)==14&&right.remainder()==8,"existing group missed three right-drag shares");
+        m.setCarried(ProjectTableGameTests.marked(Items.SAND,"Marked",11));
+        var named=previewAndRelease(h,b.p,m,0,d,a);
+        h.assertTrue(named.totals().get(d)==11&&m.drawerTotal(2)==14,"named sand merged into the plain group");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void supplyDragPreviewLeavesRejectedSharesOnTheCursor(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var m=b.open(b.p);
+        var a=m.getSlot(10);var c=m.getSlot(11);var hotbar=m.getSlot(65);
+        hotbar.set(new ItemStack(Items.SAND,62));
+        m.setCarried(new ItemStack(Items.SAND,11));
+        var mixed=previewAndRelease(h,b.p,m,0,a,hotbar,c);
+        h.assertTrue(mixed.totals().equals(java.util.Map.of(a,6,c,0,hotbar,64))&&mixed.remainder()==3,
+                "mixed drag should leave two rounding units and one rejected hotbar unit");
+        int cap=m.capacityFor(new ItemStack(Items.SAND));
+        var fill=new ItemStack(Items.SAND,cap-8);
+        while(!fill.isEmpty()){
+            var part=fill.split(Math.min(64,fill.getCount()));
+            h.assertTrue(a.safeInsert(part).isEmpty(),"fixture could not fill the supply group");
+        }
+        var partial=previewAndRelease(h,b.p,m,0,c,m.getSlot(12));
+        h.assertTrue(partial.totals().get(a)==cap&&partial.remainder()==1,"partial supply group lost overflow");
+        h.assertTrue(m.previewDrag(java.util.Set.of(a,c),1)==null,"stale selection exceeded the carried stack");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void supplyDragPreviewKeepsOverflowAndSeparateMixedShares(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p,2);
+        var data=BeltContent.read(belt);data.putInt("Depth",1);BeltContent.write(belt,data);
+        int cap=(ProjectTableEntity.BASE_STACKS+1)*64;
+        stock(p,belt,28,new ItemStack(Items.SAND,cap-2));
+        var m=b.open(p);var panel=m.playerInventory();choose(h,p,m,StationPlayerInventory.BELT);
+        var first=panel.beltSlot(0);var second=panel.beltSlot(1);var existing=panel.beltSlot(28);
+        m.setCarried(new ItemStack(Items.SAND,11));
+        var partial=previewAndRelease(h,p,m,0,first,second);
+        h.assertTrue(partial.totals().get(existing)==cap&&partial.remainder()==9,"hidden matching group or Belt depth ignored");
+        var full=previewAndRelease(h,p,m,1,second,first);
+        h.assertTrue(full.remainder()==9&&count(p,belt,Items.SAND)==cap,"full matching group spilled into another cell");
+        var upper=m.getSlot(10);var grid=m.getSlot(1);
+        m.setCarried(new ItemStack(Items.DIRT,11));
+        var mixed=previewAndRelease(h,p,m,0,second,grid,upper,first);
+        h.assertTrue(mixed.totals().equals(java.util.Map.of(second,4,first,0,grid,2,upper,2))
+                &&mixed.remainder()==3,"ordinary, Belt and supply targets must share one cursor");
+        h.succeed();
+    }
+
     @GameTest(template="test_room")
     public static void lowerBeltDragPaysPerDistinctCellAndReturnsTheCursorOnClose(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p,1);
