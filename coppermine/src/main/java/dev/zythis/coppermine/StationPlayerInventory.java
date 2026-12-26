@@ -343,42 +343,6 @@ public final class StationPlayerInventory {
         return action>=INVENTORY&&action<=INSERT_BELT||action<=BELT_PAGE&&action>BELT_PAGE-ProjectTableEntity.maxPages()
                 ||moveRequest(action);
     }
-    public boolean click(Player player,int action){
-        if(!handlesAction(action)||!active(player))return false;
-        if(moveRequest(action))return moveInventory(action);
-        if(action==INSERT_BELT){
-            // Resolve the displayed target before refresh can reset a swapped personal belt tab.
-            var target=insertIntoHost()?hostBelt.get():checkedBelt();
-            var carried=menu.getCarried();
-            if(target.isEmpty()||!target.is(BeltContent.BELT.get())||carried.isEmpty())return false;
-            boolean moved=BeltContent.canStore(owner,carried)&&moveToBelt(target,carried);
-            StationNotice.leftOver(owner,carried);
-            if(moved)menu.broadcastChanges();
-            return moved;
-        }
-        refresh();
-        if(action==INVENTORY){state.set(MODE,0);menu.broadcastChanges();return true;}
-        var belt=checkedBelt();if(belt.isEmpty())return false;
-        if(action==BELT){
-            if(!beltTabAvailable())return false;
-            state.set(MODE,1);menu.broadcastChanges();return true;
-        }
-        if(!showingBelt()||!menu.getCarried().isEmpty())return false;
-        if(action<=BELT_PAGE){
-            int page=BELT_PAGE-action;
-            if(page>=beltPages())return false;
-            state.set(SELECTED,page);menu.broadcastChanges();return true;
-        }
-        if(action==BELT_PREVIOUS||action==BELT_NEXT){
-            int next=beltPage()+(action==BELT_PREVIOUS?-1:1);
-            if(next<0||next>=beltPages())return false;
-            state.set(SELECTED,next);menu.broadcastChanges();return true;
-        }
-        if(beltPages()==0)return false;
-        var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
-        drawer=drawer.sorted(action==BELT_SORT_NAME?ProjectDrawerSort.BY_NAME:ProjectDrawerSort.BY_ID,action==BELT_SORT_COUNT);
-        BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());state.set(SELECTED,0);menu.broadcastChanges();return true;
-    }
 
     private record Deposit(Slot slot, ItemStack original, ItemStack remainder) {}
 
@@ -436,6 +400,43 @@ public final class StationPlayerInventory {
         menu.broadcastChanges();
         StationNotice.send(owner, remaining ? StationNotice.Kind.MOVE_PARTIAL : StationNotice.Kind.MOVE_DONE);
         return true;
+    }
+
+    public boolean click(Player player,int action){
+        if(!handlesAction(action)||!active(player))return false;
+        if(moveRequest(action))return moveInventory(action);
+        if(action==INSERT_BELT){
+            // Resolve the displayed target before refresh can reset a swapped personal belt tab.
+            var target=insertIntoHost()?hostBelt.get():checkedBelt();
+            var carried=menu.getCarried();
+            if(target.isEmpty()||!target.is(BeltContent.BELT.get())||carried.isEmpty())return false;
+            boolean moved=BeltContent.canStore(owner,carried)&&moveToBelt(target,carried);
+            StationNotice.leftOver(owner,carried);
+            if(moved)menu.broadcastChanges();
+            return moved;
+        }
+        refresh();
+        if(action==INVENTORY){state.set(MODE,0);menu.broadcastChanges();return true;}
+        var belt=checkedBelt();if(belt.isEmpty())return false;
+        if(action==BELT){
+            if(!beltTabAvailable())return false;
+            state.set(MODE,1);menu.broadcastChanges();return true;
+        }
+        if(!showingBelt()||!menu.getCarried().isEmpty())return false;
+        if(action<=BELT_PAGE){
+            int page=BELT_PAGE-action;
+            if(page>=beltPages())return false;
+            state.set(SELECTED,page);menu.broadcastChanges();return true;
+        }
+        if(action==BELT_PREVIOUS||action==BELT_NEXT){
+            int next=beltPage()+(action==BELT_PREVIOUS?-1:1);
+            if(next<0||next>=beltPages())return false;
+            state.set(SELECTED,next);menu.broadcastChanges();return true;
+        }
+        if(beltPages()==0)return false;
+        var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+        drawer=drawer.sorted(action==BELT_SORT_NAME?ProjectDrawerSort.BY_NAME:ProjectDrawerSort.BY_ID,action==BELT_SORT_COUNT);
+        BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());state.set(SELECTED,0);menu.broadcastChanges();return true;
     }
 
     private final class BeltSlot extends Slot {
