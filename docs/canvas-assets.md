@@ -189,11 +189,17 @@ put the rule on that copy's full path:
    Copy-Item "C:\Program Files\Git\mingw64\libexec\git-core\git-remote-https.exe" D:\Copperline\canvas-uploader\git-remote-canvasup.exe
    ```
 
-2. In the PowerShell window that will run the upload, put that folder first on the path for this window only.
-   Then name the remote with the helper's prefix:
+2. In the PowerShell window that will run the upload, put that folder first on the path for this window only, and
+   point Git at its system config. Git for Windows finds that config relative to the running program, so the copy
+   would otherwise miss it, and with it `credential.helper manager`: pushes then fail asking for a username (exit 5;
+   found Dec 26, read-only checks had passed). Then name the remote with the helper's prefix:
 
    ```powershell
    $env:PATH = "D:\Copperline\canvas-uploader;$env:PATH"
+   ```
+
+   ```powershell
+   $env:GIT_CONFIG_SYSTEM = "C:\Program Files\Git\etc\gitconfig"
    ```
 
    ```powershell
@@ -201,7 +207,8 @@ put the rule on that copy's full path:
    ```
 
    Git runs `git-remote-canvasup` for a `canvasup::` URL and sends through the copy. Everything else is unchanged,
-   including Git Credential Manager and the checks. Tested Dec 26, read-only: `git ls-remote` through the copy works.
+   including Git Credential Manager and the checks. Tested Dec 26: `git ls-remote` and an authenticated
+   `git push --dry-run` through the copy work.
 
 3. In an **administrator** PowerShell, add the rule. `ActiveStore` keeps it out of the saved policies, so a reboot
    removes it. Write the rate as a plain number: PowerShell's `1MB` means 1,048,576.
