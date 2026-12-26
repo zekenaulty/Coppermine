@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
@@ -73,6 +74,30 @@ public final class CompanionContent {
                 player.getBoundingBox().inflate(10), golem -> golem.assists(player));
         if (companions.isEmpty()) return;
         for (var drop : event.getDrops()) drop.getPersistentData().putUUID(CompanionGolem.ASSIST_DROP, player.getUUID());
+    }
+
+    // Create's ItemUseOverrides turns the crank at NORMAL, before OmniTool.onItemUseFirst can assign it.
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    static void linkHandCrank(PlayerInteractEvent.RightClickBlock event) {
+        var player = event.getEntity();
+        var pos = event.getPos();
+        if (!player.isShiftKeyDown() || !OmniTool.is(event.getItemStack()) || player.isSpectator()
+                || OmniWrench.ctrlDown(player) || !event.getLevel().isLoaded(pos)
+                || !AllBlocks.HAND_CRANK.has(event.getLevel().getBlockState(pos))) return;
+
+        // Only the server knows the selection. Suppress a predicted reverse, but let Create
+        // handle an ordinary unselected turn on the server.
+        if (player instanceof ServerPlayer owner && CompanionWork.selected(owner) == null) return;
+        var result = InteractionResult.FAIL;
+        if (event.getUseBlock() != TriState.FALSE && event.getUseItem() != TriState.FALSE) {
+            if (event.getLevel().isClientSide) result = InteractionResult.SUCCESS;
+            // Check interaction here as well as the separate edit permission checked by assign.
+            else if (player instanceof ServerPlayer owner && owner.canInteractWithBlock(pos, 0)
+                    && Copperline.canUse(owner, pos, event.getHand()))
+                result = CompanionWork.assign(new UseOnContext(owner, event.getHand(), event.getHitVec()));
+        }
+        event.setCancellationResult(result);
+        event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
