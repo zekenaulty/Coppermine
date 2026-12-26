@@ -1,8 +1,8 @@
 {
   "name": "Create: Coppermine",
   "version": "0.41.0",
-  "commit": "45139df54785db2f253344c72a5ec3606079ba76",
-  "committed": "2026-12-25T20:00:08-06:00",
+  "commit": "faf8c90b5eb44a231a81896c856ff6890c1be552",
+  "committed": "2026-12-25T20:37:55-06:00",
   "sha256": "fb8f5692b20c29a74762dbab7993ceac640ee3cd2be23bc5899e501ba6af4efa",
   "size": 11231083,
   "minecraft": "1.21.1",
