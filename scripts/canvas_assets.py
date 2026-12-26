@@ -58,9 +58,20 @@ RATE_MBPS = 1.5
 RETRIES = 5
 BACKOFF = (30, 60, 120, 300, 600)
 CONFIG_FILES = ("derived.json", "recolored.json", "states.json")
-# Font file -> (family, the licence text file expected beside --ofl-dir).
-FONTS = {"ZillaSlab-Bold.ttf": ("Zilla Slab", "ZillaSlab-OFL.txt"),
-         "NotoSerif-Bold.ttf": ("Noto Serif", "NotoSerif-OFL.txt")}
+# Font file -> (family, the licence text file expected in --licence-dir, the licence its name table must declare,
+# where this copy comes from). Both are the copies Windows installs, sent as installed: checked Dec 26 against their
+# upstream releases' tables (#584).
+FONTS = {"ZillaSlab-Bold.ttf": ("Zilla Slab", "ZillaSlab-OFL.txt", "ofl",
+                                "as Windows installs it: a glyph subset of Mozilla's v1.002 release, whose hinting "
+                                "and OS/2 tables it shares"),
+         "NotoSerif-Bold.ttf": ("Noto Serif", "NotoSerif-LICENSE.txt", "apache-2.0",
+                                "as Windows installs it: Google's, older than the builds in Google's public Git "
+                                "history, whose hinting tables it shares")}
+# Licence -> (its name, words its text must hold, lowercased, and words a font's name table declares it by).
+LICENCES = {"ofl": ("the SIL Open Font License 1.1", ("sil open font license version 1.1",),
+                    ("open font license", "openfontlicense.org", "scripts.sil.org/ofl")),
+            "apache-2.0": ("the Apache License 2.0", ("apache license", "version 2.0", "terms and conditions"),
+                           ("apache.org/licenses/license-2.0", "apache license, version 2.0"))}
 EXCLUDED_FOLDERS = {
     "jobs": "raw model output, requests and receipts (stay local)",
     "history": "superseded masters (later archival review)",
@@ -228,12 +239,19 @@ def font_names(path):
 
 
 def font_status(path):
-    """(declares the OFL?, version, copyright, declared licence) from a font's own name table (ids 0, 5, 13, 14)."""
+    """(the licence it declares, a LICENCES key or None; version; copyright; declared text) from a font's own name
+    table (ids 0, 5, 13, 14)."""
     names = font_names(path)
     text = " ".join(names.get(i, "") for i in (13, 14)).strip()
     lowered = text.lower()
-    ofl = "open font license" in lowered or "openfontlicense.org" in lowered or "scripts.sil.org/ofl" in lowered
-    return ofl, names.get(5, ""), names.get(0, ""), text
+    kind = next((key for key, (_, _, marks) in LICENCES.items() if any(mark in lowered for mark in marks)), None)
+    return kind, names.get(5, ""), names.get(0, ""), text
+
+
+def licence_text_matches(path, kind):
+    """Whether the licence text file at PATH holds the words LICENCES expects of KIND."""
+    lowered = " ".join(Path(path).read_text(encoding="utf-8", errors="replace").lower().split())
+    return all(word in lowered for word in LICENCES[kind][1])
 
 
 # --- planning ----------------------------------------------------------------------------------------------------
@@ -249,7 +267,7 @@ def walk(root):
                     yield Path(entry.path), entry.stat()
 
 
-def scan(library, fonts_dir=None, ofl_dir=None):
+def scan(library, fonts_dir=None, licence_dir=None):
     """(included, excluded, problems). Included: [{path, source, size, sha256, git_blob, mtime_ns}] with the asset
     branch path and the file it comes from. Excluded: {reason: [count, bytes, [paths]]}. Problems: files that must not
     be sent as they are (a broken PNG or record, a name on the deny list)."""
@@ -285,18 +303,21 @@ def scan(library, fonts_dir=None, ofl_dir=None):
             exclude(EXCLUDED_FOLDERS[top], rel, stat.st_size)
         else:
             exclude("not on the allowlist", rel, stat.st_size, keep_path=True)
-    for font, (family, licence) in FONTS.items():
+    for font, (family, licence, kind, _source) in FONTS.items():
         path = Path(fonts_dir or FONTS_DIR) / font
-        text = Path(ofl_dir) / licence if ofl_dir else None
+        text = Path(licence_dir) / licence if licence_dir else None
         if not path.is_file():
             exclude("font not installed", f"fonts/{font}", 0, keep_path=True)
             continue
-        ofl, version, _, declared = font_status(path)
-        if not ofl:
-            exclude(f"font declares {declared or 'no licence'}, not the SIL Open Font License "
+        declares, version, _, declared = font_status(path)
+        if declares != kind:
+            exclude(f"font declares {declared or 'no licence'}, not {LICENCES[kind][0]} "
                     f"({font}, {version.split(';')[0]})", f"fonts/{font}", path.stat().st_size, True)
         elif text is None or not text.is_file():
-            exclude("font's OFL text not found locally (--ofl-dir)", f"fonts/{font}", path.stat().st_size, True)
+            exclude("font's licence text not found locally (--licence-dir)", f"fonts/{font}", path.stat().st_size,
+                    True)
+        elif not licence_text_matches(text, kind):
+            exclude(f"{licence} is not {LICENCES[kind][0]}", f"fonts/{font}", path.stat().st_size, True)
         else:
             include(f"fonts/{font}", path, path.stat())
             include(f"fonts/{licence}", text, text.stat())
@@ -340,10 +361,20 @@ def staging_branch(snapshot):
     return f"{BASE_BRANCH}-import-{snapshot:04d}"
 
 
-def base_files(snapshot, sid, fonts):
-    """The files the base commit and the final batch generate: README, licence, attribution, attributes, manifest."""
-    font_lines = "".join(f"- `fonts/{font}`: {FONTS[font][0]} Bold, under the SIL Open Font License 1.1 "
-                         f"(`fonts/{FONTS[font][1]}`).\n" for font in fonts) or \
+def font_line(font, notice):
+    """ATTRIBUTION.md's line for a font: family, version and copyright (from its name table), licence, source."""
+    family, licence, kind, source = FONTS[font]
+    version = notice.get("version", "").split(";")[0].strip()
+    owner = notice.get("copyright", "").strip().rstrip(".")
+    said = ", ".join(part for part in (version, owner) if part)
+    return (f"- `fonts/{font}`: {family} Bold{f' ({said})' if said else ''}, under {LICENCES[kind][0]} "
+            f"(`fonts/{licence}`), {source}. Sent unmodified.\n")
+
+
+def base_files(snapshot, sid, fonts, notices=None):
+    """The files the base commit and the final batch generate: README, licence, attribution, attributes, manifest.
+    NOTICES: {font: {version, copyright}} from the plan."""
+    font_lines = "".join(font_line(font, (notices or {}).get(font, {})) for font in fonts) or \
         "- No fonts yet: they join once their licence texts are verified.\n"
     readme = f"""# Copper & Canvas artwork (never merge into main)
 
@@ -410,7 +441,7 @@ def make_plan(args):
         checkpoint = load(state / "checkpoint.json", {})
         if checkpoint.get("confirmed", 0) > 0 and checkpoint.get("state") != "complete":
             raise Pause(USAGE, "this snapshot is part way up; finish it with run, or pass --replace to start over")
-    files, excluded, problems = scan(args.library, args.fonts_dir, args.ofl_dir)
+    files, excluded, problems = scan(args.library, args.fonts_dir, args.licence_dir)
     if not files:
         raise Pause(USAGE, f"nothing to send under {args.library}")
     pipeline = git("rev-parse", "HEAD", cwd=ROOT, check=False).stdout.strip() or "unknown"
@@ -426,6 +457,9 @@ def make_plan(args):
         "base_branch": BASE_BRANCH, "staging_branch": staging_branch(args.snapshot), "batch_bytes": target,
         "fonts": sorted(row["path"][6:] for row in files if row["path"].startswith("fonts/") and
                         row["path"].endswith((".ttf", ".otf"))),
+        "font_notices": {row["path"][6:]: dict(zip(("version", "copyright"), font_status(row["source"])[1:3]))
+                         for row in files if row["path"].startswith("fonts/") and
+                         row["path"].endswith((".ttf", ".otf"))},
         "batches": batches(files, target),
         "excluded": {reason: row for reason, row in sorted(excluded.items())},
         "problems": problems,
@@ -506,7 +540,7 @@ def build(state):
         git("init", "-q", "--bare", str(work))
         git("config", "core.compression", "1", git_dir=work)
     files = by_path(manifest["files"])
-    generated = base_files(plan["snapshot"], plan["snapshot_id"], plan["fonts"])
+    generated = base_files(plan["snapshot"], plan["snapshot_id"], plan["fonts"], plan.get("font_notices"))
     generated_dir = state / "generated"
     shutil.rmtree(generated_dir, ignore_errors=True)
     for name, text in generated.items():
@@ -556,7 +590,7 @@ def preflight(work, tip, plan, files, generated_dir, manifest_name):
     """Check the whole staged tree before anything is sent: exactly the planned files, each with its planned blob, every
     path allowed, no name on the deny list."""
     expected = {row["path"]: row["git_blob"] for row in files}
-    for path in list(base_files(plan["snapshot"], plan["snapshot_id"], plan["fonts"])) + [manifest_name]:
+    for path in list(base_files(plan["snapshot"], plan["snapshot_id"], plan["fonts"], plan.get("font_notices"))) + [manifest_name]:
         expected[path] = data_hashes((generated_dir / path).read_bytes())[2]
     listed = git("ls-tree", "-r", "--full-tree", tip, git_dir=work).stdout.splitlines()
     tree = {}
@@ -981,7 +1015,9 @@ def main(argv=None):
     plan.add_argument("--batch-mib", type=float, default=BATCH_MIB)
     plan.add_argument("--batch-bytes", type=int, help=argparse.SUPPRESS)
     plan.add_argument("--fonts-dir", default=str(FONTS_DIR))
-    plan.add_argument("--ofl-dir", help="folder holding ZillaSlab-OFL.txt and NotoSerif-OFL.txt")
+    plan.add_argument("--licence-dir", "--ofl-dir", dest="licence_dir",
+                      help="folder holding each font's licence text: " +
+                           ", ".join(row[1] for row in FONTS.values()))
     plan.add_argument("--author-name")
     plan.add_argument("--author-email")
     plan.add_argument("--replace", action="store_true", help="plan again over a snapshot that is part way up")
