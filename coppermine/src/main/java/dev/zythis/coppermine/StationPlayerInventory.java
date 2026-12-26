@@ -140,6 +140,17 @@ public final class StationPlayerInventory {
     public Slot beltSlot(int ordinal){return appended.get(ordinal);}
     public boolean isBeltSlot(Slot slot){return slot instanceof BeltSlot belt&&belt.panel()==this;}
     public int beltCount(Slot slot){return isBeltSlot(slot)?count(((BeltSlot)slot).ordinal):0;}
+    // A matching group on any page wins even when full. Use the synchronized counts for
+    // quantities and the worn belt's own depth, which can differ from the station's.
+    Slot beltDepositTarget(Slot preferred,ItemStack stack){
+        for(int i=0;i<beltSlots();i++)
+            if(ItemStack.isSameItemSameComponents(visible.getItem(i),stack))return beltSlot(i);
+        return preferred;
+    }
+    int beltCapacity(ItemStack stack){
+        var drawer=transferStock(BeltContent.worn(owner));
+        return drawer==null?0:drawer.capacity(stack);
+    }
     private int count(int ordinal){return counts[ordinal];}
     private void count(int ordinal,int count){
         if(counts[ordinal]==count)return;

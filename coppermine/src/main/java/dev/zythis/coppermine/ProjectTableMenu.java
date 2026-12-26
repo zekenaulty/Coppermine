@@ -18,6 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.IntSupplier;
 import dev.zythis.coppermine.MachineItemSides.Face;
 import dev.zythis.coppermine.ProjectTableEntity.PortMode;
@@ -614,7 +616,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
             // release so upper drawer, lower belt and ordinary slots share just one cursor.
             var cell=getSlot(index);
             if(getQuickcraftType(button)==dragKind&&dragKind<=1
-                    &&ItemStack.matches(dragCursor,getCarried())&&acceptsBeltDrag(cell))dragBelt.add(cell);
+                    &&ItemStack.matches(dragCursor,getCarried())&&acceptsBeltDrag(cell,dragCursor))dragBelt.add(cell);
             else {clearGroupDrag();resetQuickCraft();}
             return;
         }
@@ -648,7 +650,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
                 return;
             }else if(phase==1 && index>=0 && acceptsDrag(getSlot(index),getCarried()))dragOrdinary.add(index);
             else if(phase==2 && (dragGroup>=0||!dragBelt.isEmpty())){
-                if(dragBelt.stream().allMatch(this::acceptsBeltDrag))finishGroupDrag();
+                if(dragBelt.stream().allMatch(cell->acceptsBeltDrag(cell,dragCursor)))finishGroupDrag();
                 resetQuickCraft();clearGroupDrag();refresh();return;
             }
             if(phase==2)clearGroupDrag();
@@ -663,28 +665,83 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
         dragKind=-1;dragGroup=-1;dragCursor=ItemStack.EMPTY;
         dragOrdinary.clear();dragCells.clear();dragBelt.clear();
     }
-    private boolean acceptsBeltDrag(Slot cell){
+    private boolean acceptsBeltDrag(Slot cell,ItemStack cursor){
         // BeltSlot checks the live worn stack, current viewer and installed capacity. Never
         // admit a hidden page or turn an incompatible preview into a swap.
         return !portable()&&!showingSides()&&cell.isActive()&&cell.mayPickup(owner)
-                &&BeltContent.canStore(owner,dragCursor)&&canItemQuickReplace(cell,dragCursor,true);
+                &&BeltContent.canStore(owner,cursor)&&canItemQuickReplace(cell,cursor,true);
+    }
+    // Only a left drag confined to one store gives it the rounding remainder.
+    // Ordinary slots and each store get independent shares. Rejected units stay carried.
+    private record DragShares(int kind,int held,int cells){
+        int perCell(){return kind==0?held/cells:1;}
+        int forStore(int selected){return kind==0&&selected==cells?held:perCell()*selected;}
     }
     private void finishGroupDrag(){
-        // A left drag over a single counted store takes the whole stack. Otherwise count
-        // distinct cells and combine each store's shares, keeping any overflow on the cursor.
         var cursor=getCarried();
-        int cells=dragOrdinary.size()+dragCells.size()+dragBelt.size();
-        int per=dragKind==0?cursor.getCount()/cells:1;
+        var shares=new DragShares(dragKind,cursor.getCount(),dragOrdinary.size()+dragCells.size()+dragBelt.size());
+        int per=shares.perCell();
         for(int id:dragOrdinary){
             var target=getSlot(id);
             if(per>0&&acceptsDrag(target,cursor))cursor=target.safeInsert(cursor,per);
         }
         if(!dragBelt.isEmpty()){
-            int amount=dragKind==0&&dragBelt.size()==cells?cursor.getCount():per*dragBelt.size();
-            cursor=dragBelt.iterator().next().safeInsert(cursor,amount);
+            cursor=dragBelt.iterator().next().safeInsert(cursor,shares.forStore(dragBelt.size()));
         }
         setCarried(cursor);
-        if(dragGroup>=0)putCursor(dragGroup,dragKind==0&&dragCells.size()==cells?cursor.getCount():per*dragCells.size());
+        if(dragGroup>=0)putCursor(dragGroup,shares.forStore(dragCells.size()));
+    }
+
+    /** Final visible totals for the selected cells and any existing group that receives their shares. */
+    public record DragPreview(Map<Slot,Integer> totals,int remainder) {}
+
+    /** Read the native selection in the same order mouseReleased will send it. No clicks or deposits. */
+    public DragPreview previewDrag(Set<Slot> selected,int kind){
+        var cursor=getCarried();
+        if(selected.size()<2||selected.size()>cursor.getCount()||kind<0||kind>1||showingSides())return null;
+        if(selected.stream().noneMatch(s->isDrawerSlot(s)||playerInventory.isBeltSlot(s)))return null;
+        var totals=new java.util.HashMap<Slot,Integer>();
+        Slot drawer=null,belt=null;
+        int drawers=0,belts=0,ordinary=0;
+        for(var cell:selected){
+            // Let vanilla prune stale selections rather than preview a different set of packets.
+            if(!canDragTo(cell)||!canItemQuickReplace(cell,cursor,true))return null;
+            if(cell instanceof DrawerSlot d){
+                if(!d.mayPlace(cursor))return null;
+                if(drawer==null)drawer=d;
+                drawers++;
+                totals.put(d,d.total());
+            }else if(playerInventory.isBeltSlot(cell)){
+                if(!acceptsBeltDrag(cell,cursor))return null;
+                if(belt==null)belt=cell;
+                belts++;
+                totals.put(cell,playerInventory.beltCount(cell));
+            }else if(acceptsDrag(cell,cursor))ordinary++;
+        }
+        int left=cursor.getCount();
+        var shares=new DragShares(kind,left,ordinary+drawers+belts);
+        for(var cell:selected){
+            if(totals.containsKey(cell))continue;
+            var before=cell.getItem();
+            int added=acceptsDrag(cell,cursor)?Math.min(shares.perCell(),room(before,cursor,cell.getMaxStackSize(cursor))):0;
+            totals.put(cell,before.getCount()+added);
+            left-=added;
+        }
+        if(belt!=null){
+            var target=playerInventory.beltDepositTarget(belt,cursor);
+            left-=previewDeposit(totals,target,playerInventory.beltCount(target),playerInventory.beltCapacity(cursor),shares.forStore(belts));
+        }
+        if(drawer!=null){
+            int match=like(cursor);
+            var target=match<0?drawer:getSlot(drawerMenuSlot(match));
+            left-=previewDeposit(totals,target,storedCount(target),capacityFor(cursor),shares.forStore(drawers));
+        }
+        return new DragPreview(Map.copyOf(totals),left);
+    }
+    private static int previewDeposit(Map<Slot,Integer> totals,Slot cell,int before,int capacity,int offered){
+        int moved=Math.min(offered,Math.max(0,capacity-before));
+        totals.put(cell,before+moved);
+        return moved;
     }
     private boolean acceptsDrag(Slot s,ItemStack cursor){return !cursor.isEmpty() && canDragTo(s) && s.mayPlace(cursor) && room(s.getItem(),cursor,s.getMaxStackSize(cursor))>0;}
     private void putCursor(int ordinal,int limit){

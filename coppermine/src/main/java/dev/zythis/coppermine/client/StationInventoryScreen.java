@@ -190,7 +190,11 @@ public abstract class StationInventoryScreen<T extends AbstractContainerMenu> ex
         if (personal == null || !personal.isBeltSlot(slot) || stack.isEmpty()) {
             super.renderSlotContents(graphics, stack, slot, vanillaCount); return;
         }
-        int count = personal.beltCount(slot);
+        renderStoredStack(graphics, stack, slot, personal.beltCount(slot));
+    }
+
+    /** Keep native item decorations while fitting a counted drawer or Belt quantity in one cell. */
+    protected final void renderStoredStack(GuiGraphics graphics, ItemStack stack, Slot slot, int count) {
         String shown = count < 100_000 ? Integer.toString(count) : count < 10_000_000 ? count / 1000 + "k"
             : count < 1_000_000_000 ? count / 1_000_000 + "M" : count / 1_000_000_000 + "G";
         if (count <= 99) { super.renderSlotContents(graphics, stack, slot, count > 1 ? shown : ""); return; }

@@ -1,0 +1,49 @@
+build,scale,case,sent,before_bag,before_stock,held_cursor,stored,bag,cursor,reopen_stock,reopen_bag,reopened_cursor,preview_differences
+baseline,2,upper-left,12 10 11,9=11,-,11,3=11,-,0,3=11,-,0,cell 1 + cell 2 + cell 3 + cursor
+baseline,2,upper-right,12 10 11,9=11,-,11,3=3,-,8,3=3,1=8,0,cell 1 + cell 2 + cell 3
+baseline,2,refinery-left,11 12 10,9=11,-,11,2=11,-,0,2=11,-,0,cell 1 + cell 2 + cell 3 + cursor
+baseline,2,refinery-right,10 11 12,9=11,-,11,1=3,-,8,1=3,1=8,0,cell 1 + cell 2 + cell 3
+baseline,2,lower-left,3460 3461 3459,9=11,-,11,2=11,-,0,2=11,-,0,cell 1 + cell 2 + cell 3 + cursor
+baseline,2,lower-right,3459 3461 3460,9=11,-,11,1=3,-,8,1=3,1=8,0,cell 1 + cell 2 + cell 3
+baseline,2,upper-partial,11 10 12,9=11,5=254,11,5=256,-,9,5=256,1=9,0,cell 1 + cell 2 + cell 3 + cell 5 + cursor
+baseline,2,lower-partial,3460 3461 3459,9=11,5=254,11,5=256,-,9,5=256,1=9,0,cell 1 + cell 2 + cell 3 + cell 5 + cursor
+baseline,2,lower-mixed,3459 3460 65,2=62 9=11,-,11,1=6,2=64,3,1=6,1=3 2=64,0,cell 1 + cell 2
+baseline,2,refinery-mixed-right,11 10 65,2=62 9=11,-,11,2=2,2=63,8,2=2,1=7 2=64,0,cell 1 + cell 2
+baseline,2,bag-left,39 37 38,9=11,-,11,-,10=3 11=3 12=3,2,-,10=5 11=3 12=3,0,-
+baseline,2,bag-right,38 39 37,9=11,-,11,-,10=1 11=1 12=1,8,-,10=9 11=1 12=1,0,-
+baseline,3,upper-left,10 12 11,9=11,-,11,1=11,-,0,1=11,-,0,cell 1 + cell 2 + cell 3 + cursor
+baseline,3,upper-right,12 10 11,9=11,-,11,3=3,-,8,3=3,1=8,0,cell 1 + cell 2 + cell 3
+baseline,3,refinery-left,11 12 10,9=11,-,11,2=11,-,0,2=11,-,0,cell 1 + cell 2 + cell 3 + cursor
+baseline,3,refinery-right,12 11 10,9=11,-,11,3=3,-,8,3=3,1=8,0,cell 1 + cell 2 + cell 3
+baseline,3,lower-left,3459 3461 3460,9=11,-,11,1=11,-,0,1=11,-,0,cell 1 + cell 2 + cell 3 + cursor
+baseline,3,lower-right,3461 3459 3460,9=11,-,11,3=3,-,8,3=3,1=8,0,cell 1 + cell 2 + cell 3
+baseline,3,upper-partial,10 12 11,9=11,5=254,11,5=256,-,9,5=256,1=9,0,cell 1 + cell 2 + cell 3 + cell 5 + cursor
+baseline,3,lower-partial,3459 3461 3460,9=11,5=254,11,5=256,-,9,5=256,1=9,0,cell 1 + cell 2 + cell 3 + cell 5 + cursor
+baseline,3,lower-mixed,65 3460 3459,2=62 9=11,-,11,2=6,2=64,3,2=6,1=3 2=64,0,cell 1 + cell 2
+baseline,3,refinery-mixed-right,10 65 11,2=62 9=11,-,11,1=2,2=63,8,1=2,1=7 2=64,0,cell 1 + cell 2
+baseline,3,bag-left,38 37 39,9=11,-,11,-,10=3 11=3 12=3,2,-,10=5 11=3 12=3,0,-
+baseline,3,bag-right,39 37 38,9=11,-,11,-,10=1 11=1 12=1,8,-,10=9 11=1 12=1,0,-
+candidate,2,upper-left,11 12 10,9=11,-,11,2=11,-,0,2=11,-,0,-
+candidate,2,upper-right,11 12 10,9=11,-,11,2=3,-,8,2=3,1=8,0,-
+candidate,2,refinery-left,10 11 12,9=11,-,11,1=11,-,0,1=11,-,0,-
+candidate,2,refinery-right,12 11 10,9=11,-,11,3=3,-,8,3=3,1=8,0,-
+candidate,2,lower-left,3459 3460 3461,9=11,-,11,1=11,-,0,1=11,-,0,-
+candidate,2,lower-right,3461 3460 3459,9=11,-,11,3=3,-,8,3=3,1=8,0,-
+candidate,2,upper-partial,12 10 11,9=11,5=254,11,5=256,-,9,5=256,1=9,0,-
+candidate,2,lower-partial,3460 3461 3459,9=11,5=254,11,5=256,-,9,5=256,1=9,0,-
+candidate,2,lower-mixed,3460 3459 65,2=62 9=11,-,11,2=6,2=64,3,2=6,1=3 2=64,0,-
+candidate,2,refinery-mixed-right,11 10 65,2=62 9=11,-,11,2=2,2=63,8,2=2,1=7 2=64,0,-
+candidate,2,bag-left,39 37 38,9=11,-,11,-,10=3 11=3 12=3,2,-,10=5 11=3 12=3,0,-
+candidate,2,bag-right,39 38 37,9=11,-,11,-,10=1 11=1 12=1,8,-,10=9 11=1 12=1,0,-
+candidate,3,upper-left,12 10 11,9=11,-,11,3=11,-,0,3=11,-,0,-
+candidate,3,upper-right,10 11 12,9=11,-,11,1=3,-,8,1=3,1=8,0,-
+candidate,3,refinery-left,11 12 10,9=11,-,11,2=11,-,0,2=11,-,0,-
+candidate,3,refinery-right,12 11 10,9=11,-,11,3=3,-,8,3=3,1=8,0,-
+candidate,3,lower-left,3459 3461 3460,9=11,-,11,1=11,-,0,1=11,-,0,-
+candidate,3,lower-right,3459 3460 3461,9=11,-,11,1=3,-,8,1=3,1=8,0,-
+candidate,3,upper-partial,10 12 11,9=11,5=254,11,5=256,-,9,5=256,1=9,0,-
+candidate,3,lower-partial,3459 3460 3461,9=11,5=254,11,5=256,-,9,5=256,1=9,0,-
+candidate,3,lower-mixed,65 3460 3459,2=62 9=11,-,11,2=6,2=64,3,2=6,1=3 2=64,0,-
+candidate,3,refinery-mixed-right,11 65 10,2=62 9=11,-,11,2=2,2=63,8,2=2,1=7 2=64,0,-
+candidate,3,bag-left,37 38 39,9=11,-,11,-,10=3 11=3 12=3,2,-,10=5 11=3 12=3,0,-
+candidate,3,bag-right,39 37 38,9=11,-,11,-,10=1 11=1 12=1,8,-,10=9 11=1 12=1,0,-

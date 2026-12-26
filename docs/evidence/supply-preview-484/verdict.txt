@@ -1,0 +1,14 @@
+Blind verdict
+
+B predicted the released contents and pointer remainder in all three pairs. A missed the destination contents in all three. I compared each preview to its own release because the final column differs between labels in pairs 1 and 3.
+
+Columns count from the left starting at 1. All listed cells are in the first row. Other visible storage cells appeared empty. An unnumbered icon looks like one item, but its count is uncertain. Highlighted empty cells were counted as empty.
+
+A1 — Supplies columns 1, 2 and 3 each showed an unnumbered icon. Only column 3 held 11 on release. Pointer 2 → empty.
+B1 — Supplies column 2 held 11 in both frames. Pointer empty in both.
+A2 — Belt columns 1, 2 and 3 each showed an unnumbered icon and column 5 showed 254. Only column 5 held 256 on release. Pointer 2 → 9.
+B2 — Belt column 5 held 256 in both frames. Pointer 9 in both.
+A3 — Belt columns 1 and 2 each showed an unnumbered icon. Only column 1 held 6 on release. Pointer 3 in both.
+B3 — Belt column 2 held 6 in both frames. Pointer 3 in both.
+
+Both hotbars looked empty in pairs 1 and 2. In A3 and B3 the open menu showed 64 in hotbar slot 2 in yellow during preview and white on release. The dim HUD below appeared to show 62 → 64 in that slot. Supplies were empty in pairs 2 and 3. Pair 1 showed the empty Inventory tab with Belt unselected.
