@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "preview-lookups-can-write",
+  "scope": "coppermine",
+  "kind": "technical",
+  "recorded_on": "2026-12-25",
+  "status": "accepted",
+  "title": "Player, belt and companion lookups can change the evidence during a preview",
+  "trigger": "player reset persistence dry run preview QA fixture inspect pre-action state playerdata belt companion ownership",
+  "guidance": "Inspect detached values or proven non-creating reads. Copperline.data creates missing child tags, BeltContent.identify can assign and write a new BeltId, and CompanionRecovery.active can register a deployed companion when its ledger row is absent. Record a missing entry as missing. Compare before and after a preview, including absent keys, identity and bond records.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/Copperline.java#L147-L153",
+      "revision": "45139df54785db2f253344c72a5ec3606079ba76"
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/BeltContent.java#L141-L148",
+      "revision": "45139df54785db2f253344c72a5ec3606079ba76"
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/CompanionRecovery.java#L95-L104",
+      "revision": "45139df54785db2f253344c72a5ec3606079ba76"
+    }
+  ],
+  "recheck": "Reinspect these three methods after changes to data initialization, belt identity or bond recovery. Exercise previews against missing values and require no new tags, IDs, ledger entries or dirty state before treating any replacement as read-only.",
+  "tags": ["preview", "reset", "persistence", "identity", "mcbotty", "belt", "companion"]
+}
