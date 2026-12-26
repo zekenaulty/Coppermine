@@ -37,7 +37,11 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
             "idle", "paused", "reserve", "missing", "charging", "no_target");
     /** Shows storage page n for SELECT_PAGE+n, the supplies scrollbar's request (#242). Above the transfer dock's actions. */
     public static final int SELECT_PAGE=1024;
-    private static final int WORKSHOP=6+2*GROUPS,RUNNING=WORKSHOP+1;
+    // Keep the existing data-slot budget: the running flag fits alongside the workshop type.
+    private static final int WORKSHOP=6+2*GROUPS, PAGE_REVISION=WORKSHOP+1;
+    private static final int TABLE=1, REFINERY=2, RUNNING=4;
+    // Beyond SELECT_PAGE + any possible registry-sized page index. Button IDs travel as VarInts.
+    private static final int CONFIRM_PAGE=1 << 27;
     public static final int GRID=PLAYER_END+1, RESULT=GRID+4;
     private final TransientCraftingContainer grid=new TransientCraftingContainer(this,2,2);
     private final ResultContainer output=new ResultContainer();
@@ -54,7 +58,8 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
     private final InteractionHand terminalHand;
     private final UUID accessToolId;
     private final SimpleContainer visible = new SimpleContainer(GROUPS);
-    private final ContainerData state = new SimpleContainerData(RUNNING+1);
+    private final ContainerData state = new SimpleContainerData(PAGE_REVISION+1);
+    private int confirmedRevision;
     private boolean filters;
     private int page;
     private CustomData shownData;
@@ -85,7 +90,11 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
         openedBelt = beltHand == null ? BeltContent.equipped(owner) : owner.getItemInHand(beltHand);
         for (int i = 0; i < GROUPS; i++) {
             addSlot(new Slot(visible, i, 8 + i % 9 * 18, 38 + i / 9 * 18) {
-                @Override public boolean isActive() { return (showingSupplies() || radius()>0) && !suppliesCovered && !chargerCovered; }
+                @Override public boolean isActive() {
+                    // The client must still draw the new cells. Both server pickup and quick move check isActive.
+                    return (showingSupplies() || radius()>0) && !suppliesCovered && !chargerCovered
+                        && (!(owner instanceof ServerPlayer) || confirmedRevision == state.get(PAGE_REVISION));
+                }
                 @Override public boolean mayPickup(Player player) { return false; }
                 @Override public boolean mayPlace(ItemStack stack) { return false; }
             });
@@ -172,6 +181,15 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
     public int water(){return reservoirs.get(0)&0xffff;}
     public int lava(){return reservoirs.get(1)&0xffff;}
     public int pageIndex() { return state.get(0); }
+    int pageConfirmation() { return CONFIRM_PAGE + state.get(PAGE_REVISION); }
+
+    /** Send once after drawing the changed page, ahead of subsequent clicks on the same connection. */
+    public void confirmRenderedPage(java.util.function.IntConsumer send) {
+        int revision = state.get(PAGE_REVISION);
+        if (owner instanceof ServerPlayer || confirmedRevision == revision || !getSlot(0).isActive()) return;
+        send.accept(pageConfirmation());
+        confirmedRevision = revision;
+    }
     /** Groups the display filters hide from the supplies, for the panel's count. */
     public int hiddenByFilters() { return hiddenGroups.get(); }
     public void coverSupplies(boolean covered) { suppliesCovered = covered; }
@@ -222,9 +240,9 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
     public boolean pickup() { return state.get(3) != 0; }
     public int filterMode() { return state.get(4); }
     public boolean editingFilters() { return state.get(5) != 0; }
-    public boolean hasWorkbench(){return state.get(WORKSHOP)>0;}
-    public boolean hasRefinery(){return state.get(WORKSHOP)>1;}
-    public boolean running(){return state.get(RUNNING)!=0;}
+    public boolean hasWorkbench(){return (state.get(WORKSHOP) & (TABLE | REFINERY)) != 0;}
+    public boolean hasRefinery(){return (state.get(WORKSHOP) & REFINERY) != 0;}
+    public boolean running(){return (state.get(WORKSHOP) & RUNNING) != 0;}
     public boolean hasCharger() { return charger.get(0) != 0; }
     public boolean chargerWorn() { return charger.get(0) == 2; }
     public int chargerFlags() { return charger.get(1); }
@@ -285,8 +303,8 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
         state.set(4, data.getInt("FilterMode"));
         boolean settings=filters||BeltWorkshop.hasTable(data);
         state.set(5, settings ? 1 : 0);
-        state.set(WORKSHOP,BeltWorkshop.hasRefinery(data)?2:BeltWorkshop.hasTable(data)?1:0);
-        state.set(RUNNING,data.getBoolean("BeltRunning")?1:0);
+        int workshop = BeltWorkshop.hasRefinery(data) ? REFINERY : BeltWorkshop.hasTable(data) ? TABLE : 0;
+        state.set(WORKSHOP, workshop | (data.getBoolean("BeltRunning") ? RUNNING : 0));
         var drawer=settings?null:BeltContent.storage(data,owner.registryAccess());
         var before=viewGroups;
         viewGroups=null;int hidden=0;
@@ -299,6 +317,9 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
             hidden=view.hidden();
             page=Math.clamp(page,0,viewPages(data)-1);state.set(0,page);state.set(1,viewPages(data));
         }
+        // Compare the final, clamped page. Stock updates on the same page never invalidate a click.
+        if (shownPage >= 0 && page != shownPage)
+            state.set(PAGE_REVISION, (state.get(PAGE_REVISION) + 1) & 0x7fff);
         hiddenGroups.set(hidden);
         for (int i = 0; i < GROUPS; i++) {
             int index = group(i);
@@ -495,6 +516,11 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
         if(StationPlayerInventory.handlesAction(id))return playerInventory.click(player,id);
         if(TransferDock.handles(id))return transferDock.click(player,id);
         if (!(player instanceof ServerPlayer serverPlayer) || player.containerMenu != this || !stillValid(player)) return false;
+        if (id >= CONFIRM_PAGE) {
+            if (id != pageConfirmation()) return false;
+            confirmedRevision = state.get(PAGE_REVISION);
+            return true;
+        }
         if (id >= CHARGER_INSERT && id <= CHARGER_RESERVE_UP || id >= CHARGER_TOGGLE && id <= CHARGER_TOGGLE + BeltCharger.WIND)
             return chargerAction(serverPlayer, id);
         if(beltPlayerSlot(id-STORE_PLAYER_SLOT))return storePlayerStacks((ServerPlayer)player,id-STORE_PLAYER_SLOT,false);
