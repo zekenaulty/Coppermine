@@ -102,6 +102,7 @@ public final class HandSiftReceiptGameTests {
                 else ledger.putLong("Marks", 32);
                 // The same two seeded mastery rolls used in MiningMasteryGameTests.
                 player.getRandom().setSeed(pocket ? 4109 : 7143);
+                int beforeXp = player.totalExperience; // The first-sift advancement already paid during setup.
                 CumulativeHandSiftingGameTests.use(player);
                 var stock = BeltContent.storage(BeltContent.read(belt), player.registryAccess());
                 var bonus = pocket ? AllItems.COPPER_NUGGET.get() : BuiltInRegistries.ITEM.get(Copperline.id("coal_dust"));
@@ -115,7 +116,10 @@ public final class HandSiftReceiptGameTests {
                 var find = (Component) argument(line, pocket ? "pocket" : "fleck");
                 h.assertTrue(find.getString().equals(stock.typeCount(bonus) + " " + bonus.getDescription().getString()),
                         "receipt miscounted the find");
-                if (pocket) h.assertTrue(argument(line, "xp").equals(player.totalExperience), "pocket XP differs from the wallet");
+                int earnedXp = player.totalExperience - beforeXp;
+                h.assertTrue(earnedXp == (pocket ? MiningSkill.pocketXp(1) + MiningSkill.strokeXp(1) : 0),
+                        "unexpected XP for the seeded stroke");
+                if (pocket) h.assertTrue(argument(line, "xp").equals(earnedXp), "receipt differs from the wallet change");
             }
         });
     }
