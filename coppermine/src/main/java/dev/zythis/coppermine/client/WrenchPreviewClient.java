@@ -6,7 +6,10 @@ import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import dev.zythis.coppermine.CopperlineConduitBlock;
 import dev.zythis.coppermine.OmniTool;
 import dev.zythis.coppermine.OmniWrench;
+import dev.zythis.coppermine.WrenchPermission;
+import dev.zythis.coppermine.WrenchPreviewState;
 import dev.zythis.coppermine.WrenchTurn;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -23,10 +26,15 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The wrench's aim preview (#400). While a turn is armed (explicit Wrench mode, or Ctrl held in any mode), the face under
@@ -77,26 +85,64 @@ public final class WrenchPreviewClient {
         return new Aim(pos, plan.basis(), plan, plan.outcome(), result);
     }
 
+    private static final WrenchPreviewState PERMISSION = new WrenchPreviewState();
+
+    private static Aim visibleAim(Minecraft mc) {
+        if (mc.level == null || mc.player == null || mc.screen != null || mc.options.hideGui
+                || !mc.player.isAlive() || mc.player.isSpectator()) return null;
+        return aim(mc, mc.player);
+    }
+
+    private static WrenchPreviewState.Target target(Minecraft mc, Aim aim) {
+        return aim == null ? null : WrenchPreviewState.Target.capture(mc.player, aim.pos(), aim.basis(),
+            aim.plan() == null ? null : aim.plan().region(), aim.result());
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    static void tick(ClientTickEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        var ask = PERMISSION.poll(target(mc, visibleAim(mc)), Util.getMillis());
+        if (ask != null) PacketDistributor.sendToServer(ask);
+    }
+
+    public static void receive(WrenchPermission.Reply reply) {
+        PERMISSION.receive(reply, Util.getMillis());
+    }
+
+    @SubscribeEvent static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        PERMISSION.clear();
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    static void use(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel().isClientSide) PERMISSION.clear();
+    }
+
     @SubscribeEvent static void render(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
         var mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.options.hideGui) return;
-        var aim = aim(mc, mc.player);
+        var aim = visibleAim(mc);
+        var access = PERMISSION.observe(target(mc, aim), Util.getMillis());
         if (aim == null) return;
         var camera = event.getCamera().getPosition();
         var pose = event.getPoseStack();
         var buffers = mc.renderBuffers().bufferSource();
         pose.pushPose();
         pose.translate(-camera.x, -camera.y, -camera.z);
-        if (aim.outcome() == WrenchTurn.Outcome.TURNED && aim.result().getRenderShape() == RenderShape.MODEL) {
+        if (access == WrenchPreviewState.Access.ALLOWED && aim.outcome() == WrenchTurn.Outcome.TURNED
+                && aim.result().getRenderShape() == RenderShape.MODEL) {
             var type = Sheets.translucentCullBlockSheet();
             ghost(mc, pose, new FadedVertexConsumer(buffers.getBuffer(type), GHOST_ALPHA), aim, type);
             buffers.endBatch(type);
         }
-        int color = switch (aim.outcome()) {
-            case TURNED -> TURNS;
-            case UNCHANGED -> UNCHANGED;
-            default -> REFUSED;
+        int color = switch (access) {
+            case UNKNOWN -> GRID;
+            case DENIED -> REFUSED;
+            case ALLOWED -> switch (aim.outcome()) {
+                case TURNED -> TURNS;
+                case UNCHANGED -> UNCHANGED;
+                default -> REFUSED;
+            };
         };
         var lines = buffers.getBuffer(RenderType.lines());
         if (aim.plan() != null) {

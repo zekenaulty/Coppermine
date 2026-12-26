@@ -467,6 +467,61 @@ public final class EquippedToolmakingGameTests {
         h.succeed();
     }
 
+    private static void assertRepairHeld(GameTestHelper h,Fixture f,ItemStack before,String phase){
+        var menu=f.menu();var player=f.player();
+        h.assertTrue(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM&&menu.detail()==1&&!menu.canApply()
+                &&menu.preview().isEmpty()&&menu.preview(true).isEmpty()&&menu.getCarried().isEmpty(),
+                phase+" should block both previews and Apply, status "+menu.status());
+        h.assertTrue(ItemStack.matches(player.getMainHandItem(),before)&&remaining(f)==1
+                &&menu.getSlot(ToolmakingMenu.MATERIAL).getItem().is(Items.COPPER_INGOT)
+                &&player.getInventory().countItem(Items.DIRT)==35*64,phase+" changed the tool, payment or full inventory");
+    }
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void equippedRepairTracksRoomForNuggetsBeforeApply(GameTestHelper h){
+        var f=physical(h);var p=f.player();var menu=f.menu();var inventory=p.getInventory();
+        for(int i=0;i<inventory.items.size();i++)inventory.setItem(i,new ItemStack(Items.DIRT,64));
+        var tool=OmniToolGameTests.fresh();tool.setDamageValue(1);var before=tool.copy();
+        inventory.selected=6;p.setItemSlot(EquipmentSlot.MAINHAND,tool);
+        h.assertTrue(select(f,EquippedWorkpiece.Source.MAIN_HAND),"main hand was not selectable");
+        material(f,new ItemStack(Items.COPPER_INGOT));
+        assertRepairHeld(h,f,before,"Initially full bag");
+
+        // Hold the last stack across a refresh, then put it back without touching either bench input.
+        menu.clicked(ToolmakingMenu.PLAYER_FIRST,0,ClickType.PICKUP,p);
+        p.tickCount=10;menu.broadcastChanges();
+        h.assertTrue(menu.status()==ToolmakingMenu.REPAIR&&menu.materialCost()==1&&menu.changeNuggets(false)==8
+                &&!menu.preview().isEmpty()&&!menu.canApply()&&menu.getCarried().is(Items.DIRT),
+                "lifting the stack should restore the quote but keep Apply disabled with a full cursor");
+        p.tickCount=11;menu.clicked(ToolmakingMenu.PLAYER_FIRST,0,ClickType.PICKUP,p);
+        p.tickCount=20;menu.broadcastChanges();
+        assertRepairHeld(h,f,before,"Returning the stack before Apply");
+
+        // A pickup can also fill the bag between a valid quote and its in-flight Apply packet.
+        inventory.setItem(9,ItemStack.EMPTY);p.tickCount=30;menu.broadcastChanges();
+        h.assertTrue(menu.canApply()&&menu.changeNuggets(false)==8,"freeing one slot did not restore Apply");
+        int stale=menu.applyAction();
+        p.tickCount=31;inventory.setItem(9,new ItemStack(Items.DIRT,64));
+        packetAction(h,f,stale);
+        assertRepairHeld(h,f,before,"Apply before the next refresh");
+
+        var nugget=com.simibubi.create.AllItems.COPPER_NUGGET.get();
+        inventory.setItem(9,new ItemStack(nugget,56));p.tickCount=40;menu.broadcastChanges();
+        h.assertTrue(menu.canApply()&&menu.applyAction()!=stale&&menu.changeNuggets(false)==8,
+                "room in an existing nugget stack did not restore a fresh repair quote");
+        int live=menu.applyAction();
+        packetAction(h,f,stale);
+        h.assertTrue(menu.applyAction()==live&&ItemStack.matches(p.getMainHandItem(),before)
+                &&remaining(f)==1&&inventory.countItem(nugget)==56,"an old quote paid after room returned");
+        packetAction(h,f,live);packetAction(h,f,live);
+        h.assertTrue(p.getMainHandItem()==tool&&OmniTool.id(before).equals(OmniTool.id(tool))&&tool.getDamageValue()==0
+                &&remaining(f)==0&&inventory.countItem(nugget)==64&&inventory.countItem(Items.DIRT)==34*64,
+                "retry and replay should mend the same tool once and merge exactly eight nuggets");
+        h.assertTrue(h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,p.getBoundingBox().inflate(3),
+                drop->drop.getItem().is(nugget)||drop.getItem().is(Items.COPPER_INGOT)).isEmpty(),"equipped repair dropped change");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=40)
     public static void equippedRepairsSyncActualVanillaSlotsWhileTheBenchStaysOpen(GameTestHelper h){
         var f=physical(h);var player=f.player();player.getInventory().selected=6;

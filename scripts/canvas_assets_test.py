@@ -113,25 +113,48 @@ class CanvasAssetsTest(unittest.TestCase):
         self.assertTrue(ca.png_problem(bytes(broken)).startswith("bad CRC"))
         self.assertEqual(ca.png_problem(b"GIF89a"), "not a PNG")
 
-    def test_a_font_is_taken_only_when_it_declares_the_ofl_and_its_text_is_here(self):
+    def test_a_font_is_taken_only_when_it_declares_its_licence_and_that_text_is_here(self):
         (self.f.fonts / "ZillaSlab-Bold.ttf").write_bytes(
-            font({0: "Copyright 2017 The Zilla Slab Project Authors", 5: "Version 1.002",
-                  13: "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
-                  14: "https://openfontlicense.org"}))
+            font({0: "Copyright 2017, The Mozilla Foundation", 5: "Version 1.1; 2017; ttfautohint (v1.6)",
+                  14: "http://scripts.sil.org/OFL"}))
         (self.f.fonts / "NotoSerif-Bold.ttf").write_bytes(font({5: "Version 2.0", 13: "All rights reserved"}))
-        self.assertEqual(ca.font_status(self.f.fonts / "ZillaSlab-Bold.ttf")[:2], (True, "Version 1.002"))
-        ofl = self.f.root / "ofl"
-        ofl.mkdir()
+        self.assertEqual(ca.font_status(self.f.fonts / "ZillaSlab-Bold.ttf")[:3],
+                         ("ofl", "Version 1.1; 2017; ttfautohint (v1.6)", "Copyright 2017, The Mozilla Foundation"))
+        texts = self.f.root / "licences"
+        texts.mkdir()
         files, excluded, _ = ca.scan(self.f.library, self.f.fonts, None)
         self.assertNotIn("fonts/ZillaSlab-Bold.ttf", [row["path"] for row in files])
-        self.assertIn("font's OFL text not found locally (--ofl-dir)", excluded)
-        (ofl / "ZillaSlab-OFL.txt").write_text("SIL OPEN FONT LICENSE Version 1.1\n")
-        files, excluded, _ = ca.scan(self.f.library, self.f.fonts, ofl)
+        self.assertIn("font's licence text not found locally (--licence-dir)", excluded)
+        (texts / "ZillaSlab-OFL.txt").write_text("Apache License\nVersion 2.0, January 2004\nTERMS AND CONDITIONS\n")
+        files, excluded, _ = ca.scan(self.f.library, self.f.fonts, texts)
+        self.assertIn("ZillaSlab-OFL.txt is not the SIL Open Font License 1.1", excluded)  # the wrong text
+        (texts / "ZillaSlab-OFL.txt").write_text("Copyright 2017, The Mozilla Foundation\n\nSIL OPEN FONT LICENSE "
+                                                  "Version 1.1 - 26 February 2007\n")
+        files, excluded, _ = ca.scan(self.f.library, self.f.fonts, texts)
         paths = [row["path"] for row in files]
         self.assertIn("fonts/ZillaSlab-Bold.ttf", paths)
         self.assertIn("fonts/ZillaSlab-OFL.txt", paths)
         self.assertNotIn("fonts/NotoSerif-Bold.ttf", paths)
-        self.assertTrue(any(reason.startswith("font declares All rights reserved, not the SIL") for reason in excluded))
+        self.assertTrue(any(reason.startswith("font declares All rights reserved, not the Apache") for reason in excluded))
+
+    def test_an_apache_font_goes_with_the_apache_text_and_attribution_names_each_licence(self):
+        (self.f.fonts / "NotoSerif-Bold.ttf").write_bytes(
+            font({0: "Copyright 2012 Google Inc. All Rights Reserved.", 5: "Version 1.02",
+                  14: "http://www.apache.org/licenses/LICENSE-2.0"}))
+        texts = self.f.root / "licences"
+        texts.mkdir()
+        (texts / "NotoSerif-LICENSE.txt").write_text("\n   Apache License\n   Version 2.0, January 2004\n\n"
+                                                      "   TERMS AND CONDITIONS FOR USE, REPRODUCTION\n")
+        files, excluded, _ = ca.scan(self.f.library, self.f.fonts, texts)
+        paths = [row["path"] for row in files]
+        self.assertIn("fonts/NotoSerif-Bold.ttf", paths)
+        self.assertIn("fonts/NotoSerif-LICENSE.txt", paths)
+        notices = {"NotoSerif-Bold.ttf": {"version": "Version 1.02",
+                                          "copyright": "Copyright 2012 Google Inc. All Rights Reserved."}}
+        attribution = ca.base_files(1, "x" * 64, ["NotoSerif-Bold.ttf"], notices)["ATTRIBUTION.md"]
+        self.assertIn("`fonts/NotoSerif-Bold.ttf`: Noto Serif Bold (Version 1.02, Copyright 2012 Google Inc. All Rights "
+                      "Reserved), under the Apache License 2.0 (`fonts/NotoSerif-LICENSE.txt`)", attribution)
+        self.assertIn("Sent unmodified.", attribution)
 
     def test_the_plan_takes_masters_and_config_and_names_what_stays_local(self):
         files, excluded, problems = ca.scan(self.f.library, self.f.fonts)

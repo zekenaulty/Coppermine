@@ -219,6 +219,7 @@ public final class ToolmakingClient {
             StationUi.line(g,font,menu.equippedMode()?text("preview","Preview"):text("result","Result"),120,96,48,StationUi.INK);
             var line=hasShiftDown()&&!menu.preview().isEmpty()&&menu.status()!=ToolmakingMenu.REPAIR
                 ?Component.literal("Batch • Uses "+menu.cost(true)+(menu.change(true)>0?" • Returns "+menu.change(true):"")):statusLine();
+            if(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM)line=text("status.43.short","Make room for change");
             StationUi.line(g,font,line,8,60,imageWidth-16,menu.preview().isEmpty()?StationUi.MUTED:0xff315f40);
             if(!menu.equippedMode()){
                 int x=coreWork.visible?94:8;
@@ -229,6 +230,8 @@ public final class ToolmakingClient {
         }
 
         private Component statusLine(){
+            if(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM&&menu.detail()==1)
+                return text("status.43.one","Make room for 1 stack of change");
             if(menu.status()==ToolmakingMenu.NEEDS_ROOM&&EquipmentProgress.is(menu.workpiece()))
                 return Component.literal("No free fitting slots");
             if(menu.status()==ToolmakingMenu.TARGET_CHANGED)return text("target.changed","Equipped item changed. Select it again.");
@@ -306,11 +309,11 @@ public final class ToolmakingClient {
         }
 
         private Component operationHelp(boolean wearing){
+            if(menu.preview().isEmpty())return statusLine();
             var help=Component.empty();
             for(var line:quoteLines())help.append(line).append("\n");
-            if(!menu.preview().isEmpty())help.append(wearing?text("apply_help","Apply the work to the selected item while it remains equipped.")
+            return help.append(wearing?text("apply_help","Apply the work to the selected item while it remains equipped.")
                     :text("take_help","Take the result to complete the work and pay this cost."));
-            return help;
         }
 
         @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
@@ -333,7 +336,7 @@ public final class ToolmakingClient {
         @Override protected void renderTooltip(GuiGraphics g,int x,int y){
             super.renderTooltip(g,x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index==ToolmakingMenu.RESULT)
-                g.renderTooltip(font,statusLine(),x,y);
+                g.renderTooltip(font,font.split(statusLine(),Math.min(210,width-28)),x,y);
             if(hoveredSlot!=null&&!hoveredSlot.hasItem()&&hoveredSlot.index<ToolmakingMenu.RESULT){
                 var gear=menu.workpiece();
                 if(hoveredSlot.index==ToolmakingMenu.MATERIAL&&EquipmentProgress.is(gear))
@@ -349,7 +352,7 @@ public final class ToolmakingClient {
                         text("target.selector_help","Use the arrows to choose another equipped slot. The selected item stays equipped.")),x,y);
             if(x>=leftPos+6&&x<leftPos+170&&y>=topPos+58&&y<topPos+71
                     ||!menu.equippedMode()&&x>=leftPos+(coreWork.visible?90:6)&&x<leftPos+170&&y>=topPos+108&&y<topPos+124)
-                g.renderTooltip(font,operationHelp(menu.equippedMode()),x,y);
+                g.renderTooltip(font,font.split(operationHelp(menu.equippedMode()),Math.min(210,width-28)),x,y);
         }
 
         @Override public void render(GuiGraphics g,int mx,int my,float dt){super.render(g,mx,my,dt);renderTooltip(g,mx,my);}

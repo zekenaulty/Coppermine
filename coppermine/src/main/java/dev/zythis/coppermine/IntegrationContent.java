@@ -88,12 +88,17 @@ public final class IntegrationContent {
      */
     static boolean mightModify(ServerPlayer p,BlockPos pos,InteractionHand hand){
         if(HubContent.guarded(p,p.level())||!p.mayBuild()||p.isSpectator()||!p.serverLevel().mayInteract(p,pos))return false;
+        return previewClaim(p, pos, hand, Protection.EDIT_AND_INTERACT_BLOCK);
+    }
+
+    /** Silent part of the pinned FTB Chunks decision. Use the policy for the actual interaction. */
+    static boolean previewClaim(ServerPlayer p, BlockPos pos, InteractionHand hand, Protection protection) {
         var claims=FTBChunksAPI.api();
         if(!claims.isManagerLoaded()||FTBChunksWorldConfig.DISABLE_PROTECTION.get()||claims.getManager().getBypassProtection(p.getUUID()))return true;
         var claim=claims.getManager().getChunk(new ChunkDimPos(p.level(),pos));
         if(claim==null&&!FTBChunksWorldConfig.noWilderness(p))return true;
         // Neither allowed nor denied outright means FTB stops the player.
-        var policy=Protection.EDIT_AND_INTERACT_BLOCK.getProtectionPolicy(p,pos,hand,claim,null);
+        var policy=protection.getProtectionPolicy(p,pos,hand,claim,null);
         return policy.isOverride()&&!policy.shouldPreventInteraction();
     }
     static void register(IEventBus bus){

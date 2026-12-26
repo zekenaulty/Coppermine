@@ -553,12 +553,18 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
             quoteLow.set(revision&0xffff);quoteHigh.set(revision>>>16);quoted=next;
         }
     }
+    private boolean changeNeedsRefresh(ServerPlayer sp){
+        // Bag clicks and pickups can both free and consume room without changing either bench input.
+        return plan.status()==CHANGE_NEEDS_ROOM||batch.status()==CHANGE_NEEDS_ROOM
+                ||!changeFits(sp,plan)||batch!=plan&&!changeFits(sp,batch);
+    }
     @Override public void broadcastChanges(){
         stationAvailable.set(table!=null&&!table.portable()&&table.owningRefinery()!=null&&!table.owningRefinery().isRemoved()?1:0);
         if(!applying&&player instanceof ServerPlayer sp&&(plannedAdvanced!=advanced()
-                ||(plan.status()==CHANGE_NEEDS_ROOM||batch.status()==CHANGE_NEEDS_ROOM)&&sp.tickCount%10==0
                 ||plannedCompanionAllowed!=CompanionEquipment.canWork(gear(),sp)
-                ||equippedMode()&&targetValid.get()!=(selectedItemValid()?1:0)||!ItemStack.matches(plannedWorkpiece,gear())||!ItemStack.matches(plannedMaterial,inputs.getItem(MATERIAL))))replan(sp);
+                ||equippedMode()&&targetValid.get()!=(selectedItemValid()?1:0)
+                ||!ItemStack.matches(plannedWorkpiece,gear())||!ItemStack.matches(plannedMaterial,inputs.getItem(MATERIAL))
+                ||sp.tickCount%10==0&&changeNeedsRefresh(sp)))replan(sp);
         // Automatic winding remains a physical-bench operation; choosing equipped gear is read-only until Apply.
         if(!equippedMode() && advanced() && table.getLevel() instanceof net.minecraft.server.level.ServerLevel level && lastChargeTick!=level.getGameTime()
                 && level.getBlockEntity(table.getBlockPos()) instanceof AdvancedRefineryEntity refinery

@@ -34,7 +34,10 @@ public final class OmniAttachments {
     public static void register(IEventBus bus) {
         bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
             .playToServer(OmniActionPayload.TYPE, OmniActionPayload.CODEC, OmniActionPayload::handle)
-            .playToServer(OmniModifierPayload.TYPE, OmniModifierPayload.CODEC, OmniModifierPayload::handle));
+            .playToServer(OmniModifierPayload.TYPE, OmniModifierPayload.CODEC, OmniModifierPayload::handle)
+            .playToServer(WrenchPermission.Ask.TYPE, WrenchPermission.Ask.CODEC, WrenchPermission::handle)
+            .playToClient(WrenchPermission.Reply.TYPE, WrenchPermission.Reply.CODEC, (reply, ctx) ->
+                dev.zythis.coppermine.client.WrenchPreviewClient.receive(reply)));
     }
 
     public static Type byOrdinal(int ordinal) {

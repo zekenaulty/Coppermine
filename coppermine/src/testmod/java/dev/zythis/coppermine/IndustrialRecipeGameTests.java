@@ -233,11 +233,14 @@ public final class IndustrialRecipeGameTests {
                 .thenSucceed();
     }
 
-    /**
-     * For loads where a competing conversion may win. Records what the press made in each order and proves every
-     * consumed input became a counted output, without asserting which recipe should have won.
-     */
+    /** Record competing conversions and verify conservation when the winner is unspecified. */
     private static void probe(GameTestHelper h, String label, List<Rig> rigs) {
+        probe(h, label, rigs, null, null);
+    }
+
+    /** For settled #399 decisions, check the product and the remaining inputs separately in both orders. */
+    private static void probe(GameTestHelper h, String label, List<Rig> rigs,
+                              Map<Item, Integer> made, Map<Item, Integer> left) {
         var loaded = count(rigs.getFirst().in());
         h.startSequence()
                 .thenExecuteAfter(10, () -> rigs.forEach(Rig::power))
@@ -247,6 +250,9 @@ public final class IndustrialRecipeGameTests {
                         h.assertTrue(r.idle(), label + " never settled; " + r.state());
                         balance(h, label, loaded, r);
                         LOG.info("#399 probe {} ({}): loaded {}, made {}, left {}", label, r.name, loaded, count(r.out()), count(r.in()));
+                        if (made != null)
+                            h.assertTrue(count(r.out()).equals(made) && count(r.in()).equals(left),
+                                    label + " expected made " + made + ", left " + left + "; " + r.state());
                     }
                 })
                 .thenSucceed();
@@ -348,12 +354,14 @@ public final class IndustrialRecipeGameTests {
 
     @GameTest(template = "test_room", timeoutTicks = 200)
     public static void oneSealsWorthWithExtraChipsIsRecordedAndConserved(GameTestHelper h) {
-        probe(h, "4 chips + 1 clay dust", loaded(h, false, null, chips(), 4, clay(), 1));
+        probe(h, "4 chips + 1 clay dust", loaded(h, false, null, chips(), 4, clay(), 1),
+                Map.of(Items.QUARTZ, 1), Map.of(clay(), 1));
     }
 
     @GameTest(template = "test_room", timeoutTicks = 200)
     public static void oneSealsWorthWithExtraClayDustIsRecordedAndConserved(GameTestHelper h) {
-        probe(h, "2 chips + 4 clay dust", loaded(h, false, null, chips(), 2, clay(), 4));
+        probe(h, "2 chips + 4 clay dust", loaded(h, false, null, chips(), 2, clay(), 4),
+                Map.of(Items.CLAY_BALL, 1), Map.of(chips(), 2));
     }
 
     /** Under continuous power the press may start on whatever is eligible as each input arrives. */
