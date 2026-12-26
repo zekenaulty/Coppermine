@@ -3,9 +3,11 @@ package dev.zythis.coppermine;
 import java.util.List;
 import mezz.jei.common.transfer.BasicRecipeTransferHandlerServer;
 import mezz.jei.common.transfer.TransferOperation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickType;
@@ -132,6 +134,36 @@ public final class PlacedBeltJeiGameTests {
                 &&count(p,belt,copper)==299&&count(p,belt,new ItemStack(Items.GOLD_INGOT))==143,
                 "JEI refused a safe swap using both an off-page counted merge and the emptied bag slot");
         b.slot(0,copper);b.slot(1,new ItemStack(Items.DIAMOND));noDrops(b);h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=120)
+    public static void refusedJeiTransferKeepsHeldWorkshopOpenWithoutDiscoveringTemporaryStock(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        var copper=BuiltInRegistries.ITEM.getKey(Items.COPPER_INGOT);
+        for(var hand:InteractionHand.values()){
+            var p=b.viewer(hand.name());
+            for(int i=0;i<36;i++)p.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
+            var host=new ItemStack(BeltContent.BELT.get());BeltContent.identify(host);
+            h.assertTrue(BeltWorkshop.fit(host,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"held table did not fit");
+            p.setItemInHand(hand,host);
+            var work=BeltWorkshop.live(p,host);work.bind(()->p.getItemInHand(hand)==host,user->{});
+            var table=work.table();
+            table.depositDrawer(9,new ItemStack(Items.OAK_PLANKS,2),false);
+            for(int i=1;i<table.drawerSlots()-1;i++)
+                table.depositDrawer(9+i,ProjectTableGameTests.marked(Items.FLINT,"Held "+i,1),false);
+            table.setItem(0,new ItemStack(Items.COPPER_INGOT));table.setItem(1,new ItemStack(Items.EMERALD));
+            var m=new ProjectTableMenu(10,p.getInventory(),table);p.containerMenu=m;m.broadcastChanges();
+            var before=host.copy();var recipe=List.of(new TransferOperation(ProjectTableMenu.drawerMenuSlot(0),1));
+            h.assertTrue(!ShopDiscovery.known(p,copper)&&!transfer(p,m,recipe,false)
+                    &&p.getItemInHand(hand)==host&&m.stillValid(p)&&ItemStack.matches(host,before)
+                    &&!ShopDiscovery.known(p,copper),"failed JEI transfer replaced the held workshop or published transient stock");
+            p.getInventory().setItem(9,ItemStack.EMPTY);
+            h.assertTrue(transfer(p,m,recipe,false)&&p.getItemInHand(hand)==host&&m.stillValid(p)
+                    &&ShopDiscovery.known(p,copper)&&p.getInventory().getItem(9).is(Items.EMERALD),
+                    "safe retry did not preserve the held workshop and discover the accepted copper");
+            noDrops(b);
+        }
+        h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=80)

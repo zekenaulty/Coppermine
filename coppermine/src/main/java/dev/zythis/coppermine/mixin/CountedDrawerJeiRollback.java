@@ -45,19 +45,14 @@ public abstract class CountedDrawerJeiRollback {
             @Share("tableTransfer")LocalRef<ProjectTableJeiTransfer> transfer){
         var attempt=transfer.get();
         if(attempt==null){original.call(player,inventory,stacks);return;}
-        for(var stack:stacks){
-            if(attempt.failed())break;
-            attempt.finishStowing(stowItem(player,inventory,stack));
-        }
+        attempt.defer(stacks);
     }
 
     @Inject(method="setItemsWithResult",at=@At(value="INVOKE",target="Lnet/minecraft/world/inventory/AbstractContainerMenu;broadcastChanges()V"),cancellable=true)
-    private static void copperline$beforePublish(CallbackInfoReturnable<Boolean> callback,
+    private static void copperline$beforePublish(Player player,List<?> operations,List<Slot> grid,List<Slot> inventory,
+            boolean maximum,boolean complete,CallbackInfoReturnable<Boolean> callback,
             @Share("tableTransfer")LocalRef<ProjectTableJeiTransfer> transfer){
-        if(transfer.get()!=null&&transfer.get().failed()){
-            transfer.get().refuse();
-            callback.setReturnValue(false);
-        }
+        if(transfer.get()!=null&&!transfer.get().finish(stack->stowItem(player,inventory,stack)))callback.setReturnValue(false);
     }
 
     @WrapOperation(method="removeOneSetOfItemsFromInventory",at=@At(value="INVOKE",target="Lnet/minecraft/world/inventory/Slot;getItem()Lnet/minecraft/world/item/ItemStack;"))
