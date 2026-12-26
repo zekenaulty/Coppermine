@@ -2,11 +2,16 @@ package dev.zythis.coppermine;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import dev.ftb.mods.ftbchunks.FTBChunksWorldConfig;
 import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftbchunks.api.FTBChunksProperties;
+import dev.ftb.mods.ftbchunks.api.FTBChunksTags;
 import dev.ftb.mods.ftbchunks.api.Protection;
+import dev.ftb.mods.ftbchunks.integration.PermissionsHelper;
+import dev.ftb.mods.ftbchunks.util.DimensionFilter;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -59,6 +64,23 @@ public final class IntegrationContent {
         var claims=FTBChunksAPI.api();
         return !HubContent.guarded(p,p.level())&&p.mayBuild()&&!p.isSpectator()&&p.serverLevel().mayInteract(p,pos)
                 && (!claims.isManagerLoaded()||!claims.getManager().shouldPreventInteraction(p,hand,pos,Protection.EDIT_AND_INTERACT_BLOCK,null));
+    }
+    /** FTB Chunks 2101.1.24 reads the actor's world for the claim, wilderness rule and block tag.
+     * For an online companion owner away from a loaded forge, resolve all three at the worksite. */
+    static boolean mayWorkAt(ServerPlayer owner, ServerLevel level, BlockPos pos) {
+        if (owner.serverLevel() == level) return mayModify(owner, pos, InteractionHand.MAIN_HAND);
+        if (!level.isLoaded(pos) || HubContent.guarded(owner, level) || !owner.mayBuild()
+                || owner.isSpectator() || !level.mayInteract(owner, pos)) return false;
+        var api = FTBChunksAPI.api();
+        if (FTBChunksWorldConfig.DISABLE_PROTECTION.get()) return true;
+        if (!api.isManagerLoaded()) return false;
+        var manager = api.getManager();
+        if (manager.getBypassProtection(owner.getUUID())) return true;
+        var claim = manager.getChunk(new ChunkDimPos(level, pos));
+        if (claim == null && !DimensionFilter.isNoWildernessDimension(level.dimension())
+                && !PermissionsHelper.getNoWilderness(owner, FTBChunksWorldConfig.NO_WILDERNESS.get())) return true;
+        return level.getBlockState(pos).is(FTBChunksTags.Blocks.INTERACT_WHITELIST_TAG)
+                || claim != null && claim.getTeamData().canPlayerUse(owner, FTBChunksProperties.BLOCK_EDIT_AND_INTERACT_MODE);
     }
     /**
      * What {@link #mayModify} would answer, without FTB's side effects: its check tells the player that a claim stopped them
