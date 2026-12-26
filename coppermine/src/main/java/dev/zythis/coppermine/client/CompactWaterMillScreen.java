@@ -54,15 +54,14 @@ public final class CompactWaterMillScreen extends StationScreen<CompactWaterMill
     @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         int x=leftPos,y=topPos;
         stationFrame(g, StationArt.WATERMILL);
-        g.fill(x+4,y+4,x+WIDTH-4,y+29,0xe03a4e4a);
-        for(int i=0;i<3;i++){int a=x+7+78*i;g.fill(a,y+34,a+77,y+64,0xff5a5f54);g.fill(a+1,y+35,a+76,y+63,0xff39413d);}
-        g.fill(x+7,y+68,x+WIDTH-7,y+96,0x90d6ccad);
-        g.fill(x+7,y+142,x+WIDTH-7,y+164,0xff39413d);
+        StationUi.panel(g,x+4,y+4,WIDTH-8,25);
+        for(int i=0;i<3;i++)StationUi.panel(g,x+7+78*i,y+34,77,30);
+        StationUi.wash(g,x+7,y+68,WIDTH-14,28);
+        StationUi.panel(g,x+7,y+142,WIDTH-14,22);
         float cap=menu.networkBudget(),load=menu.networkDemand();
-        g.fill(x+11,y+157,x+WIDTH-11,y+160,0xff646c5f);
-        int bar=cap>0?(int)(Math.min(1,Math.max(0,load/cap))*(WIDTH-22)):load>0?WIDTH-22:0;
-        if(bar>0)g.fill(x+11,y+157,x+11+bar,y+160,load>cap?0xffd88972:0xff8cbea7);
-        g.fill(x+7,y+168,x+WIDTH-7,y+HEIGHT-6,0x90d6ccad);
+        double share=cap>0?Math.min(1,Math.max(0,load/cap)):load>0?1:0;
+        StationUi.progress(g,x+11,y+157,WIDTH-22,3,share,load>cap?0xffd88972:0xff8cbea7);
+        StationUi.wash(g,x+7,y+168,WIDTH-14,HEIGHT-174);
         for(int i=0;i<GEARS.length;i++)if(gears[i]!=null&&gears[i].visible&&GEARS[i]==menu.selectedRpm())
             g.fill(gears[i].getX(),y+BUTTON_Y+19,gears[i].getX()+BUTTON_WIDTH,y+BUTTON_Y+21,0xff355847);
     }

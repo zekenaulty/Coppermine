@@ -59,8 +59,8 @@ public final class QuarryOrderScreen extends TransferDockScreen<QuarryOrderMenu>
         int x=leftPos,y=topPos;
         stationFrame(g, StationArt.QUARRY);
         renderTransferDock(g);
-        g.fill(x+4,y+4,x+W-4,y+20,0xff354f48);if(!showing)g.fill(x+5,y+98,x+W-5,y+132,0xffe1d6b9);
-        g.fill(x+25,y+203,x+193,y+204,0xffb5ac95);
+        StationUi.panel(g,x+4,y+4,W-8,16);if(!showing)StationUi.paper(g,x+5,y+98,W-10,34);
+        StationUi.rule(g,x+25,y+203,168,1);
         for(var slot:menu.slots)if(slot.index!=menu.transferDock().slotIndex())StationUi.slot(g,x+slot.x,y+slot.y);
         if(showing){overflow.render(g,font,mx,my);return;}
         if(menu.order()>=1&&menu.order()<=3)g.fill(x+6,y+28+23*(menu.order()-1),x+8,y+44+23*(menu.order()-1),0xff28734f);

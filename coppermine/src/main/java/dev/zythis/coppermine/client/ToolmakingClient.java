@@ -190,11 +190,11 @@ public final class ToolmakingClient {
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             stationFrame(g, StationArt.TOOLING);capabilities.render(g,font);
             renderStationInventory(g);
-            g.fill(leftPos+6,topPos+58,leftPos+170,topPos+105,StationUi.PAPER_LIGHT);
+            StationUi.paper(g,leftPos+6,topPos+58,164,47);
             for(var slot:menu.slots){
                 if(!slot.isActive()||isStationInventorySlot(slot))continue;
                 int x=leftPos+slot.x-1,y=topPos+slot.y-1;
-                if(slot.index==ToolmakingMenu.RESULT)g.fill(x-4,y-4,x+22,y+22,StationUi.COPPER);
+                if(slot.index==ToolmakingMenu.RESULT)StationUi.rim(g,x-4,y-4,26,26);
                 if(menu.equippedMode()&&(slot.index==ToolmakingMenu.TARGET_VIEW||slot.index==ToolmakingMenu.RESULT))
                     StationUi.ghostSlot(g,x+1,y+1);
                 else StationUi.slot(g,x+1,y+1);

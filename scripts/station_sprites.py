@@ -91,11 +91,74 @@ def button(selected=False, active=True, primary=False, focus=False, w=20, h=18):
     return c.image
 
 
+def cover(w=64, h=32):
+    """The filter menu's opaque card, lined top and bottom."""
+    c = Canvas(w, h)
+    c.fill(0, 0, w, h, 0xff22403e)
+    c.fill(0, 0, w, 1, 0xff607c6d)
+    c.fill(0, h - 1, w, h, 0xff607c6d)
+    return c.image
+
+
+def danger(focus, w=20, h=18):
+    c = Canvas(w, h)
+    c.fill(0, 0, w, h, WARNING if focus else EDGE)
+    c.fill(1, 1, w - 1, h - 1, 0xff6b2f2a)
+    c.fill(1, 1, w - 1, 2, PAPER_LIGHT if focus else 0xffc0736a)
+    return c.image
+
+
+def board(w=64, h=49):
+    """The village board: a 3-pixel dark frame, a heading band to y 28, and planks with a light joint every 18 rows
+    from y 21 (hidden under the band) on: from the band's foot the centre repeats every 18 rows, a joint at row 11."""
+    dark, wood, light = 0xff3b2817, 0xff7a5434, 0xff946a43
+    c = Canvas(w, h)
+    c.fill(0, 0, w, h, dark)
+    c.fill(3, 3, w - 3, h - 3, wood)
+    for plank in range(3 + 18, h - 3, 18):
+        c.fill(3, plank, w - 3, plank + 1, light)
+    c.fill(3, 3, w - 3, 28, dark)
+    return c.image
+
+
+def tile(fill):
+    """The Channels and block-face grids' dark tile, edged in the grid's line colour."""
+    c = Canvas(16, 16)
+    c.fill(0, 0, 16, 16, 0xff52776c)
+    c.fill(1, 1, 15, 15, fill)
+    return c.image
+
+
+def scroll_track(inner):
+    """PageScrollbar's recessed brass-edged track."""
+    c = Canvas(6, 16)
+    c.fill(0, 0, 6, 16, 0xff614638)
+    c.fill(1, 1, 5, 15, inner)
+    return c.image
+
+
+def scroll_thumb(face, top, bottom):
+    c = Canvas(4, 16)
+    c.fill(0, 0, 4, 16, face)
+    c.fill(0, 0, 4, 1, top)
+    c.fill(0, 15, 4, 16, bottom)
+    return c.image
+
+
+def scroll_grip(colour):
+    c = Canvas(2, 4)
+    c.fill(0, 0, 2, 1, colour)
+    c.fill(0, 3, 2, 4, colour)
+    return c.image
+
+
 def nine_slice(w, h, border):
     return {"gui": {"scaling": {"type": "nine_slice", "width": w, "height": h, "border": border}}}
 
 
 BUTTON_BORDER = {"left": 3, "top": 2, "right": 2, "bottom": 2}
+THUMB_BORDER = {"left": 0, "top": 1, "right": 0, "bottom": 1}
+PAPER = 0xffd9d1bb
 SPRITES = {
     "frame": (frame(), nine_slice(64, 64, 4)),
     "panel": (panel(), nine_slice(64, 32, {"left": 0, "top": 1, "right": 0, "bottom": 0})),
@@ -112,6 +175,25 @@ SPRITES = {
     "button_selected": (button(selected=True), nine_slice(20, 18, BUTTON_BORDER)),
     "button_selected_highlighted": (button(selected=True, focus=True), nine_slice(20, 18, BUTTON_BORDER)),
     "button_selected_disabled": (button(selected=True, active=False), nine_slice(20, 18, BUTTON_BORDER)),
+    # Step 4 (#504): the pieces the screens used to fill by hand.
+    "button_danger": (danger(False), nine_slice(20, 18, BUTTON_BORDER)),
+    "button_danger_highlighted": (danger(True), nine_slice(20, 18, BUTTON_BORDER)),
+    "tile": (tile(0xff142d2b), nine_slice(16, 16, 1)),
+    "tile_on": (tile(0xff226559), nine_slice(16, 16, 1)),
+    "board": (board(), nine_slice(64, 49, {"left": 3, "top": 28, "right": 3, "bottom": 3})),
+    "cover": (cover(), nine_slice(64, 32, {"left": 0, "top": 1, "right": 0, "bottom": 1})),
+    "paper": (solid(PAPER), None),
+    "wash": (solid(0x90e1d6b9), None),
+    "well": (solid(0xffa69a81), None),
+    "rule": (solid(0xffb5ac95), None),
+    "scroll_track": (scroll_track(0xff4a3a2f), nine_slice(6, 16, 1)),
+    "scroll_track_highlighted": (scroll_track(0xff3f3128), nine_slice(6, 16, 1)),
+    "scroll_thumb": (scroll_thumb(0xffcfae72, 0xfffff1cc, 0xff8d6c3f), nine_slice(4, 16, THUMB_BORDER)),
+    "scroll_thumb_highlighted": (scroll_thumb(0xffe8c98a, 0xfffff1cc, 0xff8d6c3f), nine_slice(4, 16, THUMB_BORDER)),
+    "scroll_thumb_pressed": (scroll_thumb(0xffffe2a6, 0xfffff1cc, 0xff8d6c3f), nine_slice(4, 16, THUMB_BORDER)),
+    "scroll_thumb_disabled": (scroll_thumb(0xff8a8d7c, 0xffb4b6a6, 0xff6d6f61), nine_slice(4, 16, THUMB_BORDER)),
+    "scroll_grip": (scroll_grip(0xff8d6c3f), None),
+    "scroll_grip_disabled": (scroll_grip(0xff6d6f61), None),
 }
 
 

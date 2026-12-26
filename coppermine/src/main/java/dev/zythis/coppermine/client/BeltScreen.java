@@ -277,8 +277,8 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         capabilities.render(graphics, font);
         renderTransferDock(graphics);
         StationUi.panel(graphics, leftPos + 5, topPos + 17, 174, 18);
-        graphics.fill(leftPos + 5, topPos + 35, leftPos + 179, topPos + 93, 0xffc6bea6);
-        graphics.fill(leftPos + 5, topPos + 197, leftPos + 179, topPos + 198, 0xffb5ac95);
+        StationUi.paper(graphics, leftPos + 5, topPos + 35, 174, 58);
+        StationUi.rule(graphics, leftPos + 5, topPos + 197, 174, 1);
         for (var slot : menu.slots) {
             if (!slot.isActive() || isStationInventorySlot(slot) || slot.index == menu.transferDock().slotIndex()) continue;
             int x = leftPos + slot.x, y = topPos + slot.y;

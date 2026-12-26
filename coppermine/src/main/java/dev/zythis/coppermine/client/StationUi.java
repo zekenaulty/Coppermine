@@ -34,7 +34,13 @@ public final class StationUi {
     public static int ERROR = StationTheme.ERROR;
     private static final ResourceLocation FRAME = sprite("frame"), PANEL_SPRITE = sprite("panel"),
             SLOT = sprite("slot"), SLOT_DISABLED = sprite("slot_disabled"), GHOST_SLOT = sprite("ghost_slot"),
-            PROGRESS_BACKGROUND = sprite("progress_background"), PROGRESS_FILL = sprite("progress_fill");
+            PROGRESS_BACKGROUND = sprite("progress_background"), PROGRESS_FILL = sprite("progress_fill"),
+            COVER = sprite("cover"), BOARD = sprite("board"), TILE = sprite("tile"), TILE_ON = sprite("tile_on"), PAPER_SPRITE = sprite("paper"), WASH = sprite("wash"), WELL = sprite("well"), RULE = sprite("rule"),
+            SCROLL_TRACK = sprite("scroll_track"), SCROLL_TRACK_HIGHLIGHTED = sprite("scroll_track_highlighted"),
+            SCROLL_GRIP = sprite("scroll_grip"), SCROLL_GRIP_DISABLED = sprite("scroll_grip_disabled");
+    private static final ResourceLocation[] DANGER = {sprite("button_danger"), sprite("button_danger_highlighted")};
+    private static final ResourceLocation[] SCROLL_THUMBS = {sprite("scroll_thumb"),
+            sprite("scroll_thumb_highlighted"), sprite("scroll_thumb_pressed"), sprite("scroll_thumb_disabled")};
     private StationUi() {}
 
     private static ResourceLocation sprite(String name) {
@@ -79,8 +85,80 @@ public final class StationUi {
         blit(g, FRAME, x, y, w, h);
     }
 
+    /** A dark see-through card for light labels ({@link #PANEL_TEXT}); also a screen's title band. */
     public static void panel(GuiGraphics g, int x, int y, int w, int h) {
         blit(g, PANEL_SPRITE, x, y, w, h);
+    }
+
+    /**
+     * A small dark tile with a fine edge, for a dense grid of states (channels, block faces): lighter when on. Draw a
+     * hover or selection outline over it only when one is wanted.
+     */
+    public static void tile(GuiGraphics g, int x, int y, int w, int h, boolean on) {
+        blit(g, on ? TILE_ON : TILE, x, y, w, h);
+    }
+
+    /** A village notice board: planks in a dark frame, with a dark band 25 pixels deep for its heading. */
+    public static void board(GuiGraphics g, int x, int y, int w, int h) {
+        blit(g, BOARD, x, y, w, h);
+    }
+
+    /** An opaque dark card that hides what is under it, such as a menu opened over slots. */
+    public static void cover(GuiGraphics g, int x, int y, int w, int h) {
+        blit(g, COVER, x, y, w, h);
+    }
+
+    /** An opaque paper card for dark labels ({@link #INK}): a note, a list, the crafting mode. */
+    public static void paper(GuiGraphics g, int x, int y, int w, int h) {
+        blit(g, PAPER_SPRITE, x, y, w, h);
+    }
+
+    /** A see-through paper wash that lifts a group of slots or text off the station art. */
+    public static void wash(GuiGraphics g, int x, int y, int w, int h) {
+        blit(g, WASH, x, y, w, h);
+    }
+
+    /** An opaque recessed tray: the player's inventory, a result box. */
+    public static void well(GuiGraphics g, int x, int y, int w, int h) {
+        blit(g, WELL, x, y, w, h);
+    }
+
+    /** A divider: one pixel across or down, or a thicker bar. */
+    public static void rule(GuiGraphics g, int x, int y, int w, int h) {
+        blit(g, RULE, x, y, w, h);
+    }
+
+    /** A scrollbar's recessed track, darker under the cursor or while dragged. */
+    public static void scrollTrack(GuiGraphics g, int x, int y, int w, int h, boolean hot) {
+        blit(g, hot ? SCROLL_TRACK_HIGHLIGHTED : SCROLL_TRACK, x, y, w, h);
+    }
+
+    /** A scrollbar's raised thumb, with a grip when it is tall enough to hold one. */
+    public static void scrollThumb(GuiGraphics g, int x, int y, int w, int h, boolean live, boolean hot, boolean dragging) {
+        blit(g, SCROLL_THUMBS[!live ? 3 : dragging ? 2 : hot ? 1 : 0], x, y, w, h);
+        if (h >= 12 && w > 2) blit(g, live ? SCROLL_GRIP : SCROLL_GRIP_DISABLED, x + 1, y + h / 2 - 2, w - 2, 4);
+    }
+
+    /**
+     * A button's face, for a control that draws its own glyph or label over it: label it {@link #PANEL_TEXT} when
+     * {@code active || selected}, otherwise {@link #MUTED}. Selected outranks disabled, which outranks primary; only an
+     * active button shows the cursor or focus ({@code lit}).
+     */
+    public static void buttonFace(GuiGraphics g, int x, int y, int w, int h, boolean active, boolean lit,
+                                  boolean selected, boolean primary) {
+        lit = lit && active;
+        int state = selected ? (!active ? 7 : lit ? 6 : 5) : !active ? 2 : primary ? (lit ? 4 : 3) : lit ? 1 : 0;
+        blit(g, BUTTONS[state], x, y, w, h);
+    }
+
+    /** A red button face for a choice that hides or removes something; label it white. */
+    public static void dangerFace(GuiGraphics g, int x, int y, int w, int h, boolean lit) {
+        blit(g, DANGER[lit ? 1 : 0], x, y, w, h);
+    }
+
+    /** The label colour for a control drawn on {@link #buttonFace}. */
+    public static int buttonInk(boolean active, boolean selected) {
+        return active || selected ? PANEL_TEXT : MUTED;
     }
 
     /** The coordinates are the item centre's top left, exactly the coordinates stored on a vanilla Slot. */
@@ -186,17 +264,8 @@ public final class StationUi {
             super(x, y, width, height, label, action, DEFAULT_NARRATION);
         }
         @Override protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float delta) {
-            blit(g, BUTTONS[state()], getX(), getY(), getWidth(), getHeight());
-            renderString(g, Minecraft.getInstance().font, active || selected ? PANEL_TEXT : MUTED);
-        }
-
-        /** Selected outranks disabled, which outranks primary; only an active button shows the cursor or focus. */
-        private int state() {
-            boolean lit = active && isHoveredOrFocused();
-            if (selected) return !active ? 7 : lit ? 6 : 5;
-            if (!active) return 2;
-            if (primary) return lit ? 4 : 3;
-            return lit ? 1 : 0;
+            buttonFace(g, getX(), getY(), getWidth(), getHeight(), active, isHoveredOrFocused(), selected, primary);
+            renderString(g, Minecraft.getInstance().font, buttonInk(active, selected));
         }
     }
 }

@@ -557,14 +557,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,170,57);
         if(!menu.showingSides()){
-            g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
-            g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
+            StationUi.paper(g,leftPos+75,topPos+14,56,57);
+            StationUi.well(g,leftPos+134,topPos+30,30,24);
             StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
             g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
         }
         if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,176,16);
-        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+179,topPos+145,0x90c6bea6);
-        g.fill(leftPos+5,topPos+211,leftPos+179,topPos+212,0xffb5ac95);
+        if (!menu.showingSides()) StationUi.wash(g,leftPos+5,topPos+88,174,57);
+        StationUi.rule(g,leftPos+5,topPos+211,174,1);
         for (var slot : menu.slots) {
             if (!slot.isActive() || isStationInventorySlot(slot) || slot == menu.transferDock().slot()) continue;
             if (slot.x >= 0 && slot.y >= 0) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
@@ -574,7 +574,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
             neighbours.render(g,font,mouseX,mouseY);
         }
-        if(finding)g.fill(leftPos+5,topPos+2,leftPos+179,topPos+14,0xffd5c6a6);
+        if(finding)StationUi.paper(g,leftPos+5,topPos+2,174,12);
         if (!menu.isPinned() || menu.showingSides()) return;
         for (int i = 0; i < 9; i++) {
             Slot slot = menu.getSlot(GRID_START + i);
@@ -635,11 +635,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         }
         @Override protected void renderWidget(GuiGraphics g,int mx,int my,float partialTick){
             int x=getX(),y=getY();
-            boolean focus=active&&isHoveredOrFocused();
-            g.fill(x,y,x+14,y+14,focus?0xffffedbc:0xff2d4239);
-            g.fill(x+1,y+1,x+13,y+13,active?0xff456b60:0xff43594e);
-            g.fill(x+1,y+1,x+13,y+2,active?0xff87a38b:0xff5b7061);
-            int arrow=active?0xffffedd1:0xff9ca897;
+            StationUi.buttonFace(g,x,y,14,14,active,isHoveredOrFocused(),false,false);
+            int arrow=StationUi.buttonInk(active,false);
             for(int i=0;i<4;i++){
                 int ax=x+(right?5+i:8-i);
                 g.fill(ax,y+3+i,ax+2,y+5+i,arrow);

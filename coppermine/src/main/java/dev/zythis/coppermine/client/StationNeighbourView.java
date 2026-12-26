@@ -120,8 +120,8 @@ final class StationNeighbourView {
             Direction side = face.toWorld(front);
             int tx = tileX(i), ty = tileY(i);
             boolean items = menu.neighbourHasItems(side);
-            g.fill(tx, ty, tx + W, ty + H, face == selected ? 0xff226559 : 0xff142d2b);
-            g.renderOutline(tx, ty, W, H, i == hover ? StationUi.PAPER_LIGHT : 0xff52776c);
+            StationUi.tile(g, tx, ty, W, H, face == selected);
+            if (i == hover) g.renderOutline(tx, ty, W, H, StationUi.PAPER_LIGHT);
             g.fill(tx + 1, ty + H - 3, tx + W - 1, ty + H - 1, roleColour.applyAsInt(menu.mode(face)));
             var state = neighbour(side);
             if (state != null && !state.isAir() && state.getRenderShape() != RenderShape.INVISIBLE) {
