@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "measure-conduit-polls-and-walks-separately",
+  "kind": "technical",
+  "status": "accepted",
+  "recorded_on": "2026-12-26",
+  "title": "Count eligible conduit polls, source probes and dequeued positions separately",
+  "trigger": "Conduit discovery performance, idle extraction, multiple rules, reserve filters or source wake-up",
+  "guidance": "Use a loaded source with a real capability. Confirm the five-tick schedule at maximum speed, silent recovery and both inventory deltas. Count simulated offers separately from reserve reads and receiver searches. Count dequeues for actual visits. The 256-position grid processed 254 nodes because discovery reached the limit with queued nodes still pending. Capability resolution alone misses searches without endpoints and can also be caused by arm updates.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/639#issuecomment-8098663692",
+      "revision": "52469897"
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java",
+      "revision": "52469897"
+    }
+  ],
+  "recheck": "Recheck the tick intervals, reserve counting, traversal stop condition and actual graph shape before applying the example counts elsewhere.",
+  "tags": ["conduit", "routing", "profiling", "idle", "inventory", "fluid", "polling"]
+}
