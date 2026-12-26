@@ -1,0 +1,70 @@
+{
+  "targets": [
+    "minecraft:cobblestone"
+  ],
+  "append_models": [
+    {
+      "model": "copper_canvas:block/probe/front",
+      "conditions": {
+        "type": "match_block",
+        "block": "minecraft:water",
+        "offset": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "model": "copper_canvas:block/probe/below_front",
+      "conditions": {
+        "type": "match_block",
+        "block": "minecraft:water",
+        "offset": [
+          0,
+          -1,
+          -1
+        ]
+      }
+    },
+    {
+      "model": "copper_canvas:block/probe/above_front",
+      "conditions": {
+        "type": "match_block",
+        "block": "minecraft:water",
+        "offset": [
+          0,
+          1,
+          -1
+        ]
+      }
+    },
+    {
+      "model": "copper_canvas:block/probe/below",
+      "conditions": {
+        "type": "match_block",
+        "block": "minecraft:water",
+        "offset": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "model": "copper_canvas:block/probe/slab_below_front",
+      "conditions": {
+        "type": "match_state",
+        "block": "minecraft:stone_slab",
+        "properties": {
+          "waterlogged": "true"
+        },
+        "offset": [
+          0,
+          -1,
+          -1
+        ]
+      }
+    }
+  ]
+}

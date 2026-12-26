@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "m": "minecraft:block/yellow_concrete",
+    "particle": "minecraft:block/cobblestone"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        -0.2
+      ],
+      "to": [
+        6,
+        6,
+        -0.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#m"
+        }
+      }
+    }
+  ]
+}

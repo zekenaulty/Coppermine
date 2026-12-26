@@ -147,7 +147,7 @@ McBotty `brick_wall.py --floor` frames, kept locally in `.local/mcbotty/canvas-v
   - In game, all three load with no missing textures and no block edges.
   - The moss and cracks still repeat block to block, since they keep the game's layout. Moving them would break the
     shared edge; a moss layout spread over several blocks would be its own piece of work.
-- **The Fusion waterline pilot.**
+- **The Fusion waterline pilot.** Done: see below.
 
 ## Moiré sweep (#579, Dec 26)
 
@@ -176,3 +176,48 @@ moiré; this was a coverage request.
   - anisotropic filtering, which the game doesn't offer.
 - **Spectator FOV:** a spectator is always flying, which widens the field of view by a tenth. At FOV 70 the camera
   sees 77 degrees; the scenario's projection uses that.
+
+## Fusion waterline pilot (#579, Dec 26)
+
+Lumina asked whether cobblestone could show moss where it meets water using only pack assets and the Fusion the game
+already ships: no Java, dependencies or block IDs. Stop before Java whatever the answer.
+
+- **Fusion 1.3.18.1 loads in the QA client.** The client's mod cache lacked Fusion, Sodium, Iris and Colorwheel. I
+  copied them, and the two shader packs, from the owner's client after checking each file's SHA-256 against
+  `mods.lock.json`. The launch ran offline, so the client matched the owner's mods and nothing was downloaded.
+- **Probe** (`fusion-waterline/probe`): a block model modifier on cobblestone appends a small marker square to its
+  north face, one colour for each neighbouring position checked with `match_block` (water) or `match_state` (a
+  waterlogged stone slab).
+  - Water in front of the block below (offset 0, -1, -1) lights the face just above the waterline. This is the bank
+    case Lumina flagged, and it works.
+  - Water directly in front, in front of the block above, and below each light as expected.
+  - Flowing water counts as water at any level, but only where it actually reaches.
+  - A waterlogged slab is not `minecraft:water`; only `match_state` naming the slab with `waterlogged: true` finds it.
+  - Placing and draining water updates the markers at once, with no resource reload: the chunk redraws and Fusion
+    checks again.
+  - Cobblestone's weighted alternatives (Varied Surfaces 2) keep their random choice; the appended models sit on
+    top of whichever one the game picked.
+- **The accent** (`scripts/art/waterline.py`, an add-on pack; tests in `waterline_test.py`):
+  - The moss is the pack's own: the green texels of its mossy cobblestone (greenness over 8, where plain cobblestone
+    never passes 3). Nothing is painted.
+  - Two bands meet across the waterline. **above** is the bottom edge of a face with water in front of the block
+    below it and none in front of the face. **at** is the top edge of a face with water in front of it and none in
+    front of the block above it.
+  - Each band has four one-face cutout models, 0.1 texel outside the face, culled with it. Fusion's `and` and `not`
+    hold each band to its own face.
+  - The cut line is a sum of waves with whole cycles per face, so the band meets itself at every block joint.
+  - 9% of an above face and 6% of an at face carry moss, so plain cobblestone stays plain and mossy cobblestone
+    stays different.
+- **In game:** McBotty `waterline.py` builds a cobblestone bank 23 blocks long with a pool along 15 of them. The two
+  dry ends, a return wall's dry back and the drained states are the controls; the inner corner and a pillar in the
+  pool test the sides. Evidence is in `docs/evidence/579-waterline/`.
+  - Dry: no moss anywhere. One and two blocks deep: the band runs the whole wet stretch, around the inner corner and
+    all four sides of the pillar. The return wall's wet side gets it and its dry side doesn't.
+  - Drained: gone without a reload. Flowing: only where the water reaches the bank.
+  - Waterlogged slabs at the foot: the bank stays plain, because the rule only knows water.
+- **What Fusion can't do here:**
+  - Waterlogged blocks need naming one by one; the documented predicates take no block tags.
+  - The band's moss repeats once per block along a long bank, under cobblestone that varies. Fusion's random texture
+    type might vary it, but I haven't tried it.
+  - Only cobblestone is covered. Other stone would need its own moss source and an entry in `TARGETS`.
+- **Not tested:** shader packs on, and Sodium's own options beyond the defaults.
