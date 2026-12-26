@@ -1,0 +1,177 @@
+package dev.zythis.coppermine;
+
+import dev.zythis.coppermine.FoldRoomRegistry.Cell;
+import dev.zythis.coppermine.FoldRoomRegistry.Debit;
+import dev.zythis.coppermine.FoldRoomRegistry.Entrance;
+import dev.zythis.coppermine.FoldRoomRegistry.Grant;
+import dev.zythis.coppermine.FoldRoomRegistry.Malformed;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Supplier;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.nbt.CompoundTag;
+
+/** Four independent simulated saves. A crash can interrupt either side of any one image replacement. */
+final class RoomBindingStore implements FoldRoomRegistry.Store {
+    static final class Crash extends RuntimeException {}
+
+    CompoundTag registry;
+    CompoundTag payments = new CompoundTag();
+    CompoundTag cells = new CompoundTag();
+    CompoundTag entrances = new CompoundTag();
+    int writes;
+    private int fault;
+    private boolean after;
+
+    RoomBindingStore reopen() {
+        var next = new RoomBindingStore();
+        next.registry = registry();
+        next.payments = payments == null ? null : payments.copy();
+        next.cells = cells == null ? null : cells.copy();
+        next.entrances = entrances == null ? null : entrances.copy();
+        return next;
+    }
+
+    void interrupt(int writeIndex, boolean after) {
+        if (writeIndex < 1) throw new IllegalArgumentException("Writes start at 1");
+        fault = writeIndex;
+        this.after = after;
+    }
+
+    private void replace(Runnable write) {
+        boolean crash = ++writes == fault;
+        if (crash && !after) throw new Crash();
+        write.run();
+        if (crash) throw new Crash();
+    }
+
+    @Override public CompoundTag registry() { return registry == null ? null : registry.copy(); }
+    @Override public void registry(CompoundTag data) { replace(() -> registry = data.copy()); }
+
+    // Only pure decoders run here. Interrupted writes must always escape to the test.
+    private static <T> T decode(Supplier<T> parser) {
+        try {
+            return parser.get();
+        } catch (RuntimeException invalid) {
+            throw new Malformed();
+        }
+    }
+
+    // A blank starts as an owner UUID. Its receipt permanently retires the serial, even after a credit.
+    void seed(UUID owner, UUID blank) {
+        if (payments.contains(blank.toString())) throw new IllegalStateException("Duplicate blank");
+        payments.putUUID(blank.toString(), owner);
+    }
+
+    int debits() { return payments.getInt("Debits"); }
+    int credits() { return payments.getInt("Credits"); }
+
+    @Override public boolean available(UUID owner, UUID blank) {
+        String id = blank.toString();
+        return payments.hasUUID(id) && owner.equals(payments.getUUID(id));
+    }
+
+    @Override public Map<UUID, Debit> payments() {
+        if (payments == null) throw new Malformed();
+        var result = new HashMap<UUID, Debit>();
+        var canonical = new CompoundTag();
+        int refunds = 0;
+        for (String id : payments.getAllKeys()) {
+            if (id.equals("Debits") || id.equals("Credits")) continue;
+            if (payments.hasUUID(id)) {
+                canonical.putUUID(decode(() -> UUID.fromString(id)).toString(), payments.getUUID(id));
+                continue;
+            }
+            var tag = payments.getCompound(id);
+            var grant = decode(() -> FoldRoomData.grant(tag.getCompound("Grant")));
+            boolean refunded = tag.getBoolean("Refunded");
+            if (refunded) refunds++;
+            result.put(grant.blank(), new Debit(grant, refunded));
+            canonical.put(grant.blank().toString(), receipt(grant, refunded));
+        }
+        if (!result.isEmpty()) canonical.putInt("Debits", result.size());
+        if (refunds > 0) canonical.putInt("Credits", refunds);
+        if (!canonical.equals(payments)) throw new Malformed();
+        return result;
+    }
+
+    private static CompoundTag receipt(Grant grant, boolean refunded) {
+        var tag = new CompoundTag();
+        tag.put("Grant", FoldRoomData.grant(grant));
+        if (refunded) tag.putBoolean("Refunded", true);
+        return tag;
+    }
+
+    // Recovery must check the receipts. Never hide a second attempt by accepting duplicate writes.
+    @Override public void debit(Grant grant) {
+        if (!available(grant.owner(), grant.blank())) throw new IllegalStateException("Blank already spent or unavailable");
+        var next = payments.copy();
+        next.put(grant.blank().toString(), receipt(grant, false));
+        next.putInt("Debits", debits() + 1);
+        replace(() -> payments = next);
+    }
+
+    @Override public void refund(Grant grant) {
+        var debit = payments().get(grant.blank());
+        if (debit == null || !grant.equals(debit.grant())) throw new IllegalStateException("Unpaid refund");
+        if (debit.refunded()) throw new IllegalStateException("Duplicate refund");
+        var next = payments.copy();
+        next.put(grant.blank().toString(), receipt(grant, true));
+        next.putInt("Credits", credits() + 1);
+        replace(() -> payments = next);
+    }
+
+    @Override public Map<Integer, Cell> cells() {
+        if (cells == null) throw new Malformed();
+        var result = new HashMap<Integer, Cell>();
+        for (String id : cells.getAllKeys()) {
+            var tag = cells.getCompound(id);
+            var cell = decode(() -> FoldRoomData.cell(tag));
+            int index = cell.grant().cell();
+            if (!id.equals(Integer.toString(index)) || !FoldRoomData.cell(cell).equals(tag)) throw new Malformed();
+            result.put(index, cell);
+        }
+        return result;
+    }
+
+    @Override public void allocate(Cell cell) {
+        if (cell.revision() != 0 || !cell.guests().isEmpty() || cells().containsKey(cell.grant().cell()))
+            throw new IllegalStateException("Invalid or occupied initial cell");
+        writeCell(cell);
+    }
+
+    @Override public void revise(Cell cell) {
+        var previous = cells().get(cell.grant().cell());
+        if (previous == null || !previous.grant().equals(cell.grant()) || cell.revision() <= 0
+                || previous.revision() != cell.revision() - 1) throw new IllegalStateException("Stale cell revision");
+        writeCell(cell);
+    }
+
+    private void writeCell(Cell cell) {
+        var next = cells.copy();
+        next.put(Integer.toString(cell.grant().cell()), FoldRoomData.cell(cell));
+        replace(() -> cells = next);
+    }
+
+    @Override public Map<GlobalPos, Entrance> entrances() {
+        if (entrances == null) throw new Malformed();
+        var result = new HashMap<GlobalPos, Entrance>();
+        for (String id : entrances.getAllKeys()) {
+            var tag = entrances.getCompound(id);
+            var door = decode(() -> FoldRoomData.entrance(tag));
+            if (!id.equals(door.instance().toString()) || !FoldRoomData.entrance(door).equals(tag)
+                    || result.put(door.site(), door) != null) throw new Malformed();
+        }
+        return result;
+    }
+
+    @Override public void place(Entrance entrance) {
+        String id = entrance.instance().toString();
+        if (entrances().containsKey(entrance.site()) || entrances.contains(id))
+            throw new IllegalStateException("Entrance conflict");
+        var next = entrances.copy();
+        next.put(id, FoldRoomData.entrance(entrance));
+        replace(() -> entrances = next);
+    }
+}
