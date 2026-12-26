@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "9c5c150c1b9d98bf71ab5baa3cb30342694fad318184156474d4735f10228d75",
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "686c8acd674da6b57af0433c4b3d7e9cddca15b13163ca8f9fc81087d381fe9a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/blast_cartridge from coppermine",
+  "object": "coppermine:item/blast_cartridge",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "09ca625c5fbcf2e736e6e3dd04dbc01617963e554b522270956c8bc3874dcaf8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/blast_cartridge",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/blast_cartridge.json",
+      "2c63699971607a8a4df7fa10f82ef5f608e9e7f96d5e0b3f663025e3b6268f89"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/blast_cartridge.json",
+      "6f7c6889a8d90628f9fa915adbe4445fd408e03bcd516eac1c8ada5e9971ffcf"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/blast_cartridge.json",
+      "9d97891fb7acf7d5a6e720d5b42c0f719b7eb295a0dca0e707cb8fb927d6888e"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/blast_cartridge.json",
+      "e608523787da0a6a4f2774e8ce575de96dd28b044393964f66b6720f507495e1"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:45",
+  "sha256": "66a347d00ffe6ce430cfb387bd4a9f16969454b42ab9c3a359e9c0d397a43a18",
+  "sheet": "coppermine-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/blast_cartridge",
+  "tint": false,
+  "wrap": false
+}

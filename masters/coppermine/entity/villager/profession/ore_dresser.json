@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0332,
+    "grid": 1.54,
+    "magenta": 0.0
+  },
+  "job": "f412fc9b8f304dd3d767e3dab3b18e48c3b7d55f1e3503bf3d4dedab60593bc2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/villager/profession/ore_dresser from coppermine",
+  "object": "coppermine:entity/villager/profession/ore_dresser",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "caaa34f601608d720b65837ba5315450961c8c3c12b90a80856e0dc3546813a6",
+  "resource": "coppermine:entity/villager/profession/ore_dresser",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/villager/profession/ore_dresser.json",
+      "c81c9b833d20cc4fbf2546460c2f0d0127acbacb65c77caaaf9978afb29f9482"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/villager/profession/ore_dresser.json",
+      "b7edb95b4e2d505497df7c3ec9d1008ed3e1aea2274dc59a3236a07bd2e59531"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/villager/profession/ore_dresser.json",
+      "b62cdc98ce0eb6811d7df18edb17a6dd827505d4d2f71add97738cda6adf2e7e"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/villager/profession/ore_dresser.json",
+      "71de0374bf66e464fbf9c90c0ff55efdb97c37ef5eee186d1deed95d64643253"
+    ]
+  ],
+  "saved": "2026-12-23T22:12:42",
+  "sha256": "9dc72f810a1d12092c41a48aef259eda4d8f1ac39ef13234e620b1773c9687ea",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/villager/profession/ore_dresser",
+  "tint": false,
+  "wrap": false
+}

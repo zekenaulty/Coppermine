@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "8488cbe95c430dc6aab522acf28f79e9447ff1bdf7da52afbb9331636be1c14f",
+  "checks": {
+    "dark_intrusion": 0.0361,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "82edda831d34ab8f19597ea1148bc17fc5a3cddcbbae1ad80df3f2c97cd2c3f9",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/storage/iron_bronze_barrel_side from coppermine",
+  "object": "coppermine:block/storage/iron_bronze_barrel_side",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "56d2e9688878e58b02829e8406789f2fe7034682ba8daaf32d54492c0672bcaf",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/storage/iron_bronze_barrel_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/storage/iron_bronze_barrel_side.json",
+      "edfb37d225199afb157ecc86a4f7380bf97197bd1418000dbabc32072de577c1"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/storage/iron_bronze_barrel_side.json",
+      "d9240c55dbb8b2fe4baa09f74e79c64aeb5fc7beb411e9027abb1e8c68feef14"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/storage/iron_bronze_barrel_side.json",
+      "e66dd63193419cd9cd4b2938fe9150fc7a64cffb5fe7c1c3d8566ffa5700d221"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/storage/iron_bronze_barrel_side.json",
+      "fbb7e06e19d41bfb6b6f65d4b6899d779a6b04398f4b79fbf62ac42d1a21235f"
+    ]
+  ],
+  "saved": "2026-12-23T09:50:07",
+  "sha256": "d05e7ee2f72eebc25187285b63d078a5be2703c7a01e8ee80294c71d3e046aa3",
+  "sheet": "coppermine-block-architecture.metal-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/storage/iron_bronze_barrel_side",
+  "tint": false,
+  "wrap": false
+}

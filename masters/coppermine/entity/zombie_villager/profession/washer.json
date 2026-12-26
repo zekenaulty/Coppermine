@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0483,
+    "grid": 1.19,
+    "magenta": 0.0
+  },
+  "job": "5c1e38ee14edd278b2962288d7b32897edb8f1116c1bfe651e269a3c8e54d214",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/zombie_villager/profession/washer from coppermine",
+  "object": "coppermine:entity/zombie_villager/profession/washer",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "5e55e83bbba1040c2470b0ce3e9bdc9b8bf65d6be82a29e193d6008118d07258",
+  "resource": "coppermine:entity/zombie_villager/profession/washer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/zombie_villager/profession/washer.json",
+      "cf2ba98a5451562a182a2101b23bf7d4e214d7737decb3404d86c3f37eb95a01"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/zombie_villager/profession/washer.json",
+      "b32d0ebcfd998123fab82e251f2ecbef3685a34201a67a99402409c22b2a9e03"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/zombie_villager/profession/washer.json",
+      "f8ff8795df8d2afd9699dbbbf7274982317647156bc1941df50c3458ea89e792"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/zombie_villager/profession/washer.json",
+      "cbc28b4b7584e89bd7e276606f46d894900da1f3d17213d3ca467496948d42ca"
+    ]
+  ],
+  "saved": "2026-12-23T22:13:11",
+  "sha256": "1919a145596659bef87bf45589d3739949a17b0a1ca8688a9861aaab6681431e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/zombie_villager/profession/washer",
+  "tint": false,
+  "wrap": false
+}

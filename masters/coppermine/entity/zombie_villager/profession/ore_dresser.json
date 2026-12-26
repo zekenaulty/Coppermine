@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.94,
+    "magenta": 0.0077
+  },
+  "job": "fc37fe743f87f10c517c456847a944a475ca2d5199836a88c042c6fcc22bab22",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/zombie_villager/profession/ore_dresser from coppermine",
+  "object": "coppermine:entity/zombie_villager/profession/ore_dresser",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "4ec84a358c2d9adba0b3c036357d4c73788789a2c915b2ebfa861f6ea769398c",
+  "resource": "coppermine:entity/zombie_villager/profession/ore_dresser",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/zombie_villager/profession/ore_dresser.json",
+      "c63ed9619db05cc52bce0ef7989311b8d9446413aef5f32d69edc6720e32852e"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/zombie_villager/profession/ore_dresser.json",
+      "74367109ee888ab2c689a7462ba0552d3e434b55d156040a1b63faa6fb1a7530"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/zombie_villager/profession/ore_dresser.json",
+      "52d3c0bcc1a9073c422f54befc0e9efb955da451c98d589627f88fd17e80ed2f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/zombie_villager/profession/ore_dresser.json",
+      "e129f66243b47c6d572fb43baf7aa2b2ff6c715fc6e30e80bc900341f0e73390"
+    ]
+  ],
+  "saved": "2026-12-23T22:13:03",
+  "sha256": "9a58b83e0f7f41a20ae1db4b0afe2332dee1b0b3747df584941e0b4497a53f81",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/zombie_villager/profession/ore_dresser",
+  "tint": false,
+  "wrap": false
+}

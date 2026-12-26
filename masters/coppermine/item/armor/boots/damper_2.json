@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "c9910527c64f0dd6eb16b730ec3900dfbe07f9ade2339a13f8ddaebacfc68763",
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "grid": 0.76,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "0e1973daa2d85e257bad8c31a002f0de4af3c86329830eeb405c3600c373732f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/boots/damper_2 from coppermine",
+  "object": "coppermine:item/armor/boots/damper_2",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d2c91f10dc490a8a8da2d69975505a51eb4658ed7785b89ac3ff99ab9fb6e341",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/boots/damper_2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/boots/damper_2.json",
+      "4f3365aadc18846a818e90136f63a4fa58e54b8eb57f47096180fa763faef36d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/boots/damper_2.json",
+      "20efb95ab2a664343451b9aeb04922e6b13523fea915a9daa6bf987e42c4c4e0"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/boots/damper_2.json",
+      "8a75fde6ec711d02f429032b0fd425e3c24889fee79d7df99d75799970d461de"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/boots/damper_2.json",
+      "a8ac008175f90582a44035a099409ed705fa34ed34ef9f771b8c07e5589d0b18"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:43",
+  "sha256": "24d9b08596a5d93de7aaca0b8cca57e43e8b44c1ce33a14163e615b018836840",
+  "sheet": "coppermine-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/boots/damper_2",
+  "tint": false,
+  "wrap": false
+}

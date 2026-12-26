@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0051,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "f775cdd8aafa8ebb96c8a63807fef9a2e8c5c80b3bf3477c4a61d7d3cdab5082",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/villager/profession/line_fitter from coppermine",
+  "object": "coppermine:entity/villager/profession/line_fitter",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "ce4cb9cc13efc3caff49309fcdc7a9e7787832de1c8cfc0c8182028d13cac3ba",
+  "resource": "coppermine:entity/villager/profession/line_fitter",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/villager/profession/line_fitter.json",
+      "60aab48a42a75c660dc23590eedb028ca63382e9fda58dbe57ba2c0534ec70d9"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/villager/profession/line_fitter.json",
+      "61681e875244d43fd0d403e85008363b9f6a065442a98309d4f0e9d5b5b61beb"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/villager/profession/line_fitter.json",
+      "17e71498d0de399cc72ab0f07f4e5dc24a93d3428582f64e96a1ac3f5e9807fa"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/villager/profession/line_fitter.json",
+      "c617ee93cc34ac7a46d6caa4af1023237a4e1e6bfe68f99c9d69e6628427063e"
+    ]
+  ],
+  "saved": "2026-12-23T22:12:38",
+  "sha256": "7dc4d94daf98e2a1fc9e6e4cd5b25e7612433f82a45ae68d7ccb9f9e11edb922",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/villager/profession/line_fitter",
+  "tint": false,
+  "wrap": false
+}

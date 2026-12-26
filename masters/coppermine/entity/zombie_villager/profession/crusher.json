@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0079,
+    "grid": 1.65,
+    "magenta": 0.0017
+  },
+  "job": "3a1a52fc8e2b29ee3378a3534e26dcc503b7c6df244002f222257ff09fbf386c",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/zombie_villager/profession/crusher from coppermine",
+  "object": "coppermine:entity/zombie_villager/profession/crusher",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "10003c0a039526f5e658cd3683a19fa966b029ab524beb2b7ceb5696610934bd",
+  "resource": "coppermine:entity/zombie_villager/profession/crusher",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/zombie_villager/profession/crusher.json",
+      "f76e6214cf2982b2cea09aae9e0367c90d0d1faa2865ae40e6d96c0385adc94e"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/zombie_villager/profession/crusher.json",
+      "74e05e919399b0e5d7daa70bf4204d5c500cb7ba2dfbfd6ed3502ea862794715"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/zombie_villager/profession/crusher.json",
+      "5f10a2c20a03448a914f21121544a9e3b569f61ee06f4c6ae795da3314ffad74"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/zombie_villager/profession/crusher.json",
+      "833ca5660c68002f4918135eac4b3dd007944fd679abc4edde69b58bc9b5aebc"
+    ]
+  ],
+  "saved": "2026-12-23T22:12:50",
+  "sha256": "dc152b195e61f5a7587c194e8cb696c82542e3ad0c9a47c358b113318b2d77aa",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/zombie_villager/profession/crusher",
+  "tint": false,
+  "wrap": false
+}

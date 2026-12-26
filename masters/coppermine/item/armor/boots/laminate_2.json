@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "10ad7119a6469364202ac92b8c0e1d290f3a566b20449c8bf00771bc057cfe4f",
+  "checks": {
+    "dark_intrusion": 0.0034,
+    "grid": 0.9,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "0e1973daa2d85e257bad8c31a002f0de4af3c86329830eeb405c3600c373732f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/boots/laminate_2 from coppermine",
+  "object": "coppermine:item/armor/boots/laminate_2",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "d2c91f10dc490a8a8da2d69975505a51eb4658ed7785b89ac3ff99ab9fb6e341",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/boots/laminate_2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/boots/laminate_2.json",
+      "9b825a3bfcfec6ecd45a974d9e9faa16a398a7ca91c2c2f43a7f26ae33de517a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/boots/laminate_2.json",
+      "52e6ad02bf500ee7696f1536d7b8cfe50a0ab28925303432bacb541ff0443794"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/boots/laminate_2.json",
+      "ac6a19626065ad8715b14b537e615811b3cdcf0ae0fa110bfab548e82f4324bc"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/boots/laminate_2.json",
+      "e86d8bc8589fa82727a10a5edb10ea1cb76064881dd28ca36f24562070b6fee8"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:44",
+  "sha256": "e311f9728b12c1d59c64c8c9ccc613a6df549b1f37b86e8cab037aacedf05c31",
+  "sheet": "coppermine-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/boots/laminate_2",
+  "tint": false,
+  "wrap": false
+}

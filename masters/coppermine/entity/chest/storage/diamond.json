@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0196,
+    "grid": 1.78,
+    "magenta": 0.0
+  },
+  "job": "057ccf0e0759bf5d367d7b0a579245eb99b86fe2b1225115a6ff60ed2a818cd7",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/chest/storage/diamond from coppermine",
+  "object": "coppermine:entity/chest/storage/diamond",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "621564ce0e653bc11295b28217af583dfd5da2b6c3ca8c212039c1eee6b37c5b",
+  "resource": "coppermine:entity/chest/storage/diamond",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/chest/storage/diamond.json",
+      "f52b64de4087ab1dc2c82d3c5943f11a053441a252624e4a7ffd4eb1449e68b9"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/chest/storage/diamond.json",
+      "ad36ab65d079444824eca8e4b8cc1b4db5292197417828bae5e57978a209843e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/chest/storage/diamond.json",
+      "63eb394c88b6580642b357adeb035821e112ee06e22473905c39fbc097eb9e80"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/chest/storage/diamond.json",
+      "8ae973d189ee25f55e4839777b5cf9cd2a628cad16e34429dfebfac42d9638bb"
+    ]
+  ],
+  "saved": "2026-12-23T22:15:39",
+  "sha256": "d3029a66c75488c9a2d8174be5f5420753dcaa5e444250e88a8442ac44fe83d9",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/chest/storage/diamond",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "c791fb31fc7dab105cdf9eb30a474d33d3d9327a344a0310027e21948acce841",
+  "checks": {
+    "dark_intrusion": 0.1679,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d03ecfae04aed83d8af4e3d830f9cf90f1f538a738b758382e13e7d60f45c756",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/chestplate/laminate_2 from coppermine",
+  "object": "coppermine:item/armor/chestplate/laminate_2",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "296e313b28ce1590d9ff0f2a50054cc0b31315458d36e556be47fa393030b232",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/chestplate/laminate_2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/chestplate/laminate_2.json",
+      "32a6e912d70cd884cefbe31cd933e9bd80b0d504706fb0aa0832b0de6ce1c7be"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/chestplate/laminate_2.json",
+      "0efb7e0e1714beb54d0c3fda19412d1533b4558e83e26bfff8f4df3bb18a5fdb"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/chestplate/laminate_2.json",
+      "aa4ce3399ee735fc44f9912806783baf343c0fdedc8a9598577de01a97b2c4c9"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/chestplate/laminate_2.json",
+      "27f71a96697b53ff6aa9812468c6de6d80208b4527fcf63bd2c06a0ef976bf5f"
+    ]
+  ],
+  "saved": "2026-12-23T16:01:51",
+  "sha256": "3c76ffdd2303ba39f2cae652fa7ddf4e91fd9afab0e6ef744fac42d3765e3540",
+  "sheet": "coppermine-item-items.wearables-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/chestplate/laminate_2",
+  "tint": false,
+  "wrap": false
+}

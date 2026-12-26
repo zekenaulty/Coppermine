@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.019,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "job": "4218bb113260159f4aa9d44810eb972a1985ec727a11aafc44a4b5d8f4ac5d8d",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/chest/storage/gold_steel from coppermine",
+  "object": "coppermine:entity/chest/storage/gold_steel",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "086cc8c05d780dbd44f43775f14d2cf7031307c7a6e97814ce507146424fd988",
+  "resource": "coppermine:entity/chest/storage/gold_steel",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/chest/storage/gold_steel.json",
+      "724c09e396bea82f1147c5e506f65cbe1ce8f353e4d48f658f6b4b8de53c0f9a"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/chest/storage/gold_steel.json",
+      "246afd9aaa4e3ae1fbb04db73b40a09b48cba5ab28dbfd5111ec45d7367d1e7d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/chest/storage/gold_steel.json",
+      "5a34d5c8538f9f486bcd0dfd49b4f2e93e2f69fea2c5c982801a65963083f176"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/chest/storage/gold_steel.json",
+      "8bd29c1626f2379930607763a79555fa87a6626a065c0df709dd8d2359fd13d4"
+    ]
+  ],
+  "saved": "2026-12-23T22:17:53",
+  "sha256": "20bdbd072411f0d67e9cedce4fcf0e8d3e5e176ec072403d787c3b82033bb2d8",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/chest/storage/gold_steel",
+  "tint": false,
+  "wrap": false
+}

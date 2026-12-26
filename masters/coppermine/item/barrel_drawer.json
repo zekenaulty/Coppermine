@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "aa6ee5d800382089f3064ff2472082926a1f2469d3397cd8a94f462bb928d230",
+  "checks": {
+    "dark_intrusion": 0.0128,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9397ac9376e5a2746d1db8d2ea10dbc5f357c4b38f0ed0197c73caea7af3c356",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/barrel_drawer from coppermine",
+  "object": "coppermine:item/barrel_drawer",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "df53b48ec116a8f0d00cb4e461747277c82c200f451ce3b8668f657be797ce12",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/barrel_drawer",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/barrel_drawer.json",
+      "cf7656bfd6cdf60acebc2b6b75d1f98f4e8b8e692552803f6ad3015d0392766f"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/barrel_drawer.json",
+      "83625f7f9e570125276db9c3efe282803d2a5b35e41637c0dcdb03c9e1d70ee7"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/barrel_drawer.json",
+      "b71aaeedbc38ceb0507929368c1b21b7c5fdccccf9fcd399860691be1e8d3dc1"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/barrel_drawer.json",
+      "7820ba36ca3fbb755bc51d35a6115a875aa4eb876976d995e69f5916a98ee4b2"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:39",
+  "sha256": "a23a01d2fe5e823bc0296c1422fb04d2c3550b636ef5da8a8b01563b1ab48e55",
+  "sheet": "coppermine-item-architecture.furnishing-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/barrel_drawer",
+  "tint": false,
+  "wrap": false
+}

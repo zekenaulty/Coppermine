@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0215,
+    "grid": 1.71,
+    "magenta": 0.0002
+  },
+  "job": "a3ba32cfbfdeaf22b8fccef8c7db15f869c60e719c2c53a3517554cd42ff23d2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/villager/profession/presswright from coppermine",
+  "object": "coppermine:entity/villager/profession/presswright",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "c5971f88e6fb3a9752802c69909a680d4cca029a6077ebc828ef86fcb0742252",
+  "resource": "coppermine:entity/villager/profession/presswright",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/villager/profession/presswright.json",
+      "4ead0c55776d9255333e60adee077540cd566a97a77b71a1c1551687d2b1d9ae"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/villager/profession/presswright.json",
+      "03250dd41a54566761cf1671f66bae565058869b64e7ebd2e49ff67f336e02fc"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/villager/profession/presswright.json",
+      "5f9e9fabbbe295088b95ea6ad17d34be424e82ce633f4ed988cf5b147a860d8a"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/villager/profession/presswright.json",
+      "4da037f0e39eaa8c1dc7eb3b540a08e6e3c44236f91cc82eb67d246c40a5386e"
+    ]
+  ],
+  "saved": "2026-12-23T22:12:44",
+  "sha256": "def093fcddc55ae5a8c639d6f992ecf435a1c469a67ec0fab26fdc5ff2ef3e69",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/villager/profession/presswright",
+  "tint": false,
+  "wrap": false
+}

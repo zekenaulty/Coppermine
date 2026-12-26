@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "job": "d9d1407c28047b011195779a5bcb757d5528dff6a9daa37d9fd40ed080009686",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/zombie_villager/profession/miller from coppermine",
+  "object": "coppermine:entity/zombie_villager/profession/miller",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "0740e6936aed1565417b786f16a4aadf40d470e0cce89f433da69a6fd951b095",
+  "resource": "coppermine:entity/zombie_villager/profession/miller",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/zombie_villager/profession/miller.json",
+      "97b8aac36e8f27cc63f656ddfe3dbba783ce0b2f5ca9497dcd1465a791c28960"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/zombie_villager/profession/miller.json",
+      "bdd3fc1817ef44b145c11692b22f4889ff381310e8209dc5cbf9037cd842d085"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/zombie_villager/profession/miller.json",
+      "aec7681d6330b1c72b4e3b6a615028020ddcb9e03ba8384ce1b1729e7d3d68ed"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/zombie_villager/profession/miller.json",
+      "850226627bb7d5a808c4355fa8635c63e157d36047a97aba13a283a85abaab4e"
+    ]
+  ],
+  "saved": "2026-12-23T22:13:01",
+  "sha256": "bb3c8fa2922a05be2b89ce5b304c4da17673115bdf83223cbfbbfa1a3d69b2dd",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/zombie_villager/profession/miller",
+  "tint": false,
+  "wrap": false
+}

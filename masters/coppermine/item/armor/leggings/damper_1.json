@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "dd3d8f7c14f6f9a4ee0c901548ee030b18e725d9bc13b347bd3d1b31dcefd482",
+  "checks": {
+    "dark_intrusion": 0.0431,
+    "grid": 1.69,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "830a9f8af5f10c406596cb60e2e04926a229850cf901a03b08abcb8579840d3a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/leggings/damper_1 from coppermine",
+  "object": "coppermine:item/armor/leggings/damper_1",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "c0d1f8b9549d48f335a9dd28a789e8ffa5705f3697e6d357e8e4d3e4e3bf2297",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/leggings/damper_1",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/leggings/damper_1.json",
+      "b8b5c1373e54324b8523bb48cc5953d21927ff3b6af33e279ccb43f12734999d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/leggings/damper_1.json",
+      "240a4d0ac17048f50d93c4d78e0e955b8ad6e474f0fb734af0918261aedd5238"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/leggings/damper_1.json",
+      "68568eda771edc133dc976ba5a91548e0ec98082cddae644232fc762ed26d168"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/leggings/damper_1.json",
+      "822e58241dbe310324704d5aa08a534ba97cbf0e549af3600ff95ea1e24ac846"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:12",
+  "sha256": "683b361bacaa3fc552f67880096371283218d8b50b660c77b420d57027c41fea",
+  "sheet": "coppermine-item-items.wearables-silhouette-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/leggings/damper_1",
+  "tint": false,
+  "wrap": false
+}

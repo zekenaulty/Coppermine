@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "c963a0d883fedb07e536a91bfd8ac6df5c35824915c54d5aebaec3ef377124a1",
+  "checks": {
+    "dark_intrusion": 0.0331,
+    "grid": 1.85,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "ea9dbf2b75f262fc0a9ab23aaffd8a3579e148f19d0350b7c5929840d5332e03",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/armor/helmet/damper_2 from coppermine",
+  "object": "coppermine:item/armor/helmet/damper_2",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "5a2e36cfd518ae2ecf0ca3894fca93e376be6783b8e76fb00f7a1e6353452c6d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/armor/helmet/damper_2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/armor/helmet/damper_2.json",
+      "d0e0272dc2c286da6acf013ac7641423d3c1ecf96716242cffcbcec7cbfe4153"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/armor/helmet/damper_2.json",
+      "ead1762172ebcf8bc97ab230514fb039bed19219dc1375f5a0e0a94a0d71cf49"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/armor/helmet/damper_2.json",
+      "b67a4e2f454e7c0ce50bcfb0dae9ff3955735d636045ed2785907c92a958030f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/armor/helmet/damper_2.json",
+      "b9ac8ca9bbdfd2a908f4a5a075a30543ba937812744006ea6b68af85e390e166"
+    ]
+  ],
+  "saved": "2026-12-23T16:02:05",
+  "sha256": "723a9719717c60246e8229610d733129e35604359cf79a8adb917cc08ed2647b",
+  "sheet": "coppermine-item-items.wearables-silhouette-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/armor/helmet/damper_2",
+  "tint": false,
+  "wrap": false
+}

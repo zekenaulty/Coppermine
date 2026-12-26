@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "c4ad9b441b1f0a7390261248f64bcca228a724fadb8893de11df42c4c4fb1ae9",
+  "checks": {
+    "dark_intrusion": 0.0026,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "686c8acd674da6b57af0433c4b3d7e9cddca15b13163ca8f9fc81087d381fe9a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:item/belt_magnet from coppermine",
+  "object": "coppermine:item/belt_magnet",
+  "origin": "coppermine",
+  "plan": "coppermine-item.json",
+  "prompt_sha256": "09ca625c5fbcf2e736e6e3dd04dbc01617963e554b522270956c8bc3874dcaf8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:item/belt_magnet",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/item/belt_magnet.json",
+      "88a5db996c184ebd6ccfe2614fa067428e1ad952c0659998a7c1dedb2ff1b34b"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/item/belt_magnet.json",
+      "6cdf58dfacbc52762a7ffcdb8aa311751cd2f2fda732dd6407a21d9e63dd40c6"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/item/belt_magnet.json",
+      "35f9b755ba3e035dde0f332f99eda0ff9f516e353bf85c0aefb01398d9871ba7"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/item/belt_magnet.json",
+      "8cffb6209455de7e4936b3f9ec044c543a732d14e17d4b0452fae1a5bace3160"
+    ]
+  ],
+  "saved": "2026-12-23T16:00:44",
+  "sha256": "3172087ef2335de91e84a79d78b683b79d366c06437e1dc9bcda4a85acff0f90",
+  "sheet": "coppermine-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:item/belt_magnet",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.19,
+    "magenta": 0.0401
+  },
+  "job": "f758b1da99fb7186324010da2f1b981a80dafb37c6ceee2d797cf231ae1db4fa",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/zombie_villager/profession/line_fitter from coppermine",
+  "object": "coppermine:entity/zombie_villager/profession/line_fitter",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "472db03d3598ad60d17bcaf8215868fb263538cd3285e2b730a54bf5f6bc0c9d",
+  "resource": "coppermine:entity/zombie_villager/profession/line_fitter",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/zombie_villager/profession/line_fitter.json",
+      "70215608fcc9c21398f156b8c9008b808b9515ff02ec84d42b9cc678e0888fd0"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/zombie_villager/profession/line_fitter.json",
+      "24b4ccc0502cbba674de6f475920a17d897c630804a0ada67410fe06666f326d"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/zombie_villager/profession/line_fitter.json",
+      "0663846fd028c070ca2c8b272272b1b3a6b77522ba17869fdf45d3c484639c6f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/zombie_villager/profession/line_fitter.json",
+      "c0395bdc055e135967b27c3af69a7f41dbf4b606a41a0b0d462fecc5aea2c33f"
+    ]
+  ],
+  "saved": "2026-12-23T22:13:00",
+  "sha256": "8a8008e66998ad1ebeea2f7cf210bd4560fb0abb22fd41d458eaf47e7ad9c19e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/zombie_villager/profession/line_fitter",
+  "tint": false,
+  "wrap": false
+}

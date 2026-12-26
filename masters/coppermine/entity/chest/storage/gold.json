@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0121,
+    "grid": 1.56,
+    "magenta": 0.0
+  },
+  "job": "383bcfbab1962d106445d78968913650f6ae20b41ad6c0ecaf491b141dd25819",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/chest/storage/gold from coppermine",
+  "object": "coppermine:entity/chest/storage/gold",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "6da1bd97a32da1e35dbc91d54503f25b77e22a0880366b7101ac6cd17b7f745e",
+  "resource": "coppermine:entity/chest/storage/gold",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/chest/storage/gold.json",
+      "f18f89659a8a96036154125cdd0cb740d62e48db85d1758c71dc1dc71aeba52d"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/chest/storage/gold.json",
+      "b38aba6634d6c748ceef521fe5e08a0a6615afbf944da6cbc843f86ac173a9e5"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/chest/storage/gold.json",
+      "22b794abf463c45e3150da5f901cc5e3e93e2fe229bc6327141d143ccc20979f"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/chest/storage/gold.json",
+      "825d2c4a6ecbff3ef7ee029c40bb98355d7efd007bb9b878b533dac1898c7b79"
+    ]
+  ],
+  "saved": "2026-12-23T22:16:43",
+  "sha256": "52e156413c33658978c88e3b7a6a878c7db3312546555a5f044e18bfef207eed",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/chest/storage/gold",
+  "tint": false,
+  "wrap": false
+}

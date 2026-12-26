@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/chest/normal"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0398,
+    "grid": 1.04,
+    "magenta": 0.0
+  },
+  "job": "5068d0ea799a4f356ad431dafaffd07895ba0c7cfa4a46e933fc8e32fe4dd1b4",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:entity/chest/storage/iron_brass from coppermine",
+  "object": "coppermine:entity/chest/storage/iron_brass",
+  "origin": "coppermine",
+  "plan": "coppermine-entity.json",
+  "prompt_sha256": "726e7bc7fac859fead1aeb508f1343015d2b6949921bb73ac790e896532de33c",
+  "resource": "coppermine:entity/chest/storage/iron_brass",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/entity/chest/storage/iron_brass.json",
+      "e06993f7623fdb51cf9c6f5de3a7c7a29e3389fda378571d66d0485fa1a7c9c4"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/entity/chest/storage/iron_brass.json",
+      "a2126c67184a8fa98f2ad3e7f8c5722b42d1967aa61a3a287873ddbacc3e532e"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/entity/chest/storage/iron_brass.json",
+      "4b01ccf6822067492faa97b0c3bb606a25b942c803225f3dfe7bfde70c3f3ee8"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/entity/chest/storage/iron_brass.json",
+      "916ed0b76ff1433324315f84721c5b2be7df5521a120fd6db8705fdadbaa7941"
+    ]
+  ],
+  "saved": "2026-12-23T22:18:59",
+  "sha256": "abc70bdd2c03ac69798d9924f5db9aa3ccfb57c83cc96600f4f9e61ac14180d9",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:entity/chest/storage/iron_brass",
+  "tint": false,
+  "wrap": false
+}
