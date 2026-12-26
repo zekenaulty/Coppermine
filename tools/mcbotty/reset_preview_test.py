@@ -13,6 +13,7 @@ import uuid
 
 import coppermine_client
 import reset_preview as rp
+import reset_source
 from world_files_test import string, tag
 
 ACTOR = "QA_Alpha"
@@ -51,11 +52,16 @@ def fixture(root):
     (world / "coppermine-industrial.json").write_text('{"schema":1,"active":"expert","history":[]}')
     (world / "ftbteams/player" / (TARGET + ".snbt")).write_text(
         '{id: "' + TARGET + '"\n type: "player"\n player_name: "QA_Alpha"\n message_history: ["PRIVATE"]}')
-    (world / "playerdata" / (TARGET + ".dat")).write_bytes(nbt(
+    (world / "playerdata" / (TARGET + ".dat")).write_bytes(player({}))
+    return world
+
+
+def player(proving_ground):
+    return nbt(
         DataVersion=3955, UUID=uuid.UUID(TARGET), Inventory=[{"Slot": 3, "id": "minecraft:bucket", "count": 1}],
         EnderItems=[], XpLevel=3, XpP=0, XpTotal=27, Dimension="minecraft:overworld", Pos=[2, 64, 1],
-        NeoForgeData={"PlayerPersisted": {"CoppermineCopperline": {"PlaytestEquipmentV1": 31}}}))
-    return world
+        NeoForgeData={"PlayerPersisted": {"coppermine_proving_ground": proving_ground, "CoppermineCopperline": {
+            "PlaytestEquipmentV1": 31, "TravelAtlas": {"Charted": 7, "Discoveries": 3}}}})
 
 
 def manifest(folder):
@@ -93,7 +99,28 @@ class OfflinePreview(unittest.TestCase):
         self.assertEqual(result["reset"], "refused")
         self.assertEqual(result["player_records"]["dat"]["inventory"][0]["slot"], 3)
         self.assertEqual(result["player_records"]["dat"]["kit_receipt_bits"], 31)
+        self.assertFalse(result["player_records"]["dat"]["parked_inventory"])
+        self.assertEqual(result["player_records"]["dat"]["charted_chunks"], 7)
+        self.assertEqual(result["player_records"]["dat"]["discoveries"], 3)
         self.assertFalse(result["ownership"]["bonds"])
+
+    def test_proving_ground_arrival_departure_and_inconsistent_custody(self):
+        saved = {"Inventory": [{"Slot": 1, "id": "minecraft:bucket"}], "EnderItems": []}
+        folder = self.world / "playerdata"
+        (folder / (TARGET + ".dat_old")).write_bytes(player({"Inside": 1, "Outside": saved, "Kept": saved}))
+        (folder / (TARGET + ".dat")).write_bytes(player({"Inside": 0, "Kept": saved}))
+        records = self.inspect(self.baseline())["player_records"]
+        self.assertTrue(all(r["parked_inventory"] for r in records.values()))
+        inside = records["dat_old"]["proving_ground"]
+        self.assertTrue(inside["inside"])
+        self.assertEqual(inside["outside"]["inventory"][0]["id"], "minecraft:bucket")
+        left = records["dat"]["proving_ground"]
+        self.assertFalse(left["inside"])
+        self.assertIsNone(left["outside"])
+        self.assertTrue(left["kept"]["inventory"])
+        for bad in ({"Inside": 1}, {"Outside": saved}, {"Inside": 2}):
+            with self.assertRaisesRegex(rp.Refused, "custody"):
+                rp.proving_ground(bad)
 
     def test_party_home_bond_credit_and_fallback_are_distinct(self):
         self.people.append("QA_Bravo")
@@ -155,7 +182,11 @@ class OfflinePreview(unittest.TestCase):
             return result
 
         with mock.patch.object(rp, "inspect_files", interrupted), self.assertRaisesRegex(rp.Refused, "changed"):
-            self.inspect(digest)
+            rp._inspect("demo", self.people, self.root, ACTOR, digest)
+
+    def test_entry_budget_applies_before_sorting(self):
+        with mock.patch.object(reset_source, "MAX_ENTRIES", 2), self.assertRaisesRegex(rp.Refused, "entries"):
+            rp._inspect("demo", self.people, self.root)
 
     def test_traversal_and_symlinks(self):
         with self.assertRaises(rp.Refused):
@@ -198,6 +229,9 @@ class OfflinePreview(unittest.TestCase):
         digest = self.baseline()
         with (self.world / "session.lock").open("r+b") as lock:
             fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaisesRegex(rp.Refused, "active world"):
+                self.inspect(digest)
+            # Also proves that importing the inspector did not release this process's lock.
             result = subprocess.run([sys.executable, "-B", str(Path(rp.__file__).absolute()),
                                      "demo", "--actor", ACTOR, "--target", ACTOR, "--expected", digest],
                                     cwd=self.root, capture_output=True, text=True, timeout=10)

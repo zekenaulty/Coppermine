@@ -27,6 +27,8 @@ import math
 from pathlib import Path
 import re
 import struct
+import subprocess
+import sys
 import uuid
 import zlib
 
@@ -60,8 +62,23 @@ def number(value):
 
 
 def stacks(entries):
+    require(isinstance(entries, list), "invalid saved inventory")
     return [{"slot": number(row["Slot"]), "id": resource(row["id"]), "count": number(row.get("count", 1)),
              "has_components": bool(row.get("components"))} for row in entries]
+
+
+def proving_ground(data):
+    # ProvingGround.reconcile creates even an empty tag. After departure Kept survives,
+    # and after re-entry it can describe a previous snapshot of the active inventory.
+    inside = data.get("Inside", 0)
+    require(inside in (0, 1) and bool(inside) == ("Outside" in data), "ambiguous Proving Ground custody")
+    result = {"inside": bool(inside), "outside": None, "kept": None}
+    for key in ("Outside", "Kept"):
+        if key in data:
+            custody = data[key]
+            result[key.lower()] = {"inventory": stacks(custody["Inventory"]),
+                                   "ender_chest": stacks(custody["EnderItems"])}
+    return result
 
 
 def personal(raw, target):
@@ -70,6 +87,7 @@ def personal(raw, target):
     require(uid(player["UUID"]) == target, "player record identity mismatch")
     saved = player.get("NeoForgeData", {}).get("PlayerPersisted", {})
     ledger = saved.get("CoppermineCopperline", {})
+    ground = proving_ground(saved.get("coppermine_proving_ground", {}))
     respawn = None
     if "SpawnX" in player:
         respawn = {"dimension": resource(player.get("SpawnDimension", "minecraft:overworld")),
@@ -80,14 +98,16 @@ def personal(raw, target):
         "xp": {k: number(player[k]) for k in ("XpLevel", "XpP", "XpTotal")},
         "dimension": resource(player["Dimension"]), "pos": list(map(number, player["Pos"])), "respawn": respawn,
         "attachment_ids": sorted(map(resource, player.get("neoforge:attachments", {}))),
-        "parked_inventory": "coppermine_proving_ground" in saved,
+        "proving_ground": ground, "parked_inventory": bool(ground["outside"] or ground["kept"]),
         "kit_receipt_bits": number(ledger["PlaytestEquipmentV1"]) if "PlaytestEquipmentV1" in ledger else None,
         "journal_issued": bool(ledger.get("issued")), "hub_manual": bool(ledger.get("WorkshopManualIssued")),
         "charted_chunks": number(ledger.get("TravelAtlas", {}).get("Charted", 0)),
+        "discoveries": number(ledger.get("TravelAtlas", {}).get("Discoveries", 0)),
         "practice_marks": {key: number(ledger[key]["Marks"]) for key in
                            ("Mining", "Harvest", "Building", "Combat", "Swordsmanship", "Marksmanship", "Defense")
                            if "Marks" in ledger.get(key, {})},
-        "skill_allocations_present": bool(ledger.get("SkillTrees")),
+        "skill_allocations_present": any(number(n) > 0 for skill in ledger.get("SkillTrees", {}).values()
+                                         for n in skill.get("Ranks", {}).values()),
     }
 
 
@@ -216,9 +236,11 @@ def inspect_files(files, people, target):
     blockers = ["No reset operation is authorized or implemented.",
                 "Offline records cannot establish live tickets, open menus, in-flight jobs or all physical holders.",
                 "Nested items, accessories, external mods and dimension contents are outside this inventory."]
-    if any(r["parked_inventory"] or r["attachment_ids"] or
+    if any(r["parked_inventory"] for r in records.values()):
+        blockers.append("Preserve both Proving Ground snapshots. Kept can overlap active inventory while inside.")
+    if any(r["attachment_ids"] or
            any(s["has_components"] for s in r["inventory"] + r["ender_chest"]) for r in records.values()):
-        blockers.append("Attachments, components or parked inventory require a separate custody check.")
+        blockers.append("Attachments or components require a separate custody check.")
     if "dat_old" in records:
         blockers.append("A fallback player record can restore older items and receipts.")
     if len(teams) > 1:
@@ -279,15 +301,40 @@ def _inspect(name, actors, root, target=None, expected=None):
         raise Refused("unreadable, unsafe or unsupported fixture metadata") from None
 
 
+def _worker():
+    try:
+        print(json.dumps(_inspect(*json.load(sys.stdin))))
+    except Refused as exc:
+        print(json.dumps(str(exc)))
+        raise SystemExit(2)
+
+
+def _isolated(name, actors, root, target=None, digest=None):
+    # POSIX locks are process-wide. Even closing another descriptor for session.lock can
+    # release a controller's lock. Keep all opens and lock checks in a separate process.
+    script = "import sys; sys.path.insert(0, sys.argv[1]); import reset_preview; reset_preview._worker()"
+    try:
+        request = json.dumps([name, actors, str(Path(root).absolute()), target, digest])
+        result = subprocess.run([sys.executable, "-I", "-B", "-c", script, str(Path(__file__).resolve().parent)],
+                                input=request, capture_output=True, text=True, timeout=120)
+        require(result.returncode in (0, 2), "inspector failed")
+        reply = json.loads(result.stdout)
+        if result.returncode:
+            raise Refused(reply)
+        return reply
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+        raise Refused("could not isolate inspection") from None
+
+
 def baseline(name, actors, *, root):
     """Trusted controller only. Call once after a clean stop, never to override a stale result."""
-    return _inspect(name, actors, root)
+    return _isolated(name, actors, root)
 
 
 def preview(name, actors, target, digest, *, root):
     """Return local evidence for a named synthetic actor. No standalone path or reset interface."""
     require(target is not None, "missing target")
-    return _inspect(name, actors, root, target, digest)
+    return _isolated(name, actors, root, target, digest)
 
 
 def main(argv=None):

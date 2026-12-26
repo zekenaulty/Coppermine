@@ -16,6 +16,8 @@ from pathlib import Path
 
 import coppermine_client
 
+MAX_ENTRIES = 20000
+
 if sys.platform == "linux":
     import fcntl
 
@@ -100,14 +102,22 @@ def snapshot(name, people, root):
     server_name = coppermine_client.server_dir(name, root).name
     digest = hashlib.sha256(json.dumps(["reset-preview-v1", name, people], sort_keys=True).encode())
     records = {}
-    count = total = retained = 0
+    entries = total = retained = 0
+
+    def names(fd):
+        # Charge before sorting. Parent lists stay live while we descend into subdirectories.
+        nonlocal entries
+        with os.scandir(fd) as stream:
+            for entry in stream:
+                entries += 1
+                require(entries <= MAX_ENTRIES, "too many fixture entries")
+                yield entry.name
 
     def fingerprint(path, fd, keep=False):
-        nonlocal count, total, retained
+        nonlocal total, retained
         info = os.fstat(fd)
-        count += 1
         total += info.st_size
-        require(count <= 20000 and total <= 1024**3, "fixture exceeds inspection budget")
+        require(total <= 1024**3, "fixture exceeds inspection budget")
         # Bind even identical copies to this local inode and include directories and the existing lock.
         digest.update(json.dumps([path, info.st_dev, info.st_ino, info.st_size, info.st_ctime_ns]).encode())
         if stat.S_ISDIR(info.st_mode):
@@ -129,7 +139,7 @@ def snapshot(name, people, root):
     def scan(fd, path):
         require(path.count("/") <= 24, "excessive nesting")
         fingerprint(path, fd)
-        for child in sorted(os.listdir(fd)):
+        for child in sorted(names(fd)):
             if path == "world" and child == "session.lock":
                 continue  # Closing a second descriptor would drop our POSIX lock.
             key = f"{path}/{child}"
@@ -162,8 +172,8 @@ def snapshot(name, people, root):
             except BlockingIOError:
                 raise Refused("active world") from None
             require(fingerprint("lock", lock, True) == "☃".encode(), "unrecognized world lock")
-            for leaf in ("ops.json", "whitelist.json", "usercache.json"):
-                if leaf in os.listdir(server):
+            for leaf in sorted(names(server)):
+                if leaf in ("ops.json", "whitelist.json", "usercache.json"):
                     with opened(server, leaf) as item:
                         players = json.loads(fingerprint(leaf, item, True))
                         require(isinstance(players, list) and all(entry["name"] in people and
