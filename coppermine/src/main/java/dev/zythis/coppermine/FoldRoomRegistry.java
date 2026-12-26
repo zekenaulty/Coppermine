@@ -219,6 +219,13 @@ final class FoldRoomRegistry {
         }
     }
 
+    // Recovery may publish only a change that access() could have requested.
+    private static boolean singleGuestChange(Map<UUID, Role> before, Map<UUID, Role> after) {
+        var ids = new HashSet<>(before.keySet());
+        ids.addAll(after.keySet());
+        return ids.stream().filter(id -> before.get(id) != after.get(id)).count() == 1;
+    }
+
     private List<Room> validate() {
         var rooms = FoldRoomData.read(save, store.registry());
         if (rooms == null) return null;
@@ -246,7 +253,7 @@ final class FoldRoomRegistry {
             if (revising) {
                 var old = room.previous.get();
                 if (!old.grant.equals(g) || old.revision != room.revision - 1 || old.guests.size() > old.revision
-                        || old.guests.containsKey(g.owner) || old.guests.equals(room.guests)) return null;
+                        || old.guests.containsKey(g.owner) || !singleGuestChange(old.guests, room.guests)) return null;
             }
 
             var debit = payments.get(g.blank);

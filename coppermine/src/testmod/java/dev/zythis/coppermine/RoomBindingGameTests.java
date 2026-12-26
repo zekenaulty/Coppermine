@@ -2,6 +2,7 @@ package dev.zythis.coppermine;
 
 import static dev.zythis.coppermine.FoldRoomRegistry.*;
 
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -95,8 +96,8 @@ public final class RoomBindingGameTests {
     }
 
     private static boolean same(RoomBindingStore a, RoomBindingStore b) {
-        return java.util.Objects.equals(a.registry, b.registry) && a.payments.equals(b.payments)
-                && a.cells.equals(b.cells) && a.entrances.equals(b.entrances);
+        return Objects.equals(a.registry, b.registry) && Objects.equals(a.payments, b.payments)
+                && Objects.equals(a.cells, b.cells) && Objects.equals(a.entrances, b.entrances);
     }
 
     @GameTest(template = "test_room", batch = "room_binding")
@@ -198,6 +199,11 @@ public final class RoomBindingGameTests {
                     && r.permits(door, OWNER, 3, true) && !r.access(OWNER, id, 2, GUEST, Optional.of(Role.BUILDER))
                     && saved.writes == 0, "Revoked access or stale edit succeeded");
         });
+        var damaged = prior.reopen();
+        interrupt(damaged, 1, true, () -> open(damaged).access(OWNER, id, 2, GUEST, Optional.empty()));
+        damaged.registry.getList("Rooms", Tag.TAG_COMPOUND).getCompound(0).getCompound("Guests")
+                .putString(UUID.randomUUID().toString(), Role.BUILDER.name());
+        frozen(h, damaged); // A single revocation cannot also add a different builder.
         registry.access(OWNER, id, 2, GUEST, Optional.empty());
         var oldBook = disk.reopen();
         oldBook.registry = prior.registry;
@@ -268,6 +274,9 @@ public final class RoomBindingGameTests {
         var other = placed();
         for (Consumer<RoomBindingStore> damage : java.util.List.<Consumer<RoomBindingStore>>of(
                 d -> d.registry = null,
+                d -> d.payments = null,
+                d -> d.cells = null,
+                d -> d.entrances = null,
                 d -> d.registry.putInt("Version", 2),
                 d -> d.registry.getList("Rooms", Tag.TAG_COMPOUND).getCompound(0).remove("Operation"),
                 d -> d.registry.getList("Rooms", Tag.TAG_COMPOUND).add(
