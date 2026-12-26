@@ -17,6 +17,16 @@ def packet(args, task):
                 constraints="Return just the complete design object. No wrapper, credentials, commands or extra keys.",
                 schema=task.schema, example=task.example, example_source=task.source,
                 validation=task.checks, admission="Review candidate only. Verify independently before admission.")
+    if args.blind:
+        # The exercise gets the task and full schema but no prior solution.
+        data["example_sha256"] = fingerprint(data.pop("example"))
+        if args.task == "astra":
+            prompt, context = data["instructions"].split('\n{"batch":', 1)
+            batch, _, extra = context.partition("\n")
+            parsed = json.loads('{"batch":' + batch)
+            parsed.pop("prior")
+            parsed.pop("notes")
+            data["instructions"] = prompt + "\n" + json.dumps(parsed) + "\n" + extra
     if args.method == "replay" and args.saved:
         saved = load(args.saved / "brief.json", 262144)
         if any(saved.get(key) != value for key, value in data.items()):
@@ -88,6 +98,8 @@ def execute(args):
     if any(args.out.resolve().is_relative_to(ROOT / root) for root in
            ("coppermine/src", "coppermine/content", "docs/village-studio", "docs/dungeon-studio")):
         raise ValueError("Keep authoring attempts outside shipped resources and reviewed source folders")
+    if args.method == "replay" and args.blind and not args.saved:
+        raise ValueError("Blind replay requires a reviewed saved attempt")
     if args.method == "replay" and bool(args.saved) != bool(args.receipt_sha256):
         raise ValueError("Saved replay needs both --saved and the reviewed --receipt-sha256")
     if args.method == "provider":
@@ -144,7 +156,9 @@ def main(argv=None):
         sub.add_argument("--batch", type=int, choices=range(1, 9), help="Ordered Astra or revision batch")
         sub.add_argument("--room", help="Exact shipped Underworks name (default is the Bellworks draft)")
         sub.add_argument("--out", type=Path, required=True, help="New brief file or new candidate directory")
-        sub.set_defaults(instructions=None, revise=None, from_brief=None)
+        sub.set_defaults(instructions=None, revise=None, from_brief=None, blind=False)
+        if method != "provider":
+            sub.add_argument("--blind", action="store_true", help="Withhold the worked example in offline exercises")
         if method == "replay":
             sub.add_argument("--saved", type=Path, help="Previously reviewed candidate directory")
             sub.add_argument("--receipt-sha256", help="Canonical provenance digest from independent review")
