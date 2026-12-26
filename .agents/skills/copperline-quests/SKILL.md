@@ -9,6 +9,8 @@ The source of truth is `coppermine/content/chapters/*.json`. Everything under `c
 
 ## Read before writing
 
+- Apply the [balancing guidance](../../../AGENTS.md#balance-recipes-and-machines) to rewards, prices and progression gates.
+
 - [Authoring guide](../../../docs/authoring.md): fields, tasks, facts, rewards, stable IDs, the Supply Shelf and integration plans.
 - [Chapter schema](../../../coppermine/schema/chapter.schema.json) and [reward catalog](../../../coppermine/schema/rewards.json): what a card may contain.
 - The chapter you're extending. Copy its coordinate spacing and prerequisite style.

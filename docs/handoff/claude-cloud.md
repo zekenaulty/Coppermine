@@ -43,21 +43,20 @@ Write "not exposed" for anything your session doesn't show; don't guess. Never w
 
 ## What the owner has authorized
 
-The owner gave these to the Claude desktop session in December 2026. They stand until the owner says otherwise.
+Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) and [issue flow](../../.agents/skills/copperline-issue-flow/SKILL.md#merge) for current work. The following notes record Claude's December 2026 assignment.
 
 - **Work the queue yourself.** On December 22 the owner approved Claude's ranked list and asked Claude to pick the next issue without asking. Claim it, ship it, post the evidence, then move on to the next.
-- **Merge your own pull requests.** Squash-merge after CI passes on the exact head and you have reviewed your own change a second time. The [issue flow](../../.agents/skills/copperline-issue-flow/SKILL.md#merge) lists the checks.
 - **The current phase is bugs, owner remarks and housekeeping** (December 23). The owner is holding back new feature work for now.
   - Don't start a new feature slice or a large proposal unless the owner asks for it, for example in an "Owner priority update".
   - A small fix asked for in an owner remark, such as a wording change, counts as a bug.
-- **McBotty.** Claude may launch disposable QA clients and QA servers, in `runs/qa-client-<name>` and `runs/qa-server-<name>` only ([recorded on #262](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-7992319820)). That never covers played saves or the shared install.
+- **McBotty.** The [original Claude grant](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-7992319820) predates the shared rule. Use the [playtest procedure](../../.agents/skills/copperline-playtest/SKILL.md#safety-first).
 - **Paid images**, from OpenAI, only within #449's limits as [copperline-retexture](../../.agents/skills/copperline-retexture/SKILL.md) describes: one request per invocation, and ask before any batch. Never post spending or account details on GitHub. Never ask for an API key in chat.
 - **Tests run in CI, not locally** (#262). Local compiles, Python unit tests and `scripts/agent_skills.py check` are fine.
 - **Ask the owner first** before:
   - touching a played save or the shared install;
   - downloading files the build doesn't already pin;
   - anything else that costs money;
-  - any design decision: a fork in the design, balance or progression.
+  - decisions outside the [delegated balancing scope](../../AGENTS.md#balance-recipes-and-machines).
 - **Talk on the issues.** Leave a short signed checkpoint at each milestone. When the owner decides something in chat, record it on the issue as the owner's decision, because the other agents can't see your chat.
 
 ## How the desktop session shipped a change
@@ -85,16 +84,8 @@ This is the [issue flow](../../.agents/skills/copperline-issue-flow/SKILL.md), p
    1. fix it, or say why it doesn't apply;
    2. reply in its thread with the fix commit;
    3. resolve the thread with the `resolveReviewThread` GraphQL mutation;
-   4. merge once CI passes on the new head.
-6. **Merge.** Check that:
-   - `headRefOid` equals your local HEAD;
-   - the PR is `MERGEABLE`;
-   - it has no closing references;
-   - CI passed on that head;
-   - every thread is resolved;
-   - main hasn't moved since that CI run. If it has, merge main into the branch, push, and wait for the new run.
-
-   Then: `gh pr merge PR --squash --match-head-commit <full 40-character SHA>`.
+   4. review the resulting changes and verify CI on the new head.
+6. **Merge.** Use the [current merge checks](../../.agents/skills/copperline-issue-flow/SKILL.md#merge) on the final commit.
 7. **Afterwards.**
    - Post the evidence on the source issue, and on #414 if it listed the check.
    - Close an issue only when its full acceptance passes. Otherwise name the exact gap ([close-on-full-acceptance](../../.agents/learning/records/close-on-full-acceptance.json)).
@@ -118,7 +109,7 @@ The owner set this environment up. A Claude session has already used it to run M
   - build MineClient Bridge from its pinned source, `d825eb5`, with both patches from `tools/mcbotty/bridge/` applied so that drags and JEI's buttons work;
   - judge the pictures, never the frame rates.
 - **Memory.** A client gets 4G and a QA server 2G unless `--heap` says otherwise. A two-player server passes 3G. In this 16 GB container, two clients at `--heap 3584M` and a 3G server leave a little under 3 GB free (#484). Check `free -g` before adding a server beside a client.
-- **A QA server needs an accepted EULA.** `prepare-server --eula-file` copies the operator's accepted `eula.txt`; the desktop session copied the owner's own. A fresh container has none, so ask the owner. On December 24 the owner accepted it in chat for this cloud session's disposable QA servers, and the file was written to record that. Without the owner's own words, never write `eula=true` yourself.
+- **A QA server needs an accepted EULA.** `prepare-server --eula-file` copies the operator's accepted `eula.txt`; the desktop session copied the owner's own. For a fresh container see [McBotty's EULA rules](../../tools/mcbotty/README.md#rules). On December 24 the owner accepted it in chat for this cloud session's disposable QA servers, and the file was written to record that. Without the owner's own words, never write `eula=true` yourself.
 - **Measuring a server.** `tools/mcbotty/server_memory.py` samples the server's JVM. Since this handoff's PR it reads the resident set from `/proc` on Linux as well.
 
 A one-player QA-server run, as the desktop session did it for #389:
@@ -177,7 +168,7 @@ Most of it is already in the skills, the McBotty pitfalls and the learning lane.
 
 - `sort-key-hid-jei-recipes`: a report of missing recipes can be a key binding that takes JEI's key.
 - `size-heap-by-live-set`: size a heap from what's left after mixed GCs, not from its peak.
-- `codex-review-covers-first-head`: don't hold a merge for a re-review that won't come.
+- `codex-review-covers-first-head`: the connector may review only the first head. Review the final commit yourself even if the connector never returns.
 - The McBotty pitfalls now cover:
   - the R key since #519;
   - the 256-character chat limit;
