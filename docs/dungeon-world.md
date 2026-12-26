@@ -93,7 +93,7 @@ These are data-authored uses of a common encounter runtime. Their controls and g
 
 ### Difficulty and conquered rooms
 
-The world respects the server's Minecraft difficulty. On Peaceful, solve the mechanism without fighting guardians. In the two arenas, show the steward a compass before you use the seal. Elsewhere, use a compass on the seal itself. In library halls, look for a viewing slit beside the gate. In [the three expedition ruins](expedition-settlements.md#at-a-ruin), bars can block your aim. No part of the encounter changes the server's global difficulty.
+The world respects the server's Minecraft difficulty. On Peaceful, solve the mechanism without fighting guardians. In [Tide Pump, Relay Archive and Lost Foundry](expedition-settlements.md#at-a-ruin), use a compass on the iron bars beneath the high lamp. In the two arenas, show the steward a compass. Once the bars open, use the seal to reveal the barrel. Elsewhere, use a compass on the seal itself. In library halls, look for a viewing slit beside the gate.
 
 The Hold's safe footprint and authored vault courts suppress ordinary ambient monster spawns so they do not obscure the authored challenge. Natural hostile spawning remains available elsewhere in the Underworks under normal Minecraft rules. An uncleared vault can still summon its own finite guardians on a hostile difficulty.
 
