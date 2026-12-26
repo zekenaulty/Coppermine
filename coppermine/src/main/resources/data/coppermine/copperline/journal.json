@@ -369,6 +369,14 @@
     "text": "The water carried off the dust. My first handful left a sample in the mesh."
   },
   {
+    "id": "quarryworks.foldstone_grain",
+    "requires": [
+      "coppermine:quarry/foldstone_grain"
+    ],
+    "title": "Two threads, one grain",
+    "text": "I stretched the mesh. Two threads a finger apart still ran through one grain. One andesite and one iron nugget will hold it steady."
+  },
+  {
     "id": "quarryworks.blue_sample",
     "requires": [
       "coppermine:assay/first_lapis_concentrate"
@@ -471,6 +479,22 @@
     ],
     "title": "Every trade in one pair of hands",
     "text": "The Artisan does what three golems did, and keeps its own tools mended."
+  },
+  {
+    "id": "toolmaking.belt_socket",
+    "requires": [
+      "coppermine:toolmaking/belt_socket"
+    ],
+    "title": "A socket in the seam",
+    "text": "The last stitch closed over the fitting. I could feel the rim through the leather. Time to bring a spare Project Table."
+  },
+  {
+    "id": "toolmaking.belt_workshop",
+    "requires": [
+      "coppermine:toolmaking/belt_workshop"
+    ],
+    "title": "The bench comes along",
+    "text": "I took the workshop down the road. At the first bend I checked the buckle. Still snug. Still a whole workbench."
   },
   {
     "id": "underworks.hold",

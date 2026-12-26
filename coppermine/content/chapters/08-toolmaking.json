@@ -705,7 +705,8 @@
       "title": "Carry your workshop",
       "text": [
         "Craft a Work Belt from two leather, three copper ingots and string. Flax provides renewable string and leather; dried kelp and a furnace complete the leather route.",
-        "Fit a Barrel Drawer before relying on the belt for collection."
+        "Fit a Barrel Drawer before relying on the belt for collection. For a portable workshop, first rinse four cobblestone in flowing water with a mesh. Look for “Four stones in a stream” in The Quarry Works.",
+        "If someone gave you a fitting, put it and the belt in Equipment at a placed Project Table. Take the belt to install the socket. A belt that already has a socket can take a spare Project Table straight away."
       ],
       "icon": "coppermine:work_belt",
       "x": -7,
@@ -718,6 +719,53 @@
           "value": "coppermine:work_belt",
           "title": "Craft a Work Belt"
         }
+      ]
+    },
+    {
+      "id": "belt_socket",
+      "title": "A socket in the seam",
+      "icon": "coppermine:foldstone_fitting",
+      "x": -7,
+      "y": 7,
+      "optional": true,
+      "hidden": true,
+      "glance": {"benefit": "A single fitting lasts for the life of this belt."},
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:toolmaking/belt_socket",
+          "title": "Fit a permanent workshop socket to a Work Belt"
+        }
+      ],
+      "facts": ["coppermine:toolmaking/belt_socket"],
+      "journal": "The last stitch closed over the fitting. I could feel the rim through the leather. Time to bring a spare Project Table.",
+      "text": [
+        "Keep one Project Table placed. Bring a second one to Equipment with the socketed belt, then take the result. You can also hold the belt in your offhand and crouch-use the spare table on the placed one.",
+        "An Advanced Refinery can go straight into the socket with Toolmaking. Keep the same socket when upgrading.",
+        "A gifted fitting works too. To find a grain yourself, hold four cobblestone in your offhand and use a mesh on flowing water."
+      ]
+    },
+    {
+      "id": "belt_workshop",
+      "title": "The bench comes along",
+      "icon": "coppermine:project_table",
+      "x": -5,
+      "y": 7,
+      "optional": true,
+      "hidden": true,
+      "glance": {"benefit": "The workshop and belt share their supplies."},
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:toolmaking/belt_workshop",
+          "title": "Install a Project Table or Advanced Refinery on a Work Belt"
+        }
+      ],
+      "facts": ["coppermine:toolmaking/belt_workshop"],
+      "journal": "I took the workshop down the road. At the first bend I checked the buckle. Still snug. Still a whole workbench.",
+      "text": [
+        "Equip the belt in its Curios slot and press your inventory key (E by default) to open its Workbench. Try a recipe with supplies from the belt. Your socket stays fitted when the workshop changes.",
+        "Carrying a gifted workshop? Try a mesh in flowing water with four cobblestone in your offhand. Have a look at what the threads catch."
       ]
     },
     {

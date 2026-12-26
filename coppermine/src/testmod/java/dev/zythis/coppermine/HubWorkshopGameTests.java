@@ -55,6 +55,7 @@ public final class HubWorkshopGameTests {
         h.succeed();
     }
     private static void checkKit(GameTestHelper h,BarrelBlockEntity barrel,boolean pair){
+        h.assertTrue(barrel!=null,"missing homestead barrel");
         int count=pair?1:0;
         h.assertTrue(barrel.countItem(CompanionContent.COMPANION.get())==count
             && barrel.countItem(ToolmakingContent.OMNI_TOOL.get())==count,"wrong number of starter pairs");
@@ -62,6 +63,10 @@ public final class HubWorkshopGameTests {
             && barrel.countItem(Items.STONE_AXE)==1 && barrel.countItem(Items.BUCKET)==1
             && barrel.countItem(Items.WHEAT_SEEDS)==8 && barrel.countItem(Items.BREAD)==12
             && barrel.countItem(StartContent.SPRING_ITEM.get())==1,"starter essentials changed");
+        h.assertTrue(barrel.countItem(ExpeditionContent.SEEDS.get())==2 && barrel.countItem(Items.KELP)==2,
+            "the Peaceful belt route lost its flax or kelp");
+        h.assertTrue(barrel.countItem(FoldstoneContent.GRAIN.get())==0 && barrel.countItem(FoldstoneContent.FITTING.get())==0,
+            "a starter barrel bypassed hand sifting");
     }
 
     @GameTest(template="test_room")
@@ -141,6 +146,10 @@ public final class HubWorkshopGameTests {
         for(var kind:WorldStarts.Kind.values()){
             var origin=WorldStartGameTests.high(h,offset);offset+=80;
             var spawn=WorldStarts.build(h.getLevel(),origin,kind);
+            checkKit(h,(BarrelBlockEntity)h.getLevel().getBlockEntity(spawn.offset(StartBuilder.BARREL)),true);
+            h.assertTrue(h.getLevel().getBlockState(spawn.offset(-1,0,6)).is(ProjectTableContent.BLOCK.get())
+                    && h.getLevel().getBlockState(spawn.offset(0,0,6)).is(Blocks.FURNACE),
+                    kind+" lost the host table or the furnace for curing leather");
             for(var at:BlockPos.betweenClosed(origin.offset(2,0,-3),origin.offset(8,1,3))){
                 var state=h.getLevel().getBlockState(at);
                 h.assertTrue(!state.is(BlockTags.FENCES)&&!state.is(BlockTags.FENCE_GATES),kind+" fenced the wheat at "+at);

@@ -56,7 +56,7 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Wheat feeds you and weaves your first Fiber Mesh.\"}]}",
     "",
     "",
-    "On a Coppermine homestead, harvest the ripe wheat east of the workshop and replant. Elsewhere, break grass for seeds and sow them on tilled soil beside water. Four wheat and four sticks make your first Fiber Mesh. See “Four stones in a stream” in The Quarry Works.",
+    "On a Coppermine homestead, harvest the ripe wheat east of the workshop and replant. Elsewhere, break grass for seeds and sow them on tilled soil beside water. Four wheat and four sticks make your first Fiber Mesh. Hold four cobblestone in your offhand and use the mesh on flowing water. Watch what catches between the threads. See “Four stones in a stream” in The Quarry Works.",
     "Plant flax beside the wheat for your Work Belt. The homestead barrel has two Flax Seeds and two kelp. Grow a patch of kelp before drying your last pieces. For more seeds, use shears on a tree and craft a leaf block with wheat seeds. The Supply Shelf also sells Flax Seeds after the village growing beds commission.",
     "Replant after each mature harvest. Combine four Flax Fibres with one dried kelp, then smelt the uncured leather. Do that twice and spin two more fibres into string. Add three copper ingots to the two leather and one string for a Work Belt. See “Carry your workshop” in The Toolmaker’s Bench."
   ],
@@ -1105,7 +1105,7 @@
     "",
     "",
     "Use four sticks and four wheat or string to craft a Fiber Mesh. Keep seeds for replanting.",
-    "Next, collect four cobblestone and find flowing water.",
+    "Hold the mesh in your main hand and four cobblestone in your offhand. Use the mesh on flowing water. Look closely at the threads after the first rinse.",
     "Each roll gives:",
     "Gravel: Quartz Chips; 25% Flint.",
     "Sand: Clay Dust; 2 × Quartz Chips.",
@@ -1116,7 +1116,7 @@
   "quest.2CD94D5FCAA609A6.title": "Four stones in a stream",
   "quest.2CD94D5FCAA609A6.quest_subtitle": "Recover the minerals for your first turning Shaft",
   "quest.2CD94D5FCAA609A6.quest_desc": [
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Rinse four cobblestone through a Fiber Mesh in flowing water.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Hand-sift four cobblestone, four sand or four gravel in flowing water.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"Mining practice, 2 marks a rinse. A chance of a mineral pocket each rinse. 4 XP for the first rinse.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Eight handfuls give the minerals for four andesite alloy: the parts of your first Millstone.\"}]}",
     "",
@@ -1127,7 +1127,7 @@
     "Keep spare stone and a sapling. The same screen later fits the quarry rolls. When the Millstone is running, The Assay Office shows how to earn the first pair of Crushing Wheels.",
     "Every later mesh still works in your hand. Four matching sand or gravel can also be rinsed: sand starts with two Quartz Chips and one Clay Dust; gravel starts with one Quartz Chips and a flint chance. Each tier adds its cumulative products. Keep the selected feed in your offhand; an equipped Work Belt tops up that same material. With no offhand feed, the belt tries cobblestone, then sand, then gravel. All meshes share the two-second cooldown."
   ],
-  "task.5AC69DEFEBDD67E5.title": "Rinse four cobblestone through a Fiber Mesh in flowing water",
+  "task.5AC69DEFEBDD67E5.title": "Hand-sift four cobblestone, four sand or four gravel in flowing water",
   "quest.032B10827431FE6A.title": "The gravel measure",
   "quest.032B10827431FE6A.quest_subtitle": "File a sample from a working Millstone",
   "quest.032B10827431FE6A.quest_desc": [
@@ -1190,6 +1190,20 @@
     "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
   ],
   "task.6E3578C9B836C85A.title": "Craft an Iron Mesh",
+  "quest.5B252C593E313DDC.title": "Two threads, one grain",
+  "quest.5B252C593E313DDC.quest_subtitle": "A fitting for the Work Belt",
+  "quest.5B252C593E313DDC.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Catch a Foldstone Grain by hand-sifting.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"Four copper nuggets toward a Work Belt, delivered automatically on your first personal find.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"One grain makes a permanent workshop socket for a Work Belt.\"}]}",
+    "",
+    "",
+    "Combine one Foldstone Grain, one andesite and one iron nugget anywhere in your 2×2 crafting grid to make a Stabilized Foldstone Fitting.",
+    "Short of parts? Crouch and rinse four cobblestone in flowing water for another grain, the andesite and the iron nugget. Set aside a ninth handful if you also need eight for the Millstone.",
+    "At a placed Project Table, put the Work Belt and fitting in Equipment. Take the belt to install its permanent socket. Fit a spare Project Table next.",
+    "Each player can make this find by hand. Use a mesh on flowing water with four matching cobblestone, sand or gravel in your offhand. A gift or a teammate’s discovery leaves your own find to you. If your belt and inventory are full, Ada keeps the copper until you make room."
+  ],
+  "task.6FEEB06C9293C8C0.title": "Catch a Foldstone Grain by hand-sifting",
   "quest.35CACCA8DFA659DF.title": "The copper streak",
   "quest.35CACCA8DFA659DF.quest_subtitle": "Read the Shaft after a mixed ore batch",
   "quest.35CACCA8DFA659DF.quest_desc": [
@@ -1741,7 +1755,8 @@
     "",
     "",
     "Craft a Work Belt from two leather, three copper ingots and string. Flax provides renewable string and leather; dried kelp and a furnace complete the leather route.",
-    "Fit a Barrel Drawer before relying on the belt for collection."
+    "Fit a Barrel Drawer before relying on the belt for collection. For a portable workshop, first rinse four cobblestone in flowing water with a mesh. Look for “Four stones in a stream” in The Quarry Works.",
+    "If someone gave you a fitting, put it and the belt in Equipment at a placed Project Table. Take the belt to install the socket. A belt that already has a socket can take a spare Project Table straight away."
   ],
   "task.3F90984B592C2FD9.title": "Craft a Work Belt",
   "quest.149685F98C857A5C.title": "Make room for the haul",
@@ -1780,6 +1795,27 @@
     "Place the golem one block behind a Project Table (either on the same floor or on a one-block drive pedestal overlooking the table) and connect the dock at the rear, top or bottom (12 SU per RPM). Right-click the golem and drag any Sequenced Assembly product straight from JEI into its brass ghost slot—no physical sample required. Load raw supplies (or Lava Buckets for Sturdy Sheets) into the Project Table’s supply drawer; the golem draws parts atomically, preserves Create’s exact assembly sequences and yield chances, pauses safely if stock runs dry or the drawer fills, and deposits finished mechanisms and salvage right back into the table."
   ],
   "task.0FDF260D5C0BFF2B.title": "Craft a Mechanical Assembly Golem",
+  "quest.7CA637AF3C56B020.title": "A socket in the seam",
+  "quest.7CA637AF3C56B020.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Fit a permanent workshop socket to a Work Belt.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"A single fitting lasts for the life of this belt.\"}]}",
+    "",
+    "",
+    "Keep one Project Table placed. Bring a second one to Equipment with the socketed belt, then take the result. You can also hold the belt in your offhand and crouch-use the spare table on the placed one.",
+    "An Advanced Refinery can go straight into the socket with Toolmaking. Keep the same socket when upgrading.",
+    "A gifted fitting works too. To find a grain yourself, hold four cobblestone in your offhand and use a mesh on flowing water."
+  ],
+  "task.7C8B83209ABCAF23.title": "Fit a permanent workshop socket to a Work Belt",
+  "quest.7121C2B65FFB5939.title": "The bench comes along",
+  "quest.7121C2B65FFB5939.quest_desc": [
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Install a Project Table or Advanced Refinery on a Work Belt.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"The workshop and belt share their supplies.\"}]}",
+    "",
+    "",
+    "Equip the belt in its Curios slot and press your inventory key (E by default) to open its Workbench. Try a recipe with supplies from the belt. Your socket stays fitted when the workshop changes.",
+    "Carrying a gifted workshop? Try a mesh in flowing water with four cobblestone in your offhand. Have a look at what the threads catch."
+  ],
+  "task.247ECA72647489BD.title": "Install a Project Table or Advanced Refinery on a Work Belt",
   "chapter.527B6A75E6EE1DD0.title": "The Underworks",
   "chapter.527B6A75E6EE1DD0.chapter_subtitle": [
     "A claimed Hold, a route through the buried halls, and a vault that stays conquered. Take food, light and the tools you have earned."
