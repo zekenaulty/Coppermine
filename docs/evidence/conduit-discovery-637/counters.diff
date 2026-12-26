@@ -1,0 +1,113 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitRedstone.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitRedstone.java
+@@ -46,5 +46,5 @@
+     private ConduitRedstone() {}
+
+-    public static void invalidate(Level level) {
++    public static void invalidate(Level level) { ConduitProfile.invalidations++;
+         if (level instanceof ServerLevel) NETS.remove(level);
+     }
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
+@@ -46,4 +46,5 @@
+
+     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace, BlockPos... skip) {
++        ConduitProfile.route(trace);
+         var depth = new HashMap<BlockPos, Integer>();
+         Map<BlockPos, BlockPos> parents = trace ? new HashMap<>() : null;
+@@ -55,5 +56,5 @@
+         var out = new ArrayList<Receiver>();
+         while (!todo.isEmpty() && depth.size() < LIMIT) {
+-            var p = todo.poll();
++            var p = todo.poll(); ConduitProfile.visits++;
+             int d0 = depth.get(p);
+             if (!l.hasChunkAt(p) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+@@ -85,4 +86,5 @@
+         }
+         out.sort(Comparator.comparingInt((Receiver r) -> -r.port().priority).thenComparingInt(Receiver::distance));
++        ConduitProfile.routeNs += System.nanoTime() - ConduitProfile.routeStart;
+         return out;
+     }
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -26,4 +26,5 @@
+     /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
+     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
++        ConduitProfile.poll(port.rule);
+         var pos = be.getBlockPos();
+         var sourcePos = pos.relative(side);
+@@ -35,4 +36,5 @@
+         int budget = port.itemBatch();
+         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
++            ConduitProfile.offer++;
+             var offered = source.extractItem(slot, budget, true);
+             if (offered.isEmpty()) continue;
+@@ -48,5 +50,5 @@
+                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
+                 if (moved < 0) break;
+-                budget -= moved;
++                budget -= moved; ConduitProfile.byRule[port.rule] += moved; if (moved > 0) ConduitProfile.samples++;
+                 port.cursor++;
+                 be.setChanged();
+@@ -86,4 +88,5 @@
+     /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
+     static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
++        ConduitProfile.poll(port.rule);
+         var pos = be.getBlockPos();
+         var sourcePos = pos.relative(side);
+@@ -99,4 +102,5 @@
+         int budget = port.rate() * ConduitPort.FLUID_INTERVAL;
+         for (int tank = 0; tank < source.getTanks() && budget > 0; tank++) {
++            ConduitProfile.offer++;
+             var inTank = source.getFluidInTank(tank);
+             if (inTank.isEmpty()) continue;
+@@ -114,5 +118,5 @@
+                 int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+-                budget -= filled;
++                budget -= filled; ConduitProfile.byRule[port.rule] += filled; if (filled > 0) ConduitProfile.samples++;
+                 if (filled > 0) {
+                     var path = t.route().blocks();
+@@ -138,4 +142,5 @@
+      */
+     static void energy(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
++        ConduitProfile.poll(port.rule);
+         var sourcePos = be.getBlockPos().relative(side);
+         var cap = l.getCapability(Capabilities.EnergyStorage.BLOCK, sourcePos, port.target);
+@@ -144,5 +149,5 @@
+         if (available <= 0) return;
+         int given = FeNetwork.push(l, be.getBlockPos(), available, cap instanceof FeNetwork.Storage, sourcePos);
+-        if (given > 0 && cap.extractEnergy(given, false) > 0) be.extracted(l, side, FeNetwork.STEP);
++        if (given > 0 && cap.extractEnergy(given, false) > 0) { ConduitProfile.byRule[port.rule] += given; be.extracted(l, side, FeNetwork.STEP); }
+     }
+ }
+--- a/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
+@@ -272,5 +272,5 @@
+
+     void extracted(ServerLevel server, Direction side, int interval) {
+-        server.blockEvent(worldPosition, getBlockState().getBlock(), COG_EVENT, interval * 8 + side.ordinal());
++        ConduitProfile.gear++; server.blockEvent(worldPosition, getBlockState().getBlock(), COG_EVENT, interval * 8 + side.ordinal());
+     }
+
+@@ -445,4 +445,5 @@
+         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
+         if ((be.work & 7) == 0) return;
++        ConduitProfile.begin(be);
+         long t = level.getGameTime() + pos.asLong();
+         for (var side : Direction.values()) {
+@@ -455,4 +456,5 @@
+                 if (energy.extract && Math.floorMod(t, FeNetwork.STEP) == 0 && be.allows(sl, energy)) ConduitTransfer.energy(sl, be, side, energy);
+         }
++        ConduitProfile.end(be);
+     }
+
+--- a/coppermine/src/main/java/dev/zythis/coppermine/FeNetwork.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/FeNetwork.java
+@@ -42,5 +42,5 @@
+
+     /** Any conduit, wire or power block changed: rebuild routes on the next push. */
+-    public static void invalidate(Level level) {
++    public static void invalidate(Level level) { ConduitProfile.invalidations++;
+         if (level instanceof ServerLevel) ROUTES.remove(level);
+     }
