@@ -2138,5 +2138,48 @@ class EntityPaintTest(unittest.TestCase):
         self.assertTrue(region[2:].all())
 
 
+
+class HudTest(unittest.TestCase):
+    """The HUD's colour variants and extras made from the pack's own paintings (canvas_hud, Dec 26)."""
+
+    def test_a_recolour_takes_the_variants_colours_and_keeps_our_shading(self):
+        from art import canvas_hud
+        base = Image.new("RGBA", (3, 3), (0, 0, 0, 0))
+        variant = Image.new("RGBA", (3, 3), (0, 0, 0, 0))
+        for x in range(3):
+            base.putpixel((x, 1), (255, 20, 20, 255))
+            variant.putpixel((x, 1), (30, 200, 40, 255))
+        ours = Image.new("RGBA", (12, 12), (0, 0, 0, 0))
+        for x in range(12):
+            for y in range(4, 8):
+                ours.putpixel((x, y), (150 + 8 * x, 10, 10, 255))
+        made = np.asarray(canvas_hud.recolour(ours, base, variant)).astype(int)
+        body = made[4:8]
+        self.assertTrue((body[..., 1] > body[..., 0]).all())  # green now, not red
+        self.assertGreater(body[:, 11, 1].mean(), body[:, 0, 1].mean())  # our light ramp is kept
+        self.assertEqual(made[0, 0, 3], 0)  # and our alpha
+
+    def test_notches_put_our_dividers_on_the_games_notches(self):
+        from art import canvas_hud
+        game = Image.new("RGBA", (20, 5), (0, 0, 0, 0))
+        for y in range(1, 4):
+            game.putpixel((10, y), (2, 2, 2, 128))
+        piece = np.zeros((20, 4, 4))
+        piece[..., :3], piece[..., 3] = 200, 255
+        made = np.asarray(canvas_hud.notches(game, piece, 4, (0, 20)))
+        shown = np.nonzero(made[10, :, 3])[0]
+        self.assertEqual((shown.min(), shown.max()), (40, 43))  # centred on the game's notch column, 4x
+
+    def test_a_hanging_sign_takes_our_wood_and_keeps_the_games_chains(self):
+        from art import canvas_hud
+        game = Image.new("RGBA", (2, 2), (180, 140, 90, 255))
+        game.putpixel((0, 0), (60, 60, 70, 255))
+        chains = np.array([[True, False], [False, False]])
+        wood = Image.new("RGBA", (8, 8), (40, 160, 200, 255))
+        made = np.asarray(canvas_hud.hanging_sign(game, wood, 4, chains)).astype(int)
+        self.assertEqual(tuple(made[0, 0, :3]), (60, 60, 70))
+        self.assertGreater(made[7, 7, 2], made[7, 7, 0])  # the wood is ours
+
+
 if __name__ == "__main__":
     unittest.main()

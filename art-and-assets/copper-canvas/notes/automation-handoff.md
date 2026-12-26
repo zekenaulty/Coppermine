@@ -301,6 +301,9 @@ Lumina asked for this lesson on #504 (comment 8079611676); it was also copied to
   - Small sprites are retinted, not painted (`art/canvas_sprites.py`, `INTERFACE_SPRITES`). Each keeps the game's
     shape and light levels, and its greys move onto copper, oak or walnut with the painted grain. Coloured marks
     keep their colour. Highlighted and disabled states are made from the plain sprite.
+  - Colour variants are recoloured from our painting, not painted again (`art/canvas_hud.py`, Dec 26). Our pixels,
+    ranked by light, take the variant's palette in the base's proportions, and the variant's own pattern is added.
+    Every heart state, the hunger drumsticks, boss bars and the jump bar come from four paintings this way.
 - **The negative-space guide** (Lumina, comment 8079530729) is still the right tool for one-off decoration. It is a per-screen guide from the same layout, reserving sockets, labels, arrows, the full travel of progress bars and the viewport, with quiet wood under all of them. Moving a slot never needs a repaint.
 - **Checks.** In McBotty: items in corner slots, readable labels, hover highlights, and progress at empty, partial and full. Resized buttons at narrow and wide widths, for clipped hardware or repeated seams.
 - **Atlas.** The pack also checks the GUI atlas, which can silently drop a sprite (`guides.atlas_drops`, `ATLAS_ANCHOR`).

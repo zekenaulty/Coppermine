@@ -11,8 +11,13 @@ that almost all of it is deterministic work from materials already painted.
 advancements window are built; the builder fixes below are in; the screens' sprites, the creative, recipe book and
 advancement tabs, the game's small widgets (Phase 2's widget list) and Curios's and Inventory Tweaks' sprites are
 retinted (`art/canvas_sprites.py`); buttons and sliders are one surface with clear cut corners. See
-`notes/interface.md`, "Phase 1". Still open from Phase 2: hearts, HUD extras, boss bars, menu backgrounds, toasts and
-hanging-sign editors.
+`notes/interface.md`, "Phase 1".
+
+**Phase 2 done in code (Dec 26), carried by Test 15:** every heart state, the hunger effect, bursting air, the
+offhand slot, the effect frames, boss bars in all colours and notches, the jump bar, toasts and the popup, the
+menus' veils and separators, and each wood's hanging sign editor, all made from our paintings (`art/canvas_hud.py`,
+`hud_pass`). The crosshair stays the game's (it is drawn inverting). See `notes/interface.md`, "Phase 2". Not yet
+done: the icon, server list, world list, statistics, spectator and social sprites (about 90, mostly retints).
 
 Before Phase 1 (Dec 25):
 

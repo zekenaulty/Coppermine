@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, canvas_sprites, entity_uv, facesheet, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_sprites, entity_uv, facesheet, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1883,10 +1883,49 @@ INTERFACE_SCREENS = [f"minecraft:gui/container/{name}" for name in (
     "hopper", "anvil", "beacon", "brewing_stand", "cartography_table", "crafter", "enchanting_table", "grindstone",
     "horse", "loom", "smithing", "stonecutter", "villager", "gamemode_switcher", "creative_inventory/tab_items",
     "creative_inventory/tab_inventory", "creative_inventory/tab_item_search")] + [
-    "minecraft:gui/recipe_book", "minecraft:gui/advancements/window"]
-INTERFACE_HALVES = {f"minecraft:gui/sprites/hud/{half}": f"minecraft:gui/sprites/hud/{full}" for half, full in (
-    ("heart/half", "heart/full"), ("heart/hardcore_half", "heart/hardcore_full"), ("food_half", "food_full"),
-    ("armor_half", "armor_full"))}
+    "minecraft:gui/recipe_book", "minecraft:gui/advancements/window"] + [
+    f"minecraft:gui/sprites/toast/{name}" for name in ("advancement", "recipe", "system", "tutorial")] + [
+    "minecraft:gui/sprites/popup/background"]
+# Dark screens that are not see-through keep the full frame rather than the slim bezel of the gamemode switcher's
+# (compose_screen), so every toast has the same frame.
+INTERFACE_SCREEN_BEZEL = {"minecraft:gui/sprites/toast/advancement": 6.5, "minecraft:gui/sprites/toast/system": 6.5}
+_H = "minecraft:gui/sprites/hud/"
+HEART_KINDS = ("poisoned", "withered", "frozen", "absorbing")
+_HEART_STATES = ["", "hardcore_"] + [f"{kind}_" for kind in HEART_KINDS] + [f"{kind}_hardcore_" for kind in HEART_KINDS]
+INTERFACE_HALVES = {
+    **{_H + f"heart/{state}half{blink}": _H + f"heart/{state}full{blink}"
+       for state in _HEART_STATES for blink in ("", "_blinking")},
+    _H + "heart/vehicle_half": _H + "heart/vehicle_full",
+    _H + "food_half": _H + "food_full", _H + "food_half_hunger": _H + "food_full_hunger",
+    _H + "armor_half": _H + "armor_full"}
+# How each variant of a painted HUD sprite is made from ours (canvas_hud), in order, so a blinking heart is made from
+# its own kind: recolour (the game's own pair's colours), flash (lit where the game lights it), copy (the game draws
+# the same picture), cut (ours in the game's shape) and offhand (cut from our hotbar).
+INTERFACE_VARIANTS = {
+    **{_H + f"heart/{state}full": ("recolour", _H + "heart/full") for state in _HEART_STATES[1:] + ["vehicle_"]},
+    **{_H + f"heart/{state}full_blinking": ("recolour", _H + f"heart/{state}full") for state in _HEART_STATES},
+    _H + "heart/container_blinking": ("flash", _H + "heart/container"),
+    _H + "heart/container_hardcore": ("copy", _H + "heart/container"),
+    _H + "heart/container_hardcore_blinking": ("copy", _H + "heart/container_blinking"),
+    _H + "heart/vehicle_container": ("copy", _H + "heart/container"),
+    _H + "food_full_hunger": ("recolour", _H + "food_full"),
+    _H + "food_empty_hunger": ("recolour", _H + "food_empty"),
+    _H + "air_bursting": ("cut", _H + "air"),
+    _H + "hotbar_offhand_left": ("offhand", _H + "hotbar"),
+    _H + "hotbar_offhand_right": ("offhand", _H + "hotbar"),
+}
+_BOSS = "minecraft:gui/sprites/boss_bar/"
+BOSS_COLOURS = ("pink", "blue", "red", "green", "yellow", "purple", "white")
+BOSS_NOTCHES = (6, 10, 12, 20)
+# The menus' see-through backgrounds (the game's are black at a fixed opacity), as walnut darkened this much.
+MENU_VEILS = {"minecraft:gui/menu_background": 0.6, "minecraft:gui/inworld_menu_background": 0.6,
+              "minecraft:gui/menu_list_background": 0.5, "minecraft:gui/inworld_menu_list_background": 0.5}
+MENU_SEPARATORS = [f"minecraft:gui/{where}{edge}_separator" for where in ("", "inworld_") for edge in ("header", "footer")]
+# Each wood's hanging sign editor background, from the painted block the game's sign is cut from.
+HANGING_SIGN_WOODS = {wood: f"minecraft:block/stripped_{wood}_{kind}" for wood, kind in (
+    ("acacia", "log"), ("bamboo", "block"), ("birch", "log"), ("cherry", "log"), ("crimson", "stem"),
+    ("dark_oak", "log"), ("jungle", "log"), ("mangrove", "log"), ("oak", "log"), ("spruce", "log"),
+    ("warped", "stem"))}
 INTERFACE_PROGRESS = {f"minecraft:gui/sprites/container/{screen}/{part}": f"minecraft:gui/container/{screen}"
                       for screen in ("furnace", "blast_furnace", "smoker") for part in ("lit_progress", "burn_progress")}
 INTERFACE_PROGRESS.update({f"minecraft:gui/sprites/container/brewing_stand/{part}": "minecraft:gui/container/brewing_stand"
@@ -1988,6 +2027,11 @@ INTERFACE_SPRITES = {
     _R + "page_backward_highlighted": ("lit", _R + "page_backward"),
     _R + "page_forward_highlighted": ("lit", _R + "page_forward"),
     **{_R + f"slot_{many}{state}": "copper" for many in ("", "many_") for state in ("craftable", "uncraftable")},
+    _H + "effect_background": "inset", _H + "effect_background_ambient": "inset",
+    _H + "hotbar_attack_indicator_background": "mark", _H + "hotbar_attack_indicator_progress": "copper",
+    **{f"minecraft:gui/sprites/toast/{name}": "copper" for name in ("mouse", "right_click", "movement_keys")},
+    **{f"minecraft:gui/sprites/toast/{name}": "keep" for name in ("recipe_book", "social_interactions", "tree")},
+    "minecraft:gui/sprites/toast/wooden_planks": ("block", "minecraft:block/oak_planks"),
     _A + "box_obtained": "keep", _A + "box_unobtained": "plate", _A + "title_box": "inset",
     **{_A + f"{kind}_frame_obtained": "keep" for kind in ("challenge", "goal", "task")},
     **{_A + f"{kind}_frame_unobtained": "copper" for kind in ("challenge", "goal", "task")},
@@ -2548,8 +2592,9 @@ def interface_pass(out, sources, size, library=None):
     full ones by the game's own half shapes; the furnaces' flame and arrow are cut from the built screen
     (guides.progress_overlay), so their opaque boxes match the panel; nine-slice widgets get a middle that repeats
     and the pack's own borders, and their highlighted and disabled states are made from the plain one; Create's menu
-    panorama is the pack's own; the small sprites of the game and the mods are retinted into the pack's materials
-    (sprites_pass). Returns how many files it wrote."""
+    panorama is the pack's own; the HUD's and menus' variants and extras are made from the pack's paintings (hud_pass);
+    the small sprites of the game and the mods are retinted into the pack's materials (sprites_pass). Returns how
+    many files it wrote."""
     out = Path(out)
     library = library or canvas.Library()
     where = lambda resource: out / Sources.entry(resource)
@@ -2563,10 +2608,17 @@ def interface_pass(out, sources, size, library=None):
             if not sources.has(screen):
                 continue
             where(screen).parent.mkdir(parents=True, exist_ok=True)
-            guides.compose_screen(sources.image(screen), pieces, size, socket_image).save(where(screen))
+            bezel = {"bezel": INTERFACE_SCREEN_BEZEL[screen]} if screen in INTERFACE_SCREEN_BEZEL else {}
+            guides.compose_screen(sources.image(screen), pieces, size, socket_image, **bezel).save(where(screen))
+            meta = sources.read(screen, ".mcmeta")  # a nine-slice popup keeps its borders, in GUI pixels
+            if meta is not None:
+                Path(str(where(screen)) + ".mcmeta").write_bytes(meta)
             written += 1
+        if library.master_path(NINE_SLICE_BUTTON).is_file():
+            written += hud_pass(out, sources, size, library, sprite_materials(library, pieces, socket_image))
     for target, base in INTERFACE_HALVES.items():
-        if not where(base).is_file() or (where(target).is_file() and library.master_path(target).is_file()):
+        if not sources.has(target) or not where(base).is_file() or (
+                where(target).is_file() and library.master_path(target).is_file()):
             continue
         image = Image.open(where(base)).convert("RGBA")
         half = np.asarray(sources.image(target).convert("RGBA").getchannel("A").resize(image.size, Image.NEAREST)) > 0
@@ -2626,6 +2678,93 @@ def interface_pass(out, sources, size, library=None):
 NINE_SLICE_BUTTON = "minecraft:gui/sprites/widget/button"
 
 
+def hud_pass(out, sources, size, library, materials):
+    """The HUD's and the menus' variants and extras, from the pack's own paintings (canvas_hud, Phase 2 of the
+    interface plan): the INTERFACE_VARIANTS of the hearts, hunger, air and offhand slot; the boss bars in their seven
+    colours with our dividers for their notches, and the horse's jump bar, from our experience bar; the menus'
+    walnut veils and copper separators; and each wood's hanging sign editor. A texture with its own painting is left
+    to it; a 16x edition keeps the game's pixel sprites. The crosshair and its attack indicator are drawn inverting
+    what is behind them, so they stay the game's. Returns how many files it wrote."""
+    scale = size / 16
+    if scale < 2:
+        return 0
+    out = Path(out)
+    where = lambda resource: out / Sources.entry(resource)
+    free = lambda resource: sources.has(resource) and not library.master_path(resource).is_file()
+    written = 0
+
+    def save(resource, image):
+        nonlocal written
+        where(resource).parent.mkdir(parents=True, exist_ok=True)
+        image.save(where(resource))
+        meta = sources.read(resource, ".mcmeta")
+        if meta is not None:
+            Path(str(where(resource)) + ".mcmeta").write_bytes(meta)
+        written += 1
+
+    for target, (how, base) in INTERFACE_VARIANTS.items():
+        if not free(target) or not where(base).is_file():
+            continue
+        ours = Image.open(where(base)).convert("RGBA")
+        if how == "recolour":
+            image = canvas_hud.recolour(ours, sources.image(base), sources.image(target))
+        elif how == "flash":
+            image = canvas_hud.flash(ours, sources.image(base), sources.image(target))
+        elif how == "cut":
+            image = canvas_hud.cut(ours, sources.image(target), grow=max(1, round(scale / 4)))
+        elif how == "offhand":
+            image = canvas_hud.offhand(ours, sources.image(target), sources.image(base).width)
+        else:
+            image = ours
+        save(target, image)
+    background, progress = where(_H + "experience_bar_background"), where(_H + "experience_bar_progress")
+    if background.is_file() and progress.is_file():
+        bg, pr = Image.open(background).convert("RGBA"), Image.open(progress).convert("RGBA")
+        k = pr.width / sources.image(_H + "experience_bar_progress").width
+        pitch, ends, divider = round(10 * k), round(2 * k), max(1, round(1.5 * k))
+        plain_pr, plain_bg = canvas_hud.plain_bar(pr, pitch, ends, divider), canvas_hud.plain_bar(bg, pitch, ends, divider)
+        track, ribbed = canvas_hud.glass_of(plain_pr), canvas_hud.glass_of(pr)
+        for colour in BOSS_COLOURS:
+            res = _BOSS + f"{colour}_progress"
+            if free(res):
+                save(res, canvas_hud.glass_bar(plain_pr, canvas_hud.columns_of(sources.image(res), pr.width)))
+            res = _BOSS + f"{colour}_background"
+            if free(res):
+                save(res, canvas_hud.tint(plain_bg, canvas_hud.columns_of(sources.image(res), bg.width).mean(0), 0.35, track))
+        centre = round(10.5 * k)  # our first divider, on the game's first notch
+        dividers = {"progress": canvas_hud.divider(pr, centre, divider, (0, pr.height)),
+                    "background": canvas_hud.divider(bg, centre, divider, (0, bg.height))}
+        for count in BOSS_NOTCHES:
+            for part, piece in dividers.items():
+                res = _BOSS + f"notched_{count}_{part}"
+                if free(res):
+                    save(res, canvas_hud.notches(sources.image(res), piece, k, (0, pr.height)))
+        jump = _H + "jump_bar_"
+        if free(jump + "background"):
+            save(jump + "background", bg)
+        if free(jump + "cooldown"):
+            save(jump + "cooldown", canvas_hud.tint(
+                bg, canvas_hud.columns_of(sources.image(jump + "cooldown"), bg.width).mean(0), 0.5, ribbed))
+        if free(jump + "progress"):
+            save(jump + "progress", canvas_hud.glass_bar(pr, canvas_hud.columns_of(sources.image(jump + "progress"), pr.width)))
+    tile = round(32 * scale)  # the game spreads a menu's 16-pixel background over 32 GUI pixels
+    for res, darken in MENU_VEILS.items():
+        if free(res):
+            save(res, canvas_hud.veil(materials.swatches["walnut"], sources.image(res), tile, darken))
+    for res in MENU_SEPARATORS:
+        if free(res):
+            save(res, canvas_hud.separator(materials.swatches["copper"], sources.image(res), scale, tile))
+    signs = {wood: f"minecraft:gui/hanging_signs/{wood}" for wood in HANGING_SIGN_WOODS}
+    games = [np.asarray(sources.image(res).convert("RGBA")) for res in signs.values() if sources.has(res)]
+    if len(games) > 1 and len({g.shape for g in games}) == 1:  # the chains: where every wood's sign agrees
+        chains = np.all([(g == games[0]).all(-1) for g in games], axis=0) & (games[0][..., 3] > 0)
+        for wood, res in signs.items():
+            block = HANGING_SIGN_WOODS[wood]
+            if free(res) and where(block).is_file():
+                save(res, canvas_hud.hanging_sign(sources.image(res), Image.open(where(block)), scale, chains))
+    return written
+
+
 def sprite_materials(library, pieces, socket):
     """The painted materials the retinted sprites are drawn in (canvas_sprites.Materials), each at 4 pixels to a GUI
     pixel, the scale they are painted at in a 64x edition: copper from the button's middle, oak from the panel's
@@ -2664,6 +2803,12 @@ def sprites_pass(out, sources, size, library, pieces, socket):
         elif isinstance(role, tuple) and role[0] == "warn":
             plain = make(role[1])
             image = None if plain is None else canvas_sprites.warn(plain)
+        elif isinstance(role, tuple) and role[0] == "block":  # a picture of a block: the pack's painting of it
+            block = where(role[1])
+            image = None
+            if block.is_file():
+                image = Image.open(block).convert("RGBA").resize(
+                    (round(game.width * scale), round(game.height * scale)), Image.LANCZOS)
         elif isinstance(role, tuple):  # a bar cut from the HUD's
             hud = where(role[1])
             image = None

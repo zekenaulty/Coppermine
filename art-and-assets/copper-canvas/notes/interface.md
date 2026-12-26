@@ -209,3 +209,57 @@ in turn:
 - **The coverage ledger** counts a texture as generated only when it has a painting of its own or inherits one. The
   built screens and retinted sprites still count as game art there; the in-game events are recorded on the panel,
   socket, button and slider they are made from.
+
+## Phase 2 (Dec 26)
+
+Phase 2 of the plan turns the HUD's and the menus' remaining sprites into variants of what is already painted. The
+new module is `art/canvas_hud.py`, and `hud_pass` in `copper_canvas.py` drives it. No paint was used.
+
+**How each kind is made**
+- **Recolour** (`recolour`). Our painting of a base sprite takes a variant's colours, as the game's own pair shows
+  them:
+  - Each of the base's colours is a class (body, shadow, gloss), and the variant's mean over a class is its new
+    colour.
+  - Our pixels are ranked by light and laid on the classes in the base's proportions, so our shading, gloss and grain
+    stay.
+  - A pattern the variant draws beyond its means (a frozen heart's frost, a hardcore heart's eyes) is added on top,
+    enlarged with Scale2x.
+- **Hearts:** every state. That means hardcore, poisoned, withered, frozen, absorbing and mount, plus all their
+  blinking states from their own kind and all the halves. The container's blinking outline is our frame lit
+  (`flash`), and the hardcore and mount containers are ours, as the game's are the same picture.
+- **Hunger and air:** the hunger effect's drumsticks are recoloured, and the bursting air bubble is our bubble cut to
+  the game's fragments.
+- **Offhand slot:** cut from our hotbar (first slot's left half, last slot's right half, crossfaded).
+- **Boss bars:** one smooth glass tube in our frame (`plain_bar`: a segment without dividers, the glass rows the
+  segments' median with half the pane texture laid back), recoloured per column to each of the seven colours
+  (`glass_bar`).
+  - The backgrounds are the walnut track tinted 35% toward the game's.
+  - The notched styles put our copper divider, with a soft shadow where its glass was, on the game's notches.
+- **Jump bar:** the experience bar's glass recoloured to the game's blue with its amber end, and the cooldown's track
+  tinted purple.
+- **Toasts and the popup:** built like screens (`compose_screen`). Dark ones keep the full riveted frame
+  (`INTERFACE_SCREEN_BEZEL`), and the popup keeps its nine-slice `.mcmeta`.
+- **Toast icons:** retinted (copper mouse and keys; the book, speech bubble and tree kept). The planks icon is our
+  painted oak planks.
+- **HUD extras:** the effect frames (plain and ambient) and the hotbar attack indicator are retinted (`inset`, `mark`,
+  `copper`).
+- **Menus:** the see-through backgrounds are walnut at the game's opacity, darkened, their grain at half contrast.
+  The list separators are copper rails, lit on the game's light row.
+- **Hanging sign editors:** each wood's painted stripped log at the same place, shaded by the game's light. The chains
+  (the pixels every wood's sign shares) keep the game's iron.
+
+**Left as the game's, on purpose**
+- **The crosshair and its attack indicator.** The game draws them inverting what is behind them, so colour would
+  invert too.
+- **The empty tab header background and panorama overlay** are fully transparent in the game.
+- **Icons, server and world list buttons, statistics and spectator sprites** are not done yet.
+
+**Test 15** (Dec 26), checked in game with McBotty's `scenarios/hud_gallery.py`:
+- **HUD:** hearts poisoned, withered, frozen in powder snow, the hunger effect, air bursting under water, a horse's
+  hearts and jump bar held and charging, all with a shield in the offhand slot.
+- **Boss bars:** seven of them in two groups.
+- **Toasts:** the advancement and recipe toasts.
+- **Sign editors:** oak and crimson hanging signs.
+- **Menus:** the controls list in world, then the world list, options and video settings at the title screen.
+- **Faint horizontal lines over the blurred title panorama** measure the same with and without the veil's grain
+  (row std 1.26 both). They are the blur's, not ours; the grain was halved anyway.
