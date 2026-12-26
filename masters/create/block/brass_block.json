@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "7122cddce17d17bd8f3e002fac3c58e8cf3b2a85abc9241af5a35734154e5df9",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.69,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "38139be347519cb9e8ebe222a18599ae1f0757abc9ed8e1057c89e0684c4a641",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/brass_block from create-1.21.1-6.0.10.jar",
+  "object": "create:block/brass_block",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "12b758f7ee628bd9ea715ad6a18d62b0c716d64d21f9641afb9766daa71317c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/brass_block",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/brass_block.json",
+      "4420b2b4ff6aa25e5e9b7288dbe0ecc725d6228ba254c2ae2e3ce6f85e879eea"
+    ],
+    [
+      "face",
+      "descriptions/create/block/brass_block.json",
+      "685c97f7368d411aaef5c4fd3729ac12f2ad621d8b1c4ee4317a4c9df058eaa7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/brass_block.json",
+      "90c7c020e97d9ddf715e18d09b770587a65ad748e1e5f36b24a7c4c7f6e016cb"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/brass_block.json",
+      "6ec932eb41a1ca152382fa2c6bf9ba7a51a8b0db5cb3134aba48432c10d563ce"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:08",
+  "sha256": "be68c616a841faac0c75230c1238bfc1e9e997e5c627593e2dfdfe1b0abdcb73",
+  "sheet": "create-block-machinery.create-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/brass_block",
+  "tint": false,
+  "wrap": false
+}

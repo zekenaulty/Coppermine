@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0022,
+    "grid": 1.59,
+    "magenta": 0.0
+  },
+  "job": "bb8eabc644e8ad77e0253df9c7099b215eb25be19c7346ad5d407ae1a1017ac4",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bell_frame_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bell_frame_side",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "f55b2baedfd8f898f13abf4603dc0dc7ab68c8db1cdebd37105175a9067017ef",
+  "resource": "create:block/bell_frame_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bell_frame_side.json",
+      "bcc7677e851568b1a8072de890ce3c274e9a86d90be9c726f450de7acf847857"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bell_frame_side.json",
+      "162d3dec2ec424a64c817898f381850851434468692ef72e19deecbfcc3ac2ec"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bell_frame_side.json",
+      "6c941a6c3f8cfcdaa52814b91cd6728876d61c955341f7df73b9e3516a416133"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bell_frame_side.json",
+      "2eb8545d15c5447ffd3abf56ce23f7cf4f50bd453be0dd1c9a57afcf1f2d2912"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:24",
+  "sha256": "cc4e9c29156b949a7e19afc5b6541854dd2dc9dab9a3f48b99c8ab567c728774",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bell_frame_side",
+  "tint": false,
+  "wrap": false
+}

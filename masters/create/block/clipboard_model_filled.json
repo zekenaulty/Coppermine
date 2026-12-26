@@ -1,0 +1,100 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "90bd9be74b1aa6a69aea1f2250bd9ca93d09c7848a3641eca9fba69e397da52c",
+  "checks": {
+    "dark_intrusion": 0.0057,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "025cfab4d279532d51639350383813c72788f98724a6b66fe4eaafec35f36b30",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/clipboard_model_filled from create-1.21.1-6.0.10.jar",
+  "object": "create:block/clipboard",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "7012e9cb7b1b1e023452d449639eedbd03b55bae3ad12f627ce5111ab7bdd34b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/clipboard_model_filled",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/clipboard.json",
+      "df40875cb0875cbaae80a458363bee09f70bf1e8d2cab6b120026f3928ea5338"
+    ],
+    [
+      "face",
+      "descriptions/create/block/clipboard.json",
+      "89b8cbb59e6e5b9d03a1d7215f8295174149911de78e03f306182f53e597dba9"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/clipboard.json",
+      "eebac373405601d800eb9c3bd313b299c7701fb9018bb6880516adf95c3c02b6"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/clipboard.json",
+      "4261e860d39fdb3e0055788e8c7bc3a3b63797f1d11554871b467951615c3dd7"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:00",
+  "sha256": "28f63b494f7e9c40d0f75239c2cf226ce7abf2fa27481483287bde4a6a22a0cd",
+  "sheet": "create-block-architecture.furnishing-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/clipboard_model_filled",
+  "tint": false,
+  "wrap": false
+}

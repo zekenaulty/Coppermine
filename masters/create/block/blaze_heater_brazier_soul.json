@@ -1,0 +1,95 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "529479bc116cc002f6fa990aa7509f5946bb96d69cbc0751e4f8d998bef54b90",
+  "checks": {
+    "dark_intrusion": 0.005,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "d1094e29382626beb03c138cb70f3458ebf1200202d542a26103da3b536f0763",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/blaze_heater_brazier_soul from create-1.21.1-6.0.10.jar",
+  "object": "create:block/blaze_heater_brazier_soul",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "3c9cd95e35fdbaf92b06385777fde3d5bbb7477e67e56f6bede82c9573f76785",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/blaze_heater_brazier_soul",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/blaze_heater_brazier_soul.json",
+      "cda65a760bc914522e55fc56b5690c66505a664c6081d110d1324ec8ec40b2b6"
+    ],
+    [
+      "face",
+      "descriptions/create/block/blaze_heater_brazier_soul.json",
+      "9d79fecb80aab6a5dd92a2c4cc2bdf00dcdc79d1b62001461d6954a2cb3cb6a9"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/blaze_heater_brazier_soul.json",
+      "0e88dc9e563f679630783b66f227014f2c981dbd3c3e33c53af36f8f50d32ea5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/blaze_heater_brazier_soul.json",
+      "109ce0651697c3bce86de430d49ec67cbd6278b8d09233bbb24cb8e7436ecb52"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:39",
+  "sha256": "35a1d459c4d7ae582896108601f02cd742278a1977ca33e5771240049ef8ec62",
+  "sheet": "create-block-machinery.create-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/blaze_heater_brazier_soul",
+  "tint": false,
+  "wrap": false
+}

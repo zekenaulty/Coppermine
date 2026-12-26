@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "4ca0e26905bae2770ad9abcf0ab78d80d85eb76dfc729118f506ebf647ca2f1d",
+  "checks": {
+    "dark_intrusion": 0.0042,
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "38139be347519cb9e8ebe222a18599ae1f0757abc9ed8e1057c89e0684c4a641",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bogey/piston from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bogey/piston",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "12b758f7ee628bd9ea715ad6a18d62b0c716d64d21f9641afb9766daa71317c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bogey/piston",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bogey/piston.json",
+      "26dc64bf5a69d8eaccb4a4fe4d72c3b8a34e9f4b5b5f2c91c41ee7756a2d3814"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bogey/piston.json",
+      "f1527ecfb6ba6bd0bf8a64527704c9261d0025bb21f7d8daa5cdef2b5868171e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bogey/piston.json",
+      "58209899d13ceed1a9ca61b1fdf0aea654aa21fdd18edd3b4d532cadeb9232ff"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bogey/piston.json",
+      "a4642f64e6f0201d9553715fc89c571c28b58ba571b0fd8b022ea5f5cb2792fb"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:07",
+  "sha256": "7201572dfc43654c3c44d577ee1f3e214b6890154111ff2b834efd64502c3159",
+  "sheet": "create-block-machinery.create-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bogey/piston",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "6c98c1ddada6b44a8ef212147fd319483d2f2283041d4646fbd8c6f69726668a",
+  "checks": {
+    "dark_intrusion": 0.0083,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "38139be347519cb9e8ebe222a18599ae1f0757abc9ed8e1057c89e0684c4a641",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bogey/wheel from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bogey/wheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "12b758f7ee628bd9ea715ad6a18d62b0c716d64d21f9641afb9766daa71317c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bogey/wheel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bogey/wheel.json",
+      "dac2d826e365290d0b06c76d99c161db918f3109756ef15e39e16a743e36cc83"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bogey/wheel.json",
+      "69bb9fb9767060eb8a049e2de8711eccddfdd79f1452b2082f4494f541b18e6b"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bogey/wheel.json",
+      "5d52bd146aa3a79645647822898c4ccf4d16f966d9936a1527bd4e1139d5e6c3"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bogey/wheel.json",
+      "ec6473e966eca66fd5101003cce4f5db859d9e194c040dd7f5ee31b259517e7b"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:07",
+  "sha256": "1586de37c1bc5f715daa75276dfaf9eb824d31401d8e05359bc32f3463624656",
+  "sheet": "create-block-machinery.create-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bogey/wheel",
+  "tint": false,
+  "wrap": false
+}

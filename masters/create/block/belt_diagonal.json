@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "f7a050076650b3d9236ba5c1f1c9ef55a3839835c5305adda2f5b572a42a28f7",
+  "checks": {
+    "dark_intrusion": 0.0068,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "d1094e29382626beb03c138cb70f3458ebf1200202d542a26103da3b536f0763",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/belt_diagonal from create-1.21.1-6.0.10.jar",
+  "object": "create:block/belt",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "3c9cd95e35fdbaf92b06385777fde3d5bbb7477e67e56f6bede82c9573f76785",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/belt_diagonal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/belt.json",
+      "0219db421a3a67059010144f4cf96917dc2837c92abec0366bada17c4d148435"
+    ],
+    [
+      "face",
+      "descriptions/create/block/belt.json",
+      "910145e3288eb1b39464a8d0aecaf9ba4fafc2f8c716ee4c3a9cd3a3f906f029"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/belt.json",
+      "c8559f66dc49fde212198bbac69bc965e399ff1a9961f3b4cede3ec79c1cb090"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/belt.json",
+      "1e47fec119bcd90a29239e201f5fc5a245f1c113116103964e5312adbaf8401b"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:38",
+  "sha256": "845488f738135cc8b6692e62709be609f96863950964d0aa32815fc3857de4c1",
+  "sheet": "create-block-machinery.create-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/belt_diagonal",
+  "tint": false,
+  "wrap": false
+}

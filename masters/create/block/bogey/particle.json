@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "12618198ad078d1e3dea0fd884e9014149f0a7a5991f9a3553c8b0930bbe03c7",
+  "checks": {
+    "dark_intrusion": 0.0032,
+    "grid": 2.45,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "38139be347519cb9e8ebe222a18599ae1f0757abc9ed8e1057c89e0684c4a641",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bogey/particle from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bogey/particle",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "12b758f7ee628bd9ea715ad6a18d62b0c716d64d21f9641afb9766daa71317c2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bogey/particle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bogey/particle.json",
+      "d98c3fae6e76ad962cd072850a5a38b0886fbb29d301112562f5134f55efedb7"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bogey/particle.json",
+      "5f35eed67b8ebaa9f76d91f1d0ed4ebc52a7899d974f37a61a92ed3632bbcdbd"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bogey/particle.json",
+      "2cd25fe7127248c9905ff691315285a43d2381855ccaace9d29d5bec5540c45d"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bogey/particle.json",
+      "b23c5068c9fac1e9f41cc57bb54b4ce9f12852f814708e55ef34b4db56740f05"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:06",
+  "sha256": "601bcfb869857e3ee82bfdda1916c234502f4f9830bbf93d8d6cff12e08a5e5d",
+  "sheet": "create-block-machinery.create-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bogey/particle",
+  "tint": false,
+  "wrap": false
+}

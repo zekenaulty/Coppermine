@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "19dd55f499eadfba0096aed637431f1265fce415470f366840fac01f92c19942",
+  "checks": {
+    "dark_intrusion": 0.0041,
+    "grid": 0.89,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b7fb71f9878aa9425695aa7a7b9b9410218c9837c2b9fc1c7789c7a200e3f5f4",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bullwheel from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bullwheel",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "e06affe0e19b983511a729237fa21c656f845e193fc9fc519ff5c1ffb7b01576",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bullwheel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bullwheel.json",
+      "f5e5a317b8adf0b7e20b58367229600c79838915db113192f70b2f52939f5ac6"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bullwheel.json",
+      "d8bf2715093b87ab1d517bd87a8e0eb41630504eb9d7f56d62c79c4564c6ae9e"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bullwheel.json",
+      "a2fedcc29965519e31a0109f29f402df0628b028f5ff711bcbcec1f8d4aa3d72"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bullwheel.json",
+      "a636ac416a193107c768a6a535cc75ab38e14f3795afd8f77a8145e57c7f86ba"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:11",
+  "sha256": "732bca7aa7b70ff04f0fb6c6f07db3fa30e4b4eaf6491bbee37b9d8fe7aee60a",
+  "sheet": "create-block-machinery.create-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bullwheel",
+  "tint": false,
+  "wrap": false
+}

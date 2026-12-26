@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0038,
+    "grid": 3.21,
+    "magenta": 0.0
+  },
+  "job": "d0046d23ad1519e91f361a23679d38e780ea3c10a49764016c4f7877e9f67363",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/chute_smart_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/chute_smart_top",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "ac53fdc285ded518eb60b2be3f690dd4fec7981c68e3e15c13957e168ea579cb",
+  "resource": "create:block/chute_smart_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/chute_smart_top.json",
+      "274894128a48a652150e1f5a336c326836e1c441adcf44f8c36b7d7e034806cd"
+    ],
+    [
+      "face",
+      "descriptions/create/block/chute_smart_top.json",
+      "a9d3a49e4fa06dcc03d140a46a739e6f968343ccc915c101ba785b60570e6dc0"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/chute_smart_top.json",
+      "177c2297a4732758c33b12a8433776ee5d7fb11841ffbb090425888c7a32174b"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/chute_smart_top.json",
+      "1e7cd52c39f3470a654d4e1989f967d93a1382dca6f7d96eda7e52a83fa40858"
+    ]
+  ],
+  "saved": "2026-12-23T15:38:40",
+  "sha256": "0c817add26afed6c46a8496c585bea16daeb47904b7ece24004d07b6d3f50b83",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/chute_smart_top",
+  "tint": false,
+  "wrap": false
+}

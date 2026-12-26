@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "2b0b07761a4b513e75be36a6608b92fb6de4d9d7006536e7b60317e1ff5315e6",
+  "checks": {
+    "dark_intrusion": 0.0253,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4906fb7a9be87404fb2923f22052d7449f45cdd119db3a572a5ebe0190435aa8",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bearing_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bearing_top",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "44c1eb66b42e467d4b6bbaac22bcc87dbe46342cc2d4ec6991f8b40c0cb3baec",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bearing_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bearing_top.json",
+      "2edf329466c30d95525fc98fd8f7e10f11d4e46306560e63a91410a4414539d5"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bearing_top.json",
+      "91b7a21e0d4e0d65e587a609027fabb85414d3d726720be619addf9c67d257f5"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bearing_top.json",
+      "d60a9e22b2a1f7a2deee680d26644121c796adf3fd2392127f8a7bfa0b447bfe"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bearing_top.json",
+      "1b77432a50e38bdd7880788826f25a037b009a173bf378b60027052318e93a64"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:02",
+  "sha256": "09c2de8f4ce4e2b66c1a858b24623fc27991cfe0efbf11dae9af9239907b6558",
+  "sheet": "create-block-machinery.create-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bearing_top",
+  "tint": false,
+  "wrap": false
+}

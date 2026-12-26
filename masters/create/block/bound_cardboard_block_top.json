@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "a3a673a1700d10ea4aefd75682e0046634e13feca25ebf64db91fcc356741f01",
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 0.85,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b0161f9069577d97f04d1e8cd6258b64d4b6d3419ea4ddbc838ff2af8a9cf0c4",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bound_cardboard_block_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bound_cardboard_block",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1a50ac1eb05c3e857d17c8db2f1223f78c81f930775d11edd1189ef8bd7ae8cb",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bound_cardboard_block_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/architecture.paper.json",
+      "66e80156c2fe578460af5944f5975196e73b51faf04c912245f8635e4ede1a46"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bound_cardboard_block.json",
+      "3fc2d3ec927ac502f98e6c9ef2f84da14173add2abd4e25d43f02df0f5ac7f2c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bound_cardboard_block.json",
+      "2e45fbf38de5fd1a05ec55dad7bb0795953e44db0cdb33828dcc8b921d673aa5"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bound_cardboard_block.json",
+      "8977cff19004f3b811ec48e6a0fdbebb56c06df4ba7c5687ed8f04b594e59c8f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bound_cardboard_block.json",
+      "bcab7a71e6b7a3ea81037d9dcf875b2e137ac5d18beadaa56ad754416f2e339c"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:51",
+  "sha256": "adf4a2c4f1ebed1b0539b1f58a33dd9f5c5418efc5a35c019a62bb2dc2d91fd0",
+  "sheet": "create-block-architecture.paper-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bound_cardboard_block_top",
+  "tint": false,
+  "wrap": false
+}

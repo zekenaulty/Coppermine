@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "d9d6a398805fa864da9b5a06bba59d8f15074040f3e7ee935354e112e6e7bf78",
+  "checks": {
+    "dark_intrusion": 0.0027,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d1094e29382626beb03c138cb70f3458ebf1200202d542a26103da3b536f0763",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/bogey/belt from create-1.21.1-6.0.10.jar",
+  "object": "create:block/bogey/belt",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "3c9cd95e35fdbaf92b06385777fde3d5bbb7477e67e56f6bede82c9573f76785",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/bogey/belt",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/bogey/belt.json",
+      "f32917143662111e11c5f7829530d122197ab000dd9370065079af925177dd8b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/bogey/belt.json",
+      "72d2f0271b4c30860ece509bee46c58a7cb91157b827d55a4577840dde711fb3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/bogey/belt.json",
+      "1e236308afaa101709597cf5033c74bee553d1048fe4d343eb6612a1eedf0888"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/bogey/belt.json",
+      "bcb2cd72acffbca4dae77cb52112704671d620e7213aa725e4ae828bc0e80561"
+    ]
+  ],
+  "saved": "2026-12-23T13:49:39",
+  "sha256": "3f4059aa6a75ffdb5337915c02e40004a86b0ab6d47d99bbbb8bd579a3dadcf2",
+  "sheet": "create-block-machinery.create-guided-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/bogey/belt",
+  "tint": false,
+  "wrap": false
+}

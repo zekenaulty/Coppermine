@@ -1,0 +1,101 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "0727b529a826d97aa5574be436e0e6cef7b815f8064d0585e3aae34bbbbccce6",
+  "checks": {
+    "dark_intrusion": 0.0328,
+    "grid": 1.76,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "6929332d8b29d26000b36997b7de328deeaf729b68c66fc937f4a1bff1b69839",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/clutch_off from create-1.21.1-6.0.10.jar",
+  "object": "create:block/clutch",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1e172193f2d14db909fa594561a9048e14fd70bfb766d75a44759bbe0b92ed2c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/clutch_off",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/clutch.json",
+      "baa4b404ac38ee43af13df241b921a3bb24189a15b760cb7385f56a8607282e1"
+    ],
+    [
+      "face",
+      "descriptions/create/block/clutch.json",
+      "153c1d2d7bf0625e64d656722c0ebbb416b4a5603776175a329b5cdc60606d62"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/clutch.json",
+      "d0776d250ad48e23e5b60291ea500cc1969df4aaf1d0bb76b2649adb97802f99"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/clutch.json",
+      "2e00a29a48a57c82faaafe16db672dbfed3b737e27afe7107107243f0e872b40"
+    ]
+  ],
+  "saved": "2026-12-23T15:43:16",
+  "sha256": "bb980f440998870b1b45d89e4cbd5a244e44e1b9a6a1979622b287c1c04ea967",
+  "sheet": "create-block-machinery.create-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/clutch_off",
+  "tint": false,
+  "wrap": false
+}
