@@ -6,6 +6,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -65,17 +66,25 @@ public final class RoomBindingGameTests {
 
     /** Also interrupt each remaining write during recovery, on both sides of the durable replace. */
     private static void faults(GameTestHelper h, RoomBindingStore base, int total,
-            Consumer<FoldRoomRegistry> action, Consumer<RoomBindingStore> verify) {
+            Predicate<FoldRoomRegistry> action, Consumer<RoomBindingStore> verify) {
         for (int write = 1; write <= total; write++) {
+            // A writer can return normally without proving persistence. Try both stable outcomes,
+            // a lost write reported as durable and a partial reload after an acknowledged write.
+            for (var mode : RoomBindingStore.Fault.values()) {
+                if (mode == RoomBindingStore.Fault.CRASH) continue;
+                boolean after = mode == RoomBindingStore.Fault.PARTIAL;
+                lostBarrier(h, base, write, mode, after, action, verify);
+                if (mode == RoomBindingStore.Fault.UNCERTAIN) lostBarrier(h, base, write, mode, true, action, verify);
+            }
             for (boolean after : new boolean[]{false, true}) {
                 var disk = base.reopen();
-                interrupt(disk, write, after, () -> action.accept(open(disk)));
+                interrupt(disk, write, after, () -> action.test(open(disk)));
                 int committed = after ? write : write - 1;
                 var recovered = twice(h, disk);
                 if (committed == 0) {
                     // No intent made it to disk. Only an explicit retry may start the operation.
                     h.assertTrue(same(base, recovered), "Recovery invented an intent");
-                    action.accept(open(recovered));
+                    h.assertTrue(action.test(open(recovered)), "Retry failed");
                     h.assertTrue(recovered.writes == total, "Unexpected number of durable writes");
                     recovered = twice(h, recovered);
                 }
@@ -92,6 +101,24 @@ public final class RoomBindingGameTests {
                     }
                 }
             }
+        }
+    }
+
+    private static void lostBarrier(GameTestHelper h, RoomBindingStore base, int write,
+            RoomBindingStore.Fault mode, boolean after, Predicate<FoldRoomRegistry> action,
+            Consumer<RoomBindingStore> verify) {
+        var disk = base.reopen();
+        var another = open(disk);
+        disk.fail(write, mode, after);
+        h.assertFalse(action.test(open(disk)), "Published success without confirmation at " + write);
+        disk.missing = null; // Restoring visibility alone cannot clear an ambiguous write.
+        h.assertTrue(!another.recover() && !action.test(another) && open(disk).issued(OWNER, OP).isEmpty()
+                && disk.writes == write, "Crossed an uncertain barrier through a second facade");
+        var stable = twice(h, disk);
+        if (write == 1 && !after) {
+            h.assertTrue(same(base, stable), "Invented an uncommitted intent");
+        } else {
+            verify.accept(stable);
         }
     }
 
@@ -117,6 +144,11 @@ public final class RoomBindingGameTests {
             h.assertTrue(!registry.reserve(OWNER, OP, BLANK) && !registry.reserve(OWNER, OP, other)
                     && !registry.reserve(OWNER, UUID.randomUUID(), BLANK) && disk.writes == 0, "Replayed payment");
         });
+        var torn = base.reopen();
+        torn.loseOnDebit = other;
+        h.assertTrue(!open(torn).reserve(OWNER, OP, BLANK) && torn.writes == 2 && !open(torn).recover()
+                && open(torn).issued(OWNER, OP).isEmpty(), "Published despite a missing unrelated blank");
+
         var paid = paid();
         var token = key(paid);
         faults(h, paid, 3, r -> r.refund(OWNER, token), disk -> {
@@ -141,11 +173,12 @@ public final class RoomBindingGameTests {
             h.assertTrue(disk.debits() == 1 && disk.credits() == 0 && disk.cells().size() == 1
                     && disk.cells().get(0).grant().equals(grant) && disk.entrances().size() == 1
                     && door.binding().room().equals(token.room()) && door.binding().generation() == token.generation() + 1
-                    && !door.binding().token().equals(token.token()) && registry.permits(door, OWNER, 0, true), "Lost binding");
+                    && !door.binding().token().equals(token.token())
+                    && registry.permits(HERE, door.instance(), door.binding(), OWNER, 0, true), "Lost binding");
             h.assertTrue(!registry.bind(OWNER, token, THERE) && !registry.refund(OWNER, token)
-                    && !registry.permits(new Entrance(THERE, door.instance(), door.binding()), OWNER, 0, true)
-                    && !registry.permits(new Entrance(HERE, UUID.randomUUID(), door.binding()), OWNER, 0, true)
-                    && !registry.permits(new Entrance(HERE, door.instance(), token), OWNER, 0, true)
+                    && !registry.permits(THERE, door.instance(), door.binding(), OWNER, 0, true)
+                    && !registry.permits(HERE, UUID.randomUUID(), door.binding(), OWNER, 0, true)
+                    && !registry.permits(HERE, door.instance(), token, OWNER, 0, true)
                     && registry.issued(OWNER, OP).isEmpty() && disk.writes == 0, "Copied or stale entrance won");
         });
         h.succeed();
@@ -172,12 +205,14 @@ public final class RoomBindingGameTests {
                 && !second.bind(OWNER, token, THERE) && !second.bind(GUEST, rival, HERE)
                 && second.bind(GUEST, rival, THERE), "Duplicate site or key accepted");
         var saved = twice(h, disk);
+        var here = saved.entrances().get(HERE);
+        var there = saved.entrances().get(THERE);
         h.assertTrue(saved.cells().size() == 2 && saved.debits() == 2 && saved.credits() == 0
                 && saved.cells().get(0).grant().room().equals(token.room())
                 && saved.cells().get(1).grant().room().equals(rival.room())
-                && open(saved).permits(saved.entrances().get(HERE), OWNER, 0, true)
-                && open(saved).permits(saved.entrances().get(THERE), GUEST, 0, true)
-                && !open(saved).permits(saved.entrances().get(HERE), GUEST, 0, false), "World or owner alias");
+                && open(saved).permits(HERE, here.instance(), here.binding(), OWNER, 0, true)
+                && open(saved).permits(THERE, there.instance(), there.binding(), GUEST, 0, true)
+                && !open(saved).permits(HERE, here.instance(), here.binding(), GUEST, 0, false), "World or owner alias");
         h.succeed();
     }
 
@@ -188,15 +223,18 @@ public final class RoomBindingGameTests {
         var id = door.binding().room();
         var registry = open(disk);
         h.assertTrue(registry.access(OWNER, id, 0, GUEST, Optional.of(Role.VISITOR))
-                && registry.permits(door, GUEST, 1, false) && !registry.permits(door, GUEST, 1, true)
+                && registry.permits(HERE, door.instance(), door.binding(), GUEST, 1, false)
+                && !registry.permits(HERE, door.instance(), door.binding(), GUEST, 1, true)
                 && !registry.access(GUEST, id, 1, GUEST, Optional.of(Role.BUILDER))
                 && registry.access(OWNER, id, 1, GUEST, Optional.of(Role.BUILDER))
-                && registry.permits(door, GUEST, 2, true), "Invalid guest access");
+                && registry.permits(HERE, door.instance(), door.binding(), GUEST, 2, true), "Invalid guest access");
         var prior = disk.reopen();
         faults(h, prior, 3, r -> r.access(OWNER, id, 2, GUEST, Optional.empty()), saved -> {
             var r = open(saved);
-            h.assertTrue(!r.permits(door, GUEST, 2, true) && !r.permits(door, GUEST, 3, false)
-                    && r.permits(door, OWNER, 3, true) && !r.access(OWNER, id, 2, GUEST, Optional.of(Role.BUILDER))
+            h.assertTrue(!r.permits(HERE, door.instance(), door.binding(), GUEST, 2, true)
+                    && !r.permits(HERE, door.instance(), door.binding(), GUEST, 3, false)
+                    && r.permits(HERE, door.instance(), door.binding(), OWNER, 3, true)
+                    && !r.access(OWNER, id, 2, GUEST, Optional.of(Role.BUILDER))
                     && saved.writes == 0, "Revoked access or stale edit succeeded");
         });
         var damaged = prior.reopen();
@@ -211,7 +249,73 @@ public final class RoomBindingGameTests {
         oldCell.cells = prior.cells;
         frozen(h, oldBook);
         frozen(h, oldCell);
-        h.assertFalse(open(oldBook).permits(door, GUEST, 2, true), "Registry rollback reinstated builder");
+        h.assertFalse(open(oldBook).permits(HERE, door.instance(), door.binding(), GUEST, 2, true), "Registry rollback reinstated builder");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "room_binding")
+    public static void roomBindingPartialLoadsNeverBecomeEmptyReceipts(GameTestHelper h) {
+        var paid = paid();
+        var key = key(paid);
+        var bound = placed();
+        var door = bound.entrances().get(HERE);
+        var id = door.binding().room();
+        for (var source : RoomBindingStore.Source.values()) {
+            var fresh = new RoomBindingStore();
+            fresh.seed(OWNER, BLANK);
+            fresh.missing = source;
+            h.assertTrue(!open(fresh).reserve(OWNER, OP, BLANK) && fresh.writes == 0, "Assumed virgin save");
+            var disk = bound.reopen();
+            var registry = open(disk);
+            h.assertTrue(registry.permits(HERE, door.instance(), door.binding(), OWNER, 0, true), "Bad fixture");
+            disk.missing = source;
+            h.assertTrue(registry.room(id).isEmpty() && !registry.recover()
+                    && !registry.permits(HERE, door.instance(), door.binding(), OWNER, 0, true)
+                    && !registry.access(OWNER, id, 0, GUEST, Optional.of(Role.BUILDER)) && disk.writes == 0,
+                    "Retained cached access without " + source);
+            disk.missing = null;
+            h.assertTrue(registry.recover() && same(bound, disk), "Read-only stall mutated a receipt");
+
+            var pending = paid.reopen();
+            interrupt(pending, 2, true, () -> open(pending).bind(OWNER, key, HERE));
+            var restart = pending.reopen();
+            restart.missing = source;
+            h.assertTrue(open(restart).issued(OWNER, OP).isEmpty() && !open(restart).recover()
+                    && !open(restart).refund(OWNER, key) && restart.writes == 0, "Replayed incomplete bind");
+            restart.missing = null;
+            h.assertTrue(open(restart).recover() && restart.writes == 2 && twice(h, restart).cells().size() == 1,
+                    "Could not resume from the existing cell");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "room_binding")
+    public static void roomBindingUncertainRevocationFencesOldAndNewReaders(GameTestHelper h) {
+        var active = placed();
+        var door = active.entrances().get(HERE);
+        var key = door.binding();
+        var instance = door.instance();
+        h.assertTrue(open(active).access(OWNER, key.room(), 0, GUEST, Optional.of(Role.BUILDER)), "Grant denied");
+        var reader = open(active);
+        h.assertTrue(reader.permits(HERE, instance, key, GUEST, 1, true)
+                && !reader.permits(THERE, instance, key, GUEST, 1, true)
+                && !reader.permits(HERE, UUID.randomUUID(), key, GUEST, 1, true), "Door clone admitted");
+        for (int write = 1; write <= 2; write++) {
+            var disk = active.reopen();
+            disk.fail(write, RoomBindingStore.Fault.UNCERTAIN, true);
+            h.assertFalse(open(disk).access(OWNER, key.room(), 1, GUEST, Optional.empty()), "Early success");
+            var retry = disk.reopen();
+            var recovering = open(retry);
+            h.assertTrue(!recovering.permits(HERE, instance, key, GUEST, 1, true)
+                    && !recovering.permits(HERE, instance, key, OWNER, 2, true), "Pending ACL escaped");
+            retry.fail(1, RoomBindingStore.Fault.UNCERTAIN, true);
+            h.assertTrue(!recovering.recover() && retry.writes == 1 && !open(retry).recover()
+                    && !open(retry).permits(HERE, instance, key, OWNER, 2, true), "Read through lost recovery ACK");
+            var stable = open(twice(h, retry));
+            h.assertTrue(!stable.permits(HERE, instance, key, GUEST, 1, true)
+                    && !stable.permits(HERE, instance, key, GUEST, 2, false)
+                    && stable.permits(HERE, instance, key, OWNER, 2, true), "Revocation lost");
+        }
         h.succeed();
     }
 
@@ -269,7 +373,8 @@ public final class RoomBindingGameTests {
         h.assertTrue(same(legacy, clean) && clean.registry == null, "Created a registry on a legacy save");
         var disk = placed();
         var foreign = new FoldRoomRegistry(UUID.randomUUID(), disk);
-        h.assertTrue(!foreign.recover() && !foreign.permits(disk.entrances().get(HERE), OWNER, 0, true)
+        var door = disk.entrances().get(HERE);
+        h.assertTrue(!foreign.recover() && !foreign.permits(HERE, door.instance(), door.binding(), OWNER, 0, true)
                 && disk.writes == 0, "Foreign save accepted");
         var other = placed();
         for (Consumer<RoomBindingStore> damage : java.util.List.<Consumer<RoomBindingStore>>of(

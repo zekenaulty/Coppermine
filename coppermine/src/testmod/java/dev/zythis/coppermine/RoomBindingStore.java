@@ -1,19 +1,22 @@
 package dev.zythis.coppermine;
 
+import dev.zythis.coppermine.FoldRoomRegistry.Barrier;
 import dev.zythis.coppermine.FoldRoomRegistry.Cell;
 import dev.zythis.coppermine.FoldRoomRegistry.Debit;
 import dev.zythis.coppermine.FoldRoomRegistry.Entrance;
 import dev.zythis.coppermine.FoldRoomRegistry.Grant;
 import dev.zythis.coppermine.FoldRoomRegistry.Malformed;
+import dev.zythis.coppermine.FoldRoomRegistry.Snapshot;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.CompoundTag;
 
 /** Four independent simulated saves. A crash can interrupt either side of any one image replacement. */
-final class RoomBindingStore implements FoldRoomRegistry.Store {
+final class RoomBindingStore extends FoldRoomRegistry.Store {
     static final class Crash extends RuntimeException {}
 
     CompoundTag registry;
@@ -21,6 +24,11 @@ final class RoomBindingStore implements FoldRoomRegistry.Store {
     CompoundTag cells = new CompoundTag();
     CompoundTag entrances = new CompoundTag();
     int writes;
+    enum Fault { CRASH, UNCERTAIN, FALSE_ACK, PARTIAL }
+    enum Source { REGISTRY, PAYMENTS, CELLS, ENTRANCES }
+    Source missing;
+    UUID loseOnDebit;
+    private Fault mode;
     private int fault;
     private boolean after;
 
@@ -34,20 +42,45 @@ final class RoomBindingStore implements FoldRoomRegistry.Store {
     }
 
     void interrupt(int writeIndex, boolean after) {
+        fail(writeIndex, Fault.CRASH, after);
+    }
+
+    void fail(int writeIndex, Fault mode, boolean after) {
+        this.mode = mode;
         if (writeIndex < 1) throw new IllegalArgumentException("Writes start at 1");
         fault = writeIndex;
         this.after = after;
     }
 
-    private void replace(Runnable write) {
-        boolean crash = ++writes == fault;
-        if (crash && !after) throw new Crash();
-        write.run();
-        if (crash) throw new Crash();
+    private Barrier replace(Runnable write) {
+        if (++writes != fault) {
+            write.run();
+            return Barrier.DURABLE;
+        }
+        if (after) write.run();
+        return switch (mode) {
+            case CRASH -> throw new Crash();
+            case UNCERTAIN -> Barrier.UNCERTAIN;
+            case FALSE_ACK -> Barrier.DURABLE; // Dropped write despite claimed success
+            case PARTIAL -> {
+                missing = Source.ENTRANCES;
+                yield Barrier.DURABLE;
+            }
+        };
     }
 
-    @Override public CompoundTag registry() { return registry == null ? null : registry.copy(); }
-    @Override public void registry(CompoundTag data) { replace(() -> registry = data.copy()); }
+    @Override Optional<Snapshot> load() {
+        if (missing != null) return Optional.empty();
+        var blanks = new HashMap<UUID, UUID>();
+        var paid = payments();
+        for (String id : payments.getAllKeys()) {
+            if (payments.hasUUID(id)) blanks.put(UUID.fromString(id), payments.getUUID(id));
+        }
+        return Optional.of(new Snapshot(Optional.ofNullable(registry), blanks, paid, cells(), entrances()));
+    }
+
+    CompoundTag registry() { return registry == null ? null : registry.copy(); }
+    @Override Barrier registry(CompoundTag data) { return replace(() -> registry = data.copy()); }
 
     // Only pure decoders run here. Interrupted writes must always escape to the test.
     private static <T> T decode(Supplier<T> parser) {
@@ -67,12 +100,12 @@ final class RoomBindingStore implements FoldRoomRegistry.Store {
     int debits() { return payments.getInt("Debits"); }
     int credits() { return payments.getInt("Credits"); }
 
-    @Override public boolean available(UUID owner, UUID blank) {
+    boolean available(UUID owner, UUID blank) {
         String id = blank.toString();
         return payments.hasUUID(id) && owner.equals(payments.getUUID(id));
     }
 
-    @Override public Map<UUID, Debit> payments() {
+    Map<UUID, Debit> payments() {
         if (payments == null) throw new Malformed();
         var result = new HashMap<UUID, Debit>();
         var canonical = new CompoundTag();
@@ -104,25 +137,26 @@ final class RoomBindingStore implements FoldRoomRegistry.Store {
     }
 
     // Recovery must check the receipts. Never hide a second attempt by accepting duplicate writes.
-    @Override public void debit(Grant grant) {
+    @Override Barrier debit(Grant grant) {
         if (!available(grant.owner(), grant.blank())) throw new IllegalStateException("Blank already spent or unavailable");
         var next = payments.copy();
         next.put(grant.blank().toString(), receipt(grant, false));
         next.putInt("Debits", debits() + 1);
-        replace(() -> payments = next);
+        if (loseOnDebit != null) next.remove(loseOnDebit.toString());
+        return replace(() -> payments = next);
     }
 
-    @Override public void refund(Grant grant) {
+    @Override Barrier refund(Grant grant) {
         var debit = payments().get(grant.blank());
         if (debit == null || !grant.equals(debit.grant())) throw new IllegalStateException("Unpaid refund");
         if (debit.refunded()) throw new IllegalStateException("Duplicate refund");
         var next = payments.copy();
         next.put(grant.blank().toString(), receipt(grant, true));
         next.putInt("Credits", credits() + 1);
-        replace(() -> payments = next);
+        return replace(() -> payments = next);
     }
 
-    @Override public Map<Integer, Cell> cells() {
+    Map<Integer, Cell> cells() {
         if (cells == null) throw new Malformed();
         var result = new HashMap<Integer, Cell>();
         for (String id : cells.getAllKeys()) {
@@ -135,26 +169,26 @@ final class RoomBindingStore implements FoldRoomRegistry.Store {
         return result;
     }
 
-    @Override public void allocate(Cell cell) {
+    @Override Barrier allocate(Cell cell) {
         if (cell.revision() != 0 || !cell.guests().isEmpty() || cells().containsKey(cell.grant().cell()))
             throw new IllegalStateException("Invalid or occupied initial cell");
-        writeCell(cell);
+        return writeCell(cell);
     }
 
-    @Override public void revise(Cell cell) {
+    @Override Barrier revise(Cell cell) {
         var previous = cells().get(cell.grant().cell());
         if (previous == null || !previous.grant().equals(cell.grant()) || cell.revision() <= 0
                 || previous.revision() != cell.revision() - 1) throw new IllegalStateException("Stale cell revision");
-        writeCell(cell);
+        return writeCell(cell);
     }
 
-    private void writeCell(Cell cell) {
+    private Barrier writeCell(Cell cell) {
         var next = cells.copy();
         next.put(Integer.toString(cell.grant().cell()), FoldRoomData.cell(cell));
-        replace(() -> cells = next);
+        return replace(() -> cells = next);
     }
 
-    @Override public Map<GlobalPos, Entrance> entrances() {
+    Map<GlobalPos, Entrance> entrances() {
         if (entrances == null) throw new Malformed();
         var result = new HashMap<GlobalPos, Entrance>();
         for (String id : entrances.getAllKeys()) {
@@ -166,12 +200,12 @@ final class RoomBindingStore implements FoldRoomRegistry.Store {
         return result;
     }
 
-    @Override public void place(Entrance entrance) {
+    @Override Barrier place(Entrance entrance) {
         String id = entrance.instance().toString();
         if (entrances().containsKey(entrance.site()) || entrances.contains(id))
             throw new IllegalStateException("Entrance conflict");
         var next = entrances.copy();
         next.put(id, FoldRoomData.entrance(entrance));
-        replace(() -> entrances = next);
+        return replace(() -> entrances = next);
     }
 }
