@@ -56,3 +56,19 @@ After `save-all flush` and a normal server stop, the same world reopened on the 
 We reset the insert color to light blue and returned the 12 copper to the source. With the roles reversed, [scale 2 saved yellow](scale2-saved.png) and [scale 3 discarded magenta](scale3-changed.png). [Server samples](repeat-samples.json) show unchanged settings through tick 29029, then the same single channel change, one source cursor advance and 12 copper delivered by tick 29243. All 5 iron stayed in the source. The fluid channel stayed red. The two clients used the same branch and full menu session during this check.
 
 Repeating the boundary check on this revision gave “That position is not loaded” for both positions at ticks 30236 and 30325 after staging gray at tick 30170. The returning player found pink at tick 30426. The server was under heavy load during long teleports. These checks establish configuration and inventory outcomes only.
+
+## Competing edits in the headless tests
+
+[The first #661 run](https://github.com/zekenaulty/Coppermine/pull/661#issuecomment-8103213150) reported “second writer won” whenever the second verdict differed from `STALE`. Both writers requested 11 and the log omitted the verdict. [The same head passed on rerun](https://github.com/zekenaulty/Coppermine/pull/661#issuecomment-8103475392). The original verdict is unknown.
+
+[Controlled reproduction](https://github.com/zekenaulty/Coppermine/issues/232#issuecomment-8103534187) used fresh GameTest worlds on `2901296a`, with the same Java sources as #661 before test instrumentation. To force the overlap, select `-PgameTests=explorerRejectsMalformedClosed,explorerWireAndFluid,twoViewersChangeOneChannel`. In a scratch copy, hold the revocation callback and wire test until all three rooms are ready. Run them in that order immediately before the two-viewer actions in one server tick. Keep both drafts on the same insertion rule, change the second proposal to 6 and log each result before asserting.
+
+| Test schedule | Revocation | Fluid edit and reload | First edit, replay, competing edit | Final insertion |
+| --- | --- | --- | --- | --- |
+| Original timing, both propose 11 | Tick 41 | Tick 43 | Tick 43 · APPLIED, STALE, STALE | 11 |
+| Forced overlap, proposals 11 and 6 | Tick 44 | Tick 44 | Tick 44 · APPLIED, STALE, BUSY | 11 |
+| All three ready on tick 33 with test isolation, proposals 11 and 6 | Tick 33 | Tick 34 | Tick 35 · APPLIED, STALE, STALE | 11 |
+
+[Four scans fit in a server tick](../../../coppermine/src/main/java/dev/zythis/coppermine/StationExplorer.java#L34-L40). The [replay exits before the scan limit](../../../coppermine/src/main/java/dev/zythis/coppermine/StationExplorerEdit.java#L151-L170). In the forced failure the second viewer needed the fifth scan. Live and serialized insertion stayed at 11. The saved rule retained extraction 3, priority 7, speed 3 and its filter limit of 12 marked wheat.
+
+[The fixture](../../../coppermine/src/testmod/java/dev/zythis/coppermine/StationExplorerEditGameTests.java) now waits for a separate tick before each independent group of edits. Both proposals and all three submissions stay together. The fixture issues the intentional replay once. Either `BUSY` or `DENIED` fails the competing edit check. Search for `Explorer competing editors` in the GameTest log. Require APPLIED, STALE, STALE, channel 11 in the saved rule and the second viewer’s refreshed scene, and unchanged surrounding settings. With the temporary timing controls removed, `-PgameTests=explorer_edits,explorer_claim` passed all six required cases in another fresh world. These checks use direct server calls and in-memory serialization.
