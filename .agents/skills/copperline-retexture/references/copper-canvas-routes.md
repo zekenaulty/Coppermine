@@ -41,6 +41,7 @@ Many fixes exist only in later tests.
 | A seam where blocks meet (glowstone, terrain). *seam, tiling, edge, join* | Seamless tiling is the owner's goal for the pack. Some seams are meant to be there (a brick's mortar, a framed block), so check whether the game's own texture has the edge. | Run `texture_tiling.py compare` (a 2 × 2 preview), then read seams.md's audit and what the pack does now. | [seams.md](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/seams.md); lesson `canvas-seamless-tiling-is-the-goal` | The 2 × 2 preview and an in-game field show no join. |
 | A field shows one motif repeating (cobblestone, gravel), though there is no seam. *repetition, repeat, pattern, grid* | Repetition, not a seam: each tile is seamless but too recognisable. | Weighted alternatives ship in the varied-surfaces add-on (`pack --alternates-addon`). See #579. | [#579](https://github.com/zekenaulty/Coppermine/issues/579) | The owner judges a field in game. |
 | A face painted as a 3D object or in perspective (logs, blocks). *perspective, object, icon, isometric* | The description or the job's words asked for an object, not a flat face. | Correct the description (`art_descriptions.py preview`), then repaint that face. | [description-cases.md, cases 21 and 26](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/description-cases.md) | The repainted face is flat and fills its square. |
+| A face painted as the wrong material, as the whole object or an icon, from the wrong view, or as a zigzag. *wrong material, object, icon, view, direction, shared texture, describer* | The description sent with the job misled the painter. **Not** a seam, a layer mismatch or a cut-out's edge (see those rows). | Read the texture's description (`python scripts/art_descriptions.py preview --target <namespace:texture>`) and find the matching case. Fix the description or a shared rule, then repaint only that face; `validate` lists masters painted from an older description. | [description-cases.md](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/description-cases.md), cases 1–5, 8–17, 20, 22, 24 and 27–29 | The description names the material and view, the description tests pass, and the repainted face reads right in a 2×2 and in game. |
 | An image request is refused. *refusal, policy, content* | The words around the face triggered it, not the asset. The owner and Lumina got the same faces painted. | Rephrase the job's surrounding words and retry once. | [description-cases.md, case 23](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/description-cases.md) | The face paints, or the refusal is recorded with its words. |
 | A painted animation is ignored, or the game's frames show. *animation, mcmeta, frames, glow* | `pack` keeps the game's own frames for animated textures, and the audit lists those masters. | Read animation-plan.md: the lit frame strips (`LIGHT_FRAMES`), the glow add-on, and the owner's tempo notes (glowstone faster, subtler for redstone and ores). | [animation-plan.md](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/animation-plan.md) | The strip and its `.mcmeta` are in the pack, and the owner judges it in motion. |
 | A button shows a seam, a stretched middle or the wrong border. *nine-slice, stretch, button, widget, border* | The game draws a sprite's borders once and repeats its middle at the sprite's logical size. The borders come from the `.mcmeta` in the same pack as the png. | Check `NINE_SLICE` and the sprite's `.mcmeta`. A textured middle must be one seamless tile. | [interface.md, Phase 1](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/interface.md#phase-1-dec-26); lesson `canvas-nine-slice-middle-is-one-tile` | A McBotty frame shows the widget at two widths with no seam. |
@@ -48,6 +49,26 @@ Many fixes exist only in later tests.
 | Another mod's screen keeps its own look. *JEI, Jade, FTB, Create, Curios, mod UI* | The pack writes a mod's files only when the mod's original is indexed. | Run `copper_canvas.py audit`: targets and the originals left to each mod. | [interface.md, Phase 4](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/interface.md#phase-4-the-other-mods-dec-26) | Every intended target is in the ZIP. |
 | McBotty can't open JEI's recipe window: R over an item or a click does nothing. *McBotty, JEI, hover, R key, cursor* | A candidate: JEI appears to read the game's own cursor, which a plain McBotty mouse move doesn't set. | Use main's `tools/mcbotty/jei.py` with `bridge/jei-controls.patch`, as `jei_grid_overflow.py` does with `raw-key key.keyboard.r`. Otherwise ask the owner for the frame. | lesson `mcbotty-jei-reads-the-games-cursor` (candidate) | The recipe window frame exists, or the gap is reported. |
 | A nose or face lands on the side of a muzzle (horse, camel). *nose, muzzle, face, side* | A portrait was painted across two faces of a box. | Use `guides.move_face`. See the horses' noses and case 35. | [magenta-and-muzzles.md](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/magenta-and-muzzles.md); [description-cases.md, cases 30 and 35](https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/description-cases.md) | The front face carries the feature in game. |
+
+## What carries beyond Minecraft
+
+For another engine's asset pipeline, such as [zekenaulty/MazeTileLab#11](https://github.com/zekenaulty/MazeTileLab/issues/11), keep the method and drop the engine fact.
+
+**Minecraft only.** Check these again on any other engine:
+- the 1.21.1 GUI atlas stitcher and its silent drops;
+- eyes layers drawn additively, ignoring alpha;
+- blocks built from a base plus an overlay (ores, mossy);
+- `.mcmeta` nine-slice and frame timing;
+- the text shader's grey;
+- JEI reading the game's cursor.
+
+**Portable:**
+- **Paint over a guide, then judge the joins:** check a 2×2 tile join for seams. Repetition is a separate check.
+- **Build derived art with math over approved art** instead of repainting it (layers, recolours, glow masks).
+- **Clear texels:** blacken or clear every fully transparent texel before shipping. Measure edge haze against the ground the painting was made on.
+- **Faces:** paint each face of a box from its own view, and check a face's placement against the model.
+- **Verify in the real renderer:** replay the engine's own packing or loading to catch silent drops, and keep the failing case.
+- **Treat a refusal as a wording problem** before treating it as an asset problem.
 
 ## Before promoting a new route
 
