@@ -53,11 +53,12 @@ The first Garden adapter handles trays and harvests. Remote sowing, watering and
 
 ## Take a companion
 
-Craft a **Companion Golem** and use the item on a floor to deploy it. Use an empty hand to cycle its modes. Crouch-use an empty hand to pack it with its name, paint, mode, radio and pending readings. Dyes and ordinary name tags customize it.
+Craft a **Companion Golem** and use the item on a floor to deploy it. Use an empty hand to open [companion controls](companion.md) and choose a mode. Crouch-use an empty hand to pack it with its name, paint, mode, radio and pending readings. Dyes and ordinary name tags customize it.
 
 | Mode | What it does while following you |
 | --- | --- |
-| Assist | Picks up your nearby block drops and passes them directly into your inventory. |
+| Follow | Stays with you without collecting marked drops or roaming ahead. A paired radio or workshop still lets it survey nearby sights. |
+| Assist | Collects your marked drops. A fitted rack can stow mining drops in cargo. See [where its finds go](companion.md#where-its-finds-go). |
 | Defend | Engages nearby hostile mobs targeting you or responding to a recent hit on you. |
 | Explore | Scouts walkable ground within ten blocks of you. With a radio installed, it records spaced trail points and checks for key blocks more often. |
 

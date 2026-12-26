@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "commission-receipt-rank",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-25",
+  "title": "Distinguish a live commission offer from a paid receipt",
+  "trigger": "Village Noticeboard rewards commission marks trade rank Active Done price or receipt",
+  "guidance": "Compare the open offer, plot-start marks, actual ledger delta and reopened Paid text separately. Include a case where the reward itself crosses a rank threshold. At 29,900 Mining marks the Footpath locks 256 at rank 10, but after payment the current-rank calculation yields 258. A second inspection paying nothing cannot prove the displayed total was right.",
+  "evidence": [
+    {"kind": "source_review", "reference": "coppermine/src/main/java/dev/zythis/coppermine/VillageBoard.java#L163-L169", "revision": "faf8c90b5eb44a231a81896c856ff6890c1be552"},
+    {"kind": "source_review", "reference": "coppermine/src/main/java/dev/zythis/coppermine/VillageCommissions.java#L436-L443", "revision": "faf8c90b5eb44a231a81896c856ff6890c1be552"},
+    {"kind": "source_review", "reference": "coppermine/src/main/java/dev/zythis/coppermine/TradeRanks.java#L7-L24", "revision": "faf8c90b5eb44a231a81896c856ff6890c1be552"}
+  ],
+  "recheck": "Recalculate the example when thresholds, rewards or bonus rules change. Check old paid records independently if the board begins saving receipts or omitting historical totals.",
+  "tags": ["village", "noticeboard", "rewards", "rank", "claims", "mcbotty"]
+}
