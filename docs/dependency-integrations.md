@@ -166,6 +166,20 @@ Two headless dedicated-server smoke probes were run on `35e413dd` using the ship
 - **Real bridge.** Behaviour against the real bridge was seen only in the #452 pilot and the #462 run.
 - **On a bridge upgrade.** Re-review the source, rebuild, rerun `tools/mcbotty/scenarios/worldedit_first_corner.py`, and compare its F2 with `docs/evidence/worldedit-452-first-corner/`.
 
+### Offline player preview (#448)
+
+[reset_preview.py](../tools/mcbotty/reset_preview.py) reads a limited subset of FTB Library **2101.1.40** SNBT from a stopped, exclusively owned, disposable McBotty server on Linux. The controller must verify the build and [locked mod hashes](../coppermine/mods.lock.json) separately. A local baseline detects changes to the fixture but cannot establish provenance or installed versions. Paths below start at the level directory.
+
+| Dependency | Records used by `team_facts` | Interpretation |
+|---|---|---|
+| FTB Teams 2101.1.12 | `ftbteams/player/<uuid>.snbt` and `ftbteams/party/<uuid>.snbt` supply `id`, `type`, personal `player_name`, party `owner` and `ranks`. | Match the predeclared offline UUID. Keep personal and party IDs separate. Only owner, officer and member ranks count toward effective membership. |
+| FTB Quests 2101.1.39 | `ftbquests/<team>.snbt` supplies `uuid` and entry counts for `task_progress`, `completed` and `claimed_rewards`. | Inspect both IDs. Counts alone cannot identify individual payouts or spent rewards. |
+| FTB Chunks 2101.1.24 | `ftbchunks/<team>.snbt` groups `chunks` by dimension. Each row supplies `x`, `z` and presence of `force_loaded` and `expiry_time`. | A saved request cannot prove actual ticket ownership, current loading or expiry. |
+
+An active lock, unexpected identity, ambiguous party, unsupported input or changed baseline blocks inspection. Treat missing optional records, server teams and live dependencies as unresolved. Every report refuses reset. The tool cannot write, restore or authorize a change. See the [persistence map and recovery plan](player-reset-boundaries.md).
+
+On upgrade, verify the replacement JARs against the lock and recheck SNBT syntax, paths, field types, rank semantics and omitted defaults in `TeamManagerImpl`, `AbstractTeam`, `PlayerTeam`, `PartyTeam`, `TeamData`, `ChunkTeamDataImpl` and `ClaimedChunkImpl`. Update the reader and [synthetic tests](../tools/mcbotty/reset_preview_test.py) together. Before relying on the new versions, compare fresh stopped solo and party fixtures against independently recorded membership, quest and claim facts. Verify refusal of stale and active fixtures and unchanged file hashes on both success and refusal. Keep unknown formats unsupported.
+
 ## Verification & Untested Areas
 
 ### Checks when changing dependencies, versions, mixins, or integrations
