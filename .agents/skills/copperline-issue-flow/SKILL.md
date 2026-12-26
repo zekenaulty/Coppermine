@@ -33,7 +33,9 @@ Before you start, ask yourself: what earlier decision, correction or lesson migh
 
 ## Merge
 
-Merge only work you are authorized to merge. Without that authorization, ask for review. Before merging, confirm all of these:
+On December 25, 2026 the owner authorized Astra to squash-merge its own PRs for the #518 and #262 learning work and McBotty QA on #239, #232 and #148 once CI and review pass. This covers those PRs only. Respect branch protections and other agents' work. For other merges, check the applicable authorization or ask for review.
+
+Before merging, confirm all of these:
 
 - `gh pr view PR --json headRefOid,mergeable,closingIssuesReferences`:
   - `headRefOid` equals your local `git rev-parse HEAD`;
