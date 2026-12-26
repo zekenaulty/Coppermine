@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "coppermine:block/fuel_generator"
+    },
+    "lit=true": {
+      "model": "coppermine:block/fuel_generator_lit"
+    }
+  }
+}

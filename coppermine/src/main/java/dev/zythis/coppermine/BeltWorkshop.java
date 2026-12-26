@@ -233,7 +233,7 @@ final class BeltWorkshop {
         if(RefineryUpgrade.isRefinery(item)){
             if(refinery!=null)return 0;
             var next=unpack(createRefinery(),item);
-            if(!next.table().activeWorkerLeases().isEmpty())return 0;
+            if(next.generator.hasFuelGenerator()||!next.table().activeWorkerLeases().isEmpty())return 0;
             if(table!=null){
                 // A configured donor cannot overwrite another workshop's grid, modules or pending jobs.
                 if(!next.table().saveCustomOnly(owner.registryAccess()).equals(createTable().saveCustomOnly(owner.registryAccess())))return 0;
