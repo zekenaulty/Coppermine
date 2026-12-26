@@ -509,7 +509,11 @@ public final class EquippedToolmakingGameTests {
         inventory.setItem(9,new ItemStack(nugget,56));p.tickCount=40;menu.broadcastChanges();
         h.assertTrue(menu.canApply()&&menu.applyAction()!=stale&&menu.changeNuggets(false)==8,
                 "room in an existing nugget stack did not restore a fresh repair quote");
-        int live=menu.applyAction();packetAction(h,f,live);packetAction(h,f,live);
+        int live=menu.applyAction();
+        packetAction(h,f,stale);
+        h.assertTrue(menu.applyAction()==live&&ItemStack.matches(p.getMainHandItem(),before)
+                &&remaining(f)==1&&inventory.countItem(nugget)==56,"an old quote paid after room returned");
+        packetAction(h,f,live);packetAction(h,f,live);
         h.assertTrue(p.getMainHandItem()==tool&&OmniTool.id(before).equals(OmniTool.id(tool))&&tool.getDamageValue()==0
                 &&remaining(f)==0&&inventory.countItem(nugget)==64&&inventory.countItem(Items.DIRT)==34*64,
                 "retry and replay should mend the same tool once and merge exactly eight nuggets");
