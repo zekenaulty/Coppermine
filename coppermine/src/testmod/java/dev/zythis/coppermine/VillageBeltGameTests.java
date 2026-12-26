@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
@@ -203,6 +204,27 @@ public class VillageBeltGameTests {
             "the equipped tool did not receive its bounded skill credit");
         p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         helper.assertTrue(!menu.stillValid(p) && !menu.clickMenuButton(p, 3), "removed belt remained editable through its old menu");
+        helper.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void commissionHintsUseThePaidTradeAndFinalRank(GameTestHelper helper) {
+        var p = player(helper, "VillageStudent");
+        for (var skill : java.util.List.of(SkillTrees.Skill.HARVEST, SkillTrees.Skill.BUILDING, SkillTrees.Skill.MINING)) {
+            var hint = VillageCommissions.commissionMarks(p, skill.ledger(), 1024).orElseThrow();
+            var link = hint.getSiblings().getFirst().getStyle().getClickEvent();
+            helper.assertTrue(link != null && link.getAction() == ClickEvent.Action.RUN_COMMAND
+                && link.getValue().equals("/coppermine skills " + skill.id())
+                && hint.getString().contains(skill.title()) && hint.getString().contains("level 5/")
+                && hint.getString().contains("Practice XP") && hint.getString().contains("Minecraft XP"),
+                "commission must name the two balances and link the paid trade at its final rank");
+            helper.assertTrue(VillageCommissions.commissionMarks(p, skill.ledger(), 1).isEmpty(),
+                "same-rank payment repeated the hint");
+            helper.assertTrue(VillageCommissions.commissionMarks(p, skill.ledger(), 1279)
+                .orElseThrow().getString().contains("level 6/"), "later rank-up missed");
+            helper.assertTrue(Copperline.data(p).getCompound(skill.ledger()).getLong("Marks") == 2304
+                && p.totalExperience == 0, "guidance changed payment or minted Minecraft XP");
+        }
         helper.succeed();
     }
 

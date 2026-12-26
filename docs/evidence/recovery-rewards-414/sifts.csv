@@ -1,0 +1,19 @@
+seed,sample,stroke_tick,feed,paid,loose_plus_belt_gains,mining_marks_after,xp_change
+672954,base-first,3015,minecraft:cobblestone,4,1 coppermine:foldstone_grain + 4 create:copper_nugget + 1 minecraft:andesite + 1 minecraft:iron_nugget,2,4
+672954,base-normal,3217,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,4,0
+672954,base-repeat,4984,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,6,0
+672954,fix-first,21764,minecraft:cobblestone,4,1 coppermine:foldstone_grain + 4 create:copper_nugget + 1 minecraft:andesite + 1 minecraft:iron_nugget,2,4
+672954,fix-normal,22042,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,4,0
+672954,extra-1,24191,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,6,2
+672954,extra-2,24365,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,8,0
+672954,extra-3,24573,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,10,0
+672954,extra-4,24711,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,12,0
+672954,extra-5,24829,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,14,0
+672954,extra-6,24939,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,16,2
+672954,extra-7,25029,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,18,0
+672954,extra-8,25125,minecraft:cobblestone,4,1 minecraft:andesite + 3 minecraft:flint + 1 minecraft:iron_nugget,20,7
+672954,fix-long,25667,minecraft:gravel,4,1 coppermine:gold_fines + 1 coppermine:lapis_concentrate + 1 coppermine:luminous_grit + 1 coppermine:quartz_chips + 1 coppermine:tin_fines + 1 minecraft:amethyst_shard + 1 minecraft:flint,22,0
+672955,lesson,927,minecraft:cobblestone,4,1 coppermine:foldstone_grain + 4 create:copper_nugget + 1 minecraft:andesite + 1 minecraft:iron_nugget,2,4
+672955,lesson-repeat,1324,minecraft:cobblestone,4,1 minecraft:andesite + 1 minecraft:iron_nugget,4,0
+672955,quarry-1,2490,minecraft:cobblestone,4,2 minecraft:andesite + 1 minecraft:iron_nugget,6,0
+672955,quarry-long,2707,minecraft:gravel,4,2 coppermine:gold_fines + 1 coppermine:lapis_concentrate + 2 coppermine:luminous_grit + 1 coppermine:quartz_chips + 1 coppermine:tin_fines + 2 minecraft:amethyst_shard,8,2
