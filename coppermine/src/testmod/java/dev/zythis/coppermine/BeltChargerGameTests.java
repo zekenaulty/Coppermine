@@ -53,6 +53,28 @@ public final class BeltChargerGameTests {
         return belt;
     }
 
+    @GameTest(template = "test_room")
+    public static void shutdownSavesAnEjectedChargedBatteryExactlyOnce(GameTestHelper h) {
+        var p = actor(h);
+        var belt = wear(h, p, 4_321);
+        var id = BeltContent.identify(belt);
+        var menu = new BeltMenu(2, p.getInventory(), id, null, null);
+        p.containerMenu = menu;
+        var source = battery(4_321);
+        h.assertTrue(menu.clickMenuButton(p, BeltMenu.CHARGER_EJECT)
+                && ItemStack.matches(menu.getCarried(), source), "expected an ejected Battery on the cursor");
+        WorkshopShutdown.close(p);
+        WorkshopShutdown.close(p);
+        h.assertTrue(menu.getCarried().isEmpty() && p.containerMenu == p.inventoryMenu
+                && capacity(belt) == 0, "shutdown retained a second source");
+        var reloaded = CopperlineGameTests.actor(h.getLevel(), p.getGameProfile());
+        reloaded.load(p.saveWithoutId(new CompoundTag()));
+        h.assertTrue(reloaded.getInventory().countItem(source.getItem()) == 1
+                && reloaded.getInventory().items.stream().anyMatch(item -> ItemStack.matches(item, source)),
+                "shutdown lost the ejected Battery, its name or its remaining FE");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", batch = "gallery")
     public static void galleryVisitFreezesTheChargerUntilExit(GameTestHelper h) {
         var p = new MonsterArenaProtectionGameTests.Scope(h).actor();
