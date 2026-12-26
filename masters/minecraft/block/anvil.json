@@ -1,0 +1,68 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "8fdf8f87b8a9e2c32d62185bbff1d68b103ca68ada8fb4d854d9a4017944607b",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "job": "46eb7b4a21533147b020e22ce098a4536d719edb3e18c94278b66f4fa14620a0",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/anvil from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/anvil",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c98e3549eaf259cd96b8b3c84e9c6c52e4f3cfc4543a7151a10995c91c1af068",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/anvil",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/anvil.json",
+      "14bc7783615ed6858696ae4ea11705ead14b8c2262eda5b43855f4fba969d01f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/anvil.json",
+      "e3407c2be1ad36e0e8d5734df85b43f2166133c8233cee61c25e5499036fad18"
+    ]
+  ],
+  "saved": "2026-12-25T09:55:08",
+  "sha256": "93e31e85d0c2e8b6ad795479695cffaf78966457094a0f98aafbf2d29e9ad86e",
+  "sheet": "minecraft-block-architecture.metal-guided-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/anvil",
+  "tint": false,
+  "wrap": false
+}

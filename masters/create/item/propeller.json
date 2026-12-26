@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "1690d0d6a09cd0660115517bd6de6bc8fc90d067ac1598ec0bb58536719f49ec",
+  "checks": {
+    "dark_intrusion": 0.0117,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "f99e7603e9aa952ce8627ba8aaadc30b188aa2a971d4e775b434e41d271516ae",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/propeller from create-1.21.1-6.0.10.jar",
+  "object": "create:item/propeller",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b9d92833c75fea88f682cf26aef6c844b3dd348ab8dce9d7fd889aae5d068a8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/propeller",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/create/item/propeller.json",
+      "3631115e94d6717a31a2d4e4d37bd908b45b64dfe2223cc2e9561af2300e5deb"
+    ],
+    [
+      "face",
+      "descriptions/create/item/propeller.json",
+      "9a1db86aa75332b4fcc1d4507eea1b7985431e7032d1bcddf52920b13cf302bb"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/propeller.json",
+      "3a1cba2138f1aa2dbe6c0e8c7f7366dcbb64b9a7b84805f94f63ad721a977ee7"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/propeller.json",
+      "2199c050bfd8003c44bc7de60ff6edf09ceaae94838d78d5b286cb92b7414d4e"
+    ]
+  ],
+  "saved": "2026-12-23T13:53:11",
+  "sha256": "860c77c74cb5bdab227737fd22c26709594455359024c3bcc79c04d7dead600e",
+  "sheet": "create-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/propeller",
+  "tint": false,
+  "wrap": false
+}

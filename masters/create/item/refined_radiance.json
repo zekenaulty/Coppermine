@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "37a46d893547e4bbd5b7dbd08d9a2c2ce029f1a2d37183f5aa1621d12ac0157c",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.59,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "0ca75f314e6ca45a63ee7413be86e0f6d5c5956d3bde677c4e7a73003ecd1a9e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/refined_radiance from create-1.21.1-6.0.10.jar",
+  "object": "create:item/refined_radiance",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "aeb37c4e4f55c9382a920bc7af1ff53c7f91d86229bea983b9f283228ebaa8a3",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/refined_radiance",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/refined_radiance.json",
+      "891e8f4502ec6a12afac263647115a3bfa1cd9cc9269422ee9fda0a3dfc1dabf"
+    ],
+    [
+      "face",
+      "descriptions/create/item/refined_radiance.json",
+      "a938f069b374df7dfdcba849113793bc2556cb90cae3aae27848de29d0bb0bd6"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/refined_radiance.json",
+      "2fa069a65fb21505b15374d202dbf59bef6f9a1ec099b95fe49cb2c862e48599"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/refined_radiance.json",
+      "9c5e1f84c56a4f521bea6c4b0238360668a8859eb8d65e3ef437d1caac083ad1"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:48",
+  "sha256": "3919043475fb2db83c0bfe47081e0926cc647007437cbb2400e0c73f64c53799",
+  "sheet": "create-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/refined_radiance",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "3e0a06247bf99c2012e522901547ddb4ff4dba55ea792944fa03997f19a4d28a",
+  "checks": {
+    "dark_intrusion": 0.0316,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fd80442ecd03f041a45f6d814df995434b0dbfe14cbfe4325d9cfa2bd09fe6d7",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/zinc_ingot from create-1.21.1-6.0.10.jar",
+  "object": "create:item/zinc_ingot",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "3933c306d706eaeda36cfb722565211514d17e51311f53b5df95a215d7fd360a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/zinc_ingot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/zinc_ingot.json",
+      "a6337c70ad2f8b27e9fe052f5093a083adcc06687864a5b7ad7fd31a118b08f5"
+    ],
+    [
+      "face",
+      "descriptions/create/item/zinc_ingot.json",
+      "e1e1444ea0319c333e1d2a14505e355cb8ba2dc593f0084111df9236c9f5852f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/zinc_ingot.json",
+      "128d2fee0e03bac54e8c3b9d2c4d9009f4f3e1bedf724dfd2d6bb705b30f43c0"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/zinc_ingot.json",
+      "4406a7ee7190457c7e668036ad82ad5b04945096d20b2ca6cc2d70d027d4caa3"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:50",
+  "sha256": "8cad18def60d7ec1ec4d88b57ec8964bf45724622ee71d4d92347be0d4dc1b91",
+  "sheet": "create-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/zinc_ingot",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "lootr:shulker"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.02,
+    "magenta": 0.0127
+  },
+  "job": "4790cf66f51c47d1db90be978f08a74d6efb14e46c3bf130fc32502d5afc67d2",
+  "kind": "guided",
+  "layout": "traced: enlarged lootr:shulker_opened from lootr-neoforge-1.21.1-1.11.38.127.jar",
+  "object": "lootr:shulker_opened",
+  "origin": "lootr-neoforge-1.21.1-1.11.38.127.jar",
+  "plan": "lootr-entity.json",
+  "prompt_sha256": "63a268778d3c3a6f2762d64c5cf1cc452f795995f8dc0ff4e48e5d3189c6a639",
+  "resource": "lootr:shulker_opened",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/chitin.json",
+      "e4ae6ed2faf4e8ac22cb9eb79eccf3502babde86b8c1836123a814a27fbf680b"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/lootr/shulker_opened.json",
+      "574dc8188c05c5d277f4e4fc9e0c54510825a37ebd0aca0e7ac625739d5d2013"
+    ],
+    [
+      "face",
+      "descriptions/lootr/shulker_opened.json",
+      "a4a6c3e6222c6714f294d5bc6ff7adcfe4c48dcded2792be9f5e8a9cb73444ac"
+    ],
+    [
+      "preserve",
+      "descriptions/lootr/shulker_opened.json",
+      "30dea5f81c797457c532251ab5463ad9a2767d3a5e28cea7740f6edae31a17f2"
+    ],
+    [
+      "avoid",
+      "descriptions/lootr/shulker_opened.json",
+      "c16c23b8d3bf959f96baea6a403843e9afab3248c784211df1466594a2217e37"
+    ]
+  ],
+  "saved": "2026-12-23T23:59:42",
+  "sha256": "af660c31aa24e61b2055c14f1f1eff04f390564120e69a25cb8fca774969d0b6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "lootr:shulker_opened",
+  "tint": false,
+  "wrap": false
+}

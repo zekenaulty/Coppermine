@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "e55e9c702aad7da399501791e00c8a202622ab21f900e4e3d442a8f443572f1d",
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.87,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "2c67f633f7ddf36b6d452fa8d386b56fff72d029f91a2ff8356478bae3cf663f",
+  "kind": "guided",
+  "layout": "traced: enlarged create:item/package/rare_vector from create-1.21.1-6.0.10.jar",
+  "object": "create:item/package/rare_vector",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "e1c06b6c88fb9288867ab526e2ce002038f55681bd558e2ff8eaf64c7de36f0c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/package/rare_vector",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/package/rare_vector.json",
+      "8ae7cf2a57e3128cdd50bfa1dff196e57ff809a3ced03557708929bcd2c2bfe6"
+    ],
+    [
+      "face",
+      "descriptions/create/item/package/rare_vector.json",
+      "5322406737fa964de1fe03405fbe8fc3e016f5a717fdf2b7b305d7856456de17"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/package/rare_vector.json",
+      "4326304c25ac8874435ace1f60cae1816caf84be926e32d6d8902da668dc16dd"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/package/rare_vector.json",
+      "b4809736b29d017f75192dd7c77915825ffbbe876398127cd8a993560adc80b8"
+    ]
+  ],
+  "saved": "2026-12-23T16:15:36",
+  "sha256": "76fa1a021db6e3587a936112d82809efc243227f2eafc2170f570b4bc78669a6",
+  "sheet": "create-item-items.goods-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/package/rare_vector",
+  "tint": false,
+  "wrap": false
+}

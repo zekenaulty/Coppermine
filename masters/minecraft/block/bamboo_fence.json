@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0027,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "job": "5f461db0233ce1aa0b6e9a7e235a53f44532920f0614876e73f22aa40dc03c7a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/bamboo_fence from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bamboo_fence",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "434ca27d493e8d28917e88381fd7c2d94dcd9d1dc5ecf52a4237aad957083371",
+  "resource": "minecraft:block/bamboo_fence",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bamboo_fence.json",
+      "a7bbfeb12bfa5959da1527786a100b430187c792a03ffc1a6aa4a654a26a8eea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bamboo_fence.json",
+      "26490dfb6aa2e824675c7e0bab67ed8d3bde2218c15a26f069abd891ac29182c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bamboo_fence.json",
+      "26351cde9e6ce6eb4ae172631615d727ad0cd4b94b9e46bab7f913eb67aad5ef"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bamboo_fence.json",
+      "0458d9e90f6ef85a8aa5200098ba9ef79690d89b37b40ed47a72f36059979d6a"
+    ]
+  ],
+  "saved": "2026-12-24T12:27:31",
+  "sha256": "1da27eb30b56172d710cb7126e5880f4ef8fb4e5aff7a465405b286267415297",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bamboo_fence",
+  "tint": false,
+  "wrap": false
+}

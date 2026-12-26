@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "eb440d7ec0068b252d7e7c258639a2cbd4031e3dd124224be02375a2df2c53a9",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "fd80442ecd03f041a45f6d814df995434b0dbfe14cbfe4325d9cfa2bd09fe6d7",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/zinc_nugget from create-1.21.1-6.0.10.jar",
+  "object": "create:item/zinc_nugget",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "3933c306d706eaeda36cfb722565211514d17e51311f53b5df95a215d7fd360a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/zinc_nugget",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/create/item/zinc_nugget.json",
+      "534027599964b0dcdb2c09f4abf6c12a70cf21b07dec09536e20370ee5308581"
+    ],
+    [
+      "face",
+      "descriptions/create/item/zinc_nugget.json",
+      "13a71ded195a6a0967e302f49b2b508315cce4468b90c9b1ec29cef516426ba3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/zinc_nugget.json",
+      "20e448a31bb270a5b2d1bfc2c60189a1dda1483ad9146daa9b7df44d17b53e41"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/zinc_nugget.json",
+      "7039d8ea949cb78427cf60c9b160ebdf30e09248cf2fd06c0d35168f3755438b"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:50",
+  "sha256": "2dad9058e05511eb3e9b0968d57a3ac2acd7be56f5a32826538a19be2d0b72a3",
+  "sheet": "create-item-items.materials-silhouette-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/zinc_nugget",
+  "tint": false,
+  "wrap": false
+}

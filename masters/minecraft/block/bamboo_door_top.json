@@ -1,0 +1,85 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0112,
+    "grid": 1.32,
+    "magenta": 0.02
+  },
+  "job": "4b263b418c4a2e6fd40476ac2a481fd271c73c696cb6ac67f23e6a0c4ab20dfe",
+  "kind": "door",
+  "layout": "shape only: alpha of minecraft:block/bamboo_door_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/bamboo_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "a258fa71faaf8bf7ea9368b0658a1c337cbc84a8a907634ef4ecdb03fe6139a7",
+  "resource": "minecraft:block/bamboo_door_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#door_silhouette",
+      "aecad09e58b4aa24553d52efc9d256eff6536d1aae84f69ce9f45ffecdd3bad4"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/bamboo_door.json",
+      "5b9e5638d95f84b49094dc8d1f5d217f8f006a727ed33693555c89a653b54c96"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bamboo_door.json",
+      "776505bb943f66405b3fa82753235d6bf31d09cc96a935ad23c002d8282904e3"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/bamboo_door.json",
+      "40b065ae2ac45761dad225fc357a8c7d0ebf319d2624ce48bf46635c8395ee3a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/bamboo_door.json",
+      "0863a8ec4d31576af700029e528ce092d7d1c9569fe815b24462f723d6fbbd62"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/bamboo_door.json",
+      "6796a553ba2f29e9bb55a3051902fd7c93d15c1dfb7ae69d03518baa9160e522"
+    ]
+  ],
+  "saved": "2026-12-24T12:27:28",
+  "sha256": "5c86ba575d6cab09a038eda8dd46d1b8653297cb5d76d13ba2f2bb0f515a70c6",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/bamboo_door_top",
+  "tint": false,
+  "wrap": false
+}

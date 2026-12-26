@@ -1,0 +1,100 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "3088007eaf22fc0128cf3e9847629d2707fe7195b773efe226d8726099140929",
+  "checks": {
+    "dark_intrusion": 0.0127,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "777d4af5e811ba49358d7210299cf4593865550880a47877db57514d47c625ea",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/super_glue from create-1.21.1-6.0.10.jar",
+  "object": "create:item/super_glue",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "10b7af8286517a702ebfac66e8726f4ec951aea0470abb32edee670aea8f25b2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/super_glue",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/create/item/super_glue.json",
+      "c3b92bd3de3614375c47fad6ea7aa20d9bf4b879e2b3a0e88a12f09091f0ff7b"
+    ],
+    [
+      "face",
+      "descriptions/create/item/super_glue.json",
+      "0d442adefb300dd1be5c443f7a1f63d8e645de847cb0e4742422cdb5f1f90d44"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/super_glue.json",
+      "f893a5d172188205b676d80f920647f3148d05f5c74d011e5d5f7a8a5d098fb8"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/super_glue.json",
+      "df06281d568d28e08fc30f762599130d0e999e2dd978c70eaf5bbef02466c476"
+    ]
+  ],
+  "saved": "2026-12-23T13:52:48",
+  "sha256": "afcd4c576e475e3d3222d62116dd746f316a816130c86438daa5ec47aaea5d85",
+  "sheet": "create-item-items.goods-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/super_glue",
+  "tint": false,
+  "wrap": false
+}

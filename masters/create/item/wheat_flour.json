@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "021d2c2d3f171e0840cef6db1e665506d14bbc3fe47906b451ea436034d7c13c",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "job": "e2d03487d001f3a9d2d27f217b7d491ad9108ec2182265ea80b2e4260a3c6ae5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/wheat_flour from create-1.21.1-6.0.10.jar",
+  "object": "create:item/wheat_flour",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "81cb75e6c9432665810844a336474a5c6d0cebd5118c8bb8104736ec94ea8c47",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/wheat_flour",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/create/item/wheat_flour.json",
+      "ca0233d0b89f07e08c13a0e5cba55d7c9adf3fc8f514cf5a9dbd8623854f7149"
+    ],
+    [
+      "face",
+      "descriptions/create/item/wheat_flour.json",
+      "6f8581715fbb6c93d1c9e32930490e9d8dbfe1f2a0bba9ac86352616bb6bafc7"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/wheat_flour.json",
+      "5b922391c69ecc14a7271a70ea367c615d98b83fbad478cd74ae95b87828c48e"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/wheat_flour.json",
+      "a08b37bcf5d2085814f8e4867f7e84e75d24ecf2c148568ead9921f8a7a56cbc"
+    ]
+  ],
+  "saved": "2026-12-23T16:14:42",
+  "sha256": "a517d83c3b72445cd44fef7dd23b4db50e64876aafeae0f1b48c8a4149faf9e5",
+  "sheet": "create-item-items.food-silhouette-002",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/wheat_flour",
+  "tint": false,
+  "wrap": false
+}

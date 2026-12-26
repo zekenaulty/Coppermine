@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "671346abbd2010f6b83a72da2cc93ed5a2ea86b16dce66e7e4c6dc789a5cd1b5",
+  "checks": {
+    "dark_intrusion": 0.0016,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "d0cba0d05ffdcb10b2e6a9e947c33926a2eac7ca68032d5d4495fa48f11c0870",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of create:item/sweet_roll from create-1.21.1-6.0.10.jar",
+  "object": "create:item/sweet_roll",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-item.json",
+  "prompt_sha256": "b495bcdc499a8546268f3fc00e34f381cc851d7f8f0dae4300ab2891e2d8315c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:item/sweet_roll",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/create/item/sweet_roll.json",
+      "2b19e5c84be559fbfc6e05c1cc1bc9f9ab2400c1c44cf88687045542b2af3043"
+    ],
+    [
+      "face",
+      "descriptions/create/item/sweet_roll.json",
+      "39af337a9670460e5c36eaede92d16c2f79ce2c6d6f2f75af90352c05f28afc1"
+    ],
+    [
+      "preserve",
+      "descriptions/create/item/sweet_roll.json",
+      "06eca1a485dfe54e59adf087d8644182494280e1ef37020cf8862a9629d3d0b5"
+    ],
+    [
+      "avoid",
+      "descriptions/create/item/sweet_roll.json",
+      "07090a65b87490a6e5fa5d62d52029425f09a9b0581c4cf76843d73dad78dc97"
+    ]
+  ],
+  "saved": "2026-12-23T16:12:23",
+  "sha256": "1b4cc6a88a4c24c99d44deabaa1b23ad74f7cf227469a81ae1bb83bddd92a298",
+  "sheet": "create-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:item/sweet_roll",
+  "tint": false,
+  "wrap": false
+}
