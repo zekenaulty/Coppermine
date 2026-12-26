@@ -6,7 +6,8 @@ painted banner_base shows only on the pole and bar; the flag stays the game's fl
 every pattern mask take the painted cloth's light and shade at the edition's size. Each keeps its exact shape: a
 pattern is a pixel design, so its alpha is the game's, enlarged texel for texel. No paint is needed.
 
-Shields work the same way, but the pack hasn't painted shield_base, so their masks stay the game's for now.
+Shields work the same way over shield_base (SHIELD, SHIELD_PREFIX), whose pattern ground the pack builds from pale
+birch boards (art/material_entities.py), so a shield's dyes show wood grain.
 """
 import numpy as np
 from PIL import Image
@@ -14,17 +15,20 @@ from PIL import Image
 CLOTH = "minecraft:entity/banner_base"
 PREFIX = "minecraft:entity/banner/"
 BASE = PREFIX + "base"
+SHIELD = "minecraft:entity/shield_base"
+SHIELD_PREFIX = "minecraft:entity/shield/"
 # The game's masks are greys between 209 and 246, and the dye multiplies them. The cloth's average over the flag is
 # set to the game's own, so every dye keeps its colour and only the folds change.
 BRIGHT = 230.0
 
 
-def names(sources):
-    """The banner pattern masks the game has, as resource names, the base pattern first."""
-    found = sorted(entry[len("assets/minecraft/textures/entity/banner/"):-len(".png")]
-                   for entry in sources.index
-                   if entry.startswith("assets/minecraft/textures/entity/banner/") and entry.endswith(".png"))
-    return [BASE] + [PREFIX + name for name in found if PREFIX + name != BASE]
+def names(sources, prefix=PREFIX):
+    """The pattern masks under PREFIX the game has, as resource names, the base pattern first."""
+    folder = "assets/" + prefix.replace(":", "/textures/", 1)
+    base = prefix + "base"
+    found = sorted(entry[len(folder):-len(".png")] for entry in sources.index
+                   if entry.startswith(folder) and entry.endswith(".png") and "/" not in entry[len(folder):])
+    return [base] + [prefix + name for name in found if prefix + name != base]
 
 
 def shade(cloth, flag):
@@ -50,10 +54,11 @@ def pattern(mask, grey):
     return Image.fromarray(rgba, "RGBA")
 
 
-def patterns(cloth, sources):
-    """{resource: image} for the base pattern and every pattern mask, from the edition's painted banner_base."""
-    resources = names(sources)
-    base = sources.image(BASE).convert("RGBA")
+def patterns(cloth, sources, prefix=PREFIX):
+    """{resource: image} for the base pattern and every pattern mask under PREFIX, from the edition's painted cloth
+    (banner_base for banners, shield_base for shields)."""
+    resources = names(sources, prefix)
+    base = sources.image(prefix + "base").convert("RGBA")
     flag = np.asarray(base.getchannel("A").resize(cloth.size, Image.NEAREST))
     grey = shade(cloth, flag)
     return {resource: pattern(sources.image(resource), grey) for resource in resources}

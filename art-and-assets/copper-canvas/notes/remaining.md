@@ -41,13 +41,13 @@ The paint tool's dry run prices each batch before anything is spent.
   - **The clean route is one paint request:** a 3x3 sheet of seamless materials in this pack's style, then the
     existing relief pass for all 13 textures. The other choice is to keep the mod's look.
 - **Armour:**
-  - the game's 15 layers, plus the elytra, shield and trident (5);
+  - the game's 15 layers, plus the elytra and trident (the shield is done, under banners below);
   - Create's cardboard and diving armour (6);
   - Coppermine's clockwork armour (5) goes with the creatures above: it's a material atlas too.
 - **Armour trims:** 72 pattern layers and 8 item overlays. The 15 trim palettes could follow the pack's metals
   without paint, but measured Dec 26 only iron (neutral where the game's runs cool) and gold (more muted) would
   visibly change. Do them with the armour.
-- **Banners and shields:** banners are done without paint (`art/banner_cloth.py`): the base pattern and all 43 masks carry the painted banner cloth's folds, each mask's shape kept texel for texel; checked in the game with McBotty (`scenarios/banner_cloth.py`). Shields' 43 masks wait on a painted `shield_base`.
+- **Banners and shields:** banners are done without paint (`art/banner_cloth.py`): the base pattern and all 43 masks carry the painted banner cloth's folds, each mask's shape kept texel for texel; checked in the game with McBotty (`scenarios/banner_cloth.py`). Shields are done too (Dec 26): `art/material_entities.py` builds both shield faces from painted spruce, iron and pale birch (the pattern ground), and the shield's 43 masks take that ground's grain the same way.
 - **Boats are done without paint** (`art/boat_planks.py`, Dec 26): every face of the boat, chest boat and raft models
   takes the edition's painted planks of its wood, boards along the face, narrow faces cut within one board, each
   face at the game's brightness for it; the raft keeps its green bindings and the chest boat carries the painted
@@ -57,7 +57,7 @@ The paint tool's dry run prices each batch before anything is spent.
   chest's painted underside, darkened as the game's floor is. Checked as textures; the lid only opens behind the
   chest screen, so not in a shot.
 - **Small entities:**
-  - arrows (4), the minecart, experience orb, fishing hook, lead knot and armour stand;
+  - arrows (4), the minecart, experience orb, fishing hook and lead knot (the armour stand is done: painted oak and smooth stone, `art/material_entities.py`);
   - beams, the end portal and the conduit's spark.
 - **Create's entities and helpers:**
   - its entities (7): blueprints, coupling, hats and the glue slime;

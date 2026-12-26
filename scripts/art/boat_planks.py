@@ -136,11 +136,10 @@ def compose(game, game_planks, painted_planks, rig, painted_chest=None, game_che
             piece = TURNS[turn](chest[cy0 * ct:cy1 * ct, cx0 * ct:cx1 * ct])
             out[region] = np.asarray(Image.fromarray(np.ascontiguousarray(piece), "RGBA").resize((w, h), Image.LANCZOS))
             continue
-        along_y = h > w  # the boards run along the face's long side
-        boards = np.rot90(painted, 1) if along_y else painted
+        along_y = h > w  # the boards run along the face's long side: cut lying down, then stood up
         cw, ch = (h, w) if along_y else (w, h)
-        dx, dy = board_cut(boards, cw, ch, zlib.crc32(f"{name}{x0},{y0},{x1},{y1}".encode()))
-        piece = cut(boards, cw, ch, dx, dy)
+        dx, dy = board_cut(painted, cw, ch, zlib.crc32(f"{name}{x0},{y0},{x1},{y1}".encode()))
+        piece = cut(painted, cw, ch, dx, dy)
         if along_y:
             piece = np.rot90(piece, -1)
         opaque = source[..., 3] > 0

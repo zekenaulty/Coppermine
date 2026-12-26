@@ -1,0 +1,119 @@
+"""Shields and the armour stand made of the pack's painted materials (#504). No paint is needed.
+
+The game drew these from a few flat materials. Each texel of the game's texture is sorted into one (classify):
+wood, iron (grey), dark (near-black grey) and canvas (near-white grey, the shield's pattern ground). Every face the
+model draws (art-and-assets/copper-canvas/entity-uv.json) is then filled class by class from the edition's painting
+of that class's material, cut once per face so its boards run on under the rim and studs, boards along the face's
+long side and narrow faces cut from within one board (as for boats, art/boat_planks.py). Each class keeps the game's
+brightness on that face relative to the game's own texture of the material, so a dark handle stays dark.
+
+- Shields: spruce boards (the painted wood nearest the game's shield, measured Dec 26), iron from the iron block's
+  inner part (its painting is framed at the edge). shield_base's canvas is pale birch boards held under CANVAS, so
+  the pattern masks the game dyes over it keep the grain (banner_cloth.patterns with the shield prefix).
+- The armour stand: oak sticks and a smooth stone base plate.
+"""
+import zlib
+
+import numpy as np
+from PIL import Image
+
+from art import boat_planks
+
+ENTITIES = {
+    "minecraft:entity/shield_base": ("ShieldModel.createLayer",
+                                     {"w": "minecraft:block/spruce_planks", "i": "minecraft:block/iron_block",
+                                      "d": "minecraft:block/iron_block", "c": "minecraft:block/birch_planks"}),
+    "minecraft:entity/shield_base_nopattern": ("ShieldModel.createLayer",
+                                               {"w": "minecraft:block/spruce_planks", "i": "minecraft:block/iron_block",
+                                                "d": "minecraft:block/iron_block"}),
+    "minecraft:entity/armorstand/wood": ("ArmorStandModel.createBodyLayer",
+                                         {"w": "minecraft:block/oak_planks", "i": "minecraft:block/smooth_stone",
+                                          "d": "minecraft:block/smooth_stone"}),
+}
+FRAMED = {"minecraft:block/iron_block"}  # paintings with a frame at the edge: cut from inside it
+GREY, DARK, LIGHT = 28, 45, 200  # channel spread under GREY is grey; grey under DARK is dark, over LIGHT is canvas
+CANVAS = 215.0  # the canvas's mean, under white so the grain survives
+
+
+def classify(game):
+    """Per texel of GAME (an RGBA array): 'w' wood, 'i' iron, 'd' dark, 'c' canvas, '.' clear."""
+    rgb = game[..., :3].astype(float)
+    lum, spread = rgb.mean(axis=-1), rgb.max(axis=-1) - rgb.min(axis=-1)
+    opaque = game[..., 3] > 0
+    labels = np.full(lum.shape, ".", dtype="<U1")
+    labels[opaque] = "w"
+    grey = opaque & (spread < GREY)
+    labels[grey] = "i"
+    labels[grey & (lum < DARK)] = "d"
+    labels[grey & (lum > LIGHT)] = "c"
+    return labels
+
+
+def inner(painted, texel):
+    """A framed painting's inside, mirrored out to the painting's size so it still tiles."""
+    core = painted[texel:-texel, texel:-texel]
+    size = painted.shape[0]
+    pad = (size - core.shape[0]) // 2
+    return np.pad(core, ((pad, size - core.shape[0] - pad), (pad, size - core.shape[1] - pad), (0, 0)), mode="reflect")
+
+
+def material_cut(painted, w, h, name):
+    """A W x H pixel cut of the tiling PAINTED, boards along the cut's long side."""
+    along_y = h > w  # cut lying down, boards along x, then stood up
+    cw, ch = (h, w) if along_y else (w, h)
+    dx, dy = boat_planks.board_cut(painted, cw, ch, zlib.crc32(name.encode()))
+    piece = boat_planks.cut(painted, cw, ch, dx, dy)
+    return np.rot90(piece, -1) if along_y else piece
+
+
+def compose(game, rig, materials, name=""):
+    """GAME (a PIL image, the rig's size) rebuilt from MATERIALS: {class: (painted array, game RGB mean)}."""
+    game = np.asarray(game.convert("RGBA")).astype(float)
+    labels = classify(game)
+    some = next(iter(materials.values()))[0]
+    texel = some.shape[0] // 16
+    out = np.zeros((game.shape[0] * texel, game.shape[1] * texel, 4))
+    for part, face, (x0, y0, x1, y1) in boat_planks.faces(rig):
+        source, kinds = game[y0:y1, x0:x1], labels[y0:y1, x0:x1]
+        w, h = (x1 - x0) * texel, (y1 - y0) * texel
+        for kind in sorted(set(kinds.ravel()) - {"."}):
+            if kind not in materials:
+                continue
+            painted, mean = materials[kind]
+            piece = material_cut(painted, w, h, f"{name}{part}{face}{kind}").astype(float)
+            chosen = kinds == kind
+            target = source[..., :3][chosen].mean(axis=0)
+            if kind == "c":
+                target = target * min(1.0, CANVAS / max(target.mean(), 1))
+            ratio = target / np.maximum(mean, 1)
+            if kind == "c":  # the canvas's grain is what the dyes show: keep it under white
+                ratio = ratio * min(1.0, CANVAS / max((piece[..., :3] * ratio).mean(), 1))
+            mask = np.kron(chosen, np.ones((texel, texel))) > 0
+            region = out[y0 * texel:y1 * texel, x0 * texel:x1 * texel]
+            region[mask, :3] = np.clip(piece[..., :3][mask] * ratio, 0, 255)
+            region[mask, 3] = 255
+    out[..., 3] = np.where(np.kron(game[..., 3] > 0, np.ones((texel, texel))) > 0, out[..., 3], 0)
+    out[out[..., 3] == 0, :3] = 0
+    return Image.fromarray(np.round(out).astype(np.uint8), "RGBA")
+
+
+def entities(sources, edition, rigs):
+    """{resource: image} for the shields and the armour stand, where the edition has painted their materials.
+    EDITION maps a resource to the edition's image of it, or None."""
+    made = {}
+    for resource, (rig_name, classes) in ENTITIES.items():
+        if not sources.has(resource) or rig_name not in rigs:
+            continue
+        materials = {}
+        for kind, material in classes.items():
+            painted = edition(material)
+            if painted is None:
+                break
+            array = np.asarray(painted.convert("RGBA"))
+            if material in FRAMED:
+                array = inner(array, array.shape[0] // 16)
+            game_mean = np.asarray(sources.image(material).convert("RGB")).astype(float).reshape(-1, 3).mean(axis=0)
+            materials[kind] = (array, game_mean)
+        else:
+            made[resource] = compose(sources.image(resource), rigs[rig_name], materials, name=resource)
+    return made

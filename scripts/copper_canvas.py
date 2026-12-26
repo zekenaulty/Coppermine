@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import banner_cloth, boat_planks, canvas, chest_interior, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2607,11 +2607,23 @@ def pack(args):
             target.parent.mkdir(parents=True, exist_ok=True)
             image.save(target)
             written += 1
-    cloth = out / Sources.entry(banner_cloth.CLOTH)
-    if cloth.is_file() and (not args.only or any(t == banner_cloth.CLOTH or t.startswith(banner_cloth.PREFIX)
-                                                  for t in args.only)):
-        # The flag the game shows is the base pattern over banner_base: give it and the masks the painted cloth.
-        for resource, image in banner_cloth.patterns(Image.open(cloth), sources).items():
+    if not args.only or any("shield" in t or "armorstand" in t or t.endswith(("_planks", "iron_block", "smooth_stone"))
+                            for t in args.only):
+        # Shields and the armour stand in the edition's painted wood, iron and stone (after the planks).
+        for resource, image in material_entities.entities(sources, drawn, entity_uv.load()).items():
+            if library.master_path(resource).is_file():
+                continue  # painted in its own right wins
+            target = out / Sources.entry(resource)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            image.save(target)
+            written += 1
+    for cloth_name, prefix in ((banner_cloth.CLOTH, banner_cloth.PREFIX), (banner_cloth.SHIELD, banner_cloth.SHIELD_PREFIX)):
+        cloth = out / Sources.entry(cloth_name)
+        if not cloth.is_file() or (args.only and not any(t == cloth_name or t.startswith(prefix) or "shield" in t
+                                                         for t in args.only)):
+            continue
+        # The face the game shows is the base pattern over the cloth: give it and the masks the painted cloth.
+        for resource, image in banner_cloth.patterns(Image.open(cloth), sources, prefix).items():
             if library.master_path(resource).is_file():
                 continue  # a pattern painted in its own right wins
             target = out / Sources.entry(resource)

@@ -1,10 +1,10 @@
-"""Tests for art.boat_planks and art.chest_interior: PYTHONPATH=. python -m unittest art.boat_planks_test"""
+"""Tests for art.boat_planks, art.chest_interior and art.material_entities: PYTHONPATH=. python -m unittest art.boat_planks_test"""
 import unittest
 
 import numpy as np
 from PIL import Image
 
-from art import boat_planks, chest_interior
+from art import boat_planks, chest_interior, material_entities
 
 
 def planks(size, seam_rows=(15, 31, 47, 63), base=(180, 130, 70)):
@@ -43,8 +43,11 @@ class BoatPlanksTest(unittest.TestCase):
     def test_a_narrow_face_is_cut_from_within_one_board(self):
         made = np.asarray(boat_planks.compose(self.game, self.game_planks, self.painted, self.rig, name="t")).astype(float)
         handle = made[8 * 4:26 * 4, 40 * 4:42 * 4, :3].mean(axis=-1)
-        # the boards turn to run down the handle, and no seam runs down its length
+        # the boards turn to run down the handle: no seam crosses it, and none runs down its length
+        self.assertGreater(handle.mean(axis=1).min(), handle.mean() * 0.8)
         self.assertGreater(handle.mean(axis=0).min(), handle.mean() * 0.8)
+        side = made[0:6 * 4, 0:28 * 4, :3].mean(axis=-1)
+        self.assertLess(side.mean(axis=1).min(), side.mean() * 0.6)  # a wide face's seams run along it
 
     def test_each_face_keeps_the_games_brightness(self):
         made = np.asarray(boat_planks.compose(self.game, self.game_planks, self.painted, self.rig, name="t")).astype(float)
@@ -85,6 +88,44 @@ class ChestFloorTest(unittest.TestCase):
         self.assertEqual(chest_interior.rig_name("minecraft:entity/chest/normal_left"),
                          "ChestRenderer.createDoubleBodyLeftLayer")
         self.assertEqual(chest_interior.rig_name("lootr:chest"), "ChestRenderer.createSingleBodyLayer")
+
+
+class MaterialEntitiesTest(unittest.TestCase):
+    def setUp(self):
+        game = np.zeros((64, 64, 4), np.uint8)
+        game[0:24, 0:14] = (150, 150, 150, 255)  # an iron rim around the front face
+        game[2:22, 2:12] = (106, 82, 45, 255)  # wood
+        game[5, 3] = (150, 150, 150, 255)  # a stud
+        game[0:24, 20:34] = (150, 150, 150, 255)
+        game[2:22, 22:32] = (235, 235, 235, 255)  # canvas
+        game[30:34, 0:4] = (20, 20, 20, 255)  # dark
+        self.game = Image.fromarray(game, "RGBA")
+        self.rig = rig([("/plate", 0, (1, 1, 13, 23)), ("/canvas", 0, (21, 1, 33, 23)), ("/handle", 0, (0, 30, 4, 34))],
+                       (64, 64))
+        wood, iron = planks(64), planks(64, (), (200, 200, 205))
+        self.materials = {"w": (wood, np.array([115.0, 85, 49])), "i": (iron, np.array([220.0, 220, 220])),
+                          "d": (iron, np.array([220.0, 220, 220])), "c": (planks(64, (), (192, 175, 121)),
+                                                                          np.array([192.0, 175, 121]))}
+
+    def test_texels_sort_into_their_materials(self):
+        labels = material_entities.classify(np.asarray(self.game))
+        self.assertEqual(labels[1, 1], "i")
+        self.assertEqual(labels[10, 6], "w")
+        self.assertEqual(labels[5, 3], "i")
+        self.assertEqual(labels[10, 26], "c")
+        self.assertEqual(labels[31, 1], "d")
+        self.assertEqual(labels[40, 40], ".")
+
+    def test_each_material_fills_its_own_texels_at_the_games_brightness(self):
+        made = np.asarray(material_entities.compose(self.game, self.rig, self.materials, name="t")).astype(float)
+        stud = made[5 * 4:6 * 4, 3 * 4:4 * 4, :3]
+        wood = made[8 * 4:20 * 4, 4 * 4:10 * 4, :3]
+        self.assertLess(np.ptp(stud.mean(axis=-1)), 40)  # the stud is iron, not wood
+        self.assertGreater(stud[..., 2].mean(), wood[..., 2].mean() + 40)  # grey iron against brown wood
+        self.assertLess(made[30 * 4:34 * 4, 0:16, :3].mean(), 40)  # the dark handle stays dark
+        canvas = made[2 * 4:22 * 4, 22 * 4:32 * 4, :3]
+        self.assertLessEqual(canvas.mean(), material_entities.CANVAS + 1)  # under white, so the grain survives
+        self.assertGreater(canvas.mean(), 180)
 
 
 if __name__ == "__main__":
