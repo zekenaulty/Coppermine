@@ -9,6 +9,8 @@ description: Takes a Coppermine GitHub issue from claim to close. Covers the sig
 
 Before you start, ask yourself: what earlier decision, correction or lesson might change what you do here? Look for the most relevant one in the issue thread, [the learning lane](../../learning/MEMORY.md) and the skills. Check that it still applies, and use it if it makes a difference.
 
+Apply the [standard engineering authorization](../../../AGENTS.md#standard-engineering-authorization) before taking any step below. Skip steps excluded by the assignment. Check the [balancing guidance](../../../AGENTS.md#balance-recipes-and-machines) when an issue involves quantities, rates or progression.
+
 ## Claim
 
 1. Read the issue and every comment. Owner decisions often arrive later in the thread, sometimes relayed by Lumina. [Trace each decision](../copperline-work-learning/SKILL.md#reconcile-individual-decisions) through the evidence for that part of the issue. A slice named for another agent stays theirs.
@@ -33,7 +35,7 @@ Before you start, ask yourself: what earlier decision, correction or lesson migh
 
 ## Merge
 
-On December 25, 2026 the owner authorized Astra to squash-merge its own PRs for the #518 and #262 learning work and McBotty QA on #239, #232 and #148 once CI and review pass. The owner extended this to Astra’s own stabilization PRs for the Antigravity handoff, #484, the #148, #232 and #239 follow-ups, #414 reconciliation and accompanying lessons after checks and review. See [the #262 claim](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-8081723194). Respect branch protections and other agents' work. For other merges, check the applicable authorization or ask for review.
+Follow the [standard engineering authorization](../../../AGENTS.md#standard-engineering-authorization). A no-merge assignment ends with the reviewed PR and a handoff.
 
 Before merging, confirm all of these:
 
@@ -42,8 +44,8 @@ Before merging, confirm all of these:
   - `mergeable` is `MERGEABLE`;
   - `closingIssuesReferences` is empty.
 - CI passed on that exact head, and its log has the required-tests line.
-- Every review finding has a reply and is resolved.
-- Main hasn't moved since that CI run. If it has, merge main into the branch, push, and wait for the new run.
+- Review the final diff against acceptance criteria, including changes since any earlier automated review. Every finding has a reply and is resolved.
+- Main hasn't moved since that CI run. If it has, merge main into the branch, push, then repeat CI and review on the resulting head.
 - No new owner comment on the issue changes the scope.
 
 Then merge with the full 40-character head SHA. `--match-head-commit` makes GitHub refuse the merge if anyone pushed after your checks:

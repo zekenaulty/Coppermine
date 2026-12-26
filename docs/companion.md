@@ -29,7 +29,7 @@ Give one companion a work round. For a small farm, set a Crop Pot, a Cobbleforge
 3. Open **Links** to see the active site and each set of coordinates. Remove one site with **×**. Choose **Unlink all** or confirm a follow mode to call the companion back.
 4. Click **Start packing** if you want it to combine spare materials automatically. This is off for new and existing companions. See [compressed resources](resource-compression.md) for reversible recipes.
 
-One companion remembers up to 16 sites. Keep them within 24 blocks of the companion and one another. Placed Crop Pots and Tree Pots need a Gardener fitting. A linked pot works even with nearby gardening stopped. Watering uses spare refinery water above 1,000 mB, then basin water or a full bucket if it fits. The Cobbleforge needs a usable fitted Omni-Tool. A Create Hand Crank needs nothing fitted. A placed Project Table or Advanced Refinery receives supplies. The golem walks up to each site and checks access before it works.
+One companion remembers up to 16 sites. Keep them within 24 blocks of the companion and one another. Placed Crop Pots and Tree Pots need a Gardener fitting. A linked pot works even with nearby gardening stopped. Watering uses spare refinery water above 1,000 mB, then basin water or a full bucket if it fits. The Cobbleforge needs a usable fitted Omni-Tool. To link a Create Hand Crank, fit one Omni-Tool on the companion and crouch-use a second one to select it and link the crank. Turning the crank needs no profession fitting and adds no tool wear. A placed Project Table or Advanced Refinery receives supplies. The golem walks up to each site and checks access before it works.
 
 **How the round runs**
 
