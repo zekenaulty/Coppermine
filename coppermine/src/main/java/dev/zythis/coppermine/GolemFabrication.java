@@ -35,7 +35,7 @@ final class GolemFabrication {
         for (Ingredient in : layout) cells.add(in.isEmpty() ? ItemStack.EMPTY : tx.paid(paid++));
         var input = CraftingInput.of(plan.shape().getWidth(), plan.shape().getHeight(), cells);
         if (!plan.matches(input, level)) return Result.blocked("Parts do not match the fabrication plan");
-        var problem = IntegrationPlan.transferProblem(plan.blockers(knowledge, input, level.registryAccess()));
+        var problem = IntegrationPlan.transferProblem(plan.blockers(knowledge, input, level.registryAccess()), cells);
         if (problem != null) return Result.blocked(problem.getString());
         var output = plan.assemble(input, level.registryAccess());
         if (output.isEmpty() || !output.isItemEnabled(level.enabledFeatures())) return Result.blocked("Fabrication output unavailable");
