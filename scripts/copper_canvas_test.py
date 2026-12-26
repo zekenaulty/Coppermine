@@ -1307,6 +1307,101 @@ class PlanTest(unittest.TestCase):
         out = np.asarray(guides.retint(Image.fromarray(robe), Image.fromarray(grey), robe[..., 0] > 100)).astype(int)
         self.assertLessEqual(np.ptp(out[16:24, 16:24, :3], axis=-1).max(), 2)
 
+    def test_screens_keep_the_games_slots_windows_and_overlay_places(self):
+        import numpy as np
+        game = np.zeros((48, 64, 4), np.uint8)
+        game[2:46, 2:62] = (198, 198, 198, 255)  # a panel
+        for x0, y0 in ((6, 6), (24, 6)):  # two vanilla slots: dark top and left, white bottom and right, grey well
+            game[y0:y0 + 18, x0:x0 + 18, :3] = 139
+            game[y0, x0:x0 + 17, :3] = 55
+            game[y0:y0 + 17, x0, :3] = 55
+            game[y0 + 17, x0 + 1:x0 + 18, :3] = 255
+            game[y0 + 1:y0 + 18, x0 + 17, :3] = 255
+        game[28:44, 40:58, :3] = 0  # a black window
+        game[2, 2:62, :3] = 0  # and the panel's one-texel outline, which is no window
+        screen = Image.fromarray(game)
+        self.assertEqual(sorted(guides.find_slots(screen)), [(6, 6, 24, 24), (24, 6, 42, 24)])
+        self.assertFalse(guides.black_windows(screen)[2].any())
+        self.assertTrue(guides.black_windows(screen)[30, 45])
+        painted = Image.new("RGBA", (256, 192), (180, 120, 60, 255))
+        socket = Image.new("RGBA", (18, 18), (40, 30, 20, 255))
+        locked = np.asarray(guides.lock_screen(painted, screen, socket)).astype(int)
+        self.assertTrue((locked[24:96, 24:96, :3] == (40, 30, 20)).all())  # the socket fills the slot exactly
+        self.assertTrue((locked[23, 24:96, :3] == (180, 120, 60)).all())
+        self.assertTrue((locked[116:172, 164:228, :3] == 0).all())
+        plain = np.asarray(guides.without_slots(screen)).astype(int)
+        self.assertTrue((plain[6:24, 6:42, :3] == 198).all())  # painted from a guide without the slots
+        big = Image.new("RGBA", (72, 72), (200, 160, 40, 255))
+        big.paste((40, 30, 20, 255), (8, 8, 64, 64))  # a socket: a rim round a floor
+        result = np.asarray(guides.socket_at(big, 104, 104)).astype(int)
+        self.assertEqual(tuple(result[4, 52, :3]), (200, 160, 40))  # the 26-texel slot keeps an 18-texel slot's rim
+        self.assertEqual(tuple(result[12, 52, :3]), (40, 30, 20))
+        empty = game.copy()
+        empty[30:34, 8:14, :3] = 139  # an empty arrow under the panel
+        filled = game[28:36, 6:16].copy()
+        filled[2:6, 2:8, :3] = 255  # the overlay lights it
+        self.assertEqual(guides.overlay_place(Image.fromarray(empty), Image.fromarray(filled)), (6, 28))
+
+    def test_screens_are_built_on_the_games_layout_from_the_painted_panel(self):
+        import numpy as np
+        rng = np.random.default_rng(5)
+        painted = np.zeros((256, 256, 4), np.uint8)
+        painted[..., 3] = 255
+        painted[..., :3] = (205, 150, 90) + rng.integers(-12, 12, (256, 256, 1))  # an oak board with grain
+        for band in (np.s_[:20, :], np.s_[-20:, :], np.s_[:, :20], np.s_[:, -20:]):
+            painted[band][..., :3] = (190, 100, 60)  # in a copper frame 20 wide
+        painted[18:20, 18:238, :3] = painted[236:238, 18:238, :3] = 30  # its dark inner line
+        painted[18:238, 18:20, :3] = painted[18:238, 236:238, :3] = 30
+        painted[40:90, 40:120, :3] = 0  # a window painted on the board, which the board's band leaves out
+        pieces = guides.panel_pieces(Image.fromarray(painted), texel=4)
+        self.assertTrue(all(19 <= v <= 23 for v in pieces["sides"].values()), pieces["sides"])
+        self.assertGreater(np.asarray(pieces["board"]).max(-1).min(), 150)  # no window in the board
+        game = np.zeros((48, 64, 4), np.uint8)
+        game[2:46, 2:62] = (198, 198, 198, 255)
+        game[6:24, 6:24, :3] = 139  # one slot
+        game[6, 6:23, :3] = 55
+        game[6:23, 6, :3] = 55
+        game[23, 7:24, :3] = 255
+        game[7:24, 23, :3] = 255
+        game[30:34, 30:40, :3] = 139  # an arrow mark
+        socket = Image.new("RGBA", (18, 18), (40, 30, 20, 255))
+        built = np.asarray(guides.compose_screen(Image.fromarray(game), pieces, 64, socket)).astype(int)
+        self.assertEqual(built.shape, (192, 256, 4))
+        self.assertTrue((built[:8, :, 3] == 0).all() and (built[8:184, 8:248, 3] == 255).all())  # the game's outline
+        self.assertTrue((built[24:96, 24:96, :3] == (40, 30, 20)).all())  # the socket, exactly on the slot
+        arrow = built[124:132, 124:156, :3].mean(axis=(0, 1))
+        self.assertTrue(abs(arrow - (128, 86, 42)).max() < 40, arrow)  # the arrow inlaid in dark brass
+        self.assertGreater(built[100:110, 60:70, 0].mean(), 150)  # and the board round it
+
+    def test_the_gui_atlas_check_finds_the_sprite_the_game_would_drop(self):
+        # Curios's panel and the selection frame set the atlas 512 wide; the 4x hotbar then needs a downward strip
+        # wider than that, and the game's stitcher leaves it out (seen in game, Dec 25). The clear anchor fixes it.
+        sprites = {"curios:inventory": (256, 256), "minecraft:hud/hotbar_selection": (96, 92),
+                   "minecraft:hud/hotbar": (728, 88), "minecraft:widget/button": (800, 80)}
+        self.assertEqual(guides.atlas_drops(sprites), ["minecraft:hud/hotbar"])
+        sprites[copper_canvas.ATLAS_ANCHOR] = copper_canvas.ATLAS_ANCHOR_SIZE
+        self.assertEqual(guides.atlas_drops(sprites), [])
+
+    def test_interface_pieces_keep_the_games_proportions(self):
+        import numpy as np
+        source = Image.new("RGBA", (200, 20), (100, 100, 100, 255))
+        self.assertEqual(guides.gui_edition(Image.new("RGB", (1488, 149)), source, 64).size, (800, 80))
+        layout = copper_canvas.sheet_layout({"grid": "1x5", "canvas": "1536x1024", "bands": True})
+        box = copper_canvas.cell_box(1, layout, 10.0)
+        self.assertAlmostEqual((box[2] - box[0]) / (box[3] - box[1]), 10.0, delta=0.1)
+        self.assertTrue(204 <= box[1] and box[3] <= 408)
+        bar = np.zeros((80, 800, 3), np.uint8)
+        bar[:, :, 0] = np.linspace(0, 255, 800)[None, :]  # a sheen: its middle would not repeat
+        bar[:, ::2, 1] = 60  # and a fine texture
+        tiled = np.asarray(copper_canvas.tile_middle(Image.fromarray(bar), 16, 16)).astype(int)
+        self.assertLess(np.ptp(tiled[40, 40:760, 0]), 8)  # the middle is one tone wherever it stops or repeats
+        self.assertTrue((tiled[40, 40:760:2, 1] >= 45).all() and (tiled[40, 41:760:2, 1] <= 15).all())  # texture kept
+        self.assertTrue((tiled[:, :22, 0] == bar[:, :22, 0]).all())  # the caps, and the middle next to them, as painted
+        self.assertTrue((tiled[:, -22:, 0] == bar[:, -22:, 0]).all())
+        lit = np.asarray(guides.lit_widget(Image.fromarray(bar), 4)).astype(int)
+        self.assertTrue((lit[:4, :, :3] == (255, 236, 196)).all() and lit[40, 400, 0] >= bar[40, 400, 0])
+        self.assertLess(np.asarray(guides.dim_widget(Image.fromarray(bar)))[40, 700, 0], bar[40, 700, 0])
+
     def test_a_nose_painted_over_two_faces_moves_onto_the_front(self):
         import numpy as np
         fur = np.full((256, 256, 4), (150, 90, 50, 255), np.uint8)

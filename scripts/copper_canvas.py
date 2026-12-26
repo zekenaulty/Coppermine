@@ -22,6 +22,7 @@ text live in art-and-assets/copper-canvas. OPENAI_API_KEY is read from the envir
 import argparse
 import io
 import json
+import shutil
 import sys
 import threading
 import zipfile
@@ -445,6 +446,8 @@ def build(entry, library, sources, words, art=None):
         parts[1] = words["kinds"]["facesheet"].format(columns=columns, rows=rows, cell=cell, count=count, cells=cells)
     elif kind == "guided":
         images.append((f"layout of {target}", canvas.png(guides.enlarged(source))))
+    elif kind == "screen":  # painted without its slots; the pack puts its one socket in each (interface_pass)
+        images.append((f"layout of {target}", canvas.png(guides.enlarged(guides.without_slots(source)))))
         if entry.get("boxes"):
             images.append((f"face legend of {target}", canvas.png(guides.uv_legend(source, entry["boxes"]))))
             parts.append(words["legend"])
@@ -502,18 +505,30 @@ SPRITE_ONE = ("Image 1 holds one shape: paint one subject exactly over it, at it
 
 def sheet_layout(entry=None):
     """A sheet's grid and canvas, from its entries' "grid" and "canvas" (default 3x2 on 1536x1024): square cells
-    as large as fit, each painted inside a magenta margin of 1/32 of the cell."""
+    as large as fit, each painted inside a magenta margin of 1/32 of the cell. With "bands" (an interface strip:
+    buttons, bars), each row is one band across the whole canvas instead, its piece painted at its own proportions."""
     entry = entry or {}
     columns, rows = (int(v) for v in entry.get("grid", SHEET["grid"]).split("x"))
     width, height = (int(v) for v in entry.get("canvas", SHEET["canvas"]).split("x"))
     cell = min(width // columns, height // rows)
     return {"columns": columns, "rows": rows, "width": width, "height": height, "cell": cell,
-            "inset": max(4, round(cell * SHEET["margin"])), "size": f"{width}x{height}"}
+            "inset": max(4, round(cell * SHEET["margin"])), "size": f"{width}x{height}",
+            "bands": bool(entry.get("bands"))}
 
 
-def cell_box(n, layout=None):
-    """Where cell n of a sheet is painted, as (left, top, right, bottom); 480 square in a 512 cell by default."""
+def cell_box(n, layout=None, aspect=1.0):
+    """Where cell n of a sheet is painted, as (left, top, right, bottom); 480 square in a 512 cell by default. In a
+    band layout, the widest box of ASPECT (width over height) that fits band n, centred in it."""
     layout = layout or sheet_layout()
+    if layout.get("bands"):
+        band, inset = layout["height"] // layout["rows"], layout["inset"]
+        width = layout["width"] - 2 * inset
+        height = round(width / aspect)
+        if height > band - 2 * inset:
+            height = band - 2 * inset
+            width = round(height * aspect)
+        x, y = (layout["width"] - width) // 2, n * band + (band - height) // 2
+        return x, y, x + width, y + height
     cell, inset = layout["cell"], layout["inset"]
     row, column = divmod(n, layout["columns"])
     x, y = column * cell + inset, row * cell + inset
@@ -529,6 +544,11 @@ def cell_guide(entry, source):
     if entry["kind"] == "layout":
         options = dict(entry.get("layout", {}))
         return guides.layout(options.pop("name"), **options)
+    if entry["kind"] == "widget":  # enlarged at its own proportions, clear texels flat magenta
+        big = source.convert("RGBA").resize((source.width * 16, source.height * 16), Image.NEAREST)
+        image = Image.new("RGB", big.size, guides.MAGENTA)
+        image.paste(big.convert("RGB"), mask=big.getchannel("A").point(lambda a: 255 if a > 0 else 0))
+        return image
     return Image.new("RGB", (16, 16), (160, 160, 160))
 
 
@@ -556,7 +576,7 @@ def build_sheet(name, entries, library, sources, words, art=None):
             raise ValueError(f"{target}: a {kind} texture can't be painted on a sheet")
         source = sources.image(target) if sources.has(target) else None
         tint = tints(entry, source, sources)
-        box = cell_box(n, layout)
+        box = cell_box(n, layout, source.width / source.height if source is not None else 1.0)
         # Flat guides keep hard edges; a layout guide's greys are smooth, so it is resampled smoothly.
         resample = Image.LANCZOS if kind == "layout" else Image.NEAREST
         piece = cell_guide(entry, source).convert("RGB").resize((box[2] - box[0], box[3] - box[1]), resample)
@@ -614,7 +634,7 @@ def finish_sheet(name, entries, raw, info, library, sources):
         painted = painted.resize((layout["width"], layout["height"]), Image.LANCZOS)
     done = []
     for n, (entry, (source, tint, digest, reference_sha)) in enumerate(zip(entries, info)):
-        box = cell_box(n, layout)
+        box = cell_box(n, layout, source.width / source.height if source is not None else 1.0)
         master, record = finish_one(entry, painted.crop(box), source, tint, library, size=None)
         record.update(kind=entry["kind"], anchors=[], sheet=name, cell=n + 1, cell_sha256=digest,
                       reference_sha256=reference_sha,
@@ -966,6 +986,8 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
     sprite = bool(entry.get("sprite")) and alpha and painted.mode == "RGBA"
     if sprite:
         master = guides.sprite_alpha(painted, source, size)
+    elif alpha and kind == "widget":  # a band keeps its own proportions; the pack cuts it (guides.gui_edition)
+        master = master.convert("RGBA")
     elif alpha:
         master = guides.apply_alpha(master, source, size)
     elif master.mode == "RGBA":  # asked for as a sprite, but the game's texture is solid
@@ -977,7 +999,7 @@ def finish_one(entry, painted, source, tint, library=None, size=1024):
     spilled = found["magenta"] if seen is source else guides.checks(master, source)["magenta"]
     solid_spill = (not alpha and spilled > 0 and source is not None
                    and not guides.spill_mask(np.asarray(source.convert("RGBA"))).any())
-    if kind in ("guided", "silhouette", "face") and (alpha or solid_spill):  # kinds whose guide is drawn on magenta
+    if kind in ("guided", "silhouette", "face", "screen", "widget") and (alpha or solid_spill):  # kinds whose guide is drawn on magenta
         # Before any colour change: calibration would shift leftover magenta out of reach and skew its statistics.
         # A solid texture has no magenta in its guide, but the model sometimes invents some (the birch log); it is
         # refilled too, unless the game's own texture has magenta-hued pixels.
@@ -1843,6 +1865,46 @@ MAGENTA_KEEP = set()
 # nostrils move into the front, and the right side takes the plain left side (0,30 to 5,35), flipped. The skeleton
 # horse is left out: its muzzle is an open frame, fixed on its own (CUTOUT_GAME_ALPHA).
 HORSE_MUZZLE = ((5, 30, 14, 35), (5, 30, 9, 35), ((0, 30, 5, 35), (9, 30, 14, 35)))
+# The interface (#504, from Dec 25; notes/interface.md). Screens are built, not painted one by one: a painting cannot
+# hold the game's layout to a pixel, and the game draws items, text and progress at fixed pixels. INTERFACE_PANEL's
+# painting (a plain oak board in a riveted copper frame) gives the board and frame, INTERFACE_SOCKET's the socket, and
+# each screen in INTERFACE_SCREENS is laid out from the game's own (guides.compose_screen); the screens that draw
+# extra sprites over their panel (lists, tabs, bottles, trade offers) wait until those sprites are done too. Half
+# hearts, hunger and armour are cut from the full ones by the game's half shapes; the furnaces' flame and arrow are
+# cut from their built screen. Nine-slice
+# widgets: the game draws a sprite's borders (its caps and edges) once and repeats its middle to fill any width or
+# height, with the borders given in GUI pixels in its .mcmeta whatever the texture's size; NINE_SLICE gives the
+# pack's own borders, and the middle is made to repeat. WIDGET_STATES makes the highlighted and disabled states from
+# the plain one, so all three match.
+INTERFACE_SOCKET = "minecraft:gui/sprites/container/slot"
+INTERFACE_PANEL = "minecraft:gui/container/inventory"
+INTERFACE_SCREENS = [f"minecraft:gui/container/{name}" for name in (
+    "inventory", "furnace", "blast_furnace", "smoker", "crafting_table", "generic_54", "shulker_box", "dispenser",
+    "hopper")]
+INTERFACE_HALVES = {f"minecraft:gui/sprites/hud/{half}": f"minecraft:gui/sprites/hud/{full}" for half, full in (
+    ("heart/half", "heart/full"), ("heart/hardcore_half", "heart/hardcore_full"), ("food_half", "food_full"),
+    ("armor_half", "armor_full"))}
+INTERFACE_PROGRESS = {f"minecraft:gui/sprites/container/{screen}/{part}": f"minecraft:gui/container/{screen}"
+                      for screen in ("furnace", "blast_furnace", "smoker") for part in ("lit_progress", "burn_progress")}
+INTERFACE_PROGRESS.update({f"minecraft:gui/sprites/container/brewing_stand/{part}": "minecraft:gui/container/brewing_stand"
+                           for part in ("brew_progress", "bubbles")})
+# The painted button carries a rivet about 9 GUI pixels in from each end, reaching 12.5 in, so its caps are 14 wide:
+# the rivets and the bevelled corners stay on the ends, drawn once, and never fall into the repeating middle.
+NINE_SLICE = {"minecraft:gui/sprites/widget/button": {"left": 14, "right": 14, "top": 3, "bottom": 3},
+              "minecraft:gui/sprites/widget/slider": {"left": 6, "right": 6, "top": 3, "bottom": 3}}
+# Create's own menu (the Create button on the title screen) draws its own cube panorama with the game's renderer;
+# it takes the pack's title panorama, painted once as a 360-degree view (plans/menu-panorama.json).
+PANORAMA_TWINS = {f"create:gui/title/background/panorama_{n}": f"minecraft:gui/title/background/panorama_{n}"
+                  for n in range(6)}
+# The game's atlas stitcher silently leaves out a sprite wider than the atlas is when it next grows downward, and
+# draws the missing-texture check in its place (guides.atlas_drops): the pilot's 4x hotbar met it on Dec 25. A
+# clear sprite wider and taller than any other GUI sprite is stitched first, so the atlas is that wide from the start
+# and every strip it grows has room; the pack reports whether every sprite fits.
+ATLAS_ANCHOR = "copper_canvas:gui/sprites/atlas_anchor"
+ATLAS_ANCHOR_SIZE = (1024, 512)
+WIDGET_STATES = {"minecraft:gui/sprites/widget/button_highlighted": ("minecraft:gui/sprites/widget/button", "lit"),
+                 "minecraft:gui/sprites/widget/button_disabled": ("minecraft:gui/sprites/widget/button", "dim"),
+                 "minecraft:gui/sprites/widget/slider_highlighted": ("minecraft:gui/sprites/widget/slider", "lit")}
 FACE_MOVES = {f"minecraft:entity/horse/{name}": HORSE_MUZZLE for name in (
     "horse_white", "horse_brown", "horse_black", "horse_chestnut", "horse_creamy", "horse_darkbrown", "horse_gray",
     "horse_zombie", "donkey", "mule")}
@@ -2046,7 +2108,10 @@ def still_edition(resource, record, path, library, sources, size, variants, quil
     width = source.width * size // 16
     if "gui/title/background/" in resource:
         width = 512 if size <= 32 else 1024  # the title panorama is a screen backdrop, not a block face
-    image = edition(drawn, record, width, source, resource)
+    if interface(resource):
+        image = guides.gui_edition(drawn, source, size, sprite=bool(record.get("sprite")))
+    else:
+        image = edition(drawn, record, width, source, resource)
     if resource in FRINGE_FIX:
         image = guides.despill(image, rounds=16, mask=guides.guide_pink)
     if resource in MARKS:
@@ -2282,6 +2347,12 @@ def pack(args):
         flagged = sum(len(r["flags"]) for r in CUTOUT["report"].values())
         print(f"painted cutouts: {len(CUTOUT['report'])} masters cut from their paintings; {flagged} openings or "
               "pieces left to the game's alpha (see cutouts.json)")
+    finished_ui = interface_pass(out, sources, args.size, library)
+    if finished_ui:
+        print(f"interface: {finished_ui} textures locked to the game's layout or made from the pack's own pieces")
+        dropped = guides.atlas_drops(gui_atlas_sizes(out, sources))
+        print("GUI atlas: every sprite fits" if not dropped else
+              f"GUI atlas: the game would leave out {', '.join(dropped)} (see ATLAS_ANCHOR)")
     refilled = unmagenta_pack(out, sources)
     if refilled:
         print(f"{refilled} textures had guide magenta at cut-out edges; refilled from the paint beside them")
@@ -2291,6 +2362,143 @@ def pack(args):
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
+
+
+def interface(resource):
+    """Whether RESOURCE is drawn by the game's interface (screens, HUD and widget sprites, effect icons), which the
+    pack writes at the game's own proportions; the title panorama is a backdrop and is not."""
+    path = resource.split(":", 1)[-1]
+    return (path.startswith("gui/") and not path.startswith("gui/title/background/")) or path.startswith("mob_effect/")
+
+
+def tile_middle(image, left, right, keep=6):
+    """IMAGE with the columns between LEFT and RIGHT pixels from its ends evened out for repeating: a nine-slice
+    sprite's middle, which the game draws from its start to fill any width, repeating it past its end, before the
+    right cap. Each row's large-scale light (a sheen, a stain) is evened out to the row's mean, so wherever the middle
+    stops or repeats it meets the cap or itself at the same tone; its fine painted texture is kept, and KEEP pixels
+    next to each cap stay as painted so the caps join it unbroken."""
+    width = image.width - left - right
+    if width < 4 * keep:
+        return image
+    rgba = np.asarray(image.convert("RGBA"), dtype=np.float64).copy()
+    middle = rgba[:, left:left + width, :3]
+    x = np.arange(width, dtype=np.float64)
+    centred = x - x.mean()
+    slope = (middle * centred[None, :, None]).sum(axis=1, keepdims=True) / (centred ** 2).sum()
+    line = middle.mean(axis=1, keepdims=True) + slope * centred[None, :, None]  # each row's straight trend
+    window = max(3, width // 8) | 1  # and its bumps, a moving mean of what the line leaves
+    padded = np.pad(middle - line, ((0, 0), (window // 2, window // 2), (0, 0)), mode="edge")
+    sums = np.cumsum(np.pad(padded, ((0, 0), (1, 0), (0, 0))), axis=1)
+    trend = line + (sums[:, window:] - sums[:, :-window]) / window
+    even = middle - trend + middle.mean(axis=1, keepdims=True)
+    weight = np.clip((np.minimum(x, width - 1 - x) - keep) / keep, 0, 1)[None, :, None]
+    rgba[:, left:left + width, :3] = middle * (1 - weight) + even * weight
+    return Image.fromarray(np.clip(np.rint(rgba), 0, 255).astype(np.uint8), "RGBA")
+
+
+def nine_slice_meta(resource, border, sources):
+    """The .mcmeta of a nine-slice sprite: the game's own width and height in GUI pixels (the texture may be any
+    multiple), with the pack's own BORDER: the caps and edges drawn once, round the middle the game repeats."""
+    width, height = sources.image(resource).size
+    return {"gui": {"scaling": {"type": "nine_slice", "width": width, "height": height, "border": border}}}
+
+
+def interface_pass(out, sources, size, library=None):
+    """Finish the interface textures a pack wrote, from the game's layout and the pack's own pieces (#504 interface
+    pilot, Dec 25). The screens in INTERFACE_SCREENS are built on the game's exact layout from the painted panel's
+    board and frame and the painted socket (guides.compose_screen); half hearts, hunger and armour are cut from the
+    full ones by the game's own half shapes; the furnaces' flame and arrow are cut from the built screen
+    (guides.progress_overlay), so their opaque boxes match the panel; nine-slice widgets get a middle that repeats
+    and the pack's own borders, and their highlighted and disabled states are made from the plain one; Create's menu
+    panorama is the pack's own. Returns how many files it wrote."""
+    out = Path(out)
+    library = library or canvas.Library()
+    where = lambda resource: out / Sources.entry(resource)
+    written = 0
+    panel, socket = library.master_path(INTERFACE_PANEL), library.master_path(INTERFACE_SOCKET)
+    if panel.is_file() and socket.is_file():
+        painted = Image.open(panel)
+        pieces = guides.panel_pieces(painted, texel=painted.width / sources.image(INTERFACE_PANEL).width)
+        socket_image = Image.open(socket).convert("RGBA")
+        for screen in INTERFACE_SCREENS:
+            if not sources.has(screen):
+                continue
+            where(screen).parent.mkdir(parents=True, exist_ok=True)
+            guides.compose_screen(sources.image(screen), pieces, size, socket_image).save(where(screen))
+            written += 1
+    for target, base in INTERFACE_HALVES.items():
+        if not where(base).is_file() or (where(target).is_file() and library.master_path(target).is_file()):
+            continue
+        image = Image.open(where(base)).convert("RGBA")
+        half = np.asarray(sources.image(target).convert("RGBA").getchannel("A").resize(image.size, Image.NEAREST)) > 0
+        rgba = np.asarray(image).copy()
+        rgba[~half, 3] = 0
+        where(target).parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(rgba, "RGBA").save(where(target))
+        written += 1
+    for target, screen in INTERFACE_PROGRESS.items():
+        if not where(screen).is_file() or not sources.has(target):
+            continue
+        made = guides.progress_overlay(Image.open(where(screen)), sources.image(screen), sources.image(target))
+        if made is not None:
+            where(target).parent.mkdir(parents=True, exist_ok=True)
+            made.save(where(target))
+            written += 1
+    scale = size / 16
+    for resource, border in NINE_SLICE.items():
+        if not where(resource).is_file():
+            continue
+        image = tile_middle(Image.open(where(resource)), round(border["left"] * scale), round(border["right"] * scale),
+                            keep=max(2, round(1.5 * scale)))
+        image.save(where(resource))
+        Path(str(where(resource)) + ".mcmeta").write_text(json.dumps(nine_slice_meta(resource, border, sources),
+                                                                     indent=2) + "\n", encoding="utf-8")
+        written += 1
+    for target, base in PANORAMA_TWINS.items():
+        if where(base).is_file() and sources.has(target):
+            where(target).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(where(base), where(target))
+            written += 1
+    anchor = out / Sources.entry(ATLAS_ANCHOR)
+    anchor.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGBA", ATLAS_ANCHOR_SIZE, (0, 0, 0, 0)).save(anchor)
+    written += 1
+    for target, (base, how) in WIDGET_STATES.items():
+        if not where(base).is_file():
+            continue
+        plain = Image.open(where(base))
+        image = guides.lit_widget(plain, scale) if how == "lit" else guides.dim_widget(plain)
+        image.save(where(target))
+        meta = Path(str(where(base)) + ".mcmeta")
+        if meta.is_file():
+            Path(str(where(target)) + ".mcmeta").write_text(meta.read_text(encoding="utf-8"), encoding="utf-8")
+        written += 1
+    return written
+
+
+def gui_atlas_sizes(out, sources):
+    """Every sprite the game's GUI atlas stitches with this pack on, as {name: (width, height)}: the game's and the
+    mods' sprites under textures/gui/sprites in any namespace, and Curios's under textures/gui/curios (its own source
+    for the same atlas), with the pack's files in place of the ones they replace."""
+    sizes = {}
+    def name_of(entry):
+        namespace, rest = entry[len("assets/"):].split("/", 1)
+        for folder in ("textures/gui/sprites/", "textures/gui/curios/"):
+            if rest.startswith(folder) and rest.endswith(".png"):
+                return f"{namespace}:{rest[len(folder):-4]}"
+        return None
+    for entry in sources.index:
+        name = name_of(entry)
+        if name and name not in sizes:
+            try:
+                sizes[name] = Image.open(io.BytesIO(sources.raw(entry))).size
+            except Exception:  # a file the game would fail on too; it is not stitched
+                continue
+    for path in Path(out).glob("assets/*/textures/gui/*/**/*.png"):
+        name = name_of(path.relative_to(out).as_posix())
+        if name:
+            sizes[name] = Image.open(path).size
+    return sizes
 
 
 def unmagenta_pack(folder, sources):

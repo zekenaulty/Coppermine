@@ -1432,3 +1432,437 @@ def compose_variant(base_painting, member_painting, differ):
     out = np.asarray(base_painting.convert("RGBA")).astype(np.float64) * (1 - m) + np.asarray(member).astype(np.float64) * m
     return Image.fromarray(np.clip(out + .5, 0, 255).astype(np.uint8))
 
+
+
+# The interface (#504, Dec 25): screens, HUD sprites and widgets at the game's own proportions.
+def gui_edition(image, source, size, sprite=False):
+    """An interface texture at SIZE (pixels per 16 game pixels) in the game's own proportions: a 200 by 20 button is
+    800 by 80 at 64x, not a square. A painted sprite keeps its painted outline; anything else is cut by the game's
+    alpha, scaled texel-exact."""
+    width, height = max(1, source.width * size // 16), max(1, source.height * size // 16)
+    if sprite and image.mode == "RGBA":
+        return image.resize((width, height), Image.LANCZOS)
+    out = image.convert("RGB").resize((width, height), Image.LANCZOS).convert("RGBA")
+    out.putalpha(source.convert("RGBA").getchannel("A").resize((width, height), Image.NEAREST))
+    return out
+
+
+def find_slots(game, sizes=(18, 26)):
+    """The item slots drawn in a game screen, as texel boxes (x0, y0, x1, y1): the game's sunken squares, a dark
+    (55 grey) top and left edge and a white bottom and right edge round a flat mid-grey (139) well. Each SIZE is a
+    slot's outer width: 18 for an ordinary slot, 26 for a result slot."""
+    rgb = np.asarray(game.convert("RGB"), dtype=np.int16)
+    dark = np.abs(rgb - 55).sum(-1) <= 9
+    light = rgb.min(-1) >= 250
+    well = np.abs(rgb - 139).sum(-1) <= 9
+    height, width = dark.shape
+    found = []
+    for size in sizes:
+        for y in range(height - size + 1):
+            for x in range(width - size + 1):
+                if not dark[y, x] or (x and dark[y, x - 1] and dark[y, x - 1:x + size - 1].all()):
+                    continue
+                if not (dark[y, x:x + size - 1].all() and dark[y:y + size - 1, x].all()
+                        and light[y + size - 1, x + 1:x + size].all() and light[y + 1:y + size, x + size - 1].all()):
+                    continue
+                inner = well[y + 1:y + size - 1, x + 1:x + size - 1]
+                if inner.mean() >= 0.6:
+                    found.append((x, y, x + size, y + size))
+    return [b for b in found if not any(o != b and o[0] <= b[0] and o[1] <= b[1] and o[2] >= b[2] and o[3] >= b[3]
+                                        for o in found)]
+
+
+def black_windows(game, least=6):
+    """Pure black areas of a game screen at least LEAST texels across (the inventory's player view), as a mask at the
+    game's size; the panel's one-texel black outline does not count."""
+    g = np.asarray(game.convert("RGBA"))
+    black = (g[..., :3].max(-1) == 0) & (g[..., 3] == 255)
+    core = black.copy()
+    r = least // 2
+    padded = np.pad(black, r, constant_values=False)
+    h, w = black.shape
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            core &= padded[r + dy:r + dy + h, r + dx:r + dx + w]
+    grown = np.zeros_like(core)
+    padded = np.pad(core, r, constant_values=False)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            grown |= padded[r + dy:r + dy + h, r + dx:r + dx + w]
+    return grown & black
+
+
+def without_slots(game):
+    """GAME, a screen, with its item slots (find_slots) filled with its panel colour (the commonest opaque colour
+    outside them): the guide a screen is painted from, so the painting has no sockets of its own to land a few pixels
+    off the game's; the pack puts its own socket in each slot afterwards (lock_screen)."""
+    rgba = np.asarray(game.convert("RGBA")).copy()
+    slots = find_slots(game)
+    outside = rgba[..., 3] == 255
+    for x0, y0, x1, y1 in slots:
+        outside[y0:y1, x0:x1] = False
+    colours, counts = np.unique(rgba[outside][:, :3], axis=0, return_counts=True)
+    panel = colours[int(np.argmax(counts))]
+    for x0, y0, x1, y1 in slots:
+        rgba[y0:y1, x0:x1, :3] = panel
+    return Image.fromarray(rgba, "RGBA")
+
+
+def socket_at(socket, width, height, rim=2 / 18):
+    """The painted SOCKET at WIDTH by HEIGHT pixels: an ordinary slot's size is a plain resize; a larger one (the
+    26-pixel result slot) keeps its rim at an ordinary slot's width, with RIM of the socket's width a corner, and only
+    the rim's sides and the plain floor scaled to fill."""
+    socket = socket.convert("RGBA")
+    ordinary = round(width * 18 / max(width, height))
+    if abs(width - height) > 1 or width <= ordinary + 1 or min(width, height) < 32:
+        return socket.resize((width, height), Image.LANCZOS)
+    cut = max(1, round(socket.width * rim))
+    edge = max(1, round(width * 18 / 26 * rim))
+    out = Image.new("RGBA", (width, height))
+    xs = ((0, cut, 0, edge), (cut, socket.width - cut, edge, width - edge), (socket.width - cut, socket.width, width - edge, width))
+    ys = ((0, cut, 0, edge), (cut, socket.height - cut, edge, height - edge), (socket.height - cut, socket.height, height - edge, height))
+    for sx0, sx1, dx0, dx1 in xs:
+        for sy0, sy1, dy0, dy1 in ys:
+            out.paste(socket.crop((sx0, sy0, sx1, sy1)).resize((dx1 - dx0, dy1 - dy0), Image.LANCZOS), (dx0, dy0))
+    return out
+
+
+def lock_screen(image, game, socket, slots=None):
+    """IMAGE, a painted screen at any scale, with the game's layout locked back in: every item slot of the game's
+    (find_slots) gets the pack's one painted SOCKET filling it exactly (socket_at), so items sit in the middle of their
+    sockets on every screen alike; pure black windows (black_windows) stay pure black."""
+    out = image.convert("RGBA").copy()
+    scale = image.width / game.width
+    for x0, y0, x1, y1 in find_slots(game) if slots is None else slots:
+        box = tuple(round(v * scale) for v in (x0, y0, x1, y1))
+        out.alpha_composite(socket_at(socket, box[2] - box[0], box[3] - box[1]), box[:2])
+    window = np.asarray(Image.fromarray(black_windows(game).astype(np.uint8) * 255).resize(out.size, Image.NEAREST)) > 0
+    if window.any():
+        rgba = np.asarray(out).copy()
+        rgba[window, :3] = 0
+        out = Image.fromarray(rgba, "RGBA")
+    return out
+
+
+def overlay_place(screen, overlay, least=0.3):
+    """Where the game draws OVERLAY over SCREEN (a progress sprite, the furnace's flame or arrow), as a texel offset.
+    Places on the drawn panel are scored by how many of the overlay's texels match the screen's, weighted up by how
+    well their marks (texels unlike the overlay's commonest colour) overlap the overlay's own, so the lit arrow finds
+    the empty arrow drawn under it rather than any plain stretch of panel. None when the best scores under LEAST."""
+    rgba = np.asarray(screen.convert("RGBA"), dtype=np.int16)
+    s = rgba[..., :3]
+    o = np.asarray(overlay.convert("RGB"), dtype=np.int16)
+    h, w = o.shape[:2]
+    colours, counts = np.unique(o.reshape(-1, 3), axis=0, return_counts=True)
+    panel = colours[int(np.argmax(counts))]
+    marks = np.abs(o - panel).sum(-1) > 6
+    view = np.lib.stride_tricks.sliding_window_view
+    drawn = view(rgba[..., 3] > 0, (h, w)).all(axis=(-1, -2))
+    agree = (np.abs(view(s, (h, w, 3))[..., 0, :, :, :] - o).sum(-1) <= 6).mean(axis=(-1, -2))
+    windows = view(np.abs(s - panel).sum(-1) > 6, (h, w))
+    overlap = (windows & marks).sum(axis=(-1, -2)) / np.maximum((windows | marks).sum(axis=(-1, -2)), 1)
+    score = np.where(drawn, agree * (0.5 + overlap), 0)
+    y, x = np.unravel_index(int(np.argmax(score)), score.shape)
+    return (int(x), int(y)) if score[y, x] >= least else None
+
+
+def progress_overlay(ours, game_screen, game_overlay):
+    """The pack's own version of a progress sprite drawn over a screen (the furnace's flame and arrow): cut from the
+    painted screen OURS where the game's overlay matches its screen, so its box blends into the painted panel, and
+    lit where the overlay differs (the burning flame, the filled arrow): there the painted screen takes the game
+    overlay's colours with its own light and shade (texel_colour). None when the overlay's place isn't found."""
+    place = overlay_place(game_screen, game_overlay)
+    if place is None:
+        return None
+    x, y = place
+    w, h = game_overlay.size
+    scale = ours.width / game_screen.width
+    box = (round(x * scale), round(y * scale), round((x + w) * scale), round((y + h) * scale))
+    crop = ours.convert("RGB").crop(box)
+    under = np.asarray(game_screen.convert("RGB").crop((x, y, x + w, y + h)), dtype=np.int16)
+    differs = np.abs(np.asarray(game_overlay.convert("RGB"), dtype=np.int16) - under).sum(-1) > 6
+    mask = np.asarray(Image.fromarray(differs.astype(np.uint8) * 255).resize(crop.size, Image.NEAREST)) > 0
+    lit = np.asarray(texel_colour(crop, game_overlay.convert("RGBA")))
+    out = np.where(mask[..., None], lit, np.asarray(crop)).astype(np.uint8)
+    image = Image.fromarray(out, "RGB").convert("RGBA")
+    image.putalpha(game_overlay.convert("RGBA").getchannel("A").resize(crop.size, Image.NEAREST))
+    return image
+
+
+def lit_widget(image, scale, lift=0.16, rim=(255, 236, 196)):
+    """A widget's highlighted state from its painted plain state: a little lighter, with a one-GUI-pixel (SCALE
+    image pixels) warm rim round its edge, as the game outlines the button under the mouse."""
+    rgba = np.asarray(image.convert("RGBA"), dtype=np.float64).copy()
+    rgba[..., :3] = rgba[..., :3] + (255 - rgba[..., :3]) * lift
+    edge = max(1, int(round(scale)))
+    for part in (np.s_[:edge, :], np.s_[-edge:, :], np.s_[:, :edge], np.s_[:, -edge:]):
+        rgba[part][..., :3] = rim
+    return Image.fromarray(np.clip(np.rint(rgba), 0, 255).astype(np.uint8), "RGBA")
+
+
+def dim_widget(image, grey=0.6, dark=0.45):
+    """A widget's disabled state from its painted plain state: mostly grey and darker, its painting still showing."""
+    rgba = np.asarray(image.convert("RGBA"), dtype=np.float64).copy()
+    mean = rgba[..., :3].mean(-1, keepdims=True)
+    rgba[..., :3] = (rgba[..., :3] * (1 - grey) + mean * grey) * (1 - dark)
+    return Image.fromarray(np.clip(np.rint(rgba), 0, 255).astype(np.uint8), "RGBA")
+
+
+def panel_pieces(painted, texel=4):
+    """The materials of the pack's painted panel (a screen painted as a plain board in a frame, cut to the game's
+    panel outline; TEXEL painted pixels to a game pixel): the widest clean band of its board (no window or arrow in
+    it), the four strips of its frame, each made to repeat along its length, and its four corners. Each side's width
+    runs from the edge to just past the dark line where the frame meets the board: the darkest point of that side's
+    edge-to-middle brightness profile (averaged along the edge, so the grain doesn't count) past the panel's own dark
+    outer edge."""
+    from art import canvas  # canvas imports this module
+    rgba = painted.convert("RGBA")
+    x0, y0, x1, y1 = rgba.getchannel("A").point(lambda a: 255 if a > 0 else 0).getbbox()
+    rgba = rgba.crop((x0, y0, x1, y1))
+    rgb = np.asarray(rgba.convert("RGB"), dtype=np.float64)
+    h, w = rgb.shape[:2]
+    lum = rgb.mean(-1)
+    rows, cols = slice(int(h * .6), int(h * .8)), slice(int(w * .6), int(w * .8))
+    sides = {}
+    for side, profile in (("left", lum[rows].mean(0)), ("right", lum[rows].mean(0)[::-1]),
+                          ("top", lum[:, cols].mean(1)), ("bottom", lum[:, cols].mean(1)[::-1])):
+        reach = profile[: max(24, len(profile) // 6)]
+        lit = int(np.argmax(reach > 70)) + 6  # past the panel's dark outer edge and into the copper
+        sides[side] = int(np.argmin(reach[lit:]) + lit + 2)
+    left, right, top, bottom = sides["left"], sides["right"], sides["top"], sides["bottom"]
+    board = np.median(rgb[int(h * .6):int(h * .8), int(w * .3):int(w * .7)].reshape(-1, 3), axis=0)
+    smooth = np.asarray(rgba.convert("RGB").filter(ImageFilter.GaussianBlur(max(2, texel))), dtype=np.float64)
+    far = np.abs(smooth - board).sum(-1) > 120  # anything painted on the board, a window or an arrow, not its grain
+    pad = int(round(2 * texel))
+    dirty = far[:, left + pad:w - right - pad].mean(1) > 0.01
+    dirty[:top + pad] = True
+    dirty[h - bottom - pad:] = True
+    best, start = (0, 0), None
+    for y, bad in enumerate(list(dirty) + [True]):
+        if not bad and start is None:
+            start = y
+        elif bad and start is not None:
+            best = max(best, (start, y), key=lambda b: b[1] - b[0])
+            start = None
+    if best[1] - best[0] < 8 * texel:
+        best = (top + pad, h - bottom - pad)
+    image = rgba.convert("RGB")
+    strip = lambda box: canvas.seamless_x(image.crop(box))
+    upright = lambda box: canvas.seamless_x(image.crop(box).transpose(Image.ROTATE_90)).transpose(Image.ROTATE_270)
+    return {
+        "sides": sides, "texel": texel,
+        "board": image.crop((left + pad, best[0], w - right - pad, best[1])),
+        "top": strip((left, 0, w - right, top)), "bottom": strip((left, h - bottom, w - right, h)),
+        "left": upright((0, top, left, h - bottom)), "right": upright((w - right, top, w, h - bottom)),
+        "corners": {"tl": rgba.crop((0, 0, left, top)), "tr": rgba.crop((w - right, 0, w, top)),
+                    "bl": rgba.crop((0, h - bottom, left, h)), "br": rgba.crop((w - right, h - bottom, w, h))},
+    }
+
+
+def _tile_to(image, width, height, offset=0):
+    """IMAGE repeated to cover WIDTH by HEIGHT, from its top left, shifted OFFSET pixels left."""
+    out = Image.new(image.mode, (width, height))
+    for y in range(0, height, image.height):
+        for x in range(-(offset % image.width), width, image.width):
+            out.paste(image, (x, y))
+    return out
+
+
+def plank_board(pieces, width, height, scale, plank=18, phase=17):
+    """The pack's board at WIDTH by HEIGHT pixels (SCALE pixels to a GUI pixel), laid as planks PLANK GUI pixels
+    tall: each a strip of the painted board's clean band (panel_pieces), taken from a different height and made to
+    repeat left to right (canvas.seamless_x), started at a different place along it, with a fine dark joint along its
+    foot. A board tiled whole shows its repeat as a seam and the same knots in a grid; planks hide both, and are what
+    a board of oak planks is. The joints fall PHASE GUI pixels down and every PLANK after, on the rows the game cuts a
+    chest's screen at (it draws rows 0 to 17 + 18 per row of slots, then the player's part from 126), so the cut
+    always lands on a joint."""
+    from art import canvas
+    band = pieces["board"]
+    k = scale / pieces["texel"]
+    if abs(k - 1) > 0.01:
+        band = band.resize((max(8, round(band.width * k)), max(8, round(band.height * k))), Image.LANCZOS)
+    tall = max(4, round(plank * scale))
+    joint = max(1, round(scale / 2))
+    out = Image.new("RGB", (width, height))
+    strips = {}
+    first = round(phase * scale) - tall
+    for n, y in enumerate(range(first, height, tall)):
+        top = (n * 7919) % max(1, band.height - tall) if band.height > tall else 0
+        if top not in strips:
+            piece = band.crop((0, top, band.width, min(band.height, top + tall)))
+            strips[top] = canvas.seamless_x(piece.resize((piece.width, tall), Image.LANCZOS)
+                                            if piece.height < tall else piece)
+        out.paste(_tile_to(strips[top], width, tall, offset=(n * 4271) % strips[top].width), (0, y))
+    rgb = np.asarray(out, dtype=np.float64).copy()
+    for y in range(first + tall, height + tall, tall):
+        rgb[max(0, y - joint):max(0, min(height, y))] *= 0.5
+        rgb[max(0, y - 2 * joint):max(0, min(height, y - joint))] *= 0.85
+    return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+
+
+def draw_frame(out, box, pieces, thickness, outside=False):
+    """The pack's frame drawn on OUT round BOX (left, top, right, bottom, in OUT's pixels): its corners once and its
+    strips repeated along each side, every piece scaled by one factor (never squashed), so its widest side is
+    THICKNESS pixels. With OUTSIDE, the frame surrounds the box (a window's bezel) instead of lining it."""
+    sides = pieces["sides"]
+    k = thickness / max(sides.values())
+    l, r, t, b = (max(1, round(sides[s] * k)) for s in ("left", "right", "top", "bottom"))
+    x0, y0, x1, y1 = box
+    if outside:
+        x0, y0, x1, y1 = x0 - l, y0 - t, x1 + r, y1 + b
+    def run(piece, length, along_x, across):
+        size = (max(1, round(piece.width * k)), across) if along_x else (across, max(1, round(piece.height * k)))
+        scaled = piece.resize(size, Image.LANCZOS)
+        return _tile_to(scaled, length, across) if along_x else _tile_to(scaled, across, length)
+    if x1 - x0 > l + r:
+        out.paste(run(pieces["top"], x1 - x0 - l - r, True, t), (x0 + l, y0))
+        out.paste(run(pieces["bottom"], x1 - x0 - l - r, True, b), (x0 + l, y1 - b))
+    if y1 - y0 > t + b:
+        out.paste(run(pieces["left"], y1 - y0 - t - b, False, l), (x0, y0 + t))
+        out.paste(run(pieces["right"], y1 - y0 - t - b, False, r), (x1 - r, y0 + t))
+    for name, size, at in (("tl", (l, t), (x0, y0)), ("tr", (r, t), (x1 - r, y0)),
+                           ("bl", (l, b), (x0, y1 - b)), ("br", (r, b), (x1 - r, y1 - b))):
+        corner = pieces["corners"][name].convert("RGBA").resize(size, Image.LANCZOS)
+        out.paste(corner.convert("RGB"), at, corner.getchannel("A"))
+
+
+INLAY = ((0.0, (24, 14, 10)), (0.22, (58, 36, 24)), (0.55, (128, 86, 42)), (1.0, (250, 222, 160)))
+
+
+def _inlay_colour(lum):
+    """A colour from the pack's inlay ramp, dark walnut through dark brass to bright brass, for game greys 0 to 1."""
+    stops = np.array([s for s, _ in INLAY])
+    colours = np.array([c for _, c in INLAY], dtype=np.float64)
+    return np.stack([np.interp(lum, stops, colours[:, c]) for c in range(3)], axis=-1)
+
+
+def screen_marks(game, slots, frame):
+    """The marks the game draws on a screen's panel (arrows, flames, bars, text boxes), as a mask at the game's size:
+    texels inside the panel's FRAME-texel border unlike its panel colour, outside its slots and black windows and a
+    texel round them."""
+    rgba = np.asarray(game.convert("RGBA")).astype(np.int16)
+    opaque = rgba[..., 3] == 255
+    outside = opaque.copy()
+    for x0, y0, x1, y1 in slots:
+        outside[y0:y1, x0:x1] = False
+    colours, counts = np.unique(rgba[outside][:, :3], axis=0, return_counts=True)
+    panel = colours[int(np.argmax(counts))]
+    inside = opaque.copy()
+    padded = np.pad(opaque, frame, constant_values=False)
+    h, w = opaque.shape
+    for dy in (-frame, 0, frame):
+        for dx in (-frame, 0, frame):
+            inside &= padded[frame + dy:frame + dy + h, frame + dx:frame + dx + w]
+    marks = inside & (np.abs(rgba[..., :3] - panel).sum(-1) > 12)
+    taken = np.zeros_like(marks)
+    for x0, y0, x1, y1 in slots:
+        taken[max(0, y0 - 1):y1 + 1, max(0, x0 - 1):x1 + 1] = True
+    window = black_windows(game)
+    grown = window.copy()
+    grown[1:] |= window[:-1]; grown[:-1] |= window[1:]; grown[:, 1:] |= window[:, :-1]; grown[:, :-1] |= window[:, 1:]
+    return marks & ~taken & ~grown, panel
+
+
+def compose_screen(game, pieces, size, socket, frame=6.5, bezel=2.5):
+    """A screen built from the pack's own pieces on the game's exact layout (the interface pilot, Dec 25): the
+    painted board (panel_pieces) fills the panel, the painted copper frame lines its edge FRAME GUI pixels wide,
+    (its widest side), each black window keeps its size inside a BEZEL-pixel frame, the game's marks are inlaid in the pack's walnut and
+    brass (screen_marks, INLAY) with their outlines smoothed, and every slot gets the pack's painted socket
+    (lock_screen). SIZE is the pack's pixels per 16 game pixels. Painting a screen whole cannot hold the game's
+    geometry to a pixel; this does, on every screen alike."""
+    scale = size / 16
+    width, height = round(game.width * scale), round(game.height * scale)
+    alpha = game.convert("RGBA").getchannel("A")
+    bbox = alpha.point(lambda a: 255 if a > 0 else 0).getbbox()
+    out = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    if bbox is None:
+        return out
+    box = tuple(round(v * scale) for v in bbox)
+    out.paste(plank_board(pieces, box[2] - box[0], box[3] - box[1], scale), box[:2])
+    slots = find_slots(game)
+    marks, panel = screen_marks(game, slots, int(np.ceil(frame)))
+    if marks.any():
+        g = np.asarray(game.convert("RGB"), dtype=np.float64).mean(-1) / 255
+        colour = _inlay_colour(g)
+        big = np.asarray(Image.fromarray(colour.astype(np.uint8), "RGB").resize((width, height), Image.NEAREST),
+                         dtype=np.float64)
+        soft = Image.fromarray((marks * 255).astype(np.uint8)).resize((width, height), Image.BILINEAR)
+        soft = soft.filter(ImageFilter.GaussianBlur(max(0.5, scale / 3)))
+        mask = np.asarray(soft) >= 128
+        base = np.asarray(out, dtype=np.float64)
+        lum = base[..., :3].mean(-1, keepdims=True)
+        blurred = np.asarray(Image.fromarray(np.clip(lum[..., 0], 0, 255).astype(np.uint8))
+                             .filter(ImageFilter.GaussianBlur(scale * 2)), dtype=np.float64)[..., None]
+        grain = np.clip(lum / np.maximum(blurred, 1), 0.8, 1.2)
+        base[mask, :3] = np.clip(big * grain, 0, 255)[mask]
+        out = Image.fromarray(base.astype(np.uint8), "RGBA")
+    draw_frame(out, box, pieces, max(2, round(frame * scale)))
+    window = black_windows(game)
+    if window.any():
+        ys, xs = np.nonzero(window)
+        wbox = tuple(round(v * scale) for v in (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+        draw_frame(out, wbox, pieces, max(2, round(bezel * scale)), outside=True)
+    out = lock_screen(out, game, socket, slots)
+    rgba = np.asarray(out).copy()
+    rgba[..., 3] = np.asarray(alpha.resize((width, height), Image.NEAREST))
+    return Image.fromarray(rgba, "RGBA")
+
+
+def atlas_drops(sizes):
+    """The sprites the game's atlas stitcher would silently leave out, from SIZES ({name: (width, height)}): a copy of
+    Minecraft 1.21.1's Stitcher. Sprites are placed tallest first (then widest, then by name); when none of the
+    regions so far has room, the atlas grows to the next power of two, rightward or downward by its rule, and a
+    downward strip is only as wide as the atlas so far. A sprite wider than that strip is dropped without a word, and the game then
+    draws its missing-texture check in its place. The pack's 4x hotbar (728 by 88) met exactly that in the pilot
+    (Dec 25), after Curios's 256-pixel panel and the 96-pixel selection frame had set the atlas 352 wide."""
+    def pow2(v):  # Mth.smallestEncompassingPowerOfTwo
+        return 0 if v <= 0 else 1 << (v - 1).bit_length()
+
+    class Region:
+        def __init__(self, x, y, w, h):
+            self.x, self.y, self.w, self.h, self.holder, self.subs = x, y, w, h, None, None
+
+        def add(self, name, w, h):
+            if self.holder is not None or w > self.w or h > self.h:
+                return False
+            if w == self.w and h == self.h:
+                self.holder = name
+                return True
+            if self.subs is None:
+                self.subs = [Region(self.x, self.y, w, h)]
+                k, l = self.w - w, self.h - h
+                if l > 0 and k > 0:
+                    if max(self.h, k) >= max(self.w, l):
+                        self.subs += [Region(self.x, self.y + h, w, l), Region(self.x + w, self.y, k, self.h)]
+                    else:
+                        self.subs += [Region(self.x + w, self.y, k, h), Region(self.x, self.y + h, self.w, l)]
+                elif k == 0:
+                    self.subs.append(Region(self.x, self.y + h, w, l))
+                elif l == 0:
+                    self.subs.append(Region(self.x + w, self.y, k, h))
+            return any(sub.add(name, w, h) for sub in self.subs)
+
+    storage, width, height, dropped = [], 0, 0, []
+    limit = 16384
+    for name, (w, h) in sorted(sizes.items(), key=lambda item: (-item[1][1], -item[1][0], item[0])):
+        if any(region.add(name, w, h) for region in storage):
+            continue
+        i, j, k, l = pow2(width), pow2(height), pow2(width + w), pow2(height + h)
+        wide, tall = k <= limit, l <= limit
+        if not wide and not tall:
+            dropped.append(name)
+            continue
+        grow_x, grow_y = wide and i != k, tall and j != l
+        rightward = grow_x if grow_x != grow_y else wide and i <= j
+        if rightward:  # the new region runs to the next power of two, the atlas's full height
+            if height == 0:
+                height = l
+            region = Region(width, 0, k - width, height)
+            width = k
+        else:  # or down, only as wide as the atlas so far
+            region = Region(0, height, width, l - height)
+            height = l
+        if not region.add(name, w, h):
+            dropped.append(name)
+        storage.append(region)
+    return dropped
