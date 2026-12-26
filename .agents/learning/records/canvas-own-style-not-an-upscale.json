@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "canvas-own-style-not-an-upscale",
+  "scope": "coppermine",
+  "kind": "preference",
+  "status": "accepted",
+  "title": "Copper & Canvas is its own visual style, not an upscale of the game's art",
+  "trigger": "style upscale vanilla look Copper Canvas visual direction reference pack",
+  "guidance": "The owner wants a distinct style that stays true to the game's spirit, not the game's textures enlarged. Other packs (PureBDcraft) are studied locally for effects, light and animation methods only, never copied or sent to a model.",
+  "evidence": [
+    {
+      "kind": "user_instruction",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/504",
+      "note": "Owner to Claude, Dec 25, during the glow trial; paraphrased."
+    }
+  ],
+  "recheck": "A later owner decision on the pack's direction.",
+  "tags": [
+    "copper-canvas",
+    "style",
+    "preference",
+    "owner",
+    "purebdcraft"
+  ],
+  "recorded_on": "2026-12-26"
+}

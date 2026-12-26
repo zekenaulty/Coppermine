@@ -29,6 +29,8 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 
 Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
 
+**Something in the pack looks wrong?** Start from the symptom in [references/copper-canvas-routes.md](references/copper-canvas-routes.md) before repainting. It covers a checker, magenta, a haze, a seam or a repeat, a mismatched ore, an unreadable label, a widget, another mod's screen, or a McBotty step that won't work. Each route gives the check that tells whether it applies, the tool, the evidence and when to stop. Most of the pack's tools and notes are still on the pack branch (#516); the routes say how to read them from main.
+
 ## Find the right collection
 
 Search connected Google Drive for the **Copperline Assets** folder and list its children. Match the date, inspect archive contents and compare hashes before choosing a source. Keep private URLs, asset IDs and collection files out of this public repository. If Drive is unavailable, use the matching local copy or the dated [Workshop exports](../../../art-and-assets/README.md) and state which inputs are missing.

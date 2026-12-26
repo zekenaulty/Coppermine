@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "canvas-gui-checker-check-atlas-first",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "A GUI sprite shown as the missing-texture checker was dropped from the atlas, not badly painted",
+  "trigger": "checker missing texture hotbar GUI sprite atlas 728 Copper Canvas widget purple black",
+  "guidance": "When a GUI sprite draws the purple-and-black checker while items still render, check whether the GUI atlas kept it before repainting: the build's 'GUI atlas:' line (guides.atlas_drops replays the stitcher) or an F3+S dump. In 1.21.1 a 728-wide 4x hotbar was left out because the atlas had grown 512 wide first; a clear 1024x512 anchor sprite stitched first (ATLAS_ANCHOR) fixed it. Keep the failing and passing replay and recheck in game.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/commit/53607da1",
+      "note": "Test 12: hotbar drawn after the anchor, McBotty frames on #504."
+    },
+    {
+      "kind": "source_review",
+      "reference": "https://github.com/zekenaulty/Coppermine/blob/efb60103/art-and-assets/copper-canvas/notes/interface.md#how-copper--canvas-does-it",
+      "revision": "efb60103",
+      "note": "The stitcher replay and the anchor."
+    }
+  ],
+  "recheck": "A different game version or a change to the stitcher's packing order can make the anchor unneeded or too small; rerun atlas_drops without it.",
+  "tags": [
+    "copper-canvas",
+    "gui",
+    "atlas",
+    "checker",
+    "missing-texture",
+    "hotbar",
+    "sprite"
+  ],
+  "recorded_on": "2026-12-26"
+}
