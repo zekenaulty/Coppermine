@@ -2,7 +2,7 @@
 
 Reviewed at [faf8c90b](https://github.com/zekenaulty/Coppermine/tree/faf8c90b5eb44a231a81896c856ff6890c1be552). **Check permissions after travel first.** A linked forge can keep working without a fresh claim check in its world. The linked worker can also keep its portable refinery running while separated. The fastest improvement for new players is to explain the second Omni-Tool.
 
-This page traces the server, menus and authored guidance. Verification below names the exact historical demonstration or assertion. No new client playthrough or restart is claimed for companions. Route the proposed tests through [Deep Cloud’s checklist](https://github.com/zekenaulty/Coppermine/issues/414).
+This page traces the server, menus and authored guidance. Verification below names the exact historical demonstration or assertion. The C1 follow-ups document the later live checks. Route the proposed tests through [Deep Cloud’s checklist](https://github.com/zekenaulty/Coppermine/issues/414).
 
 ## From a shared barrel to a personal worker
 
@@ -41,7 +41,7 @@ This page traces the server, menus and authored guidance. Verification below nam
 
 ### C1 · Recheck forge authority after a dimension change
 
-**Follow-up · [#604](https://github.com/zekenaulty/Coppermine/pull/604)** — [In-game claim change](../evidence/priority-repairs-414/README.md#c1--remote-forge-permissions) and [regression coverage](../../coppermine/src/testmod/java/dev/zythis/coppermine/CompanionWorkGameTests.java) supersede the original C1 assessment below. C2 and C3 remain separate.
+**Follow-up · [#604](https://github.com/zekenaulty/Coppermine/pull/604)** — [In-game claim change](../evidence/priority-repairs-414/README.md#c1--remote-forge-permissions) and [regression coverage](../../coppermine/src/testmod/java/dev/zythis/coppermine/CompanionWorkGameTests.java) supersede the original C1 assessment below. In the [two-player follow-up](../evidence/two-player-414/README.md#companion-claim-change), an unrelated player kept the worksite loaded and claimed it through their own client. The worker released the link without another cut. Unclaiming left it idle until the operator linked it again. C2 and C3 remain separate.
 
 **P1 · Confirmed defect · M · Deep Cloud and FTB Chunks · No owner decision for the permission check.**
 

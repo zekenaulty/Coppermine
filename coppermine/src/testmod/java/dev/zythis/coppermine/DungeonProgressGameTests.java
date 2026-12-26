@@ -1,11 +1,20 @@
 package dev.zythis.coppermine;
 
 import com.mojang.authlib.GameProfile;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -55,6 +64,36 @@ public final class DungeonProgressGameTests {
         h.assertTrue(Copperline.has(player, DungeonProgress.ENTERED) && Copperline.has(player, DungeonProgress.SIGNAL)
             && Copperline.has(player, DungeonProgress.CONQUERED), "actual callbacks did not award witnessed quest facts");
         h.assertTrue(IntegrationPlan.Mastery.earned(player) == 0, "dungeon notes bypassed workshop mastery");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void eachWitnessGetsOneConquestNoticeBeforeAnyoneOpensTheCache(GameTestHelper h) {
+        class Witness extends ServerPlayer {
+            final List<String> messages = new ArrayList<>();
+
+            Witness(String name) {
+                super(h.getLevel().getServer(), h.getLevel(), new GameProfile(UUID.randomUUID(), name), ClientInformation.createDefault());
+                connection = new ServerGamePacketListenerImpl(server, new Connection(PacketFlow.SERVERBOUND), this,
+                    CommonListenerCookie.createInitial(getGameProfile(), false));
+            }
+
+            @Override public void sendSystemMessage(Component message) { messages.add(message.getString()); }
+        }
+
+        var seal = h.absolutePos(new BlockPos(4, 1, 4));
+        var witnesses = List.of(new Witness("PumpScout"), new Witness("PumpSurveyor"));
+        for (int pulse = 0; pulse < 3; pulse++) {
+            for (var player : witnesses) DungeonProgress.conquered(player, seal, "Tide Pump");
+        }
+        for (var player : witnesses) {
+            var notices = player.messages.stream().filter(text -> text.contains("Tide Pump")).toList();
+            h.assertTrue(notices.size() == 1 && notices.getFirst().contains("conquered")
+                && notices.getFirst().contains("Open the cache") && !notices.getFirst().contains("shared"),
+                player.getScoreboardName() + " received unexpected conquest notices " + player.messages);
+            h.assertTrue(player.getInventory().isEmpty() && player.totalExperience == 0,
+                "conquest notice granted items or experience before cache use");
+        }
         h.succeed();
     }
 
