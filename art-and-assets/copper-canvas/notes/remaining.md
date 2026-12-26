@@ -22,7 +22,7 @@ the coverage audit counts these 122 as kept, apart from replacements and outstan
 
 ## 2. The owner's call, no paint
 
-- **Create's other 28 GUI sheets:** Zeke approved extending the three-sheet pilot (Dec 26); in progress.
+- **Create's other 28 GUI sheets:** done on Dec 26 (interface.md, "The rest of Create"). 18 are built like the pilot, the advancement tile is drawn from the pack's painting, and 9 are left as Create drew them: its loose-sprite sheets, the hologram overlay and the brand marks. Zeke can ask for retints of the sprite sheets.
 - **The title logo** (6 title files): keep the game's, or one in the pack's style (Phase 5).
 - **The book's parchment** (Phase 5, one paint request).
 

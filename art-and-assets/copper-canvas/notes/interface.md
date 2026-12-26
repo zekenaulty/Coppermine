@@ -465,7 +465,41 @@ Create's panels, slots and recesses well. Two fixes made it work:
 - Create's grey or brass title plate would become sunken walnut, and Create's dark title would vanish into it.
   `light_band` turns the plate into the panel's grey first, so it becomes oak and the title reads.
 
-The other 28 Create sheets keep Create's look until the owner judges the pilot.
+**The rest of Create (Dec 26).** Zeke decided on #504 to extend the pilot. Of Create's other 28 sheets:
+- **Built like the pilot (18):** assemble, clipboard, computer, curiosities and curiosities_2, display_link,
+  factory_gauge, filters_2, frogport_and_mailbox, requester, schedule and schedule_2, schematics and schematics_2,
+  sequencer, stock_keeper, stock_keeper_categories, threshold_switch.
+- **Drawn from the pack's painting (1):** `advancements` is Create's dripstone cut brick, texel for texel, as the
+  game's advancement tabs are blocks. The pack's painting of that block takes its place (`CREATE_TWINS`).
+- **Left as Create drew them (9):** the sheets of loose sprites, and the brand marks.
+  - Sprite sheets: `icons`, `widgets`, `value_settings`, `jei/widgets` and `trainmap_sprite_sheet`. The builder
+    frames a lone arrow or shadow as if it were a panel (tried on JEI's widgets), and it leaves smaller marks as
+    drawn anyway.
+  - `overlay`: the schematic hologram's checker.
+  - Brand marks: `logo`, and the CurseForge and Modrinth icons.
+
+Three fixes made the 18 work:
+- **Cream fields stay paper.** Create's cream text fields (248, 248, 236) and its clipboard paper turned walnut, but
+  Create writes dark text on them. `paper_fields` finds texels with every channel at least 225 (Create's grey is
+  198), and `compose_screen`'s `paper` mask pales the board under them into the station kit's paper. The game's
+  own screens pass no mask.
+- **Patterned title bands turn light.** The postbox's blue band sits under a tab standing above the panel and varies
+  by 4.9 across, so `light_band` passed it over and the postbox's dark title nearly vanished in game. It now looks
+  below a tab for the outline and takes a plate as plain up to a spread of 6.
+- **A part that is all slots** no longer crashes the ground finder.
+
+**Checked in game** with `create_screens.py` (new) on Test 26: the clipboard, schedule, package filter, schematic
+table, schematicannon, sequenced gearshift, threshold switch, redstone requester, frogport, postboxes and elevator
+contact. Their titles and labels read; the postbox's title reads after the band fix. Frames are in
+[docs/evidence/504-create](../../../docs/evidence/504-create).
+
+**Not reached:** the linked controller, the stock ticker and keeper, the factory gauge and the display link need a
+network, a target or a seated keeper first. `computer` needs ComputerCraft, and `assemble` a train station. These
+are built but unchecked in game.
+
+**Seen in passing:** Create crashed meshing a brass table cloth left at another scenario's site
+(`TableClothModel.getCorner`, under Sodium). The pack ships no table-cloth models, only their PNGs, as Test 25 did.
+Placing cloths at a clean spot, then blocks beside, above and in place of them, didn't crash it again.
 
 **Checked in game** with `mods_gallery.py` (new) on the canvas client, using a copy of Test 19 with Phase 4:
 - **JEI's overlay:** the page buttons, search field, config button and bookmark buttons are in the pack's style.
