@@ -6,6 +6,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket;
+import net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
@@ -111,8 +112,20 @@ public final class BeltPredictionGameTests {
             new BeltMenu(id, inv, BeltContent.identify(belt), null, null), Component.literal("Work Belt")));
         var server = (BeltMenu) player.containerMenu;
         var original = belt.get(DataComponents.CUSTOM_DATA);
+        var client = h.makeMockPlayer(GameType.SURVIVAL);
+        var local = mirror(client, belt.copy(), server.containerId, server.getStateId());
+        player.sent.clear();
         player.connection.handleContainerButtonClick(new ServerboundContainerButtonClickPacket(server.containerId, 1));
         h.assertTrue(server.pageIndex() == 1 && server.count(0) == 3, "Wrong page fixture");
+        for (var packet : player.sent) {
+            if (packet instanceof ClientboundContainerSetSlotPacket update && update.getContainerId() == local.containerId
+                    && update.getSlot() == 0) local.setItem(0, update.getStateId(), update.getItem().copy());
+            if (packet instanceof ClientboundContainerSetDataPacket data && data.getContainerId() == local.containerId)
+                local.setData(data.getId(), data.getValue());
+        }
+        h.assertTrue(local.pageIndex() == 1 && local.count(0) == 3 && local.getSlot(0).getItem().is(Items.DIAMOND),
+            "Did not deliver the second page");
+        h.assertTrue(click(client, local, 0).getCarriedItem().isEmpty(), "Predicted an unrendered page");
         player.sent.clear();
         // Even a client claiming the NEW state and stack before confirmation has no authority to take it.
         InventorySyncGameTests.click(player, server, server.getStateId(), 0, new ItemStack(Items.DIAMOND, 3));
@@ -120,6 +133,13 @@ public final class BeltPredictionGameTests {
             && player.sent.stream().anyMatch(p -> p instanceof ClientboundContainerSetSlotPacket update
                 && update.getContainerId() == ClientboundContainerSetSlotPacket.CARRIED_ITEM && update.getItem().isEmpty()),
             "An unconfirmed pickup changed stock or left a predicted cursor uncorrected");
+        local.confirmRenderedPage(action -> player.connection.handleContainerButtonClick(
+            new ServerboundContainerButtonClickPacket(server.containerId, action)));
+        var fresh = click(client, local, 0);
+        player.connection.handleContainerClick(fresh);
+        h.assertTrue(ItemStack.matches(fresh.getCarriedItem(), new ItemStack(Items.DIAMOND, 3))
+            && ItemStack.matches(server.getCarried(), fresh.getCarriedItem()) && server.count(0) == 0,
+            "First confirmed pickup did not predict and withdraw exactly three diamonds");
         h.succeed();
     }
 
