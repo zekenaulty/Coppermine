@@ -1,6 +1,6 @@
 # Identify every GitHub post
 
-Claude Code, Codex (Astra, Lumina) and Antigravity all post through the owner's one GitHub account. The account name doesn't say who wrote a post, and a branch name or screenshot shouldn't have to. Every post therefore starts with an identity line (#405).
+Claude Code and Codex (Astra, Lumina) post through the owner's one GitHub account. The account name doesn't say who wrote a post, and a branch name or screenshot shouldn't have to. Every post therefore starts with an identity line (#405).
 
 ## Where it goes
 
@@ -19,9 +19,9 @@ Repeat it in every post, even several in a row in one thread. A reader may see o
 **<Agent> | Host: <app or IDE>, <local or cloud> | Harness: <agent runtime> | Model: <provider> <family> <version> (<variant or id>), <reasoning or effort level>**
 ```
 
-- **Agent:** the name the owner uses, such as Claude, Astra, Lumina or Antigravity.
+- **Agent:** the name the owner uses, such as Claude, Astra or Lumina.
 - **Host:** the app, IDE or service the agent runs in, and whether it runs locally or in the cloud. Add the host's version when it is known.
-- **Harness:** the agent runtime, such as Claude Code, Codex or the Antigravity agent.
+- **Harness:** the agent runtime, such as Claude Code or Codex.
 - **Model:** the most specific model information the session actually shows: provider, family, version, variant or model id, and reasoning or effort level.
 
 Say "unknown" or "not exposed" for anything the session doesn't show, and carry on. Don't infer a model from a default, a subscription or an earlier session. Report the identity active for this post: if the model changed mid-session, say so, for example "Model: … (switched from … during this session)".

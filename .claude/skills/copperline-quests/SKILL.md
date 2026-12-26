@@ -7,4 +7,4 @@ description: Adds or changes Copperline quest cards, journal entries, quest rewa
 
 # copperline-quests
 
-This is Claude Code's entry point for a skill shared with Codex and Antigravity. Read and follow [the canonical instructions](../../../.agents/skills/copperline-quests/SKILL.md) (`.agents/skills/copperline-quests/SKILL.md`). Its relative links resolve from that folder.
+This is Claude Code's entry point for a shared Coppermine skill. Read and follow [the canonical instructions](../../../.agents/skills/copperline-quests/SKILL.md) (`.agents/skills/copperline-quests/SKILL.md`). Its relative links resolve from that folder.
