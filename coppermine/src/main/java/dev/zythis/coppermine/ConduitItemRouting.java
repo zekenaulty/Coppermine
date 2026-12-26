@@ -29,12 +29,18 @@ final class ConduitItemRouting {
     static List<Target> targets(ServerLevel l, BlockPos start, int channel, BlockPos... skip) {
         var result = new ArrayList<Target>();
         for (var r : ConduitRoutes.receivers(l, start, ConduitDomain.ITEM, channel, ConduitTraffic.collect(l, start), skip)) {
-            var h = l.getCapability(Capabilities.ItemHandler.BLOCK, r.pos(), r.port().target);
-            if (h == null) continue;
-            var filter = r.port().insertFilter;
-            result.add(new Target(r.pos(), filter.isDefault() ? h : new Filtered(h, filter), r.port().priority, r.route()));
+            var target = resolve(l, r);
+            if (target != null) result.add(target);
         }
         return result;
+    }
+
+    static Target resolve(ServerLevel level, ConduitRoutes.Receiver receiver) {
+        var port = receiver.port();
+        var h = level.getCapability(Capabilities.ItemHandler.BLOCK, receiver.pos(), port.target);
+        if (h == null) return null;
+        var filter = port.insertFilter;
+        return new Target(receiver.pos(), filter.isDefault() ? h : new Filtered(h, filter), port.priority, receiver.route());
     }
 
     /** An inventory that only accepts what the face's insert filter allows, up to its stock levels. */

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where To Belt fits · Coppermine 483</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ea;color:#162d2e;font:17px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:4vw 3vw}h1,h2{line-height:1.15;letter-spacing:-.03em;margin:.35em 0}
+h1{font:700 clamp(34px,6vw,64px)/1.1 Georgia,serif}h2{font-size:1.5rem}p{max-width:73ch}b{color:#854425}
+small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#854425}
+figure{margin:2.3rem 0;padding-top:1.4rem;border-top:1px solid #c1c6ba}
+.frame{position:relative;margin:1em 0}img{display:block;width:100%}span{position:absolute;border:2px solid #ffdd70;box-shadow:0 0 0 2px #123137}
+i{position:absolute;top:50%;left:-27px;transform:translateY(-50%);background:#ffdd70;color:#132e2e;border:2px solid #123137;border-radius:50%;width:24px;height:24px;text-align:center;font:bold 14px/20px system-ui}
+figcaption{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}figcaption p{margin:0;font-size:15px}b{display:block}
+label{cursor:pointer;font-weight:600}input{accent-color:#114848}input:not(:checked)~figure span{display:none}
+@media print{figure{break-inside:avoid}label,input{display:none}}
+</style>
+<main><small>Coppermine · #483 · McBotty · Survival · JEI</small>
+<h1>Moving inventory to the worn belt</h1>
+<p>Keep <strong>To Belt</strong> beside Sort on the inventory row. The control stays close to the stacks it moves. When the player opens the Belt tab, paging replaces it. Carrying a stack disables it. No new key binding is needed.</p>
+<input id="marks" type="checkbox" checked> <label for="marks">Show callouts on the original captures</label>
+<figure>
+<small>01 &nbsp; / &nbsp; 1280 × 720 · GUI 2</small><h2>Regular inventory</h2>
+<div class="frame"><img src="first-page-hover.webp" alt="Regular inventory with JEI at 1280 × 720 · GUI 2">
+<span aria-hidden="true" style="left:48.28%;top:56.81%;width:7.11%;height:3.47%"><i>1</i></span>
+<span aria-hidden="true" style="left:34.38%;top:76.25%;width:25.78%;height:5.83%"><i>2</i></span>
+<span aria-hidden="true" style="left:68.91%;top:54.44%;width:2.81%;height:5.42%"><i>3</i></span>
+</div>
+<figcaption>
+<p><b>1 &nbsp; To Belt</b>The button sits on the row above its 27 source slots. Sort stays on the right.</p>
+<p><b>2 &nbsp; Hotbar</b>All nine stacks stay put. Only the three rows above this strip feed the belt.</p>
+<p><b>3 &nbsp; Destination</b>The worn belt sits in the Curios column. Its supplies are shown above.</p>
+</figcaption>
+</figure>
+<figure>
+<small>02 &nbsp; / &nbsp; 854 × 480 · GUI 2</small><h2>Placed Project Table</h2>
+<div class="frame"><img src="station-hover.webp" alt="Placed Project Table with JEI at 854 × 480 · GUI 2">
+<span aria-hidden="true" style="left:47.31%;top:60.21%;width:10.66%;height:5.21%"><i>1</i></span>
+<span aria-hidden="true" style="left:26.00%;top:36.67%;width:40.40%;height:23.33%"><i>2</i></span>
+<span aria-hidden="true" style="left:43.09%;top:65.63%;width:4.68%;height:7.92%"><i>3</i></span>
+</div>
+<figcaption>
+<p><b>1 &nbsp; To Belt</b>The button stays beside Sort. The separate Belt tab opens the worn supplies.</p>
+<p><b>2 &nbsp; Table drawer</b>The empty drawer is never a target. The three stone in the grid and button preview stay put.</p>
+<p><b>3 &nbsp; Spare belt</b>The spare stays in its original slot. Six birch logs on the left can move.</p>
+</figcaption>
+</figure>
+<figure>
+<small>03 &nbsp; / &nbsp; 1280 × 720 · GUI 3</small><h2>After a partial transfer</h2>
+<div class="frame"><img src="scale3-compact-after.webp" alt="After a partial transfer with JEI at 1280 × 720 · GUI 3">
+<span aria-hidden="true" style="left:31.09%;top:44.31%;width:43.05%;height:12.36%"><i>1</i></span>
+<span aria-hidden="true" style="left:43.28%;top:65.42%;width:4.69%;height:7.92%"><i>2</i></span>
+<span aria-hidden="true" style="left:74.92%;top:80.00%;width:9.30%;height:7.64%"><i>3</i></span>
+</div>
+<figcaption>
+<p><b>1 &nbsp; Result</b>The message confirms that the remainder stayed in inventory. The button stays accessible.</p>
+<p><b>2 &nbsp; Remainder</b>The spare belt remains. Five birch logs joined the 13 in the worn belt. All 148 items are accounted for.</p>
+<p><b>3 &nbsp; + Belt</b>This separate control handles the cursor stack. To Belt requires an empty cursor.</p>
+</figcaption>
+</figure>
+<small>Astra · Foldsmith &nbsp; / &nbsp; Game revision 2ac4ca83392c</small>
+</main></html>

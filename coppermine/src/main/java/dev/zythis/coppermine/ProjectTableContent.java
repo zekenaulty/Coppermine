@@ -78,7 +78,6 @@ public final class ProjectTableContent {
                 .playToServer(StationExplorer.Request.TYPE,StationExplorer.Request.CODEC,StationExplorer.Request::handle)
                 .playToClient(StationExplorer.Snapshot.TYPE,StationExplorer.Snapshot.CODEC,StationExplorer.Snapshot::handle)
                 .playToClient(DrawerCountsPayload.TYPE,DrawerCountsPayload.CODEC,DrawerCountsPayload::handle)
-                .playToClient(StationNotice.TYPE,StationNotice.CODEC,StationNotice::handle)
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
                 .playToServer(StationChannelsMenu.Label.TYPE,StationChannelsMenu.Label.CODEC,StationChannelsMenu.Label::handle)
@@ -86,7 +85,9 @@ public final class ProjectTableContent {
                 .playToServer(ProjectTableReturnPayload.TYPE,ProjectTableReturnPayload.CODEC,ProjectTableReturnPayload::handle)
                 .playToClient(ProjectTableReturnClosedPayload.TYPE,ProjectTableReturnClosedPayload.CODEC,ProjectTableReturnClosedPayload::handle));
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
+            // #483 adds notice kinds and shifts station menu data slots. Reject older peers before a menu opens.
             event.registrar("2")
+                .playToClient(StationNotice.TYPE,StationNotice.CODEC,StationNotice::handle)
                 .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
                 .playToServer(StationChannelsMenu.Configure.TYPE,StationChannelsMenu.Configure.CODEC,StationChannelsMenu.Configure::handle));
         BLOCKS.register(bus);

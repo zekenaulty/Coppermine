@@ -43,6 +43,14 @@ The crusher accepts items even without a recipe. Create clears those inputs duri
 
 The remote test covers a receiver unloading between paid batches. It does not interrupt a synchronous server transaction. Additional cases for investigation include competing extractors, live facing changes, denied claims, connected crafter products and powered saw output. None of these fixtures adds an adapter.
 
+## World fitting implementation
+
+See [setup and limits](../conduits.md#sending-a-packet-into-the-world) and [the server fixtures](../../coppermine/src/testmod/java/dev/zythis/coppermine/ConduitWorldGameTests.java). The nozzle debits only its opposite staging barrel, after a successful entity join and a second live check. There is no spill receiver in the ordinary route list. The intake offers to existing filtered receivers and pays only for the committed count. The native wheel controller remains the target for crushing. Tests of the physical arm must refuse release if a controller replaces its mouth.
+
+[Survival client evidence](../evidence/world-fittings-239/README.md) shows both installations, the two independent switches and the exact count at each location.
+
+The matrix below records the original criteria and candidate values. The previous native runs do not establish any fitting result.
+
 ## Approved scope for a separate implementation
 
 The [owner approved opt-in, face-specific ejection and collection](https://github.com/zekenaulty/Coppermine/issues/239#issuecomment-7974585558). The [native client checks](../evidence/create-ports-239/README.md) established backpressure and conservation on stock Create endpoints. They did not exercise a world fitting. At [7ec8a9a](https://github.com/zekenaulty/Coppermine/tree/7ec8a9a) the fitting remains a feature assignment. The following names and numerical limits are proposals.
