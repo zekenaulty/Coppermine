@@ -1,6 +1,6 @@
 # Exploring the network from a station
 
-## First native view for [#232](https://github.com/zekenaulty/Coppermine/issues/232)
+## Inspect a branch and edit a channel · [#232](https://github.com/zekenaulty/Coppermine/issues/232)
 
 From **Station → Item sides** on a placed table or refinery, select the tile for a conduit with an open arm connected to the station. Choose **Explore** with an empty cursor. **Back** or Esc returns to the same open menu. Belts and companions have no explorer.
 
@@ -8,8 +8,12 @@ From **Station → Item sides** on a placed table or refinery, select the tile f
 - Pick a block face or use the six world directions, including faces hidden behind other blocks. Gold strips mark physical connections. Use the block arrows or bracket keys to reach an obscured block. The copper outline marks the station exit.
 - On a conduit-to-machine link, cycle the configured rules. **To** and **From** describe flow relative to the machine. The target face can differ from the physical contact. Color and filter summaries describe settings only. A configured rule can be idle or incompatible with the attached block. A plus sign warns that some rules were omitted.
 - Each snapshot follows one physical branch, stops at machines and keeps covers visible. Blocks that need a block entity renderer appear as gray placeholders with their actual block names. Only loaded, player-tracked and permitted positions are eligible. An inaccessible boundary reveals no block details.
-- The viewer requests a refresh every 20 ticks, expires stale data after 60 ticks and keeps one request outstanding. The server revalidates station access on each scan and allows one scan per menu per 10 ticks, four scans per server tick, 32 blocks including the host and up to 24 configured rules per conduit. Each complete packet is under 7 KiB. A partial branch is labeled.
-- This stage has no remote writes, wireless hops, flow telemetry, heat or shaft diagnostics, or third-party adapters. Broader visibility, higher budgets, additional domains and editing remain separate decisions. Native client checks and profiling below remain outstanding.
+- Select a connected machine and its contact face. Cycle **Rule** to an active item or fluid rule. Check the machine coordinates, physical face, target face and rule number. **Edit** appears when you can change that connection. Inspection still works with use permission alone.
+- Choose **To** for insertion or **From** for extraction. Each direction must already be enabled. Use **−** and **+** to compare the proposed channel with the current one. Switching direction resets the proposal. **Apply** saves one changed color and rereads the server settings. **Cancel**, changing the selection or leaving the screen discards the unsent proposal.
+- For example, if the source extracts on yellow and a barrel accepts copper on light blue, change the barrel’s **To** channel to yellow. Check both inventories. The filter still applies and the source, reverse direction and other rules keep their settings.
+- If the view changes, check the refreshed connection and propose the change again. Someone else may have edited a filter, replaced the machine or closed an arm. If a save is unconfirmed, check the current value before retrying. The server rechecks your station session, route, permissions, machine identity and settings on Apply.
+- The viewer requests a refresh every 20 ticks. A view expires after 60 ticks without renewal. The server allows one ordinary scan per menu per 10 ticks and an additional check for a submitted view. Both share a budget of four scans per server tick. Each scan covers up to 32 blocks including the host and 24 configured rules per conduit. Each complete packet is under 7 KiB. A partial branch is labeled.
+- Use the local port controls for new rules, filters, rates, priorities, world fittings and other settings. Navigation beyond the first scene, wireless hops, measured flow and supply diagnostics for machine 33 remain open on #232.
 
 ## Original design and API review
 
