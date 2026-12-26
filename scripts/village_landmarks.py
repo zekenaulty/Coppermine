@@ -1,15 +1,16 @@
-"""Four-stage district study. Geometry is in blocks, north is decreasing Z."""
+"""Offline landmarks compiler. New proposals use author_content.py."""
 import argparse
+from authoring_io import ReviewZip, load, validate
 import gzip
 import hashlib
 import json
 import math
 from collections import deque
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED
 
 import nbtlib as n
-from village_studio import ROOT, cells, changes, encode, record, respond, write_json
+from village_studio import ROOT, cells, changes, encode, record, write_json
 
 FAMILIES = {
     "mill": "Riverside mill. Reference 5: russet roofs, two projecting timber wings above twin exposed waterwheels, a trussed hoist balcony. Add a Copperline ore mill inside the west hall.",
@@ -41,19 +42,10 @@ A long hall runs across the back, a projecting crosswing reaches into the street
 """ + "\n".join(f"{k}: {v}" for k,v in FAMILIES.items())
 
 
-def propose(out):
+def design_schema():
     fields = {k: dict(type="string", enum=v) for k,v in OPTIONS.items()}
     fields.update({k: dict(type="string") for k in ("title", "foundation", "second", "third", "fourth")})
-    schema = record({k: record(fields) for k in FAMILIES})
-    out.mkdir(parents=True)
-    (out / "brief.txt").write_text(BRIEF, encoding="utf-8")
-    result = respond("terra", BRIEF, name="street", schema=schema)
-    write_json(out / "receipt.json", {k: result.get(k) for k in ("id","status","model","usage")})
-    if result["status"] != "completed":
-        raise ValueError("Incomplete proposal")
-    raw, = [p["text"] for i in result["output"] if i["type"] == "message"
-            for p in i["content"] if p["type"] == "output_text"]
-    write_json(out / "street.json", json.loads(raw))
+    return record({k: record(fields) for k in FAMILIES})
 
 
 class Site:
@@ -500,6 +492,7 @@ class Site:
 
 
 def build_street(plan,out):
+    validate(design_schema(), plan)
     if set(plan) != set(FAMILIES):
         raise ValueError("Supply one proposal for each district family")
     for kind, design in plan.items():
@@ -509,7 +502,7 @@ def build_street(plan,out):
             raise ValueError("Only the mill has the reserved ore line")
     out.mkdir(parents=True)
     write_json(out/"street.json",plan)
-    with ZipFile(out/"landmarks.zip","w",ZIP_DEFLATED) as pack:
+    with ReviewZip(out/"landmarks.zip","w",ZIP_DEFLATED) as pack:
         pack.writestr("pack.mcmeta",json.dumps(dict(pack=dict(pack_format=48,description="Copperline | Four ages"))))
         for kind in FAMILIES:
             design=plan[kind]
@@ -537,12 +530,8 @@ def build_street(plan,out):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="action",required=True)
-    sub.add_parser("generate",help="One paid Terra proposal").add_argument("out",type=Path)
     offline=sub.add_parser("build")
     offline.add_argument("plan",type=Path)
     offline.add_argument("out",type=Path)
     args=parser.parse_args()
-    if args.action=="generate":
-        propose(args.out)
-    else:
-        build_street(json.loads(args.plan.read_text()),args.out)
+    build_street(load(args.plan), args.out)

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
+from authoring_io import load, unique_keys
 from underworks.contract import packet
 from underworks.preview import render
 from underworks.proof import compile_room
@@ -18,13 +19,6 @@ def read(path, limit):
     if len(data) > limit:
         raise ValueError(f"{path.name} exceeds {limit} bytes")
     return data.decode("utf-8-sig")
-
-
-def unique_keys(pairs):
-    value = dict(pairs)
-    if len(value) != len(pairs):
-        raise ValueError("Duplicate JSON key")
-    return value
 
 
 def emit(folder, plan, compiled):
@@ -55,20 +49,21 @@ def main(argv=None):
     for kind, title in [("prompt", "Export a self-contained brief and schema for another author"),
                         ("build", "Check a local blueprint and create a fresh review folder"),
                         ("generate", "Spend API usage to author a single candidate and build it")]:
-        sub = commands.add_parser(kind, help=title)
+        sub = commands.add_parser(kind, help=title, allow_abbrev=False)
         if kind == "build":
             sub.add_argument("blueprint", type=Path)
         else:
             sub.add_argument("--brief", required=True, type=Path)
             sub.add_argument("--revise", type=Path, help="Prior blueprint JSON. The brief becomes playtest feedback.")
         if kind == "generate":
+            sub.add_argument("--allow-paid", action="store_true", help="Confirm separately authorized spending")
             sub.add_argument("--model", choices=MODELS, required=True)
             sub.add_argument("--repairs", type=int, choices=[0, 1], default=0,
                              help="Allow one extra call only for a rejected completed draft")
         sub.add_argument("--out", required=True, type=Path, help="New file for prompt, new directory otherwise")
     args = parser.parse_args(argv)
     try:
-        previous = (json.loads(read(args.revise, 32768), object_pairs_hook=unique_keys)
+        previous = (load(args.revise, 32768)
                     if getattr(args, "revise", None) else None)
         if args.command == "prompt":
             text = packet(read(args.brief, 6000), previous)
@@ -77,12 +72,12 @@ def main(argv=None):
                 out.write(text)
             return
         if args.command == "build":
-            plan = json.loads(read(args.blueprint, 32768), object_pairs_hook=unique_keys)
+            plan = load(args.blueprint, 32768)
             compiled = compile_room(plan)
             args.out.mkdir(parents=True, exist_ok=False)
         else:
             plan, compiled = generate(read(args.brief, 6000), args.model, args.repairs, args.out, compile_room,
-                                      previous=previous)
+                                      previous=previous, allow_paid=args.allow_paid)
         draft = emit(args.out, plan, compiled)
         print(f"Review candidate: {plan['title']}\n{args.out.resolve() / 'preview.html'}")
         print(f"After enabling the ZIP in a QA world: /coppermine qa dungeons\n/coppermine qa goto {draft}")

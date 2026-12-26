@@ -1,0 +1,62 @@
+{
+  "parent": "68d31b803f7d89f21439dd004be78c7447443988",
+  "migration": "92d539ec54adf80f3c2bd0548e78f29b0f79a2a0",
+  "rooms": [
+    {
+      "name": "maras_dark_seed_363c60eb",
+      "title": "Mara's Dark Seed",
+      "sha256": "363c60ebd9bc84ae51bce4c7c949e82447943511f7b748f8974a92fe1c4cf00a",
+      "payload_sha256": "b1ec2ec95f2248b7e635cf207fb0f8d5805ea83fbac7a0e2f8a95eae15d2959e",
+      "blueprint_sha256": "9f8751ca9e357374eb5e4f342196a0b5fea1ff6a0decc873b18e8d5117300dad"
+    },
+    {
+      "name": "the_bell_that_calls_a0594f64",
+      "title": "The Bell That Calls",
+      "sha256": "a0594f640113c09c34d9c5f69d467f1dfdd48abac237d520104ae03525ef8617",
+      "payload_sha256": "336f46f1f0f261e9fe8d497fa3fda93e179ff24f5ae60fcafde0fdd33abeab06",
+      "blueprint_sha256": "c8f326fa7aaae39ff1314c134797064b56142ad31f15b3ea033ec1df635a53d5"
+    },
+    {
+      "name": "tideglass_customs_ba415997",
+      "title": "Tideglass Customs",
+      "sha256": "ba4159979c74c038ea1d3bd3a4cef5f042c6f03b8d6fb72fba81c6fc94ded3a7",
+      "payload_sha256": "20365dc1a5b96d6d3c8ac69b1caf42bd0a253bcd37fb7e528166b085e8f6bba0",
+      "blueprint_sha256": "b92024f874a5e03063c4f12aeb55ac1c049bf38b701257b7c18278b4a2a11a71"
+    },
+    {
+      "name": "ivory_nadir_station_5d8fc8eb",
+      "title": "The Nadir Station",
+      "sha256": "5d8fc8eb31a9742ca55860ecefbe3b33a2fe7e6accca419edf8effa493c244ea",
+      "payload_sha256": "d04769f2708666474575a95de453df20d4e451ed718e20e4f84b65e2fb591ff4",
+      "blueprint_sha256": "cfc8cdcac473197994064ac0bb7c545263f8a92dbf1f9406c91af66c479720b0"
+    },
+    {
+      "name": "condemned_lap_68106eda",
+      "title": "The Condemned Lap",
+      "sha256": "68106edadc896e523896a71ecc8b46b3aafdc086a54b95cc049c874216ac4e9d",
+      "payload_sha256": "36889328ac3945163757999f5b897885216ee66cc35ac7a9d79c4fe1a322d6f5",
+      "blueprint_sha256": "64bd0bd740e68bacdd90a45c525d3d594a1edb52a6e080cf1221e69ee077d8c8"
+    },
+    {
+      "name": "the_silent_third_8fdb31b0",
+      "title": "The Silent Third",
+      "sha256": "8fdb31b002f6d202169cf20a5a8c61a92e4544f307f793f94271f45e2c7a654a",
+      "payload_sha256": "ac9525874f70c6562cf7919ddb18022d69585cbcc1ef46efe6a55957ebf583a1",
+      "blueprint_sha256": "06ad3d51400938032da035fe31f74ec3c2de07988af654f537c78cb4ade881f4"
+    },
+    {
+      "name": "tomorrowling_5f4a884b",
+      "title": "Tomorrowling Exchange",
+      "sha256": "5f4a884b63b4e9615cc751fe7401cdf10b0604a0843b44ceff6fbfb3f938b900",
+      "payload_sha256": "a15a6af4886388657cbcc3bbe45cb9611e3cbd3df5c1bc4c53072505714db7af",
+      "blueprint_sha256": "685486efa00af2575bfb12a72b7a24651242f80f61fc5d554539878a1ce921c3"
+    },
+    {
+      "name": "borrowedday_exchange_94feb5ae",
+      "title": "Borrowedday Exchange",
+      "sha256": "94feb5ae85b367ec1c4ad0ed7558876a3f0450f1148982441f2579c3dfee6f51",
+      "payload_sha256": "f5812c3364897d6e657895999c5d1f7da41c471862caf7a80a8878fd27838045",
+      "blueprint_sha256": "8ba0e551920a5e3d0d6d733b3b9940a6003f3eb058412ec3a7300cfab2a5a626"
+    }
+  ]
+}

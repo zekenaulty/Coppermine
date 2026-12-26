@@ -1,10 +1,8 @@
-"""One bounded Astra design pass for six island profiles. No calls in the game."""
+"""Replay the accepted six profiles offline. Use author_content.py for a new candidate."""
 import hashlib
 import json
-import os
-import urllib.request
-from pathlib import Path
-from village_astra import MODEL, DOC, BASE, NoRedirect, ENDPOINT, TEXT, enum, record, write_json
+from authoring_io import accepted, validate
+from village_astra import DOC, BASE, TEXT, enum, record, write_json
 
 OUT=DOC.parent/"islands"
 KINDS=["sky","ocean"]
@@ -26,37 +24,32 @@ Mention an actual village trade and the island's visual approach in a single sho
 Use the revised town design decisions below as continuity. No changes to starter homesteads or caves."""
 
 
+SCHEMA = record({key: PROFILE for key in KEYS})
+
+
+def prompt():
+    prior = accepted(DOC.parent / "revision-2/08_networks.json")
+    return BRIEF + "\n" + json.dumps(prior)
+
+
+def replay():
+    # Both halves are mandatory. No transport, even if both are missing.
+    receipt = accepted(OUT / "islands.receipt.json")
+    designs = accepted(OUT / "islands.json")
+    original = dict(model=receipt["model"], store=False, input=prompt(),
+                    reasoning=dict(effort="xhigh"), max_output_tokens=9000,
+                    text={"format": dict(type="json_schema", name="islands",
+                                         strict=True, schema=SCHEMA)})
+    if (receipt["status"] != "completed" or
+            hashlib.sha256(json.dumps(original).encode()).hexdigest() != receipt["request"]):
+        raise ValueError("Reconcile the reviewed island request and decisions")
+    validate(SCHEMA, designs)
+    return designs
+
+
 def main():
-    OUT.mkdir(exist_ok=True)
-    result=OUT/"islands.json"
-    receipt=OUT/"islands.receipt.json"
-    prior=json.loads((DOC.parent/"revision-2/08_networks.json").read_text())
-    body=dict(model=MODEL,store=False,input=BRIEF+"\n"+json.dumps(prior),reasoning=dict(effort="xhigh"),
-              max_output_tokens=9000,text={"format":dict(type="json_schema",name="islands",strict=True,
-              schema=record({key:PROFILE for key in KEYS}))})
-    data=json.dumps(body).encode()
-    digest=hashlib.sha256(data).hexdigest()
-    if receipt.exists() or result.exists():
-        saved=json.loads(receipt.read_text())
-        if saved["request"]!=digest or saved["status"]!="completed" or not result.exists():
-            raise ValueError("Reconcile previous island submission")
-    else:
-        req=urllib.request.Request(ENDPOINT,data,{"Content-Type":"application/json",
-            "Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
-        info=dict(model=MODEL,reasoning="xhigh",request=digest,status="submitted",limit=9000)
-        write_json(receipt,info)
-        with urllib.request.build_opener(NoRedirect).open(req,timeout=1300) as response:
-            reply=json.load(response)
-        info.update(status=reply["status"],model=reply["model"],usage=reply["usage"])
-        write_json(receipt,info)
-        if info["status"]!="completed" or info["model"]!=MODEL:
-            raise ValueError(info)
-        raw,=[p["text"] for o in reply["output"] if o["type"]=="message" for p in o["content"] if p["type"]=="output_text"]
-        write_json(result,json.loads(raw))
-    designs=json.loads(result.read_text())
-    if set(designs)!=set(KEYS): raise ValueError("Incomplete islands")
-    write_json(BASE.parent.parent/"copperline/astra_islands.json",designs)
-    print([v["name"] for v in designs.values()])
+    write_json(BASE.parent.parent / "copperline/astra_islands.json", replay())
 
 
-if __name__=="__main__": main()
+if __name__ == "__main__":
+    main()

@@ -3,7 +3,7 @@ import argparse
 import json
 import nbtlib as n
 
-from village_astra import BASE, DOC, batches, write_json
+from village_astra import BASE, DOC, batches, run, write_json
 from village_studio import cells, encode, xyz
 from village_citadel import Lot, material, structure
 import village_towns as towns
@@ -274,14 +274,13 @@ def estate(key,d):
     return package(lot.blocks,d,[],width=47,depth=48)
 
 
-def compile_lots(out):
+def compile_lots(out, decisions):
     out.mkdir(parents=True,exist_ok=True)
     designs={}
     for i,(kind,rows) in enumerate(batches(),1):
-        path=DOC/f"{i:02}_{kind}.json"
-        if not path.exists() or kind=="networks":
+        if kind == "networks":
             break
-        choices=json.loads(path.read_text())["designs"]
+        choices = decisions[i-1]["designs"]
         for row in rows:
             key=row["id"]
             d=choices[key]
@@ -346,18 +345,22 @@ def green(style,edge):
     return structure(lot.blocks,45,45)
 
 
-def build():
-    choices=compile_lots(OUTPUT)
+def build(decisions, output, book, layouts):
+    choices=compile_lots(output, decisions)
     if len(choices)!=37:
         raise ValueError("Incomplete lots")
-    regions=json.loads((DOC/"08_networks.json").read_text())["designs"]
+    regions=decisions[-1]["designs"]
+    if len({d["resident"] for d in choices.values()}) != len(choices):
+        raise ValueError("Expected a different resident for each plot")
     for key,plan in regions.items():
+        if {t["role"] for t in plan["towers"].values()} != set(towns.ROLES):
+            raise ValueError(f"{key}: each tower must provide a different service")
         if set(plan["districts"].values())!=set(DISTRICTS):
             raise ValueError("Missing district")
         plan["plots"]=district_sites(plan["districts"])
         if set(plan["plots"])!=set(choices):
             raise ValueError("Incomplete network")
-        (OUTPUT/(key+"_green.nbt")).write_bytes(green(key,plan["edge"]))
+        (output/(key+"_green.nbt")).write_bytes(green(key,plan["edge"]))
         palette=dict(PALETTES[key],forecourt="market")
         parts=towns.catalog(key,palette,plan)
         def local(kind,level,base,design):
@@ -391,16 +394,18 @@ def build():
             people.append(person(" ".join(line.split()[:2]),(x,1,z)))
         template=n.File(dict(DataVersion=n.Int(3955),entities=n.List[n.Compound](people)))
         data=encode(template,blocks,(195,max(y for x,y,z in blocks)+1,195))
-        (OUTPUT/(key+".nbt")).write_bytes(data)
-        write_json(DOC/(key+"_layout.json"),layout)
+        (output/(key+".nbt")).write_bytes(data)
+        write_json(layouts/(key+"_layout.json"),layout)
         print(key,plan["name"],len(blocks),flush=True)
-    write_json(BOOK,dict(plots=choices,regions=regions))
+    write_json(book,dict(plots=choices,regions=regions))
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lots-only",action="store_true")
-    if parser.parse_args().lots_only:
-        print(len(compile_lots(OUTPUT)))
+    args = parser.parse_args()
+    decisions = run(DOC)
+    if args.lots_only:
+        print(len(compile_lots(OUTPUT, decisions)))
     else:
-        build()
+        build(decisions, OUTPUT, BOOK, DOC)
