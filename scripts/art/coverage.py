@@ -1,6 +1,6 @@
 """#504: what a resource pack changes, and what still shows the game's own art, by namespace and category.
 
-python scripts/art/coverage.py --pack ZIP [--compare NAME=ZIP[+ZIP...] ...] --out DIR [--plans DIR]
+python scripts/art/coverage.py --pack ZIP [--compare NAME=ZIP[+ZIP...] ...] --out DIR [--plans DIR] [--keeps JSON]
 
 The game inventory is every texture, font definition and animation of Minecraft 1.21.1 (the client JAR), Create
 (its JAR in the mod cache) and Coppermine (its own resources), in those three namespaces. Each pack is read as the
@@ -15,6 +15,8 @@ Every game file gets a status under each pack:
                      a face kept original, or a catalogued texture the pack builder left out (only for --pack)
   redirected         the file is the game's, but a model or blockstate the pack overrides now names the pack's own
                      texture in its place (a renamed or alternative asset), so the game's art no longer shows there
+  kept               the pack leaves it to the game because the owner keeps the game's art there on purpose
+                     (art-and-assets/copper-canvas/coverage/keeps.json; only for --pack)
   missing            the pack leaves it to the game and nothing plans it
 
 and every pack file with no game counterpart is an extra:
@@ -275,8 +277,22 @@ def redirected(game, tree):
     return found
 
 
-def audit(game, packs, fallbacks=None, later=frozenset()):
-    """Rows for every game texture and font file and every pack file without a game counterpart."""
+def load_keeps(path):
+    """[(compiled pattern, reason)] from a keeps file, or [] when there is none."""
+    path = Path(path)
+    if not path.is_file():
+        return []
+    return [(re.compile(k["match"]), k["reason"]) for k in json.loads(path.read_text(encoding="utf-8"))["keeps"]]
+
+
+def kept(path, keeps):
+    """The reason PATH is kept on purpose, or None."""
+    return next((reason for pattern, reason in keeps if pattern.search(path)), None)
+
+
+def audit(game, packs, fallbacks=None, later=frozenset(), keeps=()):
+    """Rows for every game texture and font file and every pack file without a game counterpart. KEEPS, from
+    load_keeps, turns the pack's missing files the owner keeps on purpose into kept."""
     fallbacks = fallbacks or {}
     rows = []
     game_paths = sorted(p for p in game.files if p.split("/")[2] in ("textures", "font") and not p.endswith(".mcmeta"))
@@ -291,6 +307,8 @@ def audit(game, packs, fallbacks=None, later=frozenset()):
                 if name == "pack":
                     reason = "animated" if row["animated"] else fallbacks.get(resource(path))
                 status = "redirected" if resource(path) in swaps[name] else "fallback" if reason else "missing"
+                if status == "missing" and name == "pack" and kept(path, keeps):
+                    status, reason = "kept", kept(path, keeps)
                 row[name] = status
                 if reason:
                     row[name + "_reason"] = reason
@@ -321,7 +339,7 @@ def audit(game, packs, fallbacks=None, later=frozenset()):
 
 def summary(rows, packs):
     lines = []
-    statuses = ("custom", "redirected", "copy", "fallback", "missing", "unreadable")
+    statuses = ("custom", "redirected", "copy", "fallback", "kept", "missing", "unreadable")
     for name in packs:
         lines.append(f"## {name}\n")
         lines.append("| namespace | category | game files | " + " | ".join(statuses) + " |")
@@ -374,6 +392,8 @@ def main(argv=None):
                         help="another pack, or packs stacked lowest first, to audit the same way")
     parser.add_argument("--plans", default=str(ROOT / "art-and-assets/copper-canvas/plans/full"),
                         help="catalogue plans naming the textures left to the game on purpose")
+    parser.add_argument("--keeps", default=str(ROOT / "art-and-assets/copper-canvas/coverage/keeps.json"),
+                        help="the owner's keeps: game art the pack leaves alone on purpose")
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     game = game_tree()
@@ -384,7 +404,7 @@ def main(argv=None):
         packs[name] = Tree()
         for path in zips.split("+"):
             packs[name].add_pack(path)
-    rows = audit(game, packs, planned_fallbacks(args.plans), later_paths())
+    rows = audit(game, packs, planned_fallbacks(args.plans), later_paths(), load_keeps(args.keeps))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "inventory.json").write_text(json.dumps(rows, indent=0), encoding="utf-8")

@@ -77,6 +77,30 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual((fire["pack_reason"], fire["pack_animation"]), ("animated", "game"))
 
 
+class KeepsTest(unittest.TestCase):
+    def test_a_keep_marks_only_what_the_pack_leaves_to_the_game(self):
+        game = FakeTree({"assets/minecraft/textures/painting/kebab.png": texture(1),
+                         "assets/minecraft/textures/painting/wasteland.png": texture(2),
+                         "assets/minecraft/textures/entity/pig/pig.png": texture(3)})
+        pack = FakeTree({"assets/minecraft/textures/painting/wasteland.png": texture(8, 64)})
+        keeps = coverage.load_keeps(Path(__file__).resolve().parents[2] / "art-and-assets/copper-canvas/coverage/keeps.json")
+        rows = coverage.audit(game, {"pack": pack, "other": FakeTree({})}, keeps=keeps)
+        status = {r["path"].split("/")[-1]: (r["pack"], r.get("pack_reason"), r["other"]) for r in rows}
+        self.assertEqual(status["kebab.png"][:2], ("kept", "paintings: pictures, and repainting changes what they show"))
+        self.assertEqual(status["wasteland.png"][0], "custom")  # a keep never hides art the pack draws
+        self.assertEqual(status["pig.png"][0], "missing")
+        self.assertEqual(status["kebab.png"][2], "missing")  # keeps are the pack's decisions, not a compared pack's
+        self.assertIn("| kept |", coverage.summary(rows, {"pack": None}))
+
+    def test_the_keeps_file_holds_group_one_and_not_the_title_art(self):
+        keeps = coverage.load_keeps(Path(__file__).resolve().parents[2] / "art-and-assets/copper-canvas/coverage/keeps.json")
+        self.assertTrue(coverage.kept("assets/minecraft/textures/gui/sprites/hud/crosshair.png", keeps))
+        self.assertTrue(coverage.kept("assets/coppermine/textures/gui/station/assembly.png", keeps))
+        for still_open in ("assets/minecraft/textures/gui/title/realms.png", "assets/minecraft/textures/misc/vignette.png",
+                           "assets/minecraft/textures/gui/title/minecraft.png"):
+            self.assertIsNone(coverage.kept(still_open, keeps), still_open)
+
+
 class RedirectTest(unittest.TestCase):
     def test_a_model_override_naming_another_texture_redirects_the_game_texture(self):
         game = FakeTree({"assets/minecraft/textures/item/oak_door.png": texture(1),

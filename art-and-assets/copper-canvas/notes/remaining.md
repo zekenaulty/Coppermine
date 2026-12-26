@@ -1,12 +1,15 @@
 # What's left for a complete pack (Dec 26)
 
 Counted with `scripts/art/coverage.py` on Test 25. Of the 4,974 textures Minecraft, Create and Coppermine draw, the
-pack changes 4,174 (4,184 with the metal armour since) and leaves 758 to the game with no plan (Test 21: 4,060 and 866). The face audit lists 20
+pack changes 4,174 (4,184 with the metal armour since), keeps 122 of the game's on purpose (group 1 below) and
+leaves 636 to the game with no plan (Test 21: 4,060 and 866). The face audit lists 20
 suspects (Test 24: 47), each a texel or a 1-pixel rim. Blocks, items, the interface and most mobs are done. What's left falls into three groups.
 
-## 1. Keep on purpose (needs only the owner's nod)
+## 1. Kept on purpose (Zeke's decision, Dec 26)
 
-Recording these would stop the audit calling them missing.
+Recorded in `coverage/keeps.json` ([#504](https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8100566812)):
+the coverage audit counts these 122 as kept, apart from replacements and outstanding work. The title logo's
+`gui/title/realms.png` and the in-game `misc/vignette.png` are not among them.
 
 - **Coppermine's 27 station plates** (`gui/station`): already finished 192 px illustrations, drawn by the mod.
 - **51 paintings:** they're pictures; repainting changes what they show.
@@ -19,7 +22,7 @@ Recording these would stop the audit calling them missing.
 
 ## 2. The owner's call, no paint
 
-- **Create's other 28 GUI sheets** wait for a verdict on the three-sheet pilot (Test 20 onward).
+- **Create's other 28 GUI sheets:** Zeke approved extending the three-sheet pilot (Dec 26); in progress.
 - **The title logo** (6 title files): keep the game's, or one in the pack's style (Phase 5).
 - **The book's parchment** (Phase 5, one paint request).
 
@@ -98,7 +101,6 @@ The paint tool's dry run prices each batch before anything is spent.
 
 ## Questions for the owner
 
-1. Record group 1 as kept on purpose?
-2. Create's pilot: build the other 28 sheets, or leave Create's look?
-3. Which paint batches, and in what order? Coppermine's creatures first is my suggestion: they need only the one
-   materials sheet described above.
+Answered Dec 26 (#504, issuecomment-8100566812): group 1 is kept; Create's other 28 sheets are built like the
+pilot; paint order is Coppermine's eight creatures, then animated textures, the remaining armour, then small
+environmental details, each batch priced privately before any spend. The creatures' quote is with Zeke.
