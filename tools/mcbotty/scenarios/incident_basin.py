@@ -197,6 +197,8 @@ def trial(rig, game, row):
     aim(rig, BASIN)
     require(session.state()["player"]["gamemode"] == "survival" and inventory(session) == slots,
             "wrong gamemode or seeded inventory")
+    status = session.status()
+    require(status["window"]["active"] and not status["screen"].get("present"), "focus the QA client")
     if row["armed"]:
         session.act(label, "key", WATCH, "click")
         session.act("arm", "settle", 5)
@@ -230,14 +232,19 @@ def trial(rig, game, row):
     key = time.monotonic()
     session.act(label, "key", MARK, "click")
     row["key_call_ms"] = elapsed_ms(key)
+    # Only the QA operator samples the HUD. An immediate bridge frame can
+    # precede the server response. Never press the bookmark key a second time.
     session.act("continue", "key", "key.hotbar.9", "click")
+    row["key_to_frame_ms"] = []
+    for suffix in ("mark", "confirm"):
+        time.sleep(.45)
+        status, image = session.bridge.call("GET", "/control/frame", raw=True, timeout=60)
+        require(status == 200 and isinstance(image, bytes) and image.startswith(b"\x89PNG"), "missing HUD frame")
+        (session.bridge.evidence / f"{label}-{suffix}.png").write_bytes(image)
+        row["key_to_frame_ms"].append(elapsed_ms(key))
     session.act("continue", "settle", 3)
     require(session.state()["player"]["selected_slot"] == 8 and not session.screen_class(),
             "gameplay did not continue after marking")
-    frame = time.monotonic()
-    session.frame(label + "-mark")
-    row["png_call_ms"] = elapsed_ms(frame)
-    row["key_to_png_ms"] = elapsed_ms(key)
     session.act("aftermath", "settle", 105)
     row["aftermath_server"] = tick_query(rig)
     row["remaining"], _ = rig.basin()
@@ -245,7 +252,8 @@ def trial(rig, game, row):
     require(not row["remaining"] and any("Test passed" in line for line in loose)
             and inventory(session) == row["collected"], "basin, ground or player changed after collection")
     if row["armed"]:
-        while bundles(game) == prior and elapsed_ms(key) < 20000:
+        deadline = time.monotonic() + 20
+        while bundles(game) == prior and time.monotonic() < deadline:
             time.sleep(.1)
     added = bundles(game) - prior
     require(len(added) == int(row["armed"]), f"expected {int(row['armed'])} new incidents, found {len(added)}")
