@@ -4,6 +4,10 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Local basin incidents (#402)
+
+The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` after a successful hand crank. `MiningBasinProofMixin` observes the two-argument `BasinRecipe.apply` before and after the commit attempt. It does not invoke recipe matching or any simulated application. Create 6.0.10 may roll random outputs while simulating a match. Recipe IDs come from identity checks against a short list of known holders. `BasinOverflowAccess` reads the pinned `BasinBlockEntity.spoutputBuffer` list for pending spout counts. On a Create upgrade verify this field, both injection targets, the typed recipe IDs, crank speed and output accounting with the integrated McBotty scenario. No new dependency, protocol or save format is required.
+
 ## Audited Revision & Provenance
 
 - **Issue & research origin**: [#393](https://github.com/zekenaulty/Coppermine/issues/393), transferring the [original research report](https://github.com/zekenaulty/Coppermine/issues/393#issuecomment-7951964644) (originally audited and probed on `35e413dd`).
