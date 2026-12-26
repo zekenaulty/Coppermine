@@ -46,3 +46,37 @@ The later `receipt STEP` command also handles the case where delivery itself is 
 With a new English-language journal on this build, open it and use Page Down three times. Compare pages 3 and 4 at GUI scale 2. The third page ends in “ordinary use still opens” and the fourth has only “containers.” At [Journal.page](../../../coppermine/src/main/java/dev/zythis/coppermine/Journal.java#L56), the HOW TO READ THE LINE buffer reaches 174 characters including the trailing space. Adding the final eleven-character word and a space exceeds 175. A separate calculation on the source text reproduced the split.
 
 This is a pagination observation. No text loss was demonstrated. If the intended layout is confirmed, exercise the actual English entry through `Journal.content` with a fresh player, check that every word survives and that this entry leaves no one-word continuation. Recheck rendered pages on the client. A character count cannot establish whether a font fits. No journal change or new content rule is included in this trial.
+
+### What the first mesh completed
+
+The player followed JEI back to hand sifting, gathered sand, wood and hay, and used the Project Table to make wheat, planks, sticks and a Fiber Mesh. A multi-slot drag crossed unintended cells. The player corrected the grid manually. Frame 84 shows a valid mesh output. Shift-clicking it in 85 produced the item and two toasts, “Weave your first mesh” and “Chapter completed! The Quarry Works.”
+
+For an independent check, craft the first mesh with a fresh Expert team and compare the chapter toast, individual task states and actual rewards. At this revision all 34 top-level quests in the loaded Expert `chapters/quarryworks.snbt` had `optional: true`, including mesh quest `117A40B5081AAB4F`. In the locked FTB Quests 2101.1.39 JAR, `Quest.isOptionalForProgression` includes optional quests and `Chapter.getRelativeProgressFromChildren` returns 100 when none count toward progression. This explains how the banner can appear with other tasks outstanding. The banner alone establishes neither extra payments nor a progression bypass.
+
+For gameplay QA, first establish what the chapter should communicate. A generator check could flag chapters with zero required tasks for explicit review. A server test could compare first-mesh credit against a second unearned task. Keep the toast itself in the client check. Making all side quests mandatory would change progression.
+
+### Sifting the actual ingredients
+
+The mesh tooltip at 86 explained the main hand, offhand and water requirements. At 94 and 96 the game asked for a horizontal current one block downstream of the source. After extending the channel the player used the mesh at 99. Frames 101 and 102 showed two Quartz Chips and one Clay Dust from four starter sand. The Clay Dust tooltip mentioned crushed gravel without identifying the sand route. Capture both tooltips when investigating discoverability.
+
+The existing [sand-to-seal GameTest](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L133) supplies machines. The [incident pilot](../incident-basin-402/README.md) also supplied a rig. Neither qualifies as obtaining the machinery in Survival. At steps 103–108 the player inspected JEI and identified a Block of Iron in the Mechanical Press recipe. The tooltip offered Hold W to Ponder. Holding W inside a menu is outside the qualified adapter. No game fault can be inferred from that missing input.
+
+## Result and cost
+
+**The player found and obtained the exact ingredients. No Ceramic Seal was made.** At 113 the player rechecked the starter mesh tier after first looking at a higher tier. At 114 the player saw a cobblestone route to one iron nugget per four cobblestone. A Copper Sheet reward at 118 did not supply the press. The player did not establish whether there was a faster machine route and finished before the time limit. This one attempt gives no estimate of success probability. It demonstrates no defect in pressing. The press was never operated in this trial.
+
+The final screenshot and the stopped player's Survival record agreed on two Quartz Chips, one Clay Dust, the mesh, five wheat, two planks, dirt, a Copper Sheet, the Omni-Tool and the journal. No kit, lookup, operator route or paid inference service supplied the materials. The stopped personal quest record had identical completion timestamps for the mesh and chapter. Only two other Quarry Works quests were completed, both later. Keep the unexpected banner as a communication question for gameplay QA.
+
+| Measure | Observed |
+| --- | ---: |
+| First intent through final receipt | 1,997 s |
+| Elapsed host lifetime through final receipt | 2,023 s |
+| Client world clock at first and last requests | 3,073 to 42,276 |
+| Numbered requests, frames and verified releases | 122 each |
+| Time inside recorded actions | 1,227 s |
+| Median / maximum action duration | 7.2 / 45.75 s |
+| Frame bytes for one copy | 57,532,818 |
+
+Action timing includes bridge round trips and software rendering. The session kept a private and a player copy of each PNG. All pairs matched byte for byte. Three requests took over 30 seconds. The third, a drag at 83, returned inside the longer wait. These controls are costly for repeated gathering. Qualify held menu keys on a neutral example, measure dispatch delays and separate machine acquisition from the small press regression before scaling out.
+
+The operator checked input release, disconnect, zero remaining players, successful client and server exits and saved dimensions. The bridge's secondary release hook timed out after acknowledged release. All three loopback ports refused connections. After checking directory identities and the stopped records, the operator removed both marked run roots and verified their absence. Raw logs and frames stayed private.
