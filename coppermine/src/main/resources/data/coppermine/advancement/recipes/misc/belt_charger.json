@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "belt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "coppermine:work_belt"}]}
+    }
+  },
+  "rewards": {"recipes": ["coppermine:belt_charger"]}
+}

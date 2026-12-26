@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class GalleryProgressGameTests {
     private GalleryProgressGameTests() {}
 
-    private static void enter(GameTestHelper h, ServerPlayer p) {
+    static void enter(GameTestHelper h, ServerPlayer p) {
         p.setOnGround(true);
         var pos = p.blockPosition().south(2);
         h.getLevel().setBlockAndUpdate(pos, TieredStorageContent.barrel(StorageTier.COPPER).defaultBlockState());

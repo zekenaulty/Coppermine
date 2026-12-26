@@ -220,7 +220,7 @@ public final class StorageTransfer {
         return LockCode.fromTag(table).unlocksWith(player.getMainHandItem());
     }
 
-    private static boolean tableUnlocked(ServerPlayer player, ProjectTableEntity table) {
+    static boolean tableUnlocked(ServerPlayer player, ProjectTableEntity table) {
         return table.collectComponents().getOrDefault(DataComponents.LOCK, LockCode.NO_LOCK)
             .unlocksWith(player.getMainHandItem());
     }
