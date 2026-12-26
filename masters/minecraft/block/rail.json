@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "0a677fcf3acc72406f8dbfe6ab222e785b0cffe9655673ae8fac1092f6bc5391",
+  "checks": {
+    "dark_intrusion": 0.0347,
+    "grid": 1.99,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e8bcd2ca48474fdea3669469ff2262369a390df0c7064297e470cea817ab428e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/rail from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/rail",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f0341bb08813d95972387a484c65042f065deb7c94c6a6abf99224c08eae59f1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/rail",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/rail.json",
+      "b3e51c275f810de1a89539db3ce698d9d00893222d3689525cf686d9b8403cb2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/rail.json",
+      "f68c89adf2e125f30d667dd918421f1cf7a36099b6d0eb458c8110f70326a4f4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/rail.json",
+      "02f3527c44f376e4da64ebfe5cfc5298ef56d0e59b978ad4bd4e8243a347f89d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/rail.json",
+      "297e642bc66704ab3bb6cee91062cf39941b43e99f0bb60588936a81a9984490"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:58",
+  "sha256": "dce802c828b1fb7dc8e3f46127fae72d32e2037a47e387bb620c79ddd7ae32ca",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/rail",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.158,
+    "dark_intrusion": 0.0002,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "job": "45255de409bdcab063ef6d819e22defe0c5ccb31deac8b777fd42120a71a3cd1",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/red_mushroom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/red_mushroom",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "941487f37812236125ba8a1e9acb21578a7cdeefea758c855bb6628d79c1c907",
+  "resource": "minecraft:block/red_mushroom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/red_mushroom.json",
+      "7b8ffdacc0ea5ae901a98462e93490613169c72c7376eeeeb3a4b6353b571c7c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/red_mushroom.json",
+      "cf9cd5698dfc1c1c27668371bc1743d6f08ce02de558e999baaf0730033461e6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/red_mushroom.json",
+      "ec55df9c7e9c833b535ab496487acfcba915c18e2e6c345b0c876e613292e290"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/red_mushroom.json",
+      "ac3b89037fd598e73f75ced4bafd37f6e99851473a6044bcfe0c18978ad0c769"
+    ]
+  ],
+  "saved": "2026-12-24T14:33:58",
+  "sha256": "a78a08f177b00a1d34c7abce1349b5d97582e5296a6606fcb7b0c2f61e6806a6",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/red_mushroom",
+  "tint": false,
+  "wrap": false
+}

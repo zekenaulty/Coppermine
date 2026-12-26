@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.97,
+    "magenta": 0.0
+  },
+  "job": "bd63a3368b363c9d1aed00cc8252ed64bb180cf2906010a672c18495714d380d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/redstone_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/redstone_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c9fa05e22bbf30c44643223a9796efbb5e0df38a26a4ecbfcea0f93464c08c7a",
+  "resource": "minecraft:block/redstone_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/redstone_ore.json",
+      "0a80017e63d1316badc8a6e70b705abf694e71aa9cde0151adb55a534bc5c486"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/redstone_ore.json",
+      "b2ed2e9fad89a3592ce68a7956e6e5eb118dc8bda93890fb7f169c6a13283c13"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/redstone_ore.json",
+      "76d5b59e3ce6d17916e88042f94c21d5c1bc259f05b7901d2420b1b48d37f514"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/redstone_ore.json",
+      "8b9fa50c254b481ab52a7a0a500461653ad7f1517232175395dbda532ac61f7b"
+    ]
+  ],
+  "saved": "2026-12-24T14:35:34",
+  "sha256": "c292a1b3407ad32cc5414aafad5c8050f60dddbf2985455d30e7d5574991800c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/redstone_ore",
+  "tint": false,
+  "wrap": false
+}

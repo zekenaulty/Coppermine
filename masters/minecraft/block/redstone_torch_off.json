@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "3339db92cd3bf5c621524c9801ce220fdaec2502e51bcf559a2228b13b45a1f5",
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 1.57,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "582911c0fc3810469139c9a173a099e8f2ce9c0a590b5c9ea1b4b085d3f7058f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/redstone_torch_off from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/redstone_torch",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0c55af54389845212136f3423329771a28759dc8eab818a68cd6bac7551c5481",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/redstone_torch_off",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/redstone_torch.json",
+      "a0962f83b3aa2da53e6c24582afe17c060d53762084189c6e08ac77170faa94e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/redstone_torch.json",
+      "634ecdd426aa00d7a2a384f449a5c8867539357beb7a1271928d89bbfc2de3fd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/redstone_torch.json",
+      "57d56df848c1f75ed343f4bc69de92c6adc0dfe06b8517d4483a35e54fde9e2a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/redstone_torch.json",
+      "1b1580049467c67f5107bf1ac87eb2ee0530f6a99c1cb11c857fc08bd80a9ba7"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:05",
+  "sha256": "423f527e830acf23b76ff5897a8c1e4c6ef56e21c74646762e7f5e541834d9d5",
+  "sheet": "minecraft-block-architecture.lighting-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/redstone_torch_off",
+  "tint": false,
+  "wrap": false
+}

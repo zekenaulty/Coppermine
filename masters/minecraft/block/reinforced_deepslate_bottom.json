@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 2.31,
+    "magenta": 0.0
+  },
+  "job": "dc93b679b406c79a7386bbe512b0372639b4014d153de8d87904f51765087289",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/reinforced_deepslate_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/reinforced_deepslate",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "e2b450cd979071712f47d66365390fa19e2b64decaefe87843fbfa85b35b55a7",
+  "resource": "minecraft:block/reinforced_deepslate_bottom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/reinforced_deepslate.json",
+      "fb74361120b4cbf888649440057ff3f2d72ec3133ed653650ead8bc775d4cddd"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/reinforced_deepslate.json",
+      "d9a2df048de15c966210054e40dbc68d2bdd9ecef5cbc4444ca1656cefc1288f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/reinforced_deepslate.json",
+      "ff0f1af886014bf7aacc5e64ab8fc943300f27ece0dc1c3957c0de7b97557231"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/reinforced_deepslate.json",
+      "25257d516885f78708b733738be148404d4790cd9068ff059f739c855007b164"
+    ]
+  ],
+  "saved": "2026-12-24T14:35:36",
+  "sha256": "55563557b78f2d8a5e91228e6da57a2bb3a58ffd02da627928e17a4bbcf1ce66",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/reinforced_deepslate_bottom",
+  "tint": false,
+  "wrap": false
+}

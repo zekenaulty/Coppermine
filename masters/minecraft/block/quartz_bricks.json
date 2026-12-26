@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "job": "974803badf7e1cafaa71f97b5b3149a2c53d6151312ad13cff1c86eb1bccd70e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/quartz_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/quartz_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f86c950bb910052890ee125fe3a0d7f721712bb4685c394d932dbd91f3fdbd7e",
+  "resource": "minecraft:block/quartz_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/quartz_bricks.json",
+      "79716f2bebeca67a0ad36fd630f576e736d983cf10f1ff0ccac4a6e2a69f5c54"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/quartz_bricks.json",
+      "6d19f1962f7a0ad5e5db484966902949c0b13876e091455193bf46e8642e0119"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/quartz_bricks.json",
+      "e95e2e80ef8753282bf7d3d5553880cc60d5ebc9b58c01b7c3ae4c4e89e8defc"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/quartz_bricks.json",
+      "e0030d1a0981a232e43d46eab9f7894d0c1e35a62be1e6413d69ec528376a7a8"
+    ]
+  ],
+  "saved": "2026-12-24T14:32:18",
+  "sha256": "ed278c291f31dab41b62c45b8ecf85cf4043286a998bf9dda8a0bb6424c01f78",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/quartz_bricks",
+  "tint": false,
+  "wrap": false
+}
