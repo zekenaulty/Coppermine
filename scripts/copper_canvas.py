@@ -2635,6 +2635,13 @@ def pack(args):
         for resource, image in sheet_patches.sheets(sources, drawn, sheet_patches.rebuild(master_bytes)).items():
             image.save(out / Sources.entry(resource))
             print(f"mended {resource}: each cell its models sample, from the painting's best-matching patch")
+    if not args.only or any("candle" in t for t in args.only):
+        # The lit candles' wick: the unlit painting's dark texel, as the game draws it lit or not.
+        mended = sheet_patches.wicks(sources, drawn)
+        for resource, image in mended.items():
+            image.save(out / Sources.entry(resource))
+        if mended:
+            print(f"{len(mended)} lit candles take their unlit painting's dark wick")
     if not args.only or any("chest" in t for t in args.only):
         # An open chest shows its lower box's top: the painting's floor is rebuilt dark where it drew it bright.
         floors = chest_interior.floors(sources, drawn, entity_uv.load())

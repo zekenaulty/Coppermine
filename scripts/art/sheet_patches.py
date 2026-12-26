@@ -12,6 +12,9 @@ The cells come from the models' explicit face UVs (Sources.uses), largest first;
 filled fills only its new texels, so faces sharing texels agree. Only the misread paintings are mended: SHEETS names
 them by their master's SHA-256 (its first 16 hex digits), so a repainted sheet keeps its painting. Found by comparing
 every model face with its painting (docs/evidence/504-sheets).
+
+The lit candles' wick is one texel (WICK), dark in the game whether lit or not (the flame is a particle). Most lit
+paintings drew it pale, so each lit candle takes its own colour's unlit painting's wick (wicks).
 """
 import hashlib
 
@@ -25,6 +28,10 @@ SHEETS = {
     "minecraft:block/sea_pickle": "f329f5b42298ad81",
     "minecraft:block/bamboo_stalk": "abbe275ddf1fd2ca",
 }
+CANDLES = ["candle"] + [f"{colour}_candle" for colour in (
+    "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple",
+    "blue", "brown", "green", "red", "black")]
+WICK = (0, 5)  # the wick's texel (x, y) in every candle texture
 MATCH = (0.6, 1.6)  # the most a channel's mean is scaled to meet the game cell's
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 SOLID = 250  # a patch must be opaque everywhere the game's cell is (alpha, after shrinking)
@@ -132,4 +139,22 @@ def sheets(sources, edition, chosen):
         rects = cells(sources.uses(resource.split(":", 1)[0]).get(resource, []), game.shape[1])
         if rects and painting.width % game.shape[1] == 0:
             made[resource] = mend(painting, game, rects)
+    return made
+
+
+def wicks(sources, edition):
+    """{lit candle: image}: each lit candle's painting with its wick texel from the same colour's unlit painting.
+    EDITION maps a resource to the edition's image of it, or None."""
+    made = {}
+    for candle in CANDLES:
+        unlit, lit = (edition(f"minecraft:block/{candle}{state}") for state in ("", "_lit"))
+        if unlit is None or lit is None or unlit.size != lit.size or not sources.has(f"minecraft:block/{candle}_lit"):
+            continue
+        k = lit.width // sources.image(f"minecraft:block/{candle}_lit").width
+        if k < 1:
+            continue
+        box = (WICK[0] * k, WICK[1] * k, (WICK[0] + 1) * k, (WICK[1] + 1) * k)
+        mended = lit.convert("RGBA").copy()
+        mended.paste(unlit.convert("RGBA").crop(box), box[:2])
+        made[f"minecraft:block/{candle}_lit"] = mended
     return made
