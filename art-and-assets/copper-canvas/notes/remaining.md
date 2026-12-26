@@ -47,7 +47,7 @@ The paint tool's dry run prices each batch before anything is spent.
 - **Armour trims:** 72 pattern layers and 8 item overlays. The 15 trim palettes could follow the pack's metals
   without paint, but measured Dec 26 only iron (neutral where the game's runs cool) and gold (more muted) would
   visibly change. Do them with the armour.
-- **Banners and shields:** 86 pattern masks the game dyes; a cloth grain could go on without paint.
+- **Banners and shields:** banners are done without paint (`art/banner_cloth.py`): the base pattern and all 43 masks carry the painted banner cloth's folds, each mask's shape kept texel for texel; checked in the game with McBotty (`scenarios/banner_cloth.py`). Shields' 43 masks wait on a painted `shield_base`.
 - **Small entities:**
   - boats and chest boats (18);
   - arrows (4), the minecart, experience orb, fishing hook, lead knot and armour stand;

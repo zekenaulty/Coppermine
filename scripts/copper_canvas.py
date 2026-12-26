@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import banner_cloth, canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2588,6 +2588,17 @@ def pack(args):
         image.save(target)
         copy_meta(target_name, sources, out)
         written += 1
+    cloth = out / Sources.entry(banner_cloth.CLOTH)
+    if cloth.is_file() and (not args.only or any(t == banner_cloth.CLOTH or t.startswith(banner_cloth.PREFIX)
+                                                  for t in args.only)):
+        # The flag the game shows is the base pattern over banner_base: give it and the masks the painted cloth.
+        for resource, image in banner_cloth.patterns(Image.open(cloth), sources).items():
+            if library.master_path(resource).is_file():
+                continue  # a pattern painted in its own right wins
+            target = out / Sources.entry(resource)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            image.save(target)
+            written += 1
     composed = 0
     for name, count in FRAME_SETS.items():
         first = f"{name}_00"
