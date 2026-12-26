@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 2.46,
+    "magenta": 0.0
+  },
+  "job": "2eb5a309871ac45da2b1d55c80222db3f6df55cae0b908dd5623a38e8cabc4cf",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/polished_blackstone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/polished_blackstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "984f906a223a2b41106f64381bb40601ec56086825af07b801b0e0301c330071",
+  "resource": "minecraft:block/polished_blackstone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/polished_blackstone.json",
+      "92aad9c395c4345f150bff45bed8ee0ecb26a7b04e918cdfb38f4fa9f7b4da26"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/polished_blackstone.json",
+      "8ab7653c8ef05e02916f8cbb526f0cd2fc26bdb6fa0df81b9a0f380d0e769473"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/polished_blackstone.json",
+      "76b206c29c2612eeef1b95aa37b2d8992be85716d8e082fa05ee09f4d825f657"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/polished_blackstone.json",
+      "46702c802acbd0ec40baa18282d9045410c375dff0df94d38566ffb1c29d872f"
+    ]
+  ],
+  "saved": "2026-12-24T14:23:12",
+  "sha256": "84ddc87d7903ca8daf7a3a270606422603bece2c10bf027202e16b6578d277e3",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/polished_blackstone",
+  "tint": false,
+  "wrap": false
+}

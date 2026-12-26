@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.712,
+    "dark_intrusion": 0.0069,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "e7aa30061f9565046d4604ce549eab114ea4f77ed5758e27da9d572a34ec2395",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/orange_tulip from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/orange_tulip",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "786a360de70e6f43b8cee8b03d697ee8a25b7c9a30daaf49f901dda8eb15c3eb",
+  "resource": "minecraft:block/orange_tulip",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/orange_tulip.json",
+      "0d1c4814187a8222b4ed9f99798155692abfe1ef632088861f53edca47ecd2a9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/orange_tulip.json",
+      "f7c881e35f42742f6af00549d25beb1d11c024e35e1d1ae507fa9def372c90e7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/orange_tulip.json",
+      "13de434ba58e2255d06956b97bd9cc416c868d22bd79f7d390fec3fac836fa32"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/orange_tulip.json",
+      "7bfc93729380be6c8a7d2ba4e53db117a220a068e331a9c19096b03d80510bd1"
+    ]
+  ],
+  "saved": "2026-12-24T14:01:39",
+  "sha256": "ae508c0c844a7cb468507ba17d7dfbc6bebeb9c768e70955821a2ba406e04599",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/orange_tulip",
+  "tint": false,
+  "wrap": false
+}

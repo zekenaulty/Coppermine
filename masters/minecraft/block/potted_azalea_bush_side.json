@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "85552818439802577b258e2dd5f1b7dac0d050c9c6b69aed05492b638bdfe6e0",
+  "checks": {
+    "dark_intrusion": 0.0046,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "5cb7623ed916bcc2a0f841208c07df87cc497c866904939ba669d2690e7283d8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/potted_azalea_bush_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/potted_azalea_bush",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "be83c1153480c7fbf4fe70746a871822836e67165f5b30989cd54e515834cc1b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/potted_azalea_bush_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/potted_azalea_bush.json",
+      "8605dc4354e6edf327d6fc6c873399afdd5f6404bb7d35ed0e429b91e78b31e5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/potted_azalea_bush.json",
+      "e640011ec84fd08515ebc5170188da405bb7366d7e2250e37a026c7fe1b2f3b4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/potted_azalea_bush.json",
+      "97ebba17995c2d83ffb607798760335b12e67500856c9af6045893fa9a5c5a8a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/potted_azalea_bush.json",
+      "ac233b5763cda67d4f35c78e430670dcbd4e620bd115f193be6599d9ccb5d10b"
+    ]
+  ],
+  "saved": "2026-12-24T01:00:48",
+  "sha256": "8877184807fe52299aebd768c2177fe0b91ba861f09809924e30dae51dcdd773",
+  "sheet": "minecraft-block-flora.plants-silhouette-012",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/potted_azalea_bush_side",
+  "tint": false,
+  "wrap": false
+}

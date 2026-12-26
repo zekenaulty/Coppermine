@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.96,
+    "magenta": 0.0
+  },
+  "job": "7ee23070171bbc9feeac11150b27fe1bba92996705da4d2b41b00c42b6932318",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/pointed_dripstone_up_frustum from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/pointed_dripstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fe812b96c64d66ca7c1d7927b1c3944950b90681be30f59cf08322fcfbb3756f",
+  "resource": "minecraft:block/pointed_dripstone_up_frustum",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "a8e33fabe57d9172679f92503b254a1bfb810d3fa7b3a7ee67550f67be85c3b0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "19ce2a99a5040dbe6d6aded3fb507143dbac5e8cf25e3f489139d2a6c922dabc"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "7d78e9005bed0f97b06b3650092e19ee8b015d1b35a24349e50086bc26cb7469"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/pointed_dripstone.json",
+      "67c92adcd519d020169e76b04c34d1e02ac353bc35629b4508a24e31e4334b7f"
+    ]
+  ],
+  "saved": "2026-12-24T14:22:52",
+  "sha256": "093b6d125fed6240a4249bc73d9ec6d9c1464f6b96adf87adaf6fd92404a2926",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/pointed_dripstone_up_frustum",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "job": "ab1f980c9c5aafeabf3f7fb13c1e130bc934bc5b728e623054d8526f489393e7",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/polished_andesite from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/polished_andesite",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d5e82447560a235534fbef04951a1e3e2b0cd817e78821dc3735ff927e7323fd",
+  "resource": "minecraft:block/polished_andesite",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/polished_andesite.json",
+      "808005455923d59028b2319d53c6fba3da8c2c38fed24b2e400985b49bf30622"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/polished_andesite.json",
+      "3067020325a147db3d6ad5f9d5deacda95d3eaf7a2d178ffbc5e39bf7af1327a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/polished_andesite.json",
+      "583e3c4733f594b87c749c09cb9b66b998dbbf81b4a297e53da560a2a09bb144"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/polished_andesite.json",
+      "d5d6a42cca04cca495d7be6804560f30e5cde7270b5db54e2eea560819275a0a"
+    ]
+  ],
+  "saved": "2026-12-24T14:23:00",
+  "sha256": "00a61df2633a6a0a027ec5e99b22208ad1de8ab4cc73b27d65599d244d420fbe",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/polished_andesite",
+  "tint": false,
+  "wrap": false
+}

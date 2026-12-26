@@ -1,0 +1,127 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "dac7cdd3407f175754f7b6b1a5a4e50168b616903dc926f8d049233c0fd018c5",
+  "checks": {
+    "dark_intrusion": 0.0821,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "3a5b23b551e1da759dc1d346e024dbfe57f0033851f0d0b19651ba0233b97ab2",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/pitcher_crop_bottom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/pitcher_crop",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "00012a8ae4e57efef65d6adde138148b7ce912db06d8bf21b69192629a59bf3f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "pitcher crop bottom (the whole texture)",
+          [
+            0,
+            0,
+            16,
+            16
+          ],
+          [
+            542,
+            542,
+            451,
+            451
+          ]
+        ]
+      ],
+      "job": "28c49ac7e42fa8f29e5f0bb2ab07e282e877e52264f415d111cfa7d721d88aa2",
+      "mask": "e161ac4c0d682447a4d5f9b8cb934e70ebde01f117ba796c7dc0ee42d7ff78df",
+      "spec": "pots-and-pitcher",
+      "time": "2026-12-25T10:01:05",
+      "words": "In the two azalea bush cells the selected texels are the bush's short woody trunk, below its leaves: dark brown bark with a little lighter grain, and plain leaf green where the leaves overhang, with no pot, rim or terracotta anywhere. In the flowering azalea top cell the selected texels are more of the bush's leaves seen from above, green with the occasional small pink flower, the same as the rest of that cell, with no pot or rim. The pitcher crop bottom cell is the plain underside of the crop's bulb: an even dark earthy brown face with soft rough variation and no plant, leaf or bulb drawn on it."
+    }
+  ],
+  "resource": "minecraft:block/pitcher_crop_bottom",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/pitcher_crop.json",
+      "f7c8a9f6edecccfe88879e856df86d9f00ddb11cfbad1cd427d34aa84e63a25c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/pitcher_crop.json",
+      "a6d341b0baaaa51427e512b0544d015ce07b22f1e7d19d5eced906ee636ec46b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/pitcher_crop.json",
+      "ee49748078ea6f1593a69f0fbe03f776da55d35ef37a89f9d1995a0c73c1cb6d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/pitcher_crop.json",
+      "0f9abf63d0a0abfde1ddaf8f62e2710b7d69b53ad728afcb0d251c28ecf5260f"
+    ]
+  ],
+  "saved": "2026-12-25T10:01:05",
+  "sha256": "0a206eb57072d42cf000657b2b432a519aed4b5a7c30cf9177548b22ab4f28a5",
+  "sheet": "minecraft-block-flora.plants-silhouette-010",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/pitcher_crop_bottom",
+  "tint": false,
+  "wrap": false
+}

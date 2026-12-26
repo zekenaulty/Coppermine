@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.988,
+    "dark_intrusion": 0.0001,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "job": "b60bc71dd1677fcc2bdb346417be5f0b9a8832426b784fd8ec9cba998706775a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/oxeye_daisy from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/oxeye_daisy",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f2ba22cb91ffa64ca235a1a9db640f69f15c9b5168d6e6d0b015d4d4fc2ad529",
+  "resource": "minecraft:block/oxeye_daisy",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/oxeye_daisy.json",
+      "7126b3c372088f15f2e75af2e44221b88ffe6f8a56cc3d927226a23681853a72"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/oxeye_daisy.json",
+      "32b7460a3b381510cb82338e72783b4e01143432a7ef4192bd630a0264a8cc4c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/oxeye_daisy.json",
+      "885fb9b36ec0dc02949718f600201de53d08e45c518a0d5d52605f51e6447efd"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/oxeye_daisy.json",
+      "51fb561bdd1685d841cd83d8e991175cd48d01495c498d67144db2cfa2c52196"
+    ]
+  ],
+  "saved": "2026-12-24T14:03:24",
+  "sha256": "491f47647f1536b78874f0df64230f48865ffdb25441f7adae5ecd35f932ecb7",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/oxeye_daisy",
+  "tint": false,
+  "wrap": false
+}

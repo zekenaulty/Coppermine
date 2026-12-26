@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "b8384775c74a32d0e45e7bc019e047993a0bab1f1133f339d8bebcd2aa3cf534",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "582911c0fc3810469139c9a173a099e8f2ce9c0a590b5c9ea1b4b085d3f7058f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/pearlescent_froglight_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/pearlescent_froglight",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0c55af54389845212136f3423329771a28759dc8eab818a68cd6bac7551c5481",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/pearlescent_froglight_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/pearlescent_froglight.json",
+      "81ddf16364b72a625e0d3cbced0544b30c76383689fea5316420d91b86a0a0a0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/pearlescent_froglight.json",
+      "e4ee3bf2176a0e71ee14d97ed69d59f7718814533dc5445819087da56c42bb9f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/pearlescent_froglight.json",
+      "c4475eb4ca8fa6569ce6c76f95b1e4032954d87d647f23609e31543b9114b012"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/pearlescent_froglight.json",
+      "11f3f20ca8503ff122b60e9abe4fadcdfa78b58196c28fe04222f1c82251a7ad"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:04",
+  "sha256": "6f40e49212c17cd3f966a12d5b7c87897386938c63f70bd637afea57b58f3f07",
+  "sheet": "minecraft-block-architecture.lighting-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/pearlescent_froglight_side",
+  "tint": false,
+  "wrap": false
+}
