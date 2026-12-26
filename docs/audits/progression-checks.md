@@ -4,9 +4,10 @@ Use these checks when changing a lesson, recipe, trade, provider or quest compil
 
 ## Run the checks
 
-Run from the repository root with Python 3.11 or newer and a local Git history. Use the updated scripts with the **same full commit** for each report. The Git readers exclude uncommitted changes. The quest compiler and Gradle comparison below use the working tree.
+Use one Bash session at the repository root with Python 3.11 or newer and a local Git history. Use the updated scripts with the **same full commit** for each report. The Git readers exclude uncommitted changes. The quest compiler and Gradle comparison below use the working tree.
 
 ```sh
+set -eu
 rev=$(git rev-parse HEAD)
 out=$(mktemp -d)
 python3 scripts/audit_progression.py --ref "$rev" --out "$out/plans"
@@ -23,8 +24,13 @@ Keep the workbook and trade exports in fresh directories. A rerun against existi
 ```sh
 python3 scripts/audit_progression.py --ref 4f52bac6 --out "$out/old-plans"
 python3 scripts/audit_village_progression.py --ref 03f3bab30b0f --out "$out/old-trades"
-for f in "$out"/old-plans/*; do cmp "$f" "docs/audits/$(basename "$f")" || exit 1; done
-for f in "$out"/old-trades/*; do cmp "$f" "docs/audits/village-progression-2026-12-12/$(basename "$f")" || exit 1; done
+for suffix in inventory.json plans.csv quests.csv rates.csv recipes.csv shop.csv; do
+    file="progression-2026-12-12-$suffix"
+    cmp "$out/old-plans/$file" "docs/audits/$file"
+done
+for file in quests.csv source-inventory.json; do
+    cmp "$out/old-trades/$file" "docs/audits/village-progression-2026-12-12/$file"
+done
 ```
 
 These comparisons passed. The old workbook uses four meshes and the original rates. The old trade report uses literal arrays. The current inventory covers base recipes and selected profile overrides. Its rates are conditional estimates at 20 TPS. Never use this report alone as evidence of live throughput.
@@ -55,7 +61,7 @@ All 14 Compound Gearbox plan IDs stayed the same between the last two revisions.
 
 Both targets were reachable in each profile. [Negative controls](../../scripts/audit_production_test.py) require the first casting directly and via a component, then restore a starter recipe. Each also cuts ordinary supplies. Requiring a bedplate for the proposed controller, liner or mold blocks the pour. Removing metered heat preserves commissioning alone.
 
-**Reversible recipes.** The native `minecraft:iron_block` and `minecraft:iron_ingot_from_iron_block` pair connects nine ingots and one block. Either supplied batch works. Neither produces first iron in a closed fixture. [The existing anvil test](../../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopPlanningGameTests.java#L148-L167) checks an underfunded order starting with a block and three nuggets. It does not trace the owner's nine-ingot case. Follow the [#587 runtime checklist](https://github.com/zekenaulty/Coppermine/issues/587#issuecomment-8086678969) with constant demand, powered equipment and delivery space. Record committed conversions, in-flight material and deliveries until a deadline and through an idle interval. Flag repeated inverse operations without progress even if iron totals match. Check packing, unpacking and a downstream order separately. This audit made no new live observation of oscillation.
+**Reversible recipes.** The native `minecraft:iron_block` and `minecraft:iron_ingot_from_iron_block` pair connects nine ingots and one block. Either supplied batch works. Neither produces first iron in a closed fixture. [The existing anvil test](../../coppermine/src/testmod/java/dev/zythis/coppermine/WorkshopPlanningGameTests.java#L148-L167) checks an underfunded order starting with a block and three nuggets. It does not trace the owner's nine-ingot case. The [#587 wishlist](https://github.com/zekenaulty/Coppermine/issues/587#issuecomment-8086678969) proposes a runtime check with constant demand, powered equipment and delivery space. Record committed conversions, in-flight material and deliveries until a deadline and through an idle interval. Flag repeated inverse operations without progress even if iron totals match. Check packing, unpacking and a downstream order separately. This audit made no new live observation of oscillation.
 
 ## Check incremental compilation
 
@@ -73,6 +79,8 @@ python3 scripts/audit_quest_generation.py expert rewards lessons mesh
 | Iron Mesh recipe | Skipped, invalid inputs | Both reject the missing file |
 
 All three successful pairs matched across 208 files. The [task declarations](../../gradle/guidance.gradle) track recipe inputs, pricing evidence, Builder milestones, English names and both formerly undeclared outputs. Keep `quests.py check` as an independent comparison. Verify a new compiler read by changing only that file in an isolated copy.
+
+Four additional single-file controls in disposable copies also exposed incorrect skips before the repair. Changing BuilderSkill’s kiln milestone from 16 to 17 or replacing English “Fiber Mesh” references with “Audit Fiber Mesh” each changed all four profile language files. Warm and clean results matched on 208 files after the repair. Changing the bucket pricing evidence version to 1.21.0 or removing the pinned 1.21.1 bucket fixture each produced the same rejection in both builds. A combined `compileJava processResources` build also ran artifact preparation ahead of the quest task. All perturbations stayed outside the checkout.
 
 ## Check integration wiring
 
