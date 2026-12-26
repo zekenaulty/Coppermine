@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "5157afabbe6fe6eb592576613033b3a3cd44ee0bbdddd5d6bb622b0dee2998cf",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.61,
+    "magenta": 0.0001
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "94d956731941bd2df0a4b836f9e13dea8f0ca698efe383ff218954f6ef8ab479",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/tinted_glass from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/tinted_glass",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bd142d7bd6808eefbcbfeda71e6cb6da067f3c08f013966afc837aa8575bc28c",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/tinted_glass",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/tinted_glass.json",
+      "6e7b43c9a266e3de74fd3fbc2ca86752e8673e5e875af0421f2caab9675f9a2e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/tinted_glass.json",
+      "7be110040d37cb676477214d23cc2e1d4f955c2d5be1435b0a127fd58adac358"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/tinted_glass.json",
+      "4c2ce0893658b424ae747be786c7b06431205f0f6e8bdc933aa933c9b68732d9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/tinted_glass.json",
+      "c26caa5a477a6e967406d93538f67863d45fda509c7cf5bb24b3bd99ebd38af2"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:53",
+  "sha256": "44bac233977169a20923f871e8ebccaaed78e04932007d9dc84dff649c3d9092",
+  "sheet": "minecraft-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/tinted_glass",
+  "tint": false,
+  "wrap": false
+}

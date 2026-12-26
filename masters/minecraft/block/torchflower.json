@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.591,
+    "dark_intrusion": 0.004,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "job": "985aafc6067e34b855830ea4adea9e5c10f5527107d2242b42c1543e74ad00b8",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/torchflower from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/torchflower",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "f1adf80acc758f70a47038b161510cd9513a8cfbe634f431db48863f48954da3",
+  "resource": "minecraft:block/torchflower",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/torchflower.json",
+      "7faf4309baedda616f179918e93d9acd735685b8cc8a09b3e96cae38bdd59cc7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/torchflower.json",
+      "ec4c91e3f6648af4ea4130e034b86f3fe44ce28acb97f80425c07553003b1570"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/torchflower.json",
+      "a79eee2206342708a2251f3e15e29a218c692a069ced60f67a6d57991d8d7e9a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/torchflower.json",
+      "0b67481ebbcf7363fcf6e0d8e4bb0fbdfe9774889a50c842e5e89d856e93e437"
+    ]
+  ],
+  "saved": "2026-12-24T15:03:43",
+  "sha256": "5889300ab25dacfd812c58b756bfc4c8d8e2f68ff8b744ea270115b9be387272",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/torchflower",
+  "tint": false,
+  "wrap": false
+}

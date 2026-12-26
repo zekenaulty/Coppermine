@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "9d3ea533a6fb0f01035d893295dde0c7f6fc5ccf86e633786b1ade217bb09750",
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "grid": 0.69,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "db7e780b1ed7f2817549fb8dadeb0fedc8a65fbd1936ad487e8fb515c1633ea0",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/verdant_froglight_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/verdant_froglight",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "4abf05be96b6503322be2d44a6c3927aa03126e9c64f315bd40e6e69d096753b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/verdant_froglight_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/verdant_froglight.json",
+      "0279c9a33e0894292cb3e523041068de608ecddff554690b19d0eb60ec22beb5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/verdant_froglight.json",
+      "6a45a3e92c9165ebfa49b2f73a9f15c7a7f99c5bc4934ecf0fbf52209b2fc194"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/verdant_froglight.json",
+      "1d6653f0709bf811be229e6ea03fc3b87f952be3462651d3323aa6d19f540ce0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/verdant_froglight.json",
+      "8ab6800e1620a618b167ebe5e43743069b595d582496deea1b7ff4f85461196b"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:07",
+  "sha256": "1f4dca8d40d12dfe344079e081f83b6747eac5b3d9072ec8bdbd692f0aedb6ba",
+  "sheet": "minecraft-block-architecture.lighting-guided-005",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/verdant_froglight_side",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.836,
+    "dark_intrusion": 0.0013,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "job": "4f3634d99d0837846bb2b3058b44be966c0aaf6fc048b9c0ff414bc4241ae68e",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/warped_roots from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/warped_roots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "76aa2f23389ef3d33e6694d82eeab2c81a17236b665152418cdbb9995631a899",
+  "resource": "minecraft:block/warped_roots",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/warped_roots.json",
+      "3bdbb1e2c8dfbc8d7a374c28bae8c45e448e5004193d14dec90f10ac0ac97197"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/warped_roots.json",
+      "2bef8ed5c50c26265155dbf0c86c43b2fec800f9de4a9eff5e895ac08a64bb15"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/warped_roots.json",
+      "105ef7caa4dbcc1e44f18440af1957ecc61aa11dfb897535afa2bb849aed4643"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/warped_roots.json",
+      "dded5becbe1bd09f5f3bc27f46c20d0a0c10fef814da50c68b04eac808b9efb9"
+    ]
+  ],
+  "saved": "2026-12-24T15:14:06",
+  "sha256": "8a087596a78e135035581309c93a7eabbaa40a864eacda8a45bfb5cbae2ccddc",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/warped_roots",
+  "tint": false,
+  "wrap": false
+}

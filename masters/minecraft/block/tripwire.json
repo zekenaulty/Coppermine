@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "39239890430e416fc638af37e4844a72cf9ce45676b08664dd4ab7d9161dfa94",
+  "checks": {
+    "dark_intrusion": 0.0219,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "4710128a8676affc3f06d8cbe5a2f7e927534c8897ecc4a643583da1a24e756d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/tripwire from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/tripwire",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bd07d857bf90e4d20606c898ed54ccfed1b4501dbae4621569bd146f642f8d03",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/tripwire",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/tripwire.json",
+      "5dfbd01bc6f63d3e723893874b21938bf90ce01fe5bdb0a1c817e7dbf58a2df2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/tripwire.json",
+      "9da8842d74ffb6d09edf8d2e2e67c41e599fabcf5b0a2dc04c40374193c4bd36"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/tripwire.json",
+      "724372993e8b3c58c0c15f58fa91b5f917e7dd78a015c91abfd9e2c7c87da69c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/tripwire.json",
+      "d8458d1d612b5c08b463dd84e10045c22d84fa29fb9f698747f094daedc3a404"
+    ]
+  ],
+  "saved": "2026-12-24T15:36:05",
+  "sha256": "469275319f0865b696d5e368687f4202d50e9b87864a04570d212eb497573a50",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-008",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/tripwire",
+  "tint": false,
+  "wrap": false
+}

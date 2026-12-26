@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.703,
+    "dark_intrusion": 0.0039,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "job": "60562662d371f1d01c5d2f65f4dcf75bdf2171a31858a18856c5640259ec7864",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/warped_roots_pot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/warped_roots_pot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "dd3f6c3c0f942adbce2d7eef94df693faccdc1d16a9498cf6f96abfd44747b22",
+  "resource": "minecraft:block/warped_roots_pot",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/warped_roots_pot.json",
+      "833bd9ee6138c8ec8e0a45cdeca4a7f468ffaf494e8c5214343ee10fb940c8ce"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/warped_roots_pot.json",
+      "4ca826eba6e7203469cbd5630350e3e18d9f607eb8f36a3b0083183b34e2dd08"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/warped_roots_pot.json",
+      "cf82ec183b729a9f9c0183eeb0837bbed722782b60541472e0abb601d4c25f5e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/warped_roots_pot.json",
+      "790b93cf95c160a85ef509c209fe119975c73f1159b54d6b449d48b2c867caff"
+    ]
+  ],
+  "saved": "2026-12-24T15:15:30",
+  "sha256": "af9f2e71e1603a27fcf7de349f100bf228508066197d1bc3902c2927fda6f9bf",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/warped_roots_pot",
+  "tint": false,
+  "wrap": false
+}

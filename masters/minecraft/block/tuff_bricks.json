@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0034,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "job": "933b66249ac46c1a3bafd92613b9ec43b72c8bc4c3c40fccbc7da2a0957ff311",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/tuff_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/tuff_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ffc14ff43a60345ea69db2f60017bd3ff5ddb689c41ad1902650a516e50260b8",
+  "resource": "minecraft:block/tuff_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/tuff_bricks.json",
+      "a35d83d814fb4b712e8b5daf3df318477d48f58b80f04a9eeb46c31fea0cff44"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/tuff_bricks.json",
+      "664e5aa6ac496be3b714f470ad7a35401dfb039cf52f629403d6b8b34a6e4ba2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/tuff_bricks.json",
+      "23b2e1fa871bea2eb53ad2c1fe0debd1a281e0adffc1b115e300f2c4d92434c1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/tuff_bricks.json",
+      "1dc3f4dd07c5b8f3ef556b2062627959cd5ece8e452fe22fd463ec0b427394ad"
+    ]
+  ],
+  "saved": "2026-12-24T15:09:43",
+  "sha256": "5e227b71811eee53b4059a0e6cb20dfb03439daa1bd9fc5dfa877479f3d73d8c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/tuff_bricks",
+  "tint": false,
+  "wrap": false
+}

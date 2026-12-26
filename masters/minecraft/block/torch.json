@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "2e165fcd176a4b69437b74799161539e043e5733ad6e73419007c4f16ad2bc6f",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.74,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "582911c0fc3810469139c9a173a099e8f2ce9c0a590b5c9ea1b4b085d3f7058f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/torch from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/torch",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0c55af54389845212136f3423329771a28759dc8eab818a68cd6bac7551c5481",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/torch",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/torch.json",
+      "e89959bb42b2310d0659d76c51f9fad897c1bf9deb61dcbe492d6042bfbc06b9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/torch.json",
+      "56be755fb12b3c9c8e46f0473c1d4d6ea5345dd2860f97dcb0216094b2db6672"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/torch.json",
+      "b7e2232c6fb904da3ef8399835c7a79d1b81466dd30b7cfe6c1a315e3b9e610c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/torch.json",
+      "6e0877cd0f528dafdd4d26cd5268c90ad196d582e8da6e28baf1b04241265496"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:06",
+  "sha256": "75179d8cff69e798a601ccc7ec08b51d3469d9cae7da2f11bd1152ba9ac614f6",
+  "sheet": "minecraft-block-architecture.lighting-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/torch",
+  "tint": false,
+  "wrap": false
+}
