@@ -33,9 +33,9 @@ import ui  # noqa: E402
 from project_find_memory import AIM, T, close  # noqa: E402
 
 MOD = "dev.zythis.coppermine"
-BASE = ["project_table", "barrel_drawer", "belt_magnet", "toolmaking_module", "advanced_refinery",
+BASE = ["foldstone_fitting", "project_table", "barrel_drawer", "belt_magnet", "toolmaking_module", "advanced_refinery",
         "advanced_compact_water_mill"]
-PARTS = {"offhand": [], "starter": [], "magnet": ["barrel_drawer", "belt_magnet"], "table": BASE[:2], "refinery": BASE,
+PARTS = {"offhand": [], "starter": [], "magnet": ["barrel_drawer", "belt_magnet"], "table": BASE[:3], "refinery": BASE,
          "full": BASE + ["mechanical_crafting_module", "workshop_coordinator"], "held": BASE, "creative": BASE,
          "placed_table": BASE, "placed_refinery": BASE}
 CONFIGS = ["none"] + list(PARTS)

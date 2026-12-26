@@ -87,6 +87,11 @@ public final class EquippedToolmakingGameTests {
         CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler(slot).orElseThrow().getStacks().setStackInSlot(0,stack);
     }
     private static ItemStack wornBelt(Viewer player){
+        var belt=wearPlainBelt(player);
+        BeltWorkshopGameTests.socket(belt);
+        return belt;
+    }
+    private static ItemStack wearPlainBelt(Viewer player){
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
         if(ModList.get().isLoaded("curios"))accessory(player,"belt",belt);else player.setItemSlot(EquipmentSlot.CHEST,belt);
         return belt;
@@ -114,6 +119,27 @@ public final class EquippedToolmakingGameTests {
     }
     private static void material(Fixture f,ItemStack stack){f.menu().getSlot(ToolmakingMenu.MATERIAL).set(stack);}
     private static int remaining(Fixture f){return f.menu().getSlot(ToolmakingMenu.MATERIAL).getItem().getCount();}
+
+    @GameTest(template="test_room",timeoutTicks=40)
+    public static void wornSocketPaymentIsBoundToOneBeltAndOneApply(GameTestHelper h){
+        var f=physical(h);var player=f.player();var first=wearPlainBelt(player);
+        var source=ModList.get().isLoaded("curios")?EquippedWorkpiece.Source.BELT:EquippedWorkpiece.Source.CHEST;
+        h.assertTrue(select(f,source),"plain belt not selectable");
+        material(f,new ItemStack(FoldstoneContent.FITTING.get(),2));
+        int stale=f.menu().applyAction();
+        var second=wearPlainBelt(player);
+        h.assertTrue(!f.menu().clickMenuButton(player,stale)&&remaining(f)==2
+                &&!BeltWorkshop.hasSocket(BeltContent.read(first))&&!BeltWorkshop.hasSocket(BeltContent.read(second)),
+                "a stale fitting quote paid for a swapped belt");
+        h.assertTrue(select(f,source),"replacement belt not selectable");
+        int quoted=f.menu().applyAction();
+        h.assertTrue(apply(f)&&remaining(f)==1&&BeltContent.worn(player)==second
+                &&BeltWorkshop.hasSocket(BeltContent.read(second))&&Copperline.has(player,"toolmaking/belt_socket")
+                &&!Copperline.has(player,FoldstoneContent.DISCOVERY),"gifted socket was not paid on the selected belt");
+        h.assertTrue(!f.menu().clickMenuButton(player,quoted)&&!apply(f)&&remaining(f)==1,
+                "replayed or duplicate Apply spent a second fitting");
+        h.succeed();
+    }
 
     @GameTest(template="test_room",timeoutTicks=40)
     public static void equippedBeltInstallsItsOwnModuleAndKeepsTheBenchOpen(GameTestHelper h){

@@ -152,6 +152,7 @@ public final class ProjectTableFindGameTests {
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
         BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         b.p.setItemInHand(net.minecraft.world.InteractionHand.OFF_HAND,belt);
+        BeltWorkshopGameTests.socket(belt);
         BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),b.p);
         var worn=new ProjectTableMenu(4,b.p.getInventory(),BeltWorkshop.live(b.p,belt).table());
         h.assertTrue(worn.findMemoryKey(here).equals("belt")&&worn.findMemoryKey(nether).equals("belt"),
