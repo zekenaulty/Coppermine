@@ -20,16 +20,18 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 
 [Copper & Canvas](../../../art-and-assets/copper-canvas/README.md) ([#504](https://github.com/zekenaulty/Coppermine/issues/504)) is the original pack painted from full-size masters into 16× to 512× editions. Use it for a new or repaired block texture unless a procedural script owns the asset.
 
+**New workspace, handoff or missing input?** First [verify the checkpoint and its consumer](references/copper-canvas-checkpoint.md). Check pending imports, the specific master and record, code compatibility and the actual client and mod sources. A published checkpoint can lag active production. Continue independent work and defer only the result that needs unavailable inputs. Confirm ownership before overlapping edits. For a reported symptom use the [diagnostic routes](references/copper-canvas-routes.md) before changing anything.
+
+For authorized new work with verified inputs, follow the steps below. The spending rules above also apply to the description request.
+
 1. Describe the object first ([#506](https://github.com/zekenaulty/Coppermine/issues/506)). Run `python scripts/art_descriptions.py generate --target <namespace:block/name>` with `PYTHONPATH=scripts`. It makes one small text request and only for a missing record. Correct the record by hand, especially family and materials, and check it with `preview`. Shared materials and families live in their own files; `affected` lists what a change to one reaches.
-2. Run `python scripts/copper_canvas.py textures <block>`. It lists every texture the block's states, partial models and item draw, including textures borrowed from other namespaces, with size, alpha, animation and biome tint.
+2. Run `python scripts/copper_canvas.py textures <block>`. It lists resolved textures including borrowed ones, with size, alpha, animation and biome tint. Check unresolved model slots and absent sources separately.
 3. Add `{"object": "<asset>"}` to a plan under `art-and-assets/copper-canvas/plans/`; the description supplies each face's [job kind](../../../art-and-assets/copper-canvas/README.md#job-kinds) and text. Add a `derive` entry for each Create connected or short variant.
 4. Run `paint` with `--dry-run` first, then with `--max-requests` and `--budget`. A saved job is never paid for twice.
 5. Check `review`, write an edition with `pack --size 64`, and see it in game: McBotty's `pack_scene.py` captures fixed views ([visual QA](../copperline-playtest/SKILL.md)).
 6. Rebuild finishes for free with `finish`. Repaint only after editing the description, a shared rule or the anchors; `validate` lists masters painted from rules that have since changed.
 
 Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
-
-**Something in the pack looks wrong?** Start from the symptom in [references/copper-canvas-routes.md](references/copper-canvas-routes.md) before repainting. It covers a checker, magenta, a haze, a seam or a repeat, a mismatched ore, an unreadable label, a widget, another mod's screen, or a McBotty step that won't work. Each route gives the check that tells whether it applies, the tool, the evidence and when to stop. Most of the pack's tools and notes are still on the pack branch (#516); the routes say how to read them from main.
 
 ## Find the right collection
 
