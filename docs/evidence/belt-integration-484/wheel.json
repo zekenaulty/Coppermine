@@ -1,0 +1,43 @@
+{
+  "conserved": true,
+  "before": {
+    "create:andesite_alloy": 16,
+    "minecraft:oak_planks": 4,
+    "minecraft:stone": 1,
+    "create:crushing_wheel": 1
+  },
+  "categories": [
+    [
+      "coppermine:supply_shelf"
+    ],
+    [
+      "create:mechanical_crafting"
+    ]
+  ],
+  "recipes": [
+    {
+      "recipe": "create:mechanical_crafting/crushing_wheel",
+      "category": "create:mechanical_crafting",
+      "outputs": [
+        "create:crushing_wheel"
+      ],
+      "bounds": {
+        "x": 144,
+        "y": 126,
+        "width": 177,
+        "height": 107
+      }
+    }
+  ],
+  "transfer": {
+    "state": "absent",
+    "matches": []
+  },
+  "after": {
+    "create:andesite_alloy": 16,
+    "minecraft:oak_planks": 4,
+    "minecraft:stone": 1,
+    "create:crushing_wheel": 1
+  },
+  "loose": {}
+}

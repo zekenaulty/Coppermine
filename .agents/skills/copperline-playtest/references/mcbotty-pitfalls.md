@@ -64,6 +64,13 @@ Check an entry against current source before relying on it. A bridge or mod upda
 
 ## Accounting in scenarios
 
+- **A shared refinery opens empty despite a successful data command.** Seed a bare placed Advanced Refinery under `CopperlineRefiner.SharedTable`. A top-level `SharedTable` can disappear on load. Read the saved grid and drawer back and compare both menus before clicking. Count `Quantity` once and ignore the one-item `Type` key.
+  - *Found in:* #484 (`refinery_two_players.py`). Recheck `AdvancedRefineryEntity.write` and the module format after a save change.
+- **A held stack disappears from the bag.** Pause both inputs and calibrate with a known stack. In this Workbench, subtract ordinary player inventory from count-only `clear PLAYER ITEM 0` for each cursor. Check ground items and both player views after reconnect. Other menus can include personal crafting cells. See [multiplayer accounting](../../../learning/records/multiplayer-cursor-accounting.json).
+  - *Found in:* #484, using one plain marker. Recheck if the menu, player inventory or commands change.
+- **Two overlapping clicks do not measure latency.** Measure each input request separately. For a delay test, connect both clients through `click_latency.Relay`, enable the delay after login, and record the added time in each direction. Compare against the same scenario without the relay. The server can still execute the clicks sequentially.
+  - *Recheck:* when the bridge, transport or test topology changes.
+
 - **A Builder's Wand line uses fewer blocks than it placed.** Each placement adds to the Building reserve. A payout returns blocks, gives +1 XP and shows "Builder's reserve" on the action bar. Count the refund and the XP before calling a shortfall a bug.
   - *Found in:* #500, for #222.
   - *Recheck:* `BuilderSkill.reserve` in the source.
