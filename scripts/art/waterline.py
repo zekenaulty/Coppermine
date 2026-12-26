@@ -17,6 +17,12 @@ Both are cut from the same rows of a face that tiles, so the moss runs on from b
 the bottom of one course into the top of the next. The cut line wanders by whole cycles across a face, so it repeats
 once per block and never jumps at a joint.
 
+With --blocks N (2 to 9) the bands span N blocks instead, as Fusion continuous textures: a block shows the slice its
+position picks, so a bank repeats every N blocks, not every block. The strip's moss comes from the same face, its rows
+drifting down by DRIFT face heights across the strip (about half a pixel a column at N = 7). Upper and lower bands
+of one block column come from one drifted face, so they still meet across the waterline, and the drift wraps where
+the strip does. The cut line's waves run over the whole strip.
+
 Only water counts. A waterlogged block is not water to Fusion's match_block; the probe matched a waterlogged stone slab
 only by naming it (match_state), so covering them would mean listing every block that can be waterlogged.
 """
@@ -36,6 +42,7 @@ FUSION = "1.3.0"
 NAMESPACE = "copper_canvas"
 TARGETS = ["minecraft:cobblestone"]
 MOSS_GREEN = 8
+DRIFT = 2  # face heights the strip's source rows drift across N blocks
 # The bands' depth in texels of a 16-texel face: a mean plus waves of whole cycles per face, so the edge meets itself.
 ABOVE = (3.5, ((1.0, 2, 0.7), (0.75, 5, 2.1), (0.4, 9, 4.0)))
 AT = (2.0, ((0.6, 3, 1.3), (0.4, 7, 5.2)))
@@ -65,21 +72,42 @@ def moss_mask(face):
     return face[..., 1] - (face[..., 0] + face[..., 2]) / 2 > MOSS_GREEN
 
 
-def depth(spec, size, columns=None):
-    """Band depth in pixels at COLUMNS (default every column) of a SIZE-wide face. Column SIZE is column 0 again."""
+def depth(spec, size, columns=None, blocks=1):
+    """Band depth in pixels at COLUMNS (default every column) of a strip BLOCKS faces of SIZE wide. Column
+    BLOCKS * SIZE is column 0 again. Over several blocks each wave runs one cycle more than BLOCKS times its own,
+    so no block's cut line matches another's."""
     mean, waves = spec
-    x = np.arange(size) if columns is None else np.asarray(columns)
-    texels = mean + sum(a * np.sin(2 * math.pi * cycles * x / size + phase) for a, cycles, phase in waves)
+    width = size * blocks
+    x = np.arange(width) if columns is None else np.asarray(columns)
+    texels = mean + sum(a * np.sin(2 * math.pi * (cycles * blocks + (blocks > 1)) * x / width + phase)
+                        for a, cycles, phase in waves)
     return np.clip(texels, 0.5, 16) * size / 16
 
 
-def bands(mossy):
-    """(above, at) RGBA images: the moss of MOSSY within each band, clear elsewhere."""
+def drift(size, blocks):
+    """Rows each column of the strip's source is moved down by: DRIFT face heights over the strip, 0 for one block."""
+    if blocks == 1:
+        return np.zeros(size, int)
+    width = size * blocks
+    return DRIFT * size * np.arange(width) // width
+
+
+def strip(mossy, blocks):
+    """MOSSY spread over BLOCKS faces, each column's rows drifted down (see drift). It tiles both ways."""
     size = mossy.shape[0]
+    x = np.arange(size * blocks)
+    rows = (np.arange(size)[:, None] + drift(size, blocks)[None, :]) % size
+    return mossy[rows, (x % size)[None, :]]
+
+
+def bands(mossy, blocks=1):
+    """(above, at) RGBA images BLOCKS faces wide: the moss of MOSSY within each band, clear elsewhere."""
+    size = mossy.shape[0]
+    mossy = strip(mossy, blocks)
     mask = moss_mask(mossy)
     rows = np.arange(size)[:, None]
-    above = mask & (size - 1 - rows < depth(ABOVE, size)[None, :])
-    at = mask & (rows < depth(AT, size)[None, :])
+    above = mask & (size - 1 - rows < depth(ABOVE, size, blocks=blocks)[None, :])
+    at = mask & (rows < depth(AT, size, blocks=blocks)[None, :])
 
     def rgba(keep):
         alpha = np.where(keep, 255, 0).astype(np.uint8)
@@ -115,7 +143,7 @@ def modifier():
     return {"targets": TARGETS, "append_models": appends}
 
 
-def write(out, edition):
+def write(out, edition, blocks=1):
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -123,9 +151,14 @@ def write(out, edition):
     (root / "textures/block/waterline").mkdir(parents=True)
     (root / "models/block/waterline").mkdir(parents=True)
     (root / "fusion/model_modifiers/blocks").mkdir(parents=True)
-    above, at = bands(read_face(edition, "mossy_cobblestone"))
-    above.save(root / "textures/block/waterline/moss_above.png")
-    at.save(root / "textures/block/waterline/moss_at.png")
+    if not 1 <= blocks <= 9:
+        raise ValueError("Fusion's continuous textures take 1 to 9 columns")
+    above, at = bands(read_face(edition, "mossy_cobblestone"), blocks)
+    for band, image in (("above", above), ("at", at)):
+        image.save(root / f"textures/block/waterline/moss_{band}.png")
+        if blocks > 1:
+            dump(root / f"textures/block/waterline/moss_{band}.png.mcmeta",
+                 {"fusion": {"type": "continuous", "columns": blocks, "rows": 1}})
     for band in ("above", "at"):
         for side in SIDES:
             dump(root / f"models/block/waterline/{band}_{side}.json", model(band, side))
@@ -154,8 +187,9 @@ def main():
     parser.add_argument("out")
     parser.add_argument("--edition", required=True, help="a built Copper & Canvas edition, folder or zip")
     parser.add_argument("--zip")
+    parser.add_argument("--blocks", type=int, default=1, help="span the bands over this many blocks (2 to 9)")
     args = parser.parse_args()
-    out = write(args.out, args.edition)
+    out = write(args.out, args.edition, args.blocks)
     if args.zip:
         zip_folder(out, args.zip)
     print(f"wrote {out}")

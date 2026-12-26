@@ -86,6 +86,44 @@ class WaterlineTest(unittest.TestCase):
             zipped = waterline.zip_folder(out, Path(temp) / "pack.zip")
             self.assertGreater(zipped.stat().st_size, 0)
 
+    def test_a_wide_strip_meets_itself_at_every_joint(self):
+        size, blocks = 64, 7
+        face = np.repeat(np.arange(size)[:, None], size, axis=1)[..., None].repeat(3, axis=2)  # value = source row
+        wide = waterline.strip(face, blocks)[..., 0].astype(int)
+        self.assertEqual(wide.shape, (size, size * blocks))
+        # down a column the drifted rows still run on, so a block's lower band meets the band of the block above
+        self.assertTrue(((wide[0] - wide[-1]) % size == 1).all())
+        # along the strip a row moves at most one source row a column, wrapping where the strip wraps
+        steps = np.diff(np.c_[wide, wide[:, :1]], axis=1) % size
+        self.assertTrue(np.isin(steps, (0, 1)).all())
+        self.assertTrue((waterline.strip(face, 1) == face).all())  # one block is the face itself
+
+    def test_a_wide_strip_cuts_each_block_differently_and_wraps(self):
+        size, blocks = 64, 7
+        for spec in (waterline.ABOVE, waterline.AT):
+            line = waterline.depth(spec, size, blocks=blocks)
+            width = size * blocks
+            self.assertTrue(np.allclose(waterline.depth(spec, size, [width, width + 1], blocks), line[:2]))
+            cuts = line.reshape(blocks, size)
+            for a in range(blocks):
+                for b in range(a + 1, blocks):
+                    self.assertGreater(np.abs(cuts[a] - cuts[b]).max(), 1.0)
+
+    def test_a_wide_pack_marks_its_bands_continuous(self):
+        with tempfile.TemporaryDirectory() as temp:
+            edition = Path(temp) / "edition"
+            textures = edition / "assets/minecraft/textures/block"
+            textures.mkdir(parents=True)
+            Image.fromarray(mossy_face()).save(textures / "mossy_cobblestone.png")
+            out = waterline.write(Path(temp) / "pack", edition, blocks=7)
+            folder = out / "assets" / waterline.NAMESPACE / "textures/block/waterline"
+            for band in ("above", "at"):
+                self.assertEqual(Image.open(folder / f"moss_{band}.png").size, (64 * 7, 64))
+                meta = json.loads((folder / f"moss_{band}.png.mcmeta").read_text(encoding="utf-8"))
+                self.assertEqual(meta, {"fusion": {"type": "continuous", "columns": 7, "rows": 1}})
+            with self.assertRaises(ValueError):
+                waterline.write(Path(temp) / "pack", edition, blocks=10)
+
 
 if __name__ == "__main__":
     unittest.main()
