@@ -23,7 +23,7 @@ import dev.zythis.coppermine.MachineItemSides.Face;
 import dev.zythis.coppermine.ProjectTableEntity.PortMode;
 
 /** Physical storage belongs to the block. Each viewer has a private preview, cursor and synced pattern mirror. */
-public final class ProjectTableMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
+public final class ProjectTableMenu extends StationInventoryMenu implements BeltSupplyMenu, StorageTransferMenu, StationNavigationMenu {
     // Includes the scrollbar gutter, so the Transfer and worn gear slots share one column.
     public static final StationPlayerInventory.Layout LAYOUT = new StationPlayerInventory.Layout(184, 8, 158, 216, 92);
     private static final int DRAWER = 10, PLAYER = 37, END_PLAYER = 73;
@@ -31,17 +31,11 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     static final int MAX_DRAWER = PAGE * ProjectTableEntity.maxPages();
     /** Stable read-only network mirror address, independent of later appended controls. */
     public static final int BUFFER_MIRROR=EXTRA_DRAWER+MAX_DRAWER-PAGE;
-    public static final int STORE_PLAYER_SLOT=128;
-    /** Ctrl+Shift+double-click (#482): store every stack in the player area that matches the clicked one. Add the clicked
-     *  menu slot's index. When the first click emptied that slot, the stack it stored is the one matched. */
-    public static final int STORE_MATCHING=512;
-    /** Ticks a single store stays the template for a double-click on its slot (#482). */
-    private static final int STORE_MATCHING_WINDOW=20;
     /** Alt-click (#243) puts the clicked ingredient into the crafting grid: add the clicked menu slot's index. */
     public static final int TO_GRID=1<<16, TO_GRID_ONE=1<<17;
     /** Ctrl+Shift-click (#243) sends a grid square to the inventory Shift does not: add the square, 0 to 8. */
     public static final int GRID_TO_OTHER=256;
-    public boolean beltPlayerSlot(int index){return beltWorkshop() && index>=PLAYER && index<END_PLAYER;}
+    @Override public boolean beltPlayerSlot(int index){return beltWorkshop() && index>=PLAYER && index<END_PLAYER;}
     public static final int SELECT_DRAWER_PAGE = 1024; // Above side, sort and transfer actions
     public static final int SORT_BY_NAME=70, SORT_BY_COUNT=71;
     public static final int SIDES=4, BACK_TO_DRAWER=5, RESET_SIDES=6, TAKE_BUFFER=7, SET_SIDE_BASE=32;
@@ -63,9 +57,6 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     private final SimpleContainer bufferView = new SimpleContainer(1);
     private final DataSlot plant = DataSlot.standalone();
     /** The stack the last single store took, from which slot and when (#482): a double-click's first click may empty it. */
-    private ItemStack lastStored=ItemStack.EMPTY;
-    private int lastStoredSlot=-1;
-    private long lastStoredAt;
     public boolean hasPlant(){return plant.get()!=0;}
     /** Fitted station modules, one bit per {@link StationModule}. */
     private final DataSlot fitted = DataSlot.standalone();
@@ -122,11 +113,14 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     }
     private int dragGroup=-1, dragKind=-1;
     private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
+    private final java.util.Set<Slot> dragBelt=new java.util.LinkedHashSet<>();
+    private ItemStack dragCursor=ItemStack.EMPTY;
     private int masteryTick=Integer.MIN_VALUE;
     private long observedRevision = Long.MIN_VALUE;
     private ProjectPlayerIngredients observedIngredients;
     private ProjectCrafting.Plan preview;
     private boolean ready, crafting;
+    private final BeltSupplyMenu.Store store=new BeltSupplyMenu.Store();
     private final DataSlot portable=DataSlot.standalone();
     public static final int OPEN_COMPANION=15, OPEN_REQUEST=16;
     private DataSlot requestable;
@@ -407,7 +401,14 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         }
         return true;
     }
-    public int page() {return Math.clamp(selectedPage.get(),0,pages()-1);}
+    /**
+     * The drawer page shown. On the client a requested page shows at once (#250): every page's cells are already
+     * there, and their slot addresses don't depend on the page, so a click on it means the same to the server.
+     */
+    public int page() {return Math.clamp(expectedPage<0?selectedPage.get():expectedPage,0,pages()-1);}
+    /** Client only: the page just asked for, or -1 to follow the server. */
+    private int expectedPage=-1;
+    public void expectPage(int page){if(table==null)expectedPage=page;}
     public List<Slot> transferInventorySlots() {
         var result=new ArrayList<Slot>(drawerSlots()+END_PLAYER-PLAYER);
         for(int i=0;i<drawerSlots();i++) result.add(getSlot(drawerMenuSlot(i)));
@@ -600,9 +601,23 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
 
     @Override public void clicked(int index, int button, ClickType type, Player p) {
         if (!stillValid(p) || p instanceof ServerPlayer&&p.containerMenu!=this || crafting
-                || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) return;
+                || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) {
+            clearGroupDrag();resetQuickCraft();return;
+        }
         // Vanilla otherwise consumes the first pickup after an interrupted quick-craft to cancel the drag.
         if(type!=ClickType.QUICK_CRAFT){clearGroupDrag();resetQuickCraft();}
+        else if(getQuickcraftHeader(button)==1?index<0:index!=SLOT_CLICKED_OUTSIDE){
+            clearGroupDrag();resetQuickCraft();return;
+        }
+        else if(index>=0&&playerInventory.isBeltSlot(getSlot(index))){
+            // The lower Belt normally consumes its own clicks. A drag must wait for the common
+            // release so upper drawer, lower belt and ordinary slots share just one cursor.
+            var cell=getSlot(index);
+            if(getQuickcraftType(button)==dragKind&&dragKind<=1
+                    &&ItemStack.matches(dragCursor,getCarried())&&acceptsBeltDrag(cell))dragBelt.add(cell);
+            else {clearGroupDrag();resetQuickCraft();}
+            return;
+        }
         if(playerInventory.clicked(index,button,type,p)){refresh();return;}
         if (index == 0) {
             // The result is a preview. Every extraction route must pay via the same server transaction.
@@ -618,20 +633,22 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         }
         if(type==ClickType.QUICK_CRAFT){
             int phase=getQuickcraftHeader(button),kind=getQuickcraftType(button);
-            if(phase==0){clearGroupDrag();if(!getCarried().isEmpty() && isValidQuickcraftType(kind,p))dragKind=kind;}
+            if(phase==0){
+                clearGroupDrag();resetQuickCraft();
+                if(!getCarried().isEmpty()&&isValidQuickcraftType(kind,p)){
+                    dragKind=kind;dragCursor=getCarried().copy();
+                }
+            }
+            else if(kind!=dragKind||phase>2||!ItemStack.matches(dragCursor,getCarried())){
+                clearGroupDrag();resetQuickCraft();return;
+            }
             else if(phase==1&&index>=0&&getSlot(index) instanceof DrawerSlot d){
                 var key=d.getItem();var cursor=getCarried();
-                if(kind==dragKind && kind<=1 && !cursor.isEmpty() && (key.isEmpty()||ItemStack.isSameItemSameComponents(key,cursor))){if(dragGroup<0)dragGroup=d.ordinal;dragCells.add(d.ordinal);}
+                if(kind<=1&&(key.isEmpty()||ItemStack.isSameItemSameComponents(key,cursor))){if(dragGroup<0)dragGroup=d.ordinal;dragCells.add(d.ordinal);}
                 return;
-            }else if(phase==1 && kind==dragKind && index>=0 && acceptsDrag(getSlot(index),getCarried()))dragOrdinary.add(index);
-            else if(phase==2 && kind==dragKind && dragGroup>=0){
-                if(!getCarried().isEmpty()){
-                    // Several cells of one drawer still deposit into the same group. A mixed drag splits
-                    // the cursor between its ordinary grid/player targets and the drawer's share.
-                    var cursor=getCarried();int per=kind==0?cursor.getCount()/(dragCells.size()+dragOrdinary.size()):1;
-                    for(int id:dragOrdinary){var target=getSlot(id);if(!cursor.isEmpty()&&per>0&&acceptsDrag(target,cursor))cursor=target.safeInsert(cursor,per);}
-                    setCarried(cursor);putCursor(dragGroup,kind==0&&dragOrdinary.isEmpty()?cursor.getCount():per*dragCells.size());
-                }
+            }else if(phase==1 && index>=0 && acceptsDrag(getSlot(index),getCarried()))dragOrdinary.add(index);
+            else if(phase==2 && (dragGroup>=0||!dragBelt.isEmpty())){
+                if(dragBelt.stream().allMatch(this::acceptsBeltDrag))finishGroupDrag();
                 resetQuickCraft();clearGroupDrag();refresh();return;
             }
             if(phase==2)clearGroupDrag();
@@ -642,7 +659,33 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         super.clicked(index, button, type, p);
         refresh();
     }
-    private void clearGroupDrag(){dragKind=-1;dragGroup=-1;dragOrdinary.clear();dragCells.clear();}
+    private void clearGroupDrag(){
+        dragKind=-1;dragGroup=-1;dragCursor=ItemStack.EMPTY;
+        dragOrdinary.clear();dragCells.clear();dragBelt.clear();
+    }
+    private boolean acceptsBeltDrag(Slot cell){
+        // BeltSlot checks the live worn stack, current viewer and installed capacity. Never
+        // admit a hidden page or turn an incompatible preview into a swap.
+        return !portable()&&!showingSides()&&cell.isActive()&&cell.mayPickup(owner)
+                &&BeltContent.canStore(owner,dragCursor)&&canItemQuickReplace(cell,dragCursor,true);
+    }
+    private void finishGroupDrag(){
+        // A left drag over a single counted store takes the whole stack. Otherwise count
+        // distinct cells and combine each store's shares, keeping any overflow on the cursor.
+        var cursor=getCarried();
+        int cells=dragOrdinary.size()+dragCells.size()+dragBelt.size();
+        int per=dragKind==0?cursor.getCount()/cells:1;
+        for(int id:dragOrdinary){
+            var target=getSlot(id);
+            if(per>0&&acceptsDrag(target,cursor))cursor=target.safeInsert(cursor,per);
+        }
+        if(!dragBelt.isEmpty()){
+            int amount=dragKind==0&&dragBelt.size()==cells?cursor.getCount():per*dragBelt.size();
+            cursor=dragBelt.iterator().next().safeInsert(cursor,amount);
+        }
+        setCarried(cursor);
+        if(dragGroup>=0)putCursor(dragGroup,dragKind==0&&dragCells.size()==cells?cursor.getCount():per*dragCells.size());
+    }
     private boolean acceptsDrag(Slot s,ItemStack cursor){return !cursor.isEmpty() && canDragTo(s) && s.mayPlace(cursor) && room(s.getItem(),cursor,s.getMaxStackSize(cursor))>0;}
     private void putCursor(int ordinal,int limit){
         var cursor=getCarried();int n=Math.min(cursor.getCount(),limit);if(n<=0)return;
@@ -668,7 +711,13 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
     private void drawerClick(Player p,DrawerSlot d,ClickType type,int button){
         if(!d.isActive()||!d.mayPickup(p))return;
         switch(type){
-            case PICKUP -> {if(button==0||button==1)setCarried(exchange(d,getCarried(),button));}
+            case PICKUP -> {
+                if(button!=0&&button!=1)return;
+                var before=getCarried();setCarried(exchange(d,before,button));
+                // A first pickup or a swap puts belt stock on the cursor. A placed drawer lends nothing (#542).
+                if(beltWorkshop()&&table!=null&&(before.isEmpty()||!ItemStack.isSameItemSameComponents(before,getCarried())))
+                    playerInventory.borrow(stack->stillValid(owner)?deposit(d.ordinal,stack):stack);
+            }
             case QUICK_MOVE -> {if(button==0||button==1)quickMoveStack(p,d.index);}
             case SWAP -> {if(button>=0&&button<9||button==40){var inv=p.getInventory();inv.setItem(button,exchange(d,inv.getItem(button),0));inv.setChanged();}}
             case THROW -> {if(getCarried().isEmpty()&&(button==0||button==1)){var take=draw(d.ordinal,button==0?1:d.getItem().getMaxStackSize());if(!take.isEmpty())p.drop(take,true);}}
@@ -682,13 +731,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
         if(playerInventory.handlesQuickMove(index))return playerInventory.quickMove(p,index,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(index==transferDock.slotIndex())return transferDock.quickMoveOut(p,s->moveItemStackTo(s,PLAYER,END_PLAYER,true));
         if(beltPlayerSlot(index)){
-            var source=getSlot(index);
-            if(!source.mayPickup(p)||!source.hasItem())return ItemStack.EMPTY;
-            var stack=source.getItem();var before=stack.copy();
-            int hotbar=END_PLAYER-9;
-            if(!moveItemStackTo(stack,index<hotbar?hotbar:PLAYER,index<hotbar?END_PLAYER:hotbar,false))return ItemStack.EMPTY;
-            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
-            source.onTake(p,stack);return before;
+            return moveWithinPlayer(p,index,PLAYER,END_PLAYER);
         }
         if(showingSides() && index>=PLAYER && index<END_PLAYER)return ItemStack.EMPTY;
         if (index == 0) {
@@ -795,23 +838,8 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Stor
      */
     private boolean storePlayerStacks(ServerPlayer p,int index,boolean matching){
         if(showingSides())return false;
-        var clicked=getSlot(index);
-        if(!clicked.isActive())return false;
-        long now=p.level().getGameTime();
-        ItemStack like=clicked.hasItem()?clicked.getItem().copyWithCount(1)
-                :matching&&index==lastStoredSlot&&now-lastStoredAt<=STORE_MATCHING_WINDOW?lastStored:ItemStack.EMPTY;
-        if(like.isEmpty())return false;
         clearGroupDrag();resetQuickCraft();
-        boolean moved=false;
-        for(int i=matching?PLAYER:index;i<(matching?END_PLAYER:index+1);i++){
-            var source=getSlot(i);
-            if(!source.isActive()||!source.mayPickup(p)||!source.hasItem()||!ItemStack.isSameItemSameComponents(source.getItem(),like))continue;
-            var stack=source.getItem();
-            if(!storeInDrawer(stack))continue;
-            if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
-            source.onTake(p,stack);moved=true;
-        }
-        lastStored=matching||!moved?ItemStack.EMPTY:like;lastStoredSlot=matching||!moved?-1:index;lastStoredAt=now;
+        boolean moved=store.run(p,this,PLAYER,END_PLAYER,index,matching,this::storeInDrawer);
         if(moved)broadcastChanges();
         return moved;
     }

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "ftb-quest-progress-and-claim-witnesses",
+  "scope": "coppermine",
+  "kind": "technical",
+  "status": "accepted",
+  "title": "FTB quest completion, claim readiness and the collector are separate facts",
+  "trigger": "FTB Quests reward team claims availability collector blocked hidden dependencies open_book locked card McBotty",
+  "guidance": "Check quest completion before treating TeamData.isRewardReadyToClaim as availability. In 2101.1.39 that predicate checks an unclaimed, unblocked reward even before the task is done. QuestKey.forReward stores team claims under NIL_UUID. Use a matching successful server receipt for the collector and keep old claims anonymous. Test a locked card by completing its prerequisite, opening the dependent card and resetting the prerequisite while it stays open. An open_book request for a hidden card can silently leave the world on screen.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "docs/dependency-integrations.md",
+      "note": "Pinned FTB Quests 2101.1.39 TeamData and QuestKey bytecode, checked for #434."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/quest-live-434",
+      "note": "Finer still stayed open after the prerequisite reset and named Break it down."
+    },
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/actions/runs/51882479037",
+      "note": "The two QuestGlanceGameTests cover premature offers, partial rewards, repeated claims and old saves."
+    }
+  ],
+  "recheck": "Recheck TeamData, QuestKey, dependency visibility and the two-player claim path whenever FTB Quests or the generated graph changes.",
+  "tags": [
+    "ftbquests",
+    "team",
+    "claims",
+    "mcbotty",
+    "visibility"
+  ],
+  "recorded_on": "2026-12-25"
+}

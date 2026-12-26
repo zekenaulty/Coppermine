@@ -12,10 +12,12 @@
       "icon": "coppermine:omni_tool",
       "x": -5,
       "y": 0,
+      "glance": {"benefit": "One tool mines, chops and digs, and it takes upgrades instead of being replaced."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:omni_tool"
+          "value": "coppermine:omni_tool",
+          "title": "Get an Omni-Tool"
         }
       ],
       "text": [
@@ -33,10 +35,12 @@
       "x": -7,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "You can fix a block’s direction without breaking it."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:tools/first_turn"
+          "value": "coppermine:tools/first_turn",
+          "title": "Turn a block with the Omni-Tool"
         }
       ],
       "facts": [
@@ -59,10 +63,12 @@
       "x": -5,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "Levels make the tool faster and open more treatment slots."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:tools/graded"
+          "value": "coppermine:tools/graded",
+          "title": "Raise an Omni-Tool to Uncommon"
         }
       ],
       "facts": [
@@ -85,10 +91,12 @@
       "x": -5,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "A seasoned tool turns up its skill’s bonus finds sooner."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:tools/seasoned"
+          "value": "coppermine:tools/seasoned",
+          "title": "Reach level 5 in one Omni-Tool function"
         }
       ],
       "facts": [
@@ -109,10 +117,12 @@
       "x": 3,
       "y": -6,
       "optional": true,
+      "glance": {"benefit": "Bronze makes a longer-lasting tool and the Reinforced Barrel."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:bronze_ingot"
+          "value": "coppermine:bronze_ingot",
+          "title": "Make a Bronze Ingot"
         }
       ],
       "text": [
@@ -128,10 +138,12 @@
       "x": 3,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "It opens advanced metals and precision gun fittings at your bench."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:toolmaking_module"
+          "value": "coppermine:toolmaking_module",
+          "title": "Craft a Toolmaking Module"
         }
       ],
       "text": [
@@ -148,10 +160,12 @@
       "x": -3,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "Invested metal improves the tool for good."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:tools/invested"
+          "value": "coppermine:tools/invested",
+          "title": "Invest a material in the Omni-Tool"
         }
       ],
       "facts": [
@@ -174,10 +188,12 @@
       "x": -3,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "Treatments add speed, damage or endurance, and maintenance repairs the tool in the field."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:tools/treated"
+          "value": "coppermine:tools/treated",
+          "title": "Apply a treatment or a Maintenance Fitting"
         }
       ],
       "facts": [
@@ -200,10 +216,12 @@
       "x": -7,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "The tool takes over another item’s job and frees a slot."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:tools/added_function"
+          "value": "coppermine:tools/added_function",
+          "title": "Fit a hoe, shears or a utility item to the Omni-Tool"
         }
       ],
       "facts": [
@@ -225,10 +243,12 @@
       "x": -3,
       "y": 2,
       "optional": true,
+      "glance": {"benefit": "The tool can turn and pick up Create machines."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:tools/engineering"
+          "value": "coppermine:tools/engineering",
+          "title": "Fit a Create Wrench to the Omni-Tool"
         }
       ],
       "facts": [
@@ -251,10 +271,12 @@
       "x": 1,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "Rose gold makes a faster tool that learns more quickly."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:rose_gold_ingot"
+          "value": "coppermine:rose_gold_ingot",
+          "title": "Make a Rose Gold Ingot"
         }
       ],
       "text": [
@@ -269,10 +291,12 @@
       "x": 3,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "Steel is the best iron-tier core, and it goes into the Precision Sight."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:steel_ingot"
+          "value": "coppermine:steel_ingot",
+          "title": "Make a Steel Ingot"
         }
       ],
       "text": [
@@ -286,6 +310,7 @@
       "icon": "coppermine:gardener_golem",
       "x": -1,
       "y": 4,
+      "glance": {"lesson": "golemwork", "benefit": "Golems mix, press and craft for you from a shared drawer."},
       "tasks": [
         {
           "type": "advancement",
@@ -311,10 +336,12 @@
       "x": 1,
       "y": 3,
       "optional": true,
+      "glance": {"benefit": "It mixes repeat orders straight from your supply drawer."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_mixer_golem"
+          "value": "coppermine:quarry/made_mixer_golem",
+          "title": "Take a finished Mixer Golem from a Project Table"
         }
       ],
       "facts": [
@@ -338,10 +365,12 @@
       "x": 1,
       "y": 5,
       "optional": true,
+      "glance": {"benefit": "It presses and compacts exact orders without wasting ingredients."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_press_golem"
+          "value": "coppermine:quarry/made_press_golem",
+          "title": "Take a finished Press Golem from a Project Table"
         }
       ],
       "facts": [
@@ -365,10 +394,12 @@
       "x": 3,
       "y": 6,
       "optional": true,
+      "glance": {"benefit": "It runs whole sequenced assemblies in place of a line of deployers."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_assembly_golem"
+          "value": "coppermine:quarry/made_assembly_golem",
+          "title": "Craft a Mechanical Assembly Golem"
         }
       ],
       "facts": [
@@ -389,10 +420,12 @@
       "x": 3,
       "y": 4,
       "optional": true,
+      "glance": {"benefit": "One golem does the work of three and crafts as well."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_artisan_golem"
+          "value": "coppermine:quarry/made_artisan_golem",
+          "title": "Take a finished Artisan Golem from a Project Table"
         }
       ],
       "facts": [
@@ -417,6 +450,7 @@
       "x": -1,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "A strong sidearm that keeps its rank and fittings as you improve it."},
       "tasks": [
         {
           "type": "item",
@@ -438,6 +472,7 @@
       "x": 1,
       "y": -4,
       "optional": true,
+      "glance": {"gains": ["Marksmanship practice for each confirmed hostile hit."], "benefit": "One kind of cartridge feeds both the pistol and the shotgun."},
       "tasks": [
         {
           "type": "item",
@@ -463,6 +498,7 @@
       "requires": [
         "toolmaking.bronze"
       ],
+      "glance": {"benefit": "It adds damage and durability to a pistol or shotgun."},
       "tasks": [
         {
           "type": "item",
@@ -487,6 +523,7 @@
       "requires": [
         "toolmaking.toolmaking_module"
       ],
+      "glance": {"benefit": "It shortens the reload on either gun."},
       "tasks": [
         {
           "type": "item",
@@ -511,6 +548,7 @@
         "toolmaking.toolmaking_module",
         "toolmaking.steel"
       ],
+      "glance": {"benefit": "It tightens the spread on either gun."},
       "tasks": [
         {
           "type": "item",
@@ -532,6 +570,7 @@
       "x": 3,
       "y": -4,
       "optional": true,
+      "glance": {"benefit": "Up close, a full hit does almost twice a pistol shot."},
       "tasks": [
         {
           "type": "item",
@@ -559,6 +598,7 @@
         "toolmaking.toolmaking_module",
         "toolmaking.bronze"
       ],
+      "glance": {"benefit": "You can load two rounds and fire them together."},
       "tasks": [
         {
           "type": "item",
@@ -580,6 +620,7 @@
       "x": 1,
       "y": -6,
       "optional": true,
+      "glance": {"gains": ["Marksmanship practice, 4 marks for each confirmed hostile hit."], "benefit": "Each rank adds one percent ranged damage, with any bow or gun."},
       "tasks": [
         {
           "type": "item",
@@ -623,6 +664,7 @@
       "x": 1,
       "y": -2,
       "optional": true,
+      "glance": {"info": true, "benefit": "Ranks, fittings and repair costs for armor in one place."},
       "tasks": [
         {
           "type": "checkmark"
@@ -644,6 +686,7 @@
       "x": -1,
       "y": -6,
       "optional": true,
+      "glance": {"info": true, "benefit": "Ranks, fittings and repair costs for the pistol in one place."},
       "tasks": [
         {
           "type": "checkmark"
@@ -662,17 +705,67 @@
       "title": "Carry your workshop",
       "text": [
         "Craft a Work Belt from two leather, three copper ingots and string. Flax provides renewable string and leather; dried kelp and a furnace complete the leather route.",
-        "Fit a Barrel Drawer before relying on the belt for collection."
+        "Fit a Barrel Drawer before relying on the belt for collection. For a portable workshop, first rinse four cobblestone in flowing water with a mesh. Look for “Four stones in a stream” in The Quarry Works.",
+        "If someone gave you a fitting, put it and the belt in Equipment at a placed Project Table. Take the belt to install the socket. A belt that already has a socket can take a spare Project Table straight away."
       ],
       "icon": "coppermine:work_belt",
       "x": -7,
       "y": 5,
       "optional": true,
+      "glance": {"benefit": "A belt carries your storage and workbench with you."},
       "tasks": [
         {
           "type": "item",
-          "value": "coppermine:work_belt"
+          "value": "coppermine:work_belt",
+          "title": "Craft a Work Belt"
         }
+      ]
+    },
+    {
+      "id": "belt_socket",
+      "title": "A socket in the seam",
+      "icon": "coppermine:foldstone_fitting",
+      "x": -7,
+      "y": 7,
+      "optional": true,
+      "hidden": true,
+      "glance": {"benefit": "A single fitting lasts for the life of this belt."},
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:toolmaking/belt_socket",
+          "title": "Fit a permanent workshop socket to a Work Belt"
+        }
+      ],
+      "facts": ["coppermine:toolmaking/belt_socket"],
+      "journal": "The last stitch closed over the fitting. I could feel the rim through the leather. Time to bring a spare Project Table.",
+      "text": [
+        "Keep one Project Table placed. Bring a second one to Equipment with the socketed belt, then take the result. You can also hold the belt in your offhand and crouch-use the spare table on the placed one.",
+        "An Advanced Refinery can go straight into the socket with Toolmaking. Keep the same socket when upgrading.",
+        "A gifted fitting works too. To find a grain yourself, hold four cobblestone in your offhand and use a mesh on flowing water."
+      ]
+    },
+    {
+      "id": "belt_workshop",
+      "title": "The bench comes along",
+      "icon": "coppermine:project_table",
+      "x": -5,
+      "y": 7,
+      "optional": true,
+      "hidden": true,
+      "glance": {"benefit": "The workshop and belt share their supplies."},
+      "tasks": [
+        {
+          "type": "advancement",
+          "value": "coppermine:toolmaking/belt_workshop",
+          "title": "Install a Project Table or Advanced Refinery on a Work Belt"
+        }
+      ],
+      "facts": ["coppermine:toolmaking/belt_workshop"],
+      "journal": "I took the workshop down the road. At the first bend I checked the buckle. Still snug. Still a whole workbench.",
+      "text": [
+        "Equip the belt in its Curios slot and press your inventory key (E by default) to open its Workbench. Try a recipe with supplies from the belt. Your socket stays fitted when the workshop changes.",
+        "Carrying a gifted workshop? Try a mesh in flowing water with four cobblestone in your offhand. Have a look at what the threads catch."
       ]
     },
     {
@@ -690,6 +783,7 @@
       "requires": [
         "toolmaking.work_belt"
       ],
+      "glance": {"benefit": "Fitted storage lets the belt collect what you mine."},
       "tasks": [
         {
           "type": "checkmark",

@@ -79,6 +79,29 @@ public final class CraftingGridActionGameTests {
     }
 
     @GameTest(template="test_room", timeoutTicks=20)
+    public static void itemSidesRefusesEveryGridActionUntilTheWorkbenchReturns(GameTestHelper h) {
+        var bench = new ProjectTableGameTests.Bench(h);
+        bench.table.installDrawer(false);
+        bench.item(0, Items.OAK_LOG, 5);
+        bench.item(1, Items.OAK_LOG, 1);
+        var menu = bench.open(bench.p);
+        h.assertTrue(menu.clickMenuButton(bench.p, ProjectTableMenu.SIDES) && menu.showingSides(), "item sides did not open");
+        for (var action : CraftingGridAction.values()) {
+            action.apply(bench.p, menu.containerId);
+            bench.slot(0, new ItemStack(Items.OAK_LOG, 5));
+            bench.slot(1, new ItemStack(Items.OAK_LOG));
+            for (int i = 2; i < 9; i++) bench.slot(i, ItemStack.EMPTY);
+            h.assertTrue(bench.table.drawerCount(ProjectTableEntity.GRID) == 0, action + " reached the drawer from item sides");
+        }
+        h.assertTrue(menu.clickMenuButton(bench.p, ProjectTableMenu.BACK_TO_DRAWER) && !menu.showingSides(), "workbench did not return");
+        CraftingGridAction.EMPTY.apply(bench.p, menu.containerId);
+        bench.slot(0, ItemStack.EMPTY);
+        bench.slot(1, ItemStack.EMPTY);
+        h.assertTrue(bench.table.drawerCount(ProjectTableEntity.GRID) == 6, "empty grid stayed blocked on the workbench");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room", timeoutTicks=20)
     public static void refineryGridActionsUseItsSharedDrawer(GameTestHelper h) {
         var bench = new ProjectTableGameTests.Bench(h);
         var plant = AdvancedWorksGameTests.plant(h,new BlockPos(5,3,3),16);

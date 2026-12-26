@@ -5,6 +5,7 @@ import io
 import json
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 import village_landmarks as lm
 
@@ -18,7 +19,7 @@ class FourAges(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = lm.Path(tmp) / "trial"
             lm.build_street(self.plan, out)
-            with lm.ZipFile(out / "landmarks.zip") as pack:
+            with ZipFile(out / "landmarks.zip") as pack:
                 self.assertEqual(len(pack.namelist()), 17)
                 for family in lm.FAMILIES:
                     prior, old, stops = None, {}, {}

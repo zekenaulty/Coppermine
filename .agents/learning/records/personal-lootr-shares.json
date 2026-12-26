@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "personal-lootr-shares",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-25",
+  "title": "Verify two Lootr shares at the same block with a partial withdrawal",
+  "trigger": "Survey Vault, arena trophy, Lootr sharing, team changes or restart persistence",
+  "guidance": "Keep both clients' menus open on the same coordinates and record each container slot separately from player inventory. Empty A by Shift-click while comparing B's original slots after every transfer. Take one stack as B. Save, stop and compare both saved personal inventories with those exact slot maps. Reopen with the same identities and look for an empty A and partially filled B. Check the final inventory deltas against each original roll. Random rolls can coincide. A shared victory or a claimed site alone says nothing about which player withdrew items.",
+  "evidence": [
+    {"kind": "live_test", "reference": "docs/evidence/two-player-414/README.md#tide-pump--y-200", "revision": "865df02bb5f76bcd56f1dd344579f3a8e42792a4", "note": "Two players formed a party between their original withdrawals and restart. The same barrel still had zero and twelve occupied slots respectively."}
+  ],
+  "recheck": "Check Lootr's team_loot and randomise_seed settings, saved inventory format, container size and menu slot order when changing versions or packs. Use a fresh site for each independent roll.",
+  "tags": ["lootr", "multiplayer", "mcbotty", "dungeon", "inventory"]
+}

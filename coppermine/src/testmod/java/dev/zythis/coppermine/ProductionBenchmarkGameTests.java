@@ -263,14 +263,50 @@ public final class ProductionBenchmarkGameTests {
 
     /** {@code autoBuy} false holds the companion's talent auto-buy for the whole hour; it still earns its XP. */
     private static Report companion(GameTestHelper h, String scenario, long seed, int ticks, boolean autoBuy) {
+        return companion(h, scenario, seed, ticks, new Crew(autoBuy, 0, 0, false), null);
+    }
+
+    /**
+     * Who works the hour. An {@code operatorRank} or {@code workerRank} above zero starts that one on the lowest Mining
+     * practice of the rank; zero starts it fresh. {@code proofs} gives the operator the gold and carbon proofs.
+     */
+    private record Crew(boolean autoBuy, int operatorRank, int workerRank, boolean proofs) {
+        String operator(net.minecraft.server.level.ServerPlayer owner) {
+            return (operatorRank == 0 ? "fresh survival player" : "survival player") + " (Mining rank " + MiningSkill.rank(owner) + ")"
+                    + (proofs ? ", gold and carbon proofs" : "");
+        }
+        String worker() {
+            return (workerRank == 0 ? "fresh companion" : "companion with Mining rank " + workerRank + " practice, its talents bought")
+                    + ", fresh copper Omni-Tool, " + (autoBuy ? "default talent auto-buy"
+                    : "talent auto-buy held for the hour (a test-only hold; the game has no switch)");
+        }
+    }
+
+    /** The least Mining practice that reaches {@code rank}. */
+    private static long marksFor(int rank) {
+        long low = 0, high = 1L << 40;
+        while (low < high) {
+            long middle = (low + high) >>> 1;
+            if (MiningSkill.rank(middle) >= rank) high = middle; else low = middle + 1;
+        }
+        return low;
+    }
+
+    /** {@code line}: a refinery that gets every cobblestone the companion stores, on the tick it is stored. */
+    private static Report companion(GameTestHelper h, String scenario, long seed, int ticks, Crew crew, QuarryBenchmarkGameTests.Line line) {
+        boolean autoBuy = crew.autoBuy();
         var level = h.getLevel();
         var pos = forge(h);
         var owner = IntegratedKilnGameTests.actor(h, pos.south());
         owner.setGameMode(GameType.SURVIVAL);
+        if (crew.operatorRank() > 0) Copperline.child(Copperline.data(owner), "Mining").putLong("Marks", marksFor(crew.operatorRank()));
+        if (crew.proofs()) for (var proof : java.util.List.of(MiningProof.GOLD, MiningProof.CARBON))
+            ProductionMastery.of(owner.server).prove(new ProductionMastery.Credit(owner.getUUID(), IndustrialProfile.active(owner.server), proof));
         var golem = CompanionContent.TYPE.get().create(level);
         golem.moveTo(pos.south(), 0, 0);
         golem.deploy(owner, new ItemStack(CompanionContent.COMPANION.get()));
         h.assertTrue(golem.workshop().fit(OmniToolGameTests.fresh(), false) == 1, "fixture could not fit the Omni-Tool");
+        if (crew.workerRank() > 0) golem.workshop().skills.award(GolemSkills.Discipline.MINING, marksFor(crew.workerRank()));
         h.assertTrue(level.addFreshEntity(golem), "fixture could not deploy the companion");
         CompanionRecovery.deployed(level, golem);
         golem.assign(new CompanionWork(CompanionWork.COBBLEFORGE, level.dimension(), pos));
@@ -280,18 +316,16 @@ public final class ProductionBenchmarkGameTests {
         var repair = OmniTool.repairItem(kit.tool());
         var report = new Report(scenario);
         setup(report, seed);
-        report.setup("worker", "fresh companion, fresh copper Omni-Tool, " + (autoBuy ? "default talent auto-buy"
-                : "talent auto-buy held for the hour (a test-only hold; the game has no switch)"));
-        report.setup("operator", "fresh survival player (Mining rank " + MiningSkill.rank(owner) + ")");
+        report.setup("worker", crew.worker()).setup("operator", crew.operator(owner));
         int ownerXp = owner.totalExperience;
-        long ownerMarks = MiningSkill.marks(owner), supplied = 0, pockets = 0, forbidden = 0, unmatched = 0;
+        long ownerMarks = MiningSkill.marks(owner), supplied = 0, pockets = 0, forbidden = 0, unmatched = 0, buffer = 0;
         var statuses = new TreeMap<String, Long>();
         golem.getRandom().setSeed(seed);
         level.getRandom().setSeed(seed);
         apply(PROFILE);
         if (!autoBuy) holdTalents();
         var mining = GolemTalentPolicy.order(MINING);
-        var ranks = new int[mining.size()];
+        var ranks = mining.stream().mapToInt(kit.skills::rank).toArray();
         try {
             rulesInForce(h, report);
             for (int tick = 0; tick < ticks; tick++) {
@@ -303,6 +337,11 @@ public final class ProductionBenchmarkGameTests {
                 var work = golem.work();
                 statuses.merge(work == null ? "RELEASED" : work.status.name(), 1L, Long::sum);
                 var stored = drain(cargo, repair);
+                if (line != null) {
+                    buffer += stored.getOrDefault("minecraft:cobblestone", 0L);
+                    buffer -= line.offer((int) Math.min(64, buffer));
+                    line.tick();
+                }
                 for (int i = 0; i < ranks.length; i++) {
                     int rank = kit.skills.rank(mining.get(i));
                     for (int r = ranks[i] + 1; r <= rank; r++) report.info("bought." + mining.get(i).id() + ".rank_" + r + "_at_tick", tick + 1);
@@ -361,6 +400,11 @@ public final class ProductionBenchmarkGameTests {
         report.info("bonus.speed_discipline_permille", Math.round(PERMILLE * skills.speedBonus(GolemSkills.Discipline.MINING)));
         report.info("bonus.speed_tool_permille", Math.round(PERMILLE * OmniTool.golemBonus(kit.tool(), OmniTool.Function.MINING)));
         report.info("operator_mining_rank", MiningSkill.rank(owner));
+        if (line != null) {
+            line.finish(report);
+            report.exact("line.idle_ticks", line.idleTicks());
+            report.exact("line.cobblestone_waiting_outside", buffer);
+        }
         convert(report);
         golem.discard();
         return report;
@@ -498,6 +542,73 @@ public final class ProductionBenchmarkGameTests {
             h.assertTrue(r.info.get("skill.mining_earned") > 0, r.scenario + ": the held companion earned no Mining XP");
         });
     }
+
+    /** What every working companion's hour must satisfy: nothing for the owner, no forbidden find, no lost or extra forge drop. */
+    private static void companionHour(GameTestHelper h, Report r) {
+        h.assertTrue(r.get("owner.xp_gained") == 0 && r.get("owner.mining_marks_gained") == 0,
+                r.scenario + ": the owner earned XP or Mining practice from companion cuts");
+        h.assertTrue(r.get("forbidden_finds") == 0 && r.get("unmatched_store_ticks") == 0,
+                r.scenario + ": a find the rules forbid, or items stored without a cut");
+        for (var item : FORGE_ITEMS)
+            h.assertTrue(r.get("stored." + item) == r.get("schedule." + item), r.scenario + ": stored " + r.get("stored." + item)
+                    + " " + item + " but the forge's schedule pays " + r.get("schedule." + item));
+    }
+
+    // ---------------- operator ranks, proofs and a fed Quarry (#395, slice 3) ----------------
+
+    /** The fresh companion under a rank 5 operator, where Expert first lets a companion find raw metals. */
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 40)
+    public static void benchmarkCompanionWithRankFiveOperator(GameTestHelper h) {
+        benchmark(h, seed -> companion(h, "forge_companion_copper_omni_operator_rank_5", seed, HOUR, new Crew(true, 5, 0, false), null), r -> {
+            companionHour(h, r);
+            h.assertTrue(r.info.get("operator_mining_rank") == 5 && r.info.get("pocket_rank") == 5, r.scenario + ": wrong ranks: " + r.info);
+            h.assertTrue(r.get("pocket.minecraft:raw_iron") > 0 && r.get("pocket.minecraft:redstone") == 0,
+                    r.scenario + ": rank 5 should find raw metals and no minerals: " + r.seeded);
+        });
+    }
+
+    /** A veteran pair at rank 15, where Expert's last pocket opens, without and then with the operator's proofs. */
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 40)
+    public static void benchmarkVeteranCompanionWithoutProofs(GameTestHelper h) {
+        benchmark(h, seed -> companion(h, "forge_companion_copper_omni_rank_15_no_proofs", seed, HOUR, new Crew(true, 15, 15, false), null), r -> {
+            companionHour(h, r);
+            h.assertTrue(r.get("pocket.coppermine:gold_fines") == 0 && r.get("pocket.coppermine:coal_dust") == 0,
+                    r.scenario + ": gold fines or coal dust without a proof: " + r.seeded);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 40)
+    public static void benchmarkVeteranCompanionWithProofs(GameTestHelper h) {
+        benchmark(h, seed -> companion(h, "forge_companion_copper_omni_rank_15_proofs", seed, HOUR, new Crew(true, 15, 15, true), null), r -> {
+            companionHour(h, r);
+            h.assertTrue(r.get("pocket.coppermine:gold_fines") > 0 && r.get("pocket.coppermine:coal_dust") > 0,
+                    r.scenario + ": both proofs should open gold fines and coal dust: " + r.seeded);
+        });
+    }
+
+    /** One fresh companion's cobblestone as a Quarry's only feed, moved from its cargo to the intake with no delay. */
+    private static void feedsAQuarry(GameTestHelper h, int rpm) {
+        var plants = QuarryBenchmarkGameTests.plants(h, 5, rpm, RefineryMesh.NONE); // above the forge's floor and clearance
+        String name = "companion_feeds_quarry_" + rpm + "rpm";
+        h.startSequence()
+                .thenWaitUntil(() -> h.assertTrue(Math.abs(plants[0].getSpeed()) == rpm && Math.abs(plants[1].getSpeed()) == rpm,
+                        "refineries not up to speed: " + plants[0].getSpeed() + ", " + plants[1].getSpeed()))
+                .thenExecute(() -> {
+                    var next = new java.util.ArrayDeque<>(java.util.List.of(plants));
+                    benchmark(h, seed -> companion(h, name, seed, HOUR, new Crew(true, 0, 0, false),
+                            new QuarryBenchmarkGameTests.Line(h, name, next.pop(), rpm, RefineryMesh.NONE)), r -> {
+                        companionHour(h, r);
+                        h.assertTrue(r.get("feed.cobblestone") + r.get("line.cobblestone_waiting_outside") <= r.get("forge.forging"),
+                                r.scenario + ": the line took more cobblestone than the companion cut: " + r.exact);
+                    });
+                });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 100)
+    public static void benchmarkCompanionFeedsAQuarryAt128Rpm(GameTestHelper h) { feedsAQuarry(h, 128); }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 100)
+    public static void benchmarkCompanionFeedsAQuarryAt256Rpm(GameTestHelper h) { feedsAQuarry(h, 256); }
 
     // ---------------- calibration in real ticks ----------------
 

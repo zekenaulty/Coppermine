@@ -175,6 +175,10 @@ final class CountedTableDrawer {
         n=Math.min(n,Math.min(quantity[i],type[i].getMaxStackSize()));
         var result=type[i].copyWithCount(n);if(!simulate)write(i,type[i],quantity[i]-n);return result;
     }
+    /** What a right-click with an empty cursor takes: half of one ordinary stack, rounded up (#536). */
+    ItemStack withdrawHalf(int i){
+        int count=count(i);return count==0?ItemStack.EMPTY:withdraw(i,(Math.min(count,type[i].getMaxStackSize())+1)/2,false);
+    }
     boolean empty(){flush();return occupied.isEmpty();}
     /** Skip empty pages when a portable worker visits a bounded number of supply groups. */
     int nextOccupied(int from){flush();return occupied.nextSetBit(from);}

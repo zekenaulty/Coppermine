@@ -115,7 +115,7 @@ This layout is generated for **new Stone Block starts and newly founded Stone ho
 
 ## Dirt on demand
 
-1. **Hammer stone into gravel, then sand.** The Stone Hammer (seven cobblestone and two sticks) breaks stone and cobblestone into gravel, and gravel into sand. Mine the Cobbleforge with it.
+1. **Hammer stone into gravel, then sand.** The Stone Hammer (five cobblestone and two sticks) breaks stone and cobblestone into gravel, and gravel into sand. Mine the Cobbleforge with it.
 2. **Compost for bone meal.** Feed spare seeds, wheat, saplings or kelp to a composter.
 3. **Craft loam.** Two gravel, two sand and one bone meal make **four dirt**.
 
@@ -138,6 +138,14 @@ In every world type, including Default, monsters never spawn in the Overworld (o
 The Wilds is a second, ordinary Overworld with normal terrain, caves, ores and structures, where monsters spawn at the world's difficulty. Reach it with a **Wild Gate**: 4 obsidian, 4 gold ingots and a compass.
 
 Place the Wild Gate and use it with an empty hand to link an excursion at matching x/z in the Wilds. The **Wilds Homestead Gate** instead visits the team's recorded home. Existing Exchanges gain the moss-edged entrance on startup where the floor by the oak is clear and still uses its original blocks.
+
+### Nether portals
+
+An obsidian frame lights in the Overworld, the Wilds and every home world. The Hub's plaza, the Underworks, the arena and the Proving Ground don't light one.
+
+- **Each Nether portal belongs to one world.** Players, items, mobs and Create trains going back through it return to that world, whoever built it. Portals from two home worlds stay separate, even where they arrive close together.
+- **A portal first built in the Nether** belongs to nobody until someone uses it. It then leads to the home its first traveller entered the Nether from, and stays that way.
+- **In a Hub save**, something with no known home stays in the Nether, so it can't drop into the void around the plaza.
 
 ### Companion recovery
 

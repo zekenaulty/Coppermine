@@ -34,8 +34,9 @@ def stage(archive, run, base, mods):
                 and manifest["version"] == base["version"], "Incorrect pack title or version")
         require(manifest["manifestType"] == "minecraftModpack" and manifest["manifestVersion"] == 1
                 and manifest["overrides"] == "overrides", "Incorrect pack manifest format")
+        pins = mods + guidance.shader_packs()
         refs = [(f["projectID"], f["fileID"]) for f in manifest["files"] if f["required"]]
-        require(len(refs) == len(mods) == len(manifest["files"]) and set(refs) == {(m["projectID"],m["fileID"]) for m in mods}, "Manifest pins differ")
+        require(len(refs) == len(pins) == len(manifest["files"]) and set(refs) == {(m["projectID"],m["fileID"]) for m in pins}, "Manifest pins differ")
         require(manifest["minecraft"]["version"] == base["minecraft"] and manifest["minecraft"]["modLoaders"] == [{"id":"neoforge-"+base["neoforge"],"primary":True}], "Loader or Minecraft version differs")
         prefix = "overrides/"
         jarname = "mods/" + guidance.runtime_name(base)
@@ -98,7 +99,7 @@ def stage(archive, run, base, mods):
                 }
                 # One quest bundle per industrial profile (#432): quests/ for Normal, quests-<profile>/ for the others.
                 require(re.match(r"config/ftbquests/quests(-easy|-expert|-extreme)?/", rel.as_posix()) is not None
-                        or str(rel) in allowed_configs,
+                        or str(rel) in allowed_configs or rel.parts[:2] == ("resourcepacks", "Connected-Glass"),
                         "Unexpected packaged override " + str(rel))
                 require((source/rel).read_bytes() == data, "Stale packaged file " + str(rel))
             target = run / rel
@@ -106,7 +107,7 @@ def stage(archive, run, base, mods):
             target.write_bytes(data)
             checked.add(str(rel))
         require(checked == {p.relative_to(source).as_posix() for p in source.rglob("*") if p.is_file()} | {jarname}, "Incomplete overrides")
-    for m in mods:
+    for m in guidance.server_mods(mods):
         p = ROOT / ".local/mod-cache" / guidance.GAME / m["filename"]
         require(hashlib.sha256(p.read_bytes()).hexdigest() == m["sha256"], "Bad cached jar " + p.name)
         shutil.copyfile(p, run/"mods"/p.name)

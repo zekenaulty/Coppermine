@@ -8,11 +8,19 @@ The selector shows the held tool, its selected mode and condition, and its avail
 
 While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) opens the belt instead of the player inventory. If a Project Table is fitted to the belt, **E** opens its **Workbench**. Otherwise it opens the belt's **Supplies**. A belt held only offhand, for fitting, leaves **E** alone. Creative mode keeps its item tabs.
 
-The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt above** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
+The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt ↑** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
+
+Belt cells answer clicks the same way on every screen (#536). With an empty cursor, left-click takes a stack and right-click takes half of one, rounded up. With a stack on the cursor, right-click stores one. **Shift-click** sends a stack to the other storage you can see. From belt supplies shown above, that is your inventory. From the lower **Belt** tab, it is the station, because your inventory is hidden behind the tab. If the station can't use the item, nothing moves.
+
+Closing the screen returns belt items still on your cursor to the belt they came from (#542). Anything the belt has no room for goes to your inventory. Items you picked up anywhere else go to your inventory, as in Minecraft.
+
+Some screens have no lower Belt tab: a golem's own page, the companion's page, Orders, Production and Reserves. A belt opened from your hand also can't show its own supplies on Engines or Fluids, and the lower tab has no Find or filters. These are new features rather than faults, so they were left out of #536.
+
+With an empty cursor, choose **To Belt** beside **Sort** on the lower **Inventory** tab. It puts what fits from the 27 main inventory slots into your **worn** Work Belt, even when a different belt or a placed machine is open. Matching stacks fill first across all pages. A search filter only changes the view. Items that don't fit stay in their original slots. Packed workers need an individual deposit. The nine hotbar slots, selected item, gear and crafting grid stay put.
 
 Pick up a stack and click **+ Belt** beside the offhand slot. It searches every page, merges matching items first and leaves any excess on the cursor. The target is the open belt, or your worn belt at a placed station. If you open a held belt and select the lower **Belt** tab, the target switches to your worn belt.
 
-The top tabs are **Station**, **Reserves**, **Fluids**, **Engines** and **Production**. In short windows, hover over the initials **S R F E P** for the full names. Unavailable features stay dimmed. Inside Station, the left column shows the fitted controls in order — **Workbench** (or **Supplies** on a base belt), **Belt**, **Refine**, **Smelt**, **Craft grid** and **Golems**. **More** opens Equipment, Item sides or Companion where available. **Belt** controls the magnet and portable refinery.
+The top tabs are **Station**, **Reserves**, **Fluids**, **Engines** and **Production**. In short windows, hover over the initials **S R F E P** for the full names. Unavailable features stay dimmed. From the other four tabs, **Station** reopens the task you last used (#546). Inside Station, the left column shows the fitted controls in order — **Workbench** (or **Supplies** on a base belt), **Belt**, **Refine**, **Smelt**, **Craft grid** and **Golems**. **More** opens Equipment, Item sides or Companion where available. **Belt** controls the magnet and portable refinery.
 
 See the [full belt tabs](evidence/station-tabs/belt.png) and [compact workbench](evidence/station-tabs/workbench-compact.png) in Minecraft.
 
@@ -23,7 +31,8 @@ screen or fitted workshop, this opens ordinary Minecraft inventory with that bel
 At an independent placed Project Table or refinery, the station stays open: its controls rebuild, the
 personal section switches to ordinary inventory, and unavailable belt controls disappear. The removed
 belt keeps its stored supplies, fittings and saved workshop state. You can place it in inventory or equip
-it again. Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
+it again. Click the worn belt while holding another belt to swap them. The old belt stays on the cursor
+(#544). Removing a worn host belt uses a normal pickup; its shift-transfer, drop and hotbar-swap guards
 remain, as do the protections for a host belt held in a hand.
 
 ## Carry a packed golem
@@ -34,7 +43,7 @@ A bonded companion needs its owner and a current recovery ticket. A worker with 
 
 ## Sort the belt
 
-**Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, **R** or an Inventory Tweaks sort key does the same.
+**Sort** in the belt header packs every group from the first page in the order the Project Table uses. Shift-click it to switch between item ID, name, and quantity (largest first). With the pointer over the supplies, middle-click (Inventory Tweaks' sort key) does the same. **R** over a slot belongs to JEI and shows that item's recipes.
 
 ## Transfer supplies in bulk
 
@@ -70,7 +79,7 @@ Craft a **Builder's Wand** from two copper ingots across the top right, a third 
 - **Grades:** each wand grows from the blocks it places for a survival builder. At 500 blocks it reaches **Grade II**, with Lines and Columns of 9 and Surfaces of 25. At 2,000 it reaches **Grade III**, with 16 and 49. The tooltip shows the wand's grade, its count and what the next grade gives; the mode names show the current reach. The grade belongs to that wand, not to you: a new wand starts at Grade I, so keep a good one. Copper ingots repair it on an anvil, and it keeps its grade, block and mode. Creative building does not count.
 - **Payment:** the equipped belt pays first. It never goes below the supply reserves set on its fitted Project Table or refinery, and your inventory pays the rest. Creative players pay nothing.
 
-Each block is paid only once it is in place. A taken spot, a spot you may not build at (spawn protection, claims, the hub), or a spot past your stock costs nothing. Each use that places at least one block wears the wand by one point; a wand lasts 384 uses. Building practice counts each placed block once, exactly as if you had placed it by hand. A wand use still rolls for at most one Builder's dividend or reserve, as one hand placement would. While you hold the wand, outlines show where the next use builds, in red past what you can pay for. A line above the hotbar shows the block, the mode and how many are ready. The chosen block also appears in the corner of the wand's slot.
+Each block is paid only once it is in place. A taken spot, a spot you may not build at (spawn protection, claims, the hub), or a spot past your stock costs nothing. Each use that places at least one block wears the wand by one point; a wand lasts 384 uses. Building practice counts each placed block once, exactly as if you had placed it by hand. A wand use still rolls for at most one Builder's dividend or reserve, as one hand placement would. While you hold the wand, outlines show where the next use builds, in red past what you can pay for. Spots you may not build at have no outline. A line above the hotbar shows the block, the mode and how many are ready. The chosen block also appears in the corner of the wand's slot.
 
 <a id="quest-rewards"></a>
 
@@ -88,17 +97,41 @@ Quest objectives that ask you to collect or own items also count matching suppli
 
 The earlier reward-delivery consistency fix is included in **The Copperline 0.36.2**. The equipped-item bench workflow below was added later; its exact source and validation are recorded in the [equipped bench and mastery receipt](evidence/equipped-bench-masteries/README.md). The 0.36.2 label alone does not identify a build containing that workflow. Check the version shown in Minecraft's Mods list after rebuilding and restarting the game. Several earlier PR builds all used the name `mycraft-copperline-0.36.1.jar` despite having different contents, so that older version label does not identify a particular PR. A merged GitHub change reaches your game after its launcher or installation has rebuilt and loaded it.
 
+## Charge equipment from the belt
+
+A **Belt Charger** is an optional fitting. At a crafting table put a shaft in the middle, an electron tube above it, a brass sheet below it and Red Alloy Wire on either side. Hold your Work Belt offhand and crouch-use the fitting on a Project Table. The charger stays fitted. Its Battery comes out.
+
+Without Curios, wear the belt in the chest slot. It takes the place of chest armor or a Rotor Harness.
+
+1. Charge a base [Battery](fe-power.md) on your FE line, then break it to take the charge along. Reinforced and larger batteries do not fit.
+2. Wear the belt. Press **E** and choose **Belt** if you start in the Workbench. Open **Charger**. Pick up one Battery from inventory and click **Insert**.
+3. Use **+** and **−** to keep a reserve in steps of 4,000 FE. Select target groups. **Hands** covers the selected hotbar slot and offhand. **Hotbar** covers the other eight. **Inventory** covers the 27 main slots. **Belt** uses unreserved supplies. **Armor** and **Curios** cover worn equipment and active accessories.
+4. For Spring Cells or a grounded Rotor Harness, enable **Wind**. Click **Off** to turn charging on. All switches start off. Use **Eject** with an empty cursor to get the Battery back with its remaining FE.
+
+All groups share **32 FE per game tick**. The belt rotates through eligible items, paying for one actual fill per tick. A compatible FE tool gets one FE per FE spent. Winding costs four FE per drive unit and works in one direction. A single empty 24,000-unit Spring Cell costs 96,000 FE and takes 3,000 ticks at full speed, or 150 seconds at 20 TPS. A 100,000 FE Battery with a 4,000 FE reserve covers that exactly.
+
+Charging pauses with an item on your cursor or while modifying the belt at the bench. It skips active flight, locked stock, items being modified, cosmetic slots and the contents of bags or machines. Only [verified receive-only FE tools](dependency-integrations.md#work-belt-charging-313) qualify. The pack's Spring Cells and Rotor Harness use **Wind** even when no compatible FE tools are installed.
+
 ## Fit a Project Table
 
-Open **Equipment** at a Project Table. Choose **Placed item**, put the Work Belt in the equipment slot and an actual Project Table item in the material slot, then take the result. Or choose **Equipped item**, select the worn belt, add the Project Table to Material and click **Apply**. Both paths install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
+Keep one Project Table placed and make a **spare** to carry. A bare belt, its small crafting grid and its ordinary storage upgrades work before you add a workshop. A Barrel Drawer is optional for this job. See the [materials for each start](audits/foldstone-270.md#routes-by-start-and-profile).
 
-Opening the fitted belt now goes directly to **Workbench**, with the native Project Table crafting grid, recipe pinning and supplies interface. Its drawer is the belt's existing stock: gathering, maintenance, manual transfers and crafting use one inventory. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
+1. [Rinse four cobblestone with a mesh](refinery-meshes.md#your-first-foldstone-grain). Combine one Foldstone Grain, one andesite and one iron nugget in your 2×2 grid to make a **Stabilized Foldstone Fitting**.
+2. Open **Equipment** at the placed Project Table. Choose **Placed item**, put your Work Belt on the left and the fitting in Material, then take the belt from the result slot. This uses one fitting and installs the permanent workshop socket.
+3. Put the belt back on the left, put the spare Project Table in Material and take the result. The spare becomes your workbench. No Toolmaking Module is needed.
+4. Wear the belt and press **E** to open its **Workbench**. You can also use the belt while holding it.
+
+For either installation you can select your worn belt under **Equipped item**, add the part and click **Apply**. Another option is to hold the belt offhand and crouch-use each part on the placed table, fitting first.
+
+A belt with a workshop from an older world already has its socket. You can use a gifted fitting or belt immediately. To make your own discovery, try a mesh in flowing water.
+
+The Workbench has the Project Table crafting grid, recipe pinning and supplies. Gathering, maintenance, manual transfers and crafting use the same belt drawer. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
 
 The installed table contributes its own base storage page where room remains. At the 243-group limit, its intrinsic base page can overlap existing space; an additional paid Barrel Drawer is never silently discarded. Combining two filled inventories must fit all of their items within the supported capacity, or the fitting is refused without payment.
 
 ## Fit a refinery through Toolmaking
 
-Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
+You can fit a refinery directly after [installing the socket](#fit-a-project-table) or upgrade the table already on your belt. Both routes use the same permanent socket. Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
 
 Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
 
@@ -184,9 +217,9 @@ A belt workbench's drawer has the same **Filters** panel as a placed Project Tab
 
 Maintenance settings retain the existing protected XP floor, finite allowance and payer authorization. Editing another field or resizing the screen does not renew an untouched budget. See [the Omni equipment evidence](evidence/omni-equipment/README.md) for the original repair implementation and [the portable workshop evidence](evidence/portable-workshop/README.md) for this extension.
 
-In the Work Belt’s integrated Project Table or refinery workbench, Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends a player stack to supplies, and Ctrl+Shift+double-click sends every stack in your inventory with the same item and components (#482). Both work while you carry a stack, which stays on the cursor. Whatever supplies can't take stays where it was. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.
+On every Work Belt screen that shows its supplies, with or without a workbench fitted (#128, #571), Shift-click moves items between the hotbar and main inventory. A full destination leaves the remainder in place. Ctrl+Shift-click sends a player stack to supplies, and Ctrl+Shift+double-click sends every stack in your inventory with the same item and components (#482). Ctrl is the default **Belt storage** key, Cmd on macOS. Rebind it under Controls, Coppermine Equipment, and the tooltips name the key you chose. It is a screen key, so it never conflicts with Sprint. Shift is already part of the gesture and can’t be the storage key. Both work while you carry a stack, which stays on the cursor. Whatever supplies can't take stays where it was. From supplies either gesture extracts to the player inventory. Placed stations keep their usual shortcuts.
 
-In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). The full table is in [PLAY.md](../coppermine/PLAY.md).
+In both kinds of station, **Alt-click** an ingredient to put it into the crafting grid, and **Ctrl+Shift-click** a grid square to send it to the other inventory than Shift would (#243). Alt is the default **Crafting grid** key and has its own entry beside **Belt storage** in Controls. The grid-square gesture uses the Belt storage key, so it moves with it (#535). The full table is in [PLAY.md](../coppermine/PLAY.md).
 
 ### Diagnosing slow inventory clicks
 

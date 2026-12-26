@@ -7,6 +7,7 @@ import dev.zythis.coppermine.DockedWorkerMenu;
 import dev.zythis.coppermine.GolemContent;
 import dev.zythis.coppermine.SelectGolemTargetPayload;
 import dev.zythis.coppermine.SequencedAssemblyHelper;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -35,6 +36,7 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
     public static final int W = 248;
     public static final int H = 220;
 
+    private String statusLine = "";
     private Button clearBtn;
     private Button prevRecipeBtn;
     private Button nextRecipeBtn;
@@ -91,6 +93,15 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
         clearBtn.setTooltip(Tooltip.create(Component.literal("Clear selected target and return any active workpiece to the Project Table")));
 
         syncButtons();
+    }
+
+    /** The hover report, led by the whole status line when the page had to cut a step's description. */
+    private List<Component> statusReport() {
+        var report = menu.golem().workReport();
+        if (font.width(statusLine) <= W - 20 || statusLine.equals(menu.golem().reportAction())) return report;
+        var full = new ArrayList<Component>(report);
+        full.add(Math.min(1, full.size()), Component.literal(statusLine));
+        return full;
     }
 
     private void syncButtons() {
@@ -155,10 +166,10 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
 
         // Outer slate-brass workshop frame & parchment body
         stationFrame(g, StationArt.ASSEMBLY);
-        g.fill(x + 4, y + 4, x + W - 4, y + 19, 0xe0354f48);
+        StationUi.panel(g, x + 4, y + 4, W - 8, 15);
 
         // Target & Progress upper panel
-        g.fill(x + 6, y + 22, x + W - 6, y + 60, 0x90e1d6b9);
+        StationUi.wash(g, x + 6, y + 22, W - 12, 38);
         drawSlotTray(g, x + AssemblyGolemMenu.GHOST_SLOT_X, y + AssemblyGolemMenu.GHOST_SLOT_Y, true);
         ItemStack target = menu.targetStack();
         if (!target.isEmpty()) {
@@ -169,17 +180,16 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
         int barX = x + 38;
         int barY = y + 35;
         int barW = menu.recipeCount() > 1 ? 124 : 160;
-        g.fill(barX - 1, barY - 1, barX + barW + 1, barY + 8, 0xff4b4c40);
         int totalSteps = menu.totalSteps();
         double fraction=totalSteps<=0?0:(menu.completedSteps()*1000.0+menu.stepPermille())/(totalSteps*1000.0);
         StationUi.progress(g,barX,barY,barW,7,fraction,
                 menu.status()==AssemblyGolemEntity.Status.WORKING?StationUi.COPPER:0xff8d7b52);
 
         // Required Ingredients vs Project Table Stock card
-        g.fill(x + 6, y + 63, x + W - 6, y + 123, 0x90ece2c8);
+        StationUi.wash(g, x + 6, y + 63, W - 12, 60);
 
         // Player inventory backing & slots
-        g.fill(x + 38, y + 133, x + 210, y + H - 5, 0xffa69a81);
+        StationUi.well(g, x + 38, y + 133, 172, H - 138);
         for (var slot : menu.slots) {
             drawSlotTray(g, x + slot.x, y + slot.y, false);
         }
@@ -251,9 +261,12 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
 
         // Status / step line
         var st = menu.status();
-        int statusColor = st == AssemblyGolemEntity.Status.WORKING ? 0xff1e6840 : 0xff7a4116;
-        String statusLine = menu.golem()==null?st.label():menu.golem().reportAction();
-        if (st == AssemblyGolemEntity.Status.WORKING && holder != null) {
+        // A docked worker keeps its working status when the belt stops, but nothing moves until it starts again (#551).
+        boolean working = st == AssemblyGolemEntity.Status.WORKING
+                && !(menu.golem() != null && menu.golem().beltMounted() && menu.golem().workRpm() == 0);
+        int statusColor = working ? 0xff1e6840 : 0xff7a4116;
+        statusLine = menu.golem()==null?st.label():menu.golem().reportAction();
+        if (working && holder != null) {
             int seqLen = Math.max(1, holder.value().getSequence().size());
             int curStep = menu.completedSteps();
             int loopNum = (curStep / seqLen) + 1;
@@ -264,7 +277,7 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
         } else if (st!=AssemblyGolemEntity.Status.MISSING_STEP&&holder != null && menu.totalSteps() > 0 && menu.completedSteps() > 0) {
             statusLine = "Step " + menu.completedSteps() + "/" + menu.totalSteps() + " · " + statusLine;
         }
-        g.drawString(font, font.plainSubstrByWidth(statusLine, W - 20), 10, 48, statusColor, false);
+        StationUi.line(g, font, Component.literal(statusLine), 10, 48, W - 20, statusColor);
 
         // Requirements header & live stock rows
         g.drawString(font, StationUi.text("requirements","Requirements · stock / batch"), 10, 65, 0xff363d33, false);
@@ -314,7 +327,7 @@ public final class AssemblyGolemScreen extends StationScreen<AssemblyGolemMenu> 
         super.render(g, mx, my, partialTicks);
         renderTooltip(g, mx, my);
         if(menu.golem()!=null&&mx>=leftPos+8&&mx<leftPos+W-8&&my>=topPos+45&&my<topPos+62)
-            g.renderComponentTooltip(font,menu.golem().workReport(),mx,my);
+            g.renderComponentTooltip(font,statusReport(),mx,my);
         StationUi.learningTooltip(g,font,menu.golem(),leftPos+9,topPos+7,W-18,mx,my);
 
         int gx = ghostSlotScreenX();

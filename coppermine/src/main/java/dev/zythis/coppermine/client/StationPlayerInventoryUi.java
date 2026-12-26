@@ -22,7 +22,13 @@ final class StationPlayerInventoryUi {
     private final int left, top, headerX, headerY, cardX, cardY, cardWidth;
     private final IntConsumer send;
     private final Runnable sortPlayer;
-    private final Button ordinary, belt, previous, next, sort, insert;
+    private final Button ordinary, belt, previous, next, sort, insert, move;
+    private final List<Button> controls;
+    private final Tooltip moveHelp = Tooltip.create(label("move_help",
+        "Move inventory to your worn Work Belt. Store what fits from the 27 main slots across all pages. Hotbar, gear and leftovers stay put."));
+    private final Tooltip noBelt = Tooltip.create(label("move_no_belt", "Equip a Work Belt in Curios to move your inventory."));
+    private final Tooltip noStorage = Tooltip.create(label("move_no_storage", "Fit a Barrel Drawer to your worn Work Belt first."));
+    private final Tooltip carrying = Tooltip.create(label("move_carrying", "Put down the carried stack before moving your inventory."));
     private final PageScrollbar scrollbar;
     private double wheelRest;
     private long lastWheel;
@@ -42,11 +48,14 @@ final class StationPlayerInventoryUi {
         ordinary = button("inventory", "Inventory", 0, 56, StationPlayerInventory.INVENTORY,
             "inventory_help", "Your carried inventory. Switch tabs without leaving this station.");
         belt = button("belt", "Belt", 57, 30, StationPlayerInventory.BELT,
-            "belt_help", "Your worn Work Belt storage. Station controls and the hotbar stay visible.");
+            "belt_help", "Your worn Work Belt storage. Left-click takes a stack and right-click takes half. Shift-click sends a stack to this station, not to your inventory.");
         previous = button("previous", "‹", 88, 12, StationPlayerInventory.BELT_PREVIOUS,
             "previous_help", "Previous belt page. You can also scroll over the belt slots.");
         next = button("next", "›", 121, 12, StationPlayerInventory.BELT_NEXT,
             "next_help", "Next belt page. You can also scroll over the belt slots.");
+        // The page controls only use this space while the source inventory is hidden.
+        move = StationUi.button(label("move", "To Belt"), ignored -> send.accept(inventory.moveInventoryAction()))
+            .bounds(headerX + 88, headerY, 45, 12).build();
         sort = StationUi.button(label("sort", "Sort"), ignored -> {
             if (inventory.showingBelt()) {
                 if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) ProjectTableScreen.cycleSortMode();
@@ -55,7 +64,8 @@ final class StationPlayerInventoryUi {
         }).bounds(headerX + 134, headerY, 28, 12).build();
         insert = StationUi.button(label("insert", "+ Belt"), ignored -> send.accept(StationPlayerInventory.INSERT_BELT))
             .bounds(cardX + 25, cardY + 100, cardWidth - 27, 17).build();
-        for (var button : List.of(ordinary, belt, previous, next, sort, insert)) add.accept(button);
+        controls = List.of(ordinary, belt, previous, next, move, sort, insert);
+        controls.forEach(add);
         // Beside the belt tab's grid, clear of its last column (#242).
         scrollbar = new PageScrollbar(left + layout.playerX() + 163, top + layout.inventoryY() - 1, 54,
             inventory::beltPages, inventory::beltPage, page -> send.accept(StationPlayerInventory.BELT_PAGE - page),
@@ -93,11 +103,14 @@ final class StationPlayerInventoryUi {
         previous.visible = next.visible = showing && inventory.beltPages() > 1;
         previous.active = emptyCursor && inventory.beltPage() > 0;
         next.active = emptyCursor && inventory.beltPage() + 1 < inventory.beltPages();
+        move.visible = !showing;
+        move.active = move.visible && inventory.hasBelt() && inventory.beltPages() > 0 && emptyCursor;
+        move.setTooltip(!inventory.hasBelt() ? noBelt : inventory.beltPages() == 0 ? noStorage : !emptyCursor ? carrying : moveHelp);
         sort.active = emptyCursor && (showing ? inventory.beltPages() > 0 : invtweaks.config.InvTweaksConfig.isSortEnabled(true));
         if (shownBelt != inventory.hasBelt()) {
             shownBelt = inventory.hasBelt();
             var help = !shownBelt ? label("no_belt_help", "Wear a Work Belt to open its storage here.")
-                : label("belt_help", "Your worn Work Belt storage. Station controls and the hotbar stay visible.");
+                : label("belt_help", "Your worn Work Belt storage. Left-click takes a stack and right-click takes half. Shift-click sends a stack to this station, not to your inventory.");
             belt.setTooltip(Tooltip.create(help));
         }
         if (shownSort != ProjectTableScreen.sortMode() || shownBeltTab != showing) {
@@ -105,7 +118,7 @@ final class StationPlayerInventoryUi {
             shownBeltTab = showing;
             sort.setTooltip(Tooltip.create(showing
                 ? Component.empty().append(ProjectTableScreen.sortModeTooltip()).append("\n")
-                    .append(label("sort_help", "Shift-click to change the order. R over the belt slots also sorts."))
+                    .append(label("sort_help", "Shift-click to change the order. Middle-click over the belt slots also sorts."))
                 : label("sort_inventory_help", "Sort your carried inventory. Worn equipment stays in place.")));
         }
     }
@@ -135,7 +148,7 @@ final class StationPlayerInventoryUi {
         return false;
     }
     Button controlAt(double x, double y) {
-        for (var button : List.of(ordinary, belt, previous, next, sort, insert)) if (button.visible
+        for (var button : controls) if (button.visible
                 && x >= button.getX() && x < button.getX() + button.getWidth()
                 && y >= button.getY() && y < button.getY() + button.getHeight()) return button;
         return null;
@@ -171,7 +184,7 @@ final class StationPlayerInventoryUi {
         for (var entry : inventory.equipmentSlots()) if (entry.slot().isActive())
             StationUi.slot(g, left + entry.slot().x, top + entry.slot().y, !inventory.locked(entry.slot()));
         if (inventory.hostSuppliesVisible())
-            StationUi.line(g, font, label("belt_above", "Belt above"), headerX + 60, headerY + 2, 70, StationUi.MUTED);
+            columnLabel(g, font, label("belt_above", "Belt ↑"), headerX + 72, headerY + 2);
         if (inventory.showingBelt()) {
             for (var slot : menu.slots) if (inventory.isBeltSlot(slot) && slot.isActive()) StationUi.slot(g, left + slot.x, top + slot.y);
             if (inventory.beltPages() > 1) StationUi.pageLabel(g, font, inventory.beltPage(), inventory.beltPages(),
@@ -192,7 +205,7 @@ final class StationPlayerInventoryUi {
     }
 
     void renderTooltip(GuiGraphics g, Font font, Slot hovered, int x, int y) {
-        if (inventory.hostSuppliesVisible() && x >= headerX + 57 && x < headerX + 134
+        if (inventory.hostSuppliesVisible() && x >= headerX + 57 && x < move.getX()
                 && y >= headerY && y < headerY + 12) {
             g.renderTooltip(font, label("belt_above_help", "Your belt supplies are already shown above. Your carried inventory stays here."), x, y);
             return;

@@ -1,5 +1,6 @@
 """Independent checks of the recipe workbook. Run from a checkout with the four recipe profiles."""
 from collections import Counter
+import json
 import unittest
 
 import profile_costs as costs
@@ -13,6 +14,89 @@ class ProfileCostTest(unittest.TestCase):
     def test_published_tables_are_current(self):
         report = costs.REPORT.read_text(encoding="utf-8")
         self.assertTrue(report.endswith(costs.tables(self.orders)), "Review and regenerate profile cost tables")
+
+    def test_first_fitting_and_workshop_stay_within_the_peaceful_budget(self):
+        """#270. Apply each pack to the same first rinse, then pay for a belt and one or two tables."""
+        data = costs.ROOT / "coppermine/src/main/resources/data"
+        base = dict(costs.authored(data))
+        for profile in costs.PROFILES:
+            recipes = base | dict(costs.overrides(data, profile))
+            with self.subTest(profile=profile):
+                def pay(path, kind="minecraft:crafting_shapeless"):
+                    raw = recipes["coppermine:" + path]
+                    self.assertEqual(raw["type"], kind, path)
+                    step = costs.step(raw)
+                    need = Counter(step.need)
+                    self.assertFalse(need - stock, f"{path} still needs {need - stock}")
+                    stock.subtract(need)
+                    stock.update(step.make)
+
+                stock = Counter({"minecraft:stick": 4, "minecraft:string": 4})
+                pay("fiber_mesh", "minecraft:crafting_shaped")
+                self.assertEqual(stock, Counter({"coppermine:fiber_mesh": 1}))
+
+                stock = Counter({"minecraft:stick": 4, "minecraft:wheat": 4, "minecraft:cobblestone": 4})
+                pay("fiber_mesh_from_straw", "minecraft:crafting_shaped")
+                sift = "sifting/fiber_mesh_from_cobblestone"
+                self.assertEqual(recipes["coppermine:" + sift]["mesh"], "coppermine:fiber_mesh")
+                self.assertEqual(stock["coppermine:fiber_mesh"], 1)
+                pay(sift, "coppermine:refinery_sifting")
+                # The hand-sift hook supplies the grain. Ignore chance drops and Ada's copper.
+                stock["coppermine:foldstone_grain"] += 1
+                pay("foldstone_fitting")
+                self.assertEqual(stock, Counter({"coppermine:fiber_mesh": 1, "coppermine:foldstone_fitting": 1}))
+
+                # Default and The Last Siding can get flax from leaves. A homestead already has seed.
+                stock = Counter({"minecraft:wheat_seeds": 1, "#minecraft:leaves": 1})
+                pay("sort_flax_seeds")
+                self.assertEqual(stock, Counter({"coppermine:flax_seeds": 1}))
+                stock = Counter({"coppermine:flax_fibre": 10, "minecraft:dried_kelp": 2, "minecraft:copper_ingot": 3})
+                pay("spin_flax")
+                for _ in range(2):
+                    pay("uncured_leather_from_flax")
+                    pay("smelting/cured_leather", "minecraft:smelting")
+                pay("work_belt", "minecraft:crafting_shaped")
+                self.assertEqual(stock, Counter({"coppermine:work_belt": 1, "minecraft:string": 1}))
+                for tables in (1, 2):
+                    stock.update({"minecraft:oak_planks": 2, "minecraft:crafting_table": 1,
+                                  "minecraft:barrel": 1, "minecraft:copper_ingot": 1})
+                    pay("project_table", "minecraft:crafting_shaped")
+                    self.assertEqual(stock, Counter({"coppermine:work_belt": 1, "minecraft:string": 1,
+                                                     "coppermine:project_table": tables}))
+
+    def test_part_tooltips_name_every_machine_that_uses_them(self):
+        """#391: each part's active-mode line names the kinds of machine whose recipe takes it in that mode."""
+        kinds = {
+            "mill_gear_stage": "gear stage", "mechanical_crafter": "Mechanical Crafter",
+            "mechanical_pump": "Mechanical Pump", "copperline_conduit": "conduits", "remote_conduit": "conduits",
+            "solar_heat_receiver": "solar", "solar_thermal_panel": "solar", "thermal_exchanger": "xchangers",
+            "integrated_kiln": "ilns", "paired_roll_crusher": "crushers", "quarry_refinery": "Works",
+            "refinery_works": "Works", "steam_engine": "ngines", "hydraulic_washing_chamber": "washers",
+        }
+        # The tooltip has no room for the Ender Cog. JEI lists it.
+        unnamed = {"remote_cog"}
+        text = json.loads((costs.ROOT / "coppermine/src/main/resources/assets/coppermine/lang/en_us.json")
+                          .read_text(encoding="utf-8"))
+        fallbacks = (costs.ROOT / "coppermine/src/main/java/dev/zythis/coppermine/IndustrialParts.java").read_text(encoding="utf-8")
+        data = costs.ROOT / "coppermine/src/main/resources/data"
+        parts = ("pressure_frame", "mill_bushing", "ceramic_seal", "thermal_regulator", "frame_bank", "regulator_bank")
+        for mode in costs.PROFILES:
+            used = {part: set() for part in parts}
+            for _, recipe in costs.overrides(data, mode):
+                body = json.dumps({key: value for key, value in recipe.items() if key != "result"})
+                made = recipe.get("assembly", recipe)
+                result = (made.get("result") or made["results"][0])["id"].split(":")[1]
+                for part in parts:
+                    if f'"coppermine:{part}"' in body:
+                        used[part].add(result)
+            for part, results in used.items():
+                line = text[f"item.coppermine.{part}.mode.{mode}"]
+                with self.subTest(part=part, mode=mode):
+                    self.assertTrue(line.split(" • ", 1)[1] + '"' in fallbacks, f"IndustrialParts' fallback differs: {line}")
+                    self.assertEqual(not results, "for stock" in line or "Not required by machines" in line)
+                    for result in results - unnamed:
+                        kind = "gearbox" if result.startswith("compound_gearbox") else kinds[result]
+                        self.assertIn(kind, line, result)
 
     def test_shared_outputs_and_exact_payments(self):
         # Two branches consume nine cases, crossing the eight-case batch boundary.

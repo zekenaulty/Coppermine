@@ -1,0 +1,33 @@
+{
+ "confirm_unasked": [
+  "Coppermine  There is no base move to confirm, or it waited longer than a minute. Run /coppermine rtp home move first."
+ ],
+ "asked": [
+  "Coppermine  Move your whole base? Everything from 11295, 40, -2355 to 11342, 88, -2308 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it, but you can no longer undo your last move.",
+  "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute."
+ ],
+ "after_20_s": {
+  "new_chat": [],
+  "moved": false
+ },
+ "clicked": [
+  "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home."
+ ],
+ "result": [
+  "Home in the Wilds.",
+  "Coppermine  Nearby village: 10388, 65, -11786 \u00b7 143 blocks from your team's first arrival. Village compass bearings include this settlement."
+ ],
+ "arrived": [
+  10327.5,
+  68.94,
+  -11914.5
+ ],
+ "asked_again": [
+  "Coppermine  Move your whole base? Everything from 10303, 45, -11939 to 10350, 93, -11892 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it, but you can no longer undo your last move.",
+  "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute."
+ ],
+ "too_late": [
+  "Coppermine  There is no base move to confirm, or it waited longer than a minute. Run /coppermine rtp home move first."
+ ],
+ "still_there": true
+}

@@ -34,13 +34,16 @@ if (shippingGame && providers.gradleProperty('guidance').isPresent()) throw new 
 // McBotty (#447) runs disposable clients in runs/qa-client-<name>. The default client folder holds played worlds.
 def qaClient = providers.gradleProperty('qaClient').orNull
 if (qaClient != null && !(qaClient ==~ /[a-z0-9][a-z0-9-]{0,39}/)) throw new GradleException('-PqaClient takes a short lowercase name, such as -PqaClient=pilot.')
+// ModDev writes the username and VM options under buildDirectory before starting Java.
+// Simultaneous clients must not overwrite one another's argument files.
+if (playDigest != null && qaClient != null) layout.buildDirectory = file("build/copper-play-qa-client-${qaClient}")
 // Two-player checks: each QA client plays under its own offline name, and they meet on a disposable runs/qa-server-<name>.
 def qaUser = providers.gradleProperty('qaUser').orNull
 if (qaUser != null && (qaClient == null || !(qaUser ==~ /[A-Za-z0-9_]{3,16}/))) throw new GradleException('-PqaUser takes a player name of 3-16 letters, digits or _, with -PqaClient.')
 def qaServer = providers.gradleProperty('qaServer').orNull
 if (qaServer != null && (exportCheck != null || copperTests || !(qaServer ==~ /[a-z0-9][a-z0-9-]{0,39}/))) throw new GradleException('-PqaServer takes a short lowercase name, such as -PqaServer=pair.')
 def qaHeap = providers.gradleProperty('qaHeap').orNull
-if (qaHeap != null && ((qaClient == null && qaServer == null) || !(qaHeap ==~ /[1-9][0-9]?G/))) throw new GradleException('-PqaHeap takes a heap size such as 3G, with -PqaClient or -PqaServer.')
+if (qaHeap != null && ((qaClient == null && qaServer == null) || !(qaHeap ==~ /[1-9][0-9]?G|[1-9][0-9]{3,4}M/))) throw new GradleException('-PqaHeap takes a heap size such as 3G or 3584M, with -PqaClient or -PqaServer.')
 def runPath = { String side ->
     if (!shippingGame) return "runs/" + (providers.gradleProperty('guidance').isPresent() ? 'guidance-' : '') + side
     return "runs/coppermine-" + side

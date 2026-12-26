@@ -50,5 +50,33 @@ public abstract class StationInventoryMenu extends AbstractContainerMenu impleme
         countsHeld = false;
     }
 
+    /** Every refill of the cursor passes here, so the loan follows whatever emptied, shrank or replaced it (#542). */
+    @Override public void setCarried(net.minecraft.world.item.ItemStack stack) {
+        var panel = playerInventory();
+        if (panel != null) panel.trimBorrowed();
+        super.setCarried(stack);
+        if (panel != null) panel.trimBorrowed();
+    }
+
+    /** Belt stock still on the cursor goes home before vanilla hands the rest to the player (#542). */
+    @Override public void removed(net.minecraft.world.entity.player.Player player) {
+        if (player instanceof net.minecraft.server.level.ServerPlayer server) playerInventory().returnBorrowed(server);
+        super.removed(player);
+    }
+
+    /** Vanilla's Shift-click in a player's own inventory: main inventory to hotbar and back. The hotbar is the last nine slots. */
+    protected final net.minecraft.world.item.ItemStack moveWithinPlayer(net.minecraft.world.entity.player.Player player, int index, int first, int end) {
+        var source = getSlot(index);
+        if (!source.mayPickup(player) || !source.hasItem()) return net.minecraft.world.item.ItemStack.EMPTY;
+        var stack = source.getItem();
+        var before = stack.copy();
+        int hotbar = end - 9;
+        boolean main = index < hotbar;
+        if (!moveItemStackTo(stack, main ? hotbar : first, main ? end : hotbar, false)) return net.minecraft.world.item.ItemStack.EMPTY;
+        if (stack.isEmpty()) source.setByPlayer(net.minecraft.world.item.ItemStack.EMPTY); else source.setChanged();
+        source.onTake(player, stack);
+        return before;
+    }
+
     protected final boolean countsHeld() { return countsHeld; }
 }

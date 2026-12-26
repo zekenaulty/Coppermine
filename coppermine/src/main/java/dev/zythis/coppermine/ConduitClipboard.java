@@ -130,6 +130,10 @@ public final class ConduitClipboard {
             for (var from : Direction.values()) {
                 if (!faces.contains(from.getName())) continue;
                 var to = clip.scope().oneFace() ? face : from;
+                if (d == ConduitDomain.ITEM && (conduit.fitted(to) || conduit.nozzle(to.getOpposite()))) {
+                    skipped++;
+                    continue;
+                }
                 var entries = faces.getList(from.getName(), Tag.TAG_COMPOUND);
                 boolean rules = mayConfigure.test(to);
                 var routes = conduit.routes(d, to);

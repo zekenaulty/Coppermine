@@ -286,4 +286,82 @@ public final class CompressedFuelGameTests {
         h.assertTrue(!CompressedFuel.hasReserve(kiln.furnace), "the broken furnace kept its reserve");
         h.succeed();
     }
+
+    /**
+     * The owner found the reserve hard to see in play (#379). Compressed fuel says how it burns on its tooltip, nothing
+     * else does, and Jade's reserve lines name the count and that breaking returns it. Each matches the lang file.
+     */
+    @GameTest(template = "test_room", timeoutTicks = 20)
+    public static void compressedFuelExplainsItsReserve(GameTestHelper h) throws Exception {
+        for (var base : new Item[] {Items.COAL_BLOCK, Items.CHARCOAL, Items.COBBLESTONE, Items.IRON_BLOCK}) {
+            var stack = block(base, 2);
+            var lines = new java.util.ArrayList<Component>();
+            stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, lines, net.minecraft.world.item.TooltipFlag.Default.NORMAL);
+            boolean shown = lines.stream().anyMatch(line -> line.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                    && t.getKey().equals(CompressedFuel.FUEL_KEY));
+            h.assertTrue(shown == CompressedFuel.burns(stack, RecipeType.SMELTING), base + (shown ? " shows" : " lacks") + " the fuel line");
+        }
+        h.assertTrue(CompressedFuel.burns(block(Items.CHARCOAL, 1), RecipeType.SMELTING)
+                && !CompressedFuel.burns(block(Items.IRON_BLOCK, 1), RecipeType.SMELTING), "charcoal should burn and iron should not");
+        var reserve = CompressedFuel.reserveLines(Items.CHARCOAL, 7);
+        h.assertTrue(reserve.size() == 2 && reserve.getFirst().getString().equals("Fuel reserve: 7 × " + new ItemStack(Items.CHARCOAL).getHoverName().getString()),
+                "unexpected reserve lines " + reserve.stream().map(Component::getString).toList());
+        h.assertTrue(CompressedFuel.reserveLines(Items.CHARCOAL, 0).isEmpty() && CompressedFuel.reserveLines(Items.AIR, 5).isEmpty(),
+                "an empty reserve should show nothing");
+        try (var in = CompressedFuelGameTests.class.getResourceAsStream("/assets/coppermine/lang/en_us.json")) {
+            h.assertTrue(in != null, "the English lang file is not on the classpath");
+            var lang = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            for (var pair : java.util.List.of(java.util.List.of(CompressedFuel.FUEL_KEY, CompressedFuel.FUEL), java.util.List.of(CompressedFuel.RESERVE_KEY, CompressedFuel.RESERVE_TEXT),
+                    java.util.List.of(CompressedFuel.RESERVE_BREAK_KEY, CompressedFuel.RESERVE_BREAK)))
+                h.assertTrue(lang.has(pair.get(0)) && lang.get(pair.get(0)).getAsString().equals(pair.get(1)), pair.get(0) + " differs from its fallback");
+            // Jade asserts every provider has a config name; without one a development client fails to open screens.
+            h.assertTrue(lang.has("config.jade.plugin_coppermine.fuel_reserve"), "the Jade fuel reserve provider has no config name");
+        }
+        h.succeed();
+    }
+
+    /** Stock a companion packed itself is ordinary compressed stock: it fuels a furnace and pays for gear (#379). */
+    @GameTest(template = "test_room", timeoutTicks = 40)
+    public static void stockACompanionPackedFuelsAFurnaceAndPaysForGear(GameTestHelper h) {
+        var kit = CompanionContent.TYPE.get().create(h.getLevel()).workshop();
+        // 81 of each: nine storage blocks, then one compressed block.
+        var loose = new Item[] {Items.COAL, Items.COPPER_INGOT};
+        for (int i = 0; i < loose.length; i++) {
+            kit.cargo.setStackInSlot(2 * i, new ItemStack(loose[i], 64));
+            kit.cargo.setStackInSlot(2 * i + 1, new ItemStack(loose[i], 17));
+        }
+        int turns = 0;
+        while (CompanionLogistics.compress(kit)) h.assertTrue(++turns <= 4, "the companion packed more than four batches");
+        var dest = new ProjectTableGameTests.Bench(h).table;
+        while (CompanionLogistics.unload(kit, dest)) h.assertTrue(++turns <= 8, "the companion never finished unloading");
+        var coal = take(h, dest, block(Items.COAL_BLOCK, 1));
+        var copper = take(h, dest, block(Items.COPPER_BLOCK, 1));
+
+        // A hopper loads the coal, and it burns as nine coal blocks.
+        var kiln = Kiln.at(h, new BlockPos(6, 2, 6), Blocks.FURNACE, Items.RAW_IRON);
+        h.assertTrue(HopperBlockEntity.addItem(null, kiln.furnace, coal, Direction.NORTH).isEmpty(), "a hopper refused the companion's coal");
+        for (int n = 1; n <= 9; n++) {
+            int burn = kiln.draw();
+            h.assertTrue(burn == 16000 && kiln.reserve() == 9 - n, "coal block " + n + " burned " + burn + ", reserve " + kiln.reserve());
+        }
+        h.assertTrue(kiln.draw() == 0, "the companion's coal burned past its nine coal blocks");
+
+        // The bench takes the copper for what 81 ingots would buy, and quotes the rest as change.
+        var gear = new ItemStack(FlintlockContent.PISTOL.get());
+        PistolProgression.identify(gear);
+        var byIngot = ToolmakingMenu.quote(gear, new ItemStack(Items.COPPER_INGOT, 81), null, true, true, false);
+        var byBlock = ToolmakingMenu.quote(gear, copper, null, true, true, false);
+        h.assertTrue(byIngot.materialUse() > 0 && ItemStack.matches(byBlock.result(), byIngot.result()) && byBlock.materialUse() == 1
+                && byBlock.change() == 81 - byIngot.materialUse(),
+            "the companion's copper used " + byBlock.materialUse() + " and returned " + byBlock.change() + " after " + byIngot.materialUse());
+        h.succeed();
+    }
+
+    /** The one item like {@code wanted} the table holds, taken out the way automation does. */
+    private static ItemStack take(GameTestHelper h, ProjectTableEntity table, ItemStack wanted) {
+        h.assertTrue(table.physicalSupply(wanted) == 1, "the table holds " + table.physicalSupply(wanted) + " of " + wanted);
+        for (int s = table.nextSupplySlot(ProjectTableEntity.GRID); s >= 0; s = table.nextSupplySlot(s + 1))
+            if (ItemStack.isSameItemSameComponents(wanted, table.drawerPreview(s))) return table.withdrawAutomated(s, 1, false);
+        throw new AssertionError("no slot shows " + wanted);
+    }
 }

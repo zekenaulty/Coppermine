@@ -23,6 +23,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -44,7 +45,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private String neighbor = "";
     private boolean compactHeader, wide, compactScene = true;
     private ConduitScene scene;
-    private IconButton switchView, configure, turnLeft, turnRight, rule, copyClip, pasteClip;
+    private IconButton switchView, configure, turnLeft, turnRight, rule, copyClip, pasteClip, fitting;
     private static final String[] AXES = {"-Y", "+Y", "-Z", "+Z", "-X", "+X"};
 
     private String heading(){
@@ -130,7 +131,11 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         clear=button(274,GHOST_Y,18,ConduitMenu.CLEAR,ConduitIcons.Icon.CLEAR);
         paletteInfo=addRenderableWidget(new InfoBadge(leftPos+8,topPos+161,53,47,ConduitIcons.Icon.HELP,"Samples","Copy only"));
         heatInfo=addRenderableWidget(new InfoBadge(leftPos+240,topPos+161,52,27,ConduitIcons.Icon.HEAT,"Heat","Shared"));
-        shaft=button(240,191,52,ConduitMenu.SHAFT,null);
+        fitting=addRenderableWidget(new IconButton(leftPos+237,topPos+165,57,18,null,ignored->{
+            if(!menu.conduit.fitted(menu.side()))send(ConduitMenu.FIT);
+            else if(Screen.hasShiftDown())send(ConduitMenu.REMOVE);
+        }));
+        shaft=button(237,191,57,ConduitMenu.SHAFT,null);
         refresh();
     }
 
@@ -195,6 +200,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     private static String enabled(boolean value){return value?"on":"off";}
+    private String fittingState(Direction side,ConduitPort port){
+        boolean nozzle=menu.conduit.nozzle(side);
+        return (nozzle?"Nozzle":"Intake")+((nozzle?port.insert:port.extract)?" armed":" off");
+    }
     static boolean inputPaused(ConduitPort port){
         return port.domain==ConduitDomain.REDSTONE&&port.insert&&port.extract;
     }
@@ -262,10 +271,12 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             faces[i].selected=i==menu.face;faces[i].closed=menu.conduit.isSideClosed(side);
             faces[i].connected=CopperlineConduitBlock.connected(menu.conduit.getBlockState(),side);
             boolean extra=menu.conduit.hasAdditionalRoutes(menu.domain(),side);
-            String state=faces[i].closed?"Closed to all transport":extra?"Block faces configured":inputPaused(p)?"Output on, input paused":p.active()?
+            String state=faces[i].closed?"Closed to all transport":
+                takesItems()&&menu.conduit.fitted(side)?fittingState(side,p):
+                extra?"Block faces configured":inputPaused(p)?"Output on, input paused":p.active()?
                 (p.insert&&p.extract?"Both directions":p.insert?"To block":"From block"):"Off for "+menu.domain().label().toLowerCase(java.util.Locale.ROOT);
             faces[i].state("",FACES[i]+" · "+neighbors[i]+" · "+state,FACES[i]+" face. "+state+".\n"+
-                (faces[i].closed?"Select this face, then click Closed to reopen it.":
+                (faces[i].closed?"Select this face, then click Open to reopen it.":
                     faces[i].connected?"A conduit or active connection is attached.":"No active arm is attached."),i==menu.face);
         }
         for(int i=0;i<4;i++)tabs[i].state(TABS[i],i==3?"Redstone ports":TABS[i]+" ports",
@@ -281,7 +292,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
                 redstone?"Read this block's redstone into a colour channel.":"Pull "+menu.domain().label().toLowerCase(java.util.Locale.ROOT)+" from the block.")+
             "\nClick to turn "+(redstone?"input ":"extraction ")+(port.extract?"off":"on")+".",port.extract&&!paused);
         faceOpen.icon=closed?ConduitIcons.Icon.CLOSED:ConduitIcons.Icon.OPEN;
-        faceOpen.state(closed?"Closed":"Open","Whole face: "+(closed?"closed":"open"),
+        faceOpen.state(closed?"Open":"Close","Whole face: "+(closed?"closed":"open"),
             (closed?"Click to reopen this face, including heat.":"Click to disconnect this face, including heat.")+
             "\nIts neighbour's facing conduit end changes too.",!closed);
         boolean transparent=menu.conduit.getBlockState().getValue(CopperlineConduitBlock.TRANSPARENT);
@@ -356,11 +367,60 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         shaft.visible=!editing;
         shaft.active=!closed;
         String speedLabel=menu.conduit.isOverStressed()?"Overstressed":menu.conduit.shaftSpeed(menu.side())+" RPM";
-        shaft.state(coupled?"Shaft on":"Shaft off","Shaft · "+FACES[menu.face]+" · "+speedLabel,
+        shaft.state(coupled?"Cut shaft":"Link shaft","Shaft · "+FACES[menu.face]+" · "+(coupled?"linked · ":"cut · ")+speedLabel,
                 closed?"Reopen this arm to change its shaft.":
-                "Click to toggle this end. Shift-click for both ends. Fit another axis for a 1:1 bevel turn. Conflicting drives can break blocks.",coupled);
+                "Click to "+(coupled?"cut":"link")+" this end. Shift-click for both ends. Fit another axis for a 1:1 bevel turn. Conflicting drives can break blocks.",coupled);
+        refreshFitting(port,editing,closed);
         heatInfo.detail("Heat: shared automatically","Heat flows automatically across open connected faces. It has no separate insert or extract switches.\n"+
             "Closing a whole face also disconnects heat."+(menu.conduit.telemetry().isEmpty()?"":"\n\n"+menu.conduit.telemetry()));
+    }
+
+    private void refreshFitting(ConduitPort port,boolean editing,boolean closed){
+        var side=menu.side();
+        var filter=menu.filter();
+        var level=menu.conduit.getLevel();
+        var at=menu.pos.relative(side);
+        boolean installed=takesItems()&&menu.conduit.fitted(side);
+        var state=level!=null&&level.hasChunkAt(at)?level.getBlockState(at):null;
+        boolean open=state!=null&&(state.is(Blocks.AIR)||state.is(Blocks.CAVE_AIR)||state.is(Blocks.WATER));
+        fitting.visible=takesItems()&&!editing&&(installed||open);
+        heatInfo.visible=!fitting.visible;
+        insert.active=extract.active=filterSide.active=true;
+        shaft.active=!closed&&!menu.conduit.fitted(side);
+        if(!fitting.visible)return;
+        boolean nozzle=menu.conduit.nozzle(side);
+        var part=minecraft.player.getOffhandItem();
+        boolean dropper=part.is(net.minecraft.world.item.Items.DROPPER);
+        boolean hopper=part.is(net.minecraft.world.item.Items.HOPPER);
+        fitting.active=installed||!closed&&(dropper||hopper)&&!menu.conduit.shaftOpen(side)
+            &&!menu.conduit.hasAdditionalRoutes(ConduitDomain.ITEM,side);
+        if(!installed){
+            fitting.state(dropper?"Fit out":hopper?"Fit in":"Fit port","World fitting · "+FACES[menu.face],
+                "Put a plain Dropper (eject) or Hopper (collect) in your off hand. Click to install one on this open arm. Disconnect shafts and extra item rules first. Starts paused.",false);
+            return;
+        }
+        String name=nozzle?"Nozzle":"Intake";
+        fitting.state(name,name+" · "+menu.fittingStatus(),
+            (nozzle?"Use an opposite barrel set to Insert on the same colour. Release into water or over a solid floor.":
+                "Collect unowned, pickup-ready items in the adjacent cell into matching receivers.")+
+            "\nSet Allow samples and signal first. Click Eject or Collect last. Stay online in this dimension. Shift-click to recover.",true);
+        insert.active=nozzle;
+        extract.active=!nozzle;
+        insert.detail=nozzle?enabled(port.insert):"";
+        extract.detail=nozzle?"":enabled(port.extract);
+        insert.state(nozzle?"Eject":"Off","World nozzle","Enable release from the opposite barrel only.",nozzle&&port.insert);
+        extract.state(nozzle?"Off":"Collect","World intake","Enable pickup from this cell only.",!nozzle&&port.extract);
+        insertChannel.visible=nozzle;
+        extractChannel.visible=!nozzle;
+        priorityDown.visible=priorityUp.visible=selfFeed.visible=false;
+        roundRobin.visible=!nozzle;
+        int rate=Math.min(8,port.rate());
+        speed.state(rate+"/s","World transfer · "+rate+" items/s","One packet per pulse, up to four items every ten ticks. Click to cycle 1, 4 or 8 items/s.",false);
+        control.state("",name+" · "+port.control.label(),"Click to change when this fitting may run.",port.control==ConduitPort.Control.ALWAYS);
+        filterSide.state(nozzle?"Eject filter":"Intake filter",name+" filter","Requires at least one Allow sample. Empty or Deny pauses this fitting.",true);
+        filterSide.active=false;
+        deny.state(filter.deny?"Paused":"Allow","Fitting allowlist","An empty list or Deny pauses transfers.",filter.deny);
+        limit.state("Stock","Adjacent cell stock",nozzle?"Fill to the sample count.":"Leave the sample count in the cell.",stockActive(filter));
     }
 
     /** Shared with JEI; ghost samples never consume the player's items. */
@@ -405,11 +465,13 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             }
             int hover=scene.pick(mouseX,mouseY);
             var port=menu.port();
-            String state=menu.conduit.isSideClosed(menu.side())?"Face closed":inputPaused(port)?"Output only":
+            String state=menu.conduit.isSideClosed(menu.side())?"Face closed":
+                takesItems()&&menu.conduit.fitted(menu.side())?fittingState(menu.side(),port):
+                inputPaused(port)?"Output only":
                 port.insert&&port.extract?"Both directions":port.insert?"To block":port.extract?"From block":"Off";
             scene.draw(graphics,menu,hover,menu.blockFace<0?heading():FACES[menu.face]+" · "+neighbor+" · "+state,TABS[menu.tab]+" · "+state);
         }
-        if(compactHeader)graphics.fill(x+1,y+2,x+60,y+51,StationUi.PANEL);
+        if(compactHeader)StationUi.panel(graphics,x+1,y+2,59,49);
         StationUi.panel(graphics,x+84,y+43,104,68);
         StationUi.panel(graphics,x+192,y+43,100,68);
         for(var slot:menu.slots)if(slot.isActive())StationUi.slot(graphics,x+slot.x,y+slot.y,flow());
@@ -447,7 +509,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         StationUi.line(graphics,font,Component.literal(heading()),compactHeader?112:70,7,compactHeader?46:88,StationUi.INK);
         boolean redstone=menu.domain()==ConduitDomain.REDSTONE;
         if(flow()){
-            String priority="Prio "+menu.port().priority;
+            String priority=takesItems()&&menu.conduit.fitted(menu.side())?"1 cell":"Prio "+menu.port().priority;
             graphics.drawString(font,priority,136-font.width(priority)/2,96,StationUi.PANEL_TEXT,false);
             var filter=menu.filter();
             String amount=takesItems()?(filter.items[menu.selected].isEmpty()?"Empty":"×"+filter.items[menu.selected].getCount()):
@@ -500,13 +562,11 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         }
         protected void background(GuiGraphics graphics){
             int x=getX(),y=getY(),width=getWidth(),height=getHeight();
-            graphics.fill(x,y,x+width,y+height,active&&isHoveredOrFocused()?StationUi.WARNING:StationUi.EDGE);
-            graphics.fill(x+1,y+1,x+width-1,y+height-1,!active?0xffa29e8c:selected?0xff226559:0xff40544e);
-            if(selected)graphics.fill(x+2,y+height-2,x+width-2,y+height-1,StationUi.WARNING);
+            StationUi.buttonFace(graphics,x,y,width,height,active,isHoveredOrFocused(),selected,false);
         }
         @Override protected void renderWidget(GuiGraphics graphics,int mouseX,int mouseY,float partial){
             background(graphics);
-            int x=getX(),y=getY(),ink=active?StationUi.PANEL_TEXT:StationUi.MUTED;
+            int x=getX(),y=getY(),ink=StationUi.buttonInk(active,selected);
             if(icon==null){
                 var font=Minecraft.getInstance().font;
                 graphics.drawString(font,label,x+(getWidth()-font.width(label))/2,y+5,ink,false);

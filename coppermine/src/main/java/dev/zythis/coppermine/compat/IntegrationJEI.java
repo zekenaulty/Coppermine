@@ -43,8 +43,9 @@ public final class IntegrationJEI implements IModPlugin {
             public Class<ProjectTableMenu> getContainerClass(){return ProjectTableMenu.class;}
             public Optional<MenuType<ProjectTableMenu>> getMenuType(){return Optional.of(ProjectTableContent.MENU.get());}
             public RecipeType<IntegrationPlan> getRecipeType(){return TYPE;}
-            public boolean canHandle(ProjectTableMenu menu,IntegrationPlan recipe){return !menu.isPinned()&&recipe.missing(menu.mastery())==0;}
+            public boolean canHandle(ProjectTableMenu menu,IntegrationPlan recipe){return !menu.showingSides()&&!menu.isPinned()&&recipe.missing(menu.mastery())==0;}
             public IRecipeTransferError getHandlingError(ProjectTableMenu menu,IntegrationPlan recipe){
+                if(menu.showingSides())return helper.createUserErrorWithTooltip(Component.translatable("gui.coppermine.project_table.sides_for_jei"));
                 var msg=menu.isPinned()?Component.translatable("gui.coppermine.project_table.unpin_for_jei"):
                         recipe.requires().stream().filter(m->!m.in(menu.mastery())).findFirst()
                                 .map(IntegrationPlan.Mastery::description).orElse(Component.translatable("integration.coppermine.workbench"));
@@ -75,8 +76,10 @@ public final class IntegrationJEI implements IModPlugin {
             gg.drawString(font,Component.translatable("integration.coppermine.workbench"),5,3,0xff3a3026,false);
             arrow.draw(gg,75,39);
             int y=81;
-            for(var m:plan.requires()){
-                var text=m.description();
+            var lines=new java.util.ArrayList<Component>();
+            for(var m:plan.requires())lines.add(m.description());
+            lines.addAll(plan.assemblyHints());
+            for(var text:lines){
                 float scale=Math.min(1f,(getWidth()-10f)/Math.max(1,font.width(text)));
                 var pose=gg.pose();
                 pose.pushPose();

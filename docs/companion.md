@@ -27,9 +27,9 @@ Give one companion a work round. For a small farm, set a Crop Pot, a Cobbleforge
 1. Crouch-use your own Omni-Tool on the companion or press **Link site** in its controls. It glows for 30 seconds while selected. Crouch-use it again to cancel.
 2. Crouch-use the tool on a site. Repeat those two steps for each additional site. Each successful link clears the selection. Repeating a site leaves its place in the queue unchanged.
 3. Open **Links** to see the active site and each set of coordinates. Remove one site with **×**. Choose **Unlink all** or confirm a follow mode to call the companion back.
-4. Turn on **Compress** if you want it to combine spare materials automatically. This is off for new and existing companions. See [compressed resources](resource-compression.md) for reversible recipes.
+4. Click **Start packing** if you want it to combine spare materials automatically. This is off for new and existing companions. See [compressed resources](resource-compression.md) for reversible recipes.
 
-One companion remembers up to 16 sites. Keep them within 24 blocks of the companion and one another. Placed Crop Pots and Tree Pots need a Gardener fitting. A linked pot works even with nearby **Garden** switched off. Watering uses spare refinery water above 1,000 mB, then basin water or a full bucket if it fits. The Cobbleforge needs a usable fitted Omni-Tool. A Create Hand Crank needs nothing fitted. A placed Project Table or Advanced Refinery receives supplies. The golem walks up to each site and checks access before it works.
+One companion remembers up to 16 sites. Keep them within 24 blocks of the companion and one another. Placed Crop Pots and Tree Pots need a Gardener fitting. A linked pot works even with nearby gardening stopped. Watering uses spare refinery water above 1,000 mB, then basin water or a full bucket if it fits. The Cobbleforge needs a usable fitted Omni-Tool. To link a Create Hand Crank, fit one Omni-Tool on the companion and crouch-use a second one to select it and link the crank. Turning the crank needs no profession fitting and adds no tool wear. A placed Project Table or Advanced Refinery receives supplies. The golem walks up to each site and checks access before it works.
 
 **How the round runs**
 
@@ -44,7 +44,9 @@ The companion walks to a free spot beside or on top of the forge and mines it at
 
 Its cuts train the forge's Forging and Honing tracks, the fitted tool's Mining (one point per cut, plus the Honing payout) and the companion's Mining level. The tool wears as it would in your hand. Companion cuts never pay the forge's spendable XP or your Mining marks.
 
-Linked companions stay at work while you are online and the area is loaded. Mining continues if you change dimensions. Pot care, crank turning and table deliveries wait for your return to the same dimension so your permissions can be checked. Closing the controls resumes the round. An unloaded site waits without loading chunks. A removed, inaccessible or unreachable site drops out of the round without taking the remaining links with it.
+Linked companions stay at work while you are online and the area is loaded. Mining can continue if you change dimensions. The companion checks your access at the forge before every cut. If you lose access, that link drops out of the round. Once you have permission again, return and link the forge again. A mineral find waiting for room stays with the companion.
+
+Pot care, crank turning and table deliveries wait for your return to the same dimension. Closing the controls resumes the round. An unloaded site waits without loading chunks. A removed, inaccessible or unreachable site drops out of the round without taking the remaining links with it.
 
 ### Hand Crank work
 
@@ -96,9 +98,9 @@ The five sockets keep the packed golems you put in them. Artisan adds processing
 
 ## Nearby tasks and defense
 
-**Garden** lets a fitted Gardener work nearby pots and mature field crops while following you. It reserves a seed for replanting, waters pots, supplies soil and composts excess plants with gravel. Keep this off to restrict pot work to your round.
+**Start garden** lets a fitted Gardener work nearby pots and mature field crops while following you. It reserves a seed for replanting, waters pots, supplies soil and composts excess plants with gravel. Leave it stopped to restrict pot work to your round.
 
-**Mine** follows your aim within eight blocks. Each successful break costs 100 heat and wears a suitable fitted Omni-Tool. It skips block entities and unbreakable blocks and respects protected areas. Turn it off when you finish.
+**Start mining** follows your aim within eight blocks. Each successful break costs 100 heat and wears a suitable fitted Omni-Tool. It skips block entities and unbreakable blocks and respects protected areas. Click **Stop mining** when you finish. These buttons name what a click does, and light up while the job is on.
 
 In each follow mode the companion defends you with its fitted Omni-Tool. Against visible skeletons and creepers the shoulder laser uses 200 heat per shot. The heat bank holds 20,000 heat. The companion can use a thermal panel, a refinery hearth or plain coal, charcoal or coal blocks in cargo as needed.
 

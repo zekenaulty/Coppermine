@@ -1,0 +1,214 @@
+{
+  "no-socket": {
+    "chat": [
+      "Coppermine  Fit a Stabilized Foldstone Fitting first. Rinse four cobblestone through a mesh in flowing water."
+    ],
+    "items": {
+      "coppermine:project_table": 1,
+      "coppermine:foldstone_fitting": 2,
+      "coppermine:work_belt": 1
+    },
+    "passed": true
+  },
+  "gift": {
+    "chat": [
+      "Coppermine  Fit a Stabilized Foldstone Fitting first. Rinse four cobblestone through a mesh in flowing water.",
+      "Coppermine  Fitted Stabilized Foldstone Fitting to your Work Belt.",
+      "Coppermine  This Work Belt already has a permanent workshop socket."
+    ],
+    "items": {
+      "coppermine:project_table": 1,
+      "coppermine:foldstone_fitting": 1,
+      "coppermine:work_belt": 1
+    },
+    "passed": true
+  },
+  "gift-facts": {
+    "expected": {
+      "quarry/foldstone_grain": false,
+      "toolmaking/belt_socket": true,
+      "toolmaking/belt_workshop": false
+    },
+    "passed": true
+  },
+  "find": {
+    "chat": [
+      "Coppermine  Mining ledger opened. Hand-sifting and pick work both advance your rank. /coppermine mining shows your progress.",
+      "Ada Pike  Two threads a finger apart run through the same grain! Bind your Foldstone Grain with one andesite and one iron nugget. Crouch and rinse four cobblestone for another grain and both binders.",
+      "Ada sent you four copper nuggets toward your workshop.",
+      "New on Ada’s shelf: Fiber Mesh · quest book"
+    ],
+    "items": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4,
+      "minecraft:cobblestone": 8
+    },
+    "passed": true
+  },
+  "find-facts": {
+    "expected": {
+      "quarry/foldstone_grain": true,
+      "toolmaking/belt_socket": true,
+      "toolmaking/belt_workshop": false,
+      "recipes/misc/foldstone_fitting": true
+    },
+    "passed": true
+  },
+  "personal-grid": {
+    "grid": [
+      {
+        "empty": false,
+        "id": "coppermine:foldstone_fitting",
+        "count": 1,
+        "damage": 0,
+        "max_damage": 0
+      },
+      {
+        "empty": false,
+        "id": "coppermine:foldstone_grain",
+        "count": 1,
+        "damage": 0,
+        "max_damage": 0
+      },
+      {
+        "empty": false,
+        "id": "minecraft:andesite",
+        "count": 1,
+        "damage": 0,
+        "max_damage": 0
+      },
+      {
+        "empty": false,
+        "id": "minecraft:iron_nugget",
+        "count": 1,
+        "damage": 0,
+        "max_damage": 0
+      },
+      {
+        "empty": true,
+        "id": "",
+        "count": 0,
+        "damage": 0,
+        "max_damage": 0
+      }
+    ],
+    "passed": true
+  },
+  "craft": {
+    "items": {
+      "coppermine:fiber_mesh": 1,
+      "create:copper_nugget": 4,
+      "coppermine:foldstone_fitting": 1,
+      "minecraft:cobblestone": 8
+    },
+    "passed": true
+  },
+  "notes": {
+    "categories": [
+      "jei:information"
+    ],
+    "passed": true
+  },
+  "10-socket-preview": {
+    "bench": {
+      "0": "1 coppermine:work_belt",
+      "1": "1 coppermine:foldstone_fitting",
+      "2": "1 coppermine:work_belt"
+    },
+    "passed": true
+  },
+  "10-socket-taken": {
+    "items": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:project_table": 1,
+      "create:copper_nugget": 4,
+      "coppermine:work_belt": 1,
+      "minecraft:cobblestone": 8
+    },
+    "bench": {
+      "0": "",
+      "1": "",
+      "2": ""
+    },
+    "passed": true
+  },
+  "11-donor-preview": {
+    "bench": {
+      "0": "1 coppermine:work_belt",
+      "1": "1 coppermine:project_table",
+      "2": "1 coppermine:work_belt"
+    },
+    "passed": true
+  },
+  "11-donor-taken": {
+    "items": {
+      "coppermine:fiber_mesh": 1,
+      "create:copper_nugget": 4,
+      "coppermine:work_belt": 1,
+      "minecraft:cobblestone": 8
+    },
+    "bench": {
+      "0": "",
+      "1": "",
+      "2": ""
+    },
+    "passed": true
+  },
+  "paid-facts": {
+    "expected": {
+      "quarry/foldstone_grain": true,
+      "toolmaking/belt_socket": true,
+      "toolmaking/belt_workshop": true,
+      "recipes/misc/foldstone_fitting": true
+    },
+    "passed": true
+  },
+  "rejoined": {
+    "items": {
+      "coppermine:fiber_mesh": 1,
+      "create:copper_nugget": 4,
+      "coppermine:work_belt": 1,
+      "minecraft:cobblestone": 8
+    },
+    "components": [
+      "Gamerule sendCommandFeedback is now set to: true",
+      "FoldRinse has the following entity data: {\"minecraft:custom_data\": {Pages: 1, BeltSocket: 1b, BeltFormat: 1, BeltTable: {Items: []}, Depth: 0, Stock: []}}"
+    ],
+    "passed": true
+  },
+  "saved-facts": {
+    "expected": {
+      "quarry/foldstone_grain": true,
+      "toolmaking/belt_socket": true,
+      "toolmaking/belt_workshop": true,
+      "recipes/misc/foldstone_fitting": true
+    },
+    "passed": true
+  },
+  "ordinary": {
+    "items": {
+      "coppermine:fiber_mesh": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4,
+      "coppermine:work_belt": 1,
+      "minecraft:cobblestone": 4
+    },
+    "passed": true
+  },
+  "replacement": {
+    "items": {
+      "coppermine:fiber_mesh": 1,
+      "minecraft:andesite": 2,
+      "minecraft:iron_nugget": 2,
+      "coppermine:foldstone_grain": 1,
+      "create:copper_nugget": 4,
+      "coppermine:work_belt": 1
+    },
+    "chat": [],
+    "passed": true
+  }
+}

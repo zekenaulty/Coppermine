@@ -10,7 +10,7 @@ Open **Equipment** at any Project Table or Advanced Refinery. Basic copper repai
 
 Materials use the existing Omni-Tool material data map. Each investment adds durability with diminishing returns, up to 32 investments. Every four investments of the same material increase its next cost by one ingot. Armor also gains bounded protection, with a default bonus cap of two armor points per piece. Enough investment and experience promote its material core and add bounded toughness.
 
-Exploring a previously unvisited chunk grants one exploration XP to each equipped piece. Actual health damage from any source grants **2 Defense XP per damage point**, up to **16 once per tick**. This includes combat, falls, fire, lava, drowning and other environmental damage. Fractions accumulate in the player's saved practice ledger until they make a whole point, so tiny hits do not each round up to a full award; damage beyond the per-hit cap is not banked. Each whole player award also trains each usable Clockwork armor piece worn for that hit. The player's award does not multiply with the number of pieces. Blocked, canceled, fully absorbed and zero-health-loss hits grant no practice; creative, spectator and fake players do not train. A lethal hit counts only health actually lost, and an armor piece's final usable hit still trains it. Later rank growth preserves its worn condition until repaired.
+Charting a new chunk grants one exploration XP to each equipped piece. Walking inside the Hub’s claimed teaching area grants none. Health actually lost can grant **2 Defense XP per damage point**, up to **16 once per tick**. Hostile monster hits keep that rate. Other damage, including falls, fire, lava and drowning, draws on a [shared allowance](combat-tactics.md#repeated-injuries) on Normal, Expert and Extreme. By default it holds 24 points and recovers one every 100 ticks. Fractions accumulate in the player's saved practice ledger until they make a whole point, so tiny hits do not each round up to a full award; damage beyond the per-hit cap is not banked. Each whole player award also trains each usable Clockwork armor piece worn for that hit. The player's award does not multiply with the number of pieces. Blocked, canceled, fully absorbed and zero-health-loss hits grant no practice; creative, spectator and fake players do not train. A lethal hit counts only health actually lost, and an armor piece's final usable hit still trains it. Later rank growth preserves its worn condition until repaired.
 
 Revisiting chunks and standing idle grant no equipment practice. Rank remains `floor(sqrt(exploration + protection) / 4)`, capped at 12, preserving existing saves. Each rank adds **0.05 armor** within the configured improvement cap and **12 durability**. Material investment adds `floor(sqrt(units) × 40)` durability. Existing larger custom durability is retained. Tooltips show separate defense/exploration practice, the next rank's XP requirement, core, investments, installed fittings, and compatible choices.
 
@@ -91,13 +91,13 @@ Use JEI for the integration recipe. String goes above a Clockwork Chopper, brass
 
 | Action | Default control |
 | --- | --- |
-| Engage or disengage | G |
+| Engage or disengage | H |
 | Move and steer | W / A / S / D and mouse look |
 | Climb or descend | Space / X |
 | Hover | Release movement and lift controls |
 | Change gear | V cycles Survey, Cruise and Express |
 
-Find these bindings under **Coppermine Flight**. Default level speeds are 3.2, 5.8 and 8.6 blocks per second before governors. Activation costs 32 drive units. Survey costs 16 per tick, Cruise 26 and Express 36. A full base spring gives about 75, 46 or 33 seconds respectively. Plan short hops and fit expansion before long expeditions. The larger, faster Chopper retains its independently powered vehicle role.
+Find these bindings under **Coppermine Flight**. Engage was G until #535, which clashed with Curios. A game that has already saved its controls keeps G until you change or reset it. Default level speeds are 3.2, 5.8 and 8.6 blocks per second before governors. Activation costs 32 drive units. Survey costs 16 per tick, Cruise 26 and Express 36. A full base spring gives about 75, 46 or 33 seconds respectively. Plan short hops and fit expansion before long expeditions. The larger, faster Chopper retains its independently powered vehicle role.
 
 Activation needs a repaired equipped harness, enough charge and a living player outside water, Elytra flight and vehicles. Depletion, unequipping or a dimension transition releases harness flight. Airborne shutdown supplies ten seconds of Slow Falling. Engage flight again after a transition. This landing aid cannot rescue every void crossing. The controller preserves any flight permission the player already had.
 

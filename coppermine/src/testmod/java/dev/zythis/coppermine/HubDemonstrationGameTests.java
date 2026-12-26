@@ -6,8 +6,11 @@ import dev.ftb.mods.ftbteams.data.TeamManagerImpl;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -49,6 +52,27 @@ public final class HubDemonstrationGameTests {
         // Work in an ordinary world is never a Hub exhibit, even at the origin.
         h.assertTrue(!HubContent.isHub(level) && !HubContent.exhibit(level, ORIGIN) && !HubContent.exhibit(level, h.absolutePos(BlockPos.ZERO)),
                 "an ordinary world counted as the Hub");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void ordinaryAndHomeWorldsStillChartThePlazaCoordinates(GameTestHelper h) {
+        var sky = h.getLevel().getServer().getLevel(HubContent.Home.SKY.dimension);
+        h.assertTrue(sky != null, "Missing Sky home world");
+        for (var level : List.of(h.getLevel(), sky)) {
+            var player = CopperlineGameTests.actor(level, new GameProfile(UUID.randomUUID(), "HomeSurveyor"));
+            player.setPos(.5, WorldStarts.START_Y, .5);
+            ExplorationSkill.arrived(new PlayerEvent.PlayerLoggedInEvent(player));
+            long from = SectionPos.asLong(player.blockPosition());
+            player.setPos(-.5, WorldStarts.START_Y, .5);
+            ExplorationSkill.moved(new EntityEvent.EnteringSection(player, from, SectionPos.asLong(player.blockPosition())));
+            h.assertTrue(ExplorationSkill.atlas(player).getLong("Charted") == 2,
+                    "Login or section entry missed travel in " + level.dimension().location());
+            ExplorationSkill.arrived(new PlayerEvent.PlayerLoggedInEvent(player));
+            h.assertTrue(ExplorationSkill.atlas(player).getLong("Charted") == 2
+                    && SkillTrees.earned(player, SkillTrees.Skill.EXPLORATION) == 8,
+                    "Reconnect miscounted travel in " + level.dimension().location());
+        }
         h.succeed();
     }
 

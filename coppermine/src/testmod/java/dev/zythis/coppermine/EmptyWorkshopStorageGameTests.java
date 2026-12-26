@@ -46,7 +46,11 @@ public final class EmptyWorkshopStorageGameTests {
                 .findFirst().orElseThrow().index;
     }
     private static void shift(AbstractContainerMenu menu,ServerPlayer player,int inventoryIndex){
-        menu.clicked(playerSlot(menu,player,inventoryIndex),0,ClickType.QUICK_MOVE,player);menu.broadcastChanges();
+        int index=playerSlot(menu,player,inventoryIndex);
+        // Beside belt supplies, plain Shift-click stays within the player's inventory (#128), so use the storage gesture.
+        if(menu instanceof BeltSupplyMenu supplies&&supplies.beltPlayerSlot(index))menu.clickMenuButton(player,BeltSupplyMenu.STORE_PLAYER_SLOT+index);
+        else menu.clicked(index,0,ClickType.QUICK_MOVE,player);
+        menu.broadcastChanges();
     }
     private static long count(ServerPlayer player,ItemStack belt,ItemStack key){
         return BeltContent.storage(BeltContent.read(belt),player.registryAccess()).exactCount(key);
@@ -75,6 +79,7 @@ public final class EmptyWorkshopStorageGameTests {
     public static void integratedBeltHotbarAndExplicitStorage(GameTestHelper h){
         for(var item:java.util.List.of(ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get())){
             var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+            BeltWorkshopGameTests.socket(belt);
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(item),p)==1,"missing workshop");
             var table=BeltWorkshop.live(p,belt).table();
             var m=new ProjectTableMenu(25,p.getInventory(),table);attach(p,m);
@@ -102,9 +107,41 @@ public final class EmptyWorkshopStorageGameTests {
     private static ProjectTableMenu beltBench(GameTestHelper h,ServerPlayer p){
         var belt=belt(p);
         Copperline.child(Copperline.data(p),"Building").putLong("LastStroke",p.server.overworld().getGameTime());
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"missing workshop");
         var m=new ProjectTableMenu(26,p.getInventory(),BeltWorkshop.live(p,belt).table());attach(p,m);
         return m;
+    }
+
+    /** #128 on a belt with no workbench: Shift-click swaps hotbar and inventory, and only the storage gesture fills the belt. */
+    @GameTest(template="test_room")
+    public static void plainBeltHotbarAndExplicitStorage(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);var inv=p.getInventory();
+        var m=new BeltMenu(27,inv,BeltContent.identify(belt),null,null);attach(p,m);
+        int main=playerSlot(m,p,9),bar=playerSlot(m,p,0);
+        var stone=new ItemStack(Items.STONE);var named=stone.copy();
+        named.set(DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.literal("Keepsake"));
+        inv.setItem(9,stone.copyWithCount(64));
+        m.clicked(main,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(inv.getItem(0).getCount()==64&&inv.getItem(9).isEmpty()&&count(p,belt,stone)==0,"Shift-click left the player's inventory for the belt");
+        m.clicked(bar,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(inv.getItem(9).getCount()==64&&inv.getItem(0).isEmpty()&&count(p,belt,stone)==0,"Shift-click on the hotbar did not return the stack");
+        for(int i=0;i<9;i++)inv.setItem(i,new ItemStack(Items.DIRT,64));
+        m.clicked(main,0,ClickType.QUICK_MOVE,p);
+        h.assertTrue(inv.getItem(9).getCount()==64&&count(p,belt,stone)==0,"a full hotbar leaked the stack into the belt");
+
+        inv.setItem(10,stone.copyWithCount(20));inv.setItem(11,named.copyWithCount(5));m.setCarried(new ItemStack(Items.APPLE));
+        h.assertTrue(m.clickMenuButton(p,BeltSupplyMenu.STORE_PLAYER_SLOT+main)&&inv.getItem(9).isEmpty()&&inv.getItem(10).getCount()==20
+                &&count(p,belt,stone)==64,"the storage click did not store just its own stack");
+        h.assertTrue(m.clickMenuButton(p,BeltSupplyMenu.STORE_MATCHING+main)&&inv.getItem(10).isEmpty()&&inv.getItem(11).getCount()==5
+                &&count(p,belt,stone)==84&&count(p,belt,named)==0,"the storage double-click missed a match or took another variant");
+        h.assertTrue(m.getCarried().is(Items.APPLE),"storing disturbed the cursor");m.setCarried(ItemStack.EMPTY);
+        int capacity=BeltContent.storage(BeltContent.read(belt),p.registryAccess()).capacity(stone);
+        stock(p,belt,stone,capacity-84-3);inv.setItem(9,stone.copyWithCount(10));
+        h.assertTrue(m.clickMenuButton(p,BeltSupplyMenu.STORE_PLAYER_SLOT+main)&&count(p,belt,stone)==capacity&&inv.getItem(9).getCount()==7,
+                "a nearly full belt lost or duplicated the excess");
+        h.assertFalse(m.clickMenuButton(p,BeltSupplyMenu.STORE_PLAYER_SLOT+main)||inv.getItem(9).getCount()!=7,"a full belt changed the stack");
+        h.succeed();
     }
 
     /** #482: Ctrl+Shift+double-click stores every matching player stack, even after the first click emptied its slot. */
@@ -178,6 +215,7 @@ public final class EmptyWorkshopStorageGameTests {
         // A bench dividend is delivered to the worn belt first, which here is this table's drawer, so it could take
         // the cell the furnace goes into (#275). Spend this tick's dividend roll up front; the test runs in one tick.
         Copperline.child(Copperline.data(p),"Building").putLong("LastStroke",p.server.overworld().getGameTime());
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"fixture workshop did not fit");
         var table=BeltWorkshop.live(p,belt).table();var menu=new ProjectTableMenu(24,p.getInventory(),table);attach(p,menu);
         for(int i:new int[]{0,1,2,3,5,6,7,8})table.setItem(i,new ItemStack(Items.COBBLESTONE));
@@ -344,6 +382,7 @@ public final class EmptyWorkshopStorageGameTests {
     @GameTest(template="test_room",timeoutTicks=60)
     public static void packedCompanionSurvivesRefineryBeltStorageAndReload(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"no belt refinery");
         var work=BeltWorkshop.live(p,belt);
         var menu=new ProjectTableMenu(27,p.getInventory(),work.table());attach(p,menu);
@@ -389,6 +428,7 @@ public final class EmptyWorkshopStorageGameTests {
     @GameTest(template="test_room",timeoutTicks=60)
     public static void rejectedCompanionDoesNotDisplaceBeltStock(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"no belt refinery");
         var table=BeltWorkshop.live(p,belt).table();
         var menu=new ProjectTableMenu(30,p.getInventory(),table);attach(p,menu);
@@ -429,6 +469,38 @@ public final class EmptyWorkshopStorageGameTests {
         menu.clicked(menu.transferDock().slotIndex(),0,ClickType.PICKUP,p);
         h.assertTrue(menu.getCarried().isEmpty()&&count(p,belt,packed)==0
                 &&ItemStack.matches(packed,menu.transferDock().slot().getItem()),"deliberate companion docking failed");
+        h.succeed();
+    }
+
+    /**
+     * #482: the storage key is player-configured. Either side's modifier counts, Shift can't be the key, the hints name
+     * the bound key, and every lang string matches its fallback so a rebound key reads correctly.
+     */
+    @GameTest(template="test_room")
+    public static void theBeltStorageKeyIsConfigurableAndNamed(GameTestHelper h){
+        h.assertTrue(BeltStoreKeys.partner(341)==345&&BeltStoreKeys.partner(345)==341&&BeltStoreKeys.partner(342)==346
+                &&BeltStoreKeys.partner(347)==343&&BeltStoreKeys.partner(82)==82,"either side's modifier key should count");
+        h.assertTrue(BeltStoreKeys.isShift(340)&&BeltStoreKeys.isShift(344)&&!BeltStoreKeys.isShift(341)&&!BeltStoreKeys.isShift(82),
+                "only a Shift key is refused as the storage key");
+        h.assertTrue("Ctrl".equals(BeltStoreKeys.shortName(341,false))&&"Ctrl".equals(BeltStoreKeys.shortName(345,true))
+                &&"Alt".equals(BeltStoreKeys.shortName(346,false))&&"Cmd".equals(BeltStoreKeys.shortName(343,true))
+                &&"Win".equals(BeltStoreKeys.shortName(347,false))&&BeltStoreKeys.shortName(82,false)==null,
+                "modifier keys get short names and other keys use their Controls name");
+        h.assertTrue(BeltStoreKeys.STORE.startsWith("%s+Shift")&&BeltStoreKeys.STORE_ALL.startsWith("%s+Shift"),
+                "the hints must start with the bound key");
+        try(var in=EmptyWorkshopStorageGameTests.class.getResourceAsStream("/assets/coppermine/lang/en_us.json")){
+            h.assertTrue(in!=null,"the English lang file is not on the classpath");
+            var lang=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            for(var pair:java.util.List.of(java.util.List.of(BeltStoreKeys.BINDING_KEY,BeltStoreKeys.BINDING),
+                    java.util.List.of(BeltStoreKeys.STORE_KEY,BeltStoreKeys.STORE),java.util.List.of(BeltStoreKeys.STORE_ALL_KEY,BeltStoreKeys.STORE_ALL),
+                    java.util.List.of(BeltStoreKeys.UNUSABLE_KEY,BeltStoreKeys.UNUSABLE),
+                    java.util.List.of(BeltStoreKeys.GRID_BINDING_KEY,BeltStoreKeys.GRID_BINDING),java.util.List.of(BeltStoreKeys.TO_GRID_KEY,BeltStoreKeys.TO_GRID),
+                    java.util.List.of(BeltStoreKeys.GRID_UNUSABLE_KEY,BeltStoreKeys.GRID_UNUSABLE),java.util.List.of(BeltStoreKeys.GRID_OTHER_KEY,BeltStoreKeys.GRID_OTHER),
+                    java.util.List.of(BeltStoreKeys.GRID_OTHER_BELT_KEY,BeltStoreKeys.GRID_OTHER_BELT)))
+                h.assertTrue(lang.has(pair.get(0))&&lang.get(pair.get(0)).getAsString().equals(pair.get(1)),pair.get(0)+" differs from its fallback");
+        }catch(java.io.IOException e){
+            h.fail("could not read the English lang file: "+e);
+        }
         h.succeed();
     }
 }

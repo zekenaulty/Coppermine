@@ -5,6 +5,7 @@ import dev.architectury.event.CompoundEventResult;
 import dev.ftb.mods.ftbchunks.api.ClaimResult;
 import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
 import dev.ftb.mods.ftbchunks.api.event.ClaimedChunkEvent;
+import dev.ftb.mods.ftbchunks.data.ClaimedChunkImpl;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
 import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
 import dev.ftb.mods.ftbteams.data.TeamManagerImpl;
@@ -49,6 +50,12 @@ public final class HomeClaimTransferGameTests {
             h.assertTrue(team.claim(source, first, false).isSuccess() && team.claim(source, second, false).isSuccess(),
                 "the test team could not claim its home");
             var original = manager.getChunk(first);
+            h.assertTrue(HomeRelocation.refusalBeforeSearch(level, owner, home, end).isEmpty(), "a ready base was refused");
+            ((ClaimedChunkImpl) manager.getChunk(second)).setForceLoadedTime(1);
+            h.assertTrue(HomeRelocation.refusalBeforeSearch(level, owner, home, end)
+                .filter(m -> m.contains("force loading for " + second.chunkPos())).isPresent(),
+                "a force-loaded claim was not reported before the search");
+            ((ClaimedChunkImpl) manager.getChunk(second)).setForceLoadedTime(0);
             var other = manager.getChunk(second);
             // Simulation succeeds. Refuse the second destination only after the first has been committed.
             int[] visits = {0};

@@ -127,6 +127,7 @@ public final class WorkBeltConsolidationGameTests {
         var filter = new CompoundTag();
         filter.putString("0", "minecraft:diamond");
         legacy.put("Filter", filter);
+        legacy.putBoolean("BeltSocket", true);
         legacy.put("BeltTable", new CompoundTag());
         legacy.put("BeltRefinery", new CompoundTag());
         legacy.putBoolean("BeltRunning", true);
@@ -152,7 +153,7 @@ public final class WorkBeltConsolidationGameTests {
         helper.assertTrue(data.getInt("BeltFormat") == 1 && BeltContent.pages(data) == 1
             && BeltContent.storage(data, player.registryAccess()).typeCount(Items.WHEAT_SEEDS) == 5,
             "legacy fields replaced the destination format or migrated supplies");
-        for (var key : List.of("Depth", "Magnet", "Pickup", "Tool", "FilterMode", "Filter", "BeltTable", "BeltRefinery", "BeltRunning"))
+        for (var key : List.of("Depth", "Magnet", "Pickup", "Tool", "FilterMode", "Filter", "BeltTable", "BeltRefinery", "BeltRunning", "BeltSocket"))
             helper.assertTrue(!data.contains(key), "foreign metadata activated the belt field " + key);
         helper.assertTrue(!BeltWorkshop.hasTable(data) && BeltContent.fittedMagnetTier(firstBelt) == 0,
             "a converted bag acquired an unpaid workshop or magnet");

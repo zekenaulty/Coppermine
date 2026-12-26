@@ -70,6 +70,15 @@ final class BeltWorkshop {
         if(sessions!=null&&sessions.isEmpty())LIVE.remove(player.getUUID());
     }
     static boolean hasTable(CompoundTag data){return data.contains("BeltTable",10)||data.contains("BeltRefinery",10);}
+    // The workshop tags predate sockets. Reading a legacy belt, including for a preview, never rewrites it.
+    static final String SOCKET = "BeltSocket";
+    static boolean hasSocket(CompoundTag data){return data.getBoolean(SOCKET)||hasTable(data);}
+    static boolean donor(ItemStack item){return item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item);}
+    /** Called after hand payment or a committed Equipment transaction. Gifts and previews do not teach a sift. */
+    static void witness(ServerPlayer player,ItemStack material){
+        if(material.is(FoldstoneContent.FITTING.get()))Copperline.record(player,"toolmaking/belt_socket");
+        else if(donor(material))Copperline.record(player,"toolmaking/belt_workshop");
+    }
     static boolean hasRefinery(CompoundTag data){return data.contains("BeltRefinery",10);}
     ServerPlayer player(){return owner;}
     ItemStack belt(){return belt;}
@@ -100,7 +109,7 @@ final class BeltWorkshop {
     }
     static boolean fitting(ItemStack item){
         var module=StationModule.of(item);
-        return item.is(BeltContent.RECLAMATION.get())||item.is(ProjectTableContent.ITEM.get())||RefineryUpgrade.isRefinery(item)
+        return item.is(BeltContent.CHARGER.get())||item.is(BeltContent.RECLAMATION.get())||item.is(FoldstoneContent.FITTING.get())||donor(item)
                 ||ProjectTableEntity.drawerUnits(item)>0||item.getItem() instanceof StorageMatrixItem
                 ||item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get())
                 ||module==StationModule.TOOLMAKING||module==StationModule.MECHANICAL_CRAFTING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR
@@ -127,6 +136,8 @@ final class BeltWorkshop {
     }
     private static int fit(ItemStack belt,ItemStack fitting,ServerPlayer player,boolean observe){
         if(!belt.is(BeltContent.BELT.get())||fitting.isEmpty())return 0;
+        if(fitting.is(FoldstoneContent.FITTING.get()))return BeltContent.install(belt,fitting)!=null?1:0;
+        if(donor(fitting)&&!hasSocket(BeltContent.read(belt)))return 0;
         if(player==null)return !hasTable(BeltContent.read(belt))&&BeltContent.install(belt,fitting)!=null?1:0;
         var work=new BeltWorkshop(player,belt);
         work.observe=observe;
@@ -142,6 +153,48 @@ final class BeltWorkshop {
             work.changed();
         }
         return used;
+    }
+
+    /** Why this part did not go in (#534). Checks run in the order the player has to satisfy them. */
+    static String refusal(ItemStack belt,ItemStack item,ServerPlayer player){
+        if(item.is(BeltContent.CHARGER.get()))return BeltCharger.installed(belt)?"This belt already has a charger.":"Fit a plain Belt Charger.";
+        var data=BeltContent.read(belt);var name=item.getHoverName().getString();
+        if(item.is(FoldstoneContent.FITTING.get())&&hasSocket(data))return "This Work Belt already has a permanent workshop socket.";
+        if(donor(item)&&!hasSocket(data))return "Fit a Stabilized Foldstone Fitting first. Rinse four cobblestone through a mesh in flowing water.";
+        int magnet=BeltContent.magnetTier(item),pages=BeltContent.pages(data);
+        if(magnet>0){
+            if(pages==0)return "Fit a Barrel Drawer or Project Table first.";
+            int fitted=BeltContent.tier(data);
+            return fitted>=magnet?"Your belt already has "+(fitted==magnet?"this magnet.":"a stronger magnet.")
+                    :"Fit a "+new ItemStack(fitted==0?BeltContent.MAGNET.get():BeltContent.FOCUSED.get()).getHoverName().getString()+" first.";
+        }
+        var work=new BeltWorkshop(player,belt);var table=work.table;var refinery=work.refinery;
+        if(item.getItem() instanceof StorageMatrixItem matrix){
+            if(table==null&&pages==0)return "Fit a Barrel Drawer or Project Table first.";
+            int next=0;
+            if(table!=null)next=table.nextMatrixTier();
+            else while(next<StorageMatrixItem.TIER_STACKS.length&&data.getInt("Depth")>=StorageMatrixItem.threshold(next+1))next++;
+            if(next>=StorageMatrixItem.TIER_STACKS.length)return "Your belt already has every Storage Matrix it can hold.";
+            var wanted=ProjectTableContent.MATRICES.get(next).get().getDescription().getString();
+            if(matrix.tier<next)return "Your belt needs no more "+name+". Next is "+wanted+".";
+            if(matrix.tier>next)return "Fit "+wanted+" first. "+name+" comes later.";
+            return "Your belt has no free place for another "+name+".";
+        }
+        if(ProjectTableEntity.drawerUnits(item)>0)return "Your belt has no room for another drawer.";
+        if(item.is(ProjectTableContent.ITEM.get()))return table!=null?"Your belt already has a Project Table."
+                :"This Project Table can't go in. Finish its workers' jobs, or make room in the belt for its supplies.";
+        if(RefineryUpgrade.isRefinery(item))return refinery!=null?"Your belt already has an Advanced Refinery."
+                :"This refinery can't go in while it holds its own setup, fluids or active workers. Empty it first.";
+        if(table==null)return "Fit a Project Table to your belt first.";
+        if(RefineryFluidPool.isTankItem(item))return table.hasModule(StationModule.TOOLMAKING)
+                ?"Your belt has no room for another tank.":"Fit a Toolmaking Module to your belt first.";
+        var module=StationModule.of(item);
+        if(module!=null&&table.hasModule(module))return "Your belt already has a "+name+".";
+        if(refinery==null&&(module==null||module.refineryOnly))return "Fit an Advanced Refinery to your belt first.";
+        if(item.is(CoordinatorContent.LEDGER.get())&&!table.hasModule(StationModule.COORDINATOR))return "Fit a Workshop Coordinator to your belt first.";
+        if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem())&&refinery!=null&&!refinery.gridFitted())
+            return "Fit a Mechanical Crafting Module to your belt first.";
+        return "Your belt has no free place for another "+name+".";
     }
 
     static int fitTanks(ItemStack belt,ItemStack tankMaterial,int maxAdd,ServerPlayer player){
@@ -169,6 +222,7 @@ final class BeltWorkshop {
         ShopDiscovery.observeBelt(owner,belt);
     }
     private int fitPart(ItemStack item){
+        if(item.is(BeltContent.CHARGER.get()))return BeltCharger.install(belt,item)?1:0;
         if(item.is(BeltContent.MAGNET.get())||item.is(BeltContent.FOCUSED.get())||item.is(BeltContent.RESONANT.get()))
             return BeltContent.install(belt,item)==null?0:1;
         if(item.is(ProjectTableContent.ITEM.get())){
@@ -181,7 +235,7 @@ final class BeltWorkshop {
         if(RefineryUpgrade.isRefinery(item)){
             if(refinery!=null)return 0;
             var next=unpack(createRefinery(),item);
-            if(!next.table().activeWorkerLeases().isEmpty())return 0;
+            if(next.generator.hasFuelGenerator()||!next.table().activeWorkerLeases().isEmpty())return 0;
             if(table!=null){
                 // A configured donor cannot overwrite another workshop's grid, modules or pending jobs.
                 if(!next.table().saveCustomOnly(owner.registryAccess()).equals(createTable().saveCustomOnly(owner.registryAccess())))return 0;
@@ -239,6 +293,13 @@ final class BeltWorkshop {
             work.running=work.refinery!=null&&data.getBoolean("BeltRunning");
             work.loading=false;
         }
+    }
+    /** Save and observe only the final stock of a synchronous group of edits. */
+    boolean batchChanges(BooleanSupplier edits){
+        if(loading)return edits.getAsBoolean();
+        loading=true;
+        try{return edits.getAsBoolean();}
+        finally{loading=false;if(dirty)changed();}
     }
     void changed(){
         if(retired)return;

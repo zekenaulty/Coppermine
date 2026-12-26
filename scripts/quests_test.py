@@ -125,18 +125,61 @@ class Authoring(unittest.TestCase):
         with unittest.mock.patch.object(quests, "REWARDS", path):
             bundles = quests.compile_bundles(self.book, self.data)
         normal, desc = self.glance(bundles["normal"][0])
-        self.assertEqual(normal, ["Do: Reach the marker.", "Claim here, once per team: 2 × Chest.",
-                                  "Covers for this Integrated Kiln: 2 × Chest.",
+        self.assertEqual(normal, ["Do: Reach the marker.", "Rewards (once per team): 2\u00a0×\u00a0Chest.",
+                                  "Covers for this Integrated Kiln: 2\u00a0×\u00a0Chest.",
                                   "Still to supply: Furnace. JEI shows how each is made.",
                                   "Opens for you: Integrated Kiln at the Project Table.", "Why: One block."])
         # The story follows the glance, unchanged.
-        self.assertEqual(desc[len(normal):], ["", "Reach the marker."])
+        self.assertEqual(desc[len(normal):], ["", "", "Reach the marker."])
         expert, _ = self.glance(bundles["expert"][0])
         self.assertIn("Covers for this Integrated Kiln: Chest.", expert)
         self.assertIn("Still to supply: Furnace, Pressure Frame. JEI shows how each is made.", expert)
         self.assertIn("Not used by this recipe: Chest.", expert)
         easy, _ = self.glance(bundles["easy"][0])
         self.assertEqual(easy, normal)
+
+    def test_a_glance_without_rewards_adds_no_claim_line(self):
+        self.q["glance"] = {"benefit": "A place to start."}
+        lines, _ = self.glance(quests.compile_bundles(self.book, self.data)["normal"][0])
+        self.assertFalse([line for line in lines if line.startswith(("Claim", "Rewards"))])
+
+    def test_quantities_and_machine_tiers_read_as_one_name(self):
+        names = {}
+        self.assertEqual(quests.amounts({"minecraft:chest": 3, "create:crushing_wheel": 1}, names),
+                         "3\u00a0×\u00a0Chest, Crushing Wheel")
+        plans = ["mod:master_battery", "mod:reinforced_battery", "mod:heavy_mill", "mod:advanced_heavy_mill", "mod:advanced_lamp"]
+        self.assertEqual(quests.plan_names(plans, names),
+                         ["Battery (Reinforced, Master)", "Heavy Mill (also Advanced)", "Advanced Lamp"])
+
+    def test_automatic_gains_follow_the_games_own_milestones(self):
+        marks = quests.builder_marks()
+        self.assertGreater(len(marks), 40)
+        self.assertIsNone(quests.milestone_gain("coppermine:tools/graded", quests.RES))
+        self.assertEqual(quests.milestone_gain("coppermine:field/kiln", quests.RES),
+                         "16 builder marks, 10 XP and an engineering dividend, once per player.")
+        # An achievement that pays its own XP pays no milestone XP on top.
+        self.assertEqual(quests.milestone_gain("coppermine:quarry/roll_trial", quests.RES),
+                         "16 builder marks, 20 XP and an engineering dividend, once per player.")
+
+    def test_every_approved_card_has_a_summary_and_says_what_to_do(self):
+        for chapter in quests.approved(quests.CHAPTERS):
+            for q in chapter["quests"]:
+                with self.subTest(card=chapter["id"] + "." + q["id"]):
+                    g = q.get("glance", {})
+                    self.assertTrue(g.get("benefit"))
+                    self.assertTrue(g.get("info") or all(t.get("title") for t in q["tasks"]))
+                    self.assertFalse([t["title"] for t in q["tasks"] if t.get("title", "").endswith(".")])
+
+    def test_a_card_whose_achievement_pays_xp_says_so(self):
+        for chapter in quests.approved(quests.CHAPTERS):
+            for q in chapter["quests"]:
+                for t in q["tasks"]:
+                    path = quests.RES / "coppermine/advancement" / (t.get("value", "").split(":")[-1] + ".json")
+                    if t["type"] != "advancement" or not path.is_file():
+                        continue
+                    if xp := quests.load(path).get("rewards", {}).get("experience"):
+                        told = " ".join(q["glance"].get("gains", []) + [quests.milestone_gain(t["value"], quests.RES) or ""])
+                        self.assertIn(f"{xp} XP", told, q["id"])
 
     def test_a_glance_cannot_name_a_missing_plan_or_change_its_lesson_by_profile(self):
         self.plan("normal", ["C"], {"C": {"item": "minecraft:chest"}})
@@ -201,6 +244,45 @@ class Authoring(unittest.TestCase):
         self.assertIn("Gravel: 1% Netherite Fleck.", netherite)
         self.assertIn("Upgrade at a crafting table: Diamond Mesh + 2 × Netherite Sheet. The recipe is the same in every profile.", netherite)
         self.assertTrue(any("nine flecks craft one Ancient Debris" in line for line in netherite))
+
+    def test_hidden_discoveries_need_a_passive_advancement_and_are_optional(self):
+        self.q["hidden"] = True
+        with self.assertRaisesRegex(quests.Invalid, "hidden discoveries"):
+            self.build()
+        del self.q["hidden"]
+        self.note["hidden"] = True
+        with self.assertRaisesRegex(quests.Invalid, "hidden discoveries"):
+            self.build()
+
+    def test_foldstone_finds_and_workshop_notes_stay_independent_in_every_profile(self):
+        chapters = quests.approved(quests.CHAPTERS)
+        for profile in quests.PROFILES:
+            files, pages = quests.compile_book(chapters, profile=profile)
+            lang = json.loads(files["lang/en_us.snbt"])
+            for chapter, name, path in (("quarryworks", "foldstone_grain", "quarry"),
+                                        ("toolmaking", "belt_socket", "toolmaking"),
+                                        ("toolmaking", "belt_workshop", "toolmaking")):
+                key = chapter + "." + name
+                fact = f"coppermine:{path}/{name}"
+                ident = quests.stable_id("quest/" + key)
+                with self.subTest(card=key, profile=profile):
+                    nodes = json.loads(files[f"chapters/{chapter}.snbt"])["quests"]
+                    node = next(q for q in nodes if q["id"] == ident)
+                    self.assertTrue(node["optional"] and node["invisible"])
+                    self.assertNotIn("dependencies", node)
+                    self.assertNotIn("rewards", node)
+                    self.assertEqual([t["advancement"] for t in node["tasks"]], [fact])
+                    self.assertEqual(next(p["requires"] for p in pages if p["id"] == key), [fact])
+                    if name == "foldstone_grain":
+                        text = json.dumps(lang[f"quest.{ident}.quest_desc"])
+                        self.assertIn("Four copper nuggets", text)
+                        self.assertIn("Stabilized Foldstone Fitting", text)
+                        self.assertIn("Crouch and rinse four cobblestone", text)
+            first = quests.stable_id("quest/quarryworks.fiber_mesh")
+            hint = json.dumps(lang[f"quest.{first}.quest_desc"])
+            self.assertIn("four cobblestone", hint)
+            self.assertIn("flowing water", hint)
+            self.assertNotIn("Foldstone", hint)
 
     def test_world_fact_and_party_book(self):
         files, pages = self.build()

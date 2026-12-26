@@ -190,11 +190,11 @@ public final class ToolmakingClient {
         @Override protected void renderBg(GuiGraphics g,float dt,int mx,int my){
             stationFrame(g, StationArt.TOOLING);capabilities.render(g,font);
             renderStationInventory(g);
-            g.fill(leftPos+6,topPos+58,leftPos+170,topPos+105,StationUi.PAPER_LIGHT);
+            StationUi.paper(g,leftPos+6,topPos+58,164,47);
             for(var slot:menu.slots){
                 if(!slot.isActive()||isStationInventorySlot(slot))continue;
                 int x=leftPos+slot.x-1,y=topPos+slot.y-1;
-                if(slot.index==ToolmakingMenu.RESULT)g.fill(x-4,y-4,x+22,y+22,StationUi.COPPER);
+                if(slot.index==ToolmakingMenu.RESULT)StationUi.rim(g,x-4,y-4,26,26);
                 if(menu.equippedMode()&&(slot.index==ToolmakingMenu.TARGET_VIEW||slot.index==ToolmakingMenu.RESULT))
                     StationUi.ghostSlot(g,x+1,y+1);
                 else StationUi.slot(g,x+1,y+1);
@@ -241,8 +241,11 @@ public final class ToolmakingClient {
                 var type=OmniAttachments.byOrdinal(menu.detail());
                 return Component.literal("Fit ").append(type==null?Component.literal("utility"):OmniAttachments.label(type));
             }
+            if(menu.status()==ToolmakingMenu.SOCKET_NEEDED)return text("socket_needed","Fit the Foldstone socket first.");
+            if(menu.status()==ToolmakingMenu.SOCKET_INSTALLED)return text("socket_installed","Socket already installed.");
             if(menu.status()==ToolmakingMenu.BELT_FIT){
                 var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
+                if(material.is(FoldstoneContent.FITTING.get()))return text("socket_fit","Fit permanent workshop socket.");
                 return text("fit_upgrade","Fit %s",material.getHoverName());
             }
             if(menu.status()==ToolmakingMenu.GOLEM_FIT)return Component.translatable("gui.coppermine.toolmaking.status.23");

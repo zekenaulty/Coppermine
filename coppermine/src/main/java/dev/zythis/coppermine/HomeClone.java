@@ -3,7 +3,10 @@ package dev.zythis.coppermine;
 import java.util.*;
 import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.*;
@@ -23,18 +26,48 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 final class HomeClone {
     private static final TicketType<ChunkPos> TICKET=TicketType.create("coppermine_home_clone",Comparator.comparingLong(ChunkPos::toLong),1400);
     private static Job job;
+    /** A checked move waiting for its player to confirm it. Nothing has been searched, loaded or changed yet. */
+    record Asked(HubContent.Homestead address,int down,int up,int deadline) {}
+    private static final Map<UUID,Asked> ASKED=new HashMap<>();
+    static final int CONFIRM_TICKS=1200;
     @SubscribeEvent static void commands(RegisterCommandsEvent e) {
         var home=Commands.literal("home").requires(s->s.hasPermission(2));
         for(boolean move:new boolean[]{false,true}){
-            var literal=Commands.literal(move?"move":"preview").executes(ctx->start(ctx.getSource().getPlayerOrException(),24,24,move));
+            var literal=Commands.literal(move?"move":"preview").executes(ctx->start(ctx.getSource().getPlayerOrException(),24,24,move,false));
+            if(move)literal.then(Commands.literal("confirm").executes(ctx->confirm(ctx.getSource().getPlayerOrException())));
             var up=Commands.argument("up",IntegerArgumentType.integer(12,128))
-                .executes(ctx->start(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"down"),IntegerArgumentType.getInteger(ctx,"up"),move));
+                .executes(ctx->start(ctx.getSource().getPlayerOrException(),IntegerArgumentType.getInteger(ctx,"down"),IntegerArgumentType.getInteger(ctx,"up"),move,false));
             home.then(literal.then(Commands.argument("down",IntegerArgumentType.integer(19,127)).then(up)));
         }
-        home.then(Commands.literal("revert").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException())));
+        home.then(Commands.literal("revert").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException(),false))
+            .then(Commands.literal("confirm").executes(ctx->HomeRelocation.startRevert(ctx.getSource().getPlayerOrException(),true))));
         e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("rtp").then(home)));
     }
-    private static int start(ServerPlayer p,int down,int up,boolean move) {
+    static void ask(ServerPlayer p,HubContent.Homestead address,int down,int up,int now) {
+        ASKED.put(p.getUUID(),new Asked(address,down,up,now+CONFIRM_TICKS));
+    }
+    /** The clickable answer under a question that waits {@link #CONFIRM_TICKS}. */
+    static void offer(ServerPlayer p,String label,String command) {
+        p.sendSystemMessage(Component.empty().append(Component.literal(label).withStyle(s->s.withColor(ChatFormatting.GOLD).withUnderlined(true)
+            .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,command))))
+            .append(Component.literal("  Nothing changes until you click this or run "+command+" within a minute.").withStyle(ChatFormatting.GRAY)));
+    }
+    /** The move this player was asked about, once, unless it has expired. */
+    static Optional<Asked> answer(ServerPlayer p) {
+        return Optional.ofNullable(ASKED.remove(p.getUUID())).filter(a->p.server.getTickCount()<=a.deadline());
+    }
+    private static int confirm(ServerPlayer p) {
+        var asked=answer(p);
+        if(asked.isEmpty()){
+            Copperline.say(p,"There is no base move to confirm, or it waited longer than a minute. Run /coppermine rtp home move first.");return 0;
+        }
+        var kind=HubContent.Home.of(p.serverLevel().dimension());
+        if(kind==null || !asked.get().address().equals(HubContent.Registry.of(p.server).get(HubContent.owner(p),kind))){
+            Copperline.say(p,"Your home or team has changed since you asked. Run /coppermine rtp home move again.");return 0;
+        }
+        return start(p,asked.get().down(),asked.get().up(),true,true);
+    }
+    private static int start(ServerPlayer p,int down,int up,boolean move,boolean confirmed) {
         var level=p.serverLevel();
         var kind=HubContent.Home.of(level.dimension());
         var home=kind==null?null:HubContent.Registry.of(p.server).get(HubContent.owner(p),kind);
@@ -55,6 +88,19 @@ final class HomeClone {
         if(!home.arrivalInside(min,max)){
             Copperline.say(p,"Use /coppermine home set inside the base first. The arrival, floor and headroom must fit within "
                 +min.toShortString()+" through "+max.toShortString()+".");return 0;
+        }
+        if(move && kind==HubContent.Home.WILDS){
+            var refusal=HomeRelocation.refusalBeforeSearch(level,HubContent.owner(p),min,max);
+            if(refusal.isPresent()){Copperline.say(p,"Wilds base move not started: "+refusal.get()+".");return 0;}
+            if(!confirmed){
+                if(NearbyWildsHomes.status(p).isPresent()){Copperline.say(p,"A Wilds search for your team is already running.");return 0;}
+                ask(p,home,down,up,p.server.getTickCount());
+                Copperline.say(p,"Move your whole base? Everything from "+min.toShortString()+" to "+max.toShortString()
+                    +" goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it."
+                    +" You can undo it"+(HomeRelocation.hasRecord(p.server,HubContent.owner(p))?", but you can no longer undo your last move.":"."));
+                offer(p,"[Move base]","/coppermine rtp home move confirm");
+                return 1;
+            }
         }
         if(kind==HubContent.Home.WILDS)return NearbyWildsHomes.requestClone(p,home,min,max,move)?1:0;
         if(move){Copperline.say(p,"Moving a whole base is available for Wilds homes.");return 0;}
@@ -164,5 +210,5 @@ final class HomeClone {
         try{if(!job.advance())return;}catch(RuntimeException ex){com.mojang.logging.LogUtils.getLogger().error("Home clone failed",ex);Copperline.say(job.player,"Clone failed; original home unchanged.");}
         job.release();job=null;
     }
-    @SubscribeEvent static void stop(ServerStoppingEvent e){if(job!=null){job.release();job=null;}}
+    @SubscribeEvent static void stop(ServerStoppingEvent e){ASKED.clear();if(job!=null){job.release();job=null;}}
 }

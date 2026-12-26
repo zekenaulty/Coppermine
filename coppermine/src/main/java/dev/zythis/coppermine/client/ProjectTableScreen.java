@@ -26,8 +26,6 @@ import java.util.List;
 
 public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMenu> {
     private static final String KEY = "gui.coppermine.project_table.";
-    private static final int INK = StationUi.INK;
-    private static final int CREAM = StationUi.PANEL_TEXT;
     private static final int GRID_START = 1; // menu slot 0 is the result
     private Button pin;
     private Button sort, prev, next;
@@ -54,7 +52,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     private static final int[] SORT_ACTIONS={1,ProjectTableMenu.SORT_BY_NAME,ProjectTableMenu.SORT_BY_COUNT};
     private double wheelRest;
     private long lastWheel, lastPageRequest;
-    private int requestedPage = -1;
+    private boolean expectingPage;
+    /**
+     * How long the last requested page shows before the screen follows the server again. It outlasts a slow round trip,
+     * so quick turns there and back don't flicker as each is confirmed, and a turn the server refused is dropped.
+     */
+    private static final long PAGE_WAIT_MS = 2000;
 
     public ProjectTableScreen(ProjectTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -262,14 +265,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
     private int targetPage() {
         if(filtering())return filteredPage;
-        if(requestedPage==menu.page()||Util.getMillis()-lastPageRequest>600)requestedPage=-1;
-        return requestedPage<0?menu.page():requestedPage;
+        if(expectingPage&&Util.getMillis()-lastPageRequest>PAGE_WAIT_MS){expectingPage=false;menu.expectPage(-1);}
+        return menu.page();
     }
     private void requestPage(int page){
         if(!menu.getCarried().isEmpty()||page<0||page>=viewPages()||page==targetPage())return;
         if(filtering()){filteredPage=page;applyView();return;}
-        requestedPage=page;lastPageRequest=Util.getMillis();
         sendAction(ProjectTableMenu.SELECT_DRAWER_PAGE+page);
+        expectingPage=true;lastPageRequest=Util.getMillis();menu.expectPage(page);
     }
     /** The workbench's request button (#165), where a JEI drag picks a target; null while requests are unavailable. */
     public net.minecraft.client.renderer.Rect2i requestArea(){
@@ -318,6 +321,12 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         quietTooltips();
         return true;
     }
+    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){
+        if(isQuickCrafting&&(button==0||button==1)&&!menu.showingSides())
+            return menu.playerInventory().selectBeltDragTargets(()->super.mouseDragged(x,y,button,dx,dy));
+        return super.mouseDragged(x,y,button,dx,dy);
+    }
+
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){
         return drawerWheel(x,y,dx,dy)||super.mouseScrolled(x,y,dx,dy);
     }
@@ -357,7 +366,6 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         boolean top=x>=leftPos+4&&x<leftPos+171&&y>=topPos+2&&y<topPos+15;
         boolean was=finding;
         if(was&&!top&&getFocused()==findText){findText.setFocused(false);setFocused(null);}
-        if(button==0&&storeClick())return true;
         boolean eaten=super.mouseClicked(x,y,button);
         // ContainerEventHandler focuses the button after its onPress callback returns.
         if(finding&&!was)focusFind();
@@ -366,32 +374,6 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
 
     private void sendAction(int id) {
         stationButton(id);
-    }
-
-    private long storeClickAt;
-    private int storeClickSlot=-1;
-    private boolean swallowRelease;
-    /**
-     * Ctrl+Shift-click a player stack on a belt workbench to store it in supplies (#132), and Ctrl+Shift+double-click to
-     * store every matching stack (#482). Handled here rather than through vanilla's quick move: its double-click sweep
-     * matches what it saw in the slot at the second click, which the first click has usually emptied by then, and it
-     * only runs with a carried stack, which the store refused. Either way the carried stack stays on the cursor.
-     */
-    private boolean storeClick(){
-        if(!hasControlDown()||!hasShiftDown()||hasAltDown())return false;
-        var slot=hoveredSlot;
-        if(slot==null||!menu.beltPlayerSlot(slot.index))return false;
-        long now=net.minecraft.Util.getMillis();
-        boolean twice=storeClickSlot==slot.index&&now-storeClickAt<250L; // vanilla's double-click window
-        if(!twice&&!slot.hasItem())return false;
-        sendAction((twice?ProjectTableMenu.STORE_MATCHING:ProjectTableMenu.STORE_PLAYER_SLOT)+slot.index);
-        storeClickAt=twice?0L:now;storeClickSlot=twice?-1:slot.index;
-        swallowRelease=true;return true;
-    }
-    @Override public boolean mouseReleased(double x,double y,int button){
-        // The press was a store click: vanilla's release would quick-move or place the carried stack.
-        if(button==0&&swallowRelease){swallowRelease=false;return true;}
-        return super.mouseReleased(x,y,button);
     }
 
     static boolean isDrawer(Slot slot) {
@@ -456,23 +438,24 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     }
 
     @Override protected void slotClicked(Slot slot,int index,int button,net.minecraft.world.inventory.ClickType type){
-        // Alt-click (#243): the clicked ingredient goes into the crafting grid; Alt+right moves one.
-        if(slot!=null&&hasAltDown()&&!hasShiftDown()&&!hasControlDown()&&menu.getCarried().isEmpty()&&menu.gridSource(index)){
+        // Alt-click (#243): the clicked ingredient goes into the crafting grid; Alt+right moves one. Alt is the default (#535).
+        if(slot!=null&&BeltStoreKey.gridHeld()&&menu.getCarried().isEmpty()&&menu.gridSource(index)){
             if(type==net.minecraft.world.inventory.ClickType.PICKUP&&(button==0||button==1))
                 sendAction((button==1?ProjectTableMenu.TO_GRID_ONE:ProjectTableMenu.TO_GRID)+index);
             if(type==net.minecraft.world.inventory.ClickType.PICKUP||type==net.minecraft.world.inventory.ClickType.PICKUP_ALL)return;
         }
-        // Ctrl+Shift-click a grid square (#243): to the other inventory than Shift would choose.
-        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE&&hasControlDown()&&index>=GRID_START&&index<GRID_START+9){
+        // Ctrl+Shift-click a grid square (#243): to the other inventory than Shift would choose. It follows the storage key (#535).
+        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE&&BeltStoreKey.held()&&index>=GRID_START&&index<GRID_START+9){
             if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.GRID_TO_OTHER+index-GRID_START);
             return;
         }
-        if(type==net.minecraft.world.inventory.ClickType.QUICK_MOVE && menu.beltPlayerSlot(index)
-                && net.minecraft.client.gui.screens.Screen.hasControlDown()){
-            if(menu.getCarried().isEmpty())sendAction(ProjectTableMenu.STORE_PLAYER_SLOT+index);
-            return;
-        }
         super.slotClicked(slot,index,button,type);
+    }
+    private static Component gridHint(){
+        var key=BeltStoreKey.label(BeltStoreKey.GRID);
+        return BeltStoreKey.usable(BeltStoreKey.GRID)
+            ?Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.TO_GRID_KEY,dev.zythis.coppermine.BeltStoreKeys.TO_GRID,key,key)
+            :Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.GRID_UNUSABLE_KEY,dev.zythis.coppermine.BeltStoreKeys.GRID_UNUSABLE);
     }
     @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
         var vanilla=super.getTooltipFromContainerItem(stack);
@@ -484,7 +467,9 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             var hints=new ArrayList<>(vanilla);
             if(details){
                 hints.add(hint(belt?"grid_shift_belt":"grid_shift",belt?"Shift-click: onto your belt":"Shift-click: to your inventory"));
-                hints.add(hint(belt?"grid_other_belt":"grid_other",belt?"Ctrl+Shift-click: to your inventory":"Ctrl+Shift-click: into the drawer"));
+                hints.add(!BeltStoreKey.usable()?Component.translatableWithFallback(dev.zythis.coppermine.BeltStoreKeys.UNUSABLE_KEY,dev.zythis.coppermine.BeltStoreKeys.UNUSABLE)
+                    :Component.translatableWithFallback(belt?dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER_BELT_KEY:dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER_KEY,
+                        belt?dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER_BELT:dev.zythis.coppermine.BeltStoreKeys.GRID_OTHER,BeltStoreKey.label()));
             }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
             return hints;
         }
@@ -492,12 +477,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             if(!menu.gridSource(hoveredSlot.index))return vanilla;
             var hints=new ArrayList<>(vanilla);
             if(details){
-                if(menu.beltPlayerSlot(hoveredSlot.index)){
-                    hints.add(hint("hotbar","Shift-click: hotbar ↔ inventory"));
-                    hints.add(hint("store","Ctrl+Shift-click: store in supplies"));
-                    hints.add(hint("store_all","Ctrl+Shift+double-click: store all matching"));
-                }
-                hints.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
+                if(menu.beltPlayerSlot(hoveredSlot.index))hints.addAll(storeHints());
+                hints.add(gridHint());
             }else hints.add(hint("more","Hold Shift for shortcuts").withStyle(ChatFormatting.DARK_GRAY));
             return hints;
         }
@@ -507,7 +488,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         lines.add(Component.literal(details?fmt.format(stored)+" stored · "+fmt.format(cap)+" per slot ("+fmt.format(menu.stacksPerSlot())+" stacks)"
                 :fmt.format(stored)+" stored").withStyle(ChatFormatting.AQUA));
         if(stored>cap)lines.add(Component.literal("Over capacity: take items out, or feed Storage Matrices, before more fit.").withStyle(ChatFormatting.GOLD));
-        if(details)lines.add(hint("to_grid","Alt-click: into the crafting grid (Alt+right-click: one)"));
+        if(details)lines.add(gridHint());
         return lines;
     }
     private static net.minecraft.network.chat.MutableComponent hint(String key,String fallback){
@@ -549,7 +530,9 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){
             var reasons=new java.util.ArrayList<Component>();
             for(var m:IntegrationPlan.Mastery.values())if(m.in(menu.missingMastery()))reasons.add(m.description());
-            var transferProblem=IntegrationPlan.transferProblem(menu.missingMastery());
+            var parts=new ArrayList<ItemStack>(9);
+            for(int i=0;i<9;i++)parts.add(menu.isPinned()?menu.pattern(i):menu.getSlot(GRID_START+i).getItem());
+            var transferProblem=IntegrationPlan.transferProblem(menu.missingMastery(),parts);
             if(transferProblem!=null)reasons.add(transferProblem);
             g.renderComponentTooltip(font,reasons,mouseX,mouseY);
         }
@@ -576,14 +559,14 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         renderTransferDock(g);
         StationUi.panel(g,leftPos+7,topPos+14,170,57);
         if(!menu.showingSides()){
-            g.fill(leftPos+75,topPos+14,leftPos+131,topPos+71,StationUi.PAPER);
-            g.fill(leftPos+134,topPos+30,leftPos+164,topPos+54,0xff927952);
+            StationUi.paper(g,leftPos+75,topPos+14,56,57);
+            StationUi.well(g,leftPos+134,topPos+30,30,24);
             StationUi.progress(g,leftPos+80,topPos+35,39,3,1,0xff9a9b85);
             g.fill(leftPos+119,topPos+33,leftPos+122,topPos+40,0xff9a9b85);
         }
         if (!menu.showingSides()) StationUi.panel(g,leftPos+4,topPos+73,176,16);
-        if (!menu.showingSides()) g.fill(leftPos+5,topPos+88,leftPos+179,topPos+145,0x90c6bea6);
-        g.fill(leftPos+5,topPos+211,leftPos+179,topPos+212,0xffb5ac95);
+        if (!menu.showingSides()) StationUi.wash(g,leftPos+5,topPos+88,174,57);
+        StationUi.rule(g,leftPos+5,topPos+211,174,1);
         for (var slot : menu.slots) {
             if (!slot.isActive() || isStationInventorySlot(slot) || slot == menu.transferDock().slot()) continue;
             if (slot.x >= 0 && slot.y >= 0) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
@@ -593,7 +576,7 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
             sideEditor.renderStrips(g,leftPos+7,topPos+74);
             neighbours.render(g,font,mouseX,mouseY);
         }
-        if(finding)g.fill(leftPos+5,topPos+2,leftPos+179,topPos+14,0xffd5c6a6);
+        if(finding)StationUi.paper(g,leftPos+5,topPos+2,174,12);
         if (!menu.isPinned() || menu.showingSides()) return;
         for (int i = 0; i < 9; i++) {
             Slot slot = menu.getSlot(GRID_START + i);
@@ -618,24 +601,24 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         if(!finding){
-            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,INK);
-            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,INK,false);
+            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,StationUi.INK);
+            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,StationUi.INK,false);
         }else {
             if(searching()){
                 Component counter=matches.isEmpty()?label("find_none","No hits")
                         :Component.translatable(KEY+"find_hits",matches.size());
-                g.drawCenteredString(font,counter,142,4,INK);
+                g.drawCenteredString(font,counter,142,4,StationUi.INK);
             }
         }
-        if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
+        if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,StationUi.INK);
         else if(!filterPanel.open()){
-            if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
-            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
+            if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,StationUi.PANEL_TEXT,false);
+            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,StationUi.PANEL_TEXT);
         }
         if(menu.showingSides())return;
-        g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
+        g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, StationUi.PANEL_TEXT);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");
-        g.drawString(font, mode, 89, 18, INK, false);
+        g.drawString(font, mode, 89, 18, StationUi.INK, false);
         // A pinned plan has a filled diamond. A loose grid has an open diamond.
         int c = menu.isPinned() ? 0xff275c51 : 0xff775d46;
         g.fill(79, 19, 82, 20, c);
@@ -654,11 +637,8 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         }
         @Override protected void renderWidget(GuiGraphics g,int mx,int my,float partialTick){
             int x=getX(),y=getY();
-            boolean focus=active&&isHoveredOrFocused();
-            g.fill(x,y,x+14,y+14,focus?0xffffedbc:0xff2d4239);
-            g.fill(x+1,y+1,x+13,y+13,active?0xff456b60:0xff43594e);
-            g.fill(x+1,y+1,x+13,y+2,active?0xff87a38b:0xff5b7061);
-            int arrow=active?0xffffedd1:0xff9ca897;
+            StationUi.buttonFace(g,x,y,14,14,active,isHoveredOrFocused(),false,false);
+            int arrow=StationUi.buttonInk(active,false);
             for(int i=0;i<4;i++){
                 int ax=x+(right?5+i:8-i);
                 g.fill(ax,y+3+i,ax+2,y+5+i,arrow);

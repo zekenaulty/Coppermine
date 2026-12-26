@@ -25,7 +25,8 @@ The source launcher uses `runs/coppermine-client/`. Dedicated development server
 
 * [Build, verify and diagnose a release](docs/handoff/engineering.md) or [run the development client](docs/client.md).
 * [Browse Workshop art and assets](art-and-assets/README.md) or open [Coppermine Textures.cmd](Coppermine%20Textures.cmd) to inspect the local 64× library. The [texture manager guide](docs/block-textures.md) covers original collections and missing textures.
-* See the [Antigravity handoff](ANTIGRAVITY-HANDOFF.md) and the [December 12 refinement review](docs/audits/copperline-refinement-2026-12-12.md) for earlier playtest records.
+* [Gameplay completeness audit](docs/gameplay-audit/README.md) tracks player journeys, owner decisions, evidence and remaining checks.
+* See the [archived Antigravity handoff](ANTIGRAVITY-HANDOFF.md) and the [December 12 refinement review](docs/audits/copperline-refinement-2026-12-12.md) for earlier playtest records.
 
 ## Workshop guides and release history
 

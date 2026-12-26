@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "method": "agent",
+  "task": "astra",
+  "batch": 6,
+  "source": "docs/village-studio/astra/06_civic.json",
+  "example_sha256": "6af44ead0b11fd9d73ba978b85e02ee562531fa0d87f740601362026132d1df3",
+  "brief_sha256": "8456c068e5c71e5e2aaea21f20893d17c8399985b59859ea9a719b887a77e449",
+  "status": "candidate",
+  "author": "Astra \u00b7 Builder | OpenAI Codex subagent /root/builder | host OpenAI cloud workspace | Codex agent harness | GPT-6 based, exact variant unavailable",
+  "proposal_sha256": "8aed888bcb088886e5f7712ec7f46b208cfeccad985b4184469a58d7038bfa81",
+  "design_sha256": "0424201024d93f4dbb4148a82c532442c55712daf6a33eac17684e1092a592ea",
+  "admission": "pending"
+}

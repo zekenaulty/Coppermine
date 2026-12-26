@@ -111,6 +111,8 @@ class Server:
     def stop(self, step, function=None):
         """Stop the server, by RCON or by running a function that stops it, and wait until it is gone. A server that
         still answers three minutes later is recorded in self.hangs and ended; returns that record, or None."""
+        # Note the process now: a server closes its game port early in stopping, and only both ports identify it.
+        pid = rcon.server_process(self.dir)
         if function:
             self.run(step, f"function {function}")
         else:
@@ -126,11 +128,11 @@ class Server:
             self.rcon.wait_stopped(180)
             return None
         except TimeoutError:
-            return self.end_hung(step)
+            return self.end_hung(step, pid)
 
-    def end_hung(self, step):
+    def end_hung(self, step, pid):
         """The server began to stop but did not finish. Keep who it still lists and its threads, then end the process
-        that holds both of this folder's loopback ports. Players were saved before the hang; chunks since the last
+        that held both of this folder's loopback ports before the stop, if it still holds the RCON one. Players were saved before the hang; chunks since the last
         autosave are lost, which is fine for a disposable QA world."""
         hang = {"step": step, "wall": time.strftime("%Y-%m-%dT%H:%M:%S"), "launch": self.launches}
         try:
@@ -139,9 +141,8 @@ class Server:
             hang["still_listed"] = f"no reply: {error}"
         finally:
             self.rcon.close()
-        pid = rcon.server_process(self.dir)
-        if pid is None:
-            raise SystemExit("the server still answers after stop, and no single process holds its ports")
+        if pid is None or pid != rcon.listener(rcon.properties(self.dir).get("rcon.port", "25575")):
+            raise SystemExit("the server still answers after stop, and no single process held its ports before it")
         home = os.environ.get("JAVA_HOME")
         jstack = shutil.which("jstack") or (shutil.which("jstack", path=str(Path(home) / "bin")) if home else None)
         if jstack:
@@ -181,12 +182,14 @@ class Pair:
         self.server = Server(args.server, evidence, args.digest, args.heap)
         self.players = {}
         for key in ("alpha", "bravo"):
+            if key == "bravo" and not args.bravo:  # a scenario may let its caller leave the second player out
+                continue
             game_dir = Path(getattr(args, key))
             user = coppermine_client.client_user(game_dir)
             if not user:
                 raise SystemExit(f"{game_dir} has no player name; prepare it with --user")
             self.players[key] = ui.Session(game_dir, evidence / key, user)
-        self.alpha, self.bravo = self.players["alpha"], self.players["bravo"]
+        self.alpha, self.bravo = self.players["alpha"], self.players.get("bravo")
 
     def join(self):
         ui.together(*(lambda s=s: s.join_server(self.server.address) for s in self.players.values()))

@@ -8,13 +8,18 @@ The same village can have a Highland square court, a shorter River enclosure wit
 
 ## Tour
 
-Run the commands below in the repository root with the village scripts' Python dependencies installed. Choose a new output folder for each build. Building from the checked-in design is offline. The separate generate command submits a paid Terra request for a new design. The checked-in design uses Terra's selections with the Highland and Crown frontages adjusted by hand.
+The checked-in design uses Terra's selections with the Highland and Crown frontages adjusted by hand. From the repository root with the [studio dependencies](../../scripts/underworks/requirements.txt), replay it offline in a new folder. To try a new `citadel` design, follow the [authoring guide](../content-authoring.md). Give each ward its own cap, crop and frontage.
 
 ```powershell
-python scripts/village_citadel.py build docs/village-studio/citadel.json .local/wards
-python scripts/village_citadel_test.py
-.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runGameTestServer
-.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/citadel.zip" runClient
+$env:COPPERMINE_OFFLINE = '1'
+python scripts/author_content.py replay citadel --out .local/wards
+```
+
+For an isolated [native review](README.md#native-review) use Java 21 and the prepared Coppermine caches.
+
+```powershell
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/compiled/citadel.zip" runGameTestServer
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Pwards -I gradle/village-pilot.gradle "-PvillagePack=.local/wards/compiled/citadel.zip" runClient
 ```
 
 Use a disposable superflat save named **Copperline Three Wards** with commands enabled. Run `/village_workshop_review display` then `/village_workshop_review view 107`. Append `back` for the reverse angle. Each visit places a plot once. Use a fresh save when changing the pack.

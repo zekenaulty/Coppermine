@@ -1,15 +1,26 @@
-"""Four-stage district study. Geometry is in blocks, north is decreasing Z."""
+"""Offline landmarks compiler. New proposals use author_content.py."""
 import argparse
+from authoring_io import ReviewZip, load, validate
 import gzip
 import hashlib
 import json
 import math
 from collections import deque
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED
 
 import nbtlib as n
-from village_studio import ROOT, cells, changes, encode, record, respond, write_json
+from village_parents import PARENTS, check_sources
+from village_studio import ROOT, cells, changes, encode, record, write_json
+
+def mill_parent():
+    key = "village/v1/ore_mill.nbt"
+    path = ROOT / "coppermine/src/main/resources/data/coppermine/structure" / key
+    edition = check_sources({key: path}, {key: PARENTS["workshops"][key]})
+    if edition != "coppermine":
+        raise ValueError("Use the reviewed Coppermine ore mill for the studio")
+    return path
+
 
 FAMILIES = {
     "mill": "Riverside mill. Reference 5: russet roofs, two projecting timber wings above twin exposed waterwheels, a trussed hoist balcony. Add a Copperline ore mill inside the west hall.",
@@ -41,19 +52,10 @@ A long hall runs across the back, a projecting crosswing reaches into the street
 """ + "\n".join(f"{k}: {v}" for k,v in FAMILIES.items())
 
 
-def propose(out):
+def design_schema():
     fields = {k: dict(type="string", enum=v) for k,v in OPTIONS.items()}
     fields.update({k: dict(type="string") for k in ("title", "foundation", "second", "third", "fourth")})
-    schema = record({k: record(fields) for k in FAMILIES})
-    out.mkdir(parents=True)
-    (out / "brief.txt").write_text(BRIEF, encoding="utf-8")
-    result = respond("terra", BRIEF, name="street", schema=schema)
-    write_json(out / "receipt.json", {k: result.get(k) for k in ("id","status","model","usage")})
-    if result["status"] != "completed":
-        raise ValueError("Incomplete proposal")
-    raw, = [p["text"] for i in result["output"] if i["type"] == "message"
-            for p in i["content"] if p["type"] == "output_text"]
-    write_json(out / "street.json", json.loads(raw))
+    return record({k: record(fields) for k in FAMILIES})
 
 
 class Site:
@@ -198,21 +200,41 @@ class Site:
                     p(cx+i,5,z-3,self.trim,half="top",facing="west" if i<0 else "east")
                 for xpost in (x,X):
                     f(xpost,1,z-1,xpost,4,z-1,"chiseled_stone_bricks")
-        # Six full stair treads, each with a clear head and a solid landing.
+        # In wide sleeping halls face the flight towards the bedrooms.
+        # A loop via the front and rear landings loses the home path from
+        # the smoker. The shorter halls already fit the resident's route.
+        sleeping = use in ("inn","banquet","bunkhouse")
+        reverse = sleeping and X-x >= 12
+        # In a full civic hall, keep a short route on the dining side
+        # of the aisle. A distant wall can leave the AI below its bed.
+        # Barracks keep that space for the quartermaster. Workshop plots
+        # keep the centerline clear for the attic ladder.
+        inner = reverse and X-x >= 16 and self.kind in ("cottage", "mayor", "inn")
+        wall = cx+1 if inner else X
+        bottom,top = (Z-2,Z-9) if reverse else (Z-9,Z-2)
         for j in range(6):
-            for i in (X-3,X-2):
-                k = Z-8+j
+            for i in (wall-3,wall-2):
+                k = bottom + (-1 if reverse else 1)*(j+1)
                 f(i,1,k,i,j,k,self.wood)
-                p(i,j+1,k,self.trim,facing="south")
+                p(i,j+1,k,self.trim,facing="north" if reverse else "south")
                 f(i,j+2,k,i,7,k,None)
-        self.stops[use+"_loft"] = (X-2,6,Z-2)
+        self.stops[use+"_loft"] = (wall-2,6,top)
         self.stops[use] = (cx,0,z+2)
         for k in range(z+2,Z-1):
             p(cx,7,k,self.plan["banner"]+"_carpet")
         for i in range(x+1,X-3,3):
             p(i,7,Z-1,"barrel",facing="north")
             p(i,8,Z-1,"lantern")
-        if use in ("inn","banquet","bunkhouse"):
+        if sleeping:
+            # A path to a downstairs job can shortcut through an open stairwell
+            # (#617). Leave only the full two-wide landing open.
+            for i in (wall-4, wall-1):
+                f(i,7,min(bottom,Z-8),i,7,max(bottom,Z-3),"spruce_fence")
+            f(wall-3,7,bottom,wall-2,7,bottom,"spruce_fence")
+            if reverse:
+                # Keep the lower flight enclosed on the dining-room side.
+                f(wall-4,1,Z-8,wall-4,5,Z-3,self.wood)
+                f(wall-4,2,Z-7,wall-4,4,Z-4,"glass")
             for i in (x+1,x+3):
                 p(i,7,z+1,"red_bed",part="head",facing="north")
                 p(i,7,z+2,"red_bed",part="foot",facing="north")
@@ -233,7 +255,10 @@ class Site:
             p(cx-2,7,z+3,"create:large_cogwheel",axis="y")
         if use in ("guild_store","gate"):
             for k in range(z+2,Z-1):
-                f(x+1,1,k,x+1,2,k,"barrel",facing="east")
+                # Gate's west bedrooms share this three-wide passage with
+                # the main arch. Keep the six stores reachable above it.
+                y = 3 if use == "gate" and 20 <= k <= 22 else 1
+                f(x+1,y,k,x+1,y+1,k,"barrel",facing="east")
             p(cx-3,1,z+3,"create:depot")
             p(cx-3,1,z+4,"crafting_table")
 
@@ -268,11 +293,35 @@ class Site:
 
     def ore_line(self,z):
         # Reuse the shipping plant's inventory tags, power and hopper order.
-        t = n.load(ROOT/"coppermine/src/main/resources/data/coppermine/structure/village/v1/ore_mill.nbt")
+        t = n.load(mill_parent())
         for (x,y,k),cell in cells(t).items():
             if k==4 and (x==4 and 4<=y<=8 or x==5 and y in (6,8)):
                 self.blocks[6+x-4,y-3,z+4] = cell
         self.put(8,1,z+4,"coppermine:project_table")
+
+    def inn_stairs(self,cx,cz):
+        # Stack two six-step flights and one short flight against the east wall.
+        # The bedroom aisle links each south landing back to the north approach.
+        f = self.fill
+        left,right = cx+2,cx+3
+        start = cz-4
+        for x in (left-1,right+1):
+            f(x,1,start+1,x,14,start+6,self.wood)
+            for y in (2,8):
+                f(x,y,cz-1,x,y+2,cz+1,"light_blue_stained_glass")
+            f(x,16,start,x,16,start+3,self.wood)
+            f(x,17,start,x,17,start+3,"light_blue_stained_glass")
+        # The last room has a two-block ceiling. Open it over the *approach*
+        # as well as the steps so a body straddling the first riser fits.
+        f(left,15,start,right,15,start,None)
+        f(left,16,start-1,right,16,start-1,self.wood)
+        f(left,17,start-1,right,17,start-1,"light_blue_stained_glass")
+        for base,rise in ((0,6),(6,6),(12,3)):
+            for step in range(1,rise+1):
+                z,y = start+step,base+step
+                f(left,1 if not base else y-1,z,right,y-1,z,self.wood)
+                f(left,y,z,right,y,z,self.trim,facing="south",half="bottom",shape="straight")
+                f(left,y+1,z,right,min(y+4,base+rise+2),z,None)
 
     def tower(self):
         p,f = self.put,self.fill
@@ -308,13 +357,19 @@ class Site:
                     elif cap!="battlements":
                         p(a,h-1,b,self.trim,facing=face)
         self.arch(cx,cz-5,1,4)
-        for y in range(1,h+1):
+        first,barrel = 1,cx+2
+        if self.kind=="inn":
+            self.inn_stairs(cx,cz)
+            # Only an open battlement deck needs a ladder above the bedrooms.
+            first = 16 if cap=="battlements" else h+1
+            barrel = cx+1
+        for y in range(first,h+1):
             p(cx,y,cz+3,self.log)
             p(cx,y,cz+2,"ladder",facing="north")
         self.stops["tower"]=(cx,0,cz)
         for y in (1,7,13,16):
             p(cx-2,y,cz,"lantern")
-            p(cx+2,y,cz,"barrel",facing="west")
+            p(barrel,y,cz,"barrel",facing="west")
             if self.kind=="inn":
                 p(cx-2,y,cz-2,"green_bed",part="head",facing="north")
                 p(cx-2,y,cz-1,"green_bed",part="foot",facing="north")
@@ -500,6 +555,7 @@ class Site:
 
 
 def build_street(plan,out):
+    validate(design_schema(), plan)
     if set(plan) != set(FAMILIES):
         raise ValueError("Supply one proposal for each district family")
     for kind, design in plan.items():
@@ -509,7 +565,7 @@ def build_street(plan,out):
             raise ValueError("Only the mill has the reserved ore line")
     out.mkdir(parents=True)
     write_json(out/"street.json",plan)
-    with ZipFile(out/"landmarks.zip","w",ZIP_DEFLATED) as pack:
+    with ReviewZip(out/"landmarks.zip","w",ZIP_DEFLATED) as pack:
         pack.writestr("pack.mcmeta",json.dumps(dict(pack=dict(pack_format=48,description="Copperline | Four ages"))))
         for kind in FAMILIES:
             design=plan[kind]
@@ -537,12 +593,8 @@ def build_street(plan,out):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest="action",required=True)
-    sub.add_parser("generate",help="One paid Terra proposal").add_argument("out",type=Path)
     offline=sub.add_parser("build")
     offline.add_argument("plan",type=Path)
     offline.add_argument("out",type=Path)
     args=parser.parse_args()
-    if args.action=="generate":
-        propose(args.out)
-    else:
-        build_street(json.loads(args.plan.read_text()),args.out)
+    build_street(load(args.plan), args.out)

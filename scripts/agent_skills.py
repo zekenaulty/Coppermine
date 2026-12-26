@@ -1,7 +1,7 @@
 """Check the shared agent skills and keep the Claude Code entry points in step.
 
-Canonical skills live in .agents/skills/<name>/SKILL.md, where Codex and Antigravity
-discover them. Claude Code discovers project skills in .claude/skills/, so `sync` writes a
+Canonical skills live in .agents/skills/<name>/SKILL.md, where Codex discovers
+them. Claude Code discovers project skills in .claude/skills/, so `sync` writes a
 thin generated entry point there for each canonical skill. `check` (the default) validates
 frontmatter, relative links and repository paths, and reports stale or missing entry points.
 It also validates the lessons in .agents/learning/records/ against version 1 of the lesson
@@ -76,7 +76,7 @@ def wrapper(name, description):
     return (f"---\nname: {name}\ndescription: {description}\n---\n\n"
             f"{MARKER} from .agents/skills/{name}/SKILL.md. Edit that file, then run sync. -->\n\n"
             f"# {name}\n\n"
-            "This is Claude Code's entry point for a skill shared with Codex and Antigravity. "
+            "This is Claude Code's entry point for a shared Coppermine skill. "
             f"Read and follow [the canonical instructions](../../../.agents/skills/{name}/SKILL.md) "
             f"(`.agents/skills/{name}/SKILL.md`). Its relative links resolve from that folder.\n")
 
@@ -189,12 +189,14 @@ def lesson_problems(root):
     return problems
 
 
-def lesson_record_problems(record, stem, scope, root):
+def lesson_record_problems(record, stem, scope, root, *, foreign=False):
     problems = []
     unknown = set(record) - LESSON_FIELDS
     if unknown:
         problems.append("unknown fields " + ", ".join(sorted(unknown)))
     missing = LESSON_REQUIRED - set(record)
+    if foreign:
+        missing.discard("recorded_on")
     if missing:
         return problems + ["missing fields " + ", ".join(sorted(missing))]
     if record["schema_version"] != 1:
@@ -231,7 +233,7 @@ def lesson_record_problems(record, stem, scope, root):
         reference = item.get("reference")
         if not isinstance(reference, str) or not reference.strip():
             problems.append("each evidence item needs a reference")
-        elif reference.startswith(ROOTS) and not (root / reference.split("#", 1)[0]).exists():
+        elif not foreign and reference.startswith(ROOTS) and not (root / reference.split("#", 1)[0]).exists():
             problems.append(f"evidence path {reference} is missing")
         for key in ("revision", "note"):
             if key in item and (not isinstance(item[key], str) or not item[key].strip()):
@@ -250,7 +252,8 @@ def lesson_record_problems(record, stem, scope, root):
     elif record["status"] == "retracted" and not supersedes:
         problems.append("a retraction must name the lessons it retracts")
     try:
-        date.fromisoformat(record["recorded_on"])
+        if not foreign or "recorded_on" in record:
+            date.fromisoformat(record["recorded_on"])
     except (TypeError, ValueError):
         problems.append("recorded_on must be a YYYY-MM-DD date")
     return problems

@@ -260,7 +260,7 @@ final class CompanionWorkshop {
             if(data!=null)data.loadInto(next,golem.registryAccess());
             next.applyComponentsFromItemStack(item);
             // Two configured workshops cannot share the same grid, and two installed hearths cannot share a socket.
-            if(!next.table().activeWorkerLeases().isEmpty()||!hearth.isEmpty()&&!next.hearth.empty())return 0;
+            if(next.generator.hasFuelGenerator()||!next.table().activeWorkerLeases().isEmpty()||!hearth.isEmpty()&&!next.hearth.empty())return 0;
             if(table!=null){
                 if(!next.table().saveCustomOnly(golem.registryAccess()).equals(createTable().saveCustomOnly(golem.registryAccess())))return 0;
                 if(!next.canAdoptTableFluids(table))return 0;

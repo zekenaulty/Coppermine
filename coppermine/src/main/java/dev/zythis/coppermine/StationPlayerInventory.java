@@ -54,13 +54,16 @@ public final class StationPlayerInventory {
     private final Predicate<ItemStack> storeInHost;
     private final SimpleContainer visible=new SimpleContainer(GROUPS);
     // The worn belt's group counts used to follow COUNTS as two data slots per possible group (#250).
-    private static final int HOST_PRESENT=COUNTS;
+    private static final int HOST_PRESENT=COUNTS, WORN_GENERATION=HOST_PRESENT+1;
+    // A delayed click must not target a replacement belt even if a broadcast has already refreshed the view.
+    // One nonnegative short travels in the menu's data slots and back in a signed VarInt button ID.
+    private static final int MOVE_INVENTORY=-65536, GENERATION_MASK=0x7fff;
     /** The worn belt's group counts (#250). On the server, sent holds what this viewer was last told. */
     private final int[] counts=new int[GROUPS],sent=new int[GROUPS];
     private int changedThrough;
     /** Where count updates go; tests read them here, the player's connection otherwise. */
     java.util.function.Consumer<DrawerCountsPayload> countSink;
-    private final ContainerData state=new SimpleContainerData(HOST_PRESENT+1);
+    private final ContainerData state=new SimpleContainerData(WORN_GENERATION+1);
     private final List<Slot> appended=new ArrayList<>();
     private final List<EquippedSlot> equipment=new ArrayList<>();
     private ItemStack observedBelt=ItemStack.EMPTY;
@@ -70,6 +73,7 @@ public final class StationPlayerInventory {
     private CustomData transferComponent;
     private CountedTableDrawer transferSnapshot;
     private Slot liftingBelt;
+    private boolean selectingBeltDrag;
 
     public StationPlayerInventory(AbstractContainerMenu menu,Inventory inventory,int playerStart,Layout layout,
                                   Supplier<ItemStack> hostBelt,Predicate<ItemStack> storeInHost){
@@ -247,17 +251,26 @@ public final class StationPlayerInventory {
     public boolean locked(Slot slot){return hostLocked(slot)&&!wornBelt(slot);}
     private boolean nativeLocked(Slot slot){return slot!=liftingBelt&&hostLocked(slot);}
 
-    /** Native removal retains Curios/armor validation, callbacks and the returned cursor stack. */
+    /**
+     * Native removal retains Curios/armor validation, callbacks and the returned cursor stack. Another belt on the
+     * cursor takes the empty slot, and the worn one replaces it on the cursor (#544).
+     */
     private void liftWornBelt(Slot slot,Player player){
         if(player!=owner||!player.isAlive()||player.isSpectator()||player.containerMenu!=menu
-                ||!menu.stillValid(player)||!menu.getCarried().isEmpty()||!player.inventoryMenu.getCarried().isEmpty())return;
+                ||!menu.stillValid(player)||!player.inventoryMenu.getCarried().isEmpty())return;
+        var incoming=menu.getCarried();
+        if(!incoming.isEmpty()&&(!incoming.is(BeltContent.BELT.get())||incoming.getCount()!=1))return;
         var belt=slot.getItem();boolean closesHost=hostLocked(slot);
         liftingBelt=slot;
         try{
-            if(!slot.mayPickup(player))return;
+            if(!slot.mayPickup(player)||!incoming.isEmpty()&&!slot.mayPlace(incoming))return;
             if(player instanceof ServerPlayer server)BeltWorkshop.flushForRemoval(server,belt);
             var taken=slot.safeTake(1,1,player);
             if(taken.isEmpty())return;
+            if(!incoming.isEmpty()){
+                if(!slot.mayPlace(incoming)){slot.setByPlayer(taken);return;} // Nothing else has seen the slot empty yet.
+                slot.setByPlayer(incoming);
+            }
             menu.setCarried(taken);
             if(player instanceof ServerPlayer server){
                 BeltWorkshop.retireAfterRemoval(server,belt);
@@ -272,7 +285,10 @@ public final class StationPlayerInventory {
         if(!(owner instanceof ServerPlayer))return;
         var belt=BeltContent.worn(owner);
         boolean swapped=observedBelt!=belt;
-        if(swapped){state.set(MODE,0);state.set(SELECTED,0);observedBelt=belt;}
+        if(swapped){
+            state.set(MODE,0);state.set(SELECTED,0);observedBelt=belt;
+            state.set(WORN_GENERATION,(state.get(WORN_GENERATION)+1)&GENERATION_MASK);
+        }
         var component=belt.get(DataComponents.CUSTOM_DATA);
         boolean changed=swapped||component!=observedData;
         int previousSlots=beltSlots();
@@ -322,19 +338,83 @@ public final class StationPlayerInventory {
         return belt;
     }
     public boolean insertIntoHost(){return state.get(HOST_PRESENT)!=0&&!showingBelt();}
+    public int moveInventoryAction(){return MOVE_INVENTORY-state.get(WORN_GENERATION);}
+    private static boolean moveRequest(int action){return action<=MOVE_INVENTORY&&action>=MOVE_INVENTORY-GENERATION_MASK;}
     public static boolean handlesAction(int action){
-        return action>=INVENTORY&&action<=INSERT_BELT||action<=BELT_PAGE&&action>BELT_PAGE-ProjectTableEntity.maxPages();
+        return action>=INVENTORY&&action<=INSERT_BELT||action<=BELT_PAGE&&action>BELT_PAGE-ProjectTableEntity.maxPages()
+                ||moveRequest(action);
     }
+
+    private record Deposit(Slot slot, ItemStack original, ItemStack remainder) {}
+
+    private boolean refuseMove(StationNotice.Kind reason) {
+        StationNotice.send(owner, reason);
+        return false;
+    }
+
+    /** Move only the visible main 3×9. The open station, held belt and cursor are never storage targets here. */
+    private boolean moveInventory(int action) {
+        if (showingBelt() || !menu.getCarried().isEmpty() || !owner.inventoryMenu.getCarried().isEmpty()) return false;
+        var belt = checkedBelt();
+        if (action != moveInventoryAction()) return refuseMove(StationNotice.Kind.MOVE_CHANGED);
+        if (belt.isEmpty() || belt.getCount() != 1) return refuseMove(StationNotice.Kind.MOVE_NO_STORAGE);
+        var component = belt.get(DataComponents.CUSTOM_DATA);
+        var data = BeltContent.read(belt);
+        if (BeltContent.pages(data) == 0) return refuseMove(StationNotice.Kind.MOVE_NO_STORAGE);
+
+        // A private drawer, never the shared transfer preview. As for a manual store, the view filter and
+        // magnet pickup rules do not hide physical space. Each deposit merges by item AND components first.
+        var drawer = BeltContent.storage(data, owner.registryAccess());
+        var deposits = new ArrayList<Deposit>();
+        boolean remaining = false, full = false;
+        for (int i = 0; i < 27; i++) {
+            var slot = menu.getSlot(playerStart + i);
+            if (slot.container != owner.getInventory() || slot.getContainerSlot() != 9 + i || !slot.isActive())
+                return refuseMove(StationNotice.Kind.MOVE_CHANGED);
+            var stack = slot.getItem();
+            if (stack.isEmpty()) continue;
+            // Packed workers require an individual deposit. Never sweep a nested store or move a locked host.
+            if (!slot.mayPickup(owner) || stack == belt || stack.getCount() > stack.getMaxStackSize()
+                    || !BeltContent.fits(stack) || !BeltContent.canStore(owner, stack)) {
+                remaining = true;
+                continue;
+            }
+            var rest = drawer.deposit(-1, stack, false);
+            if (!rest.isEmpty()) remaining = full = true;
+            if (rest.getCount() < stack.getCount()) deposits.add(new Deposit(slot, stack.copy(), rest));
+        }
+        if (deposits.isEmpty()) return refuseMove(full ? StationNotice.Kind.BELT_FULL
+                : remaining ? StationNotice.Kind.MOVE_INELIGIBLE : StationNotice.Kind.MOVE_EMPTY);
+
+        // Recheck the live sources and immutable belt data before publishing either side. Saving in place
+        // also updates an open BeltWorkshop's drawer, retaining the Curios stack and the menu's host identity.
+        for (var deposit : deposits) {
+            if (!deposit.slot().mayPickup(owner) || !ItemStack.matches(deposit.slot().getItem(), deposit.original()))
+                return refuseMove(StationNotice.Kind.MOVE_CHANGED);
+        }
+        if (!active(owner) || showingBelt() || !menu.getCarried().isEmpty() || !owner.inventoryMenu.getCarried().isEmpty()
+                || action != moveInventoryAction() || BeltContent.worn(owner) != belt || belt.getCount() != 1
+                || belt.get(DataComponents.CUSTOM_DATA) != component) return refuseMove(StationNotice.Kind.MOVE_CHANGED);
+        BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
+        for (var deposit : deposits) deposit.slot().setByPlayer(deposit.remainder());
+        owner.getInventory().setChanged();
+        menu.broadcastChanges();
+        StationNotice.send(owner, remaining ? StationNotice.Kind.MOVE_PARTIAL : StationNotice.Kind.MOVE_DONE);
+        return true;
+    }
+
     public boolean click(Player player,int action){
         if(!handlesAction(action)||!active(player))return false;
+        if(moveRequest(action))return moveInventory(action);
         if(action==INSERT_BELT){
             // Resolve the displayed target before refresh can reset a swapped personal belt tab.
             var target=insertIntoHost()?hostBelt.get():checkedBelt();
             var carried=menu.getCarried();
-            if(target.isEmpty()||!target.is(BeltContent.BELT.get())||carried.isEmpty()
-                    ||!BeltContent.canStore(owner,carried)||!moveToBelt(target,carried))return false;
-            menu.broadcastChanges();
-            return true;
+            if(target.isEmpty()||!target.is(BeltContent.BELT.get())||carried.isEmpty())return false;
+            boolean moved=BeltContent.canStore(owner,carried)&&moveToBelt(target,carried);
+            StationNotice.leftOver(owner,carried);
+            if(moved)menu.broadcastChanges();
+            return moved;
         }
         refresh();
         if(action==INVENTORY){state.set(MODE,0);menu.broadcastChanges();return true;}
@@ -360,6 +440,13 @@ public final class StationPlayerInventory {
         BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());state.set(SELECTED,0);menu.broadcastChanges();return true;
     }
 
+    /** Only the client's native drag selection may treat these previews as placement targets.
+     * Server clicks, swaps and recipe transfers keep their existing validation. */
+    public boolean selectBeltDragTargets(java.util.function.BooleanSupplier drag){
+        selectingBeltDrag=owner.level().isClientSide&&placedWorkbench()&&showingBelt();
+        try{return drag.getAsBoolean();}finally{selectingBeltDrag=false;}
+    }
+
     private final class BeltSlot extends Slot {
         private final int ordinal;
         BeltSlot(int ordinal){
@@ -377,7 +464,7 @@ public final class StationPlayerInventory {
             var stock=transferStock(transferBelt());return stock==null?0:stock.count(ordinal);
         }
         @Override public boolean isActive(){return showingBelt()&&ordinal/PAGE==beltPage()&&ordinal<beltSlots();}
-        @Override public boolean mayPlace(ItemStack stack){return false;}
+        @Override public boolean mayPlace(ItemStack stack){return selectingBeltDrag&&isActive()&&BeltContent.canStore(owner,stack);}
         @Override public boolean mayPickup(Player player){return transferAvailable(player);}
         @Override public boolean allowModification(Player player){return transferAvailable(player);}
         @Override public ItemStack getItem(){
@@ -409,14 +496,53 @@ public final class StationPlayerInventory {
     }
     private int beltSlots(){return beltPages()*PAGE;}
 
+    /** Belt stock on the cursor: what it is, how much of the cursor it can be, and the way back into its belt (#542). */
+    private ItemStack borrowed=ItemStack.EMPTY;
+    private java.util.function.UnaryOperator<ItemStack> giveBack;
+    /** The cursor was just filled from a belt cell. The return deposits what it can and answers with the rest. */
+    void borrow(java.util.function.UnaryOperator<ItemStack> giveBack){
+        borrowed=menu.getCarried().copy();this.giveBack=borrowed.isEmpty()?null:giveBack;
+    }
+    /** Items merged in from elsewhere never count as belt stock, and an emptied or changed cursor ends the loan. */
+    void trimBorrowed(){
+        var cursor=menu.getCarried();
+        if(borrowed.isEmpty()||cursor.isEmpty()||!ItemStack.isSameItemSameComponents(cursor,borrowed)){borrowed=ItemStack.EMPTY;giveBack=null;}
+        else if(cursor.getCount()<borrowed.getCount())borrowed.setCount(cursor.getCount());
+    }
+    /** Closing the screen. Death and disconnection keep their native handling. */
+    void returnBorrowed(ServerPlayer player){
+        trimBorrowed();
+        if(giveBack!=null&&player==owner&&player.isAlive()&&!player.hasDisconnected()){
+            var cursor=menu.getCarried();int lent=borrowed.getCount();
+            var left=giveBack.apply(borrowed.copy());
+            menu.setCarried(cursor.copyWithCount(cursor.getCount()-lent+left.getCount()));
+        }
+        borrowed=ItemStack.EMPTY;giveBack=null;
+    }
+    private ItemStack giveBack(ItemStack belt,int ordinal,ItemStack stack){
+        if(BeltContent.worn(owner)!=belt||!BeltContent.canStore(owner,stack))return stack;
+        var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());
+        var left=drawer.deposit(ordinal,stack,false);
+        BeltContent.saveStorage(belt,data,drawer,owner.registryAccess());return left;
+    }
+
     /** Called before the parent's native click handling, including number-key/offhand swaps from another slot. */
     public boolean clicked(int index,int button,ClickType type,Player player){
+        trimBorrowed(); // Vanilla shrinks and grows the cursor in place. See the last click's decrease before this one can hide it.
         if(index>=0&&(index>=menu.slots.size()||!menu.getSlot(index).isActive()))return true;
         if(index>=0&&type==ClickType.PICKUP&&(button==0||button==1)&&wornBelt(menu.getSlot(index))){
+            var carried=menu.getCarried();
+            if(!carried.isEmpty()&&!carried.is(BeltContent.BELT.get()))StationNotice.send(owner,StationNotice.Kind.CURSOR_FULL);
             liftWornBelt(menu.getSlot(index),player);return true;
         }
-        if(index>=0&&hostLocked(menu.getSlot(index)))return true;
-        if(type==ClickType.SWAP&&(button>=0&&button<9||button==40)&&lockedPlayer(button))return true;
+        if(index>=0&&hostLocked(menu.getSlot(index))){
+            if(type==ClickType.PICKUP||type==ClickType.QUICK_MOVE||type==ClickType.SWAP)
+                StationNotice.send(owner,wornBelt(menu.getSlot(index))?StationNotice.Kind.WORN_OPEN:StationNotice.Kind.HELD_OPEN);
+            return true;
+        }
+        if(type==ClickType.SWAP&&(button>=0&&button<9||button==40)&&lockedPlayer(button)){
+            StationNotice.send(owner,StationNotice.Kind.HELD_OPEN);return true;
+        }
         if(index<0||!isBeltSlot(menu.getSlot(index)))return false;
         if(!active(player))return true;
         var belt=checkedBelt();if(belt.isEmpty())return true;
@@ -427,7 +553,10 @@ public final class StationPlayerInventory {
             case PICKUP -> {
                 if(button!=0&&button!=1)return true;
                 var cursor=menu.getCarried();
-                if(cursor.isEmpty())menu.setCarried(drawer.withdraw(cell.ordinal,button==1?1:64,false));
+                if(cursor.isEmpty()){
+                    menu.setCarried(button==1?drawer.withdrawHalf(cell.ordinal):drawer.withdraw(cell.ordinal,64,false));
+                    borrow(stack->giveBack(belt,cell.ordinal,stack));
+                }
                 else if(BeltContent.canStore(owner,cursor)){
                     int offer=button==1?1:cursor.getCount();var remainder=drawer.deposit(cell.ordinal,cursor.copyWithCount(offer),false);
                     menu.setCarried(cursor.copyWithCount(cursor.getCount()-offer+remainder.getCount()));
@@ -479,9 +608,11 @@ public final class StationPlayerInventory {
 
     /** Deposit ordinary paid items into the current belt and shrink only the successfully stored portion. */
     public boolean moveToBelt(ItemStack stack){
-        if(!active(owner)||stack.isEmpty()||!BeltContent.canStore(owner,stack))return false;
-        var belt=checkedBelt();
-        return !belt.isEmpty()&&moveToBelt(belt,stack);
+        if(!active(owner)||stack.isEmpty())return false;
+        var belt=checkedBelt();if(belt.isEmpty())return false;
+        boolean moved=BeltContent.canStore(owner,stack)&&moveToBelt(belt,stack);
+        StationNotice.leftOver(owner,stack);
+        return moved;
     }
     private boolean moveToBelt(ItemStack belt,ItemStack stack){
         var data=BeltContent.read(belt);var drawer=BeltContent.storage(data,owner.registryAccess());

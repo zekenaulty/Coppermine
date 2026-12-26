@@ -1,0 +1,570 @@
+{
+  "rooms": {
+    "pump": {
+      "first_to_empty": "StewardOne",
+      "notes": {
+        "start": {
+          "StewardOne": [0, 0, 0],
+          "StewardTwo": [0, 0, 0]
+        },
+        "at_gate": {
+          "StewardOne": [1, 1, 0],
+          "StewardTwo": [1, 1, 0]
+        },
+        "after_release": {
+          "StewardOne": [1, 1, 1],
+          "StewardTwo": [1, 1, 1]
+        },
+        "after_last_reopen": {
+          "StewardOne": [1, 1, 1],
+          "StewardTwo": [1, 1, 1]
+        }
+      },
+      "views": {
+        "StewardOne": {
+          "roll": {"minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3, "minecraft:emerald": 6},
+          "start_slots": {
+            "1": ["minecraft:iron_ingot", 1],
+            "2": ["minecraft:iron_ingot", 3],
+            "3": ["minecraft:amethyst_shard", 2],
+            "4": ["minecraft:emerald", 3],
+            "6": ["minecraft:iron_ingot", 2],
+            "8": ["minecraft:iron_ingot", 1],
+            "13": ["minecraft:emerald", 3],
+            "16": ["minecraft:iron_ingot", 2],
+            "25": ["minecraft:amethyst_shard", 1]
+          },
+          "partial_slots": {},
+          "checks": {
+            "full": {
+              "tick": 16419,
+              "view": "full",
+              "held": {}
+            },
+            "one-empty": {
+              "tick": 17575,
+              "view": "empty",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            },
+            "partial": {
+              "tick": 17885,
+              "view": "empty",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            },
+            "reopen": {
+              "tick": 18219,
+              "view": "empty",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            },
+            "rejoined": {
+              "tick": 23140,
+              "view": "empty",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            },
+            "drained": {
+              "tick": 24010,
+              "view": "empty",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            },
+            "final": {
+              "tick": 24223,
+              "view": "empty",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            }
+          }
+        },
+        "StewardTwo": {
+          "roll": {"create:copper_sheet": 3, "minecraft:emerald": 4, "create:andesite_alloy": 5, "minecraft:amethyst_shard": 6},
+          "start_slots": {
+            "3": ["create:copper_sheet", 1],
+            "4": ["minecraft:emerald", 3],
+            "6": ["create:andesite_alloy", 1],
+            "7": ["create:andesite_alloy", 2],
+            "13": ["minecraft:amethyst_shard", 1],
+            "14": ["minecraft:amethyst_shard", 1],
+            "16": ["create:andesite_alloy", 1],
+            "17": ["minecraft:amethyst_shard", 1],
+            "18": ["create:copper_sheet", 2],
+            "21": ["create:andesite_alloy", 1],
+            "22": ["minecraft:emerald", 1],
+            "23": ["minecraft:amethyst_shard", 2],
+            "24": ["minecraft:amethyst_shard", 1]
+          },
+          "partial_slots": {
+            "4": ["minecraft:emerald", 3],
+            "6": ["create:andesite_alloy", 1],
+            "7": ["create:andesite_alloy", 2],
+            "13": ["minecraft:amethyst_shard", 1],
+            "14": ["minecraft:amethyst_shard", 1],
+            "16": ["create:andesite_alloy", 1],
+            "17": ["minecraft:amethyst_shard", 1],
+            "18": ["create:copper_sheet", 2],
+            "21": ["create:andesite_alloy", 1],
+            "22": ["minecraft:emerald", 1],
+            "23": ["minecraft:amethyst_shard", 2],
+            "24": ["minecraft:amethyst_shard", 1]
+          },
+          "checks": {
+            "full": {
+              "tick": 16484,
+              "view": "full",
+              "held": {}
+            },
+            "one-empty": {
+              "tick": 17661,
+              "view": "full",
+              "held": {}
+            },
+            "partial": {
+              "tick": 18010,
+              "view": "partial",
+              "held": {"create:copper_sheet": 1}
+            },
+            "reopen": {
+              "tick": 18241,
+              "view": "partial",
+              "held": {"create:copper_sheet": 1}
+            },
+            "rejoined": {
+              "tick": 23252,
+              "view": "partial",
+              "held": {"create:copper_sheet": 1}
+            },
+            "drained": {
+              "tick": 24063,
+              "view": "empty",
+              "held": {"minecraft:emerald": 4, "create:andesite_alloy": 5, "create:copper_sheet": 3, "minecraft:amethyst_shard": 6}
+            },
+            "final": {
+              "tick": 24231,
+              "view": "empty",
+              "held": {"minecraft:emerald": 4, "create:andesite_alloy": 5, "create:copper_sheet": 3, "minecraft:amethyst_shard": 6}
+            }
+          }
+        }
+      }
+    },
+    "archive": {
+      "first_to_empty": "StewardTwo",
+      "notes": {
+        "start": {
+          "StewardOne": [1, 1, 1],
+          "StewardTwo": [1, 1, 1]
+        },
+        "at_gate": {
+          "StewardOne": [2, 2, 1],
+          "StewardTwo": [2, 2, 1]
+        },
+        "after_release": {
+          "StewardOne": [2, 2, 2],
+          "StewardTwo": [2, 2, 2]
+        },
+        "after_last_reopen": {
+          "StewardOne": [2, 2, 2],
+          "StewardTwo": [2, 2, 2]
+        }
+      },
+      "views": {
+        "StewardOne": {
+          "roll": {"minecraft:iron_ingot": 5, "minecraft:amethyst_shard": 3, "create:andesite_alloy": 4, "minecraft:emerald": 3},
+          "start_slots": {
+            "4": ["minecraft:iron_ingot", 3],
+            "5": ["minecraft:amethyst_shard", 1],
+            "8": ["minecraft:amethyst_shard", 1],
+            "9": ["minecraft:amethyst_shard", 1],
+            "12": ["minecraft:iron_ingot", 1],
+            "14": ["minecraft:iron_ingot", 1],
+            "17": ["create:andesite_alloy", 1],
+            "20": ["create:andesite_alloy", 3],
+            "23": ["minecraft:emerald", 2],
+            "25": ["minecraft:emerald", 1]
+          },
+          "partial_slots": {
+            "5": ["minecraft:amethyst_shard", 1],
+            "8": ["minecraft:amethyst_shard", 1],
+            "9": ["minecraft:amethyst_shard", 1],
+            "12": ["minecraft:iron_ingot", 1],
+            "14": ["minecraft:iron_ingot", 1],
+            "17": ["create:andesite_alloy", 1],
+            "20": ["create:andesite_alloy", 3],
+            "23": ["minecraft:emerald", 2],
+            "25": ["minecraft:emerald", 1]
+          },
+          "checks": {
+            "full": {
+              "tick": 25412,
+              "view": "full",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            },
+            "one-empty": {
+              "tick": 25904,
+              "view": "full",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 9, "minecraft:amethyst_shard": 3}
+            },
+            "partial": {
+              "tick": 26032,
+              "view": "partial",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 12, "minecraft:amethyst_shard": 3}
+            },
+            "reopen": {
+              "tick": 26178,
+              "view": "partial",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 12, "minecraft:amethyst_shard": 3}
+            },
+            "rejoined": {
+              "tick": 26560,
+              "view": "partial",
+              "held": {"minecraft:emerald": 6, "minecraft:iron_ingot": 12, "minecraft:amethyst_shard": 3}
+            },
+            "drained": {
+              "tick": 27314,
+              "view": "empty",
+              "held": {"minecraft:emerald": 9, "create:andesite_alloy": 4, "minecraft:iron_ingot": 14, "minecraft:amethyst_shard": 6}
+            },
+            "final": {
+              "tick": 27650,
+              "view": "empty",
+              "held": {"minecraft:emerald": 9, "create:andesite_alloy": 4, "minecraft:iron_ingot": 14, "minecraft:amethyst_shard": 6}
+            }
+          }
+        },
+        "StewardTwo": {
+          "roll": {"minecraft:golden_carrot": 2, "create:copper_sheet": 4, "minecraft:emerald": 4, "create:andesite_alloy": 3},
+          "start_slots": {
+            "2": ["minecraft:golden_carrot", 1],
+            "4": ["create:copper_sheet", 2],
+            "5": ["create:copper_sheet", 2],
+            "9": ["minecraft:emerald", 1],
+            "15": ["minecraft:golden_carrot", 1],
+            "16": ["minecraft:emerald", 2],
+            "18": ["create:andesite_alloy", 1],
+            "20": ["minecraft:emerald", 1],
+            "22": ["create:andesite_alloy", 1],
+            "23": ["create:andesite_alloy", 1]
+          },
+          "partial_slots": {},
+          "checks": {
+            "full": {
+              "tick": 25433,
+              "view": "full",
+              "held": {"minecraft:emerald": 4, "create:andesite_alloy": 5, "create:copper_sheet": 3, "minecraft:amethyst_shard": 6}
+            },
+            "one-empty": {
+              "tick": 25948,
+              "view": "empty",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "partial": {
+              "tick": 26057,
+              "view": "empty",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "reopen": {
+              "tick": 26183,
+              "view": "empty",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "rejoined": {
+              "tick": 26694,
+              "view": "empty",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "drained": {
+              "tick": 27383,
+              "view": "empty",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "final": {
+              "tick": 27662,
+              "view": "empty",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            }
+          }
+        }
+      }
+    },
+    "foundry": {
+      "first_to_empty": "StewardOne",
+      "notes": {
+        "start": {
+          "StewardOne": [2, 2, 2],
+          "StewardTwo": [2, 2, 2]
+        },
+        "at_gate": {
+          "StewardOne": [3, 3, 2],
+          "StewardTwo": [2, 2, 2]
+        },
+        "after_release": {
+          "StewardOne": [3, 3, 3],
+          "StewardTwo": [2, 2, 2]
+        },
+        "after_last_reopen": {
+          "StewardOne": [3, 3, 3],
+          "StewardTwo": [2, 2, 2]
+        }
+      },
+      "views": {
+        "StewardOne": {
+          "roll": {"minecraft:emerald": 5, "minecraft:golden_carrot": 3, "create:andesite_alloy": 3, "minecraft:iron_ingot": 3},
+          "start_slots": {
+            "3": ["minecraft:emerald", 1],
+            "7": ["minecraft:golden_carrot", 1],
+            "8": ["create:andesite_alloy", 1],
+            "13": ["create:andesite_alloy", 1],
+            "17": ["minecraft:golden_carrot", 1],
+            "19": ["minecraft:emerald", 4],
+            "20": ["create:andesite_alloy", 1],
+            "22": ["minecraft:iron_ingot", 1],
+            "25": ["minecraft:iron_ingot", 2],
+            "26": ["minecraft:golden_carrot", 1]
+          },
+          "partial_slots": {},
+          "checks": {
+            "full": {
+              "tick": 28895,
+              "view": "full",
+              "held": {"minecraft:emerald": 9, "create:andesite_alloy": 4, "minecraft:iron_ingot": 14, "minecraft:amethyst_shard": 6}
+            },
+            "one-empty": {
+              "tick": 29518,
+              "view": "empty",
+              "held": {"minecraft:emerald": 14, "create:andesite_alloy": 7, "minecraft:iron_ingot": 17, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 3}
+            },
+            "partial": {
+              "tick": 29647,
+              "view": "empty",
+              "held": {"minecraft:emerald": 14, "create:andesite_alloy": 7, "minecraft:iron_ingot": 17, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 3}
+            },
+            "reopen": {
+              "tick": 29957,
+              "view": "empty",
+              "held": {"minecraft:emerald": 14, "create:andesite_alloy": 7, "minecraft:iron_ingot": 17, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 3}
+            },
+            "rejoined": {
+              "tick": 30431,
+              "view": "empty",
+              "held": {"minecraft:emerald": 14, "create:andesite_alloy": 7, "minecraft:iron_ingot": 17, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 3}
+            },
+            "drained": {
+              "tick": 31116,
+              "view": "empty",
+              "held": {"minecraft:emerald": 14, "create:andesite_alloy": 7, "minecraft:iron_ingot": 17, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 3}
+            },
+            "final": {
+              "tick": 31492,
+              "view": "empty",
+              "held": {"minecraft:emerald": 14, "create:andesite_alloy": 7, "minecraft:iron_ingot": 17, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 3}
+            }
+          }
+        },
+        "StewardTwo": {
+          "roll": {"create:copper_sheet": 7, "minecraft:golden_carrot": 2, "minecraft:emerald": 3},
+          "start_slots": {
+            "2": ["create:copper_sheet", 1],
+            "3": ["create:copper_sheet", 2],
+            "4": ["minecraft:golden_carrot", 1],
+            "6": ["minecraft:emerald", 1],
+            "8": ["minecraft:emerald", 1],
+            "9": ["create:copper_sheet", 1],
+            "10": ["create:copper_sheet", 1],
+            "11": ["create:copper_sheet", 1],
+            "12": ["minecraft:golden_carrot", 1],
+            "21": ["create:copper_sheet", 1],
+            "23": ["minecraft:emerald", 1]
+          },
+          "partial_slots": {
+            "3": ["create:copper_sheet", 2],
+            "4": ["minecraft:golden_carrot", 1],
+            "6": ["minecraft:emerald", 1],
+            "8": ["minecraft:emerald", 1],
+            "9": ["create:copper_sheet", 1],
+            "10": ["create:copper_sheet", 1],
+            "11": ["create:copper_sheet", 1],
+            "12": ["minecraft:golden_carrot", 1],
+            "21": ["create:copper_sheet", 1],
+            "23": ["minecraft:emerald", 1]
+          },
+          "checks": {
+            "full": {
+              "tick": 28970,
+              "view": "full",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "one-empty": {
+              "tick": 29573,
+              "view": "full",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 7, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "partial": {
+              "tick": 29694,
+              "view": "partial",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 8, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "reopen": {
+              "tick": 29979,
+              "view": "partial",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 8, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "rejoined": {
+              "tick": 30510,
+              "view": "partial",
+              "held": {"minecraft:emerald": 8, "create:andesite_alloy": 8, "create:copper_sheet": 8, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 2}
+            },
+            "drained": {
+              "tick": 31214,
+              "view": "empty",
+              "held": {"minecraft:emerald": 11, "create:andesite_alloy": 8, "create:copper_sheet": 14, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 4}
+            },
+            "final": {
+              "tick": 31507,
+              "view": "empty",
+              "held": {"minecraft:emerald": 11, "create:andesite_alloy": 8, "create:copper_sheet": 14, "minecraft:amethyst_shard": 6, "minecraft:golden_carrot": 4}
+            }
+          }
+        }
+      }
+    },
+    "cinder": {
+      "notes": {
+        "start": {
+          "StewardOne": [3, 3, 3],
+          "StewardTwo": [2, 2, 2]
+        },
+        "won": {
+          "StewardOne": [4, 4, 4],
+          "StewardTwo": [3, 3, 3]
+        }
+      },
+      "views": {
+        "StewardOne": {
+          "roll": {"minecraft:ghast_tear": 1, "minecraft:blaze_rod": 9, "minecraft:emerald": 13, "minecraft:golden_carrot": 7, "minecraft:diamond": 4, "minecraft:goat_horn": 1, "minecraft:fire_charge": 4},
+          "start_slots": {
+            "0": ["minecraft:ghast_tear", 1],
+            "1": ["minecraft:blaze_rod", 6],
+            "3": ["minecraft:emerald", 2],
+            "4": ["minecraft:golden_carrot", 1],
+            "5": ["minecraft:golden_carrot", 1],
+            "6": ["minecraft:diamond", 2],
+            "8": ["minecraft:diamond", 1],
+            "10": ["minecraft:diamond", 1],
+            "11": ["minecraft:goat_horn", 1],
+            "12": ["minecraft:fire_charge", 1],
+            "14": ["minecraft:golden_carrot", 4],
+            "16": ["minecraft:golden_carrot", 1],
+            "17": ["minecraft:blaze_rod", 1],
+            "18": ["minecraft:fire_charge", 3],
+            "19": ["minecraft:blaze_rod", 1],
+            "20": ["minecraft:blaze_rod", 1],
+            "21": ["minecraft:emerald", 4],
+            "25": ["minecraft:emerald", 5],
+            "26": ["minecraft:emerald", 2]
+          },
+          "checks": {
+            "full": {"tick": 32748, "trophy_in_cache": 1},
+            "first": {"tick": 32951, "trophy_in_cache": 0},
+            "final": {"tick": 33495, "trophy_in_cache": 0}
+          }
+        },
+        "StewardTwo": {
+          "roll": {"minecraft:golden_carrot": 10, "minecraft:emerald": 12, "minecraft:blaze_rod": 7, "minecraft:ghast_tear": 3, "minecraft:diamond": 4, "minecraft:magma_cream": 7, "minecraft:goat_horn": 1},
+          "start_slots": {
+            "0": ["minecraft:golden_carrot", 1],
+            "1": ["minecraft:emerald", 1],
+            "2": ["minecraft:blaze_rod", 1],
+            "3": ["minecraft:golden_carrot", 2],
+            "4": ["minecraft:blaze_rod", 2],
+            "5": ["minecraft:ghast_tear", 1],
+            "6": ["minecraft:emerald", 5],
+            "7": ["minecraft:golden_carrot", 3],
+            "8": ["minecraft:diamond", 1],
+            "9": ["minecraft:blaze_rod", 1],
+            "10": ["minecraft:golden_carrot", 1],
+            "11": ["minecraft:magma_cream", 2],
+            "12": ["minecraft:emerald", 1],
+            "13": ["minecraft:emerald", 2],
+            "14": ["minecraft:diamond", 1],
+            "15": ["minecraft:blaze_rod", 1],
+            "16": ["minecraft:magma_cream", 5],
+            "17": ["minecraft:golden_carrot", 1],
+            "18": ["minecraft:blaze_rod", 1],
+            "19": ["minecraft:golden_carrot", 1],
+            "20": ["minecraft:ghast_tear", 1],
+            "21": ["minecraft:ghast_tear", 1],
+            "22": ["minecraft:golden_carrot", 1],
+            "23": ["minecraft:blaze_rod", 1],
+            "24": ["minecraft:diamond", 2],
+            "25": ["minecraft:emerald", 3],
+            "26": ["minecraft:goat_horn", 1]
+          },
+          "checks": {
+            "full": {"tick": 32839, "trophy_in_cache": 1},
+            "first": {"tick": 33078, "trophy_in_cache": 1},
+            "final": {"tick": 33626, "trophy_in_cache": 0}
+          }
+        }
+      }
+    }
+  },
+  "after_stop": {
+    "first": {
+      "players": {
+        "StewardOne": {"minecraft:emerald": 6, "minecraft:amethyst_shard": 3, "minecraft:iron_ingot": 9},
+        "StewardTwo": {"create:copper_sheet": 1}
+      },
+      "barrels": {
+        "pump": {
+          "occupied_slots": {"StewardOne": 0, "StewardTwo": 12},
+          "position": [35, 203, 14],
+          "claimed": true,
+          "solved": true,
+          "won": true,
+          "effects_applied": true
+        }
+      }
+    },
+    "last": {
+      "players": {
+        "StewardOne": {"minecraft:golden_carrot": 3, "create:andesite_alloy": 7, "minecraft:emerald": 14, "minecraft:amethyst_shard": 6, "minecraft:iron_ingot": 17},
+        "StewardTwo": {"minecraft:golden_carrot": 4, "minecraft:amethyst_shard": 6, "create:andesite_alloy": 8, "minecraft:emerald": 11, "create:copper_sheet": 14}
+      },
+      "barrels": {
+        "archive": {
+          "occupied_slots": {"StewardOne": 0, "StewardTwo": 0},
+          "position": [35, 223, 14],
+          "claimed": true,
+          "solved": true,
+          "won": true,
+          "effects_applied": true
+        },
+        "cinder": {
+          "occupied_slots": {"StewardOne": 18, "StewardTwo": 26},
+          "position": [35, 263, 14],
+          "claimed": true,
+          "solved": true,
+          "won": true,
+          "effects_applied": true
+        },
+        "pump": {
+          "occupied_slots": {"StewardOne": 0, "StewardTwo": 0},
+          "position": [35, 203, 14],
+          "claimed": true,
+          "solved": true,
+          "won": true,
+          "effects_applied": true
+        },
+        "foundry": {
+          "occupied_slots": {"StewardOne": 0, "StewardTwo": 0},
+          "position": [35, 243, 14],
+          "claimed": true,
+          "solved": true,
+          "won": true,
+          "effects_applied": true
+        }
+      },
+      "trophies": {
+        "StewardOne": {"count": 1, "item": "minecraft:goat_horn", "name": "The Auctioneer’s Last Call", "instrument": "minecraft:yearn_goat_horn", "lore": "Three lots sold. One crew standing."},
+        "StewardTwo": {"count": 1, "item": "minecraft:goat_horn", "name": "The Auctioneer’s Last Call", "instrument": "minecraft:yearn_goat_horn", "lore": "Three lots sold. One crew standing."}
+      }
+    }
+  }
+}

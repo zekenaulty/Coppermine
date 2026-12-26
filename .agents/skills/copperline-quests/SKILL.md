@@ -9,8 +9,11 @@ The source of truth is `coppermine/content/chapters/*.json`. Everything under `c
 
 ## Read before writing
 
+- Apply the [balancing guidance](../../../AGENTS.md#balance-recipes-and-machines) to rewards, prices and progression gates.
+
 - [Authoring guide](../../../docs/authoring.md): fields, tasks, facts, rewards, stable IDs, the Supply Shelf and integration plans.
 - [Chapter schema](../../../coppermine/schema/chapter.schema.json) and [reward catalog](../../../coppermine/schema/rewards.json): what a card may contain.
+- [Profile outputs and verification](../../../docs/capabilities/systems.md#from-a-proposed-card-to-a-working-machine) for the four FTB bundles, graph checks, personal lessons and shared claims.
 - The chapter you're extending. Copy its coordinate spacing and prerequisite style.
 
 ## Rules that protect existing saves and the story
@@ -27,14 +30,15 @@ The source of truth is `coppermine/content/chapters/*.json`. Everything under `c
 ## Procedure
 
 1. Edit the chapter JSON. Use Python 3.11+ with no extra packages.
-2. Run `py -3 scripts/quests.py build`. It prints a summary such as `14 chapters, 96 native journal entries, 133 generated files.`
-3. Find the real changes. `build` rewrites every generated file with LF endings. With `core.autocrlf=true`, `git status` then flags all of them, about 133 files, even when nothing changed. `git diff --stat` lists only content changes:
+2. Run `py -3 scripts/quests.py build`. Record the current chapter, profile, journal and output counts.
+3. Find the real changes. `build` rewrites every generated file with LF endings. With `core.autocrlf=true`, `git status` can flag all of them even when nothing changed. `git diff --stat` lists only content changes:
 
    ```bash
-   git diff --stat -- coppermine/overrides/config/ftbquests coppermine/src/main/resources/data/coppermine
+   git diff --stat
+   git status --short
    ```
 
-   Stage the files that list shows, usually your chapter's `.snbt`, `lang/en_us.snbt` and perhaps `journal.json`. Restore the rest with `git checkout -- <path>`.
+   Review the four bundles, journal, glances, shop advancements, reward table and lesson fixture. Stage only intended changes. Preserve unrelated edits.
 4. Run `py -3 scripts/quests.py check`. It must pass, because it compares a fresh rendering with the files on disk.
 5. Run `py -3 scripts/quests.py preview` if you touched journal text, and read the entry in context.
 6. Run the GameTests that cover quests, per [copperline-verify](../copperline-verify/SKILL.md). A new item-task card moves the pinned count in `BeltQuestDetectionGameTests`; update it in the same commit.

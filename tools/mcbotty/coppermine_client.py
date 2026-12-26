@@ -12,13 +12,15 @@ python coppermine_client.py packs NAME [PACK ...]
 python coppermine_client.py launch NAME DIGEST [--log FILE] [--offline] [--window WIDTHxHEIGHT] [--heap SIZE]
     Run that staged jar in runs/qa-client-NAME through runClient -PqaClient=NAME. Blocks until the client exits.
     --window sizes the game window (default 854x480). GUI scale N needs a window at least 320N x 240N, so scale 3
-    needs 960x720 or larger. --heap caps the client's Java heap, such as 3G, when several games share the machine.
+    needs 960x720 or larger. --heap caps the client's Java heap, 4G unless given; 3584M
+    also ran a two-player session (#484).
 python coppermine_client.py prepare-server NAME --eula-file FILE [--port PORT] [--rcon-port PORT] [--level-type ID]
                                            [--seed SEED]
     Rebuild runs/qa-server-NAME: a loopback-only, offline-mode dedicated server with RCON on loopback for scenarios.
     --eula-file is the operator's already accepted Minecraft EULA file, copied as it is; this tool never accepts it.
 python coppermine_client.py launch-server NAME DIGEST [--log FILE] [--offline] [--heap SIZE]
     Run that staged jar in runs/qa-server-NAME through runServer -PqaServer=NAME. Blocks until the server stops.
+    --heap caps the server's Java heap, 2G unless given: enough for one player (#389). Two-player runs pass 3G.
 
 prepare and prepare-server delete only folders they made themselves, which carry a marker file. Played worlds in
 runs/coppermine-client and runs/coppermine-server are never used. launch always turns on the bridge's process-local
@@ -179,12 +181,15 @@ def run_version(root=ROOT):
 
 def build(revision, offline, root=ROOT):
     """Build one revision and stage it where -PcopperPlay looks. Returns its record for blind.seal."""
+    # Resolve names such as HEAD here: inside the build tree they would mean its own last checkout.
+    wanted = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", f"{revision}^{{commit}}"], check=True,
+                            capture_output=True, text=True).stdout.strip()
     tree = root / ".local/mcbotty/build-tree"
     if tree.exists():
         # The build tree is McBotty's own; generated files left by the last build must not block the checkout.
-        subprocess.run(["git", "-C", str(tree), "checkout", "-q", "-f", "--detach", revision], check=True)
+        subprocess.run(["git", "-C", str(tree), "checkout", "-q", "-f", "--detach", wanted], check=True)
     else:
-        subprocess.run(["git", "-C", str(root), "worktree", "add", "-q", "--detach", str(tree), revision], check=True)
+        subprocess.run(["git", "-C", str(root), "worktree", "add", "-q", "--detach", str(tree), wanted], check=True)
     commit = subprocess.run(["git", "-C", str(tree), "rev-parse", "HEAD"], check=True, capture_output=True,
                             text=True).stdout.strip()
     # A revision with different locks would compile against its own mods but run with this checkout's.
@@ -269,9 +274,13 @@ def set_packs(name, packs, root=ROOT):
     return ids
 
 
+CLIENT_HEAP = "4G"  # the owner's default for every QA client
+SERVER_HEAP = "2G"  # the owner's default for a one-player QA server; #389 measured a live set under 0.85 GB
+
+
 def heap_size(text):
-    if text is not None and not re.fullmatch(r"[1-9][0-9]?G", text):
-        raise SystemExit("--heap takes a size in gigabytes, such as 3G")
+    if text is not None and not re.fullmatch(r"[1-9][0-9]?G|[1-9][0-9]{3,4}M", text):
+        raise SystemExit("--heap takes a size such as 3G or 3584M")
     return text
 
 
@@ -335,7 +344,7 @@ def main(argv):
     p.add_argument("--log")
     p.add_argument("--offline", action="store_true")
     p.add_argument("--window", default="854x480", help="WIDTHxHEIGHT, such as 1280x720 for GUI scale 3")
-    p.add_argument("--heap", help="Java heap cap, such as 3G")
+    p.add_argument("--heap", default=CLIENT_HEAP, help=f"Java heap cap, such as 3G (default {CLIENT_HEAP})")
     p = sub.add_parser("prepare-server")
     p.add_argument("name")
     p.add_argument("--eula-file", required=True, help="the operator's already accepted eula.txt")
@@ -348,7 +357,7 @@ def main(argv):
     p.add_argument("digest")
     p.add_argument("--log")
     p.add_argument("--offline", action="store_true")
-    p.add_argument("--heap", help="Java heap cap, such as 3G")
+    p.add_argument("--heap", default=SERVER_HEAP, help=f"Java heap cap, such as 3G (default {SERVER_HEAP})")
     args = parser.parse_args(argv)
 
     if args.cmd == "build":

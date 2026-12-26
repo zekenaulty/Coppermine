@@ -1,0 +1,189 @@
+{
+ "01-gift.webp": {
+  "action": "362437c713bb",
+  "image": "01-gift.png",
+  "game_time_before": 3229,
+  "game_time_after": 3249,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "03-find.webp": {
+  "action": "19e5d13616d2",
+  "image": "03-find.png",
+  "game_time_before": 3792,
+  "game_time_after": 3879,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "04-quest.webp": {
+  "action": "17278f2b1802",
+  "image": "04-quest.png",
+  "game_time_before": 4149,
+  "game_time_after": 4205,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "05-grain.webp": {
+  "action": "fb65cc8bba2e",
+  "image": "05-grain.png",
+  "game_time_before": 4824,
+  "game_time_after": 4844,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "06-recipe.webp": {
+  "action": "923afe811cb3",
+  "image": "06-recipe.png",
+  "game_time_before": 5949,
+  "game_time_after": 5989,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "07-craft.webp": {
+  "action": "0ca9165c1b43",
+  "image": "07-craft.png",
+  "game_time_before": 6459,
+  "game_time_after": 6549,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "09-notes.webp": {
+  "action": "0f3a2628bee1",
+  "image": "09-notes.png",
+  "game_time_before": 8489,
+  "game_time_after": 8639,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "10-socket-preview.webp": {
+  "action": "b931c8c3377b",
+  "image": "10-socket-preview.png",
+  "game_time_before": 9667,
+  "game_time_after": 9749,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "11-donor-preview.webp": {
+  "action": "22de33b7d8fd",
+  "image": "11-donor-preview.png",
+  "game_time_before": 11089,
+  "game_time_after": 11139,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "12-rejoined.webp": {
+  "action": "2033c9fa0e1e",
+  "image": "12-rejoined.png",
+  "game_time_before": 12156,
+  "game_time_after": 12163,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "13-replace.webp": {
+  "action": "2fe1e9b35124",
+  "image": "13-replace.png",
+  "game_time_before": 12356,
+  "game_time_after": 12359,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ }
+}

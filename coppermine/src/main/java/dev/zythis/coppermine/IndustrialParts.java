@@ -60,7 +60,7 @@ final class IndustrialParts {
             case "mill_bushing" -> switch (profile) {
                 case EASY, NORMAL -> "Active mode: " + id + " • Craftable for stock; machine recipes use it on expert and extreme.";
                 case EXPERT -> "Active mode: expert • 1 per gear stage or gearbox upgrade and 2 per Mechanical Crafter batch.";
-                case EXTREME -> "Active mode: extreme • 2 per gear stage, Mechanical Crafter batch or Mechanical Pump.";
+                case EXTREME -> "Active mode: extreme • 2 per gear stage, gearbox upgrade, Mechanical Crafter batch or Mechanical Pump.";
             };
             case "ceramic_seal" -> switch (profile) {
                 case EASY, NORMAL -> "Active mode: " + id + " • Not required by machines; craftable into regulators and frame banks.";

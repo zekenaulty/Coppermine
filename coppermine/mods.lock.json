@@ -179,6 +179,72 @@
       "projectID": 32274,
       "fileID": 10140858,
       "source": "https://www.curseforge.com/minecraft/mc-mods/journeymap/files/10140858"
+    },
+    {
+      "id": "sodium",
+      "version": "0.8.13+mc1.21.1",
+      "filename": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8756/580/sodium-neoforge-0.8.13%2Bmc1.21.1.jar",
+      "sha256": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
+      "projectID": 394468,
+      "fileID": 8756580,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/sodium/files/8756580",
+      "side": "client"
+    },
+    {
+      "id": "iris",
+      "version": "1.8.14-beta.1+mc1.21.1",
+      "filename": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/8242/804/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
+      "sha256": "60d5f8bf52f25e9986440f4a4270a6bd986d9cff994510e1108ac1547063b314",
+      "projectID": 455508,
+      "fileID": 8242804,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/irisshaders/files/8242804",
+      "side": "client"
+    },
+    {
+      "id": "colorwheel",
+      "version": "1.3.3+mc1.21.1",
+      "filename": "colorwheel-neoforge-1.3.3-mc1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10058/304/colorwheel-neoforge-1.3.3-mc1.21.1.jar",
+      "sha256": "41674df89ec29fed6ec5518a8a9029c88a2ecd6cfbd82193772146dd7cd6259a",
+      "projectID": 1254143,
+      "fileID": 10058304,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/colorwheel/files/10058304",
+      "side": "client"
+    },
+    {
+      "id": "fusion",
+      "version": "1.3.18.1",
+      "filename": "fusion-1.3.18.1-neoforge-mc1.21.1.jar",
+      "url": "https://mediafilez.forgecdn.net/files/10557/525/fusion-1.3.18.1-neoforge-mc1.21.1.jar",
+      "sha256": "1fca5d1fd9c7405963f367c10462ca2be80467dda5e1e099c189dd2f4e25f69f",
+      "projectID": 854949,
+      "fileID": 10557525,
+      "source": "https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures/files/10557525",
+      "side": "client"
+    }
+  ],
+  "shaderpacks": [
+    {
+      "id": "complementary-reimagined",
+      "version": "r5.10.1",
+      "filename": "ComplementaryReimagined_r5.10.1.zip",
+      "url": "https://mediafilez.forgecdn.net/files/10018/745/ComplementaryReimagined_r5.10.1.zip",
+      "sha256": "f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928",
+      "projectID": 627557,
+      "fileID": 10018745,
+      "source": "https://www.curseforge.com/minecraft/shaders/complementary-reimagined/files/10018745"
+    },
+    {
+      "id": "makeup-ultra-fast",
+      "version": "9.6b",
+      "filename": "MakeUp-UltraFast-9.6b.zip",
+      "url": "https://mediafilez.forgecdn.net/files/9878/238/MakeUp-UltraFast-9.6b.zip",
+      "sha256": "c5c864c7865e5161e6dcd806f18b430fe94be5c9611a3f96644eb475f1454206",
+      "projectID": 431203,
+      "fileID": 9878238,
+      "source": "https://www.curseforge.com/minecraft/shaders/makeup-ultra-fast-shader/files/9878238"
     }
   ]
 }

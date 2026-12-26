@@ -8,7 +8,11 @@ import java.security.MessageDigest
 if (!shippingGame && !providers.gradleProperty('guidance').isPresent()) return
 def profileName = shippingGame ? 'coppermine' : 'guidance'
 def pilot = file(shippingGame ? 'coppermine' : 'pilots/guidance')
-def mods = new JsonSlurper().parse(new File(pilot, 'mods.lock.json')).mods
+def lock = new JsonSlurper().parse(new File(pilot, 'mods.lock.json'))
+def mods = lock.mods.findAll { it.side != 'client' }
+// Renderers such as Sodium and Iris join the client run only, never a server or GameTest run (#521).
+def clientMods = lock.mods.findAll { it.side == 'client' }
+def shaderpacks = lock.shaderpacks ?: []
 def cache = file('.local/mod-cache/' + profileName)
 def questCompiler = null
 if (shippingGame) {
@@ -24,6 +28,7 @@ if (shippingGame) {
         // One FTB bundle per industrial profile: Normal in FTB's own folder, the others beside it (#432).
         ['quests', 'quests-easy', 'quests-expert', 'quests-extreme'].each { outputs.dir(file("coppermine/overrides/config/ftbquests/${it}")) }
         outputs.file(file('coppermine/src/main/resources/data/coppermine/copperline/journal.json'))
+        outputs.file(file('coppermine/src/main/resources/data/coppermine/copperline/glances.json'))
         outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/offer'))
         outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/discovered'))
     }
@@ -50,9 +55,8 @@ if (shippingGame) {
     }
     dependencies.add('compileOnly', files(fileTree(apiDir)).builtBy(unpack))
 }
-if (shippingGame) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
+if (shippingGame) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbquests', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
 dependencies.add('runtimeOnly', files(mods.findAll { !providers.gradleProperty('copperNoCurios').isPresent() || it.id != 'curios' }.collect { new File(cache, it.filename) }).builtBy(fetch))
-
 def questRuns = ['client', 'server']
 if (shippingGame && providers.gradleProperty('copperTests').isPresent()) questRuns += 'gameTestServer'
 questRuns.each { side ->
@@ -83,6 +87,27 @@ questRuns.each { side ->
                     fml.setText(fixed, 'UTF-8')
                 }
             }
+            if (side == 'client' && clientMods) {
+                // Sodium's jar unpacks itself only from a mods folder, as a launcher installs it, not from the classpath.
+                // The record lets a later pin replace a jar staged here without touching a player's own mods.
+                def staged = new File(runDir, '.coppermine-client-mods.json')
+                def wanted = clientMods.collect { it.filename }
+                def before = staged.isFile() ? new JsonSlurper().parse(staged) : []
+                (before - wanted).each { new File(runDir, "mods/${it}").delete() }
+                clientMods.each { mod ->
+                    def dest = new File(runDir, "mods/${mod.filename}")
+                    dest.parentFile.mkdirs()
+                    Files.copy(new File(cache, mod.filename).toPath(), dest.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                }
+                staged.setText(JsonOutput.toJson(wanted), 'UTF-8')
+            }
+            if (side == 'client') shaderpacks.each { pack ->
+                def dest = new File(runDir, "shaderpacks/${pack.filename}")
+                if (!dest.exists()) {
+                    dest.parentFile.mkdirs()
+                    Files.copy(new File(cache, "shaderpacks/${pack.filename}").toPath(), dest.toPath())
+                }
+            }
             def source = new File(pilot, 'overrides')
             def record = new File(runDir, '.coppermine-override-hashes.json')
             def previous = record.isFile() ? new JsonSlurper().parse(record) : [:]
@@ -91,7 +116,7 @@ questRuns.each { side ->
                 def path = source.toPath().relativize(src.toPath()).toString().replace((char)92, (char)47)
                 def dest = new File(runDir, path)
                 def clientDefaults = path.startsWith('config/defaultoptions/')
-                if (clientDefaults && side != 'client') return
+                if ((clientDefaults || path.startsWith('resourcepacks/')) && side != 'client') return
                 // These are initial player or server preferences. Never replace a user's generated or edited file on play runs.
                 if ((path == 'config/invtweaks-client.toml' || path == 'config/ftbchunks-client.snbt') && (side != 'client' || dest.exists())) return
                 if (path == 'journeymap/server/6.0/journeymap.server.global.config') {

@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.nbt.CompoundTag;
 
-public final class BeltMenu extends StationInventoryMenu implements StorageTransferMenu, StationNavigationMenu {
+public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMenu, StorageTransferMenu, StationNavigationMenu {
     // Includes the scrollbar gutter, so the Transfer and worn gear slots share one column.
     public static final StationPlayerInventory.Layout LAYOUT = new StationPlayerInventory.Layout(184, 8, 142, 200, 92);
     public static final int GROUPS = 27;
@@ -30,6 +30,11 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
     public static final int OPEN_WORKBENCH=5,OPEN_REFINERY=6,TOGGLE_REFINERY=7,TRANSFER_FLUID=8;
     /** Sort the belt's groups by item ID, by name, or by quantity (largest first); the order the Project Table uses. */
     public static final int SORT_BY_ID=9,SORT_BY_NAME=10,SORT_BY_COUNT=11;
+    public static final int CHARGER_INSERT=12, CHARGER_EJECT=13, CHARGER_RESERVE_DOWN=14, CHARGER_RESERVE_UP=15;
+    /** Add exactly one BeltCharger flag. Between the two belt storage gesture ranges. */
+    public static final int CHARGER_TOGGLE=256, RESERVE_STEP=4_000;
+    private static final java.util.List<String> CHARGER_STATUS = java.util.List.of(
+            "idle", "paused", "reserve", "missing", "charging", "no_target");
     /** Shows storage page n for SELECT_PAGE+n, the supplies scrollbar's request (#242). Above the transfer dock's actions. */
     public static final int SELECT_PAGE=1024;
     private static final int WORKSHOP=6+2*GROUPS,RUNNING=WORKSHOP+1;
@@ -37,10 +42,12 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
     private final TransientCraftingContainer grid=new TransientCraftingContainer(this,2,2);
     private final ResultContainer output=new ResultContainer();
     private final Player owner;
+    private final BeltSupplyMenu.Store store=new BeltSupplyMenu.Store();
     private final TransferDock transferDock;
     private final StationPlayerInventory playerInventory;
     private final StationNavigationState navigation;
     private final ContainerData reservoirs=new SimpleContainerData(2);
+    private final ContainerData charger = new SimpleContainerData(10);
     private final UUID beltId;
     private final ItemStack openedBelt;
     private final InteractionHand beltHand;
@@ -58,7 +65,7 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
     private java.util.List<Integer> viewGroups;
     private final DataSlot hiddenGroups=DataSlot.standalone();
     /** Client only: the filter panel lies over the supplies, so they neither draw nor take clicks. */
-    private boolean suppliesCovered;
+    private boolean suppliesCovered, chargerCovered;
 
     public BeltMenu(int id, Inventory inventory, RegistryFriendlyByteBuf ignored) {
         this(id, inventory, null, null, null);
@@ -78,7 +85,7 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
         openedBelt = beltHand == null ? BeltContent.equipped(owner) : owner.getItemInHand(beltHand);
         for (int i = 0; i < GROUPS; i++) {
             addSlot(new Slot(visible, i, 8 + i % 9 * 18, 38 + i / 9 * 18) {
-                @Override public boolean isActive() { return (showingSupplies() || radius()>0) && !suppliesCovered; }
+                @Override public boolean isActive() { return (showingSupplies() || radius()>0) && !suppliesCovered && !chargerCovered; }
                 @Override public boolean mayPickup(Player player) { return false; }
                 @Override public boolean mayPlace(ItemStack stack) { return false; }
             });
@@ -93,11 +100,11 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
             ?StorageTransfer.belt(server,belt()):null,()->!belt().isEmpty()&&BeltContent.pages(BeltContent.read(belt()))>0,LAYOUT.mainWidth());
         addSlot(transferDock.slot());addDataSlots(transferDock.data());
         for(int i=0;i<4;i++)addSlot(new Slot(grid,i,8+18*(i%2),94+18*(i/2)){
-            @Override public boolean isActive(){return !hasWorkbench();}
+            @Override public boolean isActive(){return !hasWorkbench() && !chargerCovered;}
             @Override public boolean mayPlace(ItemStack stack){return isActive();}
         });
         addSlot(new ResultSlot(owner,grid,output,0,64,103){
-            @Override public boolean isActive(){return !hasWorkbench();}
+            @Override public boolean isActive(){return !hasWorkbench() && !chargerCovered;}
         });
         playerInventory = new StationPlayerInventory(this, inventory, GROUPS,
             LAYOUT, this::belt, this::storeInHost);
@@ -110,7 +117,7 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
                 if(destination==StationNavigationState.Destination.BELT_SETTINGS){filters=true;return true;}
                 return false;
             });
-        addDataSlots(navigation.data());addDataSlots(reservoirs);
+        addDataSlots(navigation.data());addDataSlots(reservoirs);addDataSlots(charger);
         if(owner instanceof ServerPlayer)broadcastChanges();
     }
 
@@ -160,12 +167,16 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
 
     @Override public StationNavigationState navigation(){return navigation;}
     public boolean showingSupplies(){return !hasWorkbench()&&!editingFilters();}
+    /** The supplies are on screen, so the storage key with Shift stores a player stack in them, as at a fitted belt's workbench. */
+    @Override public boolean beltPlayerSlot(int index){return !chargerCovered&&showingSupplies()&&index>=GROUPS&&index<PLAYER_END;}
     public int water(){return reservoirs.get(0)&0xffff;}
     public int lava(){return reservoirs.get(1)&0xffff;}
     public int pageIndex() { return state.get(0); }
     /** Groups the display filters hide from the supplies, for the panel's count. */
     public int hiddenByFilters() { return hiddenGroups.get(); }
     public void coverSupplies(boolean covered) { suppliesCovered = covered; }
+    /** Client only. The overlay also covers the 2×2 grid, which stays intact until the menu closes. */
+    public void coverCharger(boolean covered) { chargerCovered = covered; }
     /**
      * Lay the supplies out through these display filters (#243). Only this viewer's layout changes: storage, sorting,
      * pickup and crafting still see every group. Returns to the first page.
@@ -214,12 +225,43 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
     public boolean hasWorkbench(){return state.get(WORKSHOP)>0;}
     public boolean hasRefinery(){return state.get(WORKSHOP)>1;}
     public boolean running(){return state.get(RUNNING)!=0;}
+    public boolean hasCharger() { return charger.get(0) != 0; }
+    public boolean chargerWorn() { return charger.get(0) == 2; }
+    public int chargerFlags() { return charger.get(1); }
+    public int chargerEnergy() { return chargerValue(2); }
+    public int chargerReserve() { return chargerValue(4); }
+    public int chargerCapacity() { return chargerValue(6); }
+    public String chargerStatus() { return CHARGER_STATUS.get(charger.get(8)); }
+    public int chargerTarget() { return charger.get(9); }
+    private int chargerValue(int index) {
+        return (charger.get(index) & 0xffff) | ((charger.get(index + 1) & 0xffff) << 16);
+    }
+    private void chargerValue(int index, int value) {
+        charger.set(index, value & 0xffff);
+        charger.set(index + 1, value >>> 16);
+    }
+    private static boolean wearingCharger(ServerPlayer player, ItemStack belt) {
+        return belt.getCount() == 1 && BeltCharger.installed(belt) && BeltContent.worn(player) == belt
+                && BeltChargingCurios.activeBelt(player, belt);
+    }
+    private void refreshCharger(ServerPlayer player, ItemStack belt) {
+        boolean installed = BeltCharger.installed(belt);
+        boolean worn = wearingCharger(player, belt);
+        charger.set(0, worn ? 2 : installed ? 1 : 0);
+        charger.set(1, installed ? BeltCharger.flags(belt) : 0);
+        chargerValue(2, installed ? BeltCharger.energy(belt) : 0);
+        chargerValue(4, installed ? BeltCharger.reserve(belt) : 0);
+        chargerValue(6, installed ? BeltCharger.capacity(belt) : 0);
+        charger.set(8, worn ? Math.max(0, CHARGER_STATUS.indexOf(BeltCharger.status(player))) : 0);
+        charger.set(9, worn ? BeltCharger.lastTarget(player) : 0);
+    }
     public int count(int slot) {
         return (state.get(6 + 2 * slot) & 0xffff) | ((state.get(7 + 2 * slot) & 0xffff) << 16);
     }
 
     @Override public void broadcastChanges() {
         var belt = belt();
+        if (owner instanceof ServerPlayer player) refreshCharger(player, belt);
         if (!belt.isEmpty()) {
             // The stock component is immutable. Page and filter changes still redraw immediately.
             var component=belt.get(DataComponents.CUSTOM_DATA);
@@ -304,8 +346,19 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
                 broadcastChanges();
                 return;
             }
-            if (carried.isEmpty()) { if (group >= 0) setCarried(drawer.withdraw(group, button == 1 ? 1 : 64, false)); }
-            else setCarried(deposit(drawer, carried));
+            if (carried.isEmpty()) {
+                if (group >= 0) {
+                    setCarried(button == 1 ? drawer.withdrawHalf(group) : drawer.withdraw(group, 64, false));
+                    playerInventory.borrow(stack -> giveBack(belt, group, stack));
+                }
+            }
+            else {
+                // As on the other belt screens, a right-click stores one and keeps the rest on the cursor (#536).
+                int offer = button == 1 ? 1 : carried.getCount();
+                var left = deposit(drawer, carried.copyWithCount(offer));
+                setCarried(carried.copyWithCount(carried.getCount() - offer + left.getCount()));
+                StationNotice.leftOver(player, left);
+            }
             BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         }
         broadcastChanges();
@@ -336,32 +389,53 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
             if(stack.isEmpty())source.setByPlayer(ItemStack.EMPTY);else source.setChanged();
             source.onTake(player,stack);broadcastChanges();return before;
         }
-        if(!showingSupplies())return ItemStack.EMPTY;
+        // Plain Shift-click keeps its vanilla meaning (#128). Storing takes the storage key too: see beltPlayerSlot.
+        if(index >= GROUPS && index < PLAYER_END) return moveWithinPlayer(player, index, GROUPS, PLAYER_END);
+        if(!showingSupplies() || index >= GROUPS)return ItemStack.EMPTY;
         var belt = belt();
         var data = BeltContent.read(belt);
         var drawer = BeltContent.storage(data, owner.registryAccess());
-        if (index < GROUPS) {
-            if(playerInventory.showingBelt()&&playerInventory.sameAsHost())return ItemStack.EMPTY;
-            int group = group(index);
-            if (group < 0) return ItemStack.EMPTY;
-            var stack = drawer.withdraw(group, 64, true);
-            int before = stack.getCount();
-            boolean moved=playerInventory.showingBelt()?playerInventory.moveToBelt(stack)
-                :moveItemStackTo(stack, GROUPS, PLAYER_END, true);
-            if (!moved) return ItemStack.EMPTY;
-            drawer.withdraw(group, before - stack.getCount(), false);
-        } else {
-            var source = slots.get(index);
-            var stack = source.getItem();
-            var remainder = deposit(drawer, stack);
-            if (remainder == stack) return ItemStack.EMPTY;
-            source.set(remainder);
-        }
+        if(playerInventory.showingBelt()&&playerInventory.sameAsHost())return ItemStack.EMPTY;
+        int group = group(index);
+        if (group < 0) return ItemStack.EMPTY;
+        var stack = drawer.withdraw(group, 64, true);
+        int before = stack.getCount();
+        boolean moved=playerInventory.showingBelt()?playerInventory.moveToBelt(stack)
+            :moveItemStackTo(stack, GROUPS, PLAYER_END, true);
+        if (!moved) return ItemStack.EMPTY;
+        drawer.withdraw(group, before - stack.getCount(), false);
         BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
         broadcastChanges();
         return ItemStack.EMPTY;
     }
 
+    /** Ctrl+Shift-click a player stack, or double-click for every matching one: the fitted belt's gesture (#128, #482). */
+    private boolean storePlayerStacks(ServerPlayer player, int index, boolean matching) {
+        var belt = belt();
+        if (belt.isEmpty()) return false;
+        var data = BeltContent.read(belt);
+        var drawer = BeltContent.storage(data, owner.registryAccess());
+        resetQuickCraft();
+        boolean moved = store.run(player, this, GROUPS, PLAYER_END, index, matching, stack -> {
+            int stored = stack.getCount() - deposit(drawer, stack).getCount();
+            if (stored > 0) stack.shrink(stored);
+            return stored > 0;
+        });
+        if (!moved) return false;
+        BeltContent.saveStorage(belt, data, drawer, owner.registryAccess());
+        broadcastChanges();
+        return true;
+    }
+
+    /** Belt stock left on the cursor returns only to the belt it came from, while this menu can still reach it (#542). */
+    private ItemStack giveBack(ItemStack source, int group, ItemStack stack) {
+        if (belt() != source || !BeltContent.canStore(owner, stack)) return stack;
+        var data = BeltContent.read(source);
+        var drawer = BeltContent.storage(data, owner.registryAccess());
+        var left = drawer.deposit(group, stack, false);
+        BeltContent.saveStorage(source, data, drawer, owner.registryAccess());
+        return left;
+    }
     private ItemStack deposit(CountedTableDrawer drawer, ItemStack stack) {
         return BeltContent.canStore(owner, stack) ? drawer.deposit(-1, stack, false) : stack;
     }
@@ -381,11 +455,50 @@ public final class BeltMenu extends StationInventoryMenu implements StorageTrans
         return slot.container!=output&&slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
     }
 
+    /** A real cursor transfer. Neither the screen's displayed charge nor an old open belt authorizes payment. */
+    private boolean chargerAction(ServerPlayer player, int id) {
+        var belt = belt();
+        if (!player.isAlive() || player.isSpectator() || !player.inventoryMenu.getCarried().isEmpty()
+                || !wearingCharger(player, belt)) return false;
+        int capacity = BeltCharger.capacity(belt);
+        if (id == CHARGER_INSERT) {
+            var stack = getCarried();
+            if (capacity != 0 || stack.getCount() != 1 || !stack.is(PowerContent.BATTERIES.getFirst().get().asItem())
+                    || !BeltCharger.insert(belt, stack)) return false;
+            setCarried(ItemStack.EMPTY);
+        } else {
+            if (!getCarried().isEmpty()) return false;
+            if (id == CHARGER_EJECT) {
+                var returned = BeltCharger.eject(belt);
+                if (returned.isEmpty()) return false;
+                setCarried(returned);
+            } else if (id == CHARGER_RESERVE_DOWN || id == CHARGER_RESERVE_UP) {
+                int old = BeltCharger.reserve(belt);
+                int next = Math.clamp(old + (id == CHARGER_RESERVE_UP ? RESERVE_STEP : -RESERVE_STEP), 0, capacity);
+                if (capacity <= 0 || next == old) return false;
+                BeltCharger.setReserve(belt, next);
+            } else {
+                int bit = id - CHARGER_TOGGLE;
+                if (Integer.bitCount(bit) != 1 || bit < 1 || bit > BeltCharger.WIND
+                        || bit == BeltCharger.ENABLED && capacity == 0 && (BeltCharger.flags(belt) & bit) == 0
+                        || bit == BeltCharger.CURIOS && !net.neoforged.fml.ModList.get().isLoaded("curios")) return false;
+                BeltCharger.toggle(belt, bit);
+            }
+        }
+        player.getInventory().setChanged();
+        broadcastChanges();
+        return true;
+    }
+
     @Override public boolean clickMenuButton(Player player, int id) {
         if(StationNavigationState.handles(id))return navigation.click(player,id);
         if(StationPlayerInventory.handlesAction(id))return playerInventory.click(player,id);
         if(TransferDock.handles(id))return transferDock.click(player,id);
-        if (!(player instanceof ServerPlayer) || player.containerMenu != this || !stillValid(player)) return false;
+        if (!(player instanceof ServerPlayer serverPlayer) || player.containerMenu != this || !stillValid(player)) return false;
+        if (id >= CHARGER_INSERT && id <= CHARGER_RESERVE_UP || id >= CHARGER_TOGGLE && id <= CHARGER_TOGGLE + BeltCharger.WIND)
+            return chargerAction(serverPlayer, id);
+        if(beltPlayerSlot(id-STORE_PLAYER_SLOT))return storePlayerStacks((ServerPlayer)player,id-STORE_PLAYER_SLOT,false);
+        if(beltPlayerSlot(id-STORE_MATCHING))return storePlayerStacks((ServerPlayer)player,id-STORE_MATCHING,true);
         var belt = belt();
         var data = BeltContent.read(belt);
         if(id>=OPEN_WORKBENCH&&id<=TRANSFER_FLUID){

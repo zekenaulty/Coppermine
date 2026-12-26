@@ -17,7 +17,7 @@ public final class StationNavigationState {
     private static final int ACTION_BASE=-128;
     public enum Destination {
         WORKBENCH("workbench","Workbench","Craft by hand, pin a recipe and manage this station's supplies."),
-        SUPPLIES("supplies","Supplies","Browse the belt's stored items. Left-click takes a stack; right-click takes one."),
+        SUPPLIES("supplies","Supplies","Browse the belt's stored items. Left-click takes a stack; right-click takes half."),
         BELT_SETTINGS("belt_controls","Belt","Adjust collection filters, nearby pickup and the fitted refinery's power and fluids."),
         COMPANION("companion","Companion","Open this companion's modes, fittings and separate cargo bay."),
         RESERVES("reserves","Reserves","Keep whole stacks available for the player while automated work uses the remaining supplies."),
@@ -48,7 +48,7 @@ public final class StationNavigationState {
     private final Supplier<ItemStack> belt;
     private final Supplier<Destination> selected;
     private final Predicate<Destination> local;
-    private final int[] mirror=new int[2];
+    private final int[] mirror={0,-1}; // No view until the server names one.
     private final ContainerData data=new ContainerData(){
         @Override public int get(int i){
             if(!(owner instanceof ServerPlayer))return mirror[i];
@@ -72,6 +72,14 @@ public final class StationNavigationState {
     public int availableMask(){return data.get(0);}
     public boolean available(Destination destination){return destination!=null&&(availableMask()&destination.bit())!=0;}
     public Destination current(){return DESTINATIONS[Math.clamp(data.get(1),0,DESTINATIONS.length-1)];}
+    /** False on a client until the server has said which view is open; {@link #current} reads Workbench until then. */
+    public boolean known(){return data.get(1)>=0;}
+    /** Where the Station tab leads: the last task used, or a default if this station doesn't have it (#546). */
+    public Destination task(Destination last){
+        if(available(last))return last;
+        return (current()==Destination.FLUIDS||current()==Destination.ENGINES)&&available(Destination.REFINE)
+            ?Destination.REFINE:Destination.WORKBENCH;
+    }
     public static boolean handles(int action){return action>=ACTION_BASE&&action<ACTION_BASE+DESTINATIONS.length;}
 
     private int capabilities(){

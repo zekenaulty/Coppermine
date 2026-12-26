@@ -119,7 +119,7 @@ public final class HydraulicCommission {
             var train=GearTrain.find(gauge);
             if(train!=null){
                 Copperline.record(p,GearTrain.LESSON);taught=true;
-                Copperline.say(p,train.reading()+" The Compound Gearbox plans are open at your Project Table.");
+                Copperline.say(p,train.reading());
             }
         }
         int wheels=0,large=0;float su=0;
@@ -139,6 +139,7 @@ public final class HydraulicCommission {
         if(wheels<4||rpm!=target){if(!taught)Copperline.say(p,reading+"Measure the output at "+target+" RPM with at least four water wheels on this drive.");return;}
         Copperline.record(p,TURN); Copperline.record(p,GEARED);
         if(large>=4)Copperline.record(p,HEAVY);
-        Copperline.say(p,reading+(large>=4?"Both water mill plans are open at your Project Table.":"The Compact Water Mill plan is open. Four large wheels earn the heavy plan."));
+        Copperline.say(p,reading+(large>=4?"Heavy line witnessed.":"Geared line witnessed."
+                +(Copperline.has(p,HEAVY)?"":" Four large wheels earn the heavy plan.")));
     }
 }

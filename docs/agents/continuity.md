@@ -2,6 +2,8 @@
 
 Start with the [project rules](../../AGENTS.md). A new agent should be able to continue from a single issue number with no private chat history.
 
+Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward any narrower instructions. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
+
 ## Reusable handoff
 
 1. Read the primary issue and comments. Identify the decision maker, permitted work, evidence needed for acceptance and neighboring work. Claim the work on the issue when authorized. Record changes to scope there. Start every post with your [identity line](identity.md).
@@ -44,6 +46,5 @@ At [77588aa](https://github.com/zekenaulty/Coppermine/tree/77588aa) there was no
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/guides/agents-md/) | User scope, then repository root to working directory. A directory's AGENTS.override.md replaces its AGENTS.md. More specific guidance refines the parent. | In a disposable Git fixture, Codex CLI 0.172.0-alpha.2 debug prompt-input saw the root policy before the child override, omitted the alternate child AGENTS.md and listed six Copperline skills. No model request was needed. |
 | [Claude Code](https://code.claude.com/docs/en/memory) | Root CLAUDE.md imports @AGENTS.md. Ancestor guidance loads at startup and nested guidance can load when files are read. Keep provider text complementary. | [Prior test](README.md#discovery-as-verified) verified skill entry points. No Claude binary here to test this import. Check loaded files with /memory and request a rule from each scope. |
-| [Antigravity](https://antigravity.google/docs/rules-workflows) | Check workspace rules and user guidance, then explicitly read the root policy through the handoff. | No installed provider here. Automatic AGENTS.md discovery and conflict precedence remain unverified. Use a disposable workspace with distinct user, root and child markers to test before relying on it. |
 
 The observed branches include Claude's issue branches and Lumina's numbered feature branches. Neither name proves ownership or readiness. [PR #25](https://github.com/zekenaulty/Coppermine/pull/25) predates the current workflow and illustrates why a stale branch needs reconciliation. Treat reservations as coordination, preserve owner decisions, and keep CI and play evidence separate.

@@ -369,6 +369,9 @@ def check_rewards(rewards):
 MESHES = ("fiber", "iron", "copper", "brass", "gold", "diamond", "netherite")
 MESH_FEEDS = (("minecraft:gravel", "Gravel"), ("minecraft:sand", "Sand"), ("minecraft:cobblestone", "Cobblestone"))
 ITEM_NAMES = ROOT / "coppermine/src/main/resources/assets/coppermine/lang/en_us.json"
+BUILDER = ROOT / "coppermine/src/main/java/dev/zythis/coppermine/BuilderSkill.java"
+# Tiers a machine's upgraded versions are named after; a glance folds them into one entry.
+TIERS = ("Advanced", "Reinforced", "Industrial", "Concentrated", "Radiant", "Master")
 
 
 def item_name(item, names):
@@ -462,24 +465,37 @@ def plans(data, profile):
     return found
 
 
+NBSP = "\u00a0"
+
+
 def amounts(counter, names):
     """Counted parts by name: 2 × Chest, Furnace."""
     named = sorted((ingredient_name(label, names), n) for label, n in counter.items())
-    return ", ".join((f"{n} × " if n > 1 else "") + name for name, n in named)
+    # No-break spaces keep a quantity on the same line as its item (#434); Minecraft wraps only at plain spaces.
+    return ", ".join(f"{n} × {name}".replace(" ", NBSP) if n > 1 else name for name, n in named)
 
 
 def plan_names(results, names):
-    """Plan results in plan order, with the tiers of one machine folded together: Compound Gearbox (2×, 4×, 8×)."""
+    """Plan results in plan order, with the tiers of one machine folded together: Compound Gearbox (2×, 4×, 8×), or
+    Battery (Reinforced, Industrial, Master)."""
     tiers = {}
-    for result in dict.fromkeys(results):
-        base, _, tier = item_name(result, names).partition(" (")
+    shown = [item_name(result, names) for result in dict.fromkeys(results)]
+    split = {name: name.split(" ", 1) for name in shown if name.split(" ", 1)[0] in TIERS}
+    machines = Counter([base for _, base in split.values()] + shown)
+    for name in shown:
+        if name in split and machines[split[name][1]] > 1:
+            tier, base = split[name]
+        else:
+            base, _, tier = name.partition(" (")
         tiers.setdefault(base, []).append(tier.removesuffix(")"))
     def order(tier):
+        if tier in TIERS:
+            return [TIERS.index(tier)]
         return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", tier)]
     folded = []
     for base, labels in tiers.items():
-        labels = [label for label in labels if label]
-        folded.append(f"{base} ({', '.join(sorted(labels, key=order))})" if labels else base)
+        plain, labels = "" in labels, [label for label in labels if label]
+        folded.append(f"{base} ({'also ' if plain and labels else ''}{', '.join(sorted(labels, key=order))})" if labels else base)
     return folded
 
 
@@ -489,9 +505,28 @@ def glance_line(label, text, color):
                       ensure_ascii=False)
 
 
-def glance(key, q, payouts, data, profile):
+def builder_marks(source=BUILDER):
+    """The builder marks each achievement pays once per player, read from the game's own milestone table."""
+    table = {f"coppermine:{path}": int(n) for path, n in
+             re.findall(r'Map\.entry\("([a-z_/]+)",(\d+)\)', source.read_text(encoding="utf-8"))}
+    need(table, "BuilderSkill lists no milestones; update builder_marks to match it")
+    return table
+
+
+def milestone_gain(fact, data):
+    """What earning this achievement pays by itself, as BuilderSkill.creditMilestone does, or None."""
+    marks = builder_marks().get(fact)
+    if not marks:
+        return None
+    path = data / "coppermine/advancement" / f"{fact.split(':', 1)[1]}.json"
+    own = load(path).get("rewards", {}).get("experience", 0) if path.is_file() else 0
+    return f"{marks} builder marks, {own or (16 if marks >= 18 else 10)} XP and an engineering dividend, once per player."
+
+
+def glance(key, q, payouts, data, profile, earlier=frozenset()):
     """At-a-glance lines (#434) placed above the card's story: what to do, what this profile's card pays, what a build
-    still needs, what it opens and why it matters, all resolved from the same profile data as the payout."""
+    still needs, what it opens and why it matters, all resolved from the same profile data as the payout. earlier holds
+    the achievements of the card's prerequisites, whose automatic gains those cards already show."""
     g = q.get("glance")
     if not g:
         return []
@@ -501,11 +536,9 @@ def glance(key, q, payouts, data, profile):
         lines.append(glance_line("Do: ", "; ".join(todo) + ".", "aqua"))
     if payouts:
         scopes = {d["team"] for d in payouts}
-        scope = "once per team" if scopes == {True} else "by each player" if scopes == {False} else "as marked on each reward"
-        lines.append(glance_line(f"Claim here, {scope}: ", amounts(Counter({d["item"]: d["count"] for d in payouts}), names) + ".",
+        scope = "once per team" if scopes == {True} else "once per player" if scopes == {False} else "as marked on each"
+        lines.append(glance_line(f"Rewards ({scope}): ", amounts(Counter({d["item"]: d["count"] for d in payouts}), names) + ".",
                                  "gold"))
-    elif not g.get("info"):
-        lines.append(glance_line("Claim: ", "nothing. This card pays no items.", "gray"))
     book = plans(data, profile)
     if stem := g.get("builds"):
         need(stem in book, f"{key}: builds {stem}, but {profile} has no such Project Table plan")
@@ -529,13 +562,21 @@ def glance(key, q, payouts, data, profile):
         if shared:
             lines.append(glance_line("Counts toward: ", ", ".join(shared) + (", which need" if len(shared) > 1 else ", which needs")
                                      + " other lessons as well.", "light_purple"))
-    if gains := g.get("gains"):
+    own = [t["value"] for t in q["tasks"] if t["type"] == "advancement" and t["value"] not in earlier]
+    if gains := [gain for fact in own if (gain := milestone_gain(fact, data))] + g.get("gains", []):
         lines.append(glance_line("Earned by doing it: ", " ".join(gains), "yellow"))
     if g.get("info"):
         lines.append(glance_line("Guidance only: ", "nothing to earn here. Tick the card when you've read it.", "gray"))
     if benefit := g.get("benefit"):
         lines.append(glance_line("Why: ", benefit, "dark_aqua"))
-    return lines + [""]
+    # Two empty lines set the summary apart from the story, whose own paragraphs follow one another directly.
+    return lines + ["", ""]
+
+
+def glance_index(chapters):
+    """Stable keys for the client panel. FTB supplies all profile-dependent text, counts and reward state."""
+    return dump({stable_id("quest/" + c["id"] + "." + q["id"]): q["glance"].get("lesson", "")
+                 for c in chapters for q in c["quests"] if q.get("glance")})
 
 
 def lesson_fixture(chapters):
@@ -617,11 +658,16 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="
                 entry["hide_details_until_startable"] = True
             if q.get("optional"):
                 entry["optional"] = True
+            if q.get("hidden"):
+                need(q.get("optional") and all(t["type"] == "advancement" for t in q["tasks"]),
+                     f"{k}: hidden discoveries must be optional and use only advancement tasks")
+                entry["invisible"] = True
             lang[f"quest.{q_id}.title"] = q["title"]
             if "subtitle" in q:
                 lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
+            earlier = frozenset().union(*(fact_cache[dep] for dep in q.get("requires", [])))
             payouts = [for_profile(rewards[t], REWARD_OVERRIDES, profile, f"reward {t}") for t in q.get("rewards", []) if t in rewards]
-            lang[f"quest.{q_id}.quest_desc"] = glance(k, q, payouts, data, profile) + q["text"] + equipment_reference(k, data) + mesh_reference(k, data) + [
+            lang[f"quest.{q_id}.quest_desc"] = glance(k, q, payouts, data, profile, earlier) + q["text"] + equipment_reference(k, data) + mesh_reference(k, data) + [
                 f"Hint {i}. {hint}" for i, hint in enumerate(q.get("hints", []), 1)]
             for token in q.get("rewards", []):
                 need(token in rewards, f"{k}: unknown named reward {token}")
@@ -753,8 +799,9 @@ def reward_inventory(chapters, bundles):
             rows += [f"## {chapter['title']}", "",
                      "| Card | ID | Requires | Reward | Easy | Normal | Expert | Extreme | Claimed |",
                      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |", *table, ""]
-    rows += ["## Cards with no reward", "",
-             f"{len(quiet)} cards guide or record progress without a claimable reward:", ""]
+    rows += ["## Cards with no claimable reward", "",
+             f"These {len(quiet)} cards guide or record progress. Some activities pay the player directly. "
+             "For example, Ada sends four copper nuggets on the player's first personal Foldstone find.", ""]
     rows += [f"- {name}" for name in quiet]
     return ("\n".join(rows) + "\n").encode()
 
@@ -816,11 +863,14 @@ def main():
                     archive.writestr(zipfile.ZipInfo(folder + "/" + path), content, compress_type=zipfile.ZIP_DEFLATED)
             archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/journal.json"), dump(journal),
                              compress_type=zipfile.ZIP_DEFLATED)
+            archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/glances.json"), glance_index(chapters),
+                             compress_type=zipfile.ZIP_DEFLATED)
         print(f"Compiled author resources into {args.file}")
         return
     outputs = {bundle_dir(args.out, profile) / rel: data
                for profile, (files, _) in bundles.items() for rel, data in files.items()}
     outputs[args.journal] = dump(journal)
+    outputs[args.journal.with_name("glances.json")] = glance_index(chapters)
     outputs[INVENTORY] = reward_inventory(chapters, bundles)
     outputs[LESSONS] = lesson_fixture(chapters)
     shop_file = args.resources / "coppermine/copperline/shop.json"

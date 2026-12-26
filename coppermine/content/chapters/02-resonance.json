@@ -19,9 +19,11 @@
       "requires": [
         "fieldwork.age_two"
       ],
+      "glance": {"benefit": "A steady drive and a clear depot make the press inspection easy."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Choose a layout for your press, then tick this card"
         }
       ],
       "optional": true,
@@ -44,10 +46,12 @@
       "requires": [
         "fieldwork.age_two"
       ],
+      "glance": {"benefit": "Copper sheets open the freight line and go into many later machines."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:resonance/pressed"
+          "value": "coppermine:resonance/pressed",
+          "title": "Inspect a sheet pressed on your own powered press"
         }
       ],
       "hints": [
@@ -70,10 +74,12 @@
       "requires": [
         "resonance.pressed"
       ],
+      "glance": {"benefit": "Named stations are easier to find, and paper pays for passenger rides."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:resonance/pressed"
+          "value": "coppermine:resonance/pressed",
+          "title": "Inspect a sheet pressed on your own powered press"
         }
       ],
       "rewards": [
@@ -95,9 +101,11 @@
       "requires": [
         "resonance.pressed"
       ],
+      "glance": {"benefit": "You learn where the output lands before you build a permanent shop."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Press a second material, then tick this card"
         }
       ],
       "optional": true,
@@ -120,10 +128,12 @@
       "requires": [
         "resonance.pressed"
       ],
+      "glance": {"benefit": "An open line carries freight between your two stations."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:resonance/tuned"
+          "value": "coppermine:resonance/tuned",
+          "title": "Use a copper sheet at home to open the line"
         }
       ]
     },
@@ -139,9 +149,11 @@
       "requires": [
         "resonance.pressed"
       ],
+      "glance": {"benefit": "The status command names the next step whenever you are stuck."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Read your line’s status and waypoints, then tick this card"
         }
       ],
       "optional": true
@@ -158,9 +170,11 @@
       "requires": [
         "resonance.read_notches"
       ],
+      "glance": {"benefit": "Passengers need a safe place to stand when they arrive."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Clear a landing beside the far station, then tick this card"
         }
       ],
       "optional": true
@@ -178,6 +192,7 @@
       "x": 2, "y": 2,
       "optional": true,
       "requires": ["resonance.tuned"],
+      "glance": {"benefit": "One redstone dust sends up to eight items, so two cover a trip each way."},
       "tasks": [{"type": "advancement", "value": "coppermine:resonance/tuned", "title": "Hear the tuned line answer"}],
       "rewards": ["first_fares_dust"]
     },
@@ -195,10 +210,12 @@
       "requires": [
         "resonance.tuned"
       ],
+      "glance": {"benefit": "Up to eight items cross at once, and you don’t have to carry them."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:resonance/delivery"
+          "value": "coppermine:resonance/delivery",
+          "title": "Send a load to your other station"
         }
       ],
       "hints": [
@@ -221,10 +238,12 @@
       "requires": [
         "resonance.delivery"
       ],
+      "glance": {"lesson": "return_freight", "benefit": "Two-way freight opens passenger rides between your stations."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:resonance/return_freight"
+          "value": "coppermine:resonance/return_freight",
+          "title": "Send a load back the other way"
         }
       ],
       "optional": true,
@@ -248,9 +267,11 @@
       "requires": [
         "resonance.delivery"
       ],
+      "glance": {"benefit": "A line with a regular job is worth keeping loaded."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Decide what your line should carry, then tick this card"
         }
       ],
       "optional": true,
@@ -271,7 +292,8 @@
       "x": 5.8,
       "y": -3.7,
       "requires": ["resonance.return_trip"],
-      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_station"}],
+      "glance": {"benefit": "A Freight Station fits the barrel and its rod into one block, for low roofs."},
+      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_station", "title": "Take a finished Freight Station from a Project Table"}],
       "optional": true,
       "facts": ["coppermine:integration/made_station"],
       "journal": "I made a whole freight stop small enough to fit under a low ceiling. If I refit one of my stops, the old address can stay on the timetable."
@@ -289,7 +311,8 @@
       "y": 2,
       "optional": true,
       "requires": ["resonance.tuned"],
-      "tasks": [{"type": "advancement", "value": "coppermine:resonance/interworld_freight"}],
+      "glance": {"benefit": "Transit Nodes let your workshop trade supplies with another dimension."},
+      "tasks": [{"type": "advancement", "value": "coppermine:resonance/interworld_freight", "title": "Send freight between two worlds"}],
       "facts": ["coppermine:resonance/interworld_freight"],
       "journal": "A freight batch reached a node in another world. The two fitted stations stayed loaded while the cargo crossed."
     },
@@ -308,10 +331,12 @@
       "requires": [
         "resonance.return_trip"
       ],
+      "glance": {"benefit": "One sheet of paper takes you between stations without the walk."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:resonance/passage"
+          "value": "coppermine:resonance/passage",
+          "title": "Ride the line to your other station"
         }
       ],
       "facts": [

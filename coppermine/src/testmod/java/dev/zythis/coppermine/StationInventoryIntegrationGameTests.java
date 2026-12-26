@@ -120,6 +120,7 @@ public final class StationInventoryIntegrationGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void embeddedToolmakingPaysFromItsOwnBeltAndStoresOneRepairedIdentity(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var player=b.p;var belt=belt();wear(player,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player)==1,"Fixture workbench did not fit");
         stock(player,belt,new ItemStack(Items.COPPER_INGOT,8));
         var work=BeltWorkshop.live(player,belt);
@@ -190,6 +191,7 @@ public final class StationInventoryIntegrationGameTests {
     @GameTest(template="test_room",timeoutTicks=40)
     public static void embeddedMechanicalGridUsesSelectedStorageWithoutInventingRecipePlacement(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var player=b.p;var belt=belt();wear(player,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player)==1,
             "Fixture refinery did not fit");
         var plant=BeltWorkshop.live(player,belt).refinery();
@@ -210,11 +212,11 @@ public final class StationInventoryIntegrationGameTests {
                 &&plant.craftGrid.getStackInSlot(1).isEmpty(),"Shift transfer invented a mechanical recipe layout");
         menu.clicked(personal.beltSlot(0).index,1,ClickType.PICKUP,player);
         menu.clicked(4,0,ClickType.PICKUP,player);
-        h.assertTrue(menu.getCarried().is(Items.DIAMOND)&&menu.getCarried().getCount()==1&&plant.craftGrid.getStackInSlot(4).isEmpty(),
+        h.assertTrue(menu.getCarried().is(Items.DIAMOND)&&menu.getCarried().getCount()==5&&plant.craftGrid.getStackInSlot(4).isEmpty(),
             "An inactive cell beyond the fitted grid accepted a paid item");
         menu.clicked(1,0,ClickType.PICKUP,player);
         h.assertTrue(menu.getCarried().isEmpty()&&plant.craftGrid.getStackInSlot(1).is(Items.DIAMOND)
-                &&count(player,belt,Items.DIAMOND)==8,"A chosen active recipe cell could not accept the real cursor stack");
+                &&count(player,belt,Items.DIAMOND)==4,"A chosen active recipe cell could not accept the real cursor stack");
         menu.clicked(1,0,ClickType.QUICK_MOVE,player);
         h.assertTrue(plant.craftGrid.getStackInSlot(1).isEmpty()&&count(player,belt,Items.DIAMOND)==9,
             "Removing the chosen recipe cell did not return its exact stock");

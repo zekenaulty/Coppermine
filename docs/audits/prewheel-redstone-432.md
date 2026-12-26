@@ -251,7 +251,7 @@ After the wheels, deepslate supply limits redstone, not processing. One Deepslat
 | Expert | 336 SU (21 × 2 SU/RPM) | overstressed | runs | 887 ticks (44 s) | yes |
 | Extreme | 336 SU | overstressed | runs | 887 ticks (44 s) | yes |
 
-**A first water wheel can't turn the wheel grid alone.** At 8 RPM the 21 crafters draw 336 SU, and one small water wheel supplies 256 SU. A second small wheel is enough. Quest and JEI guidance should say so where it teaches powering the crafters.
+**A first water wheel can't turn the wheel grid alone.** At 8 RPM the 21 crafters draw 336 SU, and one small water wheel supplies 256 SU. A second small wheel is enough. The Shed with Two Wheels card says so on every difficulty.
 
 ## An Industrial Heavy Water Mill before the wheels
 

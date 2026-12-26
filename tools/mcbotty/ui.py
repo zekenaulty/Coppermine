@@ -13,8 +13,15 @@ run one after the other unless wrapped in together(), which runs them at once an
 import threading
 import time
 from pathlib import Path
+from urllib.error import URLError
 
 import mcbotty
+
+BRIDGE_INTERRUPTION = (TimeoutError, ConnectionError, URLError)
+
+
+class NoDrag(SystemExit):
+    """A drag the screen never saw, or one that ended before its last point."""
 
 
 def together(*steps):
@@ -78,6 +85,76 @@ class Session:
                 return mcbotty.label_of(widget)
         raise SystemExit(f"{self.name} {step}: no widget starting {prefix!r} on {self.screen_class()}")
 
+    def held(self):
+        """The bridge's record of the current or last held button: held_button (-1 for none), drag_events and ended."""
+        hold = (self.status().get("mouse") or {}).get("screen_hold")
+        if hold is None:
+            raise SystemExit("this bridge can't hold a button on a screen; build it with bridge/screen-hold.patch")
+        return hold
+
+    def press(self, step, x, y, button=0):
+        """Click through Minecraft's own mouse handling: arrive, press, release a tick later.
+
+        mouse click calls the screen directly, which skips the events other mods listen for, JEI's among them. Use this
+        wherever a mod draws its own buttons. The screen may close on the release, or already on the press.
+        """
+        self.held()
+        self.act(step, "mouse", "move", "--x", x, "--y", y)
+        self.act(step, "settle", 2)
+        try:
+            self.act(step, "mouse", "hold", "--x", x, "--y", y, "--button", button)
+            self.act(step, "settle", 1)
+        except BaseException:
+            self.act(step, "release-all")
+            raise
+        if self.held()["held_button"] == button:
+            self.act(step, "mouse", "up", "--x", x, "--y", y, "--button", button)
+
+    def drag(self, step, points, button=0, moves=4, ticks=1, at=None):
+        """Drag on the open screen: press at the first point, move through the others, release at the last.
+
+        Points are screen coordinates, as widgets reports them. Each leg takes moves steps of ticks game ticks. The
+        press, the movement and the release all pass through Minecraft's own mouse handling, which sends the screen
+        its drag events. at(index, hold) runs at each point with the button still down, for frames and checks.
+        Returns the bridge's record and the drag events seen by each point ("trail"). Raises NoDrag if the screen
+        saw no drag event, or if something else let the button go first. The button never stays down, whatever at()
+        raises. The world must be ticking.
+        """
+        self.held()
+        # Arrive before pressing, so that getting here is not counted as part of the drag.
+        self.act(step, "mouse", "move", "--x", points[0][0], "--y", points[0][1])
+        self.act(step, "settle", 2)
+        trail = []
+        try:
+            self.act(step, "mouse", "hold", "--x", points[0][0], "--y", points[0][1], "--button", button)
+            for index, (x, y) in enumerate(points):
+                if index:
+                    x0, y0 = points[index - 1]
+                    for n in range(1, moves + 1):
+                        self.act(step, "mouse", "move", "--x", x0 + (x - x0) * n / moves, "--y", y0 + (y - y0) * n / moves)
+                        self.act(step, "settle", ticks)
+                hold = self.held()
+                if hold["held_button"] != button:
+                    raise NoDrag(f"{step}: the button went up before point {index} ({hold['ended']})")
+                trail.append(hold["drag_events"])
+                if at:
+                    at(index, hold)
+            if self.held()["held_button"] != button:
+                raise NoDrag(f"{step}: the button went up before the release ({self.held()['ended']})")
+            self.act(step, "mouse", "up", "--x", points[-1][0], "--y", points[-1][1], "--button", button)
+        except BaseException as error:
+            try:
+                hold = self.held()
+            finally:
+                self.act(step, "release-all")
+            if isinstance(error, SystemExit) and not isinstance(error, NoDrag) and hold["ended"] not in ("", "released"):
+                raise NoDrag(f"{step}: the button went up before the release ({hold['ended']})") from error
+            raise
+        hold = self.held()
+        if not hold["drag_events"]:
+            raise NoDrag(f"{step}: the screen saw no drag event")
+        return dict(hold, trail=trail)
+
     def click_tab(self, step, index, count):
         """Tab bars report one widget, so click the centre of the index-th of count equal tabs."""
         bar = next(w for w in self.widgets() if "TabNavigationBar" in (w.get("class") or w.get("type") or ""))
@@ -100,12 +177,17 @@ class Session:
             if modifier:
                 self.act(step, "raw-key", modifier, "up")
 
-    def wait_for(self, step, test, timeout=300):
+    def wait_for(self, step, test, timeout=300, *, retry_transport=False):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
-            status = self.status()
-            if test(status):
-                return status
+            try:
+                status = self.status()
+            except BRIDGE_INTERRUPTION:
+                if not retry_transport:
+                    raise
+            else:
+                if test(status):
+                    return status
             time.sleep(1)
         raise SystemExit(f"{self.name} {step}: timed out after {timeout}s")
 
@@ -121,24 +203,38 @@ class Session:
         world types (Superflat, Debug) on the World Type button. A pack with custom world
         generation shows an experimental-settings notice before the world opens; accept it.
         """
-        self.wait_for("title", lambda s: (s["screen"].get("class") or "").endswith("TitleScreen"))
-        self.click("world", "Singleplayer")
+        def transition(label, arrived, timeout=300):
+            # Building a world list or preparing registries can block the render
+            # thread beyond the bridge reply window. Never click a second time.
+            try:
+                self.click("world", label)
+            except BRIDGE_INTERRUPTION:
+                pass  # The POST may have succeeded. Retry only read-only status requests.
+            except SystemExit as error:
+                if not str(error).startswith("world: mouse "):
+                    raise
+            return self.wait_for("world", arrived, timeout=timeout, retry_transport=True)
+
+        def screen(status):
+            return (status.get("screen") or {}).get("class") or ""
+
+        def entered(status):
+            return status.get("in_world") and not status["screen"].get("present")
+
+        self.wait_for("title", lambda s: screen(s).endswith("TitleScreen"))
         # With saves present, Singleplayer opens the world list first.
-        self.wait_for("world", lambda s: (s["screen"].get("class") or "").endswith(("CreateWorldScreen", "SelectWorldScreen")))
-        if self.screen_class().endswith("SelectWorldScreen"):
-            self.click("world", "Create New World")
-            self.wait_for("world", lambda s: (s["screen"].get("class") or "").endswith("CreateWorldScreen"))
+        opened = transition("Singleplayer", lambda s: screen(s).endswith(("CreateWorldScreen", "SelectWorldScreen")))
+        if screen(opened).endswith("SelectWorldScreen"):
+            transition("Create New World", lambda s: screen(s).endswith("CreateWorldScreen"))
         self.cycle_until("world", "Game Mode:", "Game Mode: Creative")
         self.cycle_until("world", "Allow Commands:", "Allow Commands: ON")
         self.click_tab("world", 1, 3)
         self.cycle_until("world", "World Type:", f"World Type: {world_type}", modifier="key.keyboard.left.alt")
         self.click("world", "Seed for the world generator")
         self.act("world", "text", seed)
-        self.click("world", "Create New World")
-        time.sleep(2)
-        if self.screen_class().endswith("ConfirmScreen"):
-            self.click("world", "Yes")
-        self.wait_for("world", lambda s: s["in_world"] and not s["screen"].get("present"), timeout=600)
+        opened = transition("Create New World", lambda s: screen(s).endswith("ConfirmScreen") or entered(s), 600)
+        if screen(opened).endswith("ConfirmScreen"):
+            transition("Yes", entered, 600)
 
     def chat_mark(self):
         """A place in the client's log; chat_since(mark) returns the chat lines written after it."""

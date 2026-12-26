@@ -106,6 +106,7 @@ public final class BeltCursorTransitionGameTests {
         BeltWorkshop work=null;
         if(view>0) {
             var fitting=view==1?ProjectTableContent.ITEM.get():AdvancedWorksContent.REFINERY_ITEM.get();
+            BeltWorkshopGameTests.socket(belt);
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(fitting),player)==1,"Portable fixture did not fit");
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(ToolmakingContent.MODULE.get()),player)==1,"Fixture Toolmaking did not fit");
             if(view==3)h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(GridCraftingContent.MODULE.get()),player)==1,"Fixture grid did not fit");
@@ -216,6 +217,51 @@ public final class BeltCursorTransitionGameTests {
                 "Closing portable Equipment lost or paid its uncommitted inputs");
         }
         h.succeed();
+    }
+
+    private static ItemStack otherBelt(Viewer player) {
+        var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);
+        var data=BeltContent.read(belt);data.putInt("Pages",1);BeltContent.write(belt,data);
+        var stock=BeltContent.storage(data,player.registryAccess());stock.deposit(0,new ItemStack(Items.GOLD_INGOT,11),false);
+        BeltContent.saveStorage(belt,data,stock,player.registryAccess());return belt;
+    }
+
+    /** Clicking the worn belt with another one swaps them on every screen (#544). */
+    @GameTest(template="test_room",timeoutTicks=60)
+    public static void anotherBeltOnTheCursorSwapsWithTheWornOne(GameTestHelper h) {
+        for(int view=0;view<5;view++) {
+            var f=portable(h,view);var player=f.player();var menu=f.menu();var old=f.belt().copy();
+            var other=otherBelt(player);var fresh=other.copy();menu.setCarried(other);
+            pickup(player,menu,f.beltGear().index,view%2,old);
+            h.assertTrue(ItemStack.matches(fresh,BeltContent.worn(player))&&ownedBelts(player)==2,"The held belt was not put on: view "+view);
+            preserved(h,player,old,menu.getCarried(),"The swap changed the old belt: view "+view);
+            BeltCursorInventoryTransition.finishPending(player);
+            h.assertTrue(player.containerMenu==player.inventoryMenu&&menu.getCarried().isEmpty()&&player.closes()==1
+                    &&player.inventoryTransitions()==1&&ownedBelts(player)==2,"The swapped-out belt's screen did not close once: view "+view);
+            preserved(h,player,old,player.inventoryMenu.getCarried(),"The transition changed the old belt: view "+view);
+            if(f.workshop()!=null) {
+                h.assertTrue(!f.workshop().accessible(player),"The old belt left its workshop accessible");
+                f.workshop().table().setItem(4,new ItemStack(Items.DIRT));f.workshop().changed();BeltWorkshop.tick(player);
+                preserved(h,player,old,player.inventoryMenu.getCarried(),"A retired workshop wrote back to the old belt");
+            }
+            h.assertTrue(ItemStack.matches(fresh,BeltContent.worn(player)),"The old workshop wrote to the new belt: view "+view);
+        }
+        // At a placed station the screen stays open and its Belt tab follows the new belt.
+        var bench=new ProjectTableGameTests.Bench(h);var player=new Viewer(h);
+        player.setPos(bench.at.getX()+.5,bench.at.getY(),bench.at.getZ()+1.5);
+        var worn=stockedBelt(player);var old=worn.copy();var menu=new ProjectTableMenu(79,player.getInventory(),bench.table);
+        player.containerMenu=menu;menu.broadcastChanges();var personal=menu.playerInventory();
+        menu.setCarried(otherBelt(player));pickup(player,menu,gear(personal).index,0,old);BeltCursorInventoryTransition.finishPending(player);
+        h.assertTrue(player.containerMenu==menu&&player.closes()==0&&ownedBelts(player)==2
+                &&menu.clickMenuButton(player,StationPlayerInventory.BELT)&&personal.beltPages()==1
+                &&personal.beltCount(personal.beltSlot(0))==11,"The placed station closed or kept showing the old belt");
+        preserved(h,player,old,menu.getCarried(),"A placed-station swap changed the old belt");
+        // Binding holds the worn belt, and the held one stays on the cursor.
+        var newer=BeltContent.worn(player);
+        newer.enchant(player.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.BINDING_CURSE),1);
+        pickup(player,menu,gear(personal).index,0,old);
+        h.assertTrue(BeltContent.worn(player)==newer&&ownedBelts(player)==2,"The swap bypassed Curse of Binding");
+        preserved(h,player,old,menu.getCarried(),"A refused swap changed the held belt");h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=40)

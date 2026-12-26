@@ -500,6 +500,24 @@
       ]
     },
     {
+      "id": "5B252C593E313DDC",
+      "x": -8,
+      "y": 2,
+      "icon": {
+        "id": "coppermine:foldstone_grain",
+        "count": 1
+      },
+      "optional": true,
+      "invisible": true,
+      "tasks": [
+        {
+          "id": "6FEEB06C9293C8C0",
+          "type": "advancement",
+          "advancement": "coppermine:quarry/foldstone_grain"
+        }
+      ]
+    },
+    {
       "id": "35CACCA8DFA659DF",
       "x": -6,
       "y": 2,

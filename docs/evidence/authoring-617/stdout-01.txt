@@ -1,0 +1,5 @@
+highland Redfell 105993
+river Sheaf Quay 103989
+crown Inkspire 109600
+Receipt SHA-256 4da098ca3f48223e950663b741614ba675f1de81654331069b493619ac246cb3
+Validated agent candidate in .local/blind617/attempt-01. Admission and publication pending.

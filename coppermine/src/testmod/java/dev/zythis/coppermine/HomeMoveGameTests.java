@@ -4,7 +4,11 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.List;
 import java.util.UUID;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -185,5 +189,83 @@ public final class HomeMoveGameTests {
         h.assertTrue(HomeRelocation.revert(level,owner).isEmpty() && registry.get(owner,wilds).equals(original)
             && level.getBlockState(origin).is(Blocks.COPPER_BLOCK), "legacy offset made the old move impossible to undo");
         h.succeed();
+    }
+
+    /** A move and its undo copy every fence and pane as it stood: joined runs stay joined, and neither end invents a join (#573). */
+    @GameTest(template = "test_room")
+    public static void fencesAndPanesKeepTheirJoinsThroughAMoveAndItsRevert(GameTestHelper h) {
+        var level = h.getLevel();
+        var owner = UUID.randomUUID();
+        var origin = h.absolutePos(new BlockPos(3, 2, 3));
+        var min = origin.offset(-2, -1, -2);
+        var max = origin.offset(2, 2, 2);
+        var target = origin.above(10);
+        HubContent.Registry.of(level.getServer()).register(owner, HubContent.Home.WILDS, origin);
+        // Built as a player would: a corner of fence, a run of panes against stone, and one of each standing alone.
+        for (var at : List.of(new BlockPos(-2, 0, -2), new BlockPos(-1, 0, -2), new BlockPos(0, 0, -2), new BlockPos(-2, 0, -1), new BlockPos(2, 0, -2)))
+            level.setBlockAndUpdate(origin.offset(at), joined(level, origin.offset(at), Blocks.OAK_FENCE));
+        level.setBlockAndUpdate(origin.offset(-2, 0, 2), Blocks.STONE.defaultBlockState());
+        for (var at : List.of(new BlockPos(-1, 0, 2), new BlockPos(0, 0, 2), new BlockPos(2, 0, 0)))
+            level.setBlockAndUpdate(origin.offset(at), joined(level, origin.offset(at), Blocks.GLASS_PANE));
+        // A pair an older village left unjoined. Moving a base must not repaint it, or an undo could not restore it.
+        for (int x = -1; x <= 0; x++) level.setBlock(origin.offset(x, 2, 0), Blocks.GLASS_PANE.defaultBlockState(), 2 | 16);
+        var before = states(level, min, max);
+        h.assertTrue(level.getBlockState(origin.offset(-1, 0, -2)).getValue(BlockStateProperties.EAST)
+            && level.getBlockState(origin.offset(-2, 0, -2)).getValue(BlockStateProperties.SOUTH)
+            && level.getBlockState(origin.offset(-1, 0, 2)).getValue(BlockStateProperties.WEST)
+            && !level.getBlockState(origin.offset(2, 0, 0)).getValue(BlockStateProperties.NORTH), "the sample was not built joined");
+        var box = BoundingBox.fromCorners(min, max);
+        h.assertTrue(BlockConnectionGameTests.stale(level, box).size() == 2, "the sample should hold two stale panes");
+        var failure = HomeRelocation.move(level, owner, origin, min, max, target, null);
+        h.assertTrue(failure.isEmpty(), "move failed " + failure);
+        h.assertTrue(states(level, min.above(10), max.above(10)).equals(before), "the move changed a fence or pane");
+        h.assertTrue(BlockConnectionGameTests.stale(level, box.moved(0, 10, 0)).size() == 2, "the move left new stale joins");
+        failure = HomeRelocation.revert(level, owner);
+        h.assertTrue(failure.isEmpty(), "revert failed " + failure);
+        h.assertTrue(states(level, min, max).equals(before), "the undo changed a fence or pane");
+        h.succeed();
+    }
+
+    /** #285: undoing a move only asks. One confirmation starts it, for the move it was asked about. */
+    @GameTest(template = "test_room", timeoutTicks = 100)
+    public static void undoingAMoveWaitsForAConfirmation(GameTestHelper h) throws Exception {
+        var server = h.getLevel().getServer();
+        var wilds = server.getLevel(WildsContent.WILDS);
+        var origin = new BlockPos(52_000, 150, 52_000);
+        var player = CopperlineGameTests.actor(wilds, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "undoer"));
+        player.setPos(origin.getX() + .5, origin.getY(), origin.getZ() + .5);
+        var owner = HubContent.owner(player);
+        var dispatcher = server.getCommands().getDispatcher();
+        var source = player.createCommandSourceStack().withPermission(2);
+        String undo = "coppermine rtp home revert", confirm = undo + " confirm";
+        h.assertTrue(dispatcher.execute(undo, source) == 0, "there was a move to undo before any move");
+        for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) wilds.getChunk((origin.getX() >> 4) + x, (origin.getZ() >> 4) + z);
+        HubContent.Registry.of(server).register(owner, HubContent.Home.WILDS, origin);
+        wilds.setBlockAndUpdate(origin, Blocks.COPPER_BLOCK.defaultBlockState());
+        var failure = HomeRelocation.move(wilds, owner, origin, origin.west(), origin.east(), origin.above(10), null);
+        h.assertTrue(failure.isEmpty(), "could not set up the move " + failure);
+
+        h.assertTrue(dispatcher.execute(confirm, source) == 0, "an undo was confirmed that nobody asked for");
+        h.assertTrue(dispatcher.execute(undo, source) == 1 && !HomeRelocation.reverting(server, owner), "asking for an undo started it");
+        // Another move is saved between the question and the answer.
+        var file = HomeRelocation.file(server, owner);
+        Files.setLastModifiedTime(file, java.nio.file.attribute.FileTime.fromMillis(Files.getLastModifiedTime(file).toMillis() + 5000));
+        h.assertTrue(dispatcher.execute(confirm, source) == 0 && !HomeRelocation.reverting(server, owner),
+            "a confirmation undid a move the player was not asked about");
+        h.assertTrue(dispatcher.execute(undo, source) == 1 && dispatcher.execute(confirm, source) == 1
+            && HomeRelocation.reverting(server, owner), "a confirmed undo did not start");
+        // The undo itself stops here, since this player never joined the server. home_move_confirm.py covers a real one.
+        Files.delete(file);
+        h.succeed();
+    }
+
+    private static BlockState joined(ServerLevel level, BlockPos pos, Block block) {
+        return Block.updateFromNeighbourShapes(block.defaultBlockState(), level, pos);
+    }
+
+    private static List<BlockState> states(ServerLevel level, BlockPos min, BlockPos max) {
+        var out = new java.util.ArrayList<BlockState>();
+        for (var pos : BlockPos.betweenClosed(min, max)) out.add(level.getBlockState(pos));
+        return out;
     }
 }

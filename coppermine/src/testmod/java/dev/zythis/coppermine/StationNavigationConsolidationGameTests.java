@@ -54,6 +54,23 @@ public final class StationNavigationConsolidationGameTests {
         var old=p.containerMenu;packet(h,p,destination.action());view(h,p,destination,expected);
         if(old!=p.containerMenu)h.assertTrue(!old.clickMenuButton(p,destination.action()),"Closed station menu navigated again");
     }
+    /** The Station tab reopens the last task, and falls back when this station lacks it (#546). */
+    @GameTest(template="test_room")
+    public static void stationTabReopensTheLastTaskWhereItExists(GameTestHelper h){
+        var viewer=h.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL); // Not a ServerPlayer, so it reads the synced mirror.
+        var state=new StationNavigationState(null,viewer,()->null,()->ItemStack.EMPTY,()->WORKBENCH,destination->false);
+        state.data().set(0,mask(WORKBENCH,RESERVES,REFINE,SMELT,FLUIDS,ENGINES,EQUIPMENT,CHANNELS));
+        h.assertTrue(!state.known()&&state.current()==WORKBENCH,"An unsynced view would be remembered as a Workbench visit");
+        for(var top:List.of(RESERVES,FLUIDS,ENGINES,PRODUCTION)){
+            state.data().set(1,top.ordinal());
+            for(var last:List.of(WORKBENCH,REFINE,SMELT,EQUIPMENT,CHANNELS))
+                h.assertTrue(state.known()&&state.task(last)==last,top+" did not lead back to "+last);
+            var fallback=top==FLUIDS||top==ENGINES?REFINE:WORKBENCH;
+            h.assertTrue(state.task(null)==fallback&&state.task(GOLEMS)==fallback,top+" has the wrong default task");
+        }
+        state.data().set(0,mask(WORKBENCH,RESERVES,FLUIDS));state.data().set(1,FLUIDS.ordinal());
+        h.assertTrue(state.task(SMELT)==WORKBENCH,"A station without a refinery led to one");h.succeed();
+    }
     private static ItemStack belt(){
         var b=new ItemStack(BeltContent.BELT.get());BeltContent.identify(b);
         var data=BeltContent.read(b);data.putInt("Pages",1);BeltContent.write(b,data);return b;
@@ -104,6 +121,7 @@ public final class StationNavigationConsolidationGameTests {
         roundTripBlock(h,p,((AdvancedRefineryMenu)p.containerMenu).playerInventory().beltSlot(0).index,cell);p.closeContainer();
         h.assertTrue(BeltContent.openFromInventoryKey(p),"Failed to open worn storage");
         roundTripBlock(h,p,0,cell);p.closeContainer();
+        BeltWorkshopGameTests.socket(belt);
         for(var fitting:List.of(ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get())){
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(fitting),p)==1&&BeltContent.openFromInventoryKey(p),"Failed to open upgraded belt");
             roundTripBlock(h,p,drawer,cell);roundTripBlock(h,p,1,cell);roundTripBlock(h,p,drawer,new ItemStack(Items.STONE,16));
@@ -200,6 +218,7 @@ public final class StationNavigationConsolidationGameTests {
         supplies.clicked(supplies.playerInventory().beltSlot(0).index,0,ClickType.QUICK_MOVE,p);
         h.assertTrue(count(p,worn,Items.DIAMOND)==11&&count(p,held,Items.DIAMOND)==0&&count(p,held,Items.IRON_INGOT)==37,
             "Worn stock shifted into hidden held-host supplies from controls");go(h,p,SUPPLIES,bareMask);p.closeContainer();
+        BeltWorkshopGameTests.socket(held);
         h.assertTrue(BeltWorkshop.fit(held,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"Fixture table did not fit");
         openHeld(p,held);int tableMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,CHANNELS,BELT_SETTINGS);view(h,p,WORKBENCH,tableMask);
         h.assertTrue(p.containerMenu instanceof ProjectTableMenu&&((ProjectTableMenu)p.containerMenu).playerInventory().beltTabAvailable(),
@@ -213,6 +232,7 @@ public final class StationNavigationConsolidationGameTests {
         h.assertTrue(!stale.stillValid(p)&&!stale.clickMenuButton(p,EQUIPMENT.action()),"Same-UUID replacement revived retired held host");
         h.assertTrue(count(p,replacement,Items.IRON_INGOT)==37&&count(p,worn,Items.DIAMOND)==11,"Stale navigation modified paid stock");
         p.closeContainer();openHeld(p,replacement);view(h,p,WORKBENCH,tableMask);p.closeContainer();
+        h.assertTrue(BeltWorkshop.hasSocket(BeltContent.read(replacement)), "Copy lost its paid workshop socket");
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"Fixture refinery did not fit");
         openHeld(p,replacement);int plantMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,CHANNELS,REFINE,SMELT,FLUIDS,ENGINES,BELT_SETTINGS);
         view(h,p,WORKBENCH,plantMask);go(h,p,REFINE,plantMask);go(h,p,SMELT,plantMask);go(h,p,ENGINES,plantMask);
@@ -268,6 +288,7 @@ public final class StationNavigationConsolidationGameTests {
     public static void equippedBeltBucketsSurviveReloadAndPowerItsInternalKiln(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;socketless(p);
         var belt=belt();wear(p,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"Refinery did not fit");
         var plant=BeltWorkshop.live(p,belt).refinery();
         plant.cobbleEnabled=false;plant.deepslateEnabled=false;plant.refiningEnabled=false;

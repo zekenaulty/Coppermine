@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "multiplayer-cursor-accounting",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Separate cursor and bag stock when two players share a workstation",
+  "trigger": "mcbotty two players simultaneous multiplayer refinery withdrawal cursor disconnect clear RCON stale inventory drag latency",
+  "guidance": "On the dedicated QA server, use one plain marker type and stop input while sampling. For each player in the placed refinery Workbench, count-only clear includes the cursor. Subtract matching ordinary Inventory stacks to measure the cursor before the menu closes. Count the saved drawer Quantity once, exclude its one-item Type key, and check grid, ground and both clients independently. A cursor drawn over its old cell can look like a second stack. Repeat after a forced disconnect and rejoin. Overlapping commands alone establish neither one server tick nor transport delay.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/484#issuecomment-8082014367",
+      "revision": "035e63be",
+      "note": "One player held 23 while the other withdrew 17. The first bag gained 23 only on close."
+    },
+    {
+      "kind": "report",
+      "reference": "docs/evidence/belt-integration-484",
+      "note": "The forced reconnect restored the same split while the second viewer remained connected."
+    }
+  ],
+  "recheck": "Calibrate again after a menu or Minecraft change. Other menus can include a personal crafting grid in clear. Use an isolated stock type without nested components and test a known picked-up stack first.",
+  "tags": ["mcbotty", "multiplayer", "inventory", "cursor", "refinery"],
+  "recorded_on": "2026-12-25"
+}

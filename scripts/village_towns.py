@@ -1,14 +1,15 @@
-"""Astra district study. Only the explicit generate command uses the provider."""
+"""Offline towns compiler. New proposals use author_content.py."""
 import argparse
+from authoring_io import ReviewZip, accepted, load, validate
 import json
 import hashlib
 import gzip
 import nbtlib as n
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED
 
 from village_citadel import (Lot, Site, DIR, FACE, OPPOSITE, STYLES, MODULES, material,
-                             module, rotate, structure, timber, record, respond, write_json)
+                             module, rotate, structure, timber, record, write_json)
 
 DOCS = Path(__file__).resolve().parents[1]/"docs/village-studio"
 ROLES = ("bakehouse","granary","dormitory","archive","workshop","infirmary")
@@ -23,7 +24,7 @@ the corner, midway, gate-side, inner, barracks annex and west court towers. Diff
 barracks commons, inner wall and waterside edge. Choose which public amenity arrives first,
 then the others. Give each town and each of its four stages a short vivid original name."""
 
-def generate(out):
+def design_schema():
     def choice(values):
         return dict(type="string",enum=list(values))
     tower=record(dict(shape=choice(SHAPES),cap=choice(CAPS),role=choice(ROLES)))
@@ -31,16 +32,8 @@ def generate(out):
                       towers=record({k:tower for k in ("corner","midway","gate","inner","annex","west")}),
                       commons=choice(("mess","library","guild")), curtain=choice(("gallery","arcade","buttress")),
                       edge=choice(("quay","garden","orchard")),first=choice(("inn","stables","townhall"))))
-    out.mkdir(parents=True)
-    (out/"brief.txt").write_text(BRIEF)
-    write_json(out/"receipt.json",dict(model="gpt-6.3-astra",status="submitted"))
-    result=respond("astra",BRIEF,name="wards",schema=record({s:style for s in STYLES}))
-    write_json(out/"receipt.json",{k:result.get(k) for k in ("id","model","status","usage")})
-    if result["status"]!="completed":
-        raise ValueError("Incomplete response")
-    raw,=[part["text"] for item in result["output"] if item["type"]=="message"
-          for part in item["content"] if part["type"]=="output_text"]
-    write_json(out/"towns.json",json.loads(raw))
+    return record({s: style for s in STYLES})
+
 
 def tower(style,plan,spec,key):
     local=dict(plan,**spec)
@@ -198,7 +191,7 @@ def plots(age,design):
 
 def house(kind,level,plan,design):
     if kind in ("mill","stars","inn"):
-        values=json.loads((DOCS/"landmarks.json").read_text())[kind]
+        values = accepted(DOCS / "landmarks.json")[kind]
         site=Site(kind,dict(values,**{k:plan[k] for k in ("frame","stone","banner","plaster")}))
         for step in range(1,level+1):
             site.stage(step)
@@ -209,10 +202,12 @@ def house(kind,level,plan,design):
         if kind=="barracks" and level>=3:
             kit={"mess":("smoker","crafting_table","barrel"),"library":("bookshelf","lectern","cartography_table"),
                  "guild":("create:depot","stonecutter","coppermine:project_table")}[design["commons"]]
-            for x,block in enumerate(kit,24):
+            # Keep the three-place table and all workstations between the
+            # central aisle at X22 and the stair partition at X26.
+            for x,block in enumerate(kit,23):
                 site.put(x,1,24,block)
-            site.fill(24,1,21,26,1,21,site.wood)
-            site.fill(24,1,20,26,1,20,site.trim,facing="north")
+            site.fill(23,1,21,25,1,21,site.wood)
+            site.fill(23,1,20,25,1,20,site.trim,facing="north")
     site.audit()
     return site.blocks
 
@@ -327,9 +322,11 @@ def verify(blocks,layout):
 
 
 def build(out,designs):
+    validate(design_schema(), designs)
+    palette = accepted(DOCS / "citadel.json")
+    accepted(DOCS / "landmarks.json")
     out.mkdir(parents=True)
-    palette=json.loads((DOCS/"citadel.json").read_text())
-    with ZipFile(out/"towns.zip","w",ZIP_DEFLATED) as pack:
+    with ReviewZip(out/"towns.zip","w",ZIP_DEFLATED) as pack:
         pack.writestr("pack.mcmeta",json.dumps(dict(pack=dict(pack_format=48,description="Copperline | Fort towns"))))
         for style in STYLES:
             design=designs[style]
@@ -371,10 +368,8 @@ def build(out,designs):
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action",choices=["build","generate"])
-    cli.add_argument("out",type=Path)
-    args=cli.parse_args()
-    if args.action=="generate":
-        generate(args.out)
-    else:
-        build(args.out,json.loads((DOCS/"towns.json").read_text()))
+    cli.add_argument("action", choices=["build"])
+    cli.add_argument("out", type=Path)
+    cli.add_argument("--plan", type=Path, default=DOCS/"towns.json")
+    args = cli.parse_args()
+    build(args.out, load(args.plan))

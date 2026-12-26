@@ -1,0 +1,466 @@
+{
+ "fitting": [
+  "Coppermine  Fitted Project Table to your Work Belt.",
+  "Coppermine  Fitted Barrel Drawer to your Work Belt."
+ ],
+ "screen": "ProjectTableScreen",
+ "fill": {
+  "logs": {},
+  "player": {
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 26,
+  "shown": [
+   "andesite",
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "cobblestone",
+   "copper_ingot",
+   "diamond",
+   "diorite",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "granite",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string",
+   "tuff"
+  ],
+  "pass": true
+ },
+ "last_cell": {
+  "logs": {
+   "26": [
+    "birch_log",
+    19
+   ]
+  },
+  "player": {
+   "oak_log": 76,
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 27,
+  "shown": [
+   "andesite",
+   "birch_log",
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "cobblestone",
+   "copper_ingot",
+   "diamond",
+   "diorite",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "granite",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string",
+   "tuff"
+  ],
+  "pass": true
+ },
+ "next_page": {
+  "logs": {
+   "26": [
+    "birch_log",
+    19
+   ],
+   "27": [
+    "oak_log",
+    64
+   ]
+  },
+  "player": {
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 28,
+  "shown": [
+   "andesite",
+   "birch_log",
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "cobblestone",
+   "copper_ingot",
+   "diamond",
+   "diorite",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "granite",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string",
+   "tuff"
+  ],
+  "pass": true
+ },
+ "page_2_shows": [
+  "oak_log"
+ ],
+ "from_page_2": {
+  "logs": {
+   "26": [
+    "birch_log",
+    36
+   ],
+   "27": [
+    "oak_log",
+    64
+   ]
+  },
+  "player": {
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 28,
+  "shown": [
+   "oak_log"
+  ],
+  "pass": true
+ },
+ "filtered_shows": [
+  "bone",
+  "calcite",
+  "clay_ball",
+  "coal",
+  "copper_ingot",
+  "diamond",
+  "dirt",
+  "emerald",
+  "feather",
+  "flint",
+  "gold_ingot",
+  "gravel",
+  "gunpowder",
+  "iron_ingot",
+  "lapis_lazuli",
+  "leather",
+  "paper",
+  "quartz",
+  "redstone",
+  "sand",
+  "string"
+ ],
+ "filtered": {
+  "logs": {
+   "26": [
+    "birch_log",
+    36
+   ],
+   "27": [
+    "oak_log",
+    64
+   ]
+  },
+  "player": {
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 28,
+  "shown": [
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "copper_ingot",
+   "diamond",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string"
+  ],
+  "pass": true
+ },
+ "capacity": {
+  "logs": {
+   "26": [
+    "birch_log",
+    36
+   ],
+   "27": [
+    "oak_log",
+    64
+   ]
+  },
+  "player": {
+   "oak_log": 37,
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 28,
+  "shown": [
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "copper_ingot",
+   "diamond",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string"
+  ],
+  "pass": true
+ },
+ "reset": {
+  "logs": {
+   "26": [
+    "birch_log",
+    36
+   ],
+   "27": [
+    "oak_log",
+    64
+   ]
+  },
+  "player": {
+   "oak_log": 37,
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 28,
+  "shown": [
+   "andesite",
+   "birch_log",
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "cobblestone",
+   "copper_ingot",
+   "diamond",
+   "diorite",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "granite",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string",
+   "tuff"
+  ],
+  "pass": true
+ },
+ "reopened": {
+  "logs": {
+   "26": [
+    "birch_log",
+    36
+   ],
+   "27": [
+    "oak_log",
+    64
+   ]
+  },
+  "player": {
+   "oak_log": 37,
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 28,
+  "shown": [
+   "andesite",
+   "birch_log",
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "cobblestone",
+   "copper_ingot",
+   "diamond",
+   "diorite",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "granite",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string",
+   "tuff"
+  ],
+  "pass": true
+ },
+ "rapid": {
+  "logs": {
+   "26": [
+    "birch_log",
+    36
+   ],
+   "27": [
+    "oak_log",
+    64
+   ],
+   "28": [
+    "glass",
+    64
+   ]
+  },
+  "player": {
+   "oak_log": 37,
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 29,
+  "shown": [
+   "andesite",
+   "birch_log",
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "cobblestone",
+   "copper_ingot",
+   "diamond",
+   "diorite",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "granite",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string",
+   "tuff"
+  ],
+  "pass": true
+ },
+ "resynced": {
+  "logs": {
+   "26": [
+    "birch_log",
+    36
+   ],
+   "27": [
+    "oak_log",
+    64
+   ],
+   "28": [
+    "glass",
+    64
+   ]
+  },
+  "player": {
+   "oak_log": 37,
+   "stone": 20
+  },
+  "fillers_in_place": true,
+  "cells_used": 29,
+  "shown": [
+   "andesite",
+   "birch_log",
+   "bone",
+   "calcite",
+   "clay_ball",
+   "coal",
+   "cobblestone",
+   "copper_ingot",
+   "diamond",
+   "diorite",
+   "dirt",
+   "emerald",
+   "feather",
+   "flint",
+   "gold_ingot",
+   "granite",
+   "gravel",
+   "gunpowder",
+   "iron_ingot",
+   "lapis_lazuli",
+   "leather",
+   "paper",
+   "quartz",
+   "redstone",
+   "sand",
+   "string",
+   "tuff"
+  ],
+  "pass": true
+ },
+ "pass": true
+}

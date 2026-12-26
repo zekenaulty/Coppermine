@@ -28,7 +28,7 @@ public final class ProcessGolemScreen extends StationScreen<ProcessGolemMenu>{
     @Override public boolean mouseClicked(double x,double y,int button){if(x>=leftPos+16&&x<leftPos+34&&y>=topPos+25&&y<topPos+43){acceptJeiTarget(menu.getCarried());return true;}return super.mouseClicked(x,y,button);}
     protected void renderBg(GuiGraphics g,float dt,int mx,int my){
         stationFrame(g, menu.golem() != null && menu.golem().mixer() ? StationArt.MIXER : StationArt.PRESS);
-        g.fill(leftPos+5,topPos+17,leftPos+181,topPos+122,0xe0334c49);g.fill(leftPos+15,topPos+24,leftPos+35,topPos+44,0xff8b806b);
+        StationUi.panel(g,leftPos+5,topPos+17,176,105);StationUi.well(g,leftPos+15,topPos+24,20,20);
         var e=menu.golem();if(e!=null){g.renderItem(e.target(),leftPos+17,topPos+26);StationUi.status(g,font,Component.literal(e.status()),leftPos+11,topPos+50,164,2,StationUi.PANEL_TEXT);
             StationUi.learningLine(g,font,e,leftPos+11,topPos+78,164);
             StationUi.progress(g,leftPos+11,topPos+91,163,5,e.progress()/1000.0,StationUi.SUCCESS);

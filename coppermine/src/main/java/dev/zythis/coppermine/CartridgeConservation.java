@@ -109,7 +109,7 @@ final class CartridgeConservation {
 
     /** Tied to the player across death, disconnects and weapon handoff. Never roll again on a retry. */
     static void retry(ServerPlayer player) {
-        if (!eligible(player)) return;
+        if (!eligible(player) || FoldGallery.inside(player)) return;
         var data = Copperline.data(player);
         var waiting = data.getList(PENDING, Tag.TAG_COMPOUND);
         if (waiting.isEmpty()) return;

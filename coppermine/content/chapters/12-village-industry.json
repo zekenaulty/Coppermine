@@ -12,9 +12,11 @@
       "x": 0,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "Industry jobs pay for machines you already want to build."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Compare the jobs a village specialist offers, then tick this card"
         }
       ],
       "text": [
@@ -33,10 +35,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You practise a working mill line and get paid for it."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/ore_mill"
+          "value": "coppermine:village_industry/ore_mill",
+          "title": "Build a village’s milling column and run a batch"
         }
       ],
       "facts": [
@@ -59,10 +63,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You see a full crushing line before you build your own."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/ore_crusher"
+          "value": "coppermine:village_industry/ore_crusher",
+          "title": "Build a village’s mill and crusher and run a batch"
         }
       ],
       "facts": [
@@ -85,10 +91,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You practise washing and smelting clean iron."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/wash_mill"
+          "value": "coppermine:village_industry/wash_mill",
+          "title": "Build a village’s washing line and run it"
         }
       ],
       "facts": [
@@ -111,10 +119,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You run a three-metal line from cobblestone to ingots."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/wash_crusher"
+          "value": "coppermine:village_industry/wash_crusher",
+          "title": "Wash and smelt metal from a village’s crushing plant"
         }
       ],
       "facts": [
@@ -137,10 +147,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You run an integrated line on a paid job."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/quarry_station"
+          "value": "coppermine:village_industry/quarry_station",
+          "title": "Finish a roll batch in a village’s Quarry Refinery"
         }
       ],
       "facts": [
@@ -163,10 +175,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You pair a golem with a refinery on a paid job."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/refinery_crew"
+          "value": "coppermine:village_industry/refinery_crew",
+          "title": "Finish an Artisan’s job at a village’s Advanced Refinery"
         }
       ],
       "facts": [
@@ -189,10 +203,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You set up a working press order on a paid job."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/press_shed"
+          "value": "coppermine:village_industry/press_shed",
+          "title": "Deliver a batch from a village’s Press Golem"
         }
       ],
       "facts": [
@@ -215,10 +231,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You set up a working mixing order on a paid job."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/mixer_shed"
+          "value": "coppermine:village_industry/mixer_shed",
+          "title": "Finish a recipe with a village’s Mixer Golem"
         }
       ],
       "facts": [
@@ -241,10 +259,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You set up a tended garden on a paid job."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/gardener_yard"
+          "value": "coppermine:village_industry/gardener_yard",
+          "title": "Bring in a harvest with a village’s Gardener"
         }
       ],
       "facts": [
@@ -267,10 +287,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You practise sending orders out by golem."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/dispatch_post"
+          "value": "coppermine:village_industry/dispatch_post",
+          "title": "Deliver eight shafts by golem from a village’s dispatch post"
         }
       ],
       "facts": [
@@ -293,10 +315,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You practise golem freight to a marked barrel."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/freight_yard"
+          "value": "coppermine:village_industry/freight_yard",
+          "title": "Deliver eight copper ingots by golem to a village’s yard"
         }
       ],
       "facts": [
@@ -319,10 +343,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "A building job that needs no machines."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/watch_store"
+          "value": "coppermine:village_industry/watch_store",
+          "title": "Build a village’s storeroom from the mason’s plan"
         }
       ],
       "facts": [
@@ -345,10 +371,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You see a tree line that feeds itself bone meal."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/lumber_mill"
+          "value": "coppermine:village_industry/lumber_mill",
+          "title": "Build a village’s lumber mill and saw its first planks"
         }
       ],
       "facts": [
@@ -371,10 +399,12 @@
       "requires": [
         "village_industry.charter"
       ],
+      "glance": {"gains": ["The listed item, XP, skill marks and local credit when the specialist accepts the work."], "benefit": "You see one tower grind stone and wash the fines."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:village_industry/dressing_works"
+          "value": "coppermine:village_industry/dressing_works",
+          "title": "Build a village’s ore works and wash its first batch"
         }
       ],
       "facts": [

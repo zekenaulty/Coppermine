@@ -13,6 +13,7 @@
       "x": -3,
       "y": -1,
       "optional": true,
+      "glance": {"benefit": "It makes free electricity from daylight for lamps and batteries."},
       "tasks": [
         {
           "type": "item",
@@ -34,6 +35,7 @@
       "x": 1,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "Red Alloy Wire carries power around corners and up walls."},
       "tasks": [
         {
           "type": "item",
@@ -55,10 +57,12 @@
       "x": 3,
       "y": -2,
       "optional": true,
+      "glance": {"benefit": "Electric lights cover a wide area and switch off with redstone."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:power/first_light"
+          "value": "coppermine:power/first_light",
+          "title": "Inspect a powered electric light"
         }
       ],
       "facts": [
@@ -79,10 +83,12 @@
       "x": 1,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "A Battery keeps your lights on after the sun goes down."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:power/stored_charge"
+          "value": "coppermine:power/stored_charge",
+          "title": "Inspect a Battery that is holding charge"
         }
       ],
       "facts": [
@@ -106,10 +112,12 @@
       "requires": [
         "quarryworks.solar_foundry"
       ],
+      "glance": {"benefit": "It holds as much charge as five Batteries in one block."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_reinforced_battery"
+          "value": "coppermine:quarry/made_reinforced_battery",
+          "title": "Take a finished Reinforced Battery from a Project Table"
         }
       ],
       "facts": [
@@ -132,6 +140,7 @@
       "requires": [
         "power_line.sun_cell"
       ],
+      "glance": {"benefit": "It makes power day and night, even underground."},
       "tasks": [
         {
           "type": "item",
@@ -152,10 +161,12 @@
       "x": 1,
       "y": 2,
       "optional": true,
+      "glance": {"benefit": "The refinery becomes a power source without taking more floor space."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:power/refinery_plant"
+          "value": "coppermine:power/refinery_plant",
+          "title": "Fit a generator to a placed Advanced Refinery"
         }
       ],
       "facts": [
@@ -179,10 +190,12 @@
         "power_line.sun_cell",
         "quarryworks.solar_foundry"
       ],
+      "glance": {"benefit": "It makes the power of four generators in the space of one."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:quarry/made_concentrated_solar_generator"
+          "value": "coppermine:quarry/made_concentrated_solar_generator",
+          "title": "Take a finished Concentrated Solar Generator from a Project Table"
         }
       ],
       "facts": [
@@ -202,10 +215,12 @@
       "x": -1,
       "y": 2,
       "optional": true,
+      "glance": {"benefit": "One generator can give electricity and turn a small machine."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:power/turned_shaft"
+          "value": "coppermine:power/turned_shaft",
+          "title": "Inspect a generator while it turns a shaft"
         }
       ],
       "facts": [
@@ -227,10 +242,12 @@
       "x": -3,
       "y": 2,
       "optional": true,
+      "glance": {"benefit": "Your water mill keeps its shaft drive and makes electricity as well."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:power/dynamo_running"
+          "value": "coppermine:power/dynamo_running",
+          "title": "Inspect a water dynamo while it generates"
         }
       ],
       "facts": [

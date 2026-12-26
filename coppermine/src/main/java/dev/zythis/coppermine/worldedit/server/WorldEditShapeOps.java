@@ -242,7 +242,7 @@ public final class WorldEditShapeOps {
      * leaving the base open.
      */
     public static List<BlockPos> coneCells(int rx, int rz, int height, int shellThickness) {
-        return roofShellCells(rx, rz, height, shellThickness, (x, y, z) -> inCone(x, y, z, rx, rz, height));
+        return roofShellCells(rx, rz, height, shellThickness, false, (x, y, z) -> inCone(x, y, z, rx, rz, height));
     }
 
     /** Whether an offset lies in the solid cone: exact integer arithmetic, so the shell never flickers at an edge. */
@@ -349,7 +349,7 @@ public final class WorldEditShapeOps {
      * leaving the base open.
      */
     public static List<BlockPos> pyramidCells(int rx, int rz, int height, int shellThickness) {
-        return roofShellCells(rx, rz, height, shellThickness, (x, y, z) -> inPyramid(x, y, z, rx, rz, height));
+        return roofShellCells(rx, rz, height, shellThickness, false, (x, y, z) -> inPyramid(x, y, z, rx, rz, height));
     }
 
     /** Whether an offset lies in the solid pyramid: exact integer arithmetic, so the shell never flickers at an edge. */
@@ -370,13 +370,15 @@ public final class WorldEditShapeOps {
     /**
      * Shared roof-shell builder for cones and pyramids (#397). For {@code shellThickness >= 2}, computes the exact
      * shortest distance in {@code (±X, ±Z, +Y)} to outside air via a top-down two-pass Manhattan dynamic program,
-     * leaving the base open and returning cells base-layer first.
+     * leaving the base open and returning cells base-layer first. With {@code openTop} the space above the last layer
+     * doesn't count as air, so the top is left open too.
      */
     private static List<BlockPos> roofShellCells(
             int rx,
             int rz,
             int height,
             int shellThickness,
+            boolean openTop,
             ShapePredicate inside) {
         List<BlockPos> cells = new ArrayList<>();
         if (rx <= 0 || rz <= 0 || height <= 0) {
@@ -401,7 +403,7 @@ public final class WorldEditShapeOps {
                         if (!inside.test(x, y, z)) {
                             continue;
                         }
-                        if (inside.test(x, y + 1, z)
+                        if ((openTop && y == height - 1 || inside.test(x, y + 1, z))
                                 && inside.test(x + 1, y, z) && inside.test(x - 1, y, z)
                                 && inside.test(x, y, z + 1) && inside.test(x, y, z - 1)) {
                             continue;
@@ -416,6 +418,11 @@ public final class WorldEditShapeOps {
         int wx = 2 * rx + 1;
         int wz = 2 * rz + 1;
         int[][] above = new int[wz][wx];
+        if (openTop) {
+            for (int[] row : above) {
+                java.util.Arrays.fill(row, Integer.MAX_VALUE / 2);
+            }
+        }
         @SuppressWarnings("unchecked")
         List<BlockPos>[] layers = new List[height];
 
@@ -469,6 +476,256 @@ public final class WorldEditShapeOps {
             cells.addAll(layers[y]);
         }
         return cells;
+    }
+
+    /** A round frustum standing on {@code baseCenter} (#397). See {@link #frustumCells}. */
+    public static EditOperation frustum(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int radius,
+            int topRadius,
+            int height,
+            BlockPattern pattern,
+            RandomSource random,
+            int shellThickness) {
+        return applyCells(level, baseCenter, frustumCells(radius, topRadius, height, shellThickness), pattern, random);
+    }
+
+    /**
+     * The cells of a round frustum as offsets from its base center, base layer first (#397). Each layer is the clean
+     * circle of a cylinder ({@link #inRoundedEllipse}); its whole radius goes evenly from {@code radius} at the base to
+     * {@code topRadius} at the top, which may be the wider one.
+     *
+     * <p>{@code shellThickness <= 0} is solid. A positive thickness keeps the wall and leaves both ends open, like a
+     * hollow cylinder: every cell within that many steps of the air around the frustum, counting steps sideways and
+     * toward the narrow end. So a shallow slope still has no gaps.
+     */
+    public static List<BlockPos> frustumCells(int radius, int topRadius, int height, int shellThickness) {
+        if (radius < 0 || topRadius < 0 || height <= 0) {
+            return new ArrayList<>();
+        }
+        if (topRadius > radius) {
+            // The same frustum standing on its wide end, turned over, base layer first again.
+            List<BlockPos> flipped = frustumCells(topRadius, radius, height, shellThickness);
+            flipped.replaceAll(cell -> new BlockPos(cell.getX(), height - 1 - cell.getY(), cell.getZ()));
+            flipped.sort(java.util.Comparator.comparingInt(BlockPos::getY));
+            return flipped;
+        }
+        return roofShellCells(radius, radius, height, shellThickness, true, (x, y, z) -> {
+            int layer = frustumLayerRadius(radius, topRadius, y, height);
+            return y >= 0 && y < height && inRoundedEllipse(x, z, layer, layer);
+        });
+    }
+
+    /** The whole radius of frustum layer {@code y}: an even taper, rounded to the nearest block, halves toward the narrow end. */
+    public static int frustumLayerRadius(int radius, int topRadius, int y, int height) {
+        if (topRadius > radius) {
+            return radius + coneLayerRadius(topRadius - radius, height - 1 - y, height);
+        }
+        return topRadius + coneLayerRadius(radius - topRadius, y, height);
+    }
+
+    /** An arch standing on {@code baseCenter} and running {@code depth} blocks along {@code direction} (#397). See {@link #archCells}. */
+    public static EditOperation arch(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int radius,
+            int height,
+            int depth,
+            int thickness,
+            Direction direction,
+            BlockPattern pattern,
+            RandomSource random) {
+        return applyCells(level, baseCenter, archCells(radius, height, depth, thickness, direction), pattern, random);
+    }
+
+    /**
+     * The cells of an arch as offsets from the middle of its opening at ground level (#397). Seen along
+     * {@code direction} it is the upper half of an ellipse {@code 2·radius + 1} wide and {@code height} tall, as a band
+     * {@code thickness} blocks thick measured inward; the opening below stays clear. It repeats for {@code depth}
+     * layers from the origin along {@code direction}, which must be horizontal. A band at least as thick as the radius
+     * or the height leaves no opening and is a filled half ellipse.
+     */
+    public static List<BlockPos> archCells(int radius, int height, int depth, int thickness, Direction direction) {
+        List<BlockPos> cells = new ArrayList<>();
+        if (radius <= 0 || height <= 0 || depth <= 0 || thickness <= 0 || direction.getAxis() == Direction.Axis.Y) {
+            return cells;
+        }
+        // tops[x] is how many cells the half ellipse is tall x blocks from the middle, and 0 beyond the radius.
+        int[] tops = new int[radius + 2];
+        int top = height;
+        for (int x = 0; x <= radius; x++) {
+            while (top > 0 && !inRoundedEllipse(x, top - 1, radius, height - 1)) {
+                top--;
+            }
+            tops[x] = top;
+        }
+        Direction across = direction.getClockWise();
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = archBandFloor(tops, Math.abs(x), thickness); y < tops[Math.abs(x)]; y++) {
+                for (int step = 0; step < depth; step++) {
+                    cells.add(new BlockPos(
+                            across.getStepX() * x + direction.getStepX() * step,
+                            y,
+                            across.getStepZ() * x + direction.getStepZ() * step));
+                }
+            }
+        }
+        return cells;
+    }
+
+    /**
+     * The lowest height {@code x} blocks from the middle that is within {@code thickness} sideways or upward steps of
+     * the air outside the arch. The half ellipse only falls away from the middle, so the nearest air is outward or up:
+     * going {@code side} blocks outward leaves {@code thickness - side} to climb past the top there. Looking further out
+     * than the arch is tall here can't beat climbing straight up.
+     */
+    private static int archBandFloor(int[] tops, int x, int thickness) {
+        int nearest = tops[x];
+        for (int side = 1; side <= thickness && side < nearest; side++) {
+            nearest = Math.min(nearest, side + (x + side < tops.length ? tops[x + side] : 0));
+        }
+        return Math.max(0, nearest - Math.min(thickness, nearest));
+    }
+
+    /** A torus centered on {@code center}, its hole along {@code axis} (#397). See {@link #torusCells}. */
+    public static EditOperation torus(
+            ServerLevel level,
+            BlockPos center,
+            int radius,
+            int tubeRadius,
+            Direction.Axis axis,
+            BlockPattern pattern,
+            RandomSource random,
+            int shellThickness) {
+        return applyCells(level, center, torusCells(radius, tubeRadius, axis, shellThickness), pattern, random);
+    }
+
+    /**
+     * The cells of a torus as offsets from its center (#397). {@code radius} runs from the center to the middle of the
+     * tube, and the tube's cross-section is the rounded circle of {@code tubeRadius}, so the ring reaches
+     * {@code radius + tubeRadius} blocks from the center. The hole runs along {@code axis}: Y lies flat.
+     *
+     * <p>{@code shellThickness <= 0} is solid. A positive thickness keeps a closed tube wall that thick and stays solid
+     * once it reaches {@code tubeRadius}.
+     */
+    public static List<BlockPos> torusCells(int radius, int tubeRadius, Direction.Axis axis, int shellThickness) {
+        List<BlockPos> cells = new ArrayList<>();
+        if (radius <= 0 || tubeRadius < 0) {
+            return cells;
+        }
+        int core = shellThickness > 0 && tubeRadius > shellThickness ? tubeRadius - shellThickness : -1;
+        int reach = radius + tubeRadius;
+        for (int w = -tubeRadius; w <= tubeRadius; w++) {
+            for (int v = -reach; v <= reach; v++) {
+                for (int u = -reach; u <= reach; u++) {
+                    if (!inTorus(u, v, w, radius, tubeRadius) || core >= 0 && inTorus(u, v, w, radius, core)) {
+                        continue;
+                    }
+                    cells.add(switch (axis) {
+                        case X -> new BlockPos(w, v, u);
+                        case Y -> new BlockPos(u, w, v);
+                        case Z -> new BlockPos(u, v, w);
+                    });
+                }
+            }
+        }
+        return cells;
+    }
+
+    /**
+     * Whether an offset is within {@code tubeRadius + 1/2} of the circle of {@code radius}: (√(u²+v²) − R)² + w² <=
+     * (r + 1/2)², squared once so it stays in exact integers. The commands cap the bounding volume, so R stays in the
+     * low thousands and the squares fit a long.
+     */
+    static boolean inTorus(int u, int v, int w, int radius, int tubeRadius) {
+        long flat = (long) u * u + (long) v * v;
+        long tube = halfStep(tubeRadius);
+        long left = 4L * flat + 4L * radius * radius + 4L * w * w - tube * tube;
+        return left <= 0 || left * left <= 64L * radius * radius * flat;
+    }
+
+    /** A dome standing on its base, centered on {@code baseCenter} (#397). See {@link #domeCells}. */
+    public static EditOperation dome(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int rx,
+            int rz,
+            int height,
+            BlockPattern pattern,
+            RandomSource random,
+            int shellThickness) {
+        return applyCells(level, baseCenter, domeCells(rx, rz, height, shellThickness), pattern, random);
+    }
+
+    /**
+     * The cells of a dome as offsets from its base center, base layer first (#397): the upper half of the ellipsoid of
+     * radii {@code rx}, {@code height - 1} and {@code rz} ({@link #inRoundedEllipsoid}), {@code height} layers with the
+     * base. A height of {@code radius + 1} is a half sphere. Hollow is the roof surface of a cone
+     * ({@link #coneCells(int, int, int, int)}): closed above and around whatever the slope, with the base open.
+     */
+    public static List<BlockPos> domeCells(int rx, int rz, int height, int shellThickness) {
+        return roofShellCells(rx, rz, height, shellThickness, false,
+                (x, y, z) -> y >= 0 && y < height && inRoundedEllipsoid(x, y, z, rx, height - 1, rz));
+    }
+
+    /** A spiral ramp standing on {@code baseCenter} (#397). See {@link #helixCells}. */
+    public static EditOperation helix(
+            ServerLevel level,
+            BlockPos baseCenter,
+            int radius,
+            int pitch,
+            int height,
+            boolean counterclockwise,
+            BlockPattern pattern,
+            RandomSource random,
+            int width) {
+        return applyCells(level, baseCenter, helixCells(radius, pitch, height, counterclockwise, width), pattern, random);
+    }
+
+    /**
+     * The cells of a spiral ramp as offsets from its base center, base layer first (#397). Within the circle of
+     * {@code radius}, every column has one block per turn. The ramp starts at the bottom due east and climbs
+     * {@code pitch} blocks in each full turn, clockwise as seen from above unless {@code counterclockwise}, up to
+     * {@code height} layers.
+     *
+     * <p>{@code width <= 0} fills the steps in to the center, around a center post for the full height. A positive
+     * width keeps only the outer {@code width} blocks, measured as a hollow cylinder's wall, and leaves a well.
+     */
+    public static List<BlockPos> helixCells(int radius, int pitch, int height, boolean counterclockwise, int width) {
+        List<BlockPos> cells = new ArrayList<>();
+        if (radius <= 0 || pitch <= 0 || height <= 0) {
+            return cells;
+        }
+        int well = width > 0 && radius > width ? radius - width : -1;
+        for (int z = -radius; z <= radius; z++) {
+            for (int x = -radius; x <= radius; x++) {
+                if (!inRoundedEllipse(x, z, radius, radius) || inRoundedEllipse(x, z, well, well)) {
+                    continue;
+                }
+                if (x == 0 && z == 0) {
+                    for (int y = 0; y < height; y++) {
+                        cells.add(new BlockPos(0, y, 0));
+                    }
+                    continue;
+                }
+                for (long y = helixStep(x, z, pitch, counterclockwise); y < height; y += pitch) {
+                    cells.add(new BlockPos(x, (int) y, z));
+                }
+            }
+        }
+        cells.sort(java.util.Comparator.comparingInt(BlockPos::getY));
+        return cells;
+    }
+
+    /** How high the first turn has climbed at {@code (x, z)}: 0 due east, up to {@code pitch - 1}. South is +Z, so the angle from +X toward +Z is clockwise from above. */
+    static int helixStep(int x, int z, int pitch, boolean counterclockwise) {
+        double turn = Math.atan2(counterclockwise ? -z : z, x) / (2 * Math.PI);
+        if (turn < 0) {
+            turn += 1;
+        }
+        // The nudge keeps exact quarters, such as due south, from rounding down a step.
+        return Math.min(pitch - 1, (int) (turn * pitch + 1.0e-6));
     }
 
     private static final long MIN_HORIZONTAL = -30_000_000L;

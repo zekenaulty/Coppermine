@@ -126,6 +126,8 @@ public final class BeltRegistryGameTests {
                 BeltContent.identify(belt);
                 EmptyWorkshopStorageGameTests.wear(p,belt);
             }
+            if(stage.fitting()==ProjectTableContent.ITEM.get()||stage.fresh()&&stage.fitting()==AdvancedWorksContent.REFINERY_ITEM.get())
+                BeltWorkshopGameTests.socket(belt);
             for(int i=0;i<stage.count();i++)
                 h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(stage.fitting()),p)==1,"could not fit "+stage.name());
             boolean workshop=BeltWorkshop.hasTable(BeltContent.read(belt));
@@ -159,8 +161,7 @@ public final class BeltRegistryGameTests {
         if(shift){
             player.getInventory().setItem(9,expected.copy());
             int source=EmptyWorkshopStorageGameTests.playerSlot(menu,player,9);
-            if(menu instanceof ProjectTableMenu table)table.clickMenuButton(player,ProjectTableMenu.STORE_PLAYER_SLOT+source);
-            else menu.clicked(source,0,ClickType.QUICK_MOVE,player);
+            menu.clickMenuButton(player,BeltSupplyMenu.STORE_PLAYER_SLOT+source);
             h.assertTrue(player.getInventory().getItem(9).isEmpty(),"shift failed "+context);
         }else{
             menu.setCarried(expected.copy());

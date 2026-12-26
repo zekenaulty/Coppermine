@@ -94,7 +94,8 @@ midway.
 Shapes are centered on your position or on the build origin set with `/we ctx origin set`. Add `--at <x y z>` to use a
 different position for a single command, and `--hollow [thickness]` to make a shell (default thickness `1`; stays solid
 when `thickness` reaches or exceeds the shape's radius or height). Every shape command can also be run directly without
-`shape` (for example `/we cyl`, `/we cone`, `/we pyramid`, `/we sphere`, `/we ellipsoid`, `/we curve`).
+`shape` (for example `/we cyl`, `/we cone`, `/we pyramid`, `/we frustum`, `/we arch`, `/we torus`,
+`/we dome`, `/we helix`, `/we sphere`, `/we ellipsoid`, `/we curve`).
 
 | Command | Shape |
 | --- | --- |
@@ -104,13 +105,19 @@ when `thickness` reaches or exceeds the shape's radius or height). Every shape c
 | `/we shape cone <pattern> <rx> <rz> <height>` | Cone rising from the base to a one-block tip (also `/we cone`) |
 | `/we shape pyramid <pattern> <radius>` | Square 45° pyramid rising from the base (`height = radius + 1`; also `/we pyramid`) |
 | `/we shape pyramid <pattern> <rx> <rz> <height>` | Rectangular pyramid rising from the base to a one-block tip (also `/we pyramid`) |
+| `/we shape frustum <pattern> <radius> <topRadius> <height>` | Round frustum rising from the base, for chimneys and cooling towers; the top may be the wider end (also `/we frustum`) |
+| `/we shape arch <pattern> <radius> <height> <depth> [direction] [--thickness <t>]` | Half-ellipse arch over an open span, `depth` blocks deep in the facing or given direction (also `/we arch`) |
+| `/we shape torus <pattern> <radius> <tubeRadius> [x\|y\|z]` | Ring with a round tube, flat by default, or upright around `x` or `z` (also `/we torus`) |
+| `/we shape dome <pattern> <radius>` | Half sphere rising from the base (`height = radius + 1`; also `/we dome`) |
+| `/we shape dome <pattern> <rx> <rz> <height>` | Half ellipsoid rising from the base, as flat or as tall as `height` makes it (also `/we dome`) |
+| `/we shape helix <pattern> <radius> <pitch> <height> [cw\|ccw]` | Spiral ramp climbing `pitch` blocks a turn, clockwise from above by default (also `/we helix`) |
 | `/we shape line <pattern> <length> [direction] [--thickness <t>]` | Directional line in the facing or given direction with perpendicular disc thickness `t` (default `1`) |
 | `/we line <pattern> [--thickness <t>]` | Selection line: exact `pos1 → pos2` diagonal for cuboids, or polyline through poly/convex points (open unless closed) |
 | `/we curve <pattern> [--thickness <t>] [--closed]` | Smooth centripetal Catmull-Rom 3D spline through 3+ distinct poly/convex points (also `/we shape curve`) |
 
 Solid is the default. `--hollow [thickness]` and `--at` can follow the size in either order, as in
 `/we shape cone spruce_planks 5 5 5 --hollow 2 --at 10 70 -4`. `--thickness <t>` and `--at <x y z>` work in either order
-on `/we shape line`; `--thickness <t>` and `--closed` work in either order on `/we curve`.
+on `/we shape line` and `/we shape arch`; `--thickness <t>` and `--closed` work in either order on `/we curve`.
 
 | Shape | Origin and axis | Solid | `--hollow [thickness]` |
 | --- | --- | --- | --- |
@@ -118,6 +125,11 @@ on `/we shape line`; `--thickness <t>` and `--closed` work in either order on `/
 | Cylinder | The origin is the center of the bottom layer; it rises `height` layers. `rx` runs east–west, `rz` north–south. | Every layer is the full ellipse, measured to the radii plus half a block as upstream does (radius 2 is 21 blocks a layer, 3 is 37). | A wall `thickness` blocks thick (default `1`), **open at both ends**. Stays solid when `thickness` reaches or exceeds `rx` or `rz`. |
 | Cone | The origin is the center of the base layer; it rises `height` layers. It is a stack of cylinder layers: the base matches a cylinder of the same radii, and the whole radii shrink evenly to a one-block tip on the top layer (a height of `radius + 1` steps in one block a layer). | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around, shallow cones step down without gaps, and the **base is open**. |
 | Pyramid | The origin is the center of the base layer; `rx` runs east–west, `rz` north–south, rising `height` layers. The one-argument `<radius>` shorthand sets `rx = rz = radius` and `height = radius + 1` for a 45° slope; the top layer is a one-block tip for `height > 1`. | Every block of every layer. | The roof surface `thickness` blocks thick (default `1`): every cell within `thickness` horizontal or upward steps of outside air. Closed from above and around across steep, 45° and shallow slopes, and the **base is open** (a one-high pyramid stays solid). |
+| Frustum | The origin is the center of the base layer; it rises `height` layers. Each layer is a cylinder layer, and the whole radii go evenly from `radius` at the base to `topRadius` at the top. A `topRadius` of `0` ends in a one-block tip. | Every block of every layer. | A wall `thickness` blocks thick (default `1`), **open at both ends**: every cell within `thickness` steps of the air around it, sideways or toward the narrow end. Shallow slopes step without gaps. |
+| Arch | The origin is the middle of the opening at ground level, on the near face. The arch is `2 × radius + 1` wide and `height` tall, and repeats for `depth` blocks away from you. `direction` is north, south, east or west. | A band `--thickness` blocks thick (default `1`), measured inward, with the opening left as it was. A band as thick as the radius or the height fills the arch. | — |
+| Torus | Centered on the origin. `radius` runs to the middle of the tube, so the ring reaches `radius + tubeRadius` blocks out. The hole runs along the axis: `y` lies flat, `x` faces east–west and `z` faces north–south. | Every block whose center lies within `tubeRadius` plus half a block of the ring's circle. | A closed tube wall `thickness` blocks thick (default `1`). Stays solid when `thickness` reaches `tubeRadius`. |
+| Dome | The origin is the center of the base layer; it rises `height` layers. `rx` runs east–west, `rz` north–south, and the base matches a cylinder of the same radii. | The upper half of an ellipsoid. | The roof surface `thickness` blocks thick (default `1`), measured as for a cone. Closed from above and around, and the **base is open**. |
+| Helix | The origin is the center of the base layer; it fits in a cylinder `radius` wide and `height` layers tall. The ramp starts at the bottom due east and climbs `pitch` blocks each full turn. A player needs a `pitch` of at least `4` to walk under the turn above. | Steps run in to a center post as tall as the helix. Close to the post they are steeper than one block. | Keeps the outer `thickness` blocks (default `1`) and leaves a **well** down the middle. Use `2` or more for a ramp to walk on: one block wide, some steps meet only at their corners. Stays solid when `thickness` reaches the radius. |
 | Line, curve | Directional line starts at the origin and runs exact `length` blocks (no end-cap protrusion). Selection `/we line` and `/we curve` follow the placed points and do not require closing poly selections first. | Uses a perpendicular disc (`line`) or 3D ball brush (`selection line`, `curve`) of exact diameter `thickness` (default `1`). | — |
 
 ### Round tower with a pitched roof
@@ -132,6 +144,33 @@ for the eaves:
 
 The eaves overhang the wall by one block, and the roof closes onto the wall without a gap. The inside stays open from the
 floor up under the tip. Each command is its own undo step.
+
+### Cooling tower, bridge and gate
+
+A cooling tower is two hollow frustums, the upper one starting at the waist and flaring out again:
+
+```
+/we frustum smooth_stone 9 5 14 --hollow --at 0 64 0
+/we frustum smooth_stone 5 7 6 --hollow --at 0 78 0
+```
+
+An arch two blocks thick and five deep carries a bridge deck, and an upright torus makes a gate:
+
+```
+/we arch stone_bricks 8 7 5 north --thickness 2 --at 30 64 0
+/we torus copper_block 7 1 z --at 60 72 0
+```
+
+### Domed tower with a spiral stair
+
+A hollow cylinder, a ramp two blocks wide that hugs the wall inside, and a hollow dome on top. Give the dome the wall's
+radius: one block wider leaves gaps under the eaves at some sizes.
+
+```
+/we shape cyl stone_bricks 7 7 12 --hollow --at 0 64 0
+/we helix spruce_planks 6 6 12 --hollow 2 --at 0 64 0
+/we dome copper_block 7 --hollow --at 0 76 0
+```
 
 ## Brushes
 

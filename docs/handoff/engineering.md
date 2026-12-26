@@ -2,7 +2,12 @@
 
 The shipping game uses the [Coppermine profile](../../coppermine/pack.json) and custom mod **Coppermine**. Its in-world freight network is **The Copperline**. See the [fresh install and rollback guide](../coppermine-migration.md) before changing a live installation.
 
+For generator ownership, known baseline failures and [Minecraft and NeoForge upgrade checks](../capabilities/README.md#rehearse-a-minecraft-and-neoforge-upgrade), start at the [capability map](../capabilities/README.md).
+
 ## Verify a pull request
+
+[Content authoring](../content-authoring.md) covers direct agent proposals, replay, approval boundaries and pinned verification. The PR job reuses the client artifacts from Gradle, installs hash-checked wheels into a dedicated Python 3.12 environment and runs [the offline gate](../../scripts/verify_authoring.py). Missing caches, skipped suites and changed catalogs require investigation. Preserve the raw parent before changing any digest.
+
 
 The Coppermine GameTests workflow runs on pull requests, pushes to main and manual dispatch.
 Use Java 21, the pinned Gradle wrapper and Python. The Coppermine build verifies the locked mod downloads
@@ -10,7 +15,7 @@ and compiles quests before running the headless server. Keep the full run unfilt
 The pipeline checks the Gradle exit status and runs `python scripts/check_gametest_log.py gametest-ci.log`
 on the captured log. All current tests are required. Started, completed and passed counts must agree
 and meet the reviewed floor in the checker. Compare the count with the last green main run before merging.
-If tests are retired or made optional, review the count and update the checker in the same PR.
+Check the [expected batch minima](../../scripts/fixtures/gametest_batches.json) and [production report](../../scripts/production_benchmark.py) even when totals agree. If tests are retired, moved or made optional, explain the change and update both the reviewed names and floor in the same PR. Record expected scenario changes with a complete benchmark log.
 
 Download `coppermine-gametest-logs` from the run for the raw log, server logs and any crash reports.
 A green run does not verify client rendering or controls. Follow the [playtest procedure](../../.agents/skills/copperline-playtest/SKILL.md)
@@ -23,7 +28,7 @@ for those checks.
 | Everyday launcher | [Play Coppermine.cmd](../../Play%20Coppermine.cmd) | Launches NeoForge with a fixed copy of the release JAR. The direct development profile reads mutable build outputs. Check for an active client first. |
 | Local client | `runs/coppermine-client/` | Check the active instance before using `saves/`. Use a new world when switching to 0.41.0. |
 | Dedicated development server | `runs/coppermine-server/` | Check `level-name` in the active `server.properties`. [Set industrial difficulty](../industrial-difficulty.md#fresh-dedicated-server-or-reset) on that save before first login. |
-| Launcher import | `dist/create-coppermine-0.41.0.zip` | The manifest references 18 external files. Overrides include `coppermine-0.41.0.jar` and the generated quest book. |
+| Launcher import | `dist/create-coppermine-0.41.0.zip` | The manifest references 22 mod files and two shader packs. Overrides include `coppermine-0.41.0.jar` and the generated quest book. |
 
 **0.41.0 requires fresh worlds.** Stop both sides and back up any installation you need to keep, including its entire save directory. The game uses only the new Coppermine directories. Leave earlier saves, server configs and overrides with the old build. To roll back, return to that original installation. **`-PcopperTests runClient` shares the normal client directory.** Use a separate instance for client reproductions.
 

@@ -28,7 +28,7 @@ import java.util.function.ToIntFunction;
  * Clicking a tile selects that face; the two toggles below set its direct transfer.
  */
 final class StationNeighbourView {
-    private static final int W = 52, H = 19, GOLD = StationUi.WARNING, MINT = 0xff78ffde;
+    private static final int W = 52, H = 19, MINT = 0xff78ffde;
     private static final int TO = ProjectTableMenu.TO_BLOCK, FROM = ProjectTableMenu.FROM_BLOCK;
     private static Component text(String key, Object... args) {
         return Component.translatable("gui.coppermine.station_neighbours." + key, args);
@@ -44,8 +44,9 @@ final class StationNeighbourView {
     StationNeighbourView(int x, int y, Consumer<Button> add, ProjectTableMenu menu, MachineItemSidePanel<PortMode> panel,
                          ToIntFunction<PortMode> roleColour, IntConsumer send) {
         this.x = x; this.y = y; this.menu = menu; this.panel = panel; this.roleColour = roleColour;
-        toBlock = StationUi.button(text("to_block"), b -> toggle(send, TO)).bounds(x, y + 41, 52, 14).build();
-        fromBlock = StationUi.button(text("from_block"), b -> toggle(send, FROM)).bounds(x + 54, y + 41, 52, 14).build();
+        // "From block" needs the wider button to show its first letter.
+        toBlock = StationUi.button(text("to_block"), b -> toggle(send, TO)).bounds(x, y + 41, 46, 14).build();
+        fromBlock = StationUi.button(text("from_block"), b -> toggle(send, FROM)).bounds(x + 48, y + 41, 58, 14).build();
         explore = StationUi.button(text("explore"), b -> Minecraft.getInstance()
                 .pushGuiLayer(new StationExplorerScreen(menu, panel.selected().toWorld(menu.front()))))
                 .bounds(x + 108, y + 41, 52, 14).tooltip(Tooltip.create(text("explore_tip"))).build();
@@ -119,8 +120,8 @@ final class StationNeighbourView {
             Direction side = face.toWorld(front);
             int tx = tileX(i), ty = tileY(i);
             boolean items = menu.neighbourHasItems(side);
-            g.fill(tx, ty, tx + W, ty + H, face == selected ? 0xff226559 : 0xff142d2b);
-            g.renderOutline(tx, ty, W, H, i == hover ? StationUi.PAPER_LIGHT : 0xff52776c);
+            StationUi.tile(g, tx, ty, W, H, face == selected);
+            if (i == hover) g.renderOutline(tx, ty, W, H, StationUi.PAPER_LIGHT);
             g.fill(tx + 1, ty + H - 3, tx + W - 1, ty + H - 1, roleColour.applyAsInt(menu.mode(face)));
             var state = neighbour(side);
             if (state != null && !state.isAir() && state.getRenderShape() != RenderShape.INVISIBLE) {
@@ -136,9 +137,9 @@ final class StationNeighbourView {
             StationUi.line(g, font, name(state), tx + 19, ty + 2, W - 21, items ? StationUi.PANEL_TEXT : 0xff8fa39a);
             int flow = menu.transferFlow(face);
             // Gold travels toward the neighbour (left), mint away from it, as on the conduit port map.
-            if ((flow & TO) != 0) lane(g, tx + 19, ty + 12, W - 22, now, true, GOLD);
+            if ((flow & TO) != 0) lane(g, tx + 19, ty + 12, W - 22, now, true, StationUi.WARNING);
             if ((flow & FROM) != 0) lane(g, tx + 19, ty + 14, W - 22, now, false, MINT);
-            if (face == selected) brackets(g, tx, ty, GOLD);
+            if (face == selected) brackets(g, tx, ty, StationUi.WARNING);
             g.pose().popPose();
         }
         if (explore.visible) return;

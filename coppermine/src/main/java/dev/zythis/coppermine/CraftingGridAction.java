@@ -16,7 +16,8 @@ public enum CraftingGridAction {
         if (menu.containerId != containerId || player.isSpectator() || !menu.stillValid(player)
                 || !menu.getCarried().isEmpty()) return;
 
-        if (menu instanceof ProjectTableMenu) {
+        if (menu instanceof ProjectTableMenu project) {
+            if (project.showingSides()) return; // the grid is covered
             if (!(menu.getSlot(1).container instanceof ProjectTableEntity table)
                     || !IntegrationContent.mayModify(player, table.getBlockPos(), InteractionHand.MAIN_HAND)) return;
             if (this == EMPTY) table.stowGrid();

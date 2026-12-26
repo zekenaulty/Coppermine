@@ -47,17 +47,17 @@ public final class CraftingGridButtons {
             boolean project = screen instanceof ProjectTableScreen;
             // Vanilla moves the whole grid when the recipe book opens or closes.
             setPosition(screen.getGuiLeft() + (project ? 4 : 156), screen.getGuiTop() + 16 + action.ordinal() * 13);
-            visible = !(screen instanceof CraftingScreen vanilla && screen.width < 379 && vanilla.getRecipeBookComponent().isVisible());
+            // Item sides covers the table's grid, so its buttons must go too.
+            visible = !(screen instanceof CraftingScreen vanilla && screen.width < 379 && vanilla.getRecipeBookComponent().isVisible())
+                    && !(screen.getMenu() instanceof ProjectTableMenu shown && shown.showingSides());
             active = screen.getMenu().getCarried().isEmpty() && !(action == CraftingGridAction.ROTATE
                     && screen.getMenu() instanceof ProjectTableMenu table && table.isPinned());
         }
 
         @Override protected void renderWidget(GuiGraphics g, int mx, int my, float dt) {
             int x = getX(), y = getY();
-            boolean highlight = active && isHoveredOrFocused();
-            int ink = active ? 0xfff3e5bf : 0xffb3afa3;
-            g.fill(x,y,x+12,y+12,0xff403c35);
-            g.fill(x+1,y+1,x+11,y+11,highlight ? 0xff55847c : active ? 0xff3d6059 : 0xff68655d);
+            int ink = StationUi.buttonInk(active, false);
+            StationUi.buttonFace(g, x, y, 12, 12, active, isHoveredOrFocused(), false, false);
             x += 2; y += 2;
             switch (action) {
                 case SPREAD -> {

@@ -12,10 +12,12 @@
       "x": -4,
       "y": -1,
       "optional": true,
+      "glance": {"benefit": "The gate leads to the Wilds, where strongholds and Endermen are."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:journey/wild_gate"
+          "value": "coppermine:journey/wild_gate",
+          "title": "Carry a Wild Gate"
         }
       ],
       "facts": [
@@ -41,10 +43,12 @@
       "x": -4,
       "y": 1,
       "optional": true,
+      "glance": {"benefit": "Eyes point the way to the stronghold and light its portal."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:journey/eye_supply"
+          "value": "coppermine:journey/eye_supply",
+          "title": "Hold 12 Eyes of Ender together"
         }
       ],
       "facts": [
@@ -65,10 +69,12 @@
       "x": -1,
       "y": 0,
       "optional": true,
+      "glance": {"benefit": "The End holds the dragon, and the gateways to its outer islands."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:journey/entered"
+          "value": "coppermine:journey/entered",
+          "title": "Enter the End"
         }
       ],
       "facts": [
@@ -91,10 +97,12 @@
       "requires": [
         "end_journey.entered"
       ],
+      "glance": {"benefit": "The fight opens the way home and the first gateway."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:journey/dragon"
+          "value": "coppermine:journey/dragon",
+          "title": "Defeat the Ender Dragon"
         }
       ],
       "facts": [
@@ -116,10 +124,12 @@
       "requires": [
         "end_journey.entered"
       ],
+      "glance": {"benefit": "You know the way home works before you go farther out."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:journey/returned"
+          "value": "coppermine:journey/returned",
+          "title": "Return from the End"
         }
       ],
       "facts": [
@@ -142,10 +152,12 @@
       "requires": [
         "end_journey.entered"
       ],
+      "glance": {"benefit": "The outer islands have End cities, Chorus and Shulkers."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:journey/gateway"
+          "value": "coppermine:journey/gateway",
+          "title": "Go through an End gateway"
         }
       ],
       "facts": [
@@ -167,10 +179,12 @@
       "requires": [
         "end_journey.entered"
       ],
+      "glance": {"benefit": "You can repeat the fight for more Dragon’s Breath and new gateways."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:journey/resummoned"
+          "value": "coppermine:journey/resummoned",
+          "title": "Summon the dragon again with End Crystals"
         }
       ],
       "facts": [

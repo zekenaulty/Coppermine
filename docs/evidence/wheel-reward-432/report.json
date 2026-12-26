@@ -1,0 +1,42 @@
+{
+ "easy": {
+  "queued": "Queued easy for this world. Recipes and shop stay on normal until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+  "active": "Industry • easy — Direct assemblies and replacement parts",
+  "wheels": [
+   2,
+   2
+  ],
+  "deepslate": "RecipesGui",
+  "grit": "RecipesGui"
+ },
+ "normal": {
+  "queued": "Queued normal for this world. Recipes and shop stay on easy until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+  "active": "Industry • normal — Working machines and an XP shop for proven parts",
+  "wheels": [
+   2,
+   2
+  ],
+  "deepslate": "RecipesGui",
+  "grit": "RecipesGui"
+ },
+ "expert": {
+  "queued": "Queued expert for this world. Recipes and shop stay on extreme until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+  "active": "Industry • expert — Specialized production lines and restricted replacements",
+  "wheels": [
+   0,
+   0
+  ],
+  "deepslate": "RecipesGui",
+  "grit": "RecipesGui"
+ },
+ "extreme": {
+  "queued": "Queued extreme for this world. Recipes and shop stay on expert until the server restarts or you reopen the world. /reload keeps the current profile.\n",
+  "active": "Industry • extreme — Factory-scale assemblies and volume-based shop access",
+  "wheels": [
+   0,
+   0
+  ],
+  "deepslate": "RecipesGui",
+  "grit": "RecipesGui"
+ }
+}

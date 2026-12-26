@@ -20,32 +20,48 @@ Small and medium landforms use a deterministic sixteen-way draw. Four outcomes p
 
 ## Repeat the second pass offline
 
-Run these commands from the repository root with Python and nbtlib. They use committed decisions. All game resources are local and players need no provider account.
+The [second edition](../revision-2/) records eight GPT-6.3 Astra extra-high batches. From the repository root, use Python 3.11+ with the [studio dependencies](../../../scripts/underworks/requirements.txt) and assertions enabled. Choose a fresh output directory.
 
 ```powershell
+$env:COPPERMINE_OFFLINE = '1'
+python scripts/village_astra.py revise
 python scripts/village_astra_revise.py --plans docs/village-studio/revision-2 --out .local/edition2
 python scripts/village_astra_revision_test.py .local/edition2
-.\gradlew.bat -Pcoppermine -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runGameTestServer
-.\gradlew.bat -Pcoppermine -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runClient
 ```
 
-The overlay is a candidate. The ordinary game uses the approved buildings. In a fresh Creative Superflat save named Astra with commands on, use `/astra crown washhouse` or `/astra highland barracks`. The revision changes entry structures, street lighting and displays. The script checks parent hashes and protects the original cell and resident data. Each future pass can replace the last pass's additions. It does not guarantee an improvement or automatically promote the candidate.
+The first command verifies the decisions and receipts offline. The second builds a candidate overlay against the approved parent. The third checks protected cells, occupants, placements and handoffs. The overlay changes entry structures, street lighting and displays. The ordinary game keeps the approved buildings. See [how to check the original parents](../astra/README.md#check-the-original-parents) to investigate a mismatch.
 
 ## Author another revision
 
-Only the authoring commands make paid calls. With OPENAI_API_KEY configured, a new revision runs eight sequential GPT-6.3 Astra extra-high batches, each capped at 12,000 output tokens. Use a new plans directory. Supply the same feedback and parent to the offline builder. A receipt without a completed response must be reconciled before retrying.
+Use the [authoring guide](../../content-authoring.md) to export a brief and submit a local design for one batch. Each brief uses the approved parent, saved decisions from earlier batches and the instructions you supply. The compiler keeps all seven other batches fixed for the preview. For example, export the network brief with the following command.
 
 ```powershell
-python scripts/village_astra.py revise --parent .local/edition2 --out .local/plans3 --feedback "Keep the barracks entry low and improve night visibility."
-python scripts/village_astra_revise.py --parent .local/edition2 --plans .local/plans3 --out .local/edition3 --feedback "Keep the barracks entry low and improve night visibility."
-python scripts/village_astra_revision_test.py --parent .local/edition2 .local/edition3
+python scripts/author_content.py brief revision --batch 8 --out .local/networks-brief.json
 ```
 
-The model receives measurements, design data, trade links, prior decisions and review notes. Screenshots are for human comparison. The six island profiles came from one additional Astra call capped at 9,000 output tokens. The script `scripts/village_astra_islands.py` reuses the matching committed receipt and output. The lane and green templates rebuild with `python scripts/village_astra_lanes.py`.
+Use `agent` with the same task, batch and `--from-brief` file. Pass its `compiled` directory to `village_astra_revision_test.py`. For another iteration, supply the previous candidate directory via `--revise` and a text file via `--instructions`. Preserve the approved plans and receipts. Changing the parent or the original request invalidates the replay.
+
+## Replay the island profiles
+
+The [six island profiles](islands.json) came from one additional Astra request capped at 9,000 output tokens. The island builder requires both the saved design and its [receipt](islands.receipt.json). Missing or changed inputs stop the replay without a network request. These commands write the profiles and seven lane and green templates to separate local folders.
+
+```powershell
+python scripts/author_content.py replay islands --out .local/island-profiles
+python scripts/village_astra_lanes.py --out .local/island-lanes
+```
+
+Compare `astra_islands.json` with the shipped profiles and the decompressed lane templates with `structure/astra_lane`. Running `village_astra_islands.py` directly or omitting the lane builder's `--out` writes to the checkout.
 
 ## Native review
 
-Run `.\gradlew.bat -Pcoppermine -PcopperTests -PastraSurvey -I gradle/astra-review.gradle runClient` for the isolated survey profile. In its disposable Creative hub world named Astra Isles with commands on, use `/village_workshop_review view 0` for Sky or `/village_workshop_review view 1` for Ocean. Indices 2–5 visit open landforms, 6–7 visit more villages. These review commands are excluded from the release jar.
+Use the prepared Java 21 setup and the [isolated review procedure](../README.md#native-review). To inspect the second edition in a fresh Creative Superflat save named Astra with commands on, run `/astra crown washhouse` or `/astra highland barracks`.
+
+```powershell
+.\gradlew.bat --offline -Pcoppermine -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runGameTestServer
+.\gradlew.bat --offline -Pcoppermine -PcopperTests "-PastraOverlay=.local/edition2" -I gradle/astra-review.gradle runClient
+```
+
+Run `.\gradlew.bat --offline -Pcoppermine -PcopperTests -PastraSurvey -I gradle/astra-review.gradle runClient` for the separate survey profile. In its disposable Creative hub world named Astra Isles with commands on, use `/village_workshop_review view 0` for Sky or `/village_workshop_review view 1` for Ocean. Indices 2–5 visit open landforms, 6–7 visit more villages. These review commands are excluded from the release jar.
 
 The native island comparison exposed two issues a plot preview missed. Protecting a rectangular deck left broad empty corners, so the planner now places gardens only within unused ground after paths are reserved. The original birch and diorite village palette also stood out beside the workshops. Sky now retains oak plank walls and uses spruce trim and stone bricks. Allow distant chunks to load before comparing the same seed and camera position.
 

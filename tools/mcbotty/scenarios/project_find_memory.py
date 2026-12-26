@@ -188,15 +188,16 @@ def use_belt(session):
 
 
 def worn(session, report):
-    """Fit a Project Table and a Barrel Drawer to an off-hand belt at the placed table, swap it to the main hand with F,
+    """Fit a workshop socket, Project Table and Barrel Drawer to an off-hand belt at the placed table, swap it to the main hand with F,
     and open its workbench. Survival, as fitting consumes the parts."""
     for command in ("gamemode survival", "clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt",
-                    "item replace entity @s hotbar.0 with coppermine:project_table",
-                    "item replace entity @s hotbar.1 with coppermine:barrel_drawer", AIM):
+                    "item replace entity @s hotbar.0 with coppermine:foldstone_fitting",
+                    "item replace entity @s hotbar.1 with coppermine:project_table",
+                    "item replace entity @s hotbar.2 with coppermine:barrel_drawer", AIM):
         session.act("worn", "command", command)
         time.sleep(0.3)
     replies = []
-    for slot in (1, 2):
+    for slot in (1, 2, 3):
         session.act("worn", "key", f"key.hotbar.{slot}", "click")
         time.sleep(0.3)
         session.act("worn", "key", "key.sneak", "down")

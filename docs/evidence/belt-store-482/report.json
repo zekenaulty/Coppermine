@@ -1,0 +1,168 @@
+{
+ "fitting": [
+  "Coppermine  Fitted Project Table to your Work Belt.",
+  "Coppermine  Fitted Barrel Drawer to your Work Belt."
+ ],
+ "screen": "ProjectTableScreen",
+ "before": {
+  "slots": {
+   "37": [
+    "oak_log",
+    10
+   ],
+   "41": [
+    "oak_log",
+    3
+   ],
+   "45": [
+    "oak_log",
+    7
+   ],
+   "49": [
+    "birch_log",
+    5
+   ],
+   "57": [
+    "birch_log",
+    9
+   ],
+   "66": [
+    "oak_log",
+    6
+   ],
+   "68": [
+    "stone",
+    20
+   ],
+   "70": [
+    "birch_log",
+    2
+   ],
+   "72": [
+    "work_belt",
+    1
+   ]
+  },
+  "totals": {
+   "oak_log": 26,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "screen": "ProjectTableScreen"
+ },
+ "single": {
+  "slots": {
+   "41": [
+    "oak_log",
+    3
+   ],
+   "45": [
+    "oak_log",
+    7
+   ],
+   "49": [
+    "birch_log",
+    5
+   ],
+   "57": [
+    "birch_log",
+    9
+   ],
+   "66": [
+    "oak_log",
+    6
+   ],
+   "68": [
+    "stone",
+    20
+   ],
+   "70": [
+    "birch_log",
+    2
+   ],
+   "72": [
+    "work_belt",
+    1
+   ]
+  },
+  "totals": {
+   "oak_log": 16,
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "screen": "ProjectTableScreen"
+ },
+ "double": {
+  "slots": {
+   "49": [
+    "birch_log",
+    5
+   ],
+   "57": [
+    "birch_log",
+    9
+   ],
+   "68": [
+    "stone",
+    20
+   ],
+   "70": [
+    "birch_log",
+    2
+   ],
+   "72": [
+    "work_belt",
+    1
+   ]
+  },
+  "totals": {
+   "birch_log": 16,
+   "stone": 20,
+   "work_belt": 1
+  },
+  "screen": "ProjectTableScreen"
+ },
+ "picked_up": {
+  "slots": {
+   "49": [
+    "birch_log",
+    5
+   ],
+   "57": [
+    "birch_log",
+    9
+   ],
+   "70": [
+    "birch_log",
+    2
+   ],
+   "72": [
+    "work_belt",
+    1
+   ]
+  },
+  "totals": {
+   "birch_log": 16,
+   "work_belt": 1
+  },
+  "screen": "ProjectTableScreen"
+ },
+ "carried": {
+  "slots": {
+   "72": [
+    "work_belt",
+    1
+   ]
+  },
+  "totals": {
+   "work_belt": 1
+  },
+  "screen": "ProjectTableScreen"
+ },
+ "closed_inventory": {
+  "stone": 20,
+  "work_belt": 1
+ }
+}

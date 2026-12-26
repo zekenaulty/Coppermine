@@ -1,0 +1,142 @@
+Sealed cottage. Before observer.
+SETUP variant=before source_gzip_sha256=10279edcd17115c8bed6f69d6afe7428a9cf280a1b0931480f55f3631678a2d8 origin=12094075, -57, 12661604 size=47, 25, 48 rotation=none seed=0
+FLIGHT player_up in_order=6/6 contacts=3f peak_fall=0.000 peak_drop=0.000 safe=true
+FLIGHT player_down in_order=6/6 contacts=3f peak_fall=0.000 peak_drop=1.000 safe=true
+DUSK t=244 initial_work=306 day=13000
+TREAD resident_up row=1 support=27, 1, 22 xyz=(26.72,1.50,21.74)
+TREAD resident_up row=2 support=27, 2, 23 xyz=(27.71,2.50,22.82)
+TREAD resident_up row=3 support=27, 3, 24 xyz=(27.59,3.50,23.70)
+TREAD resident_up row=4 support=27, 4, 25 xyz=(27.51,4.50,24.78)
+TREAD resident_up row=5 support=27, 5, 26 xyz=(27.51,5.50,25.70)
+MORNING t=673 slept_since=573 day=26000
+TREAD resident_down row=3 support=27, 3, 24 xyz=(27.47,4.00,24.40)
+FLIGHT resident_up in_order=5/6 contacts=1f peak_fall=0.455 peak_drop=0.752 safe=false
+FLIGHT resident_down in_order=0/6 contacts=04 peak_fall=2.695 peak_drop=3.000 safe=false
+DESCENT peak_observed_fall=2.69 initial_hp=20.0 final_hp=20.0
+RESULT id=b4d5b516-a947-490c-ab48-e199b8f19b44 player=true initial_work=306 up=false sleep=573 wake=685 down=false second_work=1359
+All 1 required tests passed :)
+
+Upper rails alone. Failed lower descent.
+INPUT variant=after nbt_sha256=2c8d77ea99d42cd36916537509cf0626c8393c0c3c282a317b2dd4c18c048ae1
+SETUP variant=after source_gzip_sha256=c978045e87e868e292eacfe0c89522ddca59217769ed3e2b9f23e233fb1d7ad5 origin=10164026, -57, 8699264 size=47, 25, 48 rotation=none seed=0
+FLIGHT player_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_up peak_fall=0.000 peak_drop=0.000 safe=true
+FLIGHT player_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_down peak_fall=0.000 peak_drop=1.000 safe=true
+DUSK t=233 initial_work=300 day=13000
+MORNING t=3433 slept_since=3333 day=26000
+FLIGHT resident_up in_order=6/6 contacts=3f shortcut=true traversed=false
+FALL resident_up peak_fall=0.455 peak_drop=0.455 safe=true
+FLIGHT resident_down in_order=4/6 contacts=3c shortcut=true traversed=false
+FALL resident_down peak_fall=2.695 peak_drop=3.000 safe=false
+DESCENT wake_to_work_peak_fall=2.695
+HEALTH initial=20.0 minimum=20.0 final=20.0 unchanged=true
+RESULT id=d9837806-a264-48cc-b71e-5be64e185341 player=true initial_work=300 up=false sleep=3333 wake=3443 down=false second_work=4122
+cottageovernight failed at 10164036, -60, 8699274! resident_up missed a tread or cut the stairwell
+
+North-facing outer flight. Delayed sleep.
+INPUT variant=after nbt_sha256=a9e5ae1f7e03029114f14f76416c308ff16de76137b0456a305cf5eb4b6efc2d
+SETUP variant=after source_gzip_sha256=1269164564a7f75309fbbd7ac80541f5e3c32fdc6b76c202da969c6efd89abe8 origin=42351, -57, 7387880 size=47, 25, 48 rotation=none seed=0
+FLIGHT player_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_up peak_fall=0.000 peak_drop=0.000 safe=true
+FLIGHT player_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_down peak_fall=0.000 peak_drop=1.000 safe=true
+DUSK t=242 initial_work=301 day=13000
+MORNING t=4577 slept_since=4477 day=26000
+FLIGHT resident_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL resident_up peak_fall=0.455 peak_drop=0.752 safe=true
+FLIGHT resident_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL resident_down peak_fall=0.464 peak_drop=0.500 safe=true
+DESCENT wake_to_work_peak_fall=0.464
+HEALTH initial=20.0 minimum=20.0 final=20.0 unchanged=true
+RESULT id=9c4db2a3-ee47-4f3f-bc5a-eaf333b1d589 player=true initial_work=301 up=true sleep=4477 wake=4593 down=true second_work=6904
+All 1 required tests passed :)
+
+Near flight. Observer still followed later wandering.
+INPUT variant=after nbt_sha256=7f49f4c5036104a5b214f5edd1feb0f5930d48701efcf1c3aa58777806cc4e82
+SETUP variant=after source_gzip_sha256=4f5c03d083124ffb273f254b6d54fe7618f84a10ed9ef86e04adeec6a5dd800d origin=3111823, -57, 4598717 size=47, 25, 48 rotation=none seed=0
+FLIGHT player_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_up peak_fall=0.000 peak_drop=0.000 safe=true
+FLIGHT player_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_down peak_fall=0.000 peak_drop=1.000 safe=true
+DUSK t=828 initial_work=913 day=13000
+MORNING t=1091 slept_since=991 day=26000
+FLIGHT resident_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL resident_up peak_fall=0.455 peak_drop=0.752 safe=true
+FLIGHT resident_down in_order=6/6 contacts=3f shortcut=true traversed=false
+FALL resident_down peak_fall=0.464 peak_drop=0.500 safe=true
+DESCENT wake_to_work_peak_fall=0.464
+HEALTH initial=20.0 minimum=20.0 final=20.0 unchanged=true
+RESULT id=f9b35c09-5cf9-4224-8e30-96a8e0874d72 player=true initial_work=913 up=true sleep=991 wake=1094 down=false second_work=1827
+cottageovernight failed at 3111833, -60, 4598727! resident_down missed a tread or cut the stairwell
+
+Near flight repeat. Before explicit landing assertion.
+INPUT variant=after nbt_sha256=7f49f4c5036104a5b214f5edd1feb0f5930d48701efcf1c3aa58777806cc4e82
+SETUP variant=after source_gzip_sha256=4f5c03d083124ffb273f254b6d54fe7618f84a10ed9ef86e04adeec6a5dd800d origin=9618504, -57, 13501069 size=47, 25, 48 rotation=none seed=0
+FLIGHT player_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_up peak_fall=0.000 peak_drop=0.000 safe=true
+FLIGHT player_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_down peak_fall=0.000 peak_drop=1.000 safe=true
+DUSK t=277 initial_work=304 day=13000
+MORNING t=540 slept_since=440 day=26000
+FLIGHT resident_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL resident_up peak_fall=0.455 peak_drop=0.752 safe=true
+FLIGHT resident_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL resident_down peak_fall=0.464 peak_drop=0.500 safe=true
+DESCENT wake_to_work_peak_fall=0.464
+HEALTH initial=20.0 minimum=20.0 final=20.0 unchanged=true
+RESULT id=7bdc2863-4ac3-4293-b079-9bf2335199e8 player=true initial_work=304 up=true sleep=440 wake=554 down=true second_work=905
+All 1 required tests passed :)
+
+Near flight. Explicit exit support and work.
+INPUT variant=after nbt_sha256=7f49f4c5036104a5b214f5edd1feb0f5930d48701efcf1c3aa58777806cc4e82
+SETUP variant=after source_gzip_sha256=4f5c03d083124ffb273f254b6d54fe7618f84a10ed9ef86e04adeec6a5dd800d origin=-12576929, -57, 3747941 size=47, 25, 48 rotation=none seed=0
+LANDED player_up support=20, 6, 21 xyz=(20.50,7.00,21.90)
+LANDED player_down support=20, 0, 28 xyz=(20.50,1.00,28.50)
+FLIGHT player_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_up peak_fall=0.000 peak_drop=0.000 safe=true
+FLIGHT player_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL player_down peak_fall=0.000 peak_drop=1.000 safe=true
+DUSK t=220 initial_work=300 day=13000
+TREAD resident_up row=1 support=20, 1, 27 xyz=(20.56,1.50,28.13)
+TREAD resident_up row=2 support=20, 2, 26 xyz=(20.60,2.50,27.30)
+TREAD resident_up row=3 support=20, 3, 25 xyz=(20.52,3.50,26.22)
+TREAD resident_up row=4 support=20, 4, 24 xyz=(20.51,4.50,25.30)
+TREAD resident_up row=5 support=20, 5, 23 xyz=(20.51,5.50,24.22)
+TREAD resident_up row=6 support=20, 6, 22 xyz=(20.50,6.50,23.30)
+LANDED resident_up support=20, 6, 21 xyz=(20.50,7.00,21.89)
+MORNING t=491 slept_since=391 day=26000
+TREAD resident_down row=6 support=20, 6, 22 xyz=(20.41,7.00,22.07)
+TREAD resident_down row=5 support=20, 5, 23 xyz=(20.49,6.00,23.72)
+TREAD resident_down row=4 support=20, 4, 24 xyz=(20.49,5.00,24.68)
+TREAD resident_down row=3 support=20, 3, 25 xyz=(20.49,4.00,25.78)
+TREAD resident_down row=2 support=20, 2, 26 xyz=(20.50,3.00,26.75)
+TREAD resident_down row=1 support=20, 1, 27 xyz=(20.50,2.00,27.71)
+LANDED resident_down support=20, 0, 28 xyz=(20.32,1.00,28.52)
+FLIGHT resident_up in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL resident_up peak_fall=0.455 peak_drop=0.752 safe=true
+FLIGHT resident_down in_order=6/6 contacts=3f shortcut=false traversed=true
+FALL resident_down peak_fall=0.464 peak_drop=0.500 safe=true
+DESCENT wake_to_work_peak_fall=0.464
+HEALTH initial=20.0 minimum=20.0 final=20.0 unchanged=true
+RESULT id=06851145-6f6c-446e-af42-5177470f4a52 player=true initial_work=300 up=true sleep=391 wake=502 down=true second_work=1221
+All 1 required tests passed :)
+
+Before placements and fresh player round trips, grouped by lot and rotation.
+STAIRS606 before landfall/farmer ladderHeight=6
+STAIRS606 before astra/inn ladderHeight=21
+astra/barracks NONE=1 CLOCKWISE_90=1 CLOCKWISE_180=1 COUNTERCLOCKWISE_90=1 max_drop=0.5
+astra/gate NONE=1 CLOCKWISE_90=1 CLOCKWISE_180=1 COUNTERCLOCKWISE_90=1 max_drop=0.5
+astra/inn NONE=4 CLOCKWISE_90=4 CLOCKWISE_180=4 COUNTERCLOCKWISE_90=4 max_drop=0.5
+astra/mayor NONE=1 CLOCKWISE_90=1 CLOCKWISE_180=1 COUNTERCLOCKWISE_90=1 max_drop=0.5
+astra/ore_mill NONE=1 CLOCKWISE_90=1 CLOCKWISE_180=1 COUNTERCLOCKWISE_90=1 max_drop=0.5
+landfall/armorer NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/cartographer NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/farmer NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/fisherman NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/fletcher NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/librarian NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/mason NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/shepherd NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+landfall/toolsmith NONE=2 CLOCKWISE_90=2 CLOCKWISE_180=2 COUNTERCLOCKWISE_90=2 max_drop=0.5
+All 1 required tests passed :)

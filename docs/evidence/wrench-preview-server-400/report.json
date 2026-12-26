@@ -1,0 +1,2387 @@
+{
+ "summary": {
+  "clicks": 99,
+  "on_target": 99,
+  "colour_agrees_with_outcome": 99,
+  "ctrl_matches_wrench": true,
+  "kept_a_known_state": true
+ },
+ "clicks": [
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "top-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.8331699886719084,
+    -59.166573765388144,
+    12.0
+   ],
+   "hit_region": "top-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 283
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "top",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.16655503671461,
+    12.0
+   ],
+   "hit_region": "top",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 117
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "top-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.16682409826756278,
+    -59.166587725403964,
+    12.0
+   ],
+   "hit_region": "top-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 277
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.8331699998237754,
+    -59.49975051793676,
+    12.0
+   ],
+   "hit_region": "left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 192,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=east]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "centre",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.49987034373898,
+    12.0
+   ],
+   "hit_region": "centre",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 120,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.16682408144453353,
+    -59.49977041019269,
+    12.0
+   ],
+   "hit_region": "right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 193,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=west]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.8331699974646374,
+    -59.83303783343091,
+    12.0
+   ],
+   "hit_region": "bottom-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 159
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "bottom",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.83312114950337,
+    12.0
+   ],
+   "hit_region": "bottom",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 94
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.1668240977342385,
+    -59.83306358574812,
+    12.0
+   ],
+   "hit_region": "bottom-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 161
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "top-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.8333593006467765,
+    -59.0,
+    12.833651053871447
+   ],
+   "hit_region": "top-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 149,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=east]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "top",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.833427985038686
+   ],
+   "hit_region": "top",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 42
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "top-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.1666406993532235,
+    -59.0,
+    12.833618956328866
+   ],
+   "hit_region": "top-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 148,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=west]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.833338090394752,
+    -59.0,
+    12.500341312400288
+   ],
+   "hit_region": "left",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 101,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "centre",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.500291076415495
+   ],
+   "hit_region": "centre",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 102,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=east]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.166661909605248,
+    -59.0,
+    12.500309367752187
+   ],
+   "hit_region": "right",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 100,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.833357707309123,
+    -59.0,
+    12.166845210843018
+   ],
+   "hit_region": "bottom-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 209,
+    "amber": 7,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=west]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "bottom",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.166802760843415
+   ],
+   "hit_region": "bottom",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 70
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "top",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "up",
+   "hit": [
+    4.166642292690877,
+    -59.0,
+    12.16681323182544
+   ],
+   "hit_region": "bottom-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 207,
+    "amber": 5,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=east]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "top-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.833173653168528,
+    -57.0,
+    12.166624831980782
+   ],
+   "hit_region": "top-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 245,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=west]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "top",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.166686217499091
+   ],
+   "hit_region": "top",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 105
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "top-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.166826346831472,
+    -57.0,
+    12.166592859802455
+   ],
+   "hit_region": "top-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 243,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=east]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.83321326791237,
+    -57.0,
+    12.499945514149642
+   ],
+   "hit_region": "left",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 116,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "centre",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.500184089459655
+   ],
+   "hit_region": "centre",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 91,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=west]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.16678673208763,
+    -57.0,
+    12.499913497999934
+   ],
+   "hit_region": "right",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 117,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.833359977214647,
+    -57.0,
+    12.833583746343802
+   ],
+   "hit_region": "bottom-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 132,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=east]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "bottom",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.833606381146668
+   ],
+   "hit_region": "bottom",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 23
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "bottom",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "down",
+   "hit": [
+    8.166640022785353,
+    -57.0,
+    12.83355167131009
+   ],
+   "hit_region": "bottom-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 132,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=west]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "top-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.8331699886719084,
+    -59.166573765388144,
+    12.0
+   ],
+   "hit_region": "top-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 311,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "top",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.16655503671461,
+    12.0
+   ],
+   "hit_region": "top",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 123,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "top-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.16682409826756278,
+    -59.166587725403964,
+    12.0
+   ],
+   "hit_region": "top-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 311,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.8331699998237754,
+    -59.49975051793676,
+    12.0
+   ],
+   "hit_region": "left",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 152,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=y]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "centre",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.49987034373898,
+    12.0
+   ],
+   "hit_region": "centre",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 168,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.16682408144453353,
+    -59.49977041019269,
+    12.0
+   ],
+   "hit_region": "right",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 156,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=y]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.8331699974646374,
+    -59.83303783343091,
+    12.0
+   ],
+   "hit_region": "bottom-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 200,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "bottom",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.83312114950337,
+    12.0
+   ],
+   "hit_region": "bottom",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 97,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.1668240977342385,
+    -59.83306358574812,
+    12.0
+   ],
+   "hit_region": "bottom-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 203,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "top-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.8333593006467765,
+    -59.0,
+    12.833651053871447
+   ],
+   "hit_region": "top-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 145,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "top",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.833427985038686
+   ],
+   "hit_region": "top",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 40,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "top-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.1666406993532235,
+    -59.0,
+    12.833618956328866
+   ],
+   "hit_region": "top-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 143,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.833338090394752,
+    -59.0,
+    12.500341312400288
+   ],
+   "hit_region": "left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 123,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "centre",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.500291076415495
+   ],
+   "hit_region": "centre",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 109,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=y]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.166661909605248,
+    -59.0,
+    12.500309367752187
+   ],
+   "hit_region": "right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 122,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.833357707309123,
+    -59.0,
+    12.166845210843018
+   ],
+   "hit_region": "bottom-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 196,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "bottom",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.166802760843415
+   ],
+   "hit_region": "bottom",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 62,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "top",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "up",
+   "hit": [
+    4.166642292690877,
+    -59.0,
+    12.16681323182544
+   ],
+   "hit_region": "bottom-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 196,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "top-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.833173653168528,
+    -57.0,
+    12.166624831980782
+   ],
+   "hit_region": "top-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 244,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "top",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.166686217499091
+   ],
+   "hit_region": "top",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 96,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "top-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.166826346831472,
+    -57.0,
+    12.166592859802455
+   ],
+   "hit_region": "top-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 243,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.83321326791237,
+    -57.0,
+    12.499945514149642
+   ],
+   "hit_region": "left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 122,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "centre",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.500184089459655
+   ],
+   "hit_region": "centre",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 86,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=y]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.16678673208763,
+    -57.0,
+    12.499913497999934
+   ],
+   "hit_region": "right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 119,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.833359977214647,
+    -57.0,
+    12.833583746343802
+   ],
+   "hit_region": "bottom-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 132,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "bottom",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.833606381146668
+   ],
+   "hit_region": "bottom",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 25,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "log",
+   "face": "bottom",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "down",
+   "hit": [
+    8.166640022785353,
+    -57.0,
+    12.83355167131009
+   ],
+   "hit_region": "bottom-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 133,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "top-left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.8331699886719084,
+    -59.166573765388144,
+    12.0
+   ],
+   "hit_region": "top-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 349,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=east,half=top]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "top",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.16655503671461,
+    12.0
+   ],
+   "hit_region": "top",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 127,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=top]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "top-right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.16682409826756278,
+    -59.166587725403964,
+    12.0
+   ],
+   "hit_region": "top-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 347,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=west,half=top]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.8331699998237754,
+    -59.49975051793676,
+    12.0
+   ],
+   "hit_region": "left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 194,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=east,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "centre",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.49987034373898,
+    12.0
+   ],
+   "hit_region": "centre",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 185
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.16682408144453353,
+    -59.49977041019269,
+    12.0
+   ],
+   "hit_region": "right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 195,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=west,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.8331699974646374,
+    -59.83303783343091,
+    12.0
+   ],
+   "hit_region": "bottom-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 214,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=west,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "bottom",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.83312114950337,
+    12.0
+   ],
+   "hit_region": "bottom",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 104,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=south,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "side",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "north",
+   "hit": [
+    0.1668240977342385,
+    -59.83306358574812,
+    12.0
+   ],
+   "hit_region": "bottom-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 213,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=east,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "top-left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.833347766879957,
+    -59.5,
+    12.940158363021922
+   ],
+   "hit_region": "top-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 119
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "top",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.5,
+    12.940417129853678
+   ],
+   "hit_region": "top",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 64,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=top]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "top-right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.166652233120043,
+    -59.5,
+    12.9401264711159
+   ],
+   "hit_region": "top-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 119
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.833261706284044,
+    -59.0,
+    12.420228904014154
+   ],
+   "hit_region": "left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 115
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "centre",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.42030772914756
+   ],
+   "hit_region": "centre",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 124,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=east,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.166738293715956,
+    -59.0,
+    12.420197013900822
+   ],
+   "hit_region": "right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 114
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.833357707309123,
+    -59.0,
+    12.166845210843018
+   ],
+   "hit_region": "bottom-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 195
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "bottom",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.5,
+    -59.0,
+    12.166802760843415
+   ],
+   "hit_region": "bottom",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 86,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=south,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "top",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "up",
+   "hit": [
+    4.166642292690877,
+    -59.0,
+    12.16681323182544
+   ],
+   "hit_region": "bottom-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 195
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "top-left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.833173653168528,
+    -57.0,
+    12.166624831980782
+   ],
+   "hit_region": "top-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 257
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "top",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.166686217499091
+   ],
+   "hit_region": "top",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 101,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=top]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "top-right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.166826346831472,
+    -57.0,
+    12.166592859802455
+   ],
+   "hit_region": "top-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 259
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.83321326791237,
+    -57.0,
+    12.499945514149642
+   ],
+   "hit_region": "left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 131
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "centre",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.500184089459655
+   ],
+   "hit_region": "centre",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 89,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=west,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.16678673208763,
+    -57.0,
+    12.499913497999934
+   ],
+   "hit_region": "right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 131
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.833359977214647,
+    -57.0,
+    12.833583746343802
+   ],
+   "hit_region": "bottom-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 133
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "bottom",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.5,
+    -57.0,
+    12.833606381146668
+   ],
+   "hit_region": "bottom",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 26,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=south,half=bottom]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "stairs",
+   "face": "bottom",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:oak_stairs",
+   "hit_face": "down",
+   "hit": [
+    8.166640022785353,
+    -57.0,
+    12.83355167131009
+   ],
+   "hit_region": "bottom-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 133
+   },
+   "before": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "after": "minecraft:oak_stairs[facing=north,half=bottom]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": false
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "top-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.8331699886719084,
+    -59.166573765388144,
+    12.0
+   ],
+   "hit_region": "top-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 283
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "top",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.16655503671461,
+    12.0
+   ],
+   "hit_region": "top",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 117
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "top-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.16682409826756278,
+    -59.166587725403964,
+    12.0
+   ],
+   "hit_region": "top-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 277
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.8331699998237754,
+    -59.49975051793676,
+    12.0
+   ],
+   "hit_region": "left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 192,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=east]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "centre",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.49987034373898,
+    12.0
+   ],
+   "hit_region": "centre",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 120,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.16682408144453353,
+    -59.49977041019269,
+    12.0
+   ],
+   "hit_region": "right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 193,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=west]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.8331699974646374,
+    -59.83303783343091,
+    12.0
+   ],
+   "hit_region": "bottom-left",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 159
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "bottom",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.83312114950337,
+    12.0
+   ],
+   "hit_region": "bottom",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 94
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "furnace",
+   "face": "side",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:furnace",
+   "hit_face": "north",
+   "hit": [
+    0.1668240977342385,
+    -59.83306358574812,
+    12.0
+   ],
+   "hit_region": "bottom-right",
+   "preview": "red",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 0,
+    "red": 161
+   },
+   "before": "minecraft:furnace[facing=north]",
+   "after": "minecraft:furnace[facing=north]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "top-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.8331699886719084,
+    -59.166573765388144,
+    12.0
+   ],
+   "hit_region": "top-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 311,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "top",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.16655503671461,
+    12.0
+   ],
+   "hit_region": "top",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 123,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "top-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.16682409826756278,
+    -59.166587725403964,
+    12.0
+   ],
+   "hit_region": "top-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 311,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.8331699998237754,
+    -59.49975051793676,
+    12.0
+   ],
+   "hit_region": "left",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 152,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=y]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "centre",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.49987034373898,
+    12.0
+   ],
+   "hit_region": "centre",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 168,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.16682408144453353,
+    -59.49977041019269,
+    12.0
+   ],
+   "hit_region": "right",
+   "preview": "amber",
+   "preview_pixels": {
+    "green": 0,
+    "amber": 156,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=y]",
+   "turned": false,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "bottom-left",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.8331699974646374,
+    -59.83303783343091,
+    12.0
+   ],
+   "hit_region": "bottom-left",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 200,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "bottom",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.5,
+    -59.83312114950337,
+    12.0
+   ],
+   "hit_region": "bottom",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 97,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=z]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  },
+  {
+   "block": "log",
+   "face": "side",
+   "aimed": "bottom-right",
+   "hit_block": "minecraft:oak_log",
+   "hit_face": "north",
+   "hit": [
+    0.1668240977342385,
+    -59.83306358574812,
+    12.0
+   ],
+   "hit_region": "bottom-right",
+   "preview": "green",
+   "preview_pixels": {
+    "green": 203,
+    "amber": 0,
+    "red": 0
+   },
+   "before": "minecraft:oak_log[axis=y]",
+   "after": "minecraft:oak_log[axis=x]",
+   "turned": true,
+   "agrees": true,
+   "ctrl": true
+  }
+ ]
+}

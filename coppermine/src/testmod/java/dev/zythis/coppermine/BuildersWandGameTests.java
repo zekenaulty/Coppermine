@@ -132,6 +132,7 @@ public final class BuildersWandGameTests {
         var wand = p.getMainHandItem();
         for (int x = 2; x <= 4; x++) for (int z = 2; z <= 4; z++) h.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
         var belt = belt(h, p, ItemStack.EMPTY);
+        BeltWorkshopGameTests.socket(belt);
         BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), p);
         var planks = new ItemStack(Items.OAK_PLANKS);
         h.assertTrue(BeltWorkshop.live(p, belt).table().setReserveStacks(planks, 1), "the belt table refused a reserve");
@@ -639,6 +640,43 @@ public final class BuildersWandGameTests {
         anvil.getSlot(1).set(new ItemStack(Items.IRON_INGOT, 2));
         anvil.createResult();
         h.assertTrue(anvil.getSlot(2).getItem().isEmpty(), "iron ingots repaired the wand");
+        h.succeed();
+    }
+
+    /** The preview's quiet question gets the same answer as a click: another team's claim refuses, the owner's own doesn't. */
+    @GameTest(template = "test_room", batch = "wand_claims", timeoutTicks = 40)
+    public static void thePreviewKnowsWhichSpotsAClaimRefuses(GameTestHelper h) {
+        var stranger = builder(h);
+        var owner = builder(h);
+        CommissionRewardGameTests.login(stranger);
+        CommissionRewardGameTests.login(owner);
+        var level = h.getLevel();
+        var hand = InteractionHand.MAIN_HAND;
+        var at = h.absolutePos(new BlockPos(3, 2, 3));
+        var far = at.above(BuildersWand.ASK_RANGE + 8);
+        var spots = java.util.List.of(at, at.above(), far);
+        h.assertTrue(BuildersWand.refused(stranger, hand, spots) == 0b100, "open ground was refused, or a spot out of range was not");
+
+        var manager = dev.ftb.mods.ftbchunks.api.FTBChunksAPI.api().getManager();
+        var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+        var chunk = new dev.ftb.mods.ftblibrary.math.ChunkDimPos(level, at);
+        try {
+            h.assertTrue(manager.getOrCreateData(owner).claim(source, chunk, false).isSuccess(), "the owner could not claim the chunk");
+            h.assertTrue(BuildersWand.refused(stranger, hand, spots) == 0b111, "a stranger's preview ignores the claim");
+            h.assertTrue(BuildersWand.refused(owner, hand, spots) == 0b100, "the owner's preview is refused in their own claim");
+            for (var p : java.util.List.of(stranger, owner)) h.assertTrue(IntegrationContent.mightModify(p, at, hand) == IntegrationContent.mayModify(p, at, hand),
+                "the preview and a click disagree about the claim");
+            manager.setBypassProtection(stranger.getUUID(), true);
+            h.assertTrue(BuildersWand.refused(stranger, hand, spots) == 0b100 && IntegrationContent.mayModify(stranger, at, hand),
+                "the preview ignores an operator's claim bypass");
+        } finally {
+            manager.setBypassProtection(stranger.getUUID(), false);
+            var claim = manager.getChunk(chunk);
+            if (claim != null) claim.unclaim(source, true);
+        }
+        h.assertTrue(BuildersWand.refused(stranger, hand, spots) == 0b100, "a released claim still refuses");
+        stranger.setGameMode(GameType.ADVENTURE);
+        h.assertTrue(BuildersWand.refused(stranger, hand, spots) == 0b111, "an adventure-mode player's preview shows spots");
         h.succeed();
     }
 }

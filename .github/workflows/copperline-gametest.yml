@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # Includes the PR merge commit's base for append-only checks.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,8 +35,10 @@ jobs:
           PYTHONPATH=scripts python -m unittest profile_costs_test shop_pricing_test materials_shop_test quests_test coppermine_release_test publish_builds_test production_benchmark_test storage_finish_textures_test
           python scripts/quests.py check
           python scripts/agent_skills.py check
+          PYTHONPATH=scripts python -m unittest agent_skills_test work_learning_test
           python -m unittest discover -s art-and-assets -p convert_pack_test.py
           python -m unittest discover -s tools/mcbotty -p "*_test.py"
+          python tools/mcbotty/scenario_index.py
       - name: Run required headless tests
         shell: bash
         run: |
@@ -42,6 +46,35 @@ jobs:
           chmod +x gradlew
           ./gradlew -Pcoppermine -PcopperTests runGameTestServer --console=plain 2>&1 | tee gametest-ci.log
           python scripts/check_gametest_log.py gametest-ci.log
+          python scripts/production_benchmark.py report gametest-ci.log
+      # Reuse the exact client resources prepared by the headless build.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision the locked authoring environment
+        run: |
+          python -m venv "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install --only-binary=:all: --require-hashes -r scripts/underworks/requirements-ci.txt
+      - name: Verify offline authoring and preserved catalogs
+        env:
+          COPPERMINE_OFFLINE: '1'
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          args=()
+          if [ -n "$BASE" ]; then args+=(--base "$BASE"); fi
+          "$RUNNER_TEMP/studio/bin/python" scripts/verify_authoring.py "${args[@]}"
+      - name: Compile the isolated studio and check draft staging
+        env:
+          COPPERMINE_OFFLINE: '1'
+        run: |
+          draft="$RUNNER_TEMP/studio-draft"
+          "$RUNNER_TEMP/studio/bin/python" scripts/author_content.py replay room --out "$draft"
+          packs=("$draft"/*.zip)
+          test "${#packs[@]}" = 1
+          ./gradlew --offline --console=plain -Pcoppermine -PcopperTests -I gradle/dungeon-studio.gradle \
+            "-PstudioPack=${packs[0]}" compileJava processResources
+          staged=runs/underworks-studio-build/resources/main/data/coppermine/structure/underworks_drafts/v1
+          cmp "$draft/room.nbt" "$staged/$(basename "${packs[0]}" .zip).nbt"
       - name: Retain verification logs
         if: always()
         uses: actions/upload-artifact@v4

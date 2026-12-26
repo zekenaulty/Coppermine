@@ -42,7 +42,9 @@ See the [in-game cavern and stair walkthrough](evidence/underworks/caverns.md) f
 
 ## Take an arena contract
 
-Set the Survey Compass to **Vaults** and explore fresh Underworks courts. Six halls share the pool with equal weight. Two have a villager waiting just inside the entrance. Use the steward to hear the offer. Sneak-use the steward to accept for the crew. You can walk the floor, check the cover and leave before signing. The entrance stays open throughout the fight.
+Set the Survey Compass to **Vaults** and explore fresh Underworks courts. About half draw from the [eight library halls](../coppermine/src/main/resources/data/coppermine/underworks_library/v1/rooms.json). The rest draw equally from [six original courts](../coppermine/src/main/resources/data/coppermine/worldgen/template_pool/expedition/v1/underworks_courts.json), including the two arenas below. Partly explored cells keep their earlier selection. A bearing points toward a court of any kind.
+
+In either arena a villager waits just inside the entrance. Use the steward to hear the offer. Sneak-use the steward to accept for the crew. You can walk the floor, check the cover and leave before signing. The entrance stays open throughout the fight.
 
 | Arena | Fight | Champion's share |
 | --- | --- | --- |
@@ -91,7 +93,7 @@ These are data-authored uses of a common encounter runtime. Their controls and g
 
 ### Difficulty and conquered rooms
 
-The world respects the server's real Minecraft difficulty. Peaceful does not spawn hostile guardians: solve the mechanism and explicitly use a compass on the seal to finish the silent vault. No part of the encounter changes the server's global difficulty.
+The world respects the server's Minecraft difficulty. On Peaceful, solve the mechanism without fighting guardians. In [Tide Pump, Relay Archive and Lost Foundry](expedition-settlements.md#at-a-ruin), use a compass on the iron bars beneath the high lamp. In the two arenas, show the steward a compass. Once the bars open, use the seal to reveal the barrel. Elsewhere, use a compass on the seal itself. In library halls, look for a viewing slit beside the gate.
 
 The Hold's safe footprint and authored vault courts suppress ordinary ambient monster spawns so they do not obscure the authored challenge. Natural hostile spawning remains available elsewhere in the Underworks under normal Minecraft rules. An uncleared vault can still summon its own finite guardians on a hostile difficulty.
 

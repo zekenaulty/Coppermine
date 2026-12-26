@@ -34,6 +34,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     private dev.zythis.coppermine.ItemFilters.Rules sentRules;
     private FilterOverlay filterPanel;
     private Button filterButton;
+    private BeltChargerPanel charger;
 
     public BeltScreen(BeltMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -56,7 +57,10 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         initTransferDock();
         railX = leftPos - StationNavigation.WIDTH - StationNavigation.GAP;
         capabilities=StationNavigation.forStation(railX,topPos,this::addRenderableWidget,
-            ()->menu.getCarried().isEmpty(),menu.navigation(),this::send);
+            ()->menu.getCarried().isEmpty(),menu.navigation(), action -> {
+                charger.setOpen(false);
+                send(action);
+            });
         previous = button(Component.literal("‹"), 8, 18, 16, 0,
             label("previous_help", "Previous storage page. You can also scroll over the supplies."));
         next = button(Component.literal("›"), 51, 18, 16, 1,
@@ -81,12 +85,15 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         filterPanel = new FilterOverlay(leftPos + 4, topPos + 20, filters, this::pageStock, this::addRenderableWidget,
             this::sendRules, menu::hiddenByFilters, () -> menu.coverSupplies(false));
         menu.coverSupplies(false);
+        boolean charging = charger != null && charger.open();
+        charger = new BeltChargerPanel(menu, leftPos, topPos, this::addRenderableWidget, this::send);
+        charger.setOpen(charging);
         sentRules = dev.zythis.coppermine.ItemFilters.Rules.NONE; // what a fresh menu starts with
         sendRules();
         if (reopen) openFilters();
         addScrollbar(new PageScrollbar(leftPos + 171, topPos + 37, 54, menu::pages, menu::pageIndex,
             page -> send(BeltMenu.SELECT_PAGE + page), () -> menu.getCarried().isEmpty(),
-            () -> menu.showingSupplies() && !filterPanel.open()));
+            () -> menu.showingSupplies() && !filterPanel.open() && !charger.open()));
         sync();
     }
 
@@ -99,7 +106,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         net.neoforged.neoforge.network.PacketDistributor.sendToServer(new BeltMenu.ViewPayload(menu.containerId, rules));
     }
     private void openFilters() {
-        if (!menu.showingSupplies() || filterPanel.open()) return;
+        if (!menu.showingSupplies() || filterPanel.open() || charger.open()) return;
         menu.coverSupplies(true);
         filterPanel.show();
     }
@@ -110,9 +117,16 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     }
     @Override public void removed() {
         menu.coverSupplies(false);
+        menu.coverCharger(false);
         super.removed();
     }
+    @Override public boolean mouseClicked(double x, double y, int button) {
+        // Cursor and overlay changes can arrive between two presses in the same frame.
+        sync();
+        return super.mouseClicked(x, y, button);
+    }
     @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (charger.open() && key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) { charger.setOpen(false); return true; }
         if (filterPanel.open() && key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) { filterPanel.close(); return true; }
         return super.keyPressed(key, scan, mods);
     }
@@ -123,7 +137,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     /** Pack this belt's groups from the first page in the shared Project Table order. */
     void sortBelt() {
-        if (menu.showingSupplies() && menu.getCarried().isEmpty() && menu.pages() > 0)
+        if (!charger.open() && menu.showingSupplies() && menu.getCarried().isEmpty() && menu.pages() > 0)
             send(BeltMenu.SORT_BY_ID + ProjectTableScreen.sortMode());
     }
 
@@ -139,13 +153,14 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         boolean editing = !menu.showingSupplies();
         boolean emptyCursor = menu.getCarried().isEmpty();
         if (editing) filterPanel.close();
-        boolean covered = filterPanel.open();
+        charger.sync(filterPanel.open());
+        boolean covered = filterPanel.open() || charger.open();
         previous.visible = next.visible = sort.visible = !editing && !covered;
         filterButton.visible = !editing && !covered;
         filterButton.active = emptyCursor && menu.pages() > 0;
         sort.active = emptyCursor && menu.pages() > 0;
         sort.setTooltip(Tooltip.create(Component.empty().append(ProjectTableScreen.sortModeTooltip())
-            .append("\n").append(label("sort_help", "Shift-click to change the order. R over the supplies also sorts."))));
+            .append("\n").append(label("sort_help", "Shift-click to change the order. Middle-click over the supplies also sorts."))));
         previous.active = emptyCursor && menu.pageIndex() > 0;
         next.active = emptyCursor && menu.pageIndex() + 1 < menu.pages();
         pickup.visible=(menu.showingSupplies()||menu.radius()>0)&&!covered;
@@ -159,16 +174,17 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             pickup.setTooltip(Tooltip.create(menu.radius() == 0
                 ? label("install_magnet_help", "Add a Belt Magnet in the Project Table's Equipment view to collect nearby drops.")
                 : Component.empty().append(menu.pickup() ? label("magnet_is_on", "Magnet on: collecting drops within %s blocks.", menu.radius())
-                    : label("magnet_is_off", "Magnet off.")).append("\n")
+                    : label("magnet_is_off", "Magnet off.")).append(" ")
+                    .append(menu.pickup() ? label("magnet_stop", "Click to turn it off.") : label("magnet_start", "Click to turn it on.")).append("\n")
                     .append(label("magnet_help", "Toggle nearby pickup within %s blocks. Your collection filter still applies.", menu.radius()))));
         }
-        mode.visible = editing && menu.radius()>0;
+        mode.visible = editing && menu.radius()>0 && !covered;
         mode.setMessage(switch (menu.filterMode()) {
             case 1 -> label("allow", "Allow list");
             case 2 -> label("block", "Block list");
             default -> label("all", "All items");
         });
-        run.visible = fluids.visible = menu.hasRefinery();
+        run.visible = fluids.visible = menu.hasRefinery() && !covered;
         run.active = run.visible && emptyCursor;
         var carried = menu.getCarried();
         fluids.active = fluids.visible && (carried.is(Items.BUCKET) || carried.is(Items.WATER_BUCKET) || carried.is(Items.LAVA_BUCKET));
@@ -196,7 +212,8 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     @Override protected boolean overStationControls(double x, double y) {
         // Disabled choices, returned buckets and the personal section share one complete gesture.
-        return super.overStationControls(x, y) || controlAt(x, y) != null || overRail(x, y);
+        return super.overStationControls(x, y) || controlAt(x, y) != null || overRail(x, y)
+                || charger != null && charger.contains(x, y);
     }
 
     @Override protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {
@@ -205,7 +222,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
         boolean over = x >= leftPos + 6 && x < leftPos + 170 && y >= topPos + 18 && y < topPos + 93;
-        if (!over || filterPanel.open() || !menu.showingSupplies() || menu.pages() < 2 || !menu.getCarried().isEmpty()
+        if (!over || filterPanel.open() || charger.open() || !menu.showingSupplies() || menu.pages() < 2 || !menu.getCarried().isEmpty()
                 || hasShiftDown() || hasControlDown() || hasAltDown() || dy == 0 || Math.abs(dx) > Math.abs(dy)) {
             wheelRest = 0;
             return super.mouseScrolled(x, y, dx, dy);
@@ -229,6 +246,10 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
             if (menu.editingFilters()) result.add(label("sample_help", "Filter sample · right-click to clear").copy().withStyle(ChatFormatting.GOLD));
             else result.add(label("stored", "%s stored", String.format(java.util.Locale.ROOT, "%,d", menu.count(hoveredSlot.index))).copy()
                 .withStyle(ChatFormatting.AQUA));
+        } else if (hoveredSlot != null && menu.beltPlayerSlot(hoveredSlot.index)) {
+            if (hasShiftDown()) result.addAll(storeHints());
+            else result.add(Component.translatableWithFallback("gui.coppermine.project_table.hint.more", "Hold Shift for shortcuts")
+                .withStyle(ChatFormatting.DARK_GRAY));
         }
         return result;
     }
@@ -255,7 +276,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         sync();
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
-        if (isHovering(menu.hasWorkbench()?6:86, 94, menu.hasWorkbench()?164:82, 10, mouseX, mouseY))
+        if (!charger.open() && isHovering(menu.hasWorkbench()?6:86, 94, menu.hasWorkbench()?164:82, 10, mouseX, mouseY))
             graphics.renderTooltip(font, footer(), mouseX, mouseY);
 
     }
@@ -264,21 +285,27 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
         if(menu.hasRefinery())return label("reservoirs","Water %s / Lava %s mB",menu.water(),menu.lava());
         if(menu.editingFilters())return label("filter_hint", "Sample: set · Right-click: clear");
         if(menu.pages()==0)return label("drawer_hint", "Fit a Barrel Drawer.");
-        return label("storage_hint", "Left: stack · Right: one");
+        return label("storage_hint", "Left: stack · Right: half");
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         stationFrame(graphics, StationArt.DRAWER);
         capabilities.render(graphics, font);
         renderTransferDock(graphics);
-        StationUi.panel(graphics, leftPos + 5, topPos + 17, 174, 18);
-        graphics.fill(leftPos + 5, topPos + 35, leftPos + 179, topPos + 93, 0xffc6bea6);
-        graphics.fill(leftPos + 5, topPos + 197, leftPos + 179, topPos + 198, 0xffb5ac95);
+        if (!charger.open()) {
+            StationUi.panel(graphics, leftPos + 5, topPos + 17, 174, 18);
+            StationUi.paper(graphics, leftPos + 5, topPos + 35, 174, 58);
+        }
+        StationUi.rule(graphics, leftPos + 5, topPos + 197, 174, 1);
         for (var slot : menu.slots) {
             if (!slot.isActive() || isStationInventorySlot(slot) || slot.index == menu.transferDock().slotIndex()) continue;
             int x = leftPos + slot.x, y = topPos + slot.y;
             if (slot.index < BeltMenu.GROUPS && menu.editingFilters()) StationUi.ghostSlot(graphics, x, y);
             else StationUi.slot(graphics, x, y, slot.index >= BeltMenu.GROUPS || menu.pages() > 0);
+        }
+        if (charger.open()) {
+            charger.render(graphics, font);
+            return;
         }
         if(!menu.showingSupplies()&&menu.radius()==0){
             StationUi.line(graphics,font,label("no_magnet","No magnet"),leftPos+12,topPos+44,152,StationUi.INK);
@@ -289,8 +316,12 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (charger.open()) {
+            StationUi.line(graphics, font, label("charger.heading", "Belt charger"), 8, 6, 106, StationUi.INK);
+            return;
+        }
         StationUi.line(graphics, font, menu.hasWorkbench()?label("controls","Belt controls"):menu.editingFilters()?label("collection_filters", "Collection filters"):title,
-            8, 6, 160, StationUi.INK);
+            8, 6, menu.hasCharger() ? 106 : 160, StationUi.INK);
         if(menu.hasWorkbench())StationUi.line(graphics,font,footer(),8,94,160,StationUi.MUTED);
         else {
             graphics.drawString(font,"→",49,107,StationUi.INK,false);

@@ -30,7 +30,10 @@ public final class HubBuilder {
     private final ServerLevel level;
     private final BlockPos origin;
     private HubBuilder(ServerLevel level,BlockPos origin){this.level=level;this.origin=origin.immutable();}
-    private void set(int x,int y,int z,BlockState state){level.setBlock(origin.offset(x,y,z),state,Block.UPDATE_CLIENTS);}
+    private void set(int x,int y,int z,BlockState state){
+        var pos=origin.offset(x,y,z);
+        level.setBlock(pos,BlockConnections.inPlace(level,pos,state),Block.UPDATE_CLIENTS);
+    }
     private void put(int x,int y,int z,Block block){set(x,y,z,block.defaultBlockState());}
     private void at(BlockPos pos,BlockState state){set(pos.getX(),pos.getY(),pos.getZ(),state);}
     public static BlockPos build(ServerLevel level,BlockPos origin){

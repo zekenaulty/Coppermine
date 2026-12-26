@@ -12,7 +12,8 @@
       "icon": "coppermine:dungeon_gate",
       "x": -4,
       "y": 0,
-      "tasks": [{"type": "advancement", "value": "coppermine:underworks/hold"}],
+      "glance": {"benefit": "The Hold is a safe base to come back to between expeditions."},
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/hold", "title": "Reach your team’s Dungeon Hold"}],
       "facts": ["coppermine:underworks/hold"],
       "journal": "The Dungeon Gate brought me to our claimed Hold. Its light marks the start of the route, and its gate leads back out.",
       "text": [
@@ -30,7 +31,8 @@
       "y": 2,
       "optional": true,
       "requires": ["underworks.hold"],
-      "tasks": [{"type": "advancement", "value": "coppermine:underworks/return_hold"}],
+      "glance": {"benefit": "A Hearthstone brings you back to the Hold, even from another dimension."},
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/return_hold", "title": "Return to the Hold with a Hearthstone"}],
       "facts": ["coppermine:underworks/return_hold"],
       "journal": "My Hearthstone brought me back to our Dungeon Hold. It returns to that claimed base, and the Hold's gate is the way back out.",
       "text": [
@@ -48,7 +50,8 @@
       "y": -2,
       "optional": true,
       "requires": ["underworks.hold"],
-      "tasks": [{"type": "advancement", "value": "coppermine:underworks/bearing"}],
+      "glance": {"benefit": "A bearing points you to the nearest vault instead of a blind search."},
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/bearing", "title": "Take a vault bearing with a Survey Compass"}],
       "facts": ["coppermine:underworks/bearing"],
       "journal": "The Survey Compass can point toward a vault court on my current Underworks deck. Its bearing is a direction to investigate; the passages are mine to navigate.",
       "text": [
@@ -65,7 +68,8 @@
       "x": -1,
       "y": 0,
       "requires": ["underworks.hold"],
-      "tasks": [{"type": "advancement", "value": "coppermine:underworks/entered"}],
+      "glance": {"benefit": "Vaults hold the caches and the hardest fights in the Underworks."},
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/entered", "title": "Enter a vault encounter"}],
       "facts": ["coppermine:underworks/entered"],
       "journal": "I crossed into a guarded vault. Its name belongs in the field notes now; the compass bearing alone could not tell me what waited inside.",
       "text": [
@@ -83,7 +87,8 @@
       "x": 2,
       "y": 0,
       "requires": ["underworks.entered"],
-      "tasks": [{"type": "advancement", "value": "coppermine:underworks/signal"}],
+      "glance": {"benefit": "The encounter can’t finish until its mechanism is solved."},
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/signal", "title": "Solve a vault’s mechanism"}],
       "facts": ["coppermine:underworks/signal"],
       "journal": "The vault's mechanism answered. I saw its working signal, and that solved state belongs in the field notes.",
       "text": [
@@ -100,7 +105,8 @@
       "x": 5,
       "y": 0,
       "requires": ["underworks.signal"],
-      "tasks": [{"type": "advancement", "value": "coppermine:underworks/conquered"}],
+      "glance": {"gains": ["The vault’s own cache, opened with its seal."], "benefit": "A finished vault opens its cache and stays clear."},
+      "tasks": [{"type": "advancement", "value": "coppermine:underworks/conquered", "title": "Finish a vault encounter"}],
       "facts": ["coppermine:underworks/conquered"],
       "journal": "The vault is conquered. Its guardians remain defeated, its cache niche is open, and our crew can collect its spoils.",
       "text": [

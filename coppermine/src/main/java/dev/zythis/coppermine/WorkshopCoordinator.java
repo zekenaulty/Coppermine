@@ -293,7 +293,8 @@ public final class WorkshopCoordinator {
         var list = new ArrayList<WorkerView>();
         for(var w:attached(ws)) {
             var job=w.stationJob(); String status=w.dispatchAvailability();
-            if(job!=null || !status.equals("Ready"))status+= " · "+w.reportAction();
+            String action=w.reportAction();
+            if((job!=null || !status.equals("Ready")) && !status.equals(action))status+= " · "+action;
             list.add(new WorkerView(w.getBlockPos(),w.getName().getString(),w.workerRole(),status,
                 job!=null && job.station.equals(stationId)?job.orderId:0));
         }

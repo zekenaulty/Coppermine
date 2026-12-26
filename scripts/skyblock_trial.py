@@ -26,10 +26,12 @@ GENERATOR = {"biome":"minecraft:plains","features":False,"lakes":False,
 
 
 def stage(pack, run):
-    pinned = json.loads((ROOT/"coppermine/mods.lock.json").read_text())["mods"]
+    lock = json.loads((ROOT/"coppermine/mods.lock.json").read_text())
+    # A server runs without the client's renderers and shader packs (#521).
+    pinned = [r for r in lock["mods"] if r.get("side")!="client"]
     with zipfile.ZipFile(pack) as z:
         m=json.loads(z.read("manifest.json"))
-        assert {(r["projectID"],r["fileID"]) for r in m["files"]}=={(r["projectID"],r["fileID"]) for r in pinned}
+        assert {(r["projectID"],r["fileID"]) for r in m["files"]}=={(r["projectID"],r["fileID"]) for r in lock["mods"]+lock["shaderpacks"]}
         for n in z.namelist():
             if not n.startswith("overrides/") or n.endswith("/"):continue
             rel=PurePosixPath(n).relative_to("overrides")
@@ -164,8 +166,11 @@ def archive(world,out):
 def test(s):
     # All mutations stay in the separate rehearsal instance; the distributed island keeps its initial trench and unused lava bucket.
     s.cmds(["forceload add -16 -16 15 15","forceload add 96 -16 111 15","forceload add 192 80 207 111","forceload add 160 160"])
-    for cond in ["if block -5 81 -2 oak_log","if block -6 80 3 water[level=0]","if block -4 81 4 wheat[age=7]",
-                 "if block 2 80 1 water[level=0]","if block 3 80 1 water","if block 4 80 1 air","if block 103 81 0 oak_sign",
+    # Four mature plants supply the first Fiber Mesh. Save the lone kelp for propagation before drying it.
+    for x,z in [(-4,4),(-4,3),(-5,5),(-6,5)]:s.check(f"if block {x} 81 {z} wheat[age=7]")
+    for cond in ["if block -5 81 -2 oak_log","if block -6 80 3 water[level=0]",
+                 "if block 2 80 1 water[level=0]","if block 3 80 1 water[level=1]","if block 4 80 1 air","if block 103 81 0 oak_sign",
+                 'if items block -1 81 -4 container.3 minecraft:kelp',
                  'if items block -1 81 -4 container.0 minecraft:lava_bucket','if items block -1 81 -4 container.1 minecraft:oak_sapling',
                  'if items block -1 81 -4 container.2 minecraft:wheat_seeds','if items block -1 81 -4 container.5 minecraft:written_book',
                  "if block 160 -64 160 air","if block 160 64 160 air"]:s.check(cond)

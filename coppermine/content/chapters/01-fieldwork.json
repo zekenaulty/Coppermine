@@ -14,7 +14,7 @@
         "Take a pick along. Mining stone, ore and hand-sifting cobble build mining skill; chopping trees, clearing grass and harvesting ripe crops build harvest skill; crafting, Project Table work, building and machine commissions build your builder’s ledger. Ultimine counts too. Check all three with /coppermine skills (or /coppermine mining, /coppermine harvest and /coppermine build), and spend ordinary XP points in /coppermine shop.",
         "Open “Your first Project Table” to try a pinned recipe. Keep coal and sticks in the drawer and make a second batch of torches.",
         "Hungry already? Break grass for wheat seeds. Put two seeds in separate squares of your inventory crafting grid to make a Seed Patty. Eat it as it is, or read “The first supper” to see how to toast it for a better meal.",
-        "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the base parts for an Integrated Kiln and check JEI at your Project Table for this world’s assembly (Expert and Extreme add industrial parts; run /coppermine difficulty to check the active mode—any queued change waits for the next world start). This opening page is just a bookmark.",
+        "Prefer to build first? “Four stone for the sill” works in either order with the home station. When four stone reach the chest, claim the parts for an Integrated Kiln from “Parts for a second kiln”. They cover this world’s difficulty, and JEI at your Project Table shows how they fit together. Run /coppermine difficulty to check the active mode; a queued change waits for the next world start. This opening page is just a bookmark.",
         "Your Copperline journal follows your personal survey. Run /coppermine journal if you lose the book, or /coppermine status to check what the station knows.",
         "A loose envelope in The Lost Postmark opens an optional field mystery. Take any ordinary compass, or claim Ada’s when your crew has surveyed the far station."
       ],
@@ -22,6 +22,7 @@
       "x": -5,
       "y": 0,
       "requires": [],
+      "glance": {"info": true, "benefit": "Where to find your workshop, your first jobs and your skill ledgers."},
       "tasks": [
         {
           "type": "checkmark"
@@ -43,7 +44,8 @@
       "x": -5,
       "y": -2,
       "requires": [],
-      "tasks": [{"type": "advancement", "value": "coppermine:field/first_supper"}],
+      "glance": {"gains": ["Harvest practice while you clear the grass."], "benefit": "Seedcakes turn spare wheat seeds into a proper meal."},
+      "tasks": [{"type": "advancement", "value": "coppermine:field/first_supper", "title": "Eat a Toasted Seedcake"}],
       "optional": true,
       "facts": ["coppermine:field/first_supper"],
       "journal": "There’s room between departures for a supper break. I’ve eaten my first seedcake, and now I know what a handful of seeds is worth when home is still a long walk away."
@@ -60,7 +62,8 @@
       "x": -3,
       "y": -3,
       "requires": [],
-      "tasks": [{"type": "advancement", "value": "coppermine:field/measure_route"}],
+      "glance": {"benefit": "You can check that a second station is far enough away before you build it."},
+      "tasks": [{"type": "advancement", "value": "coppermine:field/measure_route", "title": "Measure 96 horizontal blocks with a Survey Cord"}],
       "optional": true,
       "facts": ["coppermine:field/measure_route"],
       "journal": "I measured a span long enough for two station addresses. A line that fits on paper can still have a ridge, a bend in the river, or a very good reason to take the long way around."
@@ -78,7 +81,8 @@
       "x": -4,
       "y": 2,
       "requires": [],
-      "tasks": [{"type": "advancement", "value": "coppermine:field/project_table"}],
+      "glance": {"benefit": "A pinned recipe refills from the supply drawer, so repeat batches are quick."},
+      "tasks": [{"type": "advancement", "value": "coppermine:field/project_table", "title": "Craft from a pinned recipe at a Project Table"}],
       "optional": true,
       "facts": ["coppermine:field/project_table"],
       "journal": "Ada's bench had a pale patch where her coal tin stood. Mine has a project of its own now. I can leave it halfway through and pick up where I left off."
@@ -95,7 +99,8 @@
       "icon": "coppermine:barrel_drawer",
       "x": -6, "y": 2.6,
       "requires": ["fieldwork.project_table"],
-      "tasks": [{"type":"advancement","value":"coppermine:field/project_table"}],
+      "glance": {"benefit": "A Barrel Drawer adds 27 supply slots to a Project Table."},
+      "tasks": [{"type":"advancement","value":"coppermine:field/project_table", "title": "Craft from a pinned recipe at a Project Table"}],
       "rewards": ["drawer_pull", "drawer_runners"],
       "optional": true
     },
@@ -111,10 +116,12 @@
       "x": -2,
       "y": -1,
       "requires": [],
+      "glance": {"benefit": "A signed home is the address that freight and passengers come back to."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:field/origin"
+          "value": "coppermine:field/origin",
+          "title": "Sign a Project Table as your home station"
         }
       ],
       "hints": [
@@ -132,7 +139,8 @@
       "icon": "minecraft:barrel",
       "x": -4.3, "y": -1,
       "requires": ["fieldwork.origin"],
-      "tasks": [{"type": "advancement", "value": "coppermine:field/origin"}],
+      "glance": {"benefit": "The fittings go toward a second Project Table or a barrel for the far station."},
+      "tasks": [{"type": "advancement", "value": "coppermine:field/origin", "title": "Sign a Project Table as your home station"}],
       "rewards": ["bench_commission_barrel", "bench_commission_copper"],
       "optional": true
     },
@@ -143,7 +151,7 @@
         "Ada used to prop a warped door open with her boot while she unloaded the kiln. Your first job is to give the kiln somewhere else to put its stone.",
         "Build a vertical stack with a single chest at the bottom, a downward-facing hopper in the middle, and a regular furnace on top.",
         "Add fuel last. Put at least four cobblestone in the unlit furnace. Leave its output slot, the hopper and the chest empty. Crouch and use a copper ingot on the furnace. Wait for the “Batch witnessed” message, then add fuel. Stay nearby until four stone reach the chest.",
-        "That batch opens the Integrated Kiln plan for you. Your team can claim the Normal base parts in “Parts for a second kiln” (Expert and Extreme also need industrial parts; see JEI). The stack you just built can keep firing."
+        "That batch opens the Integrated Kiln plan for you. Your team can claim every part it needs, on any difficulty, in “Parts for a second kiln”. The stack you just built can keep firing."
       ],
       "icon": "minecraft:furnace",
       "x": -2,
@@ -196,7 +204,8 @@
       "x": -2,
       "y": 3.4,
       "requires": ["fieldwork.kiln"],
-      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_kiln"}],
+      "glance": {"benefit": "One block takes in stone and fuel and holds the finished goods."},
+      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_kiln", "title": "Take a finished Integrated Kiln from a Project Table"}],
       "optional": true,
       "facts": ["coppermine:integration/made_kiln"],
       "journal": "I made a kiln small enough to put where the stone comes out. The first one taught me where to feed the furnace and where to leave room for the next batch."
@@ -213,7 +222,8 @@
       "x": -2,
       "y": 5.2,
       "requires": ["fieldwork.made_kiln"],
-      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_liner"}],
+      "glance": {"benefit": "Each liner adds 27 slots to a kiln’s reserves, for longer unattended firings."},
+      "tasks": [{"type": "advancement", "value": "coppermine:integration/made_liner", "title": "Take a finished Kiln Liner from a Project Table"}],
       "optional": true,
       "facts": ["coppermine:integration/made_liner"],
       "journal": "I folded the copper sheets into a liner. It takes up less room in my pack than the three chests that went into it. I know where the next big batch can go."
@@ -233,10 +243,12 @@
       "requires": [
         "fieldwork.origin"
       ],
+      "glance": {"lesson": "survey", "benefit": "A second address gives freight somewhere to go."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:field/survey"
+          "value": "coppermine:field/survey",
+          "title": "Sign a far station at least 96 blocks from home"
         }
       ],
       "hints": [
@@ -261,9 +273,11 @@
       "requires": [
         "fieldwork.origin"
       ],
+      "glance": {"benefit": "A marked route gets you home without a map."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Mark a turning you could miss after dark, then tick this card"
         }
       ],
       "optional": true
@@ -281,9 +295,11 @@
       "requires": [
         "fieldwork.kiln"
       ],
+      "glance": {"benefit": "A kiln that empties itself leaves you free to work elsewhere."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Do a second job while the kiln runs, then tick this card"
         }
       ],
       "optional": true,
@@ -305,9 +321,11 @@
       "requires": [
         "fieldwork.survey"
       ],
+      "glance": {"benefit": "A stocked landing makes the next trip shorter."},
       "tasks": [
         {
-          "type": "checkmark"
+          "type": "checkmark",
+          "title": "Leave something useful at the far station, then tick this card"
         }
       ],
       "optional": true,
@@ -332,10 +350,12 @@
         "fieldwork.kiln",
         "fieldwork.survey"
       ],
+      "glance": {"benefit": "The kiln and both addresses lead on to Resonance, where freight begins."},
       "tasks": [
         {
           "type": "advancement",
-          "value": "coppermine:field/age_two"
+          "value": "coppermine:field/age_two",
+          "title": "Finish the kiln trial and sign both stations"
         }
       ],
       "facts": [

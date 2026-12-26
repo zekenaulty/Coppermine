@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blind  # noqa: E402
 import coppermine_client  # noqa: E402
+import jei  # noqa: E402
 import mcbotty  # noqa: E402
 import rcon  # noqa: E402
 import ui  # noqa: E402
@@ -306,10 +307,11 @@ class TwoPlayers(unittest.TestCase):
         coppermine_client.prepare_server("pair", self.eula, self.root)
         with self.assertRaises(SystemExit):
             coppermine_client.launch_server("pair", "not-a-digest", root=self.root)
-        for bad in ("3", "3g", "0G", "100G"):
+        for bad in ("3", "3g", "0G", "100G", "512M", "3.5G"):
             with self.assertRaises(SystemExit):
                 coppermine_client.heap_size(bad)
         self.assertEqual(coppermine_client.heap_size("3G"), "3G")
+        self.assertEqual(coppermine_client.heap_size("3584M"), "3584M")
 
     def test_together_runs_steps_at_once_and_raises_after_all_finish(self):
         started, finished = [], []
@@ -329,6 +331,131 @@ class TwoPlayers(unittest.TestCase):
         with self.assertRaises(SystemExit):
             ui.together(lambda: step("c", fail=True), lambda: step("d"))
         self.assertEqual(sorted(finished), ["c", "d"])
+
+
+class FakeHold(ui.Session):
+    """A Session whose bridge counts one drag event for each move while a button is held."""
+    def __init__(self, closes_after=None):  # noqa: super().__init__ would look for a client folder
+        self.steps, self.closes_after = [], closes_after
+        self.hold = {"held_button": -1, "drag_events": 0, "ended": ""}
+
+    def status(self):
+        return {"mouse": {"screen_hold": dict(self.hold)}}
+
+    def act(self, step, cmd, *args):
+        action = args[0] if cmd == "mouse" else cmd
+        self.steps.append((action, *(args[2:5:2] if cmd == "mouse" else ())))
+        if action == "hold":
+            self.hold = {"held_button": args[6], "drag_events": 0, "ended": ""}
+        elif action == "move" and self.hold["held_button"] >= 0:
+            self.hold["drag_events"] += 1
+            if self.hold["drag_events"] == self.closes_after:
+                self.hold.update(held_button=-1, ended="screen_changed")
+        elif action in ("up", "release-all") and self.hold["held_button"] >= 0:
+            self.hold.update(held_button=-1, ended="released" if action == "up" else "release_all")
+
+    def count(self, action):
+        return sum(step[0] == action for step in self.steps)
+
+
+class Drag(unittest.TestCase):
+    def test_one_press_moves_through_every_point_and_one_release(self):
+        session, seen = FakeHold(), []
+        hold = session.drag("d", [(0, 0), (8, 0), (8, 4)], button=1, moves=2, at=lambda i, h: seen.append((i, h["held_button"])))
+        self.assertEqual((hold["drag_events"], hold["trail"], hold["ended"]), (4, [0, 2, 4], "released"))
+        self.assertEqual(seen, [(0, 1), (1, 1), (2, 1)])
+        self.assertEqual([s for s in session.steps if s[0] != "settle"],
+                         [("move", 0, 0), ("hold", 0, 0), ("move", 4, 0), ("move", 8, 0), ("move", 8, 2), ("move", 8, 4), ("up", 8, 4)])
+
+    def test_a_press_and_release_is_not_a_drag(self):
+        with self.assertRaises(ui.NoDrag):
+            FakeHold().drag("d", [(3, 3)])
+
+    def test_the_button_is_released_when_a_check_fails_or_the_screen_goes(self):
+        def fail(index, hold):
+            raise ValueError("check")
+
+        session = FakeHold()
+        with self.assertRaises(ValueError):
+            session.drag("d", [(0, 0), (8, 0)], at=fail)
+        self.assertEqual((session.hold["held_button"], session.count("release-all"), session.count("up")), (-1, 1, 0))
+        session = FakeHold(closes_after=1)
+        with self.assertRaisesRegex(ui.NoDrag, "screen_changed"):
+            session.drag("d", [(0, 0), (8, 0)])
+        self.assertEqual((session.count("release-all"), session.count("up")), (1, 0))
+
+    def test_a_bridge_without_the_patch_is_named(self):
+        session = FakeHold()
+        session.status = lambda: {"mouse": {}}
+        with self.assertRaisesRegex(SystemExit, "screen-hold.patch"):
+            session.drag("d", [(0, 0), (8, 0)])
+
+
+class Jei(unittest.TestCase):
+    """The locator against a made-up report: two recipes, one of them without its ingredients, and one scrolled away."""
+    def session(self, screen_class="mezz.jei.gui.recipes.RecipesGui", **changes):
+        def control(role, recipe, y, visible=True, active=True):
+            return {"role": role, "x": 10, "y": y, "width": 12, "height": 12, "visible": visible, "active": active,
+                    "context": {"recipe": recipe, "category": "minecraft:crafting", "outputs": [recipe]}}
+
+        session = FakeHold()
+        session.screen = lambda: {"class": screen_class, "jei": {"controls": [
+            {"role": "next_page", "x": 0, "y": 0, "width": 13, "height": 13, "visible": True, "active": True},
+            control("transfer", "a:one", 20), control("recipe_button", "a:one", 5),
+            control("transfer", "a:two", 60, active=False), control("transfer", "a:far", 900, visible=False)]}, **changes}
+        return session
+
+    def test_each_state_is_told_apart(self):
+        session = self.session()
+        for context, state in (({"recipe": "a:one"}, "enabled"), ({"output": "a:two"}, "disabled"), ({"recipe": "a:far"}, "absent"),
+                               ({"recipe": "a:three"}, "absent"), ({}, "ambiguous"), ({"category": "minecraft:smelting"}, "absent")):
+            self.assertEqual(jei.find(session, "transfer", **context)["state"], state, context)
+        self.assertEqual(jei.find(session, "next_page")["state"], "enabled")
+        self.assertEqual(jei.find(self.session("a.OtherScreen"), "transfer")["state"], "absent")
+
+    def test_a_recipe_on_a_later_page_is_found_and_the_last_page_ends_the_search(self):
+        pages = [["a:one"], ["a:two"], ["a:three"]]
+        session = FakeHold()
+        session.page = 0
+        session.screen = lambda: {"class": "mezz.jei.gui.recipes.RecipesGui", "jei": {"page": session.page, "controls": [
+            {"role": "next_page", "x": 0, "y": 0, "width": 13, "height": 13, "visible": True, "active": True}] + [
+            {"role": "transfer", "x": 0, "y": 40, "width": 13, "height": 13, "visible": True, "active": False,
+             "context": {"recipe": recipe}} for recipe in pages[session.page]]}}
+        act = session.act
+
+        def turning(step, cmd, *args):
+            act(step, cmd, *args)
+            if args[:1] == ("up",):
+                session.page = (session.page + 1) % 3
+
+        session.act = turning
+        self.assertEqual((jei.turn_to(session, "t", "transfer", recipe="a:three")["state"], session.page), ("disabled", 2))
+        self.assertEqual((jei.turn_to(session, "t", "transfer", recipe="a:none")["state"], session.page), ("absent", 0))
+
+    def test_a_press_is_one_real_click_on_the_button_with_shift_held_around_it(self):
+        session = self.session()
+        jei.press(session, "craft", "transfer", recipe="a:one", shift=True)
+        self.assertEqual([step for step in session.steps if step[0] != "settle"],
+                         [("raw-key",), ("move", 16.0, 26.0), ("hold", 16.0, 26.0), ("up", 16.0, 26.0), ("raw-key",)])
+
+    def test_anything_but_one_enabled_button_is_refused_with_evidence_and_no_click(self):
+        with tempfile.TemporaryDirectory() as folder:
+            session, frames = self.session(), []
+            session.bridge = type("Bridge", (), {"evidence": Path(folder)})
+            session.frame = lambda name, settle=0: frames.append(name)
+            for step, context, state in (("vague one", {}, "ambiguous"), ("short", {"recipe": "a:two"}, "disabled")):
+                with self.assertRaisesRegex(jei.NoControl, state):
+                    jei.press(session, step, "transfer", **context)
+            self.assertEqual((session.steps, frames), ([], ["vague-one", "short"]))
+            self.assertEqual(len(json.loads((Path(folder) / "vague-one-controls.json").read_text())["matches"]), 2)
+
+    def test_a_bridge_that_cannot_report_is_not_mistaken_for_an_absent_button(self):
+        session = FakeHold()
+        session.screen = lambda: {"class": "mezz.jei.gui.recipes.RecipesGui"}
+        with self.assertRaisesRegex(SystemExit, "jei-controls.patch"):
+            jei.find(session, "transfer")
+        with self.assertRaisesRegex(SystemExit, "can't be read"):
+            jei.find(self.session(jei={"error": "NoSuchFieldException", "controls": []}), "transfer")
 
 
 class FakeRcon(threading.Thread):

@@ -33,14 +33,16 @@ public record StationProgress(Kind kind, int level, int maxLevel, long into, lon
     /** A ribbon across the bottom of the plate. The plate's own frame and art are already drawn. */
     void draw(GuiGraphics g, Font font, int x, int y, int size) {
         int left = x + 3, right = x + size - 3, top = y + size - 17;
-        g.fill(left, top, right, y + size - 3, 0xd8142d2b);
+        StationUi.panel(g, left, top, right - left, y + size - 3 - top);
         g.fill(left, top, right, top + 1, kind.colour);
-        g.drawString(font, text("badge", level), left + 2, top + 3, StationUi.PANEL_TEXT, false);
+        var badge = text("badge", level);
+        g.drawString(font, badge, left + 2, top + 3, StationUi.PANEL_TEXT, false);
         var tail = maxed() ? text("max") : Component.literal(Math.round(fraction() * 100) + "%");
-        g.drawString(font, tail, right - 2 - font.width(tail), top + 3, kind.colour, false);
+        // On a small plate the two would read as one number. The bar and the tooltip still show the progress (#484).
+        if (font.width(badge) + font.width(tail) + 4 <= right - left - 4)
+            g.drawString(font, tail, right - 2 - font.width(tail), top + 3, kind.colour, false);
         int bar = y + size - 6;
-        g.fill(left + 2, bar, right - 2, bar + 2, 0xff2a3f3b);
-        g.fill(left + 2, bar, left + 2 + Math.round((right - left - 4) * fraction()), bar + 2, kind.colour);
+        StationUi.progress(g, left + 2, bar, right - left - 4, 2, fraction(), kind.colour);
     }
 
     List<Component> tooltip() {

@@ -91,7 +91,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override public void sendData(){if(!portable())super.sendData();}
     public final RefineryEngines engines=new RefineryEngines();
     public final RefineryHearth hearth=new RefineryHearth(this);
-    /** Fitted solar or glowstone core generators make the refinery a power plant. */
+    /** Fitted generators make the refinery a power plant. Fuel units retain their own balances. */
     public final RefineryGenerator generator=new RefineryGenerator(this);
     /** Fitted FE batteries store power for the line and take it from conduits (#161). */
     public final RefineryBatteries batteries=new RefineryBatteries(this);
@@ -102,16 +102,16 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
      * power in. It is a storage to the FE network, so sources fill it after the machines on the line.
      */
     public final class PowerPort implements net.neoforged.neoforge.energy.IEnergyStorage, FeNetwork.Storage {
-        @Override public int receiveEnergy(int max,boolean simulate){return portable()?0:batteries.receive(max,simulate);}
+        @Override public int receiveEnergy(int max,boolean simulate){return portable()||isRemoved()?0:batteries.receive(max,simulate);}
         @Override public int extractEnergy(int max,boolean simulate){
-            if(portable())return 0;
+            if(portable()||isRemoved()||generator.dispatching())return 0;
             int n=generator.extract(max,simulate);
             return n+batteries.extract(max-n,simulate);
         }
         @Override public int getEnergyStored(){return (int)Math.min(Integer.MAX_VALUE,(long)generator.stored()+batteries.stored());}
         @Override public int getMaxEnergyStored(){return (int)Math.min(Integer.MAX_VALUE,(long)generator.capacity()+batteries.capacity());}
-        @Override public boolean canExtract(){return !portable()&&(!generator.empty()||!batteries.empty());}
-        @Override public boolean canReceive(){return !portable()&&!batteries.empty();}
+        @Override public boolean canExtract(){return !portable()&&!isRemoved()&&!generator.dispatching()&&(!batteries.empty()||generator.canExtract());}
+        @Override public boolean canReceive(){return !portable()&&!isRemoved()&&!batteries.empty();}
     }
     public final PowerPort power=new PowerPort();
     /** Whether the refinery has an FE port at all: a generator or a battery fitted. */
@@ -430,7 +430,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     public String status(){return state;}
     public long sourceCharges(){return made;}
-    @Override public boolean canResetMachine(){return table.canResetMachine()&&fluids.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&andesitePending.isEmpty()&&kilnStacks()==0&&trayEmpty()&&gridEmpty();}
+    @Override public boolean canResetMachine(){return !generator.dispatching()&&table.canResetMachine()&&fluids.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&andesitePending.isEmpty()&&kilnStacks()==0&&trayEmpty()&&gridEmpty();}
     public boolean trayEmpty(){
         if(!trayPending.isEmpty())return false;
         for(int i=0;i<TRAY;i++)if(!trayIn.getStackInSlot(i).isEmpty()||!trayOut.getStackInSlot(i).isEmpty())return false;

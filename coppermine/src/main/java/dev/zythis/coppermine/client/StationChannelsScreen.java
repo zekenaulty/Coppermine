@@ -27,6 +27,10 @@ import org.lwjgl.glfw.GLFW;
 public final class StationChannelsScreen extends StationInventoryScreen<StationChannelsMenu> {
     private static final Face[] TABS = {Face.FRONT, Face.BACK, Face.LEFT, Face.RIGHT, Face.TOP, Face.BOTTOM};
     private static final int TAB_X = 8, TAB_Y = 21, TAB_W = 36, TAB_H = 14;
+    // In a 320-wide reactor screen the two-row toolbar occupies the first 50 pixels.
+    private static final int TOOLBAR_BOTTOM = 35, HEADING_Y = 6;
+    // Keep the right edge and give Front and Bottom extra room for their labels.
+    private static final int[] COMPACT_TAB_WIDTHS = {34, 28, 30, 26, 23, 36};
     private static final int GRID_X = 8, GRID_Y = 38, CELL_W = 54, CELL_H = 15;
     private StationNavigation rail;
     @Override protected StationNavigation navigation() { return rail; }
@@ -65,6 +69,9 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     protected void init() {
         super.init();
         positionStationInventory();
+        // The reactor has no navigation rail. Center the page and worn gear together before
+        // placing any widgets, so the real slots, their backgrounds and JEI agree at 320 px.
+        if (menu.reactor()) leftPos = Math.max(0, (width - imageWidth - 4 - StationPlayerInventoryUi.WIDTH) / 2);
         initStationInventory();
         rail = menu.reactor() ? null : StationNavigation.forStation(leftPos - StationNavigation.WIDTH - StationNavigation.GAP, topPos,
             this::addRenderableWidget, () -> menu.getCarried().isEmpty(), menu.navigation(), this::send);
@@ -326,10 +333,21 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
         return super.mouseClicked(x, y, button);
     }
 
+    private int tabWidth(int i) {
+        return menu.reactor() && topPos + TAB_Y < TOOLBAR_BOTTOM && leftPos + TAB_X < 53
+            ? COMPACT_TAB_WIDTHS[i] : TAB_W;
+    }
+
+    private int tabX(int i) {
+        int x = TAB_X + TABS.length * (TAB_W + 1);
+        for (int j = i; j < TABS.length; j++) x -= tabWidth(j) + 1;
+        return x;
+    }
+
     private int tabAt(double x, double y) {
         for (int i = 0; i < TABS.length; i++) {
-            int tx = leftPos + TAB_X + i * (TAB_W + 1), ty = topPos + TAB_Y;
-            if (x >= tx && x < tx + TAB_W && y >= ty && y < ty + TAB_H) return i;
+            int tx = leftPos + tabX(i), ty = topPos + TAB_Y, w = tabWidth(i);
+            if (x >= tx && x < tx + w && y >= ty && y < ty + TAB_H) return i;
         }
         return -1;
     }
@@ -373,7 +391,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
             var control = panelControl(i);
             if (control == null) break;
             int x = leftPos + rowX(i), y = topPos + rowY(i);
-            g.fill(x, y, x + COL_W - 3, y + ROW_H - 1, 0xff142d2b);
+            StationUi.tile(g, x, y, COL_W - 3, ROW_H - 1, false);
             int lamp = control.held() ? StationUi.WARNING : control.on() ? 0xffff4a3a : 0xff3a3a36;
             g.fill(x + 3, y + 4, x + 9, y + 10, lamp);
             g.renderOutline(x + 2, y + 3, 8, 8, control.firstOutput() == StationSignals.UNBOUND ? 0xff4a4a44 : 0xff52776c);
@@ -383,18 +401,18 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private void renderWiringBg(GuiGraphics g) {
         for (int i = 0; i < TABS.length; i++) {
             var tab = TABS[i];
-            int tx = leftPos + TAB_X + i * (TAB_W + 1), ty = topPos + TAB_Y;
-            g.fill(tx, ty, tx + TAB_W, ty + TAB_H, tab == face ? 0xff226559 : 0xff142d2b);
-            g.renderOutline(tx, ty, TAB_W, TAB_H, tab == face ? StationUi.WARNING : 0xff52776c);
-            g.fill(tx + 2, ty + TAB_H - 3, tx + TAB_W - 2, ty + TAB_H - 1, menu.linked(tab) ? StationUi.SUCCESS : 0xff4a4a44);
+            int tx = leftPos + tabX(i), ty = topPos + TAB_Y, w = tabWidth(i);
+            StationUi.tile(g, tx, ty, w, TAB_H, tab == face);
+            if (tab == face) g.renderOutline(tx, ty, w, TAB_H, StationUi.WARNING);
+            g.fill(tx + 2, ty + TAB_H - 3, tx + w - 2, ty + TAB_H - 1, menu.linked(tab) ? StationUi.SUCCESS : 0xff4a4a44);
         }
         boolean linked = menu.linked(face);
         for (int ch = 0; ch < 16; ch++) {
             int cx = leftPos + GRID_X + ch % 4 * (CELL_W + 1), cy = topPos + GRID_Y + ch / 4 * (CELL_H + 1);
             int driven = menu.driven(face, ch), seen = menu.observed(face, ch);
             boolean on = Math.max(driven, seen) > 0;
-            g.fill(cx, cy, cx + CELL_W, cy + CELL_H, on ? 0xff2f5642 : 0xff142d2b);
-            g.renderOutline(cx, cy, CELL_W, CELL_H, ch == channel ? StationUi.WARNING : 0xff52776c);
+            StationUi.tile(g, cx, cy, CELL_W, CELL_H, on);
+            if (ch == channel) g.renderOutline(cx, cy, CELL_W, CELL_H, StationUi.WARNING);
             int dye = DyeColor.byId(ch).getTextureDiffuseColor() | 0xff000000;
             g.fill(cx + 3, cy + 3, cx + 12, cy + 12, linked ? dye : dye & 0x60ffffff);
             g.renderOutline(cx + 2, cy + 2, 11, 11, on ? 0xffff4a3a : 0xff3a3a36);
@@ -413,7 +431,11 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        StationUi.line(g, font, menu.reactor() ? text("reactor.heading") : text("heading"), 7, 6, 155, StationUi.INK);
+        // On a taller window the tabs can clear the toolbar before the title does.
+        int headingX = menu.reactor() && topPos + HEADING_Y < TOOLBAR_BOTTOM
+                ? Math.max(7, StationNavigation.WIDTH - leftPos) : 7;
+        StationUi.line(g, font, menu.reactor() ? text("reactor.heading") : text("heading"),
+                headingX, HEADING_Y, 162 - headingX, StationUi.INK);
         if (panel()) renderPanelLabels(g);
         else renderWiringLabels(g);
     }
@@ -451,9 +473,13 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     }
 
     private void renderWiringLabels(GuiGraphics g) {
-        for (int i = 0; i < TABS.length; i++)
-            g.drawCenteredString(font, MachineItemSidePanel.faceName(TABS[i]), TAB_X + i * (TAB_W + 1) + TAB_W / 2, TAB_Y + 2,
-                TABS[i] == face ? StationUi.WARNING : StationUi.PANEL_TEXT);
+        for (int i = 0; i < TABS.length; i++) {
+            var name = MachineItemSidePanel.faceName(TABS[i]);
+            int color = TABS[i] == face ? StationUi.WARNING : StationUi.PANEL_TEXT;
+            int x = tabX(i), w = tabWidth(i);
+            if (font.width(name) <= w - 2) g.drawCenteredString(font, name, x + w / 2, TAB_Y + 2, color);
+            else StationUi.line(g, font, name, x + 1, TAB_Y + 2, w - 2, color);
+        }
         boolean linked = menu.linked(face);
         for (int ch = 0; ch < 16; ch++) {
             int cx = GRID_X + ch % 4 * (CELL_W + 1), cy = GRID_Y + ch / 4 * (CELL_H + 1);
