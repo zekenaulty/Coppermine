@@ -28,6 +28,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     private static final Face[] TABS = {Face.FRONT, Face.BACK, Face.LEFT, Face.RIGHT, Face.TOP, Face.BOTTOM};
     private static final int TAB_X = 8, TAB_Y = 21, TAB_W = 36, TAB_H = 14;
     // In a 320-wide reactor screen the two-row toolbar occupies the first 50 pixels.
+    private static final int TOOLBAR_BOTTOM = 35, HEADING_Y = 6;
     // Keep the right edge and give Front and Bottom extra room for their labels.
     private static final int[] COMPACT_TAB_WIDTHS = {34, 28, 30, 26, 23, 36};
     private static final int GRID_X = 8, GRID_Y = 38, CELL_W = 54, CELL_H = 15;
@@ -333,7 +334,7 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
     }
 
     private int tabWidth(int i) {
-        return menu.reactor() && topPos + TAB_Y < 35 && leftPos + TAB_X < 53
+        return menu.reactor() && topPos + TAB_Y < TOOLBAR_BOTTOM && leftPos + TAB_X < 53
             ? COMPACT_TAB_WIDTHS[i] : TAB_W;
     }
 
@@ -430,10 +431,11 @@ public final class StationChannelsScreen extends StationInventoryScreen<StationC
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        // At minimum scale leave the upper-left toolbar clear of the reactor title.
-        int headingX = menu.reactor() && topPos < 18 ? Math.max(7, StationNavigation.WIDTH - leftPos) : 7;
+        // On a taller window the tabs can clear the toolbar before the title does.
+        int headingX = menu.reactor() && topPos + HEADING_Y < TOOLBAR_BOTTOM
+                ? Math.max(7, StationNavigation.WIDTH - leftPos) : 7;
         StationUi.line(g, font, menu.reactor() ? text("reactor.heading") : text("heading"),
-                headingX, 6, 162 - headingX, StationUi.INK);
+                headingX, HEADING_Y, 162 - headingX, StationUi.INK);
         if (panel()) renderPanelLabels(g);
         else renderWiringLabels(g);
     }

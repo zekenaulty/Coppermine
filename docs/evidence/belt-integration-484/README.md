@@ -70,4 +70,4 @@ The current [JEI registration](../../../coppermine/src/main/java/dev/zythis/copp
 
 ## Boundaries
 
-This is a small targeted sample. It cannot establish a failure rate. Remaining checks include long runs with moving automation, real network conditions, a server process restart mid-workflow, filled unrelated grids with no spare space, and user judgment of rollback and timing. The lower drag defect needs its own repaired-build check. Keep #482 and #483 separate.
+This is a small targeted sample. It cannot establish a failure rate. Remaining checks include long runs with moving automation, real network conditions, a server process restart mid-workflow, filled unrelated grids with no spare space, and user judgment of rollback and timing. See the [separate repaired-build check](../workstation-repairs/README.md) for lower drag. Keep #482 and #483 separate.
