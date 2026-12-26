@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.009,
+    "face": {
+      "head": [
+        0.721,
+        0.721,
+        0,
+        0
+      ]
+    },
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "job": "6942cf632eaf4036aa8001ba4bf44bf81c904e780a12e229626d93c2d00ad583",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/bat from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/bat",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "00516ed6a096b4d071ce561ae1751184730c75c9c74abcd26fdc37f14217996f",
+  "resource": "minecraft:entity/bat",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/bat.json",
+      "7b81d9841a426e609f1bda9f70e1c06c5b86d92ba2d0fba53378f78d76c90636"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/bat.json",
+      "da9d49c9605a3543402983042e4e7eee06471b1f8e537a2f04321a1c5247bb59"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/bat.json",
+      "f0f38a109fa843cfdbc47bf21b99f03f30262e608561840c8d8433a7acd7d1dd"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/bat.json",
+      "e3773cf597da8572c934a4d82cb4e87471d154139401470f1115b194f5c64965"
+    ]
+  ],
+  "saved": "2026-12-25T02:14:44",
+  "sha256": "517da9bb74c93a4f3bc22175e7616bd824018861fda627c0ef69c56cdd892e43",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/bat",
+  "tint": false,
+  "wrap": false
+}

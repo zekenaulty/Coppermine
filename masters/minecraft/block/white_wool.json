@@ -1,0 +1,86 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "d0d279d46425a97e123831b7e8f039bbf8264107a5a4478910acbf4275117a61",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.94,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "2b368f87b3c8f2a6da0b791fd64a19367a9b7859c64d80b69c399d3fc4bd9e52",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/white_wool",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "531f814666a895911a5ba97a7f4c696cc409ef517e33b4a6c8bfc919522c5623",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/white_wool",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/architecture.cloth.json",
+      "0339ea303d5287131d4746c28aee5fccfe07d7e86ad598eec209d0ef3bda1f33"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/white_wool.json",
+      "432ffb9e2cc6f5ab3a15eb0a009aeba459b788ae2cc7a4c431fcfa66c9ccac6c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/white_wool.json",
+      "1c5e2ba0806b35c8f9c67adb71b7dad3d08ceab911d4d536bc37c158039bed43"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/white_wool.json",
+      "23bdbc63aaa1d716a665a0d5f2fe1945ecdc2631596399ed299332b0730d262a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/white_wool.json",
+      "d1074f74431ef364f71cc549479f8dc854294c2dacf7470e03920a1fa3040ea8"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:15",
+  "sha256": "1112868b22e64bbc8ec342a415193e53a9e3e1ccbcc760382796e80137c4ecf4",
+  "sheet": "minecraft-block-architecture.cloth-tile-001",
+  "size": [
+    560,
+    560
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/white_wool",
+  "tint": false,
+  "wrap": true
+}

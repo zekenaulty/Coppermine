@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head cube": [
+        0.048,
+        0.401,
+        -2,
+        -1
+      ]
+    },
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "job": "ee18144ef45a18d66f5f2feb3847331bca6ec0ea63b7526923530930bbcd8c7b",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/armadillo from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/armadillo",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "9b6ba35d21ab4c877dd9b848a2b48a9900a18f00df9e993feca1e5d09910e7b4",
+  "resource": "minecraft:entity/armadillo",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/armadillo.json",
+      "cddf6ce2ce9174cc63c936aa4e84aa17855999f7bdd6cd2a7c9bf51572c997e7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/armadillo.json",
+      "5b3baef8a89cdf12b686b50d2191f0d96765fa1f4df4de9fd09f9375eb6187d4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/armadillo.json",
+      "540e92b995b384a33628768b9f5d6fdc6ca6ad4ed60cbd0651c059851e33df9c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/armadillo.json",
+      "d850b89400cbe3a5e134c5711956ca70ad4ba382a04a4041c1202a96e7ae0f45"
+    ]
+  ],
+  "saved": "2026-12-25T02:11:49",
+  "sha256": "6b7b88f09f936e58589e3e928cc7e08cd838b31891cdf318b2f52ae384c85a97",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/armadillo",
+  "tint": false,
+  "wrap": false
+}

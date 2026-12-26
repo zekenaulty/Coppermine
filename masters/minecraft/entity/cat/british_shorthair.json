@@ -1,0 +1,155 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "face": {
+      "head": [
+        0.316,
+        0.316,
+        0,
+        0
+      ],
+      "head 2": [
+        0.428,
+        0.644,
+        1,
+        -1
+      ]
+    },
+    "grid": 2.59,
+    "magenta": 0.0
+  },
+  "job": "eaee90c1608e0aff00f6ebc458c07d02ff96787d04de7c3158e5cfa7cb72d856",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/cat/british_shorthair from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/cat/british_shorthair",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "23c742de93eae5f6d880bef08d6a7eb7f4deea33eb6212493595b2d21d95b71e",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "british shorthair head top",
+          [
+            5,
+            0,
+            10,
+            5
+          ],
+          [
+            420,
+            420,
+            180,
+            180
+          ]
+        ],
+        [
+          "british shorthair head right",
+          [
+            0,
+            5,
+            5,
+            9
+          ],
+          [
+            624,
+            438,
+            180,
+            144
+          ]
+        ],
+        [
+          "british shorthair head front",
+          [
+            5,
+            5,
+            10,
+            9
+          ],
+          [
+            828,
+            438,
+            180,
+            144
+          ]
+        ],
+        [
+          "british shorthair head left",
+          [
+            10,
+            5,
+            15,
+            9
+          ],
+          [
+            12,
+            642,
+            180,
+            144
+          ]
+        ]
+      ],
+      "job": "8e567423dcdbe137805cc9b81e806d8aa28eef0cd22341d13031570474ee2641",
+      "mask": "50082a2aba38ab72601619db788736a4434d9b876b804bf95ce899e61ba73874",
+      "spec": "cat-head-sides",
+      "time": "2026-12-25T08:20:44",
+      "words": "In each cat's head top, head right and head left cells, paint the top and sides of that cat's head as plain fur that continues the colours, markings and lighting of its own front cell, with no ear, ear tip, inner-ear pink, eye or second face on them: each cat's ears are separate small boxes standing on top of its head. Keep every cat's own coat."
+    }
+  ],
+  "resource": "minecraft:entity/cat/british_shorthair",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/cat/british_shorthair.json",
+      "b205f5e390c32604edb8786f739c4b54b99881328997d1ad2607d89239b8eaef"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/cat/british_shorthair.json",
+      "2df02b1ca1d56feed2b7b3e2f6abde32c6442ac95e7d955d9410bff7659380f6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/cat/british_shorthair.json",
+      "50fbed7164614a5e3640cf4b4818e8db32952c660bc121cb6592a75b042bf296"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/cat/british_shorthair.json",
+      "db3ea94a3bdf9ab595bbd8a55bc1bd55fc323f0122f35df3253370037c83e7da"
+    ]
+  ],
+  "saved": "2026-12-25T08:20:44",
+  "sha256": "99355b0b78036214ccb98f23eaf7228aafce481771b51f46dd85b706b2f1fd76",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/cat/british_shorthair",
+  "tint": false,
+  "wrap": false
+}

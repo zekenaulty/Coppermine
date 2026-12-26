@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0214,
+    "grid": 1.03,
+    "magenta": 0.013
+  },
+  "job": "3fec77de65b5567cb4dbc1978167b22649ea37e2acba6588993e35bb8956f722",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/warped_trapdoor from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/warped_trapdoor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "16966114b7725210be98428d5260161374bdfc3b4d877621adb34ddc957e8c23",
+  "resource": "minecraft:block/warped_trapdoor",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/warped_trapdoor.json",
+      "82645ff2b1423db2d3ed0ddb7032cb09fbc6cdfed1f7e4d4fa0e3a7dbe0e3679"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/warped_trapdoor.json",
+      "2f30d531d3902093dc1d77b0ba6b736f198b6626cf2ba096ac9e5d2a67c88bd6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/warped_trapdoor.json",
+      "be1d7beb75231ee03830617838c3f11ead1e3aac7d3deab5251c23816e9b097f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/warped_trapdoor.json",
+      "f929030d3f27e30f084b43df77c0459f92b39b16e84637f8bfb3c853754a6594"
+    ]
+  ],
+  "saved": "2026-12-24T15:15:34",
+  "sha256": "f76e3eec6261f4eab94d2d88416196cd9334f24ad78c4f3046f529e5e7979773",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/warped_trapdoor",
+  "tint": false,
+  "wrap": false
+}

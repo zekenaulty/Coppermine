@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.44,
+        0.44,
+        0,
+        0
+      ]
+    },
+    "grid": 1.45,
+    "magenta": 0.0
+  },
+  "job": "06722955049e29c7f269d294cccf0ff9a7ca91fe0043df986f6739c6b14a53f3",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/axolotl/axolotl_wild from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/axolotl/axolotl_wild",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "82b4983519b067f4cd54a8f34f7fb97943a69a20fa28b5ed9cee3eb9e0c23690",
+  "resource": "minecraft:entity/axolotl/axolotl_wild",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/axolotl/axolotl_wild.json",
+      "eebb360c0713f96130a0d959e3287593efca353335dc6927ac68999e3e15c3b0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/axolotl/axolotl_wild.json",
+      "7e5cfdf00bfa1814bfe5e08db88b0c21fbe333c64bade616dd0af7918580429a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/axolotl/axolotl_wild.json",
+      "9abf14fe8689624971f34bbafa751111abcd7a1dfd2786e6c0c23d12c7b2452f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/axolotl/axolotl_wild.json",
+      "6ccf0dfb582a08628d65a32c805cf541a2d12c28ab76d7ea556d455bae708a01"
+    ]
+  ],
+  "saved": "2026-12-25T03:41:49",
+  "sha256": "70e13bcbec4fef2c2de1322ebeef7d6272357594bee3ed90b8e27c4714c0a37c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/axolotl/axolotl_wild",
+  "tint": false,
+  "wrap": false
+}

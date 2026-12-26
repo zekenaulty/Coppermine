@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.884,
+        0.884,
+        0,
+        0
+      ]
+    },
+    "grid": 2.63,
+    "magenta": 0.0
+  },
+  "job": "70686e608dc1f87467c79be683a80ba846783e0cd4689f55d6375922d778d091",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/blaze from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/blaze",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "3bf05158cb70e8c2634ec9e83b220f7147ee1eff562486f87ddde4dd18ab1add",
+  "resource": "minecraft:entity/blaze",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/blaze.json",
+      "ef1b595c38d323f6653e5f83855a105ea8ac6ea86270c106bce6385c459af635"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/blaze.json",
+      "706346f6a0c5a54455879211606092ee813ddd24721a69cb56db6e05f9df47fa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/blaze.json",
+      "8f946a2cc0d503af3d274a32afb27147ce048611e2255de292f88743f1f81168"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/blaze.json",
+      "4690a166f5453f733ce77652c8f96841b4337cd4879cc8fad632973db08efb0f"
+    ]
+  ],
+  "saved": "2026-12-25T02:16:21",
+  "sha256": "c57f94ea981831d23abf2e3537dc499f33c2f7a4823b73fc1951d0ccfc278f1d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/blaze",
+  "tint": false,
+  "wrap": false
+}

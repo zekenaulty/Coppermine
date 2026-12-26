@@ -1,0 +1,84 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "face": {
+      "head": [
+        0.838,
+        0.838,
+        0,
+        0
+      ],
+      "head 2": [
+        0.692,
+        0.692,
+        0,
+        0
+      ]
+    },
+    "grid": 3.87,
+    "magenta": 0.0
+  },
+  "job": "37addb87e704e4cc2ae1b8832064deae4f1608275d048ae5c57f13c7c0273636",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/cat/jellie from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/cat/jellie",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "8454b897c27b02ec4bbd981fae889e24a655a5858b3109fb3b1b69acd072cf04",
+  "resource": "minecraft:entity/cat/jellie",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/cat/jellie.json",
+      "266f1df55816b91aa292089569aea15ee32783f2cfe3a5776b86505fabbe1df4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/cat/jellie.json",
+      "85553468073d3496505b8ceab3dfa1265269bd6ac04e96565859449b7f2e69a6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/cat/jellie.json",
+      "cd9f92e0c62e6517679eaed394ecc7acb9031304956a8b301045630affbad951"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/cat/jellie.json",
+      "b8a5a0b5dde402e303da95d54a767082e2feab39525e94257fb454ded764213d"
+    ]
+  ],
+  "saved": "2026-12-25T03:57:46",
+  "sha256": "442b5cf2c457d02d3777661394b7e26992e64c76fee214b30aa28f8aa57b3e15",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/cat/jellie",
+  "tint": false,
+  "wrap": false
+}

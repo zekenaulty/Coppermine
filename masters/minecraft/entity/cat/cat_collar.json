@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/cat/tabby"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.33,
+    "magenta": 0.0
+  },
+  "job": "2a4f0bc8f31fd865a902318f2c88c5d46a8ef78267f81ff85ab3b6baa8744b7f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/cat/cat_collar from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/cat/cat_collar",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "f2ab23a44eb673f8bee82d0ce6924f08c9dba6b765b54548a4ef8837e271bc18",
+  "resource": "minecraft:entity/cat/cat_collar",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/cat/cat_collar.json",
+      "acfec9f725bc3fb0dad4df80eb23a1b6702c0d5bc20cbea8e728753721497915"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/cat/cat_collar.json",
+      "24fa39c414fe25fa1fd5650008086fd3fc7c0cfff8f878cf7abffea668e4ce30"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/cat/cat_collar.json",
+      "68a103f933aaf3224f4c694fb592882571d8ae3bd669432e96ba3c8e4d0487cf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/cat/cat_collar.json",
+      "595c0cff1625be6f09954a04a25e1de31a862268b3eba735d8228acd37a49783"
+    ]
+  ],
+  "saved": "2026-12-25T03:17:37",
+  "sha256": "a9d91b7295bfcfe33598db606514aaf050a02819c19fb1c0466a08070edafdf4",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/cat/cat_collar",
+  "tint": true,
+  "wrap": false
+}

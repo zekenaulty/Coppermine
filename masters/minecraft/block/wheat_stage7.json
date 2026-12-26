@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 0.799,
+    "dark_intrusion": 0.0004,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "job": "04a1f59962e53d3e4d5cf857d90e69ad579cb04d5a385765011d0fecde1974c7",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/wheat_stage7 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/wheat",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "8cca6479d86ef39e1ed1bf901d1a771aff2c559e2595cf2d475bbdda81401594",
+  "resource": "minecraft:block/wheat_stage7",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/wheat.json",
+      "914c7ecbdc57ccb037dcf434f7a0059aa76d31c01360df284560c9c9f9cffbf9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/wheat.json",
+      "d33a7644647b52dcb5d5103a9ae77170a57240bec00c9d8d3525fdb607ab4b96"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/wheat.json",
+      "6dc514cf46d2788311637465be3d801af75782c26463e0baaad37e19a1efe949"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/wheat.json",
+      "651bd59078370b09064e795492788352a46851e1c13fdf25f5b7ee91e7c7fe44"
+    ]
+  ],
+  "saved": "2026-12-24T15:27:25",
+  "sha256": "cabc15b209ae6275e730978b719b6c76606365e7bad5e9bc1452ae3750d0a6cf",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/wheat_stage7",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        -0.032,
+        0.478,
+        1,
+        0
+      ]
+    },
+    "grid": 1.39,
+    "magenta": 0.0
+  },
+  "job": "870ceae30eb75e5be9f338ac92b4d9a3c01c022bc66d0ab7b37274b0a01c34c8",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/axolotl/axolotl_blue from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/axolotl/axolotl_blue",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "805f9c488105cf5ff9a06beedb993aa23d646e8308755d4a4b97baae2b9e0002",
+  "resource": "minecraft:entity/axolotl/axolotl_blue",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/axolotl/axolotl_blue.json",
+      "972ab43fc1004e4982a9303e48f2defa63558f3c3c10ab24c2829bbff47d67aa"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/axolotl/axolotl_blue.json",
+      "9524f2b127404c040d34b7e87d4ace585e6ab864d29de28a79db98ef5f0a7bef"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/axolotl/axolotl_blue.json",
+      "e5f88002d54f1eb5b652c3747850ae0c4af23ddd36ec8da20a984184b6a3abaa"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/axolotl/axolotl_blue.json",
+      "8efad5d52b449eb0f9c650a14fad330f1208807a3c21cfc5c793482355e4f241"
+    ]
+  ],
+  "saved": "2026-12-25T03:40:04",
+  "sha256": "71b45dd02cc661a1ed5d43eb83f22c242a9baf51ffbe9228da33b2c8789e8402",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/axolotl/axolotl_blue",
+  "tint": false,
+  "wrap": false
+}

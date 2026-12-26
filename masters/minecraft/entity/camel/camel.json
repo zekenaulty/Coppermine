@@ -1,0 +1,464 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "face": {
+      "head": [
+        0.871,
+        0.871,
+        0,
+        0
+      ],
+      "head 2": [
+        -0.293,
+        0.199,
+        -3,
+        -2
+      ],
+      "head 3": [
+        0.576,
+        0.645,
+        1,
+        0
+      ]
+    },
+    "magenta": 0.0
+  },
+  "job": "665f2973895b79c3dbdc8f34ae2e073e9fb19ebcc5c10d1b409b06d782f89b18",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/camel/camel from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/camel/camel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "abd9c2a40261c34767abde41f365b338e3fa571e04b49d068f4555cebb9149a0",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "camel left front leg right",
+          [
+            0,
+            5,
+            5,
+            26
+          ],
+          [
+            101,
+            15,
+            54,
+            225
+          ]
+        ],
+        [
+          "camel left front leg front",
+          [
+            5,
+            5,
+            10,
+            26
+          ],
+          [
+            357,
+            15,
+            54,
+            225
+          ]
+        ],
+        [
+          "camel left front leg left",
+          [
+            10,
+            5,
+            15,
+            26
+          ],
+          [
+            613,
+            15,
+            54,
+            225
+          ]
+        ],
+        [
+          "camel left front leg back",
+          [
+            15,
+            5,
+            20,
+            26
+          ],
+          [
+            869,
+            15,
+            54,
+            225
+          ]
+        ],
+        [
+          "camel head 2 top",
+          [
+            28,
+            0,
+            35,
+            7
+          ],
+          [
+            15,
+            271,
+            225,
+            225
+          ]
+        ],
+        [
+          "camel head 2 right",
+          [
+            21,
+            7,
+            28,
+            21
+          ],
+          [
+            327,
+            271,
+            113,
+            225
+          ]
+        ],
+        [
+          "camel head 2 front",
+          [
+            28,
+            7,
+            35,
+            21
+          ],
+          [
+            583,
+            271,
+            113,
+            225
+          ]
+        ],
+        [
+          "camel head 2 left",
+          [
+            35,
+            7,
+            42,
+            21
+          ],
+          [
+            839,
+            271,
+            113,
+            225
+          ]
+        ],
+        [
+          "camel head 3 top",
+          [
+            56,
+            0,
+            61,
+            6
+          ],
+          [
+            34,
+            527,
+            188,
+            225
+          ]
+        ],
+        [
+          "camel head 3 bottom",
+          [
+            61,
+            0,
+            66,
+            6
+          ],
+          [
+            290,
+            527,
+            188,
+            225
+          ]
+        ],
+        [
+          "camel head 3 right",
+          [
+            50,
+            6,
+            56,
+            11
+          ],
+          [
+            527,
+            546,
+            225,
+            188
+          ]
+        ],
+        [
+          "camel head 3 front",
+          [
+            56,
+            6,
+            61,
+            11
+          ],
+          [
+            783,
+            527,
+            225,
+            225
+          ]
+        ],
+        [
+          "camel head 3 left",
+          [
+            61,
+            6,
+            67,
+            11
+          ],
+          [
+            15,
+            802,
+            225,
+            188
+          ]
+        ],
+        [
+          "camel right front leg front",
+          [
+            5,
+            31,
+            10,
+            52
+          ],
+          [
+            357,
+            783,
+            54,
+            225
+          ]
+        ]
+      ],
+      "job": "fd2dbf61917fd54bb941d5c9b7f9690508ee589fb6ac84b234ae439f61763ba2",
+      "mask": "7f0c6cb01c69594a4533099070326466ed1fcea24cd307e579f41dc71df2d094",
+      "spec": "camel-face",
+      "time": "2026-12-25T09:09:23",
+      "words": "This camel's head is built from separate boxes: a tall upper neck block (camel head 2) with a short muzzle block (camel head 3) jutting forward from the top of its front face. Its eyes are on the sides of the upper neck block near the front edge and stay as they are. In the camel head 2 front cell paint the front of the upper neck and throat: plain sandy camel fur continuing its side cells, with no eyes, nose, nostrils, mouth or face of any kind. In the camel head 3 cells paint the muzzle itself: its front cell is the end of the camel's nose, soft sandy muzzle with two dark slit nostrils over a split upper lip and closed mouth; its right and left cells are the sides of the muzzle with the mouth line running back; its top cell is plain fur and its bottom cell the chin. No strap, bridle, buckle, metal or leather anywhere on the muzzle. In the camel left front leg cells the selected lower part is the bottom of a bare camel leg ending in a broad two-toed foot like the right front leg's: sandy fur and darker toe pads, with no strap, band, buckle, metal or leather."
+    },
+    {
+      "cells": [
+        [
+          "camel head 2 top",
+          [
+            28,
+            0,
+            35,
+            7
+          ],
+          [
+            20,
+            20,
+            300,
+            300
+          ]
+        ],
+        [
+          "camel head 2 right",
+          [
+            21,
+            7,
+            28,
+            21
+          ],
+          [
+            436,
+            20,
+            150,
+            300
+          ]
+        ],
+        [
+          "camel head 2 front",
+          [
+            28,
+            7,
+            35,
+            21
+          ],
+          [
+            777,
+            20,
+            150,
+            300
+          ]
+        ],
+        [
+          "camel head 2 left",
+          [
+            35,
+            7,
+            42,
+            21
+          ],
+          [
+            95,
+            361,
+            150,
+            300
+          ]
+        ],
+        [
+          "camel head 3 top",
+          [
+            56,
+            0,
+            61,
+            6
+          ],
+          [
+            386,
+            361,
+            250,
+            300
+          ]
+        ],
+        [
+          "camel head 3 bottom",
+          [
+            61,
+            0,
+            66,
+            6
+          ],
+          [
+            727,
+            361,
+            250,
+            300
+          ]
+        ],
+        [
+          "camel head 3 right",
+          [
+            50,
+            6,
+            56,
+            11
+          ],
+          [
+            20,
+            727,
+            300,
+            250
+          ]
+        ],
+        [
+          "camel head 3 front",
+          [
+            56,
+            6,
+            61,
+            11
+          ],
+          [
+            361,
+            702,
+            300,
+            300
+          ]
+        ],
+        [
+          "camel head 3 left",
+          [
+            61,
+            6,
+            67,
+            11
+          ],
+          [
+            702,
+            727,
+            300,
+            250
+          ]
+        ]
+      ],
+      "job": "6a3d831369aedd9a137a7cf961cfdee53fef9333f835f5be4f74126f54c1a0e2",
+      "mask": "b0f7985e4d6d3e005686ad8e2a3cc919b65f10db626ac64128a13f0e4a3d41b0",
+      "spec": "camel-muzzle-end",
+      "time": "2026-12-25T10:52:37",
+      "words": "This is a camel's muzzle block (camel head 3), a short box jutting forward from the top of the upper neck block (camel head 2); the camel's eyes are on the sides of the upper neck block and nowhere else. In the camel head 3 front cell paint only the very end of the camel's nose seen straight on, flatly lit: plain short sandy camel fur, two narrow dark nostril slits near the top that slant down toward the middle, a faint groove running down from between them to a straight closed mouth line close to the bottom edge. No rounded nose bulb, no cheeks, and nothing shaped or shaded like eyes, eyebrows or a face."
+    }
+  ],
+  "resource": "minecraft:entity/camel/camel",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/camel/camel.json",
+      "be87167a24256eb95b33971ba878914e15180d3c4ad7f623f56a58aaea7a586c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/camel/camel.json",
+      "177e2b6511a915f5ccaabc17c49a2c01b31172286023ec6ef54aa04077ff9d58"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/camel/camel.json",
+      "388294a197798bd1415046f9705b029d739c26be85ed855eba527e58b111fef8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/camel/camel.json",
+      "8a4877a70835d4e10b0e73a91838c0c27f98127a008c61c2a84dbb10573e5eb2"
+    ]
+  ],
+  "saved": "2026-12-25T10:52:38",
+  "sha256": "d8b7dd0d77954333e8d22a49b3989fc2c03d25bf63a177b2f23413648f650e81",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/camel/camel",
+  "tint": false,
+  "wrap": false
+}

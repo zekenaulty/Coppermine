@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.32,
+    "magenta": 0.0
+  },
+  "job": "41dc1a4ba1249853170cc1b29c8b9a868efe7bb25b8064679dc732e894f94e3d",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/banner_base from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/banner_base",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "a810e5469d03694d9b4d66b67bef61c1733e3256492e1c7242ffe0aefb23a4bb",
+  "resource": "minecraft:entity/banner_base",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/banner_base.json",
+      "636ae0134b6ce494d38375eaea1f0fa3dee3f70e6342238f7f262f4de28a38b7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/banner_base.json",
+      "b17f476d5485287b6953eba0de42afb1b44a4ce09d3d1911027fc6004dc2d20a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/banner_base.json",
+      "d399667dc97494c472ad1e58163d5a0ecd0bbe60cdac9ebe4f604a73437a16ad"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/banner_base.json",
+      "3d74f172fcb077c14904d866ec4031338bcb33861042ab91c5d11c7a2ff43315"
+    ]
+  ],
+  "saved": "2026-12-24T01:08:56",
+  "sha256": "4619864b12727a9e53a1837ddf38534accf0cc795a045c822fb68c25628954ba",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/banner_base",
+  "tint": false,
+  "wrap": false
+}

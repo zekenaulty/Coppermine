@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0143,
+    "face": {
+      "head": [
+        0.798,
+        0.798,
+        0,
+        0
+      ]
+    },
+    "grid": 2.06,
+    "magenta": 0.0
+  },
+  "job": "43cb13665f668be14f0e89c27588f5cb6e67f4889af1f255487191a1a4c84b03",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/allay/allay from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/allay/allay",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "e97814bf8cdb1c4642881d70e5bcc6a050f36af50e149da2f6df401ae6bd871a",
+  "resource": "minecraft:entity/allay/allay",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/allay/allay.json",
+      "d711ec38ab266072ba787775ac9339061d83c2c48a4876d0f3640c11e4157ad8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/allay/allay.json",
+      "5eaf0914ecb9e283ebae874edb3cd1630110c856c0ee47aa1500a20d111b5b0b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/allay/allay.json",
+      "89d221527c3284639f7e19c45767dae2fa13a91c74691c8d37b10d7f6a48fd59"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/allay/allay.json",
+      "b51ee94b9ac48b6193ff2141770c3a4bc5cfb95847e436da91f196020d62923a"
+    ]
+  ],
+  "saved": "2026-12-25T02:11:44",
+  "sha256": "7051145482615d23bd62c82181cc4cddf6f4e8245e88a060e9a57de2ee6b1a4d",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/allay/allay",
+  "tint": false,
+  "wrap": false
+}
