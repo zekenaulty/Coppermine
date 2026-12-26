@@ -1975,6 +1975,31 @@ class VarietyTest(unittest.TestCase):
                 "minecraft:block/cobblestone_alt1", "minecraft:block/cobblestone_alt2",
                 "minecraft:block/cobblestone_earlier"})
 
+    def test_a_layered_face_takes_one_alternative_per_alternative_beneath_it(self):
+        spec = {"_about": "",
+                "minecraft:block/mossy_cobblestone": {"block": "minecraft:mossy_cobblestone",
+                                                      "over": "minecraft:block/cobblestone"},
+                "minecraft:block/cobblestone": {"block": "minecraft:cobblestone", "weight": 2, "alternates": [
+                    {"name": "minecraft:block/cobblestone_alt1", "weight": 1},
+                    {"name": "minecraft:block/cobblestone_alt2", "weight": 3}]}}
+        entries = copper_canvas.alternate_entries(spec)
+        self.assertEqual([texture for texture, _ in entries],
+                         ["minecraft:block/cobblestone", "minecraft:block/mossy_cobblestone"])  # beneath first
+        mossy = entries[1][1]
+        self.assertEqual(mossy["weight"], 2)
+        self.assertEqual(mossy["alternates"], [
+            {"name": "minecraft:block/mossy_cobblestone_alt1", "weight": 1, "under": "minecraft:block/cobblestone_alt1"},
+            {"name": "minecraft:block/mossy_cobblestone_alt2", "weight": 3, "under": "minecraft:block/cobblestone_alt2"}])
+        spec["minecraft:block/cobblestone"]["alternates"][0]["name"] = "minecraft:block/other_alt1"
+        with self.assertRaises(ValueError):
+            copper_canvas.alternate_entries(spec)
+        # The repository's own file: every 'over' names a texture listed there, with the layer graph's base.
+        real = json.loads(copper_canvas.ALTERNATES.read_text(encoding="utf-8"))
+        layers = copper_canvas.layer_graph()
+        for texture, entry in copper_canvas.alternate_entries(real):
+            if "over" in entry:
+                self.assertEqual(layers[texture]["base"], entry["over"], texture)
+
 
 class MetadataTest(unittest.TestCase):
     class FakeSources:

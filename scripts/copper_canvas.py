@@ -1675,15 +1675,17 @@ def layer_dependents(names, graph=None):
     return found
 
 
-def layered(resource, image, spec, library, sources, size, variants, cache, layers):
-    """IMAGE (RESOURCE's edition) laid over its base's edition as SPEC says (guides.layer_over); IMAGE as it was when
-    the base is not painted, or either is not a plain opaque face of one size."""
+def layered(resource, image, spec, library, sources, size, variants, cache, layers, under=None):
+    """IMAGE (RESOURCE's edition) laid over its base's edition as SPEC says (guides.layer_over), or over UNDER when
+    given (an alternative of the base, for the add-on); IMAGE as it was when the base is not painted, or either is not
+    a plain opaque face of one size."""
     base = spec["base"]
     path = library.master_path(base)
     if image.mode != "RGB" or not path.is_file() or not sources.has(base) or base == resource:
         return image
-    record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
-    under = still_edition(base, record, path, library, sources, size, variants, cache=cache, layers=layers)
+    if under is None:
+        record = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        under = still_edition(base, record, path, library, sources, size, variants, cache=cache, layers=layers)
     if under.size != image.size:
         return image
     options = {key: (tuple(value) if key == "key" else value) for key, value in spec.items()
@@ -2233,6 +2235,25 @@ def match_mean(image, like):
     return Image.merge("RGBA", bands + [alpha])
 
 
+def alternate_entries(spec):
+    """alternates.json's (texture, entry) pairs in build order. An entry with 'over' is a face the layer graph draws
+    over another texture (mossy cobblestone over cobblestone): it takes one alternative for each of that texture's,
+    named with the same suffix and weighted alike, and comes after it, since each is its layer over that alternative."""
+    plain = {texture: entry for texture, entry in spec.items() if not texture.startswith("_")}
+    entries = [(texture, entry) for texture, entry in plain.items() if "over" not in entry]
+    for texture, entry in plain.items():
+        if "over" not in entry:
+            continue
+        base = plain[entry["over"]]
+        alts = []
+        for alt in base["alternates"]:
+            if not alt["name"].startswith(entry["over"]):
+                raise ValueError(f"{alt['name']} is not named after {entry['over']}")
+            alts.append(dict(name=texture + alt["name"][len(entry["over"]):], weight=alt["weight"], under=alt["name"]))
+        entries.append((texture, dict(entry, weight=entry.get("weight", base.get("weight", 1)), alternates=alts)))
+    return entries
+
+
 def alternate_names(path=ALTERNATES):
     """Every alternative texture alternates.json names, painted or not, and every other painting an alternative is
     cut from: the main pack leaves them all out."""
@@ -2240,9 +2261,7 @@ def alternate_names(path=ALTERNATES):
     if not path.is_file():
         return set()
     names = set()
-    for texture, entry in json.loads(path.read_text(encoding="utf-8")).items():
-        if texture.startswith("_"):
-            continue
+    for texture, entry in alternate_entries(json.loads(path.read_text(encoding="utf-8"))):
         for alt in entry["alternates"]:
             names.add(alt["name"])
             if alt.get("from", texture) != texture:
@@ -2253,43 +2272,58 @@ def alternate_names(path=ALTERNATES):
 def write_alternates(out, size, library, sources, path=ALTERNATES, variants=None):
     """Write each alternative texture, its models and the weighted blockstate. Returns the count of alternative
     textures written and the names alternates.json gives (painted or not). An alternative with 'from' is cut from
-    that painting (the texture's own, or another painting of it) rather than painted for itself."""
+    that painting (the texture's own, or another painting of it) rather than painted for itself; one with 'under' (an
+    'over' entry, alternate_entries) is the texture's own layer laid over that alternative."""
     path = Path(path)
     if not path.is_file():
         return 0, set()
     spec = json.loads(path.read_text(encoding="utf-8"))
-    written, names, cache = 0, set(), {}
-    for texture, entry in spec.items():
-        if texture.startswith("_"):
-            continue
+    written, names, cache, made = 0, set(), {}, {}
+    for texture, entry in alternate_entries(spec):
         names |= {alt["name"] for alt in entry["alternates"]}
-        painted = [alt for alt in entry["alternates"]
-                   if library.master_path(alt.get("from", alt["name"])).is_file()]
+        if "over" in entry:
+            master = library.master_path(texture)
+            spec_layer = layer_graph().get(texture, {})
+            if not master.is_file() or spec_layer.get("base") != entry["over"]:
+                continue  # unpainted, or the layer graph doesn't draw it over that texture
+            painted = [alt for alt in entry["alternates"] if alt["under"] in made]
+        else:
+            painted = [alt for alt in entry["alternates"]
+                       if library.master_path(alt.get("from", alt["name"])).is_file()]
         if not painted:
             continue
         source = sources.image(texture)
         width = source.width * size // 16
-        if entry.get("edges") == "shared":  # beside the very image the main pack writes, edge for edge
-            master = library.master_path(texture)
+        if "over" in entry:  # its own layer over each alternative of the texture beneath
             record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
-            original = still_edition(texture, record, master, library, sources, size, variants or {}, cache=cache)
+            images = [(alt, still_edition(texture, record, master, library, sources, size, variants or {},
+                                          cache=cache, under=made[alt["under"]])) for alt in painted]
         else:
-            found = painting(texture, library, sources, {})
-            original = edition(found[0], found[1], width, source) if found else None
-        for alt in painted:
-            if alt.get("from") == texture:
-                image = original
-            else:
-                master = library.master_path(alt.get("from", alt["name"]))
+            if entry.get("edges") == "shared":  # beside the very image the main pack writes, edge for edge
+                master = library.master_path(texture)
                 record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
-                image = edition(Image.open(master), record, width, source)
-                if original is not None:  # same palette and brightness as the painting it stands beside on a wall
-                    image = match_mean(image, original)
-            if entry.get("edges") == "shared":
-                image = variety.alternative(original, image.convert(original.mode), alt.get("shift", (0, 0)))[0]
+                original = still_edition(texture, record, master, library, sources, size, variants or {}, cache=cache)
+            else:
+                found = painting(texture, library, sources, {})
+                original = edition(found[0], found[1], width, source) if found else None
+            images = []
+            for alt in painted:
+                if alt.get("from") == texture:
+                    image = original
+                else:
+                    master = library.master_path(alt.get("from", alt["name"]))
+                    record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+                    image = edition(Image.open(master), record, width, source)
+                    if original is not None:  # same palette and brightness as the painting it stands beside
+                        image = match_mean(image, original)
+                if entry.get("edges") == "shared":
+                    image = variety.alternative(original, image.convert(original.mode), alt.get("shift", (0, 0)))[0]
+                images.append((alt, image))
+        for alt, image in images:
             target = out / Sources.entry(alt["name"])
             target.parent.mkdir(parents=True, exist_ok=True)
             image.save(target)
+            made[alt["name"]] = image
             written += 1
         namespace, block = entry["block"].split(":", 1)
         state = json.loads(sources.raw(f"assets/{namespace}/blockstates/{block}.json"))
@@ -2312,12 +2346,14 @@ def write_alternates(out, size, library, sources, path=ALTERNATES, variants=None
     return written, names
 
 
-def still_edition(resource, record, path, library, sources, size, variants, quilt=None, cache=None, layers=None):
+def still_edition(resource, record, path, library, sources, size, variants, quilt=None, cache=None, layers=None,
+                  under=None):
     """A still texture's edition as the main pack writes it: its painting (or its family's, for a variant), colour
     fixes, seam fixes (QUILT: the faces to make wrap, seamless.json's by default), the edition at SIZE, the
     per-texture finishes, and for a layered face (LAYERS, layers.json's by default) its base's edition under its own
-    layer. CACHE, a dict, keeps editions already made in one build, so a base under many faces is made once."""
-    if cache is not None and (resource, size) in cache:
+    layer. CACHE, a dict, keeps editions already made in one build, so a base under many faces is made once. UNDER,
+    an image, stands in for a layered face's base edition (the add-on's alternatives); such an edition is not cached."""
+    if cache is not None and under is None and (resource, size) in cache:
         return cache[resource, size]
     layers = layer_graph() if layers is None else layers
     quilt = seamless_faces() if quilt is None else quilt
@@ -2352,8 +2388,8 @@ def still_edition(resource, record, path, library, sources, size, variants, quil
     if resource not in MAGENTA_KEEP and resource not in GREY_OVERLAYS:
         image = guides.unmagenta(image, source)
     if resource in layers:
-        image = layered(resource, image, layers[resource], library, sources, size, variants, cache, layers)
-    if cache is not None:
+        image = layered(resource, image, layers[resource], library, sources, size, variants, cache, layers, under)
+    if cache is not None and under is None:
         cache[resource, size] = image
     return image
 

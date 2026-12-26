@@ -1,6 +1,7 @@
 {
   "_about": "Weighted alternative paintings of one texture, picked per block by the game (#504 pilot, Lumina's follow-up). They ship as an add-on pack placed above Copper & Canvas, never inside it (owner, Dec 23: a texture-only pack layered over ours would otherwise make a patchwork): pack --alternates-addon writes each painted alternative, a copy of each model that names the texture with the alternative in its place, and the block's blockstate as a weighted choice. 'weight' is the original painting's share; each alternative names its master and its share. 'variant' is added to the alternative's request as its own words; the original painting goes along as the style anchor, so courses, mortar, palette and brightness stay its own.",
   "_edges": "'edges': 'shared' (#579): the game picks each block's model on its own, so any alternative may stand beside any other. Each such alternative keeps the original edition's outer edge pixel for pixel and takes 'from' (the texture's own painting, or another painting of it) only inside a minimum-error cut (art/variety.py), so every join in a wall is the original's own. 'shift' wraps that painting first, in fractions of the tile (chosen by variety.shifts at 64 px, kept here so every edition places it alike). No paint request: they reuse paintings already made.",
+  "_over": "'over' (#579): a face the layer graph (layers.json) draws over another texture here takes one alternative for each of that texture's, named with the same suffix and weighted alike: its own layer (moss, cracks) laid over that alternative, so the stone under the moss varies with the plain blocks beside it.",
   "minecraft:block/stone_bricks": {
     "block": "minecraft:stone_bricks",
     "weight": 6,
@@ -35,5 +36,8 @@
       {"name": "minecraft:block/gravel_alt2", "weight": 1, "from": "minecraft:block/gravel", "shift": [0.609375, 0.09375]},
       {"name": "minecraft:block/gravel_alt3", "weight": 1, "from": "minecraft:block/gravel", "shift": [0.375, 0.5]}
     ]
-  }
+  },
+  "minecraft:block/mossy_cobblestone": {"block": "minecraft:mossy_cobblestone", "over": "minecraft:block/cobblestone"},
+  "minecraft:block/mossy_stone_bricks": {"block": "minecraft:mossy_stone_bricks", "over": "minecraft:block/stone_bricks"},
+  "minecraft:block/cracked_stone_bricks": {"block": "minecraft:cracked_stone_bricks", "over": "minecraft:block/stone_bricks"}
 }

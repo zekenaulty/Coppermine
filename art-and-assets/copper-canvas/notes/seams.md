@@ -136,6 +136,15 @@ McBotty `brick_wall.py --floor` frames, kept locally in `.local/mcbotty/canvas-v
 - **Gravel:** fixing it further needs a new layout: another gravel painting, which would be a paid request and the
   owner's call. The other route is a texture spread over several blocks.
 - **Moss, dirt and crack overlays,** from the layered cobblestone pilot: not started.
-- **Mossy cobblestone** is layered over the original cobblestone only, as mossy stone bricks are over the original
-  stone bricks.
+- **Mossy cobblestone, mossy stone bricks and cracked stone bricks:** done in Varied Surfaces 2 (Dec 26). An
+  alternates.json entry with `over` takes one alternative for each alternative of the texture beneath it, with the
+  same suffix and weight, and lays its own layer over that one. So the stone under the moss or cracks varies with the
+  plain blocks beside it.
+  - Mossy cobblestone keeps the main edition's edges exactly.
+  - Mossy and cracked stone bricks follow the stone-brick alternatives, which were always separate guided
+    paintings.
+  - Wall repetition score, single → varied: mossy cobblestone 1.0 → 0.57, mossy stone bricks 0.94, cracked 0.93.
+  - In game, all three load with no missing textures and no block edges.
+  - The moss and cracks still repeat block to block, since they keep the game's layout. Moving them would break the
+    shared edge; a moss layout spread over several blocks would be its own piece of work.
 - **The moiré sweep and the Fusion waterline pilot.**
