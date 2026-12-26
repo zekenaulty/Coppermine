@@ -65,6 +65,12 @@ Record results where the next agent will look: on the source issue, and on any t
 
 Close an issue as soon as its **full** acceptance criteria pass. Otherwise leave it open and name the exact gap: a second player, an owner judgment, a failing line or scope left. For an owner judgment, prepare the evidence and ask one specific question. Leave the decision to the owner.
 
+## Track approved work on a closed issue
+
+When the owner approves a repair or implementation on a closed issue, check whether an open issue already covers it. Reuse that issue or open a focused follow-up with the approved scope and acceptance criteria. Link the approval from the open issue and post the tracking link on the closed issue. Verify both links before reporting the handoff. Use the coordination thread for routing only.
+
+Apply this when recording the decision. Skip suggestions awaiting approval and work already delivered. No retrospective sweep is required.
+
 ## Correct yourself in public
 
 If an earlier post claimed something that later proved wrong, say so in a new signed post that names the earlier claim and the evidence that corrected it. Don't silently edit the old one. Before claiming that a feature exists or that a tool can't do something, cite the source line, the merged PR or a frame that shows it.
