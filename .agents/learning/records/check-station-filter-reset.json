@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "check-station-filter-reset",
+  "scope": "coppermine",
+  "kind": "practice",
+  "recorded_on": "2026-12-26",
+  "status": "accepted",
+  "title": "Verify the visible filter Reset before diagnosing lost station pages",
+  "trigger": "McBotty Project Table drawer paging missing buttons after GUI scale change Reset Find Filters",
+  "guidance": "A filter can reduce the visible pages to one even with multiple Barrel Drawers installed. The Item sides Reset and filter Reset share a label. Match the visible, active widget inside the panel and confirm its effect after Done. Check the active menu slot IDs and the stored quantities separately. A filtered cell can display an item from a later page.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/client/ProjectTableScreen.java#L237-L276",
+      "revision": "8f6f59c53040df8cc74830ef04de7afe43cfb52d"
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/626#issuecomment-8088639429",
+      "revision": "8f6f59c53040df8cc74830ef04de7afe43cfb52d",
+      "note": "After the scale change the three-page fixture still had Only Machines selected. Reset restored paging. Metals later exposed ID 82 among the first 27 visible cells."
+    }
+  ],
+  "recheck": "After changes to widget selection, drawer routing or persistent filters, inspect the visible widgets and repeat with a fitted drawer and two different stock categories.",
+  "tags": ["mcbotty", "station", "filter", "paging"]
+}
