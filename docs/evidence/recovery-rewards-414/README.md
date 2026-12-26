@@ -10,7 +10,7 @@ Follow-up to [the gameplay audit](../../gameplay-audit/README.md) and [two-playe
 
 ## Companion recovery
 
-**Blocked return.** A deployed a companion, fitted a Copper Omni-Tool and dyed the worker cyan. On the Sky pad the server supplied two oak logs, a pinned Craft 1 plank order and a Spring Cell Matrix with two charge. The game consumed one log and the drive, leaving 2,048 work and four pending planks. We never wrote a paid flag or an output. After moving A into a one-by-two pocket inside solid stone at (88,181,85) in Stone, we found the same worker in Sky. Its owner, bond, ticket, body, 16 health, paint, tool identity, drive, cargo, skills and paid production data matched. A could not reclaim it.
+**Blocked return.** A deployed a companion, fitted a Copper Omni-Tool and dyed the worker cyan. On the Sky pad the server supplied two oak logs, a pinned Craft 1 plank order and a Spring Cell Matrix with two charge. The job consumed one log and both units of charge. The matrix remained installed with 2,048 work remaining and four pending planks. We never wrote a paid flag or an output. After moving A into a one-by-two pocket inside solid stone at (88,181,85) in Stone, we found the same worker in Sky. Its owner, bond, ticket, body, 16 health, paint, tool identity, drive, cargo, skills and paid production data matched. A could not reclaim it.
 
 **Unload and return.** We removed Sky's construction ticket and checked that the departure block was unloaded. Clearing the Stone landing left no loaded body at either pad. A's reclaim attempts produced no item at ticks 6,308 and 6,495, after reconnect at 7,595 and after a clean restart at 16,576. The stopped world's companion ledger contained one active entry. We read the file directly to avoid creating a missing bond during inspection.
 
@@ -49,9 +49,9 @@ A created an FTB party and B joined via the clients. Neither had survey, tuned o
 | The other address | One named Ada’s Survey Compass | [Team complete, lesson outstanding, claimed by a teammate](quest-b-compass-denied-before.png). Click paid nothing. | Neither player could collect a second compass. |
 | The first two fares | Two redstone | [B could collect once](quest-b-fares-available.png) but left it pending. | B [claimed two redstone](quest-b-fares-clicked.png). Both retries paid nothing. |
 
-Both tasks stayed at one. A's team collector receipt and personal receipt kept their original timestamps. Only B's personal receipt was added. B gained no survey or tuning credit and neither player gained return freight. The team reward, individual payment and personal learning flags therefore had three separate outcomes. The same records held in both players' saved inventories, including the worn belt under Curios attachments.
+Both tasks stayed at one. A's team collector receipt and personal receipt kept their original timestamps. Only B's personal receipt was added. B gained no survey or tuning credit and neither player gained return freight. The team reward, individual payment and personal learning flags therefore had three separate outcomes. Both saved inventories, including belt stock in Curios attachments, matched the live counts. The advancement files and FTB party data confirmed personal credit and reward receipts.
 
-This tested an existing member returning after completion. New post-completion membership, simultaneous clicks, full inventories, other reward types and completing the physical freight route are separate cases. The earlier [survey-cache checks](../two-player-414/README.md#dungeon-loot) cover personal and shared dungeon loot.
+This tested an existing member returning after completion. New post-completion membership, simultaneous clicks, full inventories, other reward types and completing the physical freight route are separate cases. The earlier [survey-cache checks](../two-player-414/README.md#dungeon-loot) cover individual Lootr shares in a shared barrel. The fallback without Lootr is untested.
 
 ## Shutdown recheck
 
