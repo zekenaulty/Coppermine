@@ -1,0 +1,181 @@
+Initial lock
+08:01:25 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:01:25 UTC data get entity ArchA Inventory
+  ArchA has the following entity data: []
+08:01:25 UTC execute if entity @e[type=minecraft:item,distance=..128,x=0,y=-60,z=3]
+  Test failed
+08:01:25 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+08:01:25 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:01:25 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:01:25 UTC clear ArchA coppermine:compound_gearbox 0
+  No items were found on player ArchA
+
+Single
+08:01:37 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+08:01:37 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:01:37 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:01:37 UTC clear ArchA coppermine:compound_gearbox 0
+  No items were found on player ArchA
+08:01:37 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:02:02 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:02:02 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+
+Reversed
+08:02:32 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+08:02:32 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:02:32 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:02:32 UTC clear ArchA coppermine:compound_gearbox 0
+  No items were found on player ArchA
+08:02:32 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:02:41 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:02:41 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+
+Stopped
+08:02:59 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+08:02:59 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:02:59 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:02:59 UTC clear ArchA coppermine:compound_gearbox 0
+  No items were found on player ArchA
+08:02:59 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:03:09 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:03:09 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+
+Existing 4x
+08:03:23 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+08:03:23 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:03:23 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:03:23 UTC clear ArchA coppermine:compound_gearbox 0
+  No items were found on player ArchA
+08:03:23 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:03:38 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:03:38 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+
+Valid reading
+08:04:13 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  ArchA has the following entity data: 262144
+08:04:13 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test passed, count: 1
+08:04:13 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:04:13 UTC clear ArchA coppermine:compound_gearbox 0
+  No items were found on player ArchA
+08:04:13 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+
+Before fabrication
+08:05:13 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:05:13 UTC data get entity ArchA Inventory
+  ArchA has the following entity data: [{count: 1, Slot: 0b, id: "minecraft:flint"}, {count: 1, Slot: 8b, id: "minecraft:copper_ingot"}]
+08:05:13 UTC execute if entity @e[type=minecraft:item,distance=..128,x=0,y=-60,z=3]
+  Test failed
+08:05:13 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  ArchA has the following entity data: 262144
+08:05:13 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test passed, count: 1
+08:05:13 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:05:13 UTC clear ArchA coppermine:compound_gearbox 0
+  No items were found on player ArchA
+
+After fabrication
+08:05:39 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: []
+08:05:39 UTC data get entity ArchA Inventory
+  ArchA has the following entity data: [{count: 1, Slot: 0b, id: "minecraft:flint"}, {count: 1, Slot: 8b, id: "minecraft:copper_ingot"}, {count: 1, Slot: 17b, id: "coppermine:compound_gearbox"}]
+08:05:39 UTC execute if entity @e[type=minecraft:item,distance=..128,x=0,y=-60,z=3]
+  Test failed
+08:05:40 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  ArchA has the following entity data: 262144
+08:05:40 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test passed, count: 1
+08:05:40 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test passed, count: 1
+08:05:40 UTC clear ArchA coppermine:compound_gearbox 0
+  Found 1 matching item(s) on player ArchA
+
+Relog
+08:05:50 UTC list
+  There are 0 of a max of 4 players online:
+08:07:33 UTC list
+  There are 1 of a max of 4 players online: ArchA
+08:07:35 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  ArchA has the following entity data: 262144
+08:07:35 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test passed, count: 1
+08:07:35 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test passed, count: 1
+08:07:35 UTC clear ArchA coppermine:compound_gearbox 0
+  Found 1 matching item(s) on player ArchA
+08:07:35 UTC data get entity ArchA Inventory
+  ArchA has the following entity data: [{count: 1, Slot: 0b, id: "minecraft:flint"}, {count: 1, Slot: 8b, id: "minecraft:copper_ingot"}, {count: 1, Slot: 17b, id: "coppermine:compound_gearbox"}]
+
+Fresh ingredients after relog
+08:08:00 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:08:00 UTC data get entity ArchA Inventory
+  ArchA has the following entity data: [{count: 1, Slot: 0b, id: "minecraft:flint"}, {count: 1, Slot: 8b, id: "minecraft:copper_ingot"}, {count: 1, Slot: 17b, id: "coppermine:compound_gearbox"}]
+08:08:00 UTC execute if entity @e[type=minecraft:item,distance=..128,x=0,y=-60,z=3]
+  Test failed
+08:08:00 UTC data get entity ArchA NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  ArchA has the following entity data: 262144
+08:08:00 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/gear_train=true}]
+  Test passed, count: 1
+08:08:00 UTC execute if entity @a[name=ArchA,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test passed, count: 1
+08:08:00 UTC clear ArchA coppermine:compound_gearbox 0
+  Found 1 matching item(s) on player ArchA
+08:08:19 UTC list
+  There are 0 of a max of 4 players online:
+
+Independent client
+08:13:03 UTC data get entity ArchB playerGameType
+  ArchB has the following entity data: 0
+08:13:03 UTC data get entity ArchB NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+08:13:03 UTC execute if entity @a[name=ArchB,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:13:03 UTC execute if entity @a[name=ArchB,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:13:03 UTC clear ArchB coppermine:compound_gearbox 0
+  No items were found on player ArchB
+08:13:19 UTC data get block 0 -60 3 Items
+  0, -60, 3 has the following block data: [{count: 1, Slot: 1b, id: "create:shaft"}, {count: 1, Slot: 3b, id: "create:large_cogwheel"}, {count: 1, Slot: 4b, id: "create:andesite_casing"}, {count: 1, Slot: 5b, id: "create:cogwheel"}, {count: 1, Slot: 7b, id: "create:shaft"}]
+08:13:19 UTC execute if entity @e[type=minecraft:item,distance=..128,x=0,y=-60,z=3]
+  Test failed
+08:13:19 UTC data get entity ArchB NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+  Found no elements matching NeoForgeData.PlayerPersisted.CoppermineCopperline.FabricationKnowledge
+08:13:19 UTC execute if entity @a[name=ArchB,advancements={coppermine:hydraulics/gear_train=true}]
+  Test failed
+08:13:19 UTC execute if entity @a[name=ArchB,advancements={coppermine:hydraulics/made_compound_gearbox=true}]
+  Test failed
+08:13:19 UTC clear ArchB coppermine:compound_gearbox 0
+  No items were found on player ArchB
