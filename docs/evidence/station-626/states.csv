@@ -1,0 +1,22 @@
+scale,width,height,view,visible drawer menu IDs,request,previous,next,find,filters,pin,reset,done
+2,640,360,first,10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36,active,disabled,active,active,active,disabled,hidden,hidden
+2,640,360,middle,82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108,active,active,active,active,active,disabled,hidden,hidden
+2,640,360,last,109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135,active,active,disabled,active,active,disabled,hidden,hidden
+2,640,360,find,109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135,active,active,disabled,hidden,active,disabled,hidden,hidden
+2,640,360,filters,none,hidden,hidden,hidden,hidden,hidden,disabled,disabled,active
+2,640,360,only,none,hidden,hidden,hidden,hidden,hidden,disabled,active,active
+2,640,360,sides,none,hidden,hidden,hidden,hidden,hidden,hidden,active,hidden
+2,640,360,metals,11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 82,active,hidden,hidden,active,active,disabled,hidden,hidden
+2,640,360,stock,10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36,active,disabled,active,active,active,disabled,hidden,hidden
+2,640,360,search,10,active,hidden,hidden,hidden,active,disabled,hidden,hidden
+2,640,360,returned,10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36,active,disabled,active,active,active,disabled,hidden,hidden
+3,427,240,first,10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36,active,disabled,active,active,active,disabled,hidden,hidden
+3,427,240,middle,82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108,active,active,active,active,active,disabled,hidden,hidden
+3,427,240,last,109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135,active,active,disabled,active,active,disabled,hidden,hidden
+3,427,240,find,109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135,active,active,disabled,hidden,active,disabled,hidden,hidden
+3,427,240,filters,none,hidden,hidden,hidden,hidden,hidden,disabled,disabled,active
+3,427,240,only,none,hidden,hidden,hidden,hidden,hidden,disabled,active,active
+3,427,240,sides,none,hidden,hidden,hidden,hidden,hidden,hidden,active,hidden
+3,427,240,metals,11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 82,active,hidden,hidden,active,active,disabled,hidden,hidden
+3,427,240,stock,10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36,active,disabled,active,active,active,disabled,hidden,hidden
+3,427,240,held,10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36,disabled,disabled,disabled,disabled,disabled,disabled,hidden,hidden
