@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2234,39 +2234,59 @@ def match_mean(image, like):
 
 
 def alternate_names(path=ALTERNATES):
-    """Every alternative texture alternates.json names, painted or not: the main pack leaves them all out."""
+    """Every alternative texture alternates.json names, painted or not, and every other painting an alternative is
+    cut from: the main pack leaves them all out."""
     path = Path(path)
     if not path.is_file():
         return set()
-    return {alt["name"] for texture, entry in json.loads(path.read_text(encoding="utf-8")).items()
-            if not texture.startswith("_") for alt in entry["alternates"]}
+    names = set()
+    for texture, entry in json.loads(path.read_text(encoding="utf-8")).items():
+        if texture.startswith("_"):
+            continue
+        for alt in entry["alternates"]:
+            names.add(alt["name"])
+            if alt.get("from", texture) != texture:
+                names.add(alt["from"])
+    return names
 
 
-def write_alternates(out, size, library, sources, path=ALTERNATES):
-    """Write each painted alternative texture, its models and the weighted blockstate. Returns the count of
-    alternative textures written and the names alternates.json gives (painted or not)."""
+def write_alternates(out, size, library, sources, path=ALTERNATES, variants=None):
+    """Write each alternative texture, its models and the weighted blockstate. Returns the count of alternative
+    textures written and the names alternates.json gives (painted or not). An alternative with 'from' is cut from
+    that painting (the texture's own, or another painting of it) rather than painted for itself."""
     path = Path(path)
     if not path.is_file():
         return 0, set()
     spec = json.loads(path.read_text(encoding="utf-8"))
-    written, names = 0, set()
+    written, names, cache = 0, set(), {}
     for texture, entry in spec.items():
         if texture.startswith("_"):
             continue
         names |= {alt["name"] for alt in entry["alternates"]}
-        painted = [alt for alt in entry["alternates"] if library.master_path(alt["name"]).is_file()]
+        painted = [alt for alt in entry["alternates"]
+                   if library.master_path(alt.get("from", alt["name"])).is_file()]
         if not painted:
             continue
         source = sources.image(texture)
         width = source.width * size // 16
-        found = painting(texture, library, sources, {})
-        original = edition(found[0], found[1], width, source) if found else None
-        for alt in painted:
-            master = library.master_path(alt["name"])
+        if entry.get("edges") == "shared":  # beside the very image the main pack writes, edge for edge
+            master = library.master_path(texture)
             record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
-            image = edition(Image.open(master), record, width, source)
-            if original is not None:  # same palette and brightness as the painting it stands beside on a wall
-                image = match_mean(image, original)
+            original = still_edition(texture, record, master, library, sources, size, variants or {}, cache=cache)
+        else:
+            found = painting(texture, library, sources, {})
+            original = edition(found[0], found[1], width, source) if found else None
+        for alt in painted:
+            if alt.get("from") == texture:
+                image = original
+            else:
+                master = library.master_path(alt.get("from", alt["name"]))
+                record = json.loads(master.with_suffix(".json").read_text(encoding="utf-8"))
+                image = edition(Image.open(master), record, width, source)
+                if original is not None:  # same palette and brightness as the painting it stands beside on a wall
+                    image = match_mean(image, original)
+            if entry.get("edges") == "shared":
+                image = variety.alternative(original, image.convert(original.mode), alt.get("shift", (0, 0)))[0]
             target = out / Sources.entry(alt["name"])
             target.parent.mkdir(parents=True, exist_ok=True)
             image.save(target)
@@ -2377,7 +2397,7 @@ def pack(args):
     if getattr(args, "alternates_addon", False):
         # The weighted alternatives ship as their own small pack, placed just above the main one: a player who layers
         # another pack's stone bricks over ours leaves the add-on off instead of getting a patchwork (#504).
-        alternates, _ = write_alternates(out, args.size, library, sources)
+        alternates, _ = write_alternates(out, args.size, library, sources, variants=variants)
         description = f"Copper & Canvas {args.name}: varied surfaces add-on ({args.size}x), above Copper & Canvas"
         (out / "pack.mcmeta").write_text(json.dumps({"pack": {"pack_format": PACK_FORMAT, "description": description}},
                                                     indent=2), encoding="utf-8")

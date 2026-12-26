@@ -1919,6 +1919,63 @@ class AlternatesTest(unittest.TestCase):
         self.assertEqual(list(made), ["minecraft:block/log_b"])
 
 
+class VarietyTest(unittest.TestCase):
+    """Alternatives any neighbour can sit beside (#579): the outer edge stays the original's, the inside changes."""
+
+    @staticmethod
+    def stones(seed, size=64):
+        from PIL import ImageFilter
+        rng = __import__("numpy").random.default_rng(seed)
+        noise = Image.fromarray((rng.random((size, size, 3)) * 255).astype("uint8"), "RGB")
+        return noise.filter(ImageFilter.GaussianBlur(2)).convert("RGBA")
+
+    def test_every_alternative_keeps_the_original_edge_and_changes_the_inside(self):
+        import numpy as np
+        from art import variety
+        original, other = self.stones(1), self.stones(2)
+        image, share = variety.alternative(original, other, (0.25, 0.5))
+        a, b, o = np.asarray(original), np.asarray(image), np.asarray(variety.roll(other, (0.25, 0.5)))
+        keep, zone = variety.bands(64)
+        self.assertEqual((keep, zone), (2, 16))
+        # so any two alternatives meet exactly as the original meets itself
+        self.assertTrue((b[:keep] == a[:keep]).all() and (b[-keep:] == a[-keep:]).all())
+        self.assertTrue((b[:, :keep] == a[:, :keep]).all() and (b[:, -keep:] == a[:, -keep:]).all())
+        inside = slice(zone, 64 - zone)
+        self.assertTrue((b[inside, inside] == o[inside, inside]).all())
+        self.assertLess(share, 0.5)
+
+    def test_shifts_stay_apart_and_away_from_no_shift(self):
+        from art import variety
+        original = self.stones(3)
+        found = variety.shifts(original, original, 3, away=0.3, avoid=((0, 0),))
+        self.assertEqual(len(found), 3)
+        wrap = lambda d: min(d % 1, 1 - d % 1)
+        for n, (x, y) in enumerate(found):
+            for px, py in [(0, 0)] + found[:n]:
+                self.assertGreaterEqual((wrap(x - px) ** 2 + wrap(y - py) ** 2) ** 0.5, 0.3 - 1e-9)
+
+    def test_a_wall_of_one_picture_repeats_fully_and_alternatives_lower_it(self):
+        from art import variety
+        original = self.stones(4)
+        same, _ = variety.wall([original], [1], 6, 1)
+        self.assertAlmostEqual(variety.repeat_score(same, 64), 1.0, places=6)
+        tiles = [original] + [variety.alternative(original, original, s)[0]
+                              for s in variety.shifts(original, original, 3, away=0.3, avoid=((0, 0),))]
+        varied, _ = variety.wall(tiles, [2, 1, 1, 1], 6, 1)
+        self.assertLess(variety.repeat_score(varied, 64), 0.8)
+
+    def test_the_main_pack_leaves_out_alternatives_and_the_paintings_they_are_cut_from(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "alternates.json"
+            path.write_text(json.dumps({"_about": "", "minecraft:block/cobblestone": {
+                "block": "minecraft:cobblestone", "edges": "shared", "alternates": [
+                    {"name": "minecraft:block/cobblestone_alt1", "from": "minecraft:block/cobblestone"},
+                    {"name": "minecraft:block/cobblestone_alt2", "from": "minecraft:block/cobblestone_earlier"}]}}))
+            self.assertEqual(copper_canvas.alternate_names(path), {
+                "minecraft:block/cobblestone_alt1", "minecraft:block/cobblestone_alt2",
+                "minecraft:block/cobblestone_earlier"})
+
+
 class MetadataTest(unittest.TestCase):
     class FakeSources:
         def __init__(self, meta):

@@ -82,3 +82,60 @@ sliver is cut, which removes a doubled dark line and leaves their frames as they
   structure blocks were quilting candidates, and they were left out of `seamless.json` for exactly that. They only
   lose their gutter line, which was checked at the join, with every edge detail kept.
 - **The glow add-on** carries the seamless stills, so its band crosses a wall with no grid (`animation-plan.md`).
+
+## Repetition: cobblestone and gravel (#579, Dec 26)
+
+The owner saw "extreme visible repetition" on cobblestone and gravel. A seamless tile still repeats: the same stones
+come back every block, on a grid. That is a separate problem from a seam.
+
+**What the add-on does.** The varied-surfaces add-on (`pack --alternates-addon`) now carries six cobblestone and three
+gravel alternatives. No paint request was made.
+
+The game picks each block's model on its own, so any alternative can stand beside any other. Each one therefore:
+- keeps the main pack's own texture at the outer edge, pixel for pixel;
+- takes another painting only inside four minimum-error cuts (`art/variety.py`).
+
+The cuts lie where the two paintings already agree. Each pixel of the original kept costs something, and an unusually
+pale or dark one costs more. Otherwise a pale stone at a corner became the new landmark, repeated at every corner.
+
+**Sources, all already painted:**
+- **Cobblestone:**
+  - three placements of its own painting;
+  - three of the cobblestone painted on Dec 23. It is the same style with different stones; promoted from history to
+    `masters/minecraft/block/cobblestone_earlier.png`.
+- **Gravel:** three placements of its own painting.
+
+**Left out:** the first cobblestone and gravel paintings. One has rounder, warmer stones, the other finer and darker
+grain. Even matched in tone, they read as patches of another material.
+
+The placements are fixed in `alternates.json` (`shift`), so every edition cuts alike.
+
+**Measured on 10 × 10 walls, three placement seeds.** The score is the correlation between a wall and itself moved one
+block (1.0 is one picture repeated). It measures repetition, not quality: blur lowers it too, and none is used here.
+
+| | Main pack alone | With the add-on |
+|---|---:|---:|
+| Cobblestone | 1.00 | 0.31–0.33 |
+| Gravel | 1.00 | 0.41–0.42 |
+
+**Checked:**
+- About 20% of each alternative is still the original's, mostly within a few pixels of the edge.
+- Every alternative's outer two pixels equal Test 20's texture exactly, so every join is the main pack's own join.
+- The add-on is 131 KB.
+
+**In game (Test 20, with and without Varied Surfaces 1, the same wall and floor and the same cameras).** These are
+McBotty `brick_wall.py --floor` frames, kept locally in `.local/mcbotty/canvas-varied1-cobble` and `-gravel`.
+- **Cobblestone:** with the main pack alone, diagonal rows of the same pale stones run across the wall and floor. With
+  the add-on they are gone, and no block edge shows.
+- **Gravel:** improved, but less. Its painting has a diagonal grain of its own, and that grain is still visible across
+  a floor at eye height.
+- **Client log:** no missing textures.
+
+**Left:**
+- **The owner's judgement, and a blind recognition test** for #579 (Lumina's design).
+- **Gravel:** fixing it further needs a new layout: another gravel painting, which would be a paid request and the
+  owner's call. The other route is a texture spread over several blocks.
+- **Moss, dirt and crack overlays,** from the layered cobblestone pilot: not started.
+- **Mossy cobblestone** is layered over the original cobblestone only, as mossy stone bricks are over the original
+  stone bricks.
+- **The moiré sweep and the Fusion waterline pilot.**
