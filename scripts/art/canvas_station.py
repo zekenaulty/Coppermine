@@ -363,10 +363,27 @@ def sprites(edition, pieces, socket, materials, scale):
     return made
 
 
-def theme(materials):
-    """station_theme.json: the tooltip in the pack's walnut with a copper border (the text colours stay the mod's,
-    which already read on walnut and on the station art's parchment)."""
+MUTED = 0x514638  # StationUi.MUTED, the mod's quieter text on paper
+
+
+def theme(materials, paper=None):
+    """station_theme.json: the tooltip in the pack's walnut with a copper border. The text colours stay the mod's,
+    which read on walnut, except MUTED: with PAPER (the pack's paper sprite) it is deepened, keeping its hue, until
+    it reaches canvas_text.TARGET over the darkest tenth of the paper (Dec 26: the mod's grey gave 4.1:1 on the
+    pack's oak paper). The mod's ERROR red is drawn on paper and on dark panels alike, where no one colour reads on
+    both, so it is left to the mod."""
+    from art import canvas_text
     hexed = lambda rgb, alpha=255: "#%02x%02x%02x%02x" % (alpha, *(int(round(min(255, max(0, c)))) for c in rgb))
     walnut, copper = materials.means["walnut"], materials.means["copper"]
-    return {"tooltip": {"background": hexed(walnut * 0.55, 0xf0), "border_start": hexed(copper * 1.25 + 20),
+    made = {"tooltip": {"background": hexed(walnut * 0.55, 0xf0), "border_start": hexed(copper * 1.25 + 20),
                         "border_end": hexed(copper * 0.6)}}
+    if paper is not None:
+        a = np.asarray(paper.convert("RGBA"), dtype=np.float64)
+        dark = np.percentile(canvas_text.luminance(a[a[..., 3] > 128][:, :3]), 10)
+        muted = canvas_text.rgb(MUTED)
+        k = 1.0
+        while k > 0.3 and canvas_text.contrast(dark, canvas_text.luminance(np.rint(muted * k))) < canvas_text.TARGET:
+            k -= 0.02
+        if k < 1.0:
+            made["text"] = {"muted": "#%02x%02x%02x" % tuple(int(c) for c in np.rint(muted * k))}
+    return made

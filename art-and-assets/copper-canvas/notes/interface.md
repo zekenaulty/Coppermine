@@ -380,4 +380,59 @@ shadow in the repeat. The walnut pieces are even enough that their repeat doesn'
   milling column. The scrollbars only show with a long enough list, and the Conduit screens need a conduit network.
 
 **Seen, not fixed:** with the pack's font, some labels are wider than the mod's layout allows. The kiln's "Output"
-tab is clipped, and the village board's note runs past its paper. That is for the font, not the kit.
+tab is clipped, and the village board's note runs past its paper. That is for the font, not the kit. (Fixed in Test
+19: see the next section.)
+
+## Text visibility and the font (Dec 26)
+
+The owner said "Start it", for text visibility and the font. Zeke had noted that visibility "was already an issue
+before the font change". `scripts/art/canvas_text.py` measures it, and `copper_canvas.py text PACK [--frames DIR ...]`
+reports it for a built pack. Contrast is WCAG's ratio, and the target is 4.5:1 over the darkest tenth of what lies
+under each label. A letter over dark grain is where reading fails.
+
+**Container labels.** The game writes every container title and "Inventory" in `#404040` with no shadow. It chose
+that grey for its own `#c6c6c6` panel, where the contrast is 6.1:1. On Test 18's oak the grey gave 2.7–4.3:1 over the
+darkest tenth, with a median of 3.4.
+
+The pack now overrides the game's text vertex shader (`assets/minecraft/shaders/core/rendertype_text.vsh`, written
+by `text_pass` from the game's own copy). It changes exactly one colour: `#404040` becomes walnut ink `#24160c`. It
+only does so for text drawn with the interface's orthographic projection, so signs and name tags in the world keep
+their colours. Every other text colour, the mods' included, is left alone. A darker ink only helps on the game's
+light grey panels too.
+
+On Test 19's built screens the labels give 4.5–7.4:1 over the darkest tenth. Cartography's title is lowest, at 4.49.
+
+**Buttons.** The game draws button labels white (grey when disabled) with a shadow.
+
+| Face | Test 18 | Test 19 | Game's button |
+|---|---|---|---|
+| plain, white label | 4.2 | 5.0 | 5.0 |
+| lit, white label | 3.3 | 4.5 | 4.6 |
+| disabled, `#a0a0a0` label | 4.0 | 4.5 | 5.3 |
+
+`fit_face` darkens each face as little as it takes, keeping its grain and its lit rim. The station kit's buttons are
+drawn from these, so they follow.
+
+**Font widths.** `CONDENSE` had evened the average width, not each letter. t, l, k and the round capitals stayed a
+pixel wider than the game's, and m, w, M and W two to four pixels wider, so a word full of them overflowed a layout
+made for the game's font. Each glyph is now fitted to the game's own width, read from its sheets (`game_widths`):
+- a wider glyph is narrowed, so no string is wider than the game's;
+- a narrower one (a, c, e, the digits) is widened by up to 35%, so the wide letters aren't the only ones to give way.
+  Capping alone made text 14% narrower and squeezed M and W against roomy vowels.
+
+**Coppermine's own text colours** (`station_theme.json`). Measured against the pack's station sprites:
+- The ink (7.0:1 on the paper) and the panel text, success and warning colours (5–12:1 on walnut) read.
+- The muted grey gave 4.1:1 over the paper's dark grain. The theme now deepens it, keeping its hue, to `#493f32`.
+- The mod's error red is drawn on paper and on dark panels alike. It gives about 2.5:1 on both, and no single
+  colour can read on both, so it is left to the mod. A follow-up could give the mod a second error colour for
+  panels.
+
+**Checked in game with Test 19:**
+- **Vanilla screens.** `screen_gallery.py` on the canvas client: every label in the frames is drawn in the ink, and
+  no grey pixels are left. Clear of the letters' soft edges, most labels measure 5.4–7.6:1. The titles the game
+  sets at y 4–5 (cartography, loom, stonecutter) touch the frame's dark inner edge, but the letters themselves sit
+  on oak.
+- **Station screens.** `station_gallery.py` on the station client, which runs Iris and Sodium, with no shader pack
+  and with Complementary Reimagined: the ink, font, buttons and theme are the same both ways. The kiln's "Output"
+  tab fits. The text shader compiled with no errors in either client.
+

@@ -116,6 +116,26 @@ class FontTest(unittest.TestCase):
         self.assertIsNone(sheet.crop((self.side, 0, 2 * self.side, 2 * self.side)).getchannel("A").getbbox())
 
 
+    def test_a_glyph_fitted_to_the_games_width_never_runs_wider_and_a_narrow_one_fills_out(self):
+        wide = canvas_font.glyph("W", self.faces)
+        self.assertGreater(canvas_font.advance(wide), 6)  # the slab W is wider than the game's
+        self.assertEqual(canvas_font.advance(canvas_font.glyph("W", self.faces, widest=5)), 6)
+        narrow = canvas_font.advance(canvas_font.glyph("e", self.faces))
+        fitted = canvas_font.advance(canvas_font.glyph("e", self.faces, widest=narrow + 1))
+        self.assertEqual(fitted, narrow + 1)  # widened to the game's width, within STRETCH
+        thin = canvas_font.advance(canvas_font.glyph(".", self.faces, widest=8))
+        self.assertLess(thin, 9)  # a glyph under 3 GUI pixels is never stretched far
+
+    def test_the_games_widths_are_read_from_its_sheets(self):
+        sheet = Image.new("RGBA", (16, 8), (0, 0, 0, 0))
+        for x in range(0, 5):
+            sheet.putpixel((x, 3), (255, 255, 255, 255))  # "A": ink 5 pixels wide
+        sheet.putpixel((8, 3), (255, 255, 255, 255))  # "i": 1 pixel
+        providers = [{"type": "bitmap", "file": "minecraft:font/test.png", "height": 8, "chars": ["Ai"]},
+                     {"type": "space", "advances": {" ": 4}}]
+        self.assertEqual(canvas_font.game_widths(providers, lambda file: sheet), {"A": 5, "i": 1})
+
+
 class SpritesTest(unittest.TestCase):
     """The game's small interface sprites retinted into the pack's materials (canvas_sprites, Dec 26)."""
 
@@ -2163,7 +2183,7 @@ class StationKitTest(unittest.TestCase):
         muted = np.array([0x51, 0x46, 0x38], dtype=float)  # StationUi.MUTED
         self.assertGreater(made[..., :3].mean() - muted.mean(), 90)
 
-    def test_the_theme_colours_the_tooltip_and_keeps_the_mods_text(self):
+    def test_the_theme_colours_the_tooltip_and_deepens_the_muted_text_only_where_the_paper_needs_it(self):
         from art import canvas_sprites, canvas_station
         materials = canvas_sprites.Materials(Image.new("RGB", (8, 8), (170, 90, 50)),
                                              Image.new("RGB", (8, 8), (198, 160, 110)),
@@ -2173,6 +2193,16 @@ class StationKitTest(unittest.TestCase):
         for value in theme["tooltip"].values():
             self.assertRegex(value, r"^#[0-9a-f]{8}$")
         self.assertTrue(theme["tooltip"]["background"].startswith("#f0"))
+        from art import canvas_text
+        grain = np.zeros((20, 40, 4), np.uint8)
+        grain[...] = (228, 177, 119, 255)  # the pack's oak paper, 4.7:1 with MUTED at its middle...
+        grain[::2] = (205, 150, 95, 255)  # ...and 3.6:1 over its darker grain
+        muted = canvas_station.theme(materials, Image.fromarray(grain, "RGBA"))["text"]["muted"]
+        rgb = np.array([int(muted[i:i + 2], 16) for i in (1, 3, 5)], dtype=float)
+        ratio = canvas_text.contrast(canvas_text.luminance(np.array([205.0, 150.0, 95.0])), canvas_text.luminance(rgb))
+        self.assertGreaterEqual(ratio, canvas_text.TARGET)
+        self.assertGreater(rgb[0], rgb[2])  # still the mod's warm grey
+        self.assertNotIn("text", canvas_station.theme(materials, Image.new("RGBA", (8, 8), (250, 245, 230, 255))))
 
     def test_the_paper_is_pale_enough_for_the_mods_ink_and_the_wash_lets_the_screen_through(self):
         from art import canvas_station
@@ -2287,3 +2317,67 @@ class HudTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TextTest(unittest.TestCase):
+    """Labels read on the pack's panels (canvas_text, Dec 26): the label ink in the text shader, button faces fitted
+    to their labels, and the contrast audit."""
+
+    def test_the_shader_turns_only_the_label_grey_in_the_interface_into_ink(self):
+        from art import canvas_text
+        game = ("void main() {\n    vertexDistance = fog_distance(Position, FogShape);\n"
+                + canvas_text._GAME_COLOUR + "\n    texCoord0 = UV0;\n}\n")
+        made = canvas_text.text_shader(game)
+        self.assertIn("ProjMat[3][3] != 0.0", made)
+        self.assertIn("vec3(64.0, 64.0, 64.0) / 255.0", made)
+        self.assertIn("vec3(36.0, 22.0, 12.0) / 255.0", made)
+        self.assertIn("vertexColor = textColor * texelFetch(Sampler2, UV2 / 16, 0);", made)
+        self.assertNotIn(canvas_text._GAME_COLOUR, made)
+        with self.assertRaises(ValueError):
+            canvas_text.text_shader("void main() {}")
+
+    def test_the_walnut_ink_reaches_the_target_where_the_games_grey_does_not(self):
+        from art import canvas_text
+        oak = canvas_text.luminance(np.array([200.0, 128.0, 66.0]))  # a dark tenth of the pack's oak
+        self.assertLess(canvas_text.contrast(oak, canvas_text.luminance(canvas_text.rgb(canvas_text.LABEL))), 3.5)
+        self.assertGreater(canvas_text.contrast(oak, canvas_text.luminance(canvas_text.rgb(canvas_text.INK))),
+                           canvas_text.TARGET)
+
+    def test_a_face_is_fitted_to_its_label_and_left_alone_when_it_already_reads(self):
+        from art import canvas_text
+        copper = Image.new("RGBA", (40, 20), (200, 123, 88, 255))  # the lit copper, 3.3:1 with white
+        fitted = canvas_text.fit_face(copper, 0xFFFFFF, 4.5)
+        face = canvas_text.face_pixels(np.asarray(fitted, dtype=np.float64))
+        ratio = canvas_text.contrast(np.median(canvas_text.luminance(face)), 1.0)
+        self.assertGreaterEqual(ratio, 4.5)
+        self.assertLess(ratio, 4.6)  # no darker than it takes
+        r, g, b = np.asarray(fitted)[10, 20, :3].astype(int)
+        self.assertGreater(r, g)
+        self.assertGreater(g, b)  # still copper
+        dark = Image.new("RGBA", (40, 20), (40, 40, 40, 255))
+        self.assertIs(canvas_text.fit_face(dark, 0xFFFFFF, 4.5), dark)
+        pale = canvas_text.fit_face(Image.new("RGBA", (40, 20), (120, 90, 60, 255)), 0x404040, 4.5)
+        self.assertGreater(np.asarray(pale)[10, 20, :3].mean(), 105)  # a dark label lightens the face
+
+    def test_label_widths_come_from_the_packs_sheets_and_the_games_for_the_rest(self):
+        from art import canvas_text
+        sheet = Image.new("RGBA", (96, 48), (0, 0, 0, 0))
+        for x in range(0, 20):
+            sheet.putpixel((x, 20), (255, 255, 255, 255))  # "A": 20 sheet pixels, 5 GUI pixels at 48 to 12
+        providers = [{"type": "bitmap", "file": "copper_canvas:font/ascii.png", "height": 12, "chars": ["A\0"]},
+                     {"type": "bitmap", "file": "minecraft:font/ascii.png", "height": 8, "chars": ["AB"]}]
+        width_of = canvas_text.pack_width(providers, lambda file: sheet, lambda char: 4)
+        self.assertEqual(width_of("A"), 5)  # 6 advance, less the last pixel
+        self.assertEqual(width_of("AB"), 10)  # B from the game: ink 4, advance 5
+        self.assertEqual(width_of("A A"), 15)
+
+    def test_the_audit_finds_each_label_band_on_the_games_layout(self):
+        from art import canvas_text
+        panel = Image.new("RGBA", (256, 256), (198, 198, 198, 255))
+        for y in range(5 * 1, 15):  # a dark streak across the furnace's title band only
+            for x in range(0, 256):
+                panel.putpixel((x, y), (40, 40, 40, 255))
+        rows = {(name, text): ratios for name, text, _, ratios in
+                canvas_text.audit({"furnace": panel}, lambda text: 6 * len(text))}
+        self.assertLess(rows[("furnace", "Furnace")][canvas_text.LABEL][1], 1.5)
+        self.assertAlmostEqual(rows[("furnace", "Inventory")][canvas_text.LABEL][0], 6.07, places=1)

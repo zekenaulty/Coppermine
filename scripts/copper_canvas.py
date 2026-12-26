@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_sprites, canvas_station, entity_uv, facesheet, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2609,7 +2609,8 @@ def font_pass(out, sources, size):
     if size < 32:
         return 0
     game = json.loads(sources.raw(FONT_INCLUDE))["providers"]
-    providers, sheets = canvas_font.font_sheets(game)
+    widths = canvas_font.game_widths(game, lambda file: sources.image(file[:-len(".png")]))
+    providers, sheets = canvas_font.font_sheets(game, widths=widths)
     folder = Path(out) / "assets" / canvas_font.NAMESPACE / "textures" / "font"
     folder.mkdir(parents=True, exist_ok=True)
     for name, sheet in sheets.items():
@@ -2682,6 +2683,8 @@ def interface_pass(out, sources, size, library=None):
             across = sources.image(resource).width
             rivets = guides.find_rivets(master, across, border["left"], border["right"]) if resource in RIVETED else ()
             image = guides.assemble_widget(image, left, right, scale, guides.widget_outline(master, across), rivets)
+        if resource in canvas_text.TEXT_FACES:
+            image = canvas_text.fit_face(image, *canvas_text.TEXT_FACES[resource])
         image.save(where(resource))
         Path(str(where(resource)) + ".mcmeta").write_text(json.dumps(nine_slice_meta(resource, border, sources),
                                                                      indent=2) + "\n", encoding="utf-8")
@@ -2700,6 +2703,8 @@ def interface_pass(out, sources, size, library=None):
             continue
         plain = Image.open(where(base))
         image = guides.lit_widget(plain, scale) if how == "lit" else guides.dim_widget(plain)
+        if target in canvas_text.TEXT_FACES:
+            image = canvas_text.fit_face(image, *canvas_text.TEXT_FACES[target])
         image.save(where(target))
         meta = Path(str(where(base)) + ".mcmeta")
         if meta.is_file():
@@ -2708,7 +2713,22 @@ def interface_pass(out, sources, size, library=None):
     if panel.is_file() and socket.is_file() and library.master_path(NINE_SLICE_BUTTON).is_file():
         written += sprites_pass(out, sources, size, library, pieces, socket_image)
         written += station_pass(out, size, library, pieces, socket_image)
+    written += text_pass(out, sources)
     return written
+
+
+def text_pass(out, sources, client_jar=CLIENT_JAR):
+    """The game's text shader with its container label grey turned to walnut ink in the interface (canvas_text),
+    so labels read on the pack's oak as they do on the game's grey. The shader is read from the game's client jar
+    (Sources indexes only textures and JSON). Returns the number of files written."""
+    if not Path(client_jar).is_file():
+        return 0
+    shader = Path(out) / "assets" / "minecraft" / "shaders" / "core" / "rendertype_text.vsh"
+    shader.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(client_jar) as jar:
+        source = jar.read("assets/minecraft/shaders/core/rendertype_text.vsh").decode("utf-8")
+    shader.write_text(canvas_text.text_shader(source), encoding="utf-8", newline="\n")
+    return 1
 
 
 STATION_THEME = "assets/coppermine/station_theme.json"
@@ -2735,7 +2755,9 @@ def station_pass(out, size, library, pieces, socket):
         else:
             mcmeta.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         written += 1
-    (out / STATION_THEME).write_text(json.dumps(canvas_station.theme(materials), indent=2) + "\n", encoding="utf-8")
+    paper = out / Sources.entry(canvas_station.NAMESPACE + "paper")
+    made = canvas_station.theme(materials, Image.open(paper) if paper.is_file() else None)
+    (out / STATION_THEME).write_text(json.dumps(made, indent=2) + "\n", encoding="utf-8")
     return written + 1
 
 
@@ -2991,6 +3013,60 @@ def magenta(args):
     return 1 if found else 0
 
 
+def text_report(args):
+    """Report how the game's labels read on a built pack (canvas_text): each container label's contrast over the
+    darkest tenth of the panel under it, with the game's grey and with the pack's ink, and each button face's middle
+    with its label. With --frames (McBotty evidence folders), also each label as the game drew it: which ink it
+    showed and its contrast. Returns 1 when a label in the pack's ink, or a button, falls short."""
+    root = Path(args.pack) / "assets"
+    with zipfile.ZipFile(CLIENT_JAR) as jar:
+        game_width = canvas_text.vanilla_width(Image.open(io.BytesIO(jar.read("assets/minecraft/textures/font/ascii.png"))))
+    include = root / "minecraft" / "font" / "include" / "default.json"
+    width_of = game_width
+    if include.is_file():
+        providers = json.loads(include.read_text(encoding="utf-8"))["providers"]
+        width_of = canvas_text.pack_width(providers, lambda file: Image.open(
+            root / file.split(":")[0] / "textures" / file.split(":")[1]), lambda c: game_width(c))
+    shader = root / "minecraft" / "shaders" / "core" / "rendertype_text.vsh"
+    ink = canvas_text.INK if shader.is_file() else canvas_text.LABEL
+    print(f"label ink: #{ink:06x} ({'the pack' + chr(39) + 's text shader' if shader.is_file() else 'the game' + chr(39) + 's grey'})")
+    gui = root / "minecraft" / "textures" / "gui" / "container"
+    textures = {name: Image.open(gui / f"{name}.png") for name in canvas_text.SCREENS if (gui / f"{name}.png").is_file()}
+    short = 0
+    print("  game's grey  pack's ink  screen / label   (darkest tenth of the panel under the label)")
+    for name, text, _, ratios in canvas_text.audit(textures, width_of, (canvas_text.LABEL, canvas_text.INK)):
+        grey, walnut = ratios[canvas_text.LABEL][1], ratios[canvas_text.INK][1]
+        mine = ratios[ink][1]
+        flag = "" if mine >= canvas_text.TARGET - 0.05 else "  SHORT"
+        short += bool(flag)
+        print(f"  {grey:10.2f}  {walnut:10.2f}  {name} / {text}{flag}")
+    widgets = root / "minecraft" / "textures" / "gui" / "sprites" / "widget"
+    for resource, (colour, target) in canvas_text.TEXT_FACES.items():
+        path = widgets / (resource.rsplit("/", 1)[1] + ".png")
+        if not path.is_file():
+            continue
+        face = canvas_text.face_pixels(np.asarray(Image.open(path).convert("RGBA"), dtype=np.float64))
+        ratio = float(canvas_text.contrast(np.median(canvas_text.luminance(face)),
+                                           canvas_text.luminance(canvas_text.rgb(colour))))
+        flag = "" if ratio >= target - 0.05 else "  SHORT"
+        short += bool(flag)
+        print(f"  button {path.stem}: #{colour:06x} label {ratio:.2f} (target {target}){flag}")
+    for folder in args.frames or ():
+        for meta_path in sorted(Path(folder).glob("*.json")):
+            png = meta_path.with_suffix(".png")
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            if not png.is_file() or not isinstance(meta, dict) or "window" not in meta:
+                continue
+            seen = canvas_text.frame_labels(Image.open(png), meta, width_of)
+            if seen is None:
+                continue
+            for text, found in seen["labels"].items():
+                ratio = found["contrast_darkest_tenth"]
+                print(f"  frame {png.name}: {text} in #{found['ink']} "
+                      f"{'-' if ratio is None else f'{ratio:.2f}'}  {found['counts']}")
+    return 1 if short else 0
+
+
 def zip_pack(folder, target):
     """The pack folder as a resource-pack ZIP (pack.mcmeta at its root), written beside TARGET and moved into place
     only when complete, so a game watching the folder never reads half a file."""
@@ -3148,9 +3224,13 @@ def main(argv=None):
     p = sub.add_parser("magenta", help="report guide magenta the game's art does not explain, in a built pack")
     p.add_argument("pack", help="a built pack folder")
     p.add_argument("--top", type=int, default=40, help="textures to list")
+    p = sub.add_parser("text", help="report how the game's labels read on a built pack's screens (art/canvas_text.py)")
+    p.add_argument("pack", help="a built pack folder")
+    p.add_argument("--frames", nargs="+", help="McBotty evidence folders whose screen frames to check as well")
     args = parser.parse_args(argv)
     return {"paint": paint, "finish": refinish, "pack": pack, "review": review, "ledger": ledger,
-            "textures": textures, "log": source_log, "repair": repair, "magenta": magenta}[args.cmd](args)
+            "textures": textures, "log": source_log, "repair": repair, "magenta": magenta,
+            "text": text_report}[args.cmd](args)
 
 
 if __name__ == "__main__":

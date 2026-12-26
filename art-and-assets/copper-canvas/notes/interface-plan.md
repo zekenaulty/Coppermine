@@ -45,6 +45,12 @@ clip some labels in our wider font (the kiln's "Output" tab, the village board's
 4. Glyph advances fitted to the game's widths at GUI scales 2 to 4.
 5. Coppermine's six theme text colours set from the measurements where needed.
 
+**Done in Test 19 (Dec 26):** items 1, 3, 4 and 5. A pack text shader turns the label grey into walnut ink, button
+faces are fitted to their labels, and glyphs are fitted to the game's widths. The station theme deepens the muted
+grey, and a `copper_canvas.py text` report measures it all. Item 2 (calmer oak) wasn't needed: with the ink, every
+label reaches 4.5:1. Left: the mod's single error red can't read on both paper and walnut (a mod follow-up), and the
+village board note was not framed again. Details are in interface.md, "Text visibility and the font".
+
 **Queue after that, as posted on #625 (comment 8086508695):** Phase 4 (JEI, FTB Quests theme, Jade, Curios, a Create
 retint pilot); the #504 coverage audit (comment 8081566543: PNGs that cleanup and the magenta scan skipped, grouped by
 reason; mod UI targets against the zip); the #583/#584 reconciliation and inventory, with Archivist's controls

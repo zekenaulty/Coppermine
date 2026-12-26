@@ -42,6 +42,12 @@ PREFER = {char: "NotoSerif-Bold.ttf" for char in "0123456789"}
 # Zilla Slab Bold set at the game's capital height runs 11% wider than the game's own font over 3,000 English UI
 # strings, and buttons and container labels have fixed widths: glyphs are condensed to 90% (Dec 26 measurement).
 CONDENSE = 0.9
+# Condensing evened the average, not each letter: t, l, k and the round capitals stayed a pixel wider than the game's,
+# m, w, M and W two to four, so a word full of them ("Output") overflowed a tab sized for the game's font. Each glyph
+# is now fitted to the game's own width (game_widths, Dec 26): a wider one is narrowed, so no string is wider than the
+# game's, and a narrower one (a, c, e, the digits) widened by up to STRETCH, so the wide letters aren't the only ones
+# to give way. Capping alone made text 14% narrower than before and squeezed M and W against roomy vowels.
+STRETCH = 1.35
 CELL = 12  # GUI pixels, square
 ASCENT = 10  # GUI pixels from the cell's top to the baseline
 CAP = 7.0  # capital height in GUI pixels; the game's own capitals are 7
@@ -94,8 +100,10 @@ def _squeeze_rows(image, top, bottom, room):
     return out, room - (bottom - top)
 
 
-def glyph(char, faces, scale=SCALE, cell=CELL, ascent=ASCENT, condense=CONDENSE):
-    """CHAR's cell (an L image, cell*scale square) from the first face that has it, or None when none does."""
+def glyph(char, faces, scale=SCALE, cell=CELL, ascent=ASCENT, condense=CONDENSE, widest=None):
+    """CHAR's cell (an L image, cell*scale square) from the first face that has it, or None when none does. With
+    WIDEST, the game's own ink width in GUI pixels, the ink is fitted to it: narrowed when wider, so the advance is
+    never more than the game's, and widened when narrower by up to STRETCH, so text keeps the game's measure."""
     preferred = [f for f in faces if f.path.name == PREFER.get(char)]
     face = next((f for f in preferred + list(faces) if f.has(char)), None)
     if face is None:
@@ -126,6 +134,12 @@ def glyph(char, faces, scale=SCALE, cell=CELL, ascent=ASCENT, condense=CONDENSE)
         ink = ink.resize((max(scale, round(ink.width * condense)), side), Image.LANCZOS)
     if ink.width > side - scale:  # wider than a cell: narrow it to fit, with a pixel to spare
         ink = ink.resize((side - scale, side), Image.LANCZOS)
+    if widest and ink.width > widest * scale:  # wider than the game's own glyph: narrow it to the game's width
+        ink = ink.resize((max(scale, widest * scale), side), Image.LANCZOS)
+    elif widest and widest >= 3 and ink.width < widest * scale:  # narrower: widen it towards the game's width
+        grown = min(widest * scale, scale * int(ink.width * STRETCH / scale))
+        if grown > ink.width:
+            ink = ink.resize((grown, side), Image.LANCZOS)
     out = Image.new("L", (side, side))
     out.paste(even_width(ink, scale), (0, 0))
     return out.point(lambda v: 0 if v < FAINT else v)  # the resizes leave faint fringes of their own
@@ -142,10 +156,34 @@ def even_width(ink, scale=SCALE):
     return ink
 
 
-def font_sheets(game_providers, faces=None, scale=SCALE):
+def game_widths(game_providers, read):
+    """The game's ink width of each character its bitmap sheets draw, in GUI pixels, as BitmapProvider measures it:
+    the rightmost column with any ink, scaled from the sheet's cell to the provider's height and rounded. READ(file)
+    opens a provider's sheet ("minecraft:font/ascii.png"). The advance is this plus one."""
+    widths = {}
+    for provider in game_providers:
+        if provider.get("type") != "bitmap":
+            continue
+        sheet = read(provider["file"]).convert("RGBA")
+        rows = provider["chars"]
+        columns = max(len(row) for row in rows)
+        cw, ch = sheet.width // columns, sheet.height // len(rows)
+        factor = provider.get("height", 8) / ch
+        alpha = sheet.getchannel("A")
+        for r, row in enumerate(rows):
+            for c, char in enumerate(row):
+                if char in "\0 " or char in widths:
+                    continue
+                box = alpha.crop((c * cw, r * ch, (c + 1) * cw, (r + 1) * ch)).getbbox()
+                widths[char] = int(0.5 + (box[2] if box else 0) * factor)
+    return widths
+
+
+def font_sheets(game_providers, faces=None, scale=SCALE, widths=None):
     """Our providers (to stand before GAME_PROVIDERS, the game's include/default.json providers) and their sheets,
     {sheet name: RGBA image}. A provider keeps the game's grid of characters; a character no face has is written as
-    "\\u0000", so the game's own provider after ours draws it."""
+    "\\u0000", so the game's own provider after ours draws it. WIDTHS (game_widths) caps each glyph at the game's
+    own width, so no label is wider than the layouts made for the game's font expect."""
     faces = faces or [Face(find_face(name), scale=scale) for name in FACES]
     providers, sheets = [], {}
     for name in SHEETS:
@@ -158,7 +196,7 @@ def font_sheets(game_providers, faces=None, scale=SCALE):
         for r, row in enumerate(rows):
             line = []
             for c, char in enumerate(row):
-                cell = None if char in "\0 " else glyph(char, faces, scale)
+                cell = None if char in "\0 " else glyph(char, faces, scale, widest=(widths or {}).get(char))
                 if cell is None:
                     line.append("\0")
                     continue
