@@ -1,7 +1,8 @@
 # What's left for a complete pack (Dec 26)
 
-Counted with `scripts/art/coverage.py` on Test 24. Of the 4,974 textures Minecraft, Create and Coppermine draw, the
-pack changes 4,171 and leaves 759 to the game with no plan (Test 21: 4,060 and 866). Blocks, items, the interface and most mobs are done. What's left falls into three groups.
+Counted with `scripts/art/coverage.py` on Test 25. Of the 4,974 textures Minecraft, Create and Coppermine draw, the
+pack changes 4,174 and leaves 758 to the game with no plan (Test 21: 4,060 and 866). The face audit lists 20
+suspects (Test 24: 47), each a texel or a 1-pixel rim. Blocks, items, the interface and most mobs are done. What's left falls into three groups.
 
 ## 1. Keep on purpose (needs only the owner's nod)
 
