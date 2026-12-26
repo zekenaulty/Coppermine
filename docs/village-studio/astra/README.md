@@ -28,17 +28,38 @@ The same 25 work plots and 12 civic and landmark plots move between districts. E
 
 The eight numbered design files are the GPT-6.3 Astra extra-high run. Each batch saw the preceding decisions, the cast so far and up to three continuity notes. Work plots are ordered by footprint, then height. Civic plots and landmarks follow, ending with whole regions. The architect chooses materials, uses, forms, district relationships and workers. The compiler fits those choices to protected workshop cells, Terra buildings and tested wall connectors. Suggested external mill sites remain in the briefs. The four operational mills stay at the proven positions inside each fort.
 
-With Python and nbtlib installed, run from the repository root on Windows.
+Use Python 3.11+ with the [studio dependencies](../../../scripts/underworks/requirements.txt) and assertions enabled. From the repository root, inspect the order, verify the saved decisions and compile into a new folder.
 
 ```powershell
+$env:COPPERMINE_OFFLINE = '1'
 python scripts/village_astra.py list
-python scripts/village_astra_build.py
-python scripts/village_astra_test.py
-.\gradlew.bat -Pcoppermine -PcopperTests -I gradle/astra-review.gradle runGameTestServer
-.\gradlew.bat -Pcoppermine jar
+python scripts/village_astra.py run
+python scripts/author_content.py replay astra --batch 8 --out .local/astra-review
 ```
 
-None of these steps needs a provider key. Only `python scripts/village_astra.py run --out .local/fresh-astra` starts a new paid edition in an empty directory using OPENAI_API_KEY. It allows eight sequential calls capped at 12,000 output tokens each. An incomplete submission needs reconciliation before resume. Review the resulting decisions and receipts before replacing the numbered files here. Rebuild and test before shipping.
+Both `run` and `revise` verify all eight saved decisions and their receipts offline. A missing or changed record stops the check. The optional `--out` on these two commands names an **existing** plans directory. For [new proposals](../../content-authoring.md), select `astra` or [`revision`](../islands/README.md#author-another-revision) and a batch from 1 to 8. A proposal sees the earlier decisions. Its preview replaces only the chosen batch and compiles the whole edition, including the later saved choices. Check those handoffs before adopting any change. The original network batch embedded the mill crew in its growth text. New proposals supply separate crew and district story fields.
+
+Compare `.local/astra-review/compiled` with the shipping data. Look for 43 structures under `structure/astra`, the placement and resident ledger in `copperline/astra.json` and three layout reports at the top level. Check decompressed NBT and parsed JSON. The standalone `village_astra_build.py` writes directly to the checkout. Reserve it for an intentional rebuild in an isolated tree.
+
+### Check the original parents
+
+The [parent inventory](../../../scripts/village_parents.json) records the original and current payload digests. The verifier checks the current sources, then reconstructs the original requests using the old registry names and recorded compressed parent hashes. To compare an actual pre-#383 archive, start with the original commit available locally. Use a new archive and extraction directory under `.local`. Point the checker at the extracted **data** directory.
+
+```powershell
+git archive --format=zip --output=.local/astra-original.zip 68d31b803f7d89f21439dd004be78c7447443988 demo/src/main/resources/data/mycraft
+Expand-Archive .local/astra-original.zip .local/astra-original
+python scripts/village_preservation_test.py --historical .local/astra-original/demo/src/main/resources/data/mycraft
+```
+
+This compares workshop and estate sources across the rename, checks the original compressed files used in the requests, builds Pilot Street from the old templates and verifies both sets of Astra requests. Keep the archive separate from game resources. A mismatch calls for a comparison of the protected cells, entities and registry references. Preserve the original receipts.
+
+### Native review
+
+Use the prepared Java 21 setup and the [isolated review procedure](../README.md#native-review). An overlay loads the candidate for this trial only. The normal build still reads the shipped resources.
+
+```powershell
+.\gradlew.bat --offline -Pcoppermine -PcopperTests "-PastraOverlay=.local/astra-review/compiled" -I gradle/astra-review.gradle runGameTestServer
+```
 
 ### Review notes
 

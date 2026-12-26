@@ -97,17 +97,41 @@ Quest objectives that ask you to collect or own items also count matching suppli
 
 The earlier reward-delivery consistency fix is included in **The Copperline 0.36.2**. The equipped-item bench workflow below was added later; its exact source and validation are recorded in the [equipped bench and mastery receipt](evidence/equipped-bench-masteries/README.md). The 0.36.2 label alone does not identify a build containing that workflow. Check the version shown in Minecraft's Mods list after rebuilding and restarting the game. Several earlier PR builds all used the name `mycraft-copperline-0.36.1.jar` despite having different contents, so that older version label does not identify a particular PR. A merged GitHub change reaches your game after its launcher or installation has rebuilt and loaded it.
 
+## Charge equipment from the belt
+
+A **Belt Charger** is an optional fitting. At a crafting table put a shaft in the middle, an electron tube above it, a brass sheet below it and Red Alloy Wire on either side. Hold your Work Belt offhand and crouch-use the fitting on a Project Table. The charger stays fitted. Its Battery comes out.
+
+Without Curios, wear the belt in the chest slot. It takes the place of chest armor or a Rotor Harness.
+
+1. Charge a base [Battery](fe-power.md) on your FE line, then break it to take the charge along. Reinforced and larger batteries do not fit.
+2. Wear the belt. Press **E** and choose **Belt** if you start in the Workbench. Open **Charger**. Pick up one Battery from inventory and click **Insert**.
+3. Use **+** and **−** to keep a reserve in steps of 4,000 FE. Select target groups. **Hands** covers the selected hotbar slot and offhand. **Hotbar** covers the other eight. **Inventory** covers the 27 main slots. **Belt** uses unreserved supplies. **Armor** and **Curios** cover worn equipment and active accessories.
+4. For Spring Cells or a grounded Rotor Harness, enable **Wind**. Click **Off** to turn charging on. All switches start off. Use **Eject** with an empty cursor to get the Battery back with its remaining FE.
+
+All groups share **32 FE per game tick**. The belt rotates through eligible items, paying for one actual fill per tick. A compatible FE tool gets one FE per FE spent. Winding costs four FE per drive unit and works in one direction. A single empty 24,000-unit Spring Cell costs 96,000 FE and takes 3,000 ticks at full speed, or 150 seconds at 20 TPS. A 100,000 FE Battery with a 4,000 FE reserve covers that exactly.
+
+Charging pauses with an item on your cursor or while modifying the belt at the bench. It skips active flight, locked stock, items being modified, cosmetic slots and the contents of bags or machines. Only [verified receive-only FE tools](dependency-integrations.md#work-belt-charging-313) qualify. The pack's Spring Cells and Rotor Harness use **Wind** even when no compatible FE tools are installed.
+
 ## Fit a Project Table
 
-Open **Equipment** at a Project Table. Choose **Placed item**, put the Work Belt in the equipment slot and an actual Project Table item in the material slot, then take the result. Or choose **Equipped item**, select the worn belt, add the Project Table to Material and click **Apply**. Both paths install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
+Keep one Project Table placed and make a **spare** to carry. A bare belt, its small crafting grid and its ordinary storage upgrades work before you add a workshop. A Barrel Drawer is optional for this job. See the [materials for each start](audits/foldstone-270.md#routes-by-start-and-profile).
 
-Opening the fitted belt now goes directly to **Workbench**, with the native Project Table crafting grid, recipe pinning and supplies interface. Its drawer is the belt's existing stock: gathering, maintenance, manual transfers and crafting use one inventory. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
+1. [Rinse four cobblestone with a mesh](refinery-meshes.md#your-first-foldstone-grain). Combine one Foldstone Grain, one andesite and one iron nugget in your 2×2 grid to make a **Stabilized Foldstone Fitting**.
+2. Open **Equipment** at the placed Project Table. Choose **Placed item**, put your Work Belt on the left and the fitting in Material, then take the belt from the result slot. This uses one fitting and installs the permanent workshop socket.
+3. Put the belt back on the left, put the spare Project Table in Material and take the result. The spare becomes your workbench. No Toolmaking Module is needed.
+4. Wear the belt and press **E** to open its **Workbench**. You can also use the belt while holding it.
+
+For either installation you can select your worn belt under **Equipped item**, add the part and click **Apply**. Another option is to hold the belt offhand and crouch-use each part on the placed table, fitting first.
+
+A belt with a workshop from an older world already has its socket. You can use a gifted fitting or belt immediately. To make your own discovery, try a mesh in flowing water.
+
+The Workbench has the Project Table crafting grid, recipe pinning and supplies. Gathering, maintenance, manual transfers and crafting use the same belt drawer. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
 
 The installed table contributes its own base storage page where room remains. At the 243-group limit, its intrinsic base page can overlap existing space; an additional paid Barrel Drawer is never silently discarded. Combining two filled inventories must fit all of their items within the supported capacity, or the fitting is refused without payment.
 
 ## Fit a refinery through Toolmaking
 
-Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
+You can fit a refinery directly after [installing the socket](#fit-a-project-table) or upgrade the table already on your belt. Both routes use the same permanent socket. Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
 
 Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
 

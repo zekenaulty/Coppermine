@@ -1,0 +1,101 @@
+#617   Batch 6 cottage   Minecraft 1.21.1   NeoForge 21.1.268   Java 21
+
+Two fresh, unrotated headless GameTest worlds loaded the same NBT.
+Decompressed SHA-256  8d606d88d8f0e3734be14edc7025236b3b104f8060b41253f889d3ba44b071b4
+
+The ServerPlayer used horizontal inputs, downward motion and native collisions
+in one test callback. No jump, climbing, block edits or flight. Width and
+height sample the X and Y clearances at each waypoint. The entrance is open.
+A client, other orientations and long-term path safety remain unverified.
+
+We placed the template blocks, reserved the spare bed and other jobs with
+POI tickets, and spawned the original named adult once inside, instead of
+at the outdoor spawn. The downstairs job is a butcher's smoker. The looms
+are in the rear outbuildings. After setup only changes to the day clock
+advanced the schedule. The villager chose her job, bed, movement and sleep.
+Both returns cut through the middle of the open stairwell and off its side.
+The second run observed two drops with no net health loss.
+
+Times are GameTest ticks (t), server ticks (game and LAST_WORKED_AT_POI)
+and schedule time (day). XYZ is relative to the recorded template origin.
+Logger prefixes and unrelated output are omitted. IDs belong to test entities.
+
+Reproduce with a new trial name and HOUSE set to the absolute cottage.nbt path
+in the candidate's compiled/structure/astra directory. Use the prepared cache.
+Trial 01 omitted --no-problems-report. After both runs the isolated Gradle
+build directory moved from build/house-617 to runs/house-617/build.
+
+COPPERMINE_OFFLINE=1 bash gradlew --offline --no-problems-report -x downloadAssets \
+  --project-cache-dir .gradle/house-617 --console=plain -Pcoppermine -PcopperTests \
+  -I gradle/house-rehearsal.gradle -PgameTests=archive617 -PhouseTemplate="$HOUSE" \
+  -PhouseTrial=trial-02 runGameTestServer
+
+Trial 01   d31ddc08 plus preliminary harness   Selected events
+Work memories were sampled near the smoker. Trial 02 requires the exact
+action tick and records health and fall distance.
+Running test batch 'archive617:0' (1 tests)...
+HOUSE617 SETUP gzip_sha256=10279edcd17115c8bed6f69d6afe7428a9cf280a1b0931480f55f3631678a2d8 origin=-7259247, -57, -10246701 size=47, 25, 48 rotation=none
+HOUSE617 PLAYER PASS moves=529 back_outside=(22.50,1.00,13.50)
+HOUSE617 SPAWN adult=Tess Flax id=d0a714f5-342c-4777-916a-26fe4bb36d15 initial=(22.50,1.00,21.50) unemployed no_assigned_memories work_time=2000
+HOUSE617 AI t=537 game=605 day=2532 xyz=(15.86,2.00,27.44) work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=605
+HOUSE617 DUSK t=681 initial_work=605 day=13000
+HOUSE617 AI t=857 game=925 day=13176 xyz=(27.67,3.25,23.25) rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=605
+HOUSE617 AI t=879 game=947 day=13198 xyz=(27.51,5.25,25.26) rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=605
+HOUSE617 AI t=1001 game=1069 day=13320 xyz=(17.46,7.69,17.54) rest job=15, 1, 27 home=17, 7, 17 sleeping=true LAST_WORKED_AT_POI=605
+HOUSE617 MORNING t=1101 slept_since=1001 day=26000
+HOUSE617 AI t=1108 game=1176 day=26007 xyz=(18.50,7.00,17.50) work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=605
+HOUSE617 AI t=1364 game=1432 day=26263 xyz=(27.48,5.85,24.49) work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=605
+HOUSE617 AI t=1378 game=1446 day=26277 xyz=(26.52,3.92,24.50) work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=605
+HOUSE617 AI t=1384 game=1452 day=26283 xyz=(26.09,1.89,24.54) work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=605
+HOUSE617 AI t=1716 game=1784 day=26615 xyz=(15.73,2.00,27.15) work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=1784
+HOUSE617 AI t=3248 game=3316 day=28147 xyz=(15.79,2.00,27.44) work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=3316
+HOUSE617 RESULT id=d0a714f5-342c-4777-916a-26fe4bb36d15 player=true initial_work=605 up=true sleep=1001 wake=1108 down=true second_work=3316
+All 1 required tests passed :)
+BUILD SUCCESSFUL in 1m 27s
+
+Trial 02   c7eb70cb plus HouseRehearsalGameTests.java   All HOUSE617 events
+Java harness SHA-256  168724f09068a538f67e8a97dca8d3b397707d5eeeda365b8f0f34448c8b3dc7
+1 tests are now running at position 14182875, -59, -6310545!
+Running test batch 'archive617:0' (1 tests)...
+HOUSE617 SETUP gzip_sha256=10279edcd17115c8bed6f69d6afe7428a9cf280a1b0931480f55f3631678a2d8 origin=14182865, -57, -6310555 size=47, 25, 48 rotation=none
+HOUSE617 PLAYER open_arch=(22,1,16) start=(22.50,1,13.50) width=0.60 height=1.80 step=0.60
+HOUSE617 CLEARANCE arch xyz=(22.50,1.00,16.50) horizontal=3.000 height=4.000
+HOUSE617 CLEARANCE hall xyz=(22.50,1.00,21.50) horizontal=11.000 height=5.000
+HOUSE617 CLEARANCE landing xyz=(27.50,7.00,28.50) horizontal=8.000 height=9.000
+HOUSE617 CLEARANCE bedside xyz=(17.50,7.00,19.50) horizontal=8.000 height=9.000
+HOUSE617 PLAYER returned_to_stair_base=(27.50,1.00,21.50)
+HOUSE617 PLAYER PASS moves=529 back_outside=(22.50,1.00,13.50)
+HOUSE617 POI spare_claimed=(15,7,17) other_jobs_claimed=11 free_home=(17,7,17) free_smoker=(15,1,27)
+HOUSE617 SPAWN adult=Tess Flax id=5753005d-f886-4cd0-b1be-db60b70499b7 initial=(22.50,1.00,21.50) unemployed no_assigned_memories work_time=2000
+HOUSE617 AI t=6 game=88 day=2001 xyz=(22.50,1.00,21.50) grounded=false fall=0.00 hp=20.0 idle job=- home=- sleeping=false LAST_WORKED_AT_POI=-1
+HOUSE617 AI t=12 game=94 day=2007 xyz=(22.50,1.00,21.50) grounded=true fall=0.00 hp=20.0 idle job=- home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=-1
+HOUSE617 AI t=48 game=130 day=2043 xyz=(19.30,2.00,24.34) grounded=false fall=0.00 hp=20.0 idle job=- home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=-1
+HOUSE617 AI t=78 game=160 day=2073 xyz=(16.73,2.00,26.28) grounded=true fall=0.00 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=-1
+HOUSE617 AI t=219 game=301 day=2214 xyz=(15.82,2.00,27.18) grounded=true fall=0.00 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 DUSK t=219 initial_work=301 day=13000
+HOUSE617 AI t=225 game=307 day=13006 xyz=(15.82,2.00,27.18) grounded=true fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=309 game=391 day=13090 xyz=(19.44,1.92,20.45) grounded=false fall=0.08 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=374 game=456 day=13155 xyz=(27.16,2.25,22.16) grounded=false fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=389 game=471 day=13170 xyz=(27.67,3.25,23.25) grounded=false fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=402 game=484 day=13183 xyz=(27.52,4.00,24.23) grounded=false fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=411 game=493 day=13192 xyz=(27.51,5.25,25.26) grounded=false fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=425 game=507 day=13206 xyz=(27.41,6.25,26.25) grounded=false fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=437 game=519 day=13218 xyz=(27.30,7.00,26.66) grounded=false fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=500 game=582 day=13281 xyz=(21.63,7.06,21.63) grounded=true fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=533 game=615 day=13314 xyz=(17.46,7.69,17.54) grounded=false fall=0.00 hp=20.0 rest job=15, 1, 27 home=17, 7, 17 sleeping=true LAST_WORKED_AT_POI=301
+HOUSE617 MORNING t=633 slept_since=533 day=26000
+HOUSE617 AI t=645 game=727 day=26012 xyz=(18.50,7.00,17.50) grounded=true fall=0.00 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=897 game=979 day=26264 xyz=(27.38,6.92,24.62) grounded=false fall=0.08 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=901 game=983 day=26268 xyz=(27.47,5.85,24.49) grounded=false fall=1.15 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=903 game=985 day=26270 xyz=(27.48,4.89,24.44) grounded=false fall=2.11 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=916 game=998 day=26283 xyz=(26.61,3.92,24.48) grounded=false fall=0.08 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=920 game=1002 day=26287 xyz=(26.42,2.85,24.51) grounded=false fall=1.15 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=922 game=1004 day=26289 xyz=(26.32,1.89,24.52) grounded=false fall=2.11 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=1000 game=1082 day=26367 xyz=(21.41,1.00,25.78) grounded=true fall=0.00 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=1050 game=1132 day=26417 xyz=(19.25,2.00,26.46) grounded=false fall=0.00 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=301
+HOUSE617 AI t=1251 game=1333 day=26618 xyz=(15.52,1.92,26.55) grounded=false fall=0.08 hp=20.0 work job=15, 1, 27 home=17, 7, 17 sleeping=false LAST_WORKED_AT_POI=1333
+HOUSE617 DESCENT peak_observed_fall=2.69 initial_hp=20.0 final_hp=20.0
+HOUSE617 RESULT id=5753005d-f886-4cd0-b1be-db60b70499b7 player=true initial_work=301 up=true sleep=533 wake=645 down=true second_work=1333
+========= 1 GAME TESTS COMPLETE IN 9.794 s ======================
+All 1 required tests passed :)
+BUILD SUCCESSFUL in 2m 2s

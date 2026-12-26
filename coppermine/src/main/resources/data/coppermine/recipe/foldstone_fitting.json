@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "coppermine:foldstone_grain" },
+    { "item": "minecraft:andesite" },
+    { "item": "minecraft:iron_nugget" }
+  ],
+  "result": {
+    "id": "coppermine:foldstone_fitting",
+    "count": 1
+  }
+}

@@ -49,6 +49,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     public static final int CHANGE_NEEDS_ROOM=43;
     /** A material that only mends this equipment, such as its nuggets, with nothing to mend (#379, #425). */
     public static final int NOTHING_TO_MEND=44;
+    public static final int SOCKET_NEEDED=45,SOCKET_INSTALLED=46;
     /**
      * The most loose units a quote looks at in one go. A compressed block can be worth billions of ingots; a bulk
      * upgrade never spends more than a few thousand, and whatever it does not spend comes back as change.
@@ -393,6 +394,10 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         if(tool.is(BeltContent.BELT.get())){
             if(material.isEmpty())return Plan.NONE;
             if(!beltFitting(material))return Plan.says(NOT_MATERIAL,0);
+            if(material.is(FoldstoneContent.FITTING.get())&&BeltWorkshop.hasSocket(BeltContent.read(tool)))
+                return Plan.says(SOCKET_INSTALLED,0);
+            if(BeltWorkshop.donor(material)&&!BeltWorkshop.hasSocket(BeltContent.read(tool)))
+                return Plan.says(SOCKET_NEEDED,0);
             if(material.is(BeltContent.RECLAMATION.get())){
                 var data=BeltContent.read(tool);
                 if(!BeltWorkshop.hasRefinery(data))return Plan.says(RECLAMATION_NEEDS_REFINERY,0);
@@ -626,7 +631,8 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         }finally{applying=false;}
         replan(sp);worked(sp);
     }
-    private static void witness(ServerPlayer sp,Plan used){
+    private void witness(ServerPlayer sp,Plan used){
+        if(used.status()==BELT_FIT)BeltWorkshop.witness(sp,plannedMaterial);
         if(OmniTool.is(used.result()))switch(used.status()){
             case INVEST,REFORGE,PREPAID_CORE,CORE_NEEDS_LEVEL->OmniTool.witness(sp,OmniTool.INVESTED);
             case TREAT,SERVICE_FIT->OmniTool.witness(sp,OmniTool.TREATED);

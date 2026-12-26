@@ -6,13 +6,16 @@ For generator ownership, known baseline failures and [Minecraft and NeoForge upg
 
 ## Verify a pull request
 
+[Content authoring](../content-authoring.md) covers direct agent proposals, replay, approval boundaries and pinned verification. The PR job reuses the client artifacts from Gradle, installs hash-checked wheels into a dedicated Python 3.12 environment and runs [the offline gate](../../scripts/verify_authoring.py). Missing caches, skipped suites and changed catalogs require investigation. Preserve the raw parent before changing any digest.
+
+
 The Coppermine GameTests workflow runs on pull requests, pushes to main and manual dispatch.
 Use Java 21, the pinned Gradle wrapper and Python. The Coppermine build verifies the locked mod downloads
 and compiles quests before running the headless server. Keep the full run unfiltered.
 The pipeline checks the Gradle exit status and runs `python scripts/check_gametest_log.py gametest-ci.log`
 on the captured log. All current tests are required. Started, completed and passed counts must agree
 and meet the reviewed floor in the checker. Compare the count with the last green main run before merging.
-If tests are retired or made optional, review the count and update the checker in the same PR.
+Check the [expected batch minima](../../scripts/fixtures/gametest_batches.json) and [production report](../../scripts/production_benchmark.py) even when totals agree. If tests are retired, moved or made optional, explain the change and update both the reviewed names and floor in the same PR. Record expected scenario changes with a complete benchmark log.
 
 Download `coppermine-gametest-logs` from the run for the raw log, server logs and any crash reports.
 A green run does not verify client rendering or controls. Follow the [playtest procedure](../../.agents/skills/copperline-playtest/SKILL.md)

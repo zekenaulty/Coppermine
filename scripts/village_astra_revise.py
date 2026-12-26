@@ -1,11 +1,11 @@
 """Build an isolated resource overlay. Revisions replace only the previous revision's additions."""
 import argparse
 import hashlib
-import json
 from pathlib import Path
 
 import nbtlib as n
-from village_astra import BASE, batches, write_json, run
+from authoring_io import ROOT, validate
+from village_astra import BASE, batches, ordered_request, reviewed_parent, write_json, run
 from village_citadel import Lot
 from village_astra_build import PALETTES
 from village_studio import cells, encode
@@ -81,16 +81,29 @@ def streets(d,base):
 
 
 def build(parent,plans,out,feedback=""):
-    if out.resolve()==parent.resolve():
-        raise ValueError("Use a separate output directory")
-    # Reconcile parent fingerprints and rolling context without allowing provider submissions.
-    run(plans,parent,feedback,offline=True)
-    book=json.loads((parent/"copperline/astra.json").read_text())
+    """Replay the original revision only after checking all eight receipts."""
+    _compile(parent, plans, out, run(plans, parent, feedback))
+
+
+def build_candidate(parent, plans, out, index, proposal, feedback=""):
+    """Preview a single replacement in context. Later choices remain frozen for review."""
+    _, spec = ordered_request(index, plans, parent, feedback)
+    validate(spec, proposal)
+    responses = run(plans, parent)
+    responses[index-1] = proposal
+    _compile(parent, plans, out, responses)
+
+
+def _compile(parent, plans, out, responses):
+    if any(out.resolve().is_relative_to(p.resolve()) for p in (parent, plans, ROOT/"coppermine/src")):
+        raise ValueError("Use a separate output directory outside the source tree")
+    book = reviewed_parent(parent)
     src=parent/"structure/astra"
     dest=out/"structure/astra"
-    dest.mkdir(parents=True,exist_ok=True)
-    for i,(kind,rows) in enumerate(batches(),1):
-        decisions=json.loads((plans/f"{i:02}_{kind}.json").read_text())["designs"]
+    out.mkdir(parents=True, exist_ok=False)
+    dest.mkdir(parents=True)
+    for (kind, _), response in zip(batches(), responses, strict=True):
+        decisions=response["designs"]
         region=kind=="networks"
         for key,d in decisions.items():
             plot=book["regions" if region else "plots"][key]
@@ -108,7 +121,8 @@ def build(parent,plans,out,feedback=""):
             if not patch or patch.keys() & clean.keys():
                 raise ValueError(f"{key} collision {list(patch.keys() & clean.keys())[:3]}")
             width,height,depth=map(int,template["size"])
-            assert all(0<=x<width and 0<=y<height and 0<=z<depth for x,y,z in patch)
+            if any(not (0<=x<width and 0<=y<height and 0<=z<depth) for x,y,z in patch):
+                raise ValueError(f"{key} additions extend beyond structure bounds")
             if not region:
                 grade=plot["grade"]
                 if any((x,grade+y,z) in patch for x in range(20,25) for y in (1,2) for z in range(10)):

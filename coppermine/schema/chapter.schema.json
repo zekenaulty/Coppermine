@@ -44,6 +44,7 @@
         "icon": {"$ref": "#/$defs/resource"}, "x": {"type": "number"}, "y": {"type": "number"},
         "requires": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/link"}},
         "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}},
+        "hidden": {"type": "boolean", "description": "Only reveal this optional card after the team completes its advancement tasks."},
         "optional": {"type": "boolean"}, "hints": {"type": "array", "items": {"$ref": "#/$defs/text"}},
         "facts": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/resource"}},
         "journal": {"$ref": "#/$defs/text"},

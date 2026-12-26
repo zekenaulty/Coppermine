@@ -241,8 +241,11 @@ public final class ToolmakingClient {
                 var type=OmniAttachments.byOrdinal(menu.detail());
                 return Component.literal("Fit ").append(type==null?Component.literal("utility"):OmniAttachments.label(type));
             }
+            if(menu.status()==ToolmakingMenu.SOCKET_NEEDED)return text("socket_needed","Fit the Foldstone socket first.");
+            if(menu.status()==ToolmakingMenu.SOCKET_INSTALLED)return text("socket_installed","Socket already installed.");
             if(menu.status()==ToolmakingMenu.BELT_FIT){
                 var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
+                if(material.is(FoldstoneContent.FITTING.get()))return text("socket_fit","Fit permanent workshop socket.");
                 return text("fit_upgrade","Fit %s",material.getHoverName());
             }
             if(menu.status()==ToolmakingMenu.GOLEM_FIT)return Component.translatable("gui.coppermine.toolmaking.status.23");

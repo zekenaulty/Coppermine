@@ -29,6 +29,7 @@ The first run was a blind before/after test of #454. McBotty identified the fixe
 | `coppermine_client.py` | The Coppermine glue: build revisions into play jars, and prepare and launch QA clients. |
 | `template/` | The QA client's starting `options.txt` and bridge config. |
 | `scenarios/` | Scripted checks, one file each. |
+| [scenario_index.py](scenario_index.py) | [Find a scenario](#find-a-scenario) by filename or first docstring line, offline. |
 | `mcbotty_test.py` | Unit tests, run in CI. |
 
 `mcbotty.py`, `ui.py`, `rcon.py`, `framediff.py` and `blind.py` contain nothing Coppermine-specific.
@@ -63,7 +64,30 @@ python tools/mcbotty/mcbotty.py --game-dir runs/qa-client-pilot --evidence .loca
 5. Write the verdict, then run `blind.py unseal`.
 6. Copy the frames you cite into `docs/evidence/<topic>/`. Lossless WebP keeps them small.
 
-Other scenarios:
+## Find a scenario
+
+From the checkout root run `python3 tools/mcbotty/scenario_index.py`. It reads the current tree without importing a scenario, connecting to a game or launching one. For blind work, let the fixture operator handle this step and keep the evaluator away from source and prior results until the verdict is sealed.
+
+Read the selected file's opening instructions for arguments and initial state. The index reports stale README paths as errors. It includes new files immediately and flags missing descriptions without blocking a concurrent scenario addition. When documenting a scenario, include its `scenarios/` path, starting conditions, observation and evidence limits here. Run the index with `--strict` to catch undocumented paths too.
+
+| Scenario | Setup and measured result |
+|---|---|
+| [scenarios/fold_gallery.py](scenarios/fold_gallery.py) · #478 | Use a running disposable superflat server and client with a new evidence directory. Check entry, invitations, protection and return. Pass a second client with `--bravo` for the pair exercise. Follow the script for the two restart phases. |
+| [scenarios/fold_gallery_stock.py](scenarios/fold_gallery_stock.py) · #478 | Same setup with `--digest BUILD`. Compare the gallery views against stock, including gravel and the solo hopper or pair case. Use `--phase walk` for the lit exits. The gravel fixture can leave Ada enabled for this QA player. |
+| [scenarios/foldstone_fitting.py](scenarios/foldstone_fitting.py) · #270 | Start at title in a fresh disposable instance with the bridge patches, 1280×720, GUI scale 2. Check the rinse, JEI transfer, equipment and rejoin. The fixture supplies stock and tools. |
+| [scenarios/expert_hub.py](scenarios/expert_hub.py) · #446 | On Linux follow the [two-run procedure](expert_hub.md). Compare fresh Expert admission, Ocean stock and return after restart with two private receipts. [Pilot limits](../../docs/evidence/expert-hub-446/README.md) distinguish phased evidence from unattended replay. |
+| [scenarios/incident_basin.py](scenarios/incident_basin.py) · #402 | Start at title with no saves or incidents. Compare recording off and on at a prepared press. Use `--inspect` offline on a synthetic case. Keep all raw incidents private. [Observed counts and limits](../../docs/evidence/incident-basin-402/README.md). |
+| [scenarios/quest_live.py](scenarios/quest_live.py) · #434 | Use `--world` for solo or two clients on a fresh flat server. Check [live cards, stock and plan notices](../../docs/evidence/quest-live-434/README.md). The setup supplies prerequisite witnesses. |
+| [scenarios/compact_layout.py](scenarios/compact_layout.py) · #148 and #232 | Prepare Channels or Explorer in English at 960×720. Check bounds at GUI scales 2 and 3 and inspect the [hover frames](../../docs/evidence/workstation-repairs/README.md) for readable labels. |
+| [scenarios/belt_move_inventory.py](scenarios/belt_move_inventory.py) · #483 | With JEI on a disposable flat world, try To Belt from E and a placed Project Table at both GUI scales. Compare page contents, reopening and [server counts](../../docs/evidence/belt-comparison-483/README.md). |
+| [scenarios/belt_jei_mixed.py](scenarios/belt_jei_mixed.py) · #484 | With both bridge patches, a flat QA server and empty starter inventory, press JEI's + in the belt and placed menus. Check [payment sources](../../docs/evidence/belt-integration-484/README.md) without taking the result. |
+| [scenarios/refinery_jei_grid.py](scenarios/refinery_jei_grid.py) · #484 | Start with an empty Advanced Refinery and ordinary inventory on the QA server. Inspect the [5×5 Crushing Wheel transfer](../../docs/evidence/belt-integration-484/README.md) and remaining stock. |
+| [scenarios/jei_grid_overflow.py](scenarios/jei_grid_overflow.py) · #596 | One Survival player and a fresh Project Table on an isolated flat server. Test [blocked and relieved transfers](../../docs/evidence/jei-overflow-596/README.md). Check all nine displaced ingots, dropped items and drawn feedback. |
+| [scenarios/belt_lower_drag.py](scenarios/belt_lower_drag.py) · #484 | Two Survival clients at one empty Project Table drag separate stacks across their lower Belt tabs. Compare [both views and authoritative stock](../../docs/evidence/workstation-repairs/README.md). |
+| [scenarios/refinery_two_players.py](scenarios/refinery_two_players.py) · #484 | Two players share an unpowered refinery. Compare [withdrawal, carry and kick](../../docs/evidence/belt-integration-484/README.md) with direct and delayed input. Account for cursor, drawer, grid, bag and loose stock before a pass. |
+| [scenarios/pack_scene.py](scenarios/pack_scene.py) · #504 | Use `--build` from title in a new disposable client, then relaunch with each [pack](../../.agents/skills/copperline-retexture/SKILL.md). Without `--build` it reopens the most recent world. Keep only the fixture in that instance. Compare matching camera frames. |
+
+### Other scenarios
 
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 - `scenarios/click_latency.py` (#250) joins a QA server through a relay that adds delay, times each Project Table action, and checks that rapid clicks lose nothing. Evidence: `docs/evidence/click-latency-250`.
@@ -114,6 +138,10 @@ Other scenarios:
 - `scenarios/belt_gestures.py` (#484) makes seven gestures over a belt cell of 64 dirt, on the Workbench and on the lower Belt tab of Engines. It records where the items went and checks that all 64 are still there after closing. Run it in `belt_reach.py`'s world. Evidence: `docs/evidence/belt-audit-484`.
 - `scenarios/grid_keys.py` (#535) checks the crafting grid gestures on whatever keys Controls has. `bind` sets them in a stopped client's options, and `run` fills the grid, empties it into supplies and tries Alt when the grid key is elsewhere. Run it in `belt_reach.py`'s world. Evidence: `docs/evidence/grid-keys-535`.
 - `scenarios/belt_carry.py` (#484) ends a carry from the belt in nine ways, including closing with a full bag (#542), clicking outside, changing dimension, losing the belt and dying, and checks that all 64 items are still there. Run it in `belt_reach.py`'s world. Evidence: `docs/evidence/belt-audit-484`.
+- `scenarios/industrial_endurance.py` (#484, #239) coordinates two clients, competing refinery lanes and a native Create line. It checks paid work, equipment recovery, power cuts, chunk unloading and shutdown with both workbenches open. Follow the [disposable server runbook](../../docs/evidence/industrial-endurance-484/README.md#reproducing-the-run) before staging.
+  - [scenarios/industrial_line.py](scenarios/industrial_line.py) accounts for raw piles, washed piles and ingots on the plain iron line.
+  - [scenarios/industrial_wheels.py](scenarios/industrial_wheels.py) runs the parallel Create crushing line on the loaded test platform.
+  - [scenarios/industrial_portable.py](scenarios/industrial_portable.py) compares equipped and placed refinery recovery. Run this phase last with the clean Survival inventory specified by the module.
 - `scenarios/belt_two_players.py` (#484) has two players act on one Project Table's drawer at the same moment, on a QA server: taking, splitting, storing, rapid clicks, and disconnecting while carrying. After each round the server's count and both screens must agree. Evidence: `docs/evidence/belt-two-players-484`.
 - `scenarios/belt_panels.py` (#484) turns belt pages with the scrollbar's track and wheel, uses the filter panel, and resizes the window while a belt stack is on the cursor. It needs an X display bigger than the window and no window manager. Run it in `belt_reach.py`'s world. Evidence: `docs/evidence/belt-panels-484`.
 - `scenarios/golem_pages.py` (#551) opens the pages of three docked golems with the belt stopped, turning and paused during a step. It checks that each opens, that no buttons overlap and that **Golems** leads back. Read the status lines in its frames. Run it in `belt_reach.py`'s world. Evidence: `docs/evidence/golem-pages-551`.
@@ -191,7 +219,7 @@ Each action is appended to `actions.jsonl` in the evidence folder.
 - **No world snapshots yet.** A run starts from a fresh world. Restoring saved test worlds belongs to #446.
 - **Possible gaps in screen coverage.** Screens without widget labels may need positions from `widgets`. Text the bridge does not expose has to be read from frames.
 - **Held keys and modifiers.** The bridge reads keys from its own virtual key table, so `raw-key KEY down` and `up` hold a key the way `Screen.hasControlDown()` and JEI's key modifiers see it. Keys posted to the window by the operating system are ignored while input isolation is on.
-- **JEI's own widgets.** A `mouse click` never reaches JEI, so it doesn't press JEI's buttons or tabs. Use `Session.press` and `jei.py`, above, or JEI's keys, such as Shift+Page Down for the next category. `text` does not reach JEI's search box, and `mouse scroll` does not scroll its information text. Read long text from the lang file.
+- **JEI's own widgets.** A `mouse click` never reaches JEI, so it doesn't press JEI's buttons or tabs. Use `Session.press` and `jei.py`, above, or JEI's keys, such as Shift+Page Down for the next category. In the [neutral control trial](../../docs/evidence/player-controls-401/README.md), a patched press inside the visible inventory search field followed by `text stick` showed the word and filtered the list. Recheck both after an upgrade. `mouse scroll` does not scroll JEI information text. Keep source and language files out of ordinary player trials.
 - **R over a slot belongs to JEI.** Until #519, R over a slot in a container screen was Coppermine's Sort hovered key. A client whose `options.txt` predates #519 may still bind it there. Prepare the client again, or run `server_profile_jei.py --phase unbind` while it's stopped.
 
 ## Where it could go

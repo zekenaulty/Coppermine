@@ -32,6 +32,14 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
  */
 public final class TieredStorageEntity extends RandomizableContainerBlockEntity implements LidBlockEntity {
     private NonNullList<ItemStack> items;
+    private long galleryLifetime;
+    long galleryLifetime() { return galleryLifetime; }
+
+    @Override public void setRemoved() {
+        galleryLifetime++;
+        super.setRemoved();
+    }
+
     /** The metal of the trim when it isn't the tier's anchor metal (#426); null for the tier's own look. */
     private StorageFinish finish;
     private static final String FINISH_TAG = "Finish";
@@ -93,6 +101,7 @@ public final class TieredStorageEntity extends RandomizableContainerBlockEntity 
     }
 
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        galleryLifetime++;
         super.loadAdditional(tag, registries);
         items = NonNullList.withSize(tier().slots(), ItemStack.EMPTY);
         if (!tryLoadLootTable(tag)) ContainerHelper.loadAllItems(tag, items, registries);

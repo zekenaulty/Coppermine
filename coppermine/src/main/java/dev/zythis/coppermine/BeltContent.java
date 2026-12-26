@@ -49,6 +49,11 @@ public final class BeltContent {
             lines.add(Component.translatable("item.coppermine.reclamation_module.hint"));
         }
     });
+    public static final Supplier<Item> CHARGER = ITEMS.register("belt_charger", () -> new Item(new Item.Properties()){
+        @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag){
+            lines.add(Component.translatable("item.coppermine.belt_charger.hint"));
+        }
+    });
     static final Supplier<Item> MAGNET = ITEMS.register("belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> FOCUSED = ITEMS.register("focused_belt_magnet", () -> new Item(new Item.Properties()));
     static final Supplier<Item> RESONANT = ITEMS.register("resonant_belt_magnet", () -> new Item(new Item.Properties()));
@@ -60,6 +65,7 @@ public final class BeltContent {
     static void register(IEventBus bus) {
         ITEMS.register(bus);
         MENUS.register(bus);
+        BeltCharger.register(bus);
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
             event.registrar("1").playToServer(OpenBeltPayload.TYPE, OpenBeltPayload.CODEC, OpenBeltPayload::handle)
                 .playToServer(BeltMenu.ViewPayload.TYPE, BeltMenu.ViewPayload.CODEC, BeltMenu.ViewPayload::handle)
@@ -68,13 +74,16 @@ public final class BeltContent {
         NeoForge.EVENT_BUS.addListener(BeltContent::collect);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
             if(event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)
-                    && player.isAlive() && !player.isSpectator()) BeltWorkshop.tick(player);
+                    && player.isAlive() && !player.isSpectator() && !FoldGallery.inside(player)) {
+                BeltWorkshop.tick(player);
+                BeltCharger.tick(player);
+            }
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) -> BeltWorkshop.forget(event.getEntity()));
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent event) -> BeltWorkshop.clear());
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES)
-                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT, RECLAMATION)) event.accept(item.get());
+                for (var item : List.of(BELT, TERMINAL, MAGNET, FOCUSED, RESONANT, RECLAMATION, CHARGER)) event.accept(item.get());
         });
     }
 
@@ -134,6 +143,7 @@ public final class BeltContent {
 
     static void write(ItemStack belt, CompoundTag data) {
         data.putInt("BeltFormat", FORMAT);
+        if (BeltWorkshop.hasTable(data)) data.putBoolean(BeltWorkshop.SOCKET, true);
         belt.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
         BeltWorkshop.externalChanged(belt,data);
     }
@@ -235,9 +245,13 @@ public final class BeltContent {
     }
 
     static String install(ItemStack belt, ItemStack fitting) {
+        if(fitting.is(CHARGER.get()))return BeltCharger.install(belt,fitting)?"Fitted a Belt Charger to your Work Belt.":null;
         var data = read(belt);
         int drawer = ProjectTableEntity.drawerUnits(fitting);
-        if (drawer > 0) {
+        if (fitting.is(FoldstoneContent.FITTING.get())) {
+            if (!belt.is(BELT.get()) || BeltWorkshop.hasSocket(data)) return null;
+            data.putBoolean(BeltWorkshop.SOCKET, true);
+        } else if (drawer > 0) {
             int next = pages(data) + drawer;
             if (next > ProjectTableEntity.maxPages()) return null;
             data.putInt("Pages", next);
@@ -282,7 +296,11 @@ public final class BeltContent {
                         &&(ProjectTableEntity.drawerUnits(fitting)>0||fitting.getItem() instanceof StorageMatrixItem)
                         ?BeltWorkshop.fit(belt,fitting,server):install(belt,fitting)!=null?1:0;
                 var name=fitting.getHoverName().getString(); // before consume: an emptied stack reads "Air" (#492)
-                if(used>0)fitting.consume(used,player);
+                if(used>0){
+                    var paid=fitting.copyWithCount(used);
+                    fitting.consume(used,player);
+                    BeltWorkshop.witness(server,paid);
+                }
                 Copperline.say(server,used>0?"Fitted "+name+" to your Work Belt."
                         :BeltWorkshop.refusal(belt,fitting,server));
             }
@@ -302,7 +320,7 @@ public final class BeltContent {
 
     static void collect(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
-                || player.isSpectator() || !player.isAlive() || player.tickCount % 10 != 0) return;
+                || FoldGallery.inside(player) || player.isSpectator() || !player.isAlive() || player.tickCount % 10 != 0) return;
         var belt = equipped(player);
         if (belt.isEmpty()) return;
         var data = read(belt);
@@ -356,6 +374,10 @@ public final class BeltContent {
             this.terminal = terminal;
         }
 
+        @Override public net.minecraft.world.entity.EquipmentSlot getEquipmentSlot(ItemStack stack) {
+            return !terminal && !ModList.get().isLoaded("curios") ? net.minecraft.world.entity.EquipmentSlot.CHEST : null;
+        }
+
         @Override public boolean canFitInsideContainerItems() {
             return terminal;
         }
@@ -379,9 +401,14 @@ public final class BeltContent {
                 lines.add(Component.literal("Omni-Tools use your equipped belt automatically."));
             } else {
                 var data = read(stack);
+                if(BeltCharger.installed(stack))lines.add(Component.translatable("item.coppermine.belt_charger.fitted",
+                        BeltCharger.energy(stack),BeltCharger.reserve(stack)));
                 lines.add(Component.literal(pages(data) * ProjectTableEntity.PAGE + " storage groups · "
                     + (tier(data) == 0 ? "no magnet" : RADII[tier(data)] + " block magnet")));
+                if (BeltWorkshop.hasSocket(data))
+                    lines.add(Component.translatableWithFallback("item.coppermine.work_belt.socket","Permanent workshop socket installed."));
                 lines.add(Component.literal("Hold offhand and crouch-use fittings on a Project Table or refinery."));
+                lines.add(Component.translatableWithFallback("item.coppermine.work_belt.sift","Use a mesh on flowing water with four cobblestone offhand."));
             }
         }
     }

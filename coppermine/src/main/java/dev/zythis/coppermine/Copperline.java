@@ -93,10 +93,12 @@ public class Copperline {
         EquipmentContent.register(modBus);
         FlintlockContent.register(modBus);
         BeltContent.register(modBus);
+        GalleryView.register(modBus);
         MobileGolemContent.register(modBus);
         CompanionContent.register(modBus);
         FanModuleContent.register(modBus);
         RefinerContent.register(modBus);
+        FoldstoneContent.register(modBus);
         FirstLavaContent.register(modBus);
         SolarThermalContent.register(modBus);
         CompactReactorContent.register(modBus);

@@ -4,8 +4,10 @@ import java.util.List;
 import mezz.jei.common.transfer.BasicRecipeTransferHandlerServer;
 import mezz.jei.common.transfer.TransferOperation;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -24,6 +26,54 @@ public class CountedDrawerMenuGameTests {
         StorageMatrixGameTests.room(t,s,count);
         for(int left=count;left>0;){int n=Math.min(left,s.getMaxStackSize());h.assertTrue(t.depositDrawer(ord+9,s.copyWithCount(n),false).isEmpty(),"setup rejected legal stack");left-=n;}
     }
+    @GameTest(template="test_room")
+    public static void shutdownSavesBothSharedWorkbenchCursorsExactlyOnce(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        checkShutdown(h,b.table,"Project Table");
+        var at=b.at.east();
+        h.getLevel().setBlockAndUpdate(at,AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var refinery=(AdvancedRefineryEntity)h.getLevel().getBlockEntity(at);
+        checkShutdown(h,refinery.table(),"Advanced Refinery");
+        h.succeed();
+    }
+
+    private static void checkShutdown(GameTestHelper h,ProjectTableEntity table,String host){
+        var piles=BuiltInRegistries.ITEM.get(Copperline.id("iron_fines_pile"));
+        var stack=ProjectTableGameTests.marked(piles,host,64);
+        add(h,table,0,stack,193);
+        var at=table.getBlockPos();
+        // Connected viewers take the ordinary cursor-return path. A disconnected player drops it.
+        var viewers=List.of(new BeltCursorTransitionGameTests.Viewer(h),new BeltCursorTransitionGameTests.Viewer(h));
+        for(var player:viewers){
+            player.setPos(at.getX()+.5,at.getY(),at.getZ()+1.5);
+            player.containerMenu=new ProjectTableMenu(1,player.getInventory(),table);
+            player.containerMenu.broadcastChanges();
+        }
+        for(var player:viewers){
+            player.containerMenu.clicked(slot(0),0,ClickType.PICKUP,player);
+            h.assertTrue(ItemStack.matches(player.containerMenu.getCarried(),stack)
+                    &&player.getInventory().countItem(piles)==0,host+" did not put a full stack on each cursor");
+        }
+        h.assertTrue(table.drawerCount(ProjectTableEntity.GRID)==65,host+" did not debit both pickups");
+
+        for(var player:viewers){
+            var menu=player.containerMenu;
+            h.assertTrue(ItemStack.matches(menu.getCarried(),stack),host+" closing one viewer disturbed another");
+            WorkshopShutdown.close(player);
+            WorkshopShutdown.close(player);
+            h.assertTrue(player.containerMenu==player.inventoryMenu&&menu.getCarried().isEmpty()
+                    &&player.inventoryMenu.getCarried().isEmpty(),host+" kept a cursor outside saved inventory");
+            var reloaded=CopperlineGameTests.actor(h.getLevel(),player.getGameProfile());
+            reloaded.load(player.saveWithoutId(new CompoundTag()));
+            h.assertTrue(reloaded.getInventory().countItem(piles)==64
+                    &&reloaded.getInventory().items.stream().anyMatch(item->ItemStack.matches(item,stack)),
+                    host+" did not save exactly one intact cursor stack for this viewer");
+        }
+        h.assertTrue(table.countItem(piles)==65&&table.drawerCount(ProjectTableEntity.GRID)==65
+                &&h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(at).inflate(4),
+                        drop->drop.getItem().is(piles)).isEmpty(),host+" changed the reserve or spilled a cursor");
+    }
+
     @GameTest(template="test_room")
     public static void groupedClicksNeverPutTheReserveOnCursorOrHotbar(GameTestHelper h){
         var fixture=new ProjectTableGameTests.Bench(h);var t=fixture.table;var p=fixture.p;var m=fixture.open(p);

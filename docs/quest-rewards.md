@@ -61,9 +61,9 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A road off the charter | `end_journey.wild_gate` | — | Six cakes for the road<br>A string of lights | 6 × `coppermine:toasted_seedcake`<br>16 × `minecraft:torch` | 6 × `coppermine:toasted_seedcake`<br>16 × `minecraft:torch` | 6 × `coppermine:toasted_seedcake`<br>16 × `minecraft:torch` | 6 × `coppermine:toasted_seedcake`<br>16 × `minecraft:torch` | team |
 
-## Cards with no reward
+## Cards with no claimable reward
 
-156 cards guide or record progress without a claimable reward:
+These 159 cards guide or record progress. Some activities pay the player directly. For example, Ada sends four copper nuggets on the player's first personal Foldstone find.
 
 - The Homestead: Break it down
 - The Homestead: Finer still
@@ -137,6 +137,7 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 - The Quarry Works: Four stones in a stream
 - The Quarry Works: A stone the quarry never found
 - The Quarry Works: Plate the weave with iron
+- The Quarry Works: Two threads, one grain
 - The Quarry Works: Two rolls, one descent
 - The Quarry Works: Two springs, one works
 - The Quarry Works: A copper weave
@@ -178,6 +179,8 @@ Two Easy surpluses are intentional (#432): the second-kiln parts include a chest
 - The Toolmaker’s Bench: Make room for the haul
 - The Toolmaker’s Bench: One charge, one answer
 - The Toolmaker’s Bench: The benchside clockmaker
+- The Toolmaker’s Bench: A socket in the seam
+- The Toolmaker’s Bench: The bench comes along
 - The Underworks: A bearing beneath the stone
 - The Underworks: A light under the stone
 - The Underworks: Beyond the warning
