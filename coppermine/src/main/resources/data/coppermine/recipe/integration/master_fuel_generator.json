@@ -1,0 +1,33 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "GCG",
+      "WTW",
+      "GCG"
+    ],
+    "key": {
+      "G": {
+        "item": "coppermine:radiant_fuel_generator"
+      },
+      "C": {
+        "item": "create:brass_block"
+      },
+      "W": {
+        "item": "minecraft:diamond"
+      },
+      "T": {
+        "item": "minecraft:lapis_block"
+      }
+    },
+    "result": {
+      "id": "coppermine:master_fuel_generator",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln",
+    "press"
+  ],
+  "receipt": "coppermine:quarry/made_master_fuel_generator"
+}

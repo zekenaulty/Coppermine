@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "mcbotty-client-identity",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Verify each multiplayer client's actual profile before seeding stock",
+  "trigger": "Parallel McBotty launches, duplicate login, or a server inventory that disagrees with one player's screen.",
+  "guidance": "Compare each bridge's live player name to the prepared user and check the server roster. Distinct instance folders and ports alone did not isolate the ModDev argument files. A simultaneous launch evicted the first tester when both clients used the same name. On older builds, wait for the first Setting user line before launching the next profile.",
+  "evidence": [
+    {"kind": "live_test", "reference": "docs/evidence/industrial-endurance-484", "revision": "d673e20de57f88520ffbf2d98e25e874611c2a1b"},
+    {"kind": "source_review", "reference": "build.gradle", "note": "QA play builds now scope the ModDev launch files by validated client name."}
+  ],
+  "recheck": "Check generated usernames and VM options after Gradle run configuration or bridge identity changes.",
+  "tags": ["mcbotty", "multiplayer", "gradle", "identity"],
+  "recorded_on": "2026-12-25"
+}

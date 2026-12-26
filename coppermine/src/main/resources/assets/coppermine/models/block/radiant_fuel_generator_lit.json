@@ -1,0 +1,7 @@
+{
+  "parent": "coppermine:block/radiant_fuel_generator",
+  "textures": {
+    "core": "minecraft:block/magma",
+    "glow": "coppermine:block/thermal_exchanger_front_active"
+  }
+}

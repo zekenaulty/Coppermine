@@ -205,6 +205,9 @@ public final class RefineryComponents {
             if (plant.portable()) return new InstallCheck(ComponentId.FE_GENERATOR, false, "Fits a placed Advanced Refinery only.");
             if (plant.generator.count() >= RefineryGenerator.LIMIT)
                 return new InstallCheck(ComponentId.FE_GENERATOR, false, "Generator rack full (" + RefineryGenerator.LIMIT + "/" + RefineryGenerator.LIMIT + ").");
+            if (!plant.generator.accepts(stack))
+                return new InstallCheck(ComponentId.FE_GENERATOR, false,
+                        net.minecraft.network.chat.Component.translatable("message.coppermine.refinery.generator_invalid").getString());
             return new InstallCheck(ComponentId.FE_GENERATOR, true, null);
         }
         if (RefineryBatteries.accepts(stack)) {
@@ -470,8 +473,9 @@ public final class RefineryComponents {
             case FE_GENERATOR -> {
                 int count = plant == null ? 0 : plant.generator.count();
                 var icon = count > 0 ? plant.generator.sample() : new ItemStack(PowerContent.SOLAR_GENERATORS.getFirst().get());
-                String detail = count == 0 ? "Not fitted · solar or glowstone core generators"
-                    : plant.generator.lastOutput() + " / " + plant.generator.rate() + " FE/t · next out " + icon.getHoverName().getString();
+                String detail = count == 0 ? "Solar, glowstone or preloaded fuel generators"
+                    : plant.generator.lastOutput() + " / " + plant.generator.rate() + " FE/t · next out " + icon.getHoverName().getString()
+                    + (plant.generator.hasFuelGenerator() ? " · eject to refuel" : "");
                 yield new Row(id, icon, "Power Generators", count + "/" + RefineryGenerator.LIMIT,
                     detail, count, RefineryGenerator.LIMIT, null);
             }
