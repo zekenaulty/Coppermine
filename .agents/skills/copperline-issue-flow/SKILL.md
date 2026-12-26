@@ -11,7 +11,7 @@ Before you start, ask yourself: what earlier decision, correction or lesson migh
 
 ## Claim
 
-1. Read the issue and every comment. Owner decisions often arrive later in the thread, sometimes relayed by Lumina. Look for reservations: a slice named for another agent stays theirs.
+1. Read the issue and every comment. Owner decisions often arrive later in the thread, sometimes relayed by Lumina. [Trace each decision](../copperline-work-learning/SKILL.md#reconcile-individual-decisions) through the evidence for that part of the issue. A slice named for another agent stays theirs.
 2. Look for existing work: `gh pr list --state all --search "N in:title,body"` and the remote branches.
 3. Branch from current main: `git fetch origin main`, then `git switch -c <agent>/issue-N-<slug> origin/main`. Use your checkout's name for the GitHub remote if it isn't `origin`.
 4. Post a signed claim with the branch name, the plan and any slices. Push the branch, so the claim points at something.

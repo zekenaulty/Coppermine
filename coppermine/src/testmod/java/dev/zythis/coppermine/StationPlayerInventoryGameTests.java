@@ -53,6 +53,85 @@ public final class StationPlayerInventoryGameTests {
         menu.broadcastChanges();
     }
 
+    private static void beginDrag(ServerPlayer player,ProjectTableMenu menu,int kind,int... cells){
+        menu.clicked(-999,AbstractContainerMenu.getQuickcraftMask(0,kind),ClickType.QUICK_CRAFT,player);
+        for(int cell:cells)menu.clicked(cell,AbstractContainerMenu.getQuickcraftMask(1,kind),ClickType.QUICK_CRAFT,player);
+    }
+    private static void release(ServerPlayer player,ProjectTableMenu menu,int kind){
+        menu.clicked(-999,AbstractContainerMenu.getQuickcraftMask(2,kind),ClickType.QUICK_CRAFT,player);
+    }
+
+    @GameTest(template="test_room")
+    public static void lowerBeltDragPaysPerDistinctCellAndReturnsTheCursorOnClose(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p,1);
+        var m=b.open(p);var panel=m.playerInventory();choose(h,p,m,StationPlayerInventory.BELT);
+        var first=panel.beltSlot(0);int second=panel.beltSlot(1).index,third=panel.beltSlot(2).index;
+        m.setCarried(new ItemStack(Items.SAND,11));
+        var sand=m.getCarried();
+        h.assertTrue(!first.mayPlace(sand)&&!panel.selectBeltDragTargets(()->first.mayPlace(sand)),
+                "server allowed native placement into a counted belt preview");
+        beginDrag(p,m,1,first.index,second,second,third);
+        h.assertTrue(count(p,belt,Items.SAND)==0&&m.getCarried().getCount()==11,"paid before release");
+        release(p,m,1);release(p,m,1);
+        h.assertTrue(count(p,belt,Items.SAND)==3&&panel.beltCount(first)==3&&m.getCarried().getCount()==8
+                &&b.table.countItem(Items.SAND)==0,"right drag did not pay once per distinct lower cell");
+        m.removed(p);
+        h.assertTrue(p.getInventory().countItem(Items.SAND)==8&&count(p,belt,Items.SAND)==3,
+                "closing lost the right-drag remainder");
+        m=b.open(p);choose(h,p,m,StationPlayerInventory.BELT);
+        m.setCarried(new ItemStack(Items.DIRT,10));
+        beginDrag(p,m,0,second,third,m.playerInventory().beltSlot(3).index);release(p,m,0);
+        h.assertTrue(m.getCarried().isEmpty()&&count(p,belt,Items.DIRT)==10&&count(p,belt,Items.SAND)==3,
+                "left drag over the lower belt stranded a rounding remainder or replaced another group");
+        var data=BeltContent.read(belt);data.putInt("Depth",0);BeltContent.write(belt,data);
+        int capacity=ProjectTableEntity.BASE_STACKS*64;
+        stock(p,belt,4,new ItemStack(Items.COBBLESTONE,capacity-1));m.broadcastChanges();
+        m.setCarried(new ItemStack(Items.COBBLESTONE,11));
+        beginDrag(p,m,1,third,m.playerInventory().beltSlot(3).index);release(p,m,1);
+        h.assertTrue(count(p,belt,Items.COBBLESTONE)==capacity&&m.getCarried().getCount()==10,
+                "lower drag spent rejected overflow or duplicated a counted group");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void refineryDragSharesOneCursorBetweenGridDrawerAndWornBelt(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var belt=belt(p,1);
+        h.getLevel().setBlockAndUpdate(b.at,AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var plant=(AdvancedRefineryEntity)h.getLevel().getBlockEntity(b.at);
+        var m=new ProjectTableMenu(4,p.getInventory(),plant.table());attach(p,m);
+        choose(h,p,m,StationPlayerInventory.BELT);
+        int first=m.playerInventory().beltSlot(0).index,second=m.playerInventory().beltSlot(1).index;
+        m.setCarried(new ItemStack(Items.DIRT,11));
+        beginDrag(p,m,0,first,1,ProjectTableMenu.drawerMenuSlot(0),second);release(p,m,0);
+        h.assertTrue(count(p,belt,Items.DIRT)==4&&plant.table().getItem(0).getCount()==2
+                &&m.drawerTotal(0)==2&&m.getCarried().getCount()==3,"mixed left drag misallocated the remainder");
+        beginDrag(p,m,1,1,second,ProjectTableMenu.drawerMenuSlot(0));release(p,m,1);
+        h.assertTrue(count(p,belt,Items.DIRT)==5&&plant.table().getItem(0).getCount()==3
+                &&m.drawerTotal(0)==3&&m.getCarried().isEmpty(),"mixed right drag charged a store twice");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room")
+    public static void lowerBeltDragCancelsOnChangedTargetCursorOrTab(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);var p=b.p;var old=belt(p,2);
+        stock(p,old,1,new ItemStack(Items.DIAMOND,5));
+        var m=b.open(p);var panel=m.playerInventory();choose(h,p,m,StationPlayerInventory.BELT);
+        int first=panel.beltSlot(0).index;
+        m.setCarried(new ItemStack(Items.DIRT,11));
+        beginDrag(p,m,1,first,panel.beltSlot(1).index);release(p,m,1);
+        beginDrag(p,m,1,first,panel.beltSlot(27).index);release(p,m,1);
+        beginDrag(p,m,1,first);choose(h,p,m,StationPlayerInventory.INVENTORY);
+        choose(h,p,m,StationPlayerInventory.BELT);release(p,m,1);
+        h.assertTrue(m.getCarried().getCount()==11&&count(p,old,Items.DIRT)==0&&count(p,old,Items.DIAMOND)==5,
+                "incompatible, hidden or interrupted target accepted a deposit");
+        beginDrag(p,m,1,first);m.setCarried(new ItemStack(Items.SAND,11));release(p,m,1);
+        beginDrag(p,m,1,first,1);var replacement=old.copy();wear(p,replacement);release(p,m,1);
+        h.assertTrue(m.getCarried().is(Items.SAND)&&m.getCarried().getCount()==11&&b.table.getItem(0).isEmpty()
+                &&count(p,old,Items.SAND)==0&&count(p,replacement,Items.SAND)==0,
+                "drag spent a changed cursor or charged a replacement belt");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=40)
     public static void embeddedTabsKeepTheTablePatternCursorAndHiddenSlotsSeparate(GameTestHelper h) {
         var b=new ProjectTableGameTests.Bench(h);var belt=belt(b.p,2);stock(b.p,belt,0,new ItemStack(Items.IRON_INGOT,91));
