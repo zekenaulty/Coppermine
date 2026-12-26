@@ -272,6 +272,13 @@ class Trial(ui.Session):
         if not self.busy.acquire(False):
             return {"error": "busy"}
         try:
+            # A lost response does not prove that a request even reached this host.
+            # Looking it up must never dispatch it or clear a cancellation.
+            if args[:1] == ["receipt"]:
+                if len(args) != 2 or not re.fullmatch("[1-9][0-9]{0,3}", args[1]):
+                    return {"error": "receipt requires a step"}
+                previous = self.history.get(int(args[1]))
+                return previous[1] if previous else {"error": "no completed receipt, consult operator"}
             self.cancel.clear()
             if len(args) < 2 or not re.fullmatch("[1-9][0-9]{0,3}", args[0]):
                 return {"error": "step and action required"}
@@ -305,7 +312,10 @@ class Handler(socketserver.StreamRequestHandler):
         except (Exception, SystemExit) as error:
             print(f"Trial stopped: {error!r}. Verify release and review evidence.", flush=True)
             receipt = {"error": "trial stopped, consult operator"}
-        self.wfile.write(json.dumps(receipt).encode() + b"\n")
+        try:
+            self.wfile.write(json.dumps(receipt).encode() + b"\n")
+        except (ConnectionError, TimeoutError):
+            print("Reply lost. Check the numbered receipt and release evidence.", flush=True)
 
 
 def main():

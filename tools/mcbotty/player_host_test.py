@@ -40,6 +40,35 @@ class PlayerControls(unittest.TestCase):
         return [(path, body) for (method, path, *params), _ in self.trial.bridge.call.call_args_list
                 if method == "POST" and path != "/control/release-all" for body in params]
 
+    def test_receipt_lookup_cannot_submit_or_cancel_input(self):
+        t = self.trial
+        received = t.handle(["2", "key", "use"])
+        t.bridge.reset_mock()
+        t.cancel.set()
+        with t.busy:
+            self.assertEqual(t.handle(["receipt", "2"]), {"error": "busy"})
+        self.assertEqual(t.handle(["receipt", "2"]), received)
+        for invalid in (["receipt", "3"], ["receipt", "2", "key", "use"], ["receipt", "02"], ["receipt"]):
+            self.assertIn("error", t.handle(invalid))
+        self.assertTrue(t.cancel.is_set())
+        self.assertEqual(t.step, 2)
+        self.assertEqual(len(t.history), 2)
+        self.assertEqual(t.bridge.mock_calls, [])
+        self.assertEqual(t.handle(["3", "see"])["next"], 4)
+
+    def test_lost_socket_reply_preserves_the_completed_action(self):
+        handler = host.Handler.__new__(host.Handler)
+        handler.server = Mock(trial=self.trial)
+        handler.rfile = Mock()
+        handler.rfile.readline.return_value = b'["2","key","use"]\n'
+        handler.wfile = Mock()
+        handler.wfile.write.side_effect = BrokenPipeError()
+        handler.request = Mock()
+        with patch("builtins.print"):
+            handler.handle()
+        self.assertEqual(self.trial.handle(["receipt", "2"])["next"], 3)
+        self.assertEqual(len(self.sent()), 1)
+
     def test_written_book_is_read_only(self):
         self.status["screen"] = {"class": host.BOOK}
         t = self.trial

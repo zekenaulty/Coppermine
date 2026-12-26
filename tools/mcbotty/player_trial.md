@@ -9,7 +9,9 @@ python3 tools/mcbotty/player_host.py --game-dir runs/qa-client-control \
   --evidence /tmp/control-private --session /tmp/control-view --limit 80
 ```
 
-Wait for `Ready`. In another terminal use only the copied CLI. Every numbered call returns a frame to inspect at its original pixel size. Use the receipt's next number, including after a rejected input. For a lost receipt repeat the identical request within this running session. A successful input receipt says nothing about acceptance by the game.
+Wait for `Ready`. In another terminal use only the copied CLI. Every numbered call returns a frame to inspect at its original pixel size. Use the receipt's next number, including after a rejected input. A successful input receipt says nothing about acceptance by the game.
+
+If a reply is lost, use `python3 /tmp/control-view/play.py receipt 4` with the missing step number. This checks completed steps on this live host without submitting an input. Wait on a busy host. For an unknown step, a stopped host or a lost final reply, stop and check the private journal, frame and release evidence. Repeating the original command could dispatch it for the first time.
 
 ```sh
 python3 /tmp/control-view/play.py 1 see

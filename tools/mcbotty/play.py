@@ -1,6 +1,8 @@
 """python3 play.py STEP ACTION [ARGS...]
-Start at 1 and use the next number from each receipt. Repeat the same request
-to recover a lost receipt. Judge the result from the PNG. Input can be ignored
+Start at 1 and use the next number from each receipt. For a lost reply use
+'python3 play.py receipt STEP' on the same host. This never sends an input.
+If busy, wait and check again. If missing, stop and consult the operator.
+Judge the result from the PNG. Input can be ignored
 by the game and the world keeps ticking between actions.
 
   see | wait TICKS | bookmark | finish
