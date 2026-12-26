@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, fire_family, campfire_logs, sheet_patches, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, fire_family, campfire_logs, sheet_patches, potion_fluid, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2550,6 +2550,22 @@ def pack(args):
                 base_frames, base_meta = sources.frames(base_name)
                 idle = base_frames[timeline(base_meta, len(base_frames))[0][0]]
             light_strip(target_name, found[1], found[0], sources, args.size, out, painted_from=idle)
+            written += 1
+    if (not args.only or any("potion" in t or t == potion_fluid.WATER for t in args.only)) \
+            and not library.master_path(potion_fluid.POTION).is_file():
+        # Create's potion fluid: the painted water, re-levelled to the potion's greys (art/potion_fluid.py), before
+        # the flows so potion_flow can follow it.
+        def built_image(resource):
+            path = out / Sources.entry(resource)
+            return Image.open(path).convert("RGBA") if path.is_file() else None
+        made = potion_fluid.potion(sources, built_image)
+        if made is not None:
+            strip, meta = made
+            target = out / Sources.entry(potion_fluid.POTION)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            strip.save(target)
+            (out / (Sources.entry(potion_fluid.POTION) + ".mcmeta")).write_text(json.dumps(meta, indent=2),
+                                                                                encoding="utf-8")
             written += 1
     for target_name, still_name in FLOW_FROM.items():
         if (args.only and target_name not in args.only and still_name not in args.only) or not sources.has(target_name):

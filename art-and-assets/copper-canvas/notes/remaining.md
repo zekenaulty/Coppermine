@@ -66,9 +66,10 @@ The paint tool's dry run prices each batch before anything is spent.
   effects' colour coding, so these want paint or should stay.
 - **Particles:** the game's 227 and Create's 100. Many are tinted by the game as they play.
 - **Sky and weather:** sun, moon phases, clouds, rain, snow and the end sky (6).
-- **Animated faces still the game's** (15, `animation-plan.md`): potion fluid, the nether portal, kelp and seagrass,
-  and the sculk sensor and shrieker parts. Soul fire and both campfire flames are built from the painted fire now
-  (Dec 26, `art/fire_family.py`), and the campfire's logs no longer show pictures in their ends and lit bed
+- **Animated faces still the game's** (13, `animation-plan.md`): the nether portal, kelp and seagrass, the drive
+  bearing and wrench cog, and the sculk sensor and shrieker parts. Soul fire and both campfire flames are built from
+  the painted fire now (Dec 26, `art/fire_family.py`), Create's potion fluid (still and flow) from the painted water
+  (`art/potion_fluid.py`), and the campfire's logs no longer show pictures in their ends and lit bed
   (`art/campfire_logs.py`).
 - **Sheets whose painting misread the layout** (`python -m art.face_audit --pack ZIP --out DIR`, Dec 26): it compares
   every model face with its painting and lists faces far worse than their texture. Mended without paint so far:
