@@ -1,0 +1,1271 @@
+{
+ "starter": {
+  "pass": true,
+  "recipe": "minecraft:crafting_table",
+  "ingredients": [
+   "minecraft:oak_planks",
+   "minecraft:oak_planks",
+   "minecraft:oak_planks",
+   "minecraft:oak_planks"
+  ],
+  "seed": {
+   "grid": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "27": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "28": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "29": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "30": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "62": [
+     "minecraft:crafting_table",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 4
+   },
+   "storage": {}
+  },
+  "before": {
+   "grid": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "27": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "28": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "29": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "30": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "62": [
+     "minecraft:crafting_table",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 4
+   },
+   "storage": {}
+  },
+  "transfer": {
+   "state": "enabled",
+   "matches": [
+    {
+     "x": 304,
+     "y": 132,
+     "width": 13,
+     "height": 13,
+     "role": "transfer",
+     "visible": true,
+     "active": true,
+     "context": {
+      "recipe": "minecraft:crafting_table",
+      "category": "minecraft:crafting",
+      "outputs": [
+       "minecraft:crafting_table"
+      ],
+      "bounds": {
+       "x": 182,
+       "y": 87,
+       "width": 116,
+       "height": 54
+      }
+     },
+     "error": "",
+     "error_text": []
+    }
+   ]
+  },
+  "after": {
+   "grid": [
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ]
+   ],
+   "bag": {
+    "62": [
+     "minecraft:crafting_table",
+     1
+    ]
+   },
+   "preview": [
+    "minecraft:crafting_table",
+    1
+   ],
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 4
+   },
+   "storage": {}
+  },
+  "server_closed": {
+   "bag": {
+    "minecraft:oak_planks": 4,
+    "minecraft:crafting_table": 1
+   },
+   "grid": {},
+   "loose": {},
+   "stored_types": []
+  },
+  "reopened": {
+   "grid": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "54": [
+     "minecraft:oak_planks",
+     4
+    ],
+    "62": [
+     "minecraft:crafting_table",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 4
+   },
+   "storage": {}
+  },
+  "server_withdrawn": {
+   "minecraft:crafting_table": 1,
+   "minecraft:oak_planks": 4
+  },
+  "server_cleaned": {
+   "minecraft:crafting_table": 0,
+   "minecraft:oak_planks": 0
+  }
+ },
+ "partial": {
+  "pass": true,
+  "recipe": "minecraft:piston",
+  "ingredients": [
+   "minecraft:oak_planks",
+   "minecraft:oak_planks",
+   "minecraft:oak_planks",
+   "minecraft:cobblestone",
+   "minecraft:iron_ingot",
+   "minecraft:cobblestone",
+   "minecraft:cobblestone",
+   "minecraft:redstone",
+   "minecraft:cobblestone"
+  ],
+  "seed": {
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "37": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "38": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "39": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "40": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "41": [
+     "minecraft:iron_ingot",
+     1
+    ],
+    "42": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "43": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "44": [
+     "minecraft:redstone",
+     1
+    ],
+    "45": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "storage": {}
+  },
+  "before": {
+   "grid": [
+    [
+     "minecraft:iron_ingot",
+     1
+    ],
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "37": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "38": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "39": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "40": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "42": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "43": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "44": [
+     "minecraft:redstone",
+     1
+    ],
+    "45": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": [
+    "minecraft:iron_nugget",
+    9
+   ],
+   "marker_count": 1,
+   "stock": {
+    "minecraft:iron_ingot": 1,
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:redstone": 1
+   },
+   "storage": {}
+  },
+  "transfer": {
+   "state": "enabled",
+   "matches": [
+    {
+     "x": 304,
+     "y": 132,
+     "width": 13,
+     "height": 13,
+     "role": "transfer",
+     "visible": true,
+     "active": true,
+     "context": {
+      "recipe": "minecraft:piston",
+      "category": "minecraft:crafting",
+      "outputs": [
+       "minecraft:piston"
+      ],
+      "bounds": {
+       "x": 182,
+       "y": 87,
+       "width": 116,
+       "height": 54
+      }
+     },
+     "error": "",
+     "error_text": []
+    }
+   ]
+  },
+  "after": {
+   "grid": [
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:iron_ingot",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:redstone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ]
+   ],
+   "bag": {
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": [
+    "minecraft:piston",
+    1
+   ],
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "storage": {}
+  },
+  "server_closed": {
+   "bag": {
+    "minecraft:piston": 1
+   },
+   "grid": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "loose": {},
+   "stored_types": []
+  },
+  "reopened": {
+   "grid": [
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:iron_ingot",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:redstone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ]
+   ],
+   "bag": {
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": [
+    "minecraft:piston",
+    1
+   ],
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "storage": {}
+  },
+  "withdrawn": {
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "68": [
+     "minecraft:redstone",
+     1
+    ],
+    "69": [
+     "minecraft:iron_ingot",
+     1
+    ],
+    "70": [
+     "minecraft:cobblestone",
+     4
+    ],
+    "71": [
+     "minecraft:oak_planks",
+     3
+    ],
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:redstone": 1,
+    "minecraft:iron_ingot": 1,
+    "minecraft:cobblestone": 4,
+    "minecraft:oak_planks": 3
+   },
+   "storage": {}
+  },
+  "server_withdrawn": {
+   "minecraft:piston": 1,
+   "minecraft:oak_planks": 3,
+   "minecraft:cobblestone": 4,
+   "minecraft:iron_ingot": 1,
+   "minecraft:redstone": 1
+  },
+  "server_cleaned": {
+   "minecraft:piston": 0,
+   "minecraft:oak_planks": 0,
+   "minecraft:cobblestone": 0,
+   "minecraft:iron_ingot": 0,
+   "minecraft:redstone": 0
+  }
+ },
+ "full": {
+  "pass": true,
+  "recipe": "minecraft:piston",
+  "ingredients": [
+   "minecraft:oak_planks",
+   "minecraft:oak_planks",
+   "minecraft:oak_planks",
+   "minecraft:cobblestone",
+   "minecraft:iron_ingot",
+   "minecraft:cobblestone",
+   "minecraft:cobblestone",
+   "minecraft:redstone",
+   "minecraft:cobblestone"
+  ],
+  "seed": {
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "37": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "38": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "39": [
+     "minecraft:oak_planks",
+     1
+    ],
+    "40": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "41": [
+     "minecraft:iron_ingot",
+     1
+    ],
+    "42": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "43": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "44": [
+     "minecraft:redstone",
+     1
+    ],
+    "45": [
+     "minecraft:cobblestone",
+     1
+    ],
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "storage": {}
+  },
+  "before": {
+   "grid": [
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:redstone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:iron_ingot",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ]
+   ],
+   "bag": {
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:cobblestone": 4,
+    "minecraft:redstone": 1,
+    "minecraft:iron_ingot": 1,
+    "minecraft:oak_planks": 3
+   },
+   "storage": {}
+  },
+  "transfer": {
+   "state": "enabled",
+   "matches": [
+    {
+     "x": 304,
+     "y": 132,
+     "width": 13,
+     "height": 13,
+     "role": "transfer",
+     "visible": true,
+     "active": true,
+     "context": {
+      "recipe": "minecraft:piston",
+      "category": "minecraft:crafting",
+      "outputs": [
+       "minecraft:piston"
+      ],
+      "bounds": {
+       "x": 182,
+       "y": 87,
+       "width": 116,
+       "height": 54
+      }
+     },
+     "error": "",
+     "error_text": []
+    }
+   ]
+  },
+  "after": {
+   "grid": [
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:iron_ingot",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:redstone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ]
+   ],
+   "bag": {
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": [
+    "minecraft:piston",
+    1
+   ],
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "storage": {}
+  },
+  "server_closed": {
+   "bag": {
+    "minecraft:piston": 1
+   },
+   "grid": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "loose": {},
+   "stored_types": []
+  },
+  "reopened": {
+   "grid": [
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:oak_planks",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:iron_ingot",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ],
+    [
+     "minecraft:redstone",
+     1
+    ],
+    [
+     "minecraft:cobblestone",
+     1
+    ]
+   ],
+   "bag": {
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": [
+    "minecraft:piston",
+    1
+   ],
+   "marker_count": 1,
+   "stock": {
+    "minecraft:oak_planks": 3,
+    "minecraft:cobblestone": 4,
+    "minecraft:iron_ingot": 1,
+    "minecraft:redstone": 1
+   },
+   "storage": {}
+  },
+  "withdrawn": {
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "68": [
+     "minecraft:redstone",
+     1
+    ],
+    "69": [
+     "minecraft:iron_ingot",
+     1
+    ],
+    "70": [
+     "minecraft:cobblestone",
+     4
+    ],
+    "71": [
+     "minecraft:oak_planks",
+     3
+    ],
+    "72": [
+     "minecraft:piston",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "minecraft:redstone": 1,
+    "minecraft:iron_ingot": 1,
+    "minecraft:cobblestone": 4,
+    "minecraft:oak_planks": 3
+   },
+   "storage": {}
+  },
+  "server_withdrawn": {
+   "minecraft:piston": 1,
+   "minecraft:oak_planks": 3,
+   "minecraft:cobblestone": 4,
+   "minecraft:iron_ingot": 1,
+   "minecraft:redstone": 1
+  },
+  "server_cleaned": {
+   "minecraft:piston": 0,
+   "minecraft:oak_planks": 0,
+   "minecraft:cobblestone": 0,
+   "minecraft:iron_ingot": 0,
+   "minecraft:redstone": 0
+  }
+ },
+ "refinery": {
+  "pass": true,
+  "recipe": "coppermine:mechanical_crafting_module",
+  "ingredients": [
+   "create:brass_sheet",
+   "create:mechanical_crafter",
+   "create:brass_sheet",
+   "minecraft:crafting_table",
+   "create:brass_casing",
+   "minecraft:crafting_table",
+   "create:brass_sheet",
+   "create:electron_tube",
+   "create:brass_sheet"
+  ],
+  "seed": {
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "37": [
+     "create:brass_sheet",
+     1
+    ],
+    "38": [
+     "create:mechanical_crafter",
+     1
+    ],
+    "39": [
+     "create:brass_sheet",
+     1
+    ],
+    "40": [
+     "minecraft:crafting_table",
+     1
+    ],
+    "41": [
+     "create:brass_casing",
+     1
+    ],
+    "42": [
+     "minecraft:crafting_table",
+     1
+    ],
+    "43": [
+     "create:brass_sheet",
+     1
+    ],
+    "44": [
+     "create:electron_tube",
+     1
+    ],
+    "45": [
+     "create:brass_sheet",
+     1
+    ],
+    "72": [
+     "coppermine:mechanical_crafting_module",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "create:brass_sheet": 4,
+    "create:mechanical_crafter": 1,
+    "minecraft:crafting_table": 2,
+    "create:brass_casing": 1,
+    "create:electron_tube": 1
+   },
+   "storage": {}
+  },
+  "before": {
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "37": [
+     "create:brass_sheet",
+     1
+    ],
+    "38": [
+     "create:mechanical_crafter",
+     1
+    ],
+    "39": [
+     "create:brass_sheet",
+     1
+    ],
+    "40": [
+     "minecraft:crafting_table",
+     1
+    ],
+    "41": [
+     "create:brass_casing",
+     1
+    ],
+    "42": [
+     "minecraft:crafting_table",
+     1
+    ],
+    "43": [
+     "create:brass_sheet",
+     1
+    ],
+    "44": [
+     "create:electron_tube",
+     1
+    ],
+    "45": [
+     "create:brass_sheet",
+     1
+    ],
+    "72": [
+     "coppermine:mechanical_crafting_module",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "create:brass_sheet": 4,
+    "create:mechanical_crafter": 1,
+    "minecraft:crafting_table": 2,
+    "create:brass_casing": 1,
+    "create:electron_tube": 1
+   },
+   "storage": {}
+  },
+  "transfer": {
+   "state": "enabled",
+   "matches": [
+    {
+     "x": 304,
+     "y": 132,
+     "width": 13,
+     "height": 13,
+     "role": "transfer",
+     "visible": true,
+     "active": true,
+     "context": {
+      "recipe": "coppermine:mechanical_crafting_module",
+      "category": "minecraft:crafting",
+      "outputs": [
+       "coppermine:mechanical_crafting_module"
+      ],
+      "bounds": {
+       "x": 182,
+       "y": 87,
+       "width": 116,
+       "height": 54
+      }
+     },
+     "error": "",
+     "error_text": []
+    }
+   ]
+  },
+  "after": {
+   "grid": [
+    [
+     "create:brass_sheet",
+     1
+    ],
+    [
+     "create:mechanical_crafter",
+     1
+    ],
+    [
+     "create:brass_sheet",
+     1
+    ],
+    [
+     "minecraft:crafting_table",
+     1
+    ],
+    [
+     "create:brass_casing",
+     1
+    ],
+    [
+     "minecraft:crafting_table",
+     1
+    ],
+    [
+     "create:brass_sheet",
+     1
+    ],
+    [
+     "create:electron_tube",
+     1
+    ],
+    [
+     "create:brass_sheet",
+     1
+    ]
+   ],
+   "bag": {
+    "72": [
+     "coppermine:mechanical_crafting_module",
+     1
+    ]
+   },
+   "preview": [
+    "coppermine:mechanical_crafting_module",
+    1
+   ],
+   "marker_count": 1,
+   "stock": {
+    "create:brass_sheet": 4,
+    "create:mechanical_crafter": 1,
+    "minecraft:crafting_table": 2,
+    "create:brass_casing": 1,
+    "create:electron_tube": 1
+   },
+   "storage": {}
+  },
+  "server_closed": {
+   "bag": {
+    "coppermine:mechanical_crafting_module": 1
+   },
+   "grid": {
+    "create:brass_sheet": 4,
+    "create:mechanical_crafter": 1,
+    "minecraft:crafting_table": 2,
+    "create:brass_casing": 1,
+    "create:electron_tube": 1
+   },
+   "loose": {},
+   "stored_types": []
+  },
+  "reopened": {
+   "grid": [
+    [
+     "create:brass_sheet",
+     1
+    ],
+    [
+     "create:mechanical_crafter",
+     1
+    ],
+    [
+     "create:brass_sheet",
+     1
+    ],
+    [
+     "minecraft:crafting_table",
+     1
+    ],
+    [
+     "create:brass_casing",
+     1
+    ],
+    [
+     "minecraft:crafting_table",
+     1
+    ],
+    [
+     "create:brass_sheet",
+     1
+    ],
+    [
+     "create:electron_tube",
+     1
+    ],
+    [
+     "create:brass_sheet",
+     1
+    ]
+   ],
+   "bag": {
+    "72": [
+     "coppermine:mechanical_crafting_module",
+     1
+    ]
+   },
+   "preview": [
+    "coppermine:mechanical_crafting_module",
+    1
+   ],
+   "marker_count": 1,
+   "stock": {
+    "create:brass_sheet": 4,
+    "create:mechanical_crafter": 1,
+    "minecraft:crafting_table": 2,
+    "create:brass_casing": 1,
+    "create:electron_tube": 1
+   },
+   "storage": {}
+  },
+  "withdrawn": {
+   "grid": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "bag": {
+    "67": [
+     "create:electron_tube",
+     1
+    ],
+    "68": [
+     "create:brass_casing",
+     1
+    ],
+    "69": [
+     "minecraft:crafting_table",
+     2
+    ],
+    "70": [
+     "create:mechanical_crafter",
+     1
+    ],
+    "71": [
+     "create:brass_sheet",
+     4
+    ],
+    "72": [
+     "coppermine:mechanical_crafting_module",
+     1
+    ]
+   },
+   "preview": null,
+   "marker_count": 1,
+   "stock": {
+    "create:electron_tube": 1,
+    "create:brass_casing": 1,
+    "minecraft:crafting_table": 2,
+    "create:mechanical_crafter": 1,
+    "create:brass_sheet": 4
+   },
+   "storage": {}
+  },
+  "server_withdrawn": {
+   "coppermine:mechanical_crafting_module": 1,
+   "create:brass_sheet": 4,
+   "create:mechanical_crafter": 1,
+   "minecraft:crafting_table": 2,
+   "create:brass_casing": 1,
+   "create:electron_tube": 1
+  },
+  "server_cleaned": {
+   "coppermine:mechanical_crafting_module": 0,
+   "create:brass_sheet": 0,
+   "create:mechanical_crafter": 0,
+   "minecraft:crafting_table": 0,
+   "create:brass_casing": 0,
+   "create:electron_tube": 0
+  }
+ }
+}
