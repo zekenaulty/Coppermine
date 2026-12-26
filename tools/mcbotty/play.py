@@ -39,7 +39,7 @@ def main(args):
     root = Path(__file__).resolve().parent
     try:
         with socket.socket(socket.AF_UNIX) as sock:
-            sock.settimeout(30)
+            sock.settimeout(75)  # A software-rendered JEI click took 39 s in the dedicated pilot.
             sock.connect(str(root / "input.sock"))
             sock.sendall(json.dumps(args).encode() + b"\n")
             receipt = json.loads(sock.makefile("rb").readline(2048))

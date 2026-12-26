@@ -37,4 +37,12 @@ Steps 1–5 opened and paged the starting journal. On this build its fourth page
 
 The player approached the starter barrel, took the Omni-Tool, followed a journal prompt, inspected the quest book and compared recipe and shop routes. A JEI tab click at step 37 outlasted the 30-second CLI wait. The host recorded one press and release sequence, checked input release and produced matching private and player frames at 31.7 seconds. After checking the result, the operator requested the identical completed step. The journal digest was unchanged and the original frame was returned. The player resumed at 38.
 
-The later `receipt STEP` command also handles the case where delivery itself is uncertain. Unit tests simulate a lost reply and a separate socket check used the copied CLI against a mock bridge. No live session was patched or restarted for this change. Keep the original loss in the evidence. A repeated request with no prior history could otherwise become a new click.
+At step 43 a second JEI click took 38.6 seconds. The operator again verified release, both frame copies and an unchanged journal on receipt recovery. From step 45 the copied CLI allowed 75 seconds for a reply. Only its local socket wait changed. The host, game and elapsed trial limit stayed fixed.
+
+The later `receipt STEP` command also handles the case where delivery itself is uncertain. Unit tests simulate a lost reply and a separate socket check used the copied CLI against a mock bridge. The live host ran the original protocol throughout. Keep the original loss in the evidence. A repeated request with no prior history could otherwise become a new click.
+
+### Presentation follow-up for gameplay QA
+
+With a new English-language journal on this build, open it and use Page Down three times. Compare pages 3 and 4 at GUI scale 2. The third page ends in “ordinary use still opens” and the fourth has only “containers.” At [Journal.page](../../../coppermine/src/main/java/dev/zythis/coppermine/Journal.java#L56), the HOW TO READ THE LINE buffer reaches 174 characters including the trailing space. Adding the final eleven-character word and a space exceeds 175. A separate calculation on the source text reproduced the split.
+
+This is a pagination observation. No text loss was demonstrated. If the intended layout is confirmed, exercise the actual English entry through `Journal.content` with a fresh player, check that every word survives and that this entry leaves no one-word continuation. Recheck rendered pages on the client. A character count cannot establish whether a font fits. No journal change or new content rule is included in this trial.
