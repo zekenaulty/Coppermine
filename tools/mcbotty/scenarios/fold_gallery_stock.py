@@ -3,7 +3,7 @@
 python tools/mcbotty/scenarios/fold_gallery_stock.py --evidence NEW_DIR --digest BUILD [--phase gravel]
 Add --bravo runs/qa-client-visit478b for two visitors. Repeat --phase to select cases. Without phases,
 run dirt, quarry, gravel and either automation (solo) or pair (two visitors). Gravel turns Ada on once
-if needed and leaves that preference on for this QA player. The server and clients stay running.
+if needed and leaves that preference on for this QA player. Use --phase walk for the two lit exits. The server and clients stay running.
 
 The ordinary gallery scenario supplies an external chunk ticket, the player's inventory ledger, the
 real invitation and the return checks. The hopper control runs under that same ticket. Compare the
@@ -125,7 +125,48 @@ class StockGallery(Gallery):
         self.record("footing", before=before, after=after, position=landing, rotation=rotation)
         require(before == after, "gravel changed health or fall distance")
 
+    def walk(self):
+        """Walk to the far light. Check a second visit by leaving through the near one."""
+        s = self.pair.alpha
+        self.empty(BLOCK)
+        self.put(BLOCK, 0, GRAVEL, 64)
+        expected = {"*": 64, GRAVEL: 64}
+        original = self.contents(BLOCK, expected)
+        self.captions()
+        for key, direction in (("key.forward", 1), ("key.back", -1)):
+            if direction < 0:
+                self.phase = "walk-near"
+            start = self.enter()
+            if direction > 0:
+                s.act(self.phase, "look", 0, 62)
+                s.act(self.phase, "settle", 128)
+                self.frame("alpha", "reply")
+                s.act(self.phase, "look", 0, 0)
+            began = self.tick()
+            farthest = 0
+            try:
+                s.act(self.phase, "key", key, "down")
+                while True:
+                    pos = self.server.pos(s.name)
+                    if abs(pos[0] - start[0]) > 1:  # both return tiles lie outside the aisle
+                        break
+                    farthest = max(farthest, (pos[2] - start[2]) * direction)
+                    require(self.tick() - began < 900, "walk stalled")
+                    time.sleep(.12)
+            finally:
+                s.act(self.phase, "key", key, "up")
+            self.record("walked", key=key, distance=farthest, ticks=self.tick() - began)
+            require(farthest > (16 if direction > 0 else 0), "did not walk toward the exit")
+            self.returned()
+            require(self.contents(BLOCK, expected) == original, "walking changed stock")
+            self.no_drops()
+        self.phase = "walk"
+        self.empty(BLOCK)
+
     def solo(self):
+        if self.phase == "walk":
+            self.walk()
+            return
         if self.phase == "automation":
             self.hoppers(paired=False)
             return
@@ -227,7 +268,7 @@ def main():
     parser.add_argument("--server", default="runs/qa-server-visit478")
     parser.add_argument("--digest", help="build under test")
     parser.add_argument("--evidence", required=True, type=Path)
-    parser.add_argument("--phase", action="append", choices=(*SCENES, "automation", "pair"))
+    parser.add_argument("--phase", action="append", choices=(*SCENES, "walk", "automation", "pair"))
     args = parser.parse_args()
     args.heap = None
     phases = args.phase or [*SCENES, "pair" if args.bravo else "automation"]
