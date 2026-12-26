@@ -27,12 +27,9 @@ bash gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -Pc
 
 1. Match the run to the PR head and record the main baseline. Download `coppermine-gametest-logs` for the captured log, server logs and crash reports. Investigate the first exception before retrying.
 2. Require successful Gradle exit and `python3 scripts/check_gametest_log.py gametest-ci.log`. The [parser](../../scripts/check_gametest_log.py) requires one ordered set of matching started, completed and passed counts. Read `All N required tests passed` and the relevant batch lines. An approved focused run filters method or batch names, so a class name can miss the test.
-3. Compare counts and batches to the last green main. The floor of 1,254 goes back to #331. A complete-looking run missing hundreds of tests could still clear that floor against [1,713 on fc7c0a37](https://github.com/zekenaulty/Coppermine/actions/runs/51891924760/job/160435118365). Revalidate log markers and [failure fixtures](../../scripts/check_gametest_log_test.py) after a loader change. Add a reviewed batch comparison to catch disappearing registrations.
-
-**V · Static coverage check.** Compared basenames in `scripts/*_test.py` with the workflow text. It names 11 of 74 modules directly. Execution and transitive imports require separate inspection. Separate discovery covers [converter tests](../../art-and-assets/convert_pack_test.py) and four [McBotty](../../tools/mcbotty) test modules at the audit baseline. [#599](https://github.com/zekenaulty/Coppermine/pull/599) subsequently added a fifth.
-
-- PR checks include industrial profiles, refinery meshes, storage finishes, quests, skill validation, learning, pricing, release and benchmark helpers. [Quest prototype validation](../../.github/workflows/quest-281-validation.yml) also runs quest context tests on its named branch or dispatch.
-- The seven village modules and [dungeon studio tests](../../scripts/dungeon_studio_test.py) have no direct PR step. Add a cheap job with [authoring dependencies](../../scripts/underworks/requirements.txt), generator checks and a clean-output diff. Include proposed route fixtures for [#606](https://github.com/zekenaulty/Coppermine/issues/606). Keep live controls, resident navigation and appearance as separate evidence.
+3. Compare counts and batches to the latest green main. The [reviewed floor](../../scripts/fixtures/gametest_batches.json) from [ec83a292](https://github.com/zekenaulty/Coppermine/actions/runs/51898543956/job/160456322462) covers 1,722 tests across 78 distinct shard names. Count a repeated shard once at its largest observed size. Guard every reviewed minimum and account for every started test. Revalidate [log fixtures](../../scripts/check_gametest_log_test.py) after loader changes.
+4. [Production reports](../../scripts/production_benchmark.py) must cover the reviewed scenario set exactly. Check values against tolerances. Never replace the baseline with a partial run. Explain intentional changes in the PR.
+5. Run [offline authoring verification](../content-authoring.md#verify-a-rebuild) after the build provisions the vanilla inputs. It includes the generator checks, studio and village suites, missing-input controls and standalone replays. Preserve live traversal, resident navigation and appearance as separate claims.
 
 ## Client and server evidence
 
@@ -45,20 +42,7 @@ Commands below name files under [tools/mcbotty](../../tools/mcbotty). Use the [f
 3. [`mcbotty.py --game-dir DIR --evidence OUT wait-ready`](../../tools/mcbotty/mcbotty.py) precedes the chosen [scenario](../../tools/mcbotty/scenarios). [UI](../../tools/mcbotty/ui.py) and [JEI](../../tools/mcbotty/jei.py) helpers drive controls. Capture screens at the specified GUI scale and verify server state via [RCON](../../tools/mcbotty/rcon.py). Serialize server reads and check each response identifies the requested target. Release input, close clients and stop the server cleanly.
 4. Keep action IDs and tick ranges from `actions.jsonl` and frame sidecars with the local evidence. Compare like views with [`framediff.py A B --overlay PNG`](../../tools/mcbotty/framediff.py). Inspect the frames. The evaluator records a verdict before [`blind.py unseal RUN_DIR --verdict FILE`](../../tools/mcbotty/blind.py). Publish only cited captures, setup, build digest, observations and limits in [evidence](../evidence) and on the issue.
 
-**V · Discovery gap.** Of 66 Python files under `tools/mcbotty/scenarios`, eight basenames were absent from the McBotty README. After the audit baseline, [#600](https://github.com/zekenaulty/Coppermine/pull/600) added [JEI grid overflow](../../tools/mcbotty/scenarios/jei_grid_overflow.py) with [evidence](../evidence/jei-overflow-596/README.md), bringing the count to 67 files and nine absent names at cbe4597e. A fresh worker can still find their invocation in the source. Index scenarios by prerequisites, measured outcomes and issue, with a CI check for omissions. Recount both the workflow references and scenario names after checkout changes.
-
-```sh
-python3 - <<'PYTHON'
-from pathlib import Path
-checks = Path(".github/workflows/copperline-gametest.yml").read_text(encoding="utf-8")
-modules = list(Path("scripts").glob("*_test.py"))
-print(sum(p.stem in checks for p in modules), "direct mentions among", len(modules))
-bot = Path("tools/mcbotty")
-readme = (bot / "README.md").read_text(encoding="utf-8")
-files = list((bot / "scenarios").glob("*.py"))
-print(len(files), "scenario files, absent names", sorted(p.name for p in files if p.name not in readme))
-PYTHON
-```
+**Scenario discovery** · Run `python tools/mcbotty/scenario_index.py --strict` for a documentation audit. The [offline index](../../tools/mcbotty/scenario_index.py) reads filenames and summaries without running scenarios. The [README](../../tools/mcbotty/README.md#find-a-scenario) gives initial conditions and evidence limits. CI rejects broken references and reports additions awaiting documentation. Reconcile new entries with their owners on [#484](https://github.com/zekenaulty/Coppermine/issues/484). A clean index establishes coverage of file references only.
 
 | Workstream | Scenario inputs and evidence to collect (L) |
 |---|---|

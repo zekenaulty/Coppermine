@@ -1,4 +1,5 @@
 """Replay the accepted six profiles offline. Use author_content.py for a new candidate."""
+import argparse
 import hashlib
 import json
 from authoring_io import accepted, validate
@@ -52,4 +53,5 @@ def main():
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     main()

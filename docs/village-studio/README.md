@@ -14,12 +14,21 @@ Use the outside stairs to reach each loft. In spectator mode you can fly through
 
 ## Rebuild offline
 
-Use the repository's Java 21 Coppermine setup and Python with the dependencies in [requirements.txt](../../scripts/underworks/requirements.txt). Choose an unused output folder.
+From the repository root, use Python 3.11+ with [studio dependencies](../../scripts/underworks/requirements.txt) and assertions enabled. Choose a new output folder. The [authoring guide](../content-authoring.md) covers all four methods. Use `replay` for saved choices, `brief` to export a task and schema, or `agent` to submit a local JSON design with its author's identity. These three methods work offline. Only `provider` can send a paid request. It requires separate owner approval, an explicit model and `--allow-paid`. Missing inputs stop a replay.
 
 ~~~powershell
-python scripts/village_studio.py build docs/village-studio/pilot.json .local/street
-python scripts/village_studio_test.py
-$review = @('--offline','-Pcoppermine','-PcopperTests','-I','gradle/village-pilot.gradle','-PvillagePack=.local/street/village-pilot.zip')
+$env:COPPERMINE_OFFLINE = '1'
+python scripts/author_content.py replay pilot --out .local/street
+~~~
+
+Inspect the three renovation plans and `village-pilot.zip` in `.local/street/compiled`. The candidate directory also records the brief, proposal and provenance. For [Four Ages](four-ages.md), [Three Wards](three-wards.md) and [Fort towns](fort-towns.md) use the same workflow with `landmarks`, `citadel` and `towns`.
+
+### Native review
+
+Use the Java 21 Coppermine setup with prepared caches and an isolated review save. These local profiles test a particular candidate. Record why you needed the profile and keep the [full PR checks](../../.agents/skills/copperline-verify/SKILL.md) separate.
+
+~~~powershell
+$review = @('--offline','-Pcoppermine','-PcopperTests','-I','gradle/village-pilot.gradle','-PvillagePack=.local/street/compiled/village-pilot.zip')
 .\gradlew.bat @review runGameTestServer
 .\gradlew.bat @review runClient
 ~~~
@@ -37,15 +46,17 @@ Use /village_workshop_review view 0 through 2 for renovations, 3 through 5 for t
 
 ## Authorship and construction
 
-One bounded gpt-6.1-terra request produced [the saved choices](pilot.json) from template sizes, entry points and machine coordinates. The script owns geometry, stair placement, material allowlists and preserved cells. Edit the saved choices to iterate offline. For a new paid proposal, run python scripts/village_studio.py generate .local/new-design with OPENAI_API_KEY set. Inspect the receipt, brief and plan before compiling. No retries or world edits occur during generation.
+One bounded `gpt-6.1-terra` request produced [the saved choices](pilot.json) from template sizes, entry points and machine coordinates. The script owns geometry, stair placement, material allowlists and preserved cells. For a new design, copy the brief's `example` object, which contains just the original plan's `buildings` value. The compiler supplies the source hashes. Preserve the original proposal and attribute the revision separately.
 
-A renovation pins the original decompressed NBT digest. Changes to the original require another review. Each JSON beside the ZIP lists retained coordinates, removals from the top down, additions from the bottom up, old and new states, target digest and gross block counts. These are estimates for a future crew. They omit item conversion, salvage, temporary supports and scheduling. The source is the shipped template, never a snapshot of a player's world.
+The original proposal records decompressed NBT digests from before the namespace change in #383. The [parent inventory](../../scripts/village_parents.json) pins the original `mycraft` and current `coppermine` versions. The [compiler](../../scripts/village_studio.py) checks all three templates as one edition. A changed or mixed set needs investigation. To compare an extracted original archive with the checkout, follow the [historical replay instructions](astra/README.md#check-the-original-parents).
+
+Each renovation report beside the ZIP records the actual source and target digests, retained coordinates, removals from the top down, additions from the bottom up, old and new states and gross block counts. These are estimates for a future crew. They omit item conversion, salvage, temporary supports and scheduling. The source is the shipped template, never a snapshot of a player's world.
 
 Before letting golems execute a commission, compare the live site with the source, protect inventories and player changes, reserve the extra ground and headroom, then verify each phase before releasing materials or recording progress. A fresh build needs a separate plan. No background workforce, quest changes or progression levels ship here.
 
 ## Native captures
 
-The isolated profile passed nine required GameTests. The renovated mill collected two sand after 623 ticks. The washer produced two washed iron grains in 153 ticks. Dispatch accepted and returned eight paper at each barrel and retained the Project Table. This tests storage access, not golem delivery. The profile's village distribution test uses the shipping pools, so large-plot distribution is still untested.
+The original isolated profile passed nine required GameTests. The renovated mill collected two sand after 623 ticks. The washer produced two washed iron grains in 153 ticks. Dispatch accepted and returned eight paper at each barrel and retained the Project Table. This tests storage access. Golem delivery and large-plot distribution still need their own checks.
 
 ### The Sand Crane
 ![Mill and sack hoist](sand_mill.png)

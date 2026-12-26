@@ -118,6 +118,15 @@ class Contract(unittest.TestCase):
         self.rejected("replay", "room", "corrupt", *options)
         self.rejected("replay", "room", "unverified", "--saved", second)
 
+    def test_blank_identity_and_incomplete_design(self):
+        self.rejected("replay", "room", "empty", "--room", "")
+        design = islands.replay()
+        design["sky_ridge"]["name"] = "  "
+        path = self.tmp / "blank.json"
+        path.write_text(json.dumps(design))
+        self.rejected("agent", "islands", "blank", "--author", "fixture", "--design", path)
+        self.assertIn("sky_ridge.name", load(self.tmp / "blank/provenance.json")["issues"])
+
     def test_no_fallback_or_overwrite(self):
         self.rejected("agent", "room", "missing", "--author", "fixture", "--design", self.tmp / "absent")
         self.rejected("replay", "room", "missing")

@@ -26,7 +26,9 @@ def room_task(name):
     from underworks import contract
     from underworks.proof import compile_room
 
-    if name:
+    if name is not None:
+        if not name.strip():
+            raise ValueError("Expected a nonempty published room name")
         entries = library.validate_library(ROOT)
         if name not in {entry["name"] for entry in entries}:
             raise ValueError("Supply an exact reviewed room ID from rooms.json")
@@ -152,8 +154,19 @@ def task_for(kind, batch=None, room=None):
     return studio_task(kind)
 
 
+def check_text(value, path="$"):
+    # Historical wire schemas describe text as a string. Reject blank fields locally.
+    if isinstance(value, dict):
+        for key, item in value.items():
+            check_text(item, path + "." + key)
+    elif isinstance(value, str) and not value.strip():
+        raise ValueError(f"{path}: supply nonblank text")
+
+
 def validate_design(kind, task, design):
     validate(task.schema, design)
+    if kind != "room":
+        check_text(design)
     if kind in ("citadel", "pilot"):
         for key in (("cap", "crop", "frontage") if kind == "citadel" else ("feature", "furnishing")):
             if len({item[key] for item in design.values()}) != len(design):
