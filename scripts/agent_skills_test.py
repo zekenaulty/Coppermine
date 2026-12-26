@@ -2,11 +2,13 @@
 
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 import agent_skills
+import canvas_assets
 
 GOOD = """---
 name: demo-skill
@@ -139,6 +141,64 @@ class AgentSkillsTest(unittest.TestCase):
 
     def test_repository_skills_are_consistent(self):
         self.assertEqual(agent_skills.check(), [])
+
+
+class CanvasHandoffTest(unittest.TestCase):
+    """Exercise the checkpoint guide against a tiny offline import. No uploader or packer."""
+
+    def test_pending_checkpoint_outside_the_default_fetch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, worker, art = root / "source", root / "worker", root / "art"
+
+            def git(folder, *args):
+                return subprocess.check_output(
+                    ["git", "-C", str(folder), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                     "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", *args], text=True).strip()
+
+            base = "assets/copper-canvas"
+            branch = base + "-import-0001"
+            git(root, "init", "-q", "-b", base, str(source))
+            for name in canvas_assets.ROOT_FILES:
+                (source / name).write_bytes(b"")
+            git(source, "add", ".")
+            git(source, "commit", "-qm", "base")
+            git(source, "switch", "-qc", branch)
+            config = source / "states.json"
+            config.write_bytes(b"{}")
+            size, digest, _ = canvas_assets.hashes(config)
+            rows = [{"path": config.name, "size": size, "sha256": digest}]
+            manifest = source / "manifest/snapshot-0001.json"
+            manifest.parent.mkdir()
+            manifest.write_text(json.dumps({"files": rows, "snapshot_id": canvas_assets.snapshot_id(rows),
+                                            "pipeline_commit": "1" * 40}), encoding="utf-8")
+            git(source, "add", ".")
+            git(source, "commit", "-qm", "snapshot")
+            pin = git(source, "rev-parse", "HEAD")
+
+            git(root, "clone", "-q", "--single-branch", "--origin", "team", "--branch", base,
+                str(source), str(worker))
+            self.assertNotIn(branch, git(worker, "branch", "-a"))
+            self.assertIn(pin + "\trefs/heads/" + branch,
+                          git(worker, "ls-remote", "team", "refs/heads/assets/copper-canvas*").splitlines())
+            git(root, "clone", "-q", "--single-branch", "--no-checkout", "--branch", branch,
+                str(source), str(art))
+            self.assertEqual(git(art, "rev-parse", "HEAD"), pin)
+            self.assertEqual(git(art, "ls-tree", "-r", "--name-only", pin, "--", "manifest"),
+                             "manifest/snapshot-0001.json")
+            git(art, "checkout", "-q", "--detach", pin)
+            self.assertEqual(git(art, "status", "--porcelain"), "")
+            # Later work at the producer does not invalidate the verified checkpoint.
+            (source / "later.json").write_bytes(b"{}")
+            self.assertTrue(git(source, "status", "--porcelain"))
+            self.assertFalse((art / "later.json").exists())
+            self.assertEqual(canvas_assets.check_tree(art), [])
+            self.assertEqual(git(art, "show", pin + ":states.json"), "{}")
+            (art / "states.json").write_bytes(b"[]")
+            self.assertIn("states.json: SHA-256 differs from the manifest", canvas_assets.check_tree(art))
+            (art / "states.json").unlink()
+            self.assertIn("states.json: listed but missing", canvas_assets.check_tree(art))
+            self.assertTrue(git(art, "status", "--porcelain"))
 
 
 if __name__ == "__main__":

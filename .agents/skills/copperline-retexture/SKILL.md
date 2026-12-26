@@ -18,6 +18,10 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 
 ## Copper & Canvas: one block at a time
 
+**Start with the [checkpoint and handoff](references/copper-canvas-checkpoint.md)** in a new workspace, after a sync or when an input is missing. Check pending imports, the specific master and record, code compatibility and actual resource providers. Published inputs can lag production. Continue independent work and defer only the affected result. Confirm ownership before overlapping edits.
+
+Apply the checklist below to authorized new work with verified inputs. The spending rules include description requests. A checkpoint omits private job history. Missing receipts never authorize another request. The `textures` inventory covers resolved inputs only. Check missing providers and unresolved model slots before interpreting an empty result. Inspect item models and renderers too.
+
 [Copper & Canvas](../../../art-and-assets/copper-canvas/README.md) ([#504](https://github.com/zekenaulty/Coppermine/issues/504)) is the original pack painted from full-size masters into 16× to 512× editions. Use it for a new or repaired block texture unless a procedural script owns the asset.
 
 1. Describe the object first ([#506](https://github.com/zekenaulty/Coppermine/issues/506)). Run `python scripts/art_descriptions.py generate --target <namespace:block/name>` with `PYTHONPATH=scripts`. It makes one small text request and only for a missing record. Correct the record by hand, especially family and materials, and check it with `preview`. Shared materials and families live in their own files; `affected` lists what a change to one reaches.
@@ -29,7 +33,7 @@ Image requests are paid. They are `copperline_pack.py paint`, `block_textures.py
 
 Reference images go out as labelled layout guides or style anchors, never as a base to retouch. Third-party packs are never sent.
 
-**Something in the pack looks wrong?** Start from the symptom in [references/copper-canvas-routes.md](references/copper-canvas-routes.md) before repainting. It covers a checker, magenta, a haze, a seam or a repeat, a mismatched ore, an unreadable label, a widget, another mod's screen, or a McBotty step that won't work. Each route gives the check that tells whether it applies, the tool, the evidence and when to stop. Most of the pack's tools and notes are still on the pack branch (#516); the routes say how to read them from main.
+**Something in the pack looks wrong?** Follow the [symptom routes](references/copper-canvas-routes.md) before repainting. Check the selected code revision for branch-only tools, notes and tests.
 
 ## Find the right collection
 
