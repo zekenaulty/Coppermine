@@ -16,8 +16,9 @@ retinted (`art/canvas_sprites.py`); buttons and sliders are one surface with cle
 **Phase 2 done in code (Dec 26), carried by Test 15:** every heart state, the hunger effect, bursting air, the
 offhand slot, the effect frames, boss bars in all colours and notches, the jump bar, toasts and the popup, the
 menus' veils and separators, and each wood's hanging sign editor, all made from our paintings (`art/canvas_hud.py`,
-`hud_pass`). The crosshair stays the game's (it is drawn inverting). See `notes/interface.md`, "Phase 2". Not yet
-done: the icon, server list, world list, statistics, spectator and social sprites (about 90, mostly retints).
+`hud_pass`). The crosshair stays the game's (it is drawn inverting). See `notes/interface.md`, "Phase 2". The
+menus' 95 small icons (server and world lists, statistics, spectator, social, notifications) followed in Test 16,
+so every game GUI sprite folder is now covered. Next: Phase 3, which needs the owner's OK.
 
 Before Phase 1 (Dec 25):
 

@@ -1885,7 +1885,7 @@ INTERFACE_SCREENS = [f"minecraft:gui/container/{name}" for name in (
     "creative_inventory/tab_inventory", "creative_inventory/tab_item_search")] + [
     "minecraft:gui/recipe_book", "minecraft:gui/advancements/window"] + [
     f"minecraft:gui/sprites/toast/{name}" for name in ("advancement", "recipe", "system", "tutorial")] + [
-    "minecraft:gui/sprites/popup/background"]
+    "minecraft:gui/sprites/popup/background", "minecraft:gui/sprites/social_interactions/background"]
 # Dark screens that are not see-through keep the full frame rather than the slim bezel of the gamemode switcher's
 # (compose_screen), so every toast has the same frame.
 INTERFACE_SCREEN_BEZEL = {"minecraft:gui/sprites/toast/advancement": 6.5, "minecraft:gui/sprites/toast/system": 6.5}
@@ -2040,6 +2040,41 @@ INTERFACE_SPRITES = {
         ("left", ("top", "middle", "bottom")), ("right", ("top", "middle", "bottom")))
        for place in places for state in ("", "_selected")},
 }
+_GS = "minecraft:gui/sprites/"
+# The menus' small icons (Dec 26): arrows and plain buttons in copper, lit when highlighted; signal bars, status
+# lamps and headers in copper with their colours kept; pictures (items, heads, globes, numbers) kept, enlarged and
+# grained. The game's blue highlighted arrows would keep their blue, so ours are lit from the plain ones.
+_ARROWS = {"server_list": ("join", "move_down", "move_up"), "transferable_list": ("move_down", "move_up", "select", "unselect"),
+           "world_list": ("join", "marked_join")}
+INTERFACE_SPRITES.update({
+    **{_GS + f"{folder}/{name}": "copper" for folder, names in _ARROWS.items() for name in names},
+    **{_GS + f"{folder}/{name}_highlighted": ("lit", _GS + f"{folder}/{name}")
+       for folder, names in _ARROWS.items() for name in names},
+    **{_GS + f"spectator/scroll_{side}": "mark" for side in ("left", "right")},  # brass, to read on the hotbar walnut
+    **{_GS + f"statistics/sort_{way}": "copper" for way in ("up", "down")},
+    _GS + "statistics/header": "copper",
+    **{_GS + f"statistics/{name}": "keep" for name in (
+        "block_mined", "item_broken", "item_crafted", "item_dropped", "item_picked_up", "item_used")},
+    **{_GS + f"icon/ping_{n}": "copper" for n in (1, 2, 3, 4, 5, "unknown")},
+    **{_GS + f"server_list/{kind}_{n}": "copper" for kind in ("ping", "pinging") for n in range(1, 6)},
+    _GS + "server_list/unreachable": "copper", _GS + "server_list/incompatible": "copper",
+    **{_GS + f"world_list/{name}": "copper" for name in ("error", "warning")},
+    **{_GS + f"world_list/{name}_highlighted": "keep" for name in ("error", "warning")},
+    **{_GS + f"realm_status/{name}": "copper" for name in ("closed", "expired", "expires_soon", "open")},
+    **{_GS + f"social_interactions/{name}": "copper" for name in ("mute_button", "unmute_button", "report_button")},
+    **{_GS + f"social_interactions/{name}_highlighted": ("lit", _GS + f"social_interactions/{name}")
+       for name in ("mute_button", "unmute_button", "report_button")},
+    _GS + "social_interactions/report_button_disabled": ("dim", _GS + "social_interactions/report_button"),
+    _GS + "icon/chat_modified": "mark",
+    **{_GS + f"icon/{name}": "keep" for name in (
+        "accessibility", "checkmark", "draft_report", "info", "invite", "language", "link", "link_highlighted",
+        "new_realm", "news", "search", "trial_available", "unseen_notification", "video_link",
+        "video_link_highlighted")},
+    **{_GS + f"notification/{name}": "keep" for name in ("1", "2", "3", "4", "5", "more")},
+    **{_GS + f"pending_invite/{name}": "keep" for name in ("accept", "accept_highlighted", "reject", "reject_highlighted")},
+    **{_GS + f"player_list/{name}": "keep" for name in ("make_operator", "remove_operator", "remove_player")},
+    **{_GS + f"spectator/{name}": "keep" for name in ("close", "teleport_to_player", "teleport_to_team")},
+})
 # Sheets whose slots get the pack's socket after their retint (Curios's slot column).
 SOCKETED = {_CU + "inventory"}
 

@@ -263,3 +263,30 @@ new module is `art/canvas_hud.py`, and `hud_pass` in `copper_canvas.py` drives i
 - **Menus:** the controls list in world, then the world list, options and video settings at the title screen.
 - **Faint horizontal lines over the blurred title panorama** measure the same with and without the veil's grain
   (row std 1.26 both). They are the blur's, not ours; the grain was halved anyway.
+
+## The menus' small icons (Dec 26)
+
+The last of the game's GUI sprite folders, 95 sprites, are retinted (`INTERFACE_SPRITES`, `_ARROWS`). The folders
+are icon, notification, pending_invite, player_list, realm_status, server_list, social_interactions, spectator,
+statistics, transferable_list and world_list.
+
+- **Arrows and plain buttons are copper**, and their highlighted states are lit from the plain one (the game's blue
+  would otherwise stay blue). These are the join, move, select and sort arrows, and the mute, unmute and report
+  buttons, with report disabled dimmed.
+- **Some keep their colours on copper:** the signal bars (green or blue, empty bars copper), the realm status lamps,
+  and the statistics header plates.
+- **Pictures keep their colours:** items, heads, globes, notification numbers, the tick and cross, the info and
+  news icons, and the error and warning marks when highlighted.
+- **The spectator menu's scroll arrows are brass** (`mark`), so they read on the hotbar's walnut.
+- **The social interactions list entry is built like the popup:** walnut in a slim bezel, keeping its nine-slice.
+
+**Test 16**, checked in game with McBotty's `scenarios/icon_gallery.py`:
+- **Seen:** the world list's join arrow (lit on hover); the server list with an unreachable server, which was added
+  and then removed; the statistics screen's general and item tabs; and the spectator menu.
+- **Not seen:** the social interactions screen, which opens only in multiplayer, and the sort arrows (they show once
+  a column is sorted).
+- **Changed after the shots:** the spectator arrows were switched to brass in the Test 16 zip.
+
+The game's GUI sprite folders are now all covered. The 16x edition keeps the game's pixel sprites. Left as the
+game's: the crosshair, the realms and preset pictures, the demo background and the book page (the plan's Phase 5,
+paint at the owner's word).
