@@ -25,13 +25,18 @@ sys.path[:0] = [str(HERE), str(HERE / "scenarios")]
 import ui  # noqa: E402
 from field_manual import say  # noqa: E402
 from origin_waypoint import join_latest, quit_to_title  # noqa: E402
-from quest_glance_cards import CARDS, close, open_card, scroll_to_end  # noqa: E402
+from quest_glance_cards import CARDS, close, open_card  # noqa: E402
 from two_players import Pair, join_party  # noqa: E402
 
 IDS = {slug: quest for slug, quest, _ in CARDS}
 IDS.update(gravel="51754600DE6D680D", sand="0C9AD686A9B3B6D0", pots="05E3BF85D332779F", gauges="696BF1B9CCD63E67")
 PIPES = "create:fluid_pipe"
 REDSTONE = "minecraft:redstone"
+
+
+def timed_out_click(session):
+    last = json.loads((session.bridge.evidence / "actions.jsonl").read_text().splitlines()[-1])
+    return last.get("cmd") == "mouse" and last.get("reply", {}).get("error") == "minecraft_thread_timeout"
 
 
 class SoloSession(ui.Session):
@@ -41,8 +46,7 @@ class SoloSession(ui.Session):
         try:
             return super().click(step, prefix)
         except SystemExit:
-            last = json.loads((self.bridge.evidence / "actions.jsonl").read_text().splitlines()[-1])
-            if last.get("cmd") != "mouse" or last.get("reply", {}).get("error") != "minecraft_thread_timeout":
+            if not timed_out_click(self):
                 raise
             if prefix == "Singleplayer":
                 goal = lambda v: v.get("screen", {}).get("class", "").endswith(("CreateWorldScreen", "SelectWorldScreen"))
@@ -61,6 +65,18 @@ def card(session, slug, label):
     open_card(session, IDS[slug])
     session.act(label, "mouse", "move", "--x", 4, "--y", 4)
     return session.frame(label, 4)
+
+
+def scroll_summary(session):
+    # FTB Library routes wheel input to the widget already under the pointer.
+    window = session.status()["window"]
+    point = ("--x", window["gui_width"] // 2, "--y", int(window["gui_height"] * 0.7))
+    session.act("hover", "mouse", "move", *point)
+    session.act("hover", "settle", 10)
+    for _ in range(2):
+        session.act("scroll", "mouse", "scroll", *point, "--scroll", -2)
+        session.act("scroll", "settle", 8)
+    session.frame("long-list-why", 8)
 
 
 def claim(session, frame, label):
@@ -187,7 +203,7 @@ def solo(args):
     for key in ("tab", "down", "page.down"):
         s.act("keys", "raw-key", f"key.keyboard.{key}", "click")
         s.frame("after-" + key.replace(".", "-"), 3)
-    scroll_to_end(s, "long-list-end")
+    scroll_summary(s)
     close(s)
 
     for slug, _, needs in CARDS:
@@ -204,8 +220,11 @@ def solo(args):
 
 def team(args):
     pair = Pair(args)
-    pair.join()
     a, b, server = pair.alpha, pair.bravo, pair.server
+    # Stagger cold JEI and recipe loading on CPU-limited hosts.
+    for player in (b, a):
+        player.join_server(server.address)
+    time.sleep(5)
     report = {}
     server.run("setup", "difficulty peaceful")
     join_party(pair, report)
@@ -234,7 +253,13 @@ def team(args):
     b.frame("teammate-lesson-live", 25)
     close(a)
     close(b)
-    b.disconnect()
+    try:
+        b.disconnect()
+    except SystemExit:
+        if not timed_out_click(b):
+            raise
+        b.wait_for("disconnect", lambda v: not v.get("in_world") and
+                   v.get("screen", {}).get("class", "").endswith(("JoinMultiplayerScreen", "TitleScreen")))
     b.join_server(server.address)
     b.act("reconnect", "settle", 35)
     claim(b, view(b, "second-grain", "teammate-claimed-rejoined"), "teammate-repeat")
@@ -242,7 +267,9 @@ def team(args):
     report["pipes_after_repeat"] = counts(PIPES)
     save(args, report)
 
-    for quest in ("3E5A8DF754833EF6", IDS["first-two-fares"]):
+    # Follow the actual chain so even a fresh party can see the personal reward card.
+    for quest in (IDS["first-kiln"], "23A54538EBAD3A97", IDS["other-address"], "2B7622FE2C028996",
+                  "2E58B3EE82F15346", "3E5A8DF754833EF6", IDS["first-two-fares"]):
         server.run("setup", f"ftbquests change_progress {a.name} complete {quest}")
     time.sleep(2)
     claim(a, view(a, "first-two-fares", "personal-available"), "personal-claimed")
@@ -261,7 +288,7 @@ def team(args):
     b.frame("sand-locked", 20)
     close(b)
     view(b, "skyfire", "long-list")
-    scroll_to_end(b, "long-list-end")
+    scroll_summary(b)
     close(b)
     if (report["pipes_after_claim"] != [2, 0] or report["pipes_after_repeat"] != [2, 0]
             or report["redstone_after_first"] != [2, 0] or report["redstone_after_both"] != [2, 2]):
