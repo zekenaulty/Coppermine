@@ -1,0 +1,73 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "cell_sha256": "bf2f601d5bb78fe20e7398bba22866f6092046ba58a9caaaa9270c554a67df9d",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.01,
+    "magenta": 0.0
+  },
+  "job": "22222c10764af6a1921c016c6381844d7076e77ec5252b7c885b291b7ade43bb",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/net from create-1.21.1-6.0.10.jar",
+  "object": "create:block/net",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "e199f7d4122a6235ec4bb4fc893a766bd316016502fb99aeb8291729728236ea",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/net",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/create/block/net.json",
+      "dee696ee92aeb1121dbb780aee2a3ffb60128be4070cadb54e3ff6e97bcd0609"
+    ],
+    [
+      "face",
+      "descriptions/create/block/net.json",
+      "38b4dd8c398b06566c71548f98b4d5ba0bd9c27076b252a51ee2d9a93f8181bb"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/net.json",
+      "c1f96890ecd4981942336f398ca6d2ecab3c324be5fb3b88494cbda69ba4b760"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/net.json",
+      "333e1f148e7146685eb5cc95f8013f61de75df26555336232589459850c8a6f1"
+    ]
+  ],
+  "saved": "2026-12-23T15:49:56",
+  "sha256": "2b1b66a18469b9245d318d677fb7e81eaddcaa746d795000b9fc07ef524b4354",
+  "sheet": "create-block-architecture.furnishing-guided-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/net",
+  "tint": false,
+  "wrap": false
+}

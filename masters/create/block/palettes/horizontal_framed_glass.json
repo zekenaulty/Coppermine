@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "8d97b8bcab0f340c1c3c5b5f4007d099c0aee1d3ee655a48fb361945455e1ead",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "cb74855e6ad77e3613bdc2f068f63fb62a18727fa18268ffadfd14a0b61767ad",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/horizontal_framed_glass from create-1.21.1-6.0.10.jar",
+  "object": "create:block/horizontal_framed_glass",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "636a2f8bd1d095fb07698712078cccd1f7d94898edd901b48352b41528aa1087",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/horizontal_framed_glass",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/horizontal_framed_glass.json",
+      "45f016d2c7c0a1e635e9890b0617d28c84e9b2c9ee01ca2c500d9eb00133e1b9"
+    ],
+    [
+      "face",
+      "descriptions/create/block/horizontal_framed_glass.json",
+      "627a6518a41ef4c7150a8aebb3a4d1a53e03892dc43597d07f3cb619f7946caa"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/horizontal_framed_glass.json",
+      "4df9b3c04781b0554ecd26d440583f19737e542a0cc19f3223c7e70b5cdd0f39"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/horizontal_framed_glass.json",
+      "081e42e0bb056a082e7dbee88d56503aeb540a517e80db0c421f8dc04767bab6"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:27",
+  "sha256": "706e418ee6cda2a2581d265dd146e25b4437fa3a567e5d17c1f98073626b73e7",
+  "sheet": "create-block-architecture.glass-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/horizontal_framed_glass",
+  "tint": false,
+  "wrap": false
+}

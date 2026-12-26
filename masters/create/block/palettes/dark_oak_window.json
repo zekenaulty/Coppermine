@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "c99581d17ee118865b18578b6af7998d754617205065920770c8d9a35e8bf5cf",
+  "checks": {
+    "dark_intrusion": 0.0113,
+    "grid": 1.11,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "cb74855e6ad77e3613bdc2f068f63fb62a18727fa18268ffadfd14a0b61767ad",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/dark_oak_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/dark_oak_window",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "636a2f8bd1d095fb07698712078cccd1f7d94898edd901b48352b41528aa1087",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/dark_oak_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/dark_oak_window.json",
+      "f78f28151c0d94b1f1170e2930756054278663ab67a34cb0b53f49a4f2355a69"
+    ],
+    [
+      "face",
+      "descriptions/create/block/dark_oak_window.json",
+      "d8a0b3446218f455c4f6d91fea15569fb283d93a6c9c8062c3288c92fe67d9b3"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/dark_oak_window.json",
+      "da6392aa516fadb5ca5b9da4120dd66bdcbd056c359851f72c15c99994a5e2b2"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/dark_oak_window.json",
+      "a462e0721ff310cf4e32d9bdc6a8fe0f0e4b208855ed0954800176f2710e75c1"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:25",
+  "sha256": "b47d68ee3504c4dd4bc671dc22f13d980910368de227522b0944402b7ba57bb7",
+  "sheet": "create-block-architecture.glass-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/dark_oak_window",
+  "tint": false,
+  "wrap": false
+}

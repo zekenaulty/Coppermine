@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.75,
+    "magenta": 0.0
+  },
+  "job": "0d7fe584dd6b53add9196094ce35f499751e3b44e4e91822ffda4a6ee0e5a68b",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/stone_types/alternatives/andesite_cut_basketweave from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "2126ade4a978d12d6afbf8b6d09496facf027ce98fa00a9a8f85bfc89fb5787e",
+  "resource": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_basketweave.json",
+      "66c6312da3b4be6a9c7f3893aeac9613e0cc82a4f8eced15d3512f3e7e21379e"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_basketweave.json",
+      "251d0cebd10e0955a874f0c3673bc9b724355f42a9d7ec08c617af2fad61318f"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_basketweave.json",
+      "c046cba4eec5d02096239127e5b98909839f1c0e300a556d999e4ad2eb91f515"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/alternatives/andesite_cut_basketweave.json",
+      "2b4939035449712ff81a62e766528b44b419f9dc2afc311909511b4ff7593f85"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:09",
+  "sha256": "5f4d1733e89066b35f954afd45831516d5c41e7c5a734defc33c87197334a786",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave",
+  "tint": false,
+  "wrap": false
+}

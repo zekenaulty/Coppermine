@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.75,
+    "magenta": 0.0
+  },
+  "job": "cc621497e8e5717c11da76cf16df48dcdfa7e997bd58af7bbf44f6fee9720359",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/rose_quartz_top from create-1.21.1-6.0.10.jar",
+  "object": "create:block/palettes/rose_quartz_top",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "f66f1c4665491323d2e8d9c342cea91ae2033457baa116bc218cfd530a02962e",
+  "resource": "create:block/palettes/rose_quartz_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/rose_quartz_top.json",
+      "5eb589656512bc55ececc74b2d565d051d04776e1cf221e60d6d8d993e8a2e1c"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/rose_quartz_top.json",
+      "d7fed9e3d3a26e6fb940884ca23939753fc6a8d038caca349222ae372f7fc8bb"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/rose_quartz_top.json",
+      "ff5a0cafb8a97e701efc2c91f8025c4cc00165da55a986f80460a4f58320109f"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/rose_quartz_top.json",
+      "34713d5359f5d37ca4d3dd8b0ab15321d9b32c0b715c244be17b5a50ae4eb67a"
+    ]
+  ],
+  "saved": "2026-12-23T15:49:32",
+  "sha256": "12987054faca377df04c79c6c88a9f99d85acf4d995e4dbc079309d31dfeae8f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/rose_quartz_top",
+  "tint": false,
+  "wrap": false
+}

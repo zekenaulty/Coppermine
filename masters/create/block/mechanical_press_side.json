@@ -1,0 +1,101 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "a565394b5939f981a75fc863aae2c38ea410b4d4fbe83cb3d3dfd5a062460cfb",
+  "checks": {
+    "dark_intrusion": 0.0324,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "467c0671cb729215a4637883904ed1c6fdbc1c5dd6fb2ce989f95ff29cac9046",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/mechanical_press_side from create-1.21.1-6.0.10.jar",
+  "object": "create:block/mechanical_press",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "1336137d13b3eb807b1ca09eafe55265c03c681438079d0db43a0c54caee4739",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/mechanical_press_side",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/create/block/mechanical_press.json",
+      "3e089effe585100c77974c353fbafc2d947e8847f84cdd56061abab9433e24cd"
+    ],
+    [
+      "face",
+      "descriptions/create/block/mechanical_press.json",
+      "647ba28a0e75f57a70c13555e4b2719d4a9e231bd03782b3d1ed40b3e12a5d51"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/mechanical_press.json",
+      "9684d7b3a416f23968f03d96ec02907b16516880ee2997bb5b55e324b5a7b04c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/mechanical_press.json",
+      "e2f1cb28dc3dd25be455d68b8d96068fc5720ebba99077f402b00f17fe4d6932"
+    ]
+  ],
+  "saved": "2026-12-23T15:44:13",
+  "sha256": "7dc358bb8089f2731369e7f67781ae0ef63faafd24c2c90042a8d5e58ef0eab7",
+  "sheet": "create-block-machinery.create-guided-021",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/mechanical_press_side",
+  "tint": false,
+  "wrap": false
+}

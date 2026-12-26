@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "63a390e45e1c04eeffb74ac1a2d4716d0b7a60e2d2774fb1ba1aee5085fe4fd2",
+  "checks": {
+    "dark_intrusion": 0.0071,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "cb74855e6ad77e3613bdc2f068f63fb62a18727fa18268ffadfd14a0b61767ad",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/jungle_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/jungle_window",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "636a2f8bd1d095fb07698712078cccd1f7d94898edd901b48352b41528aa1087",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/jungle_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/jungle_window.json",
+      "947eb28a9fcbb73259e50d845c190b1c4a412c676b48b589d2045f8e9f28a279"
+    ],
+    [
+      "face",
+      "descriptions/create/block/jungle_window.json",
+      "d38250cf34777d2d0a3a710dd7203c34a6ea7c10abe43223a60782871762f26a"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/jungle_window.json",
+      "7662ef7c55326ece82289eab5200990f9d36ceff507c2f92b3f7da041130278c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/jungle_window.json",
+      "19032179c0e7efb97a702260987df2d1adf18a7fecfae85e04e79ee2cf8650a9"
+    ]
+  ],
+  "saved": "2026-12-23T15:42:27",
+  "sha256": "d2335529999eaad165cca88e4ed5419731aec3bef686199c3b76876a4c28b0a8",
+  "sheet": "create-block-architecture.glass-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/jungle_window",
+  "tint": false,
+  "wrap": false
+}

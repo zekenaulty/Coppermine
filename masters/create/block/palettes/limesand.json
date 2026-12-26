@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "job": "6f4f0c603c7a142ce7616cc30188127e4d5d2fae7e72785fec4c9f878f45d9d1",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:block/palettes/limesand",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "4b2faa9776c2b983b18b2e89a0f3784b5858736df3205af2d3cef61d3ce1e68d",
+  "resource": "create:block/palettes/limesand",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.loose.json",
+      "6bec83fc8da219b6ecfe61e8f390c585e163d35a99f7dbbeac818b84e71d1d6d"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/limesand.json",
+      "966dc9d7c1dbc517f958bbbd540122516210f0ce0a181f313a34e71bde5c7655"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/limesand.json",
+      "289b705ac8910d39c9c6908b2626309b00879d737ea0335ab6b7eae57a891cab"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/limesand.json",
+      "bd9bf2572e780d33b03a8771071b46a96eb8762f3f217a00f66d55227f98dfe1"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/limesand.json",
+      "30eb4afc06fbec0c927efabbd9cf56a25deee3c655a9ed5516f01c4eaf271a36"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:02",
+  "sha256": "05b097fe95c5527b97039c9144737f8c783e94ced904f9e05918204b6206f6b2",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/limesand",
+  "tint": false,
+  "wrap": true
+}

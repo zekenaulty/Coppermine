@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "job": "387d6a86e58db60d9ae7873c054735414e6d0a51232027ad0c07a03997aae43d",
+  "kind": "tile",
+  "layout": "none",
+  "object": "create:block/palettes/stone_types/cut/calcite_cut",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "789c6b0eb17612409a6338c057a073478ce08b7afa5359c746ae9752d967827d",
+  "resource": "create:block/palettes/stone_types/cut/calcite_cut",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/create/block/palettes/stone_types/cut/calcite_cut.json",
+      "e0d13098f6ed9ae502d52ec31dd5b42f4d1644c1df4a914a6c6ded85ea7dd031"
+    ],
+    [
+      "face",
+      "descriptions/create/block/palettes/stone_types/cut/calcite_cut.json",
+      "8236e6e1b7f243c94fa6ea57f4894ce6f926166e5f19923c90730936f169dce1"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/palettes/stone_types/cut/calcite_cut.json",
+      "b6b1f8a6c64db2150ad95b6ab4c93ae349d26d4c390e148cdc563d2db2d7ae7c"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/palettes/stone_types/cut/calcite_cut.json",
+      "2a3587a6ea48418d5d4265a8ba577b2abb8b0b928c6dc48d1e2430288030abcd"
+    ]
+  ],
+  "saved": "2026-12-23T15:40:24",
+  "sha256": "f033cd74a731a798f095468d046ed8c05bf7da4dd3e1c30ae7f41b853038bec1",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/stone_types/cut/calcite_cut",
+  "tint": false,
+  "wrap": true
+}

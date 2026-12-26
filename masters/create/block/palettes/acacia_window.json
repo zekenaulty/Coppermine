@@ -1,0 +1,90 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "17842ec785a44c4a570568f8f427c11faf98ef21f5876bd7244f03551a2f658d",
+  "checks": {
+    "dark_intrusion": 0.0171,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4365e4cf5985ab0050e4dd8577fc6c2ef45366a4d8cc8e126e155c11a8bf2b09",
+  "kind": "guided",
+  "layout": "traced: enlarged create:block/palettes/acacia_window from create-1.21.1-6.0.10.jar",
+  "object": "create:block/acacia_window",
+  "origin": "create-1.21.1-6.0.10.jar",
+  "plan": "create-block.json",
+  "prompt_sha256": "949afd64ca71472378767d417925a24d03b94c05699b4c69175a2a2899c70370",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "create:block/palettes/acacia_window",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/create/block/acacia_window.json",
+      "b43bd0fb25c5742ed115a1efe622941fafff8f10b1b1ea88852eb6becc98544b"
+    ],
+    [
+      "face",
+      "descriptions/create/block/acacia_window.json",
+      "c5eb0819f03beee39dbb01cc7085ac66b5a22d5dd0ab44d411ea4c58c00332ac"
+    ],
+    [
+      "preserve",
+      "descriptions/create/block/acacia_window.json",
+      "0d3ee2951b08e478d5491abcfbe89e59c908f61582e7e3a39651cae321fd77dc"
+    ],
+    [
+      "avoid",
+      "descriptions/create/block/acacia_window.json",
+      "7a2ee4167626bc43a1cebf7ddd1cff6b14fdb4f799b3220a264860a340884d6c"
+    ]
+  ],
+  "saved": "2026-12-23T13:48:20",
+  "sha256": "e79c867ba1c275528c8de05bd418a5f265afadb42598430351beb214b4f36a90",
+  "sheet": "create-block-architecture.glass-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "create:block/palettes/acacia_window",
+  "tint": false,
+  "wrap": false
+}
