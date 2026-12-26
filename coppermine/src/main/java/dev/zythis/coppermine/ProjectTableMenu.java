@@ -113,6 +113,8 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     }
     private int dragGroup=-1, dragKind=-1;
     private final java.util.Set<Integer> dragOrdinary=new java.util.LinkedHashSet<>(), dragCells=new java.util.LinkedHashSet<>();
+    private final java.util.Set<Slot> dragBelt=new java.util.LinkedHashSet<>();
+    private ItemStack dragCursor=ItemStack.EMPTY;
     private int masteryTick=Integer.MIN_VALUE;
     private long observedRevision = Long.MIN_VALUE;
     private ProjectPlayerIngredients observedIngredients;
@@ -599,9 +601,23 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
 
     @Override public void clicked(int index, int button, ClickType type, Player p) {
         if (!stillValid(p) || p instanceof ServerPlayer&&p.containerMenu!=this || crafting
-                || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) return;
+                || (index>=0 && (index>=slots.size() || !getSlot(index).isActive()))) {
+            clearGroupDrag();resetQuickCraft();return;
+        }
         // Vanilla otherwise consumes the first pickup after an interrupted quick-craft to cancel the drag.
         if(type!=ClickType.QUICK_CRAFT){clearGroupDrag();resetQuickCraft();}
+        else if(getQuickcraftHeader(button)==1?index<0:index!=SLOT_CLICKED_OUTSIDE){
+            clearGroupDrag();resetQuickCraft();return;
+        }
+        else if(index>=0&&playerInventory.isBeltSlot(getSlot(index))){
+            // The lower Belt normally consumes its own clicks. A drag must wait for the common
+            // release so upper drawer, lower belt and ordinary slots share just one cursor.
+            var cell=getSlot(index);
+            if(getQuickcraftType(button)==dragKind&&dragKind<=1
+                    &&ItemStack.matches(dragCursor,getCarried())&&acceptsBeltDrag(cell))dragBelt.add(cell);
+            else {clearGroupDrag();resetQuickCraft();}
+            return;
+        }
         if(playerInventory.clicked(index,button,type,p)){refresh();return;}
         if (index == 0) {
             // The result is a preview. Every extraction route must pay via the same server transaction.
@@ -617,20 +633,22 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
         }
         if(type==ClickType.QUICK_CRAFT){
             int phase=getQuickcraftHeader(button),kind=getQuickcraftType(button);
-            if(phase==0){clearGroupDrag();if(!getCarried().isEmpty() && isValidQuickcraftType(kind,p))dragKind=kind;}
+            if(phase==0){
+                clearGroupDrag();resetQuickCraft();
+                if(!getCarried().isEmpty()&&isValidQuickcraftType(kind,p)){
+                    dragKind=kind;dragCursor=getCarried().copy();
+                }
+            }
+            else if(kind!=dragKind||phase>2||!ItemStack.matches(dragCursor,getCarried())){
+                clearGroupDrag();resetQuickCraft();return;
+            }
             else if(phase==1&&index>=0&&getSlot(index) instanceof DrawerSlot d){
                 var key=d.getItem();var cursor=getCarried();
-                if(kind==dragKind && kind<=1 && !cursor.isEmpty() && (key.isEmpty()||ItemStack.isSameItemSameComponents(key,cursor))){if(dragGroup<0)dragGroup=d.ordinal;dragCells.add(d.ordinal);}
+                if(kind<=1&&(key.isEmpty()||ItemStack.isSameItemSameComponents(key,cursor))){if(dragGroup<0)dragGroup=d.ordinal;dragCells.add(d.ordinal);}
                 return;
-            }else if(phase==1 && kind==dragKind && index>=0 && acceptsDrag(getSlot(index),getCarried()))dragOrdinary.add(index);
-            else if(phase==2 && kind==dragKind && dragGroup>=0){
-                if(!getCarried().isEmpty()){
-                    // Several cells of one drawer still deposit into the same group. A mixed drag splits
-                    // the cursor between its ordinary grid/player targets and the drawer's share.
-                    var cursor=getCarried();int per=kind==0?cursor.getCount()/(dragCells.size()+dragOrdinary.size()):1;
-                    for(int id:dragOrdinary){var target=getSlot(id);if(!cursor.isEmpty()&&per>0&&acceptsDrag(target,cursor))cursor=target.safeInsert(cursor,per);}
-                    setCarried(cursor);putCursor(dragGroup,kind==0&&dragOrdinary.isEmpty()?cursor.getCount():per*dragCells.size());
-                }
+            }else if(phase==1 && index>=0 && acceptsDrag(getSlot(index),getCarried()))dragOrdinary.add(index);
+            else if(phase==2 && (dragGroup>=0||!dragBelt.isEmpty())){
+                if(dragBelt.stream().allMatch(this::acceptsBeltDrag))finishGroupDrag();
                 resetQuickCraft();clearGroupDrag();refresh();return;
             }
             if(phase==2)clearGroupDrag();
@@ -641,7 +659,33 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
         super.clicked(index, button, type, p);
         refresh();
     }
-    private void clearGroupDrag(){dragKind=-1;dragGroup=-1;dragOrdinary.clear();dragCells.clear();}
+    private void clearGroupDrag(){
+        dragKind=-1;dragGroup=-1;dragCursor=ItemStack.EMPTY;
+        dragOrdinary.clear();dragCells.clear();dragBelt.clear();
+    }
+    private boolean acceptsBeltDrag(Slot cell){
+        // BeltSlot checks the live worn stack, current viewer and installed capacity. Never
+        // admit a hidden page or turn an incompatible preview into a swap.
+        return !portable()&&!showingSides()&&cell.isActive()&&cell.mayPickup(owner)
+                &&BeltContent.canStore(owner,dragCursor)&&canItemQuickReplace(cell,dragCursor,true);
+    }
+    private void finishGroupDrag(){
+        // A left drag over a single counted store takes the whole stack. Otherwise count
+        // distinct cells and combine each store's shares, keeping any overflow on the cursor.
+        var cursor=getCarried();
+        int cells=dragOrdinary.size()+dragCells.size()+dragBelt.size();
+        int per=dragKind==0?cursor.getCount()/cells:1;
+        for(int id:dragOrdinary){
+            var target=getSlot(id);
+            if(per>0&&acceptsDrag(target,cursor))cursor=target.safeInsert(cursor,per);
+        }
+        if(!dragBelt.isEmpty()){
+            int amount=dragKind==0&&dragBelt.size()==cells?cursor.getCount():per*dragBelt.size();
+            cursor=dragBelt.iterator().next().safeInsert(cursor,amount);
+        }
+        setCarried(cursor);
+        if(dragGroup>=0)putCursor(dragGroup,dragKind==0&&dragCells.size()==cells?cursor.getCount():per*dragCells.size());
+    }
     private boolean acceptsDrag(Slot s,ItemStack cursor){return !cursor.isEmpty() && canDragTo(s) && s.mayPlace(cursor) && room(s.getItem(),cursor,s.getMaxStackSize(cursor))>0;}
     private void putCursor(int ordinal,int limit){
         var cursor=getCarried();int n=Math.min(cursor.getCount(),limit);if(n<=0)return;

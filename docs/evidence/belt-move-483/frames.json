@@ -1,0 +1,172 @@
+{
+ "carrying-hover.webp": {
+  "action": "a4185ec5541c",
+  "image": "carrying-hover.png",
+  "game_time_before": 5069,
+  "game_time_after": 5169,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "filtered-hover.webp": {
+  "action": "f9b5b83cc88b",
+  "image": "filtered-hover.png",
+  "game_time_before": 7169,
+  "game_time_after": 7209,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 240,
+   "gui_scale": 2.0,
+   "gui_width": 427,
+   "height": 480,
+   "screen_height": 480,
+   "screen_width": 854,
+   "width": 854
+  }
+ },
+ "first-page-after.webp": {
+  "action": "3d88d24f2397",
+  "image": "first-page-after.png",
+  "game_time_before": 6469,
+  "game_time_after": 6484,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "first-page-hover.webp": {
+  "action": "083ea51293c9",
+  "image": "first-page-hover.png",
+  "game_time_before": 6129,
+  "game_time_after": 6189,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "no-belt-hover.webp": {
+  "action": "69796d67d1ce",
+  "image": "no-belt-hover.png",
+  "game_time_before": 2669,
+  "game_time_after": 2749,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "page-two-keepsake.webp": {
+  "action": "6c9cce8d321b",
+  "image": "page-two-keepsake.png",
+  "game_time_before": 8529,
+  "game_time_after": 8549,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 240,
+   "gui_scale": 2.0,
+   "gui_width": 427,
+   "height": 480,
+   "screen_height": 480,
+   "screen_width": 854,
+   "width": 854
+  }
+ },
+ "scale3-compact-after.webp": {
+  "action": "d8153028955b",
+  "image": "compact-after.png",
+  "game_time_before": 11791,
+  "game_time_after": 11799,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 240,
+   "gui_scale": 3.0,
+   "gui_width": 427,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "scale3-compact-hover.webp": {
+  "action": "162bb8cdc632",
+  "image": "compact-hover.png",
+  "game_time_before": 11603,
+  "game_time_after": 11653,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 240,
+   "gui_scale": 3.0,
+   "gui_width": 427,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  }
+ },
+ "station-after.webp": {
+  "action": "284a1e6f4b5c",
+  "image": "station-after.png",
+  "game_time_before": 9386,
+  "game_time_after": 9429,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 240,
+   "gui_scale": 2.0,
+   "gui_width": 427,
+   "height": 480,
+   "screen_height": 480,
+   "screen_width": 854,
+   "width": 854
+  }
+ },
+ "station-hover.webp": {
+  "action": "43152fbfdaee",
+  "image": "station-hover.png",
+  "game_time_before": 8999,
+  "game_time_after": 9049,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 240,
+   "gui_scale": 2.0,
+   "gui_width": 427,
+   "height": 480,
+   "screen_height": 480,
+   "screen_width": 854,
+   "width": 854
+  }
+ }
+}

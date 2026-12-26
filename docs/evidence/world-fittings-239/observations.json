@@ -1,0 +1,174 @@
+{
+  "frames": {
+    "dropper-fit": {
+      "action": "0472abace123",
+      "game_time_after": 11218,
+      "game_time_before": 11128,
+      "image": "dropper-fit.png"
+    },
+    "dropper-paused": {
+      "action": "d958dc608c9d",
+      "game_time_after": 11878,
+      "game_time_before": 11838,
+      "image": "dropper-paused.png"
+    },
+    "dropper-active": {
+      "action": "ee710844dbe9",
+      "game_time_after": 12518,
+      "game_time_before": 12488,
+      "image": "dropper-active.png"
+    },
+    "dropper-world": {
+      "action": "6e5b049469b8",
+      "game_time_after": 12618,
+      "game_time_before": 12598,
+      "image": "dropper-world.png"
+    },
+    "hopper-fit": {
+      "action": "f5ae0c73b9ae",
+      "game_time_after": 13328,
+      "game_time_before": 13298,
+      "image": "hopper-fit.png"
+    },
+    "hopper-paused": {
+      "action": "62ddc7c2c935",
+      "game_time_after": 13973,
+      "game_time_before": 13954,
+      "image": "hopper-paused.png"
+    },
+    "hopper-active": {
+      "action": "f949c391be48",
+      "game_time_after": 14498,
+      "game_time_before": 14485,
+      "image": "hopper-active.png"
+    },
+    "hopper-world": {
+      "action": "56d83950a3da",
+      "game_time_after": 14578,
+      "game_time_before": 14562,
+      "image": "hopper-world.png"
+    }
+  },
+  "observations": {
+    "setup": {
+      "counts": {
+        "stage": 4,
+        "outlet": 0,
+        "inlet": 0,
+        "receiver": 0
+      },
+      "name_matches": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    },
+    "dropper-paused": {
+      "counts": {
+        "stage": 4,
+        "outlet": 0,
+        "inlet": 0,
+        "receiver": 0
+      },
+      "name_matches": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    },
+    "dropper-unarmed": {
+      "counts": {
+        "stage": 4,
+        "outlet": 0,
+        "inlet": 0,
+        "receiver": 0
+      },
+      "name_matches": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    },
+    "dropper-active": {
+      "counts": {
+        "stage": 0,
+        "outlet": 4,
+        "inlet": 0,
+        "receiver": 0
+      },
+      "name_matches": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    },
+    "intake-fixture": {
+      "counts": {
+        "stage": 0,
+        "outlet": 0,
+        "inlet": 5,
+        "receiver": 0
+      },
+      "name_matches": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    },
+    "hopper-paused": {
+      "counts": {
+        "stage": 0,
+        "outlet": 0,
+        "inlet": 5,
+        "receiver": 0
+      },
+      "name_matches": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    },
+    "hopper-unarmed": {
+      "counts": {
+        "stage": 0,
+        "outlet": 0,
+        "inlet": 5,
+        "receiver": 0
+      },
+      "name_matches": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    },
+    "hopper-active": {
+      "counts": {
+        "stage": 0,
+        "outlet": 0,
+        "inlet": 1,
+        "receiver": 4
+      },
+      "name_matches": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "sample": "Found 1 matching item(s) on player Conductor\n"
+    }
+  }
+}
