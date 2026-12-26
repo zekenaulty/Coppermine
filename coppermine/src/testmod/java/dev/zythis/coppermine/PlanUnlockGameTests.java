@@ -51,7 +51,7 @@ public final class PlanUnlockGameTests {
                 "the two service marks must share one notice and the exchanger must wait for the kiln");
         h.assertTrue(take(player).isEmpty(), "a second notice was queued for the same action");
         Copperline.record(player, Copperline.KILN);
-        h.assertTrue(take(player).equals(Set.of("electric_kiln_heater", "gardener_golem", "integrated_kiln",
+        h.assertTrue(take(player).equals(Set.of("electric_kiln_heater", "gardener_golem", "industrial_foundry", "integrated_kiln",
                         "kiln_liner", "lava_well", "thermal_exchanger")),
                 "the kiln must announce exactly the newly usable plans, including both heaters");
         h.succeed();

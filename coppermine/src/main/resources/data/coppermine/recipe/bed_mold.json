@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["bsb", "sis", "bsb"],
+  "key": {
+    "b": {"item": "minecraft:brick"},
+    "s": {"item": "minecraft:sand"},
+    "i": {"item": "create:iron_sheet"}
+  },
+  "result": {"id": "coppermine:bed_mold", "count": 1}
+}

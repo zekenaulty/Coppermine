@@ -163,7 +163,7 @@ def workshop(ref, profile):
                  "industry/frame_bank", "iron_mesh", "copper_mesh", "clay_ball_from_dust",
                  "glowstone_dust_from_luminous_grit", "integration/kiln_liner", "casting_bench",
                  "solar_thermal_panel", "solar_heat_receiver", "insulated_thermal_cell", "glowstone_core",
-                 "solar_hearth"):
+                 "solar_hearth", "integration/industrial_foundry", "foundry_support", "bed_mold"):
         routes.extend(craft_routes(*recipe(name), facts, exists))
 
     source = "scripts/fixtures/industrial_sources.json"
@@ -199,36 +199,34 @@ def workshop(ref, profile):
 
 
 KILN = "coppermine:integrated_kiln"
-BED = "proposal:bedplate"
-PROPOSAL = "https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8086738966"
+FOUNDRY = "coppermine:industrial_foundry"
+SUPPORT = "coppermine:foundry_support"
+MOLD = "coppermine:bed_mold"
+BED = "coppermine:one_piece_bedplate"
+REFINERY = "coppermine:advanced_refinery"
 
 
 def foundry():
-    """Conductor's proposed steps only. No installed recipe or new gate."""
-    bench = "minecraft:crafting_table"
+    """Non-recipe actions only. The controller, supports and mold come from the profile's actual recipes."""
+    controller = JAVA + "FoundryEntity.java"
+    charge = JAVA + "FoundryCharge.java"
     return [
-        Route("controller", ("coppermine:project_table", "proof:coppermine:field/kiln",
-              "coppermine:pressure_frame", "coppermine:thermal_regulator", "create:shaft",
-              "coppermine:casting_bench", "coppermine:kiln_liner", "create:basin"), PROPOSAL),
-        Route("supports", (bench, "minecraft:iron_block", "create:shaft"), PROPOSAL),
-        Route("bed mold", (bench, "minecraft:brick", "minecraft:sand", "create:iron_sheet"), PROPOSAL),
-        Route("formed", ("controller", "supports", "minecraft:stone_bricks", "coppermine:solar_hearth",
-                         "create:shaft", "site"), PROPOSAL),
-        Route("commissioned", ("formed", "drive", "kindled"), PROPOSAL),
-        Route("kindled", ("coppermine:solar_hearth", "site"), "base Solar Hearth, proposed fresh reading"),
-        Route("mold fitted", ("formed", "bed mold"), PROPOSAL),
-        Route("metered melt", ("commissioned", "kindled", "minecraft:iron_block", "mold fitted"),
-              PROPOSAL + " (64 fresh heat deliveries assumed)"),
-        Route(BED, ("metered melt", "drive", "minecraft:bucket",
-                    "minecraft:water", "site"), PROPOSAL),
+        Route("formed", (FOUNDRY, SUPPORT, "minecraft:stone_bricks", "coppermine:solar_hearth",
+                         "create:shaft", "site"), controller),
+        Route("commissioned", ("formed", "drive", "kindled"), controller),
+        Route("kindled", ("coppermine:solar_hearth", "site"), JAVA + "SolarHearthEntity.java"),
+        Route("mold fitted", ("formed", MOLD), charge),
+        Route("metered melt", ("commissioned", "kindled", "minecraft:iron_block", "mold fitted",
+                               "minecraft:bucket", "minecraft:water"), charge),
+        Route(BED, ("metered melt", "drive", "site"), charge),
     ]
 
 
-# Only these steps have no outside route in the proposed challenge. Native
-# recipes, partial tags, alternative tool sources and all other supplies stay open.
+# Withhold the Advanced Refinery until installation. Only the listed steps
+# have no outside route in this challenge. Unreviewed native supplies stay open.
 CLOSED = {KILN, "coppermine:project_table", "proof:coppermine:field/kiln", "armed", "inspector",
           "coppermine:kiln_liner", "coppermine:casting_bench", "coppermine:solar_hearth",
-          "controller", "supports", "bed mold", "formed", "commissioned", "kindled",
+          FOUNDRY, SUPPORT, MOLD, REFINERY, "formed", "commissioned", "kindled",
           "mold fitted", "metered melt", BED}
 
 
@@ -246,7 +244,7 @@ def main():
     ref = git("rev-parse", "--verify", "--end-of-options", args.ref + "^{commit}").strip()
     results = [row for profile in args.profile or PROFILES for row in evaluate(ref, profile)]
     print(json.dumps({"revision": ref, "closed_in_challenge": sorted(CLOSED),
-                      "scope": "Replenishable stock. Proposed operations assumed. No quantity or timing proof.",
+                      "scope": "Replenishable stock and modeled station actions. No quantity or timing proof.",
                       "checks": results}, indent=2))
     if any(row["status"] != "reachable" for row in results):
         raise SystemExit("Unproved production route. Inspect the profile and prerequisite chain above.")

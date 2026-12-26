@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#iron",
+    "iron": "minecraft:block/iron_block",
+    "steel": "coppermine:block/steel_block",
+    "copper": "coppermine:block/project_table_copper"
+  },
+  "elements": [
+    {"name": "Cast bed", "from": [2, 12, 1], "to": [14, 13.5, 15], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "West way", "from": [3, 13.5, 0], "to": [5.5, 16, 15], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "East way", "from": [10.5, 13.5, 0], "to": [13, 16, 15], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Refinery coupling", "from": [5.5, 13.5, 0], "to": [10.5, 16, 2.5], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Recess", "from": [5.5, 13.5, 2.5], "to": [10.5, 14, 15], "faces": {"south": {"texture": "#steel"}, "up": {"texture": "#steel"}}},
+    {"name": "Front rib", "from": [5.5, 14, 6], "to": [10.5, 15, 7.5], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "up": {"texture": "#iron"}}},
+    {"name": "Rear rib", "from": [5.5, 14, 11.5], "to": [10.5, 15, 13], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "up": {"texture": "#iron"}}},
+    {"name": "West clamp", "from": [0, 12, 5], "to": [2, 13.5, 11], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "West jaw", "from": [0, 13.5, 5], "to": [3, 15.5, 11], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "up": {"texture": "#copper"}}},
+    {"name": "West lock bolt", "from": [0.5, 15.5, 7], "to": [1.5, 16, 9], "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "west": {"texture": "#steel"}, "east": {"texture": "#steel"}, "up": {"texture": "#steel"}}},
+    {"name": "East clamp", "from": [14, 12, 5], "to": [16, 13.5, 11], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "east": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "East jaw", "from": [13, 13.5, 5], "to": [16, 15.5, 11], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}}},
+    {"name": "East lock bolt", "from": [14.5, 15.5, 7], "to": [15.5, 16, 9], "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "west": {"texture": "#steel"}, "east": {"texture": "#steel"}, "up": {"texture": "#steel"}}}
+  ]
+}

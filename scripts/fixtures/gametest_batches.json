@@ -46,6 +46,8 @@
   "electric_kiln_demand:0": 13,
   "electric_lights:0": 4,
   "end_journey:0": 4,
+  "foundry:0": 10,
+  "foundry_claims:0": 1,
   "ftb_party_curiosBeltReceivesEarnedTeamClaimOnceWithoutGatheringGates:0": 1,
   "ftb_party_foldstonePersonalFind:0": 1,
   "ftb_party_importedCompassReceiptLeavesNewTeamCommissionsClaimable:0": 1,

@@ -1,6 +1,7 @@
 package dev.zythis.coppermine;
 
 import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -29,9 +30,8 @@ final class ConduitTransfer {
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, port.target);
         if (source == null) return;
-        var targets = ConduitItemRouting.targets(l, pos, port.extractChannel, skip(port, sourcePos));
-        if (targets.isEmpty()) return;
-        var ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
+        // Poll once, and share one receiver order across all eligible offers in this pull.
+        List<ConduitItemRouting.Target> ordered = null;
         int budget = port.itemBatch();
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
             var offered = source.extractItem(slot, budget, true);
@@ -39,6 +39,11 @@ final class ConduitTransfer {
             int spare = port.extractFilter.spare(source, offered);
             if (spare <= 0) continue;
             if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
+            if (ordered == null) {
+                var targets = ConduitItemRouting.targets(l, pos, port.extractChannel, skip(port, sourcePos));
+                if (targets.isEmpty()) return;
+                ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
+            }
             for (var t : ordered) {
                 int room = t.room(offered);
                 if (room <= 0) continue;
@@ -89,13 +94,8 @@ final class ConduitTransfer {
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, port.target);
         if (source == null) return;
-        var targets = new ArrayList<FluidTarget>();
-        for (var r : ConduitRoutes.receivers(l, pos, ConduitDomain.FLUID, port.extractChannel, true, skip(port, sourcePos))) {
-            var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
-            if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
-        }
-        if (targets.isEmpty()) return;
-        var ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
+        // A nonempty tank may refuse extraction. Wait for a simulated drain before walking.
+        List<FluidTarget> ordered = null;
         int budget = port.rate() * ConduitPort.FLUID_INTERVAL;
         for (int tank = 0; tank < source.getTanks() && budget > 0; tank++) {
             var inTank = source.getFluidInTank(tank);
@@ -104,6 +104,15 @@ final class ConduitTransfer {
             if (spare <= 0) continue;
             var offered = source.drain(inTank.copyWithAmount(spare), IFluidHandler.FluidAction.SIMULATE);
             if (offered.isEmpty()) continue;
+            if (ordered == null) {
+                var targets = new ArrayList<FluidTarget>();
+                for (var r : ConduitRoutes.receivers(l, pos, ConduitDomain.FLUID, port.extractChannel, true, skip(port, sourcePos))) {
+                    var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
+                    if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
+                }
+                if (targets.isEmpty()) return;
+                ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
+            }
             for (var t : ordered) {
                 int room = t.filter().room(t.handler(), offered);
                 if (room <= 0) continue;

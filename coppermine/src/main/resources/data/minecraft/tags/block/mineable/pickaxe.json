@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "coppermine:industrial_foundry",
+    "coppermine:foundry_support",
     "#coppermine:compressed_resources",
     "coppermine:pulse_former",
     "coppermine:logic_gate",

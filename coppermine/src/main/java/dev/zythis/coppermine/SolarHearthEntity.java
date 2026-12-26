@@ -120,6 +120,9 @@ public final class SolarHearthEntity extends BlockEntity implements ThermalStore
             sync(true);
         }
         if (next.isAtLeast(HeatLevel.KINDLED) && level instanceof ServerLevel sl) {
+            // Only an actual paid network step can advance a pour. The displayed heat may be stale.
+            if (sl.getBlockEntity(worldPosition.above()) instanceof FoundryEntity foundry)
+                foundry.paidHeat(this);
             if (owner != null) {
                 var ownerPlayer = sl.getServer().getPlayerList().getPlayer(owner);
                 if (SolarThermalContent.passiveWitness(ownerPlayer, owner, sl, worldPosition)) witnessIfKindled(ownerPlayer);

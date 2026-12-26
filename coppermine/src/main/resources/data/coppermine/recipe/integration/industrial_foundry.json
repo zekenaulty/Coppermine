@@ -1,0 +1,17 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": ["FRF", "SBS", "LVL"],
+    "key": {
+      "F": {"item": "coppermine:pressure_frame"},
+      "R": {"item": "coppermine:thermal_regulator"},
+      "S": {"item": "create:shaft"},
+      "B": {"item": "coppermine:casting_bench"},
+      "L": {"item": "coppermine:kiln_liner"},
+      "V": {"item": "create:basin"}
+    },
+    "result": {"id": "coppermine:industrial_foundry", "count": 1}
+  },
+  "requires": ["kiln"],
+  "receipt": "coppermine:integration/made_industrial_foundry"
+}

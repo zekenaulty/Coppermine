@@ -52,6 +52,8 @@ The diamond chain behaves the same way. Eight coal dust and a flint make a carbo
 
 ## Where the parts go
 
+On **every difficulty**, the [Industrial Foundry](industrial-foundry.md) uses two Pressure Frames and one Thermal Regulator. Its first casting needs four iron blocks, a water bucket and a reusable Bed Mold.
+
 | Machine | Expert | Extreme |
 | --- | --- | --- |
 | Mill Gear Stage, including direct Compound Gearbox upgrades | 1 bushing per stage | 2 bushings per stage |
