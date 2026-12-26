@@ -32,7 +32,8 @@ public final class IntegratedKilnMenu extends AbstractContainerMenu {
     public static final int HEAT_BASE=7;
     // The batch mask covers every intake index (59 when lined) in 15-bit words: container data travels as shorts.
     private static final int HEAT_MODE=7+FACES.length,HEAT_STATE=HEAT_MODE+1,BATCH_STACKS=HEAT_STATE+1,BATCH_ITEMS=BATCH_STACKS+1,
-            BATCH_MASK=BATCH_ITEMS+1,MASK_WORDS=(IntegratedKilnEntity.LINED+14)/15,FIELDS=BATCH_MASK+MASK_WORDS;
+            BATCH_MASK=BATCH_ITEMS+1,MASK_WORDS=(IntegratedKilnEntity.LINED+14)/15,ELECTRIC=BATCH_MASK+MASK_WORDS,
+            CHARGE=ELECTRIC+1,TIME_LOW=CHARGE+1,TIME_HIGH=TIME_LOW+1,FIELDS=TIME_HIGH+1;
     private int bank, page;
     private boolean sidePanel;
     public IntegratedKilnMenu(int id,Inventory inv,RegistryFriendlyByteBuf buf){this(id,inv,client(buf));}
@@ -42,6 +43,10 @@ public final class IntegratedKilnMenu extends AbstractContainerMenu {
         data=kiln==null?new SimpleContainerData(FIELDS):new ContainerData(){
             public int get(int i){if(i==HEAT_MODE)return kiln.heatMode().ordinal();if(i==HEAT_STATE)return kiln.heatStatus();
                 if(i==BATCH_STACKS)return kiln.batchStacks();if(i==BATCH_ITEMS)return kiln.batchItems();
+                if(i==ELECTRIC)return kiln.electricState().ordinal();
+                if(i==CHARGE)return kiln.heaterEnergy();
+                if(i==TIME_LOW)return KilnFanHeat.ticks()&0xffff;
+                if(i==TIME_HIGH)return KilnFanHeat.ticks()>>>16;
                 if(i>=BATCH_MASK){int word=0,base=(i-BATCH_MASK)*15;for(int b=0;b<15&&base+b<IntegratedKilnEntity.LINED;b++)if(kiln.inBatch(base+b))word|=1<<b;return word;}
                 return switch(i){
                 case 0->fraction(kiln.furnaceData(0),kiln.furnaceData(1));case 1->kiln.fanActive()||kiln.fanProgress()>0?fraction(kiln.fanProgress(),KilnFanHeat.ticks()):fraction(kiln.furnaceData(2),kiln.furnaceData(3));
@@ -60,6 +65,12 @@ public final class IntegratedKilnMenu extends AbstractContainerMenu {
     private static int fraction(int n,int total){return total<=0?0:(int)Math.max(0,Math.min(1000,1000L*n/total));}
     public int flame(){return data.get(0);} public int progress(){return data.get(1);}
     public int heatMode(){return data.get(HEAT_MODE);} public int heatState(){return data.get(HEAT_STATE);}
+    public boolean electric(){return data.get(ELECTRIC)!=0;}
+    public String electricStatus(){return IntegratedKilnEntity.ElectricState.values()[data.get(ELECTRIC)].name().toLowerCase(java.util.Locale.ROOT);}
+    public int charge(){return data.get(CHARGE);}
+    public int chargeFraction(){return fraction(charge(),ElectricKilnHeaterEntity.CAPACITY);}
+    public int stepCost(){return ElectricKilnHeaterEntity.COST;}
+    public long cycleCost(){return (long)stepCost()*((data.get(TIME_LOW)&0xffff)|(data.get(TIME_HIGH)<<16));}
     public int batchStacks(){return data.get(BATCH_STACKS);} public int batchItems(){return data.get(BATCH_ITEMS);}
     /** Whether visible window slot {@code index} (0..26 on the current page of the intake bay) is cooking in the fan batch. */
     public boolean cooking(int index){

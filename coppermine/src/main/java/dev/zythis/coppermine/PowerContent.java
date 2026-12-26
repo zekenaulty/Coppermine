@@ -41,12 +41,19 @@ public final class PowerContent {
     public static final List<DeferredHolder<Block, PowerGeneratorBlock>> SOLAR_GENERATORS = generators("solar_generator", SOLAR_FE, false);
     public static final List<DeferredHolder<Block, PowerGeneratorBlock>> GLOWSTONE_GENERATORS = generators("glowstone_core_generator", GLOWSTONE_FE, true);
     public static final List<DeferredHolder<Block, PowerBatteryBlock>> BATTERIES = batteries();
+    public static final DeferredHolder<Block, ElectricKilnHeaterBlock> HEATER = BLOCKS.register("electric_kiln_heater",
+            () -> new ElectricKilnHeaterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).strength(3.0f)
+                    .noOcclusion().lightLevel(s -> s.getValue(ElectricKilnHeaterBlock.LIT) ? 12 : 0)));
+    public static final DeferredHolder<Item, BlockItem> HEATER_ITEM = ITEMS.register("electric_kiln_heater",
+            () -> item(HEATER.get(), "block.coppermine.electric_kiln_heater.hint"));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerGeneratorEntity>> GENERATOR_ENTITY = ENTITIES.register("power_generator",
             () -> BlockEntityType.Builder.of(PowerGeneratorEntity::new, java.util.stream.Stream.concat(SOLAR_GENERATORS.stream(), GLOWSTONE_GENERATORS.stream())
                     .map(DeferredHolder::get).toArray(Block[]::new)).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PowerBatteryEntity>> BATTERY_ENTITY = ENTITIES.register("battery",
             () -> BlockEntityType.Builder.of(PowerBatteryEntity::new, BATTERIES.stream().map(DeferredHolder::get).toArray(Block[]::new)).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ElectricKilnHeaterEntity>> HEATER_ENTITY = ENTITIES.register("electric_kiln_heater",
+            () -> BlockEntityType.Builder.of(ElectricKilnHeaterEntity::new, HEATER.get()).build(null));
 
     private static List<DeferredHolder<Block, PowerGeneratorBlock>> generators(String id, int base, boolean glowstone) {
         var list = new java.util.ArrayList<DeferredHolder<Block, PowerGeneratorBlock>>();
@@ -85,6 +92,11 @@ public final class PowerContent {
             @Override public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
                 super.appendHoverText(s, ctx, lines, flag);
                 lines.add(Component.translatable(hintKey).withStyle(ChatFormatting.GRAY));
+                if (block instanceof ElectricKilnHeaterBlock) {
+                    var cargo = s.get(FanModuleContent.CARGO.get());
+                    int stored = cargo == null ? 0 : ElectricKilnHeaterEntity.readEnergy(cargo.copyTag());
+                    lines.add(ElectricKilnHeaterEntity.charge(stored).withStyle(ChatFormatting.GOLD));
+                }
                 if (block instanceof PowerGeneratorBlock g)
                     lines.add(Component.translatable(g.glowstone ? "item.coppermine.power_tier.glowstone" : "item.coppermine.power_tier.solar",
                             FeNetwork.fe(g.fePerTick)).withStyle(ChatFormatting.DARK_AQUA));
@@ -118,6 +130,7 @@ public final class PowerContent {
     private static void capabilities(RegisterCapabilitiesEvent e) {
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, GENERATOR_ENTITY.get(), (be, side) -> be.port);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BATTERY_ENTITY.get(), (be, side) -> be.port);
+        e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, HEATER_ENTITY.get(), ElectricKilnHeaterEntity::port);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, WaterMillContent.ENTITY.get(), (be, side) -> be.dynamo() ? be.port : null);
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, AdvancedWorksContent.REFINERY_ENTITY.get(),
                 (be, side) -> be.hasPowerPort() ? be.power : null);
@@ -128,6 +141,7 @@ public final class PowerContent {
             for (var b : SOLAR_GENERATORS) event.accept(b.get());
             for (var b : GLOWSTONE_GENERATORS) event.accept(b.get());
             for (var b : BATTERIES) event.accept(b.get());
+            event.accept(HEATER_ITEM.get());
         }
     }
 }

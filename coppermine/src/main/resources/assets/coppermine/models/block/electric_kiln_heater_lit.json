@@ -1,0 +1,6 @@
+{
+  "parent": "coppermine:block/electric_kiln_heater",
+  "textures": {
+    "front": "coppermine:block/thermal_exchanger_front_active"
+  }
+}

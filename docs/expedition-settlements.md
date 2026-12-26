@@ -24,7 +24,7 @@ Older seals without a room mechanism still wake guards when used. On Easy and No
 
 Each ruin also has three loot chests along the way: a workroom chest of Create parts and copper, a gallery chest of food, fuel and raw materials, and a hidden cache of rarer parts with a guaranteed bottle of experience. The fitter's workshop has a chest of spare parts. Lootr gives every player their own contents from each of these chests. Lootr also handles the chests in vanilla houses. Barrels in the industry sites are job sites and work stock, so they are not loot.
 
-On Peaceful, solve the room mechanism, then use the seal with a compass in either hand. In these three ruins the bars cover the whole front of the niche. If they block your aim, you may need to mine a bar where building is allowed. Older seals without a mechanism need only the compass. Ordinary travel and village life retain the home world's usual spawning rules.
+On Peaceful, solve the room mechanism and look for the high lamp above the cache. When it lights, use a compass on the iron bars below it. A regular compass, a Survey Compass or an Omni-Tool in fitted Survey Compass mode works. The bars open without mining or spending your compass. Use the seal to reveal the barrel, then open the barrel for your share. Older seals without a mechanism still take a compass directly. Ordinary travel and village life retain the home world's usual spawning rules.
 
 ## Template authoring
 

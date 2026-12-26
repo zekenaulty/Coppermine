@@ -22,7 +22,8 @@ immediately invest all their previously earned, unallocated practice.
 
 Mining, Harvesting, Building, Combat, Swordsmanship, Marksmanship, and Defense use their own persisted `Marks`
 totals. Exploration derives its earned budget from **four skill XP per different charted chunk** plus
-**sixteen per discovered site**. Visiting the same atlas location again does not mint another award.
+**sixteen per discovered site**. Revisits pay nothing. The Hub’s claimed teaching area is excluded at every
+height. Travel beyond it and at the same coordinates in a home world still counts. Existing balances stay intact.
 Golem experience and the experience inside individual equipment remain separate; golems spend their own
 practice on their own copy of the trees (see [Golems and the skill trees](#golems-and-the-skill-trees)). Spending Defense XP
 never removes the experience, visual stage, or fitting slots of your armor.

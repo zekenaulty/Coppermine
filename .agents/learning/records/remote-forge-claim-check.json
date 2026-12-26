@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "remote-forge-claim-check",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-25",
+  "title": "Test an active remote job against a claim change in the worksite world",
+  "trigger": "FTB Chunks permission checks for a companion, remote Cobbleforge or cross-dimensional worker",
+  "guidance": "Keep the job ticking in the fixture, move the online owner to another dimension with unclaimed matching coordinates and prove that work still advances. Freeze the server around an FTB server-team claim at the worksite, then compare progress, the entire workshop and the link after ticking resumes. Return with the same claim to check local denial. This exposed a job that continued from 20 to 29 cuts despite revocation. FTB Chunks 2101.1.24 uses the actor's world for ordinary interaction checks. A local test or an unloaded job can hide a wrong-world lookup.",
+  "evidence": [
+    {"kind": "live_test", "reference": "docs/evidence/priority-repairs-414/README.md#c1--remote-forge-permissions", "revision": "ac1ea24870909e282e04c6dd2946497e664f12e7", "note": "The same transition on faf8c90b continued mining. The candidate released the link and preserved the workshop."},
+    {"kind": "source_review", "reference": "coppermine/src/main/java/dev/zythis/coppermine/IntegrationContent.java#L68-L84", "revision": "ac1ea24870909e282e04c6dd2946497e664f12e7"}
+  ],
+  "recheck": "Revisit the FTB dimension lookup, wilderness, team settings and bypass behavior on upgrades. Recheck the loaded-worksite fixture if remote job scheduling changes.",
+  "tags": ["claims", "ftbchunks", "companion", "cobbleforge", "dimensions", "mcbotty"]
+}
