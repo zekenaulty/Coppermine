@@ -50,7 +50,7 @@ D · [DungeonLibrary](../../coppermine/src/main/java/dev/zythis/coppermine/Dunge
 
 ## Walk Tide Pump from source to reward
 
-1. **V · Decode the emitted room.** [Builder](../../scripts/expedition_templates.py) embeds the [schema-1 definition](../../coppermine/content/dungeons/tide_pump.json) as `Schematic` at the north-facing seal (35,3,14). The [shipped NBT](../../coppermine/src/main/resources/data/coppermine/structure/expedition/v1/tide_pump.nbt) measured 41 × 13 × 31, with 6,253 block entries, raw SHA-256 prefix `afe0673822ac` and exact JSON agreement. [Loot injection](../../scripts/structure_loot.py) adds workroom (12,1,1), gallery (14,1,28) and hidden cache (24,1,25) chests independently of the seal.
+1. **V · Decode the emitted room.** [Builder](../../scripts/expedition_templates.py) embeds the [schema-1 definition](../../coppermine/content/dungeons/tide_pump.json) as `Schematic` at the north-facing seal (35,3,14). The [shipped NBT](../../coppermine/src/main/resources/data/coppermine/structure/expedition/v1/tide_pump.nbt) measured 41 × 13 × 31, with 6,253 block entries, SHA-256 prefixes `e57db34da8fc` for the file and `afe0673822ac` for decompressed NBT and exact JSON agreement. [Loot injection](../../scripts/structure_loot.py) adds workroom (12,1,1), gallery (14,1,28) and hidden cache (24,1,25) chests independently of the seal.
 2. **D · Find the consumer.** [Survey sites](../../coppermine/src/main/java/dev/zythis/coppermine/SurveyStructure.java) draw the ruin from [three home candidates](../../coppermine/src/main/resources/data/coppermine/worldgen/template_pool/expedition/v1/dungeons.json). [DungeonGenerator](../../coppermine/src/main/java/dev/zythis/coppermine/DungeonGenerator.java) also reaches it through [six standard courts](../../coppermine/src/main/resources/data/coppermine/worldgen/template_pool/expedition/v1/underworks_courts.json) when the library does not supply the room. A compass bearing alone cannot select Tide Pump.
 3. **V · Inspect the approach.** At Z=14 walk east through the trigger at (5,1,14). Bridge stairs rise at X=9 and 17 and descend at 13 and 21. At X=26 and 27 the last two steps climb to the deck at feet Y=3. Only 18 of 126 stair blocks occupy these low runs across Z=13–15. The centerline has two air cells above the treads. Nine north–south bars fill X=33, Y=3–5, Z=13–15. This is a static section, with no live traversal claim.
 4. **D · Resolve the placed shape.** [#573](https://github.com/zekenaulty/Coppermine/issues/573) and [#575](https://github.com/zekenaulty/Coppermine/pull/575) join fences, panes and bars via [template loading](../../coppermine/src/main/java/dev/zythis/coppermine/mixin/TemplateConnectionsMixin.java) and [post-placement seams](../../coppermine/src/main/java/dev/zythis/coppermine/BlockConnections.java). These bars already carry both connections in NBT. Preserve them. Neither the side flags nor visible holes prove a ray can reach the seal. Recheck the mixin target, chunk seams and native shapes after upgrades.
@@ -63,8 +63,10 @@ To repeat the geometry check, run this from the root with the same interpreter.
 ```sh
 python - <<'PY'
 from pathlib import Path
-import json, nbtlib
+import gzip, hashlib, json, nbtlib
 p = Path("coppermine/src/main/resources/data/coppermine/structure/expedition/v1/tide_pump.nbt")
+raw = p.read_bytes()
+print(hashlib.sha256(raw).hexdigest(), hashlib.sha256(gzip.decompress(raw)).hexdigest())
 t = nbtlib.load(p)
 for block in t["blocks"]:
     x, y, z = map(int, block["pos"])

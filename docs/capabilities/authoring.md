@@ -6,7 +6,7 @@
 
 ## Start with the shipping inputs
 
-Use the [offline baseline](README.md#offline-baseline) in a clean disposable checkout. Keep the first pass read-only. The checks below ran with assertions enabled. For intentional changes omit `--check` only on the owning generator, examine the complete diff, rebuild any consumers and rerun checks. The conventional roots are [data](../../coppermine/src/main/resources/data/coppermine) and [assets](../../coppermine/src/main/resources/assets/coppermine).
+Use the [offline baseline](README.md#offline-baseline) in a clean disposable checkout. Start from the pinned tree for comparison. Rebuild against your target separately. Keep the first pass read-only. The checks below ran with assertions enabled. For intentional changes omit `--check` only on the owning generator, examine the complete diff, rebuild any consumers and rerun checks. The conventional roots are [data](../../coppermine/src/main/resources/data/coppermine) and [assets](../../coppermine/src/main/resources/assets/coppermine).
 
 | Workstream and authority | Reproduce from the root | Downstream contract |
 |---|---|---|
