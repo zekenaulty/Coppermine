@@ -33,6 +33,7 @@ SHEETS = {
     "minecraft:block/turtle_egg_very_cracked": "dd81fa22c618326d",
     "minecraft:block/sea_pickle": "f329f5b42298ad81",
     "minecraft:block/bamboo_stalk": "abbe275ddf1fd2ca",
+    "minecraft:block/mangrove_propagule_hanging": "56241832f81a5bc8",
 }
 CANDLES = ["candle"] + [f"{colour}_candle" for colour in (
     "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple",

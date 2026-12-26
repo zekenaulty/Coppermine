@@ -75,14 +75,15 @@ The paint tool's dry run prices each batch before anything is spent.
   (`art/campfire_logs.py`).
 - **Sheets whose painting misread the layout** (`python -m art.face_audit --pack ZIP --out DIR`, Dec 26): it compares
   every model face with its painting and lists faces far worse than their texture. Mended without paint so far:
-  the campfire's logs, the three turtle egg stages, the sea pickle and the bamboo stalk (`art/sheet_patches.py`
+  the campfire's logs, the three turtle egg stages, the sea pickle, the bamboo stalk and the hanging mangrove
+  propagule (`art/sheet_patches.py`
   refills each cell from the painting's best-matching patch), and the candles' wick, painted as a flame on most lit
   candles and pale on some unlit ones where the game's is dark (both states now take the unlit painting's wick,
   kept dark; `scenarios/candles.py`), Create's 19 table cloths' hem
   rows and fold column, and the fluid pipe's open-end hole, which the pipe family's painting covered in copper
   (`fixed_cells`; `scenarios/cloths_pipes.py`). Left, all small: 1-pixel frame rows on some
-  Create casings, a texel of the conduit hallmark (its painting is a different emblem), and the hanging mangrove
-  propagule's stem cells (`docs/evidence/504-sheets/audit-test-23.jpg`). Some suspects are the painting's own
+  Create casings, and a texel of the conduit hallmark (its painting is a different emblem)
+  (`docs/evidence/504-sheets/audit-test-23.jpg`). Some suspects are the painting's own
   reading and look right (the cuckoo clock's dial, the desk bell's knob), so cells are mended by name only. With `--entities` it audits mobs and other entities by their
   rigs: it found the double chest's right latch half painted near black (normal and trapped), now rebuilt from the
   left half's painting (`art/chest_interior.py`). Its other entity suspects are a few texels each: hat brims, ear
