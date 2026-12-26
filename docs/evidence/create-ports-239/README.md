@@ -43,7 +43,7 @@ The belt packet stopped at position 4.5. The four delivered ingots kept their na
 
 | Tick | Sand in source | Controller inventory | Depot | Output barrel |
 | ---: | ---: | --- | --- | --- |
-| 8533 | 3 of 7 | 4 sand | 4 cobblestone | Empty |
+| 8533 | 3 of 7 | 4 sand | 4 cobblestone | Not sampled |
 | 8989 | 3 | 4 clay balls | 4 cobblestone | Empty |
 | 9111 | 3 | Empty | Empty | 4 cobblestone and 4 clay balls |
 
