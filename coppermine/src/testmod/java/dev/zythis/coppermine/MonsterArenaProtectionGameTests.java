@@ -429,7 +429,7 @@ public final class MonsterArenaProtectionGameTests {
         boolean same(ServerPlayer player) { return equals(new VisitorState(player)); }
     }
 
-    private static final class Scope {
+    static final class Scope {
         final GameTestHelper h;
         final ServerLevel arena;
         final List<ServerPlayer> players = new ArrayList<>();
@@ -517,6 +517,7 @@ public final class MonsterArenaProtectionGameTests {
             if (closed) return; closed = true;
             try {
                 for (var player : players) {
+                    if (FoldGallery.inside(player)) FoldGallery.leave(player);
                     if (MonsterArena.active(player) || MonsterArena.inside(player) || MonsterArena.saved(player).getBoolean("Ending")) {
                         player.setHealth(player.getMaxHealth()); MonsterArena.requestReturn(player, "left"); MonsterArena.finishReturn(player);
                     }

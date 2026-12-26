@@ -1,0 +1,36 @@
+{
+  "type": "coppermine:integration",
+  "assembly": {
+    "pattern": [
+      "WTW",
+      "BEC",
+      "WTW"
+    ],
+    "key": {
+      "W": {
+        "item": "coppermine:red_alloy_wire"
+      },
+      "T": {
+        "item": "create:electron_tube"
+      },
+      "B": {
+        "item": "coppermine:battery"
+      },
+      "E": {
+        "item": "coppermine:thermal_exchanger"
+      },
+      "C": {
+        "item": "create:brass_casing"
+      }
+    },
+    "result": {
+      "id": "coppermine:electric_kiln_heater",
+      "count": 1
+    }
+  },
+  "requires": [
+    "kiln",
+    "fan_blast"
+  ],
+  "receipt": "coppermine:fanworks/made_electric_kiln_heater"
+}

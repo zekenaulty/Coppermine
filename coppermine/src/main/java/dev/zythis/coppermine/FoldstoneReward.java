@@ -35,7 +35,7 @@ public final class FoldstoneReward {
         var data = Copperline.data(player);
         if (data.getByte(PARCEL) != WAITING || !FoldstoneContent.discovered(player)
                 || !player.isAlive() || player.isCreative() || player.isSpectator() || player instanceof FakePlayer
-                || ProvingGround.inside(player) || MonsterArena.inside(player)) return false;
+                || FoldGallery.inside(player) || ProvingGround.inside(player) || MonsterArena.inside(player)) return false;
 
         // Reserve before inventory callbacks. The normal belt-first parcel helper refuses the entire stack on overflow.
         data.putByte(PARCEL, PAID);

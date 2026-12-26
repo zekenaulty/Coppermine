@@ -74,7 +74,7 @@ public final class BeltContent {
         NeoForge.EVENT_BUS.addListener(BeltContent::collect);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
             if(event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)
-                    && player.isAlive() && !player.isSpectator()) {
+                    && player.isAlive() && !player.isSpectator() && !FoldGallery.inside(player)) {
                 BeltWorkshop.tick(player);
                 BeltCharger.tick(player);
             }
@@ -320,7 +320,7 @@ public final class BeltContent {
 
     static void collect(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer
-                || player.isSpectator() || !player.isAlive() || player.tickCount % 10 != 0) return;
+                || FoldGallery.inside(player) || player.isSpectator() || !player.isAlive() || player.tickCount % 10 != 0) return;
         var belt = equipped(player);
         if (belt.isEmpty()) return;
         var data = read(belt);

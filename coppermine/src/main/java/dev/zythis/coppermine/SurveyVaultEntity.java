@@ -13,15 +13,19 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 /** A placed schematic has one persistent encounter in SurveyVault's existing world ledger. */
@@ -153,6 +157,7 @@ public final class SurveyVaultEntity extends BlockEntity {
         if(state.getBoolean("Won")) { victoryEffects(level,encounter);show(players,definition.title()+" · secured",1,BossEvent.BossBarColor.GREEN);return; }
         if(level.getDifficulty()==Difficulty.PEACEFUL) {
             String message=steward==null?"restore the relays, then use a survey compass":"raise the lever, then show "+steward.name+" a compass";
+            if (hasRuinGate()) message = state.getBoolean("Solved") ? "use a compass on the iron bars" : "restore the relays";
             show(players,definition.title()+" · "+message,solved?1:0,BossEvent.BossBarColor.BLUE);
             return;
         }
@@ -264,6 +269,51 @@ public final class SurveyVaultEntity extends BlockEntity {
         // Record the original transition once. Rebuilding here must not mint another outlet or erase new bars.
         encounter.trial.putBoolean("EffectsApplied",true);SurveyVault.Ledger.of(level).setDirty();
     }
+    // These three shipped rooms have a completely enclosed seal. Keep the existing gate, including in played worlds.
+    private static final SurveySignals.Box RUIN_GATE = new SurveySignals.Box(new BlockPos(-2, 0, -1), new BlockPos(-2, 2, 1));
+
+    private boolean hasRuinGate() {
+        return definition != null && RUIN_GATE.equals(definition.gate()) && switch (definition.id()) {
+            case "coppermine:tide_pump", "coppermine:relay_archive", "coppermine:lost_foundry" -> true;
+            default -> false;
+        };
+    }
+
+    static boolean witnessAtGate(ServerPlayer player, InteractionHand hand, BlockHitResult hit) {
+        var server = player.serverLevel();
+        var bars = hit.getBlockPos();
+        if (!player.canInteractWithBlock(bars, 0) || !Postmark.loaded(server, bars)
+                || !server.getBlockState(bars).is(Blocks.IRON_BARS) || !Copperline.canUse(player, bars, hand)) return false;
+
+        // Reverse the nine authored offsets in each possible orientation. Never search unloaded rooms.
+        for (var rotation : Rotation.values()) {
+            for (var offset : BlockPos.betweenClosed(RUIN_GATE.min(), RUIN_GATE.max())) {
+                var seal = bars.subtract(offset.rotate(rotation));
+                if (!Postmark.loaded(server, seal) || !server.getBlockState(seal).is(ExpeditionContent.VAULT.get())
+                        || !(server.getBlockEntity(seal) instanceof SurveyVaultEntity vault)
+                        || vault.rotation() != rotation || !vault.hasRuinGate()) continue;
+                if (!Copperline.canUse(player, seal, hand) || !vault.loaded(server)
+                        || DungeonRoomEdits.isExhibit(server, seal) || !DungeonRehearsal.activeSeal(server, seal)) return false;
+                var record = SurveyVault.Ledger.of(server).sites.get(seal.asLong());
+                if (record == null || record.claimed || !record.trial.getBoolean("Scripted")
+                        || !record.trial.getString("Schematic").equals(vault.schematic)
+                        || !record.trial.getBoolean("Started") || !record.trial.getBoolean("Solved")
+                        || record.trial.getBoolean("Won")) return false;
+                var players = vault.occupants(server);
+                if (!players.contains(player) || !participated(record.trial, player)) return false;
+                var eye = player.getEyePosition();
+                var end = hit.getLocation().add(hit.getLocation().subtract(eye).normalize().scale(.01));
+                var target = server.clip(new ClipContext(eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+                if (target.getType() != HitResult.Type.BLOCK || !target.getBlockPos().equals(bars)) return false;
+                // Witnessing the circuit opens the bars. Only a later use of the seal can release the cache.
+                record.fallen = record.roster;
+                vault.win(server, record, players);
+                return true;
+            }
+        }
+        return false;
+    }
+
     String speakToSteward(ServerPlayer player) {
         if(DungeonRoomEdits.isExhibit(player.serverLevel(),worldPosition))return DungeonRoomEdits.EXHIBIT_MESSAGE;
         var steward=DungeonArena.steward(definition.id());

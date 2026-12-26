@@ -1,0 +1,282 @@
+{
+ "roundtrip-outside.webp": {
+  "action": "6103a5c03c87",
+  "image": "roundtrip-outside.png",
+  "game_time_before": 10379,
+  "game_time_after": 10405,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "f488825f29ec2f38368991701ebb94e017c8859ee9a488d29678732ad691372f",
+  "run": "visit1",
+  "player": "alpha"
+ },
+ "roundtrip-empty-aisle.webp": {
+  "action": "78aec85df8d6",
+  "image": "roundtrip-empty-aisle.png",
+  "game_time_before": 10864,
+  "game_time_after": 10887,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "5caa610743244ef59d473dceceeb2d1d3d3f7ca3ac09842a60c0f4bf0f82a884",
+  "run": "visit1",
+  "player": "alpha"
+ },
+ "blocked-back.webp": {
+  "action": "aa9ee6290746",
+  "image": "blocked-back.png",
+  "game_time_before": 12202,
+  "game_time_after": 12212,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "09972777b5cfa3490afaddecc9b3b61741e5e2359248f119ef9e332d56a5e095",
+  "run": "solo478",
+  "player": "alpha"
+ },
+ "recover-back.webp": {
+  "action": "b9ea8aafe808",
+  "image": "recover-back.png",
+  "game_time_before": 18926,
+  "game_time_after": 18960,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "ffe7401fe0dcde9622725667f8ae98d83537ebe7efcdd7d50e2258b5b5981d24",
+  "run": "park478",
+  "player": "alpha"
+ },
+ "dirt-stock-aisle.webp": {
+  "action": "f214b053bf60",
+  "image": "dirt-stock-aisle.png",
+  "game_time_before": 23797,
+  "game_time_after": 23837,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "42267537f25c8cf8b664b86cd59a68159f0b967bf06b3db808c6fef9bde49dc9",
+  "run": "loads478",
+  "player": "alpha"
+ },
+ "quarry-stock-aisle.webp": {
+  "action": "096e304ccc9f",
+  "image": "quarry-stock-aisle.png",
+  "game_time_before": 24717,
+  "game_time_after": 24740,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "94df4c39eeccac1735a65d17ab2fab158ec41e708455adf63327171a8d6e54aa",
+  "run": "loads478",
+  "player": "alpha"
+ },
+ "gravel-stock-aisle.webp": {
+  "action": "9c4f498d8673",
+  "image": "gravel-stock-aisle.png",
+  "game_time_before": 25597,
+  "game_time_after": 25625,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "1a803aa6d8b5bedc1ca3554021c89683852a0ea8f3fc33ccf3146e31f640313e",
+  "run": "loads478",
+  "player": "alpha"
+ },
+ "gravel-first-look.webp": {
+  "action": "20da3a078f0b",
+  "image": "gravel-first-look.png",
+  "game_time_before": 25656,
+  "game_time_after": 25687,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "23dd5d65adcc38d1d58b5981163adca34936b6f06f4815133af86578a8bf4afa",
+  "run": "loads478",
+  "player": "alpha"
+ },
+ "gravel-floor.webp": {
+  "action": "5a87c274a61e",
+  "image": "gravel-floor.png",
+  "game_time_before": 25717,
+  "game_time_after": 25817,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "4d90163aba0b8fe80b7ab8d6e624a3850dfb63c066d4503c12ae756ea5594a54",
+  "run": "loads478",
+  "player": "alpha"
+ },
+ "walk-reply.webp": {
+  "action": "6e523ffa8597",
+  "image": "walk-reply.png",
+  "game_time_before": 31940,
+  "game_time_after": 31944,
+  "window": {
+   "active": false,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "f20344579e6047673d2e0598fbccb44a04ed0f7ab4919eeded5d9e9b2f57b401",
+  "run": "walk478",
+  "player": "alpha"
+ },
+ "walk-near-back.webp": {
+  "action": "9a5e2a639d96",
+  "image": "walk-near-back.png",
+  "game_time_before": 34336,
+  "game_time_after": 34386,
+  "window": {
+   "active": false,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "cf558a619bcb835648a4b8217b8c05c62ce02061f6b4b8bbad4986bb60b17bb0",
+  "run": "walk478",
+  "player": "alpha"
+ },
+ "pair-original-after-hoppers.webp": {
+  "action": "ed85e88fe843",
+  "image": "pair-original-after-hoppers.png",
+  "game_time_before": 43777,
+  "game_time_after": 43817,
+  "window": {
+   "active": false,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "203f5b08e109e3da7da094f1f7935093ae3d0dd69cc3914cc702665665b7dda0",
+  "run": "pair478",
+  "player": "alpha"
+ },
+ "pair-stock-aisle.webp": {
+  "action": "5327cd61c005",
+  "image": "pair-stock-aisle.png",
+  "game_time_before": 43657,
+  "game_time_after": 43697,
+  "window": {
+   "active": true,
+   "fullscreen": false,
+   "gui_height": 240,
+   "gui_scale": 3.0,
+   "gui_width": 427,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "0cbb46a6b8ae5e544b1ebbed437c822957f4700c5509bebe84a335706b5acd63",
+  "run": "pair478",
+  "player": "bravo"
+ },
+ "pair-reentry-stock-aisle.webp": {
+  "action": "bf91fa7b6a02",
+  "image": "pair-reentry-stock-aisle.png",
+  "game_time_before": 44407,
+  "game_time_after": 44436,
+  "window": {
+   "active": false,
+   "fullscreen": false,
+   "gui_height": 360,
+   "gui_scale": 2.0,
+   "gui_width": 640,
+   "height": 720,
+   "screen_height": 720,
+   "screen_width": 1280,
+   "width": 1280
+  },
+  "source_sha256": "f5e0fef0af95f369dfd305073d6b794bfaf4c7f0d82cddc23f8cb849d1a7b10c",
+  "run": "pair478",
+  "player": "alpha"
+ }
+}

@@ -2,7 +2,7 @@
 
 Coppermine makes Forge Energy (FE) from the same solar parts as its heat. The generators and batteries compress in the same tiers as the panels, cells and hearths. Coppermine Conduits carry FE on the same segments as heat and items.
 
-The pack has no other FE mod. Coppermine's electric lights are its FE consumers.
+Electric lights and the optional Electric Kiln Heater use this power. A factory can still run on shafts and furnace fuel alone.
 
 ## Generators (4× a tier)
 
@@ -50,6 +50,19 @@ FE leaves through its top and the two sides beside the shaft. A dynamo makes pow
 Take a charged base Battery with you in a [Work Belt charger](belt-workshop.md#charge-equipment-from-the-belt). Choose the slots to supply and a reserve. A shared 32 FE/t can power compatible equipment or wind a Spring Cell or Rotor Harness at up to eight drive units per tick.
 
 A battery is a rewired thermal cell with brass trim. Its lamp gauge brightens as it fills, and a comparator reads its charge. A redstone signal holds the charge in reserve, but the battery still accepts charge. **A battery keeps its charge** when it is mined. When you compress charged batteries, the new battery holds their combined charge.
+
+## Electric Kiln Heater
+
+A busy **Integrated Kiln** can spend FE to nearly halve its batch time. If you have a turning shaft and time to spare, the **Thermal Exchanger** keeps cooking without a running fuel or electricity bill.
+
+1. Learn the kiln and fan blasting lessons. At the Project Table put a drained Thermal Exchanger in the center, a base Battery on the left and a brass casing on the right. Place electron tubes above and below and Red Alloy Wire in the corners. Use plain parts. The Battery can carry up to 16,384 FE. Discharge any excess first.
+2. Fit the heater directly under the kiln. Its front shows when it works. Supply FE on either side or the back. Set a **side of the kiln to Output** because the heater occupies the bottom outlet. Keep the top for intake.
+3. Select **Mech only** to wait for external heat. Power the heater with redstone to hold a batch while loading stock. Charging can continue. Release the signal to start. **Auto** can burn fuel during an outage or redstone pause. **Fuel only** bypasses the heater.
+4. Watch the intake highlights, charge bar and heat button. Hover for the reason a batch is waiting. A comparator reads the heater's charge from 0 to 15. Mining returns its remaining FE.
+
+The heater buys up to two progress units per tick at **64 FE each**. It advances once when only one step remains or only one is affordable. With Create's usual 150-tick fan setting, a cycle takes 153 units, or **9,792 FE in 77 powered ticks**. A single item pays as much as a full bay. Staging one stack drops the cost to 153 FE per product. Four stacks cost 38.25 FE each for one-to-one recipes. Clear room for the whole batch. Only the products that fit will finish and late arrivals wait for the next cycle.
+
+The heater pauses when no product can fit. Removing every sampled input abandons that batch and its paid work. The heater only runs the standalone kiln. It cannot heat a basin or refinery.
 
 ## Connecting
 

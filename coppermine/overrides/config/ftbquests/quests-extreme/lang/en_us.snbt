@@ -263,7 +263,7 @@
   "quest.565BA1DB129C5F0C.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Witness four stone from a chest, hopper and furnace stack.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Opens for you: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Gardener Golem, Integrated Kiln, Kiln Liner, Lava Well at the Project Table.\"}]}",
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Thermal Exchanger, which needs other lessons as well.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Electric Kiln Heater, Thermal Exchanger, which need other lessons as well.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"16 builder marks, 10 XP and an engineering dividend, once per player.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"The Integrated Kiln packs the feed, furnace and output chest into one block for tight workshops.\"}]}",
     "",
@@ -877,7 +877,7 @@
     "{\"text\": \"\", \"extra\": [{\"text\": \"Rewards (once per team): \", \"color\": \"gold\", \"bold\": true}, {\"text\": \"2 × Fluid Pipe.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Covers for this Thermal Exchanger: \", \"color\": \"green\", \"bold\": true}, {\"text\": \"2 × Fluid Pipe.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Still to supply: \", \"color\": \"red\", \"bold\": true}, {\"text\": \"2 × Bricks, Encased Fan, Fluid Tank, Iron Bars, Reinforced Frame Bank, Thermal Regulator Bank. JEI shows how each is made.\"}]}",
-    "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Advanced Refinery, Thermal Exchanger, which need other lessons as well.\"}]}",
+    "{\"text\": \"\", \"extra\": [{\"text\": \"Counts toward: \", \"color\": \"light_purple\", \"bold\": true}, {\"text\": \"Advanced Refinery, Electric Kiln Heater, Thermal Exchanger, which need other lessons as well.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Earned by doing it: \", \"color\": \"yellow\", \"bold\": true}, {\"text\": \"14 builder marks, 10 XP and an engineering dividend, once per player.\"}]}",
     "{\"text\": \"\", \"extra\": [{\"text\": \"Why: \", \"color\": \"dark_aqua\", \"bold\": true}, {\"text\": \"Lava and a fan smelt without using up coal.\"}]}",
     "",

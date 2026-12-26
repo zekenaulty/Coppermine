@@ -150,7 +150,7 @@ public final class BeltCharger {
     }
 
     private static boolean active(ServerPlayer player,ItemStack belt){
-        return player.isAlive()&&!player.isSpectator()&&belt.getCount()==1&&BeltContent.worn(player)==belt
+        return player.isAlive()&&!player.isSpectator()&&!FoldGallery.inside(player)&&belt.getCount()==1&&BeltContent.worn(player)==belt
                 &&BeltChargingCurios.activeBelt(player,belt);
     }
     private static boolean editing(ServerPlayer player,ItemStack item){

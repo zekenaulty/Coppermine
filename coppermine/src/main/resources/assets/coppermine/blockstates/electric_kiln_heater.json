@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,lit=false": { "model": "coppermine:block/electric_kiln_heater" },
+    "facing=north,lit=true": { "model": "coppermine:block/electric_kiln_heater_lit" },
+    "facing=east,lit=false": { "model": "coppermine:block/electric_kiln_heater", "y": 90 },
+    "facing=east,lit=true": { "model": "coppermine:block/electric_kiln_heater_lit", "y": 90 },
+    "facing=south,lit=false": { "model": "coppermine:block/electric_kiln_heater", "y": 180 },
+    "facing=south,lit=true": { "model": "coppermine:block/electric_kiln_heater_lit", "y": 180 },
+    "facing=west,lit=false": { "model": "coppermine:block/electric_kiln_heater", "y": 270 },
+    "facing=west,lit=true": { "model": "coppermine:block/electric_kiln_heater_lit", "y": 270 }
+  }
+}

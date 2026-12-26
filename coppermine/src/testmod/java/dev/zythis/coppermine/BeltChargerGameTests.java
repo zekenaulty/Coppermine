@@ -53,6 +53,20 @@ public final class BeltChargerGameTests {
         return belt;
     }
 
+    @GameTest(template = "test_room", batch = "gallery")
+    public static void galleryVisitFreezesTheChargerUntilExit(GameTestHelper h) {
+        var p = new MonsterArenaProtectionGameTests.Scope(h).actor();
+        var belt = wear(h, p, 100, ENABLED, INVENTORY, WIND);
+        p.getInventory().setItem(9, cell());
+        GalleryProgressGameTests.enter(h, p);
+        tick(p);
+        h.assertTrue(energy(belt) == 100 && units(p.getInventory().getItem(9)) == 0, "spent FE in gallery");
+        h.assertTrue(FoldGallery.leave(p), "gallery exit failed");
+        tick(p);
+        h.assertTrue(energy(belt) == 68 && units(p.getInventory().getItem(9)) == 8, "charging did not resume");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room")
     public static void fittingAndMenuPaymentsRequireTheActualWornBelt(GameTestHelper h) {
         var bench = new ProjectTableGameTests.Bench(h);

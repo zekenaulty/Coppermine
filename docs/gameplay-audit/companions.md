@@ -41,6 +41,8 @@ This page traces the server, menus and authored guidance. Verification below nam
 
 ### C1 · Recheck forge authority after a dimension change
 
+**Follow-up · [#604](https://github.com/zekenaulty/Coppermine/pull/604)** — [In-game claim change](../evidence/priority-repairs-414/README.md#c1--remote-forge-permissions) and [regression coverage](../../coppermine/src/testmod/java/dev/zythis/coppermine/CompanionWorkGameTests.java) supersede the original C1 assessment below. C2 and C3 remain separate.
+
 **P1 · Confirmed defect · M · Deep Cloud and FTB Chunks · No owner decision for the permission check.**
 
 [#246](https://github.com/zekenaulty/Coppermine/issues/246) requires authorized mining. A grounded assignment continues with its owner online elsewhere. [Site checks](https://github.com/zekenaulty/Coppermine/blob/faf8c90b5eb44a231a81896c856ff6890c1be552/coppermine/src/main/java/dev/zythis/coppermine/CompanionWork.java#L246-L262) pause pots, deliveries and cranks while away. The forge bypasses both the periodic check and the [check before a cut](https://github.com/zekenaulty/Coppermine/blob/faf8c90b5eb44a231a81896c856ff6890c1be552/coppermine/src/main/java/dev/zythis/coppermine/CompanionWork.java#L90-L108) when the operator is in another level. [Permission lookup](https://github.com/zekenaulty/Coppermine/blob/faf8c90b5eb44a231a81896c856ff6890c1be552/coppermine/src/main/java/dev/zythis/coppermine/IntegrationContent.java#L58-L62) uses the player’s level. The skipped check is visible in source. A live post-revocation payout has yet to be demonstrated.
