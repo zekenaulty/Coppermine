@@ -4,7 +4,8 @@ python scenarios/station_gallery.py --game-dir runs/qa-client-NAME --evidence EV
 Start it at the title screen or in a world where commands are allowed: it opens the most recently played world. On a
 stone platform at y 100 it places each station block in turn (all of STATIONS by default) and frames its screen as
 BLOCK.png, then frames one of the screen's tooltip buttons under the cursor (BLOCK-hover.png, the button lit and its
-tooltip shown) and, in the game's own inventory, an item's tooltip (item-tooltip.png). Run it once with each jar and
+tooltip shown), a drawer's filter menu where the screen has one (BLOCK-filters.png) and, in the game's own
+inventory, an item's tooltip (item-tooltip.png). Run it once with each jar and
 pack to compare: StationUi's own sprites must match the old flat fills, and a pack's must take over.
 report.json records each block's screen class and the buttons it found.
 """
@@ -21,8 +22,8 @@ import ui  # noqa: E402
 from origin_waypoint import join_latest  # noqa: E402
 from project_find_memory import close  # noqa: E402
 
-STATIONS = ["project_table", "advanced_refinery", "compact_water_mill", "compact_reactor", "integrated_kiln",
-            "precision_chute", "milling_column"]
+STATIONS = ["project_table", "advanced_refinery", "compact_reactor", "integrated_kiln", "precision_chute",
+            "garden_pot", "quarry_refinery", "village_noticeboard"]
 T, AIM = "2 100 4", "tp @s 2.5 100 2.5 0 30"
 MOD = "dev.zythis.coppermine"
 
@@ -72,6 +73,13 @@ def main():
         if lit:
             hover(session, lit["x"] + lit["width"] // 2, lit["y"] + lit["height"] // 2, 1.2)
             session.frame(f"{block}-hover", 0)
+        funnel = next((w for w in found if mcbotty.label_of(w) == "Filters"), None)
+        if funnel:  # the drawer's filter menu, opened over its slots
+            session.act("filters", "mouse", "click", "--x", funnel["x"] + funnel["width"] // 2,
+                        "--y", funnel["y"] + funnel["height"] // 2)
+            time.sleep(0.8)
+            hover(session, 2, 2, 0.4)
+            session.frame(f"{block}-filters", 0)
     close(session)
     session.act("inventory", "key", "key.inventory", "click")
     time.sleep(1.0)
