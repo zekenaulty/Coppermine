@@ -281,6 +281,13 @@ final class BeltWorkshop {
             work.loading=false;
         }
     }
+    /** Save and observe only the final stock of a synchronous group of edits. */
+    boolean batchChanges(BooleanSupplier edits){
+        if(loading)return edits.getAsBoolean();
+        loading=true;
+        try{return edits.getAsBoolean();}
+        finally{loading=false;if(dirty)changed();}
+    }
     void changed(){
         if(retired)return;
         if(loading){dirty=true;return;}
