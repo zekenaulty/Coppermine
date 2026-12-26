@@ -33,7 +33,7 @@ Before you start, ask yourself: what earlier decision, correction or lesson migh
 
 ## Merge
 
-On December 25, 2026 the owner authorized Astra to squash-merge its own PRs for the #518 and #262 learning work and McBotty QA on #239, #232 and #148 once CI and review pass. This covers those PRs only. Respect branch protections and other agents' work. For other merges, check the applicable authorization or ask for review.
+On December 25, 2026 the owner authorized Astra to squash-merge its own PRs for the #518 and #262 learning work and McBotty QA on #239, #232 and #148 once CI and review pass. The owner extended this to Astra’s own stabilization PRs for the Antigravity handoff, #484, the #148, #232 and #239 follow-ups, #414 reconciliation and accompanying lessons after checks and review. See [the #262 claim](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-8081723194). Respect branch protections and other agents' work. For other merges, check the applicable authorization or ask for review.
 
 Before merging, confirm all of these:
 

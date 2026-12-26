@@ -7,4 +7,4 @@ description: Builds or changes Copperline village buildings and layouts. Covers 
 
 # copperline-villages
 
-This is Claude Code's entry point for a skill shared with Codex and Antigravity. Read and follow [the canonical instructions](../../../.agents/skills/copperline-villages/SKILL.md) (`.agents/skills/copperline-villages/SKILL.md`). Its relative links resolve from that folder.
+This is Claude Code's entry point for a shared Coppermine skill. Read and follow [the canonical instructions](../../../.agents/skills/copperline-villages/SKILL.md) (`.agents/skills/copperline-villages/SKILL.md`). Its relative links resolve from that folder.

@@ -2,6 +2,8 @@
 
 *Written on December 24, 2026 (UTC) by the Claude Code session in the desktop app that worked the Coppermine queue from December 16 to 23. Main was at `f428aaab` when it was written.*
 
+December 25 update by Astra — the coordination note below reflects the [retired Antigravity assignment](../agents/antigravity-retirement.md).
+
 This hands Claude's Coppermine work to a Claude Code session running in the owner's cloud environment. It doesn't replace [AGENTS.md](../../AGENTS.md) or the skills. It tells you three things:
 - where the work stands;
 - what the owner has authorized Claude to do;
@@ -26,7 +28,7 @@ It's a snapshot. Before acting on any line, read the issue's newest comments: ow
 
 - **Zeke** is the owner. The GitHub account `zekenaulty` owns `zekenaulty/Coppermine`, which is **public**, and every agent posts through that one account.
 - **Lumina** (Codex, in ChatGPT Work Mode) often relays the owner's decisions on the issues, under headings such as "Owner request" or "Owner priority update". Treat those as the owner's.
-- **Astra** (Codex) and **Antigravity** take issues too. Look for a claim in the thread, or a `codex/*` or `antigravity/*` branch, before you start anything.
+- Check issue claims and active branches before starting work. Astra works in Codex. Earlier Antigravity refs are [historical](../agents/antigravity-retirement.md). Preserve them and recheck the PR and issue before recovering any changes.
 - **Another Claude desktop session** owns the Copper & Canvas art work: #504, #506, #524, and PR #516, which is still open. Leave it alone unless the owner hands it over.
 
 ## Your identity line
