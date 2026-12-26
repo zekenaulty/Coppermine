@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0109,
+    "grid": 2.21,
+    "magenta": 0.0
+  },
+  "job": "02bb45598a8e2b67bed8213d563e5ed019eb1c88afda4305ac15c39ccc512289",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/type/taiga from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/type/taiga",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "7cc13c5e703a2cabf9ddf3f68d57cc81169c2eb637eeac1cf3aa8b9e61c54cfc",
+  "resource": "minecraft:entity/villager/type/taiga",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/type/taiga.json",
+      "652c5359b6264c513eff5b824807693e668e2e049990493accc8be6c5a59ee66"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/type/taiga.json",
+      "ea32f68b46c73b0dffba1852c6ea572955752e79b36b588de2de15858d12cc5e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/type/taiga.json",
+      "0355c35319f1c92a08cbde173c5afdba8caa49568de8f448d0f15326fc5c6aa8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/type/taiga.json",
+      "f351ddbabe4bf80d323679f4de9d5db8e9eb5f79b0caa181c5b024f4ef7fe90a"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:25",
+  "sha256": "a2ffe7a5acfcd53f234a65846ada6bfdc1a623dece8bdd834679a1e960bdb25f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/type/taiga",
+  "tint": false,
+  "wrap": false
+}

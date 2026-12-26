@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/wolf/wolf_armor"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0033,
+    "grid": 1.68,
+    "magenta": 0.0
+  },
+  "job": "b5bd31957e04f14b3e90daf1d949bfcd8527b496e52970beac184e598e9f487a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/wolf/wolf_armor_overlay from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/wolf/wolf_armor_overlay",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "374fbf0a8fc04ed2b09a550eeb79c5b745d8cde3035a92491f8ebb9cb385ecea",
+  "resource": "minecraft:entity/wolf/wolf_armor_overlay",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/wolf/wolf_armor_overlay.json",
+      "641f2697042df646db6db27177e55a332e0aff1d0a3fa0fde3acca0c2dd44fe7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/wolf/wolf_armor_overlay.json",
+      "4e540810eb2b8589d9e1164813481d8bae66d8430de3628d7a73855f2f68598b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/wolf/wolf_armor_overlay.json",
+      "ab9bce8402c8cae32d98ba6b39641fb16b8f5f67c027771ae6c715ee0ec7d301"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/wolf/wolf_armor_overlay.json",
+      "42ddb40ef449619e83ac071928d4734d279c460a619489bf1b2b917c280ce9bc"
+    ]
+  ],
+  "saved": "2026-12-25T03:33:51",
+  "sha256": "149833bc9561ad417936eb0a278e677f8e1fb037d6447062c84c89d0a6dded47",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/wolf/wolf_armor_overlay",
+  "tint": true,
+  "wrap": false
+}

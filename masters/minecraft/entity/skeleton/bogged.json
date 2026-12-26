@@ -1,0 +1,88 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0131,
+    "face": {
+      "head": [
+        0.742,
+        0.742,
+        0,
+        0
+      ]
+    },
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "job": "7f2899d73d25db7efc8029565d8e0b93df02ba06d4ead7a61b550f25050d9ca7",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/skeleton/bogged from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/skeleton/bogged",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "fdb3f3a49c6e549797c3392d68e8aebc938183a0e8ac9268af4354bf402516f3",
+  "resource": "minecraft:entity/skeleton/bogged",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "material",
+      "materials/zombie_flesh.json",
+      "15136ae61a46e9bfdc116d5aed24b7c42a7e228dcd87e540839963a163de21b5"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/skeleton/bogged.json",
+      "0c4b9f32daa5b795d2d8656c74664bdd65c6513a59e0c1b89ea15c392bc4afc1"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/skeleton/bogged.json",
+      "a47c3ffff6e3851de85bf975baf93b10a1b2a5fa06e21170b7327273c36127b1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/skeleton/bogged.json",
+      "253f7682e868e0e29ea4cc394fad3a0fbba8485c5e25f995fe465bdba7415784"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/skeleton/bogged.json",
+      "138fee4fb9910cced0cb0efbc8333b20095cff8438e48c94a5c9766db6577ef8"
+    ]
+  ],
+  "saved": "2026-12-25T03:00:54",
+  "sha256": "6e3bcaffdbeef12f0004e94894b8c0500d00725590e57b9432f321c19d664d0b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/skeleton/bogged",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,181 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "b706644c3ccd49661b4eac6456c5a4d607887564f6a231ae2097d3574c6bd0ab",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/skeleton/stray from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/skeleton/stray",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "1c4738d2f0b9e360dea6f991bd0bd02a8420350ca77a6954d9fd7c4359110ba2",
+  "repairs": [
+    {
+      "cells": [
+        [
+          "entity/skeleton/stray head top",
+          [
+            8,
+            0,
+            16,
+            8
+          ],
+          [
+            527,
+            271,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/stray head bottom",
+          [
+            16,
+            0,
+            24,
+            8
+          ],
+          [
+            783,
+            271,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/stray head right",
+          [
+            0,
+            8,
+            8,
+            16
+          ],
+          [
+            15,
+            527,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/stray head front",
+          [
+            8,
+            8,
+            16,
+            16
+          ],
+          [
+            271,
+            527,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/stray head left",
+          [
+            16,
+            8,
+            24,
+            16
+          ],
+          [
+            527,
+            527,
+            225,
+            225
+          ]
+        ],
+        [
+          "entity/skeleton/stray head back",
+          [
+            24,
+            8,
+            32,
+            16
+          ],
+          [
+            783,
+            527,
+            225,
+            225
+          ]
+        ]
+      ],
+      "job": "a094ea44bbcb587d8bd17b0ac6e775ff82c037a8e6f0bcc0138ac22992c20c87",
+      "mask": "8a7eb2364a3a4648617f2a7acae0497adea41564a94fa1573d90adc152b3af23",
+      "spec": "skeleton-heads",
+      "time": "2026-12-25T08:18:26",
+      "words": "In the skeleton head bottom cell, the selected ring is the underside of the same pale, weathered bone skull as its other faces: plain bone, no purple, pink or other tint. In the stray head right and stray head left cells, paint the sides of its frost-crusted hood: the same pale icy-blue layered frost as its top and back cells, with no skull, bone, eye socket or teeth on them; the stray's skull shows only on its front face."
+    }
+  ],
+  "resource": "minecraft:entity/skeleton/stray",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "material",
+      "materials/ice.json",
+      "4829591348dc81a4074e6d16003a9921f3c7614f7499c9190e8bacdf59c47467"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/skeleton/stray.json",
+      "f2dc42ef9dbe451ef07a0ee3a729eb4e4ecdb6090d2052c065a9092db2acae22"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/skeleton/stray.json",
+      "b5ee72d309364dd7a69984a4c7bfe9f2e9073e9ee9bd93606b6472e9a5f1d12c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/skeleton/stray.json",
+      "bf523e34a011ed8e3218ad7777cffe464bcff2e5ac4bc104519846793ac66427"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/skeleton/stray.json",
+      "76fc4fd611542aba47128662de2f1768076cba623c56ffb45e0c101e39968404"
+    ]
+  ],
+  "saved": "2026-12-25T08:18:27",
+  "sha256": "a29443b157c63b813acca5316bfc509e5ac265f27ff34255193a673a52d203de",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/skeleton/stray",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,71 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/warden/warden"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "job": "8e0cba508eee4182f9b398ade033f5e58b66daacb300ab056a8e21505131c55e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/warden/warden_pulsating_spots_2 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/warden/warden_pulsating_spots_2",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "448ed78580fbd3936d5b7ba7877968cbacc21f29426aa76b9d3fabeeb132c283",
+  "resource": "minecraft:entity/warden/warden_pulsating_spots_2",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/warden/warden_pulsating_spots_2.json",
+      "2a367523a9606eb4f9cd24e3703529e008120d16a9003ae62064d21e67f6b256"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/warden/warden_pulsating_spots_2.json",
+      "2d15f3e63aacda09e9459d1849118d91268ac6693f1c9e7ac45230e6c1c2ddbe"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/warden/warden_pulsating_spots_2.json",
+      "059424f611d9e0acc4ee6cf65da952fa81b89a4ce6186bae0d1809c93253b6b4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/warden/warden_pulsating_spots_2.json",
+      "31e3d6f0a61bc517ff1654522ca4755fe07f856f32e35652c341559be8120314"
+    ]
+  ],
+  "saved": "2026-12-25T03:30:56",
+  "sha256": "d0e8322d5488c00881d8325041de224056de62aca4a53678478a78349b1fb695",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/warden/warden_pulsating_spots_2",
+  "tint": false,
+  "wrap": false
+}

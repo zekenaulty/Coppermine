@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.007,
+    "grid": 1.4,
+    "magenta": 0.0
+  },
+  "job": "23d20bb74c9772aaed342a3cdfc89a92f5bd54a54df38e563f3e3fab8f4512c0",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/slime/slime from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/slime/slime",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "710494d1a9a89d158f0af8e2c9239484c984c498e91c42bc24584a4d0d416dea",
+  "resource": "minecraft:entity/slime/slime",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/slime/slime.json",
+      "55b788563eba954fd533b7321162cf777c483755460cc014c5e7e4c7a351667b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/slime/slime.json",
+      "cf95283f09d516770bfb5b0bfe6c486a2dbe7cb8e67ddc14ed64525cfe6a2026"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/slime/slime.json",
+      "7429cc9a0d1acafa54f253ffc4d7ee605d057421c292de03e1019bde44b3fa48"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/slime/slime.json",
+      "37eb179d07f8fc54ff0a31bd4d4af26e93d38cff555f8046fd3c35446c428264"
+    ]
+  ],
+  "saved": "2026-12-25T03:01:50",
+  "sha256": "56d981baa31d4d483f9b78717981ea7d0a07eebc7d0c77d11d79c0124312f972",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/slime/slime",
+  "tint": false,
+  "wrap": false
+}

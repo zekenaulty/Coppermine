@@ -1,0 +1,87 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0009,
+    "grid": 1.67,
+    "magenta": 0.0
+  },
+  "job": "f443a025c22cd6dd332fb94b6d9700e6ca09f9dc0958eadbf5d491077d7ca4be",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/type/plains from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/type/plains",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "ff1cadc9b4223f41a4c587ade43b8672e819f355938135044f1e0100dac6b3ba",
+  "resource": "minecraft:entity/villager/type/plains",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/type/plains.json",
+      "e3970a9ecb7874f6d7af0bbcf9437a13f9b42061b79d1cc74a4e94af14c9425d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/type/plains.json",
+      "16e8777857d014e6e82cfa40b5dd8d08e34261c812c437dbd5207d032bbacc0e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/type/plains.json",
+      "5a1abba8d8b74275c9440b245e25e71fa2fad7f0be28c0aac9b740484277a2ed"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/type/plains.json",
+      "30ca4aba238caed72c2131f11d9f722e0861409c9888b3554927ac1a16fef828"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:17",
+  "sha256": "e138813aa5fef83af336b4863676a2b8d9f04a50cfcf1d0569f4918ad743d5f0",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/type/plains",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0052,
+    "grid": 1.5,
+    "magenta": 0.0
+  },
+  "job": "5581d87c00a2a1818b44cc08643403f603fcdf46dd56fdf2723d9049bf77dd60",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/type/snow from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/type/snow",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "baaec09bbee8e3a6f04e159fd05dac0184fc226204d17255c35216224fa43a3b",
+  "resource": "minecraft:entity/villager/type/snow",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/type/snow.json",
+      "ec24d9088c9f36d1d05ba9d4cf8990c49a8e7e6514138fab0d0ab7ec4a57a57a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/type/snow.json",
+      "8b5585ae40e23a75ca9b9873f80478922f1241c6296e1fca61b5007754dc3cac"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/type/snow.json",
+      "4fb3cccab747968738abc11f94ca75097f374d8981d0c716f9491eb416bbad08"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/type/snow.json",
+      "ebb542f38ac65ab5d2a02bd0291dbf51649084854dc93fbf745d1ffbad31ad71"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:21",
+  "sha256": "774653d5e501ed7c2ff4da6952eae5f9288816b0a43d24569ebcc4d07458b60a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/type/snow",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/villager/villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0013,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "job": "6109a61a673e5062d586b18bb7f70705a6a81acf5b982c3716e56ded17c93858",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/villager/profession/farmer from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/villager/profession/farmer",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "a5b0da9fdce876d646d861dfd4f76f1e3e66dc9ec8a6adab7081da8c0f1e7891",
+  "resource": "minecraft:entity/villager/profession/farmer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/villager/profession/farmer.json",
+      "71ca072807431211908155a3d3ea49b0e78ba109422f6d06a1d67dd3c2c5b5f5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/villager/profession/farmer.json",
+      "860e026550573217a63ce7e0e3ea5896fafad802a60bb3464510e637f61d3b3c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/villager/profession/farmer.json",
+      "1fe29eef6e811dabaf39051ca91bda7998a7c911104b59cf74b3581b9c8eb4c3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/villager/profession/farmer.json",
+      "c2cacade0d1971a5332a24069836cdc4273a9da82ac385485368b432f9d3652e"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:53",
+  "sha256": "77b333a43d9be592ff7200f5b28b8fb70846fdd86a84cbf19753c669df7f3b3e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/villager/profession/farmer",
+  "tint": false,
+  "wrap": false
+}

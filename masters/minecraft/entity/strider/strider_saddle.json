@@ -1,0 +1,81 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/strider/strider"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.0
+  },
+  "job": "6c30dfd40cc50e9d64fb357c1db319401819722762e131a9400499beb8f54417",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/strider/strider_saddle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/strider/strider_saddle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "c795ca1d131e30986396a497ec72732c26f8d80312672cef44a129824dd2f491",
+  "resource": "minecraft:entity/strider/strider_saddle",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/strider/strider_saddle.json",
+      "4f452b45cf3f6ce85701bc5b242ed1397927e6e8c666f614d51ecfa8178583fc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/strider/strider_saddle.json",
+      "dc0ce4d441a0dfdf613ab1b40e1182fe2bcb3500c05d14dde3cea4e86f0d08b2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/strider/strider_saddle.json",
+      "fd33b34213155ba1903ef67649cab7ad2d2fa49f954e6b78a1ef4a7afc7eb932"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/strider/strider_saddle.json",
+      "556297a63457eb8e89e2206bbaf6e836a687db529256f610ff87da41a1b2b578"
+    ]
+  ],
+  "saved": "2026-12-25T03:29:22",
+  "sha256": "2d3d5c8729d63d42c8392524a82fc9c1aba2623562e28c150860e4fcbde7637a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/strider/strider_saddle",
+  "tint": false,
+  "wrap": false
+}
