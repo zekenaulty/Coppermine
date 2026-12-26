@@ -129,17 +129,22 @@ def slots():
         "intid=drawerMenuSlot(ordinal);", "newDrawerSlot(ordinal,cell);moved.index=id;slots.set(id,moved);",
         "returntable!=null||!showingSides();", "returnlive()&&(table!=null||!showingSides());")
     source("ProjectTableEntity", "GRID=9,PAGE=27,")
-    for fragment in (
-        "newDisplaySlot(result,0,141,34,false)",
-        "i<9;i++)addPhysical(i,17+18*(i%3),16+18*(i/3))",
-        "i<PAGE;i++)addSlot(newDrawerSlot(i))",
-        "i<27;i++)addSlot(StationPlayerInventory.playerSlot(inv,9+i,8+18*(i%9),158+18*(i/9),()->playerInventory)",
-        "i<9;i++)addSlot(StationPlayerInventory.playerSlot(inv,i,8+18*i,216,()->playerInventory)",
-        "newDisplaySlot(ghosts,i,-10000,-10000,true)",
-        "i=PAGE;i<MAX_DRAWER;i++)addSlot(newDrawerSlot(i))",
-    ):
-        _, found, menu = menu.partition(fragment)
-        require(found, "Native slot order or geometry changed: " + fragment)
+    # These loops must be contiguous. Even an extra hidden slot shifts every later ID.
+    result = "addSlot(newDisplaySlot(result,0,141,34,false)"
+    before, found, rest = menu.partition(result)
+    require(found and "addSlot(" not in before, "Native slot 0 must be the result")
+    registrations = (
+        "for(inti=0;i<9;i++)addPhysical(i,17+18*(i%3),16+18*(i/3));",
+        "for(inti=0;i<PAGE;i++)addSlot(newDrawerSlot(i));",
+        "for(inti=0;i<27;i++)addSlot(StationPlayerInventory.playerSlot(inv,9+i,8+18*(i%9),158+18*(i/9),()->playerInventory));",
+        "for(inti=0;i<9;i++)addSlot(StationPlayerInventory.playerSlot(inv,i,8+18*i,216,()->playerInventory));",
+        "for(inti=0;i<9;i++)addSlot(newDisplaySlot(ghosts,i,-10000,-10000,true));",
+        "for(inti=PAGE;i<MAX_DRAWER;i++)addSlot(newDrawerSlot(i));",
+    )
+    _, found, rest = rest.partition("});")
+    for registration in registrations:
+        require(found and rest.startswith(registration), "Native slot order or geometry changed at " + registration)
+        rest = rest[len(registration):]
 
     def grid(x, y, cols, rows):
         return [Box(x + 18*c, y + 18*r, 16, 16) for r in range(rows) for c in range(cols)]
@@ -182,6 +187,7 @@ def sides(products):
     # sync() moves and resizes buttons after construction when the fifth role is available.
     x, y = numbers(screen, r"newMachineItemSidePanel<>\(leftPos\+(\d+),topPos\+(\d+),")
     source("client/MachineItemSidePanel",
+        "this(x,y,add,front,read,submit,options,available,true);", "this.compactChoices=compactChoices;",
         "compact=compactChoices&&displayed.size()==5;", ".bounds(x+(i%3)*54,y+11+(i/3)*17,52,15)",
         "b.setY(y+(compact?2:11)+(i/3)*(compact?15:17));b.setHeight(compact?13:15);",
         "columns=compact?3:4,row=index/columns,col=index%columns,n=Math.min(columns,displayed.size()-row*columns),cell=164/n;",
@@ -278,7 +284,15 @@ def check_navigation(table_width, table_height):
     width, gap, row = numbers(nav, r"WIDTH=(\d+),GAP=(\d+),ROW=(\d+)")
     tabs = numbers(nav, r"int\[\]widths=\{(\d+),(\d+),(\d+),(\d+),(\d+)\}")
     require(sum(tabs)+4 == 274, "Review header width and JEI exclusion area")
-    inventory = source("client/StationPlayerInventoryUi", ".bounds(cardX+25,cardY+100,cardWidth-27,17)")
+    inventory = source("client/StationPlayerInventoryUi", "cardX=left+layout.mainWidth()+4;",
+                       "cardY=top+layout.equipmentY();", ".bounds(cardX+25,cardY+100,cardWidth-27,17)")
+    equipment = source("StationPlayerInventory",
+                       "ARMOR={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};",
+                       'CURIO_KEYS={"back","belt","feet","charm"};')
+    armor = numbers(equipment, r"newSlot\(inventory,39-i,layout.mainWidth\(\)\+(\d+),layout.equipmentY\(\)\+(\d+)\+i\*18\)")
+    curio = numbers(equipment, r"intx=layout.mainWidth\(\)\+(\d+),y=layout.equipmentY\(\)\+(\d+)\+i\*18;")
+    hand = numbers(equipment, r"newSlot\(inventory,40,layout.mainWidth\(\)\+(\d+),layout.equipmentY\(\)\+(\d+)\)")
+    source("AdvancedRefineryMenu", "newStationPlayerInventory.Layout(186,12,142,200,92)")
     max_card, min_card = numbers(inventory, r"intWIDTH=(\d+),MIN_WIDTH=(\d+),")
     source("client/StationInventoryScreen", "width-212-4-StationPlayerInventoryUi.WIDTH+rail",
            "Math.max(rail,Math.min(anchor,width-imageWidth-right))")
@@ -307,9 +321,9 @@ def check_navigation(table_width, table_height):
             boxes = dict(rail=Box(x, y+16, width, 7*pitch), art=art, header=header,
                          sidebar=sidebar, footer=footer, station=Box(left, top, main_width, table_height),
                          insert=Box(card+25, top+192, card_width-27, 17))
-            for col in (6, 40):
-                for i in range(5 if col == 6 else 4):
-                    boxes[f"gear {col},{i}"] = Box(card+col, top+120+18*i, 16, 16)
+            for group, (dx, dy), rows in (("armor", armor, 4), ("curio", curio, 4), ("offhand", hand, 1)):
+                for i in range(rows):
+                    boxes[f"{group} {i}"] = Box(left+main_width+dx, top+92+dy+18*i, 16, 16)
             check_boxes((viewport, height), Box(0, 0, viewport, height), boxes)
 
 

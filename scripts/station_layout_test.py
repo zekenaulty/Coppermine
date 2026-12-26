@@ -88,12 +88,20 @@ class StationLayoutTests(unittest.TestCase):
         self.changed("client/FilterOverlay", "setVisible(true);", "setVisible(false);", "review layout")
         self.changed("client/FilterOverlay", "x + 136, y + 2", "x + 120, y + 2", "reset overlaps done")
         self.changed("client/FilterOverlay", "HEIGHT = 72", "HEIGHT = 73", "filter panel overlaps inventory header")
+        self.changed("client/MachineItemSidePanel", "submit,options,available,true",
+                     "submit,options,available,false", "review layout")
         self.changed("client/MachineItemSidePanel", "compact?32:45", "compact?29:45", "review layout")
         self.changed("client/StationNeighbourView", "x + 108, y + 41", "x + 100, y + 41", "fromBlock overlaps explore")
+
+    def test_offhand_under_insert(self):
+        self.changed("StationPlayerInventory", "inventory,40,layout.mainWidth()+10",
+                     "inventory,40,layout.mainWidth()+29", "insert overlaps offhand")
 
     def test_drawer_addressing(self):
         for before, after in (
             ("i<27; i++) addSlot(StationPlayerInventory", "i<26; i++) addSlot(StationPlayerInventory"),
+            ("i<9; i++) addSlot(new DisplaySlot(ghosts", "i<8; i++) addSlot(new DisplaySlot(ghosts"),
+            ("for (int i=PAGE; i<MAX_DRAWER;", "addSlot(new DrawerSlot(0)); for (int i=PAGE; i<MAX_DRAWER;"),
             ("EXTRA_DRAWER = 82", "EXTRA_DRAWER = 81"),
             ("!drawerCovered && installed()", "installed()"),
             ("cells[ordinal]=cell;", "cells[ordinal]=ordinal;"),
