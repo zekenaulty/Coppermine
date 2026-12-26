@@ -134,6 +134,7 @@ public final class BeltContent {
 
     static void write(ItemStack belt, CompoundTag data) {
         data.putInt("BeltFormat", FORMAT);
+        if (BeltWorkshop.hasTable(data)) data.putBoolean(BeltWorkshop.SOCKET, true);
         belt.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
         BeltWorkshop.externalChanged(belt,data);
     }
@@ -237,7 +238,10 @@ public final class BeltContent {
     static String install(ItemStack belt, ItemStack fitting) {
         var data = read(belt);
         int drawer = ProjectTableEntity.drawerUnits(fitting);
-        if (drawer > 0) {
+        if (fitting.is(FoldstoneContent.FITTING.get())) {
+            if (!belt.is(BELT.get()) || BeltWorkshop.hasSocket(data)) return null;
+            data.putBoolean(BeltWorkshop.SOCKET, true);
+        } else if (drawer > 0) {
             int next = pages(data) + drawer;
             if (next > ProjectTableEntity.maxPages()) return null;
             data.putInt("Pages", next);
@@ -282,7 +286,11 @@ public final class BeltContent {
                         &&(ProjectTableEntity.drawerUnits(fitting)>0||fitting.getItem() instanceof StorageMatrixItem)
                         ?BeltWorkshop.fit(belt,fitting,server):install(belt,fitting)!=null?1:0;
                 var name=fitting.getHoverName().getString(); // before consume: an emptied stack reads "Air" (#492)
-                if(used>0)fitting.consume(used,player);
+                if(used>0){
+                    var paid=fitting.copyWithCount(used);
+                    fitting.consume(used,player);
+                    BeltWorkshop.witness(server,paid);
+                }
                 Copperline.say(server,used>0?"Fitted "+name+" to your Work Belt."
                         :BeltWorkshop.refusal(belt,fitting,server));
             }
@@ -381,7 +389,10 @@ public final class BeltContent {
                 var data = read(stack);
                 lines.add(Component.literal(pages(data) * ProjectTableEntity.PAGE + " storage groups · "
                     + (tier(data) == 0 ? "no magnet" : RADII[tier(data)] + " block magnet")));
+                if (BeltWorkshop.hasSocket(data))
+                    lines.add(Component.translatableWithFallback("item.coppermine.work_belt.socket","Permanent workshop socket installed."));
                 lines.add(Component.literal("Hold offhand and crouch-use fittings on a Project Table or refinery."));
+                lines.add(Component.translatableWithFallback("item.coppermine.work_belt.sift","Use a mesh on flowing water with four cobblestone offhand."));
             }
         }
     }

@@ -98,6 +98,7 @@ public class Copperline {
         CompanionContent.register(modBus);
         FanModuleContent.register(modBus);
         RefinerContent.register(modBus);
+        FoldstoneContent.register(modBus);
         FirstLavaContent.register(modBus);
         SolarThermalContent.register(modBus);
         CompactReactorContent.register(modBus);

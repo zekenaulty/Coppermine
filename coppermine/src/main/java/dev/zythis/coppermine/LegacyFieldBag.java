@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 final class LegacyFieldBag extends BundleItem {
     /** These root keys belong to the destination belt, never to an unrelated bundle's metadata. */
     private static final List<String> BELT_KEYS = List.of("BeltFormat", "BeltId", "Pages", "Stock", "Depth",
-        "Magnet", "Pickup", "Tool", "FilterMode", "Filter", "BeltTable", "BeltRefinery", "BeltRunning");
+        "Magnet", "Pickup", "Tool", "FilterMode", "Filter", "BeltTable", "BeltRefinery", "BeltRunning", BeltWorkshop.SOCKET);
 
     LegacyFieldBag() {
         super(new Properties().stacksTo(1).component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY));
