@@ -1,0 +1,19 @@
+# Neutral Survival controls · #401
+
+Use these [operator instructions](../../../tools/mcbotty/player_trial.md) before giving a new player the directed brief. Keep this rehearsal, the source tree, diagnostics and prior issue discussions outside the player's context.
+
+## Rehearsal conditions
+
+- Adapter `651fe15e591bb8fa5405c9f302c2e0ad8a51f02d`. Packaged game `95e3356689b5fef595f97d31a6412683e4c77b29`, SHA-256 `396ee9dc5bbf5843e2571ae58d4bd4c7740aaec3d29d6dba2c19b3ebcef1c34c`, with its pack and mod locks. Patched MineClient Bridge `d825eb5e`, JAR SHA-256 `fe8f3b3a0a7a829c2b8c157d8f44b192c27be51660317b68f19770364e34aa6a`.
+- Private Linux QA client, process-local virtual input, Java 21, four CPUs, software rendering, 1180 × 812 at GUI scale 2. This was a new integrated Superflat world in the incident pilot's disposable client, after leaving the other world. Recording was off. The integrated operator retained command permissions. Reserve an independent unprivileged login and new client for the directed trial.
+- Synthetic setup only. Seed 401263, Peaceful, fixed clear day, no spawning or command feedback. Clear the starting kit and belt. Prepare a smooth stone platform at Y −61 from (11,12) to (29,34) in X/Z, with yellow and blue pillars at (20,31) and (23,31). Face south at (20.5,−60,20.5) in Survival with two dirt, eight oak planks and four sticks. Wait for setup messages to clear. After setup all inputs below used the numbered player interface. Only the evaluator inspected the independent state checks.
+
+## Observations
+
+- A twelve-degree turn and its inverse moved the yellow pillar off center and back. Forward travel moved the map readout from Z 20 to 23. Requesting the same numbered movement again returned the original receipt and left the journal unchanged. Cancelling a held sneak produced an interrupted receipt and a verified release.
+- The first jump's still frame missed the airborne interval. Stop and check release before continuing with a new host in the same neutral world. An evaluator sampling height on the repeat saw Y −60, −58.75, −60 and another rise before settling. One request can span two jumps. Treat holds as approximate, especially under load.
+- Select slot 1, aim down 38 degrees, place one dirt, mine it and walk over the drop. The inventory returned to 2/8/4. Hover the planks, pick up eight and drag with the right button into two empty cells. Start the drag inside the first cell and move two pixels inside that cell before crossing to the next. Return the remaining six and shift-click them. Reopening showed seven plus one planks, two dirt, four sticks and an empty cursor.
+- R over the sticks showed two crafting recipes. Escape, hover, U showed uses. Page Down advanced from the first page to the second and Shift + Page Down changed Crafting to Fuel. The ingredient arrow changed 1/25 to 2/25. Patched press inside the visible JEI search box followed by `text stick` showed the word and narrowed the list to 1/1. Escape twice returned to play. The quest hotkey and a click on the wheat icon opened First harvest.
+- After 37 numbered requests on the second host, Finish returned a receipt with no next step. The operator's Save and Quit click timed out. Without a second click the client reached Title and the saved generator and seed matched. Release and close succeeded. The bridge's secondary shutdown hook timed out. The listener refused connections and the marked private client was removed.
+
+The [qualification record](https://github.com/zekenaulty/Coppermine/issues/401#issuecomment-8084601962) supersedes the blanket JEI search warning for these versions and this click path. The stock bridge mouse click and other modded text fields remain unqualified. Do not infer that a player can see a result from a successful input response alone.

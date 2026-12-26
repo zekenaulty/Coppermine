@@ -20,7 +20,8 @@ MENU = {"escape", "r", "u", "backspace", "tab", "page-up", "page-down", "space",
         "left", "right", "up", "down"}
 CONTAINER = "net.minecraft.client.gui.screens.inventory."
 INVENTORY = CONTAINER + "InventoryScreen"
-SCREENS = {INVENTORY, CONTAINER + "CraftingScreen", CONTAINER + "ContainerScreen", CONTAINER + "FurnaceScreen",
+BOOK = CONTAINER + "BookViewScreen"
+SCREENS = {INVENTORY, BOOK, CONTAINER + "CraftingScreen", CONTAINER + "ContainerScreen", CONTAINER + "FurnaceScreen",
            "mezz.jei.gui.recipes.RecipesGui", "dev.ftb.mods.ftblibrary.ui.ScreenWrapper"}
 SCREENS.update("dev.zythis.coppermine.client." + name + "Screen" for name in
                ("TieredStorage", "ProjectTable", "OmniFunction", "OmniMaintenance", "Station", "Kiln", "Belt"))
@@ -139,6 +140,10 @@ class Trial(ui.Session):
     def dispatch(self, args, window):
         action, *params = args
         gui = self.view_at_start[0].get("class")
+        if gui == BOOK:
+            # Page with the keyboard. A click on written text can invoke a link or command.
+            require(action in ("see", "bookmark", "finish", "wait") or
+                    (action == "key" and len(params) == 1 and params[0] in ("escape", "page-up", "page-down")))
         if action in ("see", "bookmark", "finish") and not params:
             self.done = action == "finish"
         elif action == "wait" and len(params) == 1:

@@ -7,7 +7,7 @@ by the game and the world keeps ticking between actions.
   look RIGHT DOWN                 relative degrees (-180..180, -90..90)
   key NAME                        inventory, quests, 1..9, swap, drop, drop-stack,
                                   attack, use, sneak+use. Movement keys below
-                                  (including jump) are two-tick taps.
+                                  (including jump) can overshoot under load.
   hold KEYS TICKS                 join with +, e.g. forward+jump, sneak+use
                                   forward/back/left/right/sneak/sprint/jump/attack/use
   hover X Y | shift-hover X Y     PNG pixels from the top left
@@ -17,6 +17,7 @@ by the game and the world keeps ticking between actions.
   key NAME                        in menus: escape, r, u, 1..9, backspace, tab,
                                   page-up/down, shift+page-up/down, arrows
                                   (left/right/up/down), space, equal, minus
+  key NAME                        in a written book: page-up/down, escape
   text WORDS                      inventory search only, after clicking a field.
                                   May miss the search box. Check the frame.
 

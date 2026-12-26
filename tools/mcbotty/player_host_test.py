@@ -40,6 +40,19 @@ class PlayerControls(unittest.TestCase):
         return [(path, body) for (method, path, *params), _ in self.trial.bridge.call.call_args_list
                 if method == "POST" and path != "/control/release-all" for body in params]
 
+    def test_written_book_is_read_only(self):
+        self.status["screen"] = {"class": host.BOOK}
+        t = self.trial
+        t.handle(["2", "see"])
+        for step, action in enumerate(("click left 100 100", "text run", "key space", "key shift+page-up"), 3):
+            result = t.handle([str(step), *action.split()])
+            self.assertIn("unsupported", result["result"])
+        self.assertFalse(self.sent())
+        for step, key in enumerate(("page-down", "page-up", "escape"), 7):
+            t.handle([str(step), "key", key])
+        self.assertEqual([args["key"] for _, args in self.sent()],
+                         ["key.keyboard.page.down", "key.keyboard.page.up", "key.keyboard.escape"])
+
     def test_no_unrestricted_routes_or_hidden_results(self):
         probes = ["command list", "state", "key f3", "key escape", "key slash", "hold use+t 2",
                   "key chat", "hold forward 81", "look nan 0", "text name", "frame ../x"]
