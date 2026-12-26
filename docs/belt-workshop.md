@@ -8,13 +8,15 @@ The selector shows the held tool, its selected mode and condition, and its avail
 
 While a Work Belt is worn in its Curios belt slot, the inventory key (**E**) opens the belt instead of the player inventory. If a Project Table is fitted to the belt, **E** opens its **Workbench**. Otherwise it opens the belt's **Supplies**. A belt held only offhand, for fitting, leaves **E** alone. Creative mode keeps its item tabs.
 
-The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt above** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
+The lower **Inventory / Belt** tabs and **Worn gear** card keep carried items, armor, offhand equipment and Curios available directly on the storage, crafting and refinery screens. The hotbar stays visible. When a worn belt's own supplies are already displayed above, the lower section stays on player inventory and says **Belt ↑** instead of showing the same storage twice. Equipment, refinery controls and other views without those upper supplies retain the lower Belt tab. A separate worn belt remains available when the open workshop belongs to a held belt or placed station.
 
 Belt cells answer clicks the same way on every screen (#536). With an empty cursor, left-click takes a stack and right-click takes half of one, rounded up. With a stack on the cursor, right-click stores one. **Shift-click** sends a stack to the other storage you can see. From belt supplies shown above, that is your inventory. From the lower **Belt** tab, it is the station, because your inventory is hidden behind the tab. If the station can't use the item, nothing moves.
 
 Closing the screen returns belt items still on your cursor to the belt they came from (#542). Anything the belt has no room for goes to your inventory. Items you picked up anywhere else go to your inventory, as in Minecraft.
 
 Some screens have no lower Belt tab: a golem's own page, the companion's page, Orders, Production and Reserves. A belt opened from your hand also can't show its own supplies on Engines or Fluids, and the lower tab has no Find or filters. These are new features rather than faults, so they were left out of #536.
+
+With an empty cursor, choose **To Belt** beside **Sort** on the lower **Inventory** tab. It puts what fits from the 27 main inventory slots into your **worn** Work Belt, even when a different belt or a placed machine is open. Matching stacks fill first across all pages. A search filter only changes the view. Items that don't fit stay in their original slots. Packed workers need an individual deposit. The nine hotbar slots, selected item, gear and crafting grid stay put.
 
 Pick up a stack and click **+ Belt** beside the offhand slot. It searches every page, merges matching items first and leaves any excess on the cursor. The target is the open belt, or your worn belt at a placed station. If you open a held belt and select the lower **Belt** tab, the target switches to your worn belt.
 
@@ -97,15 +99,24 @@ The earlier reward-delivery consistency fix is included in **The Copperline 0.36
 
 ## Fit a Project Table
 
-Open **Equipment** at a Project Table. Choose **Placed item**, put the Work Belt in the equipment slot and an actual Project Table item in the material slot, then take the result. Or choose **Equipped item**, select the worn belt, add the Project Table to Material and click **Apply**. Both paths install the table and pay for it. The ordinary table can perform this fitting before a Toolmaking Module is available.
+Keep one Project Table placed and make a **spare** to carry. A bare belt, its small crafting grid and its ordinary storage upgrades work before you add a workshop. A Barrel Drawer is optional for this job. See the [materials for each start](audits/foldstone-270.md#routes-by-start-and-profile).
 
-Opening the fitted belt now goes directly to **Workbench**, with the native Project Table crafting grid, recipe pinning and supplies interface. Its drawer is the belt's existing stock: gathering, maintenance, manual transfers and crafting use one inventory. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
+1. [Rinse four cobblestone with a mesh](refinery-meshes.md#your-first-foldstone-grain). Combine one Foldstone Grain, one andesite and one iron nugget in your 2×2 grid to make a **Stabilized Foldstone Fitting**.
+2. Open **Equipment** at the placed Project Table. Choose **Placed item**, put your Work Belt on the left and the fitting in Material, then take the belt from the result slot. This uses one fitting and installs the permanent workshop socket.
+3. Put the belt back on the left, put the spare Project Table in Material and take the result. The spare becomes your workbench. No Toolmaking Module is needed.
+4. Wear the belt and press **E** to open its **Workbench**. You can also use the belt while holding it.
+
+For either installation you can select your worn belt under **Equipped item**, add the part and click **Apply**. Another option is to hold the belt offhand and crouch-use each part on the placed table, fitting first.
+
+A belt with a workshop from an older world already has its socket. You can use a gifted fitting or belt immediately. To make your own discovery, try a mesh in flowing water.
+
+The Workbench has the Project Table crafting grid, recipe pinning and supplies. Gathering, maintenance, manual transfers and crafting use the same belt drawer. A separate Supplies screen is no longer needed for that same stock. The grid and pinned recipe remain with the belt when the screen closes or the world reloads.
 
 The installed table contributes its own base storage page where room remains. At the 243-group limit, its intrinsic base page can overlap existing space; an additional paid Barrel Drawer is never silently discarded. Combining two filled inventories must fit all of their items within the supported capacity, or the fitting is refused without payment.
 
 ## Fit a refinery through Toolmaking
 
-Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
+You can fit a refinery directly after [installing the socket](#fit-a-project-table) or upgrade the table already on your belt. Both routes use the same permanent socket. Install a **Toolmaking Module on the station performing the work**, then select the belt and put an **Advanced Refinery** in Material. A plain station shows the missing-module requirement. The server checks the gate again when the result is taken or Apply is clicked.
 
 Installing a refinery preserves the belt's fitted workbench, grid, pin, supplies and upgrades. When promoting an existing workbench, the donor refinery must have an empty, unconfigured workbench of its own. Two conflicting workshop configurations are refused rather than replacing one of them.
 

@@ -2,7 +2,7 @@
 
 python scenarios/belt_store_all.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
 Start it at the title screen, or in any world (it saves and quits first). It makes a Creative Superflat world (seed
-482), fits a Project Table and a Barrel Drawer to an off-hand Work Belt at a placed table, swaps the belt to the main
+482), fits a workshop socket, Project Table and Barrel Drawer to an off-hand Work Belt at a placed table, swaps the belt to the main
 hand and uses it, which opens the belt's workbench. Then, in survival:
   single        Ctrl+Shift-click one oak log stack: only that stack is stored (#132's shortcut, unchanged)
   double        Ctrl+Shift+double-click another oak log stack: every oak log stack is stored, the stone stays
@@ -73,12 +73,13 @@ def store_click(session, menu_index, clicks):
 
 def fit_belt(session, report):
     for command in ("gamemode survival", "clear @s", "item replace entity @s weapon.offhand with coppermine:work_belt",
-                    "item replace entity @s hotbar.0 with coppermine:project_table",
-                    "item replace entity @s hotbar.1 with coppermine:barrel_drawer", AIM):
+                    "item replace entity @s hotbar.0 with coppermine:foldstone_fitting",
+                    "item replace entity @s hotbar.1 with coppermine:project_table",
+                    "item replace entity @s hotbar.2 with coppermine:barrel_drawer", AIM):
         session.act("fit", "command", command)
         time.sleep(0.3)
     mark = session.chat_mark()
-    for slot in (1, 2):
+    for slot in (1, 2, 3):
         session.act("fit", "key", f"key.hotbar.{slot}", "click")
         time.sleep(0.3)
         session.act("fit", "key", "key.sneak", "down")

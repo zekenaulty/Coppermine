@@ -13,8 +13,11 @@ run one after the other unless wrapped in together(), which runs them at once an
 import threading
 import time
 from pathlib import Path
+from urllib.error import URLError
 
 import mcbotty
+
+BRIDGE_INTERRUPTION = (TimeoutError, ConnectionError, URLError)
 
 
 class NoDrag(SystemExit):
@@ -174,12 +177,17 @@ class Session:
             if modifier:
                 self.act(step, "raw-key", modifier, "up")
 
-    def wait_for(self, step, test, timeout=300):
+    def wait_for(self, step, test, timeout=300, *, retry_transport=False):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
-            status = self.status()
-            if test(status):
-                return status
+            try:
+                status = self.status()
+            except BRIDGE_INTERRUPTION:
+                if not retry_transport:
+                    raise
+            else:
+                if test(status):
+                    return status
             time.sleep(1)
         raise SystemExit(f"{self.name} {step}: timed out after {timeout}s")
 
@@ -195,24 +203,38 @@ class Session:
         world types (Superflat, Debug) on the World Type button. A pack with custom world
         generation shows an experimental-settings notice before the world opens; accept it.
         """
-        self.wait_for("title", lambda s: (s["screen"].get("class") or "").endswith("TitleScreen"))
-        self.click("world", "Singleplayer")
+        def transition(label, arrived, timeout=300):
+            # Building a world list or preparing registries can block the render
+            # thread beyond the bridge reply window. Never click a second time.
+            try:
+                self.click("world", label)
+            except BRIDGE_INTERRUPTION:
+                pass  # The POST may have succeeded. Retry only read-only status requests.
+            except SystemExit as error:
+                if not str(error).startswith("world: mouse "):
+                    raise
+            return self.wait_for("world", arrived, timeout=timeout, retry_transport=True)
+
+        def screen(status):
+            return (status.get("screen") or {}).get("class") or ""
+
+        def entered(status):
+            return status.get("in_world") and not status["screen"].get("present")
+
+        self.wait_for("title", lambda s: screen(s).endswith("TitleScreen"))
         # With saves present, Singleplayer opens the world list first.
-        self.wait_for("world", lambda s: (s["screen"].get("class") or "").endswith(("CreateWorldScreen", "SelectWorldScreen")))
-        if self.screen_class().endswith("SelectWorldScreen"):
-            self.click("world", "Create New World")
-            self.wait_for("world", lambda s: (s["screen"].get("class") or "").endswith("CreateWorldScreen"))
+        opened = transition("Singleplayer", lambda s: screen(s).endswith(("CreateWorldScreen", "SelectWorldScreen")))
+        if screen(opened).endswith("SelectWorldScreen"):
+            transition("Create New World", lambda s: screen(s).endswith("CreateWorldScreen"))
         self.cycle_until("world", "Game Mode:", "Game Mode: Creative")
         self.cycle_until("world", "Allow Commands:", "Allow Commands: ON")
         self.click_tab("world", 1, 3)
         self.cycle_until("world", "World Type:", f"World Type: {world_type}", modifier="key.keyboard.left.alt")
         self.click("world", "Seed for the world generator")
         self.act("world", "text", seed)
-        self.click("world", "Create New World")
-        time.sleep(2)
-        if self.screen_class().endswith("ConfirmScreen"):
-            self.click("world", "Yes")
-        self.wait_for("world", lambda s: s.get("in_world") and not s["screen"].get("present"), timeout=600)
+        opened = transition("Create New World", lambda s: screen(s).endswith("ConfirmScreen") or entered(s), 600)
+        if screen(opened).endswith("ConfirmScreen"):
+            transition("Yes", entered, 600)
 
     def chat_mark(self):
         """A place in the client's log; chat_since(mark) returns the chat lines written after it."""

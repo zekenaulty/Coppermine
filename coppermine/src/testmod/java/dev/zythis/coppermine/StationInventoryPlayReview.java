@@ -90,7 +90,10 @@ public final class StationInventoryPlayReview {
                 BeltContent.install(belt,new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
                 var data=BeltContent.read(belt);data.putInt("Depth",2048);data.putInt("Magnet",3);BeltContent.write(belt,data);
             }
-            if(scenario.equals("table")||scenario.equals("refinery"))BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player);
+            if(scenario.equals("table")||scenario.equals("refinery")){
+                BeltWorkshopGameTests.socket(belt);
+                BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),player);
+            }
             if(scenario.equals("refinery")) {
                 BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),player);
                 BeltWorkshop.fit(belt,new ItemStack(ToolmakingContent.MODULE.get()),player);

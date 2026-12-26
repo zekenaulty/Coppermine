@@ -573,6 +573,12 @@ def glance(key, q, payouts, data, profile, earlier=frozenset()):
     return lines + ["", ""]
 
 
+def glance_index(chapters):
+    """Stable keys for the client panel. FTB supplies all profile-dependent text, counts and reward state."""
+    return dump({stable_id("quest/" + c["id"] + "." + q["id"]): q["glance"].get("lesson", "")
+                 for c in chapters for q in c["quests"] if q.get("glance")})
+
+
 def lesson_fixture(chapters):
     """Which card teaches which Project Table lesson, for the GameTest that checks it against the game's own table."""
     cards = {}
@@ -652,6 +658,10 @@ def compile_book(chapters, data=RES, schema=None, packs=(), shop=None, profile="
                 entry["hide_details_until_startable"] = True
             if q.get("optional"):
                 entry["optional"] = True
+            if q.get("hidden"):
+                need(q.get("optional") and all(t["type"] == "advancement" for t in q["tasks"]),
+                     f"{k}: hidden discoveries must be optional and use only advancement tasks")
+                entry["invisible"] = True
             lang[f"quest.{q_id}.title"] = q["title"]
             if "subtitle" in q:
                 lang[f"quest.{q_id}.quest_subtitle"] = q["subtitle"]
@@ -789,8 +799,9 @@ def reward_inventory(chapters, bundles):
             rows += [f"## {chapter['title']}", "",
                      "| Card | ID | Requires | Reward | Easy | Normal | Expert | Extreme | Claimed |",
                      "| --- | --- | --- | --- | --- | --- | --- | --- | --- |", *table, ""]
-    rows += ["## Cards with no reward", "",
-             f"{len(quiet)} cards guide or record progress without a claimable reward:", ""]
+    rows += ["## Cards with no claimable reward", "",
+             f"These {len(quiet)} cards guide or record progress. Some activities pay the player directly. "
+             "For example, Ada sends four copper nuggets on the player's first personal Foldstone find.", ""]
     rows += [f"- {name}" for name in quiet]
     return ("\n".join(rows) + "\n").encode()
 
@@ -852,11 +863,14 @@ def main():
                     archive.writestr(zipfile.ZipInfo(folder + "/" + path), content, compress_type=zipfile.ZIP_DEFLATED)
             archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/journal.json"), dump(journal),
                              compress_type=zipfile.ZIP_DEFLATED)
+            archive.writestr(zipfile.ZipInfo("data/coppermine/copperline/glances.json"), glance_index(chapters),
+                             compress_type=zipfile.ZIP_DEFLATED)
         print(f"Compiled author resources into {args.file}")
         return
     outputs = {bundle_dir(args.out, profile) / rel: data
                for profile, (files, _) in bundles.items() for rel, data in files.items()}
     outputs[args.journal] = dump(journal)
+    outputs[args.journal.with_name("glances.json")] = glance_index(chapters)
     outputs[INVENTORY] = reward_inventory(chapters, bundles)
     outputs[LESSONS] = lesson_fixture(chapters)
     shop_file = args.resources / "coppermine/copperline/shop.json"

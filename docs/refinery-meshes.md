@@ -6,7 +6,7 @@
 
 1. Craft a Fiber Mesh with sticks in the four corners and wheat or string in the four edge squares. Stand beside the spring with the mesh in your main hand and at least four ordinary cobblestone between your offhand and equipped Work Belt. Offhand cobble is used first; the belt supplies any shortfall. A belt carried in your backpack does not supply the mesh. No Omni link, magnet, or pickup setting is required, and an incomplete handful consumes nothing. Aim into horizontal flowing water and right-click. Each handful spends four cobble and returns at least one andesite and one iron nugget; [Quarry Mastery](skill-trees.md) can add materials to these hand-sifting rewards and their bonus finds. The mesh is reusable. Allow two seconds between handfuls. Putting the mesh away lets you build with the offhand cobble again.
 2. Eight handfuls supply the minerals for four andesite alloy. The alloy supplies the shafts, casing and crank for a first Create Millstone. Mill cobble for sand, sand for gravel, and gravel for iron fines. Switch to a water wheel to leave the site running while you build.
-3. Weigh nine iron fines together after operating the Millstone. Claim the first pair of Crushing Wheels in **The Assay Office**. Crush gravel for copper and zinc, using the ordinary rolls before you file their drawing. The Fiber Mesh you wove by hand later fits the Quarry Refinery.
+3. Weigh nine iron fines together after operating the Millstone. On Easy and Normal, claim the first pair of Crushing Wheels in **The Assay Office**. On Expert and Extreme, [build the pair](audits/prewheel-redstone-432.md) in Mechanical Crafters. Crush gravel for copper and zinc, using the ordinary rolls before you file their drawing. The Fiber Mesh you wove by hand later fits the Quarry Refinery.
 4. At the Project Table, use two Millstones, one empty Paired Roll Crusher, one chute and one andesite casing. Start the refinery at 32 RPM on one standard compact water mill. A hopper or chute above feeds cobble. A hopper or chute below takes products.
 
 ## Every mesh works by hand
@@ -16,6 +16,14 @@ The same physical mesh works in your main hand, in the Quarry Refinery, and in a
 For hand sifting, aim into horizontally flowing water and use the mesh with **four ordinary cobblestone, sand, or gravel**. The offhand selects the material; an equipped Work Belt supplies any shortfall of that same material. Three sand in your offhand cannot spend gravel from the belt. Without a selected offhand feed, the belt tries cobblestone, then sand, then gravel, choosing the first material with at least four blocks. A belt in an ordinary backpack does not supply the assay.
 
 A complete handful is checked before anything is spent. Every paid rinse consumes exactly four matching blocks and rolls the selected recipe once. Meshes remain reusable. All tiers share the same two-second cooldown, so changing meshes does not start another rinse early. Mining practice, pockets, and Quarry Mastery still apply; the yields below describe the recipe before those skill bonuses. Rewards use the normal belt-first delivery route.
+
+### Your first Foldstone Grain
+
+Use any mesh to rinse four matching blocks in flowing water in Survival. Your first successful hand rinse delivers one **Foldstone Grain** in addition to the ordinary products. Start with cobblestone and you also have the andesite and iron nugget for the [permanent workshop socket](belt-workshop.md#fit-a-project-table). If you also plan to make the Millstone, reserve one extra handful for the fitting.
+
+Leave room in your backpack or equipped belt. If the grain cannot fit, you keep the feed. Your find reveals **Two threads, one grain** in The Quarry Works. Ada sends four copper nuggets automatically. If the parcel will not fit, make room and it will retry. Each teammate can earn a parcel by making their own find. A gift, powered screen or team claim leaves your personal discovery available.
+
+**For another grain**, crouch while rinsing four cobblestone. You still get the regular cobble products. Sand and gravel can yield your first grain. Use cobblestone for repeats. A player who sifted before Foldstone was introduced can make the discovery on their next hand rinse.
 
 ### Choose the feed
 

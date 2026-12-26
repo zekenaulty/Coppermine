@@ -7,13 +7,17 @@ description: Verifies a Copperline change and reports the evidence. GitHub Actio
 
 A headless run proves server-side behaviour: transactions, recipes, saves, quests and blocked paths. It can't show you screens, models, controls or how something feels. Report those as unverified, or hand them to [copperline-playtest](../copperline-playtest/SKILL.md).
 
+Use the [balancing guidance](../../../AGENTS.md#balance-recipes-and-machines) to choose profile baselines and live measurements for recipes, machines and progression.
+
+For generator checks, client-only inputs, uncovered suites and release rehearsal see [the verification map](../../../docs/capabilities/verification.md) and [upgrade checklist](../../../docs/capabilities/README.md#rehearse-a-minecraft-and-neoforge-upgrade).
+
 ## CI runs the tests
 
 This is owner policy, set on issue #262 (December 18, 2026):
 
 - **GitHub Actions is the default place to run automated tests.** That covers the unit, regression and NeoForge GameTests.
 - **Don't run the test suites locally as a matter of routine.** Push an isolated branch, open the pull request, and use the CI result and job logs. Fix failures and rerun them remotely.
-- **A local automated run needs an explicit reason or owner approval.** Valid reasons include CI being down, or a harness CI can't run, such as the Underworks studio trial. State the reason on the pull request.
+- **Focused isolated checks** follow the [standard engineering authorization](../../../AGENTS.md#standard-engineering-authorization). Keep automated suites in CI by default. For a local GameTest run or another local suite, give a reason or cite owner approval. Valid reasons include CI being down, or a harness CI can't run, such as the Underworks studio trial. State the reason on the pull request.
 - **Local graphical playtesting is a separate thing** and stays local; see [copperline-playtest](../copperline-playtest/SKILL.md).
 
 [`.github/workflows/copperline-gametest.yml`](../../../.github/workflows/copperline-gametest.yml) runs the full GameTest suite on Temurin 21 on Ubuntu for every pull request and every push to main. It takes about five minutes.
@@ -60,7 +64,7 @@ Check the current workflow before a local Python run. It includes skill, work-le
 
 ## An approved local GameTest run
 
-Only with a stated reason or owner approval, as above.
+Record the reason for running GameTests locally, whether focused or full, or cite the owner's approval. A stated reason is sufficient.
 
 - **Focused:** add `runGameTestServer -PgameTests=word,word` to the compile command's flags. It keeps only tests whose lowercased method name or batch name contains one of the words. Class names don't count, so `shotgun` misses tests named `pelletsLand…`. Check the `Running test batch '…' (N tests)` lines: a filter that matches nothing runs nothing, and that is not a pass. The filter lives in `coppermine/src/testmixin/java/dev/zythis/coppermine/testmixin/GameTestServerMixin.java`.
 - **Full:** `runGameTestServer` with no filter.

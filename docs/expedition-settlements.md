@@ -16,11 +16,15 @@ Cottages, trades, stables, animal pens, farms and village greens are drawn from 
 * **Relay Archive.** The reading hall has a stair to the stacks above, a glazed clerestory and a lower passage behind the catalogues.
 * **Lost Foundry.** The cold furnaces fill the direct approach. Follow the service passage across the grated slag channel to the raised vault.
 
-Each ruin has one survey vault in its final room. Use the seal to wake its guards. On Easy and Normal a vindicator and a pillager defend the cache. Hard adds a second vindicator. The seal tells you how many are left. Defeated guards stay down while you retreat, resupply or invite a friend. Use the seal again after securing the room to uncover a barrel of expedition supplies. The contents can include emeralds, metalworking supplies and food. With Lootr installed, as in the Coppermine pack, the barrel holds a separate share for each player who opens it. Without Lootr there is one shared barrel, and an emptied barrel stays empty.
+Read the warning at the entrance. Crossing the marked threshold starts the first of two guardian waves. Follow the clues at the valves, buttons or draft lever. The [room mechanism](dungeon-world.md#the-three-mechanisms) must be solved and the first wave defeated before the second wave arrives. Defeated guards stay down while you retreat, resupply or invite a friend.
+
+When the bars open, use the seal in the last room to uncover a barrel of expedition supplies. The contents can include emeralds, metalworking supplies and food. With Lootr installed, as in the Coppermine pack, the barrel holds a separate share for each player who opens it. Without Lootr there is one shared barrel, and an emptied barrel stays empty.
+
+Older seals without a room mechanism still wake guards when used. On Easy and Normal a vindicator and a pillager defend those caches. Hard adds a second vindicator.
 
 Each ruin also has three loot chests along the way: a workroom chest of Create parts and copper, a gallery chest of food, fuel and raw materials, and a hidden cache of rarer parts with a guaranteed bottle of experience. The fitter's workshop has a chest of spare parts. Lootr gives every player their own contents from each of these chests. Lootr also handles the chests in vanilla houses. Barrels in the industry sites are job sites and work stock, so they are not loot.
 
-On Peaceful, hold a compass in either hand and use the seal to read it and open the cache. The encounter is confined to the vault. Ordinary travel and village life retain the home world's usual spawning rules.
+On Peaceful, solve the room mechanism and look for the high lamp above the cache. When it lights, use a compass on the iron bars below it. A regular compass, a Survey Compass or an Omni-Tool in fitted Survey Compass mode works. The bars open without mining or spending your compass. Use the seal to reveal the barrel, then open the barrel for your share. Older seals without a mechanism still take a compass directly. Ordinary travel and village life retain the home world's usual spawning rules.
 
 ## Template authoring
 

@@ -22,7 +22,8 @@ immediately invest all their previously earned, unallocated practice.
 
 Mining, Harvesting, Building, Combat, Swordsmanship, Marksmanship, and Defense use their own persisted `Marks`
 totals. Exploration derives its earned budget from **four skill XP per different charted chunk** plus
-**sixteen per discovered site**. Visiting the same atlas location again does not mint another award.
+**sixteen per discovered site**. Revisits pay nothing. The Hub’s claimed teaching area is excluded at every
+height. Travel beyond it and at the same coordinates in a home world still counts. Existing balances stay intact.
 Golem experience and the experience inside individual equipment remain separate; golems spend their own
 practice on their own copy of the trees (see [Golems and the skill trees](#golems-and-the-skill-trees)). Spending Defense XP
 never removes the experience, visual stage, or fitting slots of your armor.
@@ -401,7 +402,7 @@ A golem's craft rolls the bench dividend your own craft at a Project Table rolls
 - **Its own talents.** It buys Workshop Insight, Workshop Reserve and Workshop Mastery with its own Building practice.
 - **Where the gift goes.** It lands in the workstation's drawer, or storage in reach when the drawer is full. A gift with no room is held as yours is: its next craft's roll is a sure find.
 
-A golem earns no Minecraft XP from dividends. Its Building practice comes from all its Building disciplines, including mixing and pressing, so its rank can rise faster than yours would from the same crafts. The server setting `golems.craftDividends`, in the world's `serverconfig/coppermine-server.toml`, turns golem dividends off. These deviations are open for review on #259.
+A golem earns no Minecraft XP from dividends. Its Building practice comes from all its Building disciplines, including mixing and pressing, so its rank can rise faster than yours would from the same crafts. The server setting `golems.craftDividends`, in the world's `serverconfig/coppermine-server.toml`, turns golem dividends off. The owner [accepted these reward rules](https://github.com/zekenaulty/Coppermine/issues/259#issuecomment-7858024956).
 
 ### Player rewards golems don't earn
 
@@ -421,7 +422,7 @@ every player reward, and whether golems earn it:
 | Crafting dividends | Golem crafts | See [golem bench dividends](#golem-bench-dividends) |
 | Placement dividends (Builder's Eye) | None | Golems don't place blocks |
 | Workshop upgrade dividends (fitting a Project Table, Cobble Crucible, Integrated Kiln or refinery module) | None | Golems don't fit upgrades |
-| Hand-crank practice and its dividends | None | Golems don't turn hand cranks |
+| Hand-crank practice | None | [Companions can turn Hand Cranks](companion.md#hand-crank-work). Only your own turns train Building. Neither earns dividends. |
 | Milestone dividends | None | Golems earn no advancements |
 | Village commissions and job rewards | None | A village pays the player who did the job |
 | Minecraft XP from pockets, finds and dividends | None | A golem's practice is its own skill XP; it never earns Minecraft XP |

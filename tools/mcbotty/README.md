@@ -5,14 +5,14 @@ McBotty lets an agent look at Coppermine in a real Minecraft client without taki
 The first run was a blind before/after test of #454. McBotty identified the fixed build without knowing which was which, and found a bug on the way (#459). See `docs/evidence/worldedit-452-first-corner/`.
 
 ## Rules
-- **Ask first.** Launching a client on the owner's desktop still needs the owner's OK (AGENTS.md).
+- Follow the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) and the [playtest procedure](../../.agents/skills/copperline-playtest/SKILL.md#safety-first). Running on the owner's desktop still requires separate approval.
 - **Disposable folders only.** McBotty runs in `runs/qa-client-<name>`, and its two-player server in `runs/qa-server-<name>`.
   - It never uses `runs/coppermine-client` or `runs/coppermine-server`, where Play Coppermine keeps played worlds, or the shared install.
   - `prepare` and `prepare-server` delete only folders that carry its own `.mcbotty-disposable` marker.
 - **Virtual input is always on.** `launch` sets `MINECLIENT_BRIDGE_ISOLATED_INPUT=true`, so keys and clicks stay inside the client process. Nothing reaches the real keyboard or mouse, and the window can sit behind other work.
 - **Loopback only.** The CLI refuses a bridge host other than loopback. The QA server is offline-mode, so it listens on 127.0.0.1 only, and `rcon.py` refuses a server that doesn't.
 - **Secrets stay secret.** The bridge token (in each client's `config/mineclient-bridge.token`) and the QA server's RCON password (random, in its `server.properties`) are read from their folders for each request and never printed or logged. Never paste them anywhere.
-- **No new EULA acceptance.** `prepare-server` copies the operator's already accepted `eula.txt`, as `scripts/check_demo_export.py` does. It never writes `eula=true` itself.
+- **No new EULA acceptance.** `prepare-server` copies the operator's already accepted `eula.txt`, as `scripts/check_demo_export.py` does. It never writes `eula=true` itself. If the file is missing, use the operator’s explicit acceptance for this setup to create a local record. With no such acceptance, ask the operator. Never accept on their behalf.
 - **Judge blind.** For before/after claims, write the verdict before opening the label mapping. `blind.py unseal` refuses until a verdict file exists.
 
 ## Files
@@ -131,7 +131,7 @@ McBotty also runs without a display or a graphics card (#520, #521):
 - **Display:** start `Xvfb :77 -screen 0 1280x720x24 +extension GLX`, then launch with `DISPLAY=:77 LIBGL_ALWAYS_SOFTWARE=1`. One client reaches the title screen in about a minute on four cores.
 - **Bridge build:** if Maven Central answers 429 to a shared cloud address, build the same pinned source with this checkout's ModDevGradle and NeoForge versions, and add `https://maven.neoforged.net/releases` as an unfiltered repository.
 - **Limits:** the renderer is Mesa's llvmpipe at OpenGL 4.5. Judge pictures there, never frame rates.
-- **A QA server:** `prepare-server` still needs the operator's accepted `eula.txt`. A fresh container has none, so ask the owner for one rather than writing it. Check free memory with `free -g` before adding a server (2G) beside a client (4G).
+- **A QA server:** `prepare-server` still needs the operator's accepted `eula.txt`. For a fresh container see [Rules](#rules). Check free memory with `free -g` before adding a server (2G) beside a client (4G).
 
 ## Two players
 Multiplayer checks need two clients and a server. Singleplayer's Open to LAN doesn't work here: the integrated server checks each joining player with Mojang's session server, and the development clients have no real account. So the two clients meet on a local dedicated server instead: offline mode, loopback only, started from the same staged jar by `runServer`. Nothing extra is downloaded.

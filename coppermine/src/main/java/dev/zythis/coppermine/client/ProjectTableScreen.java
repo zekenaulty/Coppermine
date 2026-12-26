@@ -532,7 +532,9 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
         if(menu.missingMastery()!=0 && hoveredSlot==menu.getSlot(0)){
             var reasons=new java.util.ArrayList<Component>();
             for(var m:IntegrationPlan.Mastery.values())if(m.in(menu.missingMastery()))reasons.add(m.description());
-            var transferProblem=IntegrationPlan.transferProblem(menu.missingMastery());
+            var parts=new ArrayList<ItemStack>(9);
+            for(int i=0;i<9;i++)parts.add(menu.isPinned()?menu.pattern(i):menu.getSlot(GRID_START+i).getItem());
+            var transferProblem=IntegrationPlan.transferProblem(menu.missingMastery(),parts);
             if(transferProblem!=null)reasons.add(transferProblem);
             g.renderComponentTooltip(font,reasons,mouseX,mouseY);
         }

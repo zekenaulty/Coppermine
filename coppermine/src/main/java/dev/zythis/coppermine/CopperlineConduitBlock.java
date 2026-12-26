@@ -73,7 +73,11 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
     }
 
     @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder context) {
-        return ConduitFacade.drops(CableCover.drops(super.getDrops(state, context), context), context);
+        var drops = new java.util.ArrayList<>(ConduitFacade.drops(CableCover.drops(super.getDrops(state, context), context), context));
+        if (context.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                instanceof CopperlineConduitEntity be)
+            for (var fitting : be.fittings.values()) drops.add(fitting.part());
+        return drops;
     }
 
     /** A Cover Tool cover makes the conduit a full block. The shape therefore reads the block entity. */
@@ -206,7 +210,10 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
                 boolean conduit = otherState.getBlock() instanceof CopperlineConduitBlock;
                 boolean insert = false, extract = false, energy = false;
                 if (self != null && !conduit && level instanceof Level real) {
-                    for (var item : self.routes(ConduitDomain.ITEM, dir)) if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, item.target) != null) {
+                    if (self.fitted(dir)) {
+                        insert = self.nozzle(dir);
+                        extract = !insert;
+                    } else for (var item : self.routes(ConduitDomain.ITEM, dir)) if (item.active() && real.getCapability(Capabilities.ItemHandler.BLOCK, otherPos, item.target) != null) {
                         insert |= item.insert;
                         extract |= item.extract;
                     }

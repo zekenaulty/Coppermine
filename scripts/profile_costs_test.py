@@ -15,6 +15,55 @@ class ProfileCostTest(unittest.TestCase):
         report = costs.REPORT.read_text(encoding="utf-8")
         self.assertTrue(report.endswith(costs.tables(self.orders)), "Review and regenerate profile cost tables")
 
+    def test_first_fitting_and_workshop_stay_within_the_peaceful_budget(self):
+        """#270. Apply each pack to the same first rinse, then pay for a belt and one or two tables."""
+        data = costs.ROOT / "coppermine/src/main/resources/data"
+        base = dict(costs.authored(data))
+        for profile in costs.PROFILES:
+            recipes = base | dict(costs.overrides(data, profile))
+            with self.subTest(profile=profile):
+                def pay(path, kind="minecraft:crafting_shapeless"):
+                    raw = recipes["coppermine:" + path]
+                    self.assertEqual(raw["type"], kind, path)
+                    step = costs.step(raw)
+                    need = Counter(step.need)
+                    self.assertFalse(need - stock, f"{path} still needs {need - stock}")
+                    stock.subtract(need)
+                    stock.update(step.make)
+
+                stock = Counter({"minecraft:stick": 4, "minecraft:string": 4})
+                pay("fiber_mesh", "minecraft:crafting_shaped")
+                self.assertEqual(stock, Counter({"coppermine:fiber_mesh": 1}))
+
+                stock = Counter({"minecraft:stick": 4, "minecraft:wheat": 4, "minecraft:cobblestone": 4})
+                pay("fiber_mesh_from_straw", "minecraft:crafting_shaped")
+                sift = "sifting/fiber_mesh_from_cobblestone"
+                self.assertEqual(recipes["coppermine:" + sift]["mesh"], "coppermine:fiber_mesh")
+                self.assertEqual(stock["coppermine:fiber_mesh"], 1)
+                pay(sift, "coppermine:refinery_sifting")
+                # The hand-sift hook supplies the grain. Ignore chance drops and Ada's copper.
+                stock["coppermine:foldstone_grain"] += 1
+                pay("foldstone_fitting")
+                self.assertEqual(stock, Counter({"coppermine:fiber_mesh": 1, "coppermine:foldstone_fitting": 1}))
+
+                # Default and The Last Siding can get flax from leaves. A homestead already has seed.
+                stock = Counter({"minecraft:wheat_seeds": 1, "#minecraft:leaves": 1})
+                pay("sort_flax_seeds")
+                self.assertEqual(stock, Counter({"coppermine:flax_seeds": 1}))
+                stock = Counter({"coppermine:flax_fibre": 10, "minecraft:dried_kelp": 2, "minecraft:copper_ingot": 3})
+                pay("spin_flax")
+                for _ in range(2):
+                    pay("uncured_leather_from_flax")
+                    pay("smelting/cured_leather", "minecraft:smelting")
+                pay("work_belt", "minecraft:crafting_shaped")
+                self.assertEqual(stock, Counter({"coppermine:work_belt": 1, "minecraft:string": 1}))
+                for tables in (1, 2):
+                    stock.update({"minecraft:oak_planks": 2, "minecraft:crafting_table": 1,
+                                  "minecraft:barrel": 1, "minecraft:copper_ingot": 1})
+                    pay("project_table", "minecraft:crafting_shaped")
+                    self.assertEqual(stock, Counter({"coppermine:work_belt": 1, "minecraft:string": 1,
+                                                     "coppermine:project_table": tables}))
+
     def test_part_tooltips_name_every_machine_that_uses_them(self):
         """#391: each part's active-mode line names the kinds of machine whose recipe takes it in that mode."""
         kinds = {

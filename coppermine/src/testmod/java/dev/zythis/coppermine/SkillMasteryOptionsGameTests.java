@@ -257,6 +257,8 @@ public final class SkillMasteryOptionsGameTests {
                 player.gameMode.useItem(player, player.serverLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
                 h.assertTrue(player.getInventory().countItem(Items.ANDESITE) == 2 && player.getOffhandItem().getCount() == 4
                     && MiningSkill.marks(player) == marks + 2, "focused guaranteed sift yield failed or changed four-cobble payment");
+                h.assertTrue(player.getInventory().countItem(FoldstoneContent.GRAIN.get()) == 1,
+                    "streamcraft should multiply the guaranteed andesite without multiplying the discovery");
                 int andesite = player.getInventory().countItem(Items.ANDESITE);
                 player.gameMode.useItem(player, player.serverLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND);
                 h.assertTrue(player.getOffhandItem().getCount() == 4 && MiningSkill.marks(player) == marks + 2

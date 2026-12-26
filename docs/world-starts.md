@@ -115,7 +115,7 @@ This layout is generated for **new Stone Block starts and newly founded Stone ho
 
 ## Dirt on demand
 
-1. **Hammer stone into gravel, then sand.** The Stone Hammer (seven cobblestone and two sticks) breaks stone and cobblestone into gravel, and gravel into sand. Mine the Cobbleforge with it.
+1. **Hammer stone into gravel, then sand.** The Stone Hammer (five cobblestone and two sticks) breaks stone and cobblestone into gravel, and gravel into sand. Mine the Cobbleforge with it.
 2. **Compost for bone meal.** Feed spare seeds, wheat, saplings or kelp to a composter.
 3. **Craft loam.** Two gravel, two sand and one bone meal make **four dirt**.
 

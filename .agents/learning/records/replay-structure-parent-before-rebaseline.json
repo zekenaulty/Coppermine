@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "replay-structure-parent-before-rebaseline",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-26",
+  "title": "Check the historical parent before changing a structure digest",
+  "trigger": "Village Studio, Astra revision, Underworks library, NBT drift or receipt failure after a namespace or version change",
+  "guidance": "Separate the saved design and its original parent from the current generated payload. Compare gzip bytes, decompressed NBT and decoded IDs separately. In the 0.41.0 audit the old parent satisfied all eight Astra receipts, while the current parent stopped at the first workshop. Pilot Street checks decompressed inputs. Underworks reproduced all eight shipped rooms despite obsolete manifest hashes. Preserve receipts and published identities while reviewing changed cells, entities and references. A new model request would erase the control.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "scripts/village_astra.py#L96-L100",
+      "revision": "fc7c0a3786d5832afe7140482720e0cbd153d6a0"
+    },
+    {
+      "kind": "source_review",
+      "reference": "scripts/village_studio.py#L329-L335",
+      "revision": "fc7c0a3786d5832afe7140482720e0cbd153d6a0"
+    },
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/605",
+      "revision": "fc7c0a3786d5832afe7140482720e0cbd153d6a0",
+      "note": "Compared the current parent with 68d31b803f7d89f21439dd004be78c7447443988. The latter passed the offline second pass and preserved the protected cells of 40 structures."
+    }
+  ],
+  "recheck": "Reproduce against the pinned input when changing compiler versions, namespaces, serialization, receipt rules or the room catalog. A deliberate migration needs new target evidence alongside the originals.",
+  "tags": [
+    "village",
+    "astra",
+    "underworks",
+    "nbt",
+    "upgrade",
+    "digest",
+    "regeneration"
+  ]
+}
