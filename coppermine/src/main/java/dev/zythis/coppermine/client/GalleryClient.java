@@ -17,6 +17,18 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 final class GalleryClient {
     private GalleryClient() {}
 
+    @SubscribeEvent static void exit(RenderGuiEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || !FoldGallery.inside(mc.player) || mc.options.hideGui) return;
+        var g = event.getGuiGraphics();
+        // Keep this clear of the chat invitation, the crosshair and the action bar.
+        g.fill(5, 5, 127, 31, 0xbe161318);
+        g.fill(5, 5, 7, 18, 0xffce7444);
+        g.fill(7, 18, 9, 31, 0xffffd28b);
+        g.drawString(mc.font, "Either light to leave", 13, 9, 0xffffdfae);
+        g.drawString(mc.font, "/coppermine unfold", 13, 20, 0xfff5f3ea);
+    }
+
     // The seam reveals no contents or permissions. The server checks both clicks.
     @SubscribeEvent static void seam(RenderGuiEvent.Post event) {
         var mc = Minecraft.getInstance();

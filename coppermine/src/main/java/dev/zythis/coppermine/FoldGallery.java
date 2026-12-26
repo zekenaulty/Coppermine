@@ -94,7 +94,7 @@ public final class FoldGallery {
         p.sendSystemMessage(Component.literal("Two short marks don't quite meet. ")
                 .append(Component.literal("[Step inside]").withStyle(style -> style.withColor(ChatFormatting.GOLD)
                         .withUnderlined(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/coppermine fold"))))
-                .append(" Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."));
+                .append(" Read only, 90 s. Exit at either light."));
     }
 
     private static boolean accept(ServerPlayer player) {
@@ -157,7 +157,7 @@ public final class FoldGallery {
             if (!inside(p)) p.getPersistentData().remove(RETURN);
             return fail(p, "The crossing was interrupted.");
         }
-        p.sendSystemMessage(Component.literal("The two marks are twenty paces apart. Walk through either light to leave, or /coppermine unfold."));
+        p.sendSystemMessage(Component.literal("Two threads a finger apart outside. Twenty paces here."));
         return true;
     }
 
@@ -264,8 +264,7 @@ public final class FoldGallery {
             return;
         }
         int remaining = (visit.expires() - now) / 20;
-        if (now % 20 == 0) p.displayClientMessage(Component.literal("Gallery  ·  " + remaining
-                + " s  ·  Follow the light or /coppermine unfold").withStyle(ChatFormatting.GOLD), true);
+        if (remaining <= 15 && now % 20 == 0) p.displayClientMessage(Component.literal("Returning in " + remaining + " s").withStyle(ChatFormatting.GOLD), true);
     }
 
     @SubscribeEvent static void tick(ServerTickEvent.Post event) {
