@@ -72,6 +72,8 @@ Read the selected file's opening instructions for arguments and initial state. T
 
 | Scenario | Setup and measured result |
 |---|---|
+| [scenarios/fold_gallery.py](scenarios/fold_gallery.py) · #478 | Use a running disposable superflat server and client with a new evidence directory. Check entry, invitations, protection and return. Pass a second client with `--bravo` for the pair exercise. Follow the script for the two restart phases. |
+| [scenarios/fold_gallery_stock.py](scenarios/fold_gallery_stock.py) · #478 | Same setup with `--digest BUILD`. Compare the gallery views against stock, including gravel and the solo hopper or pair case. Use `--phase walk` for the lit exits. The gravel fixture can leave Ada enabled for this QA player. |
 | [scenarios/foldstone_fitting.py](scenarios/foldstone_fitting.py) · #270 | Start at title in a fresh disposable instance with the bridge patches, 1280×720, GUI scale 2. Check the rinse, JEI transfer, equipment and rejoin. The fixture supplies stock and tools. |
 | [scenarios/expert_hub.py](scenarios/expert_hub.py) · #446 | On Linux follow the [two-run procedure](expert_hub.md). Compare fresh Expert admission, Ocean stock and return after restart with two private receipts. [Pilot limits](../../docs/evidence/expert-hub-446/README.md) distinguish phased evidence from unattended replay. |
 | [scenarios/incident_basin.py](scenarios/incident_basin.py) · #402 | Start at title with no saves or incidents. Compare recording off and on at a prepared press. Use `--inspect` offline on a synthetic case. Keep all raw incidents private. [Observed counts and limits](../../docs/evidence/incident-basin-402/README.md). |
