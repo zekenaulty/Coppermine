@@ -218,10 +218,10 @@ public final class WorkshopRequestScreen extends StationInventoryScreen<Workshop
         if (rows.size() > ROWS) {
             int track = ROWS * ROW_H, thumb = Math.max(8, track * ROWS / rows.size());
             int at = (track - thumb) * scroll / Math.max(1, rows.size() - ROWS);
-            g.fill(leftPos + 228, topPos + LIST_Y, leftPos + 230, topPos + LIST_Y + track, 0x33fff0d3);
-            g.fill(leftPos + 228, topPos + LIST_Y + at, leftPos + 230, topPos + LIST_Y + at + thumb, StationUi.COPPER);
+            StationUi.scrollTrack(g, leftPos + 227, topPos + LIST_Y, 4, track, false);
+            StationUi.scrollThumb(g, leftPos + 228, topPos + LIST_Y + at, 2, thumb, true, false, false);
         }
-        g.fill(leftPos + 8, topPos + 129, leftPos + 228, topPos + 130, 0x55fff0d3);
+        StationUi.rule(g, leftPos + 8, topPos + 129, 220, 1);
         for (var slot : menu.slots)
             if (slot.isActive() && !isStationInventorySlot(slot)) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
         renderStationInventory(g);
