@@ -20,6 +20,8 @@ description: Builds or changes Underworks dungeon content. Covers the dungeon di
 | **Survey vault ruins** | `lost_foundry`, `relay_archive` and `tide_pump` in the `expedition/v1/dungeons` pool, placed in the home worlds. | [docs/expedition-settlements.md](../../../docs/expedition-settlements.md) |
 | **Monster arena** | Personal wave arenas. A separate system that shares some protection code. | [docs/monster-arena.md](../../../docs/monster-arena.md) |
 
+See [Tide Pump from geometry to claim](../../../docs/capabilities/encounters.md#walk-tide-pump-from-source-to-reward) for the difference between circuit proof, a reachable interaction and a payout.
+
 ## Change a standard court
 
 1. **Edit in the Proving Ground.** Use `/coppermine qa dungeons` to reach the wing, then edit with the Schematic Table and ledger beside the court. Follow [Review an Underworks court](../../../docs/proving-ground.md#review-an-underworks-court).
@@ -34,11 +36,11 @@ Use `python`, or `py -3.13` with `scripts/underworks/requirements.txt` installed
 python scripts/dungeon_studio.py build docs/dungeon-studio/last-shift-bellworks.json --out .local/rooms/new-folder
 ```
 
-- **Offline build.** Building the shipped design reproduces the Bellworks room with digest `0c506725`. The build writes `preview.html`, `room.nbt`, `encounter.json`, `checks.json` and a review ZIP. The output folder must be new.
+- **Offline build.** At the [#605 baseline](../../../docs/capabilities/encounters.md#reproduce-offline), the current namespace produced Bellworks digest `fe45433b`. The earlier `0c506725` predates the rename. The build writes `preview.html`, `room.nbt`, `encounter.json`, `checks.json` and a review ZIP. The output folder must be new.
 - **Native trial.** Run `.\gradlew.bat --offline --console=plain -Pcoppermine -PcopperTests -I gradle/dungeon-studio.gradle "-PstudioPack=<zip>" runGameTestServer`, then look for the `studio_draft` batch. CI can't run this harness, so it is a valid reason for a local GameTest run under the [copperline-verify](../copperline-verify/SKILL.md) policy. Say so on the pull request.
 - **Human or other-model authors.** Use `dungeon_studio.py prompt` and an offline build of their reply.
 - **Paid requests.** `dungeon_studio.py generate` and `dungeon_library.py generate` call the paid Responses API. Ask the owner first, use one request, and read the receipt before retrying.
-- **Library.** `python scripts/dungeon_library.py check` verifies the checked-in manifest; on `main` it reports 8 reproducible structures. `admit` and `publish` add a batch. Batches are append-only, so never rewrite a published one.
+- **Library.** Run `python scripts/dungeon_library.py check`. If it fails, [compare rebuilt bytes and historical IDs separately](../../../docs/capabilities/encounters.md#library-migration-evidence). Preserve append-only order and saved identities. Keep `admit` and `publish` out of verification. They can change the checkout or attempt a merge.
 
 ## Rules
 
