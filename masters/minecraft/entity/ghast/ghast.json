@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.27,
+    "magenta": 0.0
+  },
+  "job": "fb5533b275e63296511b78c9c7949ccdecd9bd3bfa8d9f4ceaa6f0019546998a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/ghast/ghast from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/ghast/ghast",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "dc7fa537a6685f46db9c9d6ea132953e80129e9defc6d2b76b58bbea4dac3d15",
+  "resource": "minecraft:entity/ghast/ghast",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/ghast/ghast.json",
+      "d26fe33dff143717ee874e0ef0558483bed0b036c7c13662ceec624886612b9c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/ghast/ghast.json",
+      "8c49c38af5311942048b494a8707d080961b54419f22106a600bd6fb8a5353f8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/ghast/ghast.json",
+      "fe537c5502246c696b29a9962f2ae62fbe4116f9a60311010992ecb5d8171598"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/ghast/ghast.json",
+      "324db7b4cba7468ee20a2dff7a68a17d13e2ded622af0443c25d537a02a35146"
+    ]
+  ],
+  "saved": "2026-12-25T02:34:24",
+  "sha256": "81a2651a00f5a7a2d8f74b168d06385e2d6f42d111db5e6453b26f307e896690",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/ghast/ghast",
+  "tint": false,
+  "wrap": false
+}

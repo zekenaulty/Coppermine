@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0147,
+    "face": {
+      "head": [
+        0.594,
+        0.876,
+        2,
+        0
+      ]
+    },
+    "grid": 1.33,
+    "magenta": 0.0
+  },
+  "job": "c72baf893707419b47eb8fc07d35bce56cd4f5ac64fcfedd5762434894455fc9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/fish/salmon from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/fish/salmon",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "374f9f91913ebe2a310e73bb1abc8802eb98e3e87db2f3a306861ef7803a9725",
+  "resource": "minecraft:entity/fish/salmon",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/fish/salmon.json",
+      "93b7525cabc0dd08da1530932740e532cd38f5cfba10551c5bd1dd0d3adb8594"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/fish/salmon.json",
+      "a3681edb5c90d91c00bbe5d18f74c346df8d41f303b2e9fbaf1136a8f476fa71"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/fish/salmon.json",
+      "f9ac08e4450d59a80cc8c80307cfbd5649234bc2ceb20f612ce8a047693c6602"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/fish/salmon.json",
+      "12f5064145ce1cfaebac6512a38b4c2263d28f1eb03ba05c0a060212244dc680"
+    ]
+  ],
+  "saved": "2026-12-25T02:30:17",
+  "sha256": "e5e2a6be453d1a23f8559fc192e215fd3d68d9cf6a014df2d56ec5fca912a6e9",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/fish/salmon",
+  "tint": false,
+  "wrap": false
+}

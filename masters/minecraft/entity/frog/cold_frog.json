@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0013,
+    "face": {
+      "head": [
+        0.0,
+        0.0,
+        -3,
+        -2
+      ]
+    },
+    "grid": 1.62,
+    "magenta": 0.0
+  },
+  "job": "156b15b90ac12615957e88a13294d9d18c7fe235daf543f7a002e831734d73f7",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/frog/cold_frog from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/frog/cold_frog",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "010174081e9d4cbfffc9b325b80e578dc552ef73215f38adfde5c9bef801a191",
+  "resource": "minecraft:entity/frog/cold_frog",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/frog/cold_frog.json",
+      "6a74f3c763f9f62774a54ec198fa563c7d201dbab54ec6f0d73321294f9de5ea"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/frog/cold_frog.json",
+      "8154319525aa7f5e23155a097d7be267c226f5ed26854d6e5f0c01b60ccf293f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/frog/cold_frog.json",
+      "235dd3c85173f77f7f69555d12764b397405fba1cf2809f62ec1ba9aa61d1fb2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/frog/cold_frog.json",
+      "895b753d15b9297455c3e22c3cdb5cadbb12c0d3913ec90e4c62a48c0883f4b2"
+    ]
+  ],
+  "saved": "2026-12-25T02:32:35",
+  "sha256": "470877506d92f734c385bd39666e206640a462c1b1650ab876e0896c6396be69",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/frog/cold_frog",
+  "tint": false,
+  "wrap": false
+}

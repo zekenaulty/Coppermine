@@ -1,0 +1,74 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "magenta": 0.6163
+  },
+  "job": "dc533b319e62e705f687b60697524f9ae4fc9dc310387457605d15f50349ae5f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/enderdragon/dragon_eyes from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/enderdragon/dragon_eyes",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "4b27e17521f183f5e5e70114e66433910a2e69269a636e46e18edeef59379f07",
+  "resource": "minecraft:entity/enderdragon/dragon_eyes",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/enderdragon/dragon_eyes.json",
+      "4bf5fbffb1c433bdaf6d86723b10acce59737aea4a0372aa1f132e838e13d510"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/enderdragon/dragon_eyes.json",
+      "966385951f41dc2d01ffeff28f7027e2d2e4ba0b865709c3b43866c283f725cd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/enderdragon/dragon_eyes.json",
+      "b8f2a31d6fc9e22ea29f2233c47ab34837f73433eae962b655d6eed6a51124f7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/enderdragon/dragon_eyes.json",
+      "9dbefb7fd69fb1e430bc03981c6de9e2cd331765ae5d7a84151b902307efffe0"
+    ]
+  ],
+  "saved": "2026-12-25T02:27:59",
+  "sha256": "80fbf10bbdf791e656120d86d1dac3848116ace367ea62dc717963127d0632ac",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/enderdragon/dragon_eyes",
+  "tint": false,
+  "wrap": false
+}

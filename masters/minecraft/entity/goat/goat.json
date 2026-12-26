@@ -1,0 +1,94 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "face": {
+      "head + head 2": [
+        0.502,
+        0.533,
+        2,
+        0
+      ],
+      "head 3": [
+        0.0,
+        0.0,
+        -3,
+        -2
+      ]
+    },
+    "grid": 1.63,
+    "magenta": 0.0
+  },
+  "job": "eba8c14f101ed4513b8a60fc818d839ac4737dbd291108af8dcf188d9a62f4f2",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/goat/goat from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/goat/goat",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "26b019d363372f8bd3884e77fa0beed26b87399b2531a1db824d2326b5526750",
+  "resource": "minecraft:entity/goat/goat",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/bone.json",
+      "0fecea32195e8761337ace73dae71f3bafd00385133932f777bf739257af517d"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/goat/goat.json",
+      "ce9e9f39acf46b3efd5e14aced29ad0ea1519f1267d8a73abbf26d6125178aa4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/goat/goat.json",
+      "5724e04f6bf38acf8501428718d83f1c0431cbe10e5d36e54558e6961da42c76"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/goat/goat.json",
+      "93f3e34f8dcf808b53c36e58a6901c15be237a8f9cf0b69f2725554fdf53cfed"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/goat/goat.json",
+      "529f5eac1cc13ed763ee9060a0be67d2b468ccf4ddb42afcc00178f3686935b2"
+    ]
+  ],
+  "saved": "2026-12-25T02:34:42",
+  "sha256": "d7d20b2496eca9546b4fc2b4c989627ba6fb46ad244605e305544d53397cd23b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/goat/goat",
+  "tint": false,
+  "wrap": false
+}

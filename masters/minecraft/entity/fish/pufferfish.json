@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0009,
+    "grid": 1.73,
+    "magenta": 0.0
+  },
+  "job": "dffe5746fc8f2615e91924238a20e381119321024d3ea3765704cabab1f8b4a2",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/fish/pufferfish from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/fish/pufferfish",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "18b0ea84523f6071335b0b00405d9c66f6e0bdca8e495340403395108c06cb23",
+  "resource": "minecraft:entity/fish/pufferfish",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/fish/pufferfish.json",
+      "915941d9c13e6199794ae86dc8361ab25438d24fd0b592dbe81604584d0b1c82"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/fish/pufferfish.json",
+      "e93a0e43056b716778234efe4fb7383482d57c895bf1a786e24a3545dd0196d9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/fish/pufferfish.json",
+      "e6d8cc4b82372c06b0e6d7fd60bd86fa6047ae1fe022fbb08559e07de891c7d3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/fish/pufferfish.json",
+      "a76b73685ac450b06a16985e3bca9fa7d95f4796ec60b053d7e4bfaa3b3a4768"
+    ]
+  ],
+  "saved": "2026-12-25T02:29:51",
+  "sha256": "ee3fee163beca720a8dbfe01906242295c200b04fcf8ecae9fc5edec92a29b58",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/fish/pufferfish",
+  "tint": false,
+  "wrap": false
+}

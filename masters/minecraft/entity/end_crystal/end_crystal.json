@@ -1,0 +1,79 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0102,
+    "magenta": 0.0058
+  },
+  "job": "3cad635d6af9a92fa5dab105c52ea1b4dbf34e9a0567e3647f8f985d4b2d8402",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/end_crystal/end_crystal from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/end_crystal/end_crystal",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "035727da0a452bd64c63655cd483952709200e6e6f12bacd74cd3468b87c7cf5",
+  "resource": "minecraft:entity/end_crystal/end_crystal",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/end_crystal/end_crystal.json",
+      "bcdf0c0fe3bc8c1c45c45e0ca8b143d9abf00529b0f136999f2193f4f9d43b2e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/end_crystal/end_crystal.json",
+      "512c4cefe72ef10bc66d599cae27e149430abf1e18bf92d72a05d784accf2e3d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/end_crystal/end_crystal.json",
+      "5b090cb1942c0a7649782e622e3aee8e2e44af8817676ac2cfb6e89c6de9548a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/end_crystal/end_crystal.json",
+      "f934a2d82035d8598f35118f2f26c6f1412bfe5687201023f9a1c7a75a7f4416"
+    ]
+  ],
+  "saved": "2026-12-25T03:43:02",
+  "sha256": "cf2493a99d1669a7e8dbe37411d9d27f9c1297754afb64bca29d64362a25e5c1",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/end_crystal/end_crystal",
+  "tint": false,
+  "wrap": false
+}

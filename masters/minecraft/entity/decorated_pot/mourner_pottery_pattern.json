@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 4.66,
+    "magenta": 0.0001
+  },
+  "job": "5bdef942ee441e09f18e7735758408747d4ab919a4282e7d5795df656773b2b9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/mourner_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/mourner_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "c9b11f5713d8b284a3ccf193320ae539eb268cb130eeb508ebcede36dfe5fb57",
+  "resource": "minecraft:entity/decorated_pot/mourner_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/mourner_pottery_pattern.json",
+      "9b416b0dd5639266ca04fc18a5f8f891049d3af4db1d2c4335eb745013e6e9fe"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/mourner_pottery_pattern.json",
+      "d1c73617950ae0864a2b25c4e46ffd87eba177e6423a38039e1ba1870fa759aa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/mourner_pottery_pattern.json",
+      "303367accac214885c0fdcabb88318ef376bdf0a887a840cf82a70482868b995"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/mourner_pottery_pattern.json",
+      "f34ad89baca40bb549bc71402cd29053bc7f414418c1a0fd191fae0fe5c070b0"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:52",
+  "sha256": "c6e7d7a12fdb09638a90464fd7da24f202f2309f0c2966e2f060d402acc5fb24",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/mourner_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

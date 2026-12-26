@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 6.6,
+    "magenta": 0.0
+  },
+  "job": "d3dd8787742889d76a23f79466ae4906291d4a146b395fb9a25d3b042f4121eb",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/sheaf_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "81807a593bfc5d27da9fd70b53a41530fde234107d9bfbe5c5d9b6c2ba8850c7",
+  "resource": "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/sheaf_pottery_pattern.json",
+      "fcc2b69a49de4aab4af729ff9ac4c7d6bd68bcd9af97bd6db4f8b56899e4c99c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/sheaf_pottery_pattern.json",
+      "7f9d10b3662b815a86a1015cedffea7649e257c6751f96291e13fe55d3605392"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/sheaf_pottery_pattern.json",
+      "a0c1aea19e0987fff50d8de431cf933f64b7cfcc0a5167f6d482de4799998c06"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/sheaf_pottery_pattern.json",
+      "0adc27cce93d1c75f8fea1baeab821feaae6826efa4b85b5b8840b46eafc11e4"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:58",
+  "sha256": "da27c5c7c614a2f50cf4e397d76d02b4552e981ea54a44358daace28d4d58801",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/sheaf_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

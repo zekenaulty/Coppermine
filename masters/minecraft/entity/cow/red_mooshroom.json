@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "job": "c92311b6f2bb04ac92cee22073b39d0d73fee6c2b54f1f7f0f777e1c628bff2e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/cow/red_mooshroom from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/cow/red_mooshroom",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "c5cf04bef18e80562f7903b6cda2644aade9950ee8b7c00bc09c4d8732fc5054",
+  "resource": "minecraft:entity/cow/red_mooshroom",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/cow/red_mooshroom.json",
+      "876be2ee264f9423aecda5814a7b8f391f628b17f37adf465ac84bc57fd6edbb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/cow/red_mooshroom.json",
+      "5260b0a3c5888f79fe0ddd86cc40c0ee58457a847d77ed414c03b8e6acc6ca00"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/cow/red_mooshroom.json",
+      "b42ab6bcc6b08f6a041175dd48163836de49aa1e16fda68ef375a7f1ed654472"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/cow/red_mooshroom.json",
+      "1a7d1de10eecf907bb927b8c20a421d50259c4c78fd1747ee202c64998f5f76a"
+    ]
+  ],
+  "saved": "2026-12-24T01:09:14",
+  "sha256": "ea7605c109b766944c877fdc987d9a8c22c5647bc8c34e40e0053a9786f15c59",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/cow/red_mooshroom",
+  "tint": false,
+  "wrap": false
+}

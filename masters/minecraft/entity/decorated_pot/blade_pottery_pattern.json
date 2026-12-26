@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.21,
+    "magenta": 0.0
+  },
+  "job": "ba37679c1de551432967c9bb5eea65ff2d8c715e377d6b7d9cc0e87e6afc3b36",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/blade_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/blade_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "c46f4856c9b306d9adcbaf9c00c0dea21836fb621e933ed7a08661bf6c79289e",
+  "resource": "minecraft:entity/decorated_pot/blade_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/blade_pottery_pattern.json",
+      "4d2cc4aea062c45a394380c065c7ad5ce7ba97c6d597705a876447cfb4c8abda"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/blade_pottery_pattern.json",
+      "ce61aa9e035a01431db00bbb946b1ead32e12389a8438e8e22e2dfea37c95fd8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/blade_pottery_pattern.json",
+      "bfb16d4d7c579572dfc739cfbdf63f8e3c78245864dab9ae80eaafd1841658d6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/blade_pottery_pattern.json",
+      "7d0a68bca9168d95a5983a3cc60a2985135e65ec4901b813c7bf8836ea84d16a"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:33",
+  "sha256": "6c5add3e815ae76290bf260cd7af54d33d3d1ccbe1d4421faf04656a95984533",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/blade_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

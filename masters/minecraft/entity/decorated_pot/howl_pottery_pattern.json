@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.76,
+    "magenta": 0.0
+  },
+  "job": "9ef63a5a99ec5ca2545f9e7710d82a8da871b1909932ce7d8d71ed7a74c453ab",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/howl_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/howl_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "82828d338b05f7c3a90e9929eb98bbe9e944ec82904a98b644654bd37ee79355",
+  "resource": "minecraft:entity/decorated_pot/howl_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/howl_pottery_pattern.json",
+      "6601975f1be354cca78d363a7488465d01d01f00c8cb9b9c04dab4fb355cab57"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/howl_pottery_pattern.json",
+      "2e7087110113bf2e70b574b86bbeb8a29c0ca98fc91204975b82e9343f6c1dd7"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/howl_pottery_pattern.json",
+      "b0a3daeed7eb179be3d105f2b80290f33070e0af9df77c503f57ebfaea9e0900"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/howl_pottery_pattern.json",
+      "69e2f02c43bf0cdcca3321610a23fa82e50d3e489428e5f4142ff95b76dba016"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:50",
+  "sha256": "9a45cf87986d170cd6d506050795874302f5fd81ebad5bc544743d3cc18d197f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/howl_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/enderman/enderman"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 7.32,
+    "magenta": 0.3662
+  },
+  "job": "acb2dac2d93d2558fdb94fa3ecc91202f17d30a03a4fcd2a71c15965eabf80db",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/enderman/enderman_eyes from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/enderman/enderman_eyes",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "7652f85b00d3b726e40b550aea7811281cb7b9faf8239c6e13c485e6448b486d",
+  "resource": "minecraft:entity/enderman/enderman_eyes",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/creatures.monsters.json",
+      "800daf232129ff5f33ca00380ecc0e2222d1944b793eb13d2c1d7da796fda0c7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/enderman/enderman_eyes.json",
+      "1f6d3fa97933a7bdf322e1b7bcfd34146f75e709f42d01279fa8671d40dbf8e7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/enderman/enderman_eyes.json",
+      "65a3b0ea70ac5d2d4dd1a458d8f1e51c546b571379e165d02bbffd5fcde503c1"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/enderman/enderman_eyes.json",
+      "e108dc8c5003c7afeec4679e9905e6a7bd6c35cb0a65ce7c6201c9ad854d9152"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/enderman/enderman_eyes.json",
+      "19ec3f367cc6efd9fea80451c3b9c9934fb35804d5f35ef5e8ec0f24e4ce8744"
+    ]
+  ],
+  "saved": "2026-12-25T03:17:37",
+  "sha256": "75e7517f9e6c4d20fd1872dfdee79c662f2d56e876e0a356f2d981e5fd92f59e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/enderman/enderman_eyes",
+  "tint": false,
+  "wrap": false
+}

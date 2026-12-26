@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "face": {
+      "head": [
+        0.598,
+        0.606,
+        2,
+        0
+      ]
+    },
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "d7f66a5254cd9028c004c168c00a52fa3bb0a05bf4a303006c79061be8382b04",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/fox/fox from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/fox/fox",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "666c3cd8b402e6aa0d93f66cb821d79e92cc28ead49b64da2a88aacd166034c4",
+  "resource": "minecraft:entity/fox/fox",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/feathers.json",
+      "b047852834d81c63d2127b1c62ba5b3dcfb4a005fb3fc6c6343189e7ef55d8e2"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/fox/fox.json",
+      "d7378b4db9c5b3ea8a42a032070a4a9636b73c36c723fa679ea2fb62950336b6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/fox/fox.json",
+      "5a9bf43fedd8377cb14d6b31d725e09278d80be9fb43ddced74b16ca4cdbf87b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/fox/fox.json",
+      "59aece099f208076b707ed4a287df65725e060fc42083d91e3a705e35d2ceae5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/fox/fox.json",
+      "8f8db2f13231463e3955893b82fa22b80927093f2413a66f6eebcf3a1b61f912"
+    ]
+  ],
+  "saved": "2026-12-25T02:31:38",
+  "sha256": "637d195720ce59ac9a744cfebb17e5fe5e1405a7be742ed076ef51cad80467fd",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/fox/fox",
+  "tint": false,
+  "wrap": false
+}

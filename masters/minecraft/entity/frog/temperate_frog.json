@@ -1,0 +1,83 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0012,
+    "face": {
+      "head": [
+        0.0,
+        0.0,
+        -3,
+        -2
+      ]
+    },
+    "grid": 1.68,
+    "magenta": 0.0
+  },
+  "job": "24cfc13dc64a7ea610b1b68fce0086d0b735c7e70198508a7391a064617101ea",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/frog/temperate_frog from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/frog/temperate_frog",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "0b7a8f4382df666a3c7abe851d13536fa50a52aebaec1fc8d356c4a2c47354e3",
+  "resource": "minecraft:entity/frog/temperate_frog",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/hide.json",
+      "c855671f1338fd5f37ffa47d3ed9063059b5fc63df32cd063879e86298c0740a"
+    ],
+    [
+      "family",
+      "families/creatures.beasts.json",
+      "c0573554242d6511c23f307f4912a1c23ce6a30873ec076928e625082489c60f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/frog/temperate_frog.json",
+      "49a886f1c45d65e7d74f1b1692f7180bd89bf9f1f1f2f2e40aee91de7173feff"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/frog/temperate_frog.json",
+      "27c72bc3c8da97146f6e9dd7d25ecdd65519c804353059f35a32674174197cd2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/frog/temperate_frog.json",
+      "496ed77bc8f84d6e418addebbec8cd364f2ffe2d3ff3207e95e1ef7c6a4d2551"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/frog/temperate_frog.json",
+      "e730f121012291fef640975ac7992c8fdb271652e5e15dad3c276478976d8883"
+    ]
+  ],
+  "saved": "2026-12-25T02:33:13",
+  "sha256": "b87758e3530dd7187c1cfd7dfb09e8ebe52407ae129001eec188e15758b3827f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/frog/temperate_frog",
+  "tint": false,
+  "wrap": false
+}

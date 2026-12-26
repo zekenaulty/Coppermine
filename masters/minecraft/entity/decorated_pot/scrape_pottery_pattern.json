@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/decorated_pot/decorated_pot_side"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 2.55,
+    "magenta": 0.0
+  },
+  "job": "059bd40379e5fcca36a715b726091403c89a42dc88375f1489e900a39cc97bab",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/decorated_pot/scrape_pottery_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/decorated_pot/scrape_pottery_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "be0e9dae58d4a4da9356b7441ad7a6ae0cd5444e5b763c0a6d867218b999ab3d",
+  "resource": "minecraft:entity/decorated_pot/scrape_pottery_pattern",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/decorated_pot/scrape_pottery_pattern.json",
+      "1d661952014e97053f455c175e67b6660b08de2ae3ab3d2e2481c1cf44c3669a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/decorated_pot/scrape_pottery_pattern.json",
+      "241c86f3bea06089fb7e95727d4a6f26ac8efc01a2d14464e4b317c43f9fca41"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/decorated_pot/scrape_pottery_pattern.json",
+      "614d9879383b54166670cf958791652c9674c5deb4e4a6905ed6e548b6c23b1a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/decorated_pot/scrape_pottery_pattern.json",
+      "6e06d7bb69ca33f57733442092a16f0815a50c501a198e48298dd6069abdbc66"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:57",
+  "sha256": "f746354ea035a2253009089d473e6ae8fbc69832b4081ddaf9b0c3cae96ba8a0",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/decorated_pot/scrape_pottery_pattern",
+  "tint": false,
+  "wrap": false
+}

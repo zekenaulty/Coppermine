@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/conduit/base"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0056,
+    "grid": 5.24,
+    "magenta": 0.0
+  },
+  "job": "7fb1b704582a8ac825c4dd4c708e0a1f35b4c0abbef8e3e6e9c5a0555798421d",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/conduit/open_eye from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/conduit/open_eye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "4456ef7798be3620c260255e60e7be824793eb93f1f45721492b8b32eb5ccefe",
+  "resource": "minecraft:entity/conduit/open_eye",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.models.json",
+      "9b853edef624dcfe71a726f25365e4561a1baae2a2cfd9216b02727bfd6e30e0"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/conduit/open_eye.json",
+      "028421976817c5c87bde0725ae9f8bce88c9bfbce3ba4c0b3864a2e62f8ee357"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/conduit/open_eye.json",
+      "6905ea96f0c7e7923e1da72ae1fa40f025fa4c4d9156835014b407a0879dfc20"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/conduit/open_eye.json",
+      "0940042b9c82fd527b3ff815d366e05fca801ed030eadf69092d148930b2b064"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/conduit/open_eye.json",
+      "682b0c7606b29039a550c96d6f782f360e01c4fe0fcc2f224d2f3f82d6e9ed4d"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:32",
+  "sha256": "9b929c9c9ea9ce5d0d718cb9564c23ba7c1dee2ce581c7fccba39e214d0f8db2",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/conduit/open_eye",
+  "tint": false,
+  "wrap": false
+}
