@@ -1,6 +1,7 @@
 """A world-creation click can time out after it has reached Minecraft."""
 from unittest import TestCase
 from unittest.mock import Mock, call, patch
+from urllib.error import URLError
 
 import ui
 
@@ -37,6 +38,27 @@ class WorldCreationTest(TestCase):
         self.assertEqual(session.click.call_args_list, [
             call("world", "Singleplayer"), call("world", "Create New World"),
             call("world", "Seed for the world generator"), call("world", "Create New World")])
+
+    @patch("ui.time.sleep")
+    def test_transport_timeout_retries_only_status(self, _):
+        session = self.driver([])
+        session.status.side_effect = [status("TitleScreen"), status("CreateWorldScreen"),
+                                      URLError(TimeoutError()), status("ConfirmScreen"), status("")]
+        session.click.side_effect = [None, None, TimeoutError(), None]
+        session.create_world("402")
+        self.assertEqual(session.click.call_args_list, [
+            call("world", "Singleplayer"), call("world", "Seed for the world generator"),
+            call("world", "Create New World"), call("world", "Yes")])
+
+    @patch("ui.time.sleep")
+    @patch("ui.time.monotonic", side_effect=[0, 0, 0, 1, 301])
+    def test_transport_retry_has_a_deadline(self, *_):
+        session = self.driver([])
+        session.status.side_effect = [status("TitleScreen"), ConnectionResetError()]
+        session.click.side_effect = URLError(TimeoutError())
+        with self.assertRaisesRegex(SystemExit, "timed out after 300s"):
+            session.create_world("402")
+        session.click.assert_called_once_with("world", "Singleplayer")
 
     def test_missing_widget_still_fails(self):
         session = self.driver(["TitleScreen"])

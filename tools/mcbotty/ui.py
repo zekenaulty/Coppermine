@@ -13,8 +13,11 @@ run one after the other unless wrapped in together(), which runs them at once an
 import threading
 import time
 from pathlib import Path
+from urllib.error import URLError
 
 import mcbotty
+
+BRIDGE_INTERRUPTION = (TimeoutError, ConnectionError, URLError)
 
 
 class NoDrag(SystemExit):
@@ -174,12 +177,17 @@ class Session:
             if modifier:
                 self.act(step, "raw-key", modifier, "up")
 
-    def wait_for(self, step, test, timeout=300):
+    def wait_for(self, step, test, timeout=300, *, retry_transport=False):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
-            status = self.status()
-            if test(status):
-                return status
+            try:
+                status = self.status()
+            except BRIDGE_INTERRUPTION:
+                if not retry_transport:
+                    raise
+            else:
+                if test(status):
+                    return status
             time.sleep(1)
         raise SystemExit(f"{self.name} {step}: timed out after {timeout}s")
 
@@ -200,10 +208,12 @@ class Session:
             # thread beyond the bridge reply window. Never click a second time.
             try:
                 self.click("world", label)
+            except BRIDGE_INTERRUPTION:
+                pass  # The POST may have succeeded. Retry only read-only status requests.
             except SystemExit as error:
                 if not str(error).startswith("world: mouse "):
                     raise
-            return self.wait_for("world", arrived, timeout=timeout)
+            return self.wait_for("world", arrived, timeout=timeout, retry_transport=True)
 
         def screen(status):
             return (status.get("screen") or {}).get("class") or ""

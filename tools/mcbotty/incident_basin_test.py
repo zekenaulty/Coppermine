@@ -5,11 +5,37 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import ui
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scenarios"))
-from incident_basin import CHIPS, DUST, QUARTZ, SEAL, reconstruct  # noqa: E402
+from incident_basin import CHIPS, DUST, QUARTZ, SEAL, hud_frames, reconstruct  # noqa: E402
 
 RECIPE = "coppermine:quartz_from_quartz_chips"
+
+
+class HudReceipts(unittest.TestCase):
+    @patch("incident_basin.time.sleep")
+    @patch("builtins.print")
+    def test_delayed_frames_have_actions_and_tick_bounds(self, *_):
+        png = b"\x89PNG\r\n\x1a\n"
+        replies = []
+        for start in (20, 40):
+            replies.extend([(200, {"window": {"active": True}}), (200, {"world": {"game_time": start}}),
+                            (200, png), (200, {"world": {"game_time": start + 1}})])
+        with tempfile.TemporaryDirectory() as folder, patch.object(ui.mcbotty.Bridge, "call", side_effect=replies):
+            evidence = Path(folder) / "evidence"
+            session = ui.Session(folder, evidence)
+            self.assertEqual(len(hud_frames(session, "trial", 0)), 2)
+            actions = [json.loads(line) for line in (evidence / "actions.jsonl").read_text().splitlines()]
+            self.assertEqual([a["image"] for a in actions], ["trial-mark.png", "trial-confirm.png"])
+            for receipt, tick in zip(actions, (20, 40)):
+                image = evidence / receipt["image"]
+                self.assertEqual(image.read_bytes(), png)
+                details = json.loads(image.with_suffix(".json").read_text())
+                self.assertEqual(details["action"], receipt["action"])
+                self.assertEqual((details["game_time_before"], details["game_time_after"]), (tick, tick + 1))
 
 
 def state(chips=0, dust=0, basin=None, quartz=6, output=None, rpm=0):

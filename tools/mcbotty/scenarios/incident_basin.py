@@ -173,6 +173,18 @@ def elapsed_ms(start):
     return round((time.monotonic() - start) * 1000, 2)
 
 
+def hud_frames(session, label, key):
+    """Local QA frames with McBotty action IDs and game ticks on both sides of each capture."""
+    times = []
+    for suffix in ("mark", "confirm"):
+        time.sleep(.45)
+        image = session.frame(f"{label}-{suffix}")
+        with image.open("rb") as stream:
+            require(stream.read(8) == b"\x89PNG\r\n\x1a\n", "missing HUD frame")
+        times.append(elapsed_ms(key))
+    return times
+
+
 class IncidentRig(Rig):
     def chat_after(self, command):
         lines = super().chat_after(command)
@@ -235,13 +247,7 @@ def trial(rig, game, row):
     # Only the QA operator samples the HUD. An immediate bridge frame can
     # precede the server response. Never press the bookmark key a second time.
     session.act("continue", "key", "key.hotbar.9", "click")
-    row["key_to_frame_ms"] = []
-    for suffix in ("mark", "confirm"):
-        time.sleep(.45)
-        status, image = session.bridge.call("GET", "/control/frame", raw=True, timeout=60)
-        require(status == 200 and isinstance(image, bytes) and image.startswith(b"\x89PNG"), "missing HUD frame")
-        (session.bridge.evidence / f"{label}-{suffix}.png").write_bytes(image)
-        row["key_to_frame_ms"].append(elapsed_ms(key))
+    row["key_to_frame_ms"] = hud_frames(session, label, key)
     session.act("continue", "settle", 3)
     require(session.state()["player"]["selected_slot"] == 8 and not session.screen_class(),
             "gameplay did not continue after marking")
