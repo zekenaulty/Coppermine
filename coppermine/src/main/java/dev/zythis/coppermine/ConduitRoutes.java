@@ -75,6 +75,7 @@ final class ConduitRoutes {
                     }
                     continue;
                 }
+                if (domain == ConduitDomain.ITEM && c.fitted(d)) continue;
                 for (var port : c.routes(domain, d)) {
                     if (!port.insert || channel >= 0 && port.insertChannel != channel) continue;
                     if (endpoints.add(new Endpoint(next, port.target, port.rule, port.insertChannel)))
