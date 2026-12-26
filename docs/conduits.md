@@ -1,6 +1,6 @@
 # Coppermine Conduits
 
-One Coppermine Conduit carries heat, items, fluids, FE, redstone and optional Create rotation. See [Running a shaft through a conduit](conduit-shafts.md). Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Every setting and filter is free: you need no upgrades, filter items or extra conduit types.
+One Coppermine Conduit carries heat, items, fluids, FE, redstone and optional Create rotation. See [Running a shaft through a conduit](conduit-shafts.md). Items, fluids, FE and redstone have independent settings on each face. Heat shares the open network automatically. Ordinary connections and filters are free. Only [world fittings](#sending-a-packet-into-the-world) need a Dropper or Hopper.
 
 Create boilers accept water and heat and drive steam engines. This pack has no registered steam fluid. Route water to a boiler and take rotation from its engine. A fluid pipe can only move a fluid exposed by a compatible tank.
 
@@ -64,6 +64,25 @@ Channel swatches show both their color and a number. Circular arrows mean round 
 The **Heat: Shared** badge explains automatic heat sharing and shows the available heat-network reading. Closing a whole face disconnects heat as well as the other domains.
 
 Your inventory is a palette. Clicking an item copies it into the selected filter slot and takes nothing. You can also drag items and fluids in from JEI.
+
+## Sending a packet into the world
+
+Use a **nozzle** where an item needs to float in a stream or pass through a fan current. Use an **intake** where the product stops. A chute, depot, belt or working crushing wheel gap can already take items directly. Give those blocks ordinary ports. A full machine never selects a nozzle as a fallback.
+
+1. Put a vanilla **barrel** behind a conduit. Open the Omni Tool's **Items** tab, select the barrel and turn on **To block**. Choose the colour that supplies this barrel. Keep stock for other jobs in a different container.
+2. Hold a plain **Dropper** in your off hand. Open **Items**, select the opposite arm facing air or water and click **Fit out**. It takes one Dropper and starts switched off at **Never**. Set the same colour as the barrel. Put a sample of the feed in **Eject filter**. Choose **Exact** to match a name or other components.
+3. At the end of the lane, hold a plain **Hopper** in your off hand. Pick the arm facing the last cell and click **Fit in**. Set **Intake filter** to the finished product. Set an ordinary **To block** port to the intake's colour on the receiving storage. Use a separate return channel. An intake skips nozzle supply barrels.
+4. Change **Never** on each fitting to the desired signal rule. Then click **Collect** on the intake and **Eject** on the nozzle, in that order. The separate switch keeps the lane off while cycling through signal rules. Hover **Nozzle** or **Intake** for the last result. Shift-click that button to remove the part and switch the arm off. Breaking the conduit also returns its fittings. Settings on fitted arms and nozzle feeds are protected from clipboard paste.
+
+Try four iron fines in a washing fan's current. Stop the items over a solid floor at the downstream intake and allow only washed iron grains there. For a stream, aim both arms down into the water at different points and wall off the far end. Test with one packet before starting the supply. Use a redstone interlock for long runs. The nozzle senses congestion at its mouth only. Items already in the world follow ordinary movement, pickup and despawn rules.
+
+| If a fitting waits | Check |
+| --- | --- |
+| Filter or direction | Both fittings require a nonempty Allow list. The nozzle uses Insert settings, the intake uses Extract. Stock sets a ceiling for release or leaves a reserve for pickup. |
+| Nozzle | Use water or air over a sturdy floor. Clear obstructions. Four loose stacks or 16 items at the mouth stop release. The opposite arm and barrel must be accessible, unlocked and on the same colour. |
+| Intake | It samples up to eight loose stacks in one adjacent cell. The item's center must be inside. Player-thrown, reserved, delayed and still-processing items wait. A packet must leave its release cell. A partial delivery leaves the rest on the ground. |
+| Power or rate | The signal rule reads direct redstone or a signal channel. Select 1, 4 or 8 items/s. At 8, one packet of up to four moves every ten game ticks. Busy worlds can run slower. |
+| Access | The installer must be online in this dimension. Keep the working cells loaded. After a claim changes or the conduit moves, remove and refit the part to renew access. Only the installer can edit the fitting. |
 
 ## One conduit, six machine faces
 

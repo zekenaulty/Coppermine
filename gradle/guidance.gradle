@@ -28,6 +28,7 @@ if (shippingGame) {
         // One FTB bundle per industrial profile: Normal in FTB's own folder, the others beside it (#432).
         ['quests', 'quests-easy', 'quests-expert', 'quests-extreme'].each { outputs.dir(file("coppermine/overrides/config/ftbquests/${it}")) }
         outputs.file(file('coppermine/src/main/resources/data/coppermine/copperline/journal.json'))
+        outputs.file(file('coppermine/src/main/resources/data/coppermine/copperline/glances.json'))
         outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/offer'))
         outputs.dir(file('coppermine/src/main/resources/data/coppermine/advancement/shop/discovered'))
     }
@@ -54,7 +55,7 @@ if (shippingGame) {
     }
     dependencies.add('compileOnly', files(fileTree(apiDir)).builtBy(unpack))
 }
-if (shippingGame) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['ftbquests', 'architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
+if (shippingGame) dependencies.add('compileOnly', files(mods.findAll { it.id in ['create', 'ftbchunks', 'ftblibrary', 'ftbquests', 'ftbteams', 'invtweaks', 'jade', 'jei', 'curios'] || (providers.gradleProperty('copperTests').isPresent() && it.id in ['architectury', 'ftbultimine']) }.collect { new File(cache, it.filename) }).builtBy(fetch))
 dependencies.add('runtimeOnly', files(mods.findAll { !providers.gradleProperty('copperNoCurios').isPresent() || it.id != 'curios' }.collect { new File(cache, it.filename) }).builtBy(fetch))
 def questRuns = ['client', 'server']
 if (shippingGame && providers.gradleProperty('copperTests').isPresent()) questRuns += 'gameTestServer'
