@@ -13,6 +13,19 @@ class HubPilotTest(unittest.TestCase):
         self.first = {"pos": [.5, 64, 31.5], "dimension": "minecraft:overworld", "home": {},
                       "items": {0: ["minecraft:written_book", 1], 1: ["coppermine:workshop_manual", 1]}}
 
+    def test_clock_retry_is_observation_only(self):
+        run = proof.Run.__new__(proof.Run)
+        run.report = {}
+        run.session = Mock()
+        run.isolated = Mock()
+        run.session.act.side_effect = [SystemExit("not in a world: no game time to wait on"), None]
+        run.settle("arrival", 50)
+        run.isolated.assert_called_once_with(joined=True)
+        self.assertEqual(run.session.act.call_args_list, [call("arrival", "settle", 50)] * 2)
+        run.session.act.side_effect = SystemExit("frozen")
+        with self.assertRaisesRegex(SystemExit, "frozen"):
+            run.settle("arrival", 50)
+
     def test_unmatched_build_log(self):
         record = "main " + "a" * 12 + " " + "b" * 64
         proof.verify_build(record, "a" * 40, "b" * 64)

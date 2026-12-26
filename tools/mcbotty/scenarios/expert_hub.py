@@ -376,6 +376,19 @@ class Run:
                                  gameTime=self.cmd("time query gametime"))
         return self.report[step]
 
+    def settle(self, step, ticks):
+        try:
+            self.session.act(step, "settle", ticks)
+        except SystemExit as exc:
+            # A read can time out during a dimension change. Reacquire the game
+            # clock and repeat only the observation, never the preceding input.
+            if str(exc) != "not in a world: no game time to wait on":
+                raise
+            self.report.setdefault("clock_retries", []).append(step)
+            wait_for(lambda: self.session.bridge.game_time() is not None, 90, "client clock")
+            self.isolated(joined=True)
+            self.session.act(step, "settle", ticks)
+
     def use(self, dimension, block, name):
         # Only positioning is injected. Empty-hand use and the resulting grants are real.
         x, y, z = block
@@ -383,14 +396,14 @@ class Run:
         pitch = math.degrees(math.atan2(height + 1.62 - (y + .5), 2))
         self.session.act(name, "key", "key.hotbar.7", "click")
         self.cmd(f"execute in {dimension} run tp {ACTOR} {x + .5} {height} {z + 2.5} 180 {pitch:.2f}")
-        self.session.act(name, "settle", 25)
+        self.settle(name, 25)
         check("Test passed" in self.cmd(f"execute in {dimension} if block {x} {y} {z} {name}"
                                         f" unless items entity {ACTOR} weapon.mainhand *"), "target or hand")
         self.session.act(name, "key", "key.use", "click")
 
     def reach(self, dimension):
         wait_for(lambda: f'"{dimension}"' in self.cmd(f"data get entity {ACTOR} Dimension"), 300, dimension)
-        self.session.act("arrival", "settle", 50)
+        self.settle("arrival", 50)
 
     def gate(self):
         mark = self.session.chat_mark()
@@ -467,7 +480,7 @@ class Run:
         finally:
             s.act("bucket", "raw-key", "key.keyboard.left.shift", "up")
         s.act("bucket", "raw-key", "key.keyboard.escape", "click")
-        s.act("bucket", "settle", 15)
+        self.settle("bucket", 15)
 
     def generate(self):
         with self.phase("generate"):
@@ -518,7 +531,7 @@ class Run:
         address = f"127.0.0.1:{self.game}"
         with self.phase("login"):
             self.join(address)
-            self.session.act("login", "settle", 60)
+            self.settle("login", 60)
             first = self.state("login")
             verify_start(first)
         with self.phase("found"):
