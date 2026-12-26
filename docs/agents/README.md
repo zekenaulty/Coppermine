@@ -6,6 +6,8 @@ Use the [standard engineering authorization](../../AGENTS.md#standard-engineerin
 
 See [work learning](work-learning.md) for per-repository lesson discovery, reconciliation and recovery.
 
+Use the [capability map](../capabilities/README.md) to find a generator, follow its outputs into gameplay, choose a test or rehearse an upgrade. Start with [village stairs](../capabilities/villages.md) for a worked example.
+
 ## Layout
 
 | Path | Scope | Read by |

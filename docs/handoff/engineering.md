@@ -2,6 +2,8 @@
 
 The shipping game uses the [Coppermine profile](../../coppermine/pack.json) and custom mod **Coppermine**. Its in-world freight network is **The Copperline**. See the [fresh install and rollback guide](../coppermine-migration.md) before changing a live installation.
 
+For generator ownership, known baseline failures and [Minecraft and NeoForge upgrade checks](../capabilities/README.md#rehearse-a-minecraft-and-neoforge-upgrade), start at the [capability map](../capabilities/README.md).
+
 ## Verify a pull request
 
 The Coppermine GameTests workflow runs on pull requests, pushes to main and manual dispatch.
