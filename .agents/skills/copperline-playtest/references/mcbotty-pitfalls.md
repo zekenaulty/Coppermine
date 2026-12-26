@@ -77,6 +77,10 @@ Check an entry against current source before relying on it. A bridge or mod upda
 
 ## Servers and clean-up
 
+- **An unrelated player appears in a block read.** Serialize RCON sampling across the entire server, including join helpers running in separate processes. Keep client mouse input concurrent. Require the reply to identify the requested target, then repeat an ambiguous sample with other readers idle.
+  - *Found in:* [#232 and #484](../../../../docs/evidence/workstation-repairs/README.md). A second connection's player data appeared before a conduit record. An isolated repeat matched all 47 original records.
+  - *Recheck:* if the server or RCON response handling changes.
+
 - **Two clients can't join an Open to LAN world.** The integrated server checks each player with Mojang's session server, and development clients have no account. Use the loopback QA server from the [README](../../../../tools/mcbotty/README.md#two-players).
   - *Found in:* #503.
 - **An rtp cooldown fires right after a restart.** A killed server rolls the world clock back to its last save, so a cooldown stamped later appears to be in the future. Stop the server cleanly through RCON where you can.
