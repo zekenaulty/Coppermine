@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllItems;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -71,6 +72,25 @@ public final class GalleryProgressGameTests {
             var item = p.getInventory().getItem(slot);
             item.getItem().inventoryTick(item, p.level(), p, due, false);
         }
+    }
+
+    @GameTest(template = "test_room", batch = "gallery")
+    public static void aFirstSiftParcelWaitsForTheReturnTrip(GameTestHelper h) {
+        var p = new MonsterArenaProtectionGameTests.Scope(h).actor();
+        var inv = p.getInventory();
+        var copper = AllItems.COPPER_NUGGET.get();
+        for (int slot = 0; slot < inv.items.size(); slot++) inv.setItem(slot, new ItemStack(Items.STONE, 64));
+        inv.setItem(9, new ItemStack(FoldstoneContent.GRAIN.get()));
+        FoldstoneContent.delivered(p);
+        h.assertTrue(FoldstoneContent.discovered(p) && inv.countItem(copper) == 0, "parcel was not deferred");
+        inv.setItem(0, ItemStack.EMPTY);
+        inv.setItem(10, ItemStack.EMPTY);
+        enter(h, p);
+        h.assertTrue(!FoldstoneReward.deliver(p) && inv.countItem(copper) == 0, "the gallery delivered copper");
+        h.assertTrue(FoldGallery.leave(p), "gallery exit failed");
+        h.assertTrue(FoldstoneReward.deliver(p) && !FoldstoneReward.deliver(p) && inv.countItem(copper) == 4
+                && inv.countItem(FoldstoneContent.GRAIN.get()) == 1, "parcel lost or repeated after returning");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", batch = "gallery")
