@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.CompoundTag;
@@ -55,25 +57,59 @@ final class FoldRoomRegistry {
         }
     }
 
-    /**
-     * One serialized writer per save. Each call must durably replace ONE image or stop the caller.
-     * The payment adapter commits the spend/credit with its receipt. Read snapshots include all
-     * Foldstone receipts for this save, even when a player is offline. Missing data is not an empty
-     * snapshot. Ordinary dirty flags and eventually saved chunks do not meet this contract.
-     */
-    interface Store {
-        CompoundTag registry(); // null only for an absent file
-        void registry(CompoundTag data);
-        boolean available(UUID owner, UUID blank);
-        Map<UUID, Debit> payments(); // by unique paid blank
-        void debit(Grant grant);
-        void refund(Grant grant);
-        Map<Integer, Cell> cells();
-        void allocate(Cell cell);
-        void revise(Cell cell);
-        Map<GlobalPos, Entrance> entrances();
-        void place(Entrance entrance);
+    enum Barrier { DURABLE, UNCERTAIN }
+
+    // A present snapshot with no registry means a confirmed virgin save. An unavailable index,
+    // even an apparently empty one, must withhold the entire snapshot.
+    record Snapshot(Optional<CompoundTag> registry, Map<UUID, UUID> blanks, Map<UUID, Debit> payments,
+                    Map<Integer, Cell> cells, Map<GlobalPos, Entrance> entrances) {
+        Snapshot {
+            registry = registry.map(CompoundTag::copy);
+            blanks = Map.copyOf(blanks);
+            payments = Map.copyOf(payments);
+            cells = Map.copyOf(cells);
+            entrances = Map.copyOf(entrances);
+        }
+
+        boolean available(UUID owner, UUID blank) {
+            return owner.equals(blanks.get(blank));
+        }
+
+        // Validation accounts for every paid blank. A debit may remove only that serial
+        // from the unspent set. Other writes must leave even unrelated owners' blanks intact.
+        boolean preservesBlanks(Snapshot before) {
+            if (payments.size() == before.payments.size()) return blanks.equals(before.blanks);
+            var remaining = new HashMap<>(before.blanks);
+            remaining.keySet().removeAll(payments.keySet());
+            return blanks.equals(remaining);
+        }
+
+        boolean sameReceipts(Snapshot other) {
+            return blanks.equals(other.blanks) && payments.equals(other.payments)
+                    && cells.equals(other.cells) && entrances.equals(other.entrances);
+        }
     }
+
+    /**
+     * One serialized writer and one Store per open save. Read all four durable images together,
+     * including offline receipts. Each write replaces ONE image atomically. Payment includes the
+     * debit or credit and its receipt. DURABLE means stable across restart, never just queued or
+     * marked dirty. After uncertainty, drain outstanding writes and reopen from stable storage.
+     */
+    abstract static class Store {
+        private boolean fenced;
+
+        abstract Optional<Snapshot> load();
+        abstract Barrier registry(CompoundTag data);
+        abstract Barrier debit(Grant grant);
+        abstract Barrier refund(Grant grant);
+        abstract Barrier allocate(Cell cell);
+        abstract Barrier revise(Cell cell);
+        abstract Barrier place(Entrance entrance);
+    }
+
+    // The list is a private working copy. The snapshot stays fixed until the next write barrier.
+    private record View(List<Room> rooms, Snapshot snapshot) {}
 
     private final UUID save;
     private final Store store;
@@ -85,51 +121,56 @@ final class FoldRoomRegistry {
 
     /** Persist intent before spending. Operation IDs and paid blanks are both single-use. */
     boolean reserve(UUID owner, UUID operation, UUID blank) {
-        var rooms = ready();
-        if (rooms == null || rooms.size() >= LIMIT || !store.available(owner, blank)) return false;
+        var view = ready();
+        if (view == null) return false;
+        var rooms = view.rooms;
+        if (rooms.size() >= LIMIT || !view.snapshot.available(owner, blank)) return false;
         for (var room : rooms) {
             if (room.grant.operation.equals(operation) || room.grant.blank.equals(blank)) return false;
         }
         var grant = new Grant(save, operation, blank, owner, UUID.randomUUID(), rooms.size(), UUID.randomUUID());
         rooms.add(new Room(grant, Phase.RESERVING, 0, Map.of(), Optional.empty(), Optional.empty()));
-        return commit(rooms);
+        return commit(view);
     }
 
     Optional<Room> room(UUID id) {
-        var rooms = ready();
-        if (rooms == null) return Optional.empty();
-        return rooms.stream().filter(r -> r.grant.room.equals(id) && r.phase != Phase.REFUNDED).findFirst();
+        var view = ready();
+        if (view == null) return Optional.empty();
+        return view.rooms.stream().filter(r -> r.grant.room.equals(id) && r.phase != Phase.REFUNDED).findFirst();
     }
 
     Optional<Key> issued(UUID owner, UUID operation) {
-        var rooms = ready();
-        if (rooms == null) return Optional.empty();
-        return rooms.stream().filter(r -> r.phase == Phase.ISSUED && r.grant.owner.equals(owner)
+        var view = ready();
+        if (view == null) return Optional.empty();
+        return view.rooms.stream().filter(r -> r.phase == Phase.ISSUED && r.grant.owner.equals(owner)
                 && r.grant.operation.equals(operation)).map(Room::key).findFirst();
     }
 
     /** A durable BINDING intent retires the item token before creating either external record. */
     boolean bind(UUID owner, Key key, GlobalPos site) {
-        var rooms = ready();
+        var view = ready();
+        if (view == null) return false;
+        var rooms = view.rooms;
         var room = issuedRoom(rooms, owner, key);
-        if (room == null || store.entrances().containsKey(site)
+        if (room == null || view.snapshot.entrances.containsKey(site)
                 || !BlockPos.of(site.pos().asLong()).equals(site.pos())) return false;
         var placed = new Key(save, key.room, key.generation + 1, UUID.randomUUID());
         var entrance = new Entrance(site, UUID.randomUUID(), placed);
         rooms.set(room.grant.cell, new Room(room.grant, Phase.BINDING, 0, Map.of(), Optional.of(entrance), Optional.empty()));
-        return commit(rooms);
+        return commit(view);
     }
 
     boolean refund(UUID owner, Key key) {
-        var rooms = ready();
+        var view = ready();
+        if (view == null) return false;
+        var rooms = view.rooms;
         var room = issuedRoom(rooms, owner, key);
         if (room == null) return false;
         rooms.set(room.grant.cell, room.with(Phase.REFUNDING));
-        return commit(rooms);
+        return commit(view);
     }
 
     private static Room issuedRoom(List<Room> rooms, UUID owner, Key key) {
-        if (rooms == null) return null;
         for (var room : rooms) {
             if (room.phase == Phase.ISSUED && room.grant.owner.equals(owner) && room.key().equals(key)) return room;
         }
@@ -138,8 +179,10 @@ final class FoldRoomRegistry {
 
     /** Only the owner can update the access list. Empty role revokes access. */
     boolean access(UUID owner, UUID id, long revision, UUID guest, Optional<Role> role) {
-        var rooms = ready();
-        if (rooms == null || guest.equals(owner) || revision == Long.MAX_VALUE) return false;
+        var view = ready();
+        if (view == null) return false;
+        var rooms = view.rooms;
+        if (guest.equals(owner) || revision == Long.MAX_VALUE) return false;
         for (var room : rooms) {
             if (room.phase != Phase.ACTIVE || !room.grant.room.equals(id) || !room.grant.owner.equals(owner)
                     || room.revision != revision) continue;
@@ -149,71 +192,101 @@ final class FoldRoomRegistry {
             if (guests.size() > MAX_GUESTS || guests.equals(room.guests)) return false;
             rooms.set(room.grant.cell, new Room(room.grant, Phase.REVISING, revision + 1,
                     guests, room.entrance, Optional.of(room.cell())));
-            return commit(rooms);
+            return commit(view);
         }
         return false;
     }
 
-    // This checks only registry authority. Live checks of the actual block, claims and safety come later.
-    boolean permits(Entrance actual, UUID actor, long revision, boolean edit) {
-        var room = room(actual.binding.room).orElse(null);
+    // Site and instance must come from an independent placement observation, never the copied key.
+    // A live caller would still have to check claims, physical block identity and destination safety.
+    boolean permits(GlobalPos site, UUID instance, Key key, UUID actor, long revision, boolean edit) {
+        var room = room(key.room).orElse(null);
         if (room == null || room.phase != Phase.ACTIVE || room.revision != revision
-                || !room.entrance.orElseThrow().equals(actual)) return false;
+                || !room.entrance.orElseThrow().equals(new Entrance(site, instance, key))) return false;
         var role = room.guests.get(actor);
         return room.grant.owner.equals(actor) || role == Role.BUILDER || (!edit && role == Role.VISITOR);
     }
 
-    private boolean commit(List<Room> rooms) {
-        store.registry(FoldRoomData.write(save, rooms));
-        return recover();
+    // Fence the shared handle before calling out. A throw, uncertain ACK or invalid readback
+    // leaves every facade closed. Never retry against a possibly dirty in-memory image.
+    private View write(View expected, Supplier<Barrier> replace, Predicate<Snapshot> received) {
+        store.fenced = true;
+        if (replace.get() != Barrier.DURABLE) return null;
+        var next = read();
+        if (next == null || !next.rooms.equals(expected.rooms)
+                || !next.snapshot.preservesBlanks(expected.snapshot) || !received.test(next.snapshot)) return null;
+        store.fenced = false;
+        return next;
+    }
+
+    private View publish(View view) {
+        return write(view, () -> store.registry(FoldRoomData.write(save, view.rooms)), view.snapshot::sameReceipts);
+    }
+
+    private boolean commit(View view) {
+        return finish(publish(view));
     }
 
     /** Recover only exact prefixes of the write order. Contradictions freeze the whole book unchanged. */
     boolean recover() {
-        var rooms = checked();
-        if (rooms == null) return false;
-        for (var room : rooms) {
+        return !store.fenced && finish(read());
+    }
+
+    private boolean finish(View view) {
+        if (view == null) return false;
+        for (var room : view.rooms) {
             if (!room.pending()) continue;
             var grant = room.grant;
-            var payment = store.payments().get(grant.blank);
+            var payment = view.snapshot.payments.get(grant.blank);
             Phase result;
             switch (room.phase) {
                 case RESERVING -> {
-                    if (payment == null) store.debit(grant);
+                    if (payment == null) view = write(view, () -> store.debit(grant),
+                            s -> new Debit(grant, false).equals(s.payments.get(grant.blank)));
                     result = Phase.ISSUED;
                 }
                 case REFUNDING -> {
-                    if (!payment.refunded) store.refund(grant);
+                    if (!payment.refunded) view = write(view, () -> store.refund(grant),
+                            s -> new Debit(grant, true).equals(s.payments.get(grant.blank)));
                     result = Phase.REFUNDED;
                 }
                 case BINDING -> {
-                    var entrance = room.entrance.orElseThrow();
-                    if (!store.cells().containsKey(grant.cell)) store.allocate(room.cell());
-                    if (!store.entrances().containsKey(entrance.site)) store.place(entrance);
+                    var door = room.entrance.orElseThrow();
+                    if (!view.snapshot.cells.containsKey(grant.cell)) {
+                        view = write(view, () -> store.allocate(room.cell()),
+                                s -> room.cell().equals(s.cells.get(grant.cell)) && !s.entrances.containsKey(door.site));
+                        if (view == null) return false;
+                    }
+                    if (!view.snapshot.entrances.containsKey(door.site)) {
+                        view = write(view, () -> store.place(door), s -> door.equals(s.entrances.get(door.site)));
+                    }
                     result = Phase.ACTIVE;
                 }
                 case REVISING -> {
-                    if (!room.cell().equals(store.cells().get(grant.cell))) store.revise(room.cell());
+                    if (!room.cell().equals(view.snapshot.cells.get(grant.cell))) {
+                        view = write(view, () -> store.revise(room.cell()), s -> room.cell().equals(s.cells.get(grant.cell)));
+                    }
                     result = Phase.ACTIVE;
                 }
                 default -> throw new IllegalStateException();
             }
-            rooms.set(grant.cell, room.with(result));
-            store.registry(FoldRoomData.write(save, rooms));
-            break; // checked() admits at most one unfinished operation.
+            if (view == null) return false;
+            view.rooms.set(grant.cell, room.with(result));
+            return publish(view) != null; // validate() admits at most one unfinished operation.
         }
         return true;
     }
 
-    private List<Room> ready() {
-        var rooms = checked();
-        return rooms == null || rooms.stream().anyMatch(Room::pending) ? null : rooms;
+    private View ready() {
+        if (store.fenced) return null;
+        var view = read();
+        return view == null || view.rooms.stream().anyMatch(Room::pending) ? null : view;
     }
 
     /** Every receipt must have a matching intent, including when the registry itself is missing. */
-    private List<Room> checked() {
+    private View read() {
         try {
-            return validate();
+            return store.load().map(this::validate).orElse(null);
         } catch (Malformed invalidEvidence) {
             return null;
         }
@@ -226,12 +299,12 @@ final class FoldRoomRegistry {
         return ids.stream().filter(id -> before.get(id) != after.get(id)).count() == 1;
     }
 
-    private List<Room> validate() {
-        var rooms = FoldRoomData.read(save, store.registry());
+    private View validate(Snapshot snapshot) {
+        var rooms = FoldRoomData.read(save, snapshot.registry.orElse(null));
         if (rooms == null) return null;
-        var payments = store.payments();
-        var cells = store.cells();
-        var entrances = store.entrances();
+        var payments = snapshot.payments;
+        var cells = snapshot.cells;
+        var entrances = snapshot.entrances;
         int paid = 0, allocated = 0, placed = 0, pending = 0;
         var ids = new HashSet<UUID>();
         var operations = new HashSet<UUID>();
@@ -258,9 +331,9 @@ final class FoldRoomRegistry {
 
             var debit = payments.get(g.blank);
             if (debit == null) {
-                if (room.phase != Phase.RESERVING || !store.available(g.owner, g.blank)) return null;
+                if (room.phase != Phase.RESERVING || !snapshot.available(g.owner, g.blank)) return null;
             } else {
-                if (!g.equals(debit.grant) || store.available(g.owner, g.blank)) return null;
+                if (!g.equals(debit.grant) || snapshot.blanks.containsKey(g.blank)) return null;
                 if (room.phase != Phase.REFUNDING && debit.refunded != (room.phase == Phase.REFUNDED)) return null;
                 paid++;
             }
@@ -287,6 +360,7 @@ final class FoldRoomRegistry {
             if (!placedDoor.equals(door)) return null;
             placed++;
         }
-        return paid == payments.size() && allocated == cells.size() && placed == entrances.size() ? rooms : null;
+        return paid == payments.size() && allocated == cells.size() && placed == entrances.size()
+                ? new View(rooms, snapshot) : null;
     }
 }
