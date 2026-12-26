@@ -29,7 +29,7 @@ The README said 182 animated textures; this plan counted 71. The two numbers cou
   ftbquests textures are quest-book blocks the player rarely sees; they stay the game's until the blocks are painted.
 - **Classified again, Dec 25 afternoon (80 in all; counted from `FRAME_SHEETS`, `LIGHT_FRAMES`, `ROLL_FRAMES`,
   `LIT_FROM` and `FLOW_FROM` against the game tree, with each texture's master checked):** 52 painted or built from
-  paintings, 19 still the game's, 9 outside the plan.
+  paintings, 19 still the game's, 9 outside the plan. (Dec 26: 56 and 15, below.)
   - 3 frame sheets: fire_0, fire_1, water_still.
   - 32 fixed light, every first frame painted: lantern, sea_lantern, prismarine, smoker_front_on, campfire_log_lit,
     crimson_stem, warped_stem, magma, sculk, sculk_vein, stonecutter_saw, the 12 command block faces, Create
@@ -46,6 +46,13 @@ The README said 182 animated textures; this plan counted 71. The two numbers cou
     soul_campfire_fire, nether_portal, kelp and kelp_plant, seagrass, tall_seagrass top and bottom, the sculk sensor's
     tendrils active and inactive, the two shrieker inner tops, respawn_anchor_top.
   - 9 outside the plan (above).
+  - **Dec 26, built from the painted fire (no paint requests, `art/fire_family.py`):** soul_fire_0 and soul_fire_1
+    are the painted fire strips, frame for frame, recoloured by brightness rank to soul fire's palette (84% of soul
+    fire's shape lies inside the painted fire's). campfire_fire keeps the game's tongue and light and takes a painted
+    fire frame's licks, in the painting's palette; soul_campfire_fire is that recoloured. 15 are still the game's.
+    The campfire's log sheets were also mended (`art/campfire_logs.py`): their paintings drew campfire pictures in the
+    log end and the lit underside, and left out the lit bark's char, so the log end is now painted oak and each lit
+    frame's bark, underside and coal bed are the unlit painting with the game's char and glow moved onto them.
 
   Nothing is counted twice. Shared frames are inherited, not painted again: the command blocks' faces share one
   description, fire_1 reuses fire_0's words, and the lit furnace fronts take their idle face's painting.

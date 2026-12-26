@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import banner_cloth, boat_planks, canvas, chest_interior, material_entities, fire_family, campfire_logs, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2552,6 +2552,26 @@ def pack(args):
         built = out / Sources.entry(still_name)
         if built.is_file():
             flow_strip(target_name, still_name, Image.open(built), sources, out)
+            written += 1
+    if not args.only or any("fire" in t for t in args.only):
+        # Soul fire and the campfire flames from the painted fire (art/fire_family.py).
+        def built_strip(resource):
+            path = out / Sources.entry(resource)
+            return Image.open(path).convert("RGBA") if path.is_file() else None
+        def master(resource):
+            path = library.master_path(resource)
+            return path.read_bytes() if path.is_file() else None
+        # The campfire's logs, where their painting drew pictures in the log end and the lit bed (art/campfire_logs.py).
+        for target_name, image in campfire_logs.logs(sources, built_strip, campfire_logs.rebuild(master)).items():
+            image.save(out / Sources.entry(target_name))
+            print(f"rebuilt {target_name}: " + ("its log end from painted oak" if target_name == campfire_logs.LOG
+                                                else "its charred bark, glowing underside and coal bed from the painted bark and ash"))
+        for target_name, strip in fire_family.strips(sources, built_strip).items():
+            if library.master_path(target_name).is_file():
+                continue  # painted in its own right wins
+            width = strip.width
+            frames = [strip.crop((0, n * width, width, (n + 1) * width)) for n in range(strip.height // width)]
+            write_strip(target_name, frames, sources, out, width / sources.image(target_name).width)
             written += 1
     states_path = library.root / "states.json"
     for target_name, base_name in (json.loads(states_path.read_text(encoding="utf-8")).items()
