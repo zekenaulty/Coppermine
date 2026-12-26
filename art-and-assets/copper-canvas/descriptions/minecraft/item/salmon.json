@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/salmon",
+  "name": "Raw Salmon",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A raw salmon shown as a single inventory icon, angled diagonally with the head to the upper right and the tail to the lower left. The body is a compact fish silhouette with a pointed snout, small dorsal bump, and a separate tail fin, all floating on transparency.",
+  "art_direction": {
+    "composition": "Paint it as a simple fresh fish icon with a rounded red body, a darker greenish lower half, and a pale pink belly and tail accents. Keep the shape chunky and readable, with bold comic contours and a few angular shadow planes rather than fine scales.",
+    "palette": "Warm salmon reds, muted blue-green shadow tones, and pale pink flesh highlights, with darker maroon in the recesses and fins.",
+    "details": "Show only the fish itself, with no plate, water, hook, or garnish. Use small faceted color breaks to suggest flesh and fins, but keep the sprite clean and appetising rather than overly detailed.",
+    "character": "Fresh, plain, and slightly rustic, like a cleanly painted catch from cold water.",
+    "silhouette": "Preserve the diagonal fish outline, the distinct head and tail ends, and the compact body mass.",
+    "surface": "Use subtle tonal shifts and a few crisp darker seams to imply the fish's form without visible scales or markings."
+  },
+  "preserve": [
+    "Single salmon icon on transparent background.",
+    "Diagonal orientation with head upper right and tail lower left.",
+    "Distinct head, body, and tail silhouette as the recognizable fish shape."
+  ],
+  "avoid": [
+    "Adding eyes that are not implied by the original sprite layout.",
+    "Adding any extra props, container, splash, or background.",
+    "Turning it into a cooked or filleted fish."
+  ],
+  "faces": {
+    "minecraft:item/salmon": {
+      "part": "whole fish icon",
+      "direction": "A diagonally oriented salmon with a reddish upper body, darker green lower body, pale pink tail and underside accents, and a small separate head shape at the upper right. The sprite is an isolated cut-out with no background, and it shows no fire, glass, or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "256367334c80d2c89cbf5516c16fac718bca478b527dab9f6d0700acf2cf9376",
+    "suggested_materials": [
+      "fish flesh"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "49484ef15c2444c39fd59273cfbcc69bbe38306f7ca97f880cb0afcea3b9be15",
+      "art_direction": "9a18be74c8935a8a119820e5b7b66c510b9505a25c54ec2af51cba96526d5eca",
+      "preserve": "a89bd172a0a52033e7e96378ce79de02bfe6d197fec508828ea85cb5b93cc19f",
+      "avoid": "80e3c6a3d77ca0582cb50dc8d0858693a2cc836ee39315dd92b8a159a1cd62fe",
+      "faces": "01ddf90c7696137b225fee2f651ea6d67a28794284c136497f1f01d752eca9bb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

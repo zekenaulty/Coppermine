@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/scoria_cut",
+  "name": "Scoria Cut",
+  "family": "terrain.rock",
+  "materials": [
+    "netherrack"
+  ],
+  "identity": "A full-block cut scoria stone surface for Create, read as a rough volcanic masonry block with a mottled, faceted face. The same texture is used on all six sides, with no seams, inset details, or directional features.",
+  "art_direction": {
+    "composition": "Evenly distributed chunky rock patches broken into irregular angular facets, with darker fissures and broader mid-brown planes drifting across the tile. Keep the pattern abstract and repeating, so it reads as cut scoria rather than a single cracked slab.",
+    "palette": "Deep umber, dark plum-brown, and muted reddish-brown with a few warmer brown highlights in the flatter planes. Overall it should feel dry, dense, and volcanic rather than glossy or charred.",
+    "details": "Use broad blocky shapes and soft-edged facet transitions, with ink-dark seams where forms overlap and only a few subtle lighter chips. Let the surface feel heavy and porous, but keep it cleanly cut and suitable for a manufactured stone palette.",
+    "character": "Sturdy, mineral, and slightly ominous, like a worked volcanic stone with quiet depth instead of lava heat.",
+    "surface_rhythm": "Break the tile into large irregular stone islands separated by darker channels, avoiding any obvious repeat or grid.",
+    "finish": "Keep the illumination flat and even, with modest contact shadows and restrained highlights on the upper planes only."
+  },
+  "preserve": [
+    "One seamless 16x16 texture used identically on all faces.",
+    "Mottled cut-scoria look with irregular dark seams and blocky rock patches.",
+    "No openings, hardware, ornament, or directional markings."
+  ],
+  "avoid": [
+    "Do not introduce lava glow, sparks, crystals, or metal fittings.",
+    "Do not make it look like bricks, carved masonry, or a patterned tiling."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/scoria_cut": {
+      "part": "entire block face",
+      "direction": "A full square field of cut volcanic stone with irregular brown and plum patches, dark creases, and angular mineral planes spread across the whole sprite. It should read as one continuous rock surface, not a picture of separate blocks or a framed panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2ee479e386576256e42c871a0a8a3a70e8e6c05a53d6b679121eb3e1c815626f",
+    "suggested_materials": [
+      "scoria"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "6298e63beadec1c4286ebaee45ef37f221d6272d2b2556c489f30e889ae1d0c8",
+      "identity": "6dd8caa87549cb838e01bea667ba01da2bc78e2c47abddb6193f23708b1b928f",
+      "art_direction": "40f6f074f7c4860ebd89d6eaebaa9a316f59cbe81928a6904135680ee2f1b4a9",
+      "preserve": "f3bad4c0c1d29bcfcd8ddd7d7f90d959eccb61c47297557293bd3f5762f32622",
+      "avoid": "0de7e9b4c217eff656c41ecb7ef1ba2264759781adb0f937f93d052c9d91d12d",
+      "faces": "5397510a0d8846d6fdf0afa7ac7eb69a36e923d4e4101d0567516c5000b93567",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

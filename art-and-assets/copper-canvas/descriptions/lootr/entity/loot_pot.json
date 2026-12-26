@@ -1,0 +1,61 @@
+{
+  "asset": "lootr:entity/loot_pot",
+  "name": "Loot Pot",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay",
+    "gold",
+    "brass"
+  ],
+  "identity": "A decorated loot pot, a squat ceremonial jar with a narrow neck and a broad rounded body. The texture is an unfolded pot skin with separate painted regions for the upper neck band, the lower neck ring, and the main body, plus the decorated pot base layer beneath.",
+  "art_direction": {
+    "composition": "Paint it as a hand-built terracotta vessel with warm brown clay on the body and a bright gilded banding on the neck. Keep the silhouette simple and readable: compact neck above a larger lower form, with the decoration arranged as flat bands rather than relief.",
+    "palette": "Warm clay browns with luminous yellow-gold ornament and a few deeper burnt umber shadows. The gold should feel bright and ceremonial, while the clay stays matte and earthy.",
+    "details": "The upper neck area reads as a small crown-like cap with two dark openings or sockets in the sprite layout, while the lower neck strip is a slimmer wrap that continues the same ornament. The large bottom-and-top region is the main jar surface, broad and mostly clay-colored, with subtle tonal shifts to suggest rounded ceramic volume.",
+    "character": "Ancient, prized, and slightly mechanical in feel, like a relic jar from a clockwork treasury. It should feel sturdy and valuable rather than fragile, with crisp painted edges and restrained ornament.",
+    "surface_treatment": "Use chunky painted clay planes with hard-edged shadow shapes and only modest texture breakup, so the pot reads clearly at inventory scale.",
+    "ornament": "Let the gold bands feel inlaid or painted onto the ceramic rather than separately attached metal parts."
+  },
+  "preserve": [
+    "Keep the three-part layout: upper neck piece, thinner lower neck ring, and the large body region.",
+    "Keep the pot as a squat decorated vessel with no extra handles, spouts, or side openings beyond what the sprite already shows.",
+    "Preserve the warm yellow-gold ornament concentrated on the neck areas and the broader clay body below.",
+    "Preserve the empty transparent pixels around the cutout shape."
+  ],
+  "avoid": [
+    "Do not add handles, lids, cracks, or embossed symbols not present in the original layout.",
+    "Do not make it look like a bottle, urn, or vase with a tall elegant silhouette.",
+    "Do not turn the gold into glowing light or mechanical fittings."
+  ],
+  "faces": {
+    "lootr:entity/loot_pot": {
+      "part": "upper neck cap",
+      "direction": "A small top region with dark brown clay and a bright yellow-gold ornament block, arranged as a compact crown-like cap with two separated dark marks in the sprite layout. By part: neck: The upper neck is a short ceramic collar with dark brown clay and bright gold ornament, like a crowned rim around the vessel's opening; neck 2: The lower neck is a thinner decorative ring, mostly brown clay with a narrower gold band that visually separates the top from the body; bottom + top: The main body is the pot's broad rounded shell, painted as a warm terracotta ceramic mass with subtle shaded panels and no added hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite reads more like decorated bands than a fully dimensional ceramic pattern, so keep the ornament abstract and structural rather than pictorial."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6391b8153571b382c9c4c4b716cc29e84545be8fffdd48809e79cff527e41d9f",
+    "suggested_materials": [
+      "glazed_clay"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "a82ec0f3d1b71c011c94732f25bc44c63b3043efd00105e11c75bcf972435a59",
+      "identity": "6361d86b26c051f95895cf18768a76bedaef3fd981714a7096b17eacefbb2efc",
+      "art_direction": "fd977790ea84468966c3e6d962bb3b7ede8198378fa4289f51361ab2315b3524",
+      "preserve": "9bd6ac8c2aac5afefa722a6d5c71ed531bc142ea927742a960dd3c886ceea98f",
+      "avoid": "3df19d183b4ce094930b2f6a4fa4a39a0138b2483c8d85e95d9034f6015c359c",
+      "faces": "6992dc14d3f7845f13de74b2d466fdb5389579f157c8357a8444e3d5002ce393",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e6c3412e210697de2151cef8397312241bf0f35387c15caebae11d9e29181be3"
+    }
+  }
+}

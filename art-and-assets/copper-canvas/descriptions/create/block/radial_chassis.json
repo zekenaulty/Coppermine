@@ -1,0 +1,68 @@
+{
+  "asset": "create:block/radial_chassis",
+  "name": "Radial Chassis",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "andesite_alloy",
+    "organic"
+  ],
+  "identity": "A radial chassis block for Create: a square mechanical core with a dark central body and a metal-capped frame on its faces. The end texture is a wood-toned hub surface, while the side textures read as a pale structural panel, with the sticky variant using the same layout but a green, adhesive skin.",
+  "art_direction": {
+    "composition": "Keep the block as a compact, symmetrical chassis with the same face layout on every side: a central field framed by thin metal corners and edge bands. Let the end face feel like the exposed end of a rotating timber core, while the side faces feel like plated ribs wrapped around it.",
+    "palette": "Use a restrained Create palette of warm brown timber, pale grey alloy, and one variant tint of bright spring green for the sticky version. Shadows should stay shallow and graphic, with lighter highlight blocks on the upper half and darker bands toward the lower half.",
+    "details": "The end sprite should show a dark brown layered core with subtle banding, set into four corner metal blocks and a thin outer rim. The side sprite should read as vertical pale-gold wooden slats or plates with a few brighter middle facets, while the sticky side keeps the same structure but replaces the body with luminous green adhesive material and small lighter specks.",
+    "character": "Make it feel engineered and utilitarian, like a compact radial coupler used in a workshop machine. The sticky version should look tacky and live, but still cleanly machined rather than gooey.",
+    "surface_rhythm": "Use broad, simple planes with only a few bold shadow shapes so the block stays readable at a glance in a dense machine build.",
+    "sticky_variant": "Preserve the exact metal frame and layout on the sticky texture; only the central body changes color and material character."
+  },
+  "preserve": [
+    "Square radial chassis silhouette with a centered face and matching side layout.",
+    "Metal corner fittings and edge framing on every texture.",
+    "Dark brown end face on the non-sticky version.",
+    "Green-tinted body on the sticky version.",
+    "No new holes, ports, handles, or moving parts."
+  ],
+  "avoid": [
+    "Do not add screws, vents, sockets, or decorative logos.",
+    "Do not turn the side texture into a full wood plank wall or a cloth surface.",
+    "Do not change the frame geometry between the normal and sticky versions."
+  ],
+  "faces": {
+    "create:block/radial_chassis_end": {
+      "part": "end cap",
+      "direction": "A dark brown circularly layered core fills the square, wrapped by four pale metal corner blocks and a thin surrounding rim. The surface should read as the exposed end of a compact rotating wooden hub, with no opening or inset hole."
+    },
+    "create:block/radial_chassis_side": {
+      "part": "side panel",
+      "direction": "A pale honey-brown vertical body sits inside the same corner frame, with simple stacked bands and a few brighter highlights across the center. The metal corners and edge strips remain visible and clean, giving the side a structured plated look."
+    },
+    "create:block/radial_chassis_side_sticky": {
+      "part": "sticky side panel",
+      "direction": "The same framed side layout appears, but the central body becomes vivid green and slightly organic, with brighter mint flecks and darker adhesive bands. Keep the grey metal corners and side strips identical so the sticky state is instantly readable."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "14ff49deb65d312a8932d79d16f3e5dcf5a6073ce22d358405a015087ba35b08",
+    "suggested_materials": [
+      "adhesive_gel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "948a310eff1b1e51b7a65c61afbe17812b637240b965d8a88d75ace9e3171661",
+      "identity": "48d82d1535b24fbcab2d3a714294c3dc4f0767bb434a41136f00d1b90e2a17ef",
+      "art_direction": "4e5b76b9a504e446313a4a6f010baa27319c8ade04a683d43d1501a23585484f",
+      "preserve": "be422bac54af94c293d9967d8ddae778e807f1ffd0f222b79fa10c82620a5512",
+      "avoid": "0594259774063bd3720ae0dee8cf48005822f955e08a434f0eef4fe328087a87",
+      "faces": "7a792af25f6d0ff4b9d0d928e1d7d6645d889773009c608e7faedc848404390e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

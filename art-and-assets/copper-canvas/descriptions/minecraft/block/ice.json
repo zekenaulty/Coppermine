@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/ice",
+  "name": "Ice",
+  "family": "terrain.rock",
+  "materials": [
+    "ice"
+  ],
+  "identity": "A full cube of translucent ice, shown as a single seamless block with no cutouts, fittings, or separate parts. It reads as solid frozen material with faint internal variation rather than a framed object.",
+  "art_direction": {
+    "composition": "Paint an even, lightly varied ice field across the whole square, keeping the block calm and continuous with only subtle cloudy patches and soft internal shifts. Preserve the sense of translucency and cold depth without introducing cracks, edges, or visible bevels.",
+    "palette": "Pale lavender-blue ice with slightly deeper blue-violet pools and soft milky highlights.",
+    "details": "Use gentle, blocky tonal transitions and a few quiet translucent blotches to suggest frozen mass. Keep the surface smooth and minimal, with no strong features, no seams, and no decorative pattern.",
+    "character": "Cold, clean, and quietly luminous, like compacted frost seen through clear ice.",
+    "surface_feel": "Suggest a glassy frozen body with soft internal haze rather than a carved stone surface.",
+    "lighting": "Keep illumination even and flat, with only subtle shifts in value to imply thickness."
+  },
+  "preserve": [
+    "Single full cube silhouette.",
+    "No openings, hardware, or separate visible parts.",
+    "Seamless all-over ice texture with translucent look.",
+    "Soft internal color variation only."
+  ],
+  "avoid": [
+    "Cracks or fracture lines.",
+    "Rim lighting or hard highlights that make it look metallic.",
+    "Any frame, border, or inset shape.",
+    "Visible bubbles that read as a separate motif."
+  ],
+  "faces": {
+    "minecraft:block/ice": {
+      "part": "entire cube surface",
+      "direction": "A seamless translucent ice face with pale lavender-blue color, soft cloudy patches, and faint internal tonal shifts; no openings or markings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f1ea26e6efd864a84e428e07be9c1789fd1c5f79b487a13f162cbe8a350ab964",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "1c683977ec650882ce62951576e4a234df35e13644e500c71a5b482b5f945e4c",
+      "identity": "f47d111be07ae812898c51a5fcbe4967905ec964f3d127e103b10263c17b330e",
+      "art_direction": "ddf9e3cd778dac904d2dbaf8a08f3533641dfda8df907303c585304ac94b0844",
+      "preserve": "30e7ef691ec4641ba7ee3ded534076e1202ee1a0db9e8e081d7d3798ec5bd764",
+      "avoid": "872058c9bea59cea7193961ff64d89c7ce8b1e74795c2edbdab6d6067176c3a7",
+      "faces": "7486fe1e5fee50df90046a857199b17a65d943549811b5371889e9a1556d5d08",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

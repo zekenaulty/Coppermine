@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/redstone_lamp",
+  "name": "Redstone Lamp",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "gold",
+    "iron"
+  ],
+  "identity": "A redstone lamp block, a compact cube with a bright square core and four corner-like outer lobes around it.",
+  "art_direction": {
+    "composition": "A centered, symmetrical block face built from a warm central square and four chunky surrounding forms, with the silhouette reading as a sturdy mechanical lamp panel. Keep the clean cubic readability and the exact arrangement of the center and corner masses.",
+    "palette": "Idle version in dark burnt copper and brown bronze tones; lit version in glowing amber, honey gold and pale cream, with deeper shadow pockets at the seams.",
+    "details": "Paint the center as the lamp’s glowing inner panel, and the four surrounding segments as solid metal housing with darker separators between them. The on state should brighten the central field and the raised segments without adding extra markings or structure.",
+    "character": "Industrial and antique, like a press-fit brass-and-copper lantern element in a clockwork vault.",
+    "lighting": "Let the lit texture feel internally illuminated, with the brightest tone in the middle and softer glow stepping outward into the surrounding segments.",
+    "surface": "Use faceted metal planes and restrained wear, with the dark gaps between sections keeping the design crisp and readable."
+  },
+  "preserve": [
+    "Square block face with a centered bright core.",
+    "Four surrounding lobed segments placed symmetrically around the center.",
+    "No openings, handles, ports or extra hardware beyond the lamp face layout.",
+    "The same overall silhouette and part positions in both unlit and lit states."
+  ],
+  "avoid": [
+    "Adding seams, screws or grillwork that would change the simple lamp layout.",
+    "Turning the design into a lantern, torch or framed window.",
+    "Introducing halo glow outside the block’s shape."
+  ],
+  "faces": {
+    "minecraft:block/redstone_lamp": {
+      "part": "unlit lamp face",
+      "direction": "A dark copper-brown square with a slightly lighter central panel and four rounded corner masses, separated by narrow shadowed gaps; the whole face stays opaque and unlit."
+    },
+    "minecraft:block/redstone_lamp_on": {
+      "part": "lit lamp face",
+      "direction": "A bright amber-gold square with a pale glowing center and the same four surrounding masses, now picked out in warm light against deeper brown separators; the glow stays contained within the block shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48bd16a981c749597166051003c2435fa8d0828a868f3b6325b23666cc9f9b06",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "6588f2eda9865750e3696781d5a9abe901f245fda45f351617b23bee6f2398bd",
+      "identity": "d09453fc5deaea4974d9dfca93d06083086cdeb83c45a8fdf3d41af4d483ba8d",
+      "art_direction": "25ee2b87f30f35d64a04776edf4d5a234e59d069568c94484296f88485575430",
+      "preserve": "ded01de274867b9f428f0432cac6a3bfd6efc0b6fd5fdeb74fedeafb33545700",
+      "avoid": "b22cc205f3aeaee327cb1817ddb575cf7e7e42ec9cc66410a527b563df95f9a2",
+      "faces": "c26f5f49a41739eeb1e6f10d0c5d37dfaf3ac4d0d23395aadce08b518310f06c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

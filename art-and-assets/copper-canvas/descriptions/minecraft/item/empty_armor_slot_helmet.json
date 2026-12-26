@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/empty_armor_slot_helmet",
+  "name": "Empty Armor Slot Helmet",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "An empty helmet-slot icon: a simple hollow helmet silhouette with a broad top dome, stepped sides, two small eye openings, and a lower face opening. The shape reads as a front-on inventory emblem with transparent cutouts and no extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a clean cut-paper or parchment stencil emblem, with the helmet shape built from one solid silhouette against transparent space. Keep the cutouts crisp and centered so the icon stays instantly legible at small size.",
+    "palette": "Use a muted cream icon with soft grey-beige shading and a slightly darker edge contour, keeping the openings as transparent voids. The overall feel should be quiet and readable, with only gentle tonal shifts rather than heavy detail.",
+    "details": "The sprite shows one front-facing helmet outline with a flat-topped crown, squared shoulders, and a rectangular lower opening beneath two small eye slits. The interior cutouts are part of the icon’s state and should remain empty/transparent.",
+    "character": "Give it the refined look of a neatly cut workshop template or paper gauge, modest and practical rather than decorative. A slight hand-painted unevenness is welcome, but the silhouette must stay symmetrical and clear.",
+    "edge_treatment": "Keep the outer contour sharp and clean, with only a faint handcrafted irregularity at the corners.",
+    "shading": "Use a small number of soft shadow shapes inside the solid silhouette to suggest volume without filling the cutouts."
+  },
+  "preserve": [
+    "Front-on helmet-slot silhouette.",
+    "Broad top section with stepped sides.",
+    "Two small eye openings in the upper middle.",
+    "Large lower face opening.",
+    "Transparent cutouts and simple centered placement."
+  ],
+  "avoid": [
+    "Adding straps, buckles, feathers, horns, or other helmet fittings.",
+    "Turning the icon into a realistic wearable helmet instead of a slot symbol.",
+    "Filling the openings or moving their positions."
+  ],
+  "faces": {
+    "minecraft:item/empty_armor_slot_helmet": {
+      "part": "entire icon",
+      "direction": "A single front-facing helmet-slot silhouette with a flat crown, stepped side shoulders, two small eye holes, and a wide lower face opening; paint the solid parts as one clean emblem and leave the openings transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1914d2ffdba59bb0d0ceaa2ae68f1a7399df4d04f0543562169ada8b09b5a8e3",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "58ca54a0d0ce204f485be5609862369dd4243248795658abdfe20d92c24824fb",
+      "art_direction": "f0b144219274334adcbe4078f6cc8b61c06484ff3d92862dde1502402e4221aa",
+      "preserve": "1c081bbea79c7da2dc7e276ed359348882907682085715f4e91e27e78dba202c",
+      "avoid": "d9e544c7d6b2378e111572699c87d7d1447289946c7bcb43d6385f00a76f7178",
+      "faces": "34342b0fb7e6c2fc84cdc696282ea4c9636f9cf3958bb36888f5ebcece4080f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

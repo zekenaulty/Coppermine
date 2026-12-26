@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/seat/bottom",
+  "name": "Bottom",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "The underside pad of a Create seat, a flat square bottom piece with a centered recessed panel and darker border bands. It reads as the seat’s base from below, with no openings or fittings.",
+  "art_direction": {
+    "composition": "A simple square plank face with a broad central field and a tighter framing edge, kept symmetrical and plain. Use gentle blocky shading to suggest the seat’s thickness and the slight step between border and center.",
+    "palette": "Warm honey oak in muted tan and ochre, with deeper brown shadow bands and softer midtone grain.",
+    "details": "Paint the underside as a worn wooden panel with long grain, faint seams, and a darker perimeter lip. Keep the surface quiet and functional, with only small contact-shadow shapes at the panel step.",
+    "character": "Sturdy and handcrafted, like a neatly planed base component from a workshop seat.",
+    "lighting": "Use even light with only modest shadow at the inner recess and outer rim.",
+    "surface": "Let the wood grain run broadly across the square, with slightly darker corners and no decorative motif."
+  },
+  "preserve": [
+    "Single square bottom texture for the seat underside.",
+    "Centered recessed inner panel with a darker surrounding border.",
+    "Plain wooden silhouette with no openings, hinges, handles, or hardware."
+  ],
+  "avoid": [
+    "Any added metal fittings, bolts, straps, or vents.",
+    "Perspective, scene elements, or heavy edge vignette."
+  ],
+  "faces": {
+    "create:block/seat/bottom": {
+      "part": "underside panel",
+      "direction": "A square wooden base with a darker outer frame, a lighter central field, and a shallow step between them; the sprite shows only solid wood and no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ee6703ae185ff196656928411ff200981baf1c5bb07a575939bfdabe063d9a7e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "d8e3a69cb97398cfcdfd3ac7a8db7d8ee573399a0c74d5f16c114366fe23c1cd",
+      "art_direction": "242e826a38273713a7af13e08b23baf3f7633b3bfdc491da61a391f8f20433c9",
+      "preserve": "1743c56e90e03d915ab5605d3d3aa97c408b4b9f707915aeb9aab0001c37672b",
+      "avoid": "8e009421a31f629a23b32c3374db26b2af152e8fce90ed1fa76faa0747198662",
+      "faces": "9c46de7d71509e32dd0c27fc364fdf3b675ef9c5597082a969ffc4c3bf0725b0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

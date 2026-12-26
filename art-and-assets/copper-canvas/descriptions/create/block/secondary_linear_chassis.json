@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/secondary_linear_chassis",
+  "name": "Secondary Linear Chassis",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak"
+  ],
+  "identity": "A Create-style secondary linear chassis: a narrow mechanical side panel with a grey alloy top and bottom rail framing a central brown timber run.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat, rectilinear chassis strip with the upper and lower alloy bands spanning edge to edge and the wooden body centered between them. The middle should read as one continuous structural beam rather than separate parts.",
+    "palette": "Muted pale grey-green alloy with warm brown wood in the center, using darker seam lines and a little soft midtone shading for weight.",
+    "details": "Paint the central run as a plated wooden beam with subtle board divisions and broad, even facets, while the alloy bands stay crisp, matte, and slightly chamfered. Use small overlap shadows at the joins only, so the piece still reads as a precise machine component.",
+    "character": "Functional and sturdy, like a compact structural guide rail used in a clockwork assembly.",
+    "shadow": "Group the darks into the two main seam bands and a few small contact shadows, keeping the rest clean and legible.",
+    "surface_feel": "Let the timber feel worn but controlled, and the metal feel machined rather than rustic."
+  },
+  "preserve": [
+    "Flat 16×16 side texture for the secondary linear chassis.",
+    "Grey alloy rail at the top and bottom with the central wooden strip between them.",
+    "The region covers the inner north, south, east, and west faces as one continuous banded side.",
+    "No openings, sockets, or extra fittings beyond the original silhouette."
+  ],
+  "avoid": [
+    "Do not add holes, vents, bolts, straps, or handles that the sprite does not show.",
+    "Do not turn the center into separate planks or a full panel frame; keep it a single structural run."
+  ],
+  "faces": {
+    "create:block/secondary_linear_chassis_side": {
+      "part": "continuous side band",
+      "direction": "A grey alloy rail caps the top and bottom edges, while the center is a warm brown wooden chassis beam with simple vertical divisions and darker junction lines."
+    }
+  },
+  "shared": [
+    "create:block/linear_chassis_end",
+    "create:block/linear_chassis_end_sticky"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c5f483e96041d2e86bb929efc4ff3f4502ff0b4822de1a5e17fb75691295880d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c25b5d219caa2639fea366a5f1c4967f379e348ee6072da87c36fb79d2931841",
+      "identity": "6ee80250b8f967c137f41929e79b369775c781d67b0ac969f8794c812856f02e",
+      "art_direction": "7ad6a9eec7dbe225c123d12b14461a3717e4697148d5e7197b76beecc8e7ad68",
+      "preserve": "e4c0abfdebc96d362a82ca0d9cbae98735489f1be3c0e883afefa2a0b06aefe0",
+      "avoid": "94ee66500f0046c155806d0d0f4a4c6041b092ba2a79bdf245ab51aee5781006",
+      "faces": "d98ced46eb4c42830f87d5bbdde6d8ceb99d087f15187cc7bb85fa22939b8ea6",
+      "shared": "d861ba08a6ddef8c2503e1ead798ebde06fffa29e24e9c80ef453ef67f0831a4",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

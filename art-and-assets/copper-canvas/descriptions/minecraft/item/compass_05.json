@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/compass_05",
+  "name": "Compass 05",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "stone",
+    "redstone"
+  ],
+  "identity": "A small handheld compass icon, round and dark with a bright white needle cluster and a red directional needle over a grey body. It reads as a single inventory item with no handle, frame opening, or extra fittings.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette and the layered needle shapes centered in the face. Preserve the dark outer rim, the pale segmented highlights, and the small red pointer crossing the lower-left interior.",
+    "palette": "Mostly charcoal and cool grey with a few bright silver facets, a stark white needle, and a vivid red accent. Let the tones stay muted overall so the needle is the clearest color note.",
+    "details": "Paint it as a worn metal compass case with a dark, slightly faceted rim and a flat glassy face. The interior should feel like a simple navigation dial reduced to bold geometric needle shapes and restrained reflective highlights.",
+    "character": "Tight, utilitarian, and slightly antique, like a trusted clockwork navigator's tool. The form should feel sturdy and readable at tiny scale.",
+    "lighting": "Use small hard highlights on the upper grey facets and keep shadows as two or three compact shapes, with no glow or environmental reflection.",
+    "graphic_shape": "Emphasize the circular body against the square sprite with crisp edge contrast, but keep the needle geometry chunky and simplified."
+  },
+  "preserve": [
+    "Round compass silhouette.",
+    "Dark outer body with lighter grey facets around the edge.",
+    "Bright white pointer cluster near the lower-left interior.",
+    "Red directional needle crossing the face.",
+    "Single centered inventory icon with transparent background."
+  ],
+  "avoid": [
+    "A visible handle, strap, or hanging loop.",
+    "Any text, numbers, markings, or map details.",
+    "A fully realistic glass lens effect or scene reflection."
+  ],
+  "faces": {
+    "minecraft:item/compass_05": {
+      "part": "inventory icon",
+      "direction": "A compact round compass body with a dark charcoal rim, a band of mid-grey metal facets, a bright white lower-left needle cluster, and a short red needle pointing inward across the face. The center reads as a flat instrument face rather than a detailed map, with no text or border beyond the circular shell."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanism inside the compass is not readable at this scale; treat the center as a stylized needle assembly rather than literal gears."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "003c35494841031b1cd3eb78129b69367ed5e3301aca2e5929f614c1d214484b",
+    "suggested_materials": [
+      "magnetite"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6654f63dceac7a925dadeaf5eab603f7344f5f95aaa42bdc1b24b155b6c4756a",
+      "identity": "3c2a5b4d7a808cc8936962733af2e13762efcd151155c204eb0ae152e968f826",
+      "art_direction": "811cb788e739bb0b6b64ec512e924b92106f53cbe5c94f57b166ef8838cb33c5",
+      "preserve": "c706c7580f432ceffff67413f5730f73f83ddc69775f933ea0d7343f84b534ec",
+      "avoid": "78a2021d08826d3e3fd4f74b39272d707b172ebdcbb6a3fbccbcc69255e8cd61",
+      "faces": "1246c479a7f5fddf5f951a57a9e2e4ff0497cfba01f5ae09e3c180dbda493ea2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a5877f2cc59a209a018f941c56c2309ce9493e09c654b5bc4449d3c5f35221bf"
+    }
+  }
+}

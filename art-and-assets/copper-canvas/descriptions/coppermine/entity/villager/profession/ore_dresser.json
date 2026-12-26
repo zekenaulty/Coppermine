@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:entity/villager/profession/ore_dresser",
+  "name": "Ore Dresser",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "iron",
+    "copper"
+  ],
+  "identity": "An Ore Dresser villager profession layer: a dark fitted hat and a matching robe overlay for the villager skin, with the hat banded across the head and the robe covering the torso and arms. The texture keeps the standard villager body layout underneath and leaves all non-clothing pixels empty.",
+  "art_direction": {
+    "composition": "Paint the hat as a compact, boxy cap in deep dark green-grey with a simple band and a small warm accent at the front. Paint the robe as a broad layered garment in charcoal teal with cool grey facings and a tiny copper note near the lower front, keeping the forms flat and readable.",
+    "palette": "Muted forge greens and slate-teal shadows, with restrained grey highlights and a tiny copper accent; overall dark, practical, and workmanlike.",
+    "details": "The hat should read as a solid profession cap with a squat silhouette and a narrow trim, while the robe should feel like a sturdy apron-cloak with clean blocky shading. Keep the overlay’s painted areas limited to the clothing pieces only, with empty space everywhere the base villager is meant to show through.",
+    "character": "A careful workshop artisan’s look, sturdy and understated, as if dusted by smelting grit and polished by long handling of ore tools.",
+    "shape_language": "Use angular, disciplined shapes with thick contour emphasis at overlaps and simple shadow blocks rather than many small folds.",
+    "finish": "Let the surfaces stay matte and practical, with only a few worn edges and no ornamental patterning."
+  },
+  "preserve": [
+    "This is a villager profession skin overlay for the Ore Dresser.",
+    "The hat is a separate head piece and the robe is a separate body piece, both must remain in their original positions.",
+    "Only the clothing layer is painted; the rest of the villager skin stays empty for the base texture to show through."
+  ],
+  "avoid": [
+    "Do not add tools, pockets, straps, buttons, or other gear that is not already indicated by the overlay.",
+    "Do not fill the entire skin; keep the non-clothing pixels transparent.",
+    "Do not introduce bright colors, patterns, or symbols."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/ore_dresser": {
+      "part": "hat",
+      "direction": "A squat dark cap for the head with a broad front band, mostly deep green-grey with softer grey planes and a small warm accent near the lower front edge. The painted area stays compact and blocky, reading as a work cap rather than a tall hat, and it contains no opening or glass. By part: hat: A fitted profession cap for the villager’s head, dark green-grey with restrained grey shading and a small warm accent at the front; robe: A sturdy work robe for the torso and arms, mostly charcoal teal with cool grey facings and a tiny copper detail, shaped to read as utilitarian clothing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "015af12bc54ec3d6a9dda9a0b6eaf556263b118fd596a4440ba9f1df8688a8a8",
+    "suggested_materials": [
+      "charcoal cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "d5862493ba6dcdc5037035bf0e59c7f2dbf075001bf49d11484da8c17545aff9",
+      "identity": "be056a9a858c591048e8c3c73bcfbbce64cb46f7255c11aa2908c07d657029ce",
+      "art_direction": "826046aa7a6aec946aee289ab24001e8fd0135d30bdd2ffc483a514b54867165",
+      "preserve": "b62cdc98ce0eb6811d7df18edb17a6dd827505d4d2f71add97738cda6adf2e7e",
+      "avoid": "71de0374bf66e464fbf9c90c0ff55efdb97c37ef5eee186d1deed95d64643253",
+      "faces": "12ea4092b2974384cd2379cda024f3b9822be4f5d2386f136964909f428d1e03",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

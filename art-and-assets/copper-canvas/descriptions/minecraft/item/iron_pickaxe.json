@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/iron_pickaxe",
+  "name": "Iron Pickaxe",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A small iron pickaxe in inventory view, angled from lower left to upper right with the head at the upper right and the handle trailing down-left. It has a short brown wooden haft and a compact metal head with the blade on the left and the darker binding or neck at the right end.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand tool with a slightly chunky, readable silhouette: a long diagonal wooden handle, a short horizontal metal head, and a tight neck where the haft meets the head. Keep the model clean and utilitarian, with bold shadow blocks under the head and along the lower side of the shaft.",
+    "palette": "Cool pale iron against warm brown wood, with dark charcoal joints and a few brighter worn highlights on the cutting edges. Keep the wood modestly saturated and the metal matte rather than shiny.",
+    "details": "The head should read as a simple iron wedge with one pointed pick end and one flat chisel-like end, joined to a short central socket area. Add subtle edge wear, a few faceted planes on the metal, and fine grain in the handle without cluttering the silhouette.",
+    "character": "Practical and sturdy, like a well-used miner's tool with a slightly rugged frontier feel. It should feel hand-forged but not ornate.",
+    "ink_and_shadow": "Use heavier contour ink where the head overlaps the handle, and group the shadows into a couple of angular shapes rather than tiny speckles.",
+    "surface_finish": "Keep the iron flat and workmanlike with small worn highlights on exposed edges, while the wooden handle stays matte with visible grain flow."
+  },
+  "preserve": [
+    "Diagonal inventory orientation from lower left to upper right.",
+    "Metal head positioned at the upper right with the handle extending toward the lower left.",
+    "Pickaxe silhouette: short haft, compact head, pointed pick end and opposite working end.",
+    "Transparent background around the item."
+  ],
+  "avoid": [
+    "Extra fittings, straps, or decorative metal bands not shown by the sprite.",
+    "Changing the tool into a hammer, axe, or shovel shape.",
+    "Adding perspective, background scene, text, or border."
+  ],
+  "faces": {
+    "minecraft:item/iron_pickaxe": {
+      "part": "Whole inventory sprite",
+      "direction": "front-on icon view; the full pickaxe is drawn as one diagonal object with the handle running from lower left to upper left center and the metal head spanning the upper right."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ea28280695928321ecb14b57342dbc9e208a3900408ccf4263818685888be50d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d8f9dfe4f82e6c6ec190310909b4d28a4a017549c73265f26ee629d9d54faf4d",
+      "identity": "37289e192ba48bced983b69d645398f9ed3884469a37e8b68bc6ca0468225619",
+      "art_direction": "3d7bb8d744a22b477edcf3d2df0fc64dda2455e65261a7eb9fdd47091fd17dd0",
+      "preserve": "4f8a60c0c225a209111fa46cb1b890db7ff8abc6ef6dc6ea1e0bceabe70a97a6",
+      "avoid": "73448be39ecfffdf8f93e8bb75a04b6fd8d2f6d85f61bc4e8ac6bec358a1e2d0",
+      "faces": "6789289f3a00e08c896e4d8a93314715eb1b7186901d087c8ab964de64ec34a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

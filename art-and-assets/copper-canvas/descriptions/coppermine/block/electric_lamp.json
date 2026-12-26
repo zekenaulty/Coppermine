@@ -1,0 +1,67 @@
+{
+  "asset": "coppermine:block/electric_lamp",
+  "name": "Electric Lamp",
+  "family": "architecture.lighting",
+  "materials": [
+    "copper",
+    "iron",
+    "glass"
+  ],
+  "identity": "A compact square electric lamp block for a coppermine machine, with a framed front grid and a separate end-cap texture for the terminal face. It reads as a powered industrial lamp rather than a lantern, with its state shown by the center glow.",
+  "art_direction": {
+    "composition": "A flat square housing with a thick copper frame, darker corner blocks, and a central inset grid divided into four small glazed panes. The end-cap is a plain copper face with a centered contact-like core, while the lit state keeps the same layout but turns the panes into bright warm light.",
+    "palette": "Warm salmon copper and amber metal dominate, with muted grey framing and pale glassy highlights; the lit version shifts to creamy yellow-white with soft peach warmth. Shadows are restrained and local, with darker seams only where the frame overlaps the inset panes.",
+    "details": "The main face shows four small window-like openings or glass panels arranged in a 2×2 grid inside a copper border, with darker intersections and a slightly recessed feel. The end texture is a simpler copper plate with a single central red node, and the lit texture preserves the same grid while filling the panes with bright luminous cream.",
+    "character": "Sturdy, practical, and slightly old-industrial, like a workshop lamp built to survive heat and vibration. The design should feel precise and engineered, with only a modest decorative warmth from the copper.",
+    "surface_treatment": "Use crisp edge highlights on the frame and softer brushed planes on the inner metal, with subtle wear at corners and seams.",
+    "illumination": "In the lit version, keep the light trapped inside the pane areas only; do not add an external glow or halo."
+  },
+  "preserve": [
+    "Square lamp silhouette with a thick border and centered inset grid on the main face.",
+    "Four-pane front layout in a 2×2 arrangement.",
+    "Separate end-cap texture with a centered red core-like detail.",
+    "Powered and lit states must keep the same structure and only change the internal brightness."
+  ],
+  "avoid": [
+    "Do not add extra sockets, handles, vents, chains, or mounting hardware.",
+    "Do not turn the front into a single window or remove the visible grid divisions.",
+    "Do not let the lit state spill beyond the lamp’s own shape."
+  ],
+  "faces": {
+    "coppermine:block/power/electric_lamp": {
+      "part": "Front lamp face",
+      "direction": "A square copper frame enclosing four inset pane cells in a neat 2×2 grid, with darker crossbars and slightly recessed centers. The cells read as pale grey glass or metal glazing set into the frame, with no visible flame or open hole."
+    },
+    "coppermine:block/power/electric_lamp_end": {
+      "part": "End cap",
+      "direction": "A plain copper end plate with a centered red square-like core and a darker surrounding notch of shadow. It shows a solid face, not an opening, and should feel like the capped back of the lamp."
+    },
+    "coppermine:block/power/electric_lamp_lit": {
+      "part": "Lit front lamp face",
+      "direction": "The same square front frame and 2×2 pane layout, but the panes become bright creamy yellow-white with warm amber tinting at the edges. The light stays inside the pane areas, with the frame remaining copper and the grid still readable."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the small red center on the end cap is unclear; it should be treated as a simple terminal or power node detail rather than a new opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d66d9472862bab7ea52c5dcd2cbe8ac9a5242c8140c494e5f801cb9d5cb60209",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "278b76f570bd15f5453db0c9cc6b0fca67000095e407db1b21b87bd5b3ecbc8b",
+      "identity": "39a1d0915bccf44b789211b5ddbb763e46a2f6eeaddf64e4f439fd480acef3ec",
+      "art_direction": "5343d62427efad134c1c8458a1ddf89c8ec236fdffb3f43a771a74da9ede95a9",
+      "preserve": "ae7dbb3ead146ea96b6b22ee1c27a1a27aacdc3cc54a674e2a367d61a90346f2",
+      "avoid": "62638a2d7d1a5ead23934f46153bc072a891d4017adaad028ebee21151a4fce9",
+      "faces": "575decda007d088db56deca04850b3ca17de556b96751c1b5ea1675da001df37",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "682f2bce269b7c0242d90be63b7cab8ee8fa4f5d2929bac7e7a5a35cd41ed274"
+    }
+  }
+}

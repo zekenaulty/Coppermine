@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/decorated_pot/decorated_pot_base",
+  "name": "Decorated Pot Base",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A plain decorated pot base: a small rounded ceramic vessel with a narrow neck, a slimmer collar beneath it, and a broad body with a flat top and bottom strip. It has no carved scene or emblem, only the undecorated base form that other pot patterns build onto.",
+  "art_direction": {
+    "composition": "Paint it as a compact terracotta vessel in flat atlas pieces: the neck, collar, and body are separate ceramic wraps with soft curvature implied by darker side bands and lighter front planes. Keep the silhouette simple and readable, with no added handles, openings, or ornament beyond the pot form itself.",
+    "palette": "Warm reddish terracotta with dusty clay midtones, deeper burnt umber in the shaded folds, and slightly lighter sunlit clay on the raised planes.",
+    "details": "Use hand-painted ceramic shading: broad quiet planes, a few soft tone shifts, and darker edge bands where the vessel turns away. The body should feel smoothly fired and slightly weathered, but still clean and plain.",
+    "character": "Sturdy and utilitarian, like a blank artisan vessel waiting for a pattern.",
+    "surface": "Keep the clay matte and even, with only subtle grain and kiln-fired color variation.",
+    "shape": "Emphasize the pot’s rounded belly and narrow throat through gentle dark side shading, not through heavy outlines."
+  },
+  "preserve": [
+    "Small decorated pot base silhouette with a narrow neck above a broader body.",
+    "Three painted regions matching the original layout: neck, lower neck/collar, and bottom + top body wrap.",
+    "Blank base appearance with no motif, inscription, handle, or extra opening."
+  ],
+  "avoid": [
+    "Any carved scene, symbols, banding, or ornament that would imply a patterned pot.",
+    "Metal, wood, or stone surface cues; keep it clearly fired clay."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/decorated_pot_base": {
+      "part": "neck wrap",
+      "direction": "A small upper ceramic band in warm terracotta, with the vessel’s narrow throat painted as a rounded cylinder and slightly darker shading toward the sides. By part: neck: The pot’s upper neck ring, a short terracotta cylinder with soft shaded sides; neck 2: The slimmer collar below it, a narrow ceramic transition band kept plain and evenly fired; bottom + top: The main pot body and its top/bottom wrap, a broad rounded clay shell with smooth hand-painted curvature."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2ab56ae9911fd428ced41a963e103e5382c4ca8d81106b46723aa69479bf1f23",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "51ec9848b7d8ca005c760e9ab72057b195a9127a73de571274d81da1f19550f4",
+      "art_direction": "3bd578ccaa2c5adeb2836e98393d39c8de85b9fe69676def2fe221c1c227dc9c",
+      "preserve": "74f19e1295fadec8c754022b1f17828c3afccf03b220951938a8eb15db5edea5",
+      "avoid": "1973ca3fcd17b9feb589401b705bde54fbd706856c446e0b45cc629ce5bbfcb0",
+      "faces": "55a3437b650e28fec3eb5f1ed3a0ceab3a4406eb7ef41924c86940fb69265da9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

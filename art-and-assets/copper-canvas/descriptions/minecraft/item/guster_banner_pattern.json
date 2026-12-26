@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/guster_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stone_brick"
+  ],
+  "identity": "A single banner pattern item: a curled paper template with a central cut-out emblem, shown as a compact inventory icon. It reads as a flat craft component rather than a full banner, with the magenta background indicating transparency in the sprite.",
+  "art_direction": {
+    "composition": "Paint it as an uneven parchment card with a bold pale cut-paper emblem and a few darker backing scraps around the edges. Keep the silhouette compact and slightly irregular, with the central motif dominating the icon.",
+    "palette": "Cream parchment, warm grey-brown backing tones, and soft off-white highlights, with restrained shadowing and a few muted tan accents.",
+    "details": "The sprite shows a paper-like sheet with a torn, layered look and a pale emblem shape centered slightly low. Preserve the clear cut-out feel and the small darker tabs and corners around the perimeter; no extra symbols or text.",
+    "character": "A practical, workshop-made stencil with a hand-cut, slightly weathered feel. It should feel like a useful template piece from a clockwork artisan’s kit.",
+    "edge_treatment": "Use jagged, hand-cut edges and tiny irregular overlaps so it feels assembled from paper layers rather than machine-perfect.",
+    "surface_finish": "Keep the main pale areas matte and quiet, with only subtle fibre variation and soft contact shadows."
+  },
+  "preserve": [
+    "Single compact item silhouette.",
+    "Paper-like template form with a central emblem/cut-out motif.",
+    "Small darker backing pieces and corner fragments around the shape.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Any readable text, numbers, or runes.",
+    "Extra holes, ports, straps, or functional fittings.",
+    "A full banner cloth shape instead of an inventory icon template."
+  ],
+  "faces": {
+    "minecraft:item/guster_banner_pattern": {
+      "part": "entire inventory icon",
+      "direction": "A flat parchment template with an off-white central cut-paper emblem, tan backing fragments along the upper and side edges, and a few darker corner blocks that frame the design. The sprite should read as paper with layered cutouts and no text, with the transparent background left empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact real-world meaning of the emblem is unclear; keep it as an abstract cut-paper motif rather than a literal creature or tool."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3c4197732d9b0e40f3ee31af54a6d5b52a105857b027a340ca0184b7ed7a0222",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "88f5fb93479f674e49c4eb24bd3b95773bd9cf35fdd769c0cebabd25e6d44841",
+      "identity": "fce45c8ad5be02d204ed3b4caa80e3f401c2c75549145aec223dfcce57897ce4",
+      "art_direction": "439658c81d3e5fe9d1b66370cc741c006efed5e6eae2514b056bb2bce28ff9e2",
+      "preserve": "77a24e7417116e3fa844ed08a5a2b74a930105d62ee5566459b653a870589b80",
+      "avoid": "6887184072bdea977ea76fd068260fd322aeb9981a206290bc327676b8b0846b",
+      "faces": "c70d7b84d39d1ff96224c57a949bdc457ec97ffb7eaafa1e0fb513be12131adc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d3411ced80506b28993e79d069a72556216b675cc4c163bd0f6517e74795f9a1"
+    }
+  }
+}

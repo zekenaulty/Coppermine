@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/factory_panel_packager_mode",
+  "name": "Factory Panel Packager Mode",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "glass",
+    "iron",
+    "brass"
+  ],
+  "identity": "A compact Create machine mode panel: a square, block-sized face built from a dark housing with three inset display regions and one small control pad. The layout is read as a top-mounted machine plate with a large central window area, a pale indicator panel, a dark lower module, and a small warm accent plate.",
+  "art_direction": {
+    "composition": "Keep the sprite as a crisp, flat machine plate with strong blocky framing and clear inset modules, using bold shadow blocks and polished wear on the contact edges. The main read should be functional and precise, with the larger upper-left region feeling like an active display and the smaller pale and amber regions acting as separate machine elements.",
+    "palette": "Deep charcoal and cool blue-grey for the housing, with a muted pale beige indicator panel and a small brass-gold accent. Let the lit area carry a faint violet-blue glow while the rest stays restrained and matte.",
+    "details": "The upper-left region should read as a glassy or screen-like module with a dark frame and a cool blue-violet interior, while the upper-right region stays a pale, softly faceted panel. The lower-left is a solid dark block, and the small lower-right square is a bright brass control accent with clean edges and subtle worn shine.",
+    "character": "Terse, industrial, and neatly engineered, like a compact mode selector on a workshop appliance. It should feel precise and slightly luminous without looking decorative.",
+    "lighting": "Place the strongest value contrast in the upper-left module so it feels active, but keep the glow contained inside the shape.",
+    "surface_wear": "Use small edge wear on the dark frame and a few rubbed highlights on the brass accent, with no heavy grime."
+  },
+  "preserve": [
+    "Square 16x16 sprite with a dark outer housing around multiple inset regions.",
+    "Upper-left region is a larger active module with blue-violet coloration and a darker surrounding frame.",
+    "Upper-right region is a separate pale rectangular panel.",
+    "Lower-left region is a separate dark square module.",
+    "Lower-right region is a small warm brass-gold square accent.",
+    "The object must remain a flat machine texture with no added openings, handles, pipes, or extra fittings."
+  ],
+  "avoid": [
+    "Any new ports, vents, hinges, screws, labels, or text.",
+    "Turning the modules into a framed icon or depicting a whole scene.",
+    "Heavy rust, dirt, or ornate decoration."
+  ],
+  "faces": {
+    "create:block/factory_panel_packager_mode": {
+      "part": "main upper module",
+      "direction": "A dark framed square with a cool blue-violet interior and a deeper shadowed border, reading as an inset active display or powered panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6698d863b7c745afca16ccb3d3c5362fbbcf57d6eb1e2dc743bae0892832d231",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e9c7382727a2304d472ffb13596b50b5e12cb5946f587d4c9abc0d6f88e7a97b",
+      "identity": "46b5a2a29ac84a62bdefe8d3307366d45a66962a6cd11ef8eac01e7974ca44da",
+      "art_direction": "ee171d33eb6dd8016575dc7c5df98ea6e1d0ce0f99aead190a3af2255b25006b",
+      "preserve": "bef9146ce28cd628753e44a61d1f3530099fb5c20ed150773b9426accaf36131",
+      "avoid": "2e7bd27e445e07eab0634630268d084f0ca413ba5716c4173e1d99b2ad115e07",
+      "faces": "ef9be4f1bd5f0a7b54f9670de77fbe675564252cee07c0d91e4d48e5cb9b6194",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

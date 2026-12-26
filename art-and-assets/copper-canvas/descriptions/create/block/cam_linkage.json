@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/cam_linkage",
+  "name": "Cam Linkage",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "iron",
+    "forged_iron"
+  ],
+  "identity": "A compact Create cam linkage made of a lower grey metal base, a warm brass-gold cam body, and a dark vertical linkage arm offset above it. The sprite reads as a mechanical connector with a thick top cap, a central upright shaft/arm, and a broader weighted lower housing.",
+  "art_direction": {
+    "composition": "Blocky industrial assembly with a bright brass upper mechanism and a darker iron lower support, using crisp chamfers and a few hard contact shadows where the parts overlap. Keep the silhouette asymmetric, with the upper linkage mass projecting to one side and the lower base sitting solidly beneath it.",
+    "palette": "Polished brass highlights, muted golden midtones, and deep graphite iron with pale worn edges; small warm brown accents in the inner core. Use restrained contrast so the bright cam face and dark arm separate clearly against the quieter metal body.",
+    "details": "The lower section is a stacked iron block with horizontal bands and a slightly darker lower mass, while the upper left shows a small brass cylinder/brace beside the upright brownish linkage face. The top-right piece is a dark cap with a short side protrusion, and the central brass-gold shaft beneath it should feel smooth and machined rather than bolted or hollow.",
+    "character": "Precise, sturdy, and a little luxurious, like a clockwork coupler built for repeated motion. It should feel heavy and engineered, with bright wear only on working edges.",
+    "surface_treatment": "Paint the brass with soft hand-polished shine on raised areas and darker protected seams, while the iron remains matte with tiny scratches and worn corners.",
+    "readability": "Preserve the strong vertical contrast between the dark upper linkage and the lighter brass body so the motion joint reads instantly in-game."
+  },
+  "preserve": [
+    "Compact cam-linkage silhouette with a separate upper linkage piece and lower support block.",
+    "Dark top cap with a short side protrusion on the upper right area.",
+    "Brass-gold central cam/shaft and lower body beneath the linkage.",
+    "Grey iron lower base with horizontal banding and no extra openings or fittings."
+  ],
+  "avoid": [
+    "Adding holes, sockets, or apertures that are not present.",
+    "Turning the upper cap into a lantern, pipe, or hollow housing.",
+    "Making the whole object symmetrical or changing the offset placement of the top linkage."
+  ],
+  "faces": {
+    "create:block/cam_linkage": {
+      "part": "up, down",
+      "direction": "lower support and base block"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the dark upper protrusion is unclear from the sprite; treat it as a solid mechanical nub or arm, not an opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b10a5111c8f96ee1a5c445e43be92110c47204402202953fd3d059af58a9d5c",
+    "suggested_materials": [
+      "darkened brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "7c39aa0440cd4b4f578065e9b51198e1279036cbf75e8ef452fd2a6912545aec",
+      "identity": "fc33525c360ddd3662793049ef73861dc91a255201a5eeddb666c6adf3b9ddd6",
+      "art_direction": "4a25470c889efd35ac8d8082d5a6f575f4017947408a437eb9b2eba194cb0665",
+      "preserve": "fc5aa84090fc6f452ca1df1de0de4ac6d4f6e3da9429639fe2c096e7d37dc046",
+      "avoid": "9d36aa4307931793f475a54def6a8aaac91aee073bf904450fc80662a93755f9",
+      "faces": "9f1dbb9f32c44f789475b820a0ead6a6ebe786ffb4cb3f01dde3264164c7f497",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b08d9623437ebbb97032702dc9a202092f5a14a813cea1ca11185863c8df6c48"
+    }
+  }
+}

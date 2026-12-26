@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/pufferfish",
+  "name": "Pufferfish",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single pufferfish item icon, shown as a round, spiky fish in three-quarter view with the head to the left and tail to the right. It has a pale belly, a darker golden back, a dark eye spot, small fins, and a short tail fin; the silhouette is compact and inflated rather than streamlined.",
+  "art_direction": {
+    "composition": "Paint it as a chubby, slightly compressed fish with faceted body planes and short protruding fins, keeping the big eye and tail placement exactly where they read now. Let the form feel buoyant and prickly, with a clear belly-to-back contrast and a simple cut-out inventory shape.",
+    "palette": "Use warm golds, amber browns, cream, and a few muted blue-grey accents for the fins. Keep the colours bright and readable, with soft organic shading and darker outline notes where the body overlaps itself.",
+    "details": "The body should read as puffed and segmented, with subtle banding and little spine bumps around the rim. The face area stays simple: one dark eye, a pale snout, and no extra markings beyond the fish's natural patterning.",
+    "character": "Playful and slightly wary, like a little inflated sea-creature bobbing in place. The finish should feel lively and hand-painted, not gross or overly realistic.",
+    "lighting": "Use even light with small contact shadows under the fins and around the belly folds.",
+    "surface": "Keep the scales and skin suggestion minimal, expressed through a few chunky colour shifts rather than fine detail."
+  },
+  "preserve": [
+    "Round inflated pufferfish silhouette.",
+    "Head on the left, tail on the right.",
+    "Dark eye spot near the center-left of the body.",
+    "Small fins and tail fin in their original positions.",
+    "Pale underside and warmer orange-gold upper body."
+  ],
+  "avoid": [
+    "Adding claws, teeth, extra eyes, or any equipment.",
+    "Turning it into a dry land creature or changing it into a different fish species.",
+    "Over-detailing spikes into sharp thorns or adding visible scales everywhere."
+  ],
+  "faces": {
+    "minecraft:item/pufferfish": {
+      "part": "whole fish icon",
+      "direction": "A compact inflated fish body with a pale cream belly, a golden-orange back, a dark eye spot near the left-center, small fins extending from the sides, and a short tail fin on the right. The sprite also shows a few muted blue-grey fin accents and soft shaded bands that separate the body planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "64220554c5484b85a90b46b357beef81b2a1e94dd2423d18f53551fdd8f2ae82",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "7a268a2513e3ef7e25f0fccdb0f7b341052894705b84334c281a19273e632ff5",
+      "art_direction": "5b8886637f5177f4ab932ece9c89bc33f5de738b437b127769005c4dec14c16f",
+      "preserve": "7e970d20e7a2fa897ca82ba8d9d902b978d85dd5c7885cb8dc59ffb047afac9b",
+      "avoid": "beae86e89855c133f4819e867c7c865de27fef14d90b19bff5dfb3e0c664d26f",
+      "faces": "283fb6b276e4eee4f636bd060d7073fd2f5e0f5c56cc3076d7fa36f64586dfb6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

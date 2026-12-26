@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/armor/boots/base_1",
+  "name": "Base 1",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "iron"
+  ],
+  "identity": "A single front-on armored boot icon, shown as the left and right boot merged into one compact silhouette with a tall calf, rounded toe, and a low sole band.",
+  "art_direction": {
+    "composition": "Paint the boot as a blocky, front-facing wearable with a dark upper shaft, a lighter center panel, and a thick darker sole and trim that wrap the bottom edge. Keep the silhouette compact and upright, with the metal accent texture reserved for the separate mask overlay.",
+    "palette": "Warm brown leather with honeyed highlights, deep brown seams, and small iron-grey accents for the hardware and sole edge; the metal variant shifts to pale grey with crisp, cool highlights.",
+    "details": "The boot reads as stitched leather with a central tongue-like panel, side folds, and a broad weighted base. The metal overlay only marks the small plated areas and should stay sparse, bright, and clean against transparency.",
+    "character": "Practical, sturdy adventuring gear with a slightly worn, hand-made feel and clear boot shape at a glance.",
+    "shading": "Use bold shadow blocks under the shaft and along the sole, with lighter planar facets on the upper front to keep the form readable in a small icon.",
+    "finish": "Add subtle scuffs and softened edges rather than decorative ornament, so the boot feels used but reliable."
+  },
+  "preserve": [
+    "Front-facing boot icon silhouette with a clear toe, shaft, and sole.",
+    "Dark lower edge/sole and a lighter central boot body.",
+    "Separate metal overlay texture for the plated hardware areas, with no extra parts added."
+  ],
+  "avoid": [
+    "Do not add laces, buckles, straps, or extra seams that are not present in the sprite.",
+    "Do not turn the icon into a full pair of boots or a side-view shoe."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/base_1": {
+      "part": "The leather boot body, including the main shaft, front panel, side folds, and the dark sole edge.",
+      "direction": "Front view; show the boot as a single upright wearable with stitched leather planes, a lighter center strip, and darker shading at the bottom and corners."
+    },
+    "coppermine:item/armor/boots/base_1_metal": {
+      "part": "The small plated metal accents on the boot, likely the trim and reinforced hardware areas.",
+      "direction": "Front view; paint only the sparse metal pieces as pale iron-grey plates with bright worn highlights and clear transparency around them."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The icon may represent a boot equipment base used for armor layering rather than a literal standalone boot."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d2315b6e436fbdedc82082477f7cf1b55c5b9c6a85f0b4342724d0eb5c82f584",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "6d24352819fc492a7edddf3ad194f5059e4d290d6bea38bf64a139146d611c65",
+      "identity": "8c408e5ab1e17a3bc4e00ef3b437a508ee16d8f439b23a4aaebd1c06ec56a2c3",
+      "art_direction": "a16b4014ed08a91c6c49db77e89a166fc87ea172f6160d68d262d1405b3d05fd",
+      "preserve": "2275d3fa6df2de8864c0b08a8d59845e28dde9b0941af70c9acc69060f7f5321",
+      "avoid": "352d86d48b89d67efed1f58914b858956a52a2bd09832408c3d44afe2aa25bb5",
+      "faces": "2a03eda2f9cef3af5bf158021141fe77a77d42873bcc26bd7f754481470f1181",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "26c7e8195ccbd1fd0937035d2f8a104b51b4cdbe8906a6fd48f6c85fd512ea2b"
+    }
+  }
+}

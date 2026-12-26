@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/white_candle",
+  "name": "White Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "wool",
+    "organic",
+    "paper"
+  ],
+  "identity": "A single short white candle with a small dark wick at the top, shown as a simple upright wax stub and in lit form with the flame anchored at the wick. Its block sprite is a thin cylindrical candle body with the wick centered near the upper edge, and the item icon shows the whole candle as one compact vertical object.",
+  "art_direction": {
+    "composition": "Keep the candle as a narrow upright wax column with soft rounded sides, a flat cut base, and a tiny wick protruding from the top. The lit version should read the same silhouette, with a small flame rising directly above the wick rather than a halo or glow beyond the object.",
+    "palette": "Creamy white wax with cool grey shadows, a near-black wick, and in the lit state a warm yellow-orange flame with a pale core. Use soft off-white highlights and faint blue-grey shading so the candle still feels quiet and plain.",
+    "details": "Paint the body with smooth wax planes and a slightly uneven hand-formed edge, keeping the form minimal and clean. The flame should be small and upright, centered over the wick, with no smoke, dripping wax, or extra ornament.",
+    "character": "Modest and utilitarian, like a plain workshop candle made for calm light rather than ceremony. It should feel neat, fragile, and lightly handmade.",
+    "lit_state": "For the lit texture, keep the candle body unchanged and add only a compact flame at the top, with the brightest color confined inside the flame shape.",
+    "sprite_readability": "Preserve the candle’s slim vertical silhouette and the dark wick as the key identifier, so it reads clearly at inventory scale."
+  },
+  "preserve": [
+    "Single short candle body.",
+    "Centered wick at the top.",
+    "Upright vertical silhouette.",
+    "Lit version has a flame attached only to the wick.",
+    "No holder, no plate, no extra candles."
+  ],
+  "avoid": [
+    "Dripping wax lumps.",
+    "A lantern, holder, or candelabrum.",
+    "Smoke trails or halo lighting outside the sprite.",
+    "Multiple wicks or multiple flames."
+  ],
+  "faces": {
+    "minecraft:block/white_candle": {
+      "part": "candle body on the sides",
+      "direction": "A slim wax column with soft off-white planes and cool grey shading, keeping the narrow upright form and the small dark wick visible near the top edge; the surface is plain with no extra fittings or openings."
+    },
+    "minecraft:block/white_candle_lit": {
+      "part": "candle body on the sides",
+      "direction": "The same slim wax column in off-white and grey, but with the top area warmed subtly by nearby flame light while keeping the body plain and intact."
+    },
+    "minecraft:item/white_candle": {
+      "part": "inventory icon body",
+      "direction": "A compact upright candle icon with a pale wax body, a narrow dark wick at the top, and a simple flat base, drawn as a single clear object against empty space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "683772ac4f35c22bbdeb904a6d2083161fab6e70423a59ff9ff957f4512235c6",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "455d0e22d24579d4306173750ec4b89f9d7ee984aa2c66f08e703d912d12f680",
+      "identity": "299bd052c5d3271aa691506fd8dc6e22421ab1bcd4af327f25532efe98b66b00",
+      "art_direction": "a14b6e265f6800c9be23268834016291d248eb005ce38065951e8b2d8165f3d9",
+      "preserve": "6393119bef81b7c3531a158ee0025980973f99caa1691e5d682ab37ff913bd70",
+      "avoid": "0f3346f2ee618233f9b92de627a6bbf9f12de7336f20d0d10cae1736e4e6670e",
+      "faces": "afc5eb2dee05c6869e8b46b7374ffbb72372dfe8df853530dab5005e401a8785",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

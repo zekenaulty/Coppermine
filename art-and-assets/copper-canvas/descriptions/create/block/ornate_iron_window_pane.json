@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/ornate_iron_window_pane",
+  "name": "Ornate Iron Window Pane",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A narrow vertical iron window-pane strip for the ornate Create window, shown as the centered connector band that runs through the pane from top to bottom. It is a simple structural element, not a full frame or opening, and it stays a single straight column in the middle.",
+  "art_direction": {
+    "composition": "Paint it as one slim hammered iron strip with slightly stepped facets and subtle edge bevels, keeping the column perfectly straight and centered. The sprite should read as a continuous metal spine rather than a decorative panel or window opening.",
+    "palette": "Cool graphite iron with pale worn highlights and soft grey midtones, using a slightly lighter central run and darker side edges.",
+    "details": "Use small irregular facet shifts along the length so it feels forged and hand-finished, with restrained wear only on the most exposed edges. Keep the silhouette narrow and uniform, with no extra cutouts, rivets or attachments.",
+    "character": "Sturdy, refined, and understated, like a precise iron mullion in a clockwork workshop window.",
+    "lighting": "Keep the metal evenly lit with only tiny edge highlights; no glow, transparency, or interior opening should appear in this sprite."
+  },
+  "preserve": [
+    "A single narrow vertical strip centered in the texture.",
+    "It runs continuously from top to bottom without breaks.",
+    "No openings, sockets, hinges, or added ornaments beyond the strip itself."
+  ],
+  "avoid": [
+    "Do not widen it into a full frame or pane.",
+    "Do not add glass, lattice bars, or decorative cutwork.",
+    "Do not shift the band off-center or introduce asymmetry."
+  ],
+  "faces": {
+    "create:block/palettes/ornate_iron_window_pane_top": {
+      "part": "center strip",
+      "direction": "A straight vertical iron bar fills the middle of the sprite from top edge to bottom edge, with stepped hammered-grey segments and slightly darker seams along both sides."
+    }
+  },
+  "shared": [
+    "create:block/palettes/ornate_iron_window"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bbfd07e1604dda461665334d03174c4f379289780e27c653999286469833c4f6",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "61a89671c0c10939b9e850cef568472755b17f168b9cad392948b2b2c06eeb57",
+      "art_direction": "bee9f1823bf777aacd8db6f7b5a2f05f80c29cdec6bc5c6434ac98b514586a56",
+      "preserve": "0cf1ee84e26251dcf98e3db542d7bfe2839c6466d8e5f8a2e0ff7dcdfa6d92fa",
+      "avoid": "95d4407105cbb08b1a8f195d868e913c9efc4611cf2b9b74880776aa7572e9fb",
+      "faces": "5b1f9258f7329fd7df0732c67899ca43a0b1fc54a103d1106a882df4d5bdaa39",
+      "shared": "ac9475f9bdb7b500f260d734fdc303019820406b07f3d52cf8799ec92f8f35ad",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

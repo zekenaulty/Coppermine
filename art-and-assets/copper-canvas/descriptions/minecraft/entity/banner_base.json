@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/banner_base",
+  "name": "Banner Base",
+  "family": "architecture.models",
+  "materials": [
+    "wool",
+    "honey_oak"
+  ],
+  "identity": "A plain banner on a vertical wooden pole with a horizontal crossbar under the cloth, shown front-on as an inventory skin.",
+  "art_direction": {
+    "composition": "Keep the tall hanging cloth panel, the right-side pole, and the bottom crossbar exactly in place, with the fabric attached to the pole and bar and the lower edge hanging cleanly. The silhouette stays simple and rectilinear, with no added emblem, fringe, or extra fittings.",
+    "palette": "Soft off-white cloth with gentle cool-grey shading, paired with warm honey-brown wood and slightly darker joints. Use quiet midtones and small edge shadows so the banner reads as plain and utilitarian.",
+    "details": "Paint the cloth as a smooth, nearly solid sheet with subtle vertical fall and soft tonal variation, leaving it visually empty. The pole and bar should look like hand-finished timber with visible grain, darker seams, and a few worn highlights at the edges.",
+    "character": "Quiet, practical, and lightly refined, like a clean workshop banner waiting to be marked.",
+    "surface_treatment": "Use broad, calm cloth planes with only faint shading changes, and reserve the stronger linework for the wood parts and their overlaps.",
+    "wood_finish": "Make the pole and crossbar feel slightly aged and handled, with warm grain and modest wear rather than glossy polish."
+  },
+  "preserve": [
+    "The banner is a single plain hanging cloth with no pattern or symbol.",
+    "The pole stands on the right side of the cloth.",
+    "The horizontal bar runs along the bottom edge of the cloth.",
+    "The object remains front-facing and vertically oriented."
+  ],
+  "avoid": [
+    "Adding any emblem, stripe, or printed motif to the cloth.",
+    "Moving or duplicating the pole, bar, or cloth opening arrangement.",
+    "Adding ropes, brackets, tassels, or hardware not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/banner_base": {
+      "part": "flag cloth",
+      "direction": "A tall plain off-white hanging banner panel with soft vertical shading and a clean lower edge, leaving the cloth visually empty aside from gentle fabric fall. By part: flag: The flag part is the hanging cloth panel, painted as a plain off-white banner with soft folds and no insignia; pole: The pole part is the vertical timber staff, painted as warm brown wood with grain and slightly darker overlap shadows; bar: The bar part is the bottom support slat, painted as a matching wooden brace with a narrow, worn plank-like look."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "668e3b301104663884b35aa0e36380465fb70a82aa74895093bc70b1a0443659",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "825101b063057386ce7d5507ef5628ee6ec16fa035396393040a2ea1c30f45cd",
+      "identity": "8591a6cb7605f07b038cf2a240c4e3ed5795ec2b831260eedb4977ac0acf6bdf",
+      "art_direction": "251971b97f9b7dfb5ef7114b8959f88b4fbd33d1b84bd83d3d29c7a3e8954c69",
+      "preserve": "d399667dc97494c472ad1e58163d5a0ecd0bbe60cdac9ebe4f604a73437a16ad",
+      "avoid": "3d74f172fcb077c14904d866ec4031338bcb33861042ab91c5d11c7a2ff43315",
+      "faces": "d4dac342b01b076e6302bc10f0739552f7effe9ac19d9fd91a403b93f0f84dec",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

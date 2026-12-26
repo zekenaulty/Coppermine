@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/filled_map",
+  "name": "Map",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A folded cartographer's map held as a flat item, with a pale paper sheet bordered by a small irregular olive-tan rim and a separate markings overlay that sits only on the map face.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a small, slightly diamond-tilted paper shape with soft uneven edges and a thicker notch at the top, reading as a map sheet rather than a book or scroll. The markings texture is a sparse overlay of tiny pale route marks and dots that stays centered and separate from the paper body.",
+    "palette": "Cream paper with warm off-white highlights, olive-tan edging, and a few muted lilac-pink map marks on the overlay.",
+    "details": "The base sprite should feel like lightly worn parchment with soft fibers and a gentle edge shadow, while the overlay reads as delicate printed cartography marks rather than scenery. Preserve the empty surrounding transparency and the compact inventory-icon scale.",
+    "character": "Quiet, practical, and hand-drawn, like a field map tucked in a clockwork explorer's kit.",
+    "print_treatment": "Use restrained ink-like specks and tiny contour fragments for the markings, keeping them airy and readable rather than dense.",
+    "paper_surface": "Let the sheet have subtle tonal variation and softly frayed corners without introducing folds, straps, or any container hardware."
+  },
+  "preserve": [
+    "Single flat map item silhouette with an uneven, slightly diamond-like paper outline.",
+    "Separate markings overlay that stays within the map area and does not alter the outer shape.",
+    "No visible frame, handle, binding, or extra parts beyond the paper sheet and its printed marks."
+  ],
+  "avoid": [
+    "Compass rose, legend, labels, or readable text.",
+    "Folded book pages, rolled scroll ends, or any wooden/metal frame.",
+    "Landscape imagery that makes the item read as a terrain scene instead of a map sheet."
+  ],
+  "faces": {
+    "minecraft:item/filled_map": {
+      "part": "map sheet",
+      "direction": "A small pale parchment shape with an irregular olive-tan border, soft rounded corners, and a slightly wider top notch; it reads as a flat held map with no visible interior scene."
+    },
+    "minecraft:item/filled_map_markings": {
+      "part": "printed markings overlay",
+      "direction": "A sparse cluster of tiny pale lilac-pink cartographic marks and dots centered on transparent space, meant to sit over the map as faint route notation rather than a full picture."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original base edge looks slightly olive and may read as a narrow border rather than a separate frame."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c7137f05e2906c43d21c3a753e88bbaa852d145bee6e843f40369558a013a968",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "a27dd1fa589b4ae6c12553d59d1aafe5492e7d7dcb661de9705b5b787eff4517",
+      "art_direction": "ff3c0bd7d2700725e725df844ae1ed05d374b16d249efa00b69c18dcd659e421",
+      "preserve": "67570cdf1545c8a9054c7558cf9f7d8fbf514d4ba6729a776beb47b4d11bd9f5",
+      "avoid": "7bb2c24e50b6d75cf24eb3d06eac262ec13815a587969c8189bec4dc0b40e310",
+      "faces": "59bb178103f7900ac49448f09608d623e38c359af31a8bf49a0a3dfc1402292c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1f50494457462e6a76b1fb26ac511ce405660ef1290efcdf75d87ca86fa3b7d8"
+    }
+  }
+}

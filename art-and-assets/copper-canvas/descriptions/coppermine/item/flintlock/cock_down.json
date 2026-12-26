@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/flintlock/cock_down",
+  "name": "Cock Down",
+  "family": "items.materials",
+  "materials": [
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "The lowered flintlock cock, shown as a tiny angled metal part with a narrow hinge-like stem and a broader head. It reads as a compact weapon component turned down and leftward, with the original silhouette kept simple and isolated.",
+  "art_direction": {
+    "composition": "Paint it as a small mechanical fitting with a pale iron body and a warmer copper-toned accent on the heavier end, keeping the sprite airy against transparency. Use one crisp highlight and one small shadow mass to make the bent form legible at icon scale.",
+    "palette": "Cool grey metal with a muted warm copper accent, restrained highlights, and a slightly darker crease line at the bend.",
+    "details": "The visible shape is a short stepped piece: a thin upright stem on the right, a thicker bent section to the left, and a blocky cap at the top. Keep the form clean, angular, and readable as a single lowered cock without extra hardware or markings.",
+    "character": "Functional and worn, with the weight of a fired mechanism but no decoration.",
+    "readability": "Preserve the clear up-right stem and left-leaning head so the lowered state is instantly recognisable."
+  },
+  "preserve": [
+    "Single small cock component only, no surrounding gun parts.",
+    "Angled lowered orientation leaning leftward with the stem on the right.",
+    "Tiny size and simple stepped silhouette with transparent background."
+  ],
+  "avoid": [
+    "Adding a barrel, trigger, lockplate, springs, screws, or other adjacent flintlock parts.",
+    "Turning it into a full weapon or a generic metal shard."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/cock_down": {
+      "part": "The whole cock piece, including the upright stem and the bent head",
+      "direction": "Front-on inventory view; show the pale forged-iron body with a small warmer copper accent on the larger end, plus one tight shadow where the bend overlaps."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c7bcb945cbb2a9cc8df2c17ad98fb18f51800e9b594ebb67adab58a3130451d5",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "117e975a02b3e0d512cd623017667790f2f65f7f1055d1ff62cf6c0a5a24356b",
+      "identity": "199991f81ca2653e37aeeb4cf4b8deb79d90eb5a34e63bb62567255863609631",
+      "art_direction": "a59ebc585f7c4bf087edd2a02ddaa03a8e15d4a32d91f23a694708f563ea852b",
+      "preserve": "e59469fb37b3729806fe9551cba025c21c5737eec89f036a674fd7f55a3a62c7",
+      "avoid": "871ffa1e0b88941daa52e442a1ec16c92738e8c5e1be81ecd894f15cdf1bf351",
+      "faces": "247bfababf65b40466b4731d108d1d9e927d8ec907d9870c3a2b6d71bddcc7b7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

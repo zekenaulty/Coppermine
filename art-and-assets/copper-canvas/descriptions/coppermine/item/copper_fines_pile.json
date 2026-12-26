@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/copper_fines_pile",
+  "name": "Pile of Copper Fines",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A small loose pile of copper fines, a mound of granular metal fragments with an irregular heap silhouette. It has no container or hardware; the sprite is just the pile against transparency.",
+  "art_direction": {
+    "composition": "Keep the object as a compact, low mound of scattered copper grains and tiny chips, with overlapping facets that read as a loose heap rather than a solid nugget. Use a few bold shadow masses under the pile and around tucked-in pockets to keep the shape legible.",
+    "palette": "Warm salmon copper with peach highlights, russet-brown shaded pockets, and a few deeper burnt-orange accents for the densest bits. The overall look should feel bright and metallic but earthy, with subtle variation across the granules.",
+    "details": "Paint the fines as clustered, angular specks and crumbly little plates, each catching light differently so the pile feels uneven and sifted. Leave the edges ragged and airy, with thin transparent gaps between fragments and a darker base shadow anchoring the heap.",
+    "character": "A rich, freshly broken copper pile with a hand-sorted, workshop feel. It should look like a useful material sample: bright, granular, and slightly rough, not polished or decorative.",
+    "lighting": "Use even top light with small contact shadows tucked beneath overlaps and no cast shadow outside the pile.",
+    "surface_rhythm": "Vary fragment size across the mound so the silhouette feels natural, with a few larger chips breaking up the finer grains."
+  },
+  "preserve": [
+    "A single isolated pile on transparent background.",
+    "Irregular mound silhouette with no added tools, container, or markings.",
+    "Copper material identity and the sense of loose granules/fines."
+  ],
+  "avoid": [
+    "Do not turn it into ingots, nuggets, dust clouds, or a solid ore chunk.",
+    "Do not add a bowl, tray, sack, or any other holder.",
+    "Do not make it glow or look like redstone."
+  ],
+  "faces": {
+    "coppermine:item/copper_fines_pile": {
+      "part": "The whole inventory icon sprite of the pile itself.",
+      "direction": "front-on cut-out view showing the full mound shape, with top-facing highlights on the upper fragments and darker underlaps at the base."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact granularity of the original fines is slightly ambiguous; keep it between powdery specks and tiny chipped flakes."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb3071838033aa2c8374411cac2caee41d21ff6e4c30fc22de39d5750ea3faac",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "fcc9a2036ae879581463b0e07436b4b66a564a32b136981044ce5dcbfbd5fa74",
+      "art_direction": "1fedfed7c6f394595914101e9754564335b1e018d3a2ed0d0b9ea17ce1e0a410",
+      "preserve": "129ffccedc88835c502f62a8a386c848237fb5ab5e718a5b7ea198db7c10890f",
+      "avoid": "441aa4e8c07dd4bec14bff5b9bd711e2e31966f8de945f9e05bba27e4990f08d",
+      "faces": "9d83190f98d089ad1c8584f2ec95681b1be8cb3c282b8b0e22ff895358ce9a99",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "11215bb146823dd81b5310f7640d4669a841f2dcc551a80671e1c65e954e5488"
+    }
+  }
+}

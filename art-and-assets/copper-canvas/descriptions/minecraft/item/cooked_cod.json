@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/cooked_cod",
+  "name": "Cooked Cod",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A cooked cod as a single inventory food icon, shown diagonally with the head toward the upper right and the tail toward the lower left. The body is compact and tapered, with a rounded snout, a narrow tail end, and a few pale cooked patches across the flank.",
+  "art_direction": {
+    "composition": "Paint the fish as a small, simple cut-out icon with a gently arched body and clear head-to-tail silhouette. Use broad warm brown cooked flesh shapes with lighter cream bands to suggest flaky cooked areas, keeping the overall form readable at a glance.",
+    "palette": "Warm tan and brown flesh with pale cream highlights, slightly toasted at the fins and tail, on transparent empty space.",
+    "details": "Keep the fin and tail shapes small and angular, with a darker toasted underside and a few soft lighter patches along the back and belly. The eye and mouth area should remain subdued and tiny, since the icon reads mainly through its silhouette and cooked color blocks.",
+    "character": "Appetising, plain, and lightly roasted rather than glossy, with a modest handcrafted feel.",
+    "edge_treatment": "Use crisp pixel contours and a few broken shadow strokes to separate the body, fins, and tail without adding any garnish or plate."
+  },
+  "preserve": [
+    "Single fish icon only, with no plate or extra food items.",
+    "Diagonal orientation with head upper right and tail lower left.",
+    "Tapered fish silhouette, small fins, and compact cooked cod proportions.",
+    "Pale cooked patches across the body and a darker toasted end near the tail."
+  ],
+  "avoid": [
+    "Do not add eyes that become a major feature, scales, herbs, or smoke.",
+    "Do not turn it into a whole dish, fillet, or cooked meat cut."
+  ],
+  "faces": {
+    "minecraft:item/cooked_cod": {
+      "part": "entire fish icon",
+      "direction": "A small diagonal cooked cod with the head clustered in the upper-right end, the body crossing the middle, and the tail narrowing toward the lower-left end. The sprite shows toasted brown flesh with pale cream cooked patches and tiny fin shapes cut from the silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1f89775e2ed4139c837f0c05667de2b4c569ce00a4614570f8a9849c861bb9d2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "01090ffe3ba8a9cbc9ce691db47e97f2f4d41e14d06c5f5ca35f33b4e99025d9",
+      "art_direction": "398ba43d498580ac72ebfc478655243669594fc35ab3dd932b145a5c53e97182",
+      "preserve": "edcd9d457c37c17d2ec3d7ba3f724b39bca9265b405c65b8781916614cfb2c57",
+      "avoid": "e5e12f303564735e609810453fa14ec713b1ae15520cd799f417ec90ed575a26",
+      "faces": "917b7a9c983e29e25a839cab43e4d8427c81c53ae62eea391c998c763f95a123",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

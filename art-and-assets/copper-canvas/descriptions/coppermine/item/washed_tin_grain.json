@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/washed_tin_grain",
+  "name": "Washed Tin Grain",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small loose heap of washed tin grain, shown as a few bright metallic pellets with one larger central nugget and three smaller surrounding pieces.",
+  "art_direction": {
+    "composition": "Cluster the grains into a compact, scattered composition with one dominant central mass and a few offset fragments, keeping the silhouette airy and clearly separated by empty space. Use crisp faceted highlights and dark underside shapes to make each piece read as a tiny hammered metal pellet.",
+    "palette": "Pale tin-grey with cold white highlights, soft graphite shadows, and a faint warm cream tint on one reflective face.",
+    "details": "Paint each grain as a simple faceted metal lump with bright top planes and darker lower planes, leaving the gaps around them fully transparent. Keep the forms irregular but coherent, like washed ore fragments sorted into a small cluster.",
+    "character": "Clean, refined, and slightly utilitarian, with the look of freshly washed metal ready for smelting.",
+    "readability": "Ensure the largest grain remains the visual anchor, with the smaller grains clearly subordinate and spaced so the item stays readable at inventory size."
+  },
+  "preserve": [
+    "A loose cluster of separate tin grains rather than a single solid object.",
+    "One larger central grain with three smaller grains distributed around it.",
+    "Transparent empty space between the pieces and no added container or background."
+  ],
+  "avoid": [
+    "Turning the grains into a pile, bag, bowl, or ingot.",
+    "Adding text, markings, or extra machinery details.",
+    "Making the pieces circular beads; they should stay angular and mineral-like."
+  ],
+  "faces": {
+    "coppermine:item/washed_tin_grain": {
+      "part": "The full sprite shows the complete cluster of washed tin grains as separate floating metal pieces.",
+      "direction": "Front-on inventory icon view; paint the central nugget and the surrounding smaller grains exactly as distinct physical fragments, with bright top facets and darker lower edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the intended material is closer to tin ore concentrate or washed metal grain, since the sprite is extremely small and abstract."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ce8a00a555ece7fb7077a7826bc02429d39ac166564d15e5f167998675c17bd3",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "ea4032e9d3555813b07c2d19a0494be5732ae5d5c16860baf3fbab8a03d68a7f",
+      "art_direction": "2571df536e8dc5c8626a0a6c2750d6d743e8c49cb0089d2739b77cab4509d366",
+      "preserve": "b2cbe134c8d011892f9f6ab3eb0cdb402409a92522c70437ff62180af9c56cd1",
+      "avoid": "4decad20b97681170a9710c6750f1b9450166619070fce8c034a4c6f945e2a01",
+      "faces": "535ad5f52aada99128b39476acb55d70a975350f47521b15bfa32b32bb18a661",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9ff94917d60cfd6f31f1e93cdc6030a401a8f11696440897ff61502326446922"
+    }
+  }
+}

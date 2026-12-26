@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/piglin/piglin_brute",
+  "name": "Piglin Brute",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "hide",
+    "leather",
+    "wool"
+  ],
+  "identity": "A piglin brute humanoid skin: broad piglin head with a snout and two large tusked ears, heavy torso, two thick legs, two arms, and a separate cloak/jacket layer on the body and limbs. The silhouette stays squat and muscular with the brute's aggressive, armored-cloth look and the face parts kept in the usual Minecraft placements.",
+  "art_direction": {
+    "composition": "Paint the brute as a front-facing bestiary skin with strong angular shading, warm flesh planes and darker garment masses. Keep the body readable and stocky, with the cloak and jacket layer adding weight and a rough frontier-warrior feel rather than clean armor.",
+    "palette": "Use warm piglin flesh in peach, salmon and rose-brown, with deep umber shadows and a few pale yellow highlights in the tusks and trim. Keep the clothing in soot-black, brown-black and dark olive-brown accents so the face and hands remain the brightest focal points.",
+    "details": "Give the skin a coarse, animal-flesh feel with soft clumped shading around joints, muzzle and ears, and heavier dark ink where the coat and limbs overlap. The clothing should look rugged and worn, with broad dark panels and small bright trim marks rather than ornate decoration.",
+    "character": "Make it look brutal, stubborn and battle-ready, like a raider wrapped in scavenged gear. The expression should read as stern and threatening without adding any new markings or parts.",
+    "surface_treatment": "Use bold shadow blocks under the jaw, chest and sleeves, with fine broken strokes only at overlaps and seams.",
+    "clothing_mood": "Keep the garment layer heavy and utilitarian, as if heat-darkened cloth or hide over the torso and limbs."
+  },
+  "preserve": [
+    "Head with snout centered on the face and large tusks low at the sides.",
+    "Large ears positioned beside the head with the same asymmetric piglin layout.",
+    "Stocky torso, two arms and two legs in the brute's standard humanoid arrangement.",
+    "Separate cloak/jacket clothing layer on the body and limbs, with its existing coverage and empty pixels preserved.",
+    "No new openings, weapons, straps, badges or extra anatomy."
+  ],
+  "avoid": [
+    "Do not turn the brute into a normal piglin or a human warrior.",
+    "Do not add armor plates, belts, pouches, scars, tattoos or extra clothing pieces not present in the skin.",
+    "Do not change the silhouette into something slender or beast-like beyond the original piglin shape."
+  ],
+  "faces": {
+    "minecraft:entity/piglin/piglin_brute": {
+      "part": "cloak and body layer",
+      "direction": "An over-the-body garment layer with broad dark cloth-hide masses across the torso, lower body and limb coverings, leaving the skin areas separate; the painted areas read as worn dark wrap and heavy drape rather than hard armor. By part: cloak: The cloak layer is a heavy over-garment, painted as broad dark cloth-hide masses draped over the brute's body and limbs with worn brownish highlights; head: The head is the main piglin face, with peach and salmon flesh, a squat snout and strong shadowed cheeks; head 4: This tiny detail is a pale tusk or tooth accent, small and bright like bone; ear: This ear is a fleshy side flap with warm reddish pigment and a darker fold; head 2: This is a smaller side-face skin section, showing the piglin's cheek and jaw with warm flesh tones; head 3: This tiny detail is the matching pale tusk or tooth accent; right ear: The right ear is a broad fleshy flap, peach-lit with a deeper crease through it; left ear: The left ear is the mirrored broad fleshy flap with the same warm shading; right leg: The right leg is a thick piglin leg with bare skin above and dark wrap or garment coverage below; body: The body is the stocky torso, shaded in warm brown-pink piglin skin with a heavy chest and belly; right arm: The right arm is a bulky exposed limb with warm skin and darker forearm shading; right pants: These are the right leg wrappings or trousers, painted as rough dark cloth; jacket: The jacket is the dark upper garment layer, a heavy torso wrap with soot-black panels; left pants: These are the left leg wrappings or trousers, matching the right in rough dark cloth; left leg: The left leg is a thick piglin leg with warm skin and darker lower coverage; left arm: The left arm is a dark, heavily shadowed limb section under the clothing layer."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "95d5be7a95b29f5a950fa5a701b6c7850acc6d49dbb307ee2c0d8c82879a6d04",
+    "suggested_materials": [
+      "coarse hide"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "5fa01a3466f277542b9404e0cfe7e02d0c05561aa0b1b07e4a43c7b0738657ab",
+      "identity": "dcc2f64417964a399db5c4e24b06eac84e0e496aed3181e338ed7efbcc159a12",
+      "art_direction": "42b0e1c94022244463518dd5907856d89406aa665271e97bbe17e7911bbc341b",
+      "preserve": "153d80e5b0da2370bd80dbbdb486c8ba8d3376ad9f27a8ceaab301f8e155f781",
+      "avoid": "86bbd4930df37322a25708845d7f596417ed1f010425d9c1a80173c01c9b960d",
+      "faces": "5702297c41eb7138a93b2eeeeec79b1760c4c0bb79097c88b5731cb806c5b755",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/seat/side_orange",
+  "name": "Side Orange",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool",
+    "stained_timber",
+    "stone"
+  ],
+  "identity": "A single orange side panel or seat side for a Create-style block, shown as one horizontal strip across the lower half of the sprite with a flat magenta transparent placeholder above it. The visible piece reads as a simple upholstered or clad side with a broad orange face, a darker lower band, and small grey end caps at the far left and right.",
+  "art_direction": {
+    "composition": "Keep the sprite as a clean lower-half component: one broad orange run of paneling across the width, a thin darker band beneath it, and small terminal blocks at each end. The upper half remains empty/transparent, preserving the atlas layout and the object's inset, partial-coverage silhouette.",
+    "palette": "Warm orange and amber with muted brown shadowing, a narrow tan highlight, and tiny cool grey accents at the ends; overall flat and readable, with the orange remaining the dominant field.",
+    "details": "Paint the orange surface as a simple blocky face with subtle value shifts between adjacent sections, like three joined segments rather than a seamless slab. The lower band should feel like a supporting ledge or trim in dark wood-brown, while the side nubs stay small and pale grey.",
+    "character": "Quiet, utilitarian, and machine-made, with the friendly warmth of painted workshop furniture rather than ornate decoration.",
+    "lighting": "Use even light and only small contact shadows where the bands overlap, so the face remains legible at a glance.",
+    "material_separation": "Let the orange area read as soft cushioned cloth or painted paneling, while the lower strip reads as harder timber or seat support."
+  },
+  "preserve": [
+    "One flat 16x16 sprite with the entire visible object confined to the lower half.",
+    "A broad horizontal orange section spanning nearly the full width.",
+    "A darker horizontal band directly beneath the orange section.",
+    "Small grey end pieces at the far left and far right edges of the lower area.",
+    "Transparent/empty upper area with no added parts, openings, or markings."
+  ],
+  "avoid": [
+    "Adding any new straps, hinges, handles, seams, buttons, or apertures.",
+    "Turning the empty upper area into a visible surface or object.",
+    "Making the side pieces into large brackets or changing the silhouette into a different block."
+  ],
+  "faces": {
+    "create:block/seat/side_orange": {
+      "part": "lower side panel",
+      "direction": "A wide orange horizontal panel fills the lower half, divided into three blocky sections with slightly different orange values, like a continuous seat side or upholstered strip."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the orange area is meant to read as cloth upholstery or painted wood; either is acceptable so long as it stays smooth and simple."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4a88f54e6b50c8e8d50d4c7b9f3cc0e05bf565d23eadc6675dd6494046f24858",
+    "suggested_materials": [
+      "painted_wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "c66af984236fd6a901d6fe648348b8bc5a18cde5bd25777501aea7fad73fb02e",
+      "identity": "7e13d1b0c6349c966838dd15cd3b6e575b110f25c59642b8e9bcf24fa4559d87",
+      "art_direction": "c4f48906ff0f8614f1c8b0e02d3ae8960fda73e46d790b139d0b4611e60d94d8",
+      "preserve": "932eb2ff8c34e986c96aacd56565d51bc57fc6d427de9145034340a57feb0b8a",
+      "avoid": "89543cf3cb8ae55145f6f2d5d34436f20dbec3f4269ea2691fef4f1fa4a894e9",
+      "faces": "ef097859680460345b68dc67c4843c2f049f8d377e650ecdf1322533618b3b44",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e879a122b44ece34fc6f892d1abc8d9033ae6c274e2c0de2c370ee247b65ae33"
+    }
+  }
+}

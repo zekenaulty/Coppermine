@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/railway_casing",
+  "name": "Train Casing",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "slate",
+    "andesite_alloy"
+  ],
+  "identity": "A square railway casing block with a golden outer frame and a dark recessed centre, shown as a flat industrial panel. The side texture keeps the same framed square layout and proportions, so the block reads as a consistent casing on every visible face.",
+  "art_direction": {
+    "composition": "Center the composition on a heavy square inset set within a bright frame, with the frame slightly thicker and more prominent than the dark panel. Keep the silhouette rigid and geometric, with the inner recess reading as a single calm field inside a mechanical border.",
+    "palette": "Warm brass gold against a cool charcoal slate core, with pale alloy accents and a little sunlit warmth on the outer edge. Use subtle tonal shifts rather than strong contrast, letting the frame glow softly around the darker centre.",
+    "details": "Paint the outer ring as a polished brass casing with clean chamfered corners and restrained worn highlights. The inner square should be a smooth dark slate plate with faint brushed variation and only a few quiet scuffs, no vents, seams, or extra fittings.",
+    "character": "Sturdy, precise, and engineered to feel like a modular train component rather than a decorative plate. It should suggest durability and weight, with a refined factory finish.",
+    "lighting": "Keep the brass brightest on the upper-facing edges and soften it toward the corners, while the centre stays matte and subdued.",
+    "surface_treatment": "Let the frame show delicate brushed-metal striations and small polished wear spots, but keep the dark panel broad and restful."
+  },
+  "preserve": [
+    "Square framed casing silhouette.",
+    "Dark recessed central square.",
+    "Golden border wrapping all four sides with matching corner joints.",
+    "No openings, hinges, handles, or moving parts.",
+    "Same overall layout on both owned textures."
+  ],
+  "avoid": [
+    "Adding bolts, pipes, grilles, or extra seams.",
+    "Turning the centre into glass or a hole.",
+    "Breaking the square geometry or changing the frame thickness asymmetrically."
+  ],
+  "faces": {
+    "create:block/railway_casing": {
+      "part": "main casing face",
+      "direction": "A square brass frame surrounds a large dark inset panel, with the frame forming a continuous border and brighter corners around the matte central plate."
+    },
+    "create:block/railway_casing_side": {
+      "part": "matching casing face",
+      "direction": "The same framed square layout repeats, with the golden border enclosing the dark centre in the same proportions and without any added ports or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2dd8eb48147f02be294734d92f153685df9634dcec06620d29fdd9fd7839fa07",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "c0d1ddac01a4a591fd6591b5e71e04a8122641f4349a3da60268b70b1356592d",
+      "identity": "dde99cc7654a5c7df4aae7ed73f12bfbd1cd48856bb243e34e9aed67aa6363d2",
+      "art_direction": "ba443933067b61cdb5d5258a1f302c1ef112a0a8a472dee959725ed3a59f6050",
+      "preserve": "ab2d7994a2749858f277b9c63bdc592fec0a1fb0a6052de789bc4de2de19c87f",
+      "avoid": "e30e0d8dfbcbbe2c08d9afb7505c9b2e3d8569b772f06e07eacf98b01391e04b",
+      "faces": "3d36193c63742a0948f25d8eba9435261c015810504224f05ee6f3feda09969f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

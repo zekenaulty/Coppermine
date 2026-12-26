@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/zombie_villager/type/savanna",
+  "name": "Savanna",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "skin",
+    "zombie_flesh"
+  ],
+  "identity": "Savanna zombie villager skin: a humanoid zombie villager with a broad savanna hat, blocky head and torso, separate arms and legs, plus an outer robe layer. The hat sits on the head, the body is the main torso, the arms hang at the sides, and the legs are two separate lower pieces, all following the standard villager-zombie skin layout.",
+  "art_direction": {
+    "composition": "Paint it as a worn frontier undead villager in layered cloth and hide, with compact shapes and heavy dark seams that read clearly in the box UV layout. Keep the hat, torso, arms, legs and robe layer distinct, but reinterpret their surfaces with copper-age, dust-stained textures and dry, weathered shading.",
+    "palette": "Muted savanna browns, dried umber, olive-brown and dusty mauve cloth; the robe the darkest mass and the hat a sun-faded brown; no skin tones on this layer.",
+    "details": "The clothing feels sun-baked and desiccated, with patchy colouration and a little raggedness at cuffs and hems, simple form shading and broad shadow masses.",
+    "character": "A parched, weathered undead villager from a dry grassland settlement, more leathery than rotten. The mood is grim but not grotesque, with a practical, travel-worn silhouette.",
+    "rendering": "Keep the UV islands crisp and separate, with each box face painted as a believable side of the 3D part rather than a flat icon.",
+    "material_feel": "Make the cloth read as coarse and sun-faded."
+  },
+  "preserve": [
+    "Standard zombie villager skin layout with distinct head, torso, arms, legs and outer robe layer.",
+    "The savanna hat remains on the head and reads as a hat, not a hood or hair.",
+    "The robe layer continues to cover the torso and lower body without changing the creature's overall silhouette.",
+    "Arms and legs remain separate, blocky limbs with no extra parts added."
+  ],
+  "avoid": [
+    "Adding new accessories, tools, belts, pouches or facial hardware.",
+    "Changing the creature into a different species or pose.",
+    "Drawing any background, text, borders or scene elements.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/type/savanna": {
+      "part": "hat",
+      "direction": "A broad, low savanna hat with a dark crown and a lighter worn brim, shaded as faded leather or cloth with simple blocky folds and sun-bleached edges. By part: hat: A broad savanna hat in faded leather-brown cloth, with a darker crown and a worn, sunlit brim; body: The torso and exposed upper body read as dry zombie flesh under a dark, worn tunic, with subdued mottling and firm block shading; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both legs are wrapped in dusty, weathered cloth and sallow flesh tones, giving the lower body a stiff, travel-worn look; left arm + right arm: The arms are thin, bruised zombie limbs with dark sleeve shading and no accessories, hanging close to the body; robe: The robe is a deep maroon-brown outer garment with heavy folds and a slightly ragged hem, darker than the rest of the outfit."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is low-detail and slightly ambiguous in places, so small seam placement and exact patterning can be reinterpreted freely as long as the layout stays readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1d792d6561aaaff980b3b9a465d4c8b8712d4a84a9ffe508f3e51cacee7fcacf",
+    "suggested_materials": [
+      "dry cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "76c02122be2615434677b231c129a8b4244dde0b8f600f9ce49c4f8483a00aeb",
+      "identity": "2fda16228f5ed76493cfabff6ac1c8aea447fe462c50c3c3b29da8f547f1ee48",
+      "art_direction": "4e862f6a1a5b17b3552f671b3793d38573eced0963a5d932a412ab335bdc44bb",
+      "preserve": "3e71c191744a8eb6c7593fabb97c919e9fa4a2c9566dfddc2e0846bb69a7bbdb",
+      "avoid": "35b8038740183b6f9260b1d5de9092183f911ebb811a713e6c4ec4cac6bdf545",
+      "faces": "2d4f87ea3b5d11ba093142695045931f3ff2f7d5f5f187b4a6ca7f000826946d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f33242f7784c5e9992ce8f8985e9c33648897dcdd359e099695b84e6b36a5023"
+    }
+  }
+}

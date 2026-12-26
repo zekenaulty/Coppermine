@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/transit_node",
+  "name": "Transit Node",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "copper",
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A small floating transit node: a round central core with a cross-shaped top cap and four short dark fins or supports around the sides, read as a compact mechanical device rather than a container. It has no visible openings or ports and is oriented upright with the cross above the sphere.",
+  "art_direction": {
+    "composition": "Paint it as a compact orb of polished copper and brass around a glowing crystal core, with a simple cross-like cap rising from the top and four squat dark braces gripping the midline. Keep the silhouette centered and symmetrical, with the side fins and top cap clearly separated from the round body.",
+    "palette": "Warm salmon copper, amber brass and teal-lit crystal over muted graphite supports, with a few pale alloy highlights to sharpen the mechanical edges. Use a luminous turquoise core set against darker brown-copper sides and a restrained violet-grey cap.",
+    "details": "The body should read as a faceted glassy sphere or capsule with a bright teal center, darker copper shell, and small shaded side stubs at left, right, front and back. The top cap is a simple four-armed cross with a pale lilac-grey head and a short dark stem beneath it, all cleanly centered.",
+    "character": "Elegant, self-contained and slightly arcane, like a calibrated relay or waypoint seed built for a clockwork network. It should feel precise and precious rather than bulky, with a subtle technological glow.",
+    "lighting": "Make the central core the brightest area, with the glow contained inside the object and not spilling outward.",
+    "surface": "Use crisp inked edges and a few broad shadow facets to separate the round body from the cross cap and the side braces."
+  },
+  "preserve": [
+    "Upright, centered silhouette with a round main body.",
+    "Cross-shaped top piece directly above the body.",
+    "Four short dark protrusions around the sides of the body.",
+    "No added openings, handles, text or extra fittings.",
+    "Single isolated inventory icon with transparent background."
+  ],
+  "avoid": [
+    "Do not turn it into a lantern, chest, machine block or portal frame.",
+    "Do not add wires, bolts, seams or sockets that imply new functionality.",
+    "Do not make the glow extend beyond the object’s outline."
+  ],
+  "faces": {
+    "coppermine:item/transit_node": {
+      "part": "Entire inventory sprite",
+      "direction": "Front-on icon view with the full object centered on transparency; show the round core, the top cross cap, and the four short side braces in one compact silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the top cross cap is ambiguous; a pale alloy or stone-like metal treatment should both fit.",
+    "The side fins may be decorative braces rather than true arms, so keep them compact and non-functional."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc53341dbae67f7879b5219896d75957142682ec77fea1ef6fbc2c18b117d6b2",
+    "suggested_materials": [
+      "violet glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "54ea34bf2a6fc86c0be638d7d6c6234b5e4e0774fc8a0929316668d31c3f4308",
+      "identity": "542b5c77dc97c6df7ca897ca7971da42a9b7ef0b5c9961d8d57be52c2f627a0b",
+      "art_direction": "0c8c63a4afac59d8486866e5e210bc97cea5da568109f730446801fe92a41e40",
+      "preserve": "424c0eb24d22a43faf51bca6713879afc87340b9cebb06d959bae2f9a3090ceb",
+      "avoid": "3e7ab51cac298f0a3ae568ec68daa23a21cda1fad692ae5f54c914127bcd297c",
+      "faces": "a622602864228a486a8273b03cd56965b032aa38c1994b9c16ad136f8c0e6d2f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6278042f60f779b26556f94a07a18a18827183597e0125177f7868dace12e105"
+    }
+  }
+}

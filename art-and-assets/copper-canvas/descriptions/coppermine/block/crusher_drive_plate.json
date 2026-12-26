@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/crusher_drive_plate",
+  "name": "Crusher Drive Plate",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A square crusher drive plate, a compact mechanical face with a central circular hub, four outward drive spokes, and a small lower slot-like recess. The silhouette is a plain square tile with the mechanism centered and readable at a glance.",
+  "art_direction": {
+    "composition": "Build the plate as a flat copper face with darker mechanical recesses and a tight iron-and-alloy core. Keep the central hub, the four directional drive shapes, and the lower opening exactly where they are, with the sprite feeling like a bolted machine part rather than a decorative emblem.",
+    "palette": "Use deep greened copper, warm peach-gold highlights, soot-dark seams, and muted pale alloy accents. Let the copper read heavy and worn, with just enough bright metal to catch the motion surfaces.",
+    "details": "Paint the outer field as one broad copper panel with darker corner masses and a few lighter worn edges. The center should read as a compact drive assembly with symmetrical spokes, while the lower horizontal recess stays visibly open and darker than the surrounding plate.",
+    "character": "Sturdy, industrial, and slightly aged, like a frontier workshop component that has been worked hard but maintained carefully. It should feel precise and engineered, not ornate.",
+    "surface_treatment": "Use crisp ink contours and a couple of bold shadow shapes to separate the hub from the plate, then soften the copper with subtle hand-painted variation.",
+    "wear": "Add contact shine only on the most-used edges of the drive forms and leave the broad plate quieter and more matte."
+  },
+  "preserve": [
+    "Square plate silhouette with centered mechanical motif.",
+    "Central circular hub and four outward drive-arrow shapes.",
+    "Small lower horizontal recess/opening.",
+    "Overall symmetry and the original layout of the drive marks."
+  ],
+  "avoid": [
+    "Extra ports, bolts, labels, or cutouts not shown in the sprite.",
+    "Turning the plate into a glowing part or a framed emblem.",
+    "Perspective, bevel-heavy 3D rendering, or busy surface decoration across the whole face."
+  ],
+  "faces": {
+    "coppermine:block/crusher_drive_plate": {
+      "part": "rotation arrows north",
+      "direction": "front face: the whole square atlas region, including the central hub, the four drive arms, and the lower slot-like recess"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the lower dark recess is unclear, so keep it as a simple slot-like opening rather than assigning a specific connector role."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f4f73a279a25b388420d612010f2c2f166a195c273e773cef5774ae78b2f1537",
+    "suggested_materials": [
+      "oxidized_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "86c6e6b6a7c1e6e0087da722b6d8e4f10a6577cc1c223703a9d1126887443b5f",
+      "identity": "66b0b3e492dda36af9531966a1f72862ac7f3b4a7a418459d8dd38575cb37caf",
+      "art_direction": "e12358b6b99e63caad8719022762db7e82a72e52646d94d1f3800835f076d863",
+      "preserve": "6466a2b63a7d65d684e47dc3ea5c3677a1085a37dbd911fe566ef075c0a83da6",
+      "avoid": "bec60468946daf3f3c93d0c8c0aeb8c1d218f985341e907267d7c78b785e7969",
+      "faces": "e1c6e2602197db2d5dd5458e53691001fd5b44e3ed0c4ec3a11a0918c99bad55",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "18271973f42d297b0094973ebef4c113a2321ff11fb767ec54c50945ec2959d6"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/sentry_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "stone",
+    "crystal",
+    "iron"
+  ],
+  "identity": "A smithing template item shaped like a small dark plaque, slightly tilted, with a faceted inset and a bright turquoise cross-like trim motif across its center.",
+  "art_direction": {
+    "composition": "Keep the compact irregular silhouette and the central ornamental inlay, with the body reading as a dark utilitarian template plate and the accent as a crisp gem-like emblem.",
+    "palette": "Muted charcoal and slate greys with a restrained teal-blue highlight, plus a few pale grey edge facets for definition.",
+    "details": "Paint the surface as a worn workshop patterning plate, with angular chipped corners, a soft central ridge, and the trim mark standing out as a clean inset rather than a printed symbol. Use heavier contouring on the lower-left and right edges, with quiet middle planes and a small bright accent where the turquoise catches light.",
+    "character": "Practical, rare, and a little ceremonial, like an heirloom reference plate kept in a smith’s kit.",
+    "material_feel": "Let the body read as stone or iron-dark alloy, while the central motif feels mineral or glassy and more saturated.",
+    "lighting": "Keep the highlights narrow and metallic, with no glow; the design should feel crisp rather than magical."
+  },
+  "preserve": [
+    "Small irregular diamond-like silhouette.",
+    "Central turquoise trim motif crossing the middle.",
+    "Dark surrounding body with lighter grey top facets and darker lower/right mass.",
+    "No handle, no opening, no separate attachments, and no extra markings."
+  ],
+  "avoid": [
+    "Do not turn it into a book, plaque with text, or framed emblem.",
+    "Do not add holes, seams, fasteners, or any new functional parts."
+  ],
+  "faces": {
+    "minecraft:item/sentry_armor_trim_smithing_template": {
+      "part": "entire item icon",
+      "direction": "A compact dark template plate with chipped angular edges, a pale grey upper facet, and a bright turquoise crossband/inset running through the center over darker slate-grey mass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7ba1fbd4dd28a6211ad2f3b1bdab7ee9da89946360b8015c8707b2ba5907431c",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "6dadad84c9608d3477b3a8415cffe6eca14dbf4fffb72edaa52ea93f8fe888e3",
+      "identity": "6b5eaa11fcfcab016220d4e29493e0db800d92be22eb1fa2e38eb98386a6b270",
+      "art_direction": "f3f751488be2f4e0070c70141ff5a3b069edbb6ee0e4b773be79733a7090bd2d",
+      "preserve": "9af6ebe79f0cd03b43e1b47276a3ffbebd2f02d8a66bee328f692d81f8de07ae",
+      "avoid": "7a93c187f157d9de7fc1bdae479cba28fcd623cef1a68575cd94ccd02a89c401",
+      "faces": "1af2638b7b21e6f7e9feafdecac22b92467c4f2acfef0ce3ba32c59d48763371",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

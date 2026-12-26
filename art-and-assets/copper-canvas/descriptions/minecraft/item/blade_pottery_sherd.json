@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/blade_pottery_sherd",
+  "name": "Blade Pottery Sherd",
+  "family": "items.materials",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A small broken pottery sherd with an irregular shard silhouette and a blade-like motif cut into its face. It is a single inventory icon, not a full vessel, with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact shard of terracotta with stepped, fractured edges and a chunky central blade mark. Keep the icon front-on and isolated, with the cut-out silhouette reading clearly against transparency.",
+    "palette": "Muted brick and umber clay tones with deeper brown shadow planes and a few warmer ochre mids, kept simple and earthy. The motif should sit in slightly darker values so it reads as an incised or painted shard pattern rather than a separate object.",
+    "details": "Show the shard’s uneven top and lower breaks as part of the object’s silhouette, with blocky pixel facets around the perimeter. The blade design should occupy the center-right area as a dark, angular slash with soft-edged clay shading around it.",
+    "character": "Dry, ancient, and slightly worn, like a relic recovered from a kiln or ruin. Give it the sturdy weight of fired clay and the handmade irregularity of a chipped archaeological fragment.",
+    "surface_treatment": "Use a matte ceramic look with subtle pigment variation and tiny darker flecks, but no glossy glaze.",
+    "motif_reading": "Make the blade symbol feel embossed or painted into the shard through value contrast only, not by adding extra outlines or text."
+  },
+  "preserve": [
+    "Single detached shard silhouette.",
+    "Blade pottery sherd motif centered on the face.",
+    "No added holes, handles, or vessel opening.",
+    "Front-facing inventory icon scale and orientation."
+  ],
+  "avoid": [
+    "Do not turn it into a whole pot, plate, or weapon.",
+    "Do not add cracks that split the shard into separate pieces.",
+    "Do not use metallic shine or glassy transparency."
+  ],
+  "faces": {
+    "minecraft:item/blade_pottery_sherd": {
+      "part": "inventory icon face",
+      "direction": "A compact terracotta shard fills the sprite with an irregular broken outline, a stepped top edge, and a lower leftward jut; a dark angular blade-like marking cuts through the center-right over warm clay planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89ec986cd7673de25f418c89106bcf852304d68f0bcb6b9d8b0c751b955ceddc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "548e365b123d9344f0084474731d60d46c0cdfac300eb2beba0416beb1f4d41c",
+      "art_direction": "b3cd9beea23528f569618173065f84b8c2f8ee8d7f5a5912f54ca04cbdc9fd64",
+      "preserve": "bba1de30ca4481f08231842a8e6762268cabd20e59c394b2a9d12a067bb720c2",
+      "avoid": "fef7d74892ff063216e1b95903d1fad4910b2fe77c4652850e9367e6088c463a",
+      "faces": "d8ffe62823f7ea16fb656e19d7dcddf966bedb20c00830735a6031c2c7a32175",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

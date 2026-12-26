@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:entity/villager/profession/librarian",
+  "name": "Librarian",
+  "family": "creatures.folk",
+  "materials": [
+    "paper",
+    "wool",
+    "leather"
+  ],
+  "identity": "Villager profession layer for the librarian: a separate hat-and-robe overlay painted onto the villager model, with the hat sitting on the head and the robe wrapping the torso and legs. The layer keeps the original villager base empty except where these clothing pieces land.",
+  "art_direction": {
+    "composition": "Paint it as a tidy scholar’s outfit with crisp folded shapes, reserved highlights, and strong graphic shadows that read clearly on the box layout. Keep the hat as a compact, stepped topper with a pale folded crown and a thin dark binding, while the robe is a long draped mantle with a restrained academic feel.",
+    "palette": "Cream paper, muted parchment grey, soft charcoal seams, and a few warm brown ties or trim accents. The overall impression should be quiet, intelligent, and slightly ceremonial rather than ornate.",
+    "details": "The hat texture is a compact blocky cap with a pale folded form and a narrow horizontal band or strap-like accent near the top edge. The robe texture is a long, light-toned garment with layered folds and simple hem shaping, leaving the rest of the layer transparent.",
+    "character": "A disciplined village scholar’s uniform, modest and practical, with a calm bookish presence. It should feel handmade and slightly weathered, but still neat and official.",
+    "shading": "Use two or three bold shadow shapes to define the folds, with fine contour strokes only where the cloth overlaps itself.",
+    "silhouette": "Preserve the readable villager-profession silhouette: compact hat mass above and a long robe mass below, with no added accessories or protrusions."
+  },
+  "preserve": [
+    "Hat layer occupies the head only and stays above the face area.",
+    "Robe layer wraps the torso and legs as one continuous clothing overlay.",
+    "Keep the overlay transparent outside the clothing shapes.",
+    "Do not add tools, books, pockets, badges, or any new fasteners not present in the original layer.",
+    "Maintain the simple librarian-profession read at a glance."
+  ],
+  "avoid": [
+    "Do not paint a whole character body; this is only the profession layer.",
+    "Do not add facial features, skin, hands, or footwear.",
+    "Do not invent windows, openings, or hardware on the clothing.",
+    "Do not make the garment ornate, metallic, or heavily patterned."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/librarian": {
+      "part": "hat, glasses and robe",
+      "direction": "Three pieces only: a tall deep-red hat bound like a book, with a gold band and a red ribbon tail; two small pale glints of reading glasses on the front of the head; and a long pale cream robe draped over the torso and legs with soft folds and one brown band across the lap. Everything else stays empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is only a sparse atlas-style layout, so exact seam placement and fold direction are somewhat ambiguous.",
+    "Small trim details around the hat band may be interpreted loosely as long as the overall librarian read remains clear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9b295408f7b8569bbdf50e16424051a3306fd3bcbd6578a99aaa3732db025d3d",
+    "suggested_materials": [
+      "parchment"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "f78050d8899ccb21708b8585fb4b541415ec67ea9343f0c7bbe276737c104730",
+      "identity": "b52f4686ae1959d66c1415bdff2117bb1fc4eaa8bd1488317e7991376d467715",
+      "art_direction": "3b593136eb092df1c620a97b5cccc6032dc895bb8eaed30ae7cd5e90ec2c3e68",
+      "preserve": "c8e4d1235a1dc2d18b7b54887bff75728e67ff39eaa9dba8a47a616339e5f806",
+      "avoid": "5da3058b62eae249fa9b4e7e46014ff4404d127f8788abddd926e87bf8b866a6",
+      "faces": "95ea5a8004facda53c8f468cf55d6c06915c1b6bc130462fe75f24fd966811f5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "41d70b9236ce2dfe864068617ecf60699bad25934f751b8870448e3204296a6c"
+    }
+  }
+}

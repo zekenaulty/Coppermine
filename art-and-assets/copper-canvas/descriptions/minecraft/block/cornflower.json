@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/cornflower",
+  "name": "Cornflower",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single cornflower plant sprite, shown as a cut-out with transparent background and a slim stem rising into a small bloom. The flower head sits above the stem and leans slightly to one side, with a few tiny side leaves or bracts along the stalk.",
+  "art_direction": {
+    "composition": "Keep the silhouette airy and irregular, with one compact blossom and a thin, segmented stem below. Use simple flat planes and small shadow breaks to make the bloom readable without adding soil, pot, or extra flowers.",
+    "palette": "Bright cornflower blues for the petals, deep violet-blue in the flower center, and fresh muted green for the stem and small leaves. Keep the colours saturated but soft, with clean separation against full transparency.",
+    "details": "Paint the petals as a short horizontal cluster with a slightly darker core and lighter outer faces, like four overlapping lobes. The stem should be slender, angular, and lightly faceted, with only a few leaf shapes breaking off it.",
+    "character": "Delicate, fresh, and slightly geometric, like a stylized field flower rendered for a clockwork fairytale world.",
+    "readability": "Preserve the clear plant silhouette and the small offset flower head so it remains instantly recognisable in inventory and in-world.",
+    "rendering": "Use crisp inked edges and a couple of bold shadow shapes, but keep the interior simple and open."
+  },
+  "preserve": [
+    "Single cornflower bloom on a thin green stem.",
+    "Transparent cut-out sprite with no ground, vase, or background.",
+    "Small upper flower head and a few sparse side leaves along the stalk.",
+    "Overall upright plant silhouette and compact top-heavy shape."
+  ],
+  "avoid": [
+    "Do not add petals, leaves, or stems not present in the original silhouette.",
+    "Do not turn it into a bouquet, bush, or rooted plant base.",
+    "Do not add pollen, seeds, text, or decorative borders."
+  ],
+  "faces": {
+    "minecraft:block/cornflower": {
+      "part": "whole sprite",
+      "direction": "A small cornflower cut-out with a blue blossom near the top and a thin green stem descending below, all on transparent space. The bloom reads as a compact horizontal cluster of petals with a darker central patch and a few small side leaves or nodes on the stalk."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact petal count is simplified by the sprite and may be interpreted as layered lobes rather than distinct individual petals."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9de690a8c0c970f82dd8354353b9850370bc8d47fc05d1492b347c4881db498e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "17b04c4453e3916065bad91720e87391da96a11e89e5dd5d06261b9ac83aa7e2",
+      "art_direction": "6307546da4cb6662eaebb283091d5cc9df9d5ed8fa0943549d25337151f03928",
+      "preserve": "4586aba8f91d199edd162428a84554c735c5e50b0964be2a1b6ffc529bdfcd85",
+      "avoid": "2613d08f69c070efa98c2bbe00b3ded50b6778f63db2f9647b54f7fd5313fc03",
+      "faces": "399e0e5b86f5b25bd9a688e6177df344643b3fc9bbab730f36e6d37e4b4f5277",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "01a881f1d13ed466ed2188eea269236e985bb25969e2d4f0b1cb307b29675049"
+    }
+  }
+}

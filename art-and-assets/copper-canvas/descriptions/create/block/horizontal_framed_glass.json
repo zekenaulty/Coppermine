@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/horizontal_framed_glass",
+  "name": "Horizontal Framed Glass",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "andesite_alloy"
+  ],
+  "identity": "A single horizontal framed glass panel: a square pale glass inset inside a thin outer frame, split by one thick horizontal crossbar through the middle. The glass remains open and transparent in the upper and lower panes, with the frame enclosing the full square silhouette.",
+  "art_direction": {
+    "composition": "Keep the object as a flat, centered square with a narrow border, a midline brace, and two clear panes above and below it. Preserve the tiny stepped corner joins and the small offset accent at the lower right.",
+    "palette": "Soft icy glass blues and pale aqua frame tones, with slightly cooler grey highlights in the structural bar and edges. Use gentle contrast so the transparent panes read clearly without darkening the whole piece.",
+    "details": "Paint the frame as a crisp, mechanical surround with clean beveled edges and a stout horizontal support across the center. Let the clear areas stay mostly empty and luminous, with only faint streaks and edge tinting, so the opening reads as glass rather than solid material.",
+    "character": "Precise and engineered, like a refined window component from a clockwork build. It should feel sturdy but airy, with a calm museum-clean finish.",
+    "surface": "Use subtle translucent variation in the glass panes, but keep the frame opaque and sharply defined.",
+    "engineering": "Emphasize the central crossbar as the main structural feature; it should read as a support spanning the width, not a decorative stripe."
+  },
+  "preserve": [
+    "Square glass panel silhouette.",
+    "Thin border frame around the perimeter.",
+    "One horizontal bar across the middle dividing the panel into upper and lower sections.",
+    "Small corner and edge accents shown in the sprite.",
+    "Transparent/open glass areas in both panes."
+  ],
+  "avoid": [
+    "Adding any extra openings, hinges, latches, or handles.",
+    "Turning the middle bar into a full mullion grid or adding vertical divisions.",
+    "Making the frame thick enough to overpower the glass area."
+  ],
+  "faces": {
+    "create:block/palettes/horizontal_framed_glass": {
+      "part": "whole panel sprite",
+      "direction": "A square framed glass inset with a pale outer frame, a strong horizontal brace across the center, and two clear panes above and below; the glass is transparent with faint cool streaks and the frame stays opaque and light grey-blue."
+    }
+  },
+  "shared": [
+    "create:block/palettes/framed_glass"
+  ],
+  "uncertain": [
+    "Whether the tiny lower-right accent is a connector detail or a shading artifact; keep it as a subtle corner mark rather than a separate fitting."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "18c06e077f1571c0ca3493ec50894bd8130a3c9700eb4a256c98e369a13fba20",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "cee31c5950934eacdd89a1dc911aff775070cb7d040ac0d957f068399993d7e6",
+      "identity": "737f1ef05da9cb7d38c6965b076ab713a6d3f54ece81769589b56405d2b7b08c",
+      "art_direction": "3058f07e837b2d0b2f8f69bc868397441908f55c4442323c8ed208513db7745f",
+      "preserve": "4df9b3c04781b0554ecd26d440583f19737e542a0cc19f3223c7e70b5cdd0f39",
+      "avoid": "081e42e0bb056a082e7dbee88d56503aeb540a517e80db0c421f8dc04767bab6",
+      "faces": "294be63807a6465a323b9fdb65b25a2911b72e107533a032bd849f94d3e28eba",
+      "shared": "26d22a123e670c359ac54da8f28a7edd258b073ad0ff810bf31aadec4a6a5363",
+      "uncertain": "7dd61e07010523633822bdedc12042501c875c4c5643b66ac1e5b645659f1bdb"
+    }
+  }
+}

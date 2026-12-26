@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:entity/camel/camel",
+  "name": "Camel",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "hide",
+    "leather"
+  ],
+  "identity": "A Minecraft camel skin: a tan desert camel with two ears, a single hump, long legs, a narrow tail, and orange-brown tack including bridle and saddle pieces. The texture is laid out as an unfolded creature skin with the head, body, limbs, hump, tail and tack placed in their usual readable positions.",
+  "art_direction": {
+    "composition": "Paint the camel as a warm, sturdy desert animal with broad sunlit planes and compact shadow blocks under the chin, belly and joints. Keep the silhouette clean and readable, with the tack drawn as separate leather straps and pads over the body rather than merging into the coat.",
+    "palette": "Golden sand, honey ochre, amber, and pale tawny fur, with darker umber shading in the creases and on the underside; tack in burnt orange, dark brown and muted grey leather tones.",
+    "details": "Give the coat a smooth, short-fur look with gentle tonal shifts rather than busy markings, and keep the hump slightly lighter and fuller than the body. The bridle should read as thin straps and a noseband, while the saddle reads as a compact layered pack with darker worn edges.",
+    "character": "Calm, hardy, and sun-baked, with a practical caravan-animal feel rather than a decorative one.",
+    "fur_shading": "Use soft blocky shading that rounds the neck, cheeks and hump without adding stripes or spots that would change the camel’s identity.",
+    "tack_wear": "Make the harness and saddle look used and slightly scuffed, with darker seams and warm worn highlights on contact edges.",
+    "readability": "Keep the head, ears, hump and long legs clearly separated by value so the camel is instantly recognisable in-game."
+  },
+  "preserve": [
+    "Two ears on the head, with the camel’s long face and muzzle placement unchanged.",
+    "One hump centered on the back.",
+    "Long slender legs and a narrow tail in their original positions.",
+    "Bridle straps and reins placed only where the original model shows them.",
+    "Saddle and strap pieces kept in the same locations and proportions as the original skin."
+  ],
+  "avoid": [
+    "Adding extra humps, horns, mane tufts, or facial markings not present in the source.",
+    "Moving the harness onto bare empty areas or inventing new buckles, pouches, or openings.",
+    "Turning the camel into a shaggy or striped animal.",
+    "Changing the recognizable silhouette of the head, ears, hump, or legs."
+  ],
+  "faces": {
+    "minecraft:entity/camel/camel": {
+      "part": "left front leg",
+      "direction": "A long front leg painted in warm tawny hide with darker joint shading and slightly lighter highlights on the outer planes; it reads as a sturdy vertical limb with no openings. By part: left front leg: A sturdy front leg in tawny hide, shaded with darker joints and a clean vertical stance; head 2: The upper head and brow area in golden camel fur with soft rounded shading; left ear: A small golden ear flap with darker inner shading; head 3: The lower cheek and muzzle-side head section in pale ochre fur; right ear: A matching small golden ear flap with simple shaded edges; hump: The single rounded hump, fuller and lighter than the body, in sandy tan fur; tail: A thin short tail strip in muted brown-grey with a darker tip; left hind leg: A rear leg in warm tawny hide with darker knee and lower-leg shading; right hind leg: A matching rear leg with the same sturdy hide and joint shading; head: The front camel face and muzzle, painted as bare furred head without extra features beyond the bridle alignment; body: The main torso and belly mass in pale tawny fur with broad form shading; right front leg: A second front leg in golden-brown hide, straight and readable; reins + reins 3: Thin leather rein strands, narrow and orange-brown, drawn only where they cross the head area; reins 2: A short rein connector strap in bright orange-brown leather; bridle 2: A slim face strap segment in warm orange leather; bridle 3: A thicker dark-brown bridle strap piece with orange accents; saddle: The main saddle pad and seat, rendered as worn reddish-brown leather; bridle 4 + bridle 5: Small grey-brown bridle fastening details with worn highlights; bridle: A larger dark leather bridle section around the head; saddle 3: A broad side saddle panel in dark russet leather; saddle 2: A secondary cool grey-brown saddle panel with soft worn edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny tail strip and a few small tack pixels are very low-area; preserve their placement and keep them as thin leather-like accents without over-detailing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b412f4517d24aed1f583be6ebe11d18c439b6911a2700e0d40418cac4f68c3a",
+    "suggested_materials": [
+      "felted_leather"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "026b42377ac609bb719b5dda9d65653b70bd2520dd973ab51d5b652d8a5ba46a",
+      "identity": "07623deefedf8e9e9f1312868b994f0ecfcbc8468b245ebe459fff2c25b3b451",
+      "art_direction": "0b23f63d81dfcb7bca2068530f47ff68e476d135b0fe1115943d9c7e2560a236",
+      "preserve": "388294a197798bd1415046f9705b029d739c26be85ed855eba527e58b111fef8",
+      "avoid": "8a4877a70835d4e10b0e73a91838c0c27f98127a008c61c2a84dbb10573e5eb2",
+      "faces": "69c7350481c115c56758fec50280bd10bab3354a1272cebb8cbf6aa62af6c659",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cc65b6ba54c694acdc133bfcef29764d23ba0b732a1d0e359a12526178bfb967"
+    }
+  }
+}

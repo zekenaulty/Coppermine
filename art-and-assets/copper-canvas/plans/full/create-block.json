@@ -1,0 +1,3571 @@
+{
+ "about": "Every create block texture (#504 full pack), written by scripts/art/catalog.py. Object entries are painted from their descriptions; recolor and derive entries are rebuilt at pack time.",
+ "jobs": [
+  {
+   "object": "create:block/acacia_window"
+  },
+  {
+   "object": "create:block/adjustable_chain_gearshift"
+  },
+  {
+   "object": "create:block/analog_lever"
+  },
+  {
+   "object": "create:block/andesite_bars"
+  },
+  {
+   "object": "create:block/andesite_belt_cover",
+   "standalone": true
+  },
+  {
+   "object": "create:block/andesite_block",
+   "standalone": true
+  },
+  {
+   "object": "create:block/andesite_casing"
+  },
+  {
+   "object": "create:block/andesite_casing_piston",
+   "standalone": true
+  },
+  {
+   "object": "create:block/andesite_casing_short",
+   "standalone": true
+  },
+  {
+   "object": "create:block/andesite_casing_very_short",
+   "standalone": true
+  },
+  {
+   "object": "create:block/andesite_door"
+  },
+  {
+   "object": "create:block/andesite_encased_cogwheel"
+  },
+  {
+   "object": "create:block/andesite_funnel"
+  },
+  {
+   "object": "create:block/andesite_tunnel"
+  },
+  {
+   "object": "create:block/asurine"
+  },
+  {
+   "object": "create:block/axis",
+   "standalone": true
+  },
+  {
+   "object": "create:block/axis_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bamboo_window"
+  },
+  {
+   "object": "create:block/basin"
+  },
+  {
+   "object": "create:block/bearing_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bell",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bell_anim",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bell_frame",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bell_frame_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt"
+  },
+  {
+   "object": "create:block/belt/andesite_belt_casing",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt/black_diagonal_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt/black_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt/brass_belt_casing",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt/white_diagonal_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt/white_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt_diagonal_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/belt_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/birch_window"
+  },
+  {
+   "object": "create:block/blaze_active",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_burner"
+  },
+  {
+   "object": "create:block/blaze_burner_flame_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_burner_flame_superheated_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_heater_brazier",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_heater_brazier_soul",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_idle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_inert",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_super",
+   "standalone": true
+  },
+  {
+   "object": "create:block/blaze_super_active",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/belt",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/belt_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/frame",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/frame2",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/particle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/piston",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bogey/wheel",
+   "standalone": true
+  },
+  {
+   "object": "create:block/boiler_gauge",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bound_cardboard_block"
+  },
+  {
+   "object": "create:block/bracket_metal",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bracket_plate_metal",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bracket_plate_wooden",
+   "standalone": true
+  },
+  {
+   "object": "create:block/bracket_wooden",
+   "standalone": true
+  },
+  {
+   "object": "create:block/brass_bars"
+  },
+  {
+   "object": "create:block/brass_belt_cover",
+   "standalone": true
+  },
+  {
+   "object": "create:block/brass_block"
+  },
+  {
+   "object": "create:block/brass_casing"
+  },
+  {
+   "object": "create:block/brass_door"
+  },
+  {
+   "object": "create:block/brass_encased_cogwheel"
+  },
+  {
+   "object": "create:block/brass_funnel"
+  },
+  {
+   "object": "create:block/brass_gearbox",
+   "standalone": true
+  },
+  {
+   "object": "create:block/brass_tunnel"
+  },
+  {
+   "object": "create:block/bullwheel",
+   "standalone": true
+  },
+  {
+   "object": "create:block/cam_linkage",
+   "standalone": true
+  },
+  {
+   "object": "create:block/cardboard_block"
+  },
+  {
+   "object": "create:block/cart_assembler"
+  },
+  {
+   "object": "create:block/chain_signal_box",
+   "standalone": true
+  },
+  {
+   "object": "create:block/chain_signal_box_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/cherry_window"
+  },
+  {
+   "object": "create:block/chute"
+  },
+  {
+   "object": "create:block/chute_smart",
+   "standalone": true
+  },
+  {
+   "object": "create:block/chute_smart_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/chute_smart_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/clipboard"
+  },
+  {
+   "object": "create:block/clockwork_bearing"
+  },
+  {
+   "object": "create:block/clutch"
+  },
+  {
+   "object": "create:block/cogwheel"
+  },
+  {
+   "object": "create:block/contact_back",
+   "standalone": true
+  },
+  {
+   "object": "create:block/contact_front",
+   "standalone": true
+  },
+  {
+   "object": "create:block/contact_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/contact_side_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/content_observer",
+   "standalone": true
+  },
+  {
+   "object": "create:block/content_observer_inner",
+   "standalone": true
+  },
+  {
+   "object": "create:block/content_observer_inner_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/content_observer_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/contraption_controls"
+  },
+  {
+   "object": "create:block/controller_rail"
+  },
+  {
+   "object": "create:block/controller_rail_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/controls"
+  },
+  {
+   "object": "create:block/conveyor_casing",
+   "standalone": true
+  },
+  {
+   "object": "create:block/conveyor_port",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/copper_roof_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/copper_shingles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/copper_tiles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/exposed_copper_shingles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/exposed_copper_tiles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/oxidized_copper_shingles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/oxidized_copper_tiles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/weathered_copper_shingles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper/weathered_copper_tiles_top_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper_backtank"
+  },
+  {
+   "object": "create:block/copper_bars"
+  },
+  {
+   "object": "create:block/copper_casing"
+  },
+  {
+   "object": "create:block/copper_door"
+  },
+  {
+   "object": "create:block/copper_redstone_plate",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper_redstone_plate_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copper_shingles"
+  },
+  {
+   "object": "create:block/copper_tiles"
+  },
+  {
+   "object": "create:block/copper_underside",
+   "standalone": true
+  },
+  {
+   "object": "create:block/copycat_base"
+  },
+  {
+   "object": "create:block/crafter_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/crafter_thingies",
+   "standalone": true
+  },
+  {
+   "object": "create:block/crate_creative",
+   "standalone": true
+  },
+  {
+   "object": "create:block/crate_creative_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/creative_casing",
+   "standalone": true
+  },
+  {
+   "object": "create:block/creative_fluid_tank"
+  },
+  {
+   "object": "create:block/creative_motor"
+  },
+  {
+   "object": "create:block/crimsite"
+  },
+  {
+   "object": "create:block/crimson_window"
+  },
+  {
+   "object": "create:block/crushing_wheel"
+  },
+  {
+   "object": "create:block/cuckoo_clock"
+  },
+  {
+   "object": "create:block/dark_metal_block",
+   "standalone": true
+  },
+  {
+   "object": "create:block/dark_oak_window"
+  },
+  {
+   "object": "create:block/deepslate_zinc_ore"
+  },
+  {
+   "object": "create:block/deployer"
+  },
+  {
+   "object": "create:block/depot"
+  },
+  {
+   "object": "create:block/desk_bell"
+  },
+  {
+   "object": "create:block/diodes/amethyst_diode_base",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/brass_diode_base",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/powered_latch/idle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/powered_latch/powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/powered_toggle_latch/idle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/powered_toggle_latch/powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/powered_toggle_latch/powered_powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/powered_toggle_latch/powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_extender/idle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_extender/item",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_extender/powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_extender/powered_powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_extender/powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_repeater/idle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_repeater/item",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_repeater/powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_repeater/powered_powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_repeater/powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_timer/idle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_timer/item",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_timer/powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_timer/powered_powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/diodes/pulse_timer/powering",
+   "standalone": true
+  },
+  {
+   "object": "create:block/elevator_contact"
+  },
+  {
+   "object": "create:block/elevator_pulley"
+  },
+  {
+   "object": "create:block/elevator_pulley_belt_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/elevator_pulley_coil_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/encased_chain_drive"
+  },
+  {
+   "object": "create:block/encased_pipe",
+   "standalone": true
+  },
+  {
+   "object": "create:block/engine",
+   "standalone": true
+  },
+  {
+   "object": "create:block/experience_block"
+  },
+  {
+   "object": "create:block/factory_panel",
+   "standalone": true
+  },
+  {
+   "object": "create:block/factory_panel_connections",
+   "standalone": true
+  },
+  {
+   "object": "create:block/factory_panel_connections_animated",
+   "standalone": true
+  },
+  {
+   "object": "create:block/factory_panel_dotted_connections",
+   "standalone": true
+  },
+  {
+   "object": "create:block/factory_panel_packager_mode",
+   "standalone": true
+  },
+  {
+   "object": "create:block/fan_blades",
+   "standalone": true
+  },
+  {
+   "object": "create:block/fan_casing",
+   "standalone": true
+  },
+  {
+   "object": "create:block/fan_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/flap_display_front",
+   "standalone": true
+  },
+  {
+   "object": "create:block/flap_display_inside",
+   "standalone": true
+  },
+  {
+   "object": "create:block/flap_display_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/flap_display_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/fluid_chute_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/fluid_chute_unpowered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/fluid_tank"
+  },
+  {
+   "object": "create:block/fluid_valve"
+  },
+  {
+   "object": "create:block/flywheel"
+  },
+  {
+   "object": "create:block/framed_glass"
+  },
+  {
+   "object": "create:block/framed_glass_pane"
+  },
+  {
+   "object": "create:block/froggles",
+   "standalone": true
+  },
+  {
+   "object": "create:block/funnel/copper_funnel_frame",
+   "standalone": true
+  },
+  {
+   "object": "create:block/funnel/funnel_back",
+   "standalone": true
+  },
+  {
+   "object": "create:block/funnel/funnel_closed",
+   "standalone": true
+  },
+  {
+   "object": "create:block/funnel/funnel_open",
+   "standalone": true
+  },
+  {
+   "object": "create:block/funnel_closed",
+   "standalone": true
+  },
+  {
+   "object": "create:block/funnel_open",
+   "standalone": true
+  },
+  {
+   "object": "create:block/gantry_shaft"
+  },
+  {
+   "object": "create:block/gauge",
+   "standalone": true
+  },
+  {
+   "object": "create:block/gearbox"
+  },
+  {
+   "object": "create:block/gearbox_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/gearshift"
+  },
+  {
+   "object": "create:block/girder",
+   "standalone": true
+  },
+  {
+   "object": "create:block/girder_pole",
+   "standalone": true
+  },
+  {
+   "object": "create:block/girder_pole_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/glass_door_bottom",
+   "standalone": true
+  },
+  {
+   "object": "create:block/glass_door_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/glass_door_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/glass_fluid_pipe"
+  },
+  {
+   "object": "create:block/harvester",
+   "standalone": true
+  },
+  {
+   "object": "create:block/hat_test",
+   "standalone": true
+  },
+  {
+   "object": "create:block/hatch",
+   "standalone": true
+  },
+  {
+   "object": "create:block/hatch_closed",
+   "standalone": true
+  },
+  {
+   "object": "create:block/hatch_open",
+   "standalone": true
+  },
+  {
+   "object": "create:block/horizontal_framed_glass"
+  },
+  {
+   "object": "create:block/hose",
+   "standalone": true
+  },
+  {
+   "object": "create:block/hose_pulley"
+  },
+  {
+   "object": "create:block/hose_pulley_coil_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/indicator/0",
+   "standalone": true
+  },
+  {
+   "object": "create:block/indicator/1",
+   "standalone": true
+  },
+  {
+   "object": "create:block/indicator/2",
+   "standalone": true
+  },
+  {
+   "object": "create:block/indicator/3",
+   "standalone": true
+  },
+  {
+   "object": "create:block/indicator/4",
+   "standalone": true
+  },
+  {
+   "object": "create:block/indicator/5",
+   "standalone": true
+  },
+  {
+   "object": "create:block/indicator/6",
+   "standalone": true
+  },
+  {
+   "object": "create:block/industrial_iron_block"
+  },
+  {
+   "object": "create:block/industrial_iron_window"
+  },
+  {
+   "object": "create:block/industrial_iron_window_pane"
+  },
+  {
+   "object": "create:block/item_drain"
+  },
+  {
+   "object": "create:block/jungle_window"
+  },
+  {
+   "object": "create:block/ladder_andesite",
+   "standalone": true
+  },
+  {
+   "object": "create:block/ladder_andesite_hoop",
+   "standalone": true
+  },
+  {
+   "object": "create:block/ladder_brass",
+   "standalone": true
+  },
+  {
+   "object": "create:block/ladder_brass_hoop",
+   "standalone": true
+  },
+  {
+   "object": "create:block/ladder_copper",
+   "standalone": true
+  },
+  {
+   "object": "create:block/ladder_copper_hoop",
+   "standalone": true
+  },
+  {
+   "object": "create:block/large_cogwheel"
+  },
+  {
+   "object": "create:block/limestone"
+  },
+  {
+   "object": "create:block/linear_chassis"
+  },
+  {
+   "object": "create:block/link_base_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/link_base_unpowered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/link_details",
+   "standalone": true
+  },
+  {
+   "object": "create:block/machine_base_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/mangrove_window"
+  },
+  {
+   "object": "create:block/mechanical_arm"
+  },
+  {
+   "object": "create:block/mechanical_arm_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/mechanical_bearing"
+  },
+  {
+   "object": "create:block/mechanical_drill"
+  },
+  {
+   "object": "create:block/mechanical_press"
+  },
+  {
+   "object": "create:block/mechanical_saw"
+  },
+  {
+   "object": "create:block/mechanical_saw_top_vertical",
+   "standalone": true
+  },
+  {
+   "object": "create:block/millstone"
+  },
+  {
+   "object": "create:block/mixer_base_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/mixer_head",
+   "standalone": true
+  },
+  {
+   "object": "create:block/net",
+   "standalone": true
+  },
+  {
+   "object": "create:block/netherite_backtank"
+  },
+  {
+   "object": "create:block/nixie_tube"
+  },
+  {
+   "object": "create:block/oak_window"
+  },
+  {
+   "object": "create:block/observer_box",
+   "standalone": true
+  },
+  {
+   "object": "create:block/observer_box_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/observer_indicator",
+   "standalone": true
+  },
+  {
+   "object": "create:block/ochrum"
+  },
+  {
+   "object": "create:block/ornate_iron_window"
+  },
+  {
+   "object": "create:block/ornate_iron_window_pane"
+  },
+  {
+   "object": "create:block/packager"
+  },
+  {
+   "object": "create:block/palettes/limesand",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/mossy",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/natural_scoria",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/overgrown",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/rose_quartz_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/rose_quartz_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/alternatives/andesite_cut_bond",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/alternatives/andesite_cut_herring",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/alternatives/andesite_cut_indented",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/brick/andesite_cut_brick",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/brick/scoria_cut_brick",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cap/andesite_cut_cap",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cap/ochrum_template_cap",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/andesite_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/asurine_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/calcite_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/crimsite_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/deepslate_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/diorite_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/dripstone_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/granite_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/limestone_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/ochrum_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/scorchia_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/scoria_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/tuff_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/cut/veridium_cut",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/layered/andesite_cut_layered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/pillar/andesite_cut_pillar",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/polished/andesite_cut_polished",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/polished/asurine_cut_polished",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/polished/crimsite_cut_polished",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/polished/scorchia_cut_polished",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/polished/scoria_cut_polished",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/polished/veridium_cut_polished",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/small_brick/scorchia_cut_small_brick",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/stone_types/small_brick/scoria_cut_small_brick",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/weathered_iron_window_1_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/weathered_iron_window_2_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/weathered_iron_window_3_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/palettes/weathered_iron_window_4_connected",
+   "standalone": true
+  },
+  {
+   "object": "create:block/pinion",
+   "standalone": true
+  },
+  {
+   "object": "create:block/pinion_bottom",
+   "standalone": true
+  },
+  {
+   "object": "create:block/pipes",
+   "standalone": true
+  },
+  {
+   "object": "create:block/piston_bottom",
+   "standalone": true
+  },
+  {
+   "object": "create:block/piston_inner",
+   "standalone": true
+  },
+  {
+   "object": "create:block/placard"
+  },
+  {
+   "object": "create:block/pole_end",
+   "standalone": true
+  },
+  {
+   "object": "create:block/port",
+   "standalone": true
+  },
+  {
+   "object": "create:block/port2",
+   "standalone": true
+  },
+  {
+   "object": "create:block/portable_fluid_interface"
+  },
+  {
+   "object": "create:block/portable_storage_interface"
+  },
+  {
+   "object": "create:block/portal_track",
+   "standalone": true
+  },
+  {
+   "object": "create:block/portal_track_mip",
+   "standalone": true
+  },
+  {
+   "object": "create:block/post_box/post_box_black",
+   "standalone": true
+  },
+  {
+   "object": "create:block/post_box/post_box_black_closed",
+   "standalone": true
+  },
+  {
+   "object": "create:block/post_box/post_box_white",
+   "standalone": true
+  },
+  {
+   "object": "create:block/post_box/post_box_white_closed",
+   "standalone": true
+  },
+  {
+   "object": "create:block/post_box/post_box_white_open",
+   "standalone": true
+  },
+  {
+   "object": "create:block/pulley_magnet"
+  },
+  {
+   "object": "create:block/pulley_rope",
+   "standalone": true
+  },
+  {
+   "object": "create:block/pump",
+   "standalone": true
+  },
+  {
+   "object": "create:block/radial_chassis"
+  },
+  {
+   "object": "create:block/railway_casing"
+  },
+  {
+   "object": "create:block/raw_zinc_block"
+  },
+  {
+   "object": "create:block/redstone_antenna",
+   "standalone": true
+  },
+  {
+   "object": "create:block/redstone_antenna_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/redstone_bridge",
+   "standalone": true
+  },
+  {
+   "object": "create:block/redstone_bridge_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/redstone_requester"
+  },
+  {
+   "object": "create:block/refined_radiance_block",
+   "standalone": true
+  },
+  {
+   "object": "create:block/refined_radiance_casing"
+  },
+  {
+   "object": "create:block/repackager"
+  },
+  {
+   "object": "create:block/roller_casing",
+   "standalone": true
+  },
+  {
+   "object": "create:block/roller_metal",
+   "standalone": true
+  },
+  {
+   "object": "create:block/roller_wheel",
+   "standalone": true
+  },
+  {
+   "object": "create:block/rope_pulley"
+  },
+  {
+   "object": "create:block/rope_pulley_coil_scroll",
+   "standalone": true
+  },
+  {
+   "object": "create:block/rose_quartz_lamp"
+  },
+  {
+   "object": "create:block/rose_quartz_lamp_dim",
+   "standalone": true
+  },
+  {
+   "object": "create:block/rose_quartz_tiles"
+  },
+  {
+   "object": "create:block/rotation_speed_controller"
+  },
+  {
+   "object": "create:block/sail/canvas_black",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_blue",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_brown",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_cyan",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_gray",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_green",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_lime",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_orange",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_purple",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_red",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/canvas_white",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sail/frame",
+   "standalone": true
+  },
+  {
+   "object": "create:block/saw_reversed",
+   "standalone": true
+  },
+  {
+   "object": "create:block/scaffold/andesite_scaffold",
+   "standalone": true
+  },
+  {
+   "object": "create:block/scaffold/andesite_scaffold_inside",
+   "standalone": true
+  },
+  {
+   "object": "create:block/scaffold/brass_scaffold",
+   "standalone": true
+  },
+  {
+   "object": "create:block/scaffold/brass_scaffold_inside",
+   "standalone": true
+  },
+  {
+   "object": "create:block/scaffold/copper_scaffold",
+   "standalone": true
+  },
+  {
+   "object": "create:block/scaffold/copper_scaffold_inside",
+   "standalone": true
+  },
+  {
+   "object": "create:block/schematic_table"
+  },
+  {
+   "object": "create:block/schematicannon"
+  },
+  {
+   "object": "create:block/scorchia"
+  },
+  {
+   "object": "create:block/scoria"
+  },
+  {
+   "object": "create:block/seat/bottom",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_black",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_blue",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_brown",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_cyan",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_gray",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_green",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_light_gray",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_lime",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_orange",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_purple",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_red",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/side_white",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/top_green",
+   "standalone": true
+  },
+  {
+   "object": "create:block/seat/top_white",
+   "standalone": true
+  },
+  {
+   "object": "create:block/secondary_linear_chassis"
+  },
+  {
+   "object": "create:block/sequenced_gearshift"
+  },
+  {
+   "object": "create:block/shadow_steel_casing"
+  },
+  {
+   "object": "create:block/signal_box",
+   "standalone": true
+  },
+  {
+   "object": "create:block/signal_box_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/signal_glow",
+   "standalone": true
+  },
+  {
+   "object": "create:block/signal_glow_2",
+   "standalone": true
+  },
+  {
+   "object": "create:block/signal_glow_3",
+   "standalone": true
+  },
+  {
+   "object": "create:block/small_rose_quartz_tiles"
+  },
+  {
+   "object": "create:block/smart_observer",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_observer_bottom",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_observer_front",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_observer_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_observer_side",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_observer_side_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_observer_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_pipe_1",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_pipe_2",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smart_pipe_3",
+   "standalone": true
+  },
+  {
+   "object": "create:block/smooth_dark_log_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/spout"
+  },
+  {
+   "object": "create:block/spruce_window"
+  },
+  {
+   "object": "create:block/standard_track",
+   "standalone": true
+  },
+  {
+   "object": "create:block/standard_track_crossing",
+   "standalone": true
+  },
+  {
+   "object": "create:block/standard_track_mip",
+   "standalone": true
+  },
+  {
+   "object": "create:block/static_saw",
+   "standalone": true
+  },
+  {
+   "object": "create:block/station",
+   "standalone": true
+  },
+  {
+   "object": "create:block/sticker"
+  },
+  {
+   "object": "create:block/stock_link",
+   "standalone": true
+  },
+  {
+   "object": "create:block/stock_link_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/stock_link_unpowered",
+   "standalone": true
+  },
+  {
+   "object": "create:block/stock_ticker"
+  },
+  {
+   "object": "create:block/symmetry_mirror",
+   "standalone": true
+  },
+  {
+   "object": "create:block/table_cloth/andesite",
+   "standalone": true
+  },
+  {
+   "object": "create:block/table_cloth/black",
+   "standalone": true
+  },
+  {
+   "object": "create:block/table_cloth/brass",
+   "standalone": true
+  },
+  {
+   "object": "create:block/table_cloth/copper",
+   "standalone": true
+  },
+  {
+   "object": "create:block/table_cloth/price_tag",
+   "standalone": true
+  },
+  {
+   "object": "create:block/table_cloth/white",
+   "standalone": true
+  },
+  {
+   "object": "create:block/terrain_zapper_mesh",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch/level_0",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch/level_1",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch/level_2",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch/level_3",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch/level_4",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch/level_5",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch_back",
+   "standalone": true
+  },
+  {
+   "object": "create:block/threshold_switch_front",
+   "standalone": true
+  },
+  {
+   "object": "create:block/tiled_glass"
+  },
+  {
+   "object": "create:block/toolbox/black",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/blue",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/brown",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/cyan",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/gray",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/green",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/lime",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/magenta",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/orange",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/pink",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/purple",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/red",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/white",
+   "standalone": true
+  },
+  {
+   "object": "create:block/toolbox/yellow",
+   "standalone": true
+  },
+  {
+   "object": "create:block/track"
+  },
+  {
+   "object": "create:block/track_assembly_overlay",
+   "standalone": true
+  },
+  {
+   "object": "create:block/track_signal_dual_indicator",
+   "standalone": true
+  },
+  {
+   "object": "create:block/track_signal_indicator",
+   "standalone": true
+  },
+  {
+   "object": "create:block/track_station_indicator",
+   "standalone": true
+  },
+  {
+   "object": "create:block/train_controller_base",
+   "standalone": true
+  },
+  {
+   "object": "create:block/train_door"
+  },
+  {
+   "object": "create:block/train_observer_top",
+   "standalone": true
+  },
+  {
+   "object": "create:block/train_trapdoor"
+  },
+  {
+   "object": "create:block/valve_closed",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_black",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_blue",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_brown",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_copper",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_cyan",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_gray",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_green",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_lime",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_orange",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_red",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_handle/valve_handle_white",
+   "standalone": true
+  },
+  {
+   "object": "create:block/valve_open",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_bottom_large",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_bottom_medium",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_bottom_small",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_front_large",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_front_medium",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_front_small",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_side_large",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_side_medium",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_side_small",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_top_large",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_top_medium",
+   "standalone": true
+  },
+  {
+   "object": "create:block/vault/vault_top_small",
+   "standalone": true
+  },
+  {
+   "object": "create:block/veridium"
+  },
+  {
+   "object": "create:block/vertical_framed_glass"
+  },
+  {
+   "object": "create:block/warped_window"
+  },
+  {
+   "object": "create:block/waterwheel_metal",
+   "standalone": true
+  },
+  {
+   "object": "create:block/weathered_iron_block"
+  },
+  {
+   "object": "create:block/weathered_iron_window"
+  },
+  {
+   "object": "create:block/weathered_iron_window_pane"
+  },
+  {
+   "object": "create:block/weighted_ejector"
+  },
+  {
+   "object": "create:block/whistle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/whistle_particle",
+   "standalone": true
+  },
+  {
+   "object": "create:block/windmill_bearing"
+  },
+  {
+   "object": "create:block/zinc_block"
+  },
+  {
+   "object": "create:block/zinc_ore"
+  },
+  {
+   "target": "create:block/belt/blue_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/blue_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/brown_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/brown_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/cyan_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/cyan_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/gray_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/gray_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/green_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/green_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/light_blue_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/light_blue_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/light_gray_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/light_gray_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/lime_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/lime_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/magenta_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/magenta_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/orange_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/orange_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/pink_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/pink_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/purple_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/purple_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/red_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/red_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/belt/yellow_diagonal_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_diagonal_scroll"
+  },
+  {
+   "target": "create:block/belt/yellow_scroll",
+   "kind": "recolor",
+   "from": "create:block/belt/white_scroll"
+  },
+  {
+   "target": "create:block/copper/exposed_copper_roof_top",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_roof_top"
+  },
+  {
+   "target": "create:block/copper/exposed_copper_shingles",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_shingles"
+  },
+  {
+   "target": "create:block/copper/exposed_copper_tiles",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_tiles"
+  },
+  {
+   "target": "create:block/copper/oxidized_copper_roof_top",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_roof_top"
+  },
+  {
+   "target": "create:block/copper/oxidized_copper_shingles",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_shingles"
+  },
+  {
+   "target": "create:block/copper/oxidized_copper_tiles",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_tiles"
+  },
+  {
+   "target": "create:block/copper/weathered_copper_roof_top",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_roof_top"
+  },
+  {
+   "target": "create:block/copper/weathered_copper_shingles",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_shingles"
+  },
+  {
+   "target": "create:block/copper/weathered_copper_tiles",
+   "kind": "recolor",
+   "from": "create:block/copper/copper_tiles"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/asurine_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/asurine_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/asurine_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/asurine_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/calcite_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/calcite_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/calcite_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/calcite_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/crimsite_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/crimsite_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/crimsite_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/crimsite_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/deepslate_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/deepslate_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/deepslate_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/deepslate_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/diorite_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/diorite_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/diorite_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/diorite_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/dripstone_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/dripstone_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/dripstone_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/dripstone_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/granite_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/granite_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/granite_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/granite_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/limestone_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/limestone_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/limestone_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/limestone_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/ochrum_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/ochrum_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/ochrum_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/ochrum_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scorchia_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scorchia_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scorchia_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scorchia_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scoria_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scoria_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scoria_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/scoria_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/tuff_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/tuff_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/tuff_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/tuff_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/veridium_cut_basketweave",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_basketweave"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/veridium_cut_bond",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_bond"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/veridium_cut_herring",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_herring"
+  },
+  {
+   "target": "create:block/palettes/stone_types/alternatives/veridium_cut_indented",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/alternatives/andesite_cut_indented"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/asurine_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/calcite_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/crimsite_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/deepslate_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/diorite_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/dripstone_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/granite_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/limestone_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/ochrum_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/scorchia_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/tuff_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/brick/veridium_cut_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/brick/andesite_cut_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/asurine_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/calcite_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/crimsite_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/deepslate_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/diorite_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/dripstone_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/granite_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/limestone_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/ochrum_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/scorchia_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/scoria_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/tuff_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/veridium_cut_cap",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/asurine_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/calcite_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/crimsite_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/deepslate_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/diorite_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/dripstone_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/granite_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/limestone_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/ochrum_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/scorchia_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/scoria_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/tuff_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/veridium_cut_layered",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/asurine_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/calcite_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/crimsite_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/deepslate_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/diorite_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/dripstone_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/granite_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/limestone_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/ochrum_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/scorchia_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/scoria_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/tuff_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/veridium_cut_pillar",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/calcite_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/deepslate_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/diorite_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/dripstone_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/granite_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/limestone_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/ochrum_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/polished/tuff_cut_polished",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/polished/andesite_cut_polished"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/asurine_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/calcite_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/crimsite_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/deepslate_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/diorite_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/dripstone_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/granite_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/limestone_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/ochrum_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/scorchia_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/scoria_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/tuff_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/slab/veridium_cut_slab",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/slab/andesite_cut_slab"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/asurine_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/calcite_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/crimsite_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/deepslate_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/diorite_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/dripstone_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/granite_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/limestone_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/ochrum_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/tuff_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/palettes/stone_types/small_brick/veridium_cut_small_brick",
+   "kind": "recolor",
+   "from": "create:block/palettes/stone_types/small_brick/andesite_cut_small_brick"
+  },
+  {
+   "target": "create:block/post_box/post_box_black_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_blue",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_blue_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_blue_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_brown",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_brown_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_brown_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_cyan",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_cyan_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_cyan_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_gray",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_gray_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_gray_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_green",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_green_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_green_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_light_blue",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_light_blue_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_light_blue_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_light_gray",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_light_gray_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_light_gray_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_lime",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_lime_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_lime_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_magenta",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_magenta_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_magenta_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_orange",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_orange_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_orange_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_pink",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_pink_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_pink_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_purple",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_purple_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_purple_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_red",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_red_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_red_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/post_box/post_box_yellow",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white"
+  },
+  {
+   "target": "create:block/post_box/post_box_yellow_closed",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_closed"
+  },
+  {
+   "target": "create:block/post_box/post_box_yellow_open",
+   "kind": "recolor",
+   "from": "create:block/post_box/post_box_white_open"
+  },
+  {
+   "target": "create:block/sail/canvas_light_blue",
+   "kind": "recolor",
+   "from": "create:block/sail/canvas_white"
+  },
+  {
+   "target": "create:block/sail/canvas_light_gray",
+   "kind": "recolor",
+   "from": "create:block/sail/canvas_white"
+  },
+  {
+   "target": "create:block/sail/canvas_magenta",
+   "kind": "recolor",
+   "from": "create:block/sail/canvas_white"
+  },
+  {
+   "target": "create:block/sail/canvas_pink",
+   "kind": "recolor",
+   "from": "create:block/sail/canvas_white"
+  },
+  {
+   "target": "create:block/sail/canvas_yellow",
+   "kind": "recolor",
+   "from": "create:block/sail/canvas_white"
+  },
+  {
+   "target": "create:block/seat/side_light_blue",
+   "kind": "recolor",
+   "from": "create:block/seat/side_white"
+  },
+  {
+   "target": "create:block/seat/side_magenta",
+   "kind": "recolor",
+   "from": "create:block/seat/side_white"
+  },
+  {
+   "target": "create:block/seat/side_pink",
+   "kind": "recolor",
+   "from": "create:block/seat/side_white"
+  },
+  {
+   "target": "create:block/seat/side_yellow",
+   "kind": "recolor",
+   "from": "create:block/seat/side_white"
+  },
+  {
+   "target": "create:block/seat/top_black",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_blue",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_brown",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_cyan",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_gray",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_light_blue",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_light_gray",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_lime",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_magenta",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_orange",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_pink",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_purple",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_red",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/seat/top_yellow",
+   "kind": "recolor",
+   "from": "create:block/seat/top_white"
+  },
+  {
+   "target": "create:block/table_cloth/blue",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/brown",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/cyan",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/gray",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/green",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/light_blue",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/light_gray",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/lime",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/magenta",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/orange",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/pink",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/purple",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/red",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/table_cloth/yellow",
+   "kind": "recolor",
+   "from": "create:block/table_cloth/white"
+  },
+  {
+   "target": "create:block/toolbox/light_blue",
+   "kind": "recolor",
+   "from": "create:block/toolbox/white"
+  },
+  {
+   "target": "create:block/toolbox/light_gray",
+   "kind": "recolor",
+   "from": "create:block/toolbox/white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_light_blue",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_light_gray",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_magenta",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_pink",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_purple",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/valve_handle/valve_handle_yellow",
+   "kind": "recolor",
+   "from": "create:block/valve_handle/valve_handle_white"
+  },
+  {
+   "target": "create:block/andesite_casing_connected",
+   "kind": "derive",
+   "from": "create:block/andesite_casing"
+  },
+  {
+   "target": "create:block/andesite_encased_cogwheel_side_connected",
+   "kind": "derive",
+   "from": "create:block/andesite_encased_cogwheel_side"
+  },
+  {
+   "target": "create:block/brass_casing_connected",
+   "kind": "derive",
+   "from": "create:block/brass_casing"
+  },
+  {
+   "target": "create:block/brass_encased_cogwheel_side_connected",
+   "kind": "derive",
+   "from": "create:block/brass_encased_cogwheel_side"
+  },
+  {
+   "target": "create:block/copper_casing_connected",
+   "kind": "derive",
+   "from": "create:block/copper_casing"
+  },
+  {
+   "target": "create:block/crafter_side_connected",
+   "kind": "derive",
+   "from": "create:block/crafter_side"
+  },
+  {
+   "target": "create:block/creative_casing_connected",
+   "kind": "derive",
+   "from": "create:block/creative_casing"
+  },
+  {
+   "target": "create:block/creative_fluid_tank_connected",
+   "kind": "derive",
+   "from": "create:block/creative_fluid_tank"
+  },
+  {
+   "target": "create:block/fluid_tank_connected",
+   "kind": "derive",
+   "from": "create:block/fluid_tank"
+  },
+  {
+   "target": "create:block/fluid_tank_inner_connected",
+   "kind": "derive",
+   "from": "create:block/fluid_tank_inner"
+  },
+  {
+   "target": "create:block/fluid_tank_top_connected",
+   "kind": "derive",
+   "from": "create:block/fluid_tank_top"
+  },
+  {
+   "target": "create:block/girder_pole_side_connected",
+   "kind": "derive",
+   "from": "create:block/girder_pole_side"
+  },
+  {
+   "target": "create:block/linear_chassis_end_connected",
+   "kind": "derive",
+   "from": "create:block/linear_chassis_end"
+  },
+  {
+   "target": "create:block/linear_chassis_end_sticky_connected",
+   "kind": "derive",
+   "from": "create:block/linear_chassis_end_sticky"
+  },
+  {
+   "target": "create:block/linear_chassis_side_connected",
+   "kind": "derive",
+   "from": "create:block/linear_chassis_side"
+  },
+  {
+   "target": "create:block/palettes/acacia_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/acacia_window"
+  },
+  {
+   "target": "create:block/palettes/bamboo_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/bamboo_window"
+  },
+  {
+   "target": "create:block/palettes/birch_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/birch_window"
+  },
+  {
+   "target": "create:block/palettes/cherry_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/cherry_window"
+  },
+  {
+   "target": "create:block/palettes/crimson_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/crimson_window"
+  },
+  {
+   "target": "create:block/palettes/dark_oak_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/dark_oak_window"
+  },
+  {
+   "target": "create:block/palettes/framed_glass_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/framed_glass"
+  },
+  {
+   "target": "create:block/palettes/horizontal_framed_glass_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/horizontal_framed_glass"
+  },
+  {
+   "target": "create:block/palettes/industrial_iron_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/industrial_iron_window"
+  },
+  {
+   "target": "create:block/palettes/jungle_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/jungle_window"
+  },
+  {
+   "target": "create:block/palettes/mangrove_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/mangrove_window"
+  },
+  {
+   "target": "create:block/palettes/oak_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/oak_window"
+  },
+  {
+   "target": "create:block/palettes/ornate_iron_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/ornate_iron_window"
+  },
+  {
+   "target": "create:block/palettes/spruce_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/spruce_window"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/andesite_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/andesite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/asurine_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/asurine_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/calcite_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/calcite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/crimsite_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/crimsite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/deepslate_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/deepslate_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/diorite_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/diorite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/dripstone_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/dripstone_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/granite_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/granite_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/limestone_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/limestone_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/ochrum_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/ochrum_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/scorchia_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/scorchia_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/scoria_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/scoria_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/tuff_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/tuff_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/cap/veridium_cut_cap_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/cap/veridium_cut_cap"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/andesite_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/andesite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/asurine_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/asurine_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/calcite_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/calcite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/crimsite_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/crimsite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/deepslate_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/deepslate_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/diorite_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/diorite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/dripstone_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/dripstone_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/granite_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/granite_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/limestone_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/limestone_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/ochrum_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/ochrum_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/scorchia_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/scorchia_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/scoria_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/scoria_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/tuff_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/tuff_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/layered/veridium_cut_layered_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/layered/veridium_cut_layered"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/andesite_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/andesite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/asurine_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/asurine_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/calcite_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/calcite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/crimsite_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/crimsite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/deepslate_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/deepslate_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/diorite_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/diorite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/dripstone_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/dripstone_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/granite_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/granite_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/limestone_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/limestone_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/ochrum_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/ochrum_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/scorchia_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/scorchia_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/scoria_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/scoria_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/tuff_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/tuff_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/stone_types/pillar/veridium_cut_pillar_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/stone_types/pillar/veridium_cut_pillar"
+  },
+  {
+   "target": "create:block/palettes/vertical_framed_glass_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/vertical_framed_glass"
+  },
+  {
+   "target": "create:block/palettes/warped_window_connected",
+   "kind": "derive",
+   "from": "create:block/palettes/warped_window"
+  },
+  {
+   "target": "create:block/pipes_connected",
+   "kind": "derive",
+   "from": "create:block/pipes"
+  },
+  {
+   "target": "create:block/railway_casing_connected",
+   "kind": "derive",
+   "from": "create:block/railway_casing"
+  },
+  {
+   "target": "create:block/railway_casing_side_connected",
+   "kind": "derive",
+   "from": "create:block/railway_casing_side"
+  },
+  {
+   "target": "create:block/refined_radiance_casing_connected",
+   "kind": "derive",
+   "from": "create:block/refined_radiance_casing"
+  },
+  {
+   "target": "create:block/scaffold/andesite_scaffold_connected",
+   "kind": "derive",
+   "from": "create:block/scaffold/andesite_scaffold"
+  },
+  {
+   "target": "create:block/scaffold/andesite_scaffold_inside_connected",
+   "kind": "derive",
+   "from": "create:block/scaffold/andesite_scaffold_inside"
+  },
+  {
+   "target": "create:block/scaffold/brass_scaffold_connected",
+   "kind": "derive",
+   "from": "create:block/scaffold/brass_scaffold"
+  },
+  {
+   "target": "create:block/scaffold/brass_scaffold_inside_connected",
+   "kind": "derive",
+   "from": "create:block/scaffold/brass_scaffold_inside"
+  },
+  {
+   "target": "create:block/scaffold/copper_scaffold_connected",
+   "kind": "derive",
+   "from": "create:block/scaffold/copper_scaffold"
+  },
+  {
+   "target": "create:block/scaffold/copper_scaffold_inside_connected",
+   "kind": "derive",
+   "from": "create:block/scaffold/copper_scaffold_inside"
+  },
+  {
+   "target": "create:block/secondary_linear_chassis_side_connected",
+   "kind": "derive",
+   "from": "create:block/secondary_linear_chassis_side"
+  },
+  {
+   "target": "create:block/shadow_steel_casing_connected",
+   "kind": "derive",
+   "from": "create:block/shadow_steel_casing"
+  },
+  {
+   "target": "create:block/tunnel/andesite_tunnel_top_connected",
+   "kind": "derive",
+   "from": "create:block/tunnel/andesite_tunnel_top"
+  },
+  {
+   "target": "create:block/tunnel/brass_tunnel_top_connected",
+   "kind": "derive",
+   "from": "create:block/tunnel/brass_tunnel_top"
+  }
+ ]
+}

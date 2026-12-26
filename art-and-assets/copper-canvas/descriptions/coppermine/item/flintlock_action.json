@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/flintlock_action",
+  "name": "Clockwork Action",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact flintlock action mechanism, shown as a small mechanical assembly with a dark central body and a bright metal hammer/arcing arm on one side. It reads as a self-contained clockwork gun lock part, not a full weapon.",
+  "art_direction": {
+    "composition": "Paint the object as a tight layered mechanism with a dark iron core, warm brass working surfaces, and a pale metal top edge. Keep the silhouette squat and asymmetrical, with the brighter arm and top plate clearly offset from the main body.",
+    "palette": "Deep blue-black shadow metal, salmon copper and amber brass in the lit planes, and a cool pale alloy highlight on the upper edge. Use restrained warm glints and a few dark recesses to keep the part readable at inventory size.",
+    "details": "The sprite shows one compact angled housing with a rounded upper-left mass, a bright pale top strip, a golden central working form, and a darker lower base. Preserve the sense of a single mechanical unit with no extra openings, text, or fittings beyond the lock’s visible moving parts.",
+    "character": "Precise, hardy, and slightly polished from use, like a frontier workshop mechanism made for reliable sparks. Let it feel engineered rather than ornate, with crisp edges and a little worn sheen on contact faces.",
+    "surface_treatment": "Use chunky faceted planes and small bevel highlights, with darker ink seams where parts overlap and tiny worn glints on the brightest edges.",
+    "readability": "Keep the lighter top edge and the gold-toned central mass distinct so the mechanism is legible at a glance against the dark body."
+  },
+  "preserve": [
+    "Single compact flintlock action silhouette with a dark main body and a bright upper metal edge.",
+    "Asymmetrical layout: pale top strip, golden central mechanism, darker lower block, and a lighter arm-like form to one side.",
+    "No added ports, labels, screws, or unrelated attachments."
+  ],
+  "avoid": [
+    "Turning it into a full gun, trigger assembly, or any object with a visible barrel.",
+    "Adding decorative engraving, text, or extra holes not implied by the sprite."
+  ],
+  "faces": {
+    "coppermine:item/flintlock_action": {
+      "part": "The whole inventory icon, including the dark body, pale top edge, and warm central mechanism.",
+      "direction": "Front-on single sprite; paint the central housing as a dark iron-like mass, the upper strip as a cool pale alloy highlight, and the core and working arm as brass and copper-toned metal with worn contact shine."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the brightest pale section represents steel, alloy, or polished iron; treat it as a cool pale metal highlight.",
+    "The exact internal function of the golden center is unclear, so keep it as a compact working mechanism rather than a named subpart."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a5d3656d613635e5954c736604e7c206055c49c175c700be63050d20a5162662",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4856ab53c60fa9cf12ee9e2bf1eb0201fcd40fc59b518c2050d4797443080129",
+      "identity": "7784dd045c707829ca75dccb11478997d34a3191bc3552c51e09e59b86919f2d",
+      "art_direction": "9737103f6a03662788b6b7a3320bbeb1f4ec2420143e5e94d0c0e56e222ff40e",
+      "preserve": "ed069a440ba6922284afec285b2231170f95df594323ddad44d44e7fa1fc3287",
+      "avoid": "b176da81c219d9b9c80b4fefaf5093f498e4accfaa7e1e4651d99e8341e2a30b",
+      "faces": "2da8d7381b71b4595db44add63559842ece58dcb82e78dbdd0cb8e94ae4ca8a5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6ac8a9768396c80c94776e6409c8cab1340503b1aff378a971c1ade2ca5b9ca3"
+    }
+  }
+}

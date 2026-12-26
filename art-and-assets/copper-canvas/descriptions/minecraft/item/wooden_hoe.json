@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/wooden_hoe",
+  "name": "Wooden Hoe",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A wooden hoe inventory icon, shown diagonally with a long handle and a compact hoe head at the upper end.",
+  "art_direction": {
+    "composition": "Keep the slim diagonal silhouette and the clear separation between the wooden shaft and the working head. The handle should read as a single continuous tool haft, with the head perched near the top and the lower end tapering cleanly to a point.",
+    "palette": "Warm honey-brown wood against a darker graphite-grey metal head, with a little muted shadowing for depth and a bright worn edge on the metal.",
+    "details": "Paint the shaft as a plain wooden tool handle with only subtle grain and a few darker edge accents. The head should be a simple utilitarian metal form, slightly offset from the shaft and clearly the only working part.",
+    "character": "Plain, sturdy, and practical, with a hand-made frontier feel rather than polished ornament.",
+    "readability": "Preserve the iconic hoe shape so it can be recognized instantly at inventory scale.",
+    "lighting": "Use compact shaded planes and tiny highlights, with no extra flourish beyond the tool’s worn edges."
+  },
+  "preserve": [
+    "Diagonal one-piece tool silhouette",
+    "Long wooden handle",
+    "Small hoe head at the upper end",
+    "Clear empty magenta transparency around the tool"
+  ],
+  "avoid": [
+    "Adding a second blade or extra metal fittings",
+    "Turning the head into a wide axe-like shape",
+    "Decorative carving or metal banding"
+  ],
+  "faces": {
+    "minecraft:item/wooden_hoe": {
+      "part": "tool body",
+      "direction": "A diagonal wooden shaft runs from lower left toward upper right, with the hoe head attached near the top and the transparent background left empty around it.",
+      "avoid": [
+        "A stone or metal head: the head is carved wood like the handle"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8f0a7097fc8f0d95acba088d516c2000fb0010ee206f40ff2fb822995afde4ce",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "be3a9c207cc639d5ba7ed6c64e0e38e318674d47b90465803c9b558607f57fae",
+      "identity": "db4f92bc1ab4f5f89bd3eb984f5ad78ea251fd10064e95f1edebf9e6cac057ae",
+      "art_direction": "6234f1e24374556c6ffb01c6a122fb97a8e46c7368954597938135484fa43706",
+      "preserve": "23a9c36aeb26bbc1030b1d56687e2a3f461bb74c645bb09074859e5cf1824e71",
+      "avoid": "78c471e9419a801d7937ec35b7828f6511a2e447e8d303c39190951089fa772a",
+      "faces": "206623cb0b26ebbb145dc9cd9da022bb581899ff9eb383f57fe1b437833012bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/basin",
+  "name": "Basin",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A square metal basin block with a recessed open bowl and a solid framed base, plus a separate canal piece that reads as a narrow attachment/extension. The basin texture keeps the open top centered in the block face, while the canal texture keeps its slim channel-like silhouette and directional panels.",
+  "art_direction": {
+    "composition": "Build it as a compact, squared industrial trough: a dark iron body with pale alloy edging, crisp beveled borders, and a shallow inner cavity that feels machined rather than cast. Keep the basin’s rim heavy and the interior slightly darker, with the canal piece slimmer, more linear, and visually subordinate to the main basin.",
+    "palette": "Charcoal iron, smoky graphite, and pale grey-green alloy with restrained silver wear on exposed edges. Use low-contrast highlights, cool shadow planes, and only a faint hint of warm reflection in worn spots.",
+    "details": "The basin face should clearly read as an open square recess with a sturdy frame around it, while the lower support/base remains a separate solid band beneath. The canal texture should stay narrow and clean, with its central strip and side bands painted as fitted metal plates rather than a hollow opening.",
+    "character": "Utilitarian and precise, like a small engineered vat from a clockwork workshop. It should feel heavy, serviceable, and slightly worn at the edges, but not ornate.",
+    "surface_treatment": "Use chunky faceted planes and subtle hammered wear, with darker sheltered seams and brighter rub marks on the rim.",
+    "readability": "Preserve the strong square opening on the main basin and the slimmer directional geometry on the canal so players can read the part instantly."
+  },
+  "preserve": [
+    "Square open basin centered in the main texture.",
+    "Separate solid lower base band beneath the opening.",
+    "Thin framed outer edges with the interior set back darker.",
+    "Canal piece remains narrow and directional, without adding new holes or fittings."
+  ],
+  "avoid": [
+    "Do not add pipes, valves, taps, handles, or extra sockets.",
+    "Do not make the basin look like stone, wood, or ceramic.",
+    "Do not blur the boundary between the open cavity and the surrounding frame."
+  ],
+  "faces": {
+    "create:block/basin": {
+      "part": "Basin up, down",
+      "direction": "The top and bottom of the block should read as solid industrial metal plates, with the top implying the basin opening by its framing and the bottom remaining a closed support surface. Paint them as dark iron planes with a restrained alloy border and a slightly recessed center where appropriate."
+    },
+    "create:block/basin_canal": {
+      "part": "part north, south",
+      "direction": "These regions are the end faces of the slim canal attachment: paint them as compact metal terminations or fitted ends, keeping the piece narrow and geometric. They should read as solid channel ends, not as openings."
+    }
+  },
+  "shared": [
+    "create:block/industrial_iron_block"
+  ],
+  "uncertain": [
+    "The shared industrial iron texture suggests a very dark metal finish; exact rivet emphasis and panel break placement may need artist judgment."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f01316b26050fa5ab3a4b36320780d34c28eabdd7202c5ae11d669bfa4e41d5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "15d1cde4d74209914a8e7797bd49a40fb71e4aeada81119cc095db7c41f6b885",
+      "art_direction": "661f8a010c0d4309fb160b505ad38b17be9ba3626a2d4f1eca33379c300ad671",
+      "preserve": "37bc8c5d69b415363634d7ea9444dd688c363f8120d0eef3ea9c65d5b0a334b5",
+      "avoid": "73f2254acf61d34c0a57ec0c9803b2f34d2c6e570498ee4b7224d1b3445056c1",
+      "faces": "ec2dae111bd4d65062c6263d162efaf1847ea4c3ae0f53726a867c6cd10dd70e",
+      "shared": "2375df2423c5a1bc44ef77719181a66893ea50b3df27e9562609c932f82e6312",
+      "uncertain": "a7356134d8d926ea24b6460ab5c47cd3c43ecb86ba40b2b009283d676a1e07bc"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/dead_fire_coral",
+  "name": "Dead Fire Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "Dead fire coral as a flat cut-out coral cluster, branching into a loose four-pointed tangle with irregular stubs and gaps between the arms. It is a see-through sprite with no pot, base, or separate attachments, and the silhouette is the recognition cue.",
+  "art_direction": {
+    "composition": "A compact coral spray built from uneven branching lobes that overlap in a small, airy mass. Keep the branching layout and empty cut-out gaps, but render it as an original Copper & Canvas coral form rather than a literal pixel copy.",
+    "palette": "Desaturated chalky grey-beige with muted mauve-lilac remnants in the dead tissue, set against transparent empty space. Use small tonal shifts between branches so it reads as dry and lifeless rather than bright or wet.",
+    "details": "The texture should read as brittle, porous coral branches with blunt ends and a few blocky protrusions, evenly lit and unglossy. Preserve the open silhouette and the scattered internal holes that make the coral look sparse and dead.",
+    "character": "Dry, fragile, and bleached, with a faintly mineral look instead of lively marine color. The mood is quiet and inert, like a preserved specimen.",
+    "shape_language": "Emphasise jagged branching arms with rounded breaks and small voids, so the object stays recognizable as dead coral at a glance.",
+    "surface": "Use chalky matte shading and only slight darker seams where branches overlap, avoiding any wet sheen or living translucency."
+  },
+  "preserve": [
+    "Dead coral cluster silhouette with multiple branching lobes",
+    "Transparent background and cut-out sprite format",
+    "No base, pot, or added attachment",
+    "Irregular internal gaps and separated branch shapes"
+  ],
+  "avoid": [
+    "Bright living coral colors",
+    "Any extra marine hardware or seafloor base",
+    "Smooth plant leaves or petals",
+    "Heavy shadowing that makes it look volumetric"
+  ],
+  "faces": {
+    "minecraft:block/dead_fire_coral": {
+      "part": "whole coral cluster",
+      "direction": "A single cut-out branching coral mass fills the square, with several stubby arms reaching outward and open gaps between them. The sprite shows only the coral body on transparent background, with no separate stem, base, or container."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely minimal and abstract; the exact branch count and micro-edges are approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3accaa23a08d907250be4615c357670aa3b6cde96f542dd63cf0f091369994af",
+    "suggested_materials": [
+      "chalk",
+      "limestone"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "db8e14d1fbd57962cb4f37244e893ef05e430d4fa048e2fa69241f9576f893d0",
+      "art_direction": "84a5ef2d9b005ba2f61527255686d89931a507a2b9537c648493b4785ac22cfb",
+      "preserve": "c0efcc5ac39910bf706a620bb8cabcb44e69501a5a3bda40c7f8ba1a50ec97df",
+      "avoid": "745da28c98e835d9a5ea41fc704812173333f211eb1e4026035853a10dd93f04",
+      "faces": "06442d58ecf7882f64aeb7c04900267f391ddf5c4ed5076f9c7c0b2daf252a1c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "225b443d0c27714261ca22a750b7ab4769aae78564b9eccefad84f3948e4e211"
+    }
+  }
+}

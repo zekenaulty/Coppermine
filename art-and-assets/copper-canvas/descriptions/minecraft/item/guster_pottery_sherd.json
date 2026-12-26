@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/guster_pottery_sherd",
+  "name": "Guster Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd, a small irregular shard of fired clay with a tapered, angled silhouette and a few cut-in internal shape breaks that make it read as a fragment rather than a whole vessel.",
+  "art_direction": {
+    "composition": "Paint it as a flat inventory icon with one shard centered on a transparent field, keeping the jagged outline and the uneven interior planes that suggest a snapped ceramic piece. Give it a hand-painted, blocky ceramic surface with simple tonal steps and no extra scene elements.",
+    "palette": "Use warm clay browns and muted terracotta, with slightly darker brown in the recesses and a few softer reddish midtones. Keep the contrast modest so the shard feels weathered and ancient rather than glossy.",
+    "details": "The surface should feel like chipped fired clay with broad faceted patches, subtle worn edges, and a few darker angular marks that follow the shard's broken form. Leave the background fully transparent and do not add symbols, text, or decorative motifs.",
+    "character": "Dry, archaeological, and utilitarian, as if it were a small recovered fragment from an old vessel.",
+    "shading": "Use two or three bold shadow shapes to clarify the broken geometry, with lighter planes catching the eye on the upper surfaces.",
+    "edge_treatment": "Make the outer contour uneven and chipped, with a few stepped bites and softened corners to sell the fracture."
+  },
+  "preserve": [
+    "It is a single pottery sherd, not a complete container or tile.",
+    "Keep the overall broken, asymmetrical silhouette and the interior angular color breaks that make it read as ceramic fragment.",
+    "Maintain a transparent background with no added hardware, openings, or attached parts."
+  ],
+  "avoid": [
+    "No repeated ornamental pattern.",
+    "No glaze shine, wet look, or polished ceramic finish.",
+    "No visible scene, label, border, or surrounding object."
+  ],
+  "faces": {
+    "minecraft:item/guster_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A single broken clay fragment fills the sprite, with an uneven top edge, stepped side breaks, and a broader lower mass that narrows into a chipped point. The interior is divided into a few flat ceramic planes in warm brown tones, with no opening or separate inset piece. "
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact original shard motif is unclear, so use abstract fracture-like shaping rather than a literal emblem."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cdf02c74ccacebd0d4c05aa1702f88149dbde6230f5801ef9a11b6f1577e5e26",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "bd637ed3e543cd2e67034975fe8b8fa7296df5b2a0195f16a58b304eb4f63589",
+      "art_direction": "3587f9a96e10446579d452a2618f75ad0aca5ef34e0566e90297654170343c18",
+      "preserve": "c3dcb33c83371db43e2454de4d019ee6773a8f1fccc2f358fb85937615e47caf",
+      "avoid": "009c8d982b1b702b5656908135b6a8c60295ede11bdafa42d748b3be884a11c4",
+      "faces": "d57009e3a68f6540aa8cc94bb30ea47a3c05714e02db86bc3109cbcfaff39472",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fc0366b952819d3de135a0808e786b14f7b7e549271f5f7f4b4788737396a5f2"
+    }
+  }
+}

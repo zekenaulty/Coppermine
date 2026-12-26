@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/spyglass_model",
+  "name": "Spyglass Model",
+  "family": "items.tools",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A compact brass spyglass with a short barrel and slightly flared ends, shown as a single item model split into stacked regions. Keep the simple telescoping silhouette and the clear separation between the upper cap, main tube, and lower cap.",
+  "art_direction": {
+    "composition": "Paint it as a small hand-held optical tube with a warm brass body and darker iron edging at the ends, reading cleanly as a precision instrument. Use bold contour shapes and restrained highlights so the cylinder feels metallic without becoming ornate.",
+    "palette": "Rich honey brass with muted amber shadows, small graphite iron accents, and pale warm highlights on worn edges.",
+    "details": "The main tube should feel smooth and finely machined, with subtle seam lines and polished contact wear rather than large fittings. The two end pieces are slightly different in tone and shape, keeping the model readable as a spyglass from the inventory angle.",
+    "character": "Elegant frontier instrument, practical and a little old-world, like a well-kept surveyor’s tool.",
+    "surface_handling": "Keep the brass surfaces broad and calm, with only a few sharp highlight bands and tiny edge scuffs.",
+    "readability": "Preserve the stacked end-cap layout so the item still reads as a short telescope rather than a generic metal rod."
+  },
+  "preserve": [
+    "Short cylindrical spyglass silhouette.",
+    "Separate top cap, central body, and lower cap regions.",
+    "Flat atlas layout with no extra parts added."
+  ],
+  "avoid": [
+    "Adding lenses, straps, engraving, or mounting hardware not present in the sprite.",
+    "Turning it into a long telescope or a decorative cane."
+  ],
+  "faces": {
+    "minecraft:item/spyglass_model": {
+      "part": "main tube and side wrap",
+      "direction": "A vertical brass cylinder band that runs through the middle of the model, with darker side shading and a narrow seam-like transition toward the ends. It should read as the central body of the spyglass, not as a separate attached mechanism.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the end caps are intended as separate materials or just tonal regions of the same metal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "73c23d645568952f428a4c2f36943c5987ab9d739f0c36d958cad014c4362289",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "db3bf3401c891426e9369d33e5f71988491fc54e9ac9464bdc16e7fdbbfbacb9",
+      "art_direction": "3a8aa843cba07235e260caff716e2432bc8c09c4da4e09aaebffa8870291b8fd",
+      "preserve": "be7db26681fc32d8828830d93b0111afbca4a7cd9fe7add77a8153979bef26e3",
+      "avoid": "9cba391bf9fb97ef4126b19c69d82ad81ee08b30a3c3a82138be85c6cf12aa68",
+      "faces": "ab65e75548d0a88d9fe8bf500b6e5c187d1b66ec127a7b7ebc92e77ebeda4953",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "036c37b0734341d03f00842bb601b449d0c22071d68ec460955574f099138d43"
+    }
+  }
+}

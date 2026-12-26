@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:entity/chest/storage/copper_tin",
+  "name": "Copper Tin",
+  "family": "architecture.models",
+  "materials": [
+    "copper",
+    "iron"
+  ],
+  "identity": "A copper-tin chest storage block with a hinged lid, central front lock, and a lower body; the lid sits above the main box and the lock is centered on the front face. Its silhouette must remain a compact chest with a slightly overhanging top, clear seam between lid and base, and no extra openings.",
+  "art_direction": {
+    "composition": "A sturdy cabinet-like chest built from pale metal plates and trim, with the top cap slightly darker and the base a little more solid and grounded. Keep the model read as a clean industrial storage chest, with crisp edges and restrained wear rather than decorative ornament.",
+    "palette": "Cool grey metal with muted copper-green undertones, bright pale highlights on worn edges, and deeper charcoal shadows in joints and under the lid seam. Use quiet, even lighting with small contact shadows and only subtle temperature shifts between lid, lock and body.",
+    "details": "Emphasize hammered metal planes, thin beveled rims, and a few neat rivet-like accents where the chest’s parts join. The lock should read as a compact central fitting, a little brighter and more mechanical than the surrounding panels.",
+    "character": "Practical and engineered, like a workshop chest built to survive use, with a disciplined frontier-machinery feel rather than ornate treasure-box charm.",
+    "wear": "Add light edge polishing on corners and around the lock, with faint dulling in sheltered recesses.",
+    "construction": "Keep the lid and base visually distinct but harmonized, so the chest feels assembled from matching metal components."
+  },
+  "preserve": [
+    "Chest storage block silhouette and proportions.",
+    "Separate lid above the main body with a visible seam.",
+    "Centered front lock fitting.",
+    "No added windows, handles, vents, or side openings."
+  ],
+  "avoid": [
+    "Wood grain, planks, or leather straps.",
+    "Ornate treasure motifs or extra hinges beyond the original layout.",
+    "Strong rust, heavy grime, or glowing elements."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/copper_tin": {
+      "part": "lid cap and upper wrap",
+      "direction": "A broad metal lid with a dark graphite-grey top plane, pale grey chamfered rim, and thin copper-toned undertone in the side faces; the corners are squared and slightly worn, with the lid reading as a solid hinged cap rather than an inset panel. By part: lid: The lid cap of the chest, painted as a thick hinged top with metal plating, dark grey upper surfaces, pale edge highlights, and restrained copper-green tint in the seams; lock: The central latch fitting, painted as a small bright mechanical lock with cooler alloy faces and darker recesses so it reads as the opening point; bottom: The lower storage body, painted as the main metal box with darker matte plates, slightly brighter corners, and a heavier grounded look than the lid."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "478af4e8325b834de36262e1cc3359378ec3f0cd507c89bb652bf9d24f5e4840",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "4fe171cc9539a7dc4b38c06ce19a1beb1757a46cab0c7eca629d145cd3a88974",
+      "identity": "d78bc2df811b21a8b419dc892886bb7852eddd03addf4584c6790bbb2699862a",
+      "art_direction": "7395056daa560d7b13e28f840ee3cabe35896380acf4dc9fe7efd49d2ca3f7e0",
+      "preserve": "5032e5453285723d53a2bd7a640853b2473e36303108b118c8d90a30cef06573",
+      "avoid": "eb82a7e842e5404bce8ecc9685ad0fcae9588e98cb04de0dc0ad79830a6eb96d",
+      "faces": "04f11814567250c17fbce5c29a27b1357d0df5b94cd0f7c65625a3c0034cc027",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/netherite_helmet",
+  "name": "Netherite Helmet",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A front-facing netherite helmet inventory icon: a heavy rounded helm with a low brow, a central forehead ridge, broad cheek sides, and a dark open face slit beneath the visor line.",
+  "art_direction": {
+    "composition": "Keep the helmet centered and compact, with the upper dome broader than the lower opening and the face gap clearly cut into the front. Read it as a solid, heavy protective shell rather than a hollow bowl.",
+    "palette": "Deep charcoal graphite with muted violet-grey and sooty near-black shadows, plus tiny silvery worn edges on the most exposed ridges.",
+    "details": "Paint the surface as dense worked metal with smooth hammered planes, a few softened facets, and subtle edge wear on the brow and cheek corners. Let the face opening stay dark and readable, framed by a chunky visor and stout lower rim.",
+    "character": "Sturdy, severe, and blacksmith-forged, with a blunt medieval shape and a faintly volcanic darkness.",
+    "lighting": "Use only small contact shadows under the brow and inside the face opening; keep the rest evenly lit and flat."
+  },
+  "preserve": [
+    "Front-on helmet silhouette with a low, broad dome and heavy cheek sides.",
+    "Central dark face opening beneath the visor line.",
+    "Single-piece metal helm without extra ornaments, horns, seams, or attachments."
+  ],
+  "avoid": [
+    "Do not add plume holders, visor slits beyond the existing opening, straps, or decorative engravings.",
+    "Do not make it shiny chrome; keep it dark, matte, and battle-worn."
+  ],
+  "faces": {
+    "minecraft:item/netherite_helmet": {
+      "part": "helmet body",
+      "direction": "The sprite shows the full front view of a heavy dark helmet shell with a broad top, squared cheeks, and a central recessed face opening; the metal reads as layered graphite plates with small worn highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "82f311fac4e36ca4e3716dad40dc92f9956e33989cbbd529c1e442c172c0fe0e",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "91d0ff860ae21bc600c6d6b026d056c1ebaf081a2a9e5b5e4ad96cf761e57a02",
+      "art_direction": "926e2ecd6fc981fc833719d3920f260ef8209cc9171c0981039e26480f824e78",
+      "preserve": "6dcfb3b59061608587d02db88156364c69e2ca87172612b73b3546077e0c611e",
+      "avoid": "be24168deb40b47c96e25f037226ca45047a7f4b57714f8a1cc2eb988495586d",
+      "faces": "b6ab70e8ee55145709fe4f9f4802acd58bc9c2b69f79e0ead155c96ad451246c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

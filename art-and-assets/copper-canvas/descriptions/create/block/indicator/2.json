@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/indicator/2",
+  "name": "2",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A square indicator sprite for a Create machine: an opaque deep-red panel filling the usable upper-left area against transparency, with no hardware, text, or symbol. The rest of the texture is empty alpha.",
+  "art_direction": {
+    "composition": "Keep the sprite as a simple flat fill with a blocky stepped edge that reads as a cropped indicator field. The shape should feel like a compact status mark rather than a physical part, with the red mass concentrated in the upper-left and clear empty space everywhere else.",
+    "palette": "Use dark idle red through brighter red-orange facets, with a few slightly lighter square steps near the lower and right edges of the filled region. Keep the overall look saturated and mechanical, with no glow spilling into the transparent area.",
+    "details": "The visible shape is a jagged square-ish red patch, as if the indicator only occupies part of the 16×16 canvas and then cuts off cleanly into transparency. Preserve the hard pixel steps and the empty magenta-keyed background region as fully transparent space.",
+    "character": "Make it feel like a quiet machine status marker: compact, utilitarian, and slightly ominous. It should read instantly at a glance as a red indicator tile rather than a decorative icon.",
+    "edge_treatment": "Keep the boundary of the filled region stair-stepped and pixel-clean, with no rounded contours.",
+    "surface_treatment": "Add subtle tonal variation inside the red mass so it feels like a layered mechanical plate, not a flat monochrome block."
+  },
+  "preserve": [
+    "Opaque red indicator area occupies only the upper-left portion of the texture.",
+    "The remaining canvas is transparent and contains no drawn features.",
+    "The silhouette is a cropped, blocky square with stepped pixel edges."
+  ],
+  "avoid": [
+    "Any text, symbols, gauges, or arrows.",
+    "Metal frames, bolts, handles, lenses, or other physical fittings.",
+    "Glow halos, gradients that bleed into transparency, or a centered icon."
+  ],
+  "faces": {
+    "create:block/indicator/2": {
+      "part": "indicator field",
+      "direction": "A compact stepped red square mass with darker cornering and a few lighter pixel steps along its lower and right edges, sitting alone on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9d608f6835887683e95c6f096d744e7a281932e3a70c659228fc0ed577236212",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "0b08bdcb16933152c82a9f0bd01941262743a5b36bb2f0b6856adf2b0861bcb4",
+      "art_direction": "396d754fd063c4e9d50ef423ea89486b11698e78b30c2d0ad70f2b431d203599",
+      "preserve": "a28d8b8a0190fb16c8b5176ead842af4e6de65149493d18632bfc76c21c858ea",
+      "avoid": "b56aae9de13e15c9ba03c84de7913dd001ddf3d00d8d3acc99c4f67aa47009d7",
+      "faces": "9488d5d3a6761b1956999ca4b5b5bab2fb01592216d9f9d90ebd0e836ff37700",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

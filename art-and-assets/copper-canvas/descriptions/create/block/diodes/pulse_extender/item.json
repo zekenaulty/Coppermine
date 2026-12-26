@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/diodes/pulse_extender/item",
+  "name": "Item",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "gold",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "Create pulse extender item icon: a compact square redstone device with a grey metal frame, bright side bars, and a central tan module set inside a red housing. The icon is front-on as an inventory item and reads as a mechanical circuit component rather than a block.",
+  "art_direction": {
+    "composition": "Build the sprite as a flat, centered techno-medallion with a square grey outer frame, warm vertical side accents, and a recessed central core. Keep the geometry crisp and symmetrical, with the colored parts nested cleanly inside the border.",
+    "palette": "Cool iron grey, pale alloy highlights, saturated redstone crimson, and muted gold accents with a small tan core. Use strong contrast between the red body and the light frame, with restrained shine and a few darker joint shadows.",
+    "details": "Show a square frame with a red inner surround, a tan central block, and thin gold-lit side strips embedded in the left and right edges. Keep the top and bottom grey caps visible as part of the same compact circuit piece, with dark inset notches that suggest mechanical layering.",
+    "character": "Precise, engineered, and slightly jewel-like, as if the component has a polished clockwork finish. It should feel sturdy and readable, with crisp edges and a controlled glow from the colored insets rather than any external light.",
+    "surface_treatment": "Use clean flat planes with subtle wear on the frame corners and soft tonal shifts across the red body, keeping the center slightly brighter than the surround.",
+    "readability": "Preserve the strong square silhouette and the clear left-right gold elements so the item remains instantly recognisable at inventory size."
+  },
+  "preserve": [
+    "Square compact item silhouette.",
+    "Grey outer frame around the edges.",
+    "Red central housing filling most of the interior.",
+    "Tan central core/module.",
+    "Vertical gold side elements on left and right.",
+    "Top and bottom grey cap details with dark inset notches."
+  ],
+  "avoid": [
+    "Adding extra ports, switches, text, or visible moving parts.",
+    "Turning it into a lantern, button, or full block face.",
+    "Soft round industrial casing that would blur the square read.",
+    "Any perspective tilt or background scene."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_extender/item": {
+      "part": "entire item icon",
+      "direction": "A square grey metal border frames a red circuit body, with pale gold vertical inserts on the left and right, a tan central module in the middle, and small dark cap notches at the top and bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a8d3c6581e18922ac93ee3dcf5cf41a78008e5978ada54d167fe240b065547e",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "be0894cf87943af78ae1389e415b6f8f178bf4646e5797731c53e12ef59b53f7",
+      "identity": "412abd1e7108a6671af15a3b269745dbef168fdc5af92a3537fb1d5f7fb5ed02",
+      "art_direction": "2e067bea07f0b456fe80bf9f82444135589eca9a4a165f8b7e7ed4cffbbca801",
+      "preserve": "b6ea67755cc29d67d3153a4a86c428eae4584d5254fee042db79a21b69a032ef",
+      "avoid": "a362643c18bbb67ed42c7a316b889b41caf7b1bb01af84f745f640f86a58c560",
+      "faces": "ad1d670e4d6989495325327ff36db49e1ee4778b07fa170ae9b139542093fc9b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

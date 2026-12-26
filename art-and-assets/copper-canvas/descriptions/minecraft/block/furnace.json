@@ -1,0 +1,79 @@
+{
+  "asset": "minecraft:block/furnace",
+  "name": "Furnace",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "stone_brick",
+    "iron"
+  ],
+  "identity": "A cube furnace with a square front, two horizontal dark openings set in the upper and lower halves, and a plain stone-like top and sides. The lit variant keeps the same geometry and opening positions, with fire visible only in the lower opening.",
+  "art_direction": {
+    "composition": "Blocky kiln-stove form with a recessed upper slot, a larger lower firebox opening, and a heavier base band; the lit state adds bright fire only inside the lower cavity. Keep the silhouette strict and square, with flat faces and crisp edge joins.",
+    "palette": "Cool grey stone and stone-brick tones with darker charcoal recesses; the lit version adds a concentrated orange-yellow glow in the lower opening and a thin warm reflection around it.",
+    "details": "Paint the front as a framed face with two black recesses, the lower one deeper and more furnace-like, and the lit face replacing that lower darkness with layered flames. The side and top are rough, mottled stone surfaces with subtle block variation and no extra hardware or markings.",
+    "character": "Sturdy, utilitarian, and a little sooty, like a workshop heat block built to sit heavy and matter-of-fact in a clockwork foundry.",
+    "lighting": "In the lit state, keep the flame contained to the lower opening; the glow should read as interior fire, not an external halo.",
+    "surface": "Use broad stone planes with small chipped facets and a few darker seams, avoiding busy patterning."
+  },
+  "preserve": [
+    "Cube-shaped furnace silhouette.",
+    "Two horizontal openings on the front, one upper and one lower, in the same positions on both states.",
+    "Lower front opening becomes visibly fiery only on the lit texture.",
+    "Top remains a closed stone surface.",
+    "Side remains solid stone with no openings or fittings."
+  ],
+  "avoid": [
+    "Any added knobs, pipes, vents, grates, hinges, or handles.",
+    "Extra windows, holes, or side openings.",
+    "Flame or glow spilling outside the front opening.",
+    "Complex masonry patterning that changes the block's simple furnace read."
+  ],
+  "faces": {
+    "minecraft:block/furnace_front": {
+      "part": "Front face with the upper and lower recessed openings and the surrounding frame.",
+      "direction": "A square stone front with a darker upper slot and a darker lower firebox opening, both set into a pale grey frame; no visible flame."
+    },
+    "minecraft:block/furnace_front_on": {
+      "part": "Front face with the same openings, showing the active firebox.",
+      "direction": "The same framed front, but the lower opening contains bright layered fire in orange, gold, and pale yellow, while the upper slot stays dark."
+    },
+    "minecraft:block/furnace_side": {
+      "part": "Side wall of the furnace body.",
+      "direction": "A solid grey stone side with mottled block texture and chipped planes, no openings or fittings.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
+    },
+    "minecraft:block/furnace_top": {
+      "part": "Top surface of the furnace body.",
+      "direction": "A closed stone top panel with quiet mottling and subtle block seams, flat and uninterrupted.",
+      "avoid": [
+        "Any opening, slot, firebox, grate or flame: this is a closed face of the body; only the front has openings"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9222d66343eb7e671c251e9f7bda41015b21a934781dc0d98bce3d1ca7a705b4",
+    "suggested_materials": [
+      "soot"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2b6a28a5393b705bb8ec925bc2aeb0507343604032c82735cc7c77c4bd3137d4",
+      "identity": "4f16536c7e2e8e1c43bdee438b883a6853745b676633a60e876beaff312e6701",
+      "art_direction": "90195848e150bc79f984361c834fc0070020e80b826dee40b9668c3e74cf6d3b",
+      "preserve": "b57351714cc3e40ef3c23acba4c5867c871e77a29219d3e37a64147741ec9e99",
+      "avoid": "856770a1a6a3f8e65dcc94cd6973398d9ea35b823268080ba9343c053734bb9c",
+      "faces": "f265c113ab4471b537343d8c128b5383f0429d29f5e302392a12aa9e80efd366",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

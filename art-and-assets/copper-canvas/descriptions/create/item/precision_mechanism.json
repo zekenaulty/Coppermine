@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/precision_mechanism",
+  "name": "Precision Mechanism",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A round brass clockwork mechanism: a golden disc of small interlocking gears and plates, pale where light catches the rims, with a dark grey iron cog set into its lower right edge.",
+  "art_direction": {
+    "palette": "Warm brass golds, pale cream highlights, and muted brown-gold mids, grounded by a dark graphite iron corner and thin shadowed joints.",
+    "details": "Concentric brass rings and small gear teeth around a recessed centre, fine engraved lines on the plates, worn bright edges, and one heavier grey iron cog biting into the disc at the lower right.",
+    "character": "Carefully engineered and slightly precious, like a calibrated component from a clockwork bench rather than a heavy industrial part.",
+    "finish": "Keep the brass lustrous but not mirror-bright, with hand-polished wear on leading edges and sheltered darker corners.",
+    "rendering": "Use bold flat shadow masses and fine inked separations to make the internal layering readable at small scale."
+  },
+  "preserve": [
+    "The round outline of the disc and the iron cog at its lower right.",
+    "Warm brass body with pale highlights; grey iron cog."
+  ],
+  "avoid": [
+    "A square or blocky body.",
+    "Extra protrusions, tubing or floating parts beyond the shape."
+  ],
+  "faces": {
+    "create:item/precision_mechanism": {
+      "part": "The whole item icon: the round mechanism seen face-on.",
+      "direction": "Face-on, filling the round grey shape: a golden clockwork disc with gears and plates inside its rim, and the grey iron cog at the lower right exactly where the shape bulges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the dark lower-right component is unclear; it should remain an abstract mechanical insert rather than a named subpart."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5bcfadb54b7ba9a630221dbb2f46317209494f49faa1a30b2b67ca803ee1add1",
+    "suggested_materials": [
+      "polished steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "e488900221ae26dec679e92f3eb59d7c54f017505d038ff38bb3c860016d31b8",
+      "art_direction": "f22a2770a7c60e4397c9d24343bab65cfb30c35589e35efa118d422035037911",
+      "preserve": "4611d113cf5899f8e7ad308b9f4af9cedb85406e7840d091ffcf0df30c6bb6c0",
+      "avoid": "286f69a151de3858f888d4eb35cd530331551524da3ad77497a468a3ec3c2d2b",
+      "faces": "a0e24c7a23326706674d92858f3f1a1685290c3a61865552bd9293f29a4bd925",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e740b5dc43d11161cd34dbe26bf43673c25f81a1325928a9390c1de1694d6042"
+    }
+  }
+}

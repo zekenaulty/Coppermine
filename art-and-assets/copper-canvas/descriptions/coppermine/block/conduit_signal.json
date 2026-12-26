@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/conduit_signal",
+  "name": "Conduit Signal",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A tall vertical conduit signal: a narrow glowing copper column with a bright red core and darker copper edges, shown as one continuous upright strip.",
+  "art_direction": {
+    "composition": "Paint it as a slim mechanical beacon with a nearly full-height inner glow, leaving the silhouette straight and uninterrupted. Keep the form centered and vertical, with the light strongest through the middle and the metal casing framing it on both sides.",
+    "palette": "Warm salmon copper, deep ember red, and a near-black crimson shadow, with a faint turquoise verdigris whisper at seams.",
+    "details": "The sprite reads as a single elongated lit element rather than a framed device, so preserve the uninterrupted glowing shaft and the darker outer borders. Use bold vertical shadow bands and a luminous central strip, with only subtle flicker-like variation in the red interior.",
+    "character": "A compact industrial signal that feels hot, active, and engineered, like a beacon under pressure inside a copperworks.",
+    "lighting": "Let the center glow feel internally lit, with the brightness tapering toward the edges instead of spilling outside the block.",
+    "surface": "Keep the metal skin smooth and slightly worn, with crisp edge highlights and minimal surface clutter."
+  },
+  "preserve": [
+    "Tall 16x96 vertical silhouette.",
+    "Single continuous central lit shaft.",
+    "Dark copper framing along the sides.",
+    "No openings, sockets, handles, or protrusions."
+  ],
+  "avoid": [
+    "Any horizontal segmentation.",
+    "Any added rings, brackets, or windows.",
+    "Any halo that extends beyond the object outline."
+  ],
+  "faces": {
+    "coppermine:block/conduit_signal": {
+      "part": "the up face of the signal’s long shaft",
+      "direction": "up/long strip"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact internal material of the bright core is unclear; it may be best treated as a crystal-like energy column or lit conduit glass."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a1ea260531be8a6ec408a7b594e690976bab22797361b2c16ebac6a88795c6af",
+    "suggested_materials": [
+      "heated_glass"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "39dc144f59a46cbca3d06fe323441840280202e67731609eef032b49d65a0e76",
+      "identity": "0a9bf83037cb2b3a6033ffb9ac8f76063c48488ea36b813e322e49c2eba5de0a",
+      "art_direction": "727dc47b724efb4778cb652f1a7c438b8cbcad391654576dfdbd1a86dd8d3517",
+      "preserve": "98b83787dbf81b3668a318a8d4152d4f4c0651279c2b0731b116c399ba1b8421",
+      "avoid": "bb689c6e950b9fe50236d437e0abe9c94a6527a6fa91dc123e2d7fbe9eca04c8",
+      "faces": "9863f51faeb1aa0cb8ef217f3aefe61c331a193d330aac8d3319cdf619450ae4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "83be3cc74abf371b84afb65dba2ea7358743385194469537ed18bf515012756d"
+    }
+  }
+}

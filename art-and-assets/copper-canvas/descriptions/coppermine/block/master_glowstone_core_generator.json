@@ -1,0 +1,72 @@
+{
+  "asset": "coppermine:block/master_glowstone_core_generator",
+  "name": "Master Glowstone Core Generator",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact master generator block built around a central glow core, with a surrounding shell and a separate horizontal band texture for its wrapped middle section. It reads as a sealed industrial power unit rather than a container, with no extra ports or openings beyond the shared glow core/window system.",
+  "art_direction": {
+    "composition": "Keep the block as a tight, square machine with a protected center and a layered outer casing. The band should read as a wrapped structural belt around the middle, while the shell stays as the enclosing housing with strong edge framing and inset paneling.",
+    "palette": "Use warm copper and brass for the body, tempered by pale alloy highlights and darker iron-brown separators. Let the lit variant push toward luminous gold in the core while the unlit version stays muted and mechanical, with restrained turquoise wear only where seams would age.",
+    "details": "The band texture is a repeating horizontal mechanical wrap: alternating copper-brass bars with dark separators and a few bright contact strips, like a power strap cinching the machine. The shell texture should feel like a dense copper housing with squared panels and a recessed central window area, keeping the overall silhouette heavy and clean.",
+    "character": "Give it the feeling of a premium frontier power core: deliberate, engineered, and a little ceremonial, as if it is meant to anchor a larger workshop system. The lit state should feel valuable and active, while the unlit state feels dormant and disciplined.",
+    "surface_treatment": "Use crisp chamfered edges, polished wear on touched ridges, and darker sheltered corners to emphasize hand-built machinery.",
+    "light": "Confine glow to the core and lit insert only; do not create an outer aura or spill beyond the object’s shape."
+  },
+  "preserve": [
+    "Keep the object as a square industrial generator block centered on a glow core.",
+    "Preserve the separate band texture as a horizontal wrapped middle section, not a whole-face fill.",
+    "Preserve the shell as the enclosing casing with the same window/core placement and no new openings.",
+    "Preserve the lit and unlit distinction in the shared glow elements, with brightness only inside the designed core/window areas."
+  ],
+  "avoid": [
+    "Do not add pipes, vents, dials, handles, or extra seams that are not in the source layout.",
+    "Do not turn the band into a cloth strap or fabric detail; it must remain a rigid machine wrap.",
+    "Do not extend light outside the core or suggest transparency in the shell."
+  ],
+  "faces": {
+    "coppermine:block/power/master_glowstone_core_generator_band": {
+      "part": "The wrapped middle band of the generator, shown as stacked horizontal runs of the casing belt.",
+      "direction": "Paint it as alternating copper and brass bars with dark iron-brown separations and small bright contact facets, keeping the striping rigid and mechanical."
+    },
+    "coppermine:block/power/master_glowstone_core_generator_shell": {
+      "part": "The outer shell of the generator, shown as the enclosing body around the core and window area.",
+      "direction": "Paint it as a warm copper housing with squared panel planes, a recessed central inset, and restrained shadowing at the panel breaks; keep it solid and sealed."
+    }
+  },
+  "shared": [
+    "coppermine:block/power/glow_core",
+    "coppermine:block/power/glow_core_lit",
+    "coppermine:block/power/glow_window",
+    "coppermine:block/power/glow_window_lit",
+    "coppermine:block/power/power_trim"
+  ],
+  "uncertain": [
+    "The exact 3D face mapping of the shell is only partially inferable from the provided textures, so keep panel placement conservative and symmetrical."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a6b5eda030873f154a9c82fed6e8cce877ac217c9875521b415d92a89f4a32f9",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "807613a96683390abc579dd2da8f9766dccecc92ea9c9e8dee290f29301d548c",
+      "identity": "c0dabd7fdcbe6ef3c72b89b14b9726f63c7e8b61e875dfc518c35b64a3d6d775",
+      "art_direction": "1da3f94866ad107556c70aac4d705d831624100e49acb2dc2c3b8afd003bc54b",
+      "preserve": "c1d55da59ece90bc865642e021a9a36103ebd1bd81759c302ad450aa2e584701",
+      "avoid": "0c6b9c19b51f288bb47bf190db9b264e498861d0a3ecb984fe8cc366c5a93e16",
+      "faces": "d2c5e457c8edf35780d42b6942407f537573151c1a51e7db9ccee3da96f2ea56",
+      "shared": "9574057deab260f48d45a04959af199d3aeb703fbd74e8c6ccad49c9bc34fb2b",
+      "uncertain": "38ba34f0b37031e36d6f263f7c0cb2608b77cc098ccad7ae5632b4125db681f4"
+    }
+  }
+}

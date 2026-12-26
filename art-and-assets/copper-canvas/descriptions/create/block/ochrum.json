@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/ochrum",
+  "name": "Ochrum",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "sand"
+  ],
+  "identity": "Ochrum is a natural stone block, shown as a quiet ochre-brown mineral surface with no openings, fittings, or directional features beyond the tile itself.",
+  "art_direction": {
+    "composition": "Build it as an even repeating rock texture with chunky blocky patches and soft jagged transitions, so the stone reads as mineral and sediment rather than a constructed block. Keep the surface flat and calm, with no seams, frames, or landmarks.",
+    "palette": "Muted ochre, tan, honey gold, and warm brown with a few deeper rust notes for the shadowed patches.",
+    "details": "Paint broad faceted clumps of warm mineral color with subtle speckling and irregular polygonal blotches. Use only small local shadow shapes and gentle pigment shifts so the tile feels like compacted ore-stained rock.",
+    "character": "Dry, earthy, and slightly sun-baked, like weathered sediment stone with iron-rich staining.",
+    "surface_rhythm": "Let the darker rust patches break up the field in an irregular but repeatable way, avoiding any obvious motif or banding.",
+    "edge_treatment": "Keep transitions softly chipped and angular, with no hard outlines or carved detail."
+  },
+  "preserve": [
+    "It is a full cube stone block texture with no openings, hardware, or separate parts.",
+    "The four textures should remain consistent as natural stone variants and work seamlessly in a repeating terrain surface.",
+    "Maintain the blocky mineral blotch layout and warm ochre palette visible in the source textures."
+  ],
+  "avoid": [
+    "Do not add cracks, fossils, veins, or crystal seams that would read as a different material.",
+    "Do not introduce masonry joints, carved faces, or any manmade structure.",
+    "Do not make one texture drastically different in pattern scale or contrast from the others."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/natural/ochrum_0": {
+      "part": "ochrum stone tile",
+      "direction": "A quiet repeating field of warm ochre stone patches with tan, gold, and brown blocks of color interlocking across the square, with no single feature or break."
+    },
+    "create:block/palettes/stone_types/natural/ochrum_1": {
+      "part": "ochrum stone tile variant",
+      "direction": "A near-matching mineral surface of soft angular blotches and sediment-like color shifts, slightly rearranged but still flat and seamless."
+    },
+    "create:block/palettes/stone_types/natural/ochrum_2": {
+      "part": "ochrum stone tile variant",
+      "direction": "A repeating rock face with broader honey and rust patches, using the same compact mineral language and no landmark detail."
+    },
+    "create:block/palettes/stone_types/natural/ochrum_3": {
+      "part": "ochrum stone tile variant",
+      "direction": "A final seamless stone square with warm ochre facets and darker brown clusters, keeping the same calm natural rock reading."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The four sprite variants appear very similar; they may be subtle rotation or palette variants rather than distinct materials."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5d1bfacdb3112a201942c36f2c5161dc8d73e101f3ba7e98f9bc602dff3b7d1a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "a441cbe685ed8b4c18e07ca2c2956492c094ca0700597ef1d4fc50c8ef4b82da",
+      "identity": "425b8493a2364e14bde0e9f1a9e6e096c670372a3f66867ff69b8f49b322157b",
+      "art_direction": "134ab04b1f74751275b0b9bb272b8dffe1c297328870c1b39c273df970a17316",
+      "preserve": "b8b0925599132b7e502461d80d8e825ed78c4b576adaa5c750d82e6ed396ae47",
+      "avoid": "6bd2f968dcc998ad5b7390e8408590ec3bd4dea3d1a10989274e5b70345cbe26",
+      "faces": "5acd7ac0c96441f1083d4c765d633d0af1950d035741345f946b3ec300542711",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "70f1e33c9067d297e86cf46cc53002db2b7d0e8264bd77798842a7dbeecb7bbf"
+    }
+  }
+}

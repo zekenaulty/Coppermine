@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/armor/leggings/damper_2",
+  "name": "Damper 2",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "Armor leggings item sprite for the Damper 2 set, shown as a tiny mostly transparent icon with only one small pale rectangular detail near the right-lower area. The rest of the canvas is empty alpha, so the silhouette reads as a minimal hidden component rather than a full visible garment.",
+  "art_direction": {
+    "composition": "Use a very sparse, compact leg-armor accent with a single small block of hardware-like material offset to the lower right, keeping most of the sprite empty. Let the visible piece feel like a clipped mechanical fastener or trim segment rather than a full pair of leggings.",
+    "palette": "Pale grey alloy with a light warm cream highlight on the visible mark, against complete transparency.",
+    "details": "The sprite should stay nearly blank, with one tiny upright rectangular accent and no additional seams, straps, or decorative marks. Keep the mark crisp, flat, and isolated so the item is readable as an armor icon at inventory scale.",
+    "character": "Dry, utilitarian, and nearly invisible, like a partial component from a clockwork suit that only shows one surviving plate.",
+    "readability": "Preserve the large empty transparent field; the object’s identity comes from the lone small mark and its item context, not from filling the frame."
+  },
+  "preserve": [
+    "Single small pale rectangular visible element positioned near the right-lower quadrant",
+    "Large transparent empty background across the rest of the 16x16 sprite",
+    "Item remains an armor leggings icon rather than a block or tool"
+  ],
+  "avoid": [
+    "Adding a full leggings silhouette",
+    "Adding multiple parts, straps, seams, rivets, or ornament",
+    "Filling the canvas with any background or scene"
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/damper_2": {
+      "part": "the only visible hardware-like patch on the leggings icon",
+      "direction": "front view of the small rectangular accent"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lone mark represents a specific hardware piece or a cropped garment detail"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "68602f87536c0c2dd1ee712c7fe3ace8d66646dafb9caea5b6eefe2a42d40f47",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "c02988bf83f50b955731d5af06742b9229f128d5a9d7b17ec9c88faa33083e62",
+      "art_direction": "d7f8a1b8c35ef39e3c680ef935b570e11334822aee98a1c781dd6eea3e946b62",
+      "preserve": "beec8d28f688e7312bd8ee3fa6504e3152ead52afa71d649611d9f6a1594c9e9",
+      "avoid": "ad6416f07ebee4030e73a23d3da6db773a7c6b297a09d15a58e5e34ae7921465",
+      "faces": "17501d301e3b53afd1a4dcf0447c1eaadd33750974c077c5dd38a44d44c18b14",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "37e7e62b2c67a7247fd1118f48fffd9b91b6e06ddf55160c8946b16b1330ff11"
+    }
+  }
+}

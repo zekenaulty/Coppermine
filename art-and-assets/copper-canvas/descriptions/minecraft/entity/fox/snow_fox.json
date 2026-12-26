@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/fox/snow_fox",
+  "name": "Snow Fox",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide",
+    "organic"
+  ],
+  "identity": "A snow fox, standing in the standard fox skin layout with a separate head, body, tail, ears, nose and paired leg boxes. The silhouette stays fox-like and readable: pointed ears, long muzzle, compact torso, slim legs and a large tail.",
+  "art_direction": {
+    "composition": "Paint the fox as a soft white winter animal with pale mint-grey shading and a cool grey-green tail, keeping the blocky folded skin layout and the distinct placement of ears, muzzle, body, tail and paired legs. Use gentle form shading, dark accents only at the paws and eye line, and leave the overall look fluffy, calm and arctic.",
+    "palette": "Predominantly snowy cream and white with pale blue-green and mint-grey shadowing, plus small dark grey-green accents at the paws, nose and eye marks.",
+    "details": "Give the fur a plush, slightly shaggy winter coat with soft transitions between white and cool tinted shadows. The tail is especially full and cooler-toned, while the face keeps a small dark nose and subtle eye markings for a quiet alert expression.",
+    "character": "A quiet, alert arctic fox with a bundled winter coat and a soft, frosted colour scheme.",
+    "fur_feel": "Keep the coat thick and fluffy, but still cleanly faceted so each box face reads clearly at gameplay distance.",
+    "tail": "Make the tail broad, puffy and slightly cooler in tone than the body, with the lightest tips and a soft underside shadow."
+  },
+  "preserve": [
+    "Fox body proportions and the distinct head, body, tail, ear and leg parts.",
+    "The small triangular ears and the long muzzle with a dark nose.",
+    "The separate paired leg boxes and the large tail box.",
+    "The calm, side-facing fox expression and winter-white silhouette."
+  ],
+  "avoid": [
+    "Adding harnesses, collars, markings or accessories not present in the original.",
+    "Changing the fox into a wolf, cat or other animal shape.",
+    "Introducing extra openings, straps, horns or fantasy features."
+  ],
+  "faces": {
+    "minecraft:entity/fox/snow_fox": {
+      "part": "tail",
+      "direction": "A large bushy tail with cool grey-blue and pale mint shading, softly banded like dense winter fur and tapering to a lighter tip. By part: tail: A large fluffy tail, cooler grey-blue than the rest, with soft layered fur shading and a pale snowy tip; right ear: A small pointed ear with bright snowy fur and a faint cool inner shadow; left ear: A matching small pointed ear, bright and clean with light winter shading; head: A rounded fox head of pale winter fur, with a calm readable face and subtle mint-grey shadows; body: A compact fox torso in snowy white, softly shaded to suggest thick fur and a rounded winter coat; nose: A short muzzle ending in a small dark nose, with pale fur around it and a cool shadow beneath; left front leg + left hind leg: Two slim left-side legs in pale grey-green fur, darker at the paws and lightly shadowed along the outer contour; right front leg + right hind leg: Two slim right-side legs in matching pale grey-green fur, with the same dark paw accents and soft fur shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e453bcac1def4d91e9b0a517d026297715283f6bae1a0bfe57db71e5d69b2da4",
+    "suggested_materials": [
+      "frost_fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "ba35f27e580186eb737a0dab95bc705322b002e52afb96b93b08517c2738bb0f",
+      "identity": "2ebf9bac326a3f91387b3f40f08b96555448557e4e28f16221124714f3fa923c",
+      "art_direction": "ec1fe190dc1f8be9fe82b06396a93cb01762eb947b13ea637e242930d2b9f160",
+      "preserve": "e520cd8522f25e4a69074e0151f478aa7189e544d315ed81cd4ef91f26d8c2ae",
+      "avoid": "4caa2053962afbfbacd93b710d56dad6e45d92cc4be774427ba35af6c7c18f84",
+      "faces": "58b33702bcdc6b4f5a6ab83a3e16e5b662b1cd51eeca3f9d9497667f63ffd5e2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

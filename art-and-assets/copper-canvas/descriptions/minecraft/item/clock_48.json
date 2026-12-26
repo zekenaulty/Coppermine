@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/clock_48",
+  "name": "Clock 48",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "stone"
+  ],
+  "identity": "A small round pocket clock with a golden rim and a dark circular face, shown as a single inventory icon. The center is the clock dial and hands area, with the bright ring enclosing it and no casing details beyond the round bezel.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular medallion with a bright outer ring, a dark inner dial, and a simple readable hand cluster. Keep the silhouette perfectly round and the icon centered with clear edge contrast.",
+    "palette": "Warm gold, amber and yellow around the rim and lower half, with a deep charcoal and slate-blue face in the center. Use a few brighter highlights on the metal and one or two muted cool shadows inside the dial.",
+    "details": "The face should feel like polished clockwork metal rather than glass, with a slightly faceted hand shape and a clean circular boundary. Preserve the simple icon read at small size and the strong contrast between the luminous rim and the dark dial.",
+    "character": "Elegant and mechanical, like a well-kept brass timepiece from a clockwork workshop. It should feel precise and useful rather than ornate or jewel-like.",
+    "lighting": "Keep the bright metal areas concentrated on the upper-left and lower rim planes, with restrained shadow mass inside the clock face.",
+    "shape": "Retain the round medallion silhouette and the centered dial, avoiding any added chain, hook or housing."
+  },
+  "preserve": [
+    "Single round clock silhouette.",
+    "Bright golden outer ring framing a dark central dial.",
+    "Simple visible clock hands in the center.",
+    "No extra attachments or casing beyond the circular bezel."
+  ],
+  "avoid": [
+    "Square or elongated housing.",
+    "Added chain, loop, or handle.",
+    "Visible numbers, text, or decorative markings."
+  ],
+  "faces": {
+    "minecraft:item/clock_48": {
+      "part": "entire inventory icon",
+      "direction": "A round golden clock with a broad bright rim, a dark circular face, and a small cluster of clock hands set slightly off-center; the lower arc is warmer and brighter, while the upper face reads as a deep shadowed dial."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact hand shape is very small, so keep it simple and readable rather than intricate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d5e40788569d05d1dc5ccb9d92eaf216522734ba6778fa928eaabd8ee5cd4366",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "305f8a21ac60f96167beff54af98993da74659376d2a49406b5f9fdc64be79aa",
+      "identity": "bf23439afc4f63e248907f7b0798719a96124744deb416c380fada4457d7f6a0",
+      "art_direction": "2cf73826e7c508c7f0f0d967086baf42a637742a7fccdb741665254701bac16a",
+      "preserve": "6eff6f4b1546327f4b5f4e87ab58a8205c7a5cd06bb17462b9b95ae3d66cddcc",
+      "avoid": "88e5cdecb29a20883d3ceb89f29ee637deeeb8f7da030f7aaa10e8efef8ba713",
+      "faces": "fa354ed183cc743af58e6e9038da1ade73f6a680ddcdc049f9c1e8c5ad7be596",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6c657dc213d7c4c9fa573c751408a908effac138584c913b06b1e2e34cb39b50"
+    }
+  }
+}

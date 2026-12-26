@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/cat/all_black",
+  "name": "All Black",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide"
+  ],
+  "identity": "An all-black cat skin, with a square head, rectangular body, four slim legs, a long thin tail split into two sections, and a small extra head/ear piece for the model’s raised features. It reads as a sleek dark feline with the usual Minecraft cat placement and silhouette, including the tucked facial details and the tail extending behind the body.",
+  "art_direction": {
+    "composition": "Paint it as a dark, short-furred cat with nearly black hide and subtle indigo-black plane shifts rather than visible markings. Keep the model’s blocky cat layout clear: head, body, paired front and hind legs, the two tail segments, and the small head extensions stay exactly where the skin places them.",
+    "palette": "Near-black charcoal and ink blue-black with very restrained warm-grey lift in a few edges and facial accents. Let the whole skin stay low-contrast, with only tiny muted highlights to separate planes.",
+    "details": "Use soft short fur texture across all parts, with slight sheen on raised planes and deeper darkness in the recesses. The face should stay readable through tiny light accents around the eyes and muzzle area, while the tail and legs remain simple and uniformly dark.",
+    "character": "Quiet, stealthy, and sleek, like a housecat melting into shadow.",
+    "surface_finish": "Keep the coat smooth and velvety, with only gentle hand-painted variation between the darkest blacks and the blue-black shadows.",
+    "readability": "Preserve the cat’s expression and limb placement exactly, so the sprite remains instantly recognisable at inventory size."
+  },
+  "preserve": [
+    "Square cat head with ears and facial placement intact.",
+    "Small extra head/ear model pieces remain in their original positions.",
+    "Body, front legs, hind legs, and two tail segments stay exactly where the model expects them.",
+    "Overall silhouette must stay a black cat with no added accessories or markings."
+  ],
+  "avoid": [
+    "Collars, bells, harnesses, scars, stripes, spots, or any new facial marking.",
+    "Glossy fur, bright highlights, or colour accents that break the all-black look.",
+    "Changing the cat into a different breed, animal, or costume."
+  ],
+  "faces": {
+    "minecraft:entity/cat/all_black": {
+      "part": "head",
+      "direction": "A square cat head mostly filled with near-black fur, with tiny low-contrast facial accents and dark ear planes tucked into the top corners. By part: head: Square cat head in smooth black fur, with tiny muted facial accents and dark ear shapes; body: Compact torso in deep charcoal-black fur with gentle plane shading; left front leg + right front leg: Two slim front legs painted as straight dark fur columns; head 3: Small ear/head-side piece in near-black fur with minimal contrast; head 4: Second small ear/head-side piece in matching near-black fur; left hind leg + right hind leg: Two slim hind legs in dark fur with slightly darker inner shading; tail1: Long thin tail segment in black-blue fur, narrow and sleek; tail2: Tail tip segment in almost solid dark black with a faint edge highlight; head 2: Small remaining head-area piece painted in the same black fur, keeping the cat’s head structure complete."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny facial pixels are very dark and low-contrast, so the exact eye/muzzle accents are only loosely readable from the sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6a11e88dbbcb37c5e62c8d301eafa4325b4d13590e491600bedbdba2fc4c447a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "f9fe589cdeee327af3d6bf5b643794a930e82da57d387fb5b9489e34b7feac8f",
+      "identity": "fa83335ef914cf4da5510c79bfcaa4e0ed69af019645fc7ab314378a2c578d33",
+      "art_direction": "c3f2cd1a1a4e26ac3710129bbab7308d05400607c6fdfa4ad63bc8e078b47b5e",
+      "preserve": "841c4ce398a06d7abfc350d558b742cf7d7fbd09b7f8a7b71dc1157ca49df99c",
+      "avoid": "c3cfe218bf52316457f7830a177a5635c2bc0b0713eb0ae9f27806dda1ed6d79",
+      "faces": "f76efceed37fdf583bae3c57ae6bca1e1fce8d394b028ad451119d0500cf1fd7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3f19f8994d72410fa9932c20d4b0f8cb4f3076844ac65b11d2b7d50d0049c98d"
+    }
+  }
+}

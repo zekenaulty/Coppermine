@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/acacia_door",
+  "name": "Acacia Door",
+  "family": "architecture.doors",
+  "materials": [
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "A two-block acacia door with a flat wooden leaf, framed panels, and three vertical window slits on each half; the upper and lower textures must align into one continuous door. The item icon shows the same door front-on as a single inventory object, with the window openings still centered.",
+  "art_direction": {
+    "composition": "Keep the door as a straight, front-facing slab with a darker inner frame and a lighter central panel field. The top and bottom halves should read as matching pieces of the same leaf, with the window cutouts lined up vertically and no change to the overall silhouette.",
+    "palette": "Warm acacia browns with deeper chestnut frame tones, muted orange highlights, and dark grey hardware accents; the openings stay clean and pale against the wood.",
+    "details": "Paint the wood with fine split grain and a slightly hand-planed feel, letting the frame be darker and more defined than the panels. The window strips are narrow vertical openings rather than glazed panes, and the item icon should simplify the same layout into a compact readable front view.",
+    "character": "Dry, sun-warmed timber with a sturdy frontier feel, more practical than ornate, like a well-made workshop door in a clockwork settlement.",
+    "hardware": "Suggest only minimal dark metal edge marks and latch hints where the original implies them; keep them subtle and secondary to the wood.",
+    "paneling": "Use gentle tonal shifts between frame and field so the door reads clearly at a glance without adding new shapes or ornament."
+  },
+  "preserve": [
+    "Two stacked halves that form one full-height door.",
+    "Three narrow vertical window openings on each half, aligned into a continuous pattern.",
+    "Front-facing, rectangular silhouette with no added side hardware or extra openings.",
+    "The item icon must remain a single door object with the same central window arrangement."
+  ],
+  "avoid": [
+    "Adding glass to the openings or turning them into solid panels.",
+    "Introducing hinges, knobs, straps, or extra slats not present in the source layout.",
+    "Changing the number, position, or width of the vertical openings.",
+    "Making the item icon look like a different object or a cutaway view."
+  ],
+  "faces": {
+    "minecraft:block/acacia_door_bottom": {
+      "part": "lower door half",
+      "direction": "A warm acacia plank face with a darker border frame and three tall magenta-transparent openings running vertically through the center; the wood is plain and rectangular, with the openings leaving clean cut-out gaps.",
+      "linked": "minecraft:block/acacia_door_top"
+    },
+    "minecraft:block/acacia_door_top": {
+      "part": "upper door half",
+      "direction": "A matching acacia plank face for the upper leaf section, again framed in darker wood with three aligned vertical openings through the middle; the top half continues the same board language without changing the spacing."
+    },
+    "minecraft:item/acacia_door": {
+      "part": "inventory icon",
+      "direction": "A single front-on door icon showing the same warm wooden frame and three narrow vertical openings, simplified into one compact readable sprite with no extra surrounding structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "081c57d5811cfb73dd6c8f3590cfb74d2b574398227a91e9859fe3694485d12b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "bfbfb57cfc2f57f5ad4f8fd61483b294ada5d72486da20a9a77721aadd7778f2",
+      "identity": "ffc7130d061eb802ba5c8456d71950526de91ca03650dbd2daf1f4654b8c630b",
+      "art_direction": "ba557a5311eafca449e80e2e8119aa6a43ffdbcbaa2d9a0490cce7dddebb82f7",
+      "preserve": "5b311a4e77af5a5cfdc689ce90311bddffe07cdd187a3e52aa4da3074c97d1e0",
+      "avoid": "507a8f6e399dd2d1b146da49dca8300db7e575ac0c6564a9c11b2300de168fb4",
+      "faces": "c07c2e46cdcb43bbd7071c4adab04f1185af00f2cc9e21f32b4bf18aba4e40cf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

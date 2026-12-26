@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/warden/warden",
+  "name": "Warden",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "organic",
+    "chitin"
+  ],
+  "identity": "A Warden creature skin: a hulking blind torso with a separate broad head, two long teal tendrils, two ribcage plates, two arms and two legs in the standard unfolded model layout. The silhouette must stay recognisable as the Warden with the same part placement and empty cutouts around the limbs and tendrils.",
+  "art_direction": {
+    "composition": "Paint the body and head as a dark compact mass, with the chest ridge and lower jaws suggested by pale vertical bands and the ribs as lighter segmented plates. Let the tendrils read as thin luminous cyan appendages, and keep the limbs heavy, blunt and slightly asymmetrical.",
+    "palette": "Deep blue-black and ink teal dominate, with icy cyan highlights and pale bone-cream striping on the chest and lower face. Keep the brightest notes small and concentrated, so the creature feels subterranean and bioluminescent rather than brightly lit.",
+    "details": "Use broad shadow blocks on the torso and head, with crisp broken contour strokes where the forms overlap. The ribcage and muzzle areas should have layered pale bands and flecks, while the arms and legs stay mostly dark with only small cyan glows at the lower edges.",
+    "character": "Ancient, eerie and tactile, like a deep-cave guardian formed from living darkness and resonant mineral growth. It should feel massive and silent, with the glowing tendrils as the only lively motion cue.",
+    "surface_finish": "Give the dark flesh a matte, slightly organic sheen with subtle mottling, not smooth plastic shine.",
+    "luminous_accents": "Reserve the bright cyan for the tendrils and tiny chest/limb accents, keeping the glow confined to the painted surfaces."
+  },
+  "preserve": [
+    "Head in the standard top position with the same broad rectangular skull and face placement.",
+    "Body torso as the central largest mass, with the same chest and back outline.",
+    "Two separate tendrils, one on each side, extending outward and upward from the head area.",
+    "Two ribcage plates placed across the chest area in the same positions as the original.",
+    "Four limbs kept in their original unfolded locations and proportions.",
+    "No added parts, no armor, no accessories, no mouth openings beyond the creature's own face layout."
+  ],
+  "avoid": [
+    "Changing the silhouette into a slimmer or more insect-like creature.",
+    "Adding external horns, weapons, clothing or extra eyes.",
+    "Turning the chest bands into literal metal ribs or machinery."
+  ],
+  "faces": {
+    "minecraft:entity/warden/warden": {
+      "part": "body",
+      "direction": "A massive dark torso wrapped in near-black blue-green flesh, with a broad pale vertical chest stripe and a faint cyan glow pooling in the center. The sides stay mostly dark and heavy, with only small mottled teal notes and the ribcage area reading as layered organic plates. By part: body: The central torso of the Warden, a huge dark organic body with a pale chest stripe and heavy shadowed volume; left tendril: A long luminous teal tendril extending from the head area, thin and flexible with bioluminescent edges; left ribcage + right ribcage: The two pale segmented rib-like chest plates, reading as organic growths across the upper torso; head: The large blocky head with a dark mask-like front and pale vertical banding on the lower face; right tendril: The mirrored luminous teal tendril on the opposite side of the head, matching the other in style; right leg: The right lower leg, a short sturdy dark limb with subtle teal shading; right arm: The right arm, a thick dark limb with broad shadowed planes; left arm: The left arm, matching the right arm in form and palette; left leg: The left lower leg, a short sturdy dark limb with minimal highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact underside shading on the legs is very small and may be simplified as dark teal-black with minimal highlights."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "32a7c9552cbbe6acc4f7718a5f51dceb3abf89adfeac23883e15e709955d4181",
+    "suggested_materials": [
+      "luminescent_organic"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "9c3bd7d35da991895796c84fac0972a2774ee9039fc205e4c0849c0601f7d0b2",
+      "identity": "4ddc5e4250ac3b6ede2b7fa266581ed2c5ef4a34354a64ac3d1aa30e6fba60fe",
+      "art_direction": "34cfa91cef78441f4d41815e7e82ac405539d034aa04178c6b34dba9715ac434",
+      "preserve": "fe83eefaceaa25122fa51b1c6d315e5a508ffcb8e77b81fd95c1bd2f009099a4",
+      "avoid": "540b8195c2da3f781971a0bc940105ead785beef3548ff4476b629b0e10a67ee",
+      "faces": "0708fa71c58b2c455e7b680e165710a413c021e923eea604900acd46aa097cdd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2c0b5a17009f65502ec28ff1ccf39fbca64ed65672621136dcfffa4b26163bda"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/destroy_stage_2",
+  "name": "Destroy Stage 2",
+  "family": "effects.overlay",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "A damage overlay for block cracking, showing the second destroy stage as a sparse fractured mark on transparent space. The crack reads as a small central break with a few short branching fragments, not a full surface texture.",
+  "art_direction": {
+    "composition": "Paint only the crack marks as a compact broken glyph centered in the sprite, leaving the rest fully empty and transparent. Keep the fracture angular and lightly asymmetrical, with a few stepped segments and a tiny offset shard feel.",
+    "palette": "Dark cool graphite and slate-grey crack marks against full transparency, with no fill colour beyond the fracture itself.",
+    "details": "The crack should feel like a thin chipped fault with one vertical stem and short side breaks, using crisp pixel edges and a few slightly darker cores for depth. Keep the marks small, readable, and isolated, so the overlay can sit cleanly on top of any block.",
+    "character": "Dry, mechanical damage with a clean miner’s fracture rather than a smoky or organic break.",
+    "opacity": "The crack lines should be opaque and the surrounding area completely clear.",
+    "shape": "Keep the stage simple and understated, with only a few connected fragments rather than a dense web."
+  },
+  "preserve": [
+    "Transparent background around the damage marks.",
+    "A small central crack cluster with sparse branching fragments.",
+    "Overall size and centered placement as a block damage overlay."
+  ],
+  "avoid": [
+    "Any solid block fill or background texture.",
+    "Shadows, glow, debris clouds, or extra symbols.",
+    "A heavy web of cracks that reads as a later damage stage."
+  ],
+  "faces": {
+    "minecraft:block/destroy_stage_2": {
+      "part": "damage marks",
+      "direction": "A small cracked fracture cluster centered in the sprite, made of a short vertical break with a few stepped side branches and a tiny lower chip. The rest of the texture is transparent, with no other features or fill."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "406db8b5f2c7713dd54c0cafb712facdd18578350e324c10f183d869f8e2a514",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "aced0fb7b9936393d5d21689d82312e0bb5f4ba079283626a96fcc7cfc5e541a",
+      "art_direction": "871e4e5b829eca9a032004798a2b0a158ebfbacbd869095e0d0f85ce3c356372",
+      "preserve": "9fcc4f28feb7b13aeef169c1b7e4df2ccd7f29ea573b663a081b87cca5a929d0",
+      "avoid": "172e878c6e13703ac46af5aef782b50d25edf7b178cffc96572a68ef521c6bba",
+      "faces": "41d2a7666564444bd28d3cf103874e0b0bd4e3bb8c44d7f446886f78f4655913",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

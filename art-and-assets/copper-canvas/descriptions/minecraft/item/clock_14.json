@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_14",
+  "name": "Clock 14",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "An inventory clock: a small round brass-and-gold watch face with a thick rim and a vivid central dial showing the time state. It reads as a simple pocket-watch style icon with no hands or stem exposed, just the circular instrument and its moving face.",
+  "art_direction": {
+    "composition": "Keep the same compact round silhouette with a warm metal rim enclosing a two-tone dial. Use a strong central color division to suggest the clock’s state, with the upper and lower halves shifting around a fixed central pivot.",
+    "palette": "Rich yellow gold, warm brass, and a single cool blue-to-gold dial contrast, with a small dark pivot and muted grey shadow notes. The overall feel should be bright, polished, and jewel-like against transparent space.",
+    "details": "Paint the rim as a thick polished ring with slightly darker inner shading and brighter raised edges. Make the face read as a smooth instrument dial with a bold central time marker shape, avoiding extra numerals, hands, or ornament.",
+    "character": "A crisp, magical-mechanical timepiece: precise, compact, and a little ceremonial, like a clockwork instrument made for quick reading in play.",
+    "finish": "Give the metal a hand-finished sheen with subtle wear on the rim and soft shadowing around the dial’s edge.",
+    "icon_clarity": "Preserve the simple circular read at inventory size; keep the center contrast strong so the time state is legible immediately."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Thick outer rim surrounding the face.",
+    "Two-part dial composition that indicates the clock state.",
+    "Transparent background around the icon."
+  ],
+  "avoid": [
+    "Adding a stem, chain, or hanging loop.",
+    "Adding hands, numbers, or text.",
+    "Turning it into a wall clock or other mounted object."
+  ],
+  "faces": {
+    "minecraft:item/clock_14": {
+      "part": "inventory icon face",
+      "direction": "A round brass clock body with a bright gold rim, a compact dial inside, and a small dark central pivot; the dial is split into cool blue and warm yellow regions to show the time state."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact meaning of the central blue/yellow division is symbolic rather than structural, so it should be interpreted as the clock face state rather than a separate part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "313995cbcf42268eb6cdfa8ac7c4c70ba36be20777152885cfcfec30849052bc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "705464cf8f2a60d6b4fdf1278d528e94dd403e33e55fac551901dca60fdb38d0",
+      "art_direction": "15996229d55deab18a409cb316f920cf37ce2d96d149911c659cb45fe1249cab",
+      "preserve": "e782831453360e29ca1f90d20c3d22c849074410cc633762dde15194749a071c",
+      "avoid": "083c89c13a07f836251ac8eab33b90efe9a15da5b3f4b6ac57bb36c99dfb3ad6",
+      "faces": "b45a796c198884f98a6459963dfb742cf9999f3dd33034514062fc03765b4dfb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "32790f7322c35141df54a1e19667696f4375e26512858bf84947e969b783f5f4"
+    }
+  }
+}

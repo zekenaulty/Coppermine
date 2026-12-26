@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/threshold_switch/level_0",
+  "name": "Level 0",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "brass",
+    "redstone",
+    "stained_timber"
+  ],
+  "identity": "Create threshold switch at level 0, shown as a single front-facing block texture with a pale upper housing, a dark lower base, and a narrow central red indicator dropping through the middle. The silhouette stays square and symmetrical, with the state read from the centered vertical glow and the simple banded casing.",
+  "art_direction": {
+    "composition": "A compact mechanical panel split into three horizontal bands: a warm brass top cap, a deep red central channel, and a darker brown lower body with a small brass foot. The forms stay blocky and aligned to the grid, with the indicator centered and the outer frame kept clean.",
+    "palette": "Warm brass golds, dark chestnut browns, and a saturated red core, with muted shadows and a few bright edge highlights.",
+    "details": "Paint the upper section as a broad brass face with a slightly recessed middle opening, while the lower section reads as a stout dark timber or metal housing with simple vertical divisions. Keep the red element narrow, straight, and vertically centered, so the object clearly reads as the level-0 state.",
+    "character": "Neat, industrial, and slightly ceremonial, like a compact signal device in a clockwork workshop.",
+    "lighting": "Use a small internal glow only in the central red strip; do not spill light outside the block shape."
+  },
+  "preserve": [
+    "One 16x16 square texture for the block face.",
+    "A centered vertical red element running from the upper region into the lower region.",
+    "Broad pale top band, darker middle/lower body, and thin lighter strip along the bottom edge.",
+    "Symmetrical, flat front view with no added openings, handles, or extra fittings."
+  ],
+  "avoid": [
+    "Extra buttons, screws, symbols, or indicator marks.",
+    "Any side perspective, depth, or cast shadow outside the texture.",
+    "Making the red center appear as a window, hole, or exposed cavity."
+  ],
+  "faces": {
+    "create:block/threshold_switch/level_0": {
+      "part": "block face",
+      "direction": "A flat front panel with a pale brass-like upper cap, a deep red vertical center strip, and a dark brown lower housing separated by clean horizontal bands. The red strip is the only lit element and sits exactly in the middle, while the outer edges remain simple and squared."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the upper pale band is brass or a brass-tinted plate rather than a painted metal casing."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a2fa422bed2f632753fee33ceb04457787ab7a5f6850e010c91de59ff168053",
+    "suggested_materials": [
+      "oxidized_copper"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "bcf7531608531a46a9c72749c1446575b018e3403f4d25a70cb312bec261fa5d",
+      "identity": "44ef41ddb4e17b77dbe6c34b9bff7b7f1b3798d8950617dbc568f971a099176b",
+      "art_direction": "80cdaf1c35e7fc93cae0dfad3a2a4e65289a39319f4523ac64369f372138e39a",
+      "preserve": "1aaf15ed894a6a465ec72826192327f357c4df9ede5dedd1660e0753f91debeb",
+      "avoid": "d57c9840c37190ca7b9d461a9085f4b83b11fdd9f7bdef42e7138f6f8144e3e9",
+      "faces": "d28cdf7d713e9b0444bdcc1fe7c6f877ac2f5a1d44f5224ef1ac043c4d7361bf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "24906c5a11478e9e8d904dfa05a97da1d8e9535195f3ba5839dd5d1a772ba9fe"
+    }
+  }
+}

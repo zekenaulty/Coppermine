@@ -1,0 +1,152 @@
+{
+  "asset": "minecraft:block/sniffer_egg",
+  "name": "Sniffer Egg",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "foliage",
+    "stone"
+  ],
+  "identity": "A large oval sniffer egg with a squat, slightly flattened silhouette and no openings. It has separate block textures for top, bottom, and four sides, plus three crack states that keep the same shape and layout.",
+  "art_direction": {
+    "composition": "Each block texture is one flat face of the egg's box, following the game's layout: the mottled shell of red-brown and moss-green patches runs flat to the face's edges, with no rounded outline, globe shading or darker rim, so the six faces meet as one heavy, living shell. The crack stages lay their fissures over the same shell. The item icon shows the whole egg.",
+    "palette": "Deep moss greens, muted leaf greens, and dark earthy red-browns, with a few shadowy teal or charcoal notes tucked into recesses. Use warmer red tones for the shell's body and cooler green washes around the edges and shadowed zones to give it a natural, buried-in-soil feeling.",
+    "details": "The not-cracked state should read as a smooth, mottled shell with broad organic blotches and only subtle shading at the edges. The cracked states should add increasing dark fissures and jagged break lines while preserving the same egg shape and overall blotch pattern.",
+    "character": "Ancient, botanical, and fertile, like a relic incubated by warm wet soil rather than a hard reptile egg. It should feel precious but grounded, with quiet weight and a hint of hidden life.",
+    "surface_treatment": "Use soft painterly transitions inside the mottling, but keep the crack lines sharper and darker so they stand out clearly at a glance.",
+    "state_progression": "Make the slightest cracks read as hairline stress marks, and the strongest cracks as broader branching breaks without changing the egg's silhouette."
+  },
+  "preserve": [
+    "Keep the same oval egg silhouette across all states.",
+    "Preserve distinct top, bottom, east, west, north, and south textures.",
+    "Keep the crack stages as overlays on the same underlying shell rather than a new shape.",
+    "Do not add holes, seams, handles, or other functional openings."
+  ],
+  "avoid": [
+    "No shell segments that look like panels or plates.",
+    "No speckles that turn into a repeating pattern.",
+    "No glow, eyes, or creature features.",
+    "No extra objects in the inventory icon."
+  ],
+  "faces": {
+    "minecraft:block/sniffer_egg_not_cracked_bottom": {
+      "part": "underside cap",
+      "direction": "A rounded underside of the egg with a darker, compact mottled field and a quieter center, framed by softer shadow around the edge. The surface should look smooth and organic, with no opening and only gentle tonal variation.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_not_cracked_east": {
+      "part": "east side shell",
+      "direction": "A vertical side of the egg covered in irregular organic patches, with broad green and red-brown areas interlocking like natural staining. Keep the shell full and unbroken, with softly shaded contours and no seams.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_not_cracked_north": {
+      "part": "north side shell",
+      "direction": "A side panel of the egg with a strong central reddish mass crossing through layered green patches near the margins. The layout should feel like mottled skin on a curved shell, not a patterned fabric or masonry surface.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_not_cracked_south": {
+      "part": "south side shell",
+      "direction": "A matching side panel with the same organic blotchy shell treatment, but arranged as a different irregular balance of red-brown and green fields. Keep the edges softly rounded and the center weighty.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_not_cracked_top": {
+      "part": "top cap",
+      "direction": "The top of the egg is broad and domed, with a large warm ochre-red expanse and green patches gathering around the sides. Leave it smooth and intact, with only subtle edge shading to suggest curvature.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_not_cracked_west": {
+      "part": "west side shell",
+      "direction": "Another vertical shell side with bold natural mottling, where a red-brown diagonal mass cuts through greener surrounding areas. The texture should read as a living shell surface rather than stone or cloth.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_slightly_cracked_bottom": {
+      "part": "underside with hairline cracks",
+      "direction": "The same underside shell now carries a few thin dark crack marks, still mostly intact and smooth. Keep the mottled coloration visible beneath the fractures, with the breaks confined to the shell surface.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_slightly_cracked_east": {
+      "part": "east side shell with hairline cracks",
+      "direction": "The east side retains its patchy organic shell pattern, now crossed by a small number of darker stress lines. The cracks should feel shallow and early, not splitting the egg open.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_slightly_cracked_north": {
+      "part": "north side shell with hairline cracks",
+      "direction": "A mottled side face with several visible dark fissures threading through the red and green areas. Preserve the egg's intact bulk while making the damage easy to read.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_slightly_cracked_south": {
+      "part": "south side shell with hairline cracks",
+      "direction": "A side face with the same organic blotches and a few more pronounced crack traces, still limited to the shell skin. The cracks should darken the existing composition without changing the silhouette.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_slightly_cracked_top": {
+      "part": "top cap with hairline cracks",
+      "direction": "The top dome remains broad and organic, but now shows thin branching breaks over the warm mottled shell. Keep the cracks sparse so the top still reads as mostly intact.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_slightly_cracked_west": {
+      "part": "west side shell with hairline cracks",
+      "direction": "The west side keeps its diagonal red-brown mass and green surrounds, now interrupted by a few narrow dark fractures. The shell should still look heavy and whole, only stressed at the surface.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_very_cracked_bottom": {
+      "part": "underside with heavy cracks",
+      "direction": "The underside shell is cut by deeper, wider dark breaks that spread across the mottled surface. The egg still holds together, but the fractures should feel urgent and clearly advanced.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_very_cracked_east": {
+      "part": "east side shell with heavy cracks",
+      "direction": "A side panel of the egg with prominent branching fissures laid over the organic red and green patches. Keep the base mottling visible between the breaks so the shell remains recognisable.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_very_cracked_north": {
+      "part": "north side shell with heavy cracks",
+      "direction": "The north face is heavily stressed with strong dark crack lines crossing the shell in several directions. Preserve the same oval side layout while making the damage much more severe.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_very_cracked_south": {
+      "part": "south side shell with heavy cracks",
+      "direction": "A heavily fractured side panel with broad, dark breaks and reduced intact shell between them. The mottled coloration should still anchor the form beneath the damage.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_very_cracked_top": {
+      "part": "top cap with heavy cracks",
+      "direction": "The top dome shows the deepest fracture network, with large dark splits cutting through the warm shell surface. Keep the egg whole as a block, but make the surface feel near-bursting.",
+      "kind": "guided"
+    },
+    "minecraft:block/sniffer_egg_very_cracked_west": {
+      "part": "west side shell with heavy cracks",
+      "direction": "The west side repeats the broad organic mottling, now overtaken by strong jagged fractures. Let the crack pattern be the main reading while the shell colours still show through.",
+      "kind": "guided"
+    },
+    "minecraft:item/sniffer_egg": {
+      "part": "inventory icon shell",
+      "direction": "A compact egg icon with the same mottled moss-green and red-brown shell, shown as a single clear object. It should read as the intact sniffer egg at a glance, with the rounded form and organic staining preserved."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original side textures are very mottled, so the exact boundary between green and red areas can be interpreted creatively as long as the overall egg remains recognisable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15f6be9c26ea8d5eec313d6f2b09ef3cb557071192aa86aedf44dcc73134793d",
+    "suggested_materials": [
+      "mud"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "5d7da39e675f330505631470ac0ba9099f9677d90d919fa9c1874930a21d30c0",
+      "identity": "b49427a94c4231f739fc69beea39cc746e481d749797e16c08f03ad01a11c12e",
+      "art_direction": "ed7bdf833ec42065f0c64527bfe250afe16f9f3113752315a641e7f174cd787c",
+      "preserve": "0bb9af1debd6b73a6dcaec585eab8fb312f1754fac2ff582a5de39612d49a8ca",
+      "avoid": "bc0ea039f9014468a13c66f4e5a6b01b02b6c8068b3dfda350cce029caf725fd",
+      "faces": "ab42077803264fdcb6ebde491182e92dc32441fca0cdea5a08844e755437d728",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6741b70fb670aaa0fca31e3d943cf1d9577ef8b8ac8559035f18dafd8521582b"
+    }
+  }
+}

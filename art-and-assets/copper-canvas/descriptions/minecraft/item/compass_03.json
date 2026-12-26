@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/compass_03",
+  "name": "Compass 03",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A small round compass icon shown front-on, with a dark circular case, a pale inner ring, and a red needle angled up-left from a bright central pivot. The silhouette is compact and slightly oval from the pixel treatment, with a clear left-lower highlight and no extra fittings or text.",
+  "art_direction": {
+    "composition": "Paint it as a simple handheld compass medallion centered on the canvas, with a dark body enclosing a lighter ring and a sharp needle shape crossing the face. Keep the design flat and readable, with the metal case carrying most of the form and the needle providing the only strong color accent.",
+    "palette": "Charcoal and graphite for the body, cool pale grey for the rim and highlight, and a saturated red needle with a small bright center glow. Keep the tones muted and mechanical, with just enough contrast to read instantly in inventory scale.",
+    "details": "The face should show a circular bezel, a thin light inner band, and a red pointer that breaks across the center toward the upper left. Leave the rest of the disk dark and plain, with only subtle edge sheen and no compass markings or numerals.",
+    "character": "A precise, utilitarian navigation charm with a clockwork-world feel, like a compact instrument built for a mechanic’s pocket. It should feel sturdy, slightly worn, and immediately legible.",
+    "lighting": "Use a small bright specular on the lower-left quadrant and a restrained highlight on the rim, keeping the center pivot the brightest point.",
+    "shape": "Preserve the near-circular outline and the needle’s diagonal orientation, since those are what make it read as a compass at icon size."
+  },
+  "preserve": [
+    "Round compass silhouette",
+    "Dark outer case with lighter inner ring",
+    "Red needle angled up-left",
+    "Bright central pivot/highlight",
+    "No numerals, labels, or extra markings"
+  ],
+  "avoid": [
+    "Adding a map, dial text, or cardinal letters",
+    "Turning it into a pocket watch or full instrument panel",
+    "Extra buttons, latches, or attached straps",
+    "Heavy weathering that obscures the needle"
+  ],
+  "faces": {
+    "minecraft:item/compass_03": {
+      "part": "full icon face",
+      "direction": "A dark circular compass body with a pale grey inner ring, a bright lower-left highlight, and a red needle crossing the center toward the upper left, all contained within the round silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a99dd2c11a8efbbbb79fa2784d35b4c039dc34a8922225139de1f3fb090cf9ff",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e6a07ea73e7de647c276d520b096791a146e7fada0dc7916708fdede6ce207c1",
+      "identity": "9d069e8ed826245d2344d507e9278c5a7902643086e9a7ed4e528d86e5e35cd8",
+      "art_direction": "b543dd74099ddd8fe9245655b497fbddf9591b89b716cd7b18261f2e1c3771f2",
+      "preserve": "47bc3e48cab63d5ee34eb5d40ccad07393185778caa70c1a36a97d9c5eafbbc9",
+      "avoid": "0951f5d07cbf7227d414f1291df06221bd7145a219d3c3f3ddf6b6636b04301a",
+      "faces": "62701482fa4b509f4c870e5f7952c88260fdea8d35db636e05162465328f44b6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

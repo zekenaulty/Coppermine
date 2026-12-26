@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/stone_types/cap/ochrum_template_cap",
+  "name": "Ochrum Template Cap",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "sand",
+    "gold"
+  ],
+  "identity": "A square ochrum template cap block: a flat decorative stone cap with four shallow inset squares near the corners and a quieter central field. It reads as a single top-like stone plate rather than a container or machine part.",
+  "art_direction": {
+    "composition": "Paint the sprite as a broad ochrum stone slab with softly beveled edges and a subtly framed border, interrupted by four small recessed square panels. Keep the layout strictly flat and blocklike, with the central expanse calmer than the edges.",
+    "palette": "Warm ochre, dusty gold, and muted tan with slightly darker amber seams and soft chalky highlights.",
+    "details": "Use gentle chipped edges, faint mortar-like separations, and small shadow pockets inside the square recesses. Let the surface feel mineral and worn, with a hand-carved, temple-stone quality rather than polished metal.",
+    "character": "Ancient and sun-baked, like a ceremonial cap stone that has been weathered into a soft ochrum glow.",
+    "surface_rhythm": "Keep the four inset squares evenly spaced and clearly readable, but make them shallow and understated rather than deep holes.",
+    "shading": "Use only a few bold shadow shapes under the frame lines and inside the recesses, leaving the center open and calm."
+  },
+  "preserve": [
+    "Square cap silhouette filling the whole tile.",
+    "Four shallow inset square details positioned near the corners.",
+    "Flat stone-like surface with no openings or functional hardware."
+  ],
+  "avoid": [
+    "Any circular motifs, runes, text, or mechanical fittings.",
+    "Deep cracks, holes, or portal-like openings."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cap/ochrum_template_cap": {
+      "part": "entire cap face",
+      "direction": "A warm ochre stone slab with a thin framed border and four small recessed square panels spaced around the face, leaving a quieter central field."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "00820ea7f7db1c97164007cb25788eb6b92a1ebb75306b4c3bda263675695db9",
+    "suggested_materials": [
+      "ochrum"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "e0e1e5928484c30130ce35fb338ce37f327df3234adea7f571427f52250992b0",
+      "identity": "8af7d6a76faca62c636948b757b12f413c8dee3e3b86356d9392d798e5ab78f1",
+      "art_direction": "7caccecd79c38d85ea3ec2b16c6c3db0588256107976b6fa68e93dbc0c8764aa",
+      "preserve": "505fff1213a05fe3fed271eeeac623ea93e1688e1b871fa456758ef87139a093",
+      "avoid": "3d3a42592336c242392c90060aceda1bf88477501e05d26103140a9ba384e104",
+      "faces": "c79263ca14e650714de9c6779abe63d6186cc628c1fb8540f2ba240afc7c545a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

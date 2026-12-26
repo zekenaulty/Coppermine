@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/writable_book",
+  "name": "Book and Quill",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather"
+  ],
+  "identity": "A closed writable book with a tucked quill, seen as a small inventory icon. The book is angled slightly and fills the sprite, with two brown covers around pale page blocks and a light quill crossing over the top edge.",
+  "art_direction": {
+    "composition": "Keep the compact, overlapping silhouette of a closed book with the quill laid diagonally across it. Preserve the clear separation between the darker cover masses and the lighter page stack, with no extra objects or markings.",
+    "palette": "Warm chestnut leather, cream paper, and a few cool grey-white feather tones for the quill. Use gentle midtone shading and crisp dark contouring, with small bright page edges against the darker cover.",
+    "details": "Paint the covers as sturdy leather blocks with soft rounded corners and a slightly worn edge. The quill should read as a pale feather shaft and vane crossing the upper half, while the page block stays light and layered beneath.",
+    "character": "A well-used scholar’s notebook, practical and a little rustic, with a handmade quill resting ready for notes.",
+    "shadow": "Group the underside and overlap shadows into two or three bold shapes so the icon stays legible at small size.",
+    "surface": "Suggest fine paper layering and subtle hide grain, but keep the surfaces simple and readable rather than highly detailed."
+  },
+  "preserve": [
+    "Closed book silhouette with a diagonal quill overlay.",
+    "Two brown cover masses and a lighter central page stack.",
+    "Small icon scale and compact, tilted presentation."
+  ],
+  "avoid": [
+    "An open book shape.",
+    "Any extra straps, clasps, bookmarks, or written markings.",
+    "Transparent or glasslike materials."
+  ],
+  "faces": {
+    "minecraft:item/writable_book": {
+      "part": "inventory icon",
+      "direction": "A closed book seen in compact three-quarter-like icon form, with brown leather covers framing a pale stack of pages and a light quill resting diagonally across the top half. The sprite shows no opening, just layered paper edges, cover shapes, and feather tones against transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d0b4e7a01cd0f40bdf5f1324744054d7b711d97b7ff158607f91b6006a3abf8",
+    "suggested_materials": [
+      "feather"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "7327d9c964a4bbbd2cec74c455a75bb8f18be07f485cd35d501262f8b35097bf",
+      "identity": "4810ccd75dab8af2e8ea76f84977893c882673f56b5013ceade4c1905081e8c2",
+      "art_direction": "a37253a16dd46954a3d04bbbb38bad68d85055154718be77d88f3030ee167616",
+      "preserve": "64e4b6df1e79cfc50254d3599b812d46b9631ef96a435c7ee9283b954e0e0a10",
+      "avoid": "6a42aa512fe4bcccfe0cfba33c926aa029382c569063a237f6173bd7fd4c34be",
+      "faces": "267d9929f5fbea07b2fe1f7e3c8d26ecb1e6ff704086f0729c58bdcb6ad60a13",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

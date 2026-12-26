@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/bundle_filled",
+  "name": "Bundle Filled",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "organic",
+    "paper"
+  ],
+  "identity": "A filled cloth bundle pouch tied shut, seen as a single inventory icon with a rounded stuffed body and a cinched neck at the top. The silhouette stays compact and asymmetrical, with the tied opening implied by the gathered top and no other parts or markings.",
+  "art_direction": {
+    "composition": "Paint it as a soft packed pouch with a darker folded rim, a pinched neck, and a plump lower mass that reads as weighty contents pressing outward. Keep the form simple and readable at small size, with a few bold shadow masses and subtle surface variation to separate folds from the stuffed body.",
+    "palette": "Use warm browns and tan with one lighter buff accent at the tie area, plus deeper umber shadows in the folds. Keep the color family earthy and handmade, with slightly varied panels rather than a flat single tone.",
+    "details": "Show stitched or wrapped cloth/leather folds around the top cinch, with the body looking stuffed and slightly bulging to one side. Add small angular shadow facets and a modest highlight on the upper bundle mass, but no extra straps, labels, tools, or contents visible.",
+    "character": "Handmade, practical, and a little rustic, like a compact traveler’s pouch full of mixed supplies. It should feel soft, compressed, and useful rather than decorative.",
+    "edge_treatment": "Use dark contouring where folds overlap and lighter broken strokes on the bulges to suggest worn fabric and packed volume.",
+    "shape_read": "Keep the top knot and lower pouch clearly distinct so the item reads instantly as a tied bundle."
+  },
+  "preserve": [
+    "Single filled bundle icon with a cinched top and rounded packed body.",
+    "Asymmetrical silhouette with the tied neck above a fuller lower pouch.",
+    "No additional openings, compartments, hardware, or visible contents."
+  ],
+  "avoid": [
+    "Do not turn it into a box, bag with straps, or container with a mouth opening.",
+    "Do not add patterns, text, metal fittings, or dangling accessories."
+  ],
+  "faces": {
+    "minecraft:item/bundle_filled": {
+      "part": "inventory icon body",
+      "direction": "A compact tied bundle with a darker folded rim at the top, a tan cinch in the neck, and a rounded packed lower pouch in layered brown folds. The sprite shows no opening, only the gathered closure and stuffed volume."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c648a298bf76a3568882d80abee22492bf22b3fbc99280991d04457fed2e3077",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "0371debc674fcecaac9d99bdf6f0cd497240c46357ce3133082b00ebb9e65542",
+      "identity": "f70e2783dae253ea485098763bb2a6129c580d860e335f0161ceffe6e04577c4",
+      "art_direction": "5cd4bbb2d6831d17d9d05dc10aeda7bb22d9fb2dc2831899f3bb338d7f3b1a94",
+      "preserve": "4d7275682b64e4d2953f776e876e20ec3669de3f35a9f0923451bdbb24932fd9",
+      "avoid": "0e19df67b5b095bf08551af17ef70fbdff7d7ae6086875c800aed15347b385a0",
+      "faces": "c811ed661ded9befeddb66da24de468f436cf4cbeb5ed914f1079ade1df214a1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

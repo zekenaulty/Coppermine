@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/skull_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A single banner pattern item shaped like a cream skull motif on a magenta transparency background, with the skull’s broad white face centered and tan edging around the upper and right contours. It reads as a printable pattern sheet or stencil rather than a physical tool.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a small flat square icon with the skull design filling most of the center and touching close to the edges. Paint it as a crisp, cut-out emblem with layered cream and tan shapes rather than a literal skull specimen.",
+    "palette": "Cream, warm beige, and muted tan on a vivid magenta transparent background, with soft off-white highlights and slightly darker earthen edging. The pattern should feel worn but clean, with simple blocky contrast.",
+    "details": "The sprite shows a stylized skull banner pattern: a large pale skull-like center, tan border shapes around the top and sides, and a few darker beige accents that suggest depth in the cutout. The magenta background is empty transparency and must stay unpainted as background in the file.",
+    "character": "Plain, iconic, and craftlike, with the look of a workshop stencil or fabric transfer kept deliberately simple and readable at inventory size.",
+    "edge_treatment": "Use slightly irregular, hand-cut edges on the tan forms so the emblem feels printed or punched rather than machined.",
+    "surface_feel": "Keep the cream areas matte and paper-like, with only faint tonal variation so the skull remains legible at a glance."
+  },
+  "preserve": [
+    "One flat square item icon with a central skull banner pattern.",
+    "The pale skull shape and its surrounding tan framing shapes.",
+    "Transparent empty background outside the emblem.",
+    "Overall orientation and compact inventory-item silhouette."
+  ],
+  "avoid": [
+    "Adding bones, tools, cloth folds, or extra symbols.",
+    "Turning the pattern into a full skull object or a banner in use.",
+    "Filling the transparent background with any material or scenery."
+  ],
+  "faces": {
+    "minecraft:item/skull_banner_pattern": {
+      "part": "entire banner pattern icon",
+      "direction": "A centered skull motif made of pale cream shapes with tan edging around the upper and side contours, arranged as a flat cut-out emblem on transparent space. The sprite should read like a printed pattern sheet with no depth, opening, or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c74a67ba04153f35bf13177ffc23a82068bc6066932a9e19bcf4d2069bcfedc0",
+    "suggested_materials": [
+      "parchment"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "7f5df16cad2a2ba96dad48237e14e742909ccbab79e454ada9f3b064f0551cf8",
+      "art_direction": "ec223e9f5d5d5e717008f628d50e9c0dff45f58eccacb284054fcc048101c175",
+      "preserve": "769c71a0b9f40a76baac6cdd577029df317924ac827951a27d13689eb4d4a30c",
+      "avoid": "3c7a98cb865e67eba2fefd8b906e0ebb12d27f2e42264e31872940aa1874090f",
+      "faces": "f58d92404ae4beb1350af751af8da2d7800a67ae416b5b538f4dbc2d6bcc089e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/signal_glow_3",
+  "name": "Signal Glow 3",
+  "family": "architecture.lighting",
+  "materials": [
+    "glass"
+  ],
+  "identity": "The lamp lenses of a Create train signal, laid out as an atlas: four square lens panels in two columns. The left pair are dark smoked-glass lenses lit with a pale white pattern (a small diamond on the upper lens, a zigzag column on the lower); the right pair are plain unlit lenses of mid-grey glass. A tiny swatch in the top-left corner holds the lit white.",
+  "art_direction": {
+    "composition": "A strict atlas of flat square lens panels, each filling its own region; nothing drawn between or around them.",
+    "palette": "Near-black and mid-grey glass, with a cool pale white for the lit pattern. No other colour.",
+    "details": "Plain glass lenses: a thin rim, faint fine texture, the lit ones evenly lit. No symbols beyond what the layout names.",
+    "character": "A railway signal lamp: clear, readable and plain.",
+    "lighting": "Keep the illumination trapped inside the block's forms; no spill, bloom, or cast shadow beyond the sprite.",
+    "surface": "Use subtle pixel faceting and gently varied magenta tones so the glow feels crystalline rather than painted flat.",
+    "luminance": "The lit lenses glow within their own panels; no halo beyond them.",
+    "texture": "Smooth glass with a little fine variation; no crystal facets."
+  },
+  "preserve": [
+    "Four square lens panels in two columns, as the game's layout places them.",
+    "Unlit lenses dark; lit lenses white."
+  ],
+  "avoid": [
+    "Crystal, gems, tubes, faceted shapes or any housing.",
+    "Pink, purple, violet or magenta anywhere: magenta in the guide is empty space, never a colour."
+  ],
+  "faces": {
+    "create:block/signal_glow_3": {
+      "part": "signal lamp lenses",
+      "direction": "Four square lens panels in two columns. Left column: near-black smoked glass with a pale white lit pattern, a small diamond on the upper lens and a zigzag column on the lower. Right column: plain unlit mid-grey glass with faint fine texture. Flat lenses seen face on, with a thin darker rim.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7305c08f108f7b33f6492777ff057e7405ccca93ecb2a7297bcaea51c80cf0e9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "008c9c823d44e21f79d61b1a0ee4de9884dcb0a14309712492157ee8775ee4ef",
+      "art_direction": "2f9bce26a91255f2ac83643ec943e2735345769a285a38d8cbc9029a5186fa24",
+      "preserve": "201573df020bd5dd082165abf48dd49d3e047aea80e5dc3ff39c0e37b37b3a27",
+      "avoid": "89fe9b970aa42bef4f314fc8c37c479c6587e3d96c790fbffbea2042ff65be9b",
+      "faces": "5548e60269c9bfed2ac7c60d8740fe8a5dfad139325c25d307e7dafec23688fb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "edited": "2026-12-25: rewritten by hand from the game texture (the describer read the guide's magenta as the lamp's colour)"
+  }
+}

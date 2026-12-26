@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/indicator/4",
+  "name": "4",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A simple Create indicator tile used for a numbered or status marker, shown as a mostly empty square with the numeral form centered by its red stepped blocks. Its silhouette is a plain 16x16 icon with transparent surroundings and no frame, hardware, or extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a flat digital-style marker built from chunky red pixel facets on a transparent field, with the form clustered toward the left-center and lower-center while the rest stays empty. Keep the sprite stark and readable, like a tiny in-world signal glyph rather than a physical object.",
+    "palette": "Deep red crimson and scarlet blocks against full transparency, with darker maroon shade steps and brighter ruby highlights on the upper-left faces.",
+    "details": "Use crisp stepped edges and a small diagonal rhythm in the red shapes, with no border, bevel, or background fill. The mark should feel mechanical and signal-like, but remain a purely flat indicator graphic.",
+    "character": "Compact, utilitarian, and slightly pulsing in feel, like a simple status readout or numbered stamp in a clockwork interface.",
+    "rendering": "Keep the red shapes opaque and blocky, with only the background transparent; do not add glow spill, shadow, or texture noise beyond a few pixel-level shade steps."
+  },
+  "preserve": [
+    "Single 16x16 indicator sprite.",
+    "Transparent empty background around the mark.",
+    "Red stepped glyph occupying the left and lower central area with a simple blocky silhouette.",
+    "No added frame, border, or physical object parts."
+  ],
+  "avoid": [
+    "Do not turn it into a 3D item, sign, button, or plate.",
+    "Do not add text, symbols, or extra ornaments beyond the existing red form.",
+    "Do not fill the whole square with color or introduce scenery."
+  ],
+  "faces": {
+    "create:block/indicator/4": {
+      "part": "indicator glyph",
+      "direction": "A small stepped red mark made of opaque block segments, with darker red shading on the lower-left and brighter red on the upper-left faces; the rest of the sprite is transparent empty space. No opening, glass, or fire is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended numeral or symbol is abstract in the source; preserve the same block arrangement without trying to read it as a specific number."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4fd87c5f49982e45e1f83620b40003e934346380181a222c9701f6f8aa5c5249",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "d5c597bb4495623621af6b83ffac4796b621802dd61fd1a8ea834a3a23a1157d",
+      "art_direction": "b11e69f20c1c378de49d55125b46294152fcdbb86090a59b5bb9ddc11cc6d9a1",
+      "preserve": "d263e639ea56a007bc4626e7e1fe88889bdc195268d5fe7ee336289f94b4ae28",
+      "avoid": "a9c45abf3f6de674556aa529a811874d5d8277b38866a9b46198077e176e0635",
+      "faces": "356caf93f5889963ac008b28bd5e4bf417c88af316ad8d2e11097c8000d3a0cf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "04d5e6299e0b29f92d4e8d16248039a42015aa7eb04541ee90091a951ffa12ec"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/precision_storage_matrix",
+  "name": "Precision Storage Matrix",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "copper",
+    "glass"
+  ],
+  "identity": "A compact square precision matrix module, seen front-on as a metal-framed device with a dark central grid and a small pale corner indicator at the upper left. The silhouette is a neat square plate with a recessed center, and its state is read from the lit cyan elements inside the grid.",
+  "art_direction": {
+    "composition": "Build it as a compact inset panel: a pale frame around a darker inner recess, with four luminous turquoise blocks arranged around a black cross-like center. Keep the little warm pale marker in the upper-left corner and the small silvery corner accents so the sprite reads as a precise machine interface.",
+    "palette": "Cool grey and graphite with muted teal illumination, a soft pale corner light, and restrained copper-tinted warmth in the tiny accent areas. Use strong dark contours at the inset edges and flatter midtones inside the panel.",
+    "details": "The outer border is a light alloy-grey square with darker corner joints and a slightly thicker lower rim, while the middle field is a near-black recess broken by cyan-lit quadrants. The upper-left corner has a small pale cream/yellow highlight block, and the lower-left edge reads as a darker support strip rather than a separate opening.",
+    "character": "Precise, calibrated, and a little enigmatic, like a sealed clockwork data core rather than a decorative charm. It should feel engineered, exact, and quietly powered.",
+    "lighting": "Keep the cyan areas as internal glow only, with no bloom spilling outside the square form.",
+    "surface": "Use crisp faceted shading on the frame and softer painted gradients in the lit center to suggest depth without adding extra parts."
+  },
+  "preserve": [
+    "Single square item silhouette with a recessed central panel.",
+    "Upper-left pale indicator corner.",
+    "Dark central grid with four cyan-lit elements around a darker middle.",
+    "Light metallic outer frame and small corner accents."
+  ],
+  "avoid": [
+    "Adding buttons, sockets, ports, text, or extra symbols.",
+    "Turning the center into a full screen or display image.",
+    "Changing the object into a rounded, organic, or handheld tool shape."
+  ],
+  "faces": {
+    "coppermine:item/precision_storage_matrix": {
+      "part": "the whole front-facing item sprite",
+      "direction": "front view: a square alloy frame surrounding the recessed center, with the upper-left corner indicator and the lower edge support all visible on one flat icon"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c7e5613b90fa54196d41b51719adaef79988168e8e38765477747484c38cab36",
+    "suggested_materials": [
+      "a dark ceramic or obsidian-like insert material for the central recess"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "3ad1e848865ef5f4e95c58afda42b1d1328a12e555add0ca16cd14e407025508",
+      "identity": "1989a14b05e29db4b883e15c75ea4588c798c5cb808f5b66c99abbb2c749c47f",
+      "art_direction": "c2c05d0e40a161d313d7b6ebbcf1fce6ccc465175ce2e5d4d743e4c9ea0fe987",
+      "preserve": "3cc27f317cf6cb1caf106f47fcc32b7ff21fc498f792160129b7fb48be8941db",
+      "avoid": "dc61dde9c589f26a77ef1c29c4fb816c01f10608e6f31c1626d7b53d69502466",
+      "faces": "c6d13049a0e9e0ef7a3b1b5b4530f1d3f82f9fdaafbbcec7491498d17f597b84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

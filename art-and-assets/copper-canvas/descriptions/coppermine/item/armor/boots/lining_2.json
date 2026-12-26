@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/armor/boots/lining_2",
+  "name": "Lining 2",
+  "family": "items.wearables",
+  "materials": [
+    "wool"
+  ],
+  "identity": "An item icon for the inner lining of a boot, drawn as a simple cut-out shape with transparent space around it. The sprite is mostly a single solid magenta fill with no visible hardware, seams, or separate sole/toe divisions.",
+  "art_direction": {
+    "composition": "Paint it as a flat front-facing boot-liner silhouette with one broad blocky mass and a small upper step-like notch at the top-left. Keep the shape minimal and icon-like, with the edges doing all the recognition rather than surface detail.",
+    "palette": "Use an intense placeholder magenta as the dominant body color, with a tiny muted grey-beige hint at the upper notch only if needed for legibility. Keep shading nearly absent, with just a subtle darker edge break to suggest the item’s contour.",
+    "details": "The sprite contains almost no interior detail, so the design should read as a plain lining piece rather than an outer boot. Preserve the transparent background and the compact, square-packed item silhouette.",
+    "character": "Sparse, utilitarian, and schematic, like a hidden garment component waiting under heavier gear. It should feel soft but unfinished, with the bright placeholder color giving it a work-in-progress atlas feel.",
+    "edge_treatment": "Use crisp pixel edges and avoid any embossed trim, laces, straps, buckles, or stitching bands.",
+    "silhouette": "Keep the tiny upper-left protrusion and the larger lower mass distinct, since that offset is the only readable form cue."
+  },
+  "preserve": [
+    "Single inventory-item silhouette with transparent background.",
+    "Small upper-left step/notch and broad lower body shape.",
+    "No added straps, soles, buckles, toe cap, or laces."
+  ],
+  "avoid": [
+    "Any realistic boot construction details.",
+    "Windows, ports, openings, or separate armor plates.",
+    "Patterns, logos, and busy surface texture."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/lining_2": {
+      "part": "The whole item silhouette, including the small upper-left notch and the larger lower boot-liner body.",
+      "direction": "Front-on inventory icon layout, with the shape filled almost completely by a single flat material tone and only minimal edge definition."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "This sprite appears to be a placeholder magenta atlas texture rather than a fully painted final icon; if so, the final art may intentionally stay very plain."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "46162e5550b6e0fad7bbe8bf7f3844754cc3112084aabe9a273c0e2d5c5627d5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "74c188fc9e210cbf5dcafa76b1bad132abfd24a39c27e2cd2245c85be4b0d10d",
+      "art_direction": "223a86a3968e872e23a837f1aa508315f4aa29d2f23e59e711f07fbdb7e7dbcf",
+      "preserve": "50693950e467ea783b6ad6480da1f5ab41834ecf51bb3d2214373c91e1d72563",
+      "avoid": "ad42c8b4ca227191c106cd5a3a52e0b13e09d126073b23862e7803d7feab0cb2",
+      "faces": "7dfffc9a27ec0a4b0135376e72fa54910aec9f6cfb1596e0eb49fea7b0d09920",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2d56e3a1973054b600ae0d02bf0550a4db0ca293843036334057d35f1823f2ef"
+    }
+  }
+}

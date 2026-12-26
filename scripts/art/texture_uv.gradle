@@ -13,7 +13,8 @@ rootProject { project ->
             dependsOn probe
             classpath = project.files(probe.flatMap { it.destinationDirectory }) + main.output.classesDirs + main.compileClasspath
             mainClass = 'dev.zythis.coppermine.client.TextureProbe'
-            args project.file(project.findProperty('textureCsv') ?: '.local/pilot-uv.csv').absolutePath
+            args project.file(project.findProperty('textureCsv') ?: '.local/pilot-uv.csv').absolutePath,
+                 project.findProperty('textureLayers') ?: 'pilot'  // 'all': every vanilla layer; 'coppermine': the mod's own (#504)
         }
     }
 }

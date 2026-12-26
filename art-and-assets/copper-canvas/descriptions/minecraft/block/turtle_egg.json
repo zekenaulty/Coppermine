@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/turtle_egg",
+  "name": "Turtle Egg",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "sand",
+    "foliage"
+  ],
+  "identity": "A small turtle egg cluster made of several rounded eggs pressed together, with the same cluster shape kept across the intact and cracked states. The block view stays low and squat with no openings; the item icon is a single oval egg cluster with the same mottled shell look.",
+  "art_direction": {
+    "composition": "Paint a compact nest-like cluster of smooth egg forms, using one softly bulging mass rather than separate crisp shells. Keep the silhouette irregular but readable, with the crack variants only adding fracture lines while preserving the same overall placement of each lobe.",
+    "palette": "Creamy shell tones with pale sand, muted olive-brown shading, and tiny teal-green flecks for the natural mottling. Use slightly darker warm shadows at overlaps and a gentle brighter top light.",
+    "details": "The uncracked version should read as intact speckled eggs with soft patches and no visible breaks. The slightly cracked and very cracked versions keep the same arrangement but add progressively heavier fracture lines and darker fissures, while the item icon presents the cluster as a compact front-facing oval with mottled markings.",
+    "character": "Natural, quiet, and slightly precious, like a fragile nest find in a sunlit marsh. The cracks should feel organic rather than sharp or mechanical.",
+    "surface": "Use uneven blotches and faint speckling, with soft-edged colour transitions instead of hard patterning.",
+    "crack_progression": "Increase crack density from one subtle seam to several pronounced splits, but do not change the egg cluster shape."
+  },
+  "preserve": [
+    "Keep the object recognisably a turtle egg cluster in all block states.",
+    "Keep the same rounded, lumpy silhouette and clustered arrangement of eggs.",
+    "Preserve the intact, slightly cracked, and very cracked progression without adding new parts.",
+    "Keep the item icon as a single front-facing egg cluster with no extra accessories."
+  ],
+  "avoid": [
+    "Avoid turning it into a single smooth jewel or a made-made object.",
+    "Avoid adding shells, nests, dirt clumps, or any opening cavities.",
+    "Avoid visible text, seams that imply separate mechanical panels, or decorative markings."
+  ],
+  "faces": {
+    "minecraft:block/turtle_egg": {
+      "part": "cluster body",
+      "direction": "A compact set of rounded shell lobes fills the sprite area, with pale cream surfaces, soft olive shading around the lower edges, and scattered teal flecks across the shells. The model regions read as the individual egg bulges on the sides and top, each painted as a smooth curved shell surface rather than a full picture of the block."
+    },
+    "minecraft:block/turtle_egg_slightly_cracked": {
+      "part": "cluster body",
+      "direction": "The same rounded shell cluster is kept, but a few thin crack seams cut into the shells and slightly deepen the darker fissure marks. The regions still paint as the same shell lobes, now with light fracture stress concentrated on a few eggs."
+    },
+    "minecraft:block/turtle_egg_very_cracked": {
+      "part": "cluster body",
+      "direction": "The same egg cluster remains in place, but the crack network is heavier and more legible, with darker split lines and more broken-looking shell patches. Each region should still read as the same curved shell surfaces, only worn with pronounced cracking."
+    },
+    "minecraft:item/turtle_egg": {
+      "part": "inventory egg cluster",
+      "direction": "A single front-facing oval cluster with soft cream shells, olive shading, and mottled teal flecks, framed by a dark outline around the outside edge. It should read as the same fragile egg mass in miniature, with no extra background or support."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number of eggs is intentionally implied by the sprite layout rather than counted literally."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3b73252e0dac696a04f60ad4f9ec342f9e363ce212d991695b4e4b2333ef213e",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "97950a4f898df47a1a487f5c41181e38520e1ab711014634a4949f5c2bcbf4dc",
+      "identity": "b21937e2abf5d1e14a9bab187d897f7473dcbc939dc82ea1efb6fb7679098b0c",
+      "art_direction": "6cb2491b3912530568fa76ae172dcbf44382b6a09dafac8f9a4574df09d6dd75",
+      "preserve": "04bd4b096bd3e0189c0e2b10af860c655945d174d025fb7369906a22c47c6957",
+      "avoid": "30d240409dcb61a8a6efd10769ef330c8d6c7eaec03a329dbac823ad9eb3b30b",
+      "faces": "33e72b1532731eda31c938628fd7233b5363e4b76db354e9c0399cc9c19e497f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3cb93229710c9a3c905795099d4f6f95bdcb581d27dfc038867067253bb9ed4c"
+    }
+  }
+}

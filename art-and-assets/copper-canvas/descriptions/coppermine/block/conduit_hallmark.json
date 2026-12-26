@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:block/conduit_hallmark",
+  "name": "Conduit Hallmark",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "glass",
+    "copper"
+  ],
+  "identity": "A circular conduit hallmark medallion or badge with a square outer silhouette, centered on an axle-like core and a strong ringed insignia. It reads as a mechanical emblem rather than a full block, with the same face serving both north and south.",
+  "art_direction": {
+    "composition": "Build it as a flat, centered round plaque with a squared border, a dark ring, and a small bright core set into the middle. Keep the emblem-like symmetry and the layered rim-to-center structure, with only mild irregular wear on the metal edges.",
+    "palette": "Warm brass, pale alloy grey, deep blue-green shadow tones, and a vivid turquoise inner glow with small copper accents. Let the brightest notes sit in the central inset and the warmest metal around the outer rim.",
+    "details": "The sprite shows a circular rim enclosing a broad dark ring and a small luminous center, with the outer corners reading as squared metal framing around the round form. Paint the metal with crisp beveled edges and the inner inset as a smooth glossy plate or glassy element, not as an opening.",
+    "character": "Give it the feel of a polished clockwork seal, ceremonial but practical, like a machine mark used to certify or activate a conduit assembly. Keep the contrast bold and readable, with confident comic-like contouring and restrained wear.",
+    "surface_treatment": "Use hammered brass and alloy planes with sharp inked separations, plus a controlled turquoise highlight in the core to suggest energy or polished enamel.",
+    "silhouette": "Preserve the compact square footprint and the circular emblem centered inside it, so the object reads clearly at a glance."
+  },
+  "preserve": [
+    "Square 16x16 badge silhouette with a centered circular emblem.",
+    "Outer rim, inner dark ring, and bright central inset must stay in the same positions.",
+    "The same face is used for both north and south, with no extra openings or fittings added."
+  ],
+  "avoid": [
+    "Do not turn the center into a hole or socket.",
+    "Do not add knobs, screws, text, or new mechanical ports.",
+    "Do not break the symmetrical medallion layout."
+  ],
+  "faces": {
+    "coppermine:block/conduit_hallmark": {
+      "part": "north and south",
+      "direction": "The full north-facing badge face, including the outer square frame, circular brass rim, dark ring, and glowing central inset."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner bright region is intended as enamel, glass, or a lit inset; treat it as a glossy energy-filled center.",
+    "Exact material read of the dark ring is ambiguous, so paint it as darkened metal or enamelled alloy."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5bd9d6e99e577d19c8805a5f1edf29fc8b824c061ba32ffb91d31fbc4f28badf",
+    "suggested_materials": [
+      "enameled_brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "63449d8b904533155e80457b7d03e9448c1b1a75dfa06974bf9104deba700763",
+      "identity": "3a98a0cb62d7fd373b397a3ed2ab3cc40fe42f25bf878af58de992a1af59d580",
+      "art_direction": "2913d0fc21e72f1fd969b523c03f6062e44f1b6c20a16ef390b3211d3f6db5b1",
+      "preserve": "d43d8caf83818d225b6b3a083216f2f08a08c17cb7a70fb4408277fbab31bad8",
+      "avoid": "0250ef891c1ac2af0adbf90c4fee942e6b2f35ce84e144478b5601f8595924e8",
+      "faces": "b967b4138869e9dc677fd32206790d12cc1ecbbda412f57f12a251c649e46dcf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5239f8c5308e9e01c53b9bc0fdfc07130998d71c69e5d2c0c039c7b0018809b7"
+    }
+  }
+}

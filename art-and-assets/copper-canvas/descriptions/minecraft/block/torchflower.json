@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/torchflower",
+  "name": "Torchflower",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A torchflower: a small upright plant sprite with a single warm bloom on a thin stem and several dark green leaves spreading around the base. It reads as a delicate cut-out plant with transparent background and no pot or ground base.",
+  "art_direction": {
+    "composition": "Keep the tall flower spike centered with the blossom above the stem and the leaf cluster gathered low and asymmetrical. Preserve the compact silhouette, the simple plant cutout, and the clear empty space around it.",
+    "palette": "Use a saturated torch-like bloom in golden yellow, orange and coral over deep forest and teal greens below, with a few darker accent shadows. Keep the colors vivid but flatly lit, with gentle hand-painted variation rather than heavy contrast.",
+    "details": "Paint the flower as a narrow upright head made of stacked petal shapes, with a brighter top and warmer inner core. The stem should be slim and straight, and the leaves should be broad, angular and slightly uneven, with darker undersides and a few crisp overlaps.",
+    "character": "Fresh, ornamental and a little flame-like, as if the plant is glowing by color alone. It should feel graceful and cultivated rather than wild.",
+    "edge_treatment": "Keep the contour clean and readable against transparency, with subtle dark ink at overlaps and no background fill.",
+    "surface_treatment": "Use soft pixel-shaped gouache transitions inside each petal and leaf, leaving small quiet planes for clarity."
+  },
+  "preserve": [
+    "single upright torchflower plant",
+    "transparent background",
+    "central vertical flower spike",
+    "thin stem",
+    "lower cluster of leaves",
+    "overall small, slender silhouette"
+  ],
+  "avoid": [
+    "pot",
+    "soil patch",
+    "extra blossoms",
+    "visible insect damage",
+    "wide bouquet shape",
+    "any background scene"
+  ],
+  "faces": {
+    "minecraft:block/torchflower": {
+      "part": "entire plant sprite",
+      "direction": "A cut-out torchflower drawn as one small upright plant, with the golden-orange bloom stacked vertically above a slim stem and the green leaves clustered around the lower half. The sprite shows only the plant itself on transparency, with no container or terrain."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "305739f1ad3c92a52fedf759cf4c993fbcdf6aa0eefef6401440792c3816002b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "06f8b66156df7ba5a2fa6311fdb27e3f7912b839b80bd75d4fbf4fcf7e6bf9a6",
+      "art_direction": "a1b283d3bc37509bc0a7bcdf2004d8d0e745970d8996c801e7c4e106e444ee16",
+      "preserve": "a79eee2206342708a2251f3e15e29a218c692a069ced60f67a6d57991d8d7e9a",
+      "avoid": "0b67481ebbcf7363fcf6e0d8e4bb0fbdfe9774889a50c842e5e89d856e93e437",
+      "faces": "1a017e2b834aa0498e29b77e3f86236a366403e34e2d53c9501a125a067611ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

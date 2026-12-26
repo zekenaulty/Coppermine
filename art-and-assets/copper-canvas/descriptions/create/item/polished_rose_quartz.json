@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/polished_rose_quartz",
+  "name": "Polished Rose Quartz",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A polished rose quartz gem, cut as a chunky faceted crystal shard with an irregular rounded silhouette and no setting or handle.",
+  "art_direction": {
+    "composition": "Paint it as a single cut stone with broad, planar facets and a bright beveled highlight, keeping the compact gem silhouette and asymmetric face breaks. Let the center read as a pale milky core while the outer planes turn to saturated pink and plum shadows.",
+    "palette": "Soft blush, peach, rose pink, magenta, and deep wine-purple shadows, with a creamy near-white highlight on the brightest facet.",
+    "details": "Use crisp angular facet edges, small internal value shifts, and a few translucent-looking planes to suggest polished mineral depth. Keep the sprite clean and icon-like, with dark contour accents only where facets overlap or turn under.",
+    "character": "Elegant and slightly opulent, like a precious clockwork gemstone with a warm handmade sheen rather than a glassy sparkle.",
+    "lighting": "Place the brightest cream highlight on the upper broad facet and keep the deepest plum tones tucked into the lower and inner planes.",
+    "finish": "Balance glossy polish with soft mineral body so it feels cut and refined, not metallic or wet."
+  },
+  "preserve": [
+    "Single polished quartz gem with no visible mounting, ring, clasp, or secondary parts.",
+    "Irregular faceted silhouette with a broad top mass, a narrower lower body, and uneven corners.",
+    "Clear separation between pale highlight planes and deeper pink-purple shadow planes."
+  ],
+  "avoid": [
+    "Do not add cracks, settings, metal prongs, or any decorative engraving.",
+    "Do not make it transparent like glass or crystalline like a geode cluster; keep it as a solid polished gem."
+  ],
+  "faces": {
+    "create:item/polished_rose_quartz": {
+      "part": "inventory icon",
+      "direction": "A single faceted rose quartz shard filling the icon, with a pale creamy top facet, pink side planes, and a deep plum lower recess. The sprite shows a polished mineral body with no opening, fire, or glass-like cutout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f1653d40380ab0d5f995b2debc621ff154728fc8ac7d88dcfe07cbf5d1a15cb2",
+    "suggested_materials": [
+      "rose_quartz"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "e6624c4346392de8d95af151154edb8c9d5cb4d01410c3c92c5cb7e36a9d36cb",
+      "art_direction": "59a48fbad9c53d0332e6d94701f63bfbab7749437a961348cd31100edc31c43c",
+      "preserve": "357473c269f2fae1c750d8accd8848c4b9da55307d76235de52e5f388c8a79c8",
+      "avoid": "ef3ad50142e756e5a46baa16cc12408a6bd9b30afa45eb340291f953367eeb9c",
+      "faces": "332c3d90226148fa6362e7842ff825980cec26d436a00c8d920147ca76a41bb3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

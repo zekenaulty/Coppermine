@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_19",
+  "name": "Clock 19",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "brass"
+  ],
+  "identity": "A round pocket clock with a golden bezel and a dark center face, shown front-on as a single inventory icon. The silhouette is a near-circle with a small brown fitting at the bottom, and the face reads as an old mechanical timepiece rather than a flat disc.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular watch-like object with a thick warm metal rim, a darker inset dial, and a small bottom attachment that anchors the shape. Keep the icon centered and clearly readable at small scale, with no added hands or markings beyond the original layout suggests.",
+    "palette": "Bright honey gold with amber shadows, a small area of deep blue-black in the dial, and a compact grey-metal accent for the hinge or stem. Use luminous metal highlights and a few darker edge shadows to keep the round form crisp.",
+    "details": "The outer ring is broad and gilded, with darker brown-gold shading around the lower edge and a small protruding tab at the bottom. Inside, the dial is mostly dark with blocky lighter patches and a blue-toned sector on the right, all kept abstract and mechanical rather than literal.",
+    "character": "A sturdy, ornate clockwork trinket with a slightly antique, hand-polished feel. It should look dependable and valuable, with a bold graphic read more than a delicate watch face.",
+    "lighting": "Keep the illumination even and icon-like, with only small local highlights on the rim and no glow or reflection spill.",
+    "shape": "Preserve the circular silhouette and the tiny bottom fitting so the item is still instantly recognisable as a clock icon."
+  },
+  "preserve": [
+    "Round clock silhouette.",
+    "Thick golden outer rim.",
+    "Dark central face with contrasting lighter blocks.",
+    "Small bottom fitting/attachment.",
+    "Front-on inventory icon orientation."
+  ],
+  "avoid": [
+    "A literal full clock face with readable numbers.",
+    "Needle-thin hands or extra ornaments not present in the sprite.",
+    "Background scenery or any perspective tilt."
+  ],
+  "faces": {
+    "minecraft:item/clock_19": {
+      "part": "inventory icon",
+      "direction": "A round gold-rimmed clock with a thick warm metal bezel, a dark inset face, a blue-toned section on the right, and a small brown bottom fitting. The sprite reads as a compact mechanical timepiece with no readable numerals, only blocky shaded dial shapes."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The central markings may represent stylised clock hands or shaded mechanism parts rather than a literal dial layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a8785f87636d4c37988dfb79611906d90144e94e24fe9909bc41c881a7879ede",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "43d13a9a6b482e9078868c264c36c035e81babfc2c5142a7013721fac4e17b81",
+      "identity": "29d6546c7ddb7bf429451a07e5a53250dca55f7cc19c7991d5beab19d45b3e11",
+      "art_direction": "660f0d34211a3cd2fb0b832fb986819eda8bc79345b7ed42f7ae8a2d33f36c94",
+      "preserve": "88aa7cf2416e3549daecc1f295e3aa1247ee124e2a959a8edf4fcd9486b843e0",
+      "avoid": "525173389c57b5eae7b44ad25e983fde4e676b1faad174afb9527c51cc41621f",
+      "faces": "a66b98b280e7c6294150b009ac7c6aa10986d948305cd48fa892295193969781",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bb65658e54b806e3160ca3038405b55d38757afd7a358f76275234b0c9178e9d"
+    }
+  }
+}

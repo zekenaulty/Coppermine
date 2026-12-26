@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/valve_open",
+  "name": "Valve Open",
+  "family": "machinery.create",
+  "materials": [
+    "fired_clay",
+    "organic",
+    "redstone"
+  ],
+  "identity": "A compact square valve assembly with a cream body, a central brown hub, and a green horizontal band through the middle. It reads as an open Create valve face with the same centered silhouette on all drawn regions.",
+  "art_direction": {
+    "composition": "Keep the sprite as a flat, centered machine plate with a pale body, a narrow dark vertical slot through the middle, and a bright green crosswise band across the centre. The open state should still feel like a mechanical face rather than a window or emblem.",
+    "palette": "Cream and warm tan for the body, deep brown-red for the central slot, and saturated machine green for the lateral band. Use gentle shading and a few darker contact shapes to suggest fitted parts.",
+    "details": "Paint the body as a smooth square plate with slightly softened corners and a small central hub. The middle band should be clean and level, with the vertical dark opening interrupting it at the center.",
+    "character": "Neat, utilitarian, and faintly industrial, with a tidy open state that suggests a working flow path. The finish should feel hand-built but precise, with modest wear only at the busiest edges.",
+    "surface": "Use broad, even planes and only a few compact shadow shapes so the face reads clearly at small size.",
+    "state": "Make the open state legible through the dark central slit and the uninterrupted green bar, without adding extra valves or pipes."
+  },
+  "preserve": [
+    "Square centered valve face with a compact silhouette.",
+    "Cream outer body with a narrow dark vertical opening/slot through the middle.",
+    "Green horizontal band crossing the centre from left to right.",
+    "Same overall layout on the atlas region for north/south and up/down faces."
+  ],
+  "avoid": [
+    "Do not add side pipes, bolts, dials, handles, or extra openings.",
+    "Do not turn the center into a window, gauge, or crosshair emblem.",
+    "Do not introduce perspective, background, or text."
+  ],
+  "faces": {
+    "create:block/valve_open": {
+      "part": "valve center plate",
+      "direction": "A pale square plate fills the atlas region, with a small brown central hub and a dark vertical slit running through the middle. A bright green horizontal bar crosses the center, while the corners and margins stay cream and clean."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original reads as an open valve face rather than a fully dimensional block, so the exact 3D depth cues should stay minimal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36d8d57fc5ea58c9cfc61f52b49b851ab39f67a8305218a0be608547a126e484",
+    "suggested_materials": [
+      "brass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "d1d204922a316e95d1266e96f5adaa6e1864656be67e2c73cad3905335cf24c0",
+      "identity": "f46c5a703afc51f0ef724f8354dc4b0a3d26bd44f5ce8b28f543f25604ddaea1",
+      "art_direction": "e53ae0c0d0e733ef1ce099ec2f9bf630cf56d37ae5ddf7a33990860c51b08ce2",
+      "preserve": "ac68a5322446d6da58ff2fe6525805fea4549a7d103c6cc0fa2213970a2a94d5",
+      "avoid": "eeef48938da269ce266c04d28d18295fc2296aeec0f9f53ae249b643cece68f6",
+      "faces": "e82d0c41baf75e435bc1c378b679a58c6de9e686b782ff9b18afb821985feb71",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ed02dc7812b676e3bd82099d57e412c31a0523c87140a829baa2c384c7c46b18"
+    }
+  }
+}

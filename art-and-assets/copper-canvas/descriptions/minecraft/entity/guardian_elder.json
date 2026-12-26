@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/guardian_elder",
+  "name": "Guardian Elder",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "stone",
+    "iron"
+  ],
+  "identity": "An elder guardian skin: a blocky fish body with a single pale eye, a broad head, three long tail sections, and a crown of dark spines around the back and top. The silhouette must stay squat and angular, with the eye fixed on the front side and the spine ring and tail pieces in their original positions.",
+  "art_direction": {
+    "composition": "Paint it as a stern, ancient deep-sea creature with mottled stone-grey flesh, darker slate-blue spine ridges, and a lighter underside. Keep the forms chunky and readable, with bold shadow planes and a few quiet pale panels to suggest age and pressure-weathered bulk.",
+    "palette": "Use muted sea-stone greys, cold blue-grey shadows, and small pale cream highlights around the eye and belly. Let the spines read as darker, bruised metal-toned ridges against the softer body tones.",
+    "details": "Give the head weathered, layered planes with slightly roughened edges and age spots, while the eye stays bright and glassy as a fixed focal point. The tail sections should taper in stepped segments, and the spines should feel like hard, armored fins with darker bases and lighter worn tips.",
+    "character": "Ancient, severe, and deep-oceaned, like a relic predator that has outlived the reef around it. It should feel heavy and watchful rather than fast.",
+    "surface_treatment": "Use broad, hand-painted shading and small color shifts across the head plates so the body feels mineral and old, not slick or rubbery.",
+    "spines": "Make the spike ring look like a rigid crown of dark blue-grey blades, each one distinct but unified by the same hard material and worn edges.",
+    "eye": "Keep the eye very pale and luminous against the body, with a crisp dark rim so it reads clearly at a glance."
+  },
+  "preserve": [
+    "Broad head mass with the eye in its original front placement.",
+    "A ring of long spines around the body, staying in the same positions and count.",
+    "Three tail sections extending behind the body in the same stepped arrangement.",
+    "Creature remains a guardian elder and keeps its blocky aquatic silhouette."
+  ],
+  "avoid": [
+    "Adding fins, fins rays, mouths, teeth, or extra openings not present in the sprite.",
+    "Turning the spines into soft flesh or translucent glass.",
+    "Changing the eye’s placement or making the body symmetrical when the original is not."
+  ],
+  "faces": {
+    "minecraft:entity/guardian_elder": {
+      "part": "head front and upper body",
+      "direction": "A broad pale grey-green head block with layered stone-like plates, a slightly darker brow, and the bright eye set high on the front face. The surface shows worn mineral shading and a few darker seams, with the body mass continuing into the tail root below. By part: head: The head is the main front mass, painted as broad pale grey-green armor-like flesh with aged seams and a bright eye fixed near the front. It should feel heavy, ancient, and slightly mineral in texture; spike0 + spike1 + spike10 + spike11 + spike2 + spike3 + spike4 + spike5 + spike6 + spike7 + spike8 + spike9: These are the many spine pieces, painted as hard dark blue-grey blades and ridges with deeper shadow in their bases. They should read as a continuous crown of armored spikes around the back and top; eye: The eye is a single bright pale orb-like face detail, white-cream with a clean darker ring. It should be the sharpest focal point on the skin; tail0: This is the rear-most tail block, painted in pale grey and soft beige with a compact blunt end and slightly darker joints. It should complete the back of the creature with a sturdy, heavy finish; tail2 2: This narrow tail-side piece is a slim connecting strip with darker brown-grey shadow and a small amount of pale highlight. It should read as a side edge of the tail, not a separate fin; head 2 + head 3: This paired head-side area shows the body’s side planes, with mottled pale grey plates and stronger shadow at the edges. It should broaden the head’s mass and keep the fish’s profile readable; tail2: This tail segment is painted as a short pale grey connecting block with muted highlights and darker seams. It should visually bridge the larger tail sections without adding new structure; head 4 + head 5: This paired lower head/body section carries the lighter underside and side shading, staying mostly pale grey with gentle beige tones. It should suggest the belly curve and the body’s lower volume; tail1: This tail section is another sturdy pale grey block with blocky shading and a slightly darker edge to one side. It should keep the tail segmented and weighty all the way back."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite reads as mostly pale grey with some blue-grey spine accents; the exact hue balance between skin and stone-like panels is subtle.",
+    "Some lower-body and tail face details are compressed by the atlas layout, so their exact contour emphasis may need a light readback during painting."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d83091ddd668434f1ad448b567009b9172b53efa7f34c9d0ab846293ea8d9276",
+    "suggested_materials": [
+      "brineglass"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "ae2ceabfb3dff433b5591a477ae5b50e92b26b116904718b00d5477ea4044583",
+      "identity": "b4bee1768edfa449c1d362d8c39950342d13ebc0e8c8eedb753d43082bbd490d",
+      "art_direction": "8df6a3dcc7d3a52059f28c4436e4b3dd84c1b56de13057cf1acb8644c85c9245",
+      "preserve": "a30b4b3f5205b40f9b96fc783369a1a50a506d197aa4fdd22f578c11e939ebfd",
+      "avoid": "60d1c03fb2c7ba56a93d576e08d1954240f0e3fae765ea2fc54989396ab269c7",
+      "faces": "2aac0bf3c423fc2b7933d4b506eb3bdd851fca2085e396167a5c5bd1e9e4c2d3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7c98224bf4d13bca734d88d1aad63f49393038ea9db8eedd0adcff4d3ab2a24b"
+    }
+  }
+}

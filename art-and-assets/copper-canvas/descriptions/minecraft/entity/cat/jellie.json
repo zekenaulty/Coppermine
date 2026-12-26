@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/cat/jellie",
+  "name": "Jellie",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "Jellie, the Minecraft cat, shown as an unfolded feline skin with the head, body, four legs and two tail segments laid out separately; the face and front of the head sit on the main head box, with the muzzle/snout area on the smaller head piece and the ears and top/head sides on the remaining head pieces. The head has the cat’s forward-facing eyes and nose placement, the body is a compact torso, the legs are slender vertical limbs, and the tail is split into two narrow stacked segments so the cat reads as a curled-tailed domestic cat.",
+  "art_direction": {
+    "composition": "A small, tidy cat skin with blocky but rounded feline forms, using broad cool grey patches, white areas and a few soft pink accents for the nose and inner ear. The painting should keep the coat pattern crisp and readable, with gentle form shading and clean separations between head, body, legs and tail segments.",
+    "palette": "Charcoal grey, pale silver-grey and clean white, with tiny touches of pink on the nose/inner ear and restrained dark grey contouring.",
+    "details": "Keep the cat’s recognisable face placement, the long slender legs, and the two-part tail silhouette exactly where they are. The coat pattern is patchy rather than striped, with a dark back and head, lighter chest and limbs, and pale face accents.",
+    "character": "A neat, domestic, slightly aloof cat with a soft but graphic coat pattern and a calm, compact silhouette.",
+    "texture_style": "Paint the fur as smooth plush coat masses rather than individual hairs, with only a few subtle fur strokes at edges and overlaps.",
+    "readability": "Preserve the high contrast between dark body patches and light legs so the cat remains instantly legible at game distance."
+  },
+  "preserve": [
+    "Head and muzzle placement on the unfolded skin",
+    "Four separate legs with slim proportions",
+    "Two tail segments arranged as narrow vertical pieces",
+    "Dark grey coat on the head and torso with lighter face/chest/leg areas",
+    "Small pink nose and inner-ear accents",
+    "No added clothing, collars, harnesses or extra markings"
+  ],
+  "avoid": [
+    "Adding stripes, spots or tabby banding not present in the sprite",
+    "Changing the cat into a different breed or species",
+    "Thickening the legs into a heavy-bodied animal",
+    "Adding fur accessories, tags, bells or other hardware"
+  ],
+  "faces": {
+    "minecraft:entity/cat/jellie": {
+      "part": "head",
+      "direction": "A blocky cat head with dark grey crown and cheeks, lighter silver-grey face areas, and the cat’s facial features arranged for a forward-looking domestic cat. By part: head: The cat’s main head, dark grey over the crown and cheeks with silver-grey facial planes and the forward-facing expression kept clear. The head's front square holds the whole face; its two sides, its back and its top are plain fur with no ear, eye or second face on them, because the ears are their own small boxes; body: The torso, a compact dark grey body with lighter grey shading along the sides and underside; left front leg + right front leg: The two front legs, slender pale limbs with soft grey shading and no extra adornment; head 3: A narrow side-head strip, dark charcoal and used to continue the cat’s head silhouette cleanly; head 4: The second narrow side-head strip, slightly lighter grey, matching the head’s side contour; left hind leg + right hind leg: The two hind legs, slim rear limbs with darker upper shading and lighter lower sections; tail1: The first tail segment, a narrow dark tail strip with subtle grey variation; tail2: The second tail segment, a matching narrow tail strip with a pale highlight; head 2: The muzzle/front-face piece, mostly white with pale grey and a small pink nose detail.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact internal pixel pattern of the face and ear highlights is partially obscured in the source image, so keep those accents conservative and cat-like."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4e9fb2b0a21f8485eccea792f856075b872c769d1a58069d854c292c8b35a036",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "886e21a8fe504062c890593dfb532df61072db8ecb3501c5f2f9266b0c27f84d",
+      "art_direction": "2e443ffc05ccdec9d9f5817d924c0985339b091497a3ba07d01533929d02a38d",
+      "preserve": "cd9f92e0c62e6517679eaed394ecc7acb9031304956a8b301045630affbad951",
+      "avoid": "b8a5a0b5dde402e303da95d54a767082e2feab39525e94257fb454ded764213d",
+      "faces": "91b1610483c4d38958f0eb76316bd25e0460b8c178404e655ef58d9b95f3b3cb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e01b09f7814a0aeffa7d772648cb079a3782b5b798f3eee2b3a5e2b814b25bc4"
+    }
+  }
+}

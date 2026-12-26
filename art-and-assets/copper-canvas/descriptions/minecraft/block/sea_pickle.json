@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/sea_pickle",
+  "name": "Sea Pickle",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small clustered sea pickle with a squat cylindrical body and several short upright nubs, read as a tiny living growth rather than a container or tool. The block texture separates the mound from its little protruding tips, and the item icon shows a single simplified pickle silhouette with one pale highlight stub.",
+  "art_direction": {
+    "composition": "Paint the block as a compact dark olive-green succulent cluster with rounded faceted lobes and a few lighter top tips, keeping the silhouette chunky and vertical. The item icon should be a simplified cut-out of the same pickle form, centered and plain, with just enough shading to read as a living plant object.",
+    "palette": "Deep olive and moss greens with muted yellow-green highlights and a very small cool pale tint on the brightest tips. Keep the tones earthy and damp, with darker seams between lobes and soft lighter caps.",
+    "details": "Use irregular blotchy shading to suggest fleshy segments and subtle moisture, but keep the surface smooth and simple rather than hairy or spined. The top regions are the brightest, while the lower body stays darker and more compressed.",
+    "character": "A humble marshy little growth, soft, damp, and slightly lantern-lit in its yellow-green glow without becoming luminous.",
+    "block_texture": "Make the upright nubs clearly separate from the main body by value and edge shape, so the cluster reads at a glance from any side.",
+    "item_icon": "Keep the item sprite minimal and iconic, with the pickle mass filling most of the shape and only a tiny pale accent near the top."
+  },
+  "preserve": [
+    "Small clustered sea pickle form.",
+    "Upright protruding nubs on the block texture.",
+    "Compact silhouette with no added openings, hardware, or decorative markings."
+  ],
+  "avoid": [
+    "Hard mineral surfaces or leaf veins that would make it read as stone or foliage canopy.",
+    "Any extra stems, roots, or base platform beyond the original compact growth."
+  ],
+  "faces": {
+    "minecraft:block/sea_pickle": {
+      "part": "main cluster body and small upright tips",
+      "direction": "A compact olive-green mound with blocky lobes, darker between the segments and lighter on the raised tips. The atlas regions should read as the pickle’s rounded side masses and top caps, not as separate objects, with no openings or fire."
+    },
+    "minecraft:item/sea_pickle": {
+      "part": "inventory icon silhouette",
+      "direction": "A single centered pickle shape with a dark olive body and one pale yellow-green highlight near the top edge. It should feel like a tiny cut-out specimen of the living cluster, with no transparent parts or extra features."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "96c4ad29e5234e66817c60267fb6c5c9aed83fad48d8d23f79e443077fa2599d",
+    "suggested_materials": [
+      "succulent_flesh"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "3f24ccc9e1d783f569de4bc829015d8bf057c30e35637d2053b62aba64be3ccb",
+      "art_direction": "424f55d4232e38c2c9826193efdae19cce62af7c1c04ccbddfb08831d933322a",
+      "preserve": "4f792d5e8c310d59e5b4f75b3b3cdbdef25097ebf89eb590a51783d3ef284ec2",
+      "avoid": "84b83358f59e1544f64438ff1cad01b19815e89c9fe1c2dd2cac8a61b971a889",
+      "faces": "42de99252e86ae79aa284a9499448b98f650d6e70314ed40dbcc47992aedcb98",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

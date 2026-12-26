@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_32",
+  "name": "Clock 32",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "crystal"
+  ],
+  "identity": "A round pocket clock with a bright gold rim, dark face, pale central spindle and a blue-gold moving sector in the lower half. It reads as a compact inventory icon with no frame or extra fittings beyond the circular case and hands area.",
+  "art_direction": {
+    "composition": "Front-on circular medallion, centered in the square sprite, with a thick gold outer ring, a dark inner dial, and a small highlighted mechanism at the centre. The lower portion carries the animated reading segment as a bold wedge shape, while the rest stays clear and simple for legibility.",
+    "palette": "Rich buttery gold against deep charcoal and muted blue, with small pale highlights and a little warm amber shading in the ring. Keep the face lively but restrained, using strong contrast and only a few accent hues.",
+    "details": "Paint the rim as polished gold with chunky faceted highlights and darker protected corners. The dial should be nearly black and smooth, with a small pale spindle and a clean blue-gold sector that suggests the clock’s state without adding numbers or markings.",
+    "character": "Precise and jewel-like, as if a brass instrument made for a clockwork world. It should feel slightly antique, dependable, and clearly mechanical rather than magical.",
+    "icon_read": "Preserve the simple circular silhouette and the obvious moving-state wedge so the item is instantly recognisable in inventory.",
+    "surface_style": "Use bold comic contours and flat hand-painted shading, with only a few soft transitions inside the gold and dial."
+  },
+  "preserve": [
+    "Circular clock silhouette with a thick outer rim.",
+    "Dark central face with a small pale spindle at the centre.",
+    "Blue-gold lower sector that indicates the clock state.",
+    "Single front-facing inventory icon with no extra parts, labels or holes."
+  ],
+  "avoid": [
+    "Numbers, hands that reach the edge, or any text on the dial.",
+    "Adding a casing, chain, loop, or other wearable hardware.",
+    "Perspective tilt, background scene, or glow halo outside the object."
+  ],
+  "faces": {
+    "minecraft:item/clock_32": {
+      "part": "entire clock icon",
+      "direction": "A round gold-cased clock seen front-on, with a thick golden bezel around a dark dial and a small pale centre point. The lower portion contains the blue-and-gold indicator wedge, while the upper field stays mostly dark and open for readability."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the moving sector should be read as a hand assembly or a rotating internal indicator; keep the shape clear but do not overcomplicate it."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0fb8f889083799ddb8c1732fb9f0e4e92e6eddddbe1a1314fa85044b7c74093f",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2da0ad0656f50fe0ab47a7efc2e47bc9d17a286ee4b18a7ea90b6e9da9e881c3",
+      "identity": "41b0aa9e20709bdfea2937e82344973062c0530b04a8bf70ccebccded337e03c",
+      "art_direction": "aab7f799c1fb4c5bd3ad8ba66fa0c92c996b330eaa9d39b9f2210613d0fece16",
+      "preserve": "3cc785c25c27a3731a6cc2e52eae79331333c6d153bdd060ae4593314217c21a",
+      "avoid": "f47257dcad13d6b1c76147e98024b12b10b37ecd79f766c278fa50b910643693",
+      "faces": "395677ebbb6ec1831cc3311fcebc28637327748557d5d747ec09c7aa548ef131",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cfae88e4fd76d2778f5c7bf10cf8c41d27e4d228f8a58baaf156b9b44244fc5e"
+    }
+  }
+}

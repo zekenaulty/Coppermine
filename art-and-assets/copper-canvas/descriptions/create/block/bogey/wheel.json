@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/bogey/wheel",
+  "name": "Wheel",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "brass"
+  ],
+  "identity": "A single spoked bogey wheel with a dark metal rim, a brown inner hub, and a central axle/fixture seen as a separate vertical assembly. The wheel reads as a mechanical carriage wheel rather than a simple disc, with the hub centered and the surrounding rim kept round and compact.",
+  "art_direction": {
+    "composition": "Paint the wheel as a flat, front-facing circular assembly with a broad iron rim enclosing a darker inner ring and a warm brown hub plate at the center. Keep the separated axle/fitting pieces as distinct regions around and below the wheel, with crisp overlap shadows and no added geometry beyond the original silhouette.",
+    "palette": "Muted graphite and charcoal metals with a warm brown hub, pale worn highlights, and a small brass accent for the axle detail. Use subdued greys overall, with the hub as the only noticeable warm note.",
+    "details": "The rim should feel thick, engineered, and slightly worn at the edges, while the inner structure stays simple and readable at a glance. Use angular shaded facets and small highlight chips to suggest forged metal without making the wheel look solid or heavy-blocky.",
+    "character": "Robust, utilitarian, and clockwork-built, like a frontier rail component made for endurance rather than ornament. The finish should be practical and slightly scuffed, with clean industrial clarity.",
+    "wear": "Add subtle edge wear and brighter contact polish on the outer rim and the axle-facing parts, but keep the face orderly and not rusty.",
+    "hub": "Make the center hub read as a separate wooden or composite insert with two small pale fasteners, clearly distinct from the metal ring."
+  },
+  "preserve": [
+    "Round wheel silhouette with a dark outer rim and centered hub.",
+    "Separate vertical axle/fixture assembly beneath and beside the wheel as shown by the atlas regions.",
+    "Clear front-facing, orthographic readability with no perspective tilt.",
+    "No extra openings, spokes, or fittings beyond the original sprite's visible parts."
+  ],
+  "avoid": [
+    "Do not turn the wheel into a full cart, gear, or pulley system.",
+    "Do not add decorative emblems, text, or extra holes in the rim.",
+    "Do not merge the axle assembly into the wheel body."
+  ],
+  "faces": {
+    "create:block/bogey/wheel": {
+      "part": "up, down",
+      "direction": "The wheel's circular cap regions are the flat end surfaces of the assembly, painted as dark metal faces with a centered hub area and small worn highlights."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central hub is intended as wood, leather, or painted composite; keep it warm and distinct but not overly specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aef34a8bb6e00600d654a5048fa976585c048bf2fe095c4559749dd6ab5b76b9",
+    "suggested_materials": [
+      "rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "7af97deabd1b5ba2fede7643e9d69ab6815ddb13289f26f6c607cf97a0116fad",
+      "identity": "eb34089859317a6fed5a7edac9efabba18d8a706df0aa609cd4ff6e28eeda412",
+      "art_direction": "fdcc06060c4aba79edce1c1dabb9ab5bbff587016daa8907d72dadafd5a5b0ae",
+      "preserve": "5d52bd146aa3a79645647822898c4ccf4d16f966d9936a1527bd4e1139d5e6c3",
+      "avoid": "ec6473e966eca66fd5101003cce4f5db859d9e194c040dd7f5ee31b259517e7b",
+      "faces": "6ad2896dd0b636ee6afd7d408c25a9592b84f9e71e8034c222831e54c1135f0b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "374d751d5143f7f491e20529e38743b610aca2db857bc24dbc872b6895260baa"
+    }
+  }
+}

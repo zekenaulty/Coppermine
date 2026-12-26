@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/iron_golem/iron_golem_crackiness_medium",
+  "name": "Iron Golem Crackiness Medium",
+  "family": "effects.overlay",
+  "materials": [
+    "iron",
+    "stone_brick",
+    "copper"
+  ],
+  "identity": "Medium crackiness overlay for an iron golem, made of scattered fracture marks that sit on top of the golem’s body, head, arms and legs. The silhouette stays empty except for the crack network, which reads as a damage state rather than a full body texture.",
+  "art_direction": {
+    "composition": "A sparse, broken overlay of jagged crack lines and tiny chipped flecks, arranged in separated clusters with plenty of empty space between them. The marks are strongest along seams and broad planes, with a few longer vertical runs and short branching scratches.",
+    "palette": "Mostly dark graphite and warm rust-brown crack lines with small pale grey chips, all kept low-coverage against transparent pixels. The feel should be utilitarian and weathered, with only faint metallic warmth and no glow.",
+    "details": "Use angular, hand-inked fracture strokes of varying thickness, with a few clustered breaks that suggest deeper stress points in the metal and stone surfaces beneath. Keep the marks readable at a glance as a medium damage stage, denser than light crackiness but far from a shattered finish.",
+    "character": "Severe but still serviceable, like a clockwork guardian taking hard use and surviving it. The cracks should feel mechanical and weight-bearing, not organic or decorative.",
+    "readability": "Preserve the sparse layout and the distinct clusters so the overlay still reads clearly as a medium crack stage in-game.",
+    "edge_treatment": "Let a few fractures taper into fine broken strokes, with tiny isolated chips at the ends rather than broad blotches."
+  },
+  "preserve": [
+    "Transparent background outside the crack marks",
+    "Separated crack clusters rather than a full-fill pattern",
+    "Damage marks positioned to align with the golem’s body, head, arms and legs",
+    "Jagged, branched fracture geometry",
+    "The overall medium-crack density and readability"
+  ],
+  "avoid": [
+    "Adding any solid body parts, armour plates or new mechanical fittings",
+    "Turning the cracks into slime, vines, soot or scorch marks",
+    "Filling the whole square with texture",
+    "Adding symbols, runes or patterned ornament"
+  ],
+  "faces": {
+    "minecraft:entity/iron_golem/iron_golem_crackiness_medium": {
+      "part": "head crack overlay",
+      "direction": "Scattered fracture lines and small chips across the head regions, with a few short vertical and branching breaks and a denser cluster near the upper center. The marks are thin, broken and dark, leaving most of the head area transparent. By part: head: The head is a damage layer of fine iron fracture lines and tiny chips, concentrated in scattered clusters and leaving most pixels empty; right leg: The right leg is a crack band with vertical stress splits, rust-brown flecks and sparse dark seams; left leg: The left leg is a second crack band, slightly more spread out, with angled breaks and small chipped specks; right arm: The right arm is a slender crack overlay with broken lines and a few pale chips along the arm’s length; body: The body is the main fracture field, with the densest branching cracks and the largest cluster of chips; left arm: The left arm is a lighter crack strip with thin jagged slashes and isolated dark marks; body 2: The body 2 piece is a compact joint or lower-body fracture patch, tighter and darker than the main torso cracks.",
+      "keep_original": "Kept as the game's cracks (Dec 25): the cracks are lines one texel wide over a 128-pixel overlay, and all three paintings came back as pink and white speckles (48-68% guide magenta refilled), not dark cracks. The game's dark cracks over the painted golem read correctly."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e16415825a16abf25f7fb812eb0c1f0445dafa1fdee46fce549fc40ff22ee02b",
+    "suggested_materials": [
+      "oxidized_iron"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "1e94637950790ef3ea8737888c800a3f73db203ce0b9b1ef06e1ba0732682571",
+      "identity": "e422fe629b6276da9888326f2545cbea405e31e9ed28924e8f5cd517563f0ef3",
+      "art_direction": "04d5bef2796371b1db1cbcd8251949dd858073fd9e8bc23df0f054530affeb24",
+      "preserve": "fc2341cb8a859d2447efac9405c863d1e220bd9b22e73dad5af32fa3a74ccc47",
+      "avoid": "f3bfba066d33eae19b036ad6a76031afafe34fa05dba64290896802906973124",
+      "faces": "0914ca66074a692b2130088a8aa7bd1b04fab14e5cbe83d612fa9b317b8a75e0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

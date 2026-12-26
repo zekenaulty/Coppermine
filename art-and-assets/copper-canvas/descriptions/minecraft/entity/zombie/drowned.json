@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/zombie/drowned",
+  "name": "Drowned",
+  "family": "creatures.monsters",
+  "materials": [
+    "zombie_flesh"
+  ],
+  "identity": "A drowned zombie skin: a soaked undead humanoid with a blocky head, torso, arms, and legs, seen in the standard Minecraft unfolded layout. The head stays top-left, body center-left, right arm upper-right, left arm lower-right, with the legs in the left column and lower-left positions.",
+  "art_direction": {
+    "composition": "Paint it as a waterlogged undead body with dark sea-green flesh, the torso slightly lighter and more layered than the limbs. Keep the creature’s simple, readable silhouette and the sense of damp decay without adding extra gear or props.",
+    "palette": "Deep teal-green base with muted sea-green midtones and a few pale cyan glints, all low-saturation and murky like cold water over bruised skin.",
+    "details": "The head face is mostly dark green flesh with brighter cyan patches where the drowned’s facial features and wet highlights read. The body and limbs are plain, mottled, and submerged-looking, with subtle pixel clusters and a few lighter streaks rather than hard markings.",
+    "character": "Cold, drowned, and ancient, with a faint underwater sheen and a slack undead stillness.",
+    "surface": "Use soft mottling, watery stains, and sparse luminous flecks to suggest saturation and decay.",
+    "readability": "Keep the face and body separation clear at Minecraft distance, with the head more articulated than the limbs."
+  },
+  "preserve": [
+    "Unfolded zombie-style humanoid skin with separate head, body, arms, and legs.",
+    "Standard layout and part placement for a drowned zombie skin.",
+    "No added clothing, tools, armor, or accessory parts.",
+    "The head, body, arms, and legs all remain fully painted."
+  ],
+  "avoid": [
+    "Dry skin tones or warm colors.",
+    "Gore, exposed flesh, or torn-open wounds.",
+    "Any extra equipment, straps, or decorative markings not present in the skin."
+  ],
+  "faces": {
+    "minecraft:entity/zombie/drowned": {
+      "part": "head",
+      "direction": "A dark sea-green head with a brighter cyan-tinted face area and damp highlights, showing the drowned’s face placement without added accessories. By part: head: Head: a drowned face and skull-cap in dark teal-green flesh with a pale cyan facial glow and wet, mottled shading; right leg: Right leg: a slim undead leg in near-solid dark green with only tiny sea-bright flecks and soft shading; body: Body: a blocky torso in slightly lighter layered teal-green, mottled like submerged flesh with no clothing; right arm: Right arm: a plain dark green arm with faint watery highlights and minimal patterning; left leg: Left leg: a matching dark green leg with subtle cyan speckling and a drowned, waterlogged finish; left arm: Left arm: a dark green arm with a few pale blue-green glints, kept simple and fully opaque."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very minimal, so the facial detail should stay abstract and pixel-sparse."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36428db35ec8c696d74d9ec94310a0490cc7414b302009c1027865963e865d73",
+    "suggested_materials": [
+      "wet_organic"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "aafd8b18fc9abb5dff78afdce18061c81702465e093f42cbadfe52149868a12f",
+      "identity": "15c8f053be9b5e024b8fccce8db250b9974a20b52f3796c5fa2f53a4f3d4a4de",
+      "art_direction": "1b203e7405a3fd92d51867f51577dac3d692dfd132d665d206a4155b8feb9dae",
+      "preserve": "9d735ffb045268a0f9a09025fb63f02866b803ed98828a7c845bb9661aae0d9d",
+      "avoid": "283ba32d341aad0d64460eab4add86d9054dd3ac3231f2f1eee4386e2e1114b2",
+      "faces": "e79deceae5d4c59b0fe5113c78a546c0ff6b515a8693459256e4840434e7ece3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cdaac1376da32bb5df1ef2067875011374d627f9be2f41a0a852e8337b65231a"
+    }
+  }
+}

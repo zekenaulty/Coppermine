@@ -1,0 +1,5 @@
+{
+  "id": "creatures.monsters",
+  "kind": "guided",
+  "text": "Hostile creatures as an unfolded creature skin: each rectangle is one face of the model's head, body, arms or legs, painted as that side of the creature like a plate in an illustrated bestiary, eerie and readable at a distance but never gory, with a hand-painted finish and form shading on each face. Neighbouring faces of one part meet with matching colour and pattern, and the eyes and face keep the game's placement and expression. A layer (an overlay of clothes, vines or glowing eyes) holds only its own pieces and leaves every other pixel empty."
+}

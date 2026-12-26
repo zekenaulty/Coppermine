@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/bamboo_block",
+  "name": "Block of Bamboo",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A bamboo stalk block: a vertical green culm with long segmented internodes and node bands, meant to read as the sides of bamboo and its cut top when placed in the world.",
+  "art_direction": {
+    "composition": "Keep the side texture as tall vertical bamboo shafts with subtle node breaks and alternating light and dark green panels. Keep the top texture as a flat cut cross-section with a regular lattice of bamboo pith and ringed node pockets.",
+    "palette": "Fresh yellow-green bamboo with olive shadows, lime highlights, and deeper mossy accents in the node seams.",
+    "details": "Paint the side with elongated vertical striping, shallow segment bands, and a few darker joint nodes breaking the flow. Paint the top as a clean geometric grid of circular node hollows and pale connecting tissue, evenly spaced and clearly readable.",
+    "character": "Natural but stylised, crisp and orderly, with a clean vegetal rhythm that fits a clockwork world without becoming metallic.",
+    "surface_mood": "Keep the bamboo calm and luminous, with smooth planes and only small contact shadows around nodes and seams.",
+    "styling": "Use simple, confident shapes rather than fine botanical clutter; the block should read instantly at gameplay distance."
+  },
+  "preserve": [
+    "A vertical bamboo block with distinct side and top textures.",
+    "The side face must remain a column of bamboo segments with vertical growth bands.",
+    "The top face must remain a regular cut-end lattice of bamboo tissue and node holes.",
+    "No added openings, fittings, or non-bamboo parts."
+  ],
+  "avoid": [
+    "Do not turn it into a wooden log, plank, or mechanical column.",
+    "Do not add leaves, knots, straps, metal bands, or hollow tubes.",
+    "Do not change the top into a circular ringed tree cross-section."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_block": {
+      "part": "side culm",
+      "direction": "The sprite shows long vertical bamboo stalk faces in alternating yellow-green panels, with darker node bands and narrow seam-like breaks running upward in a repeating rhythm."
+    },
+    "minecraft:block/bamboo_block_top": {
+      "part": "cut end cap",
+      "direction": "The sprite shows the bamboo’s sliced top as a flat square grid: pale green tissue divided into four-by-four cells with darker square node pockets and a tidy woven-lattice feel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2b791b00106d6f1bbe98ba2b21472d9c163eb857a7451c4678a187aa264c516d",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "33191a529ee65ce366759be99f7a0207a6d6452530c37c5c82085457dd35b2a0",
+      "art_direction": "47a496988f4943ecc55a659d12934de55089fc098dea53248c41c5ba5de11cdc",
+      "preserve": "7685d5dc552b6d48b61a5e86f35dbb074e792478541264f513b6664591afb9c8",
+      "avoid": "a4681d2241c87f5b48fda1691de33f3552bdf759c6eba23127dd08da1e6d3c8d",
+      "faces": "5d1e411c4dec44affefc27c8e54488af98d87b477f589476d66c15bb5a5fac38",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

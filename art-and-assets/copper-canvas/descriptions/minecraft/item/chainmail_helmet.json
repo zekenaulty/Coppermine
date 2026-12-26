@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/chainmail_helmet",
+  "name": "Chainmail Helmet",
+  "family": "items.wearables",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A front-on chainmail helmet item icon: a rounded dome with a dark open face at the bottom center, short chainmail flares at both sides, and a small top crown. The silhouette stays compact and symmetrical, with the face opening clearly readable as a hollow center.",
+  "art_direction": {
+    "composition": "Paint it as a simple helmet shell with a darker iron cap, lighter chainmail edging, and a broad black face void. Keep the blocky arc of the brow and the two side drops that frame the opening.",
+    "palette": "Cool grey iron and pale alloy, with a dark charcoal interior and small bright highlights on the upper rim. Use restrained contrast so the opening reads cleanly without becoming a full shadow block.",
+    "details": "Show linked metal texture as a simplified mesh band around the sides and lower edge, with thicker plated iron on the crown and brow. The outline should feel sturdy and worn, with tiny bright edge catches and no extra decorations.",
+    "character": "Plain, utilitarian, and slightly heavy, like frontier armor made for function rather than ceremony. The mesh should feel hand-forged, not delicate.",
+    "lighting": "Keep the highlights concentrated on the upper rim and side arcs, with the face opening left nearly flat black for readability.",
+    "readability": "Preserve the helmet’s front-facing symmetry and the clear hollow opening; do not add a visor, plume, or extra straps."
+  },
+  "preserve": [
+    "Front-facing helmet silhouette with a rounded top and open face",
+    "Dark central face opening at the lower middle",
+    "Short side chainmail flares framing the opening",
+    "Small top crown and heavier brow line",
+    "Single item icon with transparent background"
+  ],
+  "avoid": [
+    "Any visor, nose guard, plume, or decorative emblem",
+    "Extra openings or side fittings not present in the sprite",
+    "Perspective tilt or a three-dimensional scene backdrop"
+  ],
+  "faces": {
+    "minecraft:item/chainmail_helmet": {
+      "part": "helmet icon",
+      "direction": "A front-on rounded iron helmet with a dark hollow face opening at the lower center, a small raised crown above, and chainmail-like side flares hanging to both sides in a compact symmetrical shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a8dbcabc3f0899c8b16e1c01a2399bd973cce6799e5c9a4ad598bdaf05679eb",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "b6a767b473b067d8ee2ac2581f9376d51bbadbc8946cd17aff82bd8da05559f0",
+      "art_direction": "cfc1133e6daebaccb8ce31fbbac725490e19e1b746a8cef32f9dd304669bb8e0",
+      "preserve": "270e13cce3c35c2100af53c0573069ff28fcf821f94302e8dd65375418a7fde1",
+      "avoid": "6c5a344a51025f946e8b47a2c8cf34a7186cf6b9afac7bee9c1c3cb8d6ecdc6e",
+      "faces": "e3def5e9d7720eea230b686d10a297d92d689e925ccb61452db4e2a0c653918e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

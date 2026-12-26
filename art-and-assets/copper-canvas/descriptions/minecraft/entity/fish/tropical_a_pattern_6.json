@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/fish/tropical_a_pattern_6",
+  "name": "Tropical A Pattern 6",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tropical fish pattern layer for the aquarium fish skin, showing a mostly white motif laid over the fish’s tail, top fin, body and both side fins. It must stay a compact, left-facing fish overlay with the same part placement and no new anatomy.",
+  "art_direction": {
+    "composition": "Paint the pattern as scattered pale markings that read as a light fish-scale or speckled fin motif across the existing fish parts, with the largest concentration on the body and tail and smaller touches on the fins. Keep it airy and irregular so the base fish still shows through, with no added outline or separate icon framing.",
+    "palette": "Mostly soft white on the creature’s natural fish colors, with gentle cool shading only where the pattern needs to sit on the form.",
+    "details": "Use broken, angular dabs and short streaks rather than continuous bands, as if a pale patchwork has been brushed onto the fish in small clusters. Keep the overlay delicate and readable, with quiet negative space between marks and no extra symbols or eye details.",
+    "character": "A light, clean ornamental pattern with a crisp marine feel, like a pale clockwork enamel marking scattered across a small tropical fish.",
+    "readability": "The pattern should stay clearly limited to the fish’s existing tail, top fin, body, left fin and right fin regions, with nothing outside the creature silhouette.",
+    "finish": "Let the pale marks feel hand-painted and slightly varied in density, not mechanically repeated."
+  },
+  "preserve": [
+    "Keep the exact fish-shaped silhouette and the existing placement of tail, top fin, body, left fin and right fin.",
+    "Keep this as a layer over the base fish, with only the marked pieces painted and the rest transparent.",
+    "Preserve the left-facing tropical fish identity and the overall compact sprite layout."
+  ],
+  "avoid": [
+    "Do not add eyes, mouth, scales, stripes, fins, or body parts that are not already part of the fish layout.",
+    "Do not turn the motif into a full-body solid fill or a symmetrical emblem.",
+    "Do not copy the source pixels literally."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_a_pattern_6": {
+      "part": "tail overlay",
+      "direction": "A pale white scattering on the tail region, with irregular small dabs and short broken marks that leave most of the tail transparent. By part: tail: The tail overlay is a pale, speckled fin section with scattered white dashes and empty gaps; top fin: The top fin overlay is a small airy patch of white marks that lightly traces the fin’s shape; body: The body overlay is the main patterned section, with the densest cluster of pale marks spread across the fish’s center; left fin: The left fin overlay is a thin cluster of light white touches, leaving most pixels clear; right fin: The right fin overlay is another sparse fin patch, matching the same pale broken-mark treatment.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The image reads as a very sparse white overlay, so the exact motif pattern is somewhat ambiguous beyond scattered pale markings."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2412b4717d18ce0c15cf46a745561e37e668807bc2d9eba3eca9096ca8d62c55",
+    "suggested_materials": [
+      "pearl"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "98516b29805559dd2d4cc142006e965e3bdff3975f7b8b1dc4917405805ba168",
+      "art_direction": "f5fba093261df2ad5e2afbf54a9cc5ba9f434087a01bef46f1d253ff904d01fe",
+      "preserve": "add85da3cab2efbf92b8619c78c7026d95a71e7441fb47b71149b633d4d5cb07",
+      "avoid": "7b3d45e33ec211429dece19e174c7f32319a11ee700d2a5ee2d2c927d64b4fe5",
+      "faces": "46cf40baa21bda642a31dc98b799eeb14344c12d200f85452a51f506cddae1de",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a60c24bee0a17a25c6fd789935fe2f8b01319fe5c0f79e3f9d79fa8a46e5690e"
+    }
+  }
+}

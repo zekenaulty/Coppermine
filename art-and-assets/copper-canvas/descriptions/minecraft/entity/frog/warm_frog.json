@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/frog/warm_frog",
+  "name": "Warm Frog",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "A warm frog skin laid out as a Minecraft creature texture, with the head and face pieces near the upper right, the main body and croaking body across the middle, the tongue hanging from the mouth area, and long hind legs, front arms, feet and hands distributed below and to the sides. The silhouette must still read as a squat frog with bulging eyes, a broad head, tucked body and splayed limbs.",
+  "art_direction": {
+    "composition": "Paint the frog as a flat unfolded animal skin with clean separated box faces, using broad readable blocks of color and gentle shaded planes to define each body part. Keep the empty areas empty and preserve the creature's UV layout exactly, especially the eyes, mouth, tongue and limb pieces.",
+    "palette": "Warm swamp frog colors: pale beige-green, muted olive, grey-green shadowing and a small vivid pink-red tongue accent, with dark charcoal mouth and eye recesses.",
+    "details": "Use soft painted skin with subtle mottling and darker creases at joints, while keeping the frog calm, rounded and slightly glossy in the eye and mouth areas. The limbs should feel compact and sturdy, with the feet and hands as small readable tips rather than detailed toes.",
+    "character": "A placid warm-climate frog with a dry, sunlit look and a quiet clockwork-world naturalist feel, more earthy than vivid. It should feel alert but not exaggerated, with a compact, readable silhouette and a neat hand-painted finish.",
+    "surface_handling": "Keep the shading simple and graphic, with only a few bold form shadows and small highlight planes on the body and eyes.",
+    "expression": "Let the mouth area and tongue read clearly as the frog's croaking state without adding teeth, wounds or extra features."
+  },
+  "preserve": [
+    "Bulging eyes remain separated and positioned near the top of the head layout.",
+    "The head, body, croaking body, legs, arms, feet, hands and tongue stay in their original UV positions and proportions.",
+    "The mouth opening and dark facial recesses remain exactly where the model expects them.",
+    "The frog silhouette stays squat and amphibious, with broad body and tucked limbs."
+  ],
+  "avoid": [
+    "Do not add horns, fins, claws, patterns, armor or accessories.",
+    "Do not change the frog into a lizard, toad or reptile with scales.",
+    "Do not invent new openings, markings or protrusions not present in the model layout."
+  ],
+  "faces": {
+    "minecraft:entity/frog/warm_frog": {
+      "part": "right eye",
+      "direction": "A rounded eye box painted in pale beige-green and olive-grey, with a compact shaded cap and a slightly darker lower edge to suggest the bulging eye mass. By part: right eye: The right eye is a rounded bulging eye cap, painted in pale beige-green with olive-grey shading and a small darker underside to show volume; body: The body is the main torso skin, broad and squat, in muted beige-green and grey-green with soft mottled shading and gentle rounded planes; left eye: The left eye is the matching raised eye cap, using the same pale green-beige palette and a slightly darker edge for depth; croaking body: The croaking body is the throat and belly section, the palest major area, painted with light grey-green planes that make the croak state readable; head 2: The head 2 part is the upper head and side-of-face skin, broad and softly shaded in beige-green with olive shadows; tongue: The tongue is a short bright pink-red strip with a vivid center and deeper red edges, clearly separated from the frog's muted body tones; head: The head is the mouth interior and face-dark section, painted mostly charcoal black with a little olive-green edge where the form turns; body 2: The body 2 part is the darker underside or rear torso face, using charcoal-black with muted olive read to keep the body shape intact; right leg: The right leg is a full hind leg, sturdy and folded, in olive-grey with beige-green highlights and clear joint shading; left leg: The left leg is the second hind leg, matching the other in structure and color with subtle variation to keep the mirrored side alive; left arm: The left arm is a front limb, slim and compact, painted in pale beige-green with soft crease shading at the joints; left foot: The left foot is a tiny foot tip with only a small painted area, showing the end of the limb in muted green-grey tones; right foot: The right foot is the opposite tiny foot tip, similarly restrained and kept as a compact end shape; right arm: The right arm is the second front limb, painted in the same pale beige-green and olive-grey with a small readable elbow bend; right hand: The right hand is a tiny front toe cluster, barely painted but still distinct, in muted grey-green with a slightly darker finish; left hand: The left hand is the opposite tiny toe cluster, matching the right hand's restrained small end shape and muted colouring."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact separation between some small limb and foot faces is sparse in the source sprite, so keep their painted forms simple and restrained."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2992c9901abfcbcd77b7618f7d7b71988341068d81740a703998ad8486a6c40c",
+    "suggested_materials": [
+      "mud"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "2c363a14b0bb08b1d4f4b4ba624d2a12311b0212783d01c2f368c026633a21d9",
+      "art_direction": "6ba5d61c598b34cc5e2e273bd5e6ccae1c03782357048af48f335c32f494e2d0",
+      "preserve": "4ebac3cd053d1af1f9a68b7840c9ec6a03dea8360ef68f65aeefe60a76fc4a74",
+      "avoid": "abc4224a5ba698820e2c8f9a0a9df16d09d47077a276a69f995b2de8b3a41817",
+      "faces": "ffff1ac4cc9c6e08bdc3f2cc717649f02cdc64d707a133500ab8b3967751be46",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e6ae158fd4cb80482a712ec6112b91fe435c919fe79102448c8326a35adacf76"
+    }
+  }
+}

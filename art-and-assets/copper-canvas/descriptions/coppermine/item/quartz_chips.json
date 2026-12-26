@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:item/quartz_chips",
+  "name": "Quartz Chips",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "stone"
+  ],
+  "identity": "A small loose pile of quartz chips, shown as scattered angular fragments with a few brighter faces and darker shadowed gaps between pieces.",
+  "art_direction": {
+    "composition": "Cluster the chips into one compact inventory icon, with irregular shard edges overlapping in a loose mound and a few separated nicks around the base. Keep the silhouette broken and low, so it reads as a handful of broken mineral pieces rather than a single gem.",
+    "palette": "Pale milky quartz with warm beige and grey notes, contrasted by deeper charcoal shadows in the gaps and underlaps.",
+    "details": "Paint each chip with faceted planes, sharp highlights, and slightly different sizes so the pile feels freshly broken. Leave the negative space between fragments clean and readable, with no setting or container.",
+    "character": "Crisp, mineral, and a little raw, like quarry spoil sorted into a small useful pile.",
+    "surface_treatment": "Use bright crystal-like faces on the more exposed chips and duller stone-toned planes on the shaded ones, keeping the forms chunky and angular."
+  },
+  "preserve": [
+    "A loose cluster of multiple quartz fragments, not a single object.",
+    "Irregular shard shapes with separated gaps between pieces.",
+    "Compact icon silhouette with no added container or tool parts."
+  ],
+  "avoid": [
+    "Do not add metal, wood, or any binding frame.",
+    "Do not turn it into a gem cut, ore block, or crystal cluster."
+  ],
+  "faces": {
+    "coppermine:item/quartz_chips": {
+      "part": "all",
+      "direction": "The whole icon sprite shows the scattered quartz chips as several broken fragments, with bright mineral faces on the upper pieces and darker shadow shapes tucked underneath and between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "06b009cccc010533225dc7d262dc379de619ff33ad9584b55c21ecc0d1913ee9",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "6187e30d7a24fc0c4af5026166b27d35d781aaa91e12be10d5e09352af7bb301",
+      "identity": "c78d471848595a40ef9a868900ba8a54d6327e1c6368c76ce075c5655f13bc60",
+      "art_direction": "bfd0d4081ae560e23f65be52c2c28da1c9ab4f431435e87d6be9af97667526d5",
+      "preserve": "8b7f6f9cf139959c6f20879ff2fea80cdaecb85f3f84fb4e9563802a45e94cb9",
+      "avoid": "0d15396fe9c9501a2366c01ac2a8d1b7ac8c8dbf9c8d9fe5f3ec4a8176828a7a",
+      "faces": "0cec8424e39340239bd8f7a66fd3cba830cc3623aa0e496f647f9f958dad8fc7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/recovery_compass_10",
+  "name": "Recovery Compass 10",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "redstone"
+  ],
+  "identity": "A small round recovery compass with a dark central face, a bright cyan pointer shape, and a thick metallic rim broken by light and dark segments. It reads as a single inventory icon with the compass body centered and the dial details staying fixed in place.",
+  "art_direction": {
+    "composition": "Build the icon as a compact circular device seen front-on, with the ring enclosing a deep dark center and a cyan directional core. Keep the silhouette tight and slightly chunky, with the bright lower accent and the pale top/bottom glints preserving the compass state.",
+    "palette": "Use cool graphite grey and pale iron for the casing, near-black blue-green for the dial interior, and vivid cyan to turquoise for the active pointer and lower highlight. Keep the contrasts crisp and luminous, with small white-grey catches on the rim.",
+    "details": "Paint the rim as segmented iron with chunky beveled blocks and a few bright wear edges, while the center stays smooth and dark like glass or polished inlay. Let the cyan core feel like a lit signal element rather than a painted arrow, with soft transitions but clear angular geometry.",
+    "character": "Precise, technical, and slightly magical, like a navigational instrument made for a clockwork adventurer. It should feel reliable and readable at a glance, with a cool beacon-like glow inside restrained metalwork.",
+    "shape": "Keep the overall disc nearly perfect and centered, with the lower cyan band and upper pale notch anchoring the compass orientation.",
+    "surface": "Use hard-edged comic shadows on the rim and a smoother, glassier finish in the middle to separate metal from the core."
+  },
+  "preserve": [
+    "Circular compass silhouette with a thick outer ring.",
+    "Dark inner dial centered inside the ring.",
+    "Bright cyan directional mark and lower cyan accent.",
+    "Small pale highlight at the top and bottom of the rim.",
+    "No extra attachments, text, or protruding handles."
+  ],
+  "avoid": [
+    "Do not add a needle outside the circular body.",
+    "Do not turn it into a pocket watch, map, or full scene.",
+    "Do not place openings, sockets, or mechanical ports on the icon."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_10": {
+      "part": "full inventory icon",
+      "direction": "A centered round compass with a thick segmented iron rim, a nearly black inner disk, a bright cyan pointer shape in the middle, and a pale silver notch at the top and bottom. The sprite shows no background, only the object with its metallic ring, dark core, and glowing cyan accents."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the dark inner face is ambiguous; treat it as polished glass-like inlay or shadowed enamel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c07e466189222a373d7388dc4cdda3707b6f119e81099e4b4edf943a65a1e089",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "936bfba579a9929ef38c2b785b5586ed26a7bde527b39b8e0dde19388f94c6ba",
+      "identity": "0007fdbe73ac4246dd0273634605ebfd9dd29e44851348680e19c9e03f1a168e",
+      "art_direction": "aad30ae226cdd174213b201f225de021d2e487300c85f9dccc352c1dc9b71a24",
+      "preserve": "eb12cf611f5c8bf2dd8bd7f6a29647baf1c10dd07368faf594e90274b0d692b5",
+      "avoid": "29693744efe9ac065c3694488a804175da76411b34e6b660416aaa8842633bb7",
+      "faces": "50ddd09c5b2928fb3f9cab02a42858acd74886a78e5a9a7f46f6dbb7407d72b5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9354bb46fbb09368ba1c61c366793d285af8ec11d76a9b3ae36f7025477e711d"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/factory_panel_connections",
+  "name": "Factory Panel Connections",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "Factory panel connections overlay for a Create machine, shown as a sparse set of connection marks on a transparent field. It reads as small grey connector blocks and bars placed in separated regions, with no enclosed frame or central device.",
+  "art_direction": {
+    "composition": "Keep the sprite airy and utilitarian, with the connection marks arranged as clean orthogonal chunks that feel like alignment guides or link nodes. Use crisp dark edging and a few stepped shadows to make each isolated piece legible against transparency.",
+    "palette": "Muted pale grey metal over empty space, with slightly darker graphite accents and no glow. The tone should feel technical and neutral, suited to an interface-like machine overlay.",
+    "details": "Paint the connector pieces as flat, blocky metal elements with a few stepped joins and short protruding tabs, each separated from the next by clear empty space. Preserve the transparent gaps as an essential part of the design so the sprite still reads like a connection pattern rather than a solid panel.",
+    "character": "Precise, schematic, and industrial, like a machine interface mark drawn in compact metal. It should feel functional and readable at a glance, not decorative.",
+    "edge_treatment": "Use hard chamfered edges and tiny wear marks only where pieces would be handled or attached.",
+    "spacing": "Preserve the open negative space between segments so the overlay stays light and modular."
+  },
+  "preserve": [
+    "Multiple separate grey connection segments rather than one continuous shape.",
+    "The overall sparse, asymmetric layout with large transparent gaps.",
+    "The small rectangular tabs and blocky junctions that imply panel connectivity."
+  ],
+  "avoid": [
+    "Any enclosing border or full-frame plate.",
+    "Glow, energy, bolts, or other added mechanical details not present in the sprite.",
+    "Turning the marks into a whole machine part instead of an overlay pattern."
+  ],
+  "faces": {
+    "create:block/factory_panel_connections": {
+      "part": "upper connection marks",
+      "direction": "A cluster of pale metal blocks and short bars near the top half, spaced apart like attachment points with a few stepped corners and one small central offset segment."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd013dee8271bfca0654778df7936a662f38bacb70b1c20c8baf7193483a90ac",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "909edb4447b1bd1a233789215a86a2ec91808cce151f2549a24198cb6429ed94",
+      "art_direction": "2639c23428300fec8420255f82aded1f7aac5e5df333d3628cea5aa6da438374",
+      "preserve": "cbcd563fbe080fccf9de22b22142014bedab62f22121f5aafa03fbe327162173",
+      "avoid": "f4cffb645125ed02aa23fb4bfe591f4090faf0fc1dad7794ef1334e0b9baef90",
+      "faces": "10a40a978b00fa799dfac35c4656104c6818eb9766cb080ab12ad8cd13ee60ce",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

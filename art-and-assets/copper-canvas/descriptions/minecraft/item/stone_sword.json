@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/stone_sword",
+  "name": "Stone Sword",
+  "family": "items.tools",
+  "materials": [
+    "stone",
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A single stone sword seen as an inventory icon, angled from lower left to upper right with a long grey blade, a dark crossguard, and a short handle with a brown grip and grey pommel. The magenta background is transparency and not part of the object.",
+  "art_direction": {
+    "composition": "Paint the blade as a faceted grey stone edge with stepped pixel highlights, then keep the guard and pommel as simple dark metal shapes that read clearly at small size. The handle should stay compact and slightly tapered, with a wrapped or carved wooden grip beneath the guard.",
+    "palette": "Cool grey blade, charcoal metal hilt, and a small warm brown grip, with restrained highlights and a muted, utilitarian look.",
+    "details": "Preserve the diagonal upward-right orientation, the narrow triangular blade profile, the thick crossguard, and the short handle ending in a small square pommel. Keep the silhouette clean and readable, with no extra ornament, engraving, or damage.",
+    "character": "A sturdy, practical stone blade with a handmade, frontier feel rather than a polished heroic one.",
+    "surface_treatment": "Use angular stone facets and a few crisp edge highlights so the blade feels chipped but serviceable, not smooth or shiny.",
+    "metalwork": "Keep the guard and pommel darker and simpler than the blade, with only minimal worn highlights on the edges."
+  },
+  "preserve": [
+    "Diagonal lower-left to upper-right orientation.",
+    "Long grey blade with a pointed tip.",
+    "Dark crossguard crossing beneath the blade.",
+    "Short brown grip and small grey pommel.",
+    "Transparent background around the weapon silhouette."
+  ],
+  "avoid": [
+    "Adding a larger hilt, sheath, jewels, or runes.",
+    "Changing the sword into a different weapon shape.",
+    "Introducing a thick blade curve or double-edged fantasy flourish."
+  ],
+  "faces": {
+    "minecraft:item/stone_sword": {
+      "part": "full inventory icon",
+      "direction": "A diagonally placed sword with a grey stone blade, dark crossguard, brown grip, and small grey pommel, all isolated on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the blade is read as stone/grey mineral rather than a distinct crafted metal, so keep it matte and stony."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c86cdac8d1eb24d463b39f99e987adfd9a61530ac0211ae6d05c5702fdd36e3",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "fbfde4ffe75a975531a4e4695d3559b738d28eb2bb4104016af74791f7f73d07",
+      "identity": "86e53cd013aedbf866552814a7c456142224c144fcf0026ed15ba47ebf3ab33d",
+      "art_direction": "8122577eef9c9528bee33fc804f6a19d8f9cab1269ca236e4e80376b345a7c6a",
+      "preserve": "195dd3e89e94c38f19e6278432208a0698d9e165a5802970dad99056a3b510d7",
+      "avoid": "cf0d21c591ea9c092382dbb8f3abed5907fad1c8cc4a9780e8a45c3a27bb4ef7",
+      "faces": "651ff832151f07760f66f583e4230055af192709fc53ebcd08e82331cf2dd9e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6caacac81866bc02317f35bb8299b18aafae86a4a959178b14408d15bd2c2ebd"
+    }
+  }
+}

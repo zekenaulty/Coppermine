@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/rose_gold_block",
+  "name": "Block of Rose Gold",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "A solid rose-gold storage block or ingot-like metal cube, read as a compact worked metal block with no openings or fittings. Its sprite is a simple full-face metal surface with gentle tonal variation and no internal parts.",
+  "art_direction": {
+    "composition": "Nearly uniform salmon-rose metal with softly faceted patches, brighter catching planes near the upper left, and slightly deeper rosy shading toward the lower and right edges. The surface should feel hammered and polished rather than textured with seams or plates.",
+    "palette": "Warm rose copper, peachy gold highlights, muted coral midtones, and a few deeper mauve-rose shadows.",
+    "details": "Keep the face as one uninterrupted metal skin with only subtle blocky value shifts and tiny worn facets. Preserve the smooth, dense, precious-metal read and avoid any rivets, seams, or patterning that would imply panels.",
+    "character": "Compact, luxurious, and weighty, like a refined alloy block with a soft burnished glow. It should feel hand-finished and slightly warm rather than mirror-bright.",
+    "surface_behavior": "Use broad, quiet highlight blocks and a few darker patches to suggest hand-worked metal without adding visible structure.",
+    "finish": "Let the brighter areas sit near one corner and the rest settle into rich mids, keeping the overall block calm and solid."
+  },
+  "preserve": [
+    "A single square block texture with no holes, cutouts, edges, or attached hardware.",
+    "Solid rose-gold metal appearance across the whole sprite.",
+    "Softly varied shading that reads as a full cube face rather than a patterned surface."
+  ],
+  "avoid": [
+    "Grain, wood fibers, stone chips, brick joints, or any decorative motif.",
+    "Rivets, straps, vents, seams, or separate panels.",
+    "Glowing effects, gems, or ornate ornamentation."
+  ],
+  "faces": {
+    "coppermine:block/rose_gold_block": {
+      "part": "the entire visible cube face",
+      "direction": "flat full-face metal surface with brighter catch-light in the upper left and deeper rose shading through the lower half"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9a1155844688c1af2f18627e764e762b9504e0d3fa1a8815ed5809107939ebce",
+    "suggested_materials": [
+      "rose_gold"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "aeaf15053822b5f17e85fe2bd397094a22220bfe115c027660c7161d7cd622c3",
+      "identity": "ec0c4295315fd8dc1489c45255d6e3b5111458872a607c2d1ea71d177f94653c",
+      "art_direction": "a300bc2d2a1f68af440d9f761d1ef7ccce344f7fac92200b11ecbb71caa949a4",
+      "preserve": "2a29be4245a0ce7c2f2b618108d4b42bddd52376a0bedbac70cb283cabc04ffa",
+      "avoid": "af68d247e03e3cdf3bd9eac72608e81bd8c41695b8075eb067b0c9d46f7914c1",
+      "faces": "8af9fb007cf82233821c655c6aaf4c725fdcd52d377009d56338095f70d7514e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

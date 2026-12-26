@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/llama/creamy",
+  "name": "Creamy",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "leather"
+  ],
+  "identity": "A creamy llama skin with the head, body, four legs, and two saddle chests laid out in the standard unfolded creature-skin format. The llama faces forward in play, with the head split into the main head, the muzzle/head extension, and the two ear pieces, and the chests attached on either side of the body.",
+  "art_direction": {
+    "composition": "Soft cream-and-gold llama hide on the head, body, and legs, with darker tack and chest cargo pieces as separate mounted parts. The silhouette stays blocky and readable, with broad flat body planes and small contrasting muzzle and ear shapes.",
+    "palette": "Pale creamy beige, warm sand-gold, and light peach shading for the coat, with deeper brown-black harness and chest tones for contrast.",
+    "details": "The coat is light, sun-bleached, and gently shaded with a few warmer ochre notes around the body and limbs. The saddle chest pieces read as compact strapped containers with dark faces, brass-like trim, and boxy latch bands.",
+    "character": "Calm, sturdy, and pack-ready, with a gentle caravan-animal look rather than a shaggy mountain beast.",
+    "surface_treatment": "Keep the fur soft and matte, with subtle directional shading and no visible patterning beyond natural coat variation.",
+    "storage_gear": "Make the chest fittings feel practical and strapped on, visually separate from the coat so the inventory load is instantly legible."
+  },
+  "preserve": [
+    "Llama skin layout with separate head, head extension, ears, body, legs, and two chest pieces.",
+    "Forward-facing animal proportions and the elongated llama muzzle shape.",
+    "Chest cargo mounted on both sides of the body, shown as two distinct boxy panels.",
+    "Readable cream coat with darker tack pieces for contrast."
+  ],
+  "avoid": [
+    "Adding any new straps, buckles, openings, or markings that are not present in the original layout.",
+    "Turning the chests into a single merged pack or changing their positions relative to the body.",
+    "Making the coat mottled or patterned like another animal species."
+  ],
+  "faces": {
+    "minecraft:entity/llama/creamy": {
+      "part": "head",
+      "direction": "The main head box shows the creamy forehead, cheeks, and face planes of the llama, with soft pale hide shading and a small darker facial mark near the front. By part: head: Main head of the llama, a soft creamy hide block with pale beige shading and a small darker facial accent; head 3 + head 4: The two ears, slender cream-tan ear pieces with lighter upper planes and slightly darker roots; body: The torso, a broad pack-animal body with warm cream fur and gentle shading across the sides; head 2: The muzzle and lower face extension, a lighter tan snout section that gives the llama its long-faced shape; right chest: One saddle chest, a strapped cargo box with dark brown-black panels and brass-like bands; left front leg + left hind leg + right front leg + right hind leg: All four legs, matching sturdy cream limbs with soft shading and no extra adornment; left chest: The other saddle chest, a matching strapped cargo box with dark panels and warm metal fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "af05451521747156fa15ec001dad657121fa238d96642f0f09b55d850279d80a",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "021820af953beed78705ae8e3372f8f63e1c5c6900680c867693363beff1c075",
+      "identity": "88f1acc153221c68b6f765cabb5d8e8fd2a881b5a01a25899426d2277894e358",
+      "art_direction": "6f893ca206bd624fb08fccdc31875a10ca20c61313474dea2fdfe78e6d4b257e",
+      "preserve": "b40b003e8cebce4c839a57c2f2b033621bd8f3d83c7345dbeac459f16c54eff6",
+      "avoid": "1beed2fd598c6d6694abd35e9fa19c3beb5678dcc5aca34cbaaa4acebd915994",
+      "faces": "e152f14f6d5be1078388fc158b7c43124c76b44dff1d4388930b2228f5e4355e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

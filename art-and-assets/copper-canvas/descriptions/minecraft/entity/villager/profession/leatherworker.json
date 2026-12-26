@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/profession/leatherworker",
+  "name": "Leatherworker",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "skin"
+  ],
+  "identity": "A villager profession skin for the leatherworker, showing the robe layer and the folded hands layer laid out as a flat character texture.",
+  "art_direction": {
+    "composition": "Paint the robe as a simple sleeveless leather apron-tunic over the villager body, with warm brown panels and darker seam blocks that read as stitched hide. Paint the folded hands as a compact brown mitt-like shape that sits together at the front, keeping the skin clean and readable at a glance.",
+    "palette": "Use worn saddle-brown, darker umber, and a few lighter honey-brown highlights, with only soft shading and no bright decorative colour. The overall mood should feel practical, hand-crafted, and slightly weathered.",
+    "details": "Keep the robe’s surfaces broad and plain, with subtle leather grain, stitched seams, and small shadow blocks where the garment overlaps the body. The hands should feel clenched together into a tidy front-facing bundle, with gentle form shading and no extra accessories.",
+    "character": "A practical artisan leatherworker, sturdy and work-worn rather than ornate, with the look of a craftsman’s apron and handled leather goods.",
+    "shape_language": "Use blocky, compact shapes with crisp edges and soft interior shading, matching the villager’s simple readable silhouette.",
+    "finish": "Keep the texture matte and hand-painted, with restrained highlights on raised folds and slightly darker seams and overlaps."
+  },
+  "preserve": [
+    "The texture is a villager profession layer for the leatherworker and must stay a robe plus folded hands.",
+    "The robe layer must remain centered on the torso and preserve the villager’s readable front silhouette.",
+    "The folded hands must stay as the front lower element and remain clearly separate from the robe.",
+    "Do not add new openings, tools, pouches, straps, or markings not already implied by the original layout."
+  ],
+  "avoid": [
+    "Do not turn the robe into armor, belts, or a coat with added hardware.",
+    "Do not add logos, symbols, embroidery motifs, pockets, or dangling tools.",
+    "Do not make the hands bare skin-toned; they should remain part of the leatherworker’s brown outfit layer."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/leatherworker": {
+      "part": "robe",
+      "direction": "Front, back, sleeves, and lower wrap of the leather apron-tunic in warm brown hide panels with darker stitched seams and modest overlap shadows; the layer covers only the clothing pieces and leaves the rest of the skin empty. By part: robe: A leatherworker’s robe layer, shaped like a plain work apron-tunic in worn brown hide with stitched seams and darker fold shading; folded hands: The villager’s folded hands, shown as a compact brown front piece with soft worn highlights and deeper crease shadows."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact fit of the robe layer against the hidden base villager body is not visible, so keep overlap shading conservative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f7f8d19a61f79e3bac312a13c9c7dfbba0c5121c468ae84f44240799f5922745",
+    "suggested_materials": [
+      "tanned_hide"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "9272cb4a062f344cab9051221f55bdc301394b4d6b6b297b314438958f780ac8",
+      "identity": "c2a6c84e4d2aa5d2fdff061c930a503d85f9223959db7d806d7b036b57f284a8",
+      "art_direction": "663fb24635ae0ba48206519568f3633c8f019eb6b690dd2fe222443ccf73bb80",
+      "preserve": "52c58616648f3ec73ada01eb61b9c298bfc3008b76ea5b0613bb7d9beb0749a4",
+      "avoid": "921451b3d45754ade2259fae2794254a540d195f538cf58d2f776450ce19540f",
+      "faces": "f9b72e38ea7460650ae8d0137bc28b6c9d54bb510abd1fbadccef0cb4bd441a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b07589afe176daaa9279554fc9562f0e1dd5bfde9ed5bd01f51e4815da9e4d2f"
+    }
+  }
+}

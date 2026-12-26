@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/tiled_glass",
+  "name": "Tiled Glass",
+  "family": "architecture.glass",
+  "materials": [
+    "glass"
+  ],
+  "identity": "A thin translucent tiled-glass block made of two full glass slabs with a narrow central divider, read as a simple flat pane with no openings or hardware. The object is a clean square window-like block whose state is carried only by its tiled glass layout.",
+  "art_direction": {
+    "composition": "Paint it as a clear pale glass body with a subtle tiled structure implied by the UV regions, keeping the block feeling light and transparent rather than framed or barred. Use very soft streaks and tiny edge highlights, with the central strip slightly more visible than the broad panels.",
+    "palette": "Pale cool glass with faint aqua-grey tint, bright edge catches, and near-invisible interior planes.",
+    "details": "The large glass areas should stay mostly open and clear, with only a few soft streaks and gentle tonal shifts to suggest thickness. Preserve the simple square silhouette and the narrow middle division without adding any leadwork, symbols, or extra frame pieces.",
+    "character": "Delicate and engineered, like a precision-cut pane assembled for a clockwork atelier.",
+    "lighting": "Keep the glass evenly lit with only small local highlights at edges and joints; no halo or glow.",
+    "surface": "Let the texture read as a tiled atlas rather than a picture of a whole pane, so each region has its own subtle glass tone and transparency."
+  },
+  "preserve": [
+    "Square tiled-glass block silhouette.",
+    "A narrow central vertical divider between two broader glass sections.",
+    "No hinges, handles, sockets, or openings.",
+    "Transparent glass treatment throughout."
+  ],
+  "avoid": [
+    "Opaque framing or heavy metal leading.",
+    "Patterns that read like cracked glass or stained glass motifs.",
+    "Any extra cutouts or hardware-like marks."
+  ],
+  "faces": {
+    "create:block/palettes/tiled_glass": {
+      "part": "left slab region",
+      "direction": "A tall clear glass panel with a mostly open interior and a few faint streaks, shaped as the left half of the tiled pane."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7de5c2b195ccfc5ad53debc3e8830006e3f453cc6058ac311b31711b621d2005",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "aa4ba403ec64a6d050346d7da04ebb3a89bad28b6c0260f77fcfb30e0ddf671a",
+      "identity": "8946d07415a6edb87bab821661808735490f293c4c686a3c2f8a45f3f6284418",
+      "art_direction": "c2e8e5009b558447934f6cd26154a1b24ce623ea9286e4b8a52f8a3a70c47d8c",
+      "preserve": "3a7142a126be90e8f4be9700d6bfd6a4b84f74074dbca430bbfdf701522f81ef",
+      "avoid": "2a3d52c19e5752215ec22e0cb70c66b0a7f996376b613bd4a7175b56dec25931",
+      "faces": "e185ed164952736ee20e9d5ba46a0adc69eec6f7f7eae2a8a37743d875105934",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

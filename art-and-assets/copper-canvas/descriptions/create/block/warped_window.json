@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/warped_window",
+  "name": "Warped Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "stained_timber"
+  ],
+  "identity": "A square warped window block with a teal wooden frame and a bright magenta glass opening set in the center. The frame reads as a bordered window panel rather than a solid block, with the middle kept transparent.",
+  "art_direction": {
+    "composition": "Front-on orthographic square with a thick outer timber border and a centered window opening. The frame pieces are arranged as left/right stiles with a narrow middle band, while the clear opening occupies the inner square.",
+    "palette": "Cool teal-green wood with darker turquoise seams, paired with a vivid neon-magenta translucent glass center. Keep the contrast crisp and playful, with the frame slightly darker at overlaps and the glass brightest at its edges.",
+    "details": "Paint the frame with faceted plank-like strokes and subtle joint breaks, while the glass stays a smooth flat sheet with a few soft streaks. Emphasize the window’s centered cutout and the narrow frame rails that encircle it.",
+    "character": "A crafted, arcane-industrial window with a lively warped glow, tidy enough for a machine-built workshop yet whimsical in color. It should feel rigid and clearly framed, not organic or decorative beyond the glass tint.",
+    "glass_behavior": "Make the central opening read as clear, see-through glass with a saturated warped tint, not as a painted symbol or solid inset.",
+    "frame_treatment": "Keep the timber border chunky and evenly lit, with only small contact shadows where the frame overlaps itself."
+  },
+  "preserve": [
+    "Square window silhouette with a centered transparent opening.",
+    "Outer frame on all sides, with the frame continuing cleanly around the opening.",
+    "The original bright warped-glass center and teal frame color relationship.",
+    "Flat, orthographic sprite layout with no extra fittings or hardware."
+  ],
+  "avoid": [
+    "Adding hinges, latches, handles, bars, or extra panes.",
+    "Turning the opening into a solid emblem or opaque panel.",
+    "Perspective, depth, or heavy shadowing beyond the object's own joints."
+  ],
+  "faces": {
+    "create:block/palettes/warped_window": {
+      "part": "left and right frame strips",
+      "direction": "A teal stained-timber band with blocky plank facets and darker seams, forming the vertical sides of the window frame around the clear center."
+    }
+  },
+  "shared": [
+    "minecraft:block/warped_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3de0219aea3838333e5378a7df396a0b7280d102876f4980cf3f49fe52a35752",
+    "suggested_materials": [
+      "warped_timber"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "522d4a2416653656ebc38907f9b3ee75fd15eec8239a82dce93e3a5576503247",
+      "identity": "40826fdb6267117f5ed40b1a2d246855fe874eeb6f2097c64f93d34365368172",
+      "art_direction": "074a1e2372fb7b6cc39500356391f543469e0e66d0db4166a12bfe26011a224f",
+      "preserve": "c608a44df994a85a84d24ae983bc2ad772ac223d46f6e4ecf557071971c49422",
+      "avoid": "d93643fcd89e3c65a322b3f6d898056225a4038fefd136cd6a8103e79a044b20",
+      "faces": "eca6be04483bf5c7f17d583152de330103b1629490af2e4348aa07fd3b14b217",
+      "shared": "cdb0d24c2277da2d66c990bc3c69b6e027b92d4b7dc5cf329fd0ee0752e2e831",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

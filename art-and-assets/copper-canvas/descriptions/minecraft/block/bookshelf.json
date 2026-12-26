@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/bookshelf",
+  "name": "Bookshelf",
+  "family": "architecture.furnishing",
+  "materials": [
+    "honey_oak",
+    "paper",
+    "leather",
+    "stained_timber"
+  ],
+  "identity": "A compact wooden bookshelf with two horizontal shelf openings packed with rows of coloured books, framed by plank top, base and side posts.",
+  "art_direction": {
+    "composition": "Keep the blocky rectangular cabinet shape, with the open shelf gaps spanning nearly the full width and the books sitting as two stacked bands between the wooden rails. Preserve the simple front-facing silhouette and the visible plank frame around the shelves.",
+    "palette": "Warm honey oak and muted tan wood with deep brown recesses, set against books in brick red, dark blue, olive, yellow-green and teal accents.",
+    "details": "Paint the wood as broad plank bands with gentle grain variation and darker seams, leaving the shelf cavities as deep shadowed cutouts. The books should read as uneven vertical spines and blocks pressed into the openings, with a few brighter covers punctuating the darker rows.",
+    "character": "A sturdy village library piece, practical and slightly worn, with a lively patchwork of book spines tucked into a calm wooden shell.",
+    "shadow": "Use only small contact shadows under the shelf lips and between packed books, grouped into a few bold dark shapes.",
+    "surface": "Give the planks subtle hand-planed variation and soft edge wear, but keep the overall cabinet clean and readable."
+  },
+  "preserve": [
+    "Rectangular bookshelf silhouette.",
+    "Two open shelf rows with books visible inside.",
+    "Wooden top, middle dividers, sides and base remaining in fixed positions.",
+    "No added doors, handles or extra compartments."
+  ],
+  "avoid": [
+    "Do not turn the shelf openings into closed cabinet doors or drawers.",
+    "Do not add labels, carved ornament or metal fittings.",
+    "Do not make the books into a single mural or continuous pattern."
+  ],
+  "faces": {
+    "minecraft:block/bookshelf": {
+      "part": "front bookshelf face",
+      "direction": "A honey-oak frame with two long open shelves, each filled with tightly packed book spines in varied dark and bright colours, with visible wooden rails above, between and below the stacks."
+    }
+  },
+  "shared": [
+    "minecraft:block/oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dbaacd7a3149561e30d8c337eb51fd0c8d0d2594ed5e019e6bc79cc24ac24fe4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "71bbe856fc6700b82070360c678365e0a960ab434cce9a35053074d822969ad3",
+      "identity": "7157410d8f8c28956a28a48ffb9be6670e15de014af2564a8e63ffaddf64cf95",
+      "art_direction": "b12a3d77dbe86c1ef86a270ee42b796afa89a7838a3b077cd6b303589afc457a",
+      "preserve": "95c11527815ac6a5a06e9b5e15f79e11801f77676846dabd32cb4867336f7e1a",
+      "avoid": "a31284ee5136d5342e13ec4faa87cb3ead663352551a0ef8d19503a502b5f4e0",
+      "faces": "9eae32ac7505e6432ae0f1c56b0d23e9afbd14f3a1ada4cb2d938c93f8c1ba99",
+      "shared": "805283de3f6395ecc24df9a23ff4eedb2f69deac7d7e4bba93ecef9e1716576f",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,1520 @@
+{
+ "about": "Paint plan for coppermine-block (#504 full pack), written by scripts/art/catalog.py --paint from coppermine-block.json and the descriptions: 9 individual, 178 on 3x3 sheets of 2048, 0 objects not yet described. Rerun it after description changes; sheet cells whose words and guide are unchanged stay painted whatever sheet they move to.",
+ "undescribed": [],
+ "jobs": [
+  {
+   "target": "coppermine:block/conduit_energy",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_energy"
+  },
+  {
+   "target": "coppermine:block/conduit_fluid",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_fluid"
+  },
+  {
+   "target": "coppermine:block/conduit_heat",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_heat"
+  },
+  {
+   "target": "coppermine:block/conduit_signal",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_signal"
+  },
+  {
+   "target": "coppermine:block/crucible_stone",
+   "kind": "guided",
+   "object": "coppermine:block/crucible_stone"
+  },
+  {
+   "target": "coppermine:block/flax_0",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
+  },
+  {
+   "target": "coppermine:block/flax_1",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
+  },
+  {
+   "target": "coppermine:block/flax_2",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
+  },
+  {
+   "target": "coppermine:block/flax_3",
+   "kind": "silhouette",
+   "object": "coppermine:block/flax",
+   "sprite": true
+  },
+  {
+   "target": "coppermine:block/project_table_front",
+   "kind": "guided",
+   "object": "coppermine:block/project_table",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/project_table_side",
+   "kind": "guided",
+   "object": "coppermine:block/project_table",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/project_table_top",
+   "kind": "guided",
+   "object": "coppermine:block/project_table",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/project_table_wood",
+   "kind": "guided",
+   "object": "coppermine:block/project_table",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_fiber_weave",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_fiber_weave",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/netherite_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/netherite_barrel",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/netherite_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/netherite_barrel",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/netherite_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/netherite_barrel",
+   "sheet": "coppermine-block-architecture.furnishing-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/project_table_copper",
+   "kind": "tile",
+   "object": "coppermine:block/project_table",
+   "sheet": "coppermine-block-architecture.furnishing-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_inner",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_inner",
+   "sheet": "coppermine-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_inner_span",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_inner_span",
+   "sheet": "coppermine-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_window",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_window",
+   "sheet": "coppermine-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_window_span",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_window_span",
+   "sheet": "coppermine-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/glow_window_lit",
+   "kind": "guided",
+   "object": "coppermine:block/power/glow_window_lit",
+   "sheet": "coppermine-block-architecture.glass-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/electric_lamp",
+   "kind": "guided",
+   "object": "coppermine:block/electric_lamp",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/electric_lamp_end",
+   "kind": "guided",
+   "object": "coppermine:block/electric_lamp",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/electric_lamp_lit",
+   "kind": "guided",
+   "object": "coppermine:block/electric_lamp",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/electric_lantern",
+   "kind": "guided",
+   "object": "coppermine:block/electric_lantern",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/electric_torch",
+   "kind": "guided",
+   "object": "coppermine:block/electric_torch",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/electric_torch_lit",
+   "kind": "guided",
+   "object": "coppermine:block/electric_torch",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/simple_lamp",
+   "kind": "guided",
+   "object": "coppermine:block/simple_lamp",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/simple_lamp_lit",
+   "kind": "guided",
+   "object": "coppermine:block/simple_lamp",
+   "sheet": "coppermine-block-architecture.lighting-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/electric_lantern",
+   "kind": "silhouette",
+   "object": "coppermine:block/electric_lantern",
+   "sheet": "coppermine-block-architecture.lighting-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/bronze_block",
+   "kind": "guided",
+   "object": "coppermine:block/bronze_block",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/index_inverse",
+   "kind": "guided",
+   "object": "coppermine:block/index_inverse",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/glow_window",
+   "kind": "guided",
+   "object": "coppermine:block/power/glow_window",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/rose_gold_block",
+   "kind": "guided",
+   "object": "coppermine:block/rose_gold_block",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/steel_block",
+   "kind": "guided",
+   "object": "coppermine:block/steel_block",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_tin_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/storage/copper_tin_barrel_side",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_tin_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/storage/copper_tin_barrel_top",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_zinc_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/storage/copper_zinc_barrel_top",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/diamond_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/diamond_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/diamond_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/diamond_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/diamond_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/diamond_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/gold_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/gold_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/gold_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_rose_gold_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/storage/gold_rose_gold_barrel_bottom",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_rose_gold_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/storage/gold_rose_gold_barrel_side",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_steel_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/storage/gold_steel_barrel_bottom",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_steel_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/storage/gold_steel_barrel_top",
+   "sheet": "coppermine-block-architecture.metal-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/iron_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/iron_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/iron_barrel",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_brass_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/storage/iron_brass_barrel_bottom",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_brass_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/storage/iron_brass_barrel_side",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_brass_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/storage/iron_brass_barrel_top",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_bronze_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/storage/iron_bronze_barrel_bottom",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_bronze_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/storage/iron_bronze_barrel_side",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/iron_bronze_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/storage/iron_bronze_barrel_top",
+   "sheet": "coppermine-block-architecture.metal-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/tin_block",
+   "kind": "guided",
+   "object": "coppermine:block/tin_block",
+   "sheet": "coppermine-block-architecture.metal-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/village_noticeboard_notes",
+   "kind": "silhouette",
+   "object": "coppermine:block/village_noticeboard",
+   "sheet": "coppermine-block-items.goods-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/advanced_compact_water_mill_lid",
+   "kind": "guided",
+   "object": "coppermine:block/advanced_compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/advanced_compact_water_mill_plate",
+   "kind": "guided",
+   "object": "coppermine:block/advanced_compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/advanced_compact_water_mill_rim",
+   "kind": "guided",
+   "object": "coppermine:block/advanced_compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/clockwork_bearing",
+   "kind": "guided",
+   "object": "coppermine:block/clockwork_bearing",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/cobbleforge",
+   "kind": "guided",
+   "object": "coppermine:block/cobbleforge",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/column_order_plate",
+   "kind": "guided",
+   "object": "coppermine:block/column_order_plate",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/compact_reactor",
+   "kind": "guided",
+   "object": "coppermine:block/compact_reactor",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/compact_reactor_lit",
+   "kind": "guided",
+   "object": "coppermine:block/compact_reactor",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/compact_reactor_side",
+   "kind": "guided",
+   "object": "coppermine:block/compact_reactor",
+   "sheet": "coppermine-block-machinery.coppermine-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/compact_reactor_top",
+   "kind": "guided",
+   "object": "coppermine:block/compact_reactor",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/compact_water_mill_lid",
+   "kind": "guided",
+   "object": "coppermine:block/compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/compact_water_mill_plate",
+   "kind": "guided",
+   "object": "coppermine:block/compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/compact_water_mill_rim",
+   "kind": "guided",
+   "object": "coppermine:block/compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_copper",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_copper",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_copper_span",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_copper_span",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_forged",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_forged",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crucible_face_0",
+   "kind": "guided",
+   "object": "coppermine:block/crucible_face_0",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crucible_face_1",
+   "kind": "guided",
+   "object": "coppermine:block/crucible_face_1",
+   "sheet": "coppermine-block-machinery.coppermine-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crucible_face_2",
+   "kind": "guided",
+   "object": "coppermine:block/crucible_face_2",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_drive_plate",
+   "kind": "guided",
+   "object": "coppermine:block/crusher_drive_plate",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_drive_plate_active",
+   "kind": "guided",
+   "object": "coppermine:block/crusher_drive_plate_active",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_drive_socket",
+   "kind": "guided",
+   "object": "coppermine:block/crusher_drive_socket",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_drum_end",
+   "kind": "guided",
+   "object": "coppermine:block/crusher_drum_end",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_east",
+   "kind": "guided",
+   "object": "coppermine:block/crusher_flutes_east",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_west",
+   "kind": "guided",
+   "object": "coppermine:block/crusher_flutes_west",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/freight_station_front",
+   "kind": "guided",
+   "object": "coppermine:block/freight_station",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/freight_station_side",
+   "kind": "guided",
+   "object": "coppermine:block/freight_station",
+   "sheet": "coppermine-block-machinery.coppermine-guided-003",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/freight_station_top",
+   "kind": "guided",
+   "object": "coppermine:block/freight_station",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/heavy_water_mill_lid",
+   "kind": "guided",
+   "object": "coppermine:block/heavy_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/heavy_water_mill_plate",
+   "kind": "guided",
+   "object": "coppermine:block/heavy_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/heavy_water_mill_rim",
+   "kind": "guided",
+   "object": "coppermine:block/heavy_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_front",
+   "kind": "guided",
+   "object": "coppermine:block/hydraulic_washing_chamber",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_front_active",
+   "kind": "guided",
+   "object": "coppermine:block/hydraulic_washing_chamber",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_shell",
+   "kind": "guided",
+   "object": "coppermine:block/hydraulic_washing_chamber",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_side",
+   "kind": "guided",
+   "object": "coppermine:block/hydraulic_washing_chamber",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_side_active",
+   "kind": "guided",
+   "object": "coppermine:block/hydraulic_washing_chamber",
+   "sheet": "coppermine-block-machinery.coppermine-guided-004",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_top",
+   "kind": "guided",
+   "object": "coppermine:block/hydraulic_washing_chamber",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/index_forward",
+   "kind": "guided",
+   "object": "coppermine:block/index_forward",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/industrial_compact_water_mill_lid",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/industrial_compact_water_mill_plate",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/industrial_compact_water_mill_rim",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_compact_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/industrial_heavy_water_mill_lid",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_heavy_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/industrial_heavy_water_mill_plate",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_heavy_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/industrial_heavy_water_mill_rim",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_heavy_water_mill",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/integrated_kiln_front",
+   "kind": "guided",
+   "object": "coppermine:block/integrated_kiln",
+   "sheet": "coppermine-block-machinery.coppermine-guided-005",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/integrated_kiln_front_lit",
+   "kind": "guided",
+   "object": "coppermine:block/integrated_kiln",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/integrated_kiln_side",
+   "kind": "guided",
+   "object": "coppermine:block/integrated_kiln",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/integrated_kiln_top",
+   "kind": "guided",
+   "object": "coppermine:block/integrated_kiln",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/battery_band",
+   "kind": "guided",
+   "object": "coppermine:block/battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/battery_coil",
+   "kind": "guided",
+   "object": "coppermine:block/battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/battery_gauge_0",
+   "kind": "guided",
+   "object": "coppermine:block/battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/battery_gauge_1",
+   "kind": "guided",
+   "object": "coppermine:block/battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/battery_gauge_2",
+   "kind": "guided",
+   "object": "coppermine:block/battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/battery_gauge_3",
+   "kind": "guided",
+   "object": "coppermine:block/battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-006",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/battery_shell",
+   "kind": "guided",
+   "object": "coppermine:block/battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/concentrated_glowstone_core_generator_band",
+   "kind": "guided",
+   "object": "coppermine:block/concentrated_glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/concentrated_glowstone_core_generator_shell",
+   "kind": "guided",
+   "object": "coppermine:block/concentrated_glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/concentrated_solar_generator_side",
+   "kind": "guided",
+   "object": "coppermine:block/concentrated_solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/concentrated_solar_generator_top",
+   "kind": "guided",
+   "object": "coppermine:block/concentrated_solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/concentrated_solar_generator_top_lit",
+   "kind": "guided",
+   "object": "coppermine:block/concentrated_solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/dynamo_lid",
+   "kind": "guided",
+   "object": "coppermine:block/power/dynamo_lid",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/glow_core",
+   "kind": "guided",
+   "object": "coppermine:block/power/glow_core",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/glow_core_lit",
+   "kind": "guided",
+   "object": "coppermine:block/power/glow_core_lit",
+   "sheet": "coppermine-block-machinery.coppermine-guided-007",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/glowstone_core_generator_band",
+   "kind": "guided",
+   "object": "coppermine:block/glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/glowstone_core_generator_shell",
+   "kind": "guided",
+   "object": "coppermine:block/glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/industrial_battery_band",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/industrial_battery_shell",
+   "kind": "guided",
+   "object": "coppermine:block/industrial_battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/master_battery_band",
+   "kind": "guided",
+   "object": "coppermine:block/master_battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/master_battery_shell",
+   "kind": "guided",
+   "object": "coppermine:block/master_battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/master_glowstone_core_generator_band",
+   "kind": "guided",
+   "object": "coppermine:block/master_glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/master_glowstone_core_generator_shell",
+   "kind": "guided",
+   "object": "coppermine:block/master_glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/master_solar_generator_side",
+   "kind": "guided",
+   "object": "coppermine:block/master_solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-008",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/master_solar_generator_top",
+   "kind": "guided",
+   "object": "coppermine:block/master_solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/master_solar_generator_top_lit",
+   "kind": "guided",
+   "object": "coppermine:block/master_solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/power_base",
+   "kind": "guided",
+   "object": "coppermine:block/power/power_base",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/power_trim",
+   "kind": "guided",
+   "object": "coppermine:block/power/power_trim",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/radiant_glowstone_core_generator_band",
+   "kind": "guided",
+   "object": "coppermine:block/radiant_glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/radiant_glowstone_core_generator_shell",
+   "kind": "guided",
+   "object": "coppermine:block/radiant_glowstone_core_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/reinforced_battery_band",
+   "kind": "guided",
+   "object": "coppermine:block/reinforced_battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/reinforced_battery_shell",
+   "kind": "guided",
+   "object": "coppermine:block/reinforced_battery",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/solar_generator_side",
+   "kind": "guided",
+   "object": "coppermine:block/solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-009",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/solar_generator_top",
+   "kind": "guided",
+   "object": "coppermine:block/solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/solar_generator_top_lit",
+   "kind": "guided",
+   "object": "coppermine:block/solar_generator",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/processing_band",
+   "kind": "guided",
+   "object": "coppermine:block/processing_band",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/quarry_grate",
+   "kind": "guided",
+   "object": "coppermine:block/quarry_grate",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/quarry_iron",
+   "kind": "guided",
+   "object": "coppermine:block/quarry_iron",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/quarry_millstone",
+   "kind": "guided",
+   "object": "coppermine:block/quarry_millstone",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/quarry_roll",
+   "kind": "guided",
+   "object": "coppermine:block/quarry_roll",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_badge",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_badge",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_badge_active",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_badge_active",
+   "sheet": "coppermine-block-machinery.coppermine-guided-010",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_brass_weave",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_brass_weave",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_diamond_weave",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_diamond_weave",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_gold_weave",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_gold_weave",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_iron_weave",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_iron_weave",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/copper_barrel",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/copper_barrel",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/copper_barrel",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_tin_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/storage/copper_tin_barrel_bottom",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_zinc_barrel_bottom",
+   "kind": "guided",
+   "object": "coppermine:block/storage/copper_zinc_barrel_bottom",
+   "sheet": "coppermine-block-machinery.coppermine-guided-011",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_rose_gold_barrel_top",
+   "kind": "guided",
+   "object": "coppermine:block/storage/gold_rose_gold_barrel_top",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/gold_steel_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/storage/gold_steel_barrel_side",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_front",
+   "kind": "guided",
+   "object": "coppermine:block/thermal_exchanger",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_front_active",
+   "kind": "guided",
+   "object": "coppermine:block/thermal_exchanger",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_shell",
+   "kind": "guided",
+   "object": "coppermine:block/thermal_exchanger",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_side",
+   "kind": "guided",
+   "object": "coppermine:block/thermal_exchanger",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_side_active",
+   "kind": "guided",
+   "object": "coppermine:block/thermal_exchanger",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_top",
+   "kind": "guided",
+   "object": "coppermine:block/thermal_exchanger",
+   "sheet": "coppermine-block-machinery.coppermine-guided-012",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/quarry_band",
+   "kind": "tile",
+   "object": "coppermine:block/quarry_band",
+   "sheet": "coppermine-block-machinery.coppermine-tile-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/advanced_heavy_water_mill_lid",
+   "kind": "guided",
+   "object": "coppermine:block/advanced_heavy_water_mill",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/advanced_heavy_water_mill_plate",
+   "kind": "guided",
+   "object": "coppermine:block/advanced_heavy_water_mill",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/advanced_heavy_water_mill_rim",
+   "kind": "guided",
+   "object": "coppermine:block/advanced_heavy_water_mill",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/column_outlet_plate",
+   "kind": "guided",
+   "object": "coppermine:block/column_outlet_plate",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_hallmark",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_hallmark",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/conduit_shaft",
+   "kind": "guided",
+   "object": "coppermine:block/conduit_shaft",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/radiant_solar_generator_side",
+   "kind": "guided",
+   "object": "coppermine:block/radiant_solar_generator",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/radiant_solar_generator_top",
+   "kind": "guided",
+   "object": "coppermine:block/radiant_solar_generator",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/radiant_solar_generator_top_lit",
+   "kind": "guided",
+   "object": "coppermine:block/radiant_solar_generator",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_copper_weave",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_copper_weave",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/refinery_netherite_weave",
+   "kind": "guided",
+   "object": "coppermine:block/refinery_netherite_weave",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/roller_arrow_left",
+   "kind": "guided",
+   "object": "coppermine:block/roller_arrow_left",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/roller_arrow_left_active",
+   "kind": "guided",
+   "object": "coppermine:block/roller_arrow_left_active",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/roller_arrow_right",
+   "kind": "guided",
+   "object": "coppermine:block/roller_arrow_right",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/roller_arrow_right_active",
+   "kind": "guided",
+   "object": "coppermine:block/roller_arrow_right_active",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/storage/copper_zinc_barrel_side",
+   "kind": "guided",
+   "object": "coppermine:block/storage/copper_zinc_barrel_side",
+   "calibrate": 0.5,
+   "sheet": "coppermine-block-machinery.create-guided-002",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/power/red_alloy_wire",
+   "kind": "guided",
+   "object": "coppermine:block/red_alloy_wire",
+   "sheet": "coppermine-block-mechanisms.redstone-guided-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:item/red_alloy_wire",
+   "kind": "silhouette",
+   "object": "coppermine:block/red_alloy_wire",
+   "sheet": "coppermine-block-mechanisms.redstone-silhouette-001",
+   "grid": "3x3",
+   "canvas": "2048x2048"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_east_active",
+   "kind": "derive",
+   "from": "coppermine:block/crusher_flutes_east"
+  },
+  {
+   "target": "coppermine:block/crusher_flutes_west_active",
+   "kind": "derive",
+   "from": "coppermine:block/crusher_flutes_west"
+  },
+  {
+   "target": "coppermine:block/hydraulic_washing_chamber_front_active",
+   "kind": "derive",
+   "from": "coppermine:block/hydraulic_washing_chamber_front"
+  },
+  {
+   "target": "coppermine:block/quarry_millstone_active",
+   "kind": "derive",
+   "from": "coppermine:block/quarry_millstone"
+  },
+  {
+   "target": "coppermine:block/thermal_exchanger_front_active",
+   "kind": "derive",
+   "from": "coppermine:block/thermal_exchanger_front"
+  }
+ ]
+}

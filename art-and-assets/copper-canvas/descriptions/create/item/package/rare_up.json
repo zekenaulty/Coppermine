@@ -1,0 +1,62 @@
+{
+  "asset": "create:item/package/rare_up",
+  "name": "Rare Up",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stained_timber",
+    "leather"
+  ],
+  "identity": "A rare delivery package or parcel, shown as a compact wrapped box with tied fastening and a marked face. It reads as a single handled cargo item rather than a container with a lid.",
+  "art_direction": {
+    "composition": "Keep the object as a small rectangular bundle with a tall main face and a narrower side face, with the wrap seams and tie bands placed exactly where the sprite lays them out. The painted language should make it feel like a carefully sealed special shipment, with flat stacked surfaces and slightly worn edges.",
+    "palette": "Warm tan paper, muted honey-brown timber, and darker brown tie or strap accents, with soft cream highlights and quiet shadow bands. Use restrained contrast so the markings and bands stay readable without making the parcel feel heavy.",
+    "details": "The main face carries two short dark vertical slits near the upper half, a pale tied knot or latch area across the middle, and a darker stamped marking near the bottom. The side face is mostly plain vertical wrapping with a broad horizontal band and a softer lower band, all kept neat and utilitarian.",
+    "character": "Make it feel premium but practical: a scarce freight package with careful wrapping, tidy strapping, and a slightly handcrafted finish. The mood should be refined, trustworthy, and a little ceremonial rather than flashy.",
+    "surface_treatment": "Suggest fine paper fibre and faint board grain under the wrapping, with hand-painted banding that stays crisp at small scale.",
+    "wear": "Add only light scuffing and softened corners; the object should still look intact and valuable."
+  },
+  "preserve": [
+    "Keep the overall upright parcel silhouette and the two-part layout of a main face plus side face.",
+    "Keep the dark upper slit marks, the mid-level tie or knot area, and the lower stamped symbol on the main face.",
+    "Keep the horizontal banding on the side face and the fact that the object reads as wrapped and sealed."
+  ],
+  "avoid": [
+    "Do not add handles, straps that wrap around all faces, or any open flap or window.",
+    "Do not turn the markings into text, labels, or decorative motifs unrelated to the package form."
+  ],
+  "faces": {
+    "create:item/package/rare_up": {
+      "part": "main wrapped face",
+      "direction": "A tall tan parcel face with faint vertical paper grain, two short dark upright slit marks near the top, a pale tied or folded fastening across the middle, and a darker stamped shape near the bottom.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact meaning of the lower dark marking is unclear; it may be a shipping seal, stamped emblem, or tied-end detail."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5fb0a8029f6a915378a62a47bfd7eeac446bd736871636257a18ebdc82e02079",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "712829e4db2484c407bc471a0534f82c560d20384e672c3e991c0a861a188fc0",
+      "identity": "da88dc195adf3e41bb462708ad3229c9bc6132c6b892ced479690e11d05bcb1c",
+      "art_direction": "5fc9b75ce598cce82b7ad121744ff7a2aff88b7cceea5798a1000f7718312817",
+      "preserve": "83403afd865a04e5aa637323da03299903cbcd934b18834ade816ddbe08bea91",
+      "avoid": "ffe661014be1769c20bc2e85392394ad48fe40cfa84810e177741b0313147770",
+      "faces": "b8215cf112cb755bdddb7b289d6b2da72b914462b3f7689983f3705cb85b1775",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "77108a804ddcd900101029828be415e6c51ddb0cf1aa982d1815626db90addac"
+    }
+  }
+}

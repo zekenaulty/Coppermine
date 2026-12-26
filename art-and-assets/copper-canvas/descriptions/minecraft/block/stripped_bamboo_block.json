@@ -1,0 +1,70 @@
+{
+  "asset": "minecraft:block/stripped_bamboo_block",
+  "name": "Block of Stripped Bamboo",
+  "family": "flora.wood",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "A block of stripped bamboo, shown as smooth yellow bamboo culm segments with simple vertical striping on the sides and a cut-end pattern on the top. Its silhouette is a clean cube, with no openings or fittings.",
+  "art_direction": {
+    "composition": "Keep the side texture as long vertical bamboo bands with subtle segment breaks and gentle tonal variation. Keep the top texture as a flat cut end with a regular grid of darker nodes or hollow-segment marks.",
+    "palette": "Warm bamboo yellow with olive-gold shading and deeper brown-green node accents, kept bright and sunlit. Use quiet midtones and small shadow blocks rather than heavy contrast.",
+    "details": "Paint the sides as smooth stripped bamboo with alternating pale and slightly darker vertical panels, suggesting the natural culm rhythm without rough bark. The top should read as a neatly cut end with repeated square-ish node spots arranged in a simple, even pattern.",
+    "character": "Clean, calm, and slightly rustic, like a worked plant material turned into a tidy building block. It should feel fibrous and organic, but more polished than raw wood.",
+    "surface_treatment": "Use fine, subtle grain and soft banding instead of hard seams; keep the material planar and readable at a glance.",
+    "tone": "Let the block feel bright and dry, with only modest shading in the joints and node recesses."
+  },
+  "preserve": [
+    "Cube-shaped block of stripped bamboo.",
+    "Side faces show vertical bamboo striping with segment rhythm.",
+    "Top face shows a cut-end pattern with regularly spaced darker node marks.",
+    "No openings, hardware, or added ornament.",
+    "Readability as a bamboo material must remain immediate."
+  ],
+  "avoid": [
+    "No barky roughness or knotty timber grain.",
+    "No metal bands, bindings, or carved motifs.",
+    "No hollow tube opening visible on the top."
+  ],
+  "faces": {
+    "minecraft:block/stripped_bamboo_block": {
+      "part": "side face",
+      "direction": "A smooth vertical bamboo surface with long pale yellow strips and slightly darker olive-gold bands running top to bottom, broken by gentle segment changes and faint fibrous grain.",
+      "alone": true,
+      "preserve": [
+        "Smooth stripped grain painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ],
+      "avoid": [
+        "Any magenta or pink: this texture is solid with no empty space"
+      ]
+    },
+    "minecraft:block/stripped_bamboo_block_top": {
+      "part": "top face",
+      "direction": "A flat cut end made of warm yellow bamboo, organized into a tidy square grid of darker node spots and soft segment blocks, like the end of a bundled culm rather than an open hole."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3dec03d39daebd54c4233d967174b7ed0a5b80598321eb44f701a2e00179c7a1",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "6e77af0276d1c4418a35a58684430492425f497239ad60422ab93389cfed32c4",
+      "art_direction": "ae26362df0d0cd6933519803133fc5452b8ed1c22f22cff09d109db853c189df",
+      "preserve": "ea09c7d1573e8a286fa77995d9d13bdb948f8adf64f774c8e30aa5151e7c0105",
+      "avoid": "2a17c3c225f7b1a44d28fbfcb921ef474835f8e950caaa5f52c81403440bb2b0",
+      "faces": "415f29bf14deb3a627a81b8fb3aee9640e7383e675ff57c82ceeb58e03e0bc9f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

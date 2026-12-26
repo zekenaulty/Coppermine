@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/clockwork_blade",
+  "name": "Clockwork Blade",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "gold",
+    "brass",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A compact diagonal clockwork blade icon, with a short dark hilt at the lower-left and a broad grey blade rising to the upper-right. The silhouette is a small hand-weapon with a slightly angular, mechanical profile and a gold-and-teal mechanical core near the guard.",
+  "art_direction": {
+    "composition": "Keep the weapon read as a single compact tool icon: a short handle, a central mechanical guard, and a tapered blade with stacked metal planes. Use bold facet shapes and crisp overlap shadows so the blade feels machined rather than forged by hand.",
+    "palette": "Cool graphite and pale grey metal for the blade, warmed by brass-gold fittings and a small teal-copper mechanical accent at the center. Keep the handle very dark and the highlights tight and bright, with restrained warm reflections.",
+    "details": "The blade occupies the upper-right half as a blocky, faceted silver form with a few darker seams and a bright edge. The lower-left end is a short, dark grip with a tiny gold pommel-like cap, and the center reads as a mechanical hub with brass-gold outer shapes and a teal inset.",
+    "character": "Sharp, engineered, and a little ornate, like a precision weapon from a clockwork workshop. It should feel compact, dependable, and slightly ceremonial rather than savage.",
+    "material_contrast": "Separate the cool blade from the warmer hub clearly, so the center reads as a distinct assembled mechanism.",
+    "surface_treatment": "Use small worn highlights on the blade edges and richer polished gleam on the gold fittings, with darker recesses tucked under overlaps."
+  },
+  "preserve": [
+    "Diagonal orientation from lower-left grip to upper-right blade.",
+    "Single compact weapon silhouette with a short handle and larger blade.",
+    "Central mechanical guard/hub near the middle of the object.",
+    "No extra ports, holes, or attachments beyond the visible blade, guard, and grip."
+  ],
+  "avoid": [
+    "Organic blade shapes or curved fantasy sword silhouettes.",
+    "Full-length hilt wrapping or large crossguard extensions not shown.",
+    "Decorative markings, runes, or added gems not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:item/clockwork_blade": {
+      "part": "the upper-right blade mass",
+      "direction": "front-facing sprite area showing the blade's layered metal planes and pointed tip"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the teal center represents enamel, glass, or a colored metal inset."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7f6e68a6ff4fbd1eabfac9d314dbd13d1487bed745121bc634d0b88fac45d70e",
+    "suggested_materials": [
+      "patinated steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "819695dc7661589ab6aa65c6f8c3d79aef450e9060ec5c9441423ddf7d2e97e2",
+      "identity": "dc5e0ed54943ae62ab61559c26a4bd7bab20c2a166f49b6aa44cc5ccae4fd929",
+      "art_direction": "cab93ffe6bfbf252ea53d272515ed180adaec70eba0bdfe25b7edd6e0680b228",
+      "preserve": "764eafc0a4e51b0ffae3e125bf8f9e6e38c10e1f72990241e2decdc3f0447217",
+      "avoid": "efdf681037ea633dc34479ee27ee5a93636f8932322feff1309c5d5789bd4ea6",
+      "faces": "6404ec9544c8d9f9d4b0012020839a934b8277fcd7c905da1951267f5bdb26dd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "cc866233fd8e3ef219e1b1448882ba09e396629fd966fa75f84cf21a4b56f361"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/copper_ingot",
+  "name": "Copper Ingot",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A single copper ingot, shown as one compact bar with slightly tapered, faceted sides and clipped ends. Its silhouette is a low, chunky rectangle tilted diagonally, with the top face and the broad front facet most visible.",
+  "art_direction": {
+    "composition": "Keep the ingot as one solid metal piece with angular planar cuts and no added markings or seams beyond the natural face transitions. Paint it as a small hand-forged commodity icon, with clear separation between the top plane, front plane, and darker lower mass.",
+    "palette": "Salmon copper with warm peach highlights, rusty orange midtones, and deeper brown-copper shadows in the undersides and recesses. Use a few bright edge catches and one or two softer lighter planes to suggest polished handling.",
+    "details": "The sprite reads as a faceted ingot with a brighter top ridge, a lighter left-front plane, and darker right and bottom faces. Keep the forms blocky and clean, with heavy contour separation and only subtle surface variation from the metal’s planar reflections.",
+    "character": "Practical, weighty, and slightly worn from casting and handling, but still clean and marketable. It should feel like a familiar processed resource rather than a decorative object.",
+    "lighting": "Use even icon lighting with small specular-like highlights on the top and left-facing planes, and restrained shadowing under the lower edge.",
+    "shape": "Preserve the diagonal presentation and compact, roughly trapezoidal body with no extra protrusions or embossing."
+  },
+  "preserve": [
+    "Single copper ingot resource icon.",
+    "Diagonal orientation and compact bar silhouette.",
+    "Faceted top, front, and side planes as the main read.",
+    "No holes, handles, sockets, text, or extra hardware."
+  ],
+  "avoid": [
+    "Do not turn it into a coin, nugget pile, tool, or ingot bundle.",
+    "Do not add engravings, stamps, straps, or visible seams not present in the simple bar form.",
+    "Do not change it into a round or rounded shape."
+  ],
+  "faces": {
+    "create:item/copper_ingot": {
+      "part": "main ingot body",
+      "direction": "A compact faceted copper bar with a brighter top plane, a broad lighter front-left plane, and darker right and lower planes, all arranged as one solid icon."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact bevel sharpness on the rear/right edge is slightly ambiguous, but it should remain a simple faceted metal bar."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f832edcc7fc9d8504769f02793cadcd2781b0881bd68eba4f6a5d6de8a5dd7c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "551bb56ea82e7cd2c2e406ce9e231ad5a33ee26576384473fd6002d8c6228bf8",
+      "art_direction": "2641ca9c06b590faf269e76d73d47a0b2af51313a73910e368d99c1f0356262b",
+      "preserve": "6294deb30a51e5793408ef681702654c9e3a79c2ee13f05b251fc0792d86bc91",
+      "avoid": "85100d727f8ba3ac06494d4d5d33c6ca5dbdf76b81c59c99cbb34a2040e522f9",
+      "faces": "cc7d9735116ad34e6d2b5b3e2fb5918df2f9e561a6acc5894bf0193770165e04",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b238051bc5b65e1abfca1e2243ffdcc48d27f41a117b560d6194b2bbc4b1a7b4"
+    }
+  }
+}

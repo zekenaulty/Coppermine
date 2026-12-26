@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/netherite_sword",
+  "name": "Netherite Sword",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "netherrack",
+    "leather"
+  ],
+  "identity": "A straight-edged netherite sword, angled from lower left to upper right with a dark hilt, a short crossguard, and a broad tapering blade. The sprite keeps the blade, grip, guard, and pommel clearly separated so the weapon reads instantly in inventory.",
+  "art_direction": {
+    "composition": "Keep the silhouette compact and heavy, with a thick blade that narrows toward a blunt point and a small guard that barely flares from the grip. Emphasize flat facets and weight over elegance, giving the metal a forged, dark industrial presence.",
+    "palette": "Use smoked charcoal and dull violet-grey for the blade, with deeper near-black shadows and small silvery wear on the edges. The hilt should stay nearly black with a muted brown wrap, keeping the whole weapon dark and severe.",
+    "details": "Paint the blade as a stepped, faceted mass with a brighter upper edge and a darker core, while the crossguard and pommel remain simple and blocky. Keep the handle wrapped and subdued, with only a few crisp edge highlights to separate it from the blade.",
+    "character": "Make it feel ancient, dense, and furnace-forged, like a relic cut from cooled slag rather than polished steel. It should read as dangerous and purpose-built, not ornate.",
+    "highlighting": "Use restrained edge glints and tiny chipped wear marks to suggest extreme hardness without making it shiny.",
+    "shadow": "Group the underside and inner hilt shadows into one or two bold shapes so the weapon stays readable at small size."
+  },
+  "preserve": [
+    "Diagonal lower-left to upper-right orientation.",
+    "Short crossguard centered between blade and grip.",
+    "Small dark pommel at the base of the handle.",
+    "Single continuous sword silhouette with no extra fittings or openings."
+  ],
+  "avoid": [
+    "Bright polished silver finishes.",
+    "Decorative engravings or glowing accents.",
+    "Changing the weapon into a curved blade or broader axe-like form."
+  ],
+  "faces": {
+    "minecraft:item/netherite_sword": {
+      "part": "blade and tip",
+      "direction": "A long dark blade with a muted grey-violet surface, brighter worn edge accents, and a tapered point that keeps the sword’s heavy, angular profile."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36d6de187c647513f6ea9fce784b14c758a24dcbfe2b9ad63dcf5133422cbe80",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "a6ca1059148648769da538eff22f58385b71f477c09f5e0e3c9d67b73f7501df",
+      "identity": "a1d1555f81df172f4383ff2407fdfe826f56588716a9b353b03894d237b71f70",
+      "art_direction": "8b659e2850b880973859cc18f2eac26d007d41d12b3b6e6f51ab6ab537c431ac",
+      "preserve": "9527c1cc8adf7de490221b16172ee1f3c0624a1dd7d65423e903d527a9c90241",
+      "avoid": "38d0cedbf901e7e8d79cbcabee716b2c501cc1931c056f18850201617d1d5819",
+      "faces": "90b5f4e39de2f7189b98360e1d8464d5cf8620f7105f284897577c9d499cc3e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

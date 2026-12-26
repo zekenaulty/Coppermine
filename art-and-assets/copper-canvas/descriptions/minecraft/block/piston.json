@@ -1,0 +1,72 @@
+{
+  "asset": "minecraft:block/piston",
+  "name": "Piston",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A stone piston block with a square mechanical face and a central push assembly, shown in its four distinct textures for the hidden bottom, inner retracted cavity, side casing, and top head.",
+  "art_direction": {
+    "composition": "Keep the piston as a compact, blocky machine with a heavy stone body, a narrow metallic center piece, and a wooden head/cap surface on the active face. Preserve the simple square silhouette and the clear separation between casing, inner socket, and cap textures.",
+    "palette": "Cool grey stone with muted iron accents, a restrained pale metal center, and warm honey wood on the top-facing cap. Use slightly darker seams and a few brighter worn edges to keep the forms readable.",
+    "details": "The side casing should read as layered stone with a central metal strip and subtle mechanical joints, while the inner face stays darker and recessed with a square opening. The top texture is mostly horizontal honey-oak boards with a slim metal notch at center and small pale wear marks at the edges.",
+    "character": "Solid, utilitarian, and engineered, like a compact workshop ram built from stone, iron, and timber.",
+    "surface_treatment": "Use crisp inked overlaps and small chamfers so the block feels assembled rather than carved from one piece.",
+    "wear": "Add light edge wear on the active surfaces, especially around the center seam and corners, but keep the block clean and readable."
+  },
+  "preserve": [
+    "Square piston block silhouette.",
+    "Distinct textures for bottom, inner face, side casing, and top face.",
+    "Central inner socket/opening on the retracted face.",
+    "Wooden top cap/boarded surface on the top texture.",
+    "Stone-dominant body with a narrow metallic center detail."
+  ],
+  "avoid": [
+    "Adding any new ports, buttons, levers, or vents.",
+    "Turning the inner face into a full picture of the whole block rather than a recessed opening.",
+    "Making the sides visually different from each other beyond the shared side texture layout."
+  ],
+  "faces": {
+    "minecraft:block/piston_bottom": {
+      "part": "bottom underside",
+      "direction": "A plain stone underside with a compact central metal patch and muted blocky shading around it, kept flat and mechanically tidy."
+    },
+    "minecraft:block/piston_inner": {
+      "part": "retracted inner face",
+      "direction": "A square recessed opening framed by stone, with a dark central cavity and a pale metallic inner rim that clearly reads as the piston socket."
+    },
+    "minecraft:block/piston_side": {
+      "part": "outer casing",
+      "direction": "A stone side panel with a central vertical metal band and small pale fastener-like highlights near the top, all arranged as a sturdy machine casing."
+    },
+    "minecraft:block/piston_top": {
+      "part": "extended head and cap",
+      "direction": "A horizontal honey-oak board surface broken by a narrow pale metal strip at the center, with the wood laid in broad planks and light wear along the edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c28fb23dc1859364550ed0ba53f6f6d37fb714f3fbd405354ea6094ef59d7efb",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "fbfde4ffe75a975531a4e4695d3559b738d28eb2bb4104016af74791f7f73d07",
+      "identity": "824c5e49f21e7a56cff7e931262679bb2365cb253c6a3724d7ee5fdcc7c1f5b6",
+      "art_direction": "a65fccb7a4fb2b07ce981ecb97ee28ae29007ce7903964bc966cdc22c3db1ff9",
+      "preserve": "c719a355881256fb597b245f91def1551d57a030ffec44754a34aa4147166de0",
+      "avoid": "285eef60c2d8b3d7ceeef72b3ed9fdcce283b02280bc26e68fbf235c9c7e7ad8",
+      "faces": "2fb9b7d055ef64f2ebf0c811bad54336954ede09f8cc98c7ba4927e7ea105aad",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

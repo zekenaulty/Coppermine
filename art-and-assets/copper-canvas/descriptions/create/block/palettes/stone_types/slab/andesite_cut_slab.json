@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/slab/andesite_cut_slab",
+  "name": "Andesite Cut Slab",
+  "family": "architecture.masonry",
+  "materials": [
+    "andesite_alloy",
+    "stone"
+  ],
+  "identity": "A cut andesite slab: a low half-block of dressed stone with two horizontal stone courses, the upper course and lower course each spanning the full footprint. It reads as a single stacked slab shape with no openings or fittings.",
+  "art_direction": {
+    "composition": "Keep the slab as two flat stone bands with a clear seam between them, using slightly different grey values to separate the upper and lower halves. Preserve the simple rectangular silhouette and the even, blocky cut-stone read.",
+    "palette": "Cool pale grey-green and mid-grey stone, with subdued darker seams and a few softer chalky patches. The whole piece should stay quiet and neutral, with only modest contrast at the joints.",
+    "details": "Paint the faces as dressed cut stone with broad, lightly chipped planes, faint mineral speckling, and crisp but restrained joints. Let the upper and lower bands feel like adjoining stone slices rather than a single monolithic block.",
+    "character": "Solid, practical, and a little weathered, like a neatly cut masonry element from an engineered stone build.",
+    "surface_rhythm": "Use subtle irregularity in the stone blocks so the slab feels hand-cut, not machine-perfect.",
+    "shadowing": "Use only small contact shadows at the seam and edges; keep the rest evenly lit and readable."
+  },
+  "preserve": [
+    "Low slab silhouette occupying half a block.",
+    "Two horizontal stone regions, one above the other, on every side texture.",
+    "No openings, holes, hardware, or ornamental fittings.",
+    "Clear distinction between the upper and lower slab bands."
+  ],
+  "avoid": [
+    "Do not add brick courses, metal trim, or wood grain.",
+    "Do not add bevels so deep that the slab reads as a different block shape.",
+    "Do not introduce markings, cracks, or moss that would suggest a different variant."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/slab/andesite_cut_slab": {
+      "part": "upper slab band",
+      "direction": "The upper half of the sprite shows a broad cut-stone course in pale grey and muted andesite tones, with soft chipped facets, faint speckling, and a gently darker joint line where it meets the lower band."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "12fa28684490869f512f63e5f70afa0d6dffc2a09b97abc4ba8b21d8622f832f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "2c27b97c4cb8558384294495e4f801a6eb43e34f275f9c05837c1876050b7019",
+      "identity": "074f0bb77ea99a4cc51eb6b523c5c427298545e0e61aeb2bf583d943f6e002bb",
+      "art_direction": "0bf703aa224bac42594f6c60105d196c55bae06ccf68e4c4edc566652747f3fb",
+      "preserve": "bb032a9809c51b44287c79258cd6cc37140aad6c103a3afcb4b7ca21162cea87",
+      "avoid": "5ec97f2838a762b80cbeefe536c48b88b20f20e96b4f3caf1fbe35148ed33071",
+      "faces": "8404dfcd14e97b758b88df48588c2f9e6f0d3d10d9cfb8eb1022774cfa99bf0f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

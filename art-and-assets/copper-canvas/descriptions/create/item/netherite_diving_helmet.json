@@ -1,0 +1,61 @@
+{
+  "asset": "create:item/netherite_diving_helmet",
+  "name": "Netherite Diving Helmet",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "copper",
+    "iron"
+  ],
+  "identity": "A compact diving helmet with a squat rounded face opening, dark side housings, and a short lower chin section. It reads front-on as a single wearable headpiece with the visor centered and the silhouette kept blocky and mechanical.",
+  "art_direction": {
+    "composition": "Front-facing inventory icon with a broad grey crown, dark side cheeks, a warm orange visor band across the middle, and a small dark lower module beneath. Keep the mass tight and symmetrical, with the visor as the main focal strip and the side housings projecting only slightly.",
+    "palette": "Cool graphite and iron greys with a muted lavender-grey crown, deep charcoal side blocks, and a narrow warm band of coppery orange across the visor. Use small bright highlights on the top edge and visor rim, with restrained contrast and a little heat in the center.",
+    "details": "Paint the helmet as a sturdy industrial breathing helmet with smooth hammered plates, hard edge trims, and a sealed glass or visor strip suggested by the bright orange band. Preserve the simple front view, the heavy side blocks, and the short underside piece without adding hoses, gauges, or extra fittings.",
+    "character": "Rugged and utilitarian, with a clockwork deep-sea salvage feel rather than a sleek sci-fi one. It should look worn, dependable, and slightly heat-tinted, like workshop gear built to survive pressure and soot.",
+    "shading": "Use bold grouped shadows under the crown and at the lower edge, with a brighter band catching the upper visor and top plate.",
+    "surface": "Keep the metal surfaces matte with a few polished contact highlights, and let the visor band feel smoother and more sealed than the surrounding shell."
+  },
+  "preserve": [
+    "Front-facing helmet silhouette with a centered visor band.",
+    "Dark side housings flanking the crown.",
+    "Small lower chin piece beneath the visor.",
+    "No added hoses, ports, labels, or external attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a full suit helmet with neck ring or tubes.",
+    "Do not add transparent facial details beyond the existing visor band.",
+    "Do not introduce asymmetry or extra protrusions."
+  ],
+  "faces": {
+    "create:item/netherite_diving_helmet": {
+      "part": "inventory icon",
+      "direction": "A front-on helmet sprite with a broad muted grey crown, dark square side housings, a bright copper-orange visor strip across the middle, and a compact dark lower chin module. The shape is compact and symmetrical, with the visor area clearly separated from the surrounding shell and no extra attachments visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The orange center band may represent visor glass or a lit internal strip; treat it as the main front viewing area without overcommitting."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "479f9807733e2b20db9633a4bcbe9eda3b983c0ed92b669c5d054adca3352892",
+    "suggested_materials": [
+      "netherite alloy"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "0e51aa3deb6b43c371382d0b3c9bbd1c96d182d8961e4ce0505a2828ac21b785",
+      "identity": "b0349d9d5400b5a517f0a7b0c33a6f8627db41baa5df7642919f32ef85481ff6",
+      "art_direction": "5beabe0b6d905270aafaf848f1f33868f44012ed9f0a88368402d0ca88fc2e6f",
+      "preserve": "bea391655d67c2549b9049bd783f2eee1ade13ef2e59573fa5107a5bbc56b57d",
+      "avoid": "1c13872ccbb9c03cd94ede5b07b897062f898840d940f2c674f2352573eca3a4",
+      "faces": "0872ee7b100978de79aff8a855336f94d3e0445ca576c36f550560f74a40d47e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "812fb5e92c05a72d76270d9ba658a67d8be68efe3c9da8be64363bf95e3eec37"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/compass_29",
+  "name": "Compass 29",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A front-facing pocket compass icon, shown as a round dark metal body with a small top nub, a pale rim, and a diagonal white lower-left highlight. The face has a dark dial with a red needle angled toward the right side.",
+  "art_direction": {
+    "composition": "Keep the compact circular silhouette, the slight top protrusion, and the layered rim-and-dial construction. The red pointer must remain clearly separated from the pale highlight so the reading state stays legible at a glance.",
+    "palette": "Charcoal and graphite greys with a cool silver rim, a small bright red needle, and a single white gleam on the lower-left edge. Use restrained contrast and let the center stay dark and readable.",
+    "details": "Paint the body as a small machined compass case with a heavy outer ring and a flatter inner face. Use crisp faceted shading for the rim and a clean, simple needle shape without extra markings or numerals.",
+    "character": "Precise, compact, and a little worn, like a dependable navigator's tool from a clockwork frontier. It should feel mechanically made rather than decorative.",
+    "lighting": "Reserve the brightest value for the lower-left highlight and the needle tip, with the rest kept in subdued mid-greys.",
+    "edge_treatment": "Use sharp but tiny bevel cues around the outer ring so the icon reads as a solid object, not a flat disc."
+  },
+  "preserve": [
+    "Round compass silhouette with a small top nub.",
+    "Dark central dial with a red needle angled to the right.",
+    "Pale outer rim and a bright lower-left highlight shape."
+  ],
+  "avoid": [
+    "Adding numbers, letters, or extra compass markings.",
+    "Turning it into an open map, clock face, or multi-part device."
+  ],
+  "faces": {
+    "minecraft:item/compass_29": {
+      "part": "whole icon",
+      "direction": "A compact circular compass body fills the sprite, with a dark inner dial, a pale segmented outer ring, a small top nub, and a strong white highlight cutting across the lower-left edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny top protrusion may be a button or cap rather than a true knob, so keep it subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0fc48e99b6ba1766332a95367b93309fe9c2bd4512393fe15d7bb1f61e0c2211",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "b201e75fb41cbc51ee38e1f3e36c8e53184463b9ac48f2f23999e2f4a0467cc2",
+      "art_direction": "f4c98312d87a271cd4588b0577e4fd9229874aac0b359cf0aab1581510953fda",
+      "preserve": "f411a326e078e8b5d5bfbce7808278e37f538dae86169e149aef66876b18e3e6",
+      "avoid": "ec7598629644cccafd7eb7b6e51df481da432c34a4e9e99ce28be790b3999d7f",
+      "faces": "3c65048427a547a9fe913fdb44566e954fa1bb969f7c445dd3a04e28828c31d1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e4564b439e4cdc80b0be3e280b2d227aa6078ba01c1d80a8e2294a0c9042cf0c"
+    }
+  }
+}

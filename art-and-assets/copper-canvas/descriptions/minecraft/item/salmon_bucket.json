@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/salmon_bucket",
+  "name": "Bucket of Salmon",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic"
+  ],
+  "identity": "A single inventory icon for a metal bucket holding a salmon, shown front-on as a compact upright pail with the fish visible at the top and a small handle hinted behind the rim.",
+  "art_direction": {
+    "composition": "Paint the bucket as a chunky grey metal vessel with a rounded body, pale rim, and a central front highlight, then seat a salmon across the opening so its head and tail read clearly above the lip. Keep the silhouette simple and readable, with the fish partially filling the mouth of the bucket rather than floating free.",
+    "palette": "Cool iron greys for the pail, with a bright white highlight and a restrained blue accent on the front; the salmon should bring muted sea-blue, red, and salmon-pink notes with soft natural shading.",
+    "details": "Use crisp dark contouring around the rim, body, and the fish’s edges, with small shaded blocks to suggest the bucket’s curved metal and the salmon’s body segments. The icon should feel clean and game-readable, with the fish as the only organic color break against the mostly metallic pail.",
+    "character": "Practical and tidy, like a stocked carry item in a workshop inventory, with a little lively color from the catch inside.",
+    "lighting": "Keep the lighting even and icon-flat, with just a few hard-edged highlights on metal and fish scales.",
+    "readability": "Make the salmon clearly identifiable as content in a bucket at a glance, not as a separate item."
+  },
+  "preserve": [
+    "One item icon only, filling a square sprite with transparent background.",
+    "A metal bucket seen front-on, with the open top at the upper edge and the body narrowing slightly downward.",
+    "The salmon visible at the top opening, centered in the bucket and partially obscured by the rim.",
+    "Simple handle suggestion behind the top rim, without adding extra hardware or openings."
+  ],
+  "avoid": [
+    "Do not turn it into a full scene or add water splash effects.",
+    "Do not add labels, background, extra containers, or decorative engraving."
+  ],
+  "faces": {
+    "minecraft:item/salmon_bucket": {
+      "part": "inventory icon",
+      "direction": "A front-on iron bucket with a pale rim and bright vertical highlight on the body, holding a salmon whose head and tail peek over the top opening; the fish contributes blue, red, and pink blocks while the bucket stays mostly grey."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b60d5506c8dbad66d20e0f34a5b2890b5aae4d8c4afd672d7c34ddaf2772fce7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d44efc40fe1d5c735e074d0e6177076730f2b4abb62313df2a44f51cdab7515f",
+      "identity": "e26aaa38411fdc5487d789e9c58e4f3b29156d5129f4bd0be6e66534cae0a633",
+      "art_direction": "2f00f8fded16454293b9e72e254e17e7aa680cad90efea2c002f74ce24c8f07b",
+      "preserve": "6a465ce0106f6fa177ee82a63300c13e83286f5fcd18429742504f1e76911e7c",
+      "avoid": "652179890a14ea19bfbfc2dadc8345da0be4c2012ae6c760091f9eb79c2abf42",
+      "faces": "a2348e2a29fbca7d64fb4445a56b1946a8564b08c6225fabafcedd0f6d83a213",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/frog/temperate_frog",
+  "name": "Temperate Frog",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "hide"
+  ],
+  "identity": "A temperate frog skin, laid out as a full creature model with separate pieces for eyes, head, body, tongue, legs, arms, hands and feet. It must read clearly as a frog in a neutral standing pose, with the tongue strip, the dark facial/head areas, and the small limb pieces kept in their original positions.",
+  "art_direction": {
+    "composition": "Paint the frog with broad rounded forms and chunky angular shading, keeping the model parts distinct and readable. Use warm tan and amber hide for most of the body, deeper brown for the head and darker undersides, with a pink-red tongue accent as the only bright contrast.",
+    "palette": "Temperate reptile-frog tones: peachy tan, warm amber, cinnamon brown and dark umber, with a small soft pink tongue highlight. Shadows should be grouped into two or three bold shapes, with gentle hand-painted transitions and quiet midtones.",
+    "details": "The eyes are small rounded blocks with orange-brown lids and brighter warm highlights. The head and body pieces carry a split between light tan upper surfaces and dark brown face panels, while the limbs are slim orange-brown strips with tiny darker joints and small foot and hand tips.",
+    "character": "A sturdy, earthy frog with a calm woodland feel, slightly rustic and clockwork-world friendly rather than cute or cartoony. Keep it alert and compact, with a crisp silhouette and naturalistic color blocking.",
+    "readability": "Preserve the frog's recognizable boxy head, squat torso, thin limbs and separate tongue strip so the model remains legible at a glance.",
+    "surface_treatment": "Use soft organic shading and subtle mottling, but keep the sprite clean and flat enough to sit well in a voxel atlas."
+  },
+  "preserve": [
+    "Separate model pieces for right eye, body, left eye, croaking body, head 2, tongue, head, body 2, right leg, left leg, left arm, left foot, right foot, right arm, right hand and left hand.",
+    "Dark head panels and the pink tongue strip in their original locations.",
+    "The frog's compact, crouched proportions and distinct limb placements."
+  ],
+  "avoid": [
+    "Do not add extra bumps, straps, markings or accessories not present in the sprite.",
+    "Do not turn the tongue into a mouth interior or invent new openings.",
+    "Do not change the frog into a different animal or creature silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/frog/temperate_frog": {
+      "part": "right eye",
+      "direction": "A small eye box with orange-peach skin wrapping the sides and a brighter warm cap, lightly shaded to read as a rounded protruding eye piece. By part: right eye: Rounded eye piece with orange-brown and peach skin, slightly brighter on top and darker around the lower edge; body: Main torso block in pale tan and peach hide, softly shaded and full-bodied; left eye: Matching rounded eye piece with the same warm orange-brown tones, mirrored to the other side; croaking body: Throat and chest panel in light honey-tan, fuller and brighter to suggest the frog's croak pouch area; head 2: Main head block in warm orange-brown with darker edge shading and a lighter crown; tongue: Thin flat tongue flap in pink-red, bright at the center and deeper red along the edges; head: Dark facial head section in deep brown and warm brown, reading as the shadowed face side; body 2: Dark side of the torso in deep brown and warm brown, keeping the underside and flank subdued; right leg: Rear leg in orange-brown hide with stronger shadow at the bend and a brighter outer face; left leg: Rear leg in the same orange-brown hide, mirrored and sturdy with clean joint shading; left arm: Front limb in warm orange-brown, slim and slightly tapered with soft highlights; left foot: Small foot piece in brown-orange with a darker toe end and minimal shape; right foot: Small foot piece matching the other foot, compact and lightly shaded; right arm: Front limb matching the left arm, warm orange-brown and slim with a tidy end; right hand: Tiny hand tip in brown-orange, mostly a small rounded terminal piece; left hand: Tiny hand tip matching the other hand, a small rounded terminal piece with a darker end."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is partially abstract at this size, so the exact facial expression and limb orientation should be inferred conservatively from the UV layout."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3b59d1a4fdbd635e02b8e489f201315569e17d6d2963064f6b7ab7ec614d26db",
+    "suggested_materials": [
+      "amphibian skin"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "c666c6ac3a22dec22a04e743dda057dbad790d64324d1277e714e95f6f49233a",
+      "identity": "1f9ffd953d87bf0105ea592570e1f264026e360fa6549eaf4f5ddfb0ec5c55e4",
+      "art_direction": "2712febd266b51848bfe4d0d22108fb53ecb22ae5e61ddac74fdce8bb3adc5ce",
+      "preserve": "496ed77bc8f84d6e418addebbec8cd364f2ffe2d3ff3207e95e1ef7c6a4d2551",
+      "avoid": "e730f121012291fef640975ac7992c8fdb271652e5e15dad3c276478976d8883",
+      "faces": "ce4fb32a93da9caf1ce05e5c062071c538de6145072521a29b3ada4052e7a315",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "927fff2c33c0d0f889f5da14abd94d69f36d1f3fe1476bb97d995f150639413b"
+    }
+  }
+}

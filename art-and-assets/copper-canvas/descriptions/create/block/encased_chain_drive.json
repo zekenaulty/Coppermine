@@ -1,0 +1,74 @@
+{
+  "asset": "create:block/encased_chain_drive",
+  "name": "Encased Chain Drive",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "forged_iron",
+    "stone"
+  ],
+  "identity": "A compact encased chain drive block from Create: a square metal-and-timber machine body with a centered chain opening/drive socket on the end faces and a simpler capped face on the middle variant. The shape reads as a rigid gearbox-like housing with a dark circular core aligned through the block.",
+  "art_direction": {
+    "composition": "Build the block from a stout stained-wood housing wrapped in a pale iron frame, with the chain mechanism represented by a dark central void and tight mechanical surrounds. Keep the end faces as framed access ends and the middle face as a simpler through-running segment with the core continuing cleanly across.",
+    "palette": "Deep brown timber, cool grey iron, and a dark almost-black mechanical core, with only restrained warm highlights on the wood and faint wear on the metal edges.",
+    "details": "Keep the square silhouette, the iron border, and the centered black drive opening exactly where the original places them. Use crisp chamfers, riveted corners, and slight wear on touch points, but leave the object clean and functional rather than decorative.",
+    "character": "Heavy, engineered, and orderly, like a maintained workshop transmission built to disappear into a machine line.",
+    "surface_treatment": "Let the wood read as stained boards or a wooden shell, not raw planks, with straight grain subdued by the industrial finish.",
+    "mechanical_read": "Make the dark center feel like a shaft or chain passage rather than a hole cut through stone, and keep it visually centered and symmetrical."
+  },
+  "preserve": [
+    "Square encased block silhouette.",
+    "Pale metal frame around the outer edges.",
+    "Dark central drive opening/core on the end textures.",
+    "Different end and middle variants with the opening continuing straight through.",
+    "No extra ports, handles, labels, or decorative hardware."
+  ],
+  "avoid": [
+    "Perspective, bevel-heavy 3D rendering, or floating parts.",
+    "Extra openings or vents anywhere besides the central drive path.",
+    "Bright brass ornament or exposed gears not present in the sprite."
+  ],
+  "faces": {
+    "create:block/encased_chain_drive": {
+      "part": "main block wrap",
+      "direction": "A square housing texture with a brown stained-wood body, a pale iron perimeter, and a darker horizontal mechanical band through the center; the surface reads as the full encased block without an opening on this layout."
+    },
+    "create:block/encased_chain_drive_end": {
+      "part": "end cap face",
+      "direction": "A framed end view with a square iron border around a wooden surround and a large centered black circular opening, with the chain passage projecting from the right side of the opening."
+    },
+    "create:block/encased_chain_drive_middle": {
+      "part": "through segment face",
+      "direction": "A centered black circular opening with the same wood-and-iron surround, but the drive passage continues through both sides so the opening reads as an uninterrupted middle section."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/gearbox"
+  ],
+  "uncertain": [
+    "The exact internal material of the core is visually read as black void/chain passage rather than a separately visible component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "649675a9725b59bae93e11a63795ebbde8c5afd22dce427d0d381f24f8fefbc3",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "bd95d99e7adfe46450d55a24893ff12f804cb262ee5b8932f897b0403d7e7963",
+      "identity": "4203aca2b7b60fee90d1c05750b2a87cae5913506bbc4b593deb501a80783568",
+      "art_direction": "23bc318cf150715c403a32f9351a4b493ce41764cc57d132a0894ba2463d14ec",
+      "preserve": "34bc9ce85f2cc1d459a464d57e8bc5943696218b5868b691eca6ff04f52f5479",
+      "avoid": "51492074656e9fcafae152305b8ad34c1f4e5e8d172bc3e2da3391e392a92ebb",
+      "faces": "63f8fe42008853cd07c49bd7fe9945e334f2b48688a915e7ad0c8e69eb329655",
+      "shared": "67ad81d5a83441c8a2cc1eedc8f355dbd655611fde4cc01b1cb73e67e6a4db63",
+      "uncertain": "36b27d2e7898f1f788e3cd995f61d931fe9e3991bf73a79a5ac0ecdf38748fab"
+    }
+  }
+}

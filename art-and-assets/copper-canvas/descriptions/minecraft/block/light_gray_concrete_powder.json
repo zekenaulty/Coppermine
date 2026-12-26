@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/light_gray_concrete_powder",
+  "name": "Light Gray Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand",
+    "stone"
+  ],
+  "identity": "A loose block of light grey concrete powder, read as an even stacked material rather than a solid stone. It has no parts, openings, hardware or orientation cues beyond a quiet, all-over granular face.",
+  "art_direction": {
+    "composition": "Use a soft, irregular field of compacted grains and tiny chips, with a few larger mottled patches to keep the sprite from reading flat. Keep the surface neutral and blocky, with no seams, borders or landmarks.",
+    "palette": "Pale light-grey with slightly cooler and warmer grey notes, muted and dusty overall. Shadows stay subtle and local, with only gentle value shifts between grain clusters.",
+    "details": "Suggest a fine powdery texture with scattered pebble-like flecks and soft, uneven mottling across the full tile. The look should stay dry and matte, with no repeating motif that draws attention.",
+    "character": "Quiet, utilitarian and unstable-looking, like a carefully packed pile of dust ready to crumble. It should feel light and granular rather than carved or cemented.",
+    "surface": "Break the tile into soft-edged clusters of differently sized grain patches, so the material feels loose and compacted at once.",
+    "finish": "Keep contrast low and the palette restrained, with a hand-painted mineral softness instead of hard concrete smoothness."
+  },
+  "preserve": [
+    "A single uniform block texture that reads as light grey concrete powder.",
+    "Even, all-over surface coverage with no hardware, openings, or distinct top/bottom features."
+  ],
+  "avoid": [
+    "Any visible cracks, tiles, bricks, panel lines, or poured-cement smoothness.",
+    "Strong directional lighting, edge framing, or a repeated decorative pattern."
+  ],
+  "faces": {
+    "minecraft:block/light_gray_concrete_powder": {
+      "part": "full block face",
+      "direction": "A flat field of compacted pale grey powder with mottled granular patches and soft irregular speckling across the whole sprite. It shows no openings, fire, glass, or separate components."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "814e16c50458c624f4111b864f2e6d0f91b95f006c7ccbdba367040e7d59ec25",
+    "suggested_materials": [
+      "concrete powder"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "6c272b15f24e826d5c73162a3fa7473fbf10679b328b53ae5b3bacd6dfc0477a",
+      "identity": "1701d1452b5f88c9829e150aa50ab99725d26e3e2cbe6e5d59985a0f921723f2",
+      "art_direction": "f82dc9f6ae54539b95ca2666e7fcfd3c366ee6b089b75c222efc812f73fb9f6f",
+      "preserve": "d0de9ba3d92356bf2a3236668ff9b292da2dee5339fa9e6da521bae776fdaff7",
+      "avoid": "3d751f102a580fa923daf45ca802bd1071ff33edd2e82016ad01cbcc3c121dae",
+      "faces": "a1eb537c87bfb7861c9318a44470cf20a9704fc8bed02e1cc2a47a5341653b8d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

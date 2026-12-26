@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/smelter",
+  "name": "Smelter",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "organic",
+    "leather"
+  ],
+  "identity": "Zombie villager profession skin for a smelter, with a plain head overlay and a dark work robe. The head stays a simple villager-zombie head shape, and the robe stays a full torso-and-leg garment layer with no extra accessories.",
+  "art_direction": {
+    "composition": "Paint the overlay as a sparse profession skin with most of the canvas left empty, preserving the head and robe regions of the zombie villager model. Keep the silhouette simple and readable, with the robe as the main visual mass and a tiny head marking near the top.",
+    "palette": "Warm sallow skin tones, deep charcoal shadows, and a dark furnace-brown robe with a few muted copper accents. Use only small bright notes, letting the figure read mostly as earthy brown and dusk-grey.",
+    "details": "The head is mostly bare skin with a narrow dark brow band and tiny dark eye marks, plus a small warm copper patch near one lower side. The robe is a solid dark apron-like garment with a short vertical copper-brown strip near the front, suggesting smelter workwear without adding tools or insignia.",
+    "character": "Practical, soot-stained, and utilitarian, like a worker who spends all day beside a furnace. Keep it understated and worn rather than decorative.",
+    "finish": "Use flat, hand-painted shading with compact shadow blocks and gentle edge wear, not glossy highlights.",
+    "readability": "The robe should dominate the figure, while the head markings stay minimal so the profession layer remains subtle at a glance."
+  },
+  "preserve": [
+    "Keep the zombie villager head and robe layout exactly as the model uses them.",
+    "Keep the robe as the main painted region on the body.",
+    "Keep the small head markings positioned near the top of the head and the robe accents on the front lower area only.",
+    "Do not add hats, masks, straps, pockets, buttons, tools, or any openings."
+  ],
+  "avoid": [
+    "Repeating patterns across the robe.",
+    "Bright saturated colors or ornate trim.",
+    "Any added face features beyond the sparse head markings already present."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/smelter": {
+      "part": "head overlay",
+      "direction": "A mostly empty head paint with a narrow dark band across the upper face area, two small dark eye marks beneath it, and a tiny warm copper accent low on one side. By part: head: The head is the zombie villager's head layer, painted as a sparse smelter-marked face with dark brow detail, small eye marks, and one tiny copper accent; robe: The robe is the profession garment layer, a heavy dark work robe with a subtle copper accent and otherwise plain soot-brown cloth."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact meaning of the small copper patch on the head is unclear; treat it as a tiny accent rather than a badge or device."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fe8539b92b92988aad53f9c63cad995b1f437dcca7b54c220f63fe5e14288f22",
+    "suggested_materials": [
+      "soot"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "fccfec960636ea3d5448f8e98dd33fc1e064a0a5b9b75344bec7acb32fd1c33d",
+      "identity": "6a2524f64dfa3b84473faef2e67f83b24f6c0c39bb23c113dcd0e4dcf28e5201",
+      "art_direction": "3acd318784d5242818cb50ebb0d808f084b412cf524e30c62ebdf4c064f90468",
+      "preserve": "575e99a85eb77e91475192b45a6636cabbd34d2119545c6df3812802c3b5589a",
+      "avoid": "a8e41ad087db97d28bdb1db1e3ebd294cb2d2dfc0cfedd1d3f2755655060a5f5",
+      "faces": "735856daec0a31181a9e771f292d8c7294d8cb1579d1300412f3416b21523015",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "15ba7f1dc22f220ea70b55fa6644fa47b15c624b30794f2f351f9ee77db2b498"
+    }
+  }
+}

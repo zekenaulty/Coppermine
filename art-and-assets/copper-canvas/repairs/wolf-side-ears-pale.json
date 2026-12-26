@@ -1,0 +1,20 @@
+{
+  "about": "Test 8 recheck: the pale wolf's head sides carry brown ear triangles at the top front corner of both side cells; the game's sides are light grey fur with brown only low near the jaw. Its ears are their own boxes on top of the head.",
+  "words": "In each of this pale wolf's two head side cells only the top three texel rows are selected: paint them as the side of the wolf's head, soft light grey and off-white fur continuing the fur below and the head top above, with no ear, ear tip, ear outline, inner-ear colour or brown patch. A wolf's ears are separate small boxes standing on top of its head, so the sides of its head must not show a second pair.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/wolf/wolf",
+      "label": "pale wolf",
+      "rects": [
+        [0, 4, 4, 7],
+        [10, 4, 14, 7]
+      ],
+      "show": [
+        "real head top",
+        "real head right",
+        "real head front",
+        "real head left"
+      ]
+    }
+  ]
+}

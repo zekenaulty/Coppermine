@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/blaze_super",
+  "name": "Blaze Super",
+  "family": "items.goods",
+  "materials": [
+    "crystal",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A floating, angular super-blaze core or head, read as a compact creature block with four directional faces and no extra attachments. Its silhouette is a simple square mass with a distinct upper face, lower face, and separate north face patterning that lets players read orientation at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a faceted suspended core built from stacked, blocky planes of hot crystal and ember-dark shading, with each face treated as a separate directional panel. Use broad luminous bands and hard shadow wedges to suggest heat and motion without adding flames outside the sprite's square form.",
+    "palette": "Electric cyan, sky blue, and violet with deep indigo shadows, plus a few pale white-hot highlights in the brightest areas.",
+    "details": "Keep the face split into clear horizontal bands: brighter cyan across the upper portions, transitioning through saturated blue into a darker purple lower mass. The north face should feel slightly more contrasty and broken than the side faces, while the top and bottom stay simpler and more planar; no openings, limbs, or mechanical fittings.",
+    "character": "Energetic, volatile, and arcane, like a compact flying furnace-core with a cold-blue inferno trapped inside.",
+    "lighting": "Let the brightest cyan read as internal glow embedded in the mass, not as a halo outside the shape.",
+    "surface": "Use crisp pixel facets and comic-style shadow blocks so the object feels cut from glassy heat rather than painted soft or smoky."
+  },
+  "preserve": [
+    "Single block-sized square sprite with four directional textures: north, south/east/west, up, and down.",
+    "Abstract blaze-core identity with no added parts, handles, sockets, or openings.",
+    "The sprite’s directional color layout: pale cyan upper areas, medium blue midtones, deep violet lower and inner shadows, with the north face distinct from the side faces."
+  ],
+  "avoid": [
+    "Flame tongues extending beyond the square.",
+    "Any mechanical ports, frames, or decorative symbols not present in the original.",
+    "A realistic creature body, face, eyes, or limbs."
+  ],
+  "faces": {
+    "create:block/blaze_super": {
+      "part": "sides (south, east, and west)",
+      "direction": "A broad side panel of the core with pale cyan across the upper half, a blue midband, and a deep violet lower band, arranged as stacked faceted zones rather than a literal picture."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the object should be read primarily as a mob face, a special block, or a floating energy core in-game."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6e51bdf3871b77f49b4f2ede3e60dd240affdd0a4daa5a693b668375dbbca48e",
+    "suggested_materials": [
+      "mana_crystal"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "a6c963002a12dda7f269deaaba1da6f97a30804a21d7e52bf0aaa755889967cb",
+      "identity": "fa4277cc011cc1676ea208ec573f4b0d493e9e859de4d1e5528ca4ec5a74b182",
+      "art_direction": "2b7b68e9dfd6eda78d7cbf9b77cb60d6b38d820e1ac7e74a264f69bd08e17484",
+      "preserve": "fab06854d64dfd2726f845a501fc4730684ae37f50581c1d87841415734f205c",
+      "avoid": "61426f56f20f8c6028704eebe5364ea2e1d35fb889861fb22ae9613dc4a6e143",
+      "faces": "2e1634dee93ebac20a999e9dba2ce503dee70c6e14d14f0d1af1b74951d44584",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5fb9b9f6dcdc26f1fa92493df1c276e52fdc2960f621bc754a55908ac73127f8"
+    }
+  }
+}

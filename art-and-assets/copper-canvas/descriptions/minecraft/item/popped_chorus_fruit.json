@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/popped_chorus_fruit",
+  "name": "Popped Chorus Fruit",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small popped chorus fruit, shown as a single irregular berry-like lump with no stem, slice, or container. It reads as a compact organic item with a soft, rounded silhouette and transparent cutout around it.",
+  "art_direction": {
+    "composition": "Paint it as a clustered, uneven fruit piece with overlapping rounded facets and a few darker tucked-in seams to suggest its crinkled form. Keep the sprite centered and self-contained, with no added garnish or separate parts.",
+    "palette": "Use muted lavender and dusty mauve tones, with slightly darker plum shadows and a few lighter lilac highlights. The feel should be ripe but subdued, not glossy.",
+    "details": "Break the surface into small bulbous lobes and faceted pads, with gentle tonal shifts that imply a popped, airy texture. Leave the edges irregular and organic, with a few deeper shadow pockets for depth.",
+    "character": "Odd, magical, and slightly puffed, like a tiny enchanted berry that has burst open but stayed intact. It should feel delicate rather than juicy.",
+    "shape_language": "Keep the silhouette compact and asymmetrical, with soft protrusions rather than sharp points.",
+    "surface_treatment": "Use broken, hand-painted shadow shapes to separate the lobes, while preserving a smooth overall read at inventory size."
+  },
+  "preserve": [
+    "Single item only, centered in the 16x16 icon area.",
+    "Irregular popped-fruit silhouette with no stem or extra attachments.",
+    "Transparent background around the fruit.",
+    "General purple-violet coloration and chunky organic form."
+  ],
+  "avoid": [
+    "Turning it into a cluster of separate berries.",
+    "Adding leaves, vines, seeds, a bowl, or any packaging.",
+    "Making it look metallic, crystalline, or mechanical."
+  ],
+  "faces": {
+    "minecraft:item/popped_chorus_fruit": {
+      "part": "inventory icon",
+      "direction": "A single rounded popped fruit mass with layered lobes and tucked shadows, filling most of the square while leaving transparent corners around the outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dd8d8470ee2378c4e7646c4c68198e2178803cb644c1fe430a6dc104618a37c9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "c0761359f8e288383812bad23e28b72c90aadb26c8a5ac43d4252d74354976a4",
+      "art_direction": "a673b81111bd9356874ebc8663314ef10a17ea4552c5f15c0e85a2e4a8ee1b78",
+      "preserve": "1fa62472507c7dc90e0326aebbe0c675316eee0210ec4824ab790ad59f08ff25",
+      "avoid": "20d8328dfec36bfbb77cd1c728cb33ea8cc5fe8c9775352479d3199b3118b451",
+      "faces": "cb424cebaf828d3bbad7a3157b196dde2878f12781ff6accfed136c4e23eb0f6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

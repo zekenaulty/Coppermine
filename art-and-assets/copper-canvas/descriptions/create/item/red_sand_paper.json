@@ -1,0 +1,56 @@
+{
+  "asset": "create:item/red_sand_paper",
+  "name": "Red Sand Paper",
+  "family": "items.materials",
+  "materials": [
+    "sand",
+    "paper"
+  ],
+  "identity": "A single sheet of red sand paper, seen as an inventory icon with an irregular cut-paper silhouette and no handle or backing. It reads as a flat abrasive sheet rather than a tool, with the surface edges tapering into small pointed tabs around the perimeter.",
+  "art_direction": {
+    "composition": "Paint it as a loosely hexagonal scrap of coarse paper, slightly thicker at the center and pinched into uneven corners. Use broad flat planes with a few faceted edge highlights so it feels hand-cut and utilitarian.",
+    "palette": "Warm red-sand ochres and peachy beige highlights over deeper cinnamon-brown edge tones, with a muted parchment undertone. Keep the contrast soft and earthy, not bright or glossy.",
+    "details": "The face should show a mottled abrasive surface with irregular sandy patches and a few darker grain clusters, while the outline remains jagged and organic. Leave the center fuller and lighter, with darker worn edges to suggest friction without adding any printed markings.",
+    "character": "Practical, handmade, and slightly rough, like a workshop consumable used for smoothing and finishing. It should feel dry, dusty, and tactile.",
+    "rendering": "Keep the icon centered with generous empty background around the sheet, and preserve its small notches and lobes exactly so it remains recognizable in the inventory."
+  },
+  "preserve": [
+    "Single sheet silhouette with uneven protrusions on all sides.",
+    "Flat, centered inventory icon with no text or extra objects.",
+    "Warm red sand paper look with a lighter central mass and darker outer edges."
+  ],
+  "avoid": [
+    "Do not add a frame, roll, stack, handle, or tool shaft.",
+    "Do not introduce printed symbols, labels, or a visible scene.",
+    "Do not make it glossy, metallic, or cloth-like."
+  ],
+  "faces": {
+    "create:item/red_sand_paper": {
+      "part": "inventory icon sheet",
+      "direction": "A single irregular paper scrap with a sandy, faceted center and small pointed tabs around the edges, colored like red abrasive paper with pale worn highlights and darker rust-brown corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "85115c739f28b01d4db3aeadc0c4b0383450ddd851103eb955936144d06d3d18",
+    "suggested_materials": [
+      "abrasive_grit"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "1042e3dfa946864929b5368fa1f23004d2b5ed56485c3564019e1a6eca4ede2d",
+      "identity": "f2553abc1ad94fbedbf0adeba00730a8fda6215aa053ed0f71ae03516e3dbdd3",
+      "art_direction": "b7da45ad6a848b5d9a775fa56ae95c94f086dc97ed298d833ed31c10a6dd4840",
+      "preserve": "a5101056ee631892c0696968d95b290c7121cacef4e9cb43bf7b26b7327391d6",
+      "avoid": "1a2647894a2943c4e5399cfb8c75bf74fb17893021f3ce95209d1bf9f64a6173",
+      "faces": "2ad1cd4ff53a9d2f03dc8811c1c70551c1ccab6522d68865ea632cf758c46e91",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

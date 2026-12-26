@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/iron_block",
+  "name": "Block of Iron",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A solid block of iron: a plain industrial cube with a smooth, bright metal face and no openings, fittings, seams, or markings beyond subtle surface banding. Its model atlas has one square region for the top and bottom faces and one rectangular band for the four sides, all read as the same continuous metal block.",
+  "art_direction": {
+    "composition": "Keep the object as a simple full cube with identical flat metal treatment on all six faces. Preserve the clean block silhouette and the slight shift in banding between the broad faces and the side wrap.",
+    "palette": "Cool light grey iron with faint silvery highlights, soft mid-grey banding, and tiny darker joints implied only by value changes. Overall it should feel clean, dense, and utilitarian rather than ornate.",
+    "details": "Paint the surface as rolled iron with very subtle horizontal striations and gentle tonal steps, using bold but minimal shadow shapes. Let the faces stay mostly even and planar, with only slight wear at edges and no rust or grime.",
+    "character": "Sturdy, cold, and engineered; a polished stock metal block that reads immediately as heavy iron. The finish should feel precise and manufacture-made, with restrained comic-style shading rather than shine effects.",
+    "surface_rhythm": "Use broad, quiet bands of value across each face so the cube feels metallic without becoming striped or patterned.",
+    "edges": "Keep the corners crisp and square, with just enough edge brightening to suggest hard metal without beveling the silhouette."
+  },
+  "preserve": [
+    "Single solid cube silhouette.",
+    "No holes, sockets, handles, rivets, or attached parts.",
+    "Top/bottom region and side wrap region remain distinct in the atlas layout.",
+    "Uniform iron material across all faces.",
+    "Readable block form with slight face-to-face shading difference only."
+  ],
+  "avoid": [
+    "Copper tones, gold shine, rust, or decorative embossing.",
+    "Openings, vents, bolts, straps, or layered panels not present in the original.",
+    "Perspective, scene elements, text, or cast shadows outside the block shape."
+  ],
+  "faces": {
+    "minecraft:block/iron_block": {
+      "part": "up, down",
+      "direction": "top and bottom faces as one atlas region; a smooth square of iron with soft horizontal value bands and a faint brighter rim near the edges, reading as a flat cap and base of the cube"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c42965c8b26fac52abadb4ef6fe48953e60213d55cf8cbde87fd36aa5b7e00c7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "a6dab46cf5db1e705d3809c9901becaba5f9172f2c1d0cd9a5afb6739363e032",
+      "art_direction": "5ef8d499ca0123d97361285530f7553def5ca7c91e0464830a807928e9617c41",
+      "preserve": "54537ddcb8ec1af802f8273446543ba15159b7f4e878e3bdff8e27d91a598bad",
+      "avoid": "6b05f8c0adff3069c494745ba790ba4f8d7c7d96eeaf1632bb71999869a716e2",
+      "faces": "43cf1e86027d9ab04a6982d146184e8cb6d8a4d52917f0a488251eabfa3e61a7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

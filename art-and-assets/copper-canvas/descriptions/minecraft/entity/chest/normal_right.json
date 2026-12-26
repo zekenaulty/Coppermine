@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/chest/normal_right",
+  "name": "Normal Right",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A right-half normal chest lid-and-body skin for a small wooden storage chest, with a hinged lid above a lower box and a tiny central iron lock on the front. The layout must keep the lid, lock and bottom pieces in the same places and proportions so the chest still reads correctly when assembled.",
+  "art_direction": {
+    "composition": "Paint it as a compact fitted chest in warm honey-oak boards with darker stained seams and a pale iron latch, using crisp edge contours and two or three bold shadow shapes. Keep the lid visually distinct from the lower body, with the right-half geometry and the front-facing lock area clearly readable.",
+    "palette": "Warm amber wood, dark walnut-brown seam tones, and a small cool iron accent, with subdued midtones and a few brighter worn edges.",
+    "details": "The lid should feel like a slightly arched wooden cap with darker underside shadows and more polished wear along the front lip. The body should be sturdier and boxier, with plank-like wood bands and a small central lock plate that catches light without becoming ornate.",
+    "character": "Practical, sturdy, and a little old-fashioned, like a well-used workshop chest from a clockwork frontier.",
+    "finish": "Use hand-painted grain and compact shadow blocks rather than repeating patterns, so the wood feels crafted instead of tiled.",
+    "metal": "Make the lock a small cool iron fitting with worn edges and a restrained highlight, not a large decorative mechanism."
+  },
+  "preserve": [
+    "This is the right-side chest texture for the normal chest variant.",
+    "Keep the lid on the upper portion, the lock centered on the front area, and the lower box beneath it.",
+    "Preserve the chest’s rectangular silhouette and the clear separation between lid and base.",
+    "Keep the opening/hinge logic implied by the chest model, without adding any new ports or fittings."
+  ],
+  "avoid": [
+    "Do not add extra knobs, hinges, straps, labels, or carved ornament that the chest does not show.",
+    "Do not turn the lock into a keyhole plate or add new openings.",
+    "Do not shift the parts away from their original positions on the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/chest/normal_right": {
+      "part": "lid face and front lip",
+      "direction": "A honey-oak lid panel with dark seams, a slightly darker underside band, and a few worn amber highlights along the edge; this region includes no opening, only the chest lid wood. By part: lid: The lid is the upper wooden chest half, painted as a broad honey-oak cap with darker seam shadows and a worn front edge; lock: The lock is the small central iron latch, a compact pale metal fitting with a darker inner recess and bright edge wear; bottom: The bottom is the lower storage box, a sturdy honey-oak wooden body with darker joints and a heavier grounded shadow."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact underside treatment of the lid is only partially visible in the source layout, so keep it simple and consistent with the rest of the wood."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3630e1ecf324d6097b421d2e05d6d19d9743eb611bd308b54574a2acb5a919fe",
+    "suggested_materials": [
+      "brushed_steel"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "adc83c2bd1e56a7df47cc8b7a1684f2b44a1e0d6d41e8cced4787432ad5e64d7",
+      "identity": "ef3f6861dfb40bb593b9c50be50a13c10dbaaa42ba30aabf6e7d2469ada24dc7",
+      "art_direction": "09d065fb99ab6157d40bf0418218f318ea8c8fbfe905af521fcc93017cf01af6",
+      "preserve": "6e2a034ecfc754232367bc3262befa717a95eda3f6e4dc56aa47ac8e9d5bcdef",
+      "avoid": "1a73676aa1849fee83d21336cc64a04c807ee4ba73c0644e71d7872b25c107a9",
+      "faces": "7501b396ca087d56cdf9d11b62352ce18070c57fad38325a89d52119a4f3c942",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "139b262944a3eef9927220bb4a320130508ea728f18c0a370cca9972c07c0334"
+    }
+  }
+}

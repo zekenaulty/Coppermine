@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession_level/stone",
+  "name": "Stone",
+  "family": "creatures.folk",
+  "materials": [
+    "stone"
+  ],
+  "identity": "Zombie villager profession overlay: the stone-tier robe layer for the villager skin, shown as a tiny robe marking positioned low on the texture.",
+  "art_direction": {
+    "composition": "A very small, isolated robe overlay with no other painted regions, kept as a simple compact badge-like garment area. The layer should read as a worn stone-grey cloth piece rather than a full outfit, because it only covers a sliver of the creature skin.",
+    "palette": "Muted stone greys with a soft neutral highlight and a darker charcoal shadow, plus a faint warm-grey midtone to keep the tiny form readable.",
+    "details": "Paint the robe as a minimal, blocky garment patch with a rounded lower edge and a few faceted shadow shapes, leaving the rest of the layer empty. Keep it understated and utilitarian, like a cracked stone-dyed work robe for a village laborer.",
+    "character": "Plain, sturdy, and slightly weathered, with the feeling of a humble profession tag rather than decorative clothing.",
+    "placement": "Keep the painted robe element tiny and low in the sprite, matching the original's small isolated mark.",
+    "finish": "Use crisp inked edges and just enough tonal separation to make the miniature robe readable without adding extra symbols or trim."
+  },
+  "preserve": [
+    "This is the profession-level robe overlay for a zombie villager skin.",
+    "Only one painted robe region exists; no additional garments, body parts, emblems, or openings should appear.",
+    "The painted element stays small, isolated, and low in the texture layout."
+  ],
+  "avoid": [
+    "Do not add a full outfit, sleeves, hat, tools, runes, or decorative insignia.",
+    "Do not turn the overlay into a block item or a stone block texture.",
+    "Do not place details that imply any new body parts or extra clothing pieces."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession_level/stone": {
+      "part": "robe overlay",
+      "direction": "A tiny stone-grey robe patch with one compact painted shape, showing a darker core, softer grey body, and a faint lighter edge to keep the miniature garment legible. By part: robe: A small profession robe overlay painted in stone-grey tones, reading as a simple worn garment panel with no extra accessories."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely minimal, so the exact robe silhouette beyond a tiny low-positioned patch is not clearly readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "49d981a1caa947c56a1ec6c92fc538e82b19b04b70b12353d3e8141593192264",
+    "suggested_materials": [
+      "stone-cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "613b3bf0e3a0940ea47a278eeadfb2e618bf690fe6bfff378d4151120519f28d",
+      "art_direction": "801e804aa33ee150a7d6e0253097cc9bfce8d012b15eedff149ea5716c2b7371",
+      "preserve": "c05bc4713d987b09a3c6803b657f6aa2e9a0149643861d606fb592d4433b3cd0",
+      "avoid": "f6fc24e1ca6af280ab0155202078f1275874e414ac9d3bdfd752413006b7ae62",
+      "faces": "b6231d94f089bff79fdc17fbf8b21b01d9ffbed36a90c5eb8535f0658414127e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9a905931e6b90e1e8fe64392f9ca507ac6001851249ce284e20971ca0eaf750b"
+    }
+  }
+}

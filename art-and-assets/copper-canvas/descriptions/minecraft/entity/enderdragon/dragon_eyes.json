@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/enderdragon/dragon_eyes",
+  "name": "Dragon Eyes",
+  "family": "effects.overlay",
+  "materials": [
+    "crystal",
+    "redstone"
+  ],
+  "identity": "A tiny pair of glowing dragon eyes used on the ender dragon’s face, floating as two separate bright purple shapes with lots of empty space around them. One eye is a small horizontal pair of marks near the upper middle-left, and the other is a single small eye to the upper right.",
+  "art_direction": {
+    "composition": "Two small isolated eye marks on a transparent field, with no surrounding head, lids, or face structure. Keep the shapes compact and readable, with the left mark slightly broader and the right one more pointed.",
+    "palette": "Electric magenta and violet with pale white-hot highlights, set against empty transparency; the glow should feel vivid and unnatural, not smoky.",
+    "details": "Paint the left eye as a tiny paired spark shape and the right eye as a single sharp diamond-like glint, both with crisp bright cores and soft edge glow inside their own silhouettes. Leave everything else empty and make the eyes feel like they are lit from within.",
+    "character": "Sleek, ominous, and magically charged, like an artificial furnace-bright gaze rather than a biological eye.",
+    "spacing": "Preserve the wide separation between the two eyes and the large empty field around them.",
+    "readability": "Keep each eye small, clear, and distinct at a glance, with no added outlines or facial features."
+  },
+  "preserve": [
+    "Two separate eye marks only",
+    "Transparent empty space everywhere else",
+    "Left eye near upper middle-left, right eye farther upper right",
+    "Bright magenta-purple glow",
+    "No head, scales, pupils, eyelids, or surrounding face"
+  ],
+  "avoid": [
+    "Any filled background",
+    "Extra facial anatomy",
+    "Large or blurry glow that changes the silhouette",
+    "Symmetry that merges the two eyes",
+    "Copying the exact pixel pattern without reinterpretation"
+  ],
+  "faces": {
+    "minecraft:entity/enderdragon/dragon_eyes": {
+      "part": "left eye mark",
+      "direction": "A tiny horizontal spark-like eye with two bright magenta points and a small white-hot core, floating alone on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "583b87f0ee71925de1fcb0aab30c48461fe5ba88e2a7d2992371ab81d087d126",
+    "suggested_materials": [
+      "mana_crystal"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "e42ffebab5383421edf39805eff13c10d3d74fbb03a24fba0230a32fd956cd3b",
+      "identity": "3f161c9dca547b7c6afde5e7275e1f7f6e8e9bb051b3da2e21f5df03183fb5b7",
+      "art_direction": "7859db23fde38a4edb13bbc4bbd068cffc4920dcc1c83500cb1418d1fdc543e2",
+      "preserve": "b8f2a31d6fc9e22ea29f2233c47ab34837f73433eae962b655d6eed6a51124f7",
+      "avoid": "9dbefb7fd69fb1e430bc03981c6de9e2cd331765ae5d7a84151b902307efffe0",
+      "faces": "75b5e4c4503350629346001aa963541e60447735a26f56a0c6057805c7acaca2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

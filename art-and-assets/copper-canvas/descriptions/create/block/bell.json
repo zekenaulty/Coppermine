@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/bell",
+  "name": "Bell",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "A hanging bell with a rounded cup body, open bottom, top suspension bracket, side yoke, and a small central clapper assembly. The silhouette must stay clearly bell-shaped with the mount above, the mouth below, and the little striker parts centered under the dome.",
+  "art_direction": {
+    "composition": "Paint it as a compact cast bell in warm gold with bright polished edges and a few darker recessed planes. Keep the forms chunky and faceted, with the mounting hardware and clapper rendered as separate small metal pieces.",
+    "palette": "Rich buttery gold with amber shadowed recesses, small cool-grey iron accents, and bright highlights on worn rims.",
+    "details": "Show the bell’s body as a smooth gilded shell with darker inner opening at the mouth and a slightly darker underside. The bracket and clapper should read as rigid iron fittings against the gold, with crisp edges and no extra ornament.",
+    "character": "Ceremonial but practical, like a tuned workshop bell with a slightly refined, clockwork finish.",
+    "surface_handling": "Use broad polished planes on the bell body and narrow highlight bands on edges, with only a few small wear marks where metal would be handled or struck.",
+    "shadow_shape": "Keep shadows grouped into two or three bold forms, especially under the lip and around the clapper, so the bell stays readable at icon scale."
+  },
+  "preserve": [
+    "Bell-shaped hanging body.",
+    "Top mount/bracket above the bell.",
+    "Open mouth at the bottom.",
+    "Centered clapper/striker details beneath the dome.",
+    "Separate small side hardware pieces where the original places them."
+  ],
+  "avoid": [
+    "Adding extra holes, chains, engravings, or decorative cutouts not shown in the sprite.",
+    "Turning the bell into stone, glass, or wood."
+  ],
+  "faces": {
+    "create:block/bell": {
+      "part": "north, south",
+      "direction": "The main north/south bell body region, including the rounded cup and its open lower mouth, with the body painted as a warm cast-gold shell and the opening kept darker inside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b02d8d9cdad04909d16b0c939c0ad95d1786112b797afcc045a3761378058b44",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "e0db3b46accf478c2b07c0d276d7cf5154e55cc4b76bf4fd682bf57c33bcb42c",
+      "art_direction": "d7965204a8bba0a93382c65edc9b26e55b4ab209cdae98614c8cb79b8920268c",
+      "preserve": "ba5e23648f4092804546d4d3d932f1476060f5d844004609ef340aa2f6b64f76",
+      "avoid": "f5dfb06397494adb9e0a253e7d2f55e1d8b6735efc103d4efbf12b8dbfd3187f",
+      "faces": "bef7e5eae6dd619f1056a0d7bb29dd2093548a89c6677db10b41a77e93278c4e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

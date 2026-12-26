@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/copper_ore",
+  "name": "Copper Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "stone",
+    "copper"
+  ],
+  "identity": "A stone ore block with scattered copper deposits embedded through the face, read as a rough mining stone dotted with bright metallic flecks.",
+  "art_direction": {
+    "composition": "Use an even grey stone field as the host, with irregular copper clusters breaking through in several separate patches and thin connecting veins. Keep the ore distribution sparse but readable, so the copper appears buried in the rock rather than sitting on top of it.",
+    "palette": "Cool mid-grey stone against vivid salmon-copper highlights, with a few warm orange accents and small dark fracture notes around the veins.",
+    "details": "Paint the stone with soft chipped planes and fine mineral speckling, then cut in the copper as faceted, cracked seams with brighter polished centers and darker seams at the edges. Let the copper clusters vary in size and shape, with no repeating motif and no extra markings beyond the ore deposits.",
+    "character": "Rugged, valuable, and slightly glittering, like fresh copper exposed in broken quarry stone.",
+    "lighting": "Keep the illumination flat and even, with only tiny local shadows tucked into fissures and under the copper clusters."
+  },
+  "preserve": [
+    "Single 16x16 ore sprite.",
+    "Grey stone remains the continuous host material across the whole texture.",
+    "Copper appears only as embedded clusters and thin veins, scattered irregularly across the face.",
+    "No frame, border, label, or separate block parts."
+  ],
+  "avoid": [
+    "Any carved hardware, rings, or mechanical fittings.",
+    "Large continuous copper plates or a centered gem-like chunk.",
+    "Strong directional lighting, cast shadow, or vignette."
+  ],
+  "faces": {
+    "minecraft:block/copper_ore": {
+      "part": "full ore face",
+      "direction": "A rough grey stone surface with several embedded copper clusters and connecting mineral seams, each patch irregularly broken and slightly faceted, with the copper concentrated in bright orange-salmon blotches against the rock."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dbe7fcc2c6b9fa2fef9d5289639d1952cc8e3e14f663e852488c99867c9186cd",
+    "suggested_materials": [
+      "copper_ore"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "a036c2c8653ef1891a0d9a122a18b9207a4fbb4da2c7f8a3c6f4875cdb2df068",
+      "identity": "60205e761881fde05e0e476a978fe10546a908320559f86b43a4174d72e48a1a",
+      "art_direction": "9aa85e8f05cc23ed342faff6bf3680bbf6c232a674c9a5ff96a42248d098d9b9",
+      "preserve": "b4742ee4add8cc53b8cfb303e12e0d27a99572b8634ce2a2fee0210148964987",
+      "avoid": "643cfeb803988a6ed51a37425d38b5d7b0f3bdda56520cf502dda22d03247ff1",
+      "faces": "52e80cbf9f17f158a24e0f3a007a7be9cfe0c68f67455cbd348b0e80bf5d9037",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

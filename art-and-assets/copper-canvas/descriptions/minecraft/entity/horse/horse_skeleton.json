@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/horse/horse_skeleton",
+  "name": "Horse Skeleton",
+  "family": "creatures.beasts",
+  "materials": [
+    "bone",
+    "leather",
+    "hide"
+  ],
+  "identity": "A skeletal horse skin with a strapped saddle harness, seen as one unfolded creature texture for the horse skeleton model. The head is pale bone-white with hollow dark eye sockets and a long muzzle, the body is a narrow ribcage, and the legs are thin white bone columns with small joints.",
+  "art_direction": {
+    "composition": "Paint the horse skeleton as a readable field-guide skin: pale bone planes, dark voids at the sockets and nostrils, and a brown saddle rig that wraps the torso and neck without changing the model’s silhouette. Keep the harness pieces exactly where they are laid out in the texture, with the saddle and straps clearly separated from the bone surfaces.",
+    "palette": "Cold bone whites and greys dominate, with near-black hollow accents and a small band of worn brown leather and dark wood-brown straps for the saddle. Keep the overall look quiet and dry, with soft grey shading and only restrained warm notes in the tack.",
+    "details": "The face should read as dry skeletal bone rather than flesh, with clear jawline, muzzle, and socket placement, and the body should feel lean and fragile with little mass between the ribs. The saddle is simple and utilitarian, its straps dark and aged, with the metal-free tack sitting snugly over the back and chest.",
+    "character": "A grim but elegant undead work-animal look: brittle, clean, and unmistakable at distance, with the harness giving a faint frontier-rancher feel against the stark skeleton.",
+    "bone_shading": "Use layered greys and off-whites to model rounded bone planes, keeping edges crisp and avoiding glossy shine.",
+    "saddle_finish": "Render the tack as worn leather with darker seams and softened corners, not shiny or ornate.",
+    "readability": "Preserve the strong separation between pale skeleton parts and the darker saddle pieces so the horse’s pose and equipment are easy to read in-game."
+  },
+  "preserve": [
+    "Long horse skull with the muzzle pointing forward and the eye sockets set high in the head.",
+    "Pale skeletal silhouette with ribcage body, thin legs, and bony joints.",
+    "Saddle harness pieces in their original positions across head, back, chest, and sides.",
+    "Distinct dark mouth opening and hollow facial cavities that identify it as a skeleton horse."
+  ],
+  "avoid": [
+    "Adding flesh, fur, mane volume, or any living horse markings.",
+    "Inventing extra straps, buckles, armor plates, or openings not present in the sprite.",
+    "Turning the harness into metal fittings or decorative western gear."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_skeleton": {
+      "part": "mouth saddle wrap",
+      "direction": "A dark brown wrap around the front of the muzzle, with narrow banded leather and a few lighter worn facets following the curve of the nose. By part: mouth saddle wrap: The muzzle wrap is a dark worn leather band around the horse’s nose, narrow and snug, with brown shading and no extra fittings; saddle: The saddle is the main back harness, a compact leather seat with dark seams and weathered brown panels; head saddle: The head saddle is the brow-and-cheek harness section, a smaller leather piece that frames the skull without covering it; left saddle line + right saddle line: These are the two side straps, long and taut leather bands that run down the flanks; left saddle mouth + right saddle mouth: These are the bridle mouthpieces, painted as cool grey metal bits set at the mouth opening; head: The head is the skeletal horse skull, bone-white and angular with hollow eyes and a long muzzle; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: These are the horse’s four legs in baby and adult forms, all thin bony limbs with pale joints and dark gaps at the knees and hocks; upper mouth: The upper mouth is the top jaw and nose bridge, a pale bone plate tapering to the front of the muzzle; body: The body is the ribcage torso, a narrow skeletal trunk with a dry, hollow feel; head parts: These are the side and back skull pieces, continuing the bone structure around the head’s edges; mane: The mane is a minimal pale strip, almost like a brittle white crest rather than a full hair mane."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world material of the tack is ambiguous from the sprite; treat it as worn leather with very dark brown straps."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd10f524d7b4529a6f6b630ae6b45478ebb9cb1c6665db3637ce9b1828b1e91f",
+    "suggested_materials": [
+      "charred_leather"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3be2882395ab98c73cc21500b4696ec3180f81daf6198aca6d83361f7818505a",
+      "identity": "8d54d308b40541fc032d137eacb2f329ca17fa25271acdc102cd4e7f37cd39e0",
+      "art_direction": "48107238f67b39a555f29fc9a23e1ab6c29ce7568070312943740a088cbf0c59",
+      "preserve": "870c82b11044a86b19147b22e598fd02c0464508b5eca2605a5bf3be5c0df94d",
+      "avoid": "beb421d4f02f26203061009d71974a7868c011b85ee86b18525c4a7dcd91d7c9",
+      "faces": "ffacc4b0182a5ba9061b16a11fc273b9828b6de6d78f378da00e645f6cc6d84c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "19241a27c3ce366f4f375bd294388cfd2a815e23329cad2cd1010656a12b021a"
+    }
+  }
+}

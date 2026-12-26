@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/flintlock/laser",
+  "name": "Laser",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact coppermine laser item sprite: the visible object is a tiny horizontal pale-metal emitter with a short dark mount, floating on transparency. It reads as a small mechanical handheld tool rather than a block, with no extra openings or moving parts shown beyond its simple body.",
+  "art_direction": {
+    "composition": "Keep the object minimal and centered in its tiny footprint, with one slim body and a small brighter muzzle-like end. Use a clean industrial silhouette and restrained facet shading so it stays readable at inventory scale.",
+    "palette": "Warm salmon copper balanced by pale grey alloy and a small bright cream highlight, with a few muted shadow notes and no strong color spread.",
+    "details": "Paint a narrow copper casing with crisp metal edges, a short pale alloy inset or cap near one end, and a darker under-shadow to separate the parts. The form should feel engineered and precise, with only a few carefully placed highlights to suggest polished wear.",
+    "character": "A tidy frontier-tech laser with a hand-built, workshop-made feel: practical, compact, and slightly old-fashioned rather than sleek.",
+    "readability": "Keep the silhouette simple and unmistakable at 16x16, with the brighter tip clearly distinguished from the darker body."
+  },
+  "preserve": [
+    "Single compact laser item silhouette.",
+    "Horizontal orientation with a short body and a brighter end piece.",
+    "Transparent background around the object.",
+    "No added ports, vents, labels, or extra attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a firearm barrel or a full gun shape.",
+    "Do not add wires, glow aura, or a beam effect.",
+    "Do not fill the whole sprite with a solid block of color."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/laser": {
+      "part": "the whole item silhouette, including the short body and brighter end piece",
+      "direction": "single inventory sprite view; paint the compact emitter as one small horizontal mechanical object with a pale tip and darker body, leaving the transparent background empty"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal, so the exact internal part breakdown is not clearly visible; keep the design spare and conservative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3a77245411a744ad70747df4e134536a0cba16369013a626a190761abdadd1ea",
+    "suggested_materials": [
+      "pale_emitter_glass"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "37bfb7022789e769336623bd11aeb224bad6bd19bd977c828fce1a6bede9e51c",
+      "art_direction": "309533072f5f0d918df493225006fe40794100b246cc87f3243e99136b1b12b9",
+      "preserve": "bea5779721f45db3d02c0a7c3b140f8be76b03f8a9ff7bd072cb5fc9872316a8",
+      "avoid": "c8ed5d779d9013544d5d60a1ce5af6fab60963e7963a9d91a69b0790fe68bafd",
+      "faces": "2ae4c0b1647013bf8cd221a90e545ea15e52f9ce90a4b96306c700ed74f5835c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a0f1ffc2e0a9e03f44cfcb7a1f841eb86ef827da446d09b2c09a72a5f96f3276"
+    }
+  }
+}

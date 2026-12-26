@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/sheep/sheep_fur",
+  "name": "Sheep Fur",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool"
+  ],
+  "identity": "Sheep fleece overlay for the sheep creature, covering the head, body, and all four legs in the standard Minecraft sheep skin layout.",
+  "art_direction": {
+    "composition": "Paint a fluffy white fleece layer that wraps the sheep’s existing model pieces without changing their shapes or openings. Keep the head, body, and four legs fully covered by soft wool texture, with the overlay stopping cleanly at the model seams.",
+    "palette": "Mostly bright wool-white with soft pearl and pale grey shading, keeping the whole fleece light and clean. Use gentle contrast only to separate the rounded forms and joints.",
+    "details": "The fleece should read as thick, clipped wool with small tufted texture and soft form shading, not as flat cloth. Keep the face areas, body sides, and leg wraps plainly readable at a glance, with no added markings or accessories.",
+    "character": "A calm, tidy sheep coat with a plush, pastoral feel and a lightly hand-painted finish. It should look soft and slightly puffy, but still simple and game-readable.",
+    "layer_logic": "This is only the fur overlay; the underlying sheep body stays empty wherever the fleece layer does not paint.",
+    "readability": "Preserve the clear separation between head, body, and each leg so the model remains easy to recognize in motion."
+  },
+  "preserve": [
+    "The overlay covers the sheep head, body, and all four legs in the standard skin layout.",
+    "All painted parts remain fully filled; none of the model boxes are empty.",
+    "The layer stays aligned to the original sheep fur silhouette and does not add new parts or markings."
+  ],
+  "avoid": [
+    "Do not add saddle, harness, horns, bells, or any other gear.",
+    "Do not introduce stripes, patches, or a patterned coat.",
+    "Do not suggest body openings or facial features beyond what the sheep skin already has."
+  ],
+  "faces": {
+    "minecraft:entity/sheep/sheep_fur": {
+      "part": "head fleece",
+      "direction": "A fluffy wool cap and face wrap for the sheep head, mostly bright white with soft pearl-grey shading around the lower edges, ears, and face contours. The painted area is fully filled and shows no opening or hard accessory. By part: head: A wool-covered head piece with soft fleece across the entire head box, bright white and lightly shaded in pale grey; body: A thick fleece body wrap that blankets the torso in dense white wool with subtle pearl shading; left front leg + left hind leg + right front leg + right hind leg: Four separate wool leg wraps, each one a narrow pale fleece sleeve with gentle grey form shading.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "541072f615ddc7919a600ffef9f38ee249208b472b2487fdd754ff66dc8afabb",
+    "suggested_materials": [
+      "alpaca_wool"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "8856008c3dd805eabc8561c15609d0ead0b75b6ebdd1f0f3f2666869f06f640c",
+      "art_direction": "20ff61f0b6f2424a245737303b380e26174184fd3688b16a69d38f00aaa3d685",
+      "preserve": "6f7b3f5ccdbceae3290a9dccff4cbc2f9c9cadc4eb5cd261b8f2508f332e0d93",
+      "avoid": "adfb9b61b1ede8e43d90bd6b8f38148cf04bf38b8ae8c05b823948567b55acbc",
+      "faces": "ba6420792ef21420b862dbec849ddf9d777032cb58f69bbc756a50755b7ee527",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

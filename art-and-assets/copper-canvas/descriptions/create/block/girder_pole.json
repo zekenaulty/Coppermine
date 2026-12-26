@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/girder_pole",
+  "name": "Girder Pole",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A Create-style girder pole: a narrow vertical structural post with a simple capped top and straight shaft, shown as a single repeating support element. It is recognisable by its plain industrial silhouette and the centered vertical run with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact metal support with a darker core and a slightly lighter worn edge pattern, keeping the shaft straight and the cap understated. Let the form read as sturdy and mechanical rather than decorative, with flat planar facets and crisp overlap shadows.",
+    "palette": "Cool graphite and pale grey with muted charcoal seams, small silvery wear marks, and very restrained tonal contrast. Keep the look dry, industrial, and slightly weathered, without warmth or glow.",
+    "details": "Use broad metal planes with a few chamfered highlights, darker joints, and tiny chips where edges would be handled. The overall surface should feel like rolled and forged industrial steel, but simplified into a clean voxel-ready icon.",
+    "character": "Stoic, utilitarian, and heavy-duty, like a workshop strut made for repeated structural use. It should feel engineered and reliable rather than ornate.",
+    "lighting": "Use even front lighting with only small local contact shadows at overlaps and beneath the cap.",
+    "surface_rhythm": "Keep the texture quiet and repetitive enough to tile as a support part, but avoid making it dead flat by varying a few panels and wear spots."
+  },
+  "preserve": [
+    "A single vertical pole form with a narrow profile.",
+    "The top and lower structural regions must stay aligned as one continuous girder piece.",
+    "No new openings, sockets, hinges, or attached fittings."
+  ],
+  "avoid": [
+    "Wood grain, masonry joints, or ornamental trim.",
+    "Anything that makes the pole read as hollow, capped with a different machine part, or broken into unrelated segments."
+  ],
+  "faces": {
+    "create:block/girder_pole": {
+      "part": "upper and lower pole body",
+      "direction": "A straight industrial shaft of dark metal planes fills the model region, with a slightly lighter worn strip and a few chamfered edge highlights running vertically. The region should read as the continuous body of the pole, not as a separate panel or window."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1dcac38d8ec4e4f2bbf3ce8f698ea8ec558f71764e4907458dc373ebc692f47",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "66059a3c07731cee93b501a439997da21aa668033db3864c4e607f2b06fcf5a9",
+      "art_direction": "287dc55b1dc3932b42e55be0e71e4f291f9050c96afcaf281b46fa0ff21a38a7",
+      "preserve": "69c038a8b792b89f62fcb8f42320d6abdacc61fdd171d1036116e2db41d08741",
+      "avoid": "c00b371598634e5fa971114d824be9fd38a97e7796b38108f82f366c7e87ee2a",
+      "faces": "a93f06247b794ae5472adb9101408dc03bca5b4afeff1c5cc94d979974cc3772",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

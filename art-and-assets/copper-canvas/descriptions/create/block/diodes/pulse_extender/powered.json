@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/diodes/pulse_extender/powered",
+  "name": "Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "gold",
+    "redstone"
+  ],
+  "identity": "Create pulse extender in the powered state: a compact square redstone device with a central lighted core, a pale frame, and vertical side elements around a grey metal base. The sprite reads as a single top-facing component with the state shown in the centre and along the outer edge.",
+  "art_direction": {
+    "composition": "Paint it as a flat, front-on technical icon with a sturdy square chassis, a bright central insert, and symmetrical side columns. Keep the powered state concentrated in the middle and lower edge, with crisp blocky contours and small contact shadows only.",
+    "palette": "Cool grey stone and iron form the frame, with warm gold panels at the sides and a saturated red powered segment at the bottom centre. The core is pale cream to amber, with strong contrast against the darker mechanical surround.",
+    "details": "The sprite shows a square device with a grey border, tall gold-toned bars on the left and right, a pale central ring, and a tan inner square with a brighter centre. A small red indicator glows at the bottom centre, and the top edge carries a dark red-brown strip rather than any opening or socket.",
+    "character": "Sturdy and readable, like a precision redstone module with power visibly charged through the middle. It should feel engineered and slightly luminous, but not ornate.",
+    "state": "Emphasise that it is powered by keeping the bottom-centre red segment vivid and the inner centre brighter than the rest.",
+    "surface_treatment": "Use polished wear on the pale metal and restrained shadow blocks so the icon stays crisp at small size."
+  },
+  "preserve": [
+    "Square pulse extender silhouette with a central inset and symmetrical side elements",
+    "Grey outer frame with gold-toned vertical side columns",
+    "Pale central ring around a tan inner square",
+    "Small red powered segment at the bottom centre",
+    "No added ports, levers, or openings"
+  ],
+  "avoid": [
+    "Do not turn the centre into a hole or socket",
+    "Do not add extra switches, wires, or moving parts",
+    "Do not skew the symmetry or change the overall square footprint"
+  ],
+  "faces": {
+    "create:block/diodes/pulse_extender/powered": {
+      "part": "entire sprite, circuit up",
+      "direction": "A square redstone module with a cool grey outer frame, warm gold side columns, and a pale central ring around a tan core. The bottom centre carries a vivid red powered mark, while the top edge holds a darker maroon strip; no opening is present."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c3a67c3b811912ccaa3700b9182909b822df0e4b7a44345618d54826cb8dd53",
+    "suggested_materials": [
+      "pale ceramic"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "d2080a4c49cd6d0cf3242412dac006a57822ec36a985ff57af3ee2318af6f797",
+      "identity": "d5f2ac88a390865492615c70735069df7d088f2fdb752239a830e8472b880ba5",
+      "art_direction": "3e727fafa5e37ae1319031c54c3b75f58684a9fe886f63345000fb8454e330ce",
+      "preserve": "42719cbfba4664a9d8474f915b5cc422a6eec35a0783ed806962667bee3fc528",
+      "avoid": "8b98abb51c9df89bab732768fde6d6ac58001dbd889954d63e3c67f4a42c48ea",
+      "faces": "ba2e71ef0ff1602a27cae5ce2c5f25b9f1b14b66ca6abc15f89f0991fba4a55f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

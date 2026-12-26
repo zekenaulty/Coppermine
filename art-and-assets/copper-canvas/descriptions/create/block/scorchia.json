@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/scorchia",
+  "name": "Scorchia",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "netherrack",
+    "slate"
+  ],
+  "identity": "Scorchia, a dark volcanic-looking stone block used as a terrain/material surface. It reads as a solid, untiled rock mass with no seams, openings, or hardware.",
+  "art_direction": {
+    "composition": "A dense field of irregular dark stone facets with scattered larger chips and shallow blocky breaks, kept abstract and evenly repeating across the tile.",
+    "palette": "Near-black charcoal, soot grey, cold blue-grey, and muted mossy green-grey accents, with very restrained contrast and soft mineral variation.",
+    "details": "Use broad matte planes broken by small angular fragments and a few darker cavities, so the surface feels heavy and volcanic rather than bricklike. Keep the pattern quiet and repeatable, with no obvious veins, rings, or directional flow.",
+    "character": "A hard, inert stone with a cooled-lava temperament: subdued, weighty, and slightly uncanny in its dark green-grey cast.",
+    "surface_rhythm": "Favor scattered medium-sized chips over fine noise, with occasional larger dark blocks that anchor the repeat.",
+    "lighting": "Keep the stone flatly lit, with only tiny contact shadows between facets and no glossy sheen."
+  },
+  "preserve": [
+    "Solid full-block stone appearance with no openings, borders, or attached parts.",
+    "Dark volcanic coloration with irregular mottled stone facets.",
+    "Even repeating terrain tile that can be copied seamlessly."
+  ],
+  "avoid": [
+    "Any bricks, masonry joints, or carved ornament.",
+    "Visible cracks glowing with fire or lava.",
+    "Directional strata, landmarks, or a framed border."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/scorchia": {
+      "part": "entire stone tile",
+      "direction": "A full-square rock surface made of irregular charcoal slabs and muted green-grey patches, with a few deeper shadowed chips and no distinct feature or opening. The painting should treat it as a seamless repeating ground stone, not as a pictured object. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "370edac907bd931bcde32c157b77677c065111ac17c5095f68a80f8e59c63b58",
+    "suggested_materials": [
+      "basalt"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "a7c14913910c31c2dbbd2ed6585bbdf291b22ce96f010c521118afdc960cf68e",
+      "identity": "86f4d37572ae972f26e703e7f5cdfa3740b90262398eaa9c4d045799240ad1c9",
+      "art_direction": "8ee8d6fcfb82e03f90f2e5e227c9239cc96d2d721e7b1b8ad940211b0a75ce52",
+      "preserve": "0edb9e0f323d4f28ee62520dd0653495e20ab3965f61c0eb0b03f15bf2e72a02",
+      "avoid": "e007297cd2c1523c464fe023220006d8d760e0680a77c2173806aa319b5ead46",
+      "faces": "7a4f197868e82512a522b361299c85db8abe683d582cc5afc0ad441753de883c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

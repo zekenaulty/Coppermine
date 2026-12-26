@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/ladder_copper",
+  "name": "Ladder Copper",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A copper ladder made of two vertical rails with three evenly spaced rungs, shown as a single narrow strip for the ladder's front/back plane. The sprite has transparent margins at left and right, so the object reads as a centered, slim climbing frame rather than a full block face.",
+  "art_direction": {
+    "composition": "Paint it as a flat, tidy copper rung ladder with simple rectilinear bars and strong horizontal rhythm. Keep the silhouette narrow and the rung spacing regular, with only subtle hand-worked irregularity in the metal surface.",
+    "palette": "Warm salmon copper with peach highlights, slightly darker brownish copper in the recessed rail areas, and a few restrained turquoise seams only if needed for age.",
+    "details": "Show two vertical copper rails framing three horizontal rungs, all evenly aligned in a clean mechanical build. The visible region should read as the ladder's metal face only, with no added bolts, hooks, openings or background.",
+    "character": "Compact and practical, with a frontier-engineered feel and a lightly worn, handcrafted copper finish.",
+    "surface": "Use broad flat copper planes with gentle tonal shifts and a few thin darker joints where rungs meet rails.",
+    "wear": "Add faint edge polishing on the rung tops and rail corners, but keep the overall look clean and readable."
+  },
+  "preserve": [
+    "Two vertical rails and three horizontal rungs.",
+    "Centered narrow ladder strip with transparent empty margins on both sides.",
+    "Simple straight-on ladder plane with no extra fittings or openings."
+  ],
+  "avoid": [
+    "Adding side brackets, rivets, hooks, or a mounting frame.",
+    "Turning the ladder into a full block face or a perspective view.",
+    "Overly busy wear, dents, or decorative ornament."
+  ],
+  "faces": {
+    "create:block/ladder_copper": {
+      "part": "ladder plane",
+      "direction": "A narrow copper ladder strip with two vertical rails and three evenly spaced horizontal rungs, painted as a flat front/back ladder face with empty transparent margins at the sides."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c30aff32eb1b4cc0b02a766566a98a3c015bcdb8bb8a0f081c6ef52c7587cef2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "47368a5da85ef41bac4a4e3c5c47ea2fef3a003065645e9e02320754a6403f28",
+      "art_direction": "6b308d448bf4210a3f8b572c579b0d812c7a0764028139f4fd314dc92f2df456",
+      "preserve": "7f2d98871c18befcd1fd4e6dda62a82b59c6104ac79d1c1243e946fb787a0f68",
+      "avoid": "e9e7bc3487a49e2dd06faf337cbc77fad15ba62a8135e076bac7aa48dabfbce3",
+      "faces": "7caf1bf95d5754f9031a37292a97e6f38827ae6370b6764a0f95a4a557eb1f02",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

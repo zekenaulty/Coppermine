@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/recovery_compass_18",
+  "name": "Recovery Compass 18",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "copper",
+    "glass"
+  ],
+  "identity": "A compact handheld recovery compass, shown as a round metal case with a dark inner face and a bright cyan arrow/needle pointing up-right. It reads as a single inventory icon with a clear circular rim, top and bottom metal masses, and a centered indicator inside the opening.",
+  "art_direction": {
+    "composition": "Front-on icon with a thick circular housing, a dark recessed center, and a vivid diagonal pointer crossing the middle. Keep the silhouette tightly rounded and mechanical, with the top and bottom caps slightly heavier than the sides.",
+    "palette": "Cool grey metal with small pale highlights, deep charcoal recesses, and a sharp cyan-blue needle accent. Use restrained turquoise glow-like color only on the pointer and a few cool reflections.",
+    "details": "The rim should feel machined and worn, with simple blocky facets and a small bright highlight at the top and lower center. The middle stays dark and readable so the diagonal needle stands out immediately.",
+    "character": "Precise, practical, and slightly futuristic, like a trusted locator built from robust clockwork parts. The finish should feel engineered rather than ornate.",
+    "surface_treatment": "Use crisp ink contours around the outer ring and heavier shadow blocks under the top and bottom caps, leaving the center comparatively open.",
+    "readability": "Make the cyan pointer the strongest visual cue, angled distinctly up-right against the dark interior."
+  },
+  "preserve": [
+    "Round compass silhouette and centered front-on presentation.",
+    "Dark inner field with a diagonal bright needle/arrow.",
+    "Heavier top and bottom housing elements around the circular body.",
+    "Thin bright metallic rim and clear separation between rim and center."
+  ],
+  "avoid": [
+    "Adding text, markings, or decorative compass rose points.",
+    "Turning it into a full map, watch, or open lid object.",
+    "Adding extra buttons, ports, or unrelated fittings."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_18": {
+      "part": "inventory icon face",
+      "direction": "A circular metal compass case with a dark central opening, a bright cyan diagonal needle crossing the middle, pale grey rim segments, and darker top and bottom caps that give the object its round mechanical silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the cyan element is a needle, shard, or illuminated indicator; keep it as the primary directional detail without overexplaining its mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "847a37d5aa8a934ec11194b5b419bedac8e1a14cb17977a7b3e433e8eed00dd5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "95934a50d21a9805a3d77085eee6dcbf50b1e5d344453898079467ee61d4974a",
+      "identity": "6eac2ff9357cafffbe805aa82446be2f32e36b1921527eabb2b8ebbd71ddb87c",
+      "art_direction": "cea0ecc015afb4cb3d09359c42b37b347194b9d674d76ba5381914a1e18e7b59",
+      "preserve": "9f8992d6b261866499671e6269ba79d04a5ffb51577f9b95f107e5c22fac3acc",
+      "avoid": "643387597deda4835e6a2f108607ffe75be137ef72c45d7c0825ac26b92480be",
+      "faces": "e29c4eb5212fe7a2bb3b51ad054d5e8c960ea5b75c00521502504f26ec41abd0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d6a0402e7cdfba578bae2a48f2b9ce5902c4eceaea265d1d462f1314b317f194"
+    }
+  }
+}

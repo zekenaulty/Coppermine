@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/llama/spit",
+  "name": "Spit",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small flying spit projectile, read as a tiny compact droplet with a pale frosty body and a slightly darker grey shadowed underside. It has no fittings, openings, markings, or separate parts beyond its simple rounded mass.",
+  "art_direction": {
+    "composition": "One compact 2x2x2 voxel-like lump rendered as a single creature skin, with soft rounded shading and a faint sense of forward motion.",
+    "palette": "Very pale icy blue-white with cool grey shading in the lower and rear planes, keeping the sprite bright and airy against empty alpha.",
+    "details": "The sprite is almost entirely a single pale mass, with only small shadow shifts to suggest volume and no distinct face, limbs, or accessories. Keep the silhouette tight and simple, with the few darker pixels grouped as soft underside shading rather than patterning.",
+    "character": "Crude, brief, and thrown fast, but still clean and readable as a tiny projectile with a damp, cold look rather than a solid object.",
+    "motion": "Shape the body as a compact airborne blob with a slightly heavier lower edge, so it reads as a launched spit in flight."
+  },
+  "preserve": [
+    "Keep it as one tiny isolated projectile with no extra parts, holes, handles, or ornament.",
+    "Preserve the small rounded silhouette and the pale near-white body with subtle grey shadowing only."
+  ],
+  "avoid": [
+    "Do not add teeth, eyes, ropes, droplets, sparks, or any decorative trail.",
+    "Do not turn it into a shard, crystal, snowball, or other hard-edged object."
+  ],
+  "faces": {
+    "minecraft:entity/llama/spit": {
+      "part": "main body",
+      "direction": "A tiny pale rounded mass with soft icy-white faces and a few muted grey shaded pixels gathering along the lower and rear edges; no openings, no glass, and no fire. By part: main + main 2 + main 3 + main 4 + main 5 + main 6 + main 7: The whole projectile body, a single compact spit lump painted as a small pale airborne form with gentle underside shading and no separate visible features."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends a fluid droplet or a tiny compact clump is visually ambiguous; keep the interpretation minimal and projectile-like."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1194f9351992b07f987aab44608dea3866a8d28683a456140081edf3c91ccb59",
+    "suggested_materials": [
+      "slime"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "c8ad11e5322fa4df66c0810b1ef1fd795638fbb4d7e2b82208eef79f016eb947",
+      "art_direction": "0968690570e4f483defcdd5740eab7115fa86d75b2887806ceffc6f08fb6756d",
+      "preserve": "a9eb37fa9e639c46b284aa19eb44ddfc2a5c0614c266b2fa8e29d873417724f2",
+      "avoid": "a766ee754779673f47cd2e10ea9d441f104089a8dbbccab91fcfee73fedec1e2",
+      "faces": "88806cf14569ce29e81eda11b5ade1ad1876ce8054dde9942c2db767b7584b32",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "196976bdf847a9d9b9a2f3820377ea333969da82fe23ac4480367849b911ec6f"
+    }
+  }
+}

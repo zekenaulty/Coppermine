@@ -1,0 +1,68 @@
+{
+  "asset": "minecraft:block/dark_oak_log",
+  "name": "Dark Oak Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark",
+    "honey_oak"
+  ],
+  "identity": "A vertical dark oak log block with bark wrapping the four long sides and cut wood on both ends. It reads as a single straight trunk segment with no openings, hardware, or extra parts.",
+  "art_direction": {
+    "composition": "Keep the trunk as a simple cuboid with barked sides and circular growth-ring ends. Preserve the strong contrast between the dark outer bark and the warmer cut core on the top and bottom faces.",
+    "palette": "Very dark brown bark with muted umber and deep chocolate shadows, paired with a warm brown cut face and slightly lighter ring bands. Use restrained highlights so the log stays earthy and subdued.",
+    "details": "On the side texture, paint long vertical bark furrows with a few broad darker bands and irregular lighter streaks to suggest rough plates. On the end texture, show concentric growth rings centered in the face, with a darker outer rim and a small central pith.",
+    "character": "Heavy, old, and natural, like a sturdy forest trunk that has been weathered but not rotten. The mood should be quiet and functional rather than decorative.",
+    "surface_treatment": "Use chunky planar bark facets and broken ink strokes instead of fine pores, with only small contact shadows where bark plates overlap.",
+    "wood_end": "Make the cut faces feel dense and seasoned, with clear ring geometry but no saw marks or rot."
+  },
+  "preserve": [
+    "A single log block silhouette with four barked sides and two cut ends.",
+    "The side grain must run vertically, not diagonally or horizontally.",
+    "The end faces must show centered tree rings.",
+    "No knots, branches, cracks, moss, or bark peeling away into separate pieces."
+  ],
+  "avoid": [
+    "Adding any hollows, sockets, straps, metal bands, or carved markings.",
+    "Turning the ends into flat discs without visible rings.",
+    "Making the bark light or smooth like planks or stripped wood."
+  ],
+  "faces": {
+    "minecraft:block/dark_oak_log": {
+      "part": "long bark side panels",
+      "direction": "A dark brown bark surface with tall vertical furrows, alternating broad shadowed strips and slightly lighter ridges, reading as rough outer trunk bark.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Bark furrows and plates painted from scratch along the guide's light and dark stripes, with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/dark_oak_log_top": {
+      "part": "cut wood end",
+      "direction": "A warm brown sawn end with centered concentric rings, a darker outer border, and a small middle core, cleanly framed like a tree cross-section."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a3fd1cd49fbf5bc58606cb042296bea6cf3e9cdadd3073d50760fdd1495db326",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "ca91efd50e789f10e9934d911bcc2c9f0a5394e1b4943b60f0bd28542ed0224b",
+      "identity": "15d857449af3cb960d8e01f4615aa4b48cf5b482d55f59d72f54d7cac2d15beb",
+      "art_direction": "c85d5e676ee82e201eb5ac35adda2f291bfb4c212f1d51444a93970914c8c31b",
+      "preserve": "f77e58e175a20d8eda37547cab97c05141567f64a2df0f545ecd2febbb73287d",
+      "avoid": "0c734ddc1da383cb2f18ab66da1da78111734405d5ee6e780b1da9b51480dbd3",
+      "faces": "150c8942f7b56d9e51bacb9d79d75f3f80728dd9c4df2e5d7d1e5170f3088813",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

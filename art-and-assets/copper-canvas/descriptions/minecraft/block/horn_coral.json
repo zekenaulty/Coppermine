@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/horn_coral",
+  "name": "Horn Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A flat horn coral colony sprite: a branching cluster of short angular coral fingers spreading outward with small gaps between them, seen as a single cut-out plant object against transparency.",
+  "art_direction": {
+    "composition": "Paint it as a compact coral sprig with irregular branching arms and small forked tips, keeping the silhouette airy and asymmetrical. The forms should read as one natural cluster rather than separate pieces, with no base or pot.",
+    "palette": "Use warm yellow-gold coral flesh with muted ochre and honey-brown shadows, lifted by slightly lighter sunlit edges. Keep the transparent cutout clean and let the color blocks feel coral-like, dry, and softly organic rather than glossy.",
+    "details": "Keep the branch tips stubby and uneven, with each arm tapering into blunt offshoots. The sprite should stay readable at a glance as a horn coral clump, with small open gaps and no added reef, sand, or stem.",
+    "character": "Give it a gentle, sun-warmed reef feel: fragile, mineral, and naturally irregular, but still bold enough for voxel readability.",
+    "shape_language": "Favor chunky angular facets and short branching strokes, with a few brighter top planes and darker undersides to suggest volume.",
+    "paint_handling": "Use soft gouache-like color transitions within each branch, but keep the silhouette crisp and the negative space irregular."
+  },
+  "preserve": [
+    "A single horn coral colony sprite with transparent background.",
+    "Branching coral arms radiating in a loose cluster.",
+    "Blunt, forked tips and irregular gaps between branches.",
+    "No added base, container, or extra environmental elements."
+  ],
+  "avoid": [
+    "Do not turn it into a mushroom, flower, or tree branch.",
+    "Do not add a stalk, pot, seabed, or surrounding reef.",
+    "Do not make it glassy, metallic, or heavily textured like rock."
+  ],
+  "faces": {
+    "minecraft:block/horn_coral": {
+      "part": "whole coral sprite",
+      "direction": "A compact branching coral cluster fills the square, with several short arms and forked tips arranged across the full cut-out. The sprite shows only the coral body and its transparent gaps, with no opening or attached base."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact species reading is simplified by the tiny sprite; keep the original as a generic horn coral rather than forcing a more specific coral anatomy."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "76413dec05e10def2de6ef01fa36230d7decb83f7d793958bcf7c4470fd6594a",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "cd2a00bd183d766f22e292dc2e758737cfa4b593193d5005d7d80b2b3a2aeb67",
+      "art_direction": "921830e25a508969a9694939787191ce2ba01d7d7ef68e21aff0fcdbfca8f36a",
+      "preserve": "564e1fd28beb08e208588b2d38b3f027082cef058d01fd52f05e36910f861095",
+      "avoid": "e51da31e328b6b22a59323eba1c3898fb19b6a675297326e891e775305824e3b",
+      "faces": "63c8a41b87610bea6501d3731824592dc2032a50d378e61eb98c5a4360120ee7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b3f866826bce11439491124b34580c57179ed75b76de3470faa5ade2e042f023"
+    }
+  }
+}

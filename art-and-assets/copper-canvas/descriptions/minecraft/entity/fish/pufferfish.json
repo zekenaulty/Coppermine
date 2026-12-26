@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/fish/pufferfish",
+  "name": "Pufferfish",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small pufferfish with a round pale-yellow body, bright orange back and top, two black eyes set wide on the face, and multiple short fins jutting from the sides, top, bottom, and rear.",
+  "art_direction": {
+    "composition": "Keep the compact, inflated silhouette and the fish’s clear fin placement: a main rounded body, a prominent dorsal/back section, paired side fins, tiny front and back finlets, and a small tail-like rear fin. Preserve the wide-set eyes and the simple readable face orientation.",
+    "palette": "Warm sand, cream, honey gold, and bright orange with a few blue fin accents and dark ink-black eyes.",
+    "details": "Paint the body with mottled cream and golden bands, letting the orange concentrate across the back and upper body while the underside stays paler. Use crisp, chunky shadow shapes and soft gradient shifts to keep it lively and slightly cartoonish, with the blue fins reading as cool translucent accents against the warm body.",
+    "character": "Plump, alert, and faintly prickly, like a tiny inflated reef fish with a cheerful mechanical-toy charm.",
+    "surface": "Keep the skin softly shaded with speckled golden patterning rather than smooth uniform colour.",
+    "fins": "Make the fins small, stiff, and readable as separate shapes, with blue side fins and warmer yellow-orange finlets.",
+    "eyes": "The eyes should remain stark and dark, sitting close together on the front-facing side of the body."
+  },
+  "preserve": [
+    "Round inflated fish silhouette.",
+    "Two visible eyes in their original front-face positions.",
+    "Distinct fin placement around the body: side fins, top fins, bottom finlets, and rear fin.",
+    "Warm pale body with orange top/back and darker mottled markings.",
+    "Blue side fins as separate accents."
+  ],
+  "avoid": [
+    "Adding spines, teeth, mouth openings, or extra appendages.",
+    "Changing the fish into another species shape or a flat disc.",
+    "Using a realistic wet sheen or photographic texture."
+  ],
+  "faces": {
+    "minecraft:entity/fish/pufferfish": {
+      "part": "body skin",
+      "direction": "An unfolded pufferfish body painted edge to edge: pale cream belly panels, golden banding through the sides, and a brighter orange cap across the upper body and back, with the front face carrying the eyes and the tiny mouth area. The layout keeps the fish’s rounded bulk and the body’s mottled warm patterning visible on every side of the model. By part: body: The rounded main fish body, inflated and pale cream with warm gold and orange mottling, carrying the full silhouette of the pufferfish; right blue fin: The small right-side blue finlet, cool cyan-blue and compact against the body; left blue fin: The matching left-side blue finlet, equally small and blue-green; top middle fin: The tiny central fin ridge on the top, a narrow ochre-gold strip; left front fin: The front-left fin, a small golden paddle-like fin near the head; right front fin: The front-right fin, a matching small golden paddle-like fin; left back fin + right back fin: The paired rear side finlets, small stabilizers tucked behind the body; top front fin: The forward top fin, a narrow olive-gold strip along the upper front; top back fin: The larger rear dorsal fin ridge, the most prominent top fin in orange-gold; bottom back fin + bottom front fin + bottom middle fin: The grouped underside finlets, short pale cream pieces under the belly; left back fin: The small left rear fin, a trailing amber flap; right back fin + right front fin: The paired right-side fin section, compact and blocky in olive and gold; bottom front fin: The broader front underside fin cluster, pale cream with warm peach-gold shading; bottom back fin: The tiny rear underside fin, a pale cream accent under the tail end; back fin: The rear tail fin, a short rounded flap closing the body at the back; left fin + right fin: The two blue side fins together, simple cool accent fins; right eye: The right eye, a dark square spot with a faint highlight; left eye: The left eye, a matching dark square spot with a faint highlight."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae8642f56909e89eec0bb60e9a02575de9773851b822035eaf9d2a1354ed6385",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "4c1b84d1cc965b460dc996ebf67b4c2da2ae0608c1b1251964336b5bacd20f61",
+      "art_direction": "f3380ef8e6d243ce5c9b17f8fd45e02df08f187523f3e232bebe54458f8561b3",
+      "preserve": "e6d8cc4b82372c06b0e6d7fd60bd86fa6047ae1fe022fbb08559e07de891c7d3",
+      "avoid": "a76b73685ac450b06a16985e3bca9fa7d95f4796ec60b053d7e4bfaa3b3a4768",
+      "faces": "d1a5a0fb11372357b89a38af48d2e5b90a08741df931d713280f9254430c149b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/compass_17",
+  "name": "Compass 17",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A handheld compass seen as a single inventory icon, drawn front-on as a round metal-bodied device with a dark central face and a short pointed needle. The silhouette is a squat circle with a small lower-left pale protrusion and no extra fittings or text.",
+  "art_direction": {
+    "composition": "Keep the compact circular housing, the centered face, and the needle-like indicator crossing the middle. Use bold outer contouring, a darker inner plate, and one bright accent on the lower-left edge to preserve the recognizable compass readout.",
+    "palette": "Cool grey metal with charcoal shadows, a few pale silver highlights, and a restrained red accent at the needle or pivot. The overall feel should be mechanical and slightly worn, with only a small amount of warm tone if any.",
+    "details": "Paint the rim as a faceted metal ring with a darker top cap and a lighter lower lip, all kept within the round outline. The face should read as a simple compass dial with a short arrow/needle shape and a muted center pivot, not as a printed map or panel.",
+    "character": "A sturdy clockwork compass with a field-used, understated look: precise, compact, and a little rugged. It should feel like a practical navigation tool from an engineered world rather than a jewel or ornate relic.",
+    "lighting": "Use a single soft highlight along the upper rim and a small brighter break on the lower-left edge, with the rest of the body held in quiet midtones.",
+    "shape_read": "Make the lower-left pale shape clearly part of the compass body or latch-like protrusion, not a separate object."
+  },
+  "preserve": [
+    "Single compact compass icon in a roughly circular silhouette.",
+    "Dark central dial/face with a visible needle-like indicator.",
+    "Small pale protrusion or highlight at the lower-left edge.",
+    "No extra ports, buttons, labels, or secondary objects."
+  ],
+  "avoid": [
+    "A map surface, paper texture, or visible markings around the rim.",
+    "Fancy ornamental filigree or extra mechanical attachments.",
+    "Perspective tilt, scene background, or glow outside the object shape."
+  ],
+  "faces": {
+    "minecraft:item/compass_17": {
+      "part": "full icon face",
+      "direction": "A round iron-bodied compass with a dark charcoal dial, a pale lower-left metal protrusion, and a short central needle/indicator crossing the face. The rim is segmented by bright grey highlights and darker side planes, with no readable markings beyond the simple compass readout."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale lower-left shape is a metal highlight, latch, or part of the needle assembly."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c6d24cf92ee255dcc78996a75c0d18ab5bf8361c3c58e38d9d42e808409abe66",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "291b831efd9effb4d46a01358ea3c24c31e43ab1f92f1613d6960de16eab74c7",
+      "art_direction": "e0a178fde872f5b07ef7713e428865357101624acc28ac4ec09db32290cc5476",
+      "preserve": "cbd0fe497a2db9786322afda79310b2b0e121ace436f1ac31208c98315b2328d",
+      "avoid": "8c65a04900e72980ff135bdda177f40b946d6f256b54a04208c8d66893e8906f",
+      "faces": "f4a2165e290b84db42680c182605697ab778bc4bf73ff5619e269123ec31b520",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0b665a4b66b0a0ef7d58018effde8aceb1835f26ba61966bbec52d8f9ffc48de"
+    }
+  }
+}

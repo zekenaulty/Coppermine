@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/armor/chestplate/lining_2",
+  "name": "Lining 2",
+  "family": "items.wearables",
+  "materials": [
+    "leather"
+  ],
+  "identity": "A chestplate lining layer for wearable armor, shown as a simple front-facing inner torso shape with only two small visible lower details: a short tab on the left side and a taller rectangular piece on the right. The rest is transparent, so the silhouette reads as an almost empty armor underlayer rather than a full chestplate.",
+  "art_direction": {
+    "composition": "Paint it as a minimal padded lining with clean cut edges and very little surface detail, letting the transparent field dominate. Keep the two lower accents separate and spare, like small sewn inserts or attachment pads.",
+    "palette": "Use a muted warm brown or tan lining tone with slightly darker creases, but keep the overall look restrained and flat against the transparent background. The tiny side pieces can be a touch darker or more saturated to separate them from the main field.",
+    "details": "The sprite is mostly transparent, with two small opaque blocks low on the body: one small square-like piece left of center and one taller rectangular piece right of center. Treat these as the only visible construction details, with no added seams, straps, or chest opening.",
+    "character": "Quiet, utilitarian, and lightly padded, like an inner armor layer meant to sit beneath a plated shell. It should feel handmade and practical rather than decorative.",
+    "surface_treatment": "Use soft felted or leather-like shading with subtle worn variation, but keep the face nearly plain.",
+    "shape_reading": "Preserve the very sparse layout and the low placement of the two visible blocks so the item still reads as a lining piece."
+  },
+  "preserve": [
+    "Transparent majority of the sprite",
+    "Two small opaque elements near the lower center area",
+    "Front-facing chestplate-lining silhouette",
+    "No extra openings, straps, or hardware"
+  ],
+  "avoid": [
+    "Full chestplate plating",
+    "Visible neck hole or arm cutouts beyond what the sprite already implies",
+    "Decorative emblems, buckles, or extra stitching lines",
+    "Heavy texture that would fill the empty space"
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/lining_2": {
+      "part": "entire front sprite of the lining layer",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material intent is not visually explicit; leather or soft textile padding both fit the sparse sprite. The object may function as an armor trim/inner layer rather than a standalone wearable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bfee09979c960c36768c9529e0074ca6d933d7d6517e0cd1129a32d0726d9c88",
+    "suggested_materials": [
+      "quilted fabric"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "ffd457995019b2ac4f823638b940f13de3bc28ee2542833a6ad312b3abf721ce",
+      "art_direction": "28b2845b979d3a8385d4ff68bbab794aa4051c8e553eb5d80e93e63a652b14f2",
+      "preserve": "980660840eee998f9d73a9c565549003b3fe017d2ae26251001513b4ec599b99",
+      "avoid": "26fa7526654c11beb1b5cf60bf7a02a3d91ebaea0cd3946c1f04267504b47b61",
+      "faces": "ff80413ea725876acb222f2d2e335134c2f3b9a78eb3c7c197072308cc878263",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6e49e1afe0decd29a1ed642f5fac9e8d3c912532a214cf922d76cdf1e34ff37c"
+    }
+  }
+}

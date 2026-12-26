@@ -1,0 +1,74 @@
+{
+  "asset": "coppermine:block/freight_station",
+  "name": "Freight Station",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A compact freight station block with a squared frame and inset central panel, meant to read as a sturdy industrial station face rather than a container. The front carries a framed opening-like recess and the side and top keep the blocky station massing with no extra fittings beyond the original layout.",
+  "art_direction": {
+    "composition": "Build it as a heavy framed machine block with a copper border, pale alloy corner hardware, and broad timber-like panels that fill most of each face. Keep the front more articulated than the sides, with the top simplified into a flat cap and the whole silhouette square and workshop-built.",
+    "palette": "Use warm copper oranges, muted teal-green patina, pale alloy grey, and deep brown wood tones, with bright brass-like highlights only where the original catches light. Shadows should stay compact and graphic, giving the block a refined but worn frontier-machinery feel.",
+    "details": "The front should read as the most detailed face, with a centered inset panel and strong bordering frame that suggest a service bay or station face without inventing new openings. The side is plainer with a broad wooden field and a horizontal band, while the top is a simple coppery cap with one large central shape and softened wear.",
+    "character": "A dependable freight hub block with a hand-built mechanical charm, part station equipment and part rugged workshop appliance. It should feel practical, compact, and slightly weathered, like a device that has handled many deliveries.",
+    "wear": "Add subtle edge burnish on the copper and alloy borders, with darker settling in seams and around the recessed central shapes.",
+    "shape_language": "Keep corners crisp and squared, using broad flat planes broken by only a few bold inset bands and frames.",
+    "surface_finish": "Let the wood-like areas stay matte and quiet, while the copper frame carries a soft polished sheen on exposed edges."
+  },
+  "preserve": [
+    "Three distinct textures only: a framed front, a simpler side, and a flat top.",
+    "The front must keep its centered recessed panel and surrounding border arrangement, and the side must keep its broad horizontal banding.",
+    "The block remains a square industrial station object with no new ports, handles, windows, or decorative hardware.",
+    "The top remains a simplified cap face rather than becoming detailed machinery."
+  ],
+  "avoid": [
+    "Do not add gears, gauges, labels, pipes, vents, or extra openings.",
+    "Do not turn the front recess into a transparent window or a door.",
+    "Do not add repeated ornament or complex panel grids beyond the original blocky layout."
+  ],
+  "faces": {
+    "coppermine:block/freight_station_front": {
+      "part": "front",
+      "direction": "The front face shows a copper-and-alloy framed station panel with a centered recessed inset, darker inner bands, and teal-tinted border corners. Paint the inset as a solid machine panel rather than an opening, with bright wear along the inner frame."
+    },
+    "coppermine:block/freight_station_side": {
+      "part": "side",
+      "direction": "The side face shows a plainer broad timber-like field interrupted by a single strong horizontal band and narrow pale corner trims. Keep it as a solid side wall with no openings, and emphasize the long wood grain and heavy banding."
+    },
+    "coppermine:block/freight_station_top": {
+      "part": "top",
+      "direction": "The top face shows a flat copper plate with soft light across most of the surface and a darker lower edge for depth. Paint it as a simple cap surface with gentle metallic shading and no added fixtures."
+    }
+  },
+  "shared": [
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "minecraft:block/birch_planks",
+    "minecraft:block/iron_block"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "165d8e083a162f0ee6a2714707262242ec6d095eb74baac489440627a56fe40f",
+    "suggested_materials": [
+      "brushed_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "5acd0ebac1f120ed1305779ac76ecb8948dbbb70c8a0466cda6854635eea1bf6",
+      "identity": "eaed045ff59871a2c7aabcd136e7faf3806bb4f78d756b7bf4ea94c6108a938f",
+      "art_direction": "51df9c127eae24fa22c472d5e3db85ab74caed40b31f337756e38fc6a6b3adfd",
+      "preserve": "8c0f8aebb7eafcf55a2520883e9488a4c7b69c5596149ec4408be94ea2d16a0a",
+      "avoid": "a9211db78a3f406fe7d5fdfefd40d6365b5cfac86a3291c183703213c8849e3a",
+      "faces": "4b21c07c83fe24f29af53cdde22445657c5ecd48a99d5f253df31516530857ac",
+      "shared": "0d2b48372d9c7af4001af3843260603d79fa632d502e02dcfec4b0ff3021b15e",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

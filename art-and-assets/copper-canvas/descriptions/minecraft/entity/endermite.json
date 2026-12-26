@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/endermite",
+  "name": "Endermite",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A tiny endermite: a segmented, low-bodied worm-like creature made of four stacked body sections, with the smallest rear nub and a broader midsection. The silhouette stays squat and crooked, with no limbs, eyes, or added openings.",
+  "art_direction": {
+    "composition": "Four short body segments in a compact side-on skin layout, with each segment painted as a solid creature part rather than as a landscape or object shell.",
+    "palette": "Deep dusk purples and blackened plum shadows, with muted violet highlights and a slight cool sheen on the broader plates.",
+    "details": "The body reads as dry, chitinous-fleshy segments with dark overlap shadows and irregular purple banding, keeping the compact insectoid crawl form. The paint should feel eerie but restrained, with chunky angular shading and a few brighter lilac accents on the upper edges.",
+    "character": "Small, unsettling, and skittering, like a parasitic tunnel-borer with a brittle little carapace.",
+    "shading": "Use two or three bold shadow masses to separate the segments, with lighter lilac planes only on the raised tops and edges.",
+    "surface": "Keep the texture mostly matte and organic, with subtle plate-like transitions rather than smooth skin."
+  },
+  "preserve": [
+    "Four distinct body segments in the same positions and proportions.",
+    "Low, horizontal worm-like silhouette with the smallest segment at the rear.",
+    "No eyes, legs, antennae, teeth, or extra appendages.",
+    "No openings or vents; each box remains a solid body piece."
+  ],
+  "avoid": [
+    "Bright insect colours or glossy metallic finishes.",
+    "Making any segment look hollow, armored like a shell casing, or mechanically jointed.",
+    "Adding facial features or decorative markings."
+  ],
+  "faces": {
+    "minecraft:entity/endermite": {
+      "part": "segment0",
+      "direction": "A tiny front segment, painted as a compact rounded body block with dark plum-purple sides and a slightly lighter upper face; it is solid and featureless, with no opening. By part: segment0: Front body cap: a small rounded lead segment, dark purple with a slightly lighter top plane and a hard shadow where it overlaps the next section; segment1: Main thorax-like body: the broad central mass, built from stacked plum tones with the heaviest shading and the clearest segmented read; segment2: Rear body plate: a short narrowing section that continues the same dark violet palette with simpler, flatter shading; segment3: Tail nub: the smallest end piece, a plain solid violet tip that closes the body without any added feature."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d88d285d32f60182b332030566be3b92b50aa3c45583d4f298102f95734bd25",
+    "suggested_materials": [
+      "chitin"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "b7a9afbde453be95e26c0ef9ad1a8966118c150a9b8621c873d7062eb669b673",
+      "art_direction": "2bd8bf8ce2e4eb02f4318cce502b88431ce9854c5329fb7f31940593a09fdb28",
+      "preserve": "8dbe7be1c64e09641774aa33f4e8735804128bc011f7dc5821506da3b9c5e149",
+      "avoid": "b3e5e6ca8b420af95cdb83d7d1daf85887b4d4de2e8d298b7db2479c8ec0c436",
+      "faces": "1a6f4192f8c0a0601ccc834adb4c18a3c6772519704a95f930d30b8c82e2dbe9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

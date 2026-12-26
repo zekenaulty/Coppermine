@@ -1,0 +1,54 @@
+{
+  "asset": "create:item/brass_ingot",
+  "name": "Brass Ingot",
+  "family": "items.materials",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A single brass ingot, a chunky beveled metal bar with an uneven top ridge and slanted lower face. It is a simple inventory icon with no holes, fittings, or separate parts beyond the cast ingot shape.",
+  "art_direction": {
+    "composition": "Keep the compact, blocky ingot silhouette with a bright upper facet, a warmer mid-body, and a darker underside that suggests thickness. Shape the sprite with clean angled planes and a few hard-edged highlights, not smooth rounded modeling.",
+    "palette": "Rich golden brass with pale sunlit highlights, buttery midtones, and deeper amber-brown shadowing in recesses.",
+    "details": "Paint the surface as slightly polished cast metal, with crisp specular edges on the top ridge and softer worn glow on the broader faces. Add small value shifts and facet breaks so it reads as a solid refined ingot rather than a flat gold bar.",
+    "character": "Sturdy, valuable, and lightly machined, with a hand-cast feel and a warm industrial sheen.",
+    "lighting": "Use a strong highlight along the upper left planes and a darker base shadow underneath to make the chunkiness readable at icon scale."
+  },
+  "preserve": [
+    "Single ingot form only.",
+    "Bright raised top ridge with a wider body below.",
+    "Dark lower edge and shadowed underside.",
+    "No markings, stamps, or attached parts."
+  ],
+  "avoid": [
+    "Turning it into a coin, nugget, or plate.",
+    "Adding rivets, seams, text, or embossed symbols.",
+    "Making it glassy, liquid, or overly reflective."
+  ],
+  "faces": {
+    "create:item/brass_ingot": {
+      "part": "main ingot icon",
+      "direction": "A compact beveled brass bar with a bright top ridge, a lighter upper-left face, a warmer central body, and a darker lower-right underside that gives the block its thickness."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "75f0ea6514b3a91a27a4bf4c35aa8a2473d361f70e2f3a3e7b80ecd470c6dc63",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "afb63130fa94278f6df9346bd7944e63f275d5226ed47985dd731e2b93c3ba8d",
+      "art_direction": "3af8b9653f4386618b9189ea115962583ea79b408d926dfe2f06c6a9a79ee51c",
+      "preserve": "1112c1952685827d52a21d3b0f8e0b1c1b8841fbd529aed56dc9c16372a44d1d",
+      "avoid": "486a7907ed1b75977caac144fc6e4050c6f324dc004a2209e09c3fa9e9b9bce2",
+      "faces": "223ca1b0025d1dca2eba320e01ee0b0e26f6bdcd3d5f0425b71fa41589d34dd6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

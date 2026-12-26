@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/shotgun/gear",
+  "name": "Gear",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "forged_iron"
+  ],
+  "identity": "A small cogwheel gear, seen alone as an inventory icon with a central round hub and evenly spaced teeth implied by the stepped silhouette.",
+  "art_direction": {
+    "composition": "Front-on isolated gear centered on a transparent field, with chunky angular steps around the rim and a compact hub at the middle.",
+    "palette": "Warm brass body with darker graphite-iron shadowing and a few pale worn highlights, kept compact and high-contrast against transparency.",
+    "details": "Paint the gear as a simple mechanical wheel with a bright metallic face, darker recesses between teeth, and a slightly heavier shaded lower-left mass for volume. Keep the outline crisp and readable at small size, with no extra shafts, holes, or markings beyond the central hub suggestion.",
+    "character": "Practical and workshop-made, with a sturdy clockwork feel rather than delicate jewelry polish.",
+    "lighting": "Use a small top-left highlight and a heavier lower-right shadow to separate the rim and hub without adding a glow."
+  },
+  "preserve": [
+    "Single cogwheel gear icon with one centered hub.",
+    "Compact toothed silhouette read as a gear, not a ring or washer.",
+    "Transparent background with the object isolated in the middle."
+  ],
+  "avoid": [
+    "Extra spokes, bolts, or a shaft through the center.",
+    "Text, labels, noise, scene elements, or a fully circular smooth rim."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/gear": {
+      "part": "the entire gear icon",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number of teeth is ambiguous at this sprite size; keep the toothed gear read rather than matching a count exactly."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "564973b6e23c5fc4993cc7ff4b830a7fc4c8f7f304ac9ed32d7f8b5d8248bfc2",
+    "suggested_materials": [
+      "spruce",
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "837f10184c74330d7f13c2d164cc98c61c1ff1714f04fce434a7c1ca9ab13c6d",
+      "identity": "9ea1b9dc85aedfec94fabf9a29cf7f6ad41084ab0349aaa9529c1f52a46df7d1",
+      "art_direction": "4ae3bf7466c6455a68113f6e6f43d89c50cb409a01ef632ef2d47c72922dfc51",
+      "preserve": "81885405eea2b269983b4fccd85c5b4c947c6f7fd05a18c65f79329f9db06855",
+      "avoid": "83a2c47342dd4850c95984b2d05c9e4468e161b792bb5f985546bc53292148e2",
+      "faces": "014f513a89592330ff2f8b230792f7e3ecac5603d17cce0642874847a3b33d3f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "781bd5e6d18b319541e204eec8692ce8bd5914d4bf74e39f25bc0be1d51cf8d5"
+    }
+  }
+}

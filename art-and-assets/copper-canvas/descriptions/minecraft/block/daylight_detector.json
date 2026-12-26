@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/daylight_detector",
+  "name": "Daylight Detector",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "glass"
+  ],
+  "identity": "A low square daylight detector block with a recessed central sensor grid on the top face and matching plain slab-like sides. It reads as a compact redstone device with a flat, tiled silhouette and no openings.",
+  "art_direction": {
+    "composition": "Keep the top as a nine-cell detector grid divided by dark crossbars, with the center cell visually distinct from the surrounding eight. The side texture should stay a simple wrapped band of darker structural material with a faint central seam and no added ports or fittings.",
+    "palette": "Use cool stone-grey and pale blue-grey on the inactive top, warm tan-beige on the active top, and deep brown-grey on the sides. Keep the contrast crisp but restrained, with soft mineral shifts rather than bright glow.",
+    "details": "Paint the top as a neat inset lattice of square pads separated by dark bars, with the center pad slightly emphasized and the corner pads a touch darker. The side sprite should remain plain and compact, with one darker vertical middle section and quiet edge shading to suggest a solid instrument body.",
+    "character": "Give it a precise, clockwork instrument feel, like a measured sensor plate built into a sturdy block. The active and inverted tops should feel like two states of the same mechanism rather than two different objects.",
+    "state_contrast": "Make the inverted top cooler and more bluish, while the normal top turns warmer and parchment-tinted without changing the layout.",
+    "material_read": "Let the top suggest glazed stone or glassy plates inset into a dark frame, while the sides read as matte structural metal or wood-toned casing."
+  },
+  "preserve": [
+    "Square detector silhouette and overall block proportions.",
+    "Top face subdivided into a 3x3 grid with dark crossbars.",
+    "Center of the top remains the visual focal point.",
+    "Side face remains a plain wrapped band with a central vertical division.",
+    "No new openings, sockets, buttons, or protruding fittings."
+  ],
+  "avoid": [
+    "Circular dials or lenses.",
+    "Extra vents, ports, or handles.",
+    "Perspectival shading or depth that breaks the flat UV layout.",
+    "Any markings or symbols not already implied by the grid."
+  ],
+  "faces": {
+    "minecraft:block/daylight_detector_inverted_top": {
+      "part": "inverted top sensor grid",
+      "direction": "A cool bluish square grid with pale blue-grey pads in the nine cells, dark brown dividers between them, and a slightly darker center cell that keeps the same tiled layout."
+    },
+    "minecraft:block/daylight_detector_side": {
+      "part": "wrapped side band",
+      "direction": "A dark brown compact casing face with a faint central vertical panel and three stacked band-like sections, plain and solid with no openings or hardware."
+    },
+    "minecraft:block/daylight_detector_top": {
+      "part": "normal top sensor grid",
+      "direction": "A warm beige square grid with cream pads in the nine cells, dark brown dividers between them, and a softly brighter center cell in the same tiled arrangement."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "855301d4b01b96c3ec848fbe4399a94f9cdda24805c6ecc3cd765589d1c246eb",
+    "suggested_materials": [
+      "glazed stone"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "da0fb92dcd1cec5132dfb279ce283bcf776e0c2378aab75d96676491b634fbbe",
+      "identity": "23bea42a08cc1030724206d34740b040b83ddc34ccb93d72d618ddb1ea830e9f",
+      "art_direction": "52bc198a49668282efb7237e3ebd145367de9e4bf08e4415904366c3c4c333cb",
+      "preserve": "9e9f597222cf1f5ca51a5b2536761f3a060cf3689e79537fc4423a4e7d07f4fa",
+      "avoid": "4634705112dba32b505dd99c04b69811670eb33ce07061111b9e351f6234e2a9",
+      "faces": "08ea9e674d042febce65e644ff291976810b3a558296256a2bb581d8d5c80210",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

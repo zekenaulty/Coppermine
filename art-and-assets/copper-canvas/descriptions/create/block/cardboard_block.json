@@ -1,0 +1,65 @@
+{
+  "asset": "create:block/cardboard_block",
+  "name": "Block of Cardboard",
+  "family": "architecture.paper",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A plain block of cardboard with no markings, seams, straps, openings, or hardware; all three faces are simple flat carton surfaces with subtle tonal banding.",
+  "art_direction": {
+    "composition": "Keep the block as a clean, boxy cube with straight edges and a uniform carton surface on every face. Use small value shifts and soft banded planes to suggest layered cardboard without adding visible construction details.",
+    "palette": "Light tan and warm beige with slightly darker biscuit bands, quiet and matte, with only gentle variation between planes.",
+    "details": "Each face should read as compressed paperboard: broad flat areas, faint horizontal layering, and a few soft rectangular tonal blocks that break up the surface. The texture stays minimal and repeatable, with no seams, labels, tape, folds, or printed graphics.",
+    "character": "Dry, utilitarian, and humble, like a plain packing block rendered with careful hand-painted restraint.",
+    "surface_rhythm": "Use simple stepped banding and soft blocky shading to imply stacked paper layers, keeping the pattern subtle enough to tile cleanly.",
+    "edges": "Let the cube edges be crisp and slightly darker, but do not add bevels, dents, or damage."
+  },
+  "preserve": [
+    "Cube-shaped cardboard block with identical plain surfaces and no functional features.",
+    "Front, side, and top textures remain full-face fills with only simple tonal variation.",
+    "No openings, labels, tape, seams, fasteners, or decorative motifs."
+  ],
+  "avoid": [
+    "Visible corrugation channels or exposed inner fluting.",
+    "Warping, crushed corners, tears, stains, or creases.",
+    "Any printed text, logos, postage marks, or shipping graphics.",
+    "Wood grain, planks or boards"
+  ],
+  "faces": {
+    "create:block/cardboard_block_front": {
+      "part": "north and south faces",
+      "direction": "The cut edge of stacked corrugated card: horizontal tan layers with rows of small dark flute holes between them, as in the original."
+    },
+    "create:block/cardboard_block_side": {
+      "part": "east and west faces",
+      "direction": "A matching cardboard side face with the same layered tan carton treatment, slightly simplified banding and clean straight edges, with no opening or hardware."
+    },
+    "create:block/cardboard_block_top": {
+      "part": "up and down faces",
+      "direction": "A top cardboard face with softer mottled banding and a slightly lighter central plane, still plain and unmarked with no opening or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f27b96f6742bd22cf8b8453e436e39408506ec4bf38f8f58e2d814e604d7e4e7",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "bd011e4fee56b9c08adb29cc010306e56190ea401c633c780622e2a95c6c9f3f",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "a39881e641dee2cc6a9587d8638a31989f5a2298ecf844af869d8ad6f796c835",
+      "art_direction": "c3e5516c21066d5beb00385d43114ecef0a2d696e7981eedefa162c22ee4ede1",
+      "preserve": "1138b93d57736aed0c7cb9aa537408323905452ea7dbadbc191ca09954e792e3",
+      "avoid": "8ee8711d5d70c0dc0b79e137d23da6b7d12c1c97ab7e3e1bfa63bff4aa6587f0",
+      "faces": "dc6ccc36e6478da66118a1713863177f84afc86df37357d56a98f3aecd30e303",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

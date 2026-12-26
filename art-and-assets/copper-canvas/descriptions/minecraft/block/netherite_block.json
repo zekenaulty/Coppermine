@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/netherite_block",
+  "name": "Block of Netherite",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A solid Netherite block: a full cube of dark forged metal with no openings, fittings, or visible seams beyond the block edges. It reads as a heavy, compact storage-like mineral metal block with a slightly worn, smith-forged surface.",
+  "art_direction": {
+    "composition": "Paint it as a near-monochrome industrial ingot-block, built from broad hammered planes and subtle faceted wear. Keep the silhouette perfectly cubic and the surface visually dense, with only quiet tonal shifts and edge emphasis.",
+    "palette": "Deep charcoal and graphite with muted plum-brown undertones, and tiny silvery worn flecks on the brightest edges. Overall the colour should stay dark, saturated, and restrained rather than shiny.",
+    "details": "Use a mottled forged-metal skin with broad flat patches, faint heat-darkening, and a few tiny lighter chips that suggest abrasion rather than ornament. Let the block feel weighty and refined, with crisp edge framing and no repeated pattern that would turn it into stone or ore.",
+    "character": "Severe, ancient, and armoured; like a blacksmith’s master material preserved in a perfect cube. It should feel costly, dense, and ominously quiet.",
+    "surface_rhythm": "Break the face into a few large tonal fields with soft hammered variation, avoiding busy speckling.",
+    "edge_treatment": "Keep the borders slightly brighter and cleaner, as if the corners have been polished by handling."
+  },
+  "preserve": [
+    "Single solid cube silhouette.",
+    "No openings, handles, seams, or hardware.",
+    "Dark metallic identity and heavy forged feel.",
+    "Flat orthographic block texture that reads cleanly at game distance."
+  ],
+  "avoid": [
+    "Do not make it look like stone, coal, or rough ore.",
+    "Avoid gloss, mirrors, or bright gold accents.",
+    "Avoid visible vents, panels, rivets, or machine parts."
+  ],
+  "faces": {
+    "minecraft:block/netherite_block": {
+      "part": "entire cube face",
+      "direction": "A dark forged-metal plane with broad matte charcoal panels, subtle hammered facets, and a few faint warmer undertones; the surface is closed and featureless apart from edge wear, with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "43fdcb3b2bd467be4fd128b76a09bf6952552ef1911057756e2dc15531b4fe33",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "e990df08f88e3b98a57147aae2ade79f8c99de3b2bad9647008d5978c2ba5003",
+      "art_direction": "626e776f836765f763e2526b9e9f3a520518262951ece65aca44e889e62ac934",
+      "preserve": "4472532d19c2bca1235b75d4de7ec88e1934d7aa2215609a97af34559bccd1b2",
+      "avoid": "bb0a4cdbabefcf3a066e19368b80d0d718432bad4dd1d4bfbf59e5db9f02e11c",
+      "faces": "079332d2a6c5ad75188864d046ff4b57d0c21fe9b13cd1e0cd107b829fbc84bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

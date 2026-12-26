@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_03",
+  "name": "Clock 03",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "An inventory clock medallion: a round gold case with a bright blue-and-gold dial and a dark pointer on the left side. It reads as a simple hanging or pocket-style timepiece with a brown lower nub and no frame beyond its circular edge.",
+  "art_direction": {
+    "composition": "Paint it as a compact circular emblem with a thick golden rim, a vivid centered face, and a small brown lower attachment shape. Keep the dial bold and graphic, with the pointer and split color fields immediately legible at a glance.",
+    "palette": "Warm gold and amber dominate, with saturated cobalt-blue segments and a small black pointer shape against a bright yellow core. Use a few darker brown accents at the lower edge and inner shadow to keep the icon readable.",
+    "details": "The face should stay flat and iconic, with the ring, inner dial, and pointer arranged exactly as seen in the sprite. Give the rim a polished metal feel and the interior a smooth enamel-like finish with only modest shading.",
+    "character": "A cheerful mechanical timepiece with a toy-like, brass-age elegance. It should feel precise and collectible rather than ornate or antique.",
+    "shape": "Preserve the circular silhouette and the small brown protrusion centered at the bottom.",
+    "readability": "Keep the left-side dark pointer shape and the blue radial sections strongly separated from the yellow center."
+  },
+  "preserve": [
+    "Round clock silhouette.",
+    "Thick outer rim.",
+    "Central dial with blue and yellow sectors.",
+    "Dark pointer-like mark on the left side of the face.",
+    "Small brown lower nub attached beneath the circle."
+  ],
+  "avoid": [
+    "Extra hands or numerals.",
+    "A square or framed housing.",
+    "Added buttons, straps, or side fittings.",
+    "Glass glare that hides the simple face layout."
+  ],
+  "faces": {
+    "minecraft:item/clock_03": {
+      "part": "entire inventory icon",
+      "direction": "A round gold clock face fills the sprite, with a bright yellow center, blue sectors around the upper half, a dark pointer-like mark on the left, and a small brown nub at the bottom; the outer ring reads as polished metal."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ac01ec46d03ebed7e3db5f82e778ecab54124c8672f51e8242eb30bea8fbd902",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "a46faa245bc40ba6345c8bfe1b847e866b99509611317150fd31d113eb1d3ddd",
+      "art_direction": "0621177615ef5db8e859ab4876d98d949410c45b6c3fce9785380cea81eb14b3",
+      "preserve": "07e9aee5bead6b45edac8bb3347afc520f05ab86e3064e24d9bc4e690e1f3e30",
+      "avoid": "0ff46cd03290b0f36799d594a0900a5042ef19ee7a50d1c367ef73904f099fec",
+      "faces": "2b47f9b33311e592062160842530fe56146c5dd2173dfa78e9ff040b5ad49209",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

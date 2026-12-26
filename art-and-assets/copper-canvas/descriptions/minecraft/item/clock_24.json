@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/clock_24",
+  "name": "Clock 24",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron"
+  ],
+  "identity": "A round pocket watch clock, front-facing as a single inventory icon with a gold rim, dark dial, and two overlapping hands. The icon is circular and centered, with no case opening or extra fittings beyond the watch face and bezel.",
+  "art_direction": {
+    "composition": "Keep the watch as a clean round medallion with a bright gold outer rim, a dark central dial, and bold hand shapes crossing the face. Use chunky comic shading on the metal ring and flatter, quieter colour on the dial so the hands read instantly at small size.",
+    "palette": "Rich buttery gold with warm amber shadows, a near-black dial, pale grey hour hand, and a deep blue accent on the longer hand. Keep the overall contrast high and the silhouette crisp against transparency.",
+    "details": "The rim should feel polished and slightly faceted, with thicker gold at the lower arc and small darker notches suggesting a metal bezel. The face stays simple and readable, with the hands and central hub as the only interior structure.",
+    "character": "Give it a sturdy clockwork charm, like a well-made portable timepiece from a frontier engineer’s desk. It should feel precise, dependable, and a little old-fashioned rather than ornate.",
+    "shadowing": "Group the gold shading into two bold shadow masses and keep the dial mostly flat, with just enough value shift to separate the hands.",
+    "shape": "Preserve the round profile and the clear overlap of the two hands, since that is what makes it read as a clock."
+  },
+  "preserve": [
+    "Circular pocket-watch silhouette.",
+    "Bright gold outer rim framing the dial.",
+    "Dark central clock face.",
+    "Two hands crossing from the center, one shorter and one longer.",
+    "Clear transparent background around the icon."
+  ],
+  "avoid": [
+    "Adding numerals, tick marks, or extra decorative symbols.",
+    "Turning it into a wall clock, alarm clock, or pocket watch with chain.",
+    "Adding gears, windows, or openings that are not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/clock_24": {
+      "part": "full icon",
+      "direction": "A round gold watch body with a dark dial, a pale short hand, and a blue long hand crossing from the center, all contained within a simple circular bezel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b34ec91fbdc7e698bd59d592ffd03c76a1625c8bc2fefc93a12316a0386c2de1",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4e490c2eff8d31f7a6190b1eba63d7ec3c4e58470b9321247fd91de09f9d5e71",
+      "identity": "e80c40a90ce14fe9111035e7b01b1d0623e0ad75c278d47fe994bc5b480c254e",
+      "art_direction": "87d899460df415b0aba8611d2d1b1aafbbba85d14211c1ef5b7309c0955a7752",
+      "preserve": "05c9de9d0dad2ff5a383cdbe1e28241498746d2c5d131e0811e733e291bd93f4",
+      "avoid": "48d235592d403cf6a9cd11d1b732378b2fbe0e1315b4f3d2924f9f5ced2a77b6",
+      "faces": "db756d913a81ad5717bbea128a17af05283134108b8d05aa8b3a33406ef9365b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

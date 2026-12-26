@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/armor/boots/lining_3",
+  "name": "Lining 3",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "leather"
+  ],
+  "identity": "The boot lining overlay for the third armor-boot layer, a sparse cut-out interior trim sprite with three small pale pads near the top and a tiny central hanging notch beneath them. It is a transparent atlas piece with isolated shapes only, no full boot silhouette, seams, laces or hardware.",
+  "art_direction": {
+    "composition": "Paint the visible lining shapes as a few small, blocky cushioned patches separated by empty magenta transparency, with the top edge broken into left and right pads and a short central drop below. Keep the forms compact and orthographic, like a trimmed insert rather than a complete boot surface.",
+    "palette": "Use a muted pale grey-green and soft leather-brown range with slight warm wear on the raised edges, keeping the empty areas fully transparent. The visible material should feel subdued and utilitarian, with only gentle highlight and shadow contrast.",
+    "details": "Each pale patch should read as a sewn or padded lining segment with crisp contouring and tiny worn corners, while the central lower tab is narrower and slightly darker. Leave the rest of the sprite empty so the alpha cut-out stays readable in-game.",
+    "character": "Quiet, functional, and lightly worn, like a hidden comfort layer inside workshop-made boots.",
+    "finish": "Use small contact shadows at the lower edges of the pads and a few fine broken strokes to imply soft padding without adding new parts."
+  },
+  "preserve": [
+    "Transparent sprite with only three visible patch-like shapes near the top half.",
+    "Left and right upper pads separated by empty space, plus a small centered lower notch/tab beneath them.",
+    "No added openings, straps, laces, buckles, or full boot outline."
+  ],
+  "avoid": [
+    "Do not fill the full square; the majority must remain empty transparency.",
+    "Do not turn the shapes into a shoe exterior or add decorative patterning."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/lining_3": {
+      "part": "the upper left lining pad and its short lower edge",
+      "direction": "front-on atlas region; paint as a small padded insert with a pale worn face and slightly darker underside"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale shapes represent stitched lining pieces or padded inserts is not explicit from the sprite; keep them generic and subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d2ce71a047d6c92159646113be20d5b93c10b06f6ccc80564ab8b0b51e265fbd",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "77bd82a8db304139556c21bc96149539379c3064075d424c2c68de8c939c4b0a",
+      "identity": "2c2f1391cfba3f6ca94c0cd45e9776b84fc1e5c19a1e645fff82a3c6d53a6bd1",
+      "art_direction": "05c044ec0f0ad69383b88b9234db14d57233f2eec0179a32aa9db4234202568a",
+      "preserve": "001bf1aefd325fd4011bdb15f7bb33cf590c01ed58c85900218d12aca9436c2f",
+      "avoid": "d7ca68f152a8c3f68963430e81c5459d30a9009e2d383d3f5c323dd2b3a1801d",
+      "faces": "88b491c6a77de2e163a6800e5863873c457024e56b6358fababc42c2e505d41b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ca27bfb84974053ff7c4229995dfd3c7970075421e767b221911228499768654"
+    }
+  }
+}

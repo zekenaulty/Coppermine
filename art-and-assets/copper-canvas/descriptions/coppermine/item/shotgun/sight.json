@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/shotgun/sight",
+  "name": "Sight",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "A small shotgun sight attachment, drawn as a tiny L-shaped bracket with a short horizontal top and a short vertical stem beneath its left side. It reads as a compact metal sight with no lens, opening, or extra fittings.",
+  "art_direction": {
+    "composition": "Keep the object isolated and centered in a small footprint, with the top bar extending right from the upper-left corner of the shape and the stem dropping down from near its left end. The silhouette should stay crisp, blocky, and utilitarian with clear negative space around it.",
+    "palette": "Use cool graphite iron with pale worn edges and a few darker recesses, letting the silhouette do most of the work. Small silvery highlights and restrained shadow shapes should suggest a machined part without making it bulky.",
+    "details": "Paint the upper bar as a simple metal arm and the lower nub as the mounting stem, both with hard edges and a lightly worn finish. Keep the form plain and mechanical, with no glass, glow, markings, or visible aperture.",
+    "character": "Spare, sturdy, and precision-made, like a small firearm accessory meant to disappear into function. It should feel engineered rather than decorative.",
+    "readability": "Make the tiny offset corner between the top arm and stem unmistakable so the sight stays legible at inventory size."
+  },
+  "preserve": [
+    "The object is a tiny L-shaped sight attachment, not a full weapon.",
+    "The silhouette has a short horizontal bar at the top and a short vertical stem beneath the left side.",
+    "There are no lenses, holes, markings, or other attachments."
+  ],
+  "avoid": [
+    "Do not add a scope tube, glass lens, crosshair, or rail teeth.",
+    "Do not turn it into a larger gun part or a bracket with extra arms."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/sight": {
+      "part": "The whole sprite is the sight body, shown as a small stepped metal profile with a short top arm and a lower mounting stem.",
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: paint it as a single forged-iron piece with crisp outer edges, a slightly thicker top run, and a tiny notch where the stem meets the arm.",
+      "alone": true,
+      "individual": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "827086167f2d80292d5d4cdb677fc6a6cccc9e75f4d4a1924bf0013f8e45c785",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "f0efc5ba2887186c07773785b96f6973ef978fd37b1e585ffa9adbe6bb7a9071",
+      "art_direction": "135770bc865caa940938cb1184b93246d3dac03b137dfaf87548dcf3fabdffa2",
+      "preserve": "18ed2f45064fd66f63f4885ead132187ff5226c23884314ad4d8abe3158dd915",
+      "avoid": "0c5c077a13dde688e97b1c3f3c0ab9dfd2bd1db3850082fae134aa5ae5c1d47f",
+      "faces": "df92f6bbe3baa510e2c77d1d5eb66755d169e8f6724fab3cd5e1dcb245a04a74",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

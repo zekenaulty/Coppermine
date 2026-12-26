@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/roller_arrow_left",
+  "name": "Roller Arrow Left",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A square roller direction marker with a bold left-pointing arrow motif centered in the tile, framed by a darker border and a lighter inner path. The arrow’s shaft and head are integrated into a mechanical plate-like sign rather than a loose symbol.",
+  "art_direction": {
+    "composition": "Keep the mark centered and compact, with the left-pointing arrow clearly readable from a glance. Paint it as a flat mechanical inset: dark frame, lighter arrow track, and a small lower bar that helps anchor the composition.",
+    "palette": "Deep teal-green shadows, muted copper-brown body tones, and pale alloy highlights, with restrained warm accenting at the arrow edges. Use small bright wear marks on corners and a slightly lighter arrow form to separate the symbol from the ground.",
+    "details": "The sprite shows a square plate with a darker perimeter, a broad left-turning arrow shape, and a muted lower band near the bottom edge. Treat the arrow as the only readable marking, with no extra text, ports, or moving parts.",
+    "character": "Sturdy, utilitarian, and slightly worn, like a workshop direction plate that has been handled often. It should feel precise and engineered, not decorative.",
+    "surface_treatment": "Use crisp chamfered edges and subtle edge wear on the border, with darker sheltered corners and lighter rubbed faces.",
+    "symbol_clarity": "Make the left-pointing arrow the strongest value contrast in the tile so the direction is obvious at a distance."
+  },
+  "preserve": [
+    "Square 16x16 marker composition.",
+    "Single left-pointing arrow motif centered in the tile.",
+    "Dark outer border with an inner lighter pathway and a lower horizontal bar.",
+    "No added openings, hinges, or extra symbols."
+  ],
+  "avoid": [
+    "Perspective or 3D depth beyond flat painted plate cues.",
+    "Text, labels, numbers, or decorative flourishes.",
+    "Any extra functional parts not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/roller_arrow_left": {
+      "part": "roll direction marker north",
+      "direction": "The full square face shows the marker plate itself: a dark framed field with the left-pointing arrow path and a small lower band, all painted as one readable mechanical inset."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original is intended as a pure icon or a mounted faceplate; keep it as a flat mechanical marker either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7ef545499108b145be38e38c0b3b4df077c2b3ef8ff47d45911b49ee1995bcc",
+    "suggested_materials": [
+      "oxidized_copper"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "078735287495c7d1ced4ec0ac63e53320d0b151368f9049b78f6e3184a781c68",
+      "art_direction": "a58fd7b5c8db577d1b6cbfa792efee30c274c97af78c3ca03640e88ad2936161",
+      "preserve": "9ae8d7074340281c318338ea68f6645be6a70f7db568d68f34cd949c36210a42",
+      "avoid": "eed1d8fdd6e314383791eec684958c0443907a65184924908bf365422cadceba",
+      "faces": "0f54fd4f26e30875927e0ae3655f38c3f7af8ab89f361e885f0a5f86923886d8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a80a20ab41de646a9197e1f4aed61d0989d41d89b0ecb4fe7ede603bbb89874e"
+    }
+  }
+}

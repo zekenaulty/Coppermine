@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/toolbox/cyan",
+  "name": "Cyan",
+  "family": "architecture.furnishing",
+  "materials": [
+    "forged_iron",
+    "brass",
+    "copper"
+  ],
+  "identity": "A compact cyan Create toolbox: a squat rectangular metal case with a hinged lid, front latch and side handle accents, seen as a single block with its top, sides and front panel laid out in the atlas. The silhouette stays boxy and portable, with no extra openings beyond the original seam, latch and recessed handle details.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy workshop carry-box with dark iron body panels, brighter brass edging and small copper-toned fittings. Keep the surfaces flat and functional, but give the metal subtle hand-worked wear at corners, joints and touch points.",
+    "palette": "Muted charcoal and graphite iron with warm brass highlights and a few salmon-copper accents; the cyan identity should read as an overall cool workshop tool colour rather than bright plastic.",
+    "details": "Use bold panel divisions, a thin lid seam, and a simple inset latch on the front face, all placed exactly where the sprite shows them. Let the metal planes alternate between calm matte fields and small polished contact edges, with only light local shadows under overlaps.",
+    "character": "A practical, well-made mechanic’s toolbox with a precise Create-era finish: utilitarian, tidy and faintly luxurious in its metalwork.",
+    "wear": "Add gentle scuffing on corners, latch edges and the lifted lid seam, but keep the silhouette crisp and readable.",
+    "finish": "Use restrained metallic sheen with hand-painted midtones rather than mirror shine, so the box feels engineered rather than glossy."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette and portable proportions.",
+    "Top lid, lower body and visible seam between them.",
+    "Front latch/lock placement and side handle-like fittings exactly where shown.",
+    "No added ports, vents, drawers or extra openings."
+  ],
+  "avoid": [
+    "Turning it into a chest, crate or machine with new functional parts.",
+    "Adding perforations, grills, text, labels or decorative emblems.",
+    "Soft cloth or wood construction; it should stay a hard metal tool case."
+  ],
+  "faces": {
+    "create:block/toolbox/cyan": {
+      "part": "upper lid",
+      "direction": "A broad dark metal lid plane with a narrow brighter edge band and small brass corner caps, interrupted only by the lid seam and tiny wear marks."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c8c5b361fdf9555f5a33b282af23db9ab6c937a691276d35515526120d6cb440",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "1e53958086be00fbe8429803bff160722fa0aebbdffe711f8ec21ff296ea8826",
+      "identity": "351355deb4f8600c8c0e64a2e36fb59bb7e26c41f82641fe69d498b7096055b4",
+      "art_direction": "e307d4577db25e2bb0f4caa960fde240e32959c43483f07c0bac089605c535ad",
+      "preserve": "5cbd8058662ad90058aeb6bdc9c92583881356aee0500e77db9b3c1ee3bbcea5",
+      "avoid": "b2d1ab25e4245f071f2a4babaa15f135b781b163a645df2b7b5c4e6a37377b32",
+      "faces": "7008e215579db3c466711996aa21dd5200dcff35a17a6b118346ceda422557c7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dead_brain_coral",
+  "name": "Dead Brain Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead brain coral cluster, shown as a small branching sea-organism with a knotted central mass and short lobes reaching outward in several directions. It reads as a cut-out coral silhouette with many gaps between branches, not a solid block.",
+  "art_direction": {
+    "composition": "Paint the coral as a compact tangle of rounded, tube-like branches with a slightly thicker core and thinner offshoots around it. Keep the silhouette airy and irregular, with the negative space between branches doing most of the shape work.",
+    "palette": "Use desaturated shell-grey and muted taupe with faint pink-beige undertones, set against transparent empty space. Keep the tones dry, sun-bleached and softly varied rather than vivid.",
+    "details": "The surface should feel calcified and brittle, with gentle bumps and soft lumpy transitions between branches. Use only light local shading to separate overlapping parts and suggest the coral’s layered depth.",
+    "character": "Quiet, bleached reef remains with a fragile, organic feel. It should look inert and dried out, but still distinctly coral-like in its branching anatomy.",
+    "opacity": "Leave the background fully transparent and preserve the many cut-out holes between the branches.",
+    "texture_treatment": "Shape the branches with small rounded facets and broken contour strokes so the coral feels hand-painted rather than smooth or plastic."
+  },
+  "preserve": [
+    "Branching coral silhouette with a central cluster and short irregular arms around it.",
+    "Transparent gaps between branches exactly where the original sprite leaves empty space.",
+    "Overall compact, organic outline that still reads clearly as dead brain coral."
+  ],
+  "avoid": [
+    "Any attached base, rock, or seabed element.",
+    "Green, living, or glowing coral coloration.",
+    "A solid filled blob that closes the internal gaps."
+  ],
+  "faces": {
+    "minecraft:block/dead_brain_coral": {
+      "part": "coral cluster sprite",
+      "direction": "A single cut-out branching coral mass fills the square, with a thicker central knot and multiple stubby lobes extending outward in a loose ring. Paint the branches as calcified, matte, and slightly uneven, while preserving the empty magenta background as transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "323034610b5db813f5b7e77ce571c5369aef8e7b110aa58c6dc6774b0a8fa6be",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "a6e9ff881f2a1ed34bfa1be4f6e2acb50126a37ce113d3f1ca791072d35a6b45",
+      "art_direction": "5ca4bafc3e2744686ad481fdf4a6f3c2ff0842eb428fd7eb96802ddcc10dbee4",
+      "preserve": "636ad85b6881cf615afecf536e57e99352921225cefeda477c64fae15bb548c1",
+      "avoid": "2946cd3afb3c426f4fd0752e3c7dd743b09fa0a99a91d6947193af70809614b2",
+      "faces": "61553697da4247e61f5db1e3da2c66293da5cfcb4e6347e8cb8a90a3a8a619ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/rabbit/white_splotched",
+  "name": "White Splotched",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide"
+  ],
+  "identity": "A white rabbit with black splotches, shown as a full creature skin with head, body, four legs, two ears, nose and tail in the standard Minecraft rabbit layout. The rabbit faces forward in the skin map, with the head and ears at the top, body centered, front legs below, haunches to either side, hind feet at the bottom, and a small tail tucked behind.",
+  "art_direction": {
+    "composition": "Paint it as a compact, soft-bodied rabbit with rounded masses and crisp black patching over pale fur. Keep the silhouette readable and the parts distinct, with the white coat carrying irregular dark splashes rather than a uniform pelt.",
+    "palette": "Mostly white and cool light grey fur with bold black patches, a tiny pink nose, and darker shadow accents in the folds and paws. Keep the tones bright and clean, with gentle mid-grey form shading and only a few warm pink notes.",
+    "details": "The body is light grey-white with scattered dark blotches, the head mostly white with pale shading, and one ear is much darker while the other stays light. The tail is a small dark puff, the nose is a tiny pink square, and the legs alternate between pale and dark markings so the rabbit reads clearly from a distance.",
+    "character": "Give it a calm, alert barnyard feel, soft and tidy rather than fluffy-cute. The patchwork markings should feel natural and a little quirky, like a real rabbit with uneven spots.",
+    "fur_treatment": "Use short, plush fur texture with just enough edge breakup to suggest softness without blurring the shapes.",
+    "markings": "Let the black splotches sit as crisp organic patches that break across the body and limbs, not as painted dots or stripes."
+  },
+  "preserve": [
+    "Standard rabbit skin layout with all listed parts present and in their usual positions.",
+    "White rabbit base with black splotched markings.",
+    "Tiny pink nose.",
+    "Small dark tail.",
+    "Different colouring between the two ears and between the forelegs and haunches.",
+    "No added parts, gear, or missing anatomy."
+  ],
+  "avoid": [
+    "Adding collars, harnesses, accessories, scars, or extra markings not shown.",
+    "Turning the rabbit into a stylized toy, monster, or oversized cartoon form.",
+    "Empty or unpainted body parts."
+  ],
+  "faces": {
+    "minecraft:entity/rabbit/white_splotched": {
+      "part": "",
+      "direction": "A white rabbit with black splotches, shown as a full creature skin with head, body, four legs, two ears, nose and tail in the standard Minecraft rabbit layout. The rabbit faces forward in the skin map, with the head and ears at the top, body centered, front legs below, haunches to either side, hind feet at the bottom, and a small tail tucked behind. By part: body: The torso and rump of the rabbit, painted mostly pale grey-white with large irregular black splotches and soft fur shading; head: The rabbit’s head, mostly white with cool grey form shading and a clean rounded face. The head's front square holds the whole face; its two sides, its back and its top are plain fur with no ear, eye or second face on them, because the ears are their own small boxes; right ear: A dark ear panel, mostly black with small pale grey and warm light inner accents; left ear: A light ear panel, mostly white with pale grey shading and a faint warm pink tint inside; tail: A small compact tail tuft, rendered as a dark fluffy puff; nose: The tiny nose, painted as a soft pink square with a slightly brighter pink highlight; right front leg: The right foreleg, mostly dark with black and deep grey fur and a small pale edge; left front leg: The left foreleg, mostly pale white-grey with softer shading and minimal dark accents; right haunch: The right hind quarter, mostly white with gentle grey shading and a clean rounded fur volume; left haunch: The left hind quarter, mostly pale with a stronger dark patching pattern along one side; right hind foot: The right hind foot, a small lower leg and paw with mixed pale grey and dark tones; left hind foot: The left hind foot, a matching lower leg and paw with more light grey and white across the surface.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "618634f536eae16b0486b2be0fe3fd9833728f052c8e88e7810a2f94423a707d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "285440016e7e7486e9afce9e910faf5764ffc142ca04a9582f23abcd23a3708d",
+      "identity": "6bebe229ce60c22401d06fe9b8a607a7311e564fa693b1267ab86997cb55e7c3",
+      "art_direction": "2679cf9ff6dc5f771e3501af9d0a50dc62edc996532a5c7c2856699307116808",
+      "preserve": "c0074718e33317d27aa5899336dec3baeefb59fffed7e2ab8a9cb062a2def6d9",
+      "avoid": "5f0a7a48f7dee14642ae5238458fda47c5585dc6181573f65b3e3d418762febe",
+      "faces": "035e8cf104d10ced67a78eb3dc81912bdb2b72cbf141c7aa3ea85c8027f190f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

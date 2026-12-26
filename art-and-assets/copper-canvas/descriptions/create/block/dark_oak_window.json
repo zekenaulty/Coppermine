@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/dark_oak_window",
+  "name": "Dark Oak Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A dark oak window block with a square wooden frame and a single central glazed opening, read as a small inset window panel in a dark timber wall. The sprite is split into left frame, thin centre mullion, and right frame regions, with the middle remaining transparent glass.",
+  "art_direction": {
+    "composition": "Keep the frame boxy and symmetrical, with the glass recess centered and the timber border wrapping all four sides. Use straight angular corners and clear separation between wood and glazing so the opening reads instantly in-game.",
+    "palette": "Deep dark-brown oak with subdued warm highlights, paired with pale icy blue glass and a few soft cool streaks. The glass should stay light and airy against the heavy timber, with modest contrast and no bright ornament.",
+    "details": "Paint the wood as dark oak with subtle grain, softened edge wear, and slightly darker joints where the frame meets itself. The glass area should be transparent-looking, pale, and clean, with only a few faint streaks and bright edge catch on the rim.",
+    "character": "Solid, utilitarian, and slightly old-world, like a sturdy workshop window built into a clockwork settlement. It should feel durable and plain rather than decorative.",
+    "lighting": "Use even flat illumination; the frame should carry the form through contour and shadow shapes, while the glass remains lighter and see-through in feel.",
+    "material_contrast": "Let the wood read as dense and matte, while the glazing reads as cool and slick with a thin reflective edge."
+  },
+  "preserve": [
+    "Square window silhouette with a continuous wooden border.",
+    "Central transparent opening in the middle of the sprite.",
+    "Three texture regions: left frame, right frame, and narrow centre strip spanning the full height.",
+    "Dark oak timber framing all sides of the opening without adding extra fittings or muntins."
+  ],
+  "avoid": [
+    "Adding hinges, handles, shutters, locks, or metal hardware.",
+    "Changing the window into a full pane with no wooden surround.",
+    "Decorative tracery, curtains, grilles, or segmented panes not present in the original."
+  ],
+  "faces": {
+    "create:block/palettes/dark_oak_window": {
+      "part": "left frame panel",
+      "direction": "A vertical wooden frame section in dark oak, with the inner edge bordering the glazing and the outer edge forming the square border. The paint should show straight grain, darker seams, and a little worn edge along the opening."
+    }
+  },
+  "shared": [
+    "minecraft:block/dark_oak_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3be06a4e26f006eb29e6a0d01c30c6a24dfbe8b6ff3eeccee066dca6e33e600b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "a5d938f673bd56ebb47e3c26df252bb2d15c3fdcb58b92f8e471159b6c930f0f",
+      "art_direction": "e43ad5a0a575a17cea0e4d88be7db9b6e198a8233f7b6707430320405d856b03",
+      "preserve": "da6392aa516fadb5ca5b9da4120dd66bdcbd056c359851f72c15c99994a5e2b2",
+      "avoid": "a462e0721ff310cf4e32d9bdc6a8fe0f0e4b208855ed0954800176f2710e75c1",
+      "faces": "9bcde1ccb34b66181041d90c48113e24509e81421633e625c0144fafddf7aeee",
+      "shared": "1b8c1b0db5180677c897315e324e7bdabdd0cf494eb5cc6ba484f01e16764944",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

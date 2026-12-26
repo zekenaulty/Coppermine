@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/chute_smart_powered",
+  "name": "Chute Smart Powered",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "redstone",
+    "forged_iron"
+  ],
+  "identity": "A smart powered chute from Create: a square block with a wooden top housing, a bright red central indicator band, and a dark metal base with a front-facing mouth. The silhouette is a compact vertical machine block with the same layout on all four sides and no extra openings beyond the chute mouth it already shows.",
+  "art_direction": {
+    "composition": "The upper section is built from honey-oak framing around a lighter inset panel, with a strong central vertical notch that reads as the smart mechanism. Below it sits a broad red powered window or core band, then a heavy iron lower collar with a darker channel and a thicker grey foot.",
+    "palette": "Warm honey browns and pale oak golds above, a saturated red power strip at center, and graphite greys below, with small dark seams to separate the layers. Keep the tones bold and mechanical, with bright accents only where the power band and worn edges catch light.",
+    "details": "Paint the top as a framed wooden cap with straight board facets and a squared inset, leaving the center visually keyed for the smart function. The middle band should feel like a lit redstone component set into the block, while the lower metal section should be blunt, weighty, and slightly chamfered.",
+    "character": "Practical, precise, and a little industrial, like a compact clockwork part that is visibly powered and ready to route items. It should read instantly as a functional Create chute, not as a chest or furnace.",
+    "surface_treatment": "Use crisp inked edges and a few broad shadow blocks to separate the wood, power core, and iron base, with subtle wear on contact edges only.",
+    "mechanical_mood": "Let the red center feel energized but contained, with no glow spilling outside the block's shape."
+  },
+  "preserve": [
+    "Square chute block with the same front/sides layout on all faces.",
+    "Wooden upper housing around a centered inset shape.",
+    "Bright red central powered band across the middle.",
+    "Dark iron lower section and base collar.",
+    "No added ports, handles, hinges, or side fittings."
+  ],
+  "avoid": [
+    "Extra openings or sockets not shown by the sprite.",
+    "Perspective, depth blur, vignette, or cast shadow.",
+    "Decorative markings, bolts, or ornament that would imply a different machine."
+  ],
+  "faces": {
+    "create:block/chute_smart_powered": {
+      "part": "The full 16×16 side atlas for the chute's north, south, east, and west faces.",
+      "direction": "Show the upper wooden housing as a framed honey-oak cap, the middle as a solid red powered strip, and the bottom as a dark forged-iron chute body with a blunt grey mouth area; keep the layout centered and identical on every side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0e0874e4ba9d9fa09202f3b347dbf3a0b96b8b589540fca3b1eeaac090c2f1b5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a9452064fedcd7740f8a189122ffe47ae42c3e91eb4a2b813d9701c150719907",
+      "identity": "94c4a5c05f2caad90610e0233a839710d21ffb3d4ba52b58f06ca66f554f4cda",
+      "art_direction": "e4bae2c665629acfc81772fae57a8f4c6807be54c38a641aacc0aadfc12ad750",
+      "preserve": "88245a218c6c87f29760d24deed3d8b00da33a87f4c825a167d97867eb08e7c8",
+      "avoid": "403e67fc13ba38b4cef1fb64f75958dfaa15e308ca09795a8d1d01c36d41d218",
+      "faces": "00b5015ba2cd5b908b6d80d6baa02928e339af90d95b5d6b34744466dcaee892",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

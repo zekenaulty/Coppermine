@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/red_tulip",
+  "name": "Red Tulip",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single red tulip bloom on a thin green stem with a few pointed leaves, drawn as a cut-out plant sprite. The flower head sits at the top, slightly angled, with the stem descending below and one leaf jutting to each side.",
+  "art_direction": {
+    "composition": "Keep the small upright silhouette and the simple three-part read: bloom, stem, and side leaves. Paint it as a compact natural sprig with the petals clearly separated from the stem and leaves.",
+    "palette": "Use a fresh spring green for the stem and leaves, and a saturated red flower with deeper crimson in the shaded lower petals. Keep the tones bright but not neon, with soft natural variation.",
+    "details": "The bloom should read as four close petals forming a tulip cup, with a narrow darker center seam and a little shadow under the top petals. Leaves are narrow, pointed, and slightly bent, with one larger left leaf and a smaller right leaf; the stem is straight and slim.",
+    "character": "Delicate and upright, with a clean garden feel and a simple ornamental shape. It should look lively without becoming bushy or overly detailed.",
+    "edge_treatment": "Use crisp cut-out edges against transparency, with no ground patch, pot, or extra stem thickness.",
+    "paint_handling": "Keep the petals slightly faceted in shape, while the leaves and stem stay smoother and flatter."
+  },
+  "preserve": [
+    "Single red tulip flower head above a green stem",
+    "One left leaf and one right leaf attached to the stem",
+    "Small, compact plant silhouette that fits one block icon",
+    "Transparent background with no added pot, soil, or border"
+  ],
+  "avoid": [
+    "Multiple blooms or buds",
+    "Thorns, extra blossoms, or decorative flourishes",
+    "A vase, ground tuft, or any non-plant support"
+  ],
+  "faces": {
+    "minecraft:block/red_tulip": {
+      "part": "full plant cut-out",
+      "direction": "The sprite shows the whole tulip as one small upright plant: a red four-petal bloom at the top, a straight green stem below, and two angular leaves branching from the lower stem. The petals and leaves should each occupy distinct simple shapes with open transparency around them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ef0a0868d16cc6988bdc03cad72a7daf05006b837a0fa36cd3bdc5ea2b16e299",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "c66dc610bb66a75c3dbca1276ae33032a1a15702d256ae09a7b6ba7fcdda4b8c",
+      "art_direction": "f1fb826a0038181cdc78d0de7b4045b8555513556363fff83fb62c98fe595621",
+      "preserve": "e366ce9963fa9fdcfbcc277706a61994c51f959d3a7cf51ac92e01064960986f",
+      "avoid": "042e1b8790d9c8acb1c270fe9dcf1dd5c80425c9eb987c8f4b89d50856c1f4cd",
+      "faces": "82c6284805fef7f970df8ff7dd4337a5a4dfa234e8d9c2c2f5e2ab5192d20ed1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

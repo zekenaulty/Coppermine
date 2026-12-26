@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/nether_sprouts",
+  "name": "Nether Sprouts",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A tiny cluster of nether sprouts, a low cut-out plant with several upright stems rising from the base and no pot, soil patch, or flower head. The block sprite uses one all-over plant silhouette for the four horizontal sides, while the item sprite shows the same small sprig as an inventory icon.",
+  "art_direction": {
+    "composition": "Paint a sparse little sprout cluster with a few short vertical blades and one or two slightly offset side shoots, keeping the silhouette airy and low to the ground. Let the forms read as separate stems with dark gaps between them, not as a tuft or bush.",
+    "palette": "Use muted nether greens with blue-green shadows and a darker base, balanced by thin lighter edges on the upper sides of each sprout. Keep the tones damp and subdued, with only a small amount of brighter fresh growth.",
+    "details": "Give each sprout a simple pointed leaf shape with crisp cut-out edges and minimal interior detail. The painted form should feel delicate and slightly irregular, with the stems tapering cleanly and no extra bloom, seeds, or roots.",
+    "character": "Small, strange, and resilient, like new growth pushing up through hostile ground. Keep it fragile-looking but distinctly alive.",
+    "silhouette": "Keep the cluster compact and readable at a glance, with several separate uprights and a low profile.",
+    "surface": "Use smooth plant colour with a few soft tonal shifts rather than visible veins or heavy texture."
+  },
+  "preserve": [
+    "The object is nether sprouts, a tiny ground plant with several short upright stems.",
+    "The block texture must still read as the same plant on all four horizontal sides.",
+    "The item texture must remain a single clear inventory sprig, not a bunch, pot, or patch of ground.",
+    "Do not add flowers, fruit, roots, soil, or any functional part the original does not show."
+  ],
+  "avoid": [
+    "Avoid turning it into grass, reeds, mushrooms, or a bushy canopy.",
+    "Avoid decorative motifs, environmental background, or a planted pot.",
+    "Avoid enlarging the silhouette into a full-height plant."
+  ],
+  "faces": {
+    "minecraft:block/nether_sprouts": {
+      "part": "whole sprout cluster",
+      "direction": "A tiny cut-out patch of several upright teal-green sprigs with a dark base and a few staggered stems, shown as a flat plant silhouette against transparency. The sprite should stay open and sparse, with clear gaps between blades and no visible soil or container."
+    },
+    "minecraft:item/nether_sprouts": {
+      "part": "inventory sprig",
+      "direction": "A compact little tuft of the same nether sprouts, arranged as a single readable item icon with thin vertical blades and a small darker base. Keep the shape delicate and isolated on transparency, matching the plant’s simple cut-out silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number of visible stems is small and may vary slightly if the silhouette still reads as the same sprout cluster."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fba48250d6897bf7b349e61c4ce3a5e0de842b91ca6e272b9ccac1bd6d522642",
+    "suggested_materials": [
+      "nether_plant_flesh"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "3e6ff3b5bed6ab44505b7664e98c3d76d334f647eba239bef91ff44b643b96ea",
+      "art_direction": "9bc8544c32edd5c531cd058f6e53490e087487c5dd02532127b435691a855281",
+      "preserve": "19e3137203bb332407f90dda2a7b3bd8b868db1c3a5d06b748c08cb4bf8d6029",
+      "avoid": "3c997f37d3791b0a266a470275a8f8a9486f802a010e3f025c138c14f38eb87c",
+      "faces": "37f4bd4c8865f075045b02d8bd04f618cb6094c4ad08468503a4818306aabf47",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fbf7fa677ff4ab25176e5408f73cf0648e901e83275db8659212d6c7ec6e3726"
+    }
+  }
+}

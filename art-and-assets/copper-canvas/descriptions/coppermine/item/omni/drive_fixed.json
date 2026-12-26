@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/omni/drive_fixed",
+  "name": "Drive Fixed",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass"
+  ],
+  "identity": "A small fixed drive component, shown as a compact diagonal block made of a few stepped mechanical segments. It reads as a simple machine part with no holes, labels, or moving external fittings.",
+  "art_direction": {
+    "composition": "A tiny three-step diagonal assembly with a short upper cap, a central body, and a lower tail, each shifting by one pixel-like step as it descends. Keep the silhouette sparse and geometric, with clear separation between the pale metal body and the warmer insert.",
+    "palette": "Pale grey-green alloy with a muted brass accent, using restrained midtones and a couple of darker contact shadows. The overall read should be utilitarian and clockwork-clean, with only a small warm highlight to break the cool metal.",
+    "details": "The sprite is mostly open space, so the painted shape should stay very compact and centered, with crisp edges and a few dark overlap strokes where the segments meet. Give the metal a lightly worn manufactured finish rather than a glossy or ornate one.",
+    "character": "A practical, engineered little drive piece: precise, sturdy, and understated, like a removable component from a hand-built machine.",
+    "finish": "Use a slightly worn contact polish on the brass accent and a matte, chamfered look on the pale alloy.",
+    "readability": "Keep the form immediately legible at inventory size as a small stepped mechanism rather than a decorative token."
+  },
+  "preserve": [
+    "Compact diagonal silhouette",
+    "Three stepped segments arranged from upper-right toward lower-left",
+    "No added openings, sockets, straps, or text",
+    "Large empty surrounding space inside the square"
+  ],
+  "avoid": [
+    "Round organic contours",
+    "Extra hardware not present in the sprite",
+    "Complex panel lines or dense ornament",
+    "Any sense of transparency or glass"
+  ],
+  "faces": {
+    "coppermine:item/omni/drive_fixed": {
+      "part": "upper cap",
+      "direction": "A small dark metal cap at the upper end of the diagonal form, with a flat compact face and a clean hard edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the topmost darker segment is best read as a cap, shadowed tip, or separate inset piece"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5c9fae22b1ac9a995b991012ed0386dcdf4c6d1393d6991a15cdea3534c9c816",
+    "suggested_materials": [
+      "blackened_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0e2b6448e1001426e3e4ed5458119add3c7132aa74e9466199ecd5a0219d2e3f",
+      "identity": "e55f668893df36c40683bd218721ffce2cd0bb8610cdeee3d6c1db847bfe138f",
+      "art_direction": "ced225a9aa6ca0c7992bcb34ec42ddb6f741cf9219c57d6e2f270dfc3ad284c0",
+      "preserve": "e5b4359e5e999a029aad26b5858f2f44a15ee7a70ea6e65f767b56460a533d42",
+      "avoid": "676f504be68589562e4b86b399c36bdcf79cb1613b4be2a92d30b8424f5801aa",
+      "faces": "02b110a5f4a75cd43311bcba06f6e2c44b9880702e5c84ff649fd4b60ffac6c3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d96beaad3ff2e041ae0a6a1c2d99c8ddf345de60de77bf9c6881447040fd60a0"
+    }
+  }
+}

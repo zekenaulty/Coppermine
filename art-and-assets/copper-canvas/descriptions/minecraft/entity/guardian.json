@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/guardian",
+  "name": "Guardian",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic",
+    "chitin"
+  ],
+  "identity": "A Guardian sea creature with a compact central head, a ring of nine orange spikes around it, one dark red eye set on the head, and a segmented tail trailing behind. The silhouette stays broad and blocky through the head and tail, with the spikes protruding as short rigid rods and no extra openings or appendages.",
+  "art_direction": {
+    "composition": "Paint the body as a sturdy armored fish-like monster in muted sea-green plates, with the spikes as bright ember-toned chitin accents and the eye as a single stark dark-red focus. Keep the forms angular and mechanical in feeling, but still organic enough to read as a living sea beast.",
+    "palette": "Sea-worn teal and turquoise body plates, deeper green shadows in seams, pale mint highlights on raised edges, and a sharp orange-to-copper spike set for contrast. The eye is a near-black crimson dot that reads immediately against the cool body.",
+    "details": "Use hard-edged plate shapes, small inset seams, and crisp contact shadows to suggest a segmented carapace without adding extra texture clutter. The tail sections should feel jointed and flexible, while the head remains the densest and most recognizable mass.",
+    "character": "Stoic and predatory, like an ancient clockwork reef guardian with a cold stare and weapon-like spines.",
+    "surface_treatment": "Give the body a smooth, slightly wet-looking mineral-organic finish with subtle facet changes rather than scales that repeat visibly.",
+    "spikes": "Make the spike cluster read as bright hazard spines with warm orange banding and darker bases, all slender but solid.",
+    "eye": "Keep the eye extremely readable as a single dark red orb-like mark, small but intense."
+  },
+  "preserve": [
+    "Central head mass with the same overall blocky proportion.",
+    "Ring of spikes around the head, distributed as short protrusions rather than fins.",
+    "Single eye placement on the head.",
+    "Tail segmented into three main parts extending away from the head.",
+    "No added mouth opening, fins, or extra sockets."
+  ],
+  "avoid": [
+    "Do not turn the spikes into translucent fins or soft tendrils.",
+    "Do not add teeth, gill slits, or a visible jaw opening.",
+    "Do not use a fully symmetrical fish body; keep the guardian’s distinctive compact head and uneven spike layout."
+  ],
+  "faces": {
+    "minecraft:entity/guardian": {
+      "part": "head body box",
+      "direction": "A teal armored head section with large empty-face areas broken by angular darker-green seams and pale seafoam edges, reading as the core body mass of the guardian. By part: head: The main body head, an armored sea-creature core painted as broad teal plates with darker seam channels and pale edge highlights; spike0 + spike1 + spike10 + spike11 + spike2 + spike3 + spike4 + spike5 + spike6 + spike7 + spike8 + spike9: The crown of protective spikes, each a rigid orange chitin spear with warm banding and darker shadowed bases; eye: A single small, fierce dark red eye set directly into the head, stark and unblinking; tail0: The thick first tail section, a green-blue body segment with smooth armored plates and a slightly bulkier form; tail2 2: A narrow tail end section with paler yellow-green and coppery accents, painted as a smaller articulated tip component; head 2 + head 3: The left-side head panels, cool teal plates with darker inset seams and a slightly rougher, more shadowed read; tail2: The middle tail joint, a slimmer turquoise segment with crisp edge highlights and compact form; head 4 + head 5: The remaining head panels, broader teal faces with gentler shading and cleaner plate shapes to preserve the head’s cube form; tail1: The rear tail segment, a compact blue-green jointed piece with the same armored finish and a tighter silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The creature’s exact in-world scale is ambiguous from the sprite alone, so the design should stay readable both close up and at distance."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0e6c89f3f6ea985c6340a4647160411b4eb8fa0db7e33f8fcd30a5b8dd8b1682",
+    "suggested_materials": [
+      "sea_rock"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "2d23978bc3061f410f1e89907fddde6fed48b6c15be6874442d1ba46710d3173",
+      "identity": "4a0481c5e2d678ca59880f168d99016cfa575430ea45a1aa40c318df4f5bab1c",
+      "art_direction": "ee8add4f242c1d01dc41179e0e893bcdbab4217483248cbf4f2730881f85b31f",
+      "preserve": "95a159952597db4897fbe5cbebad3d3f0cda6ee22451c5ecd7bb0fffa350387b",
+      "avoid": "aa70ea35cd26bb524c1aa74b7973db99ba9aff17ee777666c08a375be1ed8ed4",
+      "faces": "aece1045e4d2488d1b8c45dd2bde3aa97aaaa0bb034e428e4b0037d15ed4cfac",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ca3c7ccecb03914b627bc9a7939e07723ce388da3c57271c2771ca03c9708978"
+    }
+  }
+}

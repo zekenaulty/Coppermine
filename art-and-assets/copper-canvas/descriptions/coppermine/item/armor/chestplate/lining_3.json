@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/chestplate/lining_3",
+  "name": "Lining 3",
+  "family": "items.wearables",
+  "materials": [
+    "wool",
+    "stained_timber"
+  ],
+  "identity": "Chestplate lining layer 3 for a wearable torso piece, drawn as an otherwise empty transparent sprite with only a small centred lower-torso patch and no straps, neck opening, or side extensions visible. The visible patch sits just below mid-height and slightly right of centre, reading as a compact padding panel rather than a full garment silhouette.",
+  "art_direction": {
+    "composition": "Keep the sprite almost entirely transparent, with one small blocky lining patch anchored in the lower middle of the chest area. Paint it as a simple padded insert with crisp edges and minimal internal division so the item stays readable at inventory size.",
+    "palette": "Use a muted pale grey-green main tone with a slightly darker underside and a restrained warm-brown accent if needed for trim-like padding depth. Keep the colours subdued and utilitarian, with no strong pattern or decorative flourish.",
+    "details": "The visible piece should feel like a tiny stitched or quilted armour liner fragment, compact and centred against empty space. Use soft fibre texture and one or two shaded facets only, preserving the sprite’s sparse layout and clear transparency.",
+    "character": "Plain, practical underlayer armour with a restrained workshop-made feel. It should read as internal lining rather than outer plate, light and functional.",
+    "shape": "Preserve the small lower-centre block exactly in position and scale, with its short horizontal span and slightly taller left edge.",
+    "rendering": "Render the patch flat and evenly lit with a neat ink edge, avoiding any illusion of depth beyond the sprite’s tiny shaded form."
+  },
+  "preserve": [
+    "Single small opaque patch near the lower centre-right of the 16x16 canvas.",
+    "Transparent empty space around the patch.",
+    "No additional armour panels, straps, clasps, openings, or silhouette changes."
+  ],
+  "avoid": [
+    "Full chestplate shape.",
+    "Visible seams that imply a different garment layout.",
+    "Background fill or any extra markings outside the small patch."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/lining_3": {
+      "part": "The whole inventory sprite, with a tiny lower-chest lining patch as the only visible material region.",
+      "direction": "Front-on flat item view; paint the small opaque patch as a compact padded insert and leave the rest transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original patch is very minimal; it may represent a simple coloured armor lining marker more than a detailed stitched component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "65254f15bfdb7b5238f572795a54887208940370f775724f032e88f38be9e0c9",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "1e9fea040e4618d8b918e7e17094540a1e0932e090228a2d31df4dfc1201d24b",
+      "identity": "f271cd6248e2cf6db5ee05809e1072a6488668dcd332185b54daa051c1809965",
+      "art_direction": "6605b0704f7f8e0e268834936a463bb0eab301ac9e590000b85562b961d43ca7",
+      "preserve": "142ba2c58ea4bc7aba48a692f35edcf968e3a2a00d9fc32f7d1d692013c85399",
+      "avoid": "5d84d48f9622afbd13750348c90675c78872fd54f93e985796657e9f188482a1",
+      "faces": "3bbd8453a9f9b06c1acffc139d690afa31ceb2bf9feca46c5ef822d702966f1d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5a2acd3056abef3c7bb7fdd837a6b1288476fd25508e64180348729f73270c30"
+    }
+  }
+}

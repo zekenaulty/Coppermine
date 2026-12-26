@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/omni/saw_fixed",
+  "name": "Saw Fixed",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small fixed saw head or clamp-like saw piece, shown as a compact metallic block with a darker top and a lighter left face.",
+  "art_direction": {
+    "composition": "Keep the object as a tiny, squared metal fitting centered in the sprite, with its two-tone blocky form and no added handle or teeth beyond what the original silhouette suggests. Preserve the simple three-part read of dark top, light left side, and darker front/underside mass.",
+    "palette": "Cool grey metal with a muted graphite top, pale alloy side, and a near-black lower face; keep the contrast crisp but restrained.",
+    "details": "Paint it like a small machined tool component with sharp chamfers, clean edges, and a slight worn highlight on the lit rim. The forms should feel dense and mechanical, with only minimal surface noise.",
+    "character": "Plain, utilitarian, and engineered, like a compact workshop part that belongs in a clockwork tool kit.",
+    "lighting": "Use even front lighting with tiny edge highlights and no glow or dramatic shadowing."
+  },
+  "preserve": [
+    "Compact square/rectangular silhouette.",
+    "Dark top cap with a lighter left face and darker lower/front mass.",
+    "Single small object centered in the 16x16 sprite.",
+    "No handle, no extra teeth, no added holes or fittings."
+  ],
+  "avoid": [
+    "Long blade span or visible serrated saw teeth.",
+    "Round or organic shaping.",
+    "Any extra attachments, labels, or decorative bolts."
+  ],
+  "faces": {
+    "coppermine:item/omni/saw_fixed": {
+      "part": "The central metal body of the saw piece, including the upper cap and the lower block.",
+      "direction": "Show a compact machined form with a dark graphite top plane, a pale alloy left face, and a deeper shadowed lower-right mass, as if the body is made from two fitted metal sections."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the object is the saw head, a fixed saw component, or a clamp-like metal piece; keep the silhouette conservative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0939a7b3d630b0a59b16047d666e647437f27cbb35f7711790c642c18ba6a23e",
+    "suggested_materials": [
+      "blackened_iron"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "b2bf51d0485752aaffcb0d2ff7eca0eb758b6bb7754e79181b1ab7cd29d570b7",
+      "art_direction": "06767f0264c78c66df62174ad17f13e77cf9dfd4ef2bca4e82c4ed859b3f96ea",
+      "preserve": "cdf56f954c89995558be5a8b795ed7a368896aab95f6cc0b20f1935b5c034c8b",
+      "avoid": "1f119ee28a397a622cd4bd6c737b2a17b4848d3517ae29e7f49c9dbf679765a1",
+      "faces": "1ca1009a2a673e2cc9ba26987d4c8ddc6a2ae87157e445e30266393ea12466ea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "de01549ceb0b99678eba10fda7b43e4fd40ad6d139f73daeef910188ced0444b"
+    }
+  }
+}

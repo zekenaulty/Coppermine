@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/fish/cod",
+  "name": "Cod",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A cod fish, slim and side-on, with a pointed snout, compact head, narrow body and a forked tail, plus small fins placed where the game expects them.",
+  "art_direction": {
+    "composition": "Keep the fish read as a compact, streamlined cod with the head at one end, body running through the middle, and tail fin spreading at the opposite end. Preserve the separate placement of the top fin, paired side fins, nose, head, body and tail so the silhouette and swimming orientation stay instantly recognisable.",
+    "palette": "Natural fish tones in muted beige, sand-brown and dusky grey-brown, with lighter cream on the belly and fins and deeper brown along the back and head shadows.",
+    "details": "Paint a mottled, hand-rendered fish hide with soft banding and gentle form shading, avoiding harsh patterning. Give the fins thin translucent-looking edges and keep the eye and mouth area simple and readable at a glance.",
+    "character": "Plain freshwater fish with a calm, utilitarian look, more like a field-guide specimen than a flashy catch.",
+    "shading": "Use only small local shadows under the head, along the belly and where fins overlap the body.",
+    "surface": "Keep the body slightly patchy and organic, with subtle pigment variation rather than a rigid scale pattern."
+  },
+  "preserve": [
+    "Keep the cod’s long horizontal swimming silhouette.",
+    "Keep the pointed nose at the front and the forked tail at the rear.",
+    "Keep the separate top fin, left fin and right fin in their original positions.",
+    "Keep the head mass distinct from the body, with the eye/mouth area readable on the front section."
+  ],
+  "avoid": [
+    "Do not add whiskers, armor plates, whiskers, spines or extra fins.",
+    "Do not turn it into a caricature, tuna, carp or shark shape.",
+    "Do not add markings that imply a face beyond the cod’s simple fish features."
+  ],
+  "faces": {
+    "minecraft:entity/fish/cod": {
+      "part": "top fin",
+      "direction": "A narrow dorsal fin strip with pale tan and warm brown striping, slightly arched and tapering toward the rear, painted as a thin fin surface rather than a solid plate. By part: top fin: The dorsal fin is a thin pale tan strip with warm brown shading, slightly curved and modest in height; body: The body is the long central fish mass, mottled beige and brown with a lighter underside and darker upper back; nose: The nose is the short forward snout, light beige with a darker crown and a pointed fish profile; head: The head is the front block of the fish, a compact brown-tan section holding the face and mouth area; right fin: The right fin is a small side fin, narrow and pale, with a simple triangular shape; tail fin: The tail fin is the rear fork, broader and slightly darker, built for an obvious swimming silhouette; left fin: The left fin is the matching opposite side fin, slim and pale with a warm brown edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "73300d1ec0c9a0e4dc1e84eef82fd985e85f9fd546da9074707e4f76c5ab5eb7",
+    "suggested_materials": [
+      "scales"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "7ebd63125631b37f40e72314996879a80c9e2741b0c92a11bc7f1665d15da83d",
+      "art_direction": "d0515356e62d2469a26ba25ee202c2b23363ded429d703942b57bb13af04666e",
+      "preserve": "4cffa98128006c6b323dd90ce91d1943a9b1e0e63e566e59b6772dec611d477b",
+      "avoid": "db7a353e5bab66a32eca0e9832aaf7e56a9050d017aa149addffe3433cd1e415",
+      "faces": "50605cd8a55c7be2733a5a58d2eecf5e6e4997cd76bd51b9a8c8ffa783b08d9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

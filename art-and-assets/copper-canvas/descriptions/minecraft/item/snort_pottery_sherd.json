@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/snort_pottery_sherd",
+  "name": "Snort Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd, roughly square and slightly irregular, seen as a single inventory icon with a chipped, fragment-like silhouette. It has a central raised angular motif that reads as a stylized snout or facial crest, with the decoration staying entirely within the shard’s shape.",
+  "art_direction": {
+    "composition": "Paint it as a compact terracotta shard with uneven edges and stepped planar breaks, keeping the icon readable as a single ceramic fragment. Use one large central motif in darker clay tones and leave the surrounding field quieter and flatter.",
+    "palette": "Muted warm terracotta and brown with a few deeper umber shadows, plus a soft dusky accent in the motif. Keep the overall tonality earthy, matte, and weathered rather than bright or glossy.",
+    "details": "Show a broken ceramic fragment with a slightly jagged outline, darker worn edges, and a central, blocky snout-like pattern made from angular patches of shadow. The surface should feel baked and aged, with small tonal shifts suggesting fired clay and abrasion.",
+    "character": "Weathered, archaic, and a little mysterious, like a shard from a decorated vessel recovered from an old ruin. The design should feel handcrafted and ancient rather than clean or ornamental.",
+    "readability": "Keep the central motif bold enough to identify at item-icon size, with the shard silhouette and darker pattern doing most of the work.",
+    "surface": "Use flat ceramic planes with subtle grain and chipped wear, avoiding glossy highlights or anything that suggests stone or metal."
+  },
+  "preserve": [
+    "Single broken pottery shard silhouette",
+    "Central snout-like decorative motif",
+    "No extra parts, holes, or fittings",
+    "Inventory icon viewed front-on"
+  ],
+  "avoid": [
+    "Turning it into a whole pot or vessel",
+    "Adding text, borders, or a background scene",
+    "Making it look metallic, wooden, or glassy"
+  ],
+  "faces": {
+    "minecraft:item/snort_pottery_sherd": {
+      "part": "entire sherd icon",
+      "direction": "A single irregular terracotta fragment with a darker angular emblem centered slightly high, and chipped darker edges around the perimeter; the motif should read like a carved or painted snout mark on fired clay."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact original motif is stylized and blocky; treat it as a snout/facial emblem rather than literal anatomy."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2cbdc37ca915fd965439b3370c8751557c4fb494cc792de040e04fe94f276426",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "a7f51359a38df6e6f9a6df6aae4f0f47bc471c40df3df63eaac1c12e9ea36df8",
+      "art_direction": "f4c6d3f214aea820b301303be2f90e35d08f4257b1f659792eaafadbca85d7fd",
+      "preserve": "122fd82b5631d00fb42982e9134a094048988906902c8522decb8cae5efbad33",
+      "avoid": "4b0922090c34e15bc236505770624e06a3182bfc9daaec6136d75ded16c84de9",
+      "faces": "bc4c28084557a389d6651be9e19c68946c7dff14cf7377c3fb22e66190608979",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ed35085c8a1f2f914940793be6421a56eff3dbded72b92bc75c7c9b20eb81a7d"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/crushed_raw_uranium",
+  "name": "Crushed Raw Uranium",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A small heap of crushed raw uranium, shown as a loose item sprite with an irregular lumped silhouette and scattered angular fragments.",
+  "art_direction": {
+    "composition": "Keep the object as a compact, roughly oval pile of jagged crushed chunks with a few protruding chips and no container or extra parts. The mass should read as a single mineral clump, with the brightest facets sitting on the upper left and the darkest base tucked beneath.",
+    "palette": "Use muted radioactive mineral greens and grey-olive tones, with pale chalky highlights and deeper olive shadows. Keep the colour subdued and earthy rather than neon, so the item feels dense and raw.",
+    "details": "Paint broken, faceted fragments with a few larger slab-like pieces crossing the center and smaller chips around the edges. Use crisp light catches on the upper planes and heavier shadow under the overhangs to make the crushed texture legible at inventory size.",
+    "character": "Heavy, rough, and industrially extracted, like ore that has been smashed into coarse chunks rather than refined.",
+    "shape_language": "Let the silhouette stay uneven and compact, with no clean geometric outline; the item should feel freshly crushed and slightly messy.",
+    "surface_treatment": "Use angular facet breaks and soft mineral mottling instead of smooth shading, preserving the gritty look at 16x16 scale."
+  },
+  "preserve": [
+    "Single inventory item with one compact crushed-matter silhouette.",
+    "Irregular pile of broken chunks with no attached handle, frame, or vessel.",
+    "Overall left-biased highlight and darker underside.",
+    "See-through transparent background around the item."
+  ],
+  "avoid": [
+    "Do not turn it into a polished gem, ingot, or dust cloud.",
+    "Do not add symbols, labels, machinery parts, or a container.",
+    "Do not make it bright neon green or glowing."
+  ],
+  "faces": {
+    "create:item/crushed_raw_uranium": {
+      "part": "inventory icon body",
+      "direction": "A compact heap of jagged crushed mineral chunks, with several blocky fragments layered across the middle, a brighter upper-left cluster, and darker undercut pieces beneath; the sprite shows no opening, glass, fire, or separate hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mineral colour may be intentionally stylised in the source, so the tone should stay subdued while still reading as uranium."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "61b5785935be473631501286db3f63594280282892178cef9b72f791a8ffc65d",
+    "suggested_materials": [
+      "uranium_ore"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "8e428c673624968b62ddc1dd5fcf7ade40fe39ddc2de08ef069701bc6fe3393b",
+      "art_direction": "03998e5adcea3ae17fabc82716669ca6055765cc71c06ab28766490fd7ab93ab",
+      "preserve": "e8504b2afd25a64e434d1a1f24c4c37633eabe95b8d807cb6d9334657d2ea389",
+      "avoid": "07292f50ee9d3a95c1aed1c5bbb3cfd68c56011d5fcd1384dba505d5f530982e",
+      "faces": "6899b5e056191d233da04070d44da4524dbe6f4370d6e18ae4453603858184f6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7cd22406919e9675b15e7504ec055e26f6ef765657ac1ab147f2027cf80d441b"
+    }
+  }
+}

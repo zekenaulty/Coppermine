@@ -1,0 +1,54 @@
+{
+  "asset": "create:block/palettes/stone_types/brick/andesite_cut_brick",
+  "name": "Andesite Cut Brick",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut-and-brick masonry block made from andesite alloy stone, the Create palette’s andesite cut brick. It reads as a plain cubic building block with a clean, repeatable brick surface on all six faces.",
+  "art_direction": {
+    "composition": "Square masonry courses with the brick pattern aligned to fill the whole 16x16 face. Keep the block visually flat and seamless for stacking, with no distinct emblem, inset, or special edge treatment beyond the brick joints.",
+    "palette": "Muted cool grey stone with pale beige-grey mortar bands and slightly darker slate-grey brick bodies. Use restrained contrast, with soft mineral variation and a few lighter chipped flecks.",
+    "details": "Paint the face as a tidy cut-brick surface: broad rectangular stones, thin mortar lines, and lightly chipped edges that stay subtle. The pattern should feel engineered and repeatable, with even illumination and only small contact shadows in the joints.",
+    "character": "Solid, utilitarian, and quietly industrial, like a cleanly dressed quarry block used in clockwork masonry.",
+    "surface_rhythm": "Keep the brick courses regular and the joints crisp, but allow slight hand-painted variation between blocks so it does not look tiled or noisy.",
+    "wear": "Add only modest edge scuffs and tiny mineral flecks; avoid dramatic cracks, stains, or heavy weathering."
+  },
+  "preserve": [
+    "A plain cube face usable on all six sides.",
+    "The brick-and-mortar layout spans the entire texture without a distinct top, side, or front.",
+    "No openings, fittings, emblems, or directional features."
+  ],
+  "avoid": [
+    "Do not introduce metal, wood, gears, runes, or decorative trim.",
+    "Do not make the block look like cobblestone, smooth stone, or polished slab material.",
+    "Do not add perspective, depth, or a framed icon look."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/brick/andesite_cut_brick": {
+      "part": "full block face",
+      "direction": "A uniform masonry surface of rectangular andesite brick courses, with pale mortar seams and slightly chipped grey stone blocks laid in a tidy repeating grid. The whole sprite is stonework only, with no opening or separate inset area."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "71a3cb1197a03b12aaacc885155232d7a2ee792c1d4477987a25c45bb78796cb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "7ae34323bab0398787256522b7d7bada3a4d0ac8201b8e3fc6af7b3faefce5d2",
+      "art_direction": "8115f5774548494397a893a5c1d7ed9864d121462462b4caa152d669a0f4bf6d",
+      "preserve": "3bb0caf84dac9b442fc6c66b2b447dec9c65d197885ed32529e8d42846a63648",
+      "avoid": "a1ad91875dd25212cfede3bd273d1b70bc33d3fc4842396d5ff8e0876dd68c22",
+      "faces": "b0b29e4a7483a825dce3673cadb57fd2cbc8e729c0ee32dab89654d0d2ba2d80",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

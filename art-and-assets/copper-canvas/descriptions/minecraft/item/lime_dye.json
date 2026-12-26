@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/lime_dye",
+  "name": "Lime Dye",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small pile of lime dye powder, shown as a single inventory icon with an irregular rounded heap and a few stepped protrusions. It reads as loose pigment rather than a container or tool, with transparent empty space around the shape.",
+  "art_direction": {
+    "composition": "Build it as a clustered mound of fine granules with a slightly flatter top and uneven lower edges, keeping the compact silhouette and the soft cut-out outline. The paint should stay simple and legible, with a few chunky facets of mass rather than separate grains.",
+    "palette": "Bright yellow-green lime with a slightly darker olive underbody and a couple of lighter pea-green highlights. Keep the colour vivid and clean, with a matte powdery feel rather than shine.",
+    "details": "Use soft blocky shadow shapes to suggest the piled volume, leaving the edges crisp against transparency. The sprite should feel like a small measured heap of dye dust, not a leaf, gem, or liquid.",
+    "character": "Fresh, vivid, and slightly chalky, like a crafted reagent ready for dyeing. It should look utilitarian but appealing, with a handmade alchemy-supply feel.",
+    "rendering": "Keep the icon centered and compact, with broad flat colour fields and only a few tonal steps. No background, no vessel, and no text."
+  },
+  "preserve": [
+    "Single compact heap of lime dye powder.",
+    "Irregular rounded silhouette with small stepped lobes.",
+    "Transparent empty space around the object.",
+    "Inventory icon orientation and size."
+  ],
+  "avoid": [
+    "Any container, bottle, sack, or bowl.",
+    "Leaf veins, fruit skin, or plant structure.",
+    "Glossy liquid shine or crystalline facets."
+  ],
+  "faces": {
+    "minecraft:item/lime_dye": {
+      "part": "inventory icon",
+      "direction": "A compact mound of lime powder with a darker green base, a lighter yellow-green top, and a few stepped lumps breaking the outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ec332dcbd3293bf4287dcf4d9e6833e0f20939186c7dcd127a3098cbf3917e5",
+    "suggested_materials": [
+      "powder"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "0566b188638ca73fe0e4aaec1139911108885d82c7229c22d7f2e2d980546a88",
+      "art_direction": "e364b80181ef8f4720a7711652d139e72f5b6549d95bfd2773b17d14ea224983",
+      "preserve": "2c09afde76901b9412c14ca12cb1f34b5e071c28bfc0d79ee943f61ea91a55ec",
+      "avoid": "f68a80628cb0e4f9b77ac68f794caaf6413804ea4bf96627259efec90605b693",
+      "faces": "8912be7ffabc37810864c9e841726af305c3033d62f2629e59863f9ec35b8824",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

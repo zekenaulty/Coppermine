@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/indicator/3",
+  "name": "3",
+  "family": "effects.overlay",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A single flat indicator tile showing a simple red/orange stepped glow at the lower-left, fading into empty transparent space elsewhere. It reads as a tiny status mark or signal light rather than a physical object.",
+  "art_direction": {
+    "composition": "Keep the sprite mostly empty and transparent, with the visible mark confined to the lower-left corner as a blocky diagonal cluster of glowing red shapes. The rest stays clear so the icon feels like an overlay stamp rather than a filled item.",
+    "palette": "Deep red to orange-red glow with a slightly darker crimson edge and a bright hot center. Transparency dominates the sprite outside the mark.",
+    "details": "Paint the visible cluster as chunky square steps with soft internal gradation, like a powered indicator or pulse fragment. Use crisp pixel edges and a little darker anchoring at the outer edge so the glow reads cleanly against any background.",
+    "character": "Functional, terse, and mechanical, like a small warning light or signal glyph from a clockwork interface.",
+    "transparency": "Preserve the empty alpha around the mark so only the lower-left cluster is visible.",
+    "shape": "Keep the visible form compact and angular, with no added symbols, frames, or hardware."
+  },
+  "preserve": [
+    "Single texture only.",
+    "Visible content limited to a lower-left red/orange blocky glow cluster.",
+    "Large transparent area surrounding the mark."
+  ],
+  "avoid": [
+    "Do not turn it into a full icon, button, or framed UI element.",
+    "Do not add text, borders, metal parts, or extra markings."
+  ],
+  "faces": {
+    "create:block/indicator/3": {
+      "part": "indicator mark",
+      "direction": "A compact stepped cluster of red-to-orange squares concentrated in the lower-left, with the rest of the sprite transparent.",
+      "avoid": [
+        "Pink, purple or magenta anywhere: magenta in the guide is empty space around the object, never a colour of it, and glass is clear pale grey"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original is intended as a purely abstract indicator or a specific powered-state symbol."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "58592ac5fc5ab51af740f543d8952861310f75281119c4416e7fa317afaa2d61",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "f3986601924767ac268cac14ecbea619f926831b035a0158264654f63c78a677",
+      "art_direction": "d65961d927779cd542d5fdee674ed110dbeb2501e73c53e49cbe92319ac552f0",
+      "preserve": "09278aaa11ceedf2ec12d8b6c6f960efb0d971a6f3a549639234c892a8c6e5b2",
+      "avoid": "9149bbfd36e3533aa5b9af2b2c17fc2392aa5d23ed809bb0f2c7e60569b09013",
+      "faces": "036dbbdcca17ef7033602971eb473a91fc09d32770bc29fae2f8d78dd7ffa848",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "96384ef3cc139a458282bf95416d235219a0c48b717611d4afc99278277adffa"
+    }
+  }
+}

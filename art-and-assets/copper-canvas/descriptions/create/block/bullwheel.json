@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/bullwheel",
+  "name": "Bullwheel",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A nine-spoked bullwheel seen front-on as a flat sprite, centered on empty cutout space with a strict circular hub implied by the spoke arrangement. It has a vertical spoke at top and bottom, horizontal spokes left and right, and four diagonal spokes at the intercardinal angles.",
+  "art_direction": {
+    "composition": "A compact wheel hub with eight outer spokes radiating evenly from the center in a star-like mechanical layout. The shape stays crisp and symmetrical, with the wheel mass suggested by the heavy spoke ends and the open gaps between them.",
+    "palette": "Dark graphite iron with pale grey alloy highlights, using cool neutral tones and small bright edge accents. Keep the overall look restrained and mechanical, with no warm color cast.",
+    "details": "Paint each spoke as a flat, sturdy bar with slightly chamfered edges and a darker center line to read as worked metal. Leave the sprite transparent around the wheel, and keep the central hub visually tighter and darker than the outer arms.",
+    "character": "Precise, utilitarian, and industrial, like a hand-built clockwork drive wheel from a frontier machine shop. It should feel durable and balanced rather than ornamental.",
+    "readability": "Preserve the exact eight-spoke radial silhouette and the clean negative space between spokes so the object reads instantly at small size.",
+    "surface": "Use subtle wear on corners and contact edges only, with darker sheltered seams and brighter rubbed ridges."
+  },
+  "preserve": [
+    "Centered radial wheel silhouette.",
+    "Eight spokes in the same directions: up, down, left, right, and four diagonals.",
+    "Transparent cutout around the wheel with no added ring, rim, hub cap, or attachments.",
+    "Flat orthographic sprite with no perspective or background."
+  ],
+  "avoid": [
+    "Adding a circular rim or belt groove not present in the sprite.",
+    "Adding bolts, sockets, teeth, or decorative markings.",
+    "Turning the open gaps into solid fills or changing the spoke count."
+  ],
+  "faces": {
+    "create:block/bullwheel": {
+      "part": "The whole bullwheel silhouette: central hub and all eight spokes.",
+      "direction": "The sprite shows a front-on wheel layout, with a darker central core and straight metal arms radiating evenly in every direction."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very minimal, so the intended hub thickness and whether the spokes taper slightly are not fully explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a682f757ee24f04450633ef384e6af25ef7edc0184f6a8ca7684e2f046bb3774",
+    "suggested_materials": [
+      "dark steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "c7557ee24c998b2bebfe38ff96a0e43823cf1017922b29bdafb501eeb724392e",
+      "art_direction": "b3e6db5bed7507a68d36332e125949bfa0daef2efa3d21412714c7092d16260b",
+      "preserve": "a2fedcc29965519e31a0109f29f402df0628b028f5ff711bcbcec1f8d4aa3d72",
+      "avoid": "a636ac416a193107c768a6a535cc75ab38e14f3795afd8f77a8145e57c7f86ba",
+      "faces": "d729f33e115c523e93bbcc328ba196451a77f8c98992e2bf96159ef5e97f05c4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c8295e66ace886af12fdc46316fc5fe13a0de2376247f1d64c8f6f840540394d"
+    }
+  }
+}

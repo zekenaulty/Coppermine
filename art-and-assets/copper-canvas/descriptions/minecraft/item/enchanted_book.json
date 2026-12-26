@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/enchanted_book",
+  "name": "Enchanted Book",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "paper",
+    "gold",
+    "redstone"
+  ],
+  "identity": "A single closed enchanted book, shown front-on as a small stack of thick pages with a brown leather cover and a vivid red ribbon bookmark crossing the middle. The silhouette is compact and uneven, with the lower page block visible beneath the cover and no extra fittings, clasps or symbols.",
+  "art_direction": {
+    "composition": "Paint the book as a tight, slightly fanned little object with a warm brown cover wrapping a pale page block. Let the bookmark and the enchanted glint read as narrow, vertical accents that break up the mass without changing the simple closed-book shape.",
+    "palette": "Deep cocoa brown, parchment cream, a narrow band of gold, and a saturated red-magenta enchantment accent. Keep the colors rich but muted in the cover, with brighter touches reserved for the bookmark and page edges.",
+    "details": "The cover should feel leathery and slightly worn, with angular folded planes and a few lighter worn edges. The page block is a short pale band underneath, and the central red strip should read as a ribbon or cloth marker laid over the front.",
+    "character": "Old, mysterious and treasured, like a spellbook handled often but kept carefully closed. The enchantment effect should feel subtle and refined rather than flashy.",
+    "surface_treatment": "Use compact ink contours and small grouped shadows to separate the cover, page block and bookmark, with a soft painted sheen on the gold and a matte finish on the leather.",
+    "enchanted_accent": "Give the red accent a jewel-like intensity, but keep it confined to the bookmark area and the small magical highlight around it."
+  },
+  "preserve": [
+    "Closed book form only; no opening, no visible pages fanned open, and no new straps, locks or clasps.",
+    "Brown cover above and around the pale page block, with the lower edge of pages visible as a distinct lighter strip.",
+    "A vertical red bookmark-like band crossing the front, and the compact, slightly asymmetrical enchanted book silhouette."
+  ],
+  "avoid": [
+    "Do not add text, runes, emblems or decorative cover art.",
+    "Do not turn it into a tome with metal corners, buckles or a visible hinge.",
+    "Do not make the glow spill beyond the book’s own outline."
+  ],
+  "faces": {
+    "minecraft:item/enchanted_book": {
+      "part": "book icon",
+      "direction": "A closed leather-bound book with a brown cover, a pale page block along the lower edge, and a narrow red bookmark running vertically through the middle. The sprite also shows small gold-toned highlight accents and a few dark shadow shapes that define the folded cover planes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5344ececdc3e92ab8e13fbcb7a242469c52c879d2c147b4718ce4b0d97032f27",
+    "suggested_materials": [
+      "enchanted_glow"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "b016e57e44b5658449985d92d878d4c963e386627a764e0a639df168c3ea12ec",
+      "identity": "2d85eb7b8eea723d046f14c755f51b8bd233b42c57f9aaa54e3433304f270a9d",
+      "art_direction": "1c6cef8993fd87daed13e8e19f494dc39259692c52239aab19ebb3decec0b20e",
+      "preserve": "8493b8a2dfdc3d2a7ef6616a1397d63a4109ba16f60907ddcd652b1ba0c20f87",
+      "avoid": "95f1eec4c7d7a0ef2aa0591adaaff2223c6fec805e6066f04c6647fc7da053c9",
+      "faces": "1f11e873df5aebd2b161c7e040bdb016c498f2f480072bf571ebafff0c8af8b7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

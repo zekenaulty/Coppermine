@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/seat/side_red",
+  "name": "Side Red",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "forged_iron"
+  ],
+  "identity": "A low bench or seat side panel from Create, shown as a compact horizontal slab with a dark red upper body and a lighter central wooden band, ending in small pale capped corners.",
+  "art_direction": {
+    "composition": "Paint it as a flat, straight-sided side strip with the same silhouette and banding across the whole sprite. Keep the lower half readable as a sturdy furniture support, with the warm timber band centered and the darker red mass sitting above it.",
+    "palette": "Deep wine red, muted burgundy shadow, warm tan wood, and small cool grey end caps.",
+    "details": "Use chunky comic shading to separate the red body from the wood band, with a few darker overlap strokes under the top edge and around the ends. The center should feel like a wooden insert or rail, while the pale corners read as metal-capped supports.",
+    "character": "Solid, plain, and workshop-made, with a practical seated-furniture feel rather than ornament.",
+    "surface": "Keep the red area matte and even, with only slight tonal variation so it reads as a painted or dyed board rather than fabric.",
+    "edges": "Emphasize the tiny grey corner pieces as hard fittings that terminate the strip cleanly."
+  },
+  "preserve": [
+    "One horizontal 16x16 atlas piece with alpha transparency around it.",
+    "A dark red upper section spanning the width, a lighter tan band near the bottom center, and small pale grey end blocks at both lower corners.",
+    "No openings, cutouts, handles, or extra hardware beyond the corner caps and banding."
+  ],
+  "avoid": [
+    "Do not add a cushion, legs, or backrest.",
+    "Do not introduce text, patterns, rivets, or new fittings."
+  ],
+  "faces": {
+    "create:block/seat/side_red": {
+      "part": "side strip",
+      "direction": "A single horizontal furniture side panel with a deep red upper mass, a darker red lower shadow, a central tan wooden band, and small pale grey caps at the two ends along the bottom edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0db7e03607c6ba3cbc70f698bc4d053aafa577636f429cb5a4a5525f86e53cf7",
+    "suggested_materials": [
+      "dyed_wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "7b8172a8cedba964617b19937556d0634902ef8764ba45dd53d7cfb8911bd05e",
+      "identity": "f17aba5bf874b1cf6d646029a695b16f5773874a14e6444e3762b1511409cd99",
+      "art_direction": "4f3c1592d11f316ecc654b4234ef9571cfdc9b30041abead53218efdc387baed",
+      "preserve": "5b0d582fabbc7c03fbd3fdc959bfe3556e864340eca7922878ac767b266480ed",
+      "avoid": "4a3f0b85cd64066210275d144c6e0833fac7ceeaed345a4368903e762ffa3122",
+      "faces": "7d9480274d0df05b3b444568be3a1b22e2b31bde641125badf2dc28762cf2507",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/clock_43",
+  "name": "Clock 43",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "paper"
+  ],
+  "identity": "A round hanging clock icon with a thick golden bezel and a dark circular face, showing a blue hour hand and a grey minute hand angled toward the upper left and right. The clock reads as a simple vintage timepiece with no extra fittings beyond its rim and hands.",
+  "art_direction": {
+    "composition": "Keep the sprite as a centered circular medallion with a bold outer rim, bright face ring, and dark interior dial. Preserve the clean, readable hands and the smooth round silhouette with transparent corners outside the clock.",
+    "palette": "Use rich gold, warm amber, and buttery yellow for the casing, with a deep charcoal dial and restrained blue-grey hand accents. Let the rim catch bright highlights while the face stays flatter and darker for contrast.",
+    "details": "Paint the bezel as a chunky gold ring with darker recesses and bright worn edges, then set a simple dark dial inside. The hands should stay blocky and legible, with a short blue hand and a longer grey hand crossing the face.",
+    "character": "Give it a sturdy clockwork-artifact feel, like a polished cabin instrument rather than a glossy modern watch. It should feel compact, precise, and slightly antiqued.",
+    "readability": "Keep the hands clearly separated from the dial and preserve the strong circular outline at small size.",
+    "surface_treatment": "Use small painted facets and gentle tonal shifts instead of smooth gradients, especially on the gold rim."
+  },
+  "preserve": [
+    "Round clock silhouette with transparent corners around it.",
+    "Thick gold outer rim and bright inner ring.",
+    "Dark circular face with two simple hands in the same positions.",
+    "Overall icon reads immediately as a clock."
+  ],
+  "avoid": [
+    "Adding numbers, tick marks, or extra ornamental markings not present in the sprite.",
+    "Changing the hands into ornate pointers, gears, or needles with extra parts."
+  ],
+  "faces": {
+    "minecraft:item/clock_43": {
+      "part": "entire icon",
+      "direction": "A centered circular clock with a thick golden bezel, a bright yellow face ring, and a dark inner dial. The sprite shows a blue short hand and a grey longer hand crossing the face, with transparent background around the round body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aab733621c1ae1b837e651c64935afa944e84cd52d121a1c59a00915d756e4db",
+    "suggested_materials": [
+      "blackened_iron"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2b03807dcd702612b2058e9a14ada174cfee9d83955f894f72e5aa1a9e689df7",
+      "identity": "d463813e3ad7f83f9af648cbcac4e0f7d95692f27f881981a7f3dd6d3a3476fa",
+      "art_direction": "d866ba22516fc08fb70ef74ef0d9cfae3ead88d856dcb9b90edf415cc07b3644",
+      "preserve": "62b79714ae94123ae6ef6fbf0f73a7e28b62a2b8843b76b8d99b8c6d057c5d26",
+      "avoid": "62683d562026e1ce64d2bb5a7938fbb507ea17966dc7e59cb33a1ae7fd394d06",
+      "faces": "5d50a26947b0736447fc9e833b827ac79290c46d10d66a354ccf4459ccdccfcc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

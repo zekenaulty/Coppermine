@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/clock_13",
+  "name": "Clock 13",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "iron"
+  ],
+  "identity": "A round handheld clock or watch icon with a gold rim, a dark central face, and a bright blue-and-gold split display that reads as a timepiece state. It is centered on a transparent background and keeps a compact circular silhouette with a small lower tab of rim.",
+  "art_direction": {
+    "composition": "Paint it as a small ornate brass-and-gold clock face with a simple segmented dial, keeping the strong circular border and the dark central window. Use crisp mechanical shapes and a few angular highlights so it feels like a crafted clockwork token rather than a literal pocket watch.",
+    "palette": "Warm gold and amber dominate, with a dark charcoal core and a cool blue wedge for contrast. Keep the colors saturated but slightly muted in the shadows, with bright polished rim highlights and small brown-orange accents.",
+    "details": "The face is divided into bold geometric regions: a dark upper-left block, a cool blue upper-right block, and a bright yellow lower field, all bounded by a thick gold ring. The outer rim is unevenly faceted like polished metal, with a small brown base beneath the circle and no extra markings or numerals.",
+    "character": "Precise, mechanical, and jewel-like, with a playful clockwork emblem quality. It should feel compact, readable at small size, and a little archaic rather than modern.",
+    "surface_treatment": "Use clean flat fills with a few sharp specular planes on the rim, and keep the interior as bold color blocks with minimal texture.",
+    "silhouette": "Preserve the round coin-like outline and the small bottom protrusion so the icon stays instantly recognizable as this clock variant."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Thick gold outer rim",
+    "Dark central face opening",
+    "Blue-and-gold split dial arrangement",
+    "Small lower brown base/tab",
+    "Transparent background"
+  ],
+  "avoid": [
+    "Adding hands, numerals, or extra markers",
+    "Turning it into a full pocket watch chain or framed gauge",
+    "Changing the overall round proportions",
+    "Introducing gears or ports not present in the sprite"
+  ],
+  "faces": {
+    "minecraft:item/clock_13": {
+      "part": "main clock icon",
+      "direction": "A round gold-rimmed clock face with a dark upper-left interior, a blue upper-right interior, and a bright yellow lower interior, plus a small brown base at the bottom edge; no text and no external frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8cb6c60a942ccb8b0ba5aaf0a100cc2ab78b8da4a29d4bf24bf1cc52e8f7c393",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "03d2e830871752aca5da90d80ae2320e49acb8c43e0c1a959bc8d356242a8941",
+      "identity": "1ad7ca4530e30aa340c6ee7a131c88c8b4a3e82c72fa9aaf98d43ad16bd9cf1e",
+      "art_direction": "3837530556f89d1bc206dc291716eb988f8f0bad968bd0325be1ec391930469f",
+      "preserve": "b5bde2ac68d64e1f58fde5dbf5b39cfd4d398db70a9f408ecd8ba383d49ae94c",
+      "avoid": "3a1299e4757cda6bb70f6a6fe7815dfab279943d1582f35b3e21a382b69d4ab6",
+      "faces": "a1019a7329657078dd0e51ef49c3348178600ad3987843e232a1a917e6927e69",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

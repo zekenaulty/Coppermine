@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/spore_blossom",
+  "name": "Spore Blossom",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage",
+    "paper"
+  ],
+  "identity": "A hanging spore blossom made of a soft pink flower head above a small dangling base of green foliage. The blossom reads as two separate sprite pieces: the bloom cap and the leaf cluster beneath it.",
+  "art_direction": {
+    "composition": "Paint the blossom as a compact, symmetrical flower with a rounded crown and a narrower underside, keeping the silhouette airy and dangling. Use the base sprite as a loose clustered mass rather than a solid blob, so the bloom still feels suspended and delicate.",
+    "palette": "Use luminous orchid pinks and magenta shadows for the bloom, with a muted olive-to-lime green base and a tiny warm ochre stem accent. Keep the colors saturated but soft, with gentle value steps and no harsh contrast except at overlaps.",
+    "details": "The upper sprite shows a broad flower head with a lighter central dome, darker side lobes, and a tiny hanging point below. The lower sprite is an irregular leafy cluster with overlapping green shapes and a small central opening/void implied by the sprite’s gaps.",
+    "character": "Give it an otherworldly, bioluminescent garden feeling, like a fragile ceiling-hung blossom in a damp cavern. It should feel decorative and organic, but still simple enough to read instantly at a glance.",
+    "surface_treatment": "Keep the bloom velvety and petal-like with soft painted facets, while the base should feel like layered leaves with slightly sharper edges and darker overlaps.",
+    "lighting": "Let the pink cap carry the strongest highlights, with the green base staying flatter and more shadowed underneath."
+  },
+  "preserve": [
+    "Two distinct textures: one for the pink blossom head and one for the green base.",
+    "The blossom head must remain a hanging rounded flower with a lighter center and darker lower/side edges.",
+    "The base must remain a separate green leafy cluster beneath the blossom, not merged into the flower head.",
+    "Each sprite stays centered in its own square and keeps the simple, readable silhouette players recognize."
+  ],
+  "avoid": [
+    "Do not add petals, stamens, vines, pots, stems, or roots that are not implied by the sprite.",
+    "Do not turn the base into a separate plant or a solid bulb; it should stay a loose cluster.",
+    "Do not add patterns, spots, or extra botanical markings beyond the original layout."
+  ],
+  "faces": {
+    "minecraft:block/spore_blossom": {
+      "part": "blossom head",
+      "direction": "Only the pink blossom and nothing else: a rounded pink flower crown with a lighter central dome, darker lower lobes and a small hanging point below. No leaves, stem or base; the green base is drawn by another texture.",
+      "alone": true
+    },
+    "minecraft:block/spore_blossom_base": {
+      "part": "leaf base",
+      "direction": "A compact irregular cluster of green foliage with overlapping leaf shapes and uneven gaps, painted as a dangling underside support with no opening or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny lower center of the blossom may be a short stem or a shaded recess; keep it minimal and unobtrusive.",
+    "The base’s exact leaf count is ambiguous, so preserve the clustered mass and internal gaps without over-defining individual leaves."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e0a3882eb83ca949544b2a70565166d3812f69486779ed23f3ff6301a9c47a51",
+    "suggested_materials": [
+      "bioluminescent_foliage"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "03149e4964527862da56b3ba3e037d41e64a156ae49482305f0c09bc3ed6e4a9",
+      "identity": "9bc26f4b938d081c22b38621842061210e1d5755661eb3142976e24466f47666",
+      "art_direction": "4d512072297e7b99be25955e6e71e603dadb4b5c18b8c2278031692452d91946",
+      "preserve": "9013ffa2d4c58d3b0d3bba66b71e3c3ba5b768894fa1aa015e3ee6679ff962c3",
+      "avoid": "014817a15bdb380e7f9cd7b3e6f969de300779434bc3b3051ea6f6185bbd4be4",
+      "faces": "6ed6199efc38495efb9de6e2e283a9c0b1d485a9890570a71969d018c877cc82",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8d2da74f4456b1dc873f490e10b23f361cc264ef20df294ad734d9c1f4ef276a"
+    }
+  }
+}

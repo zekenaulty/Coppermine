@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/blaze_super_active",
+  "name": "Blaze Super Active",
+  "family": "machinery.create",
+  "materials": [
+    "crystal",
+    "redstone"
+  ],
+  "identity": "A blazing magical core or flame orb for a Create machine, shown as a compact square sprite with four distinct directional faces and no frame or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a faceted, ember-like energy mass with angular color blocks and a few darker inner seams, keeping each face readable as a separate directional texture. Let the shape feel intensely active and compressed, like heat trapped in a crystal shell.",
+    "palette": "Electric sky-blue, cyan, violet and deep indigo, with small darker accents for the hottest inner pockets and shadowed folds.",
+    "details": "Use broad luminous planes broken by a few blocky facets, with darker purple channels crossing the sprite to suggest swirling power. The down face should read as the deepest and most concentrated core, while the upper face can feel a little lighter and more radiant.",
+    "character": "Charged, volatile, and arcane rather than mechanical, like a superheated crystal flame humming inside a clockwork apparatus.",
+    "surface_treatment": "Keep the contours crisp and the transitions stepped, with ink-dark separations only where the energy folds overlap.",
+    "lighting": "Suggest glow through brighter cyan planes and saturated centers, but do not add any halo outside the object’s silhouette."
+  },
+  "preserve": [
+    "Square 16x16 sprite with four separate directional regions: north, south/east/west, up, and down.",
+    "Compact blaze-like silhouette with no added limbs, rods, brackets, or openings.",
+    "Distinct face variation between the upper, lower, and side regions, while keeping the object clearly the same core on every side."
+  ],
+  "avoid": [
+    "Adding flames that extend beyond the sprite boundary.",
+    "Turning it into a physical machine casing, lantern, or container.",
+    "Using text, symbols, or any extra hardware details."
+  ],
+  "faces": {
+    "create:block/blaze_super_active": {
+      "part": "side regions for south, east, and west",
+      "direction": "A shared side face showing a stepped band of cyan and blue above a darker violet base, with blocky inner shadows and no opening or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the sprite is intended as a magical core, a blaze variant, or a machine heat source; the safe read is an energetic blaze-like block face."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e0fc0633cb5efdaefc216010a879c4037aa447fdc332bce6b02d43b1a2e443cb",
+    "suggested_materials": [
+      "aetheric_energy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e42ffebab5383421edf39805eff13c10d3d74fbb03a24fba0230a32fd956cd3b",
+      "identity": "a9e59940d6b934fadbdce7079e0eae35428a7f80940777af45d5b5270599ac99",
+      "art_direction": "98922e630d9a6aa4a21bfccd78e5605bf5693c6bfaf8d6ee78ca5bb81135a5c9",
+      "preserve": "770e31956404da6a2098bcd9b69d822e097b9de07487214e7b356c5007d28cd1",
+      "avoid": "cd6793a3fee9599189b4be4ec58e49906d30912fa3f8b16576dc0abe97c2dec1",
+      "faces": "9f1acc05816a7143b3bcd2c029f01af41a7f11e6880faab59079af564f764041",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bb0bf21d9c17663638581615e51bf0dfd1edf7cb33a188dc43da319b12cde8dc"
+    }
+  }
+}

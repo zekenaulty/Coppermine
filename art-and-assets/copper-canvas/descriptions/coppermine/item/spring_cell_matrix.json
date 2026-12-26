@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/spring_cell_matrix",
+  "name": "Spring Cell Matrix",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square spring-cell component with a dark frame, a pale central cell, and bright gold caps at the top and bottom. It reads as a mechanical module rather than a container, with the central area kept solid and the edges clearly boxed in.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with a nearly symmetrical square silhouette, the frame hugging a centered cell and the brighter end bands anchoring the top and bottom. Keep the structure flat and compact, with the middle visually heavier than the edges.",
+    "palette": "Warm brass golds, muted olive-beige metal, and cool dark grey framing, with small shadow notes in the corners. Let the gold ends glow by color only, not by any spill of light.",
+    "details": "Paint the top and bottom as broad metallic bands with a slightly stepped inner edge, and keep the side uprights dark and compressed. The center should feel like a fitted spring matrix or stacked cell plates, with subtle blocky facets and worn contact edges.",
+    "character": "Tight, engineered, and a little antique, like a precision component from a clockwork workshop. The overall feel should be sturdy and calibrated, not ornate.",
+    "surface_treatment": "Use crisp chamfers and small worn highlights along the outer frame and the gold bands, with quieter midtones in the central field.",
+    "contrast": "Keep the corners and side recesses darker so the central square reads immediately at inventory size."
+  },
+  "preserve": [
+    "Square compact silhouette.",
+    "Dark vertical side frame with a lighter central square.",
+    "Bright gold-toned band across the top and another across the bottom.",
+    "No openings, sockets, or cut-through holes.",
+    "Front-facing, flat item presentation."
+  ],
+  "avoid": [
+    "Round or bulbous forms.",
+    "Visible screws, pipes, or extra fittings not present in the sprite.",
+    "Transparent glass or any obvious flame/light source.",
+    "Text, symbols, labels, or decorative embossing."
+  ],
+  "faces": {
+    "coppermine:item/spring_cell_matrix": {
+      "part": "The whole inventory icon as one flat front face.",
+      "direction": "Front view: a dark outer frame encloses a pale, blocky central cell, with a bright brass cap band at the top and a matching band at the bottom. Paint the middle as a stacked metallic core with soft olive-grey shading, and keep the side margins as narrow solid uprights."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the part is unclear; treat it as a generic spring-loaded matrix component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "36698b299f2c35f21790123e82384fc40550fc91a951903a2c3a7eabb024d7e6",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "7c3e8cf0d368827e0346ec4136d5b6023b7c396ae66d25f13afb3fbf8432327d",
+      "identity": "3b62a905b71f2dd1faf9ac872ed6218d5d8d36c77867423377a60083b3e9a511",
+      "art_direction": "0f5c3ceb80312b752e48efad122aa15bba5a0247eb7d3c47634c1109b5301555",
+      "preserve": "b3bcf560457bb370b278136cc3cda406ddd59d2ff7b0281de2be72b23a42100a",
+      "avoid": "f25bda09050a7da9923a350745df167896e4ac9e928c187b07cf1cee3fa5718c",
+      "faces": "9007b5b5289bd510137b69055842172104b3d03d0c569129fcb7e9a32984810d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "56c0351a757f54e69ac1293d0e94e3ddb48d20d5368da8a3a1f25a070da93771"
+    }
+  }
+}

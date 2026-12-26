@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/music_disc_wait",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "crystal"
+  ],
+  "identity": "A circular music disc seen as a single inventory icon, with a dark charcoal record body, a slightly irregular inner hole, and a small blue label area centered around the spindle opening.",
+  "art_direction": {
+    "composition": "Keep the flat disc silhouette, the central opening, and the compact label-like center marking exactly where the original places them. Give the record a chunky machined edge and a slightly uneven hand-made profile, while preserving the clear hole-through center.",
+    "palette": "Use deep charcoal and smoked grey for the disc, with a muted cool blue accent at the center and a few lighter worn-grey facets on the rim. Keep the palette restrained, slightly metallic, and low-glow rather than glossy.",
+    "details": "The face should read as a solid record surface with subtle concentric wear, broken by the central hole and a small central label patch. Use angular shadow shapes and tiny speckled highlights to suggest pressed material without turning it into a speaker or cassette.",
+    "character": "A stern, industrial relic with a quiet, mechanical mood, as if the disc were stamped from dark metal and issued for a clockwork archive.",
+    "surface_treatment": "Let the dark field have gentle faceted variation and sparse worn edges, with the blue center staying compact and plainly visible.",
+    "icon_readability": "Preserve the simple round disc profile and the empty center so it remains instantly recognizable at inventory scale."
+  },
+  "preserve": [
+    "Circular disc silhouette",
+    "Central spindle hole",
+    "Small blue center marking",
+    "Flat inventory icon with no added handle or attachments"
+  ],
+  "avoid": [
+    "Making it look like a speaker, wheel, or vinyl sleeve",
+    "Adding text, grooves that read as a spiral, or extra holes",
+    "Changing the central opening into a solid hub"
+  ],
+  "faces": {
+    "minecraft:item/music_disc_wait": {
+      "part": "record face",
+      "direction": "A dark charcoal disc surface with slightly broken grey facets, a small cool-blue center patch, and the central hole left open through the middle.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c0a9fa7f631e81dad1edcbac9aa518e23f1b072f2a387cebf86ba568ed3e4aea",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f4eadeb6f78c8f85a079ddbd337c7b4fb6d3c6290978292552877d69e65a82f3",
+      "identity": "add8e66811a9bb1dd3a6b4756108b4e21fa7af73bd234cc5cf41be7ca0ac3168",
+      "art_direction": "2a723b36c6675e33ac334a85821dbb35a21595c3840c65ce2612c519ad35ab2f",
+      "preserve": "f826e595ac89c5543fd0acf6f9432d8dc6b5141f5489203bbada33e8d5ad6b8d",
+      "avoid": "bce89dc7282172e4a42e4226936062ff4305b705bdf9be01c6ecd45d39d7a2b5",
+      "faces": "66fa4696cb1da646dd85363136894cd0d2a34b824910ea4a3f75d0af71328ea1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

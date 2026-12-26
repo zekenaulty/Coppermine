@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/redstone_block",
+  "name": "Block of Redstone",
+  "family": "items.materials",
+  "materials": [
+    "redstone"
+  ],
+  "identity": "A solid redstone power block: a compact cube with no openings, fittings, or moving parts. Its sprite is a full square face of dense red mineral, with darker red blotches pooled toward the center and brighter red around the edges.",
+  "art_direction": {
+    "composition": "Paint it as a single mined block of compressed red mineral, with a flat square silhouette and softly mottled internal variation. Keep the surface uninterrupted and blocklike, relying on clustered tonal patches rather than cracks or geometry.",
+    "palette": "Deep red with scarlet highlights and darker wine-red patches, using a slightly brighter rim and a heavier central shadow mass.",
+    "details": "The face should read as compact, energized mineral with chunky pixel facets and uneven coloration, but no visible seams, symbols, or mechanical parts. Use bold shadow shapes and small bright flecks to suggest density and power without adding any new form.",
+    "character": "Heavy, concentrated, and unstable-looking, like a stored charge locked into a simple mineral cube.",
+    "surface_treatment": "Let the coloration feel faceted and mineral-like, with soft blocky transitions and a few isolated darker squares that keep the sprite lively."
+  },
+  "preserve": [
+    "Single solid cube silhouette.",
+    "No openings, ports, straps, hinges, or hardware.",
+    "Redstone-only material language and the centered mottled red pattern.",
+    "Flat full-face square with uninterrupted fill."
+  ],
+  "avoid": [
+    "Any circuitry, wires, runes, or embedded device details.",
+    "Any bevelled frame or distinct top/bottom construction.",
+    "Glossy glassiness or metallic shine."
+  ],
+  "faces": {
+    "minecraft:block/redstone_block": {
+      "part": "entire block face",
+      "direction": "A full square of red mineral with darker central blotches and brighter red along the outer areas, reading as a single solid compressed mass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "db284c54680cd861cc436473edb0ea520374bcd534529e609b8c8666d9b874b3",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "258f0616ff57fb2921368858fdbc026008dbe21a4172183b32c18ff0a4ca5d56",
+      "identity": "445c2210c1b4187611f2995684fa655d84b7d7fddd764e2dc0a1b0964d52afc1",
+      "art_direction": "eeea9286b20c93d416a031129c959f7111ddee92df54c4e988ffbd02513d8888",
+      "preserve": "b38726260c57b491131bbf030a95a14f1c4d374390c25b39a92954b83cfd83b9",
+      "avoid": "5a3426adf810eba7cf859d5bb852f301df3d15cc378571a2dab52186e6e2e6e4",
+      "faces": "1a81fb11adb256566a48896e9e0563105866de8f62eb482e3adf2d3ed7ebbd29",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

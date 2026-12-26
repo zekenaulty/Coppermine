@@ -1,0 +1,65 @@
+{
+  "asset": "create:block/linear_chassis",
+  "name": "Linear Chassis",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "foliage"
+  ],
+  "identity": "A linear chassis block for Create, a long rigid frame meant to read as a mechanical beam with squared metal-capped ends. Its two end textures are simple frontal faces, while the side texture is a long strapped timber-and-metal run with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Build it as a compact industrial beam: pale alloy edging at the ends, a warm wooden core on the long face, and a sticky variant that swaps the end face’s plain center for a green adhesive pad. Keep the form blocky, symmetrical, and mechanically precise, with clean edges and only slight wear where parts would be handled.",
+    "palette": "Muted workshop neutrals with honey brown timber, pale grey alloy, and a vivid sap-green sticky variant. Shadows should stay shallow and graphic, with a restrained Victorian-plate clarity and a few luminous painted planes.",
+    "details": "The normal end shows a square framed face with a wood-toned center and pale corner fittings; the sticky end keeps the same layout but fills the center with a bright green adhesive mass. The side texture is a dark timber banded by grey metal at the top and bottom, with the drawn region reading as the long top-facing beam surface and its subtle plank grain.",
+    "character": "Sturdy, engineered, and practical, like a transport frame from a clockwork factory. The sticky version should feel tacky and experimental, but still neatly built rather than gooey or messy.",
+    "wear": "Use small polished rubs on the alloy edges and slight darkening in seams, but keep the faces clean and readable.",
+    "adhesive": "On the sticky end, make the green center look like a dense, slightly glossy gripping pad rather than slime."
+  },
+  "preserve": [
+    "Two distinct end textures: a normal end and a sticky end.",
+    "Squared, centered end-face layout with corner hardware around the perimeter.",
+    "The long side face as a continuous horizontal beam with the drawn region occupying the top strip of the sprite.",
+    "No new openings, sockets, handles, or moving parts."
+  ],
+  "avoid": [
+    "Do not turn the side into separate panels or a hollow frame.",
+    "Do not add vents, grilles, bolts, or cutouts that are not already implied by the sprite.",
+    "Do not make the sticky face drippy, translucent, or organic-looking."
+  ],
+  "faces": {
+    "create:block/linear_chassis_end": {
+      "part": "plain end cap",
+      "direction": "A square framed end with a warm honey-oak center, pale alloy corner blocks, and a simple flat mechanical border around the edges."
+    },
+    "create:block/linear_chassis_end_sticky": {
+      "part": "sticky end cap",
+      "direction": "The same end-frame layout, but the center is replaced by a bright green adhesive pad that sits flush within the pale corner hardware."
+    },
+    "create:block/linear_chassis_side": {
+      "part": "long beam side",
+      "direction": "A continuous dark wooden chassis side with grey metal bands at the top and bottom, and the upper strip region reading as the beam’s top-facing surface with straight grain and a few heavy plank shadows."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d512b22ecbdaedb78f01d6c8fbf8209aa6195c2dc66bd1fc2758f6e76b061fe2",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "cca9f6212d0ddde30c1533fb50b0af5af76b45a7e7b84877a6b1f274a7ec0fea",
+      "identity": "54f0914860f0eba1f993605294468a6605f1460b034c103fb089253633333a6e",
+      "art_direction": "109d01d1863b3d09423abb446d4d1906b0e90aab9ef0fddd1e1c00569bde8556",
+      "preserve": "1fe9f4f7b40174b68713d6b94bd6c27d12353360a7bcc632af7c22fd313dc65e",
+      "avoid": "c2231a080c40ee0ae623af742e2240e85658443e5d07aa096192024524365a8f",
+      "faces": "1c4fe86e28e390bd01d9360d37fc4a6c127b4bf2c8f84a2003affdf23fbba023",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

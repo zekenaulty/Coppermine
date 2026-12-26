@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/companion_rotor",
+  "name": "Companion Rotor",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "copper",
+    "forged_iron"
+  ],
+  "identity": "A small mechanical rotor component: a horizontal bar with a central mounting stem and a compact base block beneath it. It reads as a single inventory item with the bar spanning left to right, the stem descending from the middle, and the square base sitting under the stem.",
+  "art_direction": {
+    "composition": "Paint the object as a compact clockwork rotor with a long slim top arm, a short central shaft, and a blocky housing below. Keep the silhouette crisp and centered, with the bar clearly the widest part and the lower block slightly broader than the stem.",
+    "palette": "Warm brass and copper against dark graphite metal, with pale worn highlights and a restrained teal accent on the lower housing. Use bright metallic planes on the top bar, deeper shadow on the underside, and one cool blue-green panel to break the warm metal.",
+    "details": "The top bar should be a straight, thin rotor beam with bright metal on its left half, a brighter brass center, and a darker right end cap. The stem is a short vertical iron connector, and the bottom housing is a small coppery block with a teal inset or plate and darker side shadow.",
+    "character": "Precise, engineered, and slightly ornate, like a miniature workshop part built for reliable motion. It should feel polished where handled and sturdier in the hidden joints.",
+    "shading": "Use two or three bold shadow shapes only, with clean contact shadow under the bar and around the stem-to-housing join.",
+    "finish": "Give the metal a hand-painted sheen rather than mirror shine, with subtle edge wear and fine darker seams."
+  },
+  "preserve": [
+    "Horizontal rotor arm spanning the item from left to right.",
+    "Short central vertical stem connecting the arm to the lower block.",
+    "Compact rectangular base/housing directly beneath the stem.",
+    "Single-item silhouette with no added ports, holes, or extra fittings."
+  ],
+  "avoid": [
+    "Do not add blades, gears, propellers, or spokes beyond the observed simple rotor bar.",
+    "Do not turn the lower block into a container, socket, or open cavity.",
+    "Do not place markings, text, or decorative symbols on the part."
+  ],
+  "faces": {
+    "coppermine:item/companion_rotor": {
+      "part": "overall sprite",
+      "direction": "front-facing inventory view showing the whole rotor assembly"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the teal lower panel is unclear; treat it as a painted inset or distinct material plate rather than a separate opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ce5b1ca61fadc0d77977aa82463b45af88f8a6b17f3562a7af99caf514cb508",
+    "suggested_materials": [
+      "dark teal enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d37dcdaf990067860731fbf47bf2648728be7eed13301a66ecb17f94f7aa6935",
+      "identity": "c4fe5cf2269afed58f137e12fc56b1c6e6e52bdeaf6596ad654dc9fa47a52ec9",
+      "art_direction": "80d2408df54e0fd1d86721057f8eedc1ba8a39bb49e356eb165c27196df93ae3",
+      "preserve": "6e59b9cbecaa660fcdaf05fc11512d51826e344a5ca98a5d87fed7c5bee6a2c9",
+      "avoid": "2c3f998fd983a71f61cb0431f98a8410d46765d4bf4d3daefad4faa8d4ca7e83",
+      "faces": "c7d5312094c3ac5078b140e7b3da046bfa4aafa3a2f84fe1d08d27f864f8cd40",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1070ea9e107d0e9b5ed914e85e78fb6dd9584d867b578d92da53ad4b978c1af7"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/armor/boots/lining_1",
+  "name": "Lining 1",
+  "family": "items.wearables",
+  "materials": [
+    "andesite_alloy",
+    "leather"
+  ],
+  "identity": "Front-facing boot lining for the lower boot armor layer, a mostly empty sprite with three small light-grey filled squares near the upper half: one slightly left of center, one a little lower and to the right, and one farther right. The rest of the texture is transparent, so the object reads as a sparse underlayer rather than a full boot shape.",
+  "art_direction": {
+    "composition": "Paint the tiny visible patches as a restrained inner lining with a clean, angular game-icon silhouette and lots of open transparent space. Keep the marks compact and separated, as if they are small padding tabs or stitched inner segments rather than a complete garment.",
+    "palette": "Muted pale grey for the visible lining pieces, with soft warm-grey shading and no strong color contrast against transparency.",
+    "details": "Use crisp pixel blocks with slight bevel-like shading and no extra ornament, seams or hardware beyond the three observed patches. The sprite should feel like a minimal armor inset, quiet and utilitarian.",
+    "character": "Sparse, practical, and mechanical-looking, with the clean understatement of an unseen protective insert.",
+    "edge_treatment": "Keep the tiny shapes sharp-edged and flat-lit, with only a hint of darker contour on one side for form.",
+    "spacing": "Preserve the wide transparent gaps exactly; do not connect the visible pieces into a larger boot form."
+  },
+  "preserve": [
+    "Three small opaque grey areas only.",
+    "Mostly transparent canvas with no surrounding boot outline.",
+    "Positions clustered in the upper half, with the rightmost patch slightly lower than the left pair."
+  ],
+  "avoid": [
+    "Adding straps, soles, toe caps, laces, or any full boot silhouette.",
+    "Filling the empty space with background, pattern, or shading.",
+    "Changing the sprite into a centered or symmetrical icon."
+  ],
+  "faces": {
+    "coppermine:item/armor/boots/lining_1": {
+      "part": "front",
+      "direction": "The upper-left tiny lining patch, painted as a small opaque inset with a flat pale-grey face and a slightly darker lower edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "These small patches may represent inner lining segments or compatibility markers rather than literal material panels."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ac2425193ec7fea433e773be0ef9d4d530d3fb6143f3e0ab7138c941f24079c5",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "77bd82a8db304139556c21bc96149539379c3064075d424c2c68de8c939c4b0a",
+      "identity": "154e81c619248fba76e5d26c7c9b410ec6dd58e7a71cc5753856bab169483f02",
+      "art_direction": "4bd1216dde26a69d25a170e085a65035f2adc0e405bb45803fa2171a31d3f9a6",
+      "preserve": "8eaf31c9ff7fab2f5d13f35f550d79a2db0b9a8a04cdfb3d0f569db9bdd7b313",
+      "avoid": "324eeefdd36267997e2c6d08ac6b0f7c0f8b6a9483cf6c9a488221f35777aae2",
+      "faces": "f61933687fb490fe05a6251e226995271ef932f894fa1f44e45cfc1c174844b6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "709b7284e1a463d6238c6d1ec96cfae4d9be2f2343101eb3f2f5c3c8c95adfea"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/slime_ball",
+  "name": "Slimeball",
+  "family": "items.materials",
+  "materials": [
+    "organic",
+    "crystal"
+  ],
+  "identity": "A small translucent slimeball icon, shown as a rounded irregular lump with no hard container or parts. It reads as a single gelatinous pellet with a brighter highlight near the upper-left and darker shading around the lower and right edges.",
+  "art_direction": {
+    "composition": "Paint it as one compact, softly faceted blob centered in the square, with uneven rounded edges and a few blocky internal planes that suggest thickness. Keep the silhouette simple and single-piece, not split into segments.",
+    "palette": "Fresh slime greens from pale mint to mid grass green, with a darker olive-green outer shading and a small milky highlight. Use gentle translucent color variation rather than heavy outlines.",
+    "details": "Give the surface a slick, jelly-like body with a soft inner glow and a few subtle square-edged color patches to echo voxel shading. The icon should feel moist, springy, and lightweight, with only a tiny bright glint for shine.",
+    "character": "Cheerful, gooey, and alive with a faint magical squishiness, but still plain enough to read instantly as a crafting material.",
+    "lighting": "Keep the highlight modest and internal, with the darkest color tucked under the lower-right mass and no cast shadow beyond the blob."
+  },
+  "preserve": [
+    "Single slimeball item icon.",
+    "Rounded irregular blob silhouette.",
+    "Brighter upper-left highlight and darker lower-right shading.",
+    "Transparent/gelatinous read with no added hardware, seams, or markings."
+  ],
+  "avoid": [
+    "Hard edges or faceted crystal cuts.",
+    "Bubbles, faces, sparks, or goo strands that change the object into something else.",
+    "Multiple connected blobs or a container shape."
+  ],
+  "faces": {
+    "minecraft:item/slime_ball": {
+      "part": "entire slimeball icon",
+      "direction": "A single rounded green gel lump fills the sprite, with a pale mint highlight near the upper-left, medium green body tones through the center, and deeper green shading wrapping the lower and right edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c558ed93c088732715e25faf77895c4e1509b0d037955f2e4e789fc812108b03",
+    "suggested_materials": [
+      "slime"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "764df3246da9054de640bf2626c6a9dee17ddd64bd9a419a9e982cf5c79bec90",
+      "identity": "e77c839a04d1658f452984a6059cdb598bd24ba42db8c2014fa71bbbd214b738",
+      "art_direction": "7be78a846f8da5bfd12547c528df854377377c585aee594b8107ef6245afacd3",
+      "preserve": "5570ee118014b52661a869e5538e2f39cc4fa3fdac1c1c72837b4ccc1c5e902f",
+      "avoid": "9461aa179b888034ebdb767e96245a1fa03e68e64e14e78848379a578e6b21dd",
+      "faces": "fb7b3ea21d46cbc029ef9d1cfb343183792edb513723f4da14e2d4929ad34a1d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

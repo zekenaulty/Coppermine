@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/recovery_compass_07",
+  "name": "Recovery Compass 07",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "glass",
+    "redstone"
+  ],
+  "identity": "A small handheld recovery compass seen as a single inventory icon, circular and metallic with a dark central glass-like face and a bright cyan directional glow across it. Its silhouette is a ringed compass body with four blunt outer points and a pointed, darker bottom stem, all read front-on.",
+  "art_direction": {
+    "composition": "Paint it as a compact brass-free compass mechanism: a heavy grey metal ring around a dark lens, with layered inner plates and a luminous cyan arc cutting horizontally through the center. Keep the icon centered and symmetrical, with the lower point and top cap clearly distinct from the round body.",
+    "palette": "Cold graphite and iron grey with bright pale highlights, deep teal-black in the center, and a vivid cyan glow accented by a small white gleam.",
+    "details": "The rim should feel like a machined watch bezel with chunky facets and tiny worn edges, while the middle reads as a recessed glassy chamber. Use the bright cyan band as the key state indicator and keep the rest subdued and technical.",
+    "character": "Precise, navigational, and faintly mystical, like a calibrated rescue instrument built from clockwork and sealed light.",
+    "lighting": "Let the cyan element read as internal illumination, strongest near the left-center sweep and thinning toward the right, without any spill outside the compass body.",
+    "surface": "Use crisp dark contours at overlaps and broad quiet metal planes so the icon stays legible at small size."
+  },
+  "preserve": [
+    "Circular compass body with a metallic outer ring",
+    "Dark central face with a horizontal cyan-lit band",
+    "Small bright white highlight near the lower center",
+    "Pointed darker bottom tab/stem and a squared top segment",
+    "Front-on inventory icon silhouette and overall symmetry"
+  ],
+  "avoid": [
+    "Extra needles, hands, numbers, letters, or markers",
+    "A visible background, scene, or separate frame",
+    "Added ports, buttons, or unrelated fittings",
+    "Glass that breaks the circular compass silhouette"
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_07": {
+      "part": "inventory icon",
+      "direction": "A circular iron compass face with a dark center, a vivid cyan horizontal glow crossing the middle, a bright white glint below it, and a chunky grey outer ring with a darker pointed bottom tab."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The central dark area may be a glass lens or polished void rather than a literal glass pane."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4c778b2da8a996666699da0116ed0160b6b37512b0a76effb28c6a675a05b9e3",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "936bfba579a9929ef38c2b785b5586ed26a7bde527b39b8e0dde19388f94c6ba",
+      "identity": "f8435937159835bb90024e3bfe56b5ad02dc2efd39f1ddd549f391ed686ed5cc",
+      "art_direction": "de4f0b39994a8df88b35620b8620efe46debf85140725480ccfbb9310915e05a",
+      "preserve": "c730ea8f247b5a2fafd9af79f26eb2b8d51db65f01257c6bea42aef858dfabfc",
+      "avoid": "0d44a2deb3ed98e91956aa0681065678d1bc25ccd4cea6ffe39a18c169b1d866",
+      "faces": "3b570b94db33336189843cf5d60ec6233ff7f8d72e06833932b256ca45fc6a89",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f239b223ed9f553b3b6ba776ee355ea9c109b88df9386ce6cba55da70abc0f64"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "asset": "minecraft:item/clay_ball",
+  "name": "Clay Ball",
+  "family": "items.materials",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A small rough clay ball shown as a single rounded lump, slightly faceted and irregular rather than perfectly spherical. It has no openings, fittings, or separate parts; the silhouette is compact and centered.",
+  "art_direction": {
+    "composition": "Paint it as a simple hand-formed pellet with soft angular planes and a few flatter faces catching light. Keep the outline blob-like and modest, with the mass reading as dense clay rather than stone or powder.",
+    "palette": "Muted blue-grey clay with pale lilac-grey highlights and deeper slate-grey shadow sides. Use subtle value shifts and a quiet matte finish, with no strong saturation.",
+    "details": "Let the surface show smooth compacted clay with faint mottling and a few chunky highlight patches. Keep the shading simple and crisp so the object reads clearly at inventory scale.",
+    "character": "Plain, utilitarian, and earthy, like a lump of moist kiln-ready clay.",
+    "lighting": "Use even front-facing icon lighting with a bright upper-left plane and darker lower-right mass, leaving the edges clean against transparency."
+  },
+  "preserve": [
+    "Single compact clay lump occupying one inventory icon.",
+    "Rounded irregular silhouette with a slightly faceted blocky read.",
+    "No added tools, seams, holes, handles, or markings."
+  ],
+  "avoid": [
+    "Do not make it a brick, shard, pot, or sculpted item.",
+    "Avoid glossy ceramic shine, cracks, or decorative texture."
+  ],
+  "faces": {
+    "minecraft:item/clay_ball": {
+      "part": "entire clay ball icon",
+      "direction": "A small rounded lump of fired-clay colour fills the sprite, with a pale highlight cluster across the upper-left mass and darker slate-grey shading on the lower-right and outer edge. The shape is irregular and slightly faceted, with no opening, label, or secondary object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8ca50a7e4cad053e2056d34185dfb1cac8969b7e52770beb4225e240d8a0c20a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "407f4c656470e34e8660bd00b87f39fa532d7aa9ea4a33d9549d43811f1f8410",
+      "art_direction": "05fd57fd3257b30eaff73dd5b4b0adeaec5c47156b104a5be148db7b14a9475f",
+      "preserve": "0a6f9621449792517391d9da2dbb0a1f22df90a01d21d7abcddd4f3e3ffa0bc0",
+      "avoid": "31ac2865be4475a0c0286c3b71155c82045835777f7df4727f58e103026c3398",
+      "faces": "6de182a9d4d0a83c5023911b9999509459840623d0007f196f15471d507c6f9b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

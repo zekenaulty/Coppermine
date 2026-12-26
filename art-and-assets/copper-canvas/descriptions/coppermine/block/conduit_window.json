@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:block/conduit_window",
+  "name": "Conduit Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "copper"
+  ],
+  "identity": "A square conduit window inset for a coppermine machine, shown as a flat 16x16 opening with a thin warm frame around a bright clear center. The frame reads as a simple bordered pane with no extra fittings, markings, or divided sections.",
+  "art_direction": {
+    "composition": "Keep the object as a centered square window with a narrow copper border and a large transparent middle. Let the border be slightly thicker at the edges and corners so the opening stays instantly readable.",
+    "palette": "Warm salmon copper, peach-gold highlights, and a pale clear glass center with faint cool streaks.",
+    "details": "Paint the border with crisp metallic edges and subtle worn shine on the outer rim, while the center stays mostly empty and glassy. Use only a small amount of soft streaking and edge glint so the window still feels clean and see-through.",
+    "character": "A bright, mechanical porthole with a refined frontier-industrial feel, more polished than rusty and more precise than ornate.",
+    "lighting": "Keep the center luminous but not glowing; it should read as clear glass catching light rather than a lamp or portal."
+  },
+  "preserve": [
+    "Square 16x16 window shape.",
+    "Thin frame around the perimeter with a larger clear center.",
+    "No internal bars, handles, hinges, or additional openings."
+  ],
+  "avoid": [
+    "Do not add a grille, latch, pane divisions, or decorative embossing.",
+    "Do not turn it into a full block face or a solid metal plate."
+  ],
+  "faces": {
+    "coppermine:block/conduit_window": {
+      "part": "the entire window sprite, including the border and clear center",
+      "direction": "all faces of the atlas tile; the border is the frame and the middle is the opening"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "26e12d946d9ee06c4b13a7fb061bbfbd9d7ab32c3fc956a0044d0e578e27a2c8",
+    "suggested_materials": [
+      "tinted glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "7f91a3f10a7a169f18f894486bdaeeb8bbda61c3fb0499ed18906f6177659dd2",
+      "identity": "4bc028b91c2487e74049c615a51b6269c33d6b7f8c7f73c26dce1e204dc2edd9",
+      "art_direction": "8dac9e03445d0ce8b03416c678d05d0e22482c122eaaa7b9059efd8ec1683a9d",
+      "preserve": "b50113d18bf2ea7bee56fd1ca032f53fd398794ea54b56b34e08abbc4ce42009",
+      "avoid": "9e53017d43891264f789d51565458de9e100ef79b164276cf26dd46da77e3afc",
+      "faces": "937469fc87ea0d785be5cce1320eca4dca70e946fa10121ffc7ba2abca6ad1f4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

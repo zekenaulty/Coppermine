@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/chorus_plant",
+  "name": "Chorus Plant",
+  "family": "flora.blocks",
+  "materials": [
+    "organic",
+    "crystal"
+  ],
+  "identity": "A chorus plant block: an irregular, branching growth with a porous core and four side-facing arm sections that wrap around the center. Its silhouette reads as a tangled organic mass rather than a solid cube, with no openings or fittings.",
+  "art_direction": {
+    "composition": "Paint the whole sprite as a compact alien vine growth with chunky angular lobes, broken seams, and uneven surface planes. Keep the central mass continuous across the atlas regions while giving the edges a slightly different branch-like rhythm on each side.",
+    "palette": "Deep plum and muted violet with cool mauve highlights, plus darker wine-purple recesses and a few pale lavender catches on raised facets.",
+    "details": "Use bold shadow blocks to separate the main lobes from the adjoining growths, but keep the texture abstract and rootlike rather than leaflike. Add small soft-edged light patches and subtle speckling to suggest living tissue and hollow porous structure without introducing any new forms.",
+    "character": "Strange, ancient, and somewhat brittle, like a magical plant that has hardened into a crystal-like organic shell.",
+    "surface_feel": "Make the surface feel dry and slightly leathery in the shadows, with a faintly glossy mineral sheen on the highest planes.",
+    "readability": "Preserve the strong cross-shaped layout of the four side regions so the block still reads clearly when tiled in the world."
+  },
+  "preserve": [
+    "The block is a single chorus plant texture with a continuous central body and four surrounding side regions.",
+    "The sprite remains symmetrical in layout and has no window, socket, hinge, or other functional opening.",
+    "The mass must still read as an organic chorus plant block at a glance."
+  ],
+  "avoid": [
+    "Avoid bark-like vertical furrows or wood grain.",
+    "Avoid metal, masonry, or manufactured panel lines.",
+    "Avoid flowers, leaves, or any explicit branch tips that would turn it into a different plant."
+  ],
+  "faces": {
+    "minecraft:block/chorus_plant": {
+      "part": "central body",
+      "direction": "A dense purple organic core with blocky protrusions and shallow seams crossing the middle, kept abstract and continuous rather than segmented into separate parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf43205bd8aa8a2c34194d4e1873b3453d76588b783dae1f7bbe0c137e856eff",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "764df3246da9054de640bf2626c6a9dee17ddd64bd9a419a9e982cf5c79bec90",
+      "identity": "1638337818d1adc9bad8a912118bacd85fb18cf028a149b33f91e391b37f6883",
+      "art_direction": "26ec817995a362ff1d0ae8ea83f94859e12358312ef9ce95a3fb0b0c9a36b704",
+      "preserve": "80c6a247c323221c67ccd94a99d56739fa9870dc7207c50b4c64c0c697615b91",
+      "avoid": "b405a53cd4a66cf3e799df0ef884083ff77463fe9e990458b844fd9acf74ed4e",
+      "faces": "870672f46c500cdda8bce8c23eeb7cb12b9e7dc50b01eaa4e569d92aa1e21904",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

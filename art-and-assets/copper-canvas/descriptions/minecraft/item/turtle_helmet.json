@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/turtle_helmet",
+  "name": "Turtle Shell",
+  "family": "items.wearables",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A compact turtle-shell helmet viewed as a front-on inventory icon, with a shallow domed cap and two downward side flaps framing a dark central opening below the crown. The silhouette is squat and symmetric, reading as a wearable shell rather than a simple hat.",
+  "art_direction": {
+    "composition": "Build it from clustered shell plates with a broad top cap and two hanging side guards, keeping the central face opening dark and recessed. Use chunky angular facets and a soft hand-painted curve so it feels organic but still reads clearly at icon scale.",
+    "palette": "Bright spring green over deep forest green shadows, with a near-black hollow and a few slightly yellowed highlights on the upper shell ridges. Keep the colour blocks bold and clean, with only subtle variation inside each plate.",
+    "details": "The sprite shows a rounded shell crown, a short flat rim at the top, and two mirrored side lobes that descend beside the opening. The lower middle stays open and dark, making the helmet read as something worn over the head rather than a solid shell block.",
+    "character": "Give it a lively, living-shell feel with smooth but sturdy plates, like a creature’s protective armor translated into a crafted wearable. It should feel resilient and slightly organic, not metallic or leathery.",
+    "surface": "Paint the shell plates with broad faceted shading and a few darker seams between segments, avoiding any repeating motif.",
+    "opening": "Keep the central lower cavity distinctly dark and empty, with the shell edges framing it clearly."
+  },
+  "preserve": [
+    "Front-on helmet silhouette with a rounded top and two side flaps.",
+    "Dark central opening beneath the crown.",
+    "Symmetry of the left and right shell halves.",
+    "Compact wearable proportions that read immediately as a turtle shell helmet."
+  ],
+  "avoid": [
+    "Adding straps, buckles, teeth, eyes or other extra creature features.",
+    "Turning the shell into metal, cloth, or a smooth generic cap.",
+    "Changing the opening into a visor or a closed faceplate."
+  ],
+  "faces": {
+    "minecraft:item/turtle_helmet": {
+      "part": "helmet icon",
+      "direction": "A compact green shell helmet with a raised crown, mirrored side flaps, and a dark hollow opening centered low under the front rim. The sprite uses layered shell plates and darker inner shading to separate the cap from the open cavity.}"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d54a0ee1990cc3927d7d2d4dac3592e5dfeffe6f7782c83a417717ce49253137",
+    "suggested_materials": [
+      "shell"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "7210657c092c0fbdc03471f142f0ae8792fb2901126b7464f850617b5d4bbf01",
+      "art_direction": "8430f17a9c29c713950652e10563b0d0214670122005510b0ce5175e33fd472e",
+      "preserve": "5cbbc0e795f8a087f1e4bcee699f3c6092d123f62806e7679e32c3651fe92032",
+      "avoid": "d8ba4e4f82ba1e69fda62237fd2f8626d8a3071a98ba0237cddd846f078a78dd",
+      "faces": "171833ceedabef0a6045f79c84d53e2f2aedff277b4ce35aaedcd9fcc3e600b4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

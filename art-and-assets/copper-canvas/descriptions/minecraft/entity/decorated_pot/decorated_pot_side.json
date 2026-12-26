@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/decorated_pot/decorated_pot_side",
+  "name": "Decorated Pot Side",
+  "family": "architecture.models",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A decorated pot side overlay: a plain terracotta side panel that wraps around the pot body, with no separate openings or hardware on this texture. It is a single continuous painted band for the pot’s exterior side.",
+  "art_direction": {
+    "composition": "Flat side panel with an all-over earthy terracotta fill and very subtle blocky tonal variation. The overlay stays visually simple so the pot’s patterning can read cleanly without changing the pot’s silhouette.",
+    "palette": "Warm clay red-brown with slightly darker earthy shading and faint muted variation, keeping a handmade fired-ceramic feel.",
+    "details": "The sprite is mostly solid terracotta, with soft pixel steps of darker clay tones toward the lower area and no motifs, rims, handles, or cutouts. Keep the surface matte and ceramic, with only gentle painterly modulation.",
+    "character": "Quiet, utilitarian, and handcrafted, like a simple glazed-less pottery band in a clockwork world.",
+    "surface": "Use broad, calm colour fields rather than visible brushwork or repeating ornament.",
+    "readability": "Preserve the clean, uninterrupted side panel so any pot pattern layers can sit over it without clutter."
+  },
+  "preserve": [
+    "Single side overlay for the decorated pot body.",
+    "Plain terracotta band with no openings, seams, latches, or protrusions.",
+    "Square texture filled edge to edge except for transparent cutout pixels if present."
+  ],
+  "avoid": [
+    "Added motifs or symbols.",
+    "Handles, mouths, cracks, or carved relief.",
+    "Metal trim or wood grain."
+  ],
+  "faces": {
+    "minecraft:entity/decorated_pot/decorated_pot_side": {
+      "part": "side band",
+      "direction": "A plain fired-clay side panel with soft darker clay shading and no distinct decoration, openings, or fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "963d20686e97f4a568cb708f575aff5ed4f7e34df17f8de1ef1eb35a97aed155",
+    "suggested_materials": [
+      "terracotta"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "ced5b0c869b543ea5b727ac2164dfb26641ba7bee9ffc3feb3fbccd6815d045c",
+      "art_direction": "8cdda6fe2a8db432e7d434c4fdcb940939564bc6d50da223041ef5206c42a5b8",
+      "preserve": "239527f19e14dcbeb4eca5a0c1e6a275d629cdfdd866197c7d9d71fb9168c2ac",
+      "avoid": "c6a9a4532f7810bdd84606689a68eb0f350b55c79933ef899f37116f8ce41032",
+      "faces": "9ab03254e0f234016a0458f06d2273d34958de19efef9ba8bd6f445eb78338ae",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

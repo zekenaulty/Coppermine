@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/piercing_cartridge",
+  "name": "Piercing Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A single piercing cartridge round, shown as a small angled metal-and-sabot projectile with a bright pointed nose, a pale central band, and a darker rear body. It is the inventory icon only, with no separate casing, port, or moving parts.",
+  "art_direction": {
+    "composition": "Compact diagonal cartridge form, tapering to a sharp bright tip at the upper right and widening into a darker, heavier body below. The silhouette should read as a loaded piercing round with layered metal sections and a tucked underside.",
+    "palette": "Cool grey iron with pale alloy highlights, deep charcoal shadow shapes, and a few muted olive-grey transitions in the midtones. Keep the contrast crisp and mechanical, with the brightest accents on the nose and upper band.",
+    "details": "Paint a faceted metallic projectile with a bright beveled tip, a lighter middle collar, and a darker lower mass that feels weighted and machined. Use hard ink contours and small chipped specular edges, but keep the forms clean and compact with no extra markings.",
+    "character": "Precise, utilitarian, and slightly dangerous, like a carefully machined ammunition piece from a frontier workshop. It should feel dense, engineered, and sharp rather than decorative.",
+    "shading": "Group the body shadows into a few bold angular shapes, with small silvery edge catches on the upper-left planes and along the pointed nose.",
+    "finish": "Keep the surface mostly matte metal with subtle worn polish on corners and contact edges, avoiding glossy plastic shine."
+  },
+  "preserve": [
+    "Single cartridge-shaped object with a strong diagonal orientation.",
+    "Sharp pointed nose at the upper right.",
+    "Light central band and darker lower body arrangement.",
+    "Compact silhouette that reads clearly as piercing ammunition.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Any visible gun, magazine, or chamber attachment.",
+    "Extra rivets, text, symbols, or decorative striping.",
+    "Soft rounded bullet styling or brass shell casings."
+  ],
+  "faces": {
+    "coppermine:item/piercing_cartridge": {
+      "part": "The pointed nose and upper shaft of the cartridge, including the bright tip and pale band just below it.",
+      "direction": "Show a sharp faceted metal tip with a pale alloy collar and a clean transition into darker metal below, as if the round is angled up toward the upper right."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale midsection is a separate alloy band or a brightened facet of the same metal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ce0b9fe10064964147d3ee78c2b0dddf6fbe31482966755eb330b02f413c330",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "82f59d10d9b701dd508da6c57aa09fa638d62897771a14d4a7cc1667f2a8b593",
+      "art_direction": "b245ddaf3984d471947827d4f054f59f3b47981d7b5457e4cc5a408cf1a1d19a",
+      "preserve": "f09dc305f55d985645d020f0155124e3104400d8afc69761e291e27cc1407eb6",
+      "avoid": "e379a07284e5e71ed915345db58341b5660d308bbfdd4a02a0469f4383746c30",
+      "faces": "9b0fb54531997d5d5d6f8e0f8f0f599edfd01696a5812eb274afa2312c0c0a2c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "df27d9bdef693b9eaf8dfd4623d335b78958355f3dd65f95491e292035ba3cd4"
+    }
+  }
+}

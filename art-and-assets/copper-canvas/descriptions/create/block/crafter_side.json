@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/crafter_side",
+  "name": "Crafter Side",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "stained_timber",
+    "forged_iron",
+    "gold"
+  ],
+  "identity": "A square Create crafter side block with a wood-toned outer frame and a centered dark opening band across the middle, read as a machine face rather than a solid crate. The sprite is an atlas for the model sides, top, and bottom, so the layout and the horizontal opening must stay exactly where they are.",
+  "art_direction": {
+    "composition": "Build it as a flat, mechanical panel with a warm wooden rim, a lighter inset band near the top, and a broad dark working slot through the center. Keep the form symmetrical and blocky, with crisp chamfer-like edges and a few stronger shadow shapes to separate the frame, inset, and opening.",
+    "palette": "Honey oak and stained timber dominate, lifted by pale honey highlights and a deeper brown inner band, with the opening held in near-black umber. Use a restrained, workshop palette of warm wood, muted brass-light accents, and dark recesses.",
+    "details": "The upper field is a lighter inset rectangle, the middle is an open magenta placeholder area in the source that should be treated as the crafter's central working plane, and the lower band reads as a dark slot with a broad shadow beneath it. The outer border stays thicker at the corners and along the edges, giving the face a sturdy framed-machine look.",
+    "character": "A dependable, handcrafted automaton plate with a tidy workshop personality and a slightly ornate wooden finish. It should feel precise and utilitarian, but still a little rich and polished like a premium factory component.",
+    "surface_treatment": "Paint the wood with long grain strokes and subtle panel variation, then simplify the metal-like trim into clean, readable edge accents.",
+    "readability": "Make the central opening band and the lower recess the strongest dark shapes so the crafter side reads instantly at gameplay scale."
+  },
+  "preserve": [
+    "Square block face with a thick border frame around the perimeter.",
+    "A lighter upper inset region, a centered horizontal working/opening band, and a darker lower band.",
+    "No extra sockets, hinges, handles, labels, or added openings.",
+    "The atlas layout for the crafter side texture must remain aligned to the model faces exactly as shown."
+  ],
+  "avoid": [
+    "Round dials or decorative machinery parts that the original sprite does not show.",
+    "Perspective, bevelled 3D rendering, glow, or any scene/background elements.",
+    "Moving the central band, changing the silhouette, or adding new ports."
+  ],
+  "faces": {
+    "create:block/crafter_side": {
+      "part": "upper model region for the side faces and top faces",
+      "direction": "A pale honey-toned upper panel with small darker grain breaks and a slightly brighter strip near the top edge, reading as the upper wooden housing of the machine."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The magenta central area in the source appears to be a placeholder or masked atlas region; its in-game interpretation should stay visually read as the crafter's main central plane without inventing new features."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc9f35312657038dab2bed27dfd9701033d95f5fc2335c6aa6aba578219d9dfe",
+    "suggested_materials": [
+      "dark_oak"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "57a1c053f36e7d0d61c54f948fb1cc613a01721d118f66352e779267f307a327",
+      "identity": "889479e7ce2f213d7d9606078ad1a0d336458a85958d4bf728bcc72fb0a3580c",
+      "art_direction": "7549b9526bf98be4f522789bbdd9c67b52df877666f4ef6dc549f1a0195141b7",
+      "preserve": "109a241012056055878b7a07d44e2e74b28adb75b9ae535296540f624e03da48",
+      "avoid": "d139d8ce29ad69bd188c62ee4897e739f758ca5128d219cef3793efc00483d5f",
+      "faces": "0024d664d57a1558bce74c708346e13ec299ab0ade5a394315debfdb89e13ce8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fe178bd43018cd0f6d9f325b43d4a52bd2562e2eb08b90cd563b903d336ed578"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "create:item/brass_nugget",
+  "name": "Brass Nugget",
+  "family": "items.materials",
+  "materials": [
+    "brass"
+  ],
+  "identity": "A small brass nugget, shown as a compact irregular metal chip with a bright central mass and a few darker surrounding facets. It reads as a single loose inventory object with no holes, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "Paint it as a chunky faceted scrap with one bright top-lit face and darker side planes tucked around it. Keep the silhouette compact and slightly asymmetrical, like a hand-broken sliver of metal rather than a bead or coin.",
+    "palette": "Warm golden brass with pale buttery highlights, amber midtones, and a few deeper brown-brass shadow facets.",
+    "details": "Use crisp angular planes and a tiny amount of darker edge shading to suggest weight and cut metal surfaces. The center should feel brightest, with the outer facets stepping down into richer brown-gold tones.",
+    "character": "Small, valuable, and utilitarian, with a neat forged sparkle rather than a polished jewel shine.",
+    "lighting": "Keep the highlight concentrated near the upper-left mass and let the lower and right facets fall into softer warm shadow."
+  },
+  "preserve": [
+    "Single nugget silhouette with no appended parts.",
+    "Compact irregular faceted form.",
+    "Brass material character and warm golden color."
+  ],
+  "avoid": [
+    "Turning it into a coin, ingot, gear, or bead.",
+    "Adding holes, stamps, seams, or mechanical fittings.",
+    "Making it symmetrical or round."
+  ],
+  "faces": {
+    "create:item/brass_nugget": {
+      "part": "inventory icon",
+      "direction": "A small irregular brass chip with a bright central facet cluster, darker brown-gold planes around the edges, and no open areas or secondary parts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf3b5be89b203b51cca27b64cf3e39e99f9fb86cbd2c77c88d391ddd93087b50",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "1cd48f441ab4c5e320e5797dacec08718f06214906d6b8d0b8d77cd68d627722",
+      "art_direction": "bc0bbcb0b5f8b27cbd7a21e788d7aa5da57edc6cff490152b0a0416606bddd63",
+      "preserve": "80c4834db7b791127c19053f8ab7311f2237d14084c330cc1fc57f53298faefa",
+      "avoid": "a19c0b38c3fcd50a6337e8e16901690e9ed5ad302527b596f5a824a43021d44b",
+      "faces": "adb3c919a039b71c6b32878f418e0aebb11b0121e6320fa1bbb7430454c76fb5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

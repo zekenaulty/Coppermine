@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/music_disc_5",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A round music disc with a dark central hole and a slightly thicker outer rim, seen flat as a single inventory icon. The silhouette is an even circle with a shallow cut-in at the bottom where the centre opening reads through.",
+  "art_direction": {
+    "composition": "Paint it as a compact metal record with a cool grey body, darker inner core, and a small teal glint concentrated in the center. Keep the disc simple and graphic, with the rim and hole doing most of the recognition.",
+    "palette": "Muted graphite grey, blue-black shadow, and a narrow turquoise-teal accent in the core, with tiny pale edge catches on the metal.",
+    "details": "The surface should feel hard, worn, and machined rather than organic, with broad dark bands and a few crisp highlights on the rim. Preserve the flat icon read and the clear central opening; do not add grooves, labels, or decorative marks.",
+    "character": "Quiet, heavy, and mechanical, like a relic of a clockwork archive rather than a glossy modern record.",
+    "lighting": "Use one or two bold shadow masses around the inner hole and underside, with restrained highlights on the upper rim.",
+    "finish": "Let the metal look slightly abraded and matte, with subtle variation in the grey planes instead of a polished shine."
+  },
+  "preserve": [
+    "Circular disc silhouette.",
+    "Dark central opening that reads as a hole.",
+    "Thicker upper rim and lower notch-like mass as in the sprite.",
+    "Flat single-item inventory icon with no perspective."
+  ],
+  "avoid": [
+    "Printed text or emblem.",
+    "Extra holes, spokes, or visible grooves.",
+    "Glowing effects beyond the small central teal accent."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_5": {
+      "part": "entire disc icon",
+      "direction": "A dark circular metal record fills the sprite, with a broad grey rim, a deeper charcoal inner band, and a small cyan-teal glow-like accent in the centre opening area. The bottom edge carries a slightly heavier dark mass, and the whole object is rendered as a flat, single inventory icon with clear empty cutout space around it.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f0d76ff462ecbb87f3caa71fbeec9158007127f9a8da6e46ee5e0e782a4a713b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "b333ba0626a7c6bcf0e78bbe3cfc3d4522aae0f6cfe7cc8d42cab34db38d4372",
+      "art_direction": "c3da05a5f7fc2b33d708d4e3140fcbab79308f63de48a931cd3b660076cd94b8",
+      "preserve": "07b8f83a81d84be4a7d4a92f239de707f9f51bd50f6e4e323c24ea14f9192b8c",
+      "avoid": "eed7d5079371eda0851b2bb8de3ef6de13df39a40f695db0701d31b9f02e39f8",
+      "faces": "b798587a325507d4b0d6c6503731374e137664064e619538ffdef90cc7b31f41",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

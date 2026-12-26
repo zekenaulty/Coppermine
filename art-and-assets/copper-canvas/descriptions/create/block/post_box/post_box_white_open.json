@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/post_box/post_box_white_open",
+  "name": "Post Box White Open",
+  "family": "architecture.furnishing",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "An open white post box: a square-front mailbox with a bright white outer frame and a large dark interior opening set into the center. The visible state is open, with the mouth exposed and no visible letter slot on this texture.",
+  "art_direction": {
+    "composition": "Paint a simple front-on square opening with a thick pale frame and a deep recessed void inside. Keep the silhouette blocky and centered, with the opening occupying most of the inner area and the frame reading as the object's body.",
+    "palette": "Use cool white to pale grey on the frame, with a soft graphite interior and faint warm-grey shading at the edges. Keep the look clean and utilitarian, with only slight tonal variation for form.",
+    "details": "The sprite shows a broad rectangular front border around a single centered opening, with the frame thicker at the outer edges and lighter along the inner lip. The interior should read as a deep empty cavity, nearly black, with soft edge shading and no extra fittings or markings.",
+    "character": "Plain, sturdy and neatly manufactured, like a municipal mailbox rendered in a clockwork world. It should feel functional and slightly worn, but still clean and well-kept.",
+    "surface": "Keep the frame smooth and painted, with minimal texture and only subtle wear at corners.",
+    "opening": "Let the opening be a flat dark recess rather than a visible interior mechanism."
+  },
+  "preserve": [
+    "Square front-facing mailbox silhouette.",
+    "Open state with a large central mouth visible.",
+    "Thick outer frame surrounding the opening.",
+    "No extra slots, hinges, labels or side fittings on this texture."
+  ],
+  "avoid": [
+    "Do not add letters, stamps, text, or decorative emblems.",
+    "Do not introduce a closed flap, handle, or mechanical latch.",
+    "Do not make the opening transparent or reveal interior parts."
+  ],
+  "faces": {
+    "create:block/post_box/post_box_white_open": {
+      "part": "front face with opening",
+      "direction": "A square white frame surrounds a large centered dark cavity, with the opening taking up most of the inner area and the frame reading as a shallow rim around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original appears to be a white-painted metal or enamel box; treat the material as a painted metal surface rather than bare wood."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8ef9970ecd430574654442b03f478a658518efd2c140a8a54407141686c085e5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "94d24c37a6faefc5b26114c6d40ab722b2a92a535e7d2a062cdead1771531b5e",
+      "art_direction": "41209a0215823ca9490f2c367a35259f34ae7e617825d57143d9a8c74f4b88ad",
+      "preserve": "64f6121a62c3c07870cbeacc4ab4fe4b205f0f070193ef09425fe62a5d32fd09",
+      "avoid": "0df58411f31852c8a679d4facaddf7e23294dd5e7e2abdea7c78a20f78f78b3a",
+      "faces": "eed293f4046c927e469b46b0da47f30f9e9980f5a09e75f363c2d105ed3e5d18",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3fa89f137c0fb458c703f7c6b3e303f5d6d07eea82b89f0d34217444bcb38705"
+    }
+  }
+}

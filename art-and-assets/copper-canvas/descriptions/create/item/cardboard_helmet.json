@@ -1,0 +1,55 @@
+{
+  "asset": "create:item/cardboard_helmet",
+  "name": "Cardboard Helmet",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A simple cardboard helmet as an inventory icon, shown front-on with a boxy crown, a slightly flared lower rim, and a single dark rectangular face opening centered near the bottom. The silhouette is broad and squat, with no extra fittings or decoration beyond the folded cardboard form.",
+  "art_direction": {
+    "composition": "Keep the helmet as a flat, front-facing cut-out icon with clear folded planes and a simple hollow opening. The main body should read as layered cardboard sheets with a darker rim and a small shadowed cavity.",
+    "palette": "Warm tan and honey-brown cardboard tones, with darker umber edges and a slightly lighter central face plane. Use soft paper-beige highlights and restrained shadows for a handmade, utilitarian look.",
+    "details": "Show the cardboard as slightly creased and folded, with the top band, side panels, and lower brow separated by simple tone changes. The opening should remain a single dark void, centered and readable at a glance.",
+    "character": "Plain, improvised, and practical, like a workshop-made trial piece rather than proper armour.",
+    "shading": "Use two or three bold shadow blocks to suggest folds, keeping the surface mostly flat and clean.",
+    "edge_treatment": "Let the outer edges feel cut and slightly rough, with a few tiny irregularities in the cardboard contour."
+  },
+  "preserve": [
+    "Front-facing helmet icon with a boxy upper shell.",
+    "Single centered face opening near the lower half.",
+    "Broad squat silhouette with no added straps, vents, crest, or markings."
+  ],
+  "avoid": [
+    "Do not add metal fittings, rivets, stitching, or any hard armour elements.",
+    "Do not turn the opening into multiple holes or add a visor shape."
+  ],
+  "faces": {
+    "create:item/cardboard_helmet": {
+      "part": "main helmet shell",
+      "direction": "A tan cardboard body with a darker top band and side edges, plus a lighter central plane and a small dark opening near the lower middle."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c3de2e4b2842fc21749599430f53e2b05a6be7964a38a33ff60487742a034bb0",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "552fbe6e7d47cc8e1dfbb2fd6544e588bf97f76778bb074c17a4e9610a889a4b",
+      "identity": "a71c078796697a975f821f7d510822606ed38f45d322065caedfed943c1b1ebe",
+      "art_direction": "229b68ca17ab01fb248389d92fc44302cf7bb32984d70b4a2471adab57b3c62f",
+      "preserve": "1f260754ce30ab01c0c2485abf9e7c6ab605cf6645d5940fbb0d1daa3a4335db",
+      "avoid": "07e0b3f3b61b93971e168e7f7aeed816926df5c3039b83c3f9bdeef86823f754",
+      "faces": "19db670aa67f9ff5e91b2502ff971a128839347355b52a294f6b1bd67e75d53a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

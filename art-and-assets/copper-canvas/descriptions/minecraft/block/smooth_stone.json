@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/smooth_stone",
+  "name": "Smooth Stone",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A plain smooth stone block with no openings, fittings, or distinct parts; the single texture covers every face uniformly.",
+  "art_direction": {
+    "composition": "A quiet full-face field of smooth grey stone with soft, broad tonal blocks and no visible seams, border, or ornament. Keep it as an even repeating surface that reads as a clean cut stone block from every side.",
+    "palette": "Cool mid-grey with slightly lighter cloudy patches and a few muted darker specks, all kept low-contrast and neutral.",
+    "details": "Use broad chipped stone planes softened into a polished, smoothed finish, with only faint mineral grain and subtle patchy variation to prevent flatness. No mortar, cracks, edges, or face-specific markings should appear.",
+    "character": "Solid, calm, and utilitarian, like neatly dressed stone worn smooth by finishing rather than erosion.",
+    "surface_treatment": "Paint the block as an uninterrupted smooth stone material, with gentle clouded variation across the whole tile and no directional grain.",
+    "readability": "Keep the texture restrained and evenly lit so it tiles cleanly and stays legible as plain smooth stone at a glance."
+  },
+  "preserve": [
+    "A single 16x16 texture applied to all six faces.",
+    "No openings, fittings, seams, or separate top/bottom features.",
+    "A plain smooth stone identity with the same look on every face."
+  ],
+  "avoid": [
+    "Bricks, tiles, slabs, or carved block structure.",
+    "Heavy cracks, dramatic veining, or strong directional banding.",
+    "Any added ornament, border, or face-specific symbol."
+  ],
+  "faces": {
+    "minecraft:block/smooth_stone": {
+      "part": "entire block surface",
+      "direction": "A uniform smooth-stone face made of soft grey mineral planes, with faint cloudy patches and tiny specks spread evenly across the tile.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0df6f2d12e292a1bf17b6992efcddbad041111b4dce474fa370f5884db9caaf5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "558ad15b27fa327894baffa418ef68767f802921fc11bc1dc929dbf32d5aa67a",
+      "art_direction": "2928207eeafc1553c20be17e4be8748b0eca31a602d94e0ba83eec122d6c1074",
+      "preserve": "aef95ae6db30c6d80c853ae913c718c692a8d07df4eab33366e912f2a12709b8",
+      "avoid": "b8ba65e5135533d2474c5e510f4731b537ba893adfaf5a641edbd3361dfea98c",
+      "faces": "7945f1e4811ac649b8fd9f1414f0e6738267e4bdddde9a42bebb7d0feddf6639",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

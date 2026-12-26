@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:block/crusher_drive_socket",
+  "name": "Crusher Drive Socket",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "forged_iron"
+  ],
+  "identity": "A square crusher drive socket: a coppery outer collar framing a centered dark square drive opening, with the collar and opening aligned straight on and filling the block face. The sprite reads as a single mechanical socket plate rather than a full machine body.",
+  "art_direction": {
+    "composition": "A broad square metal frame surrounds a recessed central socket, with the outer edge carried as a heavier border and the inner opening kept crisp and centered. Keep the silhouette rigid and blocky, with the frame thickness and square aperture as the main read.",
+    "palette": "Warm salmon copper for the frame, muted pale alloy for tiny edge accents, and a deep charcoal-green recess in the socket. Use restrained verdigris and dark seam shading to separate the layers without making it look ornate.",
+    "details": "The face should show a beveled copper collar with darker corners, a thin inner rim, and a flat square void at center. Let the metal feel worn at the edges and slightly shadowed where the collar steps inward, but do not add extra fittings or ports.",
+    "character": "Sturdy, engineered, and a little weathered, like a workhorse coupling kept in a dusty frontier workshop. It should feel precise and functional rather than decorative.",
+    "readability": "Keep the central square opening unmistakable at a glance, with strong contrast between the rim and the recess.",
+    "surface_treatment": "Use chunky angular facets and small worn highlights on the copper, with darker sheltered shading in the inner frame."
+  },
+  "preserve": [
+    "Square socket centered in the texture.",
+    "Thick outer collar enclosing the opening on all sides.",
+    "No added holes, knobs, straps, or secondary openings.",
+    "Straight-on orthographic layout with the object filling the full sprite."
+  ],
+  "avoid": [
+    "Round forms or pipe-like geometry.",
+    "Heavy ornament, filigree, or visible machinery beyond the socket frame.",
+    "Perspective, lighting effects, background, or framing."
+  ],
+  "faces": {
+    "coppermine:block/crusher_drive_socket": {
+      "part": "east drive collar east; west drive collar west",
+      "direction": "The full drive socket face: a square copper collar around the centered drive opening, with the collar reading as the physical socket rim and the dark center as the intake void."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3fe366d2ab6a2ba533d3b48a3164a3a689118e998241a8e3f9f42906acb7ab04",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "7415a247e08eb9671e2ee6b36bbda78616d41fb7e01e8e92cec75148236eff82",
+      "identity": "ed44b94b30d2608068efa60b3910b60adc7daa6b212fa6ab5421d7f70fc1093b",
+      "art_direction": "3d43b3f9dafe6f787fc133a59600ee62dedfba307bc2cd58a4422a692c06af48",
+      "preserve": "293a021da3b5d1c449227d65b6af7c2ca4c4e945f33654df2380559766fe284a",
+      "avoid": "87e379fc601da20eb8613567aabd056e1c504b91f4f0e98eaac8c699b1590a52",
+      "faces": "436c098c885daecb19861a3f2b87754ee9b1cefc0e91c0d85868874c1048b0d0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

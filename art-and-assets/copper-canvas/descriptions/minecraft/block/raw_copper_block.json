@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/raw_copper_block",
+  "name": "Block of Raw Copper",
+  "family": "terrain.ore",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A solid mineral block of raw copper chunks packed tightly together, read as a single cube with no openings or fittings.",
+  "art_direction": {
+    "composition": "A dense, repeating surface of irregular copper clods and angular facets, arranged as a continuous ore-like crust that wraps cleanly across the cube.",
+    "palette": "Salmon copper, warm terracotta-brown shadows, muted peach highlights, and a few sparse turquoise verdigris flecks in seams.",
+    "details": "Paint the surface as lumpy raw copper masses with broken planes, small embedded seams, and occasional brighter crystal-like glints where edges catch light. Keep the overall block quiet and mineral, with no manmade geometry or repeated motif.",
+    "character": "Heavy, earthy, and freshly mined, like a rough copper vein exposed in stone.",
+    "finish": "Use chunky faceting and dark local shadows between clumps, but keep the block evenly lit and readable at a glance."
+  },
+  "preserve": [
+    "Single full cube silhouette.",
+    "Continuous raw-copper surface on all visible faces.",
+    "No openings, frames, straps, or other functional parts."
+  ],
+  "avoid": [
+    "Smooth polished metal surfaces.",
+    "Bricks, panels, or regular mechanical patterning.",
+    "Any added holes or inset details."
+  ],
+  "faces": {
+    "minecraft:block/raw_copper_block": {
+      "part": "whole block face",
+      "direction": "A tightly packed mosaic of raw copper lumps and broken mineral facets, mostly copper-brown with scattered peach highlights and a few dull green oxidation flecks between clods."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f54456ea9030c713a2a7fd385e3e1733f7b28c199f43ae2be46b7585517e5c52",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "bcce4d8c096a8fdb203da5f7e9ecf3973986d1c77063a77e2ede1e5e9824cc0b",
+      "art_direction": "59aebd4300ba3fafa45e2623b992b86aa102e7a885a55adaad3cab8a6afdd982",
+      "preserve": "cdabfe79bea833439675043a504dd598c4ea2afbc390c648cd41c3a4f4c49cb5",
+      "avoid": "7ebe24b709eda9b1da634de1fd0c38ee9b82fb6ff4c5dd6b7ee2771777117310",
+      "faces": "706b3540852a84d72ff1c511367a11c6e43a0e2b213f5157d1fb971f15f3f21a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

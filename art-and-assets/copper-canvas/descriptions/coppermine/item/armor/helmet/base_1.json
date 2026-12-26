@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/armor/helmet/base_1",
+  "name": "Base 1",
+  "family": "items.wearables",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A front-facing open helmet shell for a player wearable, with a rounded dome, a recessed face opening, and a lower jaw-guard rim that wraps around the cheeks and chin. The second texture is the same helmet structure as a metal overlay, with only the metal portions drawn.",
+  "art_direction": {
+    "composition": "Build the helmet as a compact rounded cap with a broad brow, a hollow dark face opening, and a thick lower wrap that gives it a sturdy militarised silhouette. Keep the metal overlay as separate highlights and structural plates that sit on top of the base shape without changing the helmet outline.",
+    "palette": "Warm honey-brown and tan for the shell, with darker brown seams and shadowed cavities; the overlay uses pale cool iron with bright worn edges and a few graphite-grey accents. Keep the contrast strong so the opening reads clearly at inventory size.",
+    "details": "The base sprite should show the helmet’s ring-like frame, brow mass, and cheek guards as blocky layered forms, with the central opening left empty and the lower interior darker. The metal sprite should show only the overlayed plate shapes and edge accents that trace the brow and upper face area, not a full helmet redraw.",
+    "character": "A practical frontier helm with a hand-built, clockwork-era feel: sturdy, slightly rough, and reinforced rather than ornate. It should read as protective gear first, with a handmade mechanical elegance rather than fantasy decoration.",
+    "surface_treatment": "Use chunky faceted shading and dark overlap lines at the rim, with a few lighter worn planes on the highest points.",
+    "readability": "Keep the opening, brow, and side guards distinct at small scale, so the helmet’s front-facing silhouette is instantly recognisable."
+  },
+  "preserve": [
+    "Front-facing wearable helmet silhouette.",
+    "Central face opening left open and dark.",
+    "Lower rim/cheek guard wraps around the bottom sides.",
+    "Overlay texture only adds metal detailing, not new parts or openings."
+  ],
+  "avoid": [
+    "Adding horns, plumes, visors, straps, or any extra fittings not shown.",
+    "Turning the opening into a filled faceplate or window.",
+    "Extending the overlay beyond the helmet’s existing structural areas."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/base_1": {
+      "part": "Main helmet body, including the rounded crown, brow mass, cheek guards, and lower rim.",
+      "direction": "Front view: paint the crown as a warm brown cap with a lighter top plane, a dark recessed face opening in the center, and blocky side guards that curve down around the cheeks. Use darker seams and shadow shapes to separate the layered metal-and-wood-like construction, keeping the inner cavity empty."
+    },
+    "coppermine:item/armor/helmet/base_1_metal": {
+      "part": "Metal reinforcement overlay on the helmet body, especially the brow and upper frame accents.",
+      "direction": "Front view: paint only the bright pale metal plates and highlights that sit over the helmet’s structure, with crisp small facets and worn silver edges. Leave open space where no overlay exists, so it reads as a separate metallic layer rather than a full recolor."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb550747f1f9800300ac20a7be2169a24fb946d693a4319ad1f40c0cfb01d949",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "6fda6b92810a5ab7cb2068467ed951bc9e7b40cdd2f51db96c341d2675960049",
+      "art_direction": "1007d93aab7fdc68e39d4a16439a6486b69167c907bece10258dd9a04f0414da",
+      "preserve": "7f91fccc324fe1cfeb292a63aac121502b05750f17585892702fbe01d7405632",
+      "avoid": "fbc36fa7a073bbeeda455f54653d78b8371469292166830fe910c70fd608c82b",
+      "faces": "3b440e823d6f1a0524f3585918fb5137e1d833a02ac3c853c07f327de03907fd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/hoglin/zoglin",
+  "name": "Zoglin",
+  "family": "creatures.monsters",
+  "materials": [
+    "skin",
+    "bone"
+  ],
+  "identity": "Zoglin, a squat boar-like monster skin with a broad head, boxy torso, four legs, two ears and two pale horns. The texture keeps the creature’s head front and side placement, the ears flaring from the head, the horns rising beside the muzzle, and the legs mapped in the standard hind/front arrangement.",
+  "art_direction": {
+    "composition": "Unfolded monster skin with bold pink-red hide planes, dark muzzle and leg hollows, and pale horn pieces separated cleanly across the atlas. The forms are chunky and readable, with heavy contouring, a few blocky shadow masses, and scattered greenish sore-like patches on the hide.",
+    "palette": "Warm salmon and rose hide, deeper maroon shading in folds, near-black accents in the nostrils and underbelly, and chalky grey-white horns with cool highlights.",
+    "details": "Give the hide a bristly, irritated flesh quality rather than smooth polish, with subtle mottling and small dark seams where the form turns. Keep the horns blunt and heavy, the ears short and fleshy, and the overall expression harsh and weathered, like a corrupted boar.",
+    "character": "A feral, corrupted boar-creature with a thick neck, tense stance, and a grim, diseased look.",
+    "shading": "Use two or three strong shadow blocks to define the underside, cheek turns, and leg recesses, leaving the broad back and flank planes mostly open.",
+    "markings": "Keep the irregular green patching as sparse streaks and spots on the body and legs, not as a repeating pattern."
+  },
+  "preserve": [
+    "Broad boar-like silhouette with a large head, stout body, four legs, two ears, and two pale horns.",
+    "Front head placement with muzzle, ears and horns staying in the original positions.",
+    "Distinct separate leg mapping, including the lighter-marked right hind leg area.",
+    "No extra openings, limbs, armor, or ornamental parts."
+  ],
+  "avoid": [
+    "Adding tusks, saddle gear, straps, or any new facial hardware.",
+    "Making the horns branching, curved into spirals, or changed into metal.",
+    "Turning the hide into clean fur, wool, or smooth pig skin."
+  ],
+  "faces": {
+    "minecraft:entity/hoglin/zoglin": {
+      "part": "body",
+      "direction": "The body paint is a broad pink-red hide mass with a darker lower band, soft mottling, and a few greenish sore streaks crossing the torso panels. The sides and underside are shaded with heavy dark folds, while the back and flank stay warmer and flatter. By part: body: The body is the main torso, painted as thick corrupted hide in salmon-red with darker underside folds and a few faint green patches; right ear: The right ear is a small fleshy ear flap, pink-red and creased, with a blunt boar-ear silhouette; head: The head is the broad boar skull and snout, heavy and blocky, with dark muzzle shading and a fierce, weathered expression; left ear: The left ear is the matching fleshy ear flap, short and folded, shaded darker in the inner crease; left horn: The left horn is a blunt pale horn made of bone-like material, chalky grey-white with cool shading; right horn: The right horn is the matching pale horn, blunt and solid, with the same bone-like finish; left front leg: The left front leg is a thick supporting foreleg, fleshy red with a dark hoof and shadowed inner edge; right front leg: The right front leg is the other foreleg, similarly stout and planted, with deeper shade around the lower limb; left hind leg: The left hind leg is a rear support leg, compact and muscular, painted in the same red hide with darker lower shading; right hind leg: The right hind leg is the other rear leg, darker and more contrasted, with pale scar-like markings and a shadowed hoof area.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "57edfab91a81b4b154f710d548605d8a76a8a8e49c113de6f0f0adad792120d9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "66ca4de76675fd47e5d6d1b26162018f214676ab488407243e20e9ff98bef130",
+      "identity": "f051d93a631fa7a2801c92b229055b5d0f5dc294bd9852fd03c8d1ef01baf107",
+      "art_direction": "28647aea60e1ea542f309dd844ddaad879cccff7e423c4c55432187989db5150",
+      "preserve": "b553509f0f878918e951e7470570aceae5988445c96b157741616beed1632fd8",
+      "avoid": "0eff2b9567db767ffed86f4757a143899b1951c06cddb1e6e6f21ab3f0b519b3",
+      "faces": "a2c3740709cef77c41b5cd915e25d484e00bd8a40c63d006c82d9d1df9491a64",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

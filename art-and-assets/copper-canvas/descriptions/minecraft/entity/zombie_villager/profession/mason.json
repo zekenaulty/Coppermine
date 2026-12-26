@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/mason",
+  "name": "Mason",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "skin"
+  ],
+  "identity": "Mason villager profession layer for a zombie villager, showing only the overlaid sleeves and robe pieces on the unfolded skin. The robe covers the torso and lower body rectangles, while the arms are separate narrow arm strips with the outfit continuing cleanly across them.",
+  "art_direction": {
+    "composition": "A heavy mason’s robe in blocky, workmanlike panels with broad dark masses and a few lighter worn areas on the sleeves. Keep the silhouette plain and practical, with the layer reading as a profession garment rather than decorative clothing.",
+    "palette": "Charcoal, soot brown, and very dark grey cloth over muted ash-grey and tan sleeve highlights. Use restrained, low-contrast shading with small worn edges and a few pale neutral accents.",
+    "details": "The robe should feel thick and utilitarian, like coarse work cloth with simple folds and minimal ornament. The arm pieces are lighter and more scuffed, suggesting sleeves worn by a stonemason at work.",
+    "character": "Gruff, practical, and weathered, with the profession layer looking sturdy enough for quarry dust and masonry work.",
+    "cloth_treatment": "Paint the robe as dense dark fabric with flat, angular folds and a few worn highlights rather than visible seams or patterns.",
+    "arm_sleeves": "Keep the arm strips lighter than the robe, with uneven pale wear on the outer surfaces and darker shadowing where the sleeves turn inward."
+  },
+  "preserve": [
+    "This is the zombie villager mason profession overlay, not the base body.",
+    "The robe occupies the torso and leg clothing regions; the arms are separate narrow rectangles.",
+    "No added hat, tools, apron, belt, or extra badges.",
+    "Leave all non-painted pixels empty; only the layer's own pieces are shown."
+  ],
+  "avoid": [
+    "Visible repeating motifs or decorative trim.",
+    "Any new openings, pockets, straps, or fittings.",
+    "Bright colors or clean ceremonial tailoring."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/mason": {
+      "part": "left arm + right arm",
+      "direction": "Two narrow sleeve strips with mostly muted tan-grey cloth, each broken by a few darker blocks and small pale worn spots. The shapes are simple and workmanlike, with no extra gear or hand detail beyond the sleeve coverage. By part: left arm + right arm: The sleeves on both arms, painted as muted workcloth with light wear and dark creases; robe: The mason's robe layer over the torso and legs, rendered as heavy dark professional clothing with simple shading.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source sprite is extremely sparse and mostly transparent, so small pixel clusters may only indicate the robe's rough placement rather than detailed ornament."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "39c6e59c7f805b8350b26b29b8c0e2faf43b88937b6e44e84f82a9ef70270ea9",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "e91bb53e25fb4ff318d036ea9a728c8fb7d7f4aac5159de4f3d63e90819c2357",
+      "identity": "cf0db451432c413d8ee680d20c2a43b690cb19fb28be9fc10b962a69428501b6",
+      "art_direction": "20f8b12cfbccdbf1a2197da44c33d011d003a484a917cea1e7e3aa8f6f2b0636",
+      "preserve": "7058313a0184d69abf7209718f1008579a36cc77fed47c1df9a7c478499b64cf",
+      "avoid": "d393cba0e81cd830e1ac32148b4c05f1ab6ef0be307a34f27d29cfecd46d3fd8",
+      "faces": "c3fd1cced16ee2d94543c8dcb659aeaba9d7921cf14f67a661eceb07e052c3d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5b85d1b1990a2f0cea28270061eb18c7f885317ee58a46b053f035ba8b5e10e9"
+    }
+  }
+}

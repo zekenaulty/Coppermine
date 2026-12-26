@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/chest/trapped",
+  "name": "Trapped",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "redstone"
+  ],
+  "identity": "A trapped chest, shown as a two-block wooden storage chest with a central iron lock and the familiar front latch layout. The upper lid and lower body are separate painted sections, and the lock sits on the front center where players read the trapped chest state.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy honey-oak chest with dark inset seams and a compact iron lock plate at the front center. Keep the top lid, lower body, and latch arrangement exactly where the model places them, with the trapped version feeling slightly more severe and mechanical than a normal chest.",
+    "palette": "Warm honey-brown boards, deep brown shadow joints, and a cool grey iron lock with a tiny redstone accent for the trap detail. Use muted amber highlights on worn edges and keep the overall value range grounded and readable.",
+    "details": "The lid reads as a broad wooden cap with a darker front edge and a clean split between upper and lower halves. The body is paneled timber with a central dark opening around the lock area, while the iron hardware stays small, centered, and crisp.",
+    "character": "A secure frontier cache with a covert mechanism, built like practical timber equipment rather than ornate furniture. It should feel solid, hand-made, and a little wary, as if it might spring a redstone surprise.",
+    "finish": "Give the wood hand-planed facets and slightly uneven grain, with careful inked seams and restrained contact shadows.",
+    "trap_detail": "Let the trapped aspect show only as a subtle redstone-tinted cue in the lock area, not as extra ornaments or added fittings."
+  },
+  "preserve": [
+    "Two-block chest silhouette with a separate lid and lower body.",
+    "Central front lock position and the chest opening layout.",
+    "The trapped chest must remain a chest, not a barrel or cabinet.",
+    "No extra ports, hinges, handles, or markings beyond the original lock and chest fittings."
+  ],
+  "avoid": [
+    "Adding new openings or side hardware.",
+    "Turning the lock into a large padlock or ornate emblem.",
+    "Metal straps wrapping the chest like a crate."
+  ],
+  "faces": {
+    "minecraft:entity/chest/trapped": {
+      "part": "lid and upper front band",
+      "direction": "A broad honey-oak lid with darker edge shading, a narrow front seam, and the trap-layer wood continuing across the upper chest faces with the lock area kept centered below. By part: lid: The lid is the chest’s upper body part, painted as a sturdy honey-oak cap with darker seams and worn front edges; lock: The lock is the trapped chest’s iron fastening, a small cool grey metal piece with a redstone-tinted warning cue; bottom: The bottom is the lower chest body, a timber storage section with paneled boards and darker recessed joints."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "01af98d25520ebc318745cc74d5f230af8051fdbd039e82bfaf0095dd1b54913",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "cf46bbc8eab58abbfc59fef8a43bd5611b29c7595576eb0ff2e8feffad5329ff",
+      "identity": "3ab487d22f17b6837dc9f3a84c8b4d9c51e8bac6fb0dacac142da73f0ce5c790",
+      "art_direction": "b601da10011e05230696b153024cfd285a8cd8a106b9619641b2d24623340be3",
+      "preserve": "800041bf46af060c671f028b426fa5cee41db6858b60fdc3e8a29aff886a318a",
+      "avoid": "7b44fe6b585854f45967d01fafe4742eacbe1a082059b281808addf9f370c05a",
+      "faces": "e547365c69eb0a856a5499545aaca43a1e3bc87d4f035ec4928de2c9a937a2f7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

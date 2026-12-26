@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/profession/cleric",
+  "name": "Cleric",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "A villager cleric profession layer: a dark hooded hat and a matching robe overlay worn over the base villager skin.",
+  "art_direction": {
+    "composition": "Keep the layer flat and front-on, with the hat and robe painted as separate garment pieces that wrap the villager model cleanly. Use simple blocky folds and hem shapes, leaving the rest of the skin empty because this texture is only the profession layer.",
+    "palette": "Deep plum, muted berry brown, and warm tan-brown accents, with soft near-black shadow blocks in the folds and seams. Keep the overall finish matte and understated, with only small lighter worn edges.",
+    "details": "The hat should read as a compact clerical cap with a darker crown and a slightly lighter brim or trim where the model’s edges turn. The robe should be a long, modest outer garment with vertical shading, squared hems, and a few dark pattern blocks that suggest stitched panels rather than ornament.",
+    "character": "Quiet, austere, and ceremonial, like a practical monastic vestment suited to a village priest or alchemist.",
+    "surface": "Paint the folds as broad angular shadow shapes, not tiny wrinkles, so the garment stays readable at game distance.",
+    "finish": "Keep the layer crisp and legible, with gentle hand-painted variation but no glitter, embroidery, or bright insignia."
+  },
+  "preserve": [
+    "A separate hat piece and a separate robe piece are both present.",
+    "This is a profession layer over the villager base, so the base body is not painted here.",
+    "The robe stays long and centered on the torso and legs, while the hat stays on the head area."
+  ],
+  "avoid": [
+    "Do not add new openings, straps, buttons, pouches, or jewelry.",
+    "Do not turn the garment into a full body texture or paint the hidden base skin.",
+    "Do not introduce symbols, crosses, or extra heraldic marks not implied by the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/cleric": {
+      "part": "hat",
+      "direction": "A small hood-like cleric cap with dark plum and brown panels, showing a simple wrapped crown and a modest lighter band where the edge turns. By part: hat: A cleric head covering with a compact hooded silhouette in deep plum and brown, slightly lighter on edges and seams; robe: A long robe overlay with dark panel shading and a restrained, monastic look, leaving all non-garment pixels empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very minimal and much of the canvas is empty because it is a layer texture; the exact fold placement is intentionally sparse.",
+    "Some low-contrast patches may be intended as shading rather than separate trim elements."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "893cb35636e044ee4f82a5b566427453c397b8f322de2652bf65487f58c13884",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "58d43e9a29d625caa1699ade3bae1b6077f29d3d1a0fb8908cf1437140cd9185",
+      "art_direction": "793a22e3c97eacecbffdedf0155dd391134bf930b612b85eb8e9440fd570c83c",
+      "preserve": "60d382179c77e375d42446cfac1bac060371655a9f3408c1b6e10516795b4929",
+      "avoid": "68b05486e72ff03a247badb5276cc0b6492b6075e5c24151c2ca3dcdb636a937",
+      "faces": "df0e10fc44ab7c98c7ab262eec3ce6b4e0b10da1b62dfb293d1248771ee2db8a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0c9c7dcf5e0b4bb45134dfeb6ed3dc473602153df0846bd9d50505c90395e03a"
+    }
+  }
+}

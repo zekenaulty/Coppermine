@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/chain_signal_box",
+  "name": "Chain Signal Box",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "brass",
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "A compact square signal box with a dark metal body, a central vertical inset panel, and a capped top and bottom band. The face reads as a heavy mechanical module with a narrow central opening or display recess and thicker framed edges.",
+  "art_direction": {
+    "composition": "Blocky front-on machine face with a broad dark shell, brighter edge trim, and a centered inset strip that breaks the symmetry. Keep the mass flat and engineered, with the frame and cap bands clearly separating the body from the middle panel.",
+    "palette": "Cool graphite and grey-blue metal with pale alloy highlights, a muted brass-gold inset, and small coppery warmth at the corners. Shadows stay compact and angular, with brighter wear on edges and restrained color overall.",
+    "details": "The outer body should feel like rolled or plated iron with crisp chamfers, while the central vertical element is a lighter framed recess or indicator strip. Use small warm corner accents and a few polished contact edges to suggest a maintained signal device.",
+    "character": "Tough, utilitarian, and precise, like a workshop control block meant to be read at a glance. It should feel slightly worn by use but still carefully assembled and mechanically dependable.",
+    "surface_handling": "Paint the large side planes as mostly quiet dark metal, reserving stronger contrast for the border, top cap, bottom cap, and the central inset.",
+    "readability": "Keep the central recessed strip unmistakable and vertically aligned so the object remains recognisable even at small scale."
+  },
+  "preserve": [
+    "Square compact silhouette with a dark framed outer body",
+    "Central vertical inset panel/recess in the middle",
+    "Thicker top band and bottom band spanning the full width",
+    "Small warm corner accents at the top corners",
+    "No extra openings, pipes, handles, or protrusions beyond the shown structure"
+  ],
+  "avoid": [
+    "Round casing shapes",
+    "Extra dials, levers, vents, or bolts not present in the sprite",
+    "Glass panes or exposed fire",
+    "A fully symmetrical blank face that loses the central inset"
+  ],
+  "faces": {
+    "create:block/chain_signal_box": {
+      "part": "front-facing sprite of the box body",
+      "direction": "centered square face with the broad outer frame, the top and bottom cap bands, and the narrow middle inset"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central inset should be read as a windowed indicator, a panel, or a shallow socket; keep it visually recessed either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7d12ba52403b69f7e38d018aacf849ddd4a12b84c3ebab376b55279083cfea18",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "95849222309dba2d52bb6a60679c75dcb746e789319dfcfb9a57f353b459d4a9",
+      "identity": "774c0bc81cb35f4d50b22d4acc9232a15bb50e1489e148f411d00300ed626e45",
+      "art_direction": "3c0e046efa997154a678ecbdc3b082e3ecbb55cd142b69cf358370058e5e5248",
+      "preserve": "9d19b049fe1bf9b09d42fc52fdbba59abc24911271bcd30c527529194616171f",
+      "avoid": "a7f0f239e8d87743496adf2f54995a159ff99482d041c1d0e222d0a460671621",
+      "faces": "17e099d2495d18c04dfb32d7492e16c53ed24938889a87bbf685835ad9366e03",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0914f8de7c02721381e4b4c0ea5b81fe9b44115b867ebbec393d28e3bacc3a68"
+    }
+  }
+}

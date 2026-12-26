@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/disc_fragment_5",
+  "name": "Disc Fragment",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "copper"
+  ],
+  "identity": "A small shattered disc fragment, shown as a single irregular shard with a broad notched top, a tapering lower point, and a tiny side spur. It reads as a broken piece of a round item rather than a complete disc.",
+  "art_direction": {
+    "composition": "Paint it as a compact broken token with faceted metal planes and one bright central mass, keeping the jagged silhouette and the asymmetrical notch-and-point layout. The fragment should feel chunky and collectible, with a slightly thicker upper body and a narrow tail.",
+    "palette": "Dark charcoal and cool iron grey with a muted copper-teal accent in the lower-right mass, lit by small pale highlights. Use deep shadow in the left and lower recesses and a restrained midtone overall, with the brightest area concentrated near the center.",
+    "details": "The sprite should stay mostly hard-edged and angular, with uneven chips along the outer contour and no decorative markings or symbols. Keep the interior read simple: a few stepped planes, one central brighter patch, and a darker base shadow that anchors the shard.",
+    "character": "Broken, relic-like, and slightly industrial, as if torn from a machine-age artifact. It should feel weighty despite its small size, with crisp fractured edges and a subtle salvaged gleam.",
+    "finish": "Use a matte metal finish with selective polish on the raised faces and worn corners.",
+    "silhouette": "Preserve the asymmetric broken disc shape and the small pointed underside so the item remains immediately recognisable."
+  },
+  "preserve": [
+    "Single 16x16 inventory icon for one fragment.",
+    "Irregular broken shard silhouette with a broader top, narrower lower point, and a small left-side projection.",
+    "No added holes, symbols, or functional parts."
+  ],
+  "avoid": [
+    "Circular complete-disc appearance.",
+    "Glowing effects or strong emissive treatment.",
+    "Text, insignia, or extra ornamentation."
+  ],
+  "faces": {
+    "minecraft:item/disc_fragment_5": {
+      "part": "main shard",
+      "direction": "A jagged metal fragment with a blocky dark left shoulder, a brighter grey central wedge, and a teal-tinged lower-right facet. The lower edge falls into a small pointed tail, and the whole piece is rimmed by chipped black shadow shapes."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89aeafc4dc9966c7acbb6bfe1a136a94d7417832d76f7aceeb2aa0c1aee63aaa",
+    "suggested_materials": [
+      "dark alloy"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "19dfc5fdc3e0eab20338fc0067cbd38f3ca2ea704ed2a1b308d77f69ae4ab08e",
+      "identity": "361c75fcb525eb6cfda5c7be1bd8c795a13a905a4d3da81b3e9bc0249e8db43e",
+      "art_direction": "6be6d2e1ecb91d77da2bcf2542a69df41666607fa712b4988329ecd147d96cc1",
+      "preserve": "6d3ca51f19d5af401f3dad98196987709a74fc4e8733e939b44912b837c9e79b",
+      "avoid": "682bef6dd63317c1aad3d302036aad4a68facf4b0bbda7a10676e1b35994f394",
+      "faces": "5b65476748dc1c3f32aed53f0b570bef0e8cde37c1aef39523e674b4114f2f35",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

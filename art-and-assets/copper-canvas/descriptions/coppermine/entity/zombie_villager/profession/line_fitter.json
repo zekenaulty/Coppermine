@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:entity/zombie_villager/profession/line_fitter",
+  "name": "Line Fitter",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "wool"
+  ],
+  "identity": "A zombie villager profession layer for the Line Fitter, showing only a long robe worn over the base body. It is a simple front-facing garment silhouette with the robe hanging straight and staying clear of any extra gear or openings.",
+  "art_direction": {
+    "composition": "Paint a compact robe layer with mostly dark brown masses and a muted purple-brown shadow tone, broken by a few warmer tan highlights along edges and folds. Keep the shape minimal and blocky, with the robe’s volume read through flat comic-style shading rather than seams or ornament.",
+    "palette": "Deep umber, soot-brown, muted plum-brown, and small warm tan highlights.",
+    "details": "The robe should feel worn and practical, with heavy cloth-like planes and only a few angular fold shadows. Leave the rest of the skin layer empty and let the garment read as a profession overlay rather than a full outfit.",
+    "character": "Plain frontier workwear with a dim, utilitarian, clockwork-age feel; sturdy and unadorned, as if suited to a tradesperson in a soot-dark workshop.",
+    "shading": "Use two or three bold shadow shapes to imply the robe’s folds, with fine broken contour strokes at overlaps and cuffs.",
+    "finish": "Keep the garment matte and opaque, with no shine, embroidery, trim, or repeated pattern."
+  },
+  "preserve": [
+    "This texture is a layer over the zombie villager base skin, not a standalone body.",
+    "Only the robe is painted here; the rest of the layer must stay empty.",
+    "The robe occupies the creature’s torso and hangs straight in a simple front-and-back garment shape.",
+    "No new accessories, badges, tools, pockets, or openings may be added."
+  ],
+  "avoid": [
+    "Bright colors or decorative trim.",
+    "Complex clothing layers that suggest armor, straps, or buttons.",
+    "Any markings that look like text, symbols, or insignia."
+  ],
+  "faces": {
+    "coppermine:entity/zombie_villager/profession/line_fitter": {
+      "part": "robe",
+      "direction": "A plain robe layer wrapping the torso and hanging down in front and back, painted as dark brown cloth with muted plum-brown shadow panels and a few warm tan edge highlights. The texture shows only the robe pieces for the skin layout, with no other gear or body parts on this layer. By part: robe: A simple work robe or tunic layer, mostly dark brown with subdued shadowed folds and small tan worn edges, meant to sit over the zombie villager body as profession clothing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is extremely small and only clearly indicates a simple robe silhouette with dark brown and tan blocks; finer fold placement is not readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b320912e01b079d1431e627afe65f84dfccece68bd156152f0354f759704aefc",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "1fa47f8d117dced1165ab41aef5df4ad42c8e2e6f95d10a2089b2ad391a52e40",
+      "identity": "d44eab54929001c96b69a909f36548bb7e360569c88b43fa2b16def39cf5c6aa",
+      "art_direction": "226eda4d4c2bf58099e317ca593d10e7b4f06fad68b2fa952bc4f7a48816aa1d",
+      "preserve": "0663846fd028c070ca2c8b272272b1b3a6b77522ba17869fdf45d3c484639c6f",
+      "avoid": "c0395bdc055e135967b27c3af69a7f41dbf4b606a41a0b0d462fecc5aea2c33f",
+      "faces": "f650b089e7fcbebc534a7926fe72b8e4865b15d03d8611fa93924fedcb6e1d89",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7b8fe0f96ac90dd05d72a3dc31c4e97b50aa5883af59f8285783e5bd7835c932"
+    }
+  }
+}

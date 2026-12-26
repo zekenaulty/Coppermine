@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/echo_shard",
+  "name": "Echo Shard",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A jagged shard of resonant crystal, angled like a broken sliver with a stepped, tapering silhouette and no fittings or holes. It reads as a single inventory gem fragment with a thicker upper-left end and a pointed lower-right end.",
+  "art_direction": {
+    "composition": "Paint it as a faceted broken crystal piece built from chunky voxel facets, with uneven stepped edges and a compact diagonal mass. Keep the shape simple and isolated, so the silhouette does all the recognition.",
+    "palette": "Deep teal-blue body with brighter cyan glints on a few facet faces and near the upper-left mass, set against very dark blue-green shadows. Use crisp contrast but let the center stay rich and saturated rather than pale.",
+    "details": "Show blocky crystal planes that catch light on the top-left and along a few interior edges, with darker recesses between facets. The shard should feel dense and glassy, not translucent, and have no extra markings, metal, or framing.",
+    "character": "Ancient and arcane, like a memory-fragment cracked free from a larger resonant geode. Give it a sharp, clean break and a faintly luminous, precious feel without any glow spill.",
+    "shape_language": "Preserve the diagonal, broken-spear silhouette with small stair-step notches along both long edges.",
+    "surface_treatment": "Use a few angular highlight patches and broad shadow blocks, avoiding smooth gradients."
+  },
+  "preserve": [
+    "Single jagged shard silhouette.",
+    "Diagonal orientation from upper-left to lower-right.",
+    "Thicker clustered upper-left end and narrower pointed lower-right end.",
+    "No openings, sockets, hardware, or decorative markings."
+  ],
+  "avoid": [
+    "Round gem shaping.",
+    "Transparent glassy cutaway views.",
+    "Any frame, mount, or metal setting."
+  ],
+  "faces": {
+    "minecraft:item/echo_shard": {
+      "part": "whole shard",
+      "direction": "A compact diagonal crystal fragment made of stepped voxel facets, with a dark teal body and brighter cyan facet faces concentrated toward the thicker upper-left mass and a smaller glint near the lower-right taper. The sprite shows no opening or separate parts, only a single broken shard with hard angular edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "25217e2177acecec46698ceb473c591e2ec58c15137ff1272457af4e212e3d42",
+    "suggested_materials": [
+      "echo crystal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "1804ab176e6b3c2c44dece945606d3fd006457be5cd3215a09b298d498254f60",
+      "art_direction": "80dbd7bacee8fbedee3d9a825fb12fc019ebf13c36177cc9a6a9ce70ff60acd3",
+      "preserve": "397d9f85ac96a9aea49bd3faf2f5d10ca7eedacfa4b2ca9e8939bb14e6c1f610",
+      "avoid": "5755a6730cd716502396c931c63ab63e774f1de9e798e37ff574c65470bf1071",
+      "faces": "0a3b1f365407b433580acdbc26a3cdd6e90b343d0ecd9b1dc2ae1a24bdd59e5b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

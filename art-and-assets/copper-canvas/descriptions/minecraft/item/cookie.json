@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/cookie",
+  "name": "Cookie",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A single round baked cookie, seen as an inventory icon with a chunky bitten-crumb silhouette and scattered dark chips. It is front-on, centered, and reads as a flat edible disc with a few uneven edges and no extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a softly domed cookie with warm baked dough across most of the surface, slightly darker toasted edge bands, and irregular chocolate-chip-like spots embedded into the top. Keep the outline lumpy and hand-cut, with a few subtle broken crumbs along the rim.",
+    "palette": "Golden tan dough, deeper caramel-brown baking shadows, and dark cocoa chips with small mid-brown accents. Use gentle warm highlights and compact shadow shapes to keep it appetising and readable at icon size.",
+    "details": "Show a simple baked surface with a few scattered chip inclusions and a slightly darker underside/edge ring where the cookie has toasted more strongly. Leave the background transparent and avoid any plate, wrapper, or garnish.",
+    "character": "Friendly and homemade, with a crisp yet soft-baked look and a slightly irregular hand-shaped feel.",
+    "surface_reading": "Use a few bold chip shapes rather than many tiny specks, so the cookie remains legible when small.",
+    "lighting": "Keep the lighting even and front-facing, with only small local shadows under chips and around the rim."
+  },
+  "preserve": [
+    "Single round cookie silhouette with uneven, slightly lumpy edge.",
+    "Scattered dark chips across the top surface.",
+    "Transparent background and inventory-icon framing.",
+    "No added container, bite mark, or decoration beyond the cookie itself."
+  ],
+  "avoid": [
+    "A perfectly smooth circular biscuit shape.",
+    "Frosting, sprinkles, crumbs scattered outside the cookie, or a plate.",
+    "Large perspective tilt or heavy drop shadow."
+  ],
+  "faces": {
+    "minecraft:item/cookie": {
+      "part": "cookie icon",
+      "direction": "A round baked cookie with a tan dough body, darker toasted lower edge, and several dark chocolate-chip spots set into the top surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4605a14b2bc8f9df75903bf7bdf150c209ac4e8adc7ec813da75da3c26201b33",
+    "suggested_materials": [
+      "cocoa"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "2fafebe669a0da885010ecf83e85a41dff7589bf10d8de65563219456331b610",
+      "art_direction": "5e2ee4798ca009746e3c9e42cf785ceba82f45a1984d2234f2b911e7c22c0c4d",
+      "preserve": "78140cacbcee25f4978b5e7d04d13a2bdfcc993a03923a1d6ba698330ecfe11d",
+      "avoid": "e25f897474fa4ba1ecd11bee06044f91d81f3c129e9b91d61aad463c361f9f1a",
+      "faces": "df8cdf4a6fee912d2e085c43f8be73c46b350835a2d3333ccda0f7f25f4ba9b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

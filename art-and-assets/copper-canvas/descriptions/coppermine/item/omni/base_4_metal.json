@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/omni/base_4_metal",
+  "name": "Base 4 Metal",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small item icon for a simple metal base component, shown as two separate pale metal cross-shaped pieces on a transparent field. The two pieces are spaced apart diagonally, with no other parts, openings, markings, or attachments.",
+  "art_direction": {
+    "composition": "Keep the icon minimal and airy, with only the two discrete metal pieces and lots of empty transparent space around them. Paint them as compact, angular little castings with crisp edges and a restrained hand-finished look.",
+    "palette": "Use pale grey metal with slightly different light-and-shadow notes between the two pieces, leaning toward cool alloy tones with a faint warm cast in the highlights. Keep the background fully transparent and let the metal read cleanly at small size.",
+    "details": "Each piece is a tiny plus-like metal form made of square and diagonal facets, with one brighter face and one softer shadow face. The sprite should feel like a cataloged hardware part rather than a mechanism, with no glass, fire, or opening present.",
+    "character": "Plain, utilitarian, and neatly machined, like a frontier workshop fitting stored in a parts tray. The shapes should feel sturdy but unremarkable, with a clean inventory-icon silhouette.",
+    "spacing": "Preserve the diagonal separation between the two metal pieces, with the upper-left one larger and the lower-right one smaller.",
+    "silhouette": "Keep each piece compact and cross-shaped, with squared ends and no extra protrusions beyond the observed form."
+  },
+  "preserve": [
+    "Two separate metal pieces.",
+    "Upper-left piece larger than the lower-right piece.",
+    "Transparent empty space between and around the pieces.",
+    "No added hardware, sockets, handles, or text."
+  ],
+  "avoid": [
+    "Any background color or frame.",
+    "A single merged object.",
+    "Extra rivets, bolts, holes, or seams not shown.",
+    "Perspective, scene, shadow cast onto a surface, or ornament."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_4_metal": {
+      "part": "upper-left metal piece",
+      "direction": "front-on inventory view; the top-left cross-shaped casting with a bright upper stroke and a softer grey lower stroke"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the sprite is intended as a generic base part or a specific craft component; treat it as a simple metal inventory ingredient."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf51c3936b71036137f1e8d1e9456c9f156944667257a58a3712adffa0fc70bb",
+    "suggested_materials": [
+      "copper alloy"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "5a47e95ea28cda217751adf6f07a3ac9a05e38c6414fdc90568b44c20975e200",
+      "art_direction": "d83a353b10d5c2c7805810ce0cf7fe095be62cdbeb3a0be055a051fb35257fa4",
+      "preserve": "f3cd4afa968252eb019b40f8d5563f7c6fcc2be881f6525bba2b2875621101e4",
+      "avoid": "9245363058ff2107f0d3ce767c8c633083a3fd52f5d1912256a2b98874ebba94",
+      "faces": "23154152f23c7e51be281e74e16476217a650769672c5f3296030716e959ded6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d1137d2b3bc6fb3228cb93bd897f039f1bc35d67dc5f0e81bc860411ab32cdb3"
+    }
+  }
+}

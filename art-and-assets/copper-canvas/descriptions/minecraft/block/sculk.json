@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/sculk",
+  "name": "Sculk",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "Sculk block, a full cube with the same texture wrapped across every face and no openings, fittings or separate parts.",
+  "art_direction": {
+    "composition": "A deep near-black base with scattered cyan-blue spectral flecks and a few larger glowing patches, kept sparse and irregular so the cube reads as a living mineral surface rather than a repeating pattern.",
+    "palette": "Blue-green luminescence floating in a very dark charcoal ground, with muted teal and icy cyan accents and almost no warm colour.",
+    "details": "Paint the surface as a quiet, dark matrix broken by small luminous cells, with soft-edged glow islands and a few angular darker seams to keep the cube readable. Let the brightest flecks cluster unevenly and leave broad areas of near-black rest between them, preserving the block's eerie, organic stillness.",
+    "character": "Alien, fungal, and faintly electrical, like a night mineral that stores light in scattered pulses rather than a solid vein.",
+    "surface_rhythm": "Keep the pattern irregular and non-repeating, with tiny bright squares and rectangles drifting across the face instead of a tiled motif.",
+    "glow_treatment": "The cyan accents should feel embedded in the block, not painted on top, with subtle softening around the brightest spots."
+  },
+  "preserve": [
+    "Single full cube texture applied uniformly to all six faces.",
+    "Dark sculk body with sparse cyan luminescent flecks and patches.",
+    "No visible openings, seams, hardware, or carved elements."
+  ],
+  "avoid": [
+    "Dense repeated patterning.",
+    "Literal stars, eyes, or mechanical circuitry.",
+    "Bright neon saturation that overwhelms the dark base."
+  ],
+  "faces": {
+    "minecraft:block/sculk": {
+      "part": "full cube face",
+      "direction": "A dark charcoal mineral field with scattered cyan-blue glowing flecks, small irregular patches, and a few dim teal smudges spread across the square; no openings or separate features are shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "999cb69962508d8892de8437551271dc4e419f78b9ae445525e33aa5344c8728",
+    "suggested_materials": [
+      "biolume"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "ae53383477a3af7cb7f80f1f7a0fce721b8223cafd991dcebefc077316a9bd1c",
+      "art_direction": "ea281a7270ee7241153735ade3eb50718a039d035b0c2dabe2aeda7ac3cd738a",
+      "preserve": "ea7f3f2a179311aa0c2db112fe0c52acbc8264c45dbedfc9d49b7da10b632c8c",
+      "avoid": "83985dcc90ac3bee90b98f42f50fd0484082ee5118d4eb8755cf67f94aa7d5b1",
+      "faces": "be5dfea98a9c5495a9c8689d8c4b02376ad507cee6a9e9b4821a734a1a754958",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

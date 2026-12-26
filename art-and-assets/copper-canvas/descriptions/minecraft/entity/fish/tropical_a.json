@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/fish/tropical_a",
+  "name": "Tropical A",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin"
+  ],
+  "identity": "A small tropical fish skin with a compact oval body, a pointed tail on one end, a narrow top fin, and two tiny side fins set low on the body. The silhouette reads as a simple side-view fish with no mouth opening or special markings beyond the fin layout.",
+  "art_direction": {
+    "composition": "Paint it as a neat little fish with a pale, silvery body and slightly darker grey fins, keeping the body broad and simple and the tail and fins crisp against the empty background. Use soft hand-painted shading to suggest a rounded belly and a subtle darker back band without adding stripes or spots.",
+    "palette": "Cool grey and off-white overall, with a brighter pale belly and lighter fin edges, all under even aquarium-like lighting.",
+    "details": "Keep the body smooth and minimal, with the tail tapering to a blunt point and the fins reading as flat, small triangles and tabs. The fish should feel clean, calm, and modestly reflective rather than patterned or ornate.",
+    "character": "A plain, nimble little reef fish with a quiet metallic sheen and a soft, watchful shape.",
+    "shading": "Use one or two gentle shadow masses to round the body, and keep the fin forms readable with only slight tonal shifts.",
+    "edge_treatment": "Let the tail and fin edges stay crisp and thin, while the body stays broader and more solid."
+  },
+  "preserve": [
+    "Small tropical fish silhouette.",
+    "Pointed tail at one end, narrow top fin, and two small side fins in their original positions.",
+    "Simple side-view orientation and compact body shape.",
+    "Clear separation between body and fins; no new openings or parts."
+  ],
+  "avoid": [
+    "Armor plates, scales with heavy patterning, or dramatic striping.",
+    "Mouths, gills, eyes, or other added facial details not evident in the sprite.",
+    "Long trailing fins or a thicker, cartoony body silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/fish/tropical_a": {
+      "part": "tail",
+      "direction": "A small rear tail section in flat grey, tapering from the body into a short pointed fin with almost no internal detail. By part: tail: The tail is a short, pointed rear fin section in grey, kept simple and solid so the fish stays compact; top fin: The top fin is a slim dorsal ridge in pale grey tones, thin and lightly shaded; body: The body is the main rounded fish mass, smooth and silvery with gentle tonal variation and no heavy patterning; left fin: The left fin is a small low side fin, a flat grey tab that barely breaks the outline; right fin: The right fin is the matching low side fin, equally small and plain to mirror the opposite side.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very minimal and low-detail, so the exact fin edge shapes are only loosely readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3b4f69fa7877d22f078ec40d8d11c3c0d801f0a6694539e4f2e6f205d2f397af",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "d1d5235f42ff53844612aa045e14c96e88a6d782ae06ac0612bb68a453030335",
+      "identity": "645d9f210e11c7f5229e97e3f777e5c7277bdffff3c93214b7f6521a20139233",
+      "art_direction": "110e59cc9c5148e66bfd6b7ff7232b6663212bdf437c169d0778dca9f841ed2f",
+      "preserve": "fb1062e5150113a9abdc0177ca59d798b69b06e6a8dd274e45d3467d787fe402",
+      "avoid": "f6f131444d3701aa429b15ca70b2027b8066808fd37804c9f7f0e9128cfc4c73",
+      "faces": "ee6c5b2d71ac3b34fec77f1c27d56125104f736902647dff88d098c1fc32ebf5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a01ff2c44d7f36ea6830cd55773bb12ffdfa58612ba975357b2adce32f7e83db"
+    }
+  }
+}

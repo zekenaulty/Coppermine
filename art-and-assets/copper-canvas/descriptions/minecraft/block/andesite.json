@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/andesite",
+  "name": "Andesite",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A full cubic block of andesite with no openings or fittings, meant to read as a plain stone building material from every side. Its silhouette is a simple solid cube with the same rough mineral field on all faces.",
+  "art_direction": {
+    "composition": "A quiet, evenly repeating rock surface built from broad chipped planes and scattered mineral flecks. Keep the texture dense but subdued, with no landmark forms and only slight variation from tile to tile.",
+    "palette": "Cool mid-grey with a few lighter grey and pale beige mineral patches, plus thin darker fractures for depth. Overall it should stay neutral, matte, and slightly stony rather than dramatic.",
+    "details": "Paint the surface as compact grey stone with irregular blocky chips, tiny specks, and a few soft-edged lighter patches. The form should feel solid and natural, with subtle shadowing tucked into the cracks and no directional motif.",
+    "character": "Plain, sturdy, and workmanlike, like a dependable quarry stone used in clockwork architecture.",
+    "tiling": "Design it to repeat cleanly on all sides, with variation that stays even and unobtrusive.",
+    "finish": "Use crisp but restrained ink lines and small facet shifts so the rock reads clearly at game scale without becoming busy."
+  },
+  "preserve": [
+    "A full cube block with the same stone texture on every face.",
+    "No openings, seams, hardware, or separate parts.",
+    "The surface must read as andesite: a cool grey stone with scattered lighter flecks and subtle fractures."
+  ],
+  "avoid": [
+    "Do not add bricks, joints, carved edges, or manufactured ornament.",
+    "Do not introduce strong color, large veins, moss, or any obvious directional pattern."
+  ],
+  "faces": {
+    "minecraft:block/andesite": {
+      "part": "uniform block face",
+      "direction": "A single continuous stone plane covering the whole face, made of broad grey chips, tiny specks, and a few pale mineral patches with soft dark fractures between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "98b4f8ab3a8c58c84eec2b04587c6ffe373137227fb94388adb9875f0650d798",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "0026cf88972302819375b0d7aff85c7222ea896b1a623bca646ef73a8ee57c56",
+      "art_direction": "2c3fca999d7c2beb4694bda5bb59630272f94c04a5dde6b0730a6c0b81ec6db2",
+      "preserve": "4bcebf4257438667dff7d09a64b188731330c93e1f4e185d46279ee533bbac30",
+      "avoid": "b94c8aa750807aef3b47c3fbd0470d3e32358dcaf8da406e504adb627bf3b823",
+      "faces": "9f5f3f149f3a512e9a4390c650de9b6c6d1d2561d3bf766b81d6e85d480911dc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

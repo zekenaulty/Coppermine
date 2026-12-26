@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/palettes/stone_types/polished/asurine_cut_polished",
+  "name": "Asurine Cut Polished",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A polished cut asurine block: a single solid cube with the same stone surface wrapped continuously across all six faces. It has no openings, hardware, or separate parts, and players read it as a clean cut-stone building block.",
+  "art_direction": {
+    "composition": "Keep it as a calm, repeating mineral surface with broad flat planes and softly varied chips, giving the block a dressed and polished feel rather than a rough natural break. Let the texture feel monolithic and understated, with subtle panel-like tonal shifts that still read as one continuous stone.",
+    "palette": "Cool blue-grey stone with muted slate and dusty cyan variation, slightly darker in recesses and a touch lighter on a few worn facets. Keep the contrast modest and the overall impression cool, quiet, and architectural.",
+    "details": "Use irregular but restrained stone patches and faint fracture-like seams to suggest cut and polished mineral faces, with only small edge highlights and no decorative motif. The sprite should stay evenly lit and strongly tileable, with the six faces feeling related but not identical.",
+    "character": "A disciplined, engineered stone with a faintly luminous cold cast, like a refined mineral block from a clockwork ruin. It should feel sturdy, precise, and a little austere.",
+    "surface_rhythm": "Break the face into large, faceted planes with a few smaller chips and tonal islands so it does not flatten into plain blue-grey.",
+    "edge_handling": "Let the outer border read crisply as a cut block, with slightly brighter worn edges and darker interior breaks."
+  },
+  "preserve": [
+    "Single full cube texture used on up, down, north, south, east, and west.",
+    "No openings, seams, fittings, hardware, labels, or inset components.",
+    "Maintain a solid cut-stone silhouette with a polished, dressed look."
+  ],
+  "avoid": [
+    "Avoid wood grain, metal shine, brick courses, visible carving, or ornamental patterns.",
+    "Avoid making any face look like a separate slab, panel, or icon."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/polished/asurine_cut_polished": {
+      "part": "full block surface",
+      "direction": "A seamless cut-stone face in cool blue-grey asurine, built from broad chipped planes and soft mineral patches with a few darker recesses and pale worn flecks.",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b13949f29c4a83987033a5e83ccfed4b4160e27728448974087dca24856355f2",
+    "suggested_materials": [
+      "asurine"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "c091abc7d3db80509887e5df7c6892ad74e7b62c9af5b4e12b1cdc2c6d91550c",
+      "art_direction": "a4a83ba6b70549291b32ff82414bb2a95223c4f54c86bcc9c1f3a90859f867e8",
+      "preserve": "a430ac231305c2290a5e8254e32fdcd389f66fd38ac756c17e07b0e3c27ed2da",
+      "avoid": "b6ef1d967bc73a57091b6edb0de8f61b669141393be66b61ec9c02f53572a8e1",
+      "faces": "aa97b44918a6dd329e84febc89223c1f9521a3b6ae7db89c11aae6f36613c8bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

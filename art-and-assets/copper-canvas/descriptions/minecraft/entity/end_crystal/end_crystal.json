@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/end_crystal/end_crystal",
+  "name": "End Crystal",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "iron",
+    "crystal"
+  ],
+  "identity": "An end crystal: a clear glass cube turning around a glowing pink rune cube, which sits over a slab of bedrock. The atlas lays out the glass cube's faces, the rune cube's faces and the bedrock slab's faces as separate regions.",
+  "art_direction": {
+    "composition": "Reimagine it as a refined clockwork arcane crystal: a pale glass core held by a compact iron mount, with crisp faceted crystal above and below. Keep the object centered, vertically stacked, and visibly hovering, with no added parts or openings.",
+    "palette": "Pale cool glass, a glowing magenta-pink core with deep red runes, and a bedrock base of rough dark grey and black stone with pale grey flecks.",
+    "details": "The lower mount should read as a dark, sturdy support with a compact square base and a narrow central stem rising into the glass body. The crystal body itself stays clear and gem-like, with angular reflections and a subtle inner glow; the top crystal cap is small, sharp, and centered.",
+    "character": "Delicate but engineered, like an enclosed power core suspended in a laboratory relic. It should feel precise, fragile, and mysterious rather than ornate.",
+    "readability": "Preserve the crystal’s unmistakable stacked silhouette: base below, clear central chamber, and faceted topper above.",
+    "surface_treatment": "Give the glass a few soft streaks and bright edge catches, while the metal remains matte and mechanically clean."
+  },
+  "preserve": [
+    "Floating crystal assembly with a centered vertical silhouette",
+    "Separate lower base, middle glass core, and upper crystal cap",
+    "Transparent central body and faceted crystal geometry",
+    "No extra openings, sockets, or attachments beyond the original structure"
+  ],
+  "avoid": [
+    "Heavy decorative framing",
+    "Any change to the object’s stacked proportions",
+    "Opaque filling of the central crystal chamber",
+    "Adding hoses, seams, or mechanical ports not present in the sprite"
+  ],
+  "faces": {
+    "minecraft:entity/end_crystal/end_crystal": {
+      "part": "base and stem regions",
+      "direction": "By part: glass: each face of the outer cube is a thin border of clear pale glass around an empty middle; core: each face of the inner cube is the glowing crystal, magenta-pink with one deep red rune; base: the slab under the crystal is bedrock, rough dark grey and black stone with pale grey flecks, the same stone as the game's bedrock block."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The lower black regions may be a base socket or shadowed support; treat them as the physical mount without adding new forms."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf0130f6b7417da8a963b6aa41ab7146df9c5b896b1d44b6d3de992d339165d2",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "688499a4d0aaaf1e7b3e7f6633a148e18143003f9de3007556bc1e00e305e5f2",
+      "identity": "185f9613c8cfa745734cee84e6408e49fe68c839bce0e2c56df32aa45d9daa80",
+      "art_direction": "538318ebf1334cdf4496fae5454a23262796b4dc7f82251202d321a9058162a4",
+      "preserve": "5b090cb1942c0a7649782e622e3aee8e2e44af8817676ac2cfb6e89c6de9548a",
+      "avoid": "f934a2d82035d8598f35118f2f26c6f1412bfe5687201023f9a1c7a75a7f4416",
+      "faces": "ce9d9827a5394004ebda6589994fd9938c1b00206d7dcd408cdb390ce3f9d1ab",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c01bb5b980e1a09e3c5138dcd3cbad47381bd1c03ba6d26811cb8a422f70fa7d"
+    }
+  }
+}

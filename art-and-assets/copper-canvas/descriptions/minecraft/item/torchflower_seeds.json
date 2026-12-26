@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/torchflower_seeds",
+  "name": "Torchflower Seeds",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "paper"
+  ],
+  "identity": "A small loose packet of torchflower seeds, shown as a single scattered cluster of seed heads and tiny attached husks in the inventory icon. It reads as one cut-out item with no container, no stem, and no extra parts beyond the seed cluster silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a compact, irregular cluster with a few upright seed spurs and a rounded spread at the base, keeping the silhouette open and airy against transparency. The forms should feel tiny and botanical, not like a full plant or a pile of soil.",
+    "palette": "Deep leaf green with muted yellow-gold seed bodies and a few olive shadows, accented by tiny darker notes in the overlaps. Keep the colours natural and slightly warm, with the bright transparent background left untouched.",
+    "details": "Use simple blocky seed shapes with a couple of narrow pointed leaves or husks emerging around them, and place the darker shading only where pieces overlap. The gold elements should be concentrated near the center and lower cluster, while the green parts frame and lift the shape.",
+    "character": "Fresh, lightly wild, and practical, like seeds saved from a garden harvest. The icon should feel crisp and readable at a glance, with a modest handmade botanical charm.",
+    "silhouette": "Preserve the small central cluster with a taller top sprig and side elements that make the item instantly read as seeds rather than a flower.",
+    "paint_handling": "Use graphic comic contour and a couple of bold shadow shapes, but keep the surfaces clean and simple because the item is tiny."
+  },
+  "preserve": [
+    "Single inventory icon on transparency.",
+    "Overall seed-cluster silhouette with a taller upper sprig and lower rounded grouping.",
+    "Green botanical forms with yellow-gold seed portions.",
+    "No container, handle, stem, or pot.",
+    "No text, border, or background elements."
+  ],
+  "avoid": [
+    "Do not turn it into a flower bloom or a full plant.",
+    "Do not add soil, a planter, or a pouch.",
+    "Do not over-detail the seeds into realistic grains."
+  ],
+  "faces": {
+    "minecraft:item/torchflower_seeds": {
+      "part": "seed cluster icon",
+      "direction": "A compact cut-out botanical cluster with a taller top sprig, side leaves or husks, and a rounded base of yellow-gold seed forms in green foliage shapes. The sprite shows no opening or fire, just the item silhouette on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c10d88bacd267463f1027a0be6a673948968cddceaf2dec2b072e71d0f5d9b86",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c37fe68fd06e3a4586cf0697449612e264a9dc28129dfd04efd972354dfb51f0",
+      "identity": "48979da3456d8c76331c27e8de63f080311f1a97832c95ac30264b2fbf661ce4",
+      "art_direction": "bb99484f0cd158af4181806acfc0ec20f2a272dcc94316224d44f818930edb9e",
+      "preserve": "d6fdfafaf20666cabafa9f720606a4cf1db2b8caa05804d3102554632d9ff479",
+      "avoid": "eea8e25b0f249810cbf3e918a88827d099eaf79163b956f273e66b2e759cbe9e",
+      "faces": "72a4fab3b011fba92482666b987f27951a8695804baf22bf6325878275936e59",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

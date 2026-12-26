@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/chainmail_chestplate",
+  "name": "Chainmail Chestplate",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A front-facing chainmail chestplate inventory icon, shaped like a sleeveless torso cuirass with broad shoulders, a shallow neck opening at the top center, and a tapered lower hem. The linked mail covers the whole piece, while the central chest and lower torso form the main silhouette the player reads at a glance.",
+  "art_direction": {
+    "composition": "Paint it as a compact, symmetrical metal vest with the ring mesh forming the full body and the darker frame-like edges defining the shoulders, sides, and hem. Keep the silhouette chunky and readable, with the upper cutout and lower taper exactly where the original shows them.",
+    "palette": "Cool grey iron with bright silver highlights on exposed links and deeper graphite shadows in the overlaps; keep the overall tone neutral and slightly worn.",
+    "details": "Use a tight chain pattern suggested by small linked facets rather than literal holes, with darker interlocks under the arms and along the center taper. Let the top shoulders read as broader and lighter, and the lower hem as heavier and darker for a clear armored weight.",
+    "character": "Practical, rugged, and a little archaic, like well-used mail armor from a frontier workshop rather than polished parade gear.",
+    "lighting": "Keep the lighting flat and even, with only small contact shadows inside the interlinked mail and under the shoulder overhangs.",
+    "surface": "Balance crisp ring structure with broad quiet planes so the icon stays readable at small size."
+  },
+  "preserve": [
+    "Front-on chest armor silhouette with broad shoulders and a tapered lower edge.",
+    "Small central neck opening at the top, with no added straps, buckles, or extra fittings.",
+    "Symmetrical chainmail layout and the clear distinction between upper shoulders, body, and hem."
+  ],
+  "avoid": [
+    "Adding seams, clasps, or ornamental plates not present in the original.",
+    "Turning the mail into a solid breastplate or a fabric garment.",
+    "Changing the silhouette into a full shirt with sleeves or altering the open neck cutout."
+  ],
+  "faces": {
+    "minecraft:item/chainmail_chestplate": {
+      "part": "entire inventory icon",
+      "direction": "A front-facing sleeveless chestplate made of linked iron mail, with bright grey shoulders, a darker central body, a small neck opening at the top center, and a tapered lower hem."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3e86196594f291d3d01b5fbfb041eb2eedc7681c48c57ad509394adbc3ed5c0f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "d415724619174fed2ae31c259ba4593b55e728c3d491d292c2574f239c2c4654",
+      "art_direction": "207ab159635c505731644412f6b51f6afb870deb63a9c844c1d0bca5bba851f1",
+      "preserve": "c221bc55670777904c7ea962182febb1c1e3dace008bac5238797bf671b52b3d",
+      "avoid": "0ed6cacd78fc5ed2a1984359c74d95e81f8ab1930e720d5a6ef00b474734429c",
+      "faces": "d25c31b8eab30d0060b29e4a1a4cdd483691546d604d0996bb05fa77daf0fa79",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

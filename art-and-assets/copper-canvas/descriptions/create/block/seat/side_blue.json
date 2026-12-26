@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/seat/side_blue",
+  "name": "Side Blue",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool",
+    "stained_timber",
+    "iron"
+  ],
+  "identity": "A simple upholstered seat side panel for a Create-style chair or bench, showing only the lower side wrap around the model. The visible surface is a broad dark blue band above a narrow brown base rail with grey end caps at the far left and right.",
+  "art_direction": {
+    "composition": "Paint the atlas region as a flat wrapped side strip with a steady top edge, a slightly broken middle seam, and a lower wooden rail inset beneath it. Keep the silhouette boxy and compact, with the side panel reading as a padded band over a structural base.",
+    "palette": "Muted indigo-blue upholstery over warm tan-brown wood, with cool grey metal at the ends and restrained shadowing in deep blue-violet.",
+    "details": "The blue section should feel like soft seat covering with a few blocky tonal steps, while the brown strip reads as the chair’s lower frame or rail. Keep the end pieces as small grey metal corner fittings rather than large hardware.",
+    "character": "Sturdy, modest, and workshop-made, with a practical upholstered look rather than decorative trim.",
+    "surface_treatment": "Use chunky flat planes and a couple of darker contact shadows to separate the layers without adding any new parts.",
+    "readability": "Preserve the strong horizontal banding so the piece still reads clearly as a side seat panel at a glance."
+  },
+  "preserve": [
+    "Single side-panel texture only, with the upper blue upholstery band, lower brown rail, and small grey end caps exactly where they appear.",
+    "No extra openings, handles, straps, buttons, or carved ornament."
+  ],
+  "avoid": [
+    "Do not turn the magenta background area into part of the object; it is empty alpha space.",
+    "Do not add seams, studs, or stitching that are not already implied by the sprite layout."
+  ],
+  "faces": {
+    "create:block/seat/side_blue": {
+      "part": "side panel strip",
+      "direction": "A flat blue upholstered band fills the upper portion of the sprite, with a slightly darker lower edge and small stepped tonal blocks across it; it reads as the cushioned side of the seat."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "398ff85f3f0d05b960ca6eb824d80944dba222e5420789665cbfa90f06f00f85",
+    "suggested_materials": [
+      "upholstery"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "c32703be471dff045e1e39b1716c0a0e2c7b3362737fdaa8552fd2dfeaa0167a",
+      "identity": "3a7454b53eff4efb3fcfa3b574bc78eeb84e0bb6d3d83363f2f7e23c79788216",
+      "art_direction": "92af14d9cf66077d2b8464f436c59849f9d37f530a12bf874851b88c5aaf15b7",
+      "preserve": "78e75a9046df4fbd33d76d2796a3b85801894f09cf8fb4b72d7daffe9a9be88e",
+      "avoid": "6d1436c5ec0ce832fb74b47d875500dabdf9482cb8793b07802fe5caab7951cc",
+      "faces": "c78d8558c8f862fbd925261155ae01746c3a0ae916f5adb806fd9efafef35c2e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

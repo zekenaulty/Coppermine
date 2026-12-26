@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:item/clock_44",
+  "name": "Clock 44",
+  "family": "items.goods",
+  "materials": [
+    "brass",
+    "copper",
+    "gold",
+    "iron"
+  ],
+  "identity": "A round brass pocket clock icon with a pale golden rim, a dark central face, and a blue hand segment on the left side of the dial. It reads as a compact timepiece with a circular body, a small top notch, and a lower brass tail or casing bulge.",
+  "art_direction": {
+    "composition": "Paint it as a centered, front-facing inventory icon with a strong circular silhouette and crisp inset dial shapes. Keep the face asymmetrical in the same way, with the dark upper dial mass, blue hand area at left, and bright gold lower half.",
+    "palette": "Rich brass and gold dominate, with warm copper-brown around the outer shell, a dark charcoal inner face, and a cool blue accent for the hand. Use bright edge highlights and a few muted shadow blocks to keep the mechanism readable at small size.",
+    "details": "Show a polished brass ring with chunky beveled highlights, a dark clock interior, and a compact blue pointer or gear-like segment tucked into the left half. The lower portion should feel heavier and more solid, like a closed case rather than a hollow watch face.",
+    "character": "A sturdy clockwork relic with a cheerful, coin-like glow and a slightly eccentric mechanical asymmetry. It should feel valuable, handmade, and easy to read at a glance.",
+    "surface_treatment": "Use bold hand-painted highlight planes on the rim and simpler darker interior shapes so the dial reads cleanly at icon scale.",
+    "metal_mood": "Give the casing a warm engineered finish rather than a glossy jewelry look, with subtle wear on protruding edges."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Dark central dial area with a blue accent on the left side.",
+    "Bright golden/brass outer rim and lower body.",
+    "Small upper notch/opening shape and the compact lower protrusion.",
+    "Front-facing inventory icon layout with no added text or extra parts."
+  ],
+  "avoid": [
+    "Adding numbers, hands sweeping across the whole face, or a visible glass cover.",
+    "Turning it into a wall clock, pendant, or full pocket watch chain.",
+    "Introducing extra knobs, buttons, or decorative markings not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:item/clock_44": {
+      "part": "full icon silhouette",
+      "direction": "A round brass clock body with a thick gold rim, a dark upper dial mass, a blue vertical segment on the left interior, and a heavier golden lower half forming the base of the timepiece."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny upper notch may read as a winding crown or a clipped top casing detail in the original sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5fb199f206af3b54fd2e09fd5129923b86cc476e48cdd226a04a1d41f40a7fba",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d49a335535a4aef1558efa6c074d13933c958eb09825e0e8f77877d84924df19",
+      "identity": "acfd59c42a18589d3407d22b9819bd6df26f98996ff689f07cb6aa6fb3db7e82",
+      "art_direction": "73424cf4b70239a6a51a94d845f5404a843b3d6d3e05972974982ba786c5a905",
+      "preserve": "1215c82c8ab1956984cda85b90515a795116f042c3938cd9bce19e8ec050da06",
+      "avoid": "2978faf726a3b293f57648d1669b50b9c7217ba2a6fe1d153dc35a76f803a3a8",
+      "faces": "2ae831e661611ad4b47d94e632da0bec8cb00796239d626dc90f74698a44ba17",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a7d61dbce56f283bfcd603d66deba9ca62fd86e1c9185b237a5e2c1a65ae688b"
+    }
+  }
+}

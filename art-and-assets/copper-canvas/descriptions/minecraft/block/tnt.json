@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/tnt",
+  "name": "TNT",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay",
+    "stone"
+  ],
+  "identity": "A compact explosive crate block, recognisable as TNT with a red casing, pale belly band, and a darker fuse mark on the top. The bottom and side faces are strict block textures; the top face carries the distinct fuse cross and central dark explosive core.",
+  "art_direction": {
+    "composition": "Keep the block as a tight, square-packed cube with flat, repeating panel logic on the sides and bottom, and a more marked top face. Preserve the bold red casing, the light grey central band, and the dark fuse pattern as the key recognisers.",
+    "palette": "Use hot red-orange clay for the body, muted grey stone for the bands, and a very dark blue-black for the fuse and central mark, with restrained warm highlights and no glow.",
+    "details": "Make the casing feel painted and slightly worn, with simple blocky repetition and crisp edge contrast rather than fine noise. The band on the side should read as a pale label-like wrap, while the top should feel more mechanical and hazardous from the fuse mark.",
+    "character": "Chunky, dangerous, and utilitarian, like a clockwork-world charge crate wrapped in warning paint.",
+    "surface_mood": "Treat the red as matte fired clay with small tonal shifts, not glossy enamel.",
+    "top_emphasis": "Let the top read as the most iconic face, with the dark fuse shape centered and clearly separated from the border squares."
+  },
+  "preserve": [
+    "Cube-shaped TNT block with three distinct textures: top, side, and bottom.",
+    "Side face has a pale horizontal middle band between red upper and lower fields.",
+    "Top face has a dark central fuse mark and corner-like dark interruptions in a red field.",
+    "Bottom face is a simple repeating red-and-grey checker-like pattern.",
+    "No added openings, ports, hardware, or extra markings."
+  ],
+  "avoid": [
+    "Do not turn it into a metal crate or add straps, handles, or rivets.",
+    "Do not add text, labels, warning symbols, flames, smoke, or sparks.",
+    "Do not change the block silhouette or soften the straight-edged square layout."
+  ],
+  "faces": {
+    "minecraft:block/tnt_bottom": {
+      "part": "bottom face",
+      "direction": "A flat red field tiled with a simple grey square checker pattern, evenly spaced and fully covering the sprite."
+    },
+    "minecraft:block/tnt_side": {
+      "part": "wrapped side band",
+      "direction": "A red upper strip, a pale grey-white middle band with dark navy blocky shapes, and a red lower strip, all laid in horizontal layers across the face.",
+      "alone": true,
+      "preserve": [
+        "The blocky dark navy TNT lettering already in the guide's middle band, exactly in place; no other lettering"
+      ]
+    },
+    "minecraft:block/tnt_top": {
+      "part": "top cap",
+      "direction": "A red top surface with a dark central fuse-like cross shape and staggered grey corner blocks around it, with stronger contrast than the other faces."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale side band should be treated as paper, plaster, or painted stone is visually ambiguous; keep it as a flat light block rather than a named label material."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4f1dc702bd41bca6e4fdd18b399a4a75bc2309aa49877d74317fd30e0b974bd3",
+    "suggested_materials": [
+      "painted_clay"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "8de9efaf933475d611458bd485d73d5209ea3b9ab7213ce3a48adcf2e051f0bc",
+      "identity": "a91268311ed44270c41020f90148802182815b8ddb4db8eb4f1f96ce13ae0b5e",
+      "art_direction": "dc2283ff4c6f606833741e86661b14485a108cdd7bea18b89acb76f2e984b146",
+      "preserve": "740ecb135ba0e4e0d9fec9690d40ef8b38b886abb7afe846795bd8471126f6a6",
+      "avoid": "34a7a74a54f3e3c92d27049556207aebd8fe433fd513d3bbfb55599f63c1414d",
+      "faces": "f10d435961a445a01ac7099c7e3a7bb820912f7dc1178d2f414682b7a841d026",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "14cc8a503b4a74faee0c87a9b4e0809e57c2c4966ca5356e8b3916762a226bd5"
+    }
+  }
+}

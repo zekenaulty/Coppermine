@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/skeleton/bogged_overlay",
+  "name": "Bogged Overlay",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic",
+    "bone"
+  ],
+  "identity": "Bogged skeleton outer layer: the bogged's face and a ragged coat of pale lichen and olive moss over the skull, ribcage and arms, with gaps where the game leaves them empty. The head's front square carries the mob's face.",
+  "art_direction": {
+    "composition": "Paint the overlay as thin, broken clumps of marsh growth rather than a full covering, with the head reading as pale lichen and the body and arms as dark green hanging moss. Keep the form lightweight and patchy so the base skeleton still reads clearly through the empty pixels.",
+    "palette": "Pale bone-grey, muted yellow-grey, swamp olive, deep moss green, and near-black recesses, with soft olive highlights on the fungus and darker shadow masses under the hanging strands.",
+    "details": "The head should show a small pale cap-like fungus cluster with a little stem and irregular leafy edges, while the body and arms read as dangling moss drips and torn vine-like strands. The two mushroom caps stay tiny and dark, perched high on the overlay and separate from the lower hanging growth.",
+    "character": "Wet, overgrown, and slightly rotten-looking, but still readable and restrained, like marsh plants clinging to an undead frame.",
+    "silhouette": "Keep the overlay’s silhouette broken and airy, with most mass concentrated along the lower edge of the body and arms and only a small cluster at the top of the head.",
+    "surface": "Use chunky angular facets and a few bold shadow shapes, but let the growth feel soft and organic rather than armored or rigid."
+  },
+  "preserve": [
+    "Skeleton overlay layout and proportions.",
+    "Small fungus cluster on the head area.",
+    "Two separate mushroom forms near the top of the overlay.",
+    "Dangling mossy strips along the body and arms.",
+    "Large transparent gaps; no full-body fill."
+  ],
+  "avoid": [
+    "Adding any new straps, armor plates, bones, or clothing.",
+    "Turning the overlay into a solid shell or cape.",
+    "Moving the mushrooms to the lower body or arms.",
+    "A second face, or eyes and mouth moved off the head's front square.",
+    "Mushrooms painted on the head's faces."
+  ],
+  "faces": {
+    "minecraft:entity/skeleton/bogged_overlay": {
+      "part": "head growth cluster",
+      "direction": "The bogged's face and lichen coat. By part: head: the head's front square is the bogged's face and fills that square: pale grey-green lichen-crusted bone with two small glowing pale-green eyes side by side across its middle and a dark mouth line below them, where the game places them; the head's top, back and sides are pale lichen and olive moss in ragged patches, with gaps where the game leaves them empty, and no mushrooms; body: A sparse hanging skirt of swamp moss and dark green drips across the ribcage; left arm + right arm: Thin moss strips and small clumps wrapped around both arms, tapering into ragged hanging points; brown mushroom 1 + brown mushroom 2: Two small dark mushroom caps with short stems, in their own small boxes only."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "98cf0c26921b9bc5252b3325d29bd8a2553e908c950d5eb0e6062d7ac16d5aed",
+    "suggested_materials": [
+      "moss"
+    ],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "cc979751b68334accfb93e2b62d2139ffddea254456fd10f1fdbb9bcc23db375",
+      "identity": "17c156a681392aea4fd2150239d748009b4f8fe49b4cf736b1f4e85ddbdd2664",
+      "art_direction": "ae56e0b818c15bc65e1b929bf9eff44173536df926c371e3b743bc47a56bf0e4",
+      "preserve": "b194f5cbdcd4675de6f5724f99182e9e34b50f9fe7669fca6f7d13a2256513ca",
+      "avoid": "67cb5d93e2f69a3ac70c6403bfa3d99235a135dff30c4582cf8bf678acb097c7",
+      "faces": "f7b86bc748cea84b73c8888747c90035a53d2b7285d93f10045a9126c244dace",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/broken_elytra",
+  "name": "Broken Elytra",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "slate",
+    "leather"
+  ],
+  "identity": "A broken elytra seen as a single inventory icon: two ragged wing halves with a central split, the left half broader and more triangular, the right half narrower and more open.",
+  "art_direction": {
+    "composition": "Keep the icon as a flat, front-facing broken glider with the same asymmetric twin-wing silhouette and central gap. Emphasise the torn fracture line and the damaged, uneven lower tips while preserving the clear split between the two halves.",
+    "palette": "Use muted cool greys and blue-greys with darker charcoal breaks, plus a few softened worn highlights. The overall feel should be weathered metal and dark backing fabric rather than bright or ornate.",
+    "details": "Paint the left wing as a larger broken panel with layered plates and a jagged lower edge, and the right wing as a slimmer matching fragment with a hooked inner cutout. Let the damage read through chipped edges, uneven segments, and a couple of dark seams, with no added straps, feathers, or decorative markings.",
+    "character": "It should feel discarded, battle-worn, and mechanically delicate, like a flight device snapped in use but still recognizable at a glance.",
+    "shape": "Preserve the distinct left-heavy mass, the smaller right fragment, and the central void that separates them.",
+    "surface": "Use a matte, slightly worn industrial finish with broken edges and small tonal steps, not a smooth pristine sheen."
+  },
+  "preserve": [
+    "Single 16x16 item icon with transparency.",
+    "Two separated wing-like halves arranged in the same overall left-right layout.",
+    "Central split/gap between the halves.",
+    "Asymmetric silhouette with the left side larger than the right.",
+    "Damaged, broken appearance rather than a complete wing set."
+  ],
+  "avoid": [
+    "Do not add a body, wearer, or background.",
+    "Do not make it look like a full intact elytra.",
+    "Do not introduce new openings, fittings, text, or symbols.",
+    "Do not turn the shape into feathers or a cloth cape."
+  ],
+  "faces": {
+    "minecraft:item/broken_elytra": {
+      "part": "left wing fragment",
+      "direction": "A broad grey wing plate with a jagged lower edge, a darker inner seam, and a small stepped lighter patch toward the upper middle; the shape reads as broken metal-backed material rather than a full wing."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "645bf04c71613640b7d953dc186693db318b4c1be55bbc251a0a3ff262245951",
+    "suggested_materials": [
+      "darkened leather",
+      "worn steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d157b4e988d560a77fb0e6d44e69c6bc6ef53553374d8d9c76d98f7c5864e5f4",
+      "identity": "2397dde591037d2fbabcd45177b1784234de29853d172af30ddbd165aac9cd56",
+      "art_direction": "ae20f500aa079ca653ab7aef20e081d2b2525aece493726a97c8b19b5d24667b",
+      "preserve": "44d1c00a3a3296bfb2d72dcfe8f4dc757514cbc60b0d0ac757bc2f026d21c7c7",
+      "avoid": "6e5ffdb086c2e24a8314bf762a772dfe8356a934fa8632692899bf9672a517b6",
+      "faces": "f25a2fdeda73dc5f4fa10ec673c27e8188be9ea5b7620ea6403d8524bba810ce",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

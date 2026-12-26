@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/allium",
+  "name": "Allium",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A single allium flower, shown as one cut-out plant sprite with a small lavender blossom perched on a thin green stem. The flower head sits near the upper left of the 16x16 canvas, and the stem drops straight down from beneath it.",
+  "art_direction": {
+    "composition": "Use a simple, airy silhouette with a compact top bloom and a narrow vertical stem, keeping the mass small against empty transparency. Paint the petals as overlapping flat shapes with a few darker inner folds, and keep the stem as a clean, uninterrupted strip.",
+    "palette": "Soft lilac and pale violet petals with a muted grass-green stem, finished with gentle cool shadows and a few brighter violet highlights. Keep the overall look light, fresh, and slightly translucent in the bloom.",
+    "details": "The blossom is a small clustered flower head made of a few rounded petal shapes, with no pot, soil, or extra leaves. Preserve the clear empty space around the plant so the sprite reads as a cut-out flora icon.",
+    "character": "Delicate but slightly geometric, like a tiny ornamental garden flower rendered with crisp comic contours and soft painted planes.",
+    "petal_shaping": "Give the bloom a layered, faceted feel with four to six simple petal masses rather than a detailed botanical spray.",
+    "stem_treatment": "Keep the stem narrow and straight, with only a faint bend and no extra branching."
+  },
+  "preserve": [
+    "Single allium flower only.",
+    "Blossom positioned near the top with a long stem descending below it.",
+    "Transparent background around the plant.",
+    "No added pot, leaves, ground, or secondary blossoms."
+  ],
+  "avoid": [
+    "Do not turn it into a full plant clump or bouquet.",
+    "Do not add roots, buds, or a vase.",
+    "Do not outline the sprite with a heavy border or background shape."
+  ],
+  "faces": {
+    "minecraft:block/allium": {
+      "part": "flower head",
+      "direction": "A small rounded lavender bloom made of overlapping petal clusters, with lighter top petals and slightly darker inner folds. The head should read as a compact blossom, not a full sphere, and show no glass, opening, or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "50a582db9d2ede47b4e235774a6020b1fad2e562121f90865bac01398aa3bf21",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "2279559121ee801fa71e14b1248cf6c70dd8a1236c762c3fe6a7533e4b449869",
+      "art_direction": "9c4e196bfbeb6ec7c32ab2cde3e8d302f289cf711bbad8aa3bfeaca777c29d9a",
+      "preserve": "043435f8d6fd2a9bea8e45a22b7e4b06edbff6ad65bc1204dd2e924039af8a27",
+      "avoid": "31ed1b5e569f9dd56a31bdd9f5dde423b8c8861adf09e725cb208e73476aa26e",
+      "faces": "b0aba9e51a2ee184c0698ed2810723610894a856f4a39a4269a864533c3caafa",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

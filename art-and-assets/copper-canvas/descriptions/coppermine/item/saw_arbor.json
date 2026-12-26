@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/saw_arbor",
+  "name": "Saw Arbor",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "gold",
+    "forged_iron"
+  ],
+  "identity": "A circular saw arbor or saw-blade hub shown as a single inventory icon, with a toothed grey metal ring around a bright central boss and a short diagonal shaft or handle extending down-left.",
+  "art_direction": {
+    "composition": "Keep the round gear-like silhouette, the central hub, and the short diagonal extension exactly where they are. Paint the body as a compact mechanical tool part with a bright core, darker metal ring, and chunky tooth-like outer edge.",
+    "palette": "Cool grey metal with a warm gold center and a darker brownish shaft, set off by crisp black shadow cuts and small bright highlights.",
+    "details": "The outer form reads as a spoked or toothed circular blade housing, with evenly spaced dark protrusions around the rim and a faceted gold hub in the middle. The lower-left extension is narrow and tapered, suggesting a mounted shaft or handle rather than a separate part.",
+    "character": "Clean, sturdy, and workshop-ready, with a slightly ornate clockwork feel from the bright central metal and regular rim teeth.",
+    "lighting": "Use sharp contact shadows inside the rim and under the hub, but keep the overall icon evenly lit and readable at small size."
+  },
+  "preserve": [
+    "Circular saw-like silhouette with a central hub.",
+    "Short diagonal extension projecting down-left from the lower-left edge.",
+    "Dark toothed or notched outer ring around the hub.",
+    "Bright central boss and darker surrounding metal.",
+    "No added openings, screws, labels, or extra attachments."
+  ],
+  "avoid": [
+    "Do not turn the ring into a full wheel or cog with many spokes.",
+    "Do not add a visible blade edge separate from the existing toothed silhouette.",
+    "Do not place details that imply a larger machine around it."
+  ],
+  "faces": {
+    "coppermine:item/saw_arbor": {
+      "part": "The whole icon surface, including the ring, hub, and lower-left shaft.",
+      "direction": "Front-on inventory view; paint the toothed outer ring as the main circular body, the center as the hub, and the diagonal extension as the attached arbor or handle, with the gold-toned core brighter than the surrounding grey metal."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the darker rim is meant to be a blade guard, gear teeth, or saw teeth; keep it ambiguous but mechanically plausible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "062885599cdf8930b35f704a22e85480d44c3425d7bed492ead29be8531a4f71",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "a55b321693f1dba44b9cbc80083da3e7792ba5cd74daa57a9df8e8fc11409418",
+      "identity": "c9916e289a52ff0e4a2c6c4cba2420ec8d2b6ff5c7379607891d2a8c1cd9a796",
+      "art_direction": "cec3ebe6b25024f269cc5d2091b08ae778fb40d7f76deb595b297601f568f5c2",
+      "preserve": "9869709d389af6d1ec2f2f12904752f8a0a8a2cc608e12c46ba93a3e613ca14f",
+      "avoid": "fb1940e2032295f11aa10895b0ff71778a46dfacf243ebb76eafb0e639ea9f71",
+      "faces": "5a40ba1b6fc15605b4ef632ab17803ac67edf4c9433e96e23f9eba846c2f6cf1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7e82722167e4b9709b6566485b1f491a3700cd77cc7f87a76d3e93814a5dcf2b"
+    }
+  }
+}

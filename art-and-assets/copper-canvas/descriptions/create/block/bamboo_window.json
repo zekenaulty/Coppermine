@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/bamboo_window",
+  "name": "Bamboo Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A bamboo window panel with a rectangular bamboo lattice set inside a pale bamboo frame, showing a clear central opening area within the bars.",
+  "art_direction": {
+    "composition": "Paint the frame as a clean square ring with a narrow central mullion and two broad horizontal rails, all aligned straight and even. The lattice should read as a simple, flat window insert with the opening left transparent rather than filled.",
+    "palette": "Soft honey-yellow bamboo with slightly darker olive-gold shading in the joints, plus pale translucent glass tones in the open pane. Keep the look bright and warm, with only light contact shadows where bars overlap.",
+    "details": "The sprite is a flat window module: two full-height side posts, a central vertical strip, and two horizontal crosspieces that divide the opening into stacked sections. The clear areas must stay readable as glass openings, while the bamboo frame stays opaque and crisp.",
+    "character": "Quiet and orderly, with the tidy rhythm of a hand-made workshop window rather than decorative carving. It should feel light, practical, and slightly sun-warmed.",
+    "shadowing": "Use only small overlap shadows at the bar intersections and a slightly deeper tone in the inner corners of the frame.",
+    "surface": "Let the bamboo feel smooth and planed, with subtle grain and a few gentle color shifts instead of strong knots or rough bark."
+  },
+  "preserve": [
+    "Rectangular bamboo window silhouette.",
+    "Central opening remains transparent and framed by bamboo bars.",
+    "Vertical side members and central vertical strip stay aligned from top to bottom.",
+    "Two horizontal crossbars stay in the same positions and divide the pane into three stacked bands."
+  ],
+  "avoid": [
+    "Adding hinges, latches, handles, or extra fittings.",
+    "Turning the opening into a solid panel or adding decorative motifs.",
+    "Using a heavy wood-plank look instead of bamboo framing."
+  ],
+  "faces": {
+    "create:block/palettes/bamboo_window": {
+      "part": "The left and right framed sections of the window, including the outer posts and the lower and upper rail edges that belong to those vertical halves.",
+      "direction": "Draw each side as a bamboo frame strip with straight grain, slightly darker joints, and the clear window opening adjacent to it."
+    }
+  },
+  "shared": [
+    "minecraft:block/bamboo_planks"
+  ],
+  "uncertain": [
+    "The texture appears to use magenta as transparency placeholder in the source sprite; the in-game visible area should be treated as clear glass/open space."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f920c068cf666ec5b72c9c9eb93b0496cf6bacc1842f34a9bc1c1aa45ef5acf",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "0201b0fdb714cca90ae9b79692ff56b62b41e78e301843e1593492f242137d48",
+      "art_direction": "abaaeff798fc799e0907e82cf374039fce096959b11a5fcf9d67a51502534ba1",
+      "preserve": "631ea07ab0dd2599cc88284705462f57ee7e2c4035ac93fb80c2a47384b73793",
+      "avoid": "ff5432a14b630f6b400c24d35352d135f95cf698073d07b0a53c0c8df85648a3",
+      "faces": "6bd016c319a37aa58597afa8d834c147812eef6a00eda300808acddcdada48ca",
+      "shared": "ef0b6af3e00480bf1fd1b4f5f09fcd56d754e8ac05a9dcb84c1ee2f499f4447a",
+      "uncertain": "0e2acca0d14164a3224fc101f4fdb57f6293fd1f6b77169ce63361e5a154b0a2"
+    }
+  }
+}

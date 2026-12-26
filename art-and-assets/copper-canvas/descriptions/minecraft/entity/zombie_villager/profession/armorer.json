@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/armorer",
+  "name": "Armorer",
+  "family": "creatures.folk",
+  "materials": [
+    "zombie_flesh",
+    "leather",
+    "iron",
+    "stone"
+  ],
+  "identity": "Zombie villager armorer profession layer: a welding mask over the face, a work cap, grey gear on the arms and a dark robe, laid over the zombie villager's own skin, so it has no face of its own.",
+  "art_direction": {
+    "composition": "Front-on skin layout with compact head and hat regions at the top, narrow arm strips to the right, and a large robe block below. The profession layer paints only the hat and gear pieces, leaving the rest of the body beneath to read as the zombie villager base.",
+    "palette": "Sallow green zombie flesh against muddy brown robe tones, with muted iron-grey and charcoal accents in the armorer gear. Keep the colours dark, worn, and subdued, with only small cool highlights on metal-like areas.",
+    "details": "The head reads as a green zombie villager face with a muted, uneven tone and darker creases. The hat and arm pieces add compact armorer styling in dull iron-grey and brown, while the robe stays mostly deep brown with simple folded shading and no extra symbols.",
+    "character": "Heavy, work-worn, and a little grim, like an armorer who has been dragged into undeath but still wears practical workshop colours. The overall look should stay readable at inventory size and clearly distinct from other villager professions.",
+    "paint_handling": "Use flat, clean skin-layout shapes with bold but restrained shading, so each part remains easy to read on the small sprite.",
+    "metal_accents": "Treat the grey gear tones as dull, utilitarian metal rather than bright polished armour, with only slight edge highlights."
+  },
+  "preserve": [
+    "It must remain a zombie villager armorer profession skin.",
+    "Keep the separate painted parts: head, hat, both arms, and robe.",
+    "Preserve the top hat/gear layer over the base skin, with the robe as the large lower garment.",
+    "Maintain the front-on unfolded skin layout and the overall silhouette of villager-like clothing."
+  ],
+  "avoid": [
+    "Do not add a helmet, weapons, belt, apron, or extra pockets not present in the sprite.",
+    "Do not turn the robe into a full armor set or add new openings or fasteners.",
+    "Do not use bright, clean metal or ornate decorative motifs.",
+    "Do not paint a face, eyes, brows or skin on the mask."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/armorer": {
+      "part": "head",
+      "direction": "By part: head: this layer's head is only the armorer's welding mask: a plain dark mossy-green leather visor plate covering the front square with a worn rim, the narrow gap the game leaves open at its bottom middle, and straps on the sides; it has no face, eyes, brows or skin of its own, because the zombie villager's face lies beneath; hat: The hat is the armorer's overlayer on the head, a compact dark work cap with grey metal-like patches and worn brown fabric or leather areas; left arm + right arm: The arms are both sleeves and forearms in narrow strips, painted with muted grey and charcoal gear tones over the base skin; robe: The robe is the main villager garment, a dark brown tunic-like body wrap with simple folds and worn shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "447396dd8d38687333ef3fe54a66ee972ab2b5e4424274e83b955e332d9ab6b3",
+    "suggested_materials": [
+      "rusted iron"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "197eb41468299838a7b75b4fed39ba1426f65ba2bad6211b535cb458bf964704",
+      "identity": "ce01e359ec03a888030b46991689e1c259e92ac245faab64f3fc5acebf6cc95c",
+      "art_direction": "c242184c12b5d68809ea1978aa5156597032c10b2c83d5926f06571d973823b7",
+      "preserve": "ad284d78b4d94cc15a5df68e70c23c95f31207b500bb4ffbbf74f0b9e8ebb73c",
+      "avoid": "7eb66d9671bbca1604f82d41299fe33559c73acc2255c6b82d229109930a76fc",
+      "faces": "edaac782cf1b16e52995b54f8fceb193d03546bf56bb151921f2d7ca0439a8e7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

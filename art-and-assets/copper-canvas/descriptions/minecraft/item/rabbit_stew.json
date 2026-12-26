@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/rabbit_stew",
+  "name": "Rabbit Stew",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "honey_oak"
+  ],
+  "identity": "A small wooden bowl of rabbit stew seen as an inventory icon, with a dark round bowl holding a chunky orange-brown stew and a few upright vegetable and meat pieces. The silhouette stays low and broad, with the bowl centered beneath the topping ingredients.",
+  "art_direction": {
+    "composition": "Paint it as a compact food icon with a simple bowl base and a clustered stew surface rising slightly above the rim. Keep the whole object centered and readable at tiny scale, with the topping pieces breaking the rim line in a few distinct bumps.",
+    "palette": "Warm brown bowl, deep olive-brown broth, and bright cooked carrot-orange accents with muted tan and beige highlights. Use rich midtones and a few darker shadow blocks to separate the bowl from the stew.",
+    "details": "The bowl reads as a shallow oval with a darker lower half and a lighter rim, while the stew surface is mottled and chunky rather than smooth. Include a central vertical darker piece and a few side lumps to suggest the ingredients without making them look like separate tools or labels.",
+    "character": "Hearty, rustic, and appetising, with a hand-painted cooked look rather than glossy food shine. The forms should feel homemade and sturdy, like a warm meal in a simple bowl.",
+    "lighting": "Use soft even light with small contact shadows under the topping pieces and along the bowl rim.",
+    "shape_language": "Favor rounded, slightly irregular forms and keep the icon compact, with no extra garnish or steam."
+  },
+  "preserve": [
+    "It is a single food item in a bowl.",
+    "The bowl stays centered under the stew.",
+    "The icon must remain low, wide, and readable at inventory scale.",
+    "The topping pieces remain upright and clustered above the bowl rim."
+  ],
+  "avoid": [
+    "Do not add a handle, lid, spoon, or plate.",
+    "Do not turn it into a soup bowl, pot, or casserole dish.",
+    "Do not add text, background, or extra garnish.",
+    "Do not make the stew glossy or liquid-heavy."
+  ],
+  "faces": {
+    "minecraft:item/rabbit_stew": {
+      "part": "inventory icon",
+      "direction": "A shallow dark wooden bowl holds a chunky stew mound with a central upright brown piece, flanked by orange carrot-like chunks and pale cooked bits. The bowl edge forms a low oval base, and the food sits visibly above the rim with no steam or extra props."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c2c42a6b168d5a350039dc00f2c444a5d11b7f978e258f2882d04cdd9bd2770f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "1489a62c34686e0b3157192a6ed99cfe25dac39b2cb58f8d4e87f04b41dd9315",
+      "identity": "f02d8003d96c267a7dd00c971ee385999fa7726ed21e9cb6b5d522686382d9b2",
+      "art_direction": "6af3071d43da26f4ef53f3f219842dbadda812e5632bf9daf2184a1df236bdcf",
+      "preserve": "3ed021be4e4c32c81cf8e055511f36514738b43159587c14bbe5ad7574a9d203",
+      "avoid": "df120eb963027de5cc718a9061d107d3767ba261dad6bc1dd1f348663230901c",
+      "faces": "cb1aa4afd1a969cc23cad0db9e4535fc97e3dac70ee01e41b45c8026921daf63",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

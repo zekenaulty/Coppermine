@@ -1,0 +1,79 @@
+{
+  "asset": "minecraft:block/sculk_shrieker",
+  "name": "Sculk Shrieker",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "crystal",
+    "slate",
+    "redstone",
+    "stone"
+  ],
+  "identity": "A low sculk shrieker block: a squat two-slab shrine with a dark, speckled base, four side faces wrapped around it, and a central top opening with pale horn-like uprights on the corners. It reads as a compact ritual device with an animated inner cavity and a separate flat underside.",
+  "art_direction": {
+    "composition": "Keep the block as a compact square shrine with a flat bottom, a recessed top opening, and the same side and top layout the game uses for the lower and upper halves. The top should still be legible as a ringed cavity with four corner uprights and the side texture should continue the body around all faces without introducing new attachments.",
+    "palette": "Deep slate-black and teal-black body tones with cold cyan bioluminescent accents, pale yellow-green bone or crystal highlights on the corner prongs, and a muted grey-green underside. Use bold dark masses, a few luminous teal flecks, and restrained pale edging so the animation reads as a subtle pulse rather than a glow halo.",
+    "details": "Paint the side as a mottled dark shell with scattered teal sculk flecks and a central vertical seam-like suggestion of a throat, while the top keeps the pale corner forms framing a dark opening. The animated inner-top textures should show the same shrine mouth in two energized states, with the cavity dark and the surrounding accents subtly shifting brighter and more active.",
+    "character": "Ancient, watchful, and ominous, like a clockwork alarm grown from mineral tissue. It should feel quiet when idle and tense when ready to summon, with the pale corners reading as bony instruments around a listening core.",
+    "surface_treatment": "Use mostly matte dark planes with a few sharper, cooler highlights on the raised edges and the pale corner forms.",
+    "animation": "Let the animated inner textures vary only in the inner cavity and its surrounding pulse, not in the overall silhouette or corner placement."
+  },
+  "preserve": [
+    "Two-block-tall shrine footprint with a flat bottom texture and distinct side/top/inner-top textures.",
+    "Top opening centered in the upper face, with pale corner uprights at the four corners and a dark central cavity.",
+    "Side faces remain a dark speckled body wrapping continuously around the block.",
+    "The can-summon and normal inner-top textures must keep the same layout and only differ in energy state."
+  ],
+  "avoid": [
+    "Adding handles, hinges, vents, pipes, or extra sockets.",
+    "Turning the opening into a full lid or closing the cavity.",
+    "Making the sides brightly lit everywhere or covering them with repeated motifs."
+  ],
+  "faces": {
+    "minecraft:block/sculk_shrieker_bottom": {
+      "part": "underside slab",
+      "direction": "A flat nearly black underside with sparse teal flecks and a quiet mottled mineral surface, kept simple and dark with no opening."
+    },
+    "minecraft:block/sculk_shrieker_can_summon_inner_top": {
+      "part": "energized inner mouth",
+      "direction": "The same centered upper cavity seen as an active shrine core, with pale corner uprights around a darker center and a stronger teal pulse in the surrounding ring."
+    },
+    "minecraft:block/sculk_shrieker_inner_top": {
+      "part": "idle inner mouth",
+      "direction": "The same centered upper cavity in its quieter state, with the pale corner uprights framing a dark central opening and only restrained teal accents around the rim."
+    },
+    "minecraft:block/sculk_shrieker_side": {
+      "part": "wrapped side body",
+      "direction": "A continuous dark side shell with teal sculk speckles and a lower-band body texture, plus the upper-facing regions that bridge into the top rim without adding any new openings."
+    },
+    "minecraft:block/sculk_shrieker_top": {
+      "part": "top rim and corners",
+      "direction": "A top plate with four pale corner shapes around a magenta transparency area in the source layout, reading as the rim of the central opening and the raised corner uprights rather than a full solid lid."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale corner forms are best read as bone, crystal, or carved mineral in the final style."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "91a6e9c4d8fc64d728b9d26f3ae8ffa19b3971f97de76215e843762ae09ab2f5",
+    "suggested_materials": [
+      "sculk"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "76c6276610af0f013c973997e35d17d46adc57432fa86bc6f90c150a52e07d83",
+      "identity": "bcaf655086cf16f2eb098b44018e1334d7da9d94b4756709a551e6d40e339ee3",
+      "art_direction": "a0c3d0a9725782d19c96c17fbd5627c1d3e7edd0fa539507d80bf13e0bdb5f21",
+      "preserve": "d693b0fece7ea62be40b9d304404be76a87d13d224812397320cf1153c115b1e",
+      "avoid": "dddcf41432a68f8481cac017ca73bf1dcbfa48db4befd3b15856d11d63323596",
+      "faces": "b91404764a10ed9003117f5d1810e9bef3fc777db07cb75fbae46e62855ca718",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "222e038acc0884c33cb3c6ca6b9fa29a946e20bb8e76a66b195e5d99c25c86f0"
+    }
+  }
+}

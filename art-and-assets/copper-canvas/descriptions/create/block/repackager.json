@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/repackager",
+  "name": "Re-Packager",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "iron",
+    "stained_timber"
+  ],
+  "identity": "Re-Packager: a compact Create machine block with a square front aperture, a recessed packer face, and separate powered/unpowered and vertical/horizontal states that keep the same silhouette and frame layout. The particle texture is a single square of the packager’s magenta internal mass surrounded by its rim.",
+  "art_direction": {
+    "composition": "Use a centered square core with a thick pale alloy border and a darker inner field, keeping the blocky industrial frame and the same clean inset opening feel. The particle should read as a bright magenta packed medium, with only a narrow warm base visible at the bottom edge.",
+    "palette": "Pale grey alloy, dark charcoal frame tones, muted brass-brown and copper accents, with a vivid synthetic magenta fill at the center. Keep shadows as two or three simple blocks and preserve the clean flat industrial contrast.",
+    "details": "The particle sprite is a plain magenta square filling most of the canvas, with a thin grey rim and a short brown lower strip suggesting the packed item bed or tray edge. The shared machine parts should feel like a precise Create mechanism: crisp metal edges, restrained wear, and compact fittings without extra ornament.",
+    "character": "A tidy, engineered packing module with a bright processed core and a practical, no-nonsense workshop look. It should feel precise, mechanical, and slightly saturated rather than organic.",
+    "surface_treatment": "Paint the magenta core as a smooth, luminous packed material with subtle tonal variation, not glowing light.",
+    "edge_treatment": "Keep the surrounding rim and base as hard, square industrial borders with slight wear on contact edges only."
+  },
+  "preserve": [
+    "Square magenta central field with a narrow surrounding rim.",
+    "A short brown base strip along the bottom edge of the particle sprite.",
+    "Overall compact, centered, block-like silhouette."
+  ],
+  "avoid": [
+    "Adding new openings, ports, buttons, or mechanical parts to the particle sprite.",
+    "Turning the particle into a framed icon, scene, or object illustration."
+  ],
+  "faces": {
+    "create:block/repackager_particle": {
+      "part": "particle core",
+      "direction": "A nearly full-canvas square of vivid magenta packed material, bordered by a thin pale rim and grounded by a short brown strip at the bottom edge."
+    }
+  },
+  "shared": [
+    "create:block/packager_details",
+    "create:block/packager_frame",
+    "create:block/packager_horizontal_powered",
+    "create:block/packager_horizontal_unpowered",
+    "create:block/packager_iris_closed",
+    "create:block/packager_vertical_powered",
+    "create:block/packager_vertical_unpowered"
+  ],
+  "uncertain": [
+    "The particle may be a simple inventory-style icon rather than a world-facing block face, so keep it minimal and centered."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa156643bc3eaa5d6cbf6e3f86edfc6d8550d58e49cf996a5a4d69962b1b6f36",
+    "suggested_materials": [
+      "synthetic pigment"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ed8038b57f71551cf66bfa82b894691052ad7ac221b47b2011c32a658927b4a6",
+      "identity": "a0b8f157fb2836ec8cf21aa633c001cbc15a299c7a03c85adc7e8342ba268f7f",
+      "art_direction": "5421e89615d439e73ec211b422fb8d120fef9579be3cd05b678e8e7dca02e96d",
+      "preserve": "9f6bad00115012221e11bb380b5d7f080f9759ee999ad18513e0b2d57fd75e6c",
+      "avoid": "5c7effb47678c0cf0d007e8e3374e35d019fcbcff54bdc07f988d7066ab769ae",
+      "faces": "e81f273cf2294ecfaf0ba2c2b7c05fcb5e53135577fd15eecc52c51ef1c3f979",
+      "shared": "7b5c572b5691c23364f6cf81573bf5f1ab29619f3bc8f36e0d6ed76a7da423c5",
+      "uncertain": "36ab98c5d0a37d44e9a8c993dd2dc6cfb1c6273eaf8d793b7dbbedab6916d6f3"
+    }
+  }
+}

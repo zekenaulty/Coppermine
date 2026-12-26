@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/brown_dye",
+  "name": "Brown Dye",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small pile of brown dye powder or pigment as an inventory icon, shown as a compact mound with a rounded top and irregular edges. It sits alone with transparent background and no container, label or extra parts.",
+  "art_direction": {
+    "composition": "Build it as a clustered little heap of pigment granules, with one central mass and a few uneven side lumps to keep the silhouette lively. Keep the form low and compact, with simple dark edging and a few lighter top facets to read as dye.",
+    "palette": "Deep cocoa brown with warmer caramel highlights and darker umber shadows. Keep the colour saturated but earthy, with only subtle variation between the lit top and the shaded lower clusters.",
+    "details": "Use soft granular shading rather than a smooth object surface, so it feels like loose powdered dye pressed into a small pile. Preserve the transparent cutout around it and keep the outline modestly jagged and organic.",
+    "character": "Plain, utilitarian, and slightly dusty, like a hand-ground pigment sample. It should read immediately as a craft material rather than a food or gemstone.",
+    "lighting": "Keep the highlights small and centred on the upper lumps, with darker shading tucked beneath overhangs and between clumps."
+  },
+  "preserve": [
+    "Single isolated pile shape.",
+    "Transparent background with no added holder or frame.",
+    "Brown dye read: a small irregular mound of pigment in compact inventory-icon form."
+  ],
+  "avoid": [
+    "A bottle, pouch, bowl, or any other container.",
+    "Any extra markings, labels, or decorative motif.",
+    "Hard metallic shine or wood grain."
+  ],
+  "faces": {
+    "minecraft:item/brown_dye": {
+      "part": "inventory icon",
+      "direction": "A compact irregular mound of brown powder with a rounded central peak, a few side lobes, and darker underside shading; no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ee9e8a7b828effb5427ecfa3605ac422c622da222a096b4d2d4c957e67bf6e04",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "8581976c5cd8690616c0cbea0b0d9a8e685ba790528b2efce5ebcf6e53938578",
+      "art_direction": "30ec23a06bd97bbf4ef57e4b2806d1c1cb5b04e20e3aab06535f0ebfff1cec40",
+      "preserve": "5672f321e388adb29c10bdde49a79338484bd68e5cca7df51fcd17e27c31a32a",
+      "avoid": "b9ee5be0eacec115f4659ffdf0ccdc50ee6d9a5756639f58b285069b19c06806",
+      "faces": "ac1e896aabecf49b7991858ffabc44b5e2db17eb718a238d2823448c1962c8ec",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

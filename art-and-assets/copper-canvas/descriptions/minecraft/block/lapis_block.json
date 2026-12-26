@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/lapis_block",
+  "name": "Block of Lapis Lazuli",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal",
+    "stone"
+  ],
+  "identity": "A full solid block of lapis lazuli, read as a mined mineral cube with no openings, fittings, or surface relief beyond its mottled stone-like face. It must stay a simple opaque cube of blue gem rock on all sides.",
+  "art_direction": {
+    "composition": "A flat, even mineral face built from blocky square patches and soft tonal steps, with the whole sprite feeling like a compact lapis mass rather than a cut gemstone. Keep the silhouette perfectly square and the surface visually dense, with no borders, seams, or inset components.",
+    "palette": "Deep lapis blue with a few slightly lighter cobalt and muted indigo squares, plus tiny cool shadow shifts that keep it rich but not neon. The overall read should be saturated, opaque, and mineral rather than glossy.",
+    "details": "Use chunky, irregular mosaic blocks to suggest lapis veins and crystalline grain, distributed evenly so the texture remains calm when tiled. Add only subtle value variation and a few darker cell-like patches; no shine strips, cracks, or metallic accents.",
+    "character": "Dense, precious, and quietly ornate, like a quarried gem block worked into a stable building stone. It should feel jewel-like without becoming reflective or faceted.",
+    "surface_rhythm": "Break the blue into large square-ish patches with soft edges and modest contrast, avoiding obvious repeat anchors.",
+    "finish": "Keep the material matte and mineral, with gentle pigment variation rather than glitter or specular sparkle."
+  },
+  "preserve": [
+    "Opaque solid cube shape.",
+    "Single continuous lapis face with no openings or attached parts.",
+    "Blue mineral pattern distributed across the whole sprite."
+  ],
+  "avoid": [
+    "Any cracks, seams, or embedded hardware.",
+    "Glassy transparency or faceted gem highlights.",
+    "Large border framing or directional markings."
+  ],
+  "faces": {
+    "minecraft:block/lapis_block": {
+      "part": "all exposed faces",
+      "direction": "A compact blue mineral surface of overlapping square patches and darker blotches, filling the entire 16x16 tile with an even stone-like lapis read. It shows no openings, glass, or fire, only the continuous opaque block skin. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "376439cc1ef1c5ac4dcfc097736b679e14fe9cac3e4dd545ce2de2abde91fb57",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "6187e30d7a24fc0c4af5026166b27d35d781aaa91e12be10d5e09352af7bb301",
+      "identity": "415c78bb0f1e9aaf05af0ae640a42d6be59b2029bebbd833f16f5b2957095d32",
+      "art_direction": "f6a93845e89380336ff65ed9eb1f83a6f2dbf08e0342858fc4f2a2a8c3196b2c",
+      "preserve": "1889fb060eb566648bea8c11c564e090ce3c3fa2c91c27cc83d6f9b20cb5836b",
+      "avoid": "709b5d153b5ebf7589c5da7669eac58ca7af9bf877427624af932b733c2b8b9b",
+      "faces": "9f22734e2e61492e19172cde3eabbdb709255ae10016331040dc1776c1479a7a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

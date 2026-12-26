@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/copper/exposed_copper_shingles_top_connected",
+  "name": "Exposed Copper Shingles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A connected top-surface copper shingles tile made of four slightly raised shingle panels arranged in a compact square cluster. The piece reads as exposed weathered copper roofing, with diagonal seam lines and interlocking edges forming a continuous roof surface.",
+  "art_direction": {
+    "composition": "Build the sprite as a flat, orthographic roof tile with four main shingle plates packed tightly together and connected by narrow seam bridges. Let the outer outline stay square and the interior read as a repeating metal roof pattern rather than a single embossed emblem.",
+    "palette": "Use aged salmon copper with muted peach highlights, soft brown oxidation in recesses, and sparse turquoise verdigris in seams and worn corners. Keep the value range moderate, with darker joint lines and a few brighter worn facets to suggest sunlit metal.",
+    "details": "Give each shingle a slightly different angle of brushed faceting so the connected pattern feels assembled rather than stamped. Use crisp overlap shadows at the joins and thin chamfered borders to sell the pressed metal thickness without adding extra hardware.",
+    "character": "Weathered but well-kept copper roofing, sturdy and architectural, with a handcrafted clockwork-world finish. It should feel practical, slightly aged, and neatly engineered rather than ornate.",
+    "surface_treatment": "Paint the copper with subtle plate wear on ridges, dulled center planes, and darker oxidation pooling along seams.",
+    "edge_treatment": "Keep the border clean and square, with only the existing connected shingle geometry defining the silhouette."
+  },
+  "preserve": [
+    "Single connected shingles top texture only, filling the whole square sprite.",
+    "Four main shingle sections arranged in a connected clustered pattern.",
+    "Diagonal seam directions and interlocking roof-panel layout.",
+    "No openings, no windows, no added fittings, and no extra protruding parts."
+  ],
+  "avoid": [
+    "Do not turn it into loose individual tiles separated by gaps.",
+    "Do not add rivets, bolts, handles, vents, or decorative emblems.",
+    "Do not introduce a perspective view, scene lighting, or background."
+  ],
+  "faces": {
+    "create:block/copper/exposed_copper_shingles_top_connected": {
+      "part": "The entire top-facing roof surface made of connected shingle plates.",
+      "direction": "Top view: paint the four joined copper shingle panels, each with its own diagonal facet flow, seam edges, and weathered oxidation in the joints."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact underlying roof module shape is ambiguous from the sprite, but the read should remain a connected copper shingle top surface."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae2b976b62478c74a2e4ea255f44eebc0fe6335c69c9f1c7336ca2c11c998424",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "91387e75674e52b1d5dfaa1adcc4c371c76c860b0a5e65469c867d5e13e2062a",
+      "art_direction": "38cc33cdcef4fb79d42234b36fff5507cca25d2408f9fcd021a0c0e5288f80d6",
+      "preserve": "84516e7d60597c7fe4ef7dfb97deb0e8c7ee54f4d9856cb8774728229389db0d",
+      "avoid": "cd05959050d111a4de295ab138fb0335a897a12287a0f4b5a10fbbdfa3613e28",
+      "faces": "da32821875ec2337d0179258d01009759e60f2ab23252eeab7140adc88895fc0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "adb1a5392564b6f181fc987cf7cd1f99ee1505c968e0f0f4f6b0fb43512246e7"
+    }
+  }
+}

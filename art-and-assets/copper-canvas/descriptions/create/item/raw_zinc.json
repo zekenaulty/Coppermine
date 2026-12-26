@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/raw_zinc",
+  "name": "Raw Zinc",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A small irregular lump of raw zinc, shown as a compact cluster of angular metallic chunks with a jagged silhouette. It reads as a mined ore nugget rather than a crafted ingot, with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a faceted mineral-metal clump made of overlapping broken chunks, with the brightest planes on the upper surfaces and darker mass tucked beneath. Keep the silhouette lumpy and asymmetrical, with several blocky protrusions and recessed seams that suggest a rough ore specimen.",
+    "palette": "Cold zinc-grey and pale minty silver with darker teal-grey shadows, plus a few bright off-white highlights on the sharpest facets. The overall feel should be cool, slightly pearly, and metallic rather than earthy.",
+    "details": "Use chunky angular facets and broken-edged planes to imply a dense raw metal specimen. Let small highlight streaks and shadow wedges separate the individual chunks, while preserving the simple icon readability of a single dropped material.",
+    "character": "Freshly broken and industrial, with a clean mineral sheen instead of rust or dirt. It should feel like a useful refinery feedstock, heavy and cold in the hand.",
+    "surface_treatment": "Keep the faces mostly matte-metallic with a few brighter polished flashes on exposed edges and no decorative patterning.",
+    "readability": "Ensure the object still reads instantly as one raw metal lump at inventory scale, with clear contrast between the pale top facets and the darker lower mass."
+  },
+  "preserve": [
+    "Single inventory icon of raw zinc.",
+    "Irregular clustered lump silhouette with no symmetry.",
+    "Distinct faceted chunks and stepped surfaces.",
+    "Cool metallic palette with pale highlights and darker shadowed recesses."
+  ],
+  "avoid": [
+    "Do not turn it into a coin, ingot, gear, or ore block.",
+    "Do not add tools, handles, text, seams that imply assembly, or any extra functional parts.",
+    "Do not make it rocky, wooden, or gemlike."
+  ],
+  "faces": {
+    "create:item/raw_zinc": {
+      "part": "inventory icon",
+      "direction": "A compact jagged cluster of overlapping zinc chunks, with pale silver-green top facets and darker teal-grey side planes. The sprite shows only the mineral lump itself, with no opening, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5ccd8b97866feaa94ff9e61da53f77c75882daf4154c88bb6d3159131a3b47d8",
+    "suggested_materials": [
+      "zinc"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96ef49eb2aa9d678af4becc4738492ce8cd9abffa38e75fd297f0d9cc37d3b60",
+      "identity": "59ad6b0e7ea94b98328c47fe55042d27ce889a2c998970123d6d7e6eead8d4ec",
+      "art_direction": "2f9014bb42e77729ceaf1a7324fb763ad86acfabfef9a127c93ad1f425aa5ff5",
+      "preserve": "b9c566d2af546fb3d821e7607649aac734b496e250d9320ffd6d566cce482e5d",
+      "avoid": "53a00ca81f5b360b869b34aec726589169c87431e9ac831bf28c4a071b5cecfa",
+      "faces": "773d27d320c4adc7685f20fff65fc4acaea9658cd619509e97cd24cf7d2ec487",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

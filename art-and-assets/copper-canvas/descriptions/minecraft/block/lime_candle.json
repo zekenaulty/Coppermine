@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/lime_candle",
+  "name": "Lime Candle",
+  "family": "architecture.lighting",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small single lime candle, shown as a short wax pillar with a tiny wick and a lit version with a small flame at the top. The block sprite is a narrow vertical candle body with one visible top face, a thin dark wick on the upper edge, and a simple square base silhouette; the item icon is the candle alone.",
+  "art_direction": {
+    "composition": "Paint it as a compact wax candle with crisp, straight sides and a slightly softened top edge. Keep the silhouette simple and column-like, with the wick centered near the top and the lit version adding only a small flame above it.",
+    "palette": "Fresh lime wax with a brighter yellow-green highlight plane and deeper green shadow bands; the lit state adds a small warm golden flame and a darker, cooler wick. Use clean separation between bright face and shaded face, with only modest tonal variation.",
+    "details": "The unlit candle should read as a tidy wax stub with a short wick and no holder, while the lit candle keeps the same body and adds a small flame confined to the top. For the item icon, show the candle as a compact upright object with the wick visible and the lime body tapering slightly by shading, not by changing shape.",
+    "character": "Cheerful, simple, and a little jewel-like, with a crisp handmade feel rather than realistic melt. The lit version should feel steady and controlled, like a small workshop candle used for gentle illumination.",
+    "light": "In the lit texture, keep the flame contained to the candle top only; do not add glow outside the object or any surrounding aura.",
+    "surface": "Use broad flat wax planes with subtle pigment shifts and a few clean, angular highlights to match the pack's hand-painted mechanical clarity."
+  },
+  "preserve": [
+    "A narrow lime candle body occupying the lower-left area of the block sprites.",
+    "A tiny dark wick at the top edge of the candle.",
+    "The lit version must add a small flame above the wick while keeping the candle body unchanged in position and shape.",
+    "The item icon must remain a single candle object with no holder or extra parts."
+  ],
+  "avoid": [
+    "Any holder, plate, wax pool, dripping wax, or added ornament.",
+    "Any halo, smoke plume, or flame spilling outside the candle's silhouette.",
+    "Any new openings, fittings, or decorative markings."
+  ],
+  "faces": {
+    "minecraft:block/lime_candle": {
+      "part": "candle body",
+      "direction": "A slender lime wax pillar with a flat top, a tiny dark wick at the upper edge, and a simple rectangular side face with slightly different green shading on each plane. The sprite shows no holder or pool, only the candle standing alone as a compact vertical block piece."
+    },
+    "minecraft:block/lime_candle_lit": {
+      "part": "lit candle body",
+      "direction": "The same lime wax pillar and wick, now with a small bright flame rising directly from the top center. The flame is confined to the candle's own silhouette and the body stays a simple vertical wax block."
+    },
+    "minecraft:item/lime_candle": {
+      "part": "inventory candle icon",
+      "direction": "A small upright lime candle shown as a single object, with the wick visible and the body shaded in layered green planes. It reads as the candle alone, with no base, holder, or surrounding fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original block sprite is very minimal, so the exact wick length and flame shape should stay simple and understated."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e1b6f94d7689087cf6dcc325c9afe67d2bb1a7e8ff9ac675abf58008c2b458b7",
+    "suggested_materials": [
+      "wax"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "a8e81e4c7751c520995cc2e0d0159341a768e22b4cfe50de034cf7043a3b9ee4",
+      "art_direction": "457270c04b5baebb11a4f6cdb362079422ccd4f1f0ee954b63ee108a5e41b5ae",
+      "preserve": "58359acebc86fc63a104c07788790724cbbff2cc2c365bc95a5ac64280261596",
+      "avoid": "6ec3a652afcf396000072a84e4b4c86ecb7c063c81f4145bfca7613f0ae44e38",
+      "faces": "6f0d602f1f2f153a69428d0de61638813efb6b498ec52f9c60f48a1f7cf42114",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2e6ba90f679b961b82ac3b76b808493f3713766d83fce7713be25786bdb87679"
+    }
+  }
+}

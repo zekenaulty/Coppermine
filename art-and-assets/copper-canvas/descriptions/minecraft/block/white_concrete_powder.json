@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/white_concrete_powder",
+  "name": "White Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand",
+    "fired_clay"
+  ],
+  "identity": "A plain block of white concrete powder with an almost uniform pale face, only broken by soft mottled patches and faint granular variation. It reads as a loose, matte construction material rather than a solid stone block.",
+  "art_direction": {
+    "composition": "Keep the block as a flat, full-square surface with no border, hardware, or relief. Build the look from quiet powdery planes and a few soft irregular lighter and slightly darker patches.",
+    "palette": "Very light chalk white with cool grey undertones and tiny warm off-white shifts. Shadows should be extremely restrained, using only pale silver-grey and soft cream.",
+    "details": "Use a fine granular texture with scattered cloudlike blotches, as if compacted dust has settled unevenly across the surface. Preserve the near-featureless read so it still feels like loose powder in block form.",
+    "character": "Clean, dry, and chalky, with a calm utilitarian feel. The surface should feel soft and unstable rather than polished or masonry-like."
+  },
+  "preserve": [
+    "Single full block silhouette with a flat square face.",
+    "No openings, fittings, seams, or decorative markings.",
+    "Overall white concrete powder identity and its softly mottled, granular look."
+  ],
+  "avoid": [
+    "Bright specular shine or glossy ceramic finish.",
+    "Brick, tile, or stone-like structure.",
+    "Strong patterning or repeated motif.",
+    "Visible perspective or 3D lighting effects."
+  ],
+  "faces": {
+    "minecraft:block/white_concrete_powder": {
+      "part": "full block face",
+      "direction": "A nearly uniform white powder surface with soft cloudy mottling, tiny granular specks, and only the faintest cool-grey variation across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "52d6a0249009bed8dcccfe109147af07f21bf316b212a57056c99221708e889d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "5b9d1a69b8163e1b453d7ba8c490511055cc4baea4b3e6761d74da2232606851",
+      "identity": "c2937a027cafcaeb88d1693e088c17f0e7a7933279608057844615cb0837a2fe",
+      "art_direction": "58683eab27aa6729f4f48cf3a7dfb69967b8f8e809ef0b05a3d5da1d9ecdd901",
+      "preserve": "c2e6f942ecacc7e7ecaa273f69436c6390e2d0d13da2378040608d386b0ff8fd",
+      "avoid": "5261c343a93cc3622ccebf9ac00bb275774f811d85b716ee10fae266747021c6",
+      "faces": "8742ab9578db68cda518da39e057ad40ae42b4fbc2004daec91ddbd4ac87fa28",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/content_observer_inner",
+  "name": "Content Observer Inner",
+  "family": "machinery.create",
+  "materials": [
+    "brass"
+  ],
+  "identity": "The inner face of a Create content observer: a square inset panel with a bright central field and a narrow beveled border around all four edges. It reads as a flat mechanical interior surface with no openings, ports, or separate moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a clean square inlay with a strong luminous center and a thin edging frame, keeping the silhouette plain and symmetrical. Use subtle chamfered transitions and a few restrained contact shadows to suggest a fitted plate rather than a blank color field.",
+    "palette": "Hot magenta-pink dominates the center, shifting to peach and amber along the border, with a darker wine-toned rim at the very outer edge. Keep the tones saturated and graphic, but let the edge read as warm metal catching light.",
+    "details": "The sprite should feel like a single polished inner panel with a consistent border thickness and no extra symbols, sockets, or cutouts. Emphasize the original's flat inset layout by letting the border wrap evenly on all sides and the center remain uninterrupted.",
+    "character": "A vivid, energized mechanical core with a jewel-like glow, more ornamental than industrial but still precise and engineered. It should feel like polished brass charged with captured light.",
+    "surface_treatment": "Use smooth lacquered color fields with tiny shifts in value, and keep the border slightly darker and more metallic than the center.",
+    "reading": "The object must stay instantly legible as a square inset component, not as a window or a separate light source."
+  },
+  "preserve": [
+    "Square 16x16 inset panel.",
+    "Even border around all four sides.",
+    "Bright central field with darker edge ring.",
+    "No openings, hinges, ports, or markings.",
+    "Flat, front-on, symmetrical layout."
+  ],
+  "avoid": [
+    "Any added text, runes, screws, or vents.",
+    "Perspective, bevel-heavy 3D rendering, or shadow outside the object shape.",
+    "A glass or transparent look."
+  ],
+  "faces": {
+    "create:block/content_observer_inner": {
+      "part": "front face",
+      "direction": "the entire inner face panel"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b36bfec952b0043b95264961f1c7d2046ce48c38ce7beb4353b9acd325eebbb3",
+    "suggested_materials": [
+      "magenta enamel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8e17127ace5be44abcf90870ed40934c3e5f85ecca742b29004be4ab85bfca07",
+      "identity": "3faf6293e60e37532fcf00338cd458c1c51182ca7cde7301f6bfa311afebdfa4",
+      "art_direction": "b76c58a00a1bccf2a189e91f3301449a020fef16e8d1ff8c0f26f42251bd5be9",
+      "preserve": "8bf0e86a1f016910b3c300478db17f8f27fa7ca9c37f44e640eda02761e5cbcc",
+      "avoid": "0cdc646137f6890584b428ae567c1b30e8a7a945299cb88cba0f8ea2e259c32d",
+      "faces": "46274698c35cab1af941ef389ad2399e4a1929252fbea0eb55842e85802000a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

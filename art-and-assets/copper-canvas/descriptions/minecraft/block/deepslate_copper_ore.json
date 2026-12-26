@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/deepslate_copper_ore",
+  "name": "Deepslate Copper Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "slate",
+    "copper"
+  ],
+  "identity": "A deepslate ore block studded with copper veins, read as a rough dark stone cube with scattered mineral flashes embedded across its faces. The copper flecks are irregular and broken, with no frame, device parts, or openings.",
+  "art_direction": {
+    "composition": "Keep the block as an even repeating ore texture over dark deepslate, with the copper appearing as jagged embedded patches rather than surface decoration. Use broad stone planes and a few clustered mineral knots so it still reads cleanly at a glance when tiled.",
+    "palette": "Deep blue-black slate with cool charcoal shadows, broken by warm salmon-copper fragments and a few muted teal oxidation notes. The contrast should stay subdued and earthy, with the copper bright enough to identify but not glossy.",
+    "details": "Paint the host rock as chipped slate with angular facets, sparse pale fracture edges, and soft mineral speckling. The copper inclusions should appear as uneven ore clumps and short vein fragments that interrupt the stone in small clusters across the tile.",
+    "character": "Heavy, mined, and slightly weathered, like ancient stone carrying hidden metal seams. Aim for a calm subterranean feel rather than sparkle or high contrast.",
+    "surface_rhythm": "Distribute the copper in irregular clusters so no single corner becomes dominant, and avoid any symmetrical patterning.",
+    "material_treatment": "Let the slate stay matte and quiet while the copper sits a touch warmer and denser, with only tiny edge highlights."
+  },
+  "preserve": [
+    "One 16x16 ore tile with dark deepslate host rock.",
+    "Copper appears only as embedded mineral patches/veins.",
+    "No openings, hardware, or separate structural parts."
+  ],
+  "avoid": [
+    "Do not make the copper look like plates, wires, or a manufactured insert.",
+    "Do not add bright gem sparkle, glow, or large contiguous ore blobs that overwhelm the stone."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_copper_ore": {
+      "part": "ore tile",
+      "direction": "A dark deepslate field broken by scattered copper mineral clusters, with slatey angular stone shapes and a few teal oxidation flecks tucked into seams."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "706ee9ae44e4eb00c849d8b7c18268e06b239abc20321153d93a72b3c47ef8dd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "a0aec72b2547bd1de0c2d1a4ddd808ed298a0111386f046a45de57f57bdf22ba",
+      "identity": "bf5e64ecd8fceba6d93661f1ebdcfc59d020af3e8d0158016fe2aa100896e622",
+      "art_direction": "db6a1357e5455d722d2a10521ba14c6e736fdc6fca3cdd08068400804144c73a",
+      "preserve": "9526ad34a396779b6cc4ee3a919000d25e964bee434526b1d9b103e94f696166",
+      "avoid": "a5527edbab12db6d31c5a3704c47e2ba39a648404f833fba4a161cd1811c50a7",
+      "faces": "d24eec3ad6bb6b7cdcdfabbed30abf4b8a05479ae09c52a4565981aea9579468",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

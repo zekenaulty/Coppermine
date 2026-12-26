@@ -1,0 +1,63 @@
+{
+  "asset": "create:item/package/cardboard",
+  "name": "Cardboard",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "A folded cardboard package or parcel, wrapped into a small box with strapped seams and tied cord details. It reads as a Create-style item icon with a simple rectangular silhouette, visible box panels, and a tiny hanging loop/hook detail on one edge.",
+  "art_direction": {
+    "composition": "Paint it as layered cardboard sheets with straight scored folds, darker seam bands, and a few wrapped strap-like strips that imply the package is cinched shut. Keep the box compact and blocky, with clear panel breaks and a small tied cord accent rather than any printed label or branding.",
+    "palette": "Use warm tan and pale kraft-paper browns, with deeper toasted brown in seams and edge shadows, plus a muted off-white cord detail. The whole object should feel dry, fibrous, and lightly worn, with subtle tonal shifts rather than strong contrast.",
+    "details": "Show the parcel as a neatly folded carton built from several flat faces, with overlapping flaps, stitched or tied closures, and narrow vertical banding from the wrapped material. Keep the edges crisp and geometric, but soften the surfaces with paper grain and faint creases so it feels handled rather than pristine.",
+    "character": "Plain, utilitarian, and hand-packed, like a sturdy delivery bundle from a workshop or supply depot. It should feel practical and slightly rustic, not decorative.",
+    "surface": "Add fine cardboard fibre and a few scuffed fold lines, with the shaded areas grouped into simple bold planes.",
+    "closure": "Emphasize the tied seam and strap-like wrap as the visual clue that this is a sealed package."
+  },
+  "preserve": [
+    "Rectangular parcel silhouette with stacked folded panels.",
+    "Vertical wrapped seam/band structure across the box faces.",
+    "Small cord or hook detail on one side.",
+    "No printed text, icons, or labels.",
+    "No extra openings, flaps, handles, or fittings beyond the visible package construction."
+  ],
+  "avoid": [
+    "Glossy plastic or metal appearance.",
+    "Visible tape branding, stamps, or shipping labels.",
+    "Rounded bag or sack silhouette."
+  ],
+  "faces": {
+    "create:item/package/cardboard": {
+      "part": "main box panels",
+      "direction": "Flat cardboard surfaces with narrow vertical panel divisions, showing the box as a stacked fold-up parcel in warm tan paper tones.",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny side detail may read as a hook, loop, or tied knot in game scale."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "325857c719a2aa6faf41a7812e0f9287fdece10ebdaf31b801b9c64a18d6db2b",
+    "suggested_materials": [
+      "cardboard"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "552fbe6e7d47cc8e1dfbb2fd6544e588bf97f76778bb074c17a4e9610a889a4b",
+      "identity": "5adccf0eb5e1390985ece86c85f4ad125ba0164dce69ff7ab6ff164e861c5a4e",
+      "art_direction": "cf92a845a73692e89248f87af5d29f066e9bb7c96568e664eae9930c7ae8925f",
+      "preserve": "bcdf3a91ad836e2ef9942d678edfe9c5b607baaaf846df3359385477b2cc93da",
+      "avoid": "af379cb4f7e639b449c2966fe3e84f26f59aea68df18aebe66978efaa8eed05a",
+      "faces": "9e5abc8da663fa848d0c37ed7446f6b8d0f7b8784e1d6394607f8b97dafbf29d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0b243149ee75468baff52e4bc8142e7027524fe313783486ef465c78eb3b2da5"
+    }
+  }
+}

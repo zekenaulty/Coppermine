@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/resonant_belt_magnet",
+  "name": "Resonant Belt Magnet",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "crystal"
+  ],
+  "identity": "A compact U-shaped resonant belt magnet icon, seen front-on as two vertical magnetic arms joined by a rounded lower bridge. The center is open and the top is split into two separate prongs, with the whole silhouette reading as a chunky horseshoe loop.",
+  "art_direction": {
+    "composition": "Paint it as a small mechanical magnet with a stout iron body and bright resonant crystal caps at the upper ends. Keep the form symmetrical, with the lower curve heavier and the top ends squared off and slightly inset.",
+    "palette": "Cool graphite and violet metal with pale aqua and mint highlights at the top, plus a muted lavender mid-body and a dark shadow under the lower curve.",
+    "details": "The sprite shows two turquoise-topped upper posts, a broad purple central body, and a darker base shadow that anchors the U-shape. Use crisp edge lighting on the outer rims and heavier shadow where the inner opening cuts down between the arms.",
+    "character": "Solid, utilitarian, and a little arcane, like a workshop component tuned for magnetic resonance rather than a decorative charm.",
+    "lighting": "Keep the top caps brighter and more energized than the body, with no glow spilling outside the silhouette.",
+    "shape": "Preserve the open center, the twin upper pillars, and the rounded bottom link exactly as the recognition cues."
+  },
+  "preserve": [
+    "Two separate vertical top sections with a gap between them.",
+    "Open U-shaped silhouette with a rounded bottom bridge.",
+    "Darker underside shading at the lower center.",
+    "Bright capped tops and a darker main body."
+  ],
+  "avoid": [
+    "Adding extra sockets, clamps, wires, or fasteners.",
+    "Turning the object into a full circular ring or a solid block.",
+    "Making it look like a handheld tool or wearable gear."
+  ],
+  "faces": {
+    "coppermine:item/resonant_belt_magnet": {
+      "part": "entire icon",
+      "direction": "front-on inventory view; the left and right uprights are the two magnetic arms, the pale top bands are their energized caps, and the lower rounded section is the connecting base. The dark lower pixels read as the base's underside shadow, while the empty magenta around it is transparent background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a3ec4faad9cde4790285ac28a9b30ea995a37c05be7d8a7e8ce713521d084805",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f4eadeb6f78c8f85a079ddbd337c7b4fb6d3c6290978292552877d69e65a82f3",
+      "identity": "89b0bb4989bd33e90e633783c7562bc2d10f101de5c1a02f131ed10a8887449e",
+      "art_direction": "ff0343c3db10421ef7768f41141843715f896e9f65838093ae1862c4c504fed3",
+      "preserve": "990d0ca13e17260639c6a7e4742a3989262dd54ae7e7cc8cc1fb6d788c38465a",
+      "avoid": "d6fcd2889e297ce02b4ee17727b7cf801f411436dc12cb2ae6d8741a88044d3e",
+      "faces": "62454e44ddc8dab94322f354d1b9ad88e7e220a91142ea475b35b32dd6d2d44e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

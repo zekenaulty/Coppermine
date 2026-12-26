@@ -1,0 +1,82 @@
+{
+  "asset": "create:block/sequenced_gearshift",
+  "name": "Sequenced Gearshift",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A brass-and-wood sequenced gearshift block, a compact machine module with a dark central timber body and bright brass timing strips on the outer sides. Its state is carried by the six separate sequence textures, while the shared model reads as a straight, boxy mechanism with no extra openings beyond the central axle port used by the original.",
+  "art_direction": {
+    "composition": "Paint the main texture as a symmetrical vertical machine face: a dark wooden central column flanked by warm brass side rails, with the six sequence states changing only the small internal indicator and keeping the outer frame fixed. Keep the forms chunky and angular, with crisp rivets, clean chamfers, and contact-worn edges rather than decorative clutter.",
+    "palette": "Deep brown wood, amber brass, and a few accents of hot red for the active sequence glow, all under even neutral light with darker shadow blocks tucked into the frame recesses.",
+    "details": "The body should feel engineered and readable at a glance: a narrow central shaft area, brass edging on both sides, and subtle wear where parts would slide or lock. The numbered sequence states differ only by the internal red marker arrangement, so each variant stays nearly identical apart from that timing cue.",
+    "character": "Precise, sturdy, and clockwork-clean, like a compact selector built for an industrial workshop rather than a magical device.",
+    "state_variation": "Keep the six textures visually consistent in structure; vary only the small internal indicator pattern so the sequence changes are obvious but restrained.",
+    "finish": "Use polished brass highlights on exposed edges and darker, oily shadows in the narrow seams to suggest repeated mechanical contact."
+  },
+  "preserve": [
+    "A compact square-faced machine block with a centered dark vertical body and bright brass edging at the sides.",
+    "Six separate sequence textures that represent different states of the same mechanism, not different physical shapes.",
+    "The shared central opening/axle area and its position on the face must remain exactly where the original places it."
+  ],
+  "avoid": [
+    "Adding extra ports, screws, handles, windows, or vents not present in the original.",
+    "Turning the sequence states into entirely different devices or changing the silhouette between variants.",
+    "Making the indicator glow spill beyond the object's borders."
+  ],
+  "faces": {
+    "create:block/sequenced_gearshift": {
+      "part": "main gearshift face",
+      "direction": "A dark brown central wooden panel runs vertically through the middle, bordered by brass rails on both sides, with a small red internal indicator near the center-left and center-right areas. The square frame reads as a solid machine face with no openings besides the original central axle area implied by the shared model."
+    },
+    "create:block/sequenced_gearshift_1": {
+      "part": "state variant face",
+      "direction": "The same vertical wood-and-brass layout is kept, but the internal red indicator shifts to a slightly different position and brightness. The border rails, dark core, and square framing stay fixed and readable."
+    },
+    "create:block/sequenced_gearshift_2": {
+      "part": "state variant face",
+      "direction": "The face repeats the same compact machine composition with the red state marker altered again inside the dark center band. Brass side strips remain bright and even, framing the unchanged body."
+    },
+    "create:block/sequenced_gearshift_3": {
+      "part": "state variant face",
+      "direction": "The central timber column and brass outer rails stay identical, while the red indicator changes to the next sequence position. Keep the texture flat and mechanical, with only small internal state differences."
+    },
+    "create:block/sequenced_gearshift_4": {
+      "part": "state variant face",
+      "direction": "This sprite keeps the same square gearshift housing and side brass trim, with the red marker adjusted to another sequence state. The dark wooden middle remains the dominant mass."
+    },
+    "create:block/sequenced_gearshift_5": {
+      "part": "state variant face",
+      "direction": "The final state variant preserves the same brass-framed wooden module, with the red indicator changed once more inside the center. Maintain the same proportions and keep the device's outer geometry unchanged."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/brass_gearbox"
+  ],
+  "uncertain": [
+    "The exact functional meaning of the red center marks is not fully legible from the sprite, so treat them as state indicators rather than literal lights or displays."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "72ee25da1e8e04a7ced495fdc5bff533a12a000be5055bf96de370b224f6d23a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "8e80f44cf71b01c092f8bee9ecbc5206bf472c7c10fb94b109843c58c969321f",
+      "identity": "3875966ad4e76cd57fae937f697d1e8bf8cae23e26c746e78850ba9381ec3fff",
+      "art_direction": "b936f75304fe28b11537f36abaed58d35e00b5160237919bd921e2c91006fb40",
+      "preserve": "b22e3be995f12789ab560fc813ba81b0abbc3d371b36f29e9c74b34044f8b665",
+      "avoid": "7c4a147db0350a475af4f97daf6b3a352d5656380fbe9bafd41d2b0412519ab2",
+      "faces": "1484b664238ca65980221564bcdc7d9cffb762b185169e72eb4ad966d4e01b59",
+      "shared": "dbbfa6be346d67cfbeb56c2255d1ac5c85d36e9c44488f7dc28e2de489eeb09a",
+      "uncertain": "3ff6b9181be6a9e871db058b16eb3cf11302ade615997686f1f8dc267ecdd9db"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/sail/canvas_brown",
+  "name": "Canvas Brown",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "stained_timber"
+  ],
+  "identity": "A square brown sail panel with a simple cloth field and reinforced edge bands, meant to read as a taut canvas sheet from any side. The sprite is a single flat texture applied to all sail faces, so the edges and center must stay clearly separable.",
+  "art_direction": {
+    "composition": "Keep the large central canvas area calm and even, with slightly darker edge reinforcement framing it on all sides and a few angular seam breaks where the supports meet the cloth. Use broad, blocky shadow shapes at the corners and along the border, leaving the middle relatively open.",
+    "palette": "Warm brown canvas with muted reddish-brown and dusty tan variations, plus deeper umber in the seams and corners. The overall value should stay mid-dark and earthy, with only gentle highlights on the cloth weave.",
+    "details": "Show a plain woven sail with no emblem, opening, or extra hardware, just the reinforced perimeter and subtle cloth tension. The surface should feel slightly weathered and hand-made, with soft fiber variation rather than printed pattern.",
+    "character": "Practical, sturdy, and weather-beaten, like a working sail made for a small clockwork vessel. It should feel dense and functional rather than decorative.",
+    "surface_treatment": "Suggest taut fabric by slightly tightening the center tones and deepening the border seams, not by adding wrinkles across the whole sheet.",
+    "corners": "Make the corners the heaviest visual anchors, with darker blocks where the canvas would be fastened or doubled over."
+  },
+  "preserve": [
+    "Square sail silhouette with one continuous cloth panel.",
+    "Reinforced edge bands visible around the perimeter.",
+    "Same sail texture used on all six model directions.",
+    "No openings, cutouts, rods, or extra fittings."
+  ],
+  "avoid": [
+    "Any emblem, stripe, or repeating motif.",
+    "Loose fringe, torn holes, or dramatic drapery folds.",
+    "Metal grommets, ropes, or buckles not present in the sprite."
+  ],
+  "faces": {
+    "create:block/sail/canvas_brown": {
+      "part": "full sail panel",
+      "direction": "A flat brown cloth square with a broad plain center and darker reinforced margins on every edge, reading as one continuous sail surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ce9b50cf09544e791764ce9f8f56cca8c912189125ecc492a747f6ee838d649f",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "1e9fea040e4618d8b918e7e17094540a1e0932e090228a2d31df4dfc1201d24b",
+      "identity": "6f2030bae4c1f97e80d46ca42cd7ea3ef2cdc4eea955aa0570887ba5d7714b5d",
+      "art_direction": "9dae6099c446ebe2bf870a674858a8144fa1c733643c8bb1ed276668cc22f802",
+      "preserve": "18e6991b64ceb3fb28866e922ff6728ac51122777839d49ba92bad06902594e6",
+      "avoid": "3171b0cdf2730412e4a37822a93eef73f2a5c43fc4579f8fa09e9e265e9da7fe",
+      "faces": "79a7467e84fcb58af771819bed969d5dcbd06a7bdab26d18e644b171ca6665a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

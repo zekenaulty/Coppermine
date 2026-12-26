@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/glowstone_core",
+  "name": "Glowstone Core",
+  "family": "items.materials",
+  "materials": [
+    "gold",
+    "copper",
+    "crystal"
+  ],
+  "identity": "A small glowing core gem, shown as a square, faceted orange-yellow block with a bright central glow and tiny gold protrusions at the four cardinal sides. It reads as a compact power crystal or furnace heart, with a dark backing shape around the lit core.",
+  "art_direction": {
+    "composition": "Keep the sprite as a centered square object with a bright inner mass, darker outer shell, and four short side nubs aligned to the top, bottom, left, and right. The silhouette should stay compact and symmetrical, with clear contrast between the luminous core and the enclosing frame.",
+    "palette": "Hot gold, amber, and pale yellow in the center, shifting to coppery orange and brown at the edges, with near-black shadow cutouts around the silhouette. The glow should feel warm and concentrated rather than diffused.",
+    "details": "Paint the center as a stacked set of bright, horizontal facets, with the brightest band slightly above midline and a softer amber band below it. Keep the side protrusions tiny and metallic-looking, like little prongs or anchors, and preserve the black negative space at the corners around the square.",
+    "character": "It should feel like a precious engine component: dense, warm, and magically energized, but still mechanically made. The look is clean and iconic, with a sturdy forged frame holding a living core of light.",
+    "lighting": "Make the inner yellow areas look self-lit, with the brightest concentration in the center and subtle falloff toward the edges.",
+    "surface": "Use crisp angular facets and short shaded planes rather than smooth gradients, so the object feels cut and assembled."
+  },
+  "preserve": [
+    "Square compact silhouette with a centered glowing core",
+    "Four small side protrusions at top, bottom, left, and right",
+    "Bright central yellow glow with darker orange-brown outer housing",
+    "Black cutout background around the object within the sprite",
+    "No extra openings, sockets, text, or decorative markings"
+  ],
+  "avoid": [
+    "Making it look like a lantern, flower, or coin",
+    "Adding flames, smoke, or halo spill outside the shape",
+    "Changing the four-prong symmetry",
+    "Introducing glass panes or visible mechanical ports"
+  ],
+  "faces": {
+    "coppermine:item/glowstone_core": {
+      "part": "front",
+      "direction": "The whole inventory icon is a single centered core, so the sprite should show the front-facing body: a square amber housing around the bright heart and the four small gold prongs extending from each side."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "538f14ebac536264d6a2d6e11c0b1b2a4a53e0f8072fcbc91a62222da93af398",
+    "suggested_materials": [
+      "glowstone"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2d3a18727555aef037f7245871d3ffcca3661d23f9240117cc4a3a00bfa32b4b",
+      "identity": "4705a9822eda01b8a8ea484dd64b8569c1027e0860451657d2671aa5d85d9eaf",
+      "art_direction": "72e85878f2cc40e05fa24d1c966d5fd1f68cd16f431849e4fb13f266bdeb0e90",
+      "preserve": "b534916976c164adb2d2693b410ea2a165e14e0798adfc3f687657de07678ec3",
+      "avoid": "3043fd8bbc3e727ee547553a02982949a33e4e1c670b74cd64444c6172e7e45b",
+      "faces": "2b9e167547bfd13aaab28887f68a600c26b5d94c62c847c43b807055ba4311a6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

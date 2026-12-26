@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:entity/villager/profession/presswright",
+  "name": "Presswright",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "A villager profession skin for the Presswright: a small dark cap on the head and a simple brown robe layer over the body. The robe layer stays on the torso and leaves the limbs and base villager body to the underlying skin.",
+  "art_direction": {
+    "composition": "Flat unfolded character skin with two painted layer regions only: a compact headwear piece and a torso garment piece. The forms are simple and blocky, with quiet spacing and no extra ornament.",
+    "palette": "Muted workshop tones: deep grey-green for the cap, warm brown leather for the robe, with a pale tan trim and a little darker brown for folds and seams.",
+    "details": "The hat is squat and rectangular, darker across the main body with a lighter band near the lower edge. The robe is plain and utilitarian, mostly brown with a narrow lighter front placket and small shaded seams to suggest workwear.",
+    "character": "A practical, unfussy craftsperson look, sturdy and bookish rather than flashy. It should feel like a press worker’s everyday clothing in a clockwork town.",
+    "finish": "Use crisp, readable shapes with minimal fuss and strong silhouette clarity for the headwear and torso garment.",
+    "shading": "Keep the shading gentle and blocky, with only a few darker folds and edge accents to imply cloth thickness."
+  },
+  "preserve": [
+    "This is a villager profession layer for the Presswright.",
+    "The hat occupies the headwear region and the robe occupies the torso garment region.",
+    "No additional pieces, symbols, tools, openings, or accessories are added by this layer.",
+    "The layer paints only its own clothing regions and leaves the rest empty."
+  ],
+  "avoid": [
+    "Do not add pockets, buttons, straps, papers, gears, or printed emblems.",
+    "Do not turn the cap into a helmet or the robe into armor.",
+    "Do not paint any other body parts in this layer."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/presswright": {
+      "part": "hat",
+      "direction": "A compact squared cap with a dark grey-green crown and a lighter tan band around the lower edge, painted as a simple work cap on the head region. By part: hat: A small head cap in dark grey-green with a lighter lower band, fitted close and practical; robe: A simple brown work robe with a narrow light front panel and subdued shaded folds, made for a presswright’s daily wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The underlying base villager skin is not shown here, so only the overlaid hat and robe can be described with confidence."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8afeb18d68b6e94f25a6e469cf79e5930103125555fcb55e25007cb735e89d84",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "90108b03c304e860e8128414ac9798509bd10357b21f6faf67a63af6b6d78365",
+      "art_direction": "cc7fb9217584038c75e6adaaf3f5ba961be6da5e2381f5dafa7292d56b61ae12",
+      "preserve": "5f9e9fabbbe295088b95ea6ad17d34be424e82ce633f4ed988cf5b147a860d8a",
+      "avoid": "4da037f0e39eaa8c1dc7eb3b540a08e6e3c44236f91cc82eb67d246c40a5386e",
+      "faces": "88cddbd2002314871cc776320e63912a184b017875961ee49946766ae958602b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "000f0872f430a79c6d56c7ad067b8ae790a975d0a57fbd16abba6491bb8e35c7"
+    }
+  }
+}

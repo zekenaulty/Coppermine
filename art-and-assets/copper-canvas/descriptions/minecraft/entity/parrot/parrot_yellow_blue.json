@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/parrot/parrot_yellow_blue",
+  "name": "Parrot Yellow Blue",
+  "family": "creatures.beasts",
+  "materials": [
+    "feathers",
+    "bone",
+    "organic"
+  ],
+  "identity": "A perched parrot skin for the yellow-blue parrot, with a compact bird silhouette, a small blocky head, short body, folded wings, a slim tail, a tiny beak, and two small legs. The texture preserves the creature’s front-facing head, side body parts, and separate limb pieces in the usual unfolded skin layout.",
+  "art_direction": {
+    "composition": "Paint it as a small exotic bird with crisp tropical markings and clear separation between head, wings, tail, legs, and beak. Keep the body compact and readable, with broad colour blocks and gentle form shading rather than fine patterning.",
+    "palette": "Bright sky blue, vivid yellow, leaf green, turquoise, and a little black and pale grey for the beak and legs. Use saturated tropical colours with soft hand-painted transitions and darker ink at overlaps.",
+    "details": "The head is mostly blue with a yellow face band and green accents, while the body and wings alternate blue and golden-yellow panels. The tail is a cooler blue-green gradient, the beak is black, the legs are pale grey, and the feather sprite adds a small vertical accent of blue-green.",
+    "character": "Cheerful, lively, and bright like a tropical pet bird, with a clean, toy-like readability. Keep the expression simple and alert, not cartoonishly exaggerated.",
+    "finish": "Use confident contour lines, small shaded facets, and a few soft highlights so the bird feels hand-painted but crisp in-game.",
+    "readability": "Keep the colour breaks bold and the silhouette clear at a glance, especially the yellow face, blue body, and dark beak."
+  },
+  "preserve": [
+    "Small parrot body with separate head, body, wings, tail, beak, feather accent, and legs.",
+    "Front-facing head placement and side-mounted wings in the standard Minecraft skin layout.",
+    "Tiny black beak, pale legs, and the bright yellow-blue-green colour identity."
+  ],
+  "avoid": [
+    "Adding extra limbs, feathers, accessories, or facial features not present in the skin.",
+    "Turning the bird into a realistic species with complex plumage or long decorative tail streamers.",
+    "Softening the sharp blocky silhouette or merging the separate body parts together."
+  ],
+  "faces": {
+    "minecraft:entity/parrot/parrot_yellow_blue": {
+      "part": "head",
+      "direction": "A small head piece with a bright blue crown and sides, a yellow face panel, pale lower area, and dark eye/beak markings laid out in compact blocky patches. By part: head2: Top and back of the parrot head, a bright blue crown with green-cyan feathering and a compact rounded block shape; tail: The narrow tail feathers, painted as a cool blue-green tail strip with a smooth tonal shift; head: The main head and face, with a blue head, yellow facial patch, pale underside, and dark eye/beak area; beak1: The upper beak, a small dark black piece with a slightly softer grey edge; beak2: The lower beak, a solid black lower piece with no markings; body: The torso and chest, a compact body in bright blue with a bold yellow-orange side and underside patch; left wing + right wing: Both folded wings, slim vertical wing panels in layered blues with subtle darker edging; feather: A small decorative feather strip, painted blue with a green and turquoise accent band; left leg + right leg: Both legs, small pale-grey feet and shanks with a simple jointed shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2515bd41f0112b58e35cec3c17e84f3b771d49e13b9ac038607437f166bd3c6b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "04df57c728d4d0c9db2d39a8f4c3e7d3c2c3a0819df3e6d08284ed14294826c9",
+      "identity": "8265e38986f910936194bc1b6f5efcdd2fc020e1dfe36db7204a5ae4507f977a",
+      "art_direction": "661906568620793207d043931f9b8a4487c7a4f204f1e4c4c06ffdc1703c2888",
+      "preserve": "7031168d7a184824bdccd1c02bf642ef7bf16ee9a4d060e90b2a929668e20530",
+      "avoid": "e4e44a0acf1966ca82fa05ab1f5b2f30f56998f9963222f3fb83e0a7a1a08018",
+      "faces": "0767920bcf77e80d931bb0d7b3220bc31c766ee18b5339e18a36e2465a36a922",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/storage_matrix",
+  "name": "Storage Matrix",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "stained_timber"
+  ],
+  "identity": "A small square storage matrix component, shown front-on as a compact framed mechanism with a dark central core and light inlaid nodes. Its silhouette is a neat blocky square with a bevelled outer rim and a recessed interior grid.",
+  "art_direction": {
+    "composition": "Paint it as a framed mechanical tile with a pale outer casing, a darker inset middle, and four small light-toned internal blocks arranged around the center. Keep the structure flat and symmetrical, with the edges and inset depth read through bold shadow shapes rather than perspective.",
+    "palette": "Warm tan and honey-brown casing, muted brass-gold accents, dark charcoal recesses, and soft cream highlights on the inlaid points. Use restrained contrast with a few brighter catches on the top-left and inner faces.",
+    "details": "The face reads as a square module with an outer border, a darker inner field, and four inset square nodes around a central dark opening or socket-like recess. Keep the corners slightly chamfered and the surface worn but precise, with no extra ports or markings.",
+    "character": "A compact, engineered inventory component with a clean clockwork feel and a carefully fitted, workshop-made finish.",
+    "surface_treatment": "Give the frame subtle hand-worked wear, with brighter rubbed edges and muted darker corners where parts meet.",
+    "inner_module": "Make the central recess and surrounding nodes feel like a mechanical storage interface, using compact geometry and tight spacing."
+  },
+  "preserve": [
+    "Single square item with a clearly framed outer border.",
+    "Dark recessed center with four small light blocks arranged around it.",
+    "Front-on orthographic icon with no extra attachments, text, or background.",
+    "Overall compact, symmetrical storage-component silhouette."
+  ],
+  "avoid": [
+    "Adding handles, hinges, screws, or visible fasteners that are not implied by the sprite.",
+    "Turning the interior into a window, lens, or open container.",
+    "Making it look like a machine block with pipes or external ports."
+  ],
+  "faces": {
+    "coppermine:item/storage_matrix": {
+      "part": "front",
+      "direction": "The whole inventory icon face, including the rim, inset field, and central node cluster."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark center is a socket, void, or decorative recess."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9d5382415f57558d169ad2b2be3d8579eb74503ab1bd69be89c2f430cae6520c",
+    "suggested_materials": [
+      "tin"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "e8b66a4162cfe2ff02cf4ec162ac14abc2e25ca87d7e099ac5e09e322a10017a",
+      "identity": "b866b436099292d295c1aac233876635f29eeeb054686b2c59a4236e6346c2e1",
+      "art_direction": "f7d08b8d15501cd2fc8773c6125451b39c04efc45efe18d35e426e3413c694d8",
+      "preserve": "c87d0f799c93b2d29e61fca1a79bc2cc7fb422b9de25e3349d3c56145e415c0f",
+      "avoid": "629b26eac73e10e3085693f41b265908fa531d17b890de93feaf6c9b805094af",
+      "faces": "bb4fe12cf4f0ae0e338ecc8914b3807e929b7c42725773446173f239bcfb47f0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bdac14c03ec9f46b166476880ff17b95eea106ced6098684ee43149519aacb73"
+    }
+  }
+}

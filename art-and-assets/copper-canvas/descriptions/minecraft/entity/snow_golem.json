@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/snow_golem",
+  "name": "Snow Golem",
+  "family": "creatures.monsters",
+  "materials": [
+    "organic",
+    "bark",
+    "skin"
+  ],
+  "identity": "A snow golem made of three stacked snow sections with a small carved snow face on the head and two stick arms crossing out from the middle body. The silhouette is round and squat, with the upper body larger than the head and the lower body the widest section.",
+  "art_direction": {
+    "composition": "Paint it as a simple hand-built snow creature: soft white snow masses with broad, slightly uneven planes, a tiny dark face set high on the head, and rough wooden arms jutting straight from the torso. Keep the forms chunky and readable, with only gentle shadowing at the joins.",
+    "palette": "Mostly cold white and pale blue-white snow with a few cool grey notes for the face marks, contrasted by warm brown sticks for the arms. The overall feel should be clean and winter-bright, with restrained shadows and no strong coloration beyond the wood.",
+    "details": "The head is a small cube with a minimal face: two dark eyes and a short smiling mouth placed near the upper front. The torso is split into a narrower upper snow block and a broader lower snow block, both plain and lightly shaded, while the two stick arms extend horizontally from the upper body and stay simple and twig-like.",
+    "character": "Friendly, handmade, and slightly rustic, like a winter helper assembled from fresh snow and dry branches. Keep the expression gentle and approachable, with a toy-like simplicity rather than realism.",
+    "surface": "Use soft snow texture with subtle hand-painted variation, not smooth plastic.",
+    "arms": "Make the arms look like separate rough branches inserted into the body, with no added tools or bindings.",
+    "face": "Keep the face tiny and centered on the head, readable at a glance but sparse in detail."
+  },
+  "preserve": [
+    "Three stacked snow sections: head, middle body, and larger lower body.",
+    "Small black facial features on the front of the head only.",
+    "Two horizontal stick arms attached at the sides of the upper body.",
+    "No extra limbs, accessories, openings, or markings beyond the original face and arms."
+  ],
+  "avoid": [
+    "Adding buttons, scarf, hat, mouth parts, or any other decoration not present.",
+    "Turning the arms into metal, pipe, or carved mechanical pieces.",
+    "Making the figure tall, thin, or humanoid in a way that loses the snowman silhouette."
+  ],
+  "faces": {
+    "minecraft:entity/snow_golem": {
+      "part": "head",
+      "direction": "A small snow cube with pale white faces and a tiny black-dot smile and eyes on the front, lightly shaded along the lower and side planes. By part: head: The head is a small snow block with a simple friendly face: two dark eyes and a short smile on the front, leaving the rest of the cube plain snow; left arm + right arm: The arms are two rough wooden sticks, straight and horizontal, with a natural twig look and warm brown bark texture; upper body: The upper body is a compact snow torso, plain and bright, with soft edge shading and no extra detail; lower body: The lower body is the largest snow mass, rounded and simple, keeping the base of the snow golem broad and stable."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4507059138ebf0725b14dc03e6faa1b5ff0e76b38da57890a36725c0481c62e8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "1cccb13d632dbcbfc35bc774b6ad4acb67a4c3350290b44f5acf2ae2327fa0b7",
+      "identity": "adefdea72689a5ecf8181d1b5d1521eff53454fe2c85bf7800d4f64398244c8b",
+      "art_direction": "d1ff4cf8e3d4ae573fcf6b34a6dcc87e698994eca3aebe5a2086b4ce881285d2",
+      "preserve": "d6b14b2360f8b9f3190862c889e56df6345763f553c23ecd419b35355b7c5d91",
+      "avoid": "dedac9ffd98298d91959f8fc2e350eae0d7ab2975f257d2a974be658a02c60b4",
+      "faces": "731eb88eccde282c6f492243656ec9e9b5d1565f40e4b5da73582f4b3357118a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

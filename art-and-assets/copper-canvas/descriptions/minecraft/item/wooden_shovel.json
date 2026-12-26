@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/wooden_shovel",
+  "name": "Wooden Shovel",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak"
+  ],
+  "identity": "A simple wooden shovel item icon, shown diagonally with a short handle and a broad, rounded digging head at the upper end.",
+  "art_direction": {
+    "composition": "Keep the shovel as a single diagonal tool silhouette on transparency, with the handle stepping up from the lower-left and the spade head set at the upper-right. Preserve the chunky pixel shape and the clear distinction between shaft and blade.",
+    "palette": "Use warm honey-brown wood with slightly darker joints and a few deeper shadow pixels, keeping the value range modest and earthy.",
+    "details": "Paint the handle as a narrow wooden shaft with a slightly thicker grip end, then broaden into the shovel head with a blunt, blocky edge and a darker underside. Use subtle grain and edge shading to suggest carved wood rather than metal, while keeping the form readable at item scale.",
+    "character": "Plain, practical, and handmade, like an early field tool with a sturdy but unadorned finish.",
+    "shading": "Use one or two bold shadow shapes to separate the head from the shaft, with small highlight pixels on the upper-facing edges.",
+    "silhouette": "Keep the icon compact and angular, with the upper head slightly wider than the handle so it reads instantly as a shovel."
+  },
+  "preserve": [
+    "Diagonal orientation from lower-left handle to upper-right blade.",
+    "Single continuous wooden tool with no extra fittings, sockets, or metal parts.",
+    "Rounded shovel head and narrow shaft as the recognizable silhouette."
+  ],
+  "avoid": [
+    "Adding a visible iron tip, binding, or decorative carving.",
+    "Turning the head into a flat paddle or a spade with a pointed tip.",
+    "Introducing background elements or any scene context."
+  ],
+  "faces": {
+    "minecraft:item/wooden_shovel": {
+      "part": "tool silhouette",
+      "direction": "A single diagonal wooden shovel on transparency, with the lower-left end forming a squared grip, the middle narrowing into a slim shaft, and the upper-right end swelling into a broad rounded blade. The wood should read as carved honey-oak with simple grain and darker edge shading, no metal hardware visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "30a6be2f34076d88f9efc43763da8e689429c6b88716ae52cc3a0e82ba8d0cf6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "14b7261e92f4b559fa582cbe61e7a67cfb57a92da9d95b0739c12e0e0f3a349e",
+      "identity": "6af34eb9255172d00a62a3d6ac2969c4876045e8cb087a614936220f93d2bc24",
+      "art_direction": "d2afba658b7e4479d6f8f65792f72116c69214de70040f6daa5f6397b19c09bc",
+      "preserve": "01b0f9af599d5ea2a071cf8553b972a7f90624a002fa9ade13f3a89c3e0d0596",
+      "avoid": "2954ead2cff5c792ddaca2375d3b1a5a9cb34fea703343062765770e95ea1909",
+      "faces": "98681f0a09b0c660cc8d8264277701d93164336a95995397534ba8c1dbff3d61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

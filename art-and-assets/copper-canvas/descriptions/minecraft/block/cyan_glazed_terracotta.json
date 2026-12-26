@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/cyan_glazed_terracotta",
+  "name": "Cyan Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a strict, repeating cyan geometric motif that wraps seamlessly across every face. It reads as a hard decorative ceramic tile rather than a panel or carved block.",
+  "art_direction": {
+    "composition": "Paint it as a flat ceramic tile with bold angular cyan shapes, dark charcoal wedges, and a few pale grey accents arranged in a mirrored, repeating lattice. Keep the pattern centered and seamless so each face can tile cleanly with its neighbours.",
+    "palette": "Deep cyan and teal dominate, cut by dark slate-charcoal geometry and small icy-white highlights; the base clay stays muted and cool beneath the design.",
+    "details": "Use crisp blocky contours, with the motif built from interlocking angular shards and no single-direction focal element. The surface should feel glazed and slightly luminous, but still matte enough to read as ceramic.",
+    "character": "Clean, ornamental, and mechanically precise, like a clockwork-era floor tile with a cool mineral sheen.",
+    "surface": "Keep the pattern symmetrical and repeatable, with the same graphic arrangement implied on all sides of the cube.",
+    "finish": "Suggest a lightly glazed surface through subtle highlight patches and smooth color transitions, not through shine or reflection."
+  },
+  "preserve": [
+    "Block-shaped glazed terracotta with the same decorative motif on all six faces.",
+    "Seamless repeating pattern that continues across face borders.",
+    "Cyan-teal dominant geometry with dark charcoal forms and small pale accents."
+  ],
+  "avoid": [
+    "Any openings, seams, straps, frames, or separate components.",
+    "Organic, floral, or wood-like texture.",
+    "Asymmetrical icon-like imagery that would identify a face as special."
+  ],
+  "faces": {
+    "minecraft:block/cyan_glazed_terracotta": {
+      "part": "entire cube face",
+      "direction": "A seamless tiled ceramic surface made of angular cyan and teal shards, crossed by dark charcoal blocks and a few pale grey highlights, arranged as a mirrored ornamental lattice.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5227e025c3e08dfc98aaa3e2d523e7c5827972064261958ac02b8f62ee80b259",
+    "suggested_materials": [
+      "glazed_ceramic"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "1b79b6f55eedc4068e9d8e9732603628665cdefb6e04abed1a8dd26a101bbb5d",
+      "art_direction": "34226b462f4ee1a17b0d210b8cf7a0badf76fb92426ecee8bb1a0949cecf27bc",
+      "preserve": "f90a3da0a1b19cbcb57783efa70012859734e13e16d105460e464a7b9c8a0ff8",
+      "avoid": "e5f4270fd26373f615d516367b0974ae60aa8c79ca4a16188332bcb795e049c7",
+      "faces": "07bbc06d73b27aba08873c8969917651724cf72a652c587cc0609c63e91652e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

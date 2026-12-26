@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/belt_terminal",
+  "name": "Belt Terminal",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A compact rectangular belt terminal with a brass-toned outer casing, a dark recessed display window near the top, and a small colored control area below it. It reads as a single handheld/installed machine part with a flat front face and a simple blocky silhouette.",
+  "art_direction": {
+    "composition": "Keep the front as a framed device: a broad metallic border around a centered dark screen, with the lower section broken by a few small control panels or indicator blocks. Preserve the straight vertical proportions and the clean, compact outline.",
+    "palette": "Use warm brass golds for the body, deeper copper-brown in shadowed edges, teal and aqua in the screen, and a couple of muted accent tiles in red and grey below. Keep the contrast crisp but not neon, with a soft hand-painted sheen on the metal.",
+    "details": "The upper opening is a dark window inset within the frame, with a cool teal face and a darker band along its top edge. Below it, include a small cluster of rectangular controls or indicator plates, one red and one pale grey, set into the lower body.",
+    "character": "Sturdy and purposeful, like a small workshop control module polished by use. It should feel precise, mechanical, and slightly industrial rather than decorative.",
+    "surface_treatment": "Paint the frame with broad metallic planes, sharp edge highlights, and a few worn corners where the brass catches the light.",
+    "screen": "Treat the upper recess as a glassy or display-like inset with layered teal tones and a darker surrounding lip."
+  },
+  "preserve": [
+    "Rectangular compact silhouette.",
+    "Dark inset display/window near the top center.",
+    "Small colored control area below the display.",
+    "Flat front-facing sprite with no extra side openings or fittings."
+  ],
+  "avoid": [
+    "Do not add knobs, pipes, hinges, or side ports that are not present.",
+    "Do not turn the upper recess into a separate protruding screen or a full-face grille.",
+    "Do not add text, symbols, or decorative filigree."
+  ],
+  "faces": {
+    "coppermine:item/belt_terminal": {
+      "part": "entire sprite",
+      "direction": "front view of the terminal body, including the top display recess, lower controls, and outer frame"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The lower colored squares may be indicator lights, buttons, or panel insets; keep them small and embedded rather than prominent."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4e0f7130df792e6bbde3ae0cf57f315a654d7e7a25e2d1919eb0c0af1d215d23",
+    "suggested_materials": [
+      "blackened iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "eedf919f00ec927a5c3d2a804858eee7b363af372493abff70d53dc7a2e72529",
+      "identity": "9e5cbfed132f9db7956c67c54cbd2042cf778eccf6c2d85a298831cef68c7d77",
+      "art_direction": "0a941a932fcdc8a2cf718e309feab52c7156c7975c130b4a23e3602d48e9cf0f",
+      "preserve": "33e37243645a83734d50fd5a0fd459187f450d1ac6a248d1ecfb648f144647b2",
+      "avoid": "b66617609051f749545bce35b9db6496e7ed4c324dc722bff70e273e3ee9f5cf",
+      "faces": "90479538ad11ca7de45de2651264a187e5084dd0d1facc99b3ea7e0eb0d14961",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "186c9ceeb8bfab99b66ba626451e8df985026ad7ed2c2f0f98533408f29ca830"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/emerald_block",
+  "name": "Block of Emerald",
+  "family": "terrain.ore",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A solid emerald storage block, read as a single mineral cube with a simple square spiral motif centered on the face. It has no openings or fittings, and the silhouette is an intact full block.",
+  "art_direction": {
+    "composition": "Paint it as a faceted gem block with broad planar patches rather than a smooth jewel, using the sprite’s stepped square spiral as the only structural read. Keep the face fully filled to the edges, with the spiral inset suggested by value shifts and sharper facet breaks.",
+    "palette": "Bright saturated greens with a slightly darker emerald border, lighter mint planes on the spiral turns, and deeper jade in the recesses. Use crisp luminous contrast but keep the overall surface evenly lit and mineral, not glossy.",
+    "details": "The face should read as a concentric square spiral made of blocky gem facets, with a central bright field and darker green channels wrapping around it. Preserve the clean edge frame and the stepped internal bands that make it instantly recognizable as emerald.",
+    "character": "Precious, compact, and cut like a magical mineral ingot, with an orderly jewel geometry rather than natural ore scatter. It should feel polished by carving, but still chunky and voxel-solid.",
+    "surface": "Use angular facet planes and a few small tonal steps to suggest cut crystal mass, not smooth glass.",
+    "contrast": "Let the spiral stand out through value changes and edge sharpness rather than linework-heavy ornament."
+  },
+  "preserve": [
+    "Single full-block cube silhouette.",
+    "Center-emphasized square spiral motif on the visible face.",
+    "No openings, sockets, seams, or hardware.",
+    "Strong emerald-green identity with brighter inner planes and darker outer framing."
+  ],
+  "avoid": [
+    "Adding veins, cracks, or ore flecks.",
+    "Making it transparent like glass.",
+    "Introducing bevels or hardware that imply a machine part."
+  ],
+  "faces": {
+    "minecraft:block/emerald_block": {
+      "part": "main block face",
+      "direction": "A flat emerald face built from a centered square spiral of stepped gem planes, with a bright inner square, darker surrounding bands, and a clean border reaching the edges.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2767e4d2b6cf8b9fb7b1a5d58a9d8ec236c7d783a2bbbb67abd725f9989c93ad",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "e0f088b35401be1474a89d597135521f721391866c10a8557001eb185b0b00b0",
+      "art_direction": "d99c9e1e390181adf346a287a7c8046e22b1536a5224e79b6d6319b43a6348a4",
+      "preserve": "27e2a2ea5c05648772ed7334ea7f7c22554e41439c070f33631cdd1c4323efbd",
+      "avoid": "901ab39b23d647e65eb0524f51706c5511a48dab68721e05c71c485c3a39552a",
+      "faces": "fee5ac4035ae339af1ef940ac160466d1ba8e401266eb71b5ae5a31e7253504e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

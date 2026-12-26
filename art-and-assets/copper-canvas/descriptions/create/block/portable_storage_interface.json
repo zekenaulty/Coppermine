@@ -1,0 +1,66 @@
+{
+  "asset": "create:block/portable_storage_interface",
+  "name": "Portable Storage Interface",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "stained_timber",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A compact Create machine interface block with a square metal housing, a dark front opening in its lower half, a narrow red indicator band above it, and a wood-panel module on the opposite face. The block reads as a storage connector with a powered state variant that brightens the indicator.",
+  "art_direction": {
+    "composition": "Build it as a rigid cubic machine with a grey alloy shell, dark central body, and a single inset opening or socket on the lower front face. Keep the wood-faced module cleanly framed by metal, while the powered version swaps only the indicator band to a brighter red.",
+    "palette": "Pale grey-green alloy, charcoal body panels, muted brown timber, and a deep red accent for the status strip. Use small silvery wear on edges and restrained shadows to keep the form crisp.",
+    "details": "Treat the front socket as a deep black circular opening set into a square metal plate, with the red band hovering directly above it as a thin status slot. The opposite face is a plain wooden shutter or panel with vertical boards inside a metal frame, while the shared casing stays mechanically simple and hard-edged.",
+    "character": "Compact, industrial, and utilitarian, like a precise docking module for a clockwork factory. It should feel engineered and dependable rather than ornate.",
+    "state_variation": "Provide a second texture for the powered state by intensifying the red indicator band while leaving the rest of the block unchanged.",
+    "surface_treatment": "Use subtle chamfers and worn contact edges on the alloy frame, but keep the opening and panel positions exact and uncluttered."
+  },
+  "preserve": [
+    "Square machine silhouette with a solid metal housing.",
+    "Single dark opening/socket on the lower front face.",
+    "Thin horizontal red indicator band above the opening.",
+    "Wooden board-faced module on the opposite face.",
+    "Distinct powered variant with only the indicator brightened."
+  ],
+  "avoid": [
+    "Adding extra ports, handles, hinges, or vents.",
+    "Moving the opening away from the lower front position.",
+    "Turning the wooden face into a full door or adding visible hardware it does not show."
+  ],
+  "faces": {
+    "create:block/portable_storage_interface": {
+      "part": "upper housing and status band",
+      "direction": "A dark charcoal machine body with a thin horizontal red strip near the upper-middle and pale alloy framing at the sides, reading as a compact powered interface face."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing"
+  ],
+  "uncertain": [
+    "The exact internal function of the dark opening is unclear; it should remain a simple recessed socket-like void.",
+    "The item icon may compress the form slightly, but it should still read as the same interface block."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e79162d4ebb37124deda509227145ba987204957b8a04a5a281472cbf6362c0c",
+    "suggested_materials": [
+      "soot-blackened iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "d53171cce46addb0ec1b8fec226ea448bddc3d7866ed19ddeece8efb80088e51",
+      "identity": "d3aa4c8a0208f732537c24f6e55340f96cc7ecf1435ca476828cca24546dd730",
+      "art_direction": "b78aa475c7dccedc3e3fa2e5ff3029fa0643f7465c288cc9e20ef37ade306e4d",
+      "preserve": "3ac9c5638fa7dd0ec7490884cd54d31aecfb0470ad58aec43d73c04f64ff5d54",
+      "avoid": "8983823e66e1d47bb5ea4f8bd5f9a06c74d7cb5f5f035df0302451448d33ca32",
+      "faces": "f0b42f5927f6f93a05fe2576bbed0605e8c486aa342bf30dd899a379888b6094",
+      "shared": "15b3bdf2d1efd77250d964b0aefeb340fae60ffd1875984cc6a74d1df2e0b0ca",
+      "uncertain": "880432ee2173a68b8c8c4dd4a36970fbd6e5e437d0669e8b002ce2ca0cbcced2"
+    }
+  }
+}

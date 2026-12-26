@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/seat/top_white",
+  "name": "Top White",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A single square seat/cushion top for a Create-style block, shown as a flat padded surface with no openings, fittings, or separate parts. It reads as a soft upholstered cap with a slightly lighter central panel and rounded edge transition.",
+  "art_direction": {
+    "composition": "Front-on orthographic square with a quiet padded center and a softer border, keeping the silhouette perfectly flat and block-aligned. Use broad pale planes and a few compact shadow shapes to suggest gentle loft without any motif or seam system.",
+    "palette": "Very pale white-grey with cool light-grey shading and faint warm-grey variation, staying nearly monochrome. The contrast should be soft and understated, like sunlit cloth under even light.",
+    "details": "Paint it as a plain upholstered cushion surface with subtle tuft-like tonal blocks rather than visible stitching or hardware. Keep the center slightly fuller-bright and the edge a touch darker to imply a soft seat top.",
+    "character": "Clean, calm, and lightly plush, with a handcrafted yet minimal textile feel. It should look fresh and neutral, suitable for a clockwork interior without calling attention to itself.",
+    "shading": "Use two or three broad contact-shadow shapes only, with broken ink contours where planes overlap.",
+    "surface": "Suggest a fine felted softness through tiny tonal shifts, not through repeated weave patterns or decorative marks."
+  },
+  "preserve": [
+    "Square top-only seat texture.",
+    "Plain padded surface with no openings or fittings.",
+    "Soft central area with slightly darker edge transitions.",
+    "Single flat UV texture filling the full canvas."
+  ],
+  "avoid": [
+    "Buttons, seams, piping, or stitched quilting lines.",
+    "Wood grain, metal hardware, or any visible frame.",
+    "Motifs, borders, labels, or repeating textile patterns."
+  ],
+  "faces": {
+    "create:block/seat/top_white": {
+      "part": "seat pad top",
+      "direction": "A pale upholstered square with a softly brighter center, muted grey edging, and gentle blocky tonal shifts that imply cushioning."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c8eeaf30089f3d22ba146805cb8e12c5294bd3fb5018c7e7cb86c14e872dc6bb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "2ff7e086e5002764aab8f63fe498eff85d2e87e420d471ab2f1ec79b8dc06558",
+      "art_direction": "0c01d5dd1b8758fa27e1d877861be1b47582428b1825580c5b07da45339e7614",
+      "preserve": "4903a01462b8984f052b1f38130fdffe3db7e558443c4ecd09dd458ea88f2433",
+      "avoid": "4b15abd608eaf6e86c8d1f771d2e7ca695420c77f9d59386fdc03345aee291a0",
+      "faces": "df0821dd44640bc4dd5dc0cf04d5130572f2cb988cb5b40bd012c4da028a9b92",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

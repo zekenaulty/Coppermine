@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/axolotl/axolotl_blue",
+  "name": "Axolotl Blue",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "organic"
+  ],
+  "identity": "A blue axolotl creature skin with a square head, compact body, four small legs, a tapering tail and three pairs of external gills. The face layout must keep the head, body, limb, body-2, tail, top-gill, left-gill and right-gill parts in the same positions and silhouette so the creature reads as an axolotl.",
+  "art_direction": {
+    "composition": "Flattened unfolded animal skin with soft rounded forms, broad blocky shading and clear part separation between head, body, limbs, tail and gills. The whole animal should feel buoyant and aquatic, with the limbs tucked close and the tail extending straight back.",
+    "palette": "Cool lavender-blue and pale periwinkle with deeper blue-violet shadows, plus warm orange-red gills as the main accent. Keep the contrast gentle and luminous, like submerged skin under even water light.",
+    "details": "The head is broad and pale with darker eye spots and a lighter muzzle area, while the body stays slightly deeper blue with soft panel-like shading along the back and sides. The legs are short, narrow and darker, the tail is slim and tapered, and the gills are clustered leaf-like fronds that flare outward in orange and rust tones.",
+    "character": "Cute, calm and slightly curious, with a soft amphibian feel rather than a reptile's sharpness. The design should stay readable and playful, with rounded shapes and modest form shading instead of aggressive detail.",
+    "surface_treatment": "Use smooth, softly blended colour planes with a few crisp contour lines at overlaps, and keep the darkest accents only in joints, under the jaw and along the tail base.",
+    "gills": "Paint the three gill groups as lively fan-like fronds with warm orange centers and red-brown shading, making them the strongest colour accent in the skin."
+  },
+  "preserve": [
+    "Keep the axolotl's overall silhouette: boxy head, short body, four stubby legs, long narrow tail, and three external gill groups.",
+    "Keep the eye placement and face orientation consistent with the original creature skin layout.",
+    "Keep each model box fully painted, with no empty parts, and preserve the separate head, body, body-2, limb, tail, top-gill, left-gill and right-gill regions."
+  ],
+  "avoid": [
+    "Do not add fins, horns, fins-like crests, straps, clothing or extra appendages.",
+    "Do not turn the gills into a single collar or merge the tail into the body.",
+    "Do not add environmental water, bubbles, background art or lighting effects outside the skin itself."
+  ],
+  "faces": {
+    "minecraft:entity/axolotl/axolotl_blue": {
+      "part": "head",
+      "direction": "By part: head: the head's front square is the axolotl's face: pale lavender-blue skin filling that whole square edge to edge, two small dark eyes set wide apart in its upper half and a small mouth at its lower middle. The head's top, back and two sides are plain pale lavender-blue skin with soft blue-violet shading. Paint each face of the head as its own flat square, not one picture of an axolotl's head across the strip; body: the torso is a plain box of pale lavender-blue skin: its top, its two long sides, its front and its back are each a flat panel of smooth skin with soft blue-violet shading, lighter and darker where the game's texture is. Paint each face of the torso as its own flat panel, not one picture of an axolotl across the strip; left front leg + left hind leg + right front leg + right hind leg: These are the four stubby limbs, each a short dark blue-violet segment with lighter edges and no extra detail beyond the folded leg shapes; body 2: This is the rear torso block bridging body and tail, shaded slightly darker to separate the back half of the creature; tail: The tail is the long tapering rear finless body extension, painted as a narrow blue-violet strip that thins toward the end; top gills: The top gills are the small dorsal fronds, painted in warm orange and rust as a clustered accent above the head; left gills: The left gills are the side fronds on one side of the head, painted as a narrow orange-red fan; right gills: The right gills are the matching side fronds on the opposite side of the head, painted as another orange-red fan."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "48bcc19bb2c658eedd0e9a961db8554eb88de817cf8d39a20eb0e87714562b12",
+    "suggested_materials": [
+      "amphibian skin"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "bdafd78901135279d7f4f6f06a01acdf12973e46077053fa3b1d875982d22a63",
+      "identity": "538b30443f47a8eccae89d4539df3c05885029fb8d44dc8a6e70f656d02377ea",
+      "art_direction": "3a5d11821feac955e918b4f7cce895e74da092aa133dd0bd8666941d90dd77d5",
+      "preserve": "e5f88002d54f1eb5b652c3747850ae0c4af23ddd36ec8da20a984184b6a3abaa",
+      "avoid": "8efad5d52b449eb0f9c650a14fad330f1208807a3c21cfc5c793482355e4f241",
+      "faces": "a7d64504694241ffd89d9916b9fa922dd65fa766431b7027f715c916cbc964c0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

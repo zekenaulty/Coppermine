@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:entity/chest/storage/gold",
+  "name": "Gold",
+  "family": "architecture.models",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A single gold storage chest with a hinged lid, central front latch, and a wider lower body. The box is front-facing in the usual chest layout, with the lid texture on the upper pieces and the base texture on the lower pieces.",
+  "art_direction": {
+    "composition": "A compact chest built from warm gold panels with bright brass trim and a darker inset lattice of bands. Keep the classic chest silhouette and the centred lock, but give the metal a clockwork luxury finish with slightly worn edges and rich painted depth.",
+    "palette": "Deep amber-gold shadows, bright honey highlights, and warm brass accents with a few darker brown recesses. The overall look should be luminous and metallic, not flat yellow.",
+    "details": "Use chunky beveled edges, crisp seam lines, and small hand-worn scuffs on contact points. The lid should read as slightly lighter and more reflective than the lower box, while the lock stays the brightest focal point.",
+    "character": "Opulent, mechanical, and sturdy, like a treasury chest forged for a brass workshop rather than a pirate hold.",
+    "finish": "Model the gold as polished but not mirror-bright, with layered shading and restrained gleam on corners and straps.",
+    "readability": "Preserve the chest’s familiar closed state, with the lid seam and central latch clearly legible at a glance."
+  },
+  "preserve": [
+    "Two-part chest silhouette with a separate lid above a lower body.",
+    "Centered front lock and the classic chest strap layout.",
+    "Flat front-on inventory/chest texture arrangement and overall proportions.",
+    "No extra openings, handles, or fittings beyond the original chest design."
+  ],
+  "avoid": [
+    "No wood grain or plank construction.",
+    "No ornate filigree that would obscure the chest’s functional read.",
+    "No added hinges, vents, or side decorations not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/gold": {
+      "part": "lid and upper trim",
+      "direction": "The upper chest lid is drawn as a gold banded assembly with a central vertical brace and bright brass edging, divided into rectangular panels by thin dark seams. The sprite shows metallic highlights across the lid’s front and top-facing surfaces, with the chest opening implied by the lid form rather than visible. By part: lid: The lid shows a gold chest top with bright brass edging, dark inset panel lines, and slightly lighter reflective planes across the upper face; lock: The lock shows a compact brass clasp with a bright central plate and darker sides, kept crisply centered and highly readable; bottom: The bottom shows the lower chest body in gold and brass, with banded panels, darker seams, and a sturdy closed base."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "edeed9c81c40baef5883af6f3ac6e5377b94da8b1fc038a0e763852633af247c",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "6c6e511e92f8bd3365d6c53f6b8a552fcd6b01a8aa84deeace7ec165ee39ff6e",
+      "identity": "abaeae288d36c0327a14e10f5b96d440b45d08c99d6e91140432d6a7eeefbfc1",
+      "art_direction": "d2aecba86e8e1fd3738d0a6b0c932499250e2e3ebd392fb1b1227a9d915b0498",
+      "preserve": "22b794abf463c45e3150da5f901cc5e3e93e2fe229bc6327141d143ccc20979f",
+      "avoid": "825d2c4a6ecbff3ef7ee029c40bb98355d7efd007bb9b878b533dac1898c7b79",
+      "faces": "b436afc22ac9b434eeedba5104d9b1951c84f27064330b22ca6012ee1e70898f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

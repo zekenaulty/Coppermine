@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/tilling_fixed",
+  "name": "Tilling Fixed",
+  "family": "items.tools",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small single toolhead with a short central shaft, seen as a simple centered cross-like form with four stepped lobes around a darker middle. It reads as a compact tiling implement icon rather than a full hand tool, with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a crisp, centered metal head with a narrow vertical stem and a tiny horizontal bar, all kept compact inside the square. The silhouette should stay simple and symmetrical, with the darker core anchoring the shape and the four pale lobes stepping outward around it.",
+    "palette": "Use cool pale grey metal with a slightly darker graphite core and muted worn highlights. Keep the values restrained and mechanical, with only small contrast jumps to preserve the tiny icon scale.",
+    "details": "The sprite shows a narrow upright shaft meeting a small crosspiece, with two upper and two lower stepped extensions forming a blocky tilling shape. Add subtle chamfers, tiny edge wear, and a central darker seam to suggest forged metal without adding any extra fittings.",
+    "character": "Clean, utilitarian, and clockwork-influenced, like a compact agricultural iron fitting made for a frontier workshop. It should feel sturdy and precise rather than ornate.",
+    "readability": "Preserve the centered symmetry and the small stepped arms so the icon stays recognizable at inventory scale.",
+    "surface": "Use flat hand-painted metal planes with a few darker overlap lines and soft edge wear, not glossy shine."
+  },
+  "preserve": [
+    "Centered single object on transparent background.",
+    "Short vertical shaft with a small horizontal bar near the upper third.",
+    "Four stepped lobes around the center, with a darker middle core.",
+    "Compact, symmetrical silhouette with no added handles, holes, or attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a full hoe, axe, or forked tool.",
+    "Do not add text, labels, extra hardware, or a background scene.",
+    "Do not make the shape asymmetrical or elongated beyond the original icon footprint."
+  ],
+  "faces": {
+    "coppermine:item/omni/tilling_fixed": {
+      "part": "Entire inventory icon silhouette",
+      "direction": "front view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is extremely minimal, so the exact real-world tool analogy is unclear; keep the form abstract and utilitarian."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "539919eb7bd56e016aa6d0fa32496091296d8c590fe6f3347b9c2509c55cc279",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "8f47d7a921eb6de127bda3c39c2d054318f488d2de5a69b99f605d8f761af422",
+      "art_direction": "a542974961275aef8c75e06d7f5f69280c90f4be5fd8d0594ad897b3d490803e",
+      "preserve": "4621c1df0a99834125314115791e6a527c7c9821e58c75763e9d16e454470b31",
+      "avoid": "c4a5a0c91e656497aad56212324456851f87443875cc0355594b898bdbe8207f",
+      "faces": "d851f6e4bdc82800ff274502de47cbc822d7934c53c65249514ed9971eb9e988",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7b8a1ac70dea3e8c286e01763a3583dd62100a975298d4fe0e16843a1340145e"
+    }
+  }
+}

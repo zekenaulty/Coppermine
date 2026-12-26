@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/chest/christmas_left",
+  "name": "Christmas Left",
+  "family": "architecture.models",
+  "materials": [
+    "gold",
+    "stained_timber"
+  ],
+  "identity": "A left half of a festive double chest, shown as a hinged lid above a matching lower box with the latch on the front-left edge. It reads as a storage chest with a centered seam toward the paired right half, and the Christmas layer adds the holiday trim without changing the chest’s silhouette or openings.",
+  "art_direction": {
+    "composition": "Keep the chest as a compact two-part storage block: a broad lid, a lower body, and a small front lock, with the left-half layout preserved exactly. Paint the festive layer as an overlaid holiday trim that sits on the existing surfaces only, leaving the rest of the chest readable and uncluttered.",
+    "palette": "Deep evergreen timber, darker shadowed green planes, and a small bright red accent at the latch area, with muted black-green recesses and a few pale cream highlights in the trim. Overall it should feel like a winter garland on a heavy wooden chest, not a bright toy box.",
+    "details": "Use chunky panel shading and crisp dark seams to suggest the lid’s joints, the front lip, and the lower chest body. The Christmas overlay should read as a narrow decorative band with angular holly-like patterning and tiny pale highlights, while the metal latch stays a compact red accent.",
+    "character": "Sturdy, old-fashioned, and wintry, with a restrained festive mood rather than a playful one. The chest should feel weighty and practical, with the decoration adding a crafted holiday touch.",
+    "surface_finish": "Keep the wood matte with hand-painted grain and soft blocky facets, while the trim sits flatter and cleaner so it reads as an applied holiday wrap.",
+    "readability": "Preserve the strong lid-over-body separation and the small latch position so the item is instantly recognisable in inventory and in-world."
+  },
+  "preserve": [
+    "Left chest half only, with the lid above the lower body.",
+    "Small front latch positioned near the left side of the front face.",
+    "The festive overlay confined to the chest surfaces, without adding new openings or hardware.",
+    "The seam and proportions that identify it as a chest, not a crate or barrel."
+  ],
+  "avoid": [
+    "Do not add extra handles, hinges, straps, or carved motifs not present in the sprite.",
+    "Do not turn the chest into a full scene, gift box, or ornamented cabinet.",
+    "Do not shift the latch or chest seam to a different position."
+  ],
+  "faces": {
+    "minecraft:entity/chest/christmas_left": {
+      "part": "lid",
+      "direction": "A broad upper chest lid in dark evergreen wood, with the festive overlay forming a narrow decorative band across it and a lighter horizontal trim near the front edge; the surface stays mostly solid and planar with subtle panel shading. By part: lid: The upper chest lid shows dark evergreen boards with the holiday trim crossing it as a narrow decorative band and a few pale accents, while the rest stays solid wood; lock: The lock is a small red metal fitting with a bright highlight, the only strong warm accent on the chest; bottom: The lower body is a heavy dark-green wooden base with panel shading and a repeating festive band along the front edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c05f468604b24ced42692eb3de205e0a9ff2ed593100d569f5b197e2aff9fab9",
+    "suggested_materials": [
+      "holly"
+    ],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "0cac73dd727fde9fcac38bb66b70b2f42874a6a78e103a1b5a3db85b3910168f",
+      "identity": "4ae62008058fbf03f2c5a79f94a360e506bf0c92047ac514c666095e978b40e9",
+      "art_direction": "7c8e77bf5f4d749a602484cfa4275e31708c46c2c30994b02f3fea4ebd6e5764",
+      "preserve": "10a7c194a80a048ce2e3840ebd02f221c0833ea9b647fda67493f2645f6a96f4",
+      "avoid": "2b677d5fefa53b7d6e93507569e19983a1f4e666247d5d9725d252433c8ab92c",
+      "faces": "152da791d52fd4479c928f4e45dc8015dd9690db31e2d51f313c733989480626",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

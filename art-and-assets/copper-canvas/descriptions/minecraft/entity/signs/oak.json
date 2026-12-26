@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/signs/oak",
+  "name": "Oak",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "bark"
+  ],
+  "identity": "An oak hanging sign: a horizontal wooden plaque with a single narrow hanging stick centered beneath the left half. The sign remains a long, thin rectangle with the support attached below it and the right side left free, matching the original silhouette and orientation.",
+  "art_direction": {
+    "composition": "Paint it as a flat carved oak board with subtle beveled edges, darker joints, and a slightly uneven hand-finished grain. Keep the underside support as a separate slim timber piece with stronger vertical grain and a darker cut end.",
+    "palette": "Warm honey oak with muted tan, amber-brown, and deep brown shadows; restrained contrast, with the support a touch darker than the signboard.",
+    "details": "Show long horizontal plank lines across the sign face, with a few darker seams and a gently weathered wood finish. The hanging stick should read as a narrow wood post with vertical grain and a compact join into the sign, while the rest of the texture stays open and uncluttered.",
+    "character": "Plain, sturdy, and slightly rustic, like a workshop label cut from good timber rather than a polished decorative board.",
+    "edge_treatment": "Use crisp contour lines and small shadow wedges at the underside and join, but do not add metal brackets, hooks, or carvings that are not in the sprite.",
+    "surface_rhythm": "Let the board feel hand-planed and lightly worn, with broad calm areas broken by only a few darker wood strokes."
+  },
+  "preserve": [
+    "A long horizontal signboard occupying the upper portion of the texture.",
+    "A single narrow hanging stick beneath the left side of the signboard.",
+    "The stick attaches directly under the sign rather than at the center or right.",
+    "No extra fittings, holes, letters, or ornaments."
+  ],
+  "avoid": [
+    "Any metal hardware or chain.",
+    "Round plaque shapes, extra posts, or a second support.",
+    "Text, symbols, or decorative motifs."
+  ],
+  "faces": {
+    "minecraft:entity/signs/oak": {
+      "part": "sign board",
+      "direction": "A broad horizontal oak plank face with stacked wood boards, faint seams, and warm honey grain across the full width of the upper rectangle. By part: sign: The main signboard, painted as a flat oak plank panel with clear horizontal board grain and darker seam lines; stick: The hanging support post, painted as a slim oak timber strip with vertical grain and a darker joined top."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "28b0ac7b7bbb8922ad26b28c00b13fc603f410a49b58505bae0878ef35f24e99",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "882ec5ce35932b77fb152568ec5246897f3cc0de87066881f11ffa8932bc481f",
+      "identity": "a0a530cd0fb1fc183bb3abcfea5a71e14e7f17afe6c0f11a3e931bc75075f4ad",
+      "art_direction": "f517f36a0d9573d500b7da3ad51e56187496aff0ef7d684062916d21f3a251d0",
+      "preserve": "49afd5344e5f8c63b8a9508b43ea3f2b03c7d98f350f97218053f867dae92f42",
+      "avoid": "07019650171952ec26ec70535dd762146712b3eb950fe582270a6f0d2d8d25db",
+      "faces": "7cbed95b37bdb4cdd5d3a936eedabebecbf4c0f0205d5dcaf445b985ed627cea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

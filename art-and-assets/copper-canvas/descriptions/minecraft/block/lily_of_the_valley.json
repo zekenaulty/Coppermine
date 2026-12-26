@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/lily_of_the_valley",
+  "name": "Lily of the Valley",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A small lily of the valley plant with a few pale bell-shaped blossoms on a thin green stem and leaves, drawn as a cut-out sprite on transparent ground. Its silhouette is a loose diagonal cluster of blooms above a short leafy stalk, with no pot, soil, or border.",
+  "art_direction": {
+    "composition": "Keep the sprite airy and asymmetrical, with the flowers clustered toward the upper left and the stem and leaves dropping down to the lower right. Use a simple, readable plant silhouette with crisp cut edges and only a few bold shadow shapes.",
+    "palette": "Soft white blossoms against fresh spring greens, with cooler pale highlights on the petals and deeper leafy shadows in the stem and leaves. The overall read should be delicate, quiet, and bright rather than saturated.",
+    "details": "Paint each bell as a small squared white bloom with a slight grey-green underside and a tiny hanging form, while the stem and leaves stay narrow and angular. Preserve the sparse, pixel-clean spacing between blossoms so the plant reads as a single small wildflower sprig.",
+    "character": "Delicate, springlike, and lightly whimsical, like a tiny forest herb gathered for a clockwork meadow. The plant should feel fresh and living, but still simplified to fit a clean voxel atlas.",
+    "shape": "Keep the blossoms as separate little hanging bells rather than round buds, with the main mass concentrated in the upper half of the sprite.",
+    "rendering": "Use gentle hand-painted variation in the whites and greens, but keep the outline crisp and the negative space clean for transparency."
+  },
+  "preserve": [
+    "A single lily of the valley sprig, not a vase or clump.",
+    "The transparent cut-out silhouette with no ground or container.",
+    "The small white bell flowers and green stem/leaves in their original arrangement."
+  ],
+  "avoid": [
+    "Adding extra flowers, berries, potting soil, or a flower bed.",
+    "Turning the bells into flat disks or open cups.",
+    "Making the plant symmetrical or filling the full square."
+  ],
+  "faces": {
+    "minecraft:block/lily_of_the_valley": {
+      "part": "entire cut-out sprite",
+      "direction": "A tiny sprig of lily of the valley with two pale bell blossoms near the upper left, a third bloom lower left, and a slim green stem with angled leaves reaching down and right. The sprite is transparent around the plant, with no background, no opening, and no separate base."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "94d39ba86cf2b1bab440d57b7bed8cbab147bab7bd03de9607ed8253ba4238ee",
+    "suggested_materials": [
+      "petal"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "463093e27d615bd01908dff71f7e72eabc937b6f0fd30819c579d7b6e5eb4d7e",
+      "art_direction": "e2fa9f5ab460adec0ed776c706b4a22c3f3d2682a7a5ff5e5488f002ef80994c",
+      "preserve": "0d38f72dec59cb1bbe21a1f45eac7b05fd05c7b608ac0deae9638da1148c8918",
+      "avoid": "ef31ed0c36fe822d7ec25d446a794a6eb4f860406bc7c99f4bd8464deebfef0c",
+      "faces": "cb7138e065390042834a307d94b5e5c6352238d3fb05afae11c49c6d2f910c19",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

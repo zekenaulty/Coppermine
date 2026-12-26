@@ -1,0 +1,56 @@
+{
+  "asset": "lootr:chest_trapped_opened",
+  "name": "Chest Trapped Opened",
+  "family": "architecture.models",
+  "materials": [
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "An opened trapped chest, shown as a two-part storage box with the lid raised and the base open below. The texture keeps the chest’s blocky silhouette, the hinge line between lid and body, and the small centered trap latch.",
+  "art_direction": {
+    "composition": "Paint it as a worn oak chest in an open state: dark timber boards, slightly lighter lid panels, and a compact iron trap fitting at the front. Keep the lid, latch, and base clearly separated in the unfolded layout, with the open interior reading as a deep dark cavity rather than a decorative panel.",
+    "palette": "A pale silver-grey iron band frames every edge of the lid and body, with no gold anywhere: that silver frame is how a player knows they have already looted this chest, so it must read clearly different from the gold-framed loot chest at a distance, against the pack's warm chest wood. A small dark-red mark on the latch shows it is trapped.",
+    "details": "Use broad plank grain, crisp seams, and small edge wear where hands would pull and lift. The iron latch should feel compact and functional, with darker recesses and a slightly brighter worn rim.",
+    "character": "A dependable but slightly ominous container, like a workshop chest that has been fitted for security rather than display. It should feel heavy, hand-made, and ready to snap shut.",
+    "state": "Make the open lid unmistakable, with the underside and hinge structure readable as part of the opened chest rather than a separate object.",
+    "security_fitting": "Keep the trap mechanism modest and centered, a small iron detail that reads as the special feature without overpowering the wood."
+  },
+  "preserve": [
+    "It is a trapped chest in the opened state.",
+    "The lid belongs above the body and remains visibly separate from the bottom half.",
+    "The small trap latch stays centered on the front of the chest.",
+    "The texture must keep the chest’s unfolded model parts and their orientation readable."
+  ],
+  "avoid": [
+    "Do not add extra hinges, pads, labels, or new openings.",
+    "Do not turn the chest into a barrel, crate, or double chest.",
+    "Do not place decorative metal bands across faces that are not already fitted in the original layout."
+  ],
+  "faces": {
+    "lootr:chest_trapped_opened": {
+      "part": "lid shell and underside",
+      "direction": "The sprite shows the opened lid as a curved wooden shell with dark brown planks and a lighter inner/edge treatment, plus the hinge-side structure running along one long edge. The lid reads as solid wood with a hollow interior face, not a full chest front. By part: lid: The lid is the raised wooden top of the chest, painted with dark oak planks and a lighter worn underside where it would open. It should look hinged and sturdy, with the opening state plainly visible; lock: The lock is the small trapped chest latch on the front, painted as a compact iron mechanism with grey metal and worn edges. It should feel like a functional security fitting, not a decorative badge; bottom: The bottom is the main storage body, a dark wooden box with visible plank grain and a deep shadowed opening inside. It should read as the lower half of the chest, heavy and hollow."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5610837d97d22f91f0f3d369298943848ab4a9b0389178b0dec550eb3c6eb6cd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "a12328dca10db7fdbb3bddd5d41a6561183e9759ffbe8eeacf9a607e450953c3",
+      "identity": "30521a8038e50015e990adc7911ee8142613fca24557f90c395f78d94ccbfbb4",
+      "art_direction": "769ede91a2e077f8aea208b65a22f8d74c61de1d9c27af8d8da72593c432883f",
+      "preserve": "636bd7c492ec4376e746c50be2b47024d437a8851d3af8a591aaf6a7958f3a09",
+      "avoid": "8389a517308d068c1073815090f66c0115b636226e7ff8ef6e9bbaac2d01bb4e",
+      "faces": "4469e7e4cce68d6d423cf7506e9624cf7f63d43f44b48a7db743d51ae8a71de5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

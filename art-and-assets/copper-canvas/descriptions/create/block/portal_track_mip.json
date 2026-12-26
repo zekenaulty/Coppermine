@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/portal_track_mip",
+  "name": "Portal Track Mip",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "brass"
+  ],
+  "identity": "A Create portal track block, read as a slim mechanical rail segment with a long central top strip and narrow side faces. The texture atlas shows one upper surface rectangle and one thin vertical side strip, both for the same track piece.",
+  "art_direction": {
+    "composition": "Paint the top as a flat run of compact metal slabs with a pale alloy base, darker seam bands, and a few small darker insert marks along the length. The side strip should echo the same rail body in lighter tone, with the same segmented rhythm carried around its height.",
+    "palette": "Muted pale grey alloy, cool iron grey, and restrained brass-brown accents, with soft lavender-grey lighting shifts and sparse darker joints.",
+    "details": "Keep the object long, narrow, and engineered, with a clean modular rhythm rather than a chunky block. The top face should feel like a continuous track plate, while the side face is a slimmer companion strip that simply continues the material and seam pattern.",
+    "character": "Precise, industrial, and slightly worn, as if part of a refined clockwork transport system.",
+    "shadow": "Use only a couple of small contact-shadow shapes inside the seams and recesses; avoid strong overall darkening.",
+    "surface": "Let the metal read as brushed and slightly faceted, with subtle worn highlights on edges and raised bands."
+  },
+  "preserve": [
+    "A long horizontal top region spanning most of the sprite.",
+    "A narrow side region at the right edge of the atlas entry, separate from the top surface.",
+    "The object’s identity as a portal track segment used in Create machinery."
+  ],
+  "avoid": [
+    "Adding openings, sockets, arrows, lenses, or other functional details not present in the sprite.",
+    "Turning the side strip into a different part or a separate attachment."
+  ],
+  "faces": {
+    "create:block/portal_track_mip": {
+      "part": "track top surface",
+      "direction": "A long horizontal metal deck made of short rectangular segments, mostly pale alloy-grey with darker seam bands and a few small brownish insert marks. The surface is flat and engineered, with only slight tonal stepping and no openings or protrusions."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world mounting geometry is unclear from the sprite alone, so keep the depiction strictly as the visible track surfaces."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "10183c4804694c0a890749f40f1d765c32cb956a6030cc7740f1f9db416ce249",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "2bfdf9214c139d9bbd3e0e1daf76a91fdd51d313807580a31b73999de643ba4f",
+      "identity": "c88a7dc2f8f262e76d09abe8842c3aa222825dd40b3d8c3ef4902583e107e541",
+      "art_direction": "7e2aaa53b5108a676e6e193eb2f49ba7850bcef7fb1ba94744090461751de55f",
+      "preserve": "8efd8faa9b2d9b14388e06e7a2628c56cd2903e0a394ffdb9aefc759fa38f011",
+      "avoid": "330b6c75394ffc44c48d80f381adc9b4fdbfbad20169f61fe29fa13eeb544b8e",
+      "faces": "6f79fed633af87d578cebad56b171dc66a5d0c946c443ac4d5896b5b7342d25c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "80e10bdf5d9042c0266c23ead850232e52387fbdf97630b5e7cdc8faa6f21f0b"
+    }
+  }
+}

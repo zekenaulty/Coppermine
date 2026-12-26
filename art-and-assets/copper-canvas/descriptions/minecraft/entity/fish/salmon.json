@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/fish/salmon",
+  "name": "Salmon",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A salmon, shown as an unfolded fish skin for the full creature model with head, body, fins and tail arranged in Minecraft box layout. It must still read clearly as a salmon with a pointed head, broad body, two side fins, two top fins and a tail fin.",
+  "art_direction": {
+    "composition": "Paint it as a sleek, narrow fish with a bright red salmon body, pale belly, olive-gold head and small tan-gold fins. Keep the silhouette lean and tapered, with the fin and tail shapes exactly where the model places them.",
+    "palette": "Rich salmon red, dusty rose, muted cream, olive-gold and warm tan, with a few cool grey-white highlights.",
+    "details": "Use bold but clean scale bands and soft form shading across the body, with darker red along the back and sides and a lighter underside. Let the head be subdued and earthy compared with the body, while the fins stay thin, translucent-looking, and slightly mottled.",
+    "character": "Freshwater and lively, with a simple, readable fish pattern rather than a decorative or fantasy one.",
+    "surface_treatment": "Keep the body surfaces smooth and slightly glossy, but still hand-painted, with small tonal shifts instead of busy patterning.",
+    "recognisability": "Preserve the salmon’s slim elongated profile and the contrast between red body, pale underside, and darker head so it is instantly identifiable at item scale."
+  },
+  "preserve": [
+    "Keep the fish as a single salmon with no added eyes, fins, gills or markings beyond the original layout.",
+    "Preserve the head at one end, the long body sections, the two top fins, the two side fins and the tail fin in their original positions.",
+    "Keep the body back and body front as separate painted zones, with the head distinct from both body sections."
+  ],
+  "avoid": [
+    "Do not add bubbles, water, speckles, lure hooks or extra stripes.",
+    "Do not make the fins thick, spiky or wing-like.",
+    "Do not change the fish into another species or a generic fish."
+  ],
+  "faces": {
+    "minecraft:entity/fish/salmon": {
+      "part": "right fin",
+      "direction": "A small side fin painted in tan, brown and pale grey-green, thin and slightly banded with a narrow pointed shape. By part: right fin: A small side fin, slim and lightly banded in tan, brown and pale grey-green; body front: The front half of the salmon’s body, bright red with a pale belly and darker upper shading; left fin: The opposite side fin, matching the other in shape and muted earthy tones; head: The salmon’s head, compact and olive-brown with pale cream accents and a dark top; top front fin: The forward dorsal fin, narrow and upright in warm tan-brown; top back fin: The rear dorsal fin, similarly slim and slightly darker along one edge; back fin: The tail fin, forked and warm red-tan with darker outer edges; body back: The rear half of the body, red and mottled, tapering into the tail."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b982df3c0f9b06cf1c5a0715ef118bf54fe14b27d7a25eab505b270eddc3f53c",
+    "suggested_materials": [
+      "scale"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "324cbe949bfb8cc0dfb82396a0ff1f726bee90a30c804f023d1b7ab803fda588",
+      "art_direction": "dbeeb0b58639944abf0eb25b8d9ee0387741ed030c48af32e776867caa8ebe1b",
+      "preserve": "f9ac08e4450d59a80cc8c80307cfbd5649234bc2ceb20f612ce8a047693c6602",
+      "avoid": "12f5064145ce1cfaebac6512a38b4c2263d28f1eb03ba05c0a060212244dc680",
+      "faces": "5207bda11fe4c4b3c23da081cf5fd279836c595d9615e9a9207f7e8ae0215b78",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

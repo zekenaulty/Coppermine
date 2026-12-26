@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/copper_trapdoor",
+  "name": "Copper Trapdoor",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A square copper trapdoor panel with a thick outer frame and a central cross-like lattice of cut openings, read as a single flat shutter piece. Its silhouette is a simple 16×16 square with the interior shaped by the open grid rather than separate hardware.",
+  "art_direction": {
+    "composition": "Keep the panel symmetrical and centered, with the frame slightly heavier than the inner bars and the open voids clearly cut through the middle. Let the design read as a single hinged metal grate-door leaf, not as a window or a solid plate.",
+    "palette": "Warm salmon copper with peach highlights, deeper baked-brown copper in recesses, and a few restrained turquoise verdigris hints in seams. Use dark contouring at overlaps and soft bright wear on exposed edges.",
+    "details": "Paint the outer border as a chunky copper rim enclosing the cut-out center, and keep the inner bars broad enough to read at a glance. The openings should stay clean and square-edged, with the metal around them subtly worn and slightly darker where it turns inward.",
+    "character": "A sturdy frontier-industrial shutter, decorative only through its geometry and patina. It should feel hand-forged, precise, and slightly weathered without adding bolts or extra fittings.",
+    "surface_treatment": "Use smooth hammered planes with gentle facet shifts and tiny edge scuffs, leaving the copper alive but not overly noisy.",
+    "readability": "Preserve strong contrast between solid copper and open cut-outs so the trapdoor remains instantly legible in icon scale."
+  },
+  "preserve": [
+    "Square trapdoor silhouette.",
+    "Central cross-shaped open lattice.",
+    "Thick surrounding frame.",
+    "Single flat leaf with no added hardware or extra openings."
+  ],
+  "avoid": [
+    "Adding hinges, handles, locks, or visible fasteners.",
+    "Turning the openings into glass panes or solid decorative insets.",
+    "Breaking the symmetric grid layout."
+  ],
+  "faces": {
+    "minecraft:block/copper_trapdoor": {
+      "part": "full trapdoor leaf",
+      "direction": "A square copper frame surrounds a centered cross-shaped cutout pattern, with broad inner bars dividing the openings and darker copper showing in the recesses. The sprite reads as a single flat metal shutter panel with open voids, no glass, and no separate fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "11b9169e4d5d4eb44ccc15060766a206b69e165aec14e8674245a7188eefbe93",
+    "suggested_materials": [
+      "verdigris"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "2f8b3b3152ae48bae0eb02dd0a5942db400f80da314b0347a4a7f1f03a1ff037",
+      "art_direction": "f158c713c9f74bd43b92df948eeed3d2f152949554e54a4a18ed5ea238cce4ef",
+      "preserve": "503082e611b90ffc09dfe3d8e0bcf9c45d4754c8b067a6f9d1fb3dd32d77c94c",
+      "avoid": "a987ed64749a296fa02525034bbe823d3d66093360e5da4d344d7197a638b412",
+      "faces": "71db0ae161a41811a9ac9c1636a913e1e673c19c79f494c8bdcf4a4352f579a1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

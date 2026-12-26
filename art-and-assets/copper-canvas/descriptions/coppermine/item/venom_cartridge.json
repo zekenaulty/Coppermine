@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:item/venom_cartridge",
+  "name": "Venom Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A compact venom cartridge, a roundish metal canister with a pale cap, darker body, and a bright green toxic core or wrap visible through the middle. It reads as a single inventory object with a squat silhouette and small dark protrusions at the lower corners.",
+  "art_direction": {
+    "composition": "Front-facing inventory icon of a small cylindrical cartridge with a bright light cap, cool grey shell, dark lower body, and a vivid green band around the center. The form is simple and chunky, with the upper half catching most of the light and the underside sinking into heavier shadow.",
+    "palette": "Cold grey metal, blue-grey shadowed planes, and a sharp poisonous green accent against a tiny dark base. Keep the highlights pale and clean, with the green as the strongest color cue.",
+    "details": "Paint the top as a domed pale metal cap with a crisp highlight and a dark seam where it meets the body. The middle should show a saturated toxic-green ring or inset segment, while the lower portion is darker and heavier, with small black feet or nubs anchoring the shape.",
+    "character": "Clinical and hazardous, like a sealed alchemical charge built for use rather than display. The mood should be compact, mechanical, and slightly unsettling.",
+    "shading": "Use two or three bold shadow masses to separate cap, body, and base, with subtle cool reflections on the metal rather than glossy shine.",
+    "edge_treatment": "Keep the outline clean and readable, with small angular corners and no extra fittings beyond the cartridge's visible base protrusions."
+  },
+  "preserve": [
+    "Single compact cartridge silhouette.",
+    "Pale top cap over a darker main body.",
+    "Bright green central toxic section.",
+    "Small dark protrusions at the lower corners.",
+    "No extra openings, tubes, labels, or markings."
+  ],
+  "avoid": [
+    "Do not turn it into a bottle, bullet, or canister with a nozzle.",
+    "Do not add text, symbols, or surface decals.",
+    "Do not introduce transparent windows or visible liquid chambers."
+  ],
+  "faces": {
+    "coppermine:item/venom_cartridge": {
+      "part": "front",
+      "direction": "The full inventory sprite of the cartridge, with the pale metal cap at the top, the cool grey rounded body in the middle, the green toxic band across the center, and the small dark base nubs at the bottom corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the green center is an exposed band, a wrapped insert, or a recessed core; keep it visually distinct but simple."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0bacf51eb358d4ac6edf51a409ecbc707cf978d90239a1ea00dd13f94cdfd55b",
+    "suggested_materials": [
+      "toxic_goo"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "25b90d54739d6efa0165bae1a39ce5034b3e25de75116ef1ff869ec7f11493e2",
+      "identity": "3d26db41fc41ec565d13ad7dcfdf54cd45da28f899167aa553b8b9993ee10a3c",
+      "art_direction": "f9151aa4ea097d32fadefe6a7914a1a3ccb68c907ecd56a3f6b6c6ee3437a0a6",
+      "preserve": "8824d4b78fce4d2a6b0b775fe6ba125f788b84e68ac815c6860b89ea5f376727",
+      "avoid": "d0c6cb1284a97b74e2cff61928b3e8fad6bd23a642d493584e633536516aa8be",
+      "faces": "8883380e551332266a0bc047495f0df1d793c9b14efe0b375eec8ba67ef389c5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "46dc51ffac997d3663458c64907b97484d0a22362beb40a74b81c7b734e61d4a"
+    }
+  }
+}

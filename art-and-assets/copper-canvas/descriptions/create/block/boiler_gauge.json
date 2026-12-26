@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/boiler_gauge",
+  "name": "Boiler Gauge",
+  "family": "machinery.create",
+  "materials": [
+    "copper",
+    "glass",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A square boiler gauge with a coppery frame and a glass-fronted readout, plus a narrow needle on one side. The visible face is a shallow meter window with a warm lower housing and a small central indicator base.",
+  "art_direction": {
+    "composition": "Keep the gauge as a compact square instrument with a raised border, a clear central viewing area, and the tiny needle element on the side where the atlas places it. Preserve the split between the outer casing regions and the inner face regions so the meter still reads as a layered mechanical block.",
+    "palette": "Warm salmon copper, soft brass highlights, pale grey alloy accents, and clear cool glass with a faint magenta-tinted reading surface. Use darker seam shadows and a few turquoise verdigris touches in protected corners, while keeping the overall look bright and workshop-clean.",
+    "details": "Paint the frame as polished copper plates with crisp chamfers and tiny wear at corners, and let the interior read as a pale gauge window with a simple central pointer support. The lower band should feel like a sturdy mounting block rather than decoration, with small contact shadows only where parts overlap.",
+    "character": "A precise, compact steam-era instrument with hand-finished metal and a clean, readable face. It should feel engineered, functional, and slightly celebratory, like a proud pressure display in a busy workshop.",
+    "surface_finish": "Use glossy highlights only on the most handled edges and keep the larger planes calm and matte, so the gauge feels metallic without becoming mirror-bright.",
+    "reading_face": "Treat the window as a clear or lightly tinted glazed opening with a simplified, luminous interior rather than a printed dial."
+  },
+  "preserve": [
+    "Square gauge silhouette with a framed front and layered inset interior.",
+    "Small needle element on the right side as a separate thin piece.",
+    "Distinct casing and interior atlas regions; do not add new knobs, ports, or markings."
+  ],
+  "avoid": [
+    "Do not add extra dials, screws, pipes, or vents not present in the sprite.",
+    "Do not turn the interior into a full illustrated gauge face or add text/numbers."
+  ],
+  "faces": {
+    "create:block/boiler_gauge": {
+      "part": "casing east region",
+      "direction": "The main outer shell on the east-facing side, including the broad frame around the opening and the lower base band; paint it as copper plate with subtle panel edges and a small recessed window area."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the central readout is meant to be fully glass or a tinted panel with an inset indicator; keep it readable as a gauge either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "de076de0637aeb03989734e9ef751c99ca3ca1c3b472fd3d77c2697db8153551",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "974d8a779dd6936ccf4773379bd9dbe357557ef4bff16a8f0d6da54234097a8b",
+      "identity": "80caf6eefff6a84bbe0f2566bdf69486b6fa1ae1c52e8a52b859c86b94cd257f",
+      "art_direction": "5ef054df65d378834cc982c498a2f2b7b13c86da49ca7cbd63bba8ae2093e76d",
+      "preserve": "60b20e163348097eff0cdc4fcb1433ff87c083bbb4e33e3e3a8a8feb700b65a9",
+      "avoid": "69c50e3eb0a6949d328def9e1aea6e6776ce0ccacd4246d4912c1630b00ef03d",
+      "faces": "9f278fe06c5f4d8acc8efd84e1ddaf3fdcc2c3028f23a1b64b7e58b113a3222a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3da47628a97d867b4993271dc41554954c457679632cde02fc7c8893c6ff0d9a"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/storage/iron_bronze_barrel_top",
+  "name": "Iron Bronze Barrel Top",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron",
+    "brass"
+  ],
+  "identity": "The flat top face of a barrel lid, framed by metal bands around a central inset opening or cover area. The silhouette is a square cap with corner fasteners and a recessed center that reads as the top of a storage barrel.",
+  "art_direction": {
+    "composition": "Use a simple square lid composition with a thick outer frame, four reinforced corners, and a large central inset panel. Keep the metal structure crisp and blocky, with the center clearly distinct from the rim and the edges reading as a manufactured storage part.",
+    "palette": "Cool graphite iron with warm bronze-gold accents, small bright worn edges, and darker protected seams. Keep the center panel visually separate with a strong contrasting fill that can be recoloured by the pack’s material system.",
+    "details": "Show a sturdy iron rim around the edge, brass-toned corner caps, and a clean central square inset that is broader than the frame. Add small rivet-like corner marks and subtle edge wear, but no extra latches, handles, or holes beyond the central barrel top opening/cover area already implied by the original.",
+    "character": "Tough, practical workshop storage with a frontier-foundry feel, combining heavy iron structure and bright bronze trim. The look should feel engineered and durable rather than decorative.",
+    "surface_treatment": "Keep the frame matte and slightly hammered, with sharper highlight bands along the outer edges and tiny scuffs at the corners.",
+    "center_panel": "Paint the middle as a broad uninterrupted inset field that contrasts with the frame, so the lid reads clearly at a glance."
+  },
+  "preserve": [
+    "Square barrel-top silhouette with a thick border and inset center.",
+    "Four corner fastener blocks/patches positioned near each corner.",
+    "No side view, no handles, no spout, no extra openings or fittings added."
+  ],
+  "avoid": [
+    "Do not turn the center into a picture, emblem, or grate.",
+    "Do not add wood grain, planks, or visible hinges.",
+    "Do not place straps or bands that cross the center unless they are part of the original rim framing."
+  ],
+  "faces": {
+    "coppermine:block/storage/iron_bronze_barrel_top": {
+      "part": "The full top face of the barrel lid, including the outer rim, corner caps, and central inset panel.",
+      "direction": "Top view: paint a square iron lid frame with brass/bronze corner reinforcements around a large central inset area, keeping the layout flat and centered."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright center represents an open top, a painted lid insert, or a recolourable atlas region; keep it visually distinct but not overdefined."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "65d02c449d9113159516299c9ad880437b0380a9a3762c2ad2040510ed4a3709",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "064e0562415c7e99779f0fd484e26bff56ef010ce5626c5ed5fb75581faaf0c6",
+      "identity": "c62285c55920fa3c9249c007529f411fe83d25b4c4f39b7fa08cd5fc552c889d",
+      "art_direction": "5239cff2956a0bcb40193b7acda19ba2a46f3caebc72ac3ffab0fedd93224c8c",
+      "preserve": "a63bf25d598899a17df08084c0c8cf06c68b484c1ecee310e05d20454dae225e",
+      "avoid": "24e9f758c01f3f8c13e06cceef22d7d285eb44362db9d448cad6e4357bf1ccc6",
+      "faces": "436e304097655845781dc6f5e0ef1ea6c2d9cdc59901f7565ad24947580ed5ba",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c80136806afd6fbfd4a87a7c2f3f736f0173741c884c3cbd5b28e546740131db"
+    }
+  }
+}

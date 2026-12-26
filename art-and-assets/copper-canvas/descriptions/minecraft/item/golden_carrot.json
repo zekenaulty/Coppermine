@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/golden_carrot",
+  "name": "Golden Carrot",
+  "family": "items.food",
+  "materials": [
+    "gold",
+    "organic"
+  ],
+  "identity": "A single golden carrot item, shown as a small diagonally angled carrot with a leafy top and a bright metallic-gold body.",
+  "art_direction": {
+    "composition": "Compact carrot silhouette slanting up-right, with the tapered root in front and the leafy crown clustered at the thicker end. The body should read as a plump, faceted vegetable wrapped in gold, not a full bunch or bundle.",
+    "palette": "Rich yellow gold with warm amber shadows, a little orange at the root edge, and dark brown-green foliage with a few olive notes.",
+    "details": "Keep the carrot slim and pointed, with a rounded swollen middle and a distinct leafy tuft at the top end. Use bold comic shadows along one side and under the leaves, with a few bright facets to suggest polished metal over the organic form.",
+    "character": "An alchemical harvest item: edible, precious and slightly ceremonial, like a carrot dipped in treasure.",
+    "highlighting": "Place the brightest gold on the upper-left body facets and a smaller gleam on the leaf stems, leaving the lower edge in warm shadow.",
+    "leaf_cluster": "Paint the top as a simple chunky leafy crown with several short angular leaves, dark and earthy rather than delicate."
+  },
+  "preserve": [
+    "Single carrot shape, not a bundle or multiple roots.",
+    "Diagonal orientation with the leafy top at the thicker end and the tapered root pointing down-left.",
+    "Readable leafy crown attached directly to the carrot body.",
+    "Small 16x16 inventory icon silhouette with transparent background."
+  ],
+  "avoid": [
+    "Adding a bowl, plate, stem bundle or any extra produce.",
+    "Making the item look like plain vegetable orange rather than golden metal.",
+    "Any text, frame, scene or background fill beyond the sprite silhouette."
+  ],
+  "faces": {
+    "minecraft:item/golden_carrot": {
+      "part": "whole item icon",
+      "direction": "A diagonal carrot body with a tapered root at the lower-left and a thicker leafy crown at the upper-right, painted as a compact gold-and-green inventory sprite with transparent empty space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fed1ae3dfca8c6cef4a13a6b0f1db3dc5c13019d75c88269f5cc3643a127ae74",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "d95c8bfb0925478742d77df7e2dea699806bf2b74c1c467953c701e8046eac0d",
+      "identity": "bfed9cf68512e56be3e056a9f7bb7fc11a62e7d659c59c0e3cdcfd7ac1f7d10f",
+      "art_direction": "5cb999dcbb106a605bcdac080387ea9ed8b24c38caa56414836b0d058e2dc414",
+      "preserve": "3b4a8bfe2eb05a6485789a3a03b0c4ab8da41fa48afb8b1d627e5994ac914d28",
+      "avoid": "ba390802487ee4360d61b77459e41a23f6ec34065c3b83dbc0541e148a7b257c",
+      "faces": "887141c71dc5c91efaa51e90ddc526cf6db37c1c7dd043267c4db387fe928152",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

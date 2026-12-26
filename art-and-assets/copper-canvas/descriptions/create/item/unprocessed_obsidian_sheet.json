@@ -1,0 +1,60 @@
+{
+  "asset": "create:item/unprocessed_obsidian_sheet",
+  "name": "Unprocessed Obsidian Sheet",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "slate",
+    "andesite_alloy"
+  ],
+  "identity": "A single irregular obsidian sheet or shard, shown as a compact inventory item with a jagged, roughly rounded silhouette and no holes, handles, or fittings.",
+  "art_direction": {
+    "composition": "Paint it as a heavy broken plate with chunky angular facets, a dark core, and a few brighter mineral planes breaking through near the center. Keep the edge contour uneven and fractured, with the mass reading as one solid mineral piece rather than a crafted tool.",
+    "palette": "Near-black charcoal and deep slate with muted violet-grey edges, plus a hot ember-like center of amber, rust, and dull gold.",
+    "details": "Use sharp faceted highlights and thick dark contouring where planes overlap, with one or two bold shadow shapes to sell the thickness. Let the brightest area sit inside the shard like heat caught in mineral glass, while the outer rim stays cooler and more matte.",
+    "character": "Ancient, dense, and volatile-looking, like a freshly split mineral plate that still holds a buried furnace glow.",
+    "finish": "Keep the surface mostly matte and rocky, with only a few hard glossy flashes on the most fractured facets.",
+    "silhouette": "Preserve the irregular blob-like outline with a slight protruding point on one side and a broken notch near the lower edge."
+  },
+  "preserve": [
+    "Single standalone item sprite with transparent background.",
+    "Irregular obsidian shard silhouette, compact and asymmetrical.",
+    "Dark outer body with brighter molten-looking center and no added parts."
+  ],
+  "avoid": [
+    "Any frame, socket, handle, or functional opening.",
+    "Smooth glasslike transparency over the whole item.",
+    "Symmetric gem-cut shape or polished plate look."
+  ],
+  "faces": {
+    "create:item/unprocessed_obsidian_sheet": {
+      "part": "whole shard",
+      "direction": "An irregular broken obsidian plate with a dark jagged rim, blocky grey-violet facets, and a brighter amber-gold core that breaks through in angular patches; the sprite shows only the solid item, with no opening or separate hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mineral read of the bright center is ambiguous; it could be heat, reflected ore, or internal lava-like inclusions."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4b86d7658e87d893ba9a876bc9573367fb5627b2558a5d8ec5162f4e5f0acea3",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "7de7a9b90e3e064535a32cd3590f70426f0b9dddf5477547d4571b0a37b39450",
+      "identity": "d674c1fae8d7f26b5787a0761a841061634788d5ef62a14d2a4b22c735cf1b0c",
+      "art_direction": "313324d4428918480d94081e968d8d5edfbdab2d0919254edfbc4b151afe6c8e",
+      "preserve": "229b5adb0e0f53664f10c1235f6de99f0aca62ae9d8837abed78810a23db22dd",
+      "avoid": "c2888718c20f3ce92b4910f8a9ab0b3c117e002d569c49461de8df03a1a06e48",
+      "faces": "d61893735b3f9f2e27464f069b7216f655aca37af6f8f27d78f58589b1dd3ab9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f318c25da0c9e98cb449fb1094283526547d724e4b2556628aee2c232385fa11"
+    }
+  }
+}

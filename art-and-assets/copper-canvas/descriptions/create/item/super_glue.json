@@ -1,0 +1,63 @@
+{
+  "asset": "create:item/super_glue",
+  "name": "Super Glue",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "stone",
+    "iron",
+    "glass"
+  ],
+  "identity": "A small tube of super glue shown as an inventory item, angled diagonally with the cap at the lower left and the body rising to the upper right. The form is a compact squeeze tube with a pointed nozzle, a short dark collar at the tip, and a crimped body tapering toward the cap.",
+  "art_direction": {
+    "composition": "Paint it as a compact adhesive tube with a pale body, a dark nozzle collar, and a green cap and shoulder wrapping the upper end. Keep the silhouette lean and slanted, with the brighter label mass centered along the tube and the lower tip chunkier and darker.",
+    "palette": "Use a medicinal lime and olive green body with a muted dark green top, plus a cool grey-white lower cap and charcoal nozzle. Keep the highlights small and crisp so the tube reads glossy but utilitarian.",
+    "details": "Show the tube as slightly bulged in the middle, with a white highlight patch near the lower left cap and a narrow darker band where the nozzle meets the tube. The upper end should feel sealed and plastic, while the lower end reads as a solid cap or crimped tip rather than an opening.",
+    "character": "Clean, practical, and a little industrial, like a workshop adhesive carried in a hand-labeled tube. It should feel compact and useful rather than playful.",
+    "surface": "Use smooth painted plastic with a few subtle facet breaks and tiny shadow blocks to suit the pack's angular hand-painted style.",
+    "readability": "Keep the diagonal pose and the strong light body against the darker green top so the item is instantly legible at inventory size."
+  },
+  "preserve": [
+    "Single diagonal tube shape from lower left to upper right.",
+    "Pale grey-white lower cap or crimped end.",
+    "Dark nozzle/collar at the lower tip.",
+    "Green upper body and cap with a lighter green central band.",
+    "No extra tools, labels, text, or secondary parts."
+  ],
+  "avoid": [
+    "Any visible written branding or symbols.",
+    "A separate brush, applicator, or open mouth.",
+    "Glass transparency or liquid pooling outside the tube."
+  ],
+  "faces": {
+    "create:item/super_glue": {
+      "part": "inventory icon",
+      "direction": "A diagonal squeeze tube with a pale grey-white lower cap, a dark charcoal nozzle collar, and a green upper body that shifts from light lime through olive to deep green toward the top. The sprite shows a smooth glossy tube with no text, no visible opening, and a small bright highlight on the lower body. "
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark lower end is a cap, nozzle, or sealed crimp; keep it compact and closed either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "01b9640585fb7cdcfa8320271e444d9cd5823e969a2182a11fd1c61124b948a2",
+    "suggested_materials": [
+      "plastic"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "247178c5eff453bcaf9c7193712ab5df6754bd3b5be9d3fa63ad775f81af7ab7",
+      "identity": "7d42e26514818aa5d4ebe604b882b03b19f85708ea81f173f6c69ffabc21f2e9",
+      "art_direction": "5e19984823565c5ba8b563c047bf3249e71f491795d439eb5a1e9449df1bb740",
+      "preserve": "f893a5d172188205b676d80f920647f3148d05f5c74d011e5d5f7a8a5d098fb8",
+      "avoid": "df06281d568d28e08fc30f762599130d0e999e2dd978c70eaf5bbef02466c476",
+      "faces": "35613bc7dca5ec3f73d204f868943099215fca5cca1ea0260d285ab31841ca2a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6c815b50dc392324b44d936e69834539cfec7871b2f68db9d65ea1f9b957bc71"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/mode_strip_metal",
+  "name": "Mode Strip Metal",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A tiny metal mode-strip icon, effectively a blank alpha sprite for the coppermine item UI. It reads as an empty transparent square rather than a physical tool or block.",
+  "art_direction": {
+    "composition": "Keep the full 16×16 canvas empty except for the hinted metal strip idea, with no visible silhouette, fittings, or internal part breakup. If anything is suggested at all, it should be an almost imperceptible narrow vertical strip of metal centered in the sprite.",
+    "palette": "Near-invisible copper tones in the lightest salmon-to-peach range, with extreme transparency and no strong shadow; the overall read should remain mostly clear space.",
+    "details": "Use only the faintest metallic cue, like a whisper of polished copper along a slim central band, while leaving the rest transparent. No text, symbols, sockets, bolts, or border treatment.",
+    "character": "Minimal, utilitarian, and almost absent, like a placeholder strip waiting to be filled by a mode state in the UI.",
+    "transparency": "The dominant impression should be empty alpha, with any copper mark reduced to a very subtle tint rather than a solid object."
+  },
+  "preserve": [
+    "16×16 square icon format",
+    "mostly transparent alpha sprite",
+    "no additional parts, openings, or markings"
+  ],
+  "avoid": [
+    "busy ornament",
+    "strong silhouette",
+    "labels or glyphs",
+    "added tools or hardware"
+  ],
+  "faces": {
+    "coppermine:item/omni/mode_strip_metal": {
+      "part": "front",
+      "direction": "the entire icon surface"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intends a nearly blank placeholder or a barely visible strip motif"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "888eb23172ae108e556eb44ad3c3df9a55d97efc601ffec4a1c40b787fcfb481",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "0708f9f1b57fb64180153808846b0fc01d8cc100a5136d4952644003dc2e0805",
+      "art_direction": "d0c83630a1d78d075d1023c511b594a01f7a1630e5af9df2abdf3f80d31b26cc",
+      "preserve": "ea520d4af5dbebc8f43928cec1253ba8e28647a99f13ba7f0ce32256eddb8561",
+      "avoid": "989cc9696487c73c698e64a8c905832ba84a82074f62cbfa828e6d5f71c0998e",
+      "faces": "5feff88317f80de63f3195487791716c0099c6c4679510d6ece23be6f5b4c574",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "24125a3bbd103d587750c37e486051b6244952bd46828c61f625e0472a0cd499"
+    }
+  }
+}

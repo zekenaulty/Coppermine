@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/pink_dye",
+  "name": "Pink Dye",
+  "family": "items.materials",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small loose dye pinch, shown as a simple inventory icon of pink powder/clumps with no container or label. It reads as a single irregular mound with a few brighter chunky highlights and a tiny darker base shadow.",
+  "art_direction": {
+    "composition": "Compact, slightly flattened powdery lump centered in the sprite, with soft stepped edges and a few blocky highlight patches across the top. The silhouette stays simple and readable against transparency.",
+    "palette": "Soft pastel pink with pale blush highlights and muted rose shadows, set against transparent empty space.",
+    "details": "Paint it like a dry mineral pigment rather than a solid gem: matte, chalky, and a little granular. Keep the form tiny and abstract, with only subtle shading to suggest little clumps and thickness.",
+    "character": "Delicate, cheerful, and lightly dusty, like a craft pigment ready for mixing. It should feel hand-painted and tidy rather than glossy or precious.",
+    "readability": "Make the central mass instantly recognizable as loose dye at inventory scale, with a clear empty outline around it.",
+    "surface": "Use small blocky value changes inside the pink shape to suggest uneven pigment piles, not a smooth plastic blob."
+  },
+  "preserve": [
+    "One isolated pink dye item icon on transparent background.",
+    "The sprite’s small centered mound silhouette and tiny darker underside shadow.",
+    "No added tools, bottle, pouch, or other container forms."
+  ],
+  "avoid": [
+    "Glossy candy shine or gem-like faceting.",
+    "Any label, text, or background scene.",
+    "Extra parts that would make it read as a pile, flower, or berry instead of dye."
+  ],
+  "faces": {
+    "minecraft:item/pink_dye": {
+      "part": "inventory icon",
+      "direction": "A small irregular pink powder mound with pale blush highlights across the top and a slightly darker base shadow beneath, floating on transparency with no container or markings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ba9f98b32395d7a2922a9a7042c16a94dd7e9f2033745b8dce942139c2a1f0d0",
+    "suggested_materials": [
+      "pigment"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "2ed274c13786751c3954c2ec25113aff527ec61dc1d133cd6ecac289d97c5573",
+      "art_direction": "18a8a9d4fd3f07ad67f50ed0a80a8ed2bf0fc6c8dbbc5fa3c70f62e11d3329b7",
+      "preserve": "caa5ffeffd9b1cc0cd8a0bfd463864f84d2b292431327da937a3136cb3970bfa",
+      "avoid": "4a109bde08d75be50de7989b4ce1b49402f25350ce2a26129c1252a235911d86",
+      "faces": "72ff43c1eee25991cd395c54a9c8f8f27cc6ab0d4a910ec191ac2025d67fc550",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

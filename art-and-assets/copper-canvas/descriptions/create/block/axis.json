@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/axis",
+  "name": "Axis",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "Create-style axis: a long vertical shaft centered in the sprite with a small separate square cap/detail at the upper-left. Its silhouette is a narrow, straight mechanical rod with no openings, and the atlas layout keeps the main body as one continuous central strip.",
+  "art_direction": {
+    "composition": "Paint the central strip as a slim turned metal shaft with a steady vertical seam of light and dark, keeping the form crisp and symmetrical. Treat the small top-left square as a separate end detail or mount fragment, slightly darker and more compact than the shaft.",
+    "palette": "Cool grey metal with pale alloy highlights, soft graphite shadows, and a restrained brighter sheen along the worn ridge. Keep the overall look subdued and industrial, with only a little reflected light.",
+    "details": "Use angular chamfered metal facets and faint brushed wear, with darker overlap lines where the shaft would catch. The small square piece should read as a distinct attached metal cap, simpler and denser than the long body.",
+    "character": "Practical and precise, like a machined axle from a hand-built clockwork workshop. It should feel sturdy and balanced rather than ornate.",
+    "surface_treatment": "Keep the shaft mostly smooth with subtle banding and a few tiny scuffs, letting the long form do the work of recognition.",
+    "separation": "Make the upper-left square visibly separate in tone and shape so it reads as its own region, not part of the shaft."
+  },
+  "preserve": [
+    "A single tall central axis body occupying the middle of the texture.",
+    "A separate small square region at the upper-left.",
+    "No cutouts, sockets, holes, or extra fittings beyond the observed regions.",
+    "The object must remain a straight vertical mechanical rod with a compact attached detail."
+  ],
+  "avoid": [
+    "Adding gears, handles, fasteners, or visible openings.",
+    "Turning the form into a pipe, tube, or hollow axle.",
+    "Decorative ornament or broad texture noise that breaks the clean industrial read."
+  ],
+  "faces": {
+    "create:block/axis": {
+      "part": "the long central shaft and surrounding model regions",
+      "direction": "all directions covered by the atlas strip; paint the shaft as the main continuous cylindrical-turned body with consistent vertical shading and narrow worn highlights"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the small upper-left region is an end cap, side nub, or another attached sub-part; keep it generic and mechanically compatible."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b29f112f1636ccd75966179439ca06b0f94e57d12cdd6bfff35170b312ef67fd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "f5c43bd2e467691912141492736d05b19dce2a4aa222c00c49cc9f1acaa4095c",
+      "art_direction": "580472c509f7bcbe3438aed98e4ecbcf4a1f8a3c3cfd09f03d6e45d48705a56e",
+      "preserve": "5c26d662bedc023f2819ab892d2a74562d51fca7723924f410544974fcb159d3",
+      "avoid": "c571811a0516f74a4a0f002f8e29c53868983534c47bdfc933d06137cf0d8f7d",
+      "faces": "8c4a28642fa31994002e8ef69691ae7f1a67da4556468bbe8c43b278fad85b37",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "296395cc5a3040139f8182020b27147ef5fc3718c06e9fadb13dc26f9b9ec265"
+    }
+  }
+}

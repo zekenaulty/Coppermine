@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/horse/horse_chestnut",
+  "name": "Horse Chestnut",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "leather",
+    "organic"
+  ],
+  "identity": "A chestnut horse skin with a dark brown head, body and legs, a pale cream mane and tail, and a brown tack set with a saddle, saddle straps and a muzzle wrap. The layout keeps the horse’s face placement, ears, body, four legs and tail readable in the standard Minecraft skin unfold.",
+  "art_direction": {
+    "composition": "Paint the horse as a warm chestnut coat with darker shading in the mane, belly and limb folds, and reserve the tack as separate leather pieces laid over the body. Keep the silhouette clear and compact, with the head and muzzle heavier in tone than the flank and the pale mane and tail as the main bright accents.",
+    "palette": "Deep walnut, roasted chestnut and umber for the coat, with muted reddish-brown transitions and a pale flaxen cream for the mane and tail. The saddle and straps stay in worn brown leather with a few cooler grey metal-like highlights only where the muzzle wrap reads as hardware.",
+    "details": "Use broad, angular coat planes with ink-dark overlaps at the jaw, chest, knees and belly, then soften them with hand-painted midtone variation. The mane and tail should read as thick pale strands rather than wisps, and the saddle pieces should look snug and functional without extra ornament.",
+    "character": "A sturdy working horse, compact and practical, with a calm, old-farmstead feel rather than a glossy show-horse finish.",
+    "coat": "Give the body a rich chestnut base with darker striping and shading that helps the head, barrel and legs separate at a glance.",
+    "mane_and_tail": "Keep the mane and tail light cream, slightly warm and dusty, with layered locks that contrast strongly against the dark coat.",
+    "tack": "Treat the saddle and straps as worn brown leather with simple seams and fittings; keep the muzzle wrap lighter and more rigid so it reads as a separate piece of gear."
+  },
+  "preserve": [
+    "The horse’s standard Minecraft anatomy and proportions: head, ears, body, four legs and tail.",
+    "The chestnut coat with a pale mane and tail.",
+    "The visible tack set, including saddle, saddle straps and muzzle wrap, in their original positions.",
+    "The overall front-on, flat skin layout and readable placement of face, body and leg parts."
+  ],
+  "avoid": [
+    "Adding new harness parts, extra buckles or decorative markings not present in the original.",
+    "Changing the horse into a different breed, color scheme or fantasy creature.",
+    "Turning the mane or tail into smoke, flame or threadlike wisps.",
+    "Making any tack opening, socket or hardware appear where the original does not show one."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_chestnut": {
+      "part": "head and muzzle",
+      "direction": "The head shows a dark brown foreface with a slightly lighter muzzle and shaded cheek planes, plus the ears above in the same coat family. The muzzle area also carries the brown tack wrap and the pale-grey mouthpiece detail, so the face reads as a bridled horse rather than bare hide. By part: mouth saddle wrap: A fitted brown leather wrap around the horse’s muzzle, darker and more structured than the coat, with the grey mouthpiece detail visible as a separate rigid band; saddle: A worn brown saddle sitting on the back, with simple padded forms and darker seams where it contacts the horse; head saddle: The brow and head-side tack piece above and around the face, painted as brown leather gear that follows the horse’s head shape; left saddle line + right saddle line: Two narrow brown strap lines running down from the saddle, thin and functional, crossing the body without decorative additions; left saddle mouth + right saddle mouth: The grey mouth hardware at the muzzle, a small restrained fitting with cool metallic shading and no extra ornament; head: The horse’s dark chestnut head and cheek planes, with readable facial structure and subdued shading around the eye and jaw; left ear + right ear: Two small upright ears in dark brown coat tones, slightly lighter on the planes catching light and darker at the bases; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: All four legs, including their baby-leg variants, painted as slim chestnut limbs with darker joints and lower-leg shadows for structure; upper mouth: The upper muzzle and nose bridge in brown hide tones, shaped to read as the horse’s snout beneath the tack; body: The torso and flanks in rich chestnut hide with darker underside shading and broad hand-painted form planes; head parts: The front-facing head regions around the brow, cheeks and jaw, all in the same dark coat family with strong readable contours; tail: A pale cream tail tuft with layered, slightly fluffy strands and a warm, dusty highlight; mane: A light flaxen mane strip with fuller layered strands and a bright contrast against the dark neck."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small grey muzzle-wrap area may be read as simple pale leather or as a more metallic fitted piece; keep it subdued and functional rather than ornate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ec548dc99653b2aa28a7723a1992b15fd653cf150a34d9333bdd51b1e99bf09",
+    "suggested_materials": [
+      "horsehair"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "3037900e279940ad73b07088d7c36038361f91cfea5447b55b4d4609b80b632c",
+      "identity": "0170ccddf201b0b9ac9fa4992cc2044fdb2ba0d5a45c8225d60e6d6a8c985141",
+      "art_direction": "15ab6d5fc8572f81a87f4370b617f3293fe732f026bf75bbc36c56154c7b2a39",
+      "preserve": "661f6c7a0e87194ef105f060a9313cd7dbd64093579a4d0294d11efa39457647",
+      "avoid": "14c60109b432c39162c7eea149bbbddb8358ddbed036de2d426e487d4c907098",
+      "faces": "7a78a443d296d885e902a01a7a5a3d8fa714fc0cf7d1703da1a49052e88888e7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "37104b5f0efd174eaf77582921d44ae7ba08e56e9c2fc2640e931feeeedf753c"
+    }
+  }
+}

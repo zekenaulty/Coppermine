@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/villager/type/taiga",
+  "name": "Taiga",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather",
+    "skin"
+  ],
+  "identity": "Taiga villager skin, an unfolded villager variant texture with a long robe, folded arms, dark trousers, a brown face-and-hair body, and a light fur-trimmed hat. The layout must keep the villager head, torso, arms, legs, robe layer, and hand placement exactly where the model expects them.",
+  "art_direction": {
+    "composition": "Paint it as a front-on character skin with clean box unwraps and matching seams across each villager part. Keep the overall silhouette calm and readable, with the hat cap, robe hem, sleeves and hands using simple broad shapes and a few bold shadow masses.",
+    "palette": "Use muted taiga colours: pale straw and ash for the hat trim, deep brown and near-black for the body and legs, and warm cream for the robe layer. Let the palette stay earthy and slightly old-fashioned, with soft contrast and only small highlights on edges and folds.",
+    "details": "The head area reads as a taiga villager cap with a light top and darker banding, while the body is mostly dark brown with the vest-like front and sleeve areas kept distinct. The robe layer is pale and long, the folded hands are warm brown, and the legs are almost black with only tiny light accents near the lower edges.",
+    "character": "A practical forest villager with a bundled winter look, sturdy and subdued rather than decorative. The design should feel hand-made and rural, with quiet warmth and a little frontier harshness.",
+    "style": "Use confident contouring and blocky shading, but keep the shapes soft enough to read as cloth and skin rather than armour.",
+    "seams": "Match neighbouring box faces in colour and pattern so the head, body, arms, and legs wrap cleanly without visible breaks.",
+    "robe_layer": "Paint only the overlay clothing pieces for the robe layer, leaving the underlying base body empty wherever the layer does not cover."
+  },
+  "preserve": [
+    "Villager skin layout with separate head, body, arms, legs, robe layer, and hands exactly where the model places them.",
+    "Taiga variant identity with a light hat, dark body, pale robe, dark legs, folded arms, and visible folded hands.",
+    "Front-on flat UV painting for a Minecraft villager skin with no added accessories or missing body parts."
+  ],
+  "avoid": [
+    "Adding tools, belts, pouches, buttons, badges, or other new gear.",
+    "Turning the robe or hat into a different profession outfit.",
+    "Changing the villager silhouette, proportions, or the position of any painted part."
+  ],
+  "faces": {
+    "minecraft:entity/villager/type/taiga": {
+      "part": "hat",
+      "direction": "A small taiga cap with a pale straw top and a darker band around the base, lightly shaded as soft cloth or felt. By part: hat: A small taiga villager hat or cap, pale on top with a darker base band and soft cloth shading; body: The torso is a dark brown villager tunic or jacket, broad and plain, with subtle panel changes rather than ornament; left leg + right leg: Both legs are dark trousers or boots, nearly black with minimal pale detail at the lower edges; folded arms: The folded arms are the villager's crossed forearms, painted in warm brown skin with modest shading; robe: The robe is a pale long outer garment, cream and straw coloured, painted only on the overlay pieces and otherwise empty; folded hands: The folded hands are compact brown hands held together at the front, with rounded forms and darker creases."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is low-contrast in places, so the exact border between hat trim and hair/body may need a small stylistic interpretation."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e464d7153fbc1934f3cae3ee38dd58627069c3051c52760642235cf104570e26",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "bd615ef974f696220b33a2ecff04c7608e54d0d8aa7f157c1a6da8a5ed202732",
+      "identity": "12ef46d819d47b5eb7dee1f7110f15a391d013a8bee1e1326e23a6b0b229a6cc",
+      "art_direction": "698f8bf5aa017d763da4718d2525923bebaf9c4147bb0ec309d58d366510ea1d",
+      "preserve": "0355c35319f1c92a08cbde173c5afdba8caa49568de8f448d0f15326fc5c6aa8",
+      "avoid": "f351ddbabe4bf80d323679f4de9d5db8e9eb5f79b0caa181c5b024f4ef7fe90a",
+      "faces": "5bf59daa429dc3ce159c9532e545d26526148f735eafd546e111e3435fb91cf4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "162255ca23ad88554cc54a6084139634f8b148f8fad5f559d8a16987427d38cd"
+    }
+  }
+}

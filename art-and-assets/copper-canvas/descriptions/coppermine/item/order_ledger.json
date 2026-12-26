@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/order_ledger",
+  "name": "Order Ledger",
+  "family": "items.goods",
+  "materials": [
+    "leather",
+    "paper",
+    "gold",
+    "andesite_alloy"
+  ],
+  "identity": "A compact ledger book with a brown leather cover, shown closed and slightly angled toward the viewer, with a pale page block peeking along the right and bottom edges. Its front bears a centered gold compass-like emblem and a small cream label near the lower middle, both framed by a stitched-looking border.",
+  "art_direction": {
+    "composition": "Paint the book as a thick square-ish volume with a darker outer cover, an inset inner panel, and a bright page stack visible on the right and bottom. Keep the emblem and label centered on the front face, with the spine edge darker and the corners slightly worn.",
+    "palette": "Warm brown leather, honeyed tan paper, muted gold trim, and a soft cream accent, all in subdued workshop tones.",
+    "details": "Use crisp blocky contouring, with the cover divided into broad panels and the emblem reading as a geometric seal rather than text. Add small worn highlights on the page edges and a darker lower shadow under the front lip, but keep the silhouette clean and readable.",
+    "character": "A diligent clerk’s ledger with a sturdy, heirloom feel—practical, formal, and a little weathered from use.",
+    "surface": "Give the leather a smooth but slightly grainy finish, with subtle stitched or embossed edging implied by line weight rather than extra parts.",
+    "emblem": "Render the central mark as a simple ordered insignia in gold and brown, not as lettering or a literal symbol from the source."
+  },
+  "preserve": [
+    "Closed book shape with a square front face and visible page edges along the right and bottom.",
+    "Front-facing centered emblem and small pale label in the lower-middle area.",
+    "Dark outer border with a lighter inset panel on the cover.",
+    "No extra straps, clasps, tabs, or openings.",
+    "Readable compact inventory-icon silhouette."
+  ],
+  "avoid": [
+    "Open pages or a hinged spread.",
+    "Visible text or legible lettering.",
+    "Metal hardware that changes the object into a clasped tome.",
+    "Rounded notebook proportions or loose paper sheets."
+  ],
+  "faces": {
+    "coppermine:item/order_ledger": {
+      "part": "the whole inventory icon front",
+      "direction": "front-on sprite showing the closed ledger cover, inset border, central gold insignia, and the pale page edges at the right and bottom"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale center mark is intended as a seal, knot, or stylized compass motif."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e6039a27d1bac284088e4077f186bbbc57291f823946ff3b52bb0b3ceb8fe308",
+    "suggested_materials": [
+      "pergament"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "11fc5ac1898a73b81a8fba13d47c59d53364e59087b1a13adbfc7dc2411b4f30",
+      "identity": "0fa2e93e0f8f047743a3a2711a7efe1b002300a119717b5809df83707b4432b0",
+      "art_direction": "8820e91165585fd1dfdf56902d63c4bf9a9a3f5573094ba0bd49f7f7dcb1c5c5",
+      "preserve": "2f359f40f869134465c4b8fd46ae4ba33f161f1be4bf9ff70fc5c1a2639dd9ac",
+      "avoid": "c492d9cfcc84d6e7aecc6d171584b81926896ac984c15ede9428d8dab5e5ca70",
+      "faces": "c62b2a85317197b5fa67e07cf626a4b341b5d095a7ff9b5d3d7adc0fd10a1dcc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9eb51da07b1af22e6d8034ffa8df8c784fd458882c8cad2db9efc0ae68c20e0f"
+    }
+  }
+}

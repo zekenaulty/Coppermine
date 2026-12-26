@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/dead_horn_coral_block",
+  "name": "Dead Horn Coral Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead horn coral block, a dense organic block with no openings or attached parts, read as an irregular clustered mass that fills the full cube. Its silhouette is just the block itself and the texture repeats evenly across all faces.",
+  "art_direction": {
+    "composition": "Build it as interlocking coral lobes and stubby branching lumps that merge into a compact rocky-organic surface. Keep the forms chunky and abstract rather than tentacle-like, so the block reads as dried coral at a glance.",
+    "palette": "Muted reef greys and warm stone-beige, with a few slightly darker taupe patches and pale chalky highlights. The overall effect should feel desiccated, sun-bleached, and subdued rather than lively or colorful.",
+    "details": "Use broad faceted patches with soft organic edges, small pitted dimples, and uneven tonal variation between clusters. Let darker seams sit in the overlaps and keep the surface matte, with no glassy shine or wet translucency.",
+    "character": "Dry, fossil-like, and brittle, like a bleached coral fragment turned to stone. It should feel natural and dead, but still distinctly coral in its clustered growth pattern.",
+    "surface_rhythm": "Break the block into blocky coral nodules of varying size, with a few larger lobes anchoring the pattern and smaller secondary bumps filling the gaps.",
+    "shading": "Group the shadow into a couple of bold, shallow recess shapes, with quiet midtones across most of the face and only small bright catches on raised edges."
+  },
+  "preserve": [
+    "Keep the texture as a repeating natural block with no hardware, seams, or man-made markings.",
+    "Preserve the irregular clustered coral silhouette implied by the sprite, with no clear top, front, or functional opening.",
+    "Maintain the dead, desaturated look and the block’s identity as horn coral rather than stone or wood."
+  ],
+  "avoid": [
+    "Avoid bright reef colors, slime, translucency, or coral-polyp details.",
+    "Avoid adding shells, cracks that read as masonry, or any deliberate geometric patterning."
+  ],
+  "faces": {
+    "minecraft:block/dead_horn_coral_block": {
+      "part": "full block surface",
+      "direction": "An evenly tiled field of dead coral lobes and stubby clusters, painted as interlocking pale grey-beige organic masses with darker recesses between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "950517a9a52f5eaf932e9094f8ac91c3d3b1d7a4c3e3bdc720349055455725a5",
+    "suggested_materials": [
+      "chalky coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "e4b9648ae764d960eb28a59db0526099239ff8ed54feaec148121cf18367348b",
+      "art_direction": "52091cde181516975974fa4bb3a9a9f9e9c2d2464ddeb3c0c518604522eafa5e",
+      "preserve": "58e49a8834deac4573dfddce0aeac4c23d4b12a5808ddd71243f8acc85cd7dd1",
+      "avoid": "9611c568a05217f89acb5c2c53a6d7eea7d50ce27754b2b5cab16857e52d5731",
+      "faces": "e79527d3063b75a28a987568518acd36592124e72ea503253f8710f314520f71",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

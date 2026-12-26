@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/flap_display_top",
+  "name": "Flap Display Top",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "glass",
+    "redstone"
+  ],
+  "identity": "A slim vertical flap display top: a dark rectangular frame with a bright magenta inset panel centered inside it. It reads as a mounted mechanical display cap with no extra openings or fittings beyond the framed panel.",
+  "art_direction": {
+    "composition": "Use a tall, narrow central panel bordered by a thicker dark frame, with the inset occupying most of the height and the frame leaving slim margins on all sides. Keep the silhouette clean and rectangular, with the central strip clearly distinct from the surrounding border.",
+    "palette": "Deep charcoal and grey for the frame, vivid magenta for the display field, with restrained cool highlights and a slightly softened mechanical sheen.",
+    "details": "Paint the border as a rigid machined casing with crisp corners and a subtle stepped inner lip. Let the centre read as a luminous display surface or colored insert, flat and even, with only slight tonal variation.",
+    "character": "Precise, compact, and industrial, like a small engineered readout built into a clockwork apparatus.",
+    "surface": "Keep the frame matte and heavy, while the inset should feel smoother and more saturated, as if it could be glass or a powered panel.",
+    "shape": "Preserve the tall central column and the unequal border widths exactly so the object stays instantly readable at a glance."
+  },
+  "preserve": [
+    "Tall vertical rectangular silhouette.",
+    "Dark surrounding frame with a bright inset panel centered inside it.",
+    "No extra ports, hinges, knobs, or cutouts beyond the framed display area."
+  ],
+  "avoid": [
+    "Any perspective or bevel that makes it look like a 3D scene rather than a flat sprite.",
+    "Adding text, symbols, or visible hardware not present in the original layout."
+  ],
+  "faces": {
+    "create:block/flap_display_top": {
+      "part": "central display strip",
+      "direction": "A tall magenta vertical panel filling most of the sprite height, with clean straight edges and even color, framed by darker material on both sides."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright centre is meant to read as glass, lit display material, or a painted insert."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0f2e7325326967503b070c7f4d841026990c2f1455378a7763ee269e601f90be",
+    "suggested_materials": [
+      "magenta glass"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "55f2f66337b8b1245824d65f34d9b03c95d283355839110c7ec4b636412d729c",
+      "identity": "254beb8198b82be25ff169915bd104ca626d62444ab2a107e489fe73ad0096da",
+      "art_direction": "3413ef2503b02d0b55464d5a26e8e64eeafb6885ed702893d87e9fbe1acca135",
+      "preserve": "2840d599b02f647e5bacec3086d02cf7831fa980664c3931ec8a07a9ce50212e",
+      "avoid": "18d70f2ed000e572ec8961d0f71d07856db791b751b2ca7058d117cf011ca2f6",
+      "faces": "e61a0961920fc67ab0c4b895433dfab099b0b5899e727e9f08a319107ea96d78",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fda5b067c849cb791b61c58f5dce5b488b8f7069b524fe4303c2bafa49a1870d"
+    }
+  }
+}

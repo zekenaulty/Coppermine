@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/clock_05",
+  "name": "Clock 05",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "andesite_alloy",
+    "paper",
+    "iron"
+  ],
+  "identity": "A small round pocket clock or timepiece seen front-on, with a gold-toned rim, a circular face, and three visible dark-blue hands around a dark center. The sprite is a single inventory icon with transparent background, and the outer rim forms a compact round silhouette.",
+  "art_direction": {
+    "composition": "Keep the flat circular medallion shape, the bright central dial, and the clustered hands anchored at the center. Treat the face as a clean timepiece plate with a strong rim and simple layered depth, not a full mechanical object.",
+    "palette": "Warm gold and butter-yellow dominate, with a cooler blue accent on the hands and a dark charcoal pivot. Use soft amber shading, a few pale highlights, and small brown-gold edge shadows to keep it readable at icon size.",
+    "details": "Paint the rim as a polished golden ring with darker browns in the lower edge and tiny bright catches along the top. The face should stay pale and luminous, with the hands bold, blocky, and slightly angular against the dial.",
+    "character": "Noble and dependable, like a finely made navigator’s watch from a clockwork workshop. It should feel compact, ornate, and a little old-fashioned rather than sleek.",
+    "contrast": "Preserve a strong light face against darker hands and a firm outer ring so the time remains legible at a glance.",
+    "style": "Use subtle hand-painted variation in the gold rather than a flat fill, but keep the icon clean and uncluttered."
+  },
+  "preserve": [
+    "Circular clock silhouette.",
+    "Gold outer rim surrounding the face.",
+    "Central dark pivot with three visible hands.",
+    "Transparent background and front-facing inventory-icon presentation."
+  ],
+  "avoid": [
+    "Adding numbers, markings, or extra indicators not present in the sprite.",
+    "Turning it into a wall clock, pocket watch chain, or full mechanical assembly.",
+    "Introducing new openings, buttons, or side hardware."
+  ],
+  "faces": {
+    "minecraft:item/clock_05": {
+      "part": "clock face icon",
+      "direction": "A round gold-rimmed dial with a bright yellow face, a dark central hub, and three blue hands crossing the center in a compact layered cluster."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1d459ae96d0d8c776dbe22baeaa4563239d7e5706aab6b51fb98a3726179e7cb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "8ec72dee0ffdb679acccd07e9b1b5b023d35a3072d18506fd21970cc166f22fc",
+      "identity": "3ae9b8a62a2bbb455b03b41ab1729c5ce30afc12215bc04ec8106399b88b5852",
+      "art_direction": "073dbccd1002aafe7b092bde68e615c056e89b8e3d164fcc8f444c3f2bae04b9",
+      "preserve": "7aee7ef867e91ca8036a8e869166ac563415ba0ea3bdb6ee47cd54da0290130c",
+      "avoid": "d4210cfb2136de8a6c92ef98042e55b3fa0a029e659a3320b357800498b9853e",
+      "faces": "7e402aedda9be5067b10e2c4a6c3ac4aadb95a4f845152c3691a06f4c7176208",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

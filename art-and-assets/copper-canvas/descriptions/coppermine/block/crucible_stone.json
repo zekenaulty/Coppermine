@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/crucible_stone",
+  "name": "Crucible Stone",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "A squat crucible stone block: a rough stone vessel body with a shallow recessed mouth at the top and a broad, blocky silhouette. Its visible surface reads as heavy masonry with darkened central seams and slightly lighter upper lip areas that help the player read the opening and mass.",
+  "art_direction": {
+    "composition": "Paint it as a compact carved stone container with a flat, level top edge and a recessed inner cavity suggested by darker central shapes rather than any added hardware. Keep the forms chunky and symmetrical, with the texture organized into broad stone planes and a few deeper shadow blocks.",
+    "palette": "Muted grey-brown stone with olive-leaning shadow tones, quiet midtones, and a slightly darker core that makes the crucible feel hollow and heat-worn. Use restrained contrast, with lighter top stones and heavier soot-like depth in the recess.",
+    "details": "The sprite shows large blocky stone sections arranged around a central depression, with angular joints and a heavier dark mass near the middle. Keep the surface plain and mineral, with no metal trim, no handles, and no decorative carving beyond the stone's natural segmentation.",
+    "character": "Sturdy, utilitarian, and furnace-adjacent, like a carved stone work vessel used in a frontier foundry. It should feel worn, dense, and practical rather than ornate.",
+    "shading": "Group the shadows into a few broad, angular patches that imply depth in the center while leaving the outer stone planes mostly calm.",
+    "surface": "Add slight mineral speckling and subtle facet changes within each stone section so the block reads as hand-cut masonry rather than smooth ceramic."
+  },
+  "preserve": [
+    "Square, compact block silhouette.",
+    "Central recessed opening implied by the darker middle area.",
+    "Four-sided stone body with a top rim reading as the vessel edge.",
+    "No extra fittings, handles, or visible ports."
+  ],
+  "avoid": [
+    "Any metal bands, pipes, or mechanical attachments.",
+    "Flame, glowing lava, or active fire effects.",
+    "Round pottery curves or glazed ceramic shine."
+  ],
+  "faces": {
+    "coppermine:block/crucible_stone": {
+      "part": "The block's main face: a broad stone wall section with the central dark recess and surrounding slab-like stones.",
+      "direction": "Show stacked rough stone planes with the darkest values concentrated toward the middle opening and the upper edge slightly lighter, as if catching more light."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original is meant to be a fully closed stone block with a hinted cavity or a stone-lined crucible opening shown from above."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0827b756cd57cf2ffd06774f99b21fe3490b11dce2a98161f9e1dbc9041ddb89",
+    "suggested_materials": [
+      "basalt"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "3a16d24fc57814ff90aeabf66b4810d0fb34f79d86be8355a027645c5ec38d68",
+      "art_direction": "a94361c54cd265a5b6f64a6921e87184c4dd741c0ea9da687eba97e7c2a29d71",
+      "preserve": "0639a6ab0ad919c44ee8073c7d4d02b9bace7fb752971d7375138a553eb72dce",
+      "avoid": "ed21a9d871aeadb5a02e241baa0965d540e6ef41fd9f93495bb5ba7c9202dc71",
+      "faces": "1ae35b80ddfc05a3b6b0f7535414a12c1205ea75a35d12434f7e7fb8ffab90b3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "98c9865f4b2052f5944d2b133a792e0ba495c4d74e77d2378fb5618cdae50f8d"
+    }
+  }
+}

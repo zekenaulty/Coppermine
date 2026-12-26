@@ -1,0 +1,66 @@
+{
+  "asset": "minecraft:block/crimson_door",
+  "name": "Crimson Door",
+  "family": "architecture.doors",
+  "materials": [
+    "stained_timber",
+    "bark"
+  ],
+  "identity": "A crimson wooden door made of two stacked halves: a lower leaf and an upper leaf, each a flat square with paneling and trim, meant to read as one hinged double-block door. Keep the door’s upright orientation, rectangular silhouette, and the simple central panel arrangement that distinguishes top from bottom.",
+  "art_direction": {
+    "composition": "Paint it as a refined clockwork-world timber door with broad maroon planks, darker rails, and crisp blocky panel breaks. Use bold, clean shadows to separate the frame bands from the inset boards while preserving the plain, centered door geometry.",
+    "palette": "Deep crimson-plum wood with wine-dark shadows, muted berry highlights, and a few warmer mauve notes on worn edges.",
+    "details": "Keep the upper half visually lighter and simpler than the lower half, with the same wood language continuing across both sprites. Let the item icon stay a compact front-on door silhouette with the familiar inset panel shapes and no extra hardware or openings.",
+    "character": "Stately, slightly ceremonial, and carved rather than rustic, with a calm mechanical neatness instead of rough fantasy ornament.",
+    "wood_treatment": "Use straight stained boards with subtle grain and softened edges; avoid knots or busy texture so the door reads cleanly at distance.",
+    "shading": "Group shadows into a few large angular shapes around panel recesses and rail overlaps, leaving broad quiet planes on the boards."
+  },
+  "preserve": [
+    "Two distinct textures for the block, one for the bottom half and one for the top half, plus a separate item icon.",
+    "Flat front-facing door silhouette with no windows, handles, hinges, or straps visible in the sprites provided.",
+    "Simple plank-and-panel layout that differs between upper and lower halves but still reads as one matched crimson door."
+  ],
+  "avoid": [
+    "Adding glass panes, grilles, or cut-out openings.",
+    "Adding metal fittings, locks, or decorative carving that would imply extra parts not shown.",
+    "Turning it into a full scene, angled rendering, or three-dimensional perspective icon."
+  ],
+  "faces": {
+    "minecraft:block/crimson_door_bottom": {
+      "part": "lower door half",
+      "direction": "A square lower leaf in dark crimson timber with broad horizontal rails and inset panel blocks, reading as a solid plank door segment with no opening or hardware shown.",
+      "linked": "minecraft:block/crimson_door_top"
+    },
+    "minecraft:block/crimson_door_top": {
+      "part": "upper door half",
+      "direction": "A square upper leaf in the same crimson timber, slightly simpler in feel, with dark rails and centered paneling that matches the lower half without any window or fitting."
+    },
+    "minecraft:item/crimson_door": {
+      "part": "inventory icon",
+      "direction": "A front-on compact door icon showing the two stacked halves as one object, with maroon planks, darker bands, and clear central panel geometry against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "15cbed2048eccd1ab377aabf0a01f48e1a63623bd134d72205dac0348bf50032",
+    "suggested_materials": [
+      "dark_purple_stained_timber"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "cc3c87d8f0d15e881abefbdb3f7a3c2c772dd7de3519b6dc335044fc1423d5e2",
+      "identity": "884a76be80a9cf6df4b915a7ad9b59b963286bb4e3a98ebc2f6d09e1f5bb203c",
+      "art_direction": "c5b0362257d2ed308a480535f2a955f4e2b273ee9e9d6d3f25e6e0239f7228c3",
+      "preserve": "9db0611d19abc1a5235faff07a8de92af4c60684875c90336a8d360c314b151b",
+      "avoid": "287c5999e06916835dcc5973181ef575138f79d4f586ce71a3310eadcb6f24e8",
+      "faces": "d5d13f20f87b85674db2ffe84656f197cf9e3c769b63d367446abf6e17394b38",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

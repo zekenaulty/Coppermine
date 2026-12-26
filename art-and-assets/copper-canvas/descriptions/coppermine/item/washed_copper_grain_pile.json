@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/washed_copper_grain_pile",
+  "name": "Pile of Washed Copper Grains",
+  "family": "items.materials",
+  "materials": [
+    "copper",
+    "organic"
+  ],
+  "identity": "A small conical pile of washed copper grains or nuggets, heaped into a rounded mound with irregular little pieces around the base. It is a single inventory item sprite with no container, handle, or secondary part.",
+  "art_direction": {
+    "composition": "Paint it as a compact heap of granular copper pieces, with chunky triangular facets and a few brighter washed pieces catching the light on top. Keep the silhouette softly domed and asymmetrical, with scattered grains protruding from the base.",
+    "palette": "Use salmon-copper mids, peachy highlights, warm brown-red shadowed seams, and a few pale cream-gold flecks from the washing. The overall read should be earthy and metallic, with gentle variation rather than a uniform flat orange.",
+    "details": "Show distinct grain clumps and nugget-like fragments overlapping tightly, with darker gaps tucked underneath and between pieces. Keep the edges crisp against transparency, and let the pile feel dense, dry, and slightly rough rather than polished.",
+    "character": "A humble mineral pile with a handcrafted, frontier-workshop feel, as if freshly separated and sorted from a wash tray. It should look useful and tangible, not decorative or gem-like.",
+    "lighting": "Use a small top-left light cue so the upper grains flash brighter while the lower edges sink into warm shadow.",
+    "shape": "Preserve the squat mound shape and the irregular base fringe; avoid making it into a perfect dome or a flat heap."
+  },
+  "preserve": [
+    "One compact pile of washed copper grains/nuggets.",
+    "Rounded, asymmetrical mound with scattered bits around the lower edge.",
+    "Transparent background and clean item-sprite silhouette."
+  ],
+  "avoid": [
+    "Do not turn it into ore rock, a coin pile, or a container of grains.",
+    "Do not add tools, labels, straps, handles, or any new functional parts."
+  ],
+  "faces": {
+    "coppermine:item/washed_copper_grain_pile": {
+      "part": "The whole item silhouette and visible grain mass.",
+      "direction": "Front-on inventory sprite showing the full heap: layered copper grains and small nuggets stacked into a low mound, with brighter washed pieces on the upper surfaces and darker packed fragments in the recesses."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "720d5ed10f9bb585ec6d0e27cccf42267df36d5711163cac59300bcd561bd327",
+    "suggested_materials": [
+      "washed copper"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "4151f0ab94770731869bafd96cc17908706bc6c506e47efa4c15156f6bf9e0aa",
+      "identity": "a736ded188fb08dcf5fc8da226e7cd4b57d5c6c4e2f6d41902f6babf8ac0ad7f",
+      "art_direction": "6eda3abb955da47d404013fe6b5e8cd3fd8296a38ed7247938dd9e75a3cfc2e5",
+      "preserve": "580a23b2be2c664cc0975a09abd2c1c15d87cd709e225579f535fdd9a2bc1c2f",
+      "avoid": "aa4b4e89ca1617e0794c754c8ae8acc2730ffc23fcc8dd723205141c42f0e60c",
+      "faces": "f7e51560863b27ae07ff14733398ad3a2c1f7a0b0c780ba7d73f79ea5795fb21",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

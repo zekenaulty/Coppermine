@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/seat/side_green",
+  "name": "Side Green",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool",
+    "honey_oak",
+    "andesite_alloy"
+  ],
+  "identity": "A green upholstered seat side panel for a Create-style chair or bench, with a broad padded green cushion band above a warm wood base and small pale metal corner blocks at the lower ends.",
+  "art_direction": {
+    "composition": "Keep the sprite as a simple horizontal stacked form: a tall upper cushion area, a thin darker transition band, and a lower wooden rail with metal-capped ends. The silhouette should read as a straight upholstered side face with no extra features beyond the original blocky edges.",
+    "palette": "Deep leafy green above, muted brown wood through the base, with small cool grey metal accents and gentle darker shadowing between layers.",
+    "details": "Paint the cushion as smooth felted upholstery with slight panel variation and a heavier shadow at its lower edge. Keep the timber base plain but clearly grained, and make the tiny corner fittings read as simple squared metal blocks.",
+    "character": "Sturdy and slightly plush, like a practical workshop seat that is built to be durable rather than decorative.",
+    "lighting": "Use even orthographic lighting with only small contact shadows where the cushion meets the frame and where the metal blocks touch the wood."
+  },
+  "preserve": [
+    "Single seat-side texture only, no added openings, handles, legs, or fasteners beyond the visible corner fittings.",
+    "Upper green padded section over lower wooden section, with the green occupying the top portion and the wood spanning the bottom.",
+    "Small pale metal blocks at the lower left and right ends."
+  ],
+  "avoid": [
+    "Any buttons, tufting, seams, embroidery, or repeating pattern on the cushion.",
+    "Any perspective, depth effects, cast shadow, or decorative edging not shown in the sprite."
+  ],
+  "faces": {
+    "create:block/seat/side_green": {
+      "part": "side seat panel",
+      "direction": "A horizontal stacked side piece with a broad dark green cushioned upper band, a narrow darker seam band beneath it, and a warm brown wooden lower rail capped by small pale grey corner blocks at both ends."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower base is meant to be stained timber or a lighter honey oak tone; the visible sprite reads as warm brown wood with metal-capped ends."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b7464bcfcbe5138d4f29d6bcd94284b26b4744a807fa11a54c3d30624866589e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "a67ac2c6320ba9607ba4de289257940c49878390a2ff40955795a779ccd3a6ef",
+      "identity": "3246855a0f945b71f0bffc89a05a9b868b255968e4368c9250af6ed14cdfd98b",
+      "art_direction": "7c52f45f8279cd2930fe5cabeb0bfb0f934e1e50c94bd74477dc0989d1a160d4",
+      "preserve": "fd6c4ccb37f4ab24e2163a250f081ec3353a5fc2b04bdd9b8dda11a3618e436d",
+      "avoid": "36a4c1194419dd4d884b8cf40ca214ec94c5547650f1b6102cd068fa635e0aeb",
+      "faces": "068d30ebc6da0b443407d25df918767e7c7ab2f26a80f0f68218c2dbc909f6e1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5e3ac6dca8d349bb65066b6688189ed9e8e391118155f7495ecef265fabb9bad"
+    }
+  }
+}

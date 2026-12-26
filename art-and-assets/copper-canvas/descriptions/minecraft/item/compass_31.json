@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/compass_31",
+  "name": "Compass 31",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "redstone"
+  ],
+  "identity": "A round handheld compass viewed as a single inventory icon, with a dark circular rim, a lighter grey metal body, a white triangular needle region at the lower left, and a small red center mark. Its silhouette stays compact and disc-like, with the needle and center kept exactly where they are for instant recognition.",
+  "art_direction": {
+    "composition": "Paint it as a small mechanical compass medallion with a dark iron shell, brighter worn rim facets, and a simple needle field inside. Keep the form flat and icon-like, using only a few bold shadow shapes and crisp edge highlights.",
+    "palette": "Charcoal grey and cool iron tones dominate, with pale silver wear on the lower-left needle area and a single saturated red accent at the center. The overall feel should be subdued and technical, with the red acting as the only vivid note.",
+    "details": "Show a circular casing with stepped metal facets and a central pivot, keeping the lower-left white needle shape distinct from the darker field. Let the red center read as a tiny calibrated marker or jewel-like pivot, not as a glow.",
+    "character": "Precise, utilitarian, and slightly old-world, like a dependable navigational instrument from a clockwork expedition. Cleanly engineered rather than decorative, with enough wear to feel handled.",
+    "shading": "Use one bold shadow on the lower-left body and a second on the upper rim, leaving the middle plane quieter for readability.",
+    "finish": "Give the rim a lightly hammered iron sheen and keep the inner face flatter, with only subtle scratches and softened corners."
+  },
+  "preserve": [
+    "Round compass silhouette with a dark outer casing",
+    "Light grey/white needle-like shape concentrated in the lower-left quadrant",
+    "Small red center mark",
+    "Overall front-on inventory icon layout with no added parts or text"
+  ],
+  "avoid": [
+    "Adding hands, buttons, hinges, or extra needles",
+    "Turning the compass into a map, gauge panel, or clock face",
+    "Introducing glow, labels, or decorative engraving"
+  ],
+  "faces": {
+    "minecraft:item/compass_31": {
+      "part": "inventory icon face",
+      "direction": "A compact circular compass body with a dark graphite rim, a lighter metal band around the lower half, a pale white needle shape at the lower left, and a tiny red center marker."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7fb017c0288b7f21322f199973c9bcb6d6ed50ac53f16e2b6264eecee9d137b2",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "c13af300818715b454cacba2119c059ec4799fc2efee0fd5b08551d2c2b1103d",
+      "identity": "3073efdbc9aa7c913e9c79ee29929ccf8b256ced3bf2532001e04e92b803ce42",
+      "art_direction": "ccd19b8bfb93ca7c3b026d28e1fc118ae39b71a343b353bbf4029930a6b1ab93",
+      "preserve": "62daff9d09131c398f23179854e3d07e2f36aaa312bdb35ea310615a44ab2e89",
+      "avoid": "356a12693d233aa2b6055d7d2d33925a9896f3d9d3d2b08dcb17a47e487d5c61",
+      "faces": "6a93f0095872cb1f467d58371b7aef2477351604804d944423703ff355d3bf92",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/end_crystal",
+  "name": "End Crystal",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A floating end crystal: a faceted pink-violet crystal core with a small bright red central shard, shown as a single cut-out inventory icon. Its silhouette is a roughly round gem cluster with translucent points and no base, frame, or stand.",
+  "art_direction": {
+    "composition": "Keep the gem centered and symmetrical, with layered triangular facets radiating outward and a compact red nucleus at the middle. Preserve the airy transparent edges and the overall compact, suspended crystal shape.",
+    "palette": "Soft lilac, pale rose, cool lavender, and a small saturated red core, with bright highlights and deeper violet shadow planes.",
+    "details": "Paint the crystal as a faceted translucent mineral with crisp inner planes, subtle hue shifts, and a few sharper dark seams where facets overlap. Let the center read as a tiny energized shard rather than a separate part, and keep the outer points softly irregular but balanced.",
+    "character": "Elegant, volatile, and enchanted: a precious object that feels charged from within without becoming fiery or mechanical.",
+    "lighting": "Use bright internal glow-like highlights on the upper facets and deeper cool shadows beneath, but do not add an aura outside the sprite.",
+    "shape": "Preserve the compact, floating gem silhouette and the clear separation between the pale outer crystal and the small red center."
+  },
+  "preserve": [
+    "Single centered crystal icon with transparent cut-out edges.",
+    "Faceted gem shape with a pale outer body and a red inner core.",
+    "No base, pedestal, cage, or extra components."
+  ],
+  "avoid": [
+    "Do not turn it into a sphere, star, or multi-part device.",
+    "Do not add metal claws, rings, cracks, or a halo outside the crystal's outline."
+  ],
+  "faces": {
+    "minecraft:item/end_crystal": {
+      "part": "entire crystal icon",
+      "direction": "A centered faceted gem cluster with pale lavender outer facets, a brighter translucent middle, and two small saturated red inner shards near the core; the sprite is cut out on transparency and has no supporting base or frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0c16365009c68c29b6902680556bc46760d2508ca9b8f43ab59e5d6936468cef",
+    "suggested_materials": [
+      "mana_crystal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "d9335754938801b49ce6b397a25b4606abfcfaecdf5eca1faaabe1eafb08892c",
+      "art_direction": "57b9095c481f64edf212c8732327790879d9c8c3ded2decd602835a91355ae49",
+      "preserve": "5698444e9180eff9dd20b848b6c0eb92f0538436ccb097dd2aa69b18960472ca",
+      "avoid": "265b9585d6e22a31eaf291773f9c14a63cddf30d8430358544de30071e1aa413",
+      "faces": "5b53993393502060504c1d3c730bb1e52b8b4f6d3d17aa1ed5b3432a3aa955f4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:block/conduit_inner",
+  "name": "Conduit Inner",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "copper"
+  ],
+  "identity": "The conduit's inner square core, a centered transparent inset framed by a thin edge all around. It reads as a simple glowing cavity panel with a broad square opening in the middle and a narrow border at the perimeter.",
+  "art_direction": {
+    "composition": "Paint a flat square glass panel with a clean central void, keeping the border thin and even on all four sides. The frame should feel like a precise copper-lined aperture around a transparent magenta-tinted inner field.",
+    "palette": "Bright magenta inner glow, with warm copper edging and pale glassy highlights at the border. Keep the body luminous and saturated, with the frame quieter and slightly darker.",
+    "details": "The sprite is almost entirely a single uninterrupted square field, so the design should stay minimal and centered. Use only subtle edge definition, slight color variation, and a clear contrast between the thin frame and the open interior.",
+    "character": "Compact, energized, and mechanical-seeming, like a polished channel for power held inside a strict square housing. It should feel precise rather than ornate.",
+    "opacity": "Keep the middle visually open and see-through, with the colored surface reading as inner energy rather than solid mass.",
+    "edge_treatment": "Sharpen the perimeter with a neat metallic-glass rim so the square silhouette stays crisp against adjacent blocks."
+  },
+  "preserve": [
+    "A centered square opening/inner field occupying most of the texture.",
+    "A narrow continuous border on all four edges.",
+    "Strong symmetry with no protrusions, symbols, or corner fixtures."
+  ],
+  "avoid": [
+    "Adding any extra ports, vents, hinges, or decorative markings.",
+    "Breaking the square silhouette or introducing uneven frame thickness."
+  ],
+  "faces": {
+    "coppermine:block/conduit_inner": {
+      "part": "the central inner field and its surrounding rim",
+      "direction": "all visible directions in the atlas texture; keep the core as one flat centered square and the border as a thin enclosing frame"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original is meant to read more like glass, energy, or a special conduit material; keep the interpretation hybrid and restrained."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2afee94ffbb2ac194e7411f5b3064f818338edb8a86982d68f9bf0d98f3b1e6a",
+    "suggested_materials": [
+      "glow_crystal"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "7f91a3f10a7a169f18f894486bdaeeb8bbda61c3fb0499ed18906f6177659dd2",
+      "identity": "97892c4746adc77ba7d841d5da3e62a083ecba39e1c9a29c0b18aec8d61aa516",
+      "art_direction": "012be5bb6104f379129e5a7462994a0b53fdbac561116e49fb0cc239b90ba19c",
+      "preserve": "f9def40986ebfde2b648cbebd996a9a41209f3cb561bca6fed7b7e36d2a24b14",
+      "avoid": "dc6e7fc6f65d5e82b64163e8a0fd2bcc345f82cbd408aa83bb94802447e0b4d1",
+      "faces": "7a0924d9332a2b200ea6d8d22661fc891c76af9ddcb19601801683840d9e07e3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c7fe7d5d75d1d367ad690f1f9d9d9dc438580c442964b5ecc0b41c6ebf321837"
+    }
+  }
+}

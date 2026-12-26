@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:item/steel_cartridge",
+  "name": "Steel Cartridge",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small steel cartridge round for the inventory icon, shown as a compact cylindrical metal shell with a rounded cap, darker lower body and tiny protruding base details. Its silhouette stays squat and slightly tapered, with the top centered above the darker body and no extra ports or markings.",
+  "art_direction": {
+    "composition": "Paint it as a single chunky cartridge with a bright steel crown, mid-grey shoulder and a darker lower casing that reads as rolled metal under soft light. Keep the form simple and sturdy, with crisp edge highlights and a few shaded facets to suggest weight.",
+    "palette": "Cool steel greys with pale silver highlights, slate-blue midtones and near-black shadow accents; keep the brightest notes on the upper cap and the darkest on the underside and base. A tiny warm yellow-grey glint at one side is enough to separate the rim from the body.",
+    "details": "The sprite shows a rounded metallic top, a wider middle shoulder and a darker lower cylinder, with two short dark nubs or lugs peeking at the bottom corners. Use small specular planes and soft scratches, but no labels, seams that imply extra mechanisms, or transparent parts.",
+    "character": "Make it feel like a precision-made cartridge from a clockwork workshop: compact, functional and a little worn at the edges. The finish should be clean rather than shiny, with restrained hand-painted wear.",
+    "lighting": "Keep the top cap lighter and the lower half subdued, with one or two bold contact-shadow shapes instead of noisy gradients.",
+    "material_read": "The body should read as steel or iron rather than brass, copper or plastic, with a cool forged-metal character."
+  },
+  "preserve": [
+    "Compact round cartridge shape with a rounded top and darker lower body.",
+    "Small dark protrusions at the lower left and lower right edges.",
+    "Overall front-on inventory icon silhouette with no added openings, text or attachments."
+  ],
+  "avoid": [
+    "Do not turn it into a bullet casing with a visible primer hole or brass sheen.",
+    "Do not add rings, vents, windows, screws or any extra mechanical fittings not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:item/steel_cartridge": {
+      "part": "The full inventory sprite of the cartridge",
+      "direction": "Front-on icon showing the rounded top cap, broad middle shoulder, darker lower body and the two small bottom-side protrusions as they appear in the sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny bottom nubs may be structural feet or rim details; keep them understated and dark.",
+    "The exact metal is ambiguous in the sprite, so treat it as cool steel-grey rather than a clearly colored alloy."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "81fecb2a9db0ea420707bb51a633174ca6ac99329331debf5d64bc66d2ded30f",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "1035f8d87b5a766ce0e66bf3f3e1634020e532409d1830b9d94a8212fbd46e8f",
+      "art_direction": "68a7a505c703369779842c388b0e01b6204d46943707d5628f5e83b93839b3a2",
+      "preserve": "054121343dc65d7be59814ca86a1080895bd558a59dba197cfa2a3b5d355994e",
+      "avoid": "f7ff8be3e891fa59a43c0a6a5e7797bb1b5e7019440f3dce12fa981e5540b7bf",
+      "faces": "f54f5a51806cb309da3678843da52fae3b639c01f8c67dfd1a983d152305f6b3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "09352278c528c747f790fb82f03749c6767bbae32db98d1cf2bf93b55470828c"
+    }
+  }
+}

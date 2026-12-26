@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/armadillo",
+  "name": "Armadillo",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "hide"
+  ],
+  "identity": "An armadillo creature skin laid out as an unfolded model texture, with a compact rounded shell body, a separate head, two tiny ears, four short legs, and a thin tail. The body is split into a lighter upper shell section and a darker underside section, with the head centered to one side and the limbs and tail arranged as small detached parts.",
+  "art_direction": {
+    "composition": "Paint it as a small armored mammal with smooth, plate-like shell bands over softer pink flesh, keeping the box layout and the creature’s readable silhouette exactly where the original places them. Use chunky, hand-painted shading to separate the shell from the underside and to keep the face, legs, ears, and tail distinct at game distance.",
+    "palette": "Muted rose, dusty mauve, warm tan, and deep maroon shadows, with a pale peach face and lighter limb highlights. Keep the overall look earthy and desaturated, with the shell darker and richer than the belly.",
+    "details": "The shell should read as layered curved armor with a ribbed belly strip and darker seams between forms, while the head stays small and blunt with a simple snout and tiny dark eyes. Ears are short rounded tabs, legs are stubby and fleshy, and the tail is narrow and threadlike.",
+    "character": "A calm, sturdy little armadillo with a guarded, compact posture and a softly weathered, naturalistic finish.",
+    "shading": "Group the darker shadows into a few bold masses under the shell rim, beneath the head, and around the leg joints, with lighter planes on the top shell and face.",
+    "surface": "Use fine broken strokes and subtle grain to suggest scutes and hide without turning the skin into scales or fur."
+  },
+  "preserve": [
+    "Keep the creature as an armadillo with a rounded armored body, separate head, two ears, four legs, and a tail.",
+    "Preserve the two-part body structure, with the lighter upper shell area and the darker underside section.",
+    "Keep the small ears, short legs, and thin tail in their original positions and proportions.",
+    "Do not add new appendages, markings, openings, or visible equipment."
+  ],
+  "avoid": [
+    "No scenery, text, frame, or background elements.",
+    "No spikes, horns, armor plates beyond the armadillo shell, or other extra anatomy.",
+    "No glossy or wet skin, and no bright saturated colors."
+  ],
+  "faces": {
+    "minecraft:entity/armadillo": {
+      "part": "cube body shell and back",
+      "direction": "A rounded pink-brown shell mass with broad curved plating, darker seams, and a lighter band toward the lower edge; the face reads as the main armored torso and includes no openings. By part: cube: The main shell torso, a rounded armored back with layered plate shading and a muted pink-brown surface; right ear cube: The right ear, a tiny soft folded ear tab in dusty rose tones; left ear cube: The left ear, matching the other ear as a small rounded tab; head cube: The head, a small blunt face with a pale peach muzzle and tiny dark eyes; body: The upper body and shell side, a broad curved mass with lighter top planes and darker seam shadows; left hind leg: The left hind leg, a short fleshy leg with a compact foot and soft peach shading; right hind leg: The right hind leg, matching the left in size and color, with a stubby grounded look; body 2: The underside and rear body section, painted much darker as the belly and lower shell area; left front leg: The left front leg, a short pale leg with a simple rounded paw; right front leg: The right front leg, matching the left and keeping the same compact shape; tail: The tail, a thin narrow strip tapering from the body in muted pink-brown tones."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f52340b602d93946eb76deb7b4663550599397a47231981eec0d74c000dfcf15",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "c666c6ac3a22dec22a04e743dda057dbad790d64324d1277e714e95f6f49233a",
+      "identity": "5d7e0b457267a45c18f92cbd7352889fd6a52d6296a2e2bf54401c6818bf4827",
+      "art_direction": "40eb394fa64ed1b3bbab98a879f3c31413fa6772721b443b2a4821a8d53503de",
+      "preserve": "540e92b995b384a33628768b9f5d6fdc6ca6ad4ed60cbd0651c059851e33df9c",
+      "avoid": "d850b89400cbe3a5e134c5711956ca70ad4ba382a04a4041c1202a96e7ae0f45",
+      "faces": "3f2e010884021e067eec48c150df6881557837a288f17ced8eb8ed4fa37d841e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

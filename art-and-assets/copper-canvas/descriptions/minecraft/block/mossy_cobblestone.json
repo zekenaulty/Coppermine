@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:block/mossy_cobblestone",
+  "name": "Mossy Cobblestone",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A mossy cobblestone block: an irregular field of roughly squared stones with green moss filling many of the seams and patches between them. It is a full cube with no openings, fittings, or directional state, and the same texture is meant to wrap all six faces.",
+  "art_direction": {
+    "composition": "Build it as a weathered cobble surface with uneven blocky stones of mixed sizes, separated by dark mortar-like gaps and softened corners. Let moss pool in broken patches and seams so the cube reads ancient and damp rather than neatly laid.",
+    "palette": "Cool grey stone with muted olive and moss-green growth, restrained dark joints, and a few pale mineral flecks for contrast. Keep the colour balance earthy and low-saturation, with the green occupying irregular mid-sized patches instead of a uniform wash.",
+    "details": "Use chunky stone facets with crisp but not busy edges, and vary the stone tones slightly so adjacent cobbles do not merge into one flat mass. The moss should read as embedded growth caught in recesses and across a few stone faces, with no separate tufted plants or visible surface hardware.",
+    "character": "Weathered, damp, and old; it should feel like a block that has sat in shade long enough for the seams to green over. The overall impression is sturdy ruin-stone with a soft living stain.",
+    "surface_rhythm": "Keep the pattern evenly repeatable, but break symmetry with random stone sizes and moss clusters so the tile does not form obvious diagonals or stripes.",
+    "shadowing": "Use only small local contact shadows in the joints and between stones; avoid a strong top-light or deep cavity look."
+  },
+  "preserve": [
+    "A complete cube texture that applies uniformly to all six faces.",
+    "A rough cobblestone structure with individual stones still readable as separate blocks.",
+    "Irregular moss growth occupying seams and patches between stones.",
+    "No openings, frames, metal parts, or carved ornament."
+  ],
+  "avoid": [
+    "Clean brick courses or polished masonry.",
+    "Large leafy plant shapes or bright grass blades.",
+    "A mostly green surface that hides the stone structure.",
+    "Any added seams, cracks, or decorative borders not present in the original."
+  ],
+  "faces": {
+    "minecraft:block/mossy_cobblestone": {
+      "part": "entire cube surface",
+      "direction": "A repeating stone field of uneven grey cobbles with olive moss patches threading through the gaps and across some stones. Paint it as a single seamless masonry tile with no special top, side, or bottom features."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd6c6510a649fab14506431897537a6517f6d6079bf173b2ec3c6dae763bc5e3",
+    "suggested_materials": [
+      "moss"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "f113a7bc8199b9131eb129ae9c9d816cc7ffc47afd099dadefe0308659035a51",
+      "art_direction": "a2a39a2b5c8860a89bee71ff244ca7d3bf376bd045034a93eb4115f4b3d59c72",
+      "preserve": "8c24ea7232f846c41f968424ad475c943afa53538a3df6d0e12dd95bb0dbebcb",
+      "avoid": "87eed08326bba1fca1dde6bec914366ac94227c9e4add181c136c25a5a66af98",
+      "faces": "d387dac8832037ffef10c01151f8678817f95096559f1e318d5fae271345c8bb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

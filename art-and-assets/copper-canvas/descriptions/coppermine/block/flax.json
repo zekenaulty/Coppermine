@@ -1,0 +1,68 @@
+{
+  "asset": "coppermine:block/flax",
+  "name": "Flax",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A flax crop: a clump of upright stalks rising from the bottom edge and filling the crop's shape, its four textures the growth stages from short green shoots to tall ripe golden stalks topped with seed bolls.",
+  "art_direction": {
+    "composition": "Paint the stalks as many and as broad as the grey shape shows, each one game texel wide, filling the shape like a planted crop row seen from the side; each stage is the same crop taller and fuller.",
+    "palette": "Fresh greens for the young stages; the third stage keeps green stalks with small pale-blue flowers at the tips; the ripe stage turns warm golden-brown with round tan seed bolls.",
+    "details": "Crisp stalks with small narrow leaves along them and slight offsets left and right, so the clump is not symmetrical.",
+    "character": "A working field crop, sturdy and readable, never a few faint wisps.",
+    "transparency": "Everything outside the plant must remain empty transparency; do not add soil, pot, or background.",
+    "stage_progression": "Make each successive texture a clearly more developed version of the same flax plant, increasing height, branching, and warm ripening colour."
+  },
+  "preserve": [
+    "A crop clump of upright stalks filling the game's shape at every stage.",
+    "Green young stages, blue flowers at stage three, golden ripe stalks with seed bolls at stage four."
+  ],
+  "avoid": [
+    "Do not turn it into a bush, a bundled sheaf or a single stem.",
+    "Do not add soil, roots or a container.",
+    "No hair-thin stalks or sparse wisps with empty space where the shape has stalks."
+  ],
+  "faces": {
+    "coppermine:block/flax_0": {
+      "part": "the youngest flax shoots",
+      "direction": "Short green shoots in a low row along the bottom edge, as many and as broad as the shape shows."
+    },
+    "coppermine:block/flax_1": {
+      "part": "young flax stalks",
+      "direction": "Taller green stalks with small narrow leaves, a fuller clump reaching about half way up."
+    },
+    "coppermine:block/flax_2": {
+      "part": "flowering flax",
+      "direction": "Tall green stalks with narrow leaves and small pale-blue five-petalled flowers at their tips, filling the shape."
+    },
+    "coppermine:block/flax_3": {
+      "part": "ripe flax",
+      "direction": "Tall golden-brown ripe stalks topped with clusters of round tan seed bolls, the fullest stage, filling the shape."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale upper pixels in the later stages represent flowers, seed heads, or ripening tips."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a2f15ff9760d80cb73f482b0d353e5ed3aae9ccd39847139418ec2ad350f33b6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "4ecec5a7156da08a77a542c65edc01098c0fbe46c43bf0836f27351599c30ce4",
+      "art_direction": "b6a704f8d9ba77396bb910f33b12305325adc1001ad960e104c7861a86ffccb0",
+      "preserve": "7c425016ad5de5c919eef249a1e88203b2a7959dc16de51d07b1dcf74d405073",
+      "avoid": "ecd0e8a992d1c5b447cdc7ecab726225d19572ea02cba51be37f51e2f75ae797",
+      "faces": "a7e0d341e0917818c5f56af913b81b43981e89a69558aef13e25c9a646f56c0b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2f0938d05d6b633e94d1661f7bdf3bc4029a877bce9f8f5078ce610ce8e5e0c8"
+    }
+  }
+}

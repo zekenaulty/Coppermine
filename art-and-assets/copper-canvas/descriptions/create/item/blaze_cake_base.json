@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/blaze_cake_base",
+  "name": "Blaze Cake Base",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A shallow round cake base seen as a single inventory icon, with a low raised rim, a dark circular centre, and a slightly irregular baked silhouette. It reads as a compact dessert base rather than a whole cake, with no candle, plate, slice or separate topping.",
+  "art_direction": {
+    "composition": "Paint it as a small, squat baked round with a darker middle well and thicker outer edge, keeping the form centered and softly compressed. Give the surface a hand-formed, slightly uneven bake so the silhouette feels edible and sturdy, not decorative.",
+    "palette": "Deep cocoa browns and red-brown baked crusts with a muted plum-brown core, using warm low-contrast shading and a few lighter baked highlights on the upper rim. Keep the whole icon appetising but earthy, with no bright frosting or garnish colours.",
+    "details": "Show the top as a dark sunken centre surrounded by a broader ring of baked crust, with the lower edge slightly heavier and the side contours gently bulged. Use compact comic-like shadow masses and subtle grainy baked texture, but keep the object clean and readable at a glance.",
+    "character": "Plain, hearty and workshop-made, like a sturdy base awaiting assembly. It should feel rustic and slightly dense, with the warmth of a fresh bake rather than a polished dessert.",
+    "shape_language": "Keep the icon round and low, with a simple stacked profile that suggests a base layer more than a frosted cake.",
+    "surface_treatment": "Use soft baked mottling and gentle crust variation, but avoid crumbs, sprinkles, cream, or any visible garnish."
+  },
+  "preserve": [
+    "Single centered cake-base icon with a dark middle and a thicker outer baked ring.",
+    "Small, rounded silhouette with subtly uneven handmade edges.",
+    "No plate, candle, icing, slice, or extra accessories."
+  ],
+  "avoid": [
+    "Any frosting, filling, fruit, sparkles, or decorative topping.",
+    "Hard geometric edges, metallic parts, or glass-like shine.",
+    "A flat cookie or pie look; it should stay clearly a cake base."
+  ],
+  "faces": {
+    "create:item/blaze_cake_base": {
+      "part": "entire icon",
+      "direction": "A centered shallow cake base with a dark circular middle, a thicker baked outer ring, and a slightly uneven rounded outline. The sprite shows only the dessert base itself, with no opening, fire, glass, or separate hardware. "
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the dark centre is meant to be a filling depression or simply a darker baked top area; keep it shallow either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1401df128008deb232a64e5a859ba1505628f37d4dafa01c060c5c4d2ba2d503",
+    "suggested_materials": [
+      "crumb"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "916ced8f5f6c2cb36862910992b33789775d9947f48b4cc0bc0ff69589fe0bab",
+      "art_direction": "e4055da4eb97835bfce66d0f02f8efa9cf5d904f854dec22a14ff2387d59fefd",
+      "preserve": "278d6846c72caea080da50e0f08fa97fa39c41d650deeab3672c81babfe5db8d",
+      "avoid": "be539be9327cb92832e80ba6c5d2da45eb368083581f484ba65e49dc65e66d5e",
+      "faces": "921b6451b28b194e2ef93c710da412c3a1c26aae3653b55b7b3a70b3c5a8b4fb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "894d4b4e089d5762663567c8763b0ca85d9d5372190ad14642a78b507a37b849"
+    }
+  }
+}

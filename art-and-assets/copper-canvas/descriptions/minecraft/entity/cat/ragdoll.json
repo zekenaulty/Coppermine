@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/cat/ragdoll",
+  "name": "Ragdoll",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "skin",
+    "organic"
+  ],
+  "identity": "A ragdoll cat skin laid out as a Minecraft cat model, with a square head, narrow body, four short legs, a long tail split into two segments, and a small separate top flap piece. It reads as a cat in a pale cream-and-grey ragdoll coat, with the head and tail pieces positioned as the model expects and no added features beyond the feline parts.",
+  "art_direction": {
+    "composition": "Paint the cat as a soft, plush ragdoll with rounded forms and simple form shading, keeping the silhouette blocky and readable in the model's unfolded layout. Use broad light planes, darker seam-like shadows, and gentle color breaks to separate the head, body, legs, tail segments, and the small extra flap.",
+    "palette": "Mostly pale ivory, warm grey, and muted taupe, with soft near-white highlights and slightly darker sandy-brown accents in the head and tail. Keep the overall look light and stitched-looking rather than mottled or wild.",
+    "details": "The head is the strongest feature, with a pale face and warmer grey-brown around the upper sides, while the body stays mostly creamy and lightly shaded. The legs are short and simple, the tail is two-part with a darker base and much paler tip, and the separate top flap is a small light panel that matches the body family.",
+    "character": "Soft, sleepy, handmade ragdoll charm; more toy-like than realistic, with calm neutral expression and gentle patchwork coloration. The cat should feel plush and slightly worn, but not dirty or torn.",
+    "surface": "Suggest fabric softness with subtle fiber-like shading and seam-adjacent shadows, but keep the paint flat enough for clear game readability.",
+    "colouring": "Let the head carry the warmest taupe notes, while the body and tail tip stay lighter so the parts separate cleanly at a glance."
+  },
+  "preserve": [
+    "Cat ragdoll anatomy on the Minecraft cat model: head, body, front legs, hind legs, two tail segments, and the separate small top flap piece.",
+    "Blocky, orthographic unfolded skin layout with each part staying in its original position on the texture.",
+    "The split tail with a darker first segment and a much paler second segment.",
+    "The small head-adjacent top flap region remaining a separate painted piece."
+  ],
+  "avoid": [
+    "Adding stripes, spots, collars, bells, or any markings that would change the ragdoll into another cat variant.",
+    "Adding openings, hardware, or accessories that do not belong to a cat skin.",
+    "Making the skin look like stone, metal, or clothing instead of an animal pelt."
+  ],
+  "faces": {
+    "minecraft:entity/cat/ragdoll": {
+      "part": "head",
+      "direction": "The head pieces show a square feline head with pale face planes, warmer grey-brown on the crown and sides, and soft shading around the muzzle and ears; the surfaces stay plush and evenly lit with no added accessories. By part: head: Square cat head with pale face planes and warmer grey-brown crown and side shading, plush and calm. The head's front square holds the whole face; its two sides, its back and its top are plain fur with no ear, eye or second face on them, because the ears are their own small boxes; body: Rounded torso in light cream and off-white, softly shaded with no extra markings; left front leg + right front leg: Two short front legs painted as slim pale limbs with gentle darker edges; head 3: Small warm taupe head-side or ear-area segment that bridges the head shading; head 4: Second small warm taupe head-side segment, slightly darker and meant to complete the head's folded layout; left hind leg + right hind leg: Two short hind legs in pale cream with grey edge shading; tail1: Tail base segment in muted taupe-grey, darker and more grounded than the tip; tail2: Tail tip segment in very pale cream-white with only a faint grey accent; head 2: Small separate top flap piece in pale cream with soft shading, matching the ragdoll fur palette.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8515d0e3313bbbb2f7ee67e2b95ed59b36e44f3af256eb66462a3112a681bbf0",
+    "suggested_materials": [
+      "felt"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "dbd6d579a34f4ce3d26a336f76a216d4194ad3c3682b553a4cc0fd13a09f7f7e",
+      "identity": "81fe9ea07bea2359ae91ea66e93e09333d45e19b0f9903af95aec2a4860b6cce",
+      "art_direction": "19f3f7acc5854b95c4885344f6b5973643245cd3e26b781a6dc6cb8cddd50626",
+      "preserve": "248ca0581728b54f9725b6119f7bd432abac16cb0de88c5fe62da21950881feb",
+      "avoid": "4d2395c13a2aed55ab8846b5f1d101d3541b33cd9b3b68a257a03c252ac6cce1",
+      "faces": "a6bc0a9784b474e434b1e2344f99bbf4512e13e8df8a9ce430ecd41c4e4eee51",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

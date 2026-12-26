@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/mud",
+  "name": "Mud",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "stone"
+  ],
+  "identity": "A single block of wet mud, seen as a flat ground surface with no raised parts, openings, or hardware. Its recognition comes from the mottled dark earth-and-clay patchwork that fills the whole square.",
+  "art_direction": {
+    "composition": "An even, repeating mud surface built from irregular earth clumps and darker wet patches, with soft-edged blotches breaking up the field. Keep it low-contrast and groundlike, with no landmark shapes or directional features.",
+    "palette": "Deep brown-black mud, muted umber, cool charcoal shadows, and a few greyed clay notes. The color should feel damp, heavy, and subdued rather than bright or sandy.",
+    "details": "Use chunky, irregular patches with quiet gaps, suggesting compacted wet soil and small embedded clods. The texture should read as organic ground with subtle variation rather than visible pebbles or planted debris.",
+    "character": "Dense, moist, and heavy, like churned earth after rain. It should feel tactile and slightly slick, with a restrained, natural look.",
+    "surface_rhythm": "Break the square into scattered dark clumps and softened seams, keeping the overall field even enough to tile cleanly.",
+    "finish": "Use gentle pigment variation and small contact-shadow shapes only, avoiding sharp cracks, stones, or any pronounced relief."
+  },
+  "preserve": [
+    "Single 16x16 mud block texture.",
+    "Overall dark, wet, mottled soil appearance.",
+    "No openings, fittings, borders, or raised structural features."
+  ],
+  "avoid": [
+    "Bright colors or dry dusty sand cues.",
+    "Large rocks, roots, grass, or obvious clay tiles.",
+    "Any repeating motif that reads as a manmade pattern."
+  ],
+  "faces": {
+    "minecraft:block/mud": {
+      "part": "entire block surface",
+      "direction": "A full-square muddy ground face made of irregular dark soil clumps and softened wet patches, with no distinct border or inset feature."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "56d512ce7eeb0c744b72c5398b5aff70565db7c6499291b30c2ca1967173fddd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "a8811190571f4a6d3eba0f801a52381d666a6d60b375047a8c3936c9b52bd1e9",
+      "identity": "24da4620bd059d9fbc79761756005d8d78608a9a079fbe7d9a4497ad9e257a9f",
+      "art_direction": "24c5406f1812149a6006c5c7316844d803024907a9f0933c7ce766ff4fbcf7b4",
+      "preserve": "d69caac27871635228bf98cde9fbbf28a3f50071a0e4988680c2298903887dc6",
+      "avoid": "9cb75a1ca1c3a8c89e09892c7d49913437dafa6aaf2fd847758c5ced45c8ddb0",
+      "faces": "4fbef1e762ad4f20ec022eec7e769177b8e281e1e37764751ebe9e6ac16b5274",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

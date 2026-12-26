@@ -1,0 +1,71 @@
+{
+  "asset": "coppermine:item/flintlock/atlas",
+  "name": "Atlas",
+  "family": "items.materials",
+  "materials": [
+    "paper",
+    "honey_oak",
+    "stone",
+    "iron",
+    "brass",
+    "copper",
+    "gold",
+    "glass",
+    "redstone"
+  ],
+  "identity": "A flat atlas strip of stacked horizontal swatches for the flintlock item texture, with no separate object silhouette or functional parts beyond the banded layout. It reads as a single UV sheet of repeated material samples arranged from top to bottom, each row spanning the full width.",
+  "art_direction": {
+    "composition": "Use the full 16-by-64 strip as a vertical stack of narrow painted bands, each band slightly different in tone and surface treatment but all staying straight and rectangular. Keep the design strictly graphic and sample-like, with crisp separations and no perspective or scene.",
+    "palette": "Warm parchment cream, honey wood brown, cool iron grey, brass gold, copper peach, pale glassy off-white, muted slate-blue, and a bright turquoise accent near the lower bands.",
+    "details": "Treat each horizontal slice as a distinct material sample with subtle grain, scratches, polish, or translucency where appropriate, while preserving the clean, even band structure. Let a few bands feel more worn or brighter than their neighbors, but keep the overall look orderly and mechanically precise.",
+    "character": "A catalog-like engineering atlas with a refined hand-painted finish, balancing utilitarian clarity with rich material variation.",
+    "surface_rhythm": "Vary sheen and darkness from band to band so the strip feels like a curated material reference rather than a single repeating pattern.",
+    "linework": "Use thin dark contour separations and soft contact shading between stripes, with no texture bleeding across rows."
+  },
+  "preserve": [
+    "One continuous 16x64 atlas strip divided into 16 horizontal rows.",
+    "Each row spans the full width and stays rectangular.",
+    "No added symbols, text, icons, or object silhouette."
+  ],
+  "avoid": [
+    "Perspective, scene, or background elements.",
+    "Curved forms, cutouts, or anything implying a 3D object beyond the flat swatches.",
+    "Visible labels or decorative motifs."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/atlas": {
+      "part": "up, down, north, south, east, west",
+      "direction": "row 1, a full-width painted swatch at the top of the atlas",
+      "avoid": [
+        "An inventory icon, or the whole object drawn on a backdrop: this is the unfolded texture sheet of a 3D model, so paint each region of the guide flat and in place"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite may be a placeholder or internal atlas rather than a finished in-game object, so the exact material identity of each row is inferred only from color and finish.",
+    "Whether the lower bright cyan row represents an intentionally glowing material or simply a vivid accent is unclear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fe92ae6c22a99ede735db37efc5b17a0b4a63558ba0fff655b909749552f0ec8",
+    "suggested_materials": [
+      "pale parchment",
+      "blue steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "aad202c69424d8838b3ceeb902d50ea1e0cb475405ff6519fa871813da148c32",
+      "identity": "b46143baa69765ddac71a8bd4e80b2d2ec5f77af39dd52a884a714e5667b0a7e",
+      "art_direction": "5a6482b67f96729a1a00b300cecde55eec334a01713613e54632674fee11e1aa",
+      "preserve": "b7e643213b828bc91fc951a9ee9f36e57495b1b3a3f7870c1ecfcf722d439b03",
+      "avoid": "5853cebef9ecca60c882c1fca922ebbc28da8fb583c870954e36106c7fb7fd92",
+      "faces": "fb97ea7bffbcb029776d7876ea5cf5e080fe379db4e1423e4bbaa09e36aa6108",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e9807e98364cb95f550a36a25ff2b1c594a8dada8b436b2b751cba82c6e7170c"
+    }
+  }
+}

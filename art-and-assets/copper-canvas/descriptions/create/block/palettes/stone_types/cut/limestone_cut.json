@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/limestone_cut",
+  "name": "Limestone Cut",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A cut limestone block used as a full cubic building material. It is a plain, solid stone face with no openings, fittings, or directional features beyond a seamless block surface.",
+  "art_direction": {
+    "composition": "Keep it as an even 16x16 cube texture that reads as dressed limestone, with softly varied stone patches and faint cut-stone grain. The surface should feel quiet and repeat cleanly on all six faces without any border, ornament, or focal motif.",
+    "palette": "Pale limestone beige with cool grey undertones, slightly warmer cream patches, and very subtle muted mottling. Contrast stays low and the value range remains gentle and stone-like.",
+    "details": "Paint shallow chipped-stone variation across the whole tile, with a few soft rectangular planes and barely visible mortar-like tonal breaks. Use restrained hand-painted texture and small mineral flecks, but no strong cracks or large features.",
+    "character": "Calm, weighty, and architectural, like well-cut pale stone that has been smoothed by careful masonry rather than weathered rock.",
+    "surface_treatment": "Let the block feel cut and finished, not rough quarried stone; edges should imply crisp masonry when tiled beside copies of itself.",
+    "lighting": "Use even neutral illumination with only tiny contact shadows inside tonal transitions, keeping the texture readable at a glance."
+  },
+  "preserve": [
+    "A completely solid block with no openings, frames, seams, or hardware.",
+    "The same stone texture applies uniformly to the full cube and must tile cleanly on every face.",
+    "Overall pale limestone identity with soft mottling and low-contrast stone variation."
+  ],
+  "avoid": [
+    "Do not add bricks, carved ornament, veins, fossils, cracks, or directional markings.",
+    "Do not make it look like polished marble, rough rubble, or a metal block."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/limestone_cut": {
+      "part": "full cube surface",
+      "direction": "A quiet limestone field of pale beige stone with soft cloudy patches, faint cut-stone grain, and a few subdued blocky tonal shapes spread evenly across the square."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a946664b2e19a3394bdb5bca73fea42d1277f4939a4f10a94ba1b872a95b3104",
+    "suggested_materials": [
+      "limestone"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "f6c1f8066f72221fb715da8fb397f44a85499d3e89d1327abb37cd727d1d1312",
+      "art_direction": "562a7b7a1e8c214aa7e1b3814801239ec40fd6b1ef3c99d538f669afa5099251",
+      "preserve": "8264ae12f7fc6740378440fcb6a3bb66e89103bc3cef3cb29e4ba351a80449d2",
+      "avoid": "556e4616c133fae0a1692a16da28bd00ff36731f2cf77f7f1f32c263ef94304a",
+      "faces": "bb994e75ce3d09e8b7349d0dc5d417f28d59036d64c0c2de0c72fade4ad4f087",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

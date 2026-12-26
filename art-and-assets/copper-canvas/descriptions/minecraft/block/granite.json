@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/granite",
+  "name": "Granite",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid granite block: a full cube with no openings, fittings, or special state, meant to read as natural stone at a glance.",
+  "art_direction": {
+    "composition": "Fill the cube with an even, repeating field of angular stone facets and scattered chips, keeping the surface busy but non-directional so it tiles cleanly on every face.",
+    "palette": "Use a warm reddish brown granite range with dusty rose, muted clay-red, cocoa brown, and small pale stone flecks.",
+    "details": "Keep the texture compact and mineral, with broad broken planes, a few darker seams, and occasional lighter chips to suggest crystalline grain without forming any emblem or border.",
+    "character": "Heavy, dry, and geologically plain, with a sturdy quarried look rather than a polished or decorative one.",
+    "surface_rhythm": "Let the mottling break into chunky irregular patches and small specks, balancing darker pockets with lighter mineral flecks.",
+    "tiling": "Make the pattern read identically across all six sides so the block feels seamless when repeated in a wall or floor."
+  },
+  "preserve": [
+    "This is a full cubic granite block with the same texture on all faces.",
+    "No openings, frames, hardware, or separate parts are present.",
+    "The silhouette stays completely square and solid."
+  ],
+  "avoid": [
+    "Do not add cracks that imply breakage, carved borders, or layered stone courses.",
+    "Do not introduce moss, ore veins, polished faces, or any directional landmark."
+  ],
+  "faces": {
+    "minecraft:block/granite": {
+      "part": "single block face",
+      "direction": "A flat, all-over granite surface of interlocking reddish stone chips and soft mineral flecks, with no distinct subparts or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cfa84c5692a1b978e4e237989a598e0bfe5946669c3202f0c902ac46641bc26e",
+    "suggested_materials": [],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "d66f0c70b50c08f784fc952042a61e1475b85821e9bc6b0a5760b6f84096023b",
+      "art_direction": "d3e71c1a595d496cbb7efdf998fdbc40eaa9be21fe793a78c76f362aef1bfb9b",
+      "preserve": "224b0b3188ab4d26de2b219583311bf50c3e4ef5da8222d3218b14721b2cb1bc",
+      "avoid": "cbad5c70fdd69a14d8aca233e87499e90dd9124199446588803848907f9ec2d2",
+      "faces": "65e7f7b22d7ae5ee5af989c157adb7c38acc98c5d3880a42ce68101a7f670092",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

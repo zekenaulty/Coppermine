@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/crimson_nylium",
+  "name": "Crimson Nylium",
+  "family": "terrain.soil",
+  "materials": [
+    "netherrack",
+    "organic"
+  ],
+  "identity": "Crimson Nylium is a top-capped Nether terrain block, with a bright crimson organic surface above and a darker netherrack-like side that wraps the block's vertical face. The upper texture is a loose mottled crust rather than a flat carpet, and the side keeps a rough rocky body without any openings or fittings.",
+  "art_direction": {
+    "composition": "Use a dense, irregular patchwork of crimson and maroon planes for the top, with larger broken blotches and softer transitions than the side. The side should read as a darker, earthier crimson rock wall that supports the top layer rather than blending into it.",
+    "palette": "Deep blood red, dark burgundy, muted maroon, and a few slightly brighter crimson notes; keep the side face a little dimmer and browner than the top.",
+    "details": "Emphasise the contrast between the living-looking upper crust and the heavier rocky side, with chunky angular facets and only small, quiet contact shadows. Avoid any leaf shapes, sprouts, or visible soil clumps that would turn it into vegetation rather than nylium.",
+    "character": "Alien and fungal in feeling, but still sturdy and block-like, with a raw underworld warmth instead of lush growth.",
+    "surface_rhythm": "Let the top feel uneven and crusted, with irregular island-like patches and no repeating motif that reads as a pattern.",
+    "edge_read": "Keep the top-to-side transition clear so the block still reads as a layered terrain slab with a capped surface."
+  },
+  "preserve": [
+    "Block-shaped terrain cube with a distinct top face and vertical side face.",
+    "Top face is brighter crimson and mottled, while the side face is darker and earthier.",
+    "No openings, seams, hardware, or manmade details."
+  ],
+  "avoid": [
+    "Do not add any stems, spores, leaves, roots, or glowing embers.",
+    "Do not turn the side into plain stone or smooth clay; it must still read as netherrack-derived terrain."
+  ],
+  "faces": {
+    "minecraft:block/crimson_nylium": {
+      "part": "top crust",
+      "direction": "A mottled crimson surface of uneven organic-rock patches, with brighter red plates and darker maroon gaps scattered across the whole square."
+    },
+    "minecraft:block/crimson_nylium_side": {
+      "part": "vertical side wall",
+      "direction": "Dark red netherrack fills the face; across the top edge a ragged fringe of crimson nylium hangs down about a quarter of the height, like grass on dirt",
+      "kind": "guided",
+      "wrap": "x",
+      "avoid": [
+        "Nylium over the whole face or in bands lower down: below the fringe it is plain netherrack"
+      ]
+    }
+  },
+  "shared": [
+    "minecraft:block/netherrack"
+  ],
+  "uncertain": [
+    "The exact amount of side-face darkness relative to the original can be tuned, as long as it remains clearly darker than the top."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "85150af10444eb7432434a8c7b009b9b1e3df6e016d4926739b3da6dce6ce527",
+    "suggested_materials": [],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "016ae826e643c0e656d9161f168a4c7aadd7c109e0be074db3ffd2f3779df459",
+      "identity": "7f0ba5e34dbee85e4a4f171307505aec82e725ef39b9be2f38f8966f7b163f2e",
+      "art_direction": "9aa950b8807810ac7e8f4b8ecf5ac64687db38f0dd8659ee5e5eca36f64be7ec",
+      "preserve": "91291a47812e580868a71c06d357419efd2824bfde4358397f94e2bedf52deae",
+      "avoid": "12c128250f30b73eb1b8983049bd3d1f90999881dfcb765aae168c1c150bf46c",
+      "faces": "0e3ce2f38ac16f296e1393ce818b1e948b4554394d511efe38b57164e0451e68",
+      "shared": "3ee9893a7cc4f22e51d9834e66bcecbc23c895bc0014e40189947f47bf5cd417",
+      "uncertain": "1062b1413ace3695b45fb178a08f822be4c6e8ee5515eb851baadb0adf2afe1c"
+    }
+  }
+}

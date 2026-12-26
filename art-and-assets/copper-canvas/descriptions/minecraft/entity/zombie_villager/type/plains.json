@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/zombie_villager/type/plains",
+  "name": "Plains",
+  "family": "creatures.folk",
+  "materials": [
+    "zombie_flesh",
+    "leather",
+    "organic"
+  ],
+  "identity": "The plains biome's clothing layer, worn over the zombie villager's own skin: worn brown cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere.",
+  "art_direction": {
+    "composition": "Paint each box face legible and aligned to the model's body, arms, legs and over-robe layer, with broad, muddy shadow shapes and quiet midtones.",
+    "palette": "Deep brown-black shadows and muted olive-brown cloth and hide tones; low-chroma and weathered, warmer in the robe and cooler in recesses, with no skin tones on this layer.",
+    "details": "The torso and limbs are cloth, heavily muted and mottled; the robe layer is a worn, ragged outer garment. Nothing is drawn on the head.",
+    "character": "An exhausted, earth-stained reanimated villager with a simple peasant robe and a dried, worn surface. It should feel muted, slow, and slightly threadbare rather than gruesome.",
+    "shading": "Use only a few bold contact shadows under overlaps and along inner seams, with softer hand-painted transitions on the rest.",
+    "texture": "Suggest coarse cloth through colour variation and shape, not through busy noise or repetitive pattern."
+  },
+  "preserve": [
+    "Standard zombie villager body proportions and the full six-part skin layout.",
+    "The robe layer over the torso, arms, and legs, with its own painted shapes and no extra accessories.",
+    "A plain plains-variant appearance with no added hats, tools, badges, or facial hardware."
+  ],
+  "avoid": [
+    "Bright village clothing colours or decorative trim.",
+    "Any extra openings, straps, emblems, or props not present in the source layout.",
+    "A face, eyes, nose or skin anywhere on this layer: the villager's own skin carries the face, and the legs are cloth."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/type/plains": {
+      "part": "head",
+      "direction": "The plains biome's clothing layer, worn over the zombie villager's own skin: worn brown cloth over the body, arms and legs, with nothing drawn on the head and no face or flesh anywhere. By part: body: The torso is a decayed villager body, painted as sallow zombie flesh under muted grime-dark cloth shadows; left leg + right leg: plain trouser cloth on every face of each leg, the same cloth all round, with no face, eyes, nose or hat on it (the leg's unwrap only looks like a head's); Both legs are wrapped in dark, worn robe and flesh tones, with simple vertical folds and heavy muted shading; left arm + right arm: Both arms are bare or nearly bare under the robe, shown as dull green-brown limbs with soft damage-like mottling; robe: The robe is a threadbare outer garment in dark brown-olive cloth, with blocky folds, long hanging shapes, and ragged lower edges."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact face expression details are subdued in the source, so keep facial features minimal and consistent with a zombie villager."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fd5cd921aeceaf9614053af975d5653c45e7b3f64387f818f587f7c3927f12d2",
+    "suggested_materials": [
+      "rotted_cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "7a5dd97eecccfdbb153166cdad099a72efeeebf0e019d26e6e822885c6608504",
+      "identity": "4f672329239b2e0a07182f07e979206aa732032abd9f6170d4804041f98ba4a8",
+      "art_direction": "844b2cc1a104ca6d00f969a7214b55ce16f05b0aeaaed20aae810e8ca6d61a5f",
+      "preserve": "2b32ae13b0bdd622994e652f7ba18a01eb3112f12f67c0526e34b01d267da06d",
+      "avoid": "75890671204342318770b85d4b54cc54d772e3e13f3780b848dae093abb5cad5",
+      "faces": "c7205c7f18fd7e9f25edf22184fc2041c8ec6a46599dfefb058e62ec85ef7b66",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4fe40b48cde26dd4daad3bf2c05342e16c1d68384e09e54afc55db3313a4b022"
+    }
+  }
+}

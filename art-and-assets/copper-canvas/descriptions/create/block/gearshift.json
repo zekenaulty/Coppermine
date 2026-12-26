@@ -1,0 +1,74 @@
+{
+  "asset": "create:block/gearshift",
+  "name": "Gearshift",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "forged_iron",
+    "honey_oak",
+    "redstone",
+    "stained_timber"
+  ],
+  "identity": "A Create gearshift block, a square machine plate with a central vertical wood control and metal framing. It reads as a compact gearbox-style selector with a powered state that changes the center motif without altering the block’s silhouette.",
+  "art_direction": {
+    "composition": "Build the block as a neat square machine face with a pale alloy border, darker inner frame, and a central brown timber shaft running vertically. Keep the front simple and symmetrical so the shift mechanism is instantly readable at block scale.",
+    "palette": "Cool pale grey alloy, muted graphite iron, warm honey-brown timber, and a restrained red accent for the active state. Use heavier contrast in the middle and quieter edges so the machine feels mechanical rather than ornamental.",
+    "details": "The unpowered sprite shows a wood-toned central strip flanked by darker red side fields inside the grey machine border, with the whole face reading as a sturdy mounted mechanism. The powered sprite keeps the same layout but makes the center more clearly active and pale, while the surrounding frame stays unchanged.",
+    "character": "Solid, practical, and workshop-built, with a utilitarian clockwork feel and only a small hint of energy in the on state. It should feel like a precise selector lever block rather than a decorative panel.",
+    "surface_treatment": "Use crisp chamfers and a few worn edges on the metal frame, with subtle hand-finished variation in the wood grain.",
+    "state_change": "Make the on version visibly lighter and more energized in the center while preserving the exact block shape and framing."
+  },
+  "preserve": [
+    "Square machine block with a centered vertical control element.",
+    "Grey alloy outer frame with darker inner structure.",
+    "Front face remains symmetrical and compact at a glance.",
+    "Powered and unpowered versions must keep the same silhouette and part placement."
+  ],
+  "avoid": [
+    "Adding handles, windows, pipes, or extra fittings not shown by the sprite.",
+    "Turning the center into a large opening or socket.",
+    "Introducing asymmetry that would hide the gearshift’s simple read.",
+    "Using glow spill outside the block shape."
+  ],
+  "faces": {
+    "create:block/gearshift_off": {
+      "part": "main machine face",
+      "direction": "A square alloy-framed panel with a warm brown vertical timber strip in the center, dark red fields at the left and right, and a muted grey border around the edges; no opening is visible."
+    },
+    "create:block/gearshift_on": {
+      "part": "main machine face, powered state",
+      "direction": "A square face with the same grey border and central vertical element, but the middle reads as a brighter pale alloy shaft while the surrounding panel stays clean and restrained; no opening is visible."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/funnel/andesite_funnel_frame",
+    "create:block/gearbox"
+  ],
+  "uncertain": [
+    "The exact internal meaning of the dark red side areas is unclear; treat them as part of the machine face rather than separate components."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d4833238ba48910aaa7cbcfcc8aecae91dd04a59413540832935b268c9120523",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "6448594b3851a36f17c9245ae10c157ee1a350da9a69b8be1c096e3bffe83c94",
+      "identity": "e78fc88c496f7a9281b7324cc4dea0f4f026abfa36bad8554f5d2905e4e72356",
+      "art_direction": "bb34d5637ead5b4c92436f044f7a6e5ca14b46da843c2b96c6fc4dbc5c7d5630",
+      "preserve": "741adac7b86a823b33b729a0b6c2c2c282feb0ef0cf5791404f7f2060cc15d42",
+      "avoid": "d37cd220acf20681fa848b2bbd6c50d733687df30110166afc97506ccc60c234",
+      "faces": "d518a79f974ce53be0282888ccd6b5ae33d728a0854001fcc5e880f3f5361412",
+      "shared": "9d8d585b1cb92edb167cf056a32c468ed8ad26eea3d3ece616a34928d39d75fb",
+      "uncertain": "752c9d0aeff28287a4428a87438a181d018d952a2e6c7ce2610096998e648390"
+    }
+  }
+}

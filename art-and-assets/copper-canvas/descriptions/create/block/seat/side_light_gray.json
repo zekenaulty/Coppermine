@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/seat/side_light_gray",
+  "name": "Side Light Gray",
+  "family": "architecture.furnishing",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "wool"
+  ],
+  "identity": "A low bench seat seen from the side, with a shallow horizontal top cushion/seat supported by short end supports and a darker base band beneath it.",
+  "art_direction": {
+    "composition": "Keep the object as a compact rectangular seat with a clear upper sitting surface, a darker lower support strip, and small pale end blocks at both sides. The texture reads as a single side-facing module with the seat mass centered and the supports tucked to the ends.",
+    "palette": "Muted light grey, medium slate-grey, and warm tan wood, with a restrained contrast and a slightly heavier dark band for structure.",
+    "details": "Use smooth light-grey padding or painted frame on the upper portion, a darker grey support lip below it, and a warm honey-toned wooden strip running through the middle. Let the side supports be simple pale blocks at the far left and right edges so the silhouette stays readable as a seat.",
+    "character": "Sturdy, practical, and slightly refined, like workshop furniture made to feel clean and durable rather than ornate.",
+    "lighting": "Keep the shading flat and even, with only small contact shadows where the layers overlap.",
+    "surface": "Suggest a softly worn, hand-finished surface rather than plush upholstery or glossy paint."
+  },
+  "preserve": [
+    "Low bench/seat silhouette with a clear top surface.",
+    "Dark grey band beneath the seat and lighter end supports at both sides.",
+    "No added openings, arms, back, or new fittings."
+  ],
+  "avoid": [
+    "Buttons, quilting, studs, or upholstery seams.",
+    "Backrest, handles, storage, or mechanical parts."
+  ],
+  "faces": {
+    "create:block/seat/side_light_gray": {
+      "part": "single side seat strip",
+      "direction": "A compact horizontal seat face with a light grey upper slab, a darker grey lower band, a warm tan wooden middle strip, and small pale end blocks at both ends; no opening or glass is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "35df5a2fbd5b479f939db21422713b874d00e4bb9fa5bdadd7bbc23758a5da30",
+    "suggested_materials": [
+      "paint"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "936cd23cc9f6bcefaa6104c58a2b1fda67bceb3ccd61a43e35193bb2164b87be",
+      "identity": "68799a0bc336343a936f6de3e85ac3a901ca327430c6f7b387b6ceca228b401a",
+      "art_direction": "09d5ea2b9995bad6c3ed926efde247509778958de589ea43210f8c8ed75d3c3b",
+      "preserve": "4ae04af25412c9c0243b0acb7dccb16c61be166d5e4c3b3557e39d7a5498f81b",
+      "avoid": "38afcae573cb598fed27fac7572659c6b4503d97f77ba0dc6706160ead52e1c9",
+      "faces": "b8356e1fdb3261af99ece93edb889187f4e6bd776db594baf1cc172203b14542",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

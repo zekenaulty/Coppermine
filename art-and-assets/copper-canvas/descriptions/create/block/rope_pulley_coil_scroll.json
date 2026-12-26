@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/rope_pulley_coil_scroll",
+  "name": "Rope Pulley Coil Scroll",
+  "family": "machinery.create",
+  "materials": [
+    "organic",
+    "bark"
+  ],
+  "identity": "A hanging rope pulley coil, shown as a narrow vertical scroll-like strip of coiled rope with a single central cable line running down its length. It is a simple suspended mechanism part, read as one long bundled coil rather than a container or decorative banner.",
+  "art_direction": {
+    "composition": "Paint it as a tall, slim wrapped coil with a slightly thicker central spine and softly stepped edges, keeping the silhouette straight and compact. The form should feel tightly wound and suspended, with subtle bundle thickness implied by alternating bands and edge shading.",
+    "palette": "Warm rope browns and honeyed tan, with deeper umber shadow bands and a few lighter fibrous highlights. Keep the colours earthy and muted, with no bright metal accents.",
+    "details": "Use layered rope strands and compressed winding marks to suggest tension and thickness, with darker creases where the coil tucks inward. The surface should read as fibrous and hand-wrapped, with only small irregular variations and no loose frays or added fittings.",
+    "character": "Functional, weathered, and hand-made, like a practical hoist component from a busy workshop. It should feel sturdy and utilitarian rather than ornate.",
+    "lighting": "Keep the shading simple and vertical, with bold contact shadows between wrapped bands and lighter wear on the most exposed ridges.",
+    "surface_rhythm": "Let the texture repeat as rope wraps rather than boards or metal plates, preserving the long uninterrupted vertical read."
+  },
+  "preserve": [
+    "One tall narrow 16x32 sprite with a straight vertical silhouette.",
+    "A central rope-like line that runs the full height of the object.",
+    "Coiled, bundled rope structure with no new openings, hooks, or ports."
+  ],
+  "avoid": [
+    "Do not add wood planks, gears, brackets, or chain links.",
+    "Do not turn it into a banner, scroll with writing, or a flat strap."
+  ],
+  "faces": {
+    "create:block/rope_pulley_coil_scroll": {
+      "part": "full coil body",
+      "direction": "A tall vertical rope bundle with alternating darker and lighter winding bands, a slightly darker central spine, and softly irregular edges that suggest tightly packed strands."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very abstract, so the exact rope construction is interpreted rather than clearly readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d041e99a997ae1d610cd6f8b4550828ddf7183969b844d9ade0e10d386dd7afd",
+    "suggested_materials": [
+      "hemp_rope"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a2d80bd1830bab4aac33dfbb3176c930db2495f4589ff7004df53ea458dd7116",
+      "identity": "e4a9a576b229fa7a772f67afe0aa63186e580dc7f3c42f9f3f87ce36480ef784",
+      "art_direction": "6a4945be2bc6641d09892225559ad389039a0b6db308e2035ac46b812e0c23f0",
+      "preserve": "cabd0c53c5c155e0014b0983a0be754ae812822d1ec5be2cdae28329d7529383",
+      "avoid": "2db9e8e99e24801ab6513349da8bd4ac644d79838bb2ecb40c21733eb3eec3fa",
+      "faces": "fc06ab35c89ec9f0d5147c4388c293c4d2f064f0e0b8e96586004aaf1f42f9d7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1e835fb47c396d689c575d9619810d1b93ff53a801a1fcda1fb1cd6dbe405390"
+    }
+  }
+}

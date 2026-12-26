@@ -1,0 +1,77 @@
+{
+  "asset": "coppermine:block/compact_water_mill",
+  "name": "Compact Water Mill",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "iron",
+    "stone",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A compact water mill block with a square copper-topped housing, a dark central water channel or window, a pale metal lid, and a stone-like rim framing the body.",
+  "art_direction": {
+    "composition": "Keep the block as a compact square machine with a thick surrounding rim, a distinct top lid, and a central inset opening/plate area on the main face. The parts should read as stacked mechanical layers rather than a single solid cube.",
+    "palette": "Salmon copper, cool grey metal, muted stone, and a dark teal-black interior with pale greenish highlights in the inset center.",
+    "details": "The lid is a simple copper sheet with a gentle highlight and one darker lower edge, while the plate face carries the narrow vertical opening and pale inner bars visible through it. The rim is a weathered grey frame with soft bevels, and the body uses restrained hand-painted shading with small contact shadows at the seams.",
+    "character": "Compact, sturdy, and slightly worn, like a frontier mill mechanism built to survive splash and grit. It should feel practical and heavy rather than ornate.",
+    "surface_treatment": "Use crisp metal edges and a few rubbed bright spots, but keep most planes matte and calm.",
+    "contrast": "Make the central inset the darkest area so the mill reads clearly at a glance."
+  },
+  "preserve": [
+    "Square compact machine silhouette.",
+    "Thick outer rim around the block.",
+    "Central inset opening/window on the main face.",
+    "Separate lid, plate, and rim textures with their original positions and scale.",
+    "No new ports, handles, or extra openings."
+  ],
+  "avoid": [
+    "Adding extra grilles, bolts, pipes, or spouts.",
+    "Turning the central inset into a full picture or emblem.",
+    "Soft rounded toy-like proportions."
+  ],
+  "faces": {
+    "coppermine:block/compact_water_mill_lid": {
+      "part": "Top face",
+      "direction": "The top lid surface of the mill, painted as a broad copper cap with a warm highlight near one corner and a darker shaded lower edge."
+    },
+    "coppermine:block/compact_water_mill_plate": {
+      "part": "Primary face with the inset opening",
+      "direction": "The main front plate, showing the dark recessed central opening or channel with pale mint inner bars and copper framing around it."
+    },
+    "coppermine:block/compact_water_mill_rim": {
+      "part": "Side rim face",
+      "direction": "The outer rim band, drawn as stacked grey stone or alloy courses with horizontal striping and slightly darker seams between the layers."
+    }
+  },
+  "shared": [
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/iron_block",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [
+    "Whether the dark central inset is an actual opening or a recessed viewing slot."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "675d764df8c7ba150779b4630fb5c0c2c4adc05841a19fde0976e15863b6dc29",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "d358f693988c961c254d73f5d259b126a0a182b2679cb3b3aef39ca7ac3bf830",
+      "identity": "5d0cb43b791e1b9e62fe39a686f770f45bcb99f550b487dd137f9938dc155eb2",
+      "art_direction": "bf6ee766fa9c9d5dc0b2ddce6ae244e805cfb6250ebcbbe4ce53aa8132b87348",
+      "preserve": "7b7685bb8a41788fadf56e92b1d623874437ea74dabd9583f4fb02f5de5e30b3",
+      "avoid": "6e230157f4e0bb8b4181ddadae015166fd92849cc78dca66bc176ef686c8f799",
+      "faces": "6b455ac61f4f05bcec11827885aefc7b4532a43e8fd46034d274300a8c766e2b",
+      "shared": "d8a17d4b09874c7306067cd1858173bb5bd67ce783b0585c2a35c47372f20590",
+      "uncertain": "4520502c1802f15450507bf46c5bc341701600ba2bde484d4f5f96fb5b6f6012"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/toolbox/lime",
+  "name": "Lime",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "brass",
+    "leather"
+  ],
+  "identity": "A lime Create toolbox: a small rectangular storage box with a hinged lid, front latch, and a compact handle/fitting pattern on its body. The silhouette stays boxy and low, with the lid banding and front opening details in the same places the vanilla sprite uses for recognition.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy workshop case with olive-dyed timber panels, brass corner trim, and worn leather hardware accents. Keep the lid and body as separate planes with clear seams, using bold edge shadows and a few warm highlights to suggest crafted joinery.",
+    "palette": "Muted olive greens and deep moss tones, lifted by honey-brass highlights and a few brown leather notes. Use darker forest shadows in joints and under overlaps, with pale yellow-gold on worn metal edges.",
+    "details": "The front face should read as a toolbox panel with a left-side recessed label plate and a small brass fastener on the right half. The top reads as a lid with two pale brass corner fittings, while the side faces stay mostly plain except for the small centered hardware mark.",
+    "character": "Practical and well-used, like a compact machinist’s kit kept clean but not new. The finish should feel hand-built, slightly scuffed, and mechanically precise rather than decorative.",
+    "wear": "Add subtle edge burnishing on the brass and a few softened rub marks along the lid seam and corners.",
+    "shadow": "Use only small contact shadows under the trim and around the latch, keeping the overall lighting flat and readable."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a lid over a lower body.",
+    "Front latch/label area on the left half of the front face.",
+    "Small brass fittings at the top corners and a centered hardware mark on the side faces.",
+    "All original openings, seams, and fittings stay in their sprite positions."
+  ],
+  "avoid": [
+    "Adding extra vents, drawers, straps, or new openings.",
+    "Turning the toolbox into a chest, crate, or bag.",
+    "Strong perspective, cast shadow, or background scenery."
+  ],
+  "faces": {
+    "create:block/toolbox/lime": {
+      "part": "upper lid and front edge",
+      "direction": "An olive timber lid panel with a pale brass corner cap at each end, plus the lid seam and top banding that wraps the upper block; the surface should feel lacquered wood with worn metal touches."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "56a7b70a4d1bd8b8d2effa216a96750731defcd533631f48a169c7011bb6a22d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "2d41940e2bae9d70989ac0b8b06fa5a7cf983c2ff730d52ee26fd92c763065bf",
+      "identity": "b16abea0b19c93d4196f23722ad325f4de1f349b35dbf4c3a7e65fbf46191277",
+      "art_direction": "52c3ea3a38e98bf6f47af9bcd3df4f1c1392ec4934a9f1f52a40c73e02f4d7ed",
+      "preserve": "fe98aaaef25596bc0a7bb2e555219c9fae9e23de4d22004f80fe53e0b281458d",
+      "avoid": "ff11e02e41ce9b6875cfadde2aed5b82127770d4a6ea4570d2772768ea8d02cd",
+      "faces": "2632192781ce110c73bd491fbb8885ed38b63d6a34d8119f76b7279739ca8b2e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

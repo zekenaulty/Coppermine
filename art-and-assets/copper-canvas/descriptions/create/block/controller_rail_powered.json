@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/controller_rail_powered",
+  "name": "Controller Rail Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "stone",
+    "iron",
+    "gold",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A powered controller rail: a straight rail segment with a central raised controller block, read as an interactive rail component rather than a full cart. The sprite keeps a long horizontal sleeper-like base with metal side rails and a compact red-lit center, with no extra openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint it as a tidy, orthographic rail tile with a dark central control body set into a lighter track bed and slim metallic side rails. Keep the silhouette long and rectangular, with the red powered core occupying the middle and the rail hardware hugging both sides.",
+    "palette": "Muted grey and brown base tones with warm gold edging and a vivid red powered core, accented by pale alloy highlights and small dark joints. Use restrained contrast except for the bright red center, which should read as the active state.",
+    "details": "The center reads as a stacked controller module with two red lit patches separated by a darker crossbar, set within a brown housing. Thin vertical side assemblies repeat along the left and right edges like rail clamps or contacts, with small gold and grey metal notes.",
+    "character": "Compact, utilitarian, and a little industrial, with a clear powered-mechanism feel. It should look sturdy and readable at a glance, like a clockwork track switch energized from within.",
+    "lighting": "Make the red core glow as painted redstone light inside the object only; do not add any outer aura or spill.",
+    "surface": "Use crisp metal edges and a few worn contact highlights on the rails, while keeping the housing matte and blocky."
+  },
+  "preserve": [
+    "A single 16x16 rail texture for the powered controller rail.",
+    "Long vertical central housing with a red powered core in the middle.",
+    "Thin side rail hardware on both left and right edges.",
+    "No added holes, sockets, handles, labels, or extra attachments."
+  ],
+  "avoid": [
+    "No perspective view or scene context.",
+    "No extra rails branching off or visible minecart parts.",
+    "No halos, sparks, or glow beyond the sprite boundary."
+  ],
+  "faces": {
+    "create:block/controller_rail_powered": {
+      "part": "The whole rail tile, including the central controller block and both side rail assemblies",
+      "direction": "Drawn as a single orthographic flat sprite for the rail up/down states; the middle is a stacked red-powered module inside a brown housing, while the left and right margins carry slim metallic rail contacts and clamps."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the central housing is not fully clear from the sprite; treat it as a dark brown mechanical body with metal edging."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3da6daf85ae62bcd3ed72433c3907c2b66e7f48faea388aa208241c05051083b",
+    "suggested_materials": [
+      "glowing redstone core",
+      "dark timber-like machine housing"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "d57a7e5ecd6752513747611435a7ca49e05e96236c6fff8f4103f9ba16547a92",
+      "identity": "482806240085197285193d57039e29e172574756ecedb5a226b8d7f14afa2379",
+      "art_direction": "16b7d319ff275b31e499b9a45981522a31cdc0e9749b1f85df026d1e0f6b0069",
+      "preserve": "d080535836dcc52528e5b34403fc05ad1be0f2b45e27bb0536213ad4448d8136",
+      "avoid": "05b7552d619bf14527b5bee3860f4a6608555f265253ea4d86518b2ef725f194",
+      "faces": "ec7ae3e15f55eaf4107eae0d6dc39089a24ce7c4c2f11732542be6207a4af030",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2d27e951da95803d0d2c008dae3e66718db5b5311fb28f0d78a7d4f67058842f"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/polished_blackstone",
+  "name": "Polished Blackstone",
+  "family": "terrain.rock",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A solid polished blackstone block: a dense, mined stone cube with no openings, fittings, or separate parts. The same texture wraps every face, so the object reads as a seamless full block in any orientation.",
+  "art_direction": {
+    "composition": "Paint it as a compact, polished volcanic stone with broad faceted patches and small chipped seams that repeat cleanly across the cube. Keep the surface quiet and blocky, with only subtle tonal shifts and no distinct mortar or brick pattern.",
+    "palette": "Deep charcoal, smoky plum-grey, and muted black-brown, with slightly lighter violet-grey planes and sparse near-black creases.",
+    "details": "Use chunky angular facets and broken ink edges to suggest worked density rather than rough rubble. Let the highlights stay restrained and matte, with just a few cool grey accents catching on corners and plane breaks.",
+    "character": "Heavy, cool, and archaic, like a refined infernal stone cut for a clockwork world.",
+    "surface_rhythm": "Build the sprite from large irregular polygons and squared mineral patches, not from pebbles or layered strata.",
+    "finish": "Keep the polish subdued and stone-like, with soft sheen only on a few raised faces."
+  },
+  "preserve": [
+    "A single seamless cube texture used on all six faces.",
+    "No openings, panels, seams, or embedded hardware.",
+    "The overall dark blackstone silhouette and solid stone read."
+  ],
+  "avoid": [
+    "Bricks, tiles, rings, veins, crystals, or obvious ore inclusions.",
+    "Glossy metal reflections or glassy transparency.",
+    "Any face-specific markings that would imply direction or function."
+  ],
+  "faces": {
+    "minecraft:block/polished_blackstone": {
+      "part": "universal block face",
+      "direction": "a full-face field of dark polished blackstone with irregular faceted patches, shadowed seams, and small chipped planes",
+      "kind": "guided",
+      "preserve": [
+        "The polished layout the guide shows: its bevelled frame or cut slabs, one block per square"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6adb08e48725701e39c6d97c774a5f9472f1c109d063a9c61ced03966798d79a",
+    "suggested_materials": [
+      "blackstone"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "52571f0ca6ff01fda80cd8693367819941e669251f104734d00f72b36639c347",
+      "art_direction": "f366cad7a095b145025fcee8420302c99832c139e1d5623b71b369bcf95d33c3",
+      "preserve": "c6225a2a445d1782697a1f65a7f5164d226d79dbe982e1b192efff634dd6b8d6",
+      "avoid": "46702c802acbd0ec40baa18282d9045410c375dff0df94d38566ffb1c29d872f",
+      "faces": "4b29268cda97f6439e2b891c2cfa327e5d07ee56972657446e4be3d14c69a940",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

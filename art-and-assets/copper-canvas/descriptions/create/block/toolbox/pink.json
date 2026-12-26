@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/toolbox/pink",
+  "name": "Pink",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "brass",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A pink Create toolbox: a small rectangular workbox with a hinged lid, a front latch plate, and side hardware laid out as one compact carried machine. The silhouette stays boxy and squat, with the top band, body, and inset fittings keeping the original sprite’s proportions and placement.",
+  "art_direction": {
+    "composition": "Paint it as a tidy tool chest built from dark stained boards with a slightly lighter top band, then add polished brass trim and a few forged-iron straps and fasteners to give it a crafted clockwork feel. Keep the surfaces flat and readable, with only shallow bevels and contact shadows separating lid, body, and fittings.",
+    "palette": "Deep plum-brown timber, warm brown boards, muted pink accents, and small bright brass notes. Use restrained highlights and a few darker overlap shadows so the toolbox reads sturdy, hand-built, and lightly worn.",
+    "details": "The lid and body are divided into clear rectangular sections, with the front face carrying the main latch plate and the side faces showing narrow hardware strips. Use inked edges, subtle board grain, and tiny worn corners; the brass accents should be small, bright, and functional rather than decorative.",
+    "character": "Compact, dependable, and a little fancy, like a well-kept artisan’s toolbox from a clockwork workshop. It should feel practical first, with the pink tint making it recognisable and slightly playful.",
+    "surface_finish": "Keep the wood matte with modest grain, then let the brass catch the light in small bright bands and corner touches.",
+    "wear": "Add only light edge wear and a few softened scuffs around the latch and lid edges; avoid heavy damage or grime."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a separate top lid over a lower body.",
+    "Front latch area and side fittings stay in their original positions and scale.",
+    "The sprite remains a single compact carried object with clear top, front, and side regions."
+  ],
+  "avoid": [
+    "No extra handles, hinges, ports, labels, or decorative patterns not present in the original.",
+    "Do not turn the fittings into large straps or add openings beyond the existing toolbox form."
+  ],
+  "faces": {
+    "create:block/toolbox/pink": {
+      "part": "top lid and upper band",
+      "direction": "A dark stained-timber lid with bright brass edge pieces and a few small vertical highlights near the corners, reading as a sturdy closed top panel rather than a detailed scene."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "836556c6a4bcac1a45b48a0b2beb6b47c7f057657855aa7ca336aa946462fe2b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "65951a0e7afd2b54d08428760640b70cd933fccebf65614cada574f821a6e827",
+      "identity": "dba005b47763fb08568634cd0fbf75abc74c59767008809103d94e6c36eaca53",
+      "art_direction": "66eb60047e25c851a3ca48a5b2a609dc430898f36d2793329728ea36c7883d4d",
+      "preserve": "2273e8488986857f77e505c20c7c68cc85932ff4bec0aee7a30fc42d295a2451",
+      "avoid": "acfa18442ff451938f47d6e42aa534a88108fdfa1cad9666652cbb591134be25",
+      "faces": "ccf1f5eef3e501e7f4918f85619f5f05466813825ba4cb2c09f1efb31a9f9ad6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

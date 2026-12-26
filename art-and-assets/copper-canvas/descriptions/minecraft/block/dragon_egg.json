@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/dragon_egg",
+  "name": "Dragon Egg",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A cracked, faceted dragon egg relic: a dark egg-shaped stone with scattered glowing violet flecks and an implied luminous core, read as a compact mysterious trophy block.",
+  "art_direction": {
+    "composition": "Keep the egg-like silhouette with its broad body and small irregular points, using a mostly dark shell broken by a few brighter amethyst patches. The texture should read as a single object with no added openings or fittings, only the original speckled crystal-stone surface.",
+    "palette": "Near-black charcoal and deep violet with a few saturated purple highlights, held in low light and broken by tiny cooler grey notes. Let the glow feel embedded rather than painted on top.",
+    "details": "Preserve the scattered purple facets and dark voids so the egg stays instantly recognisable at a glance. Treat the surface as cracked mineral with rough, angular planes and sparse luminous patches, not as a smooth shell.",
+    "character": "Ancient, arcane, and quietly volatile, like a relic that has hardened around a magical ember.",
+    "surface_rhythm": "Use bold dark shapes for the main shell, then place the violet accents as isolated mineral intrusions with sharp edges and a few softer transitions.",
+    "material_feel": "Make the dark mass feel like heavy stone or obsidian with slight crystalline glints, rather than organic skin or metal."
+  },
+  "preserve": [
+    "Egg-shaped silhouette with no lid, handle, or opening.",
+    "Dark body with scattered purple luminous patches placed as in the original.",
+    "Compact, single-block read with a few irregular protrusions and notches.",
+    "Overall mysterious dragon-egg identity and upright resting orientation."
+  ],
+  "avoid": [
+    "Do not add seams, straps, runes, or mechanical parts.",
+    "Do not turn the purple spots into a repeating pattern or large banding.",
+    "Do not introduce a shell opening, eye, or mouth-like feature."
+  ],
+  "faces": {
+    "minecraft:block/dragon_egg": {
+      "part": "main shell body",
+      "direction": "A dark, nearly black faceted mass fills most of the square, with irregular purple patches embedded across it and a few small lighter pinprick accents that imply depth and shimmer.",
+      "avoid": [
+        "An egg outline, an egg shape or any object on a background: the texture is the shell surface filling the square edge to edge, wrapped around the egg by the model"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright flecks should read more as crystal shards or glowing mineral veins is slightly ambiguous from the sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ed1603ab32ecba0fb7186e7508f050119c610a2996400d5453d09b469fd91a86",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "659b70f142c74397bdbbbdf4b07fce52dd897f5af9ff0c69b097c13eb4827a96",
+      "art_direction": "fa646d8b1adda8c8668e06c903c6bf476d1a5813d48b607d783d16cfac5e2c5d",
+      "preserve": "8fab0ceb82455b4943bb72a50220c7b299e006d383a867ac848e6a0a92844718",
+      "avoid": "e0b287610378dde43f5ded3b91fba282ebdac9e79bd94b31a45f78646a883b32",
+      "faces": "1f06981bf61fc0c9d29747303d90d8a7e04ed4d75542bd1ba1310764b6a16af3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "959921bcec0861f2dfb0c6f0c3c671097130b3ffe43d1954275dd993fab71fd2"
+    }
+  }
+}

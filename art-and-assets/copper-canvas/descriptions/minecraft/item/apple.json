@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/apple",
+  "name": "Apple",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single apple seen as an inventory icon, round and slightly squat with a short stem on top. It has a small leafy calyx indentation at the crown and a darker underside, with no bite mark or extra garnish.",
+  "art_direction": {
+    "composition": "A compact fruit silhouette built from a bright body, a darker lower contour, and a short central stem that breaks the top outline. The form stays simple and readable at icon scale, with soft asymmetry to keep it from feeling mechanical.",
+    "palette": "Rich red body with deeper crimson shading, a warm pink highlight near the upper left, and brown stem and shadow accents. Keep the fruit vivid and ripe, with only a little greenish-brown transition where the crown tucks inward.",
+    "details": "Paint the apple as glossy and freshly picked, with one main highlight, rounded midtones, and a heavier shadow wrapping the lower edge. The stem should be small, upright, and woody, and the crown indentation should remain clearly visible.",
+    "character": "Juicy and inviting, with a simple hand-painted warmth rather than a literal photo look. It should feel like a classic game apple translated into a more crafted, storybook style.",
+    "lighting": "Use a small top-left light cue and keep the shading tight to the fruit, with no external glow."
+  },
+  "preserve": [
+    "Round apple silhouette.",
+    "Short brown stem centered on the top.",
+    "Small crown indentation under the stem.",
+    "Darker lower edge and underside shading.",
+    "Single fruit only, with transparent empty space around it."
+  ],
+  "avoid": [
+    "Leaves or a separate leaf sprig.",
+    "Bite marks, worms, seeds, or droplets.",
+    "A bowl, plate, branch, or background."
+  ],
+  "faces": {
+    "minecraft:item/apple": {
+      "part": "the whole fruit body",
+      "direction": "all sides shown in the icon, with the top crown and lower curve implied by the sprite layout"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb821758e7fac5bdec58805a97e7e7c3d7e40f0a787216716de2febe7a29d884",
+    "suggested_materials": [
+      "waxed fruit"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "378f223d02147b84b87a268d3ff7655fb11003223adc0a5dd3fdcc590e08b949",
+      "art_direction": "445470de3449a518610d047ef21ddd83ab37b17f30e90877e96e49b654fc0d9c",
+      "preserve": "bbb49a56a038154ac3a24859e24e901fd298b7c58ed4adf980d7dc8cb679c3b1",
+      "avoid": "548ae2dfe6b7fc79c4cc4efc179e300e814d8cb7283de69ba63576dc8a444c44",
+      "faces": "7646e1ae389c2212e662eed15fa7976b5f6b724c175743fd1a65324a6768ffa5",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

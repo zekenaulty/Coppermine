@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:block/green_glazed_terracotta",
+  "name": "Green Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A glazed terracotta block with a hard, tile-like face and a bold green ornamental pattern that repeats when placed in the world. The sprite is a single flat atlas image used for all cube faces, so the design must read as a seamless ceramic motif rather than a picture of the whole block.",
+  "art_direction": {
+    "composition": "Paint it as a crisp ceramic tile with interlocking angular leaf or shard shapes that radiate from the center and meet the edges cleanly. Keep the pattern symmetrical enough to feel engineered, with chunky facets and no soft organic blur.",
+    "palette": "Use layered olive, moss, and yellow-green tones over a muted clay base, with pale grey-green highlights and deeper forest-green shadows. Let the contrast be graphic but not neon, like glazed pigment pooled in shallow facets.",
+    "details": "The surface should feel smooth, baked, and slightly glossy in places, with firm dark seams where forms overlap. Preserve the strong directional geometry and edge-to-edge continuity so the texture tiles convincingly on every side.",
+    "character": "Mechanical and botanical at once, like a clockwork mosaic grown from leaves or propeller blades. It should feel decorative, sturdy, and a little antique rather than naturalistic.",
+    "shadowing": "Group the darker greens into two or three bold shadow masses, with the lighter glaze catching on raised facets and edges.",
+    "line_quality": "Use confident dark contours at overlaps and finer broken strokes within the green shapes to suggest hand-painted ceramic geometry."
+  },
+  "preserve": [
+    "Single 16x16 texture used for every face of the cube.",
+    "Green glazed terracotta block identity and its repeated ornamental pattern.",
+    "Hard-edged geometric motif that tiles seamlessly across all cube faces."
+  ],
+  "avoid": [
+    "Any inset ports, seams, or separate mechanical fittings.",
+    "A soft painted picture scene, text, or a framed emblem.",
+    "Organic randomness that breaks the repeat or makes one face read differently from another."
+  ],
+  "faces": {
+    "minecraft:block/green_glazed_terracotta": {
+      "part": "all cube faces",
+      "direction": "A seamless ceramic tile pattern of angular green shards and leaf-like blades crossing a pale grey-green ground, with darker olive masses and brighter lime facets creating a rotated ornamental repeat. No openings or separate hardware are shown; it is a flat glazed surface that must wrap cleanly on every side.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "594477a080b4a29948f0948936d9595d8c4a5395cd61fd1de2bd8fa5d85faee8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "175bbfa8f65159459d87ab1d9306038b9f6118772b44978e99b7a7a936e8f895",
+      "art_direction": "908486c15985d64862b6852abdeeb81a063bd69d410a248eb055d286e809aeb5",
+      "preserve": "efa0b3abd74ccf4a99642a84ffdad413c0681f34f4165261c04d42ee8326a17f",
+      "avoid": "11d56fa2512cca71ddb577bfd9afc53833b2b385534b3d0adcd2459f7f44d94d",
+      "faces": "b16ac7da5f1ef27f73a8113c940f4bfb1a74859268bfb6b938fc6809de7c82c2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

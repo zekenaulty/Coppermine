@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/stone_types/cut/calcite_cut",
+  "name": "Calcite Cut",
+  "family": "terrain.rock",
+  "materials": [
+    "stone",
+    "crystal"
+  ],
+  "identity": "A cut calcite block: a full cube with the same pale stone face on every side, meant to read as a clean dressed mineral block. It has a softly mottled, crystalline stone surface with no openings, fittings, or directional features.",
+  "art_direction": {
+    "composition": "A nearly uniform field of light calcite tones broken by irregular pixel facets and gentle cloudy patches, with quiet variation rather than strong seams or courses. Keep it flat and blocklike, with subtle mineral depth and no distinct border or ornament.",
+    "palette": "Very pale white to cool light grey, with tiny hints of warmer off-white and faint bluish-grey shadowing in the recesses. The contrast stays low and luminous, like chalky polished stone catching soft light.",
+    "details": "Suggest a dense cut mineral face with faceted chips, soft crystalline bloom, and a few scattered darker specks. The surface should feel refined and quarried rather than rough, with the texture repeating cleanly across all sides.",
+    "character": "Calm, bright, and mineral-clean, like a precisely cut stone used in a clockwork-built world for elegant architectural massing.",
+    "surface_treatment": "Use broad pale planes interrupted by small angular stone facets, keeping the texture understated and even.",
+    "lighting": "Let the block feel gently lit from above without obvious highlights or shadows that would break tiling."
+  },
+  "preserve": [
+    "It is a cut calcite cube with the same texture applied to all faces.",
+    "The silhouette is a plain full block with no openings, hardware, or attached parts.",
+    "The sprite reads as light calcite stone, not wood, metal, or glass."
+  ],
+  "avoid": [
+    "No visible cracks large enough to read as damage.",
+    "No veins, stripes, border frame, or repeated decorative motif.",
+    "No perspective, depth, or separate top-face illustration."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cut/calcite_cut": {
+      "part": "entire cube surface",
+      "direction": "A seamless pale calcite stone face fills the whole sprite, with soft blocky facets and cloudy mineral variation across the surface. It reads as one continuous dressed stone material with no openings, trim, or inset pieces."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "38b61ab3968b9de7f4381b4db7916fba3d31e40d4e8aba6e39df7a7938e7ca24",
+    "suggested_materials": [
+      "calcite"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "2cdf6966311a96785316a50fa54630954e2bbcb4cd43ff6b5d94d8f8c9e420da",
+      "identity": "2114ac133a8e75647102996f14497e517a1ccf4c66315e2d1c63d789f8fc03bc",
+      "art_direction": "4cb9d468ccc801102f348061b73266f199e7a4e94f79405c9c7ffdbf4266d508",
+      "preserve": "b6b1f8a6c64db2150ad95b6ab4c93ae349d26d4c390e148cdc563d2db2d7ae7c",
+      "avoid": "2a3587a6ea48418d5d4265a8ba577b2abb8b0b928c6dc48d1e2430288030abcd",
+      "faces": "fc9f6ad2ae8c65df0a66d99ba0e4aeb667e21721e1258120ca87922998516ae8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

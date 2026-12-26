@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/mojang_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stone"
+  ],
+  "identity": "A folded banner pattern paper token with an irregular cut-out silhouette, centered on a single inventory icon sprite. It reads as a cream parchment pattern sheet with a small looping neck-like top, uneven side tabs, and a broad rounded lower body.",
+  "art_direction": {
+    "composition": "Paint it as a flat paper emblem with crisp cut edges, a slightly thicker cream body, and small muted olive-grey border fragments that imply the pattern’s stencil-like shape. Keep the icon compact and asymmetrical, with the pale central mass dominating the silhouette.",
+    "palette": "Warm cream paper, soft grey-beige shadowing, and restrained olive-brown edging, all against transparent space.",
+    "details": "The sprite shows a single cut-out object with no text, no frame, and no extra parts beyond the irregular paper form. Preserve the broad lower lobe, the narrower upper stem, and the small side protrusions that make it instantly recognisable as a banner pattern item.",
+    "character": "Quiet, handcrafted, and slightly antiqued, like a workshop stencil stored in a binder of designs.",
+    "surface_treatment": "Use subtle paper fibre variation and a few softened shadow planes, avoiding any printed motif or decorative emblem.",
+    "edge_treatment": "Keep the outline jagged and organic, with the darker edge color tucked only where the form turns or overlaps itself."
+  },
+  "preserve": [
+    "Single inventory-item silhouette.",
+    "Irregular cut-out paper shape with narrow top and broader lower mass.",
+    "No added symbols, labels, straps, or openings."
+  ],
+  "avoid": [
+    "Making it look like a full banner or flag.",
+    "Adding a central emblem, text, or repeating ornament.",
+    "Smoothing the silhouette into a simple rectangle or coin."
+  ],
+  "faces": {
+    "minecraft:item/mojang_banner_pattern": {
+      "part": "entire pattern token",
+      "direction": "A cream parchment cut-out with a small upper stem, uneven side tabs, and a rounded lower body; the sprite is mostly pale paper with muted darker edging and no visible print or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b9ba6868aec3c746d673bcf74b20e5716c1e22a850c7966d84c227cede3adfa4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4803b794b232b8d188faadf0279fb78cd68f5b603efcd7d61ed3ea60418ff53b",
+      "identity": "6e01a171c30c8c52ebf0be01b6f7237db3b2546834c8d06d227b4624ba203ad8",
+      "art_direction": "fe28d773e7d1f30b8fd86ddf43634755addd018541df315d2b356b9a0e6173d7",
+      "preserve": "53ea93bb5708a974ee775754fe201b703c5ee89023254d4e95cc7c911b540fc8",
+      "avoid": "03f4e79c8ae821893cd151dca885bad5e92de50cbd192e1d01f1062a39c0a4f7",
+      "faces": "8dedeefa73e1f85d85c707207069d3cb0334af0c5f1c1aa98aa06d7ce3dccb21",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

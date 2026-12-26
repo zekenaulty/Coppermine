@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/indicator/0",
+  "name": "0",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool",
+    "stained_timber"
+  ],
+  "identity": "A small Create indicator flag texture: a simple square banner piece with one main cloth field and two small attached regions for the lower and inner face details. It reads as a flat signal marker rather than a block with openings or hardware.",
+  "art_direction": {
+    "composition": "Paint it as a compact banner panel with a bold main field and two smaller attached sections, keeping the sprite’s flat, blocky regions distinct. Use crisp inked edges and a few broad shadow shapes to suggest folded cloth without adding any pole, emblem, or seam not already implied by the layout.",
+    "palette": "Deep crimson and wine-red cloth with a darker maroon bias in shadow, balanced by a vivid magenta-violet highlight field that gives the indicator a punched, mechanical brightness. Keep the contrast graphic and clean, with soft pigment variation rather than patterning.",
+    "details": "The largest region should read as the banner body, with the lower strip as the hanging bottom edge and the smaller adjacent rectangle as a side-facing fold or attachment area. Preserve the simple, highly legible silhouette and the strong color split across the sprite.",
+    "character": "A clockwork warning pennant with a theatrical, high-visibility signal feel: dry, precise, and slightly luxurious, like dyed cloth mounted in a workshop mechanism.",
+    "surface_treatment": "Use fine felted texture and a few darker fold strokes, but keep the cloth mostly flat and even so it remains readable at inventory scale.",
+    "lighting": "Let the brighter magenta plane feel like a lit face catching more illumination, while the deeper red areas sit in restrained shadow."
+  },
+  "preserve": [
+    "Flat banner-like silhouette with one large main field and two smaller lower/side regions",
+    "No added pole, emblem, text, or hardware",
+    "Original region positions and separations",
+    "Readable cloth/flag identity"
+  ],
+  "avoid": [
+    "Do not turn it into a sign, button, or framed UI icon",
+    "Do not add seams, rivets, or stitching that would imply metal construction",
+    "Do not repeat a decorative motif across the cloth"
+  ],
+  "faces": {
+    "create:block/indicator/0": {
+      "part": "main banner field",
+      "direction": "A large square cloth plane with a strong red-to-magenta split, darker on one side and brighter on the other, painted as a simple flat banner surface.",
+      "kind": "guided"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world attachment purpose of the indicator is unclear from the sprite alone, so keep the interpretation generic and functional."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d12244ebda1f379bbd3eb29a66a750c5f760617ffdbb7254c366d014b27a5cef",
+    "suggested_materials": [
+      "dyed wool"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "1e9fea040e4618d8b918e7e17094540a1e0932e090228a2d31df4dfc1201d24b",
+      "identity": "039242a147ef7441c48e32fe25d9185375327627fde7e54710e606c02430b5ff",
+      "art_direction": "995ac2d2a4a771bab27ccf5ae6145838c7d4bbeabe07e266371450762778ad2f",
+      "preserve": "312109130bc5260936cce3498d3175fc0f532ba880b2b708e3c077c890526b42",
+      "avoid": "af91ed80dc0b2fa0cf625d05c96ebad77926310a2c05d9cca98f0d252da251a5",
+      "faces": "334dbf29916f364fe78372c066da4f5c5753c95d21f25be9945787ff04c4e42e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0c1f4d4ee4809216c079184a70f42c7383ab94e4e09a2fdab387e7dead2ef3e5"
+    }
+  }
+}

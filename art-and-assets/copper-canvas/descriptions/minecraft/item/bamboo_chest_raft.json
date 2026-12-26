@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/bamboo_chest_raft",
+  "name": "Bamboo Raft with Chest",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "bark",
+    "stone_brick"
+  ],
+  "identity": "A bamboo raft carrying a chest, shown as a small inventory icon with the raft angled in three-quarter view and the chest fixed on top toward one end. The silhouette stays low and boat-like, with the bamboo slats forming the base and the chest kept as a distinct blocky volume above it.",
+  "art_direction": {
+    "composition": "Paint it as a compact raft made of bundled bamboo or light wood slats, with a strapped chest perched securely near the rear half. Keep the icon readable as a single object: long raft base beneath, raised chest above, and a slight asymmetry where the chest weight shifts the shape.",
+    "palette": "Use warm yellow-brown bamboo and honeyed wood against a darker brown chest body, with muted olive-gold accents in the lashings and edges. Let the shading stay earthy and subdued, with a few brighter highlights on the top chest lid and the raft’s outer curves.",
+    "details": "The raft should read as woven or lashed bamboo planks with uneven ends and darker seams between the bundles. The chest is a simple squat box with a lid seam and pale metal-like latch accents, all kept small and integrated into the raft’s mass.",
+    "character": "Give it a rugged frontier-workshop feel, practical and handmade rather than polished. It should look sturdy, travel-worn, and slightly lopsided from use, while still cleanly legible at icon scale.",
+    "lighting": "Use even, flat icon lighting with only small contact shadows where the chest meets the raft and where slats overlap."
+  },
+  "preserve": [
+    "A raft shape remains the base of the object.",
+    "A chest sits mounted on the raft and must remain clearly visible.",
+    "The object stays in a compact item-icon silhouette with no extra parts added."
+  ],
+  "avoid": [
+    "Do not add oars, sails, ropes, hooks, or other hardware not shown by the sprite.",
+    "Do not turn the chest into a separate loose item or add extra openings."
+  ],
+  "faces": {
+    "minecraft:item/bamboo_chest_raft": {
+      "part": "raft body and chest icon",
+      "direction": "A small angled raft base made of warm bamboo-like slats and dark brown structural bands, with a squat chest sitting on top near one side. The chest is a simple blocky box with a lighter lid top and darker body, and the raft edge shows layered slats and small shadow gaps rather than a hollow opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original reads as bamboo-toned wood with a very dark chest body; exact lash material is ambiguous at this scale."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e7d7fc5748db483e0f3d6a54b52df65c5fedd0bd6e9c40ad0ae154514981071e",
+    "suggested_materials": [
+      "bamboo"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1507c083d031ae49b2fbbf81615f23c539d756aa6e0962a4e1001bdfbfc9ceb4",
+      "identity": "c585a0dedda0421b5a5695cde07e2dba32c75a0088b0dc17996c484952ff46dc",
+      "art_direction": "ca86092b582d0756c04a9748ee7d8defd6c105d5bd7e124779cc787cc94b2b6a",
+      "preserve": "2f09e07760d856c37c3c4605799d4dff46d0faac14f4963e488a66d2265822df",
+      "avoid": "8f1a6a67e3cbdb4348d976101f69c0c7683d20a807cf53345183848b3aac7bfa",
+      "faces": "af0888caf1704d6f59d9cd26481b723ff64929cd38fa288d862f85b9fffc66e3",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "85015928cf59922f57fbd019bdca8df6be7cfb096c4224c586ecbfba0cff267f"
+    }
+  }
+}

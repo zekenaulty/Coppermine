@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/redstone_antenna",
+  "name": "Redstone Antenna",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "redstone"
+  ],
+  "identity": "A small Create redstone antenna with a short top mast and a broader dish assembly beneath it. It reads as a compact signal receiver with one narrow vertical stem and one square-ish platform, both centered and separate from the transparent background.",
+  "art_direction": {
+    "composition": "Keep the object as two distinct model regions: a narrow antenna cap/stem at the upper left of the sprite layout and a larger dish plate in the upper center-right. Use crisp mechanical silhouette, with the dish as the dominant form and the mast as a slim protrusion.",
+    "palette": "Pale alloy grey, cool iron grey, and restrained redstone accents with a slight warm tint in the metal and darker contact shadows where the pieces overlap.",
+    "details": "The top piece should feel like a compact antenna head with hard edges and a squared metal core, while the dish region should be a flat, engineered plate with subtle facet changes and a slightly brighter rim. Keep the readout simple and functional, with no extra ports, cables, or markings beyond the original shapes.",
+    "character": "Precise, utilitarian, and lightly high-tech, like a carefully engineered signal part from a clockwork workshop.",
+    "shadow": "Use only a couple of bold shadow shapes to separate the dish from the stem and to suggest depth in the metal planes.",
+    "finish": "Let the metal surfaces alternate between matte alloy and lightly worn highlights, with clean edges rather than ornate decoration."
+  },
+  "preserve": [
+    "One small antenna mast/top piece above the main dish.",
+    "One broader dish-like plate as the main body.",
+    "The parts remain centered in the sprite and separated by transparent space around them.",
+    "No added supports, sockets, wires, or extra attachments."
+  ],
+  "avoid": [
+    "Avoid making it look like a complete machine or room-scale fixture.",
+    "Avoid glow halos, text, symbols, or decorative antenna fins not present in the original layout."
+  ],
+  "faces": {
+    "create:block/redstone_antenna": {
+      "part": "antenna top and mast",
+      "direction": "A slim pale-metal stem with a small squared cap, rendered as a compact vertical element with hard edges and a slightly darker inner shadow."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material split between the mast and dish is not obvious from the tiny sprite; treat both as pale alloy/iron parts with only subtle redstone-related accents."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "126079ba0cb7368b33ab54ceeb944e76fc77f7ffc2928400d47ad22a279eb650",
+    "suggested_materials": [
+      "signal glass"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "093ed22c86b59d2a9110e7ba9d0f7c3b7dc2fb5769f294dde9ddf21070eb727e",
+      "identity": "2bd04f8192f5961a56dbe139b1f920f70edeb1b85b501df4e0305cc303b47e8d",
+      "art_direction": "2a95d9bda7083f1f24ebf7443f8d10538b43a98e70e5fb2c8ded10b56fe42377",
+      "preserve": "dbe196c5514eeaad5d4b17b47aea0f4205ec724d5a8536d70b73b60c465a1b2e",
+      "avoid": "2aed56c5af51e6e2b605f44eb51bb1a38afb3fffcae33246f5d906276ce042f8",
+      "faces": "b5b44490b3486fc0d291b54860d43e5fa34066de2cfddf7f85dd2f565bdef255",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "92027143b9ccf2d2a1e081b176d2fea17ae14b903920cfe395cfd10def545e69"
+    }
+  }
+}

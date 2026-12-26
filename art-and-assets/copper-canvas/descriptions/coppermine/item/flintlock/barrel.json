@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/flintlock/barrel",
+  "name": "Barrel",
+  "family": "machinery.create",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small flintlock barrel component shown as a short metal tube with a stepped breech end, angled slightly from lower left to upper right. It reads as a simple isolated part with no openings, fittings, or extra attachments beyond the tube shape itself.",
+  "art_direction": {
+    "composition": "Paint it as a compact cylindrical barrel with a darker main body and a lighter squared breech cap, keeping the profile crisp and mechanical. Use a few bold shadow planes and a clean worn edge to suggest forged metal without adding any extra hardware.",
+    "palette": "Cool graphite iron body with pale grey alloy accents, subtle silvery wear, and a muted warm-tinged highlight near the upper edge. Keep the overall value range restrained and technical, with no bright glow.",
+    "details": "The sprite shows a narrow horizontal tube-like form made of two stepped blocks, with the rear section slightly larger and lighter than the forward section. The silhouette is plain and blocky, and the transparent background must remain empty around it.",
+    "character": "Sturdy, machined, and serviceable, like a precise gun part from a clockwork workshop. It should feel weighty and functional rather than decorative.",
+    "edge_treatment": "Use sharp chamfers and a few tiny worn nicks along the corners to imply handled metal.",
+    "shadowing": "Keep shadows in one or two solid shapes under the overhang and along the lower edge, with no ambient vignette."
+  },
+  "preserve": [
+    "A single isolated barrel part.",
+    "The stepped arrangement of the rear cap and forward tube.",
+    "The slight up-right diagonal orientation.",
+    "The empty transparent background.",
+    "The compact, uncluttered silhouette."
+  ],
+  "avoid": [
+    "Any muzzle flare, sight, trigger, handle, or stock detail.",
+    "Any vents, holes, or threaded openings not present in the sprite.",
+    "Decorative engraving or extra fittings.",
+    "A glowing or heated appearance."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/barrel": {
+      "part": "The rear stepped section and forward barrel tube as one small metal component, with the lighter block marking the breech end and the darker block forming the main body.",
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: show the breech cap as a pale squared metal end and the tube as a darker rounded-rectangle shaft, with a clean seam between them and no visible opening.",
+      "alone": true,
+      "individual": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale front block is a separate collar or just a highlight on the barrel end."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "746497174a134247dc27639688eb12e388d21dcffa45d18dbeb2d87a68834519",
+    "suggested_materials": [
+      "blued_steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "3255eaf15ea718188d5ba89e433c5804b7651fde4bc74afc5b75ebb9a88283e4",
+      "art_direction": "bf2777daa218ad0a4cc6c8fba4f1ca64306751a1c335c5da720edc55b5a276c0",
+      "preserve": "e6c428fde436b0c142ecbd7dfc319777d7ee8b3bc2542de6084c5da55adf8798",
+      "avoid": "6d407709cde771b617582782460670814b88f987c2433050d20bb7dd871c47e6",
+      "faces": "bd7dd56de14fc3b64fe824b28927c02c6a59f046d29ddec251c7ba6d294832be",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "feea392f3417a46ac541185b0a4b526800f742d96b81c9bb060be13c015dad76"
+    }
+  }
+}

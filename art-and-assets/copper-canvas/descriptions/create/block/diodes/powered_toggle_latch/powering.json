@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/diodes/powered_toggle_latch/powering",
+  "name": "Powering",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "redstone",
+    "brass"
+  ],
+  "identity": "Create powered toggle latch state sprite: a square metal housing with a bright energized center and a small dark contact at the bottom edge.",
+  "art_direction": {
+    "composition": "Front-on icon with a thick pale iron border framing a central illuminated panel. Keep the square silhouette, the inner inset block, and the small bottom contact exactly where they are.",
+    "palette": "Cool grey iron with a vivid red energized band and a warm amber-gold center, plus a deep maroon accent at the lower contact. Use crisp highlights on the frame and a stronger glow-like saturation inside the active area without adding spill outside the object.",
+    "details": "The outer frame is a segmented iron ring with blunt corners and slight chamfered wear. Inside sits a flat rectangular core with a red top-and-bottom band around a golden middle, and a tiny dark plug centered at the bottom.",
+    "character": "Industrial and alert, like a clockwork switch currently receiving power. Clean, readable, and mechanically precise rather than decorative.",
+    "lighting": "Make the central core feel lit from within, but keep the glow contained inside the sprite and do not extend it beyond the square."
+  },
+  "preserve": [
+    "Square icon silhouette.",
+    "Thick pale frame around the perimeter.",
+    "Central rectangular active core inset from the frame.",
+    "Red energized striping around the warm center.",
+    "Small dark bottom-center contact/tab.",
+    "Flat front-on orthographic layout with no perspective."
+  ],
+  "avoid": [
+    "Extra knobs, wires, hinges, text, or markings.",
+    "Opening vents or transparent parts.",
+    "Any halo or bloom spilling outside the sprite.",
+    "Changing the bottom contact position or adding side attachments."
+  ],
+  "faces": {
+    "create:block/diodes/powered_toggle_latch/powering": {
+      "part": "outer frame",
+      "direction": "A square iron casing with broad pale grey border segments, slightly darker seams, and chipped chamfered corners wrapping the edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "64cb88707af4e75341d5d02e5ef5ffdf44f18420c68904c6c197460daed8eb77",
+    "suggested_materials": [
+      "glowing redstone-core"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "45b39ca426fd3c0c937db68e3c7f5a8ebc3fe979b55361bc7ff6f88e3c922b46",
+      "identity": "61e9fc2376aa628612b7aa99d8edf997f80ab89ecee9038e401bcfe2e4ce9784",
+      "art_direction": "bf0bb0dec1fb2e45f817be9cd62845cd44e7bf2e815713e392db36324e59eb5d",
+      "preserve": "a67292a4ee14fde25a563950b900382b58bcd1b9d6326a75dcfc006703aad774",
+      "avoid": "4772104e0f342c375690ce41dcf12840fb7682af3bd52ef7563d4cb5fae1f18a",
+      "faces": "3083b3d95b4c53e2a20949edcbaef2b130a503112351b6555deec5af0d691c9e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

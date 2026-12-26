@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:entity/tadpole/tadpole",
+  "name": "Tadpole",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic",
+    "skin"
+  ],
+  "identity": "A small tadpole with a compact rounded body and a long thin tail trailing from it, shown as a simple unfolded creature skin.",
+  "art_direction": {
+    "composition": "Paint the body as a tiny smooth tadpole torso with soft rounded shading and the tail as a narrow tapering extension with only part of its surfaces visible in the sprite layout. Keep the silhouette compact and readable, with the tail clearly attached behind the body and no extra limbs or features.",
+    "palette": "Deep brown and warm umber with muted olive-brown notes, using darker folds at overlaps and a slightly lighter band along the tail’s midsection.",
+    "details": "Use soft, natural skin tones with subtle mottling and gentle form shading, keeping the creature plain and unornamented. The finish should feel damp, small, and biological, with the tail reading as slender and flexible rather than rigid.",
+    "character": "A tiny, unassuming tadpole with a quiet swampy warmth and a simple juvenile creature feel.",
+    "shading": "Use a few broad shadow shapes only, leaving most surfaces calm and evenly lit.",
+    "surface": "Add slight organic variation between panels so the body reads as living tissue, not a uniform block."
+  },
+  "preserve": [
+    "The creature is a tadpole.",
+    "The body is compact and rounded.",
+    "The tail is long, narrow, and attached directly behind the body.",
+    "The skin layout must stay a simple unfolded creature texture with no added parts."
+  ],
+  "avoid": [
+    "Do not add eyes, legs, fins, whiskers, markings, or any new anatomy not present in the sprite layout.",
+    "Do not turn the tail into a separate object or split the body into extra segments."
+  ],
+  "faces": {
+    "minecraft:entity/tadpole/tadpole": {
+      "part": "body",
+      "direction": "A small rounded torso block with four sides and a top and bottom, painted in dark brown skin tones with soft panel-to-panel shading and no facial features or openings. By part: body: The tadpole’s compact body, painted as smooth dark organic skin with gentle shading and a rounded, slightly bulbous form; tail: The tadpole’s slender tail, painted as a tapering organic strip with subdued brown banding and a soft living texture."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b17602001d3f322dba44ad1ecbd433b93186158e55d6e26946bffce77089854",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "36b7989ebaf56267cacf468825ea73bf2ff5a89a4970bbff52ff0030333dcebf",
+      "identity": "8d5ef4957cf034c3c61b466a11cabf7f0117de710aee9e82483d564dcedff5b1",
+      "art_direction": "ed31cf1a8f0c6a01d66d0175f8fdd15a4345232c58f5d741a96b964bb30b7cba",
+      "preserve": "d6c88d69f9ebb1d3fa6f3f336499992167dc73635466a028107eb4c56cda09c1",
+      "avoid": "af678617781648bb49bb5eddd00b8bf384a2475aca6e3045aa5121ff4ae47090",
+      "faces": "f6a3601f1ec9a0279c9fa3ae9cebc5a4480b7f90a51b9feb2f402a6da2aa5b7e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:block/red_alloy_wire",
+  "name": "Red Alloy Wire",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "redstone",
+    "brass",
+    "gold"
+  ],
+  "identity": "A red alloy wire component: a flat red power strip for the block state, and a tiny inventory icon showing the wire mounted between two gold posts. It reads as a simple horizontal circuit line rather than a full machine part.",
+  "art_direction": {
+    "composition": "Use a compact horizontal band of dark red conductor with slightly brighter segments, kept low and mechanical in feel. The item icon should frame that band between two vertical gold terminals, while the block texture stays as a single seamless wire surface.",
+    "palette": "Deep brick red, scarlet accents, and warm gold with small amber highlights; keep the red dense and matte, with the metal brighter and cleaner.",
+    "details": "Show the conductor as segmented red bands with subtle tonal shifts and hard-edged shading, so it reads as powered wire without extra parts. The item sprite should be simple and readable at a glance, with two narrow gold uprights and a central red coil or bar between them.",
+    "character": "Precise, utilitarian, and clockwork-adjacent, like a red signal conductor made for a brass-powered workshop.",
+    "finish": "Give the red surface a hand-painted, slightly faceted look with restrained highlights, not a glossy plastic sheen.",
+    "icon_readability": "Keep the item silhouette bold and centered so the two gold terminals and the red middle remain instantly legible at small size."
+  },
+  "preserve": [
+    "This is red alloy wire, not a device housing or a torch.",
+    "The block texture is a flat red wire surface with no openings, ports, or attached fittings.",
+    "The item texture shows the wire mounted between two vertical gold posts, with the red conductor centered between them."
+  ],
+  "avoid": [
+    "Do not add knobs, screws, sockets, or extra metal frames to the block texture.",
+    "Do not turn the item icon into a tool, lever, or lamp.",
+    "Do not introduce glowing halos, text, or background scenery."
+  ],
+  "faces": {
+    "coppermine:block/power/red_alloy_wire": {
+      "part": "The full block surface of the wire line",
+      "direction": "all faces as one continuous red conductor plane"
+    },
+    "coppermine:item/red_alloy_wire": {
+      "part": "The left gold terminal",
+      "direction": "left side of the icon"
+    }
+  },
+  "shared": [
+    "coppermine:block/power/power_trim"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c88e662596e2345b99221d698fec9c6c73a642ec1fbb229af7dbcc1a2625661",
+    "suggested_materials": [
+      "red alloy"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "a98141e1bf6bfdd2f49baf10eba5be982f9cd1671772bf93830e4867d037d8ce",
+      "identity": "ae62b35e493a6d6e324b270c76b748e4589e00a03bad4222d786f92d97037070",
+      "art_direction": "e6595de1fef840e0a2d6413ea3d3f100a614bf414b7bb419ce6ee490a247bfc2",
+      "preserve": "4b3b733d399819366dfb205767289302adae9545d30406ce93c43f034ae3dd64",
+      "avoid": "7b7211d480c9f8046be10c057141f1694bba21baa6ec4e3e1a07e96e20c9743e",
+      "faces": "bbecd615db2ab5f35aca501d1c5541c097ce38fb9ddee4fda1c9dfc3a48e9660",
+      "shared": "8ed8672e6b2336848ecc7c0d9964da317c413d341c9d95a4b2f06086b0ed4306",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/crucible_face_1",
+  "name": "Crucible Face 1",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A square crucible face inset in a heavy stone or metal surround, with a dark rectangular opening and a bright molten interior. The opening sits centered inside a thick frame and reads as a furnace-like cavity rather than a decorative panel.",
+  "art_direction": {
+    "composition": "Keep the face as a centered recessed aperture with a thick surrounding rim and a deep black mouth. Inside, paint a compact glowing heat bed that grades from dark ember at the edges to bright orange-yellow in the middle.",
+    "palette": "Muted grey stone and soot-black recesses, with a hot core of orange, amber, and yellow. Use restrained copper warmth in the lit interior and keep the frame cool and workmanlike.",
+    "details": "The outer border should feel blocky and weighty, with chipped stone planes and a darker inner lip around the cavity. The interior should suggest hot contents with angular bands of glow and a little unevenness, but no extra fittings or symbols.",
+    "character": "Industrial and furnace-built, with a squat, rugged look and a small, contained firelike shine. It should feel functional, heat-proof, and slightly worn from use.",
+    "lighting": "Concentrate the brightness inside the opening only, so the glow reads as contained heat rather than spilled light.",
+    "surface": "Use crisp, mechanical edges on the surround and softer painted transitions in the molten center."
+  },
+  "preserve": [
+    "Square framed face with a centered rectangular opening",
+    "Thick surrounding border and recessed inner cavity",
+    "Dark opening with a visible hot glow inside",
+    "No side pipes, handles, hinges, or extra apertures"
+  ],
+  "avoid": [
+    "Round or flared furnace mouths",
+    "Decorative runes, labels, or vents",
+    "Any added external machinery beyond the frame and cavity"
+  ],
+  "faces": {
+    "coppermine:block/crucible_face_1": {
+      "part": "The whole front face of the crucible, including the outer frame and the recessed fire chamber.",
+      "direction": "front view; paint the outer rim as a thick dark industrial surround, and the opening as a deep cavity with a glowing molten bed and a blackened upper shadow. The bright zone belongs only within the recess, with the frame staying matte and heavy."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the surround is primarily stone or metal; the sprite reads as a dark industrial frame with stone-like mass."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bfcafc2f107d6b05806757425192b0745e64a61125248614ea8a54f729c3aa43",
+    "suggested_materials": [
+      "slagglass"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4cdd280ad67ea1737cfca44d82cba0bd284c3c644316eb405c6bb533b71536d2",
+      "identity": "33d92f9fea8883833714efade2b93dd00ae44e3bd980e1d054223390df4a6042",
+      "art_direction": "df0817c73473eebd21e70e685a305caf8d142a2278696b8890c59ef2eacfc568",
+      "preserve": "6b5b26fe1e9f1acef45e44fd4a854bd2429e0beea7c495d3bbab64a1c70f077c",
+      "avoid": "ede3d0f4863b4dc4e80fd7bda2000a396fca60f8c9a18d0a2eaaa0e3ba223cbb",
+      "faces": "e6271fc9c4b7db4ba03e597bf299415b9682818aa353e9687c3d145e4b2d9114",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "ffb1d99bf3f2e718061ef875e83e853f43697decaefb7a5f2c57d72b0624ec06"
+    }
+  }
+}

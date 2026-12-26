@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/carbon_pellet",
+  "name": "Carbon Pellet",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "slate"
+  ],
+  "identity": "A small irregular carbon pellet, like a compact lump of coal with a rounded, slightly squared silhouette. It reads as a single loose item with no openings, fittings, or internal structure.",
+  "art_direction": {
+    "composition": "Paint it as a dense chipped pellet with a dark charcoal body, softly faceted edges, and a few flatter planes catching dim light. Keep the shape compact and asymmetrical, with a little visual weight toward the lower half.",
+    "palette": "Near-black charcoal, smoky grey-brown midtones, and a few muted slate-grey highlights; one tiny warm beige fleck near the upper edge may suggest a raw mineral inclusion.",
+    "details": "Use rough fractured surfaces, subtle planar breaks, and a slightly dusty matte finish. The sprite should feel heavy and mineral-like rather than glossy, with the contour doing most of the recognition work.",
+    "character": "A modest, utilitarian fuel pellet with a soot-dark, hand-broken look and faint industrial grit.",
+    "lighting": "Keep the highlights small and restrained, just enough to separate the top edge, corner chips, and a few uneven facets."
+  },
+  "preserve": [
+    "Single compact pellet shape with an irregular rounded-square silhouette.",
+    "Dark charcoal body with a few lighter mineral patches and edge highlights.",
+    "No holes, sockets, handles, or separate parts."
+  ],
+  "avoid": [
+    "Glossy coal shine.",
+    "Perfectly spherical or perfectly cubic geometry.",
+    "Text, symbols, or decorative markings."
+  ],
+  "faces": {
+    "coppermine:item/carbon_pellet": {
+      "part": "The whole item sprite: a compact carbon lump with broken rocky planes, dark center mass, and lighter chipped edges around the top and left sides.",
+      "direction": "All directions in the single item icon; paint the visible silhouette as one unified pellet surface with no distinct mechanical subparts."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny pale fleck at the upper edge may be an impurity rather than a deliberate highlight."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aec904338890bb4af45564e7734b5bb729b711a45d0d4e8a4b0ee197f4fa969e",
+    "suggested_materials": [
+      "carbon"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "288d5fe1bb895e31cfa8e817642ec3d6ae5e250d3091e1b9b9f6005bd2582015",
+      "identity": "b81d4bf1fe38290ab12262ce6e6a60526c5aa7bffb7c3dc51e1405d53160a2b8",
+      "art_direction": "a9c9248d7460d80d56ee33752fb7abd5ef63f16ff19da7d466e4ae0de52993c1",
+      "preserve": "09f894a9c73fed1b8ba38dffc633a273593532a7ea95a7febe12eaaee8b7a6b5",
+      "avoid": "5cc0c21fd28f8cb11b51a760adb99890e5f06b78f8094903ad05e7934c68979a",
+      "faces": "01b73a10a0124a1cf9cfd54d004c251329a4290f26cbc1592df0bd94c45264c7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1da6200e3dae75c335109b62b5510be91dc1674045716d119aa8c52a4dbfa3ef"
+    }
+  }
+}

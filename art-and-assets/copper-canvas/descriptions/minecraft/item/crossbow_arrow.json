@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/crossbow_arrow",
+  "name": "Crossbow Arrow",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "honey_oak"
+  ],
+  "identity": "A compact crossbow bolt arrow shown as a single inventory item, angled from upper left toward lower right with a dark shaft, a pale metallic head, and a fletched tail. The sprite stays fully contained within its silhouette and uses transparency around it.",
+  "art_direction": {
+    "composition": "Keep the simple diagonal bolt shape: a straight wooden shaft, a small pointed metal tip at one end, and a short tail/feathered nock at the other. Make the silhouette crisp and compact, with the head and tail clearly separated by the shaft.",
+    "palette": "Warm brown wood with a muted cool-grey metal head and a few dark shadow accents. Use slightly richer chestnut tones than a plain arrow, with restrained highlights on the metal.",
+    "details": "Paint the shaft as a narrow layered stick with a few angled facet breaks, and let the head read as a small strapped or socketed iron point rather than a broad spearhead. Keep the tail simple and compact, with a darkened stubby fletching or nock that balances the weight visually.",
+    "character": "Practical and slightly rugged, like a workshop-made projectile rather than a hunting arrow. It should feel sturdy, mechanical, and ready for a crossbow mechanism.",
+    "readability": "Preserve the strong diagonal silhouette and the clear distinction between shaft, head, and tail at inventory scale.",
+    "finish": "Use crisp contour lines and small shadow blocks, but keep the item clean and uncluttered with no extra ornament."
+  },
+  "preserve": [
+    "Diagonal bolt orientation from upper left to lower right.",
+    "Small pointed metal head at one end and compact tail at the opposite end.",
+    "Single-item silhouette with transparent background.",
+    "Overall proportions: short, thick arrow bolt rather than a long shaft."
+  ],
+  "avoid": [
+    "Adding feathers or fins that make it look like a standard bow arrow.",
+    "Turning the head into a large spear or blade.",
+    "Introducing extra fittings, straps, or markings not present in the simple item shape."
+  ],
+  "faces": {
+    "minecraft:item/crossbow_arrow": {
+      "part": "inventory icon",
+      "direction": "The sprite shows one compact diagonal bolt with a brown shaft, a small pale metal point at one end, and a tiny darker tail at the other, all isolated on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original tail is very pixel-small; it may be a simple nock or a tiny feathered fletch."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "676cb32ec78dd45afa7a0ce98f44ad62993d8934e057297f1342cf178bf7f45a",
+    "suggested_materials": [
+      "quartz"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "d8f9dfe4f82e6c6ec190310909b4d28a4a017549c73265f26ee629d9d54faf4d",
+      "identity": "d41971e351f9f6dff2097e47c63d73cef98a390b44d765e2be347aa344c08031",
+      "art_direction": "8efb25cf09a102585237c7d9658a140a55c88992580ebf0bedb86049b4d507ce",
+      "preserve": "f88c67d46f4e0689ad26817d85b9ef0b8ec12c98c0ff8d2d2de80614860e7e74",
+      "avoid": "278e9bbefe3a8f99ade848b7e371b5241e8bc0fa3a3e9af74af2efa716930094",
+      "faces": "7ca849e2057ec68b1effe34f793328ca642bf905b62cbc8531fb5c08ebb1e691",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "299b63baa8dffec3d571bee540c6fa8467f0af3c4c0b82d2aec4d3eea6433332"
+    }
+  }
+}

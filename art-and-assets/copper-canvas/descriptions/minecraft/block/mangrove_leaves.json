@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/mangrove_leaves",
+  "name": "Mangrove Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A mangrove leaves block, read as a dense leafy canopy volume with irregular cut-out gaps and no trunk or fruit. It should still read instantly as foliage from every direction, with the same full-cube leaf mass and transparent holes.",
+  "art_direction": {
+    "composition": "Build a tight, overlapping leaf cluster across the whole cube, using dark interior gaps and lighter leaf planes to suggest depth without any repeated motif. Keep the silhouette square and full, with the transparency distributed as scattered openings rather than a framed pattern.",
+    "palette": "Use mangrove greens shifted toward cool olive, moss, and muted grey-green, with a few darker shadow pockets and small warmer green notes. Let the palette stay natural and subdued, avoiding any bright flowers or branch-brown emphasis.",
+    "details": "Paint the sprite as a dense mat of small leaf forms with jagged edges, layered overlaps, and uneven transparent voids that break up the mass. Keep the shapes soft but angular enough for the blocky read, with gentle tonal variation rather than a busy repeat.",
+    "character": "Thick, humid, and shaded, like a wet mangrove canopy catching dim light through layered foliage. The mood should be organic and lush, but restrained and believable for a voxel forest block.",
+    "edge_treatment": "Let the outer leaves touch the edges cleanly while the transparent gaps punch through the interior, so the block still reads as a solid leaf cube.",
+    "lighting": "Use only small local shadow clusters and subtle highlights on leaf planes; do not add rim light or dramatic glow."
+  },
+  "preserve": [
+    "Full-cube foliage block read from all directions.",
+    "Irregular transparent holes scattered through the leaf mass.",
+    "Dense leaf coverage with no trunk, branches, flowers, or fruit."
+  ],
+  "avoid": [
+    "Any visible branch or wood structure.",
+    "Patterned motifs, veins, or repeating leaf stamps.",
+    "Large open empty areas that would weaken the canopy silhouette."
+  ],
+  "faces": {
+    "minecraft:block/mangrove_leaves": {
+      "part": "full leaf canopy",
+      "direction": "A packed field of overlapping mangrove leaves fills the square, with dark gaps cut between clusters and lighter leaf surfaces stepping across the plane. The sprite is mostly foliage texture with transparent holes scattered through it, and no fire, glass, or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a9680b97669dc0d9c1da0354030a78fb7d1bfb4523c9c1245d73ac4fe60e4bb6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "0cc52c6153ac438393aeeed4f7e371847bbcc1aa48fdeceacb2874c81d220b9b",
+      "art_direction": "573d8ecfa50884b96a302204d5236a5abcdc266313abf77ece653baefa466db7",
+      "preserve": "68988867b326d6a95a360d5d49d1f47ac308a64824680877871ff40a8b176066",
+      "avoid": "b7dd1b9a5cfd05291e815bf1b4ff7503f19a919579c9d2f726b0e43a241c676a",
+      "faces": "a4d209807c208d68b393036030e255f35d37a54371e60e0a21f622ebc1bcc1c9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

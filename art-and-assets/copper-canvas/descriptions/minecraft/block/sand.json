@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/sand",
+  "name": "Sand",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A plain sand block: an even, repeating ground surface made of loose grains with tiny pebble specks and soft, irregular drifts.",
+  "art_direction": {
+    "composition": "Fill the square with a quiet, seamless sandy field of small blocky grains and gentle tonal patches, keeping the surface flat and non-ornamental. Suggest subtle drift-like shading and a few scattered finer grains so it reads as loose sand rather than stone or clay.",
+    "palette": "Warm pale beige, buff, and light tan with a few slightly darker sandy flecks and soft cream highlights.",
+    "details": "Keep the texture uniform across the whole sprite, with only small natural-looking variations in grain density and a handful of tiny pebble dots. There should be no border, no landmark, and no manufactured pattern; the block must feel like a simple repeating sand surface.",
+    "character": "Dry, matte, and softly sunlit, with a calm desert feel and restrained contrast.",
+    "surface_rhythm": "Use gentle, low-relief ripples and clustered grain shadows to suggest loose sand settling in shallow waves.",
+    "mark_making": "Let the darker specks be sparse and irregular, painted as tiny mineral inclusions rather than obvious stones."
+  },
+  "preserve": [
+    "This is sand, not a constructed object.",
+    "The sprite is a uniform full-block terrain texture with no openings, fittings, or directional features.",
+    "The surface should remain a seamless repeating ground material that still reads clearly as sand at a glance."
+  ],
+  "avoid": [
+    "Do not add cracks, tiles, seams, or stratified layers.",
+    "Do not make it look wet, muddy, rocky, or clay-like.",
+    "Do not introduce shells, footprints, plants, or any scene elements."
+  ],
+  "faces": {
+    "minecraft:block/sand": {
+      "part": "full block surface",
+      "direction": "An even sandy plane of loose grains and soft speckling, with pale buff fields broken by a few darker mineral flecks and faint drift-like tonal shifts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "630032bfdbdf3a703d5cf210884d363bd09c7cb878bf6f10c8ed3569b8d4e9b7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "8214b4277e7b727756b4c70fbbb168d392fc138e9e3185dee059c2d49b4739a7",
+      "art_direction": "bf97079460406824dc881a743c4729181f0a013de06514b69cea1390323fb7b9",
+      "preserve": "028bc606ecf6d5452eb4e0c96f6e822af386b2cf8b4aba73e927c1dfa18c294d",
+      "avoid": "781f99551953bbb4820194dc0f201bf0688938f438e40cb9b490f50d381049df",
+      "faces": "d27712ba82140677f3546688e95bf6c6c2f35f915084fee4de383e74930caa7f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/deepslate_iron_ore",
+  "name": "Deepslate Iron Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "slate",
+    "iron"
+  ],
+  "identity": "Deepslate iron ore, a solid ore block with no openings or hardware, read as a dark deepslate stone face studded with scattered iron-rich flecks. Its silhouette is a plain cube and the texture must stay evenly tileable as a mining block.",
+  "art_direction": {
+    "composition": "Use a deep blue-black deepslate base with a few flatter mid-grey stone planes, then place irregular iron ore clusters as pale tan to warm grey patches embedded into the rock. Keep the ore pieces distributed unevenly so the block still reads as a natural mineral vein rather than a decorative pattern.",
+    "palette": "Mostly blue-black slate with cool grey fracture planes and small muted iron-gangue flecks in beige, taupe, and soft rusted peach. Contrast should stay subdued and earthy, with only a few brighter mineral highlights.",
+    "details": "The surface should feel chipped and layered, with broad quiet rock areas broken by angular seams and embedded ore spots. Use crisp but understated mineral specks and small blocky clusters, never gloss or metal shine.",
+    "character": "Heavy, cold, and geologic, like valuable ore trapped in tough volcanic slate. It should feel dense and old, with a restrained industrial readability rather than sparkle.",
+    "texture_rhythm": "Make the mineral clusters irregular and asymmetrical, with no obvious repeating motif across the tile.",
+    "surface_treatment": "Blend ore flecks into the host rock with dark borders and only small bright faces, so they read as embedded deposits rather than surface stains."
+  },
+  "preserve": [
+    "A full-block stone ore texture with no openings, frames, or separate parts.",
+    "Dark deepslate host rock with scattered iron ore patches embedded across the surface.",
+    "Even, tileable coverage suitable for all visible faces of the block."
+  ],
+  "avoid": [
+    "Any metallic plate, rivet, or manufactured look.",
+    "Large continuous veins, crystals, or gemstones.",
+    "Strong shine, glowing areas, or decorative patterns."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_iron_ore": {
+      "part": "full block face",
+      "direction": "A tight deepslate field of broken slate planes with scattered iron ore inclusions in irregular tan-grey clusters, all embedded flush into the rock surface with no openings or raised hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the vanilla sprite intends the lighter flecks as iron ore itself or a mixed ore matrix; keep the read as iron-bearing mineral in deepslate regardless."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c9d38c636afcc974d74f84292627ee58f322d06d5a98d2052ac4dd347bc83b47",
+    "suggested_materials": [
+      "deepslate"
+    ],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "f43dcbacf0b47a174c0c62674a84a73f812324f307cb0215ac420fbc97ee0baa",
+      "identity": "050397d848b7bc90009225a885c0b5e2ca624309f89614dab5b3343580b07ef4",
+      "art_direction": "5230628162852a67bf9f838961472dce4c2659722dde8fa0c038e29019db8a6a",
+      "preserve": "a8d782eadfae00dc484bbdb94db5a7245357a24a4f85e2881ffbe9896a285a0b",
+      "avoid": "350b3587f682ee861cec6991d82aeb0df4361af2eed6fd7a9017adaa85f91ef8",
+      "faces": "b12ee77cbcde10d22d73ec3fbbadd4fef1106fbc72ffdef88d360ebcd8c117c9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b6ebc00ace5612d9c4ffd3457549785594a3c313aa4cd1a26378e7346002db40"
+    }
+  }
+}

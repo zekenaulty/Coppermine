@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/blaze_idle",
+  "name": "Blaze Idle",
+  "family": "effects.overlay",
+  "materials": [
+    "gold",
+    "netherrack"
+  ],
+  "identity": "The idle Blaze as a compact floating fire-creature made of layered bright flame and a darker core, with four cube-face texture regions for its sides and top/bottom. Its silhouette stays blocky and symmetrical, and the sprite reads as a living blaze rather than a solid object.",
+  "art_direction": {
+    "composition": "Build the sprite from bold flame masses with a hot outer shell and a deeper ember body cutting through the middle, keeping the quadrant-like UV layout readable on each face. Use chunky angular flame shapes and a few darker internal blocks so the idle state feels suspended and still, not flickering.",
+    "palette": "Intense yellows and orange-golds at the edges, shifting into burnt amber and deep crimson-brown in the core. Keep the contrast high, with a bright crown and lower glowing planes separated by warm shadow bands.",
+    "details": "Each face should show stacked flame lobes and ember blocks arranged differently per region, with the top brighter and more luminous than the lower faces. The artwork should suggest heat and glow through color alone, with no halo, smoke, or additional parts.",
+    "character": "A fierce, furnace-hot spirit with a hand-painted glow and sharp comic-book shadow breaks. It should feel volatile but contained, like a forge flame given a body.",
+    "value_contrast": "Push a strong light-to-dark split so the blaze reads instantly against any background.",
+    "shape_language": "Keep the forms angular and faceted rather than soft and cloudlike, echoing clockwork heat rather than natural fire."
+  },
+  "preserve": [
+    "Single centered blaze body with four texture regions matching the listed UV quadrants.",
+    "Blocky symmetrical silhouette that still reads as the Blaze Idle entity.",
+    "Bright upper flame mass, darker middle ember band, and lower flame mass within each region.",
+    "No extra openings, limbs, tools, or attached hardware."
+  ],
+  "avoid": [
+    "Smoke trails, sparks, halos, or background effects extending beyond the sprite shape.",
+    "Any added facial features, rods, chains, or mechanical fittings.",
+    "Smooth painterly gradients that erase the entity's layered flame structure."
+  ],
+  "faces": {
+    "create:block/blaze_idle": {
+      "part": "side faces",
+      "direction": "south, east, west body region",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bd9387a0893034eb833319e805930ce8e30bf221fede818f86623ec239119941",
+    "suggested_materials": [
+      "ember"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "d7471c2f339ce3ffcd374c56fad98ec1e0f4ce7828e585fbe5802c4f628b2959",
+      "identity": "f16b517cd4e8df0a08d1c7702d8cff87c5af42147ce7fdf5c915814a88df407a",
+      "art_direction": "ecee15a98c60a9d6cb772435f9a15f6364e8ffc31ac19c03131093ed816af04a",
+      "preserve": "a4b92da4e4397b6aacca3e1994837ba991ed0d3a125c124a66db3a1a7fa8aa34",
+      "avoid": "bb0b2a759bb9361d1d52185ca924e119e5b483b30e09e240d7be979fc099ca8f",
+      "faces": "343ac5b318f21879aa33b964df6f69ee3aad532b277dc6b97dc3462a8ec8fb23",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

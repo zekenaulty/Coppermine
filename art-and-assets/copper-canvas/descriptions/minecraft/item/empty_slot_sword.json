@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/empty_slot_sword",
+  "name": "Empty Slot Sword",
+  "family": "items.tools",
+  "materials": [
+    "iron"
+  ],
+  "identity": "An empty sword slot icon: a small grey checkered placeholder shaped like a sword silhouette, with no blade, hilt, or decorative parts. It is a transparent inventory-style sprite whose only readable form is the blocky sword outline and its stepped cut-in gaps.",
+  "art_direction": {
+    "composition": "Flat front-facing icon with a simple stepped silhouette and no internal object, built from alternating transparent and grey squares. The shape reads as a missing sword rather than a sword itself.",
+    "palette": "Muted cool grey on transparency, with a slightly darker grey used for the checkered body and clear empty space around it.",
+    "details": "Keep the sprite minimal and icon-like, with the sword-shaped negative space remaining the main cue. The filled pixels should feel like a placeholder plate or stencil, not a finished weapon.",
+    "character": "Plain, utilitarian, and a little unfinished, like a UI marker for an empty equipment slot. It should feel clean and readable at tiny scale.",
+    "edge_treatment": "Use crisp stepped edges and a subtle pixel-checker rhythm so the silhouette stays legible when scaled down.",
+    "surface_feel": "Let the grey read as flat inventory UI material rather than metal sheen or engraved decoration."
+  },
+  "preserve": [
+    "Sword-shaped silhouette in the exact compact inventory icon layout.",
+    "Transparent background with no added handle, blade, guard, or ornament.",
+    "Blocky stepped cutouts and the overall left-leaning sword read."
+  ],
+  "avoid": [
+    "Adding a complete sword or weapon details.",
+    "Using perspective, glow, or background framing.",
+    "Turning the icon into a real object, sign, or emblem."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_sword": {
+      "part": "inventory icon silhouette",
+      "direction": "A small sword-shaped placeholder made of grey square cells, with transparent gaps forming the missing blade and hilt outline; no opening, fire, glass, or other functional feature is present."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the intended meaning is a missing item slot or a generic placeholder slot, though the shape clearly reads as sword-related."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "54a602000e08a658bc28d47b3184a6d3c0312532c2d95ac54e540e51eccda4ac",
+    "suggested_materials": [
+      "ui_grey"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "e8cf4aa10f94aa3796766cd690bc60fcaa2516ada895828a005479edc4fa63d9",
+      "art_direction": "f055d82893afd5cec9346e411e59bea1cedfb9f89cbf8b59028fee54e3fd78ab",
+      "preserve": "8fd7a9a77ca8040579b2ab6b6f712171f503fa97d935c873f89d06c8df3f1186",
+      "avoid": "9c6cd3a329d85d705d32e488251fd5dffd5748108eb0adc4909dcd1fbd07e909",
+      "faces": "37f46fa83caaf2b15f5bffd5410ca17d56e2ead0d26e5dd9b0600eb744d78f2c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5e08e84aa10768822b7fc978ef367cdbac76269d348563078775130934a1c5fd"
+    }
+  }
+}

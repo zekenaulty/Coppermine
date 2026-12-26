@@ -1,0 +1,74 @@
+{
+  "asset": "minecraft:block/birch_log",
+  "name": "Birch Log",
+  "family": "flora.wood",
+  "materials": [
+    "bark",
+    "honey_oak"
+  ],
+  "identity": "A birch log, a cut tree trunk with white bark on the sides and pale growth rings on the ends. It is read as a vertical wooden block with a barked shaft and two sawn end faces.",
+  "art_direction": {
+    "composition": "Paint the side as a mostly white birch bark cylinder broken by scattered dark bark freckles and short peeling scars, with the grain only implied by the bark plates. Paint the ends as a simple concentric-ring cross section in pale honey wood, with a small darker center and clean circular rings.",
+    "palette": "Use chalky off-white bark, warm pale tan wood, and a few soft grey-brown blemishes for the birch freckles and scars. Keep the overall look bright and lightly weathered, with gentle contrast instead of strong striping.",
+    "details": "The bark face should feel papery and patchy, with irregular dark flecks and a few longer horizontal slashes that suggest peeling bark. The end faces should stay flat and readable, with ring bands centered cleanly and only slight tonal shift between earlywood and latewood.",
+    "character": "Quiet, clean, and lightly rustic, like a freshly cut pale trunk from a cool forest. Give it a handcrafted illustration finish rather than a photographic wood grain.",
+    "edge_treatment": "Let the transitions between bark and cut wood be crisp and simple, with no added hardware or ornament.",
+    "surface_rhythm": "Use a few larger bark patches and open pale rests so the sprite stays legible at distance."
+  },
+  "preserve": [
+    "A vertical birch log with bark around the sides and cut wood on the top and bottom.",
+    "White birch bark with dark flecking and peeling patches.",
+    "Pale circular growth rings on both end faces, centered around a small core."
+  ],
+  "avoid": [
+    "Adding knots, branches, leaves, or any carved markings.",
+    "Turning the bark into striped timber boards or adding metal fittings."
+  ],
+  "faces": {
+    "minecraft:block/birch_log": {
+      "part": "side bark",
+      "direction": "The sprite shows a white birch trunk side wrapped in pale bark plates and scattered dark grey-brown flecks, with a few longer peeling scars and darker seams running through the bark.",
+      "avoid": [
+        "A sawn end, growth rings, ring-shaped knots or a cap at the top or bottom: this face is the trunk's length, edge to edge, and stacks seamlessly with the block above and below",
+        "Any magenta or pink: this texture is solid bark with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Papery white birch bark painted from scratch: the dark patches of the guide become soft horizontal bark scars and lenticels with painted, irregular edges, never square blocks"
+      ]
+    },
+    "minecraft:block/birch_log_top": {
+      "part": "cut end",
+      "direction": "The sprite shows a circular sawn end of pale birch wood, with concentric growth rings and a slightly darker central core surrounded by light sapwood.",
+      "avoid": [
+        "Bark, a birch trunk's side or a log lying on its side: this face is the sawn end seen straight on, concentric growth rings filling the square inside a thin bark rim",
+        "Any magenta or pink: this texture is solid with no empty space"
+      ],
+      "alone": true,
+      "preserve": [
+        "Concentric growth rings painted from scratch, centred as in the guide, inside a thin bark rim: the flat sawn end seen straight on"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "85856cdba10e8599e0530cc4ee2f2f0cfcfd34a0ccfdb8371f7e8db730dca9f8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ea3afdc24acc2ee25cfee65326aef519bae973def88e73a648e26d689b60ea40",
+      "materials": "ca91efd50e789f10e9934d911bcc2c9f0a5394e1b4943b60f0bd28542ed0224b",
+      "identity": "a4b81b34bd24823bb3d4fab2ccb1bc01ed5f91b37311ec77ee6247b6b8125d3e",
+      "art_direction": "ecab6032b5b6c6d423cb30f7b9efa74286666a37e14e1a05aae183967470009c",
+      "preserve": "782a49cc408037be539d3c757f054ccb2307db75cd633a31ba050545ee587c76",
+      "avoid": "71e833bed2884601f69dbd3bac19556bbe679ffbe9801e3a0d7431b463f04c5b",
+      "faces": "6f1e1d9ef10883d5f99ce5ec64a100b02d7deb723b4f9080ede596af4da7a8ee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

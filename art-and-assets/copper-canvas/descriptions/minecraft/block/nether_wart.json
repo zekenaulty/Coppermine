@@ -1,0 +1,69 @@
+{
+  "asset": "minecraft:block/nether_wart",
+  "name": "Nether Wart",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small nether wart crop in three growth stages plus its inventory icon, shown as a cluster of squat red fungal sprouts with chunky caps and short stems. The block textures are sparse cut-out plants on transparent ground, while the item texture is a compact wart clump seen as a single icon.",
+  "art_direction": {
+    "composition": "Use simple angular fungal forms with heavy dark cores, brighter red tops, and tiny separated lobes that read as growth stages from low to high. Keep the silhouette compact and irregular, with the block sprites arranged as isolated sprouts and the item sprite as one tighter lump.",
+    "palette": "Deep wine red, crimson, and dark maroon with a few brighter scarlet highlights and almost-black recess shadows. Leave the transparent background empty and let the colour shifts do the ageing between stages.",
+    "details": "Stage 0 should be the smallest and lowest, with one short body and a thin top tuft; stage 1 adds more height and a second lobe; stage 2 becomes the fullest, with broader caps and more pronounced side growth. The inventory icon should condense the plant into a small centered cluster with overlapping lobes and a darker base.",
+    "character": "Crude, organic, and slightly alchemical, like a cultivated fungal wart with a wet-looking surface but no gloss halo. The forms should feel alive yet planted, with a rough hand-painted tension between soft growth and hard pixel edges.",
+    "surface": "Paint each stage with strong local colour blocks and a few brighter upper facets, keeping the underside and inner joins darker.",
+    "silhouette": "Preserve the recognizable squat sprout profile and the compact clustered icon shape without adding leaves, roots, or ground."
+  },
+  "preserve": [
+    "Transparent background with only the plant pixels present.",
+    "Three distinct block growth stages that increase in size and fullness from stage 0 to stage 2.",
+    "A small clustered inventory icon for the item texture.",
+    "No extra stems, leaves, roots, pots, soil, or container elements."
+  ],
+  "avoid": [
+    "Do not turn it into a flower, berry, or mushroom cap with a stemmed umbrella shape.",
+    "Do not add a pot, dirt base, or any implied terrain.",
+    "Do not add markings, faces, or decorative patterns."
+  ],
+  "faces": {
+    "minecraft:block/nether_wart_stage0": {
+      "part": "young wart cluster",
+      "direction": "A small isolated red sprout with a low dark body and a tiny brighter top lobed to one side, leaving most of the canvas transparent."
+    },
+    "minecraft:block/nether_wart_stage1": {
+      "part": "mid-growth cluster",
+      "direction": "A slightly taller and broader red fungus with two visible lobes and a darker central mass, still cut out cleanly from the empty background."
+    },
+    "minecraft:block/nether_wart_stage2": {
+      "part": "mature wart cluster",
+      "direction": "The fullest block-stage clump, with a broader crown, more pronounced side lobes, and a deeper maroon core beneath brighter red upper facets."
+    },
+    "minecraft:item/nether_wart": {
+      "part": "inventory wart icon",
+      "direction": "A compact centered clump of red wart flesh with overlapping lobes and a darker base, drawn as one small freestanding item against transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite reads as a low fungal crop; exact botanical interpretation is intentionally ambiguous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "734a04533c15d8d927a7db00a9677ea0a375b47a860ae816bced723cb34e43ab",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "e495825f1601fb5454621d0f2c7cd920520b14158f4116fa6adbb719e03a1958",
+      "art_direction": "6add0b152a64c14fa1b9cfd2da4068973f7dd65310dae95fea0e336509196109",
+      "preserve": "6d910c8ccd202958095b0822fa86cdddeefca84466ddf9667b7c2515975ab1e0",
+      "avoid": "7286e6d7cd12ec206505743436eb6c4d67f6dc34ad01d1e10a1e7e147ae2da0b",
+      "faces": "a60bad17f1ff290dc8a5a5bc38d82eb71628810704ea0c7bf268385ab7960093",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "de8d802a4093ddecbfbbcc5765f54cdbf512be9dfcf16791cb7a22be70c9ce4d"
+    }
+  }
+}

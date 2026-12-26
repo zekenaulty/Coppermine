@@ -1,0 +1,67 @@
+{
+  "asset": "create:block/glass_door_side",
+  "name": "Glass Door Side",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "iron"
+  ],
+  "identity": "A Create-style glass door side texture for a two-block-tall hinged door leaf, showing the slim perimeter framing and the clear glazed body in a flat atlas layout. It reads as a transparent panel with narrow structural bands and no extra hardware, openings, or markings.",
+  "art_direction": {
+    "composition": "A tall, narrow side-face atlas broken into horizontal model regions: thin framing bands at the top and four panel strips below, with the clear door surface taking most of the area. Keep the geometry simple and rectilinear, with the frame/leading carrying the structure and the glazed portions remaining open and airy.",
+    "palette": "Pale icy glass blues and blue-greys, with a faint cool rim and slightly darker separator bands; very light overall, almost translucent, with minimal contrast.",
+    "details": "Paint the glazed areas as clear, softly streaked glass with subtle horizontal tint shifts and small edge catches, while the narrow frame reads as restrained cool metal. The sprite should feel evenly lit and mechanically precise, with only gentle contact shadows where the bands overlap.",
+    "character": "Clean, engineered, and slightly elegant, like a workshop-made glass door made from thin cool framing and large calm panes.",
+    "readability": "Preserve the strong horizontal banding and the sense of a tall door side segment so the item still reads instantly as a Create glass door side.",
+    "surface": "Let the glass stay nearly empty and translucent, with just enough tint and streaking to show material without becoming opaque."
+  },
+  "preserve": [
+    "Two-block-tall door side silhouette.",
+    "The narrow top framing band and the three lower horizontal regions in the atlas.",
+    "Transparent glass body with slim structural borders.",
+    "No added handle, hinge, latch, or window cutout on this side texture."
+  ],
+  "avoid": [
+    "Heavy opacity or stained-glass coloring.",
+    "Wood grain, masonry joints, or ornate trim.",
+    "Extra openings, sockets, or hardware that the original sprite does not show."
+  ],
+  "faces": {
+    "create:block/glass_door_side": {
+      "part": "top cap band",
+      "direction": "A thin pale band with cool glass tint and a slightly darker inner edge, reading as the topmost structural strip of the door side.",
+      "alone": true,
+      "preserve": [
+        "Each band of the guide is a thin strip of the door's edge seen from the side: a narrow band of its frame material running the full width, painted flat in place, with the magenta gaps between bands left magenta"
+      ],
+      "avoid": [
+        "A whole door, panels, windows, hinges or handles: these strips are only the door's edges"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the thin separator bands are intended as metal framing or as layered glazing trims; keep them understated either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "42ec6864aefbf7d40c8c4798769c9f4961f3a473ac67ab6cd3414485e93c2527",
+    "suggested_materials": [
+      "tinted_glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "55ac163551986816adfbf754cc65e983b241014c5789429bf40a58de3bf44809",
+      "identity": "0329db098d9c4c3fe94359249c9e8c82d287ba5ba8ccfe041dc9895b2b39aed7",
+      "art_direction": "ef72be2cbbe0d878f5fab9c5c81a4fd2820f1c5a9f71eea66cc39741a11783f6",
+      "preserve": "3ecda6ae4c325d39d07b72647389589602e3040999a0b31fefac69c498f27693",
+      "avoid": "b0d6eb5674d11c6d204923e2e40011538708ba14c5a5c79d44a84d2faf491cf3",
+      "faces": "4136f3955e3859e3aec96190b397358cba81ec38bf51f40078c5dd11771f0d69",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1a3a5366e2b2e9cf564f9f2346ddb9645cd97b70d2ed6f82c8df26d95d886cad"
+    }
+  }
+}

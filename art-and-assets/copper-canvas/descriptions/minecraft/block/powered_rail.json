@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:block/powered_rail",
+  "name": "Powered Rail",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "gold",
+    "stone",
+    "redstone",
+    "honey_oak"
+  ],
+  "identity": "A powered rail segment: a short straight track piece with two side rails, a central wooden sleeper band, and a red power strip running down the middle when active.",
+  "art_direction": {
+    "composition": "Keep the narrow vertical track silhouette with pale side rails, a warm central sleeper, and the thin inner channel that changes state between idle and powered. The powered version should read as the same rail with the central strip lit more intensely and cleanly, not as a different object.",
+    "palette": "Pale grey metal, warm honey wood, muted stone side plates, and vivid red-magenta power accents; use brighter scarlet-red in the powered state and deeper dark red in the idle state.",
+    "details": "Paint the side rails as slim metallic bars with evenly spaced grey tie blocks along the edges, and the center as a stacked wooden runner broken by small rectangular red inserts. Keep the shape crisp and mechanical, with flat orthographic clarity and no extra hardware beyond the original rail structure.",
+    "character": "Compact, utilitarian, and slightly industrial, like a clockwork track element that carries a pulse through the line.",
+    "state_change": "In the unpowered texture, the central power strip should feel dark and dormant with magenta-pink accents around it; in the powered texture, make that strip glow warmer and more saturated red while preserving the same layout.",
+    "surface_treatment": "Use strong contour lines at overlaps, small worn highlights on the metal edges, and broad simple shadow blocks so the rail reads clearly at item scale."
+  },
+  "preserve": [
+    "A single straight rail segment with a narrow vertical orientation.",
+    "Two pale side rails with repeating grey tie blocks along both sides.",
+    "A central wooden sleeper band crossing the piece in horizontal bars.",
+    "The same geometry and placement in both idle and powered textures, with only the power coloration changing in the middle strip."
+  ],
+  "avoid": [
+    "Adding switches, junctions, curves, endpoints, or extra mechanisms.",
+    "Changing the silhouette, thickness, or spacing of the rail components.",
+    "Introducing perspective, background, glow spill, or any markings not present in the original layout."
+  ],
+  "faces": {
+    "minecraft:block/powered_rail": {
+      "part": "idle rail strip",
+      "direction": "A straight vertical rail with pale grey side rails, small grey tie blocks, a warm brown central sleeper band, and a dark red power channel running down the middle in inactive tones."
+    },
+    "minecraft:block/powered_rail_on": {
+      "part": "powered rail strip",
+      "direction": "The same vertical rail layout, but the central channel reads as energized with brighter red bands and stronger contrast between the red core and the brown sleeper bars."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8948a39c1699d41a79348685b038617ed369c281c8c5e828d344277fdae445b9",
+    "suggested_materials": [
+      "glowing_redstone"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "516eb697c37a1614948a5074cfefbc566c23003710acb0fab07e985c56af2583",
+      "identity": "9ac39183ec18ac8dc8fd60bf8cbd01d740e3008701fc6e6e52b9cc03b4fbfd2c",
+      "art_direction": "3b9d88bc745211443eb6446a400cd32f19b9cb4c1fe99b187a80b6da15378297",
+      "preserve": "947381713bfb23d35bd62139145378e50861b0e1fa59f35116f38d9c601499ab",
+      "avoid": "12fe634e7ec12cadbe8571c187989242cf8197c372fde5a712d12e59d635ba98",
+      "faces": "4fb5bec5cd37963f5b4f30f376872c6deca7f15b393dea1b3abf8a9307290375",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "asset": "minecraft:block/cauldron",
+  "name": "Cauldron",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A squat iron cauldron with a square mouth, inward-sloping sides, and a rounded bowl supported by three short feet. The opening stays centered and visible from above, and the item icon keeps the same simple pot silhouette with a hanging handle-like top outline.",
+  "art_direction": {
+    "composition": "Paint it as a heavy forged vessel with broad hammered planes, dark recesses, and bright worn edges on the rim and feet. Keep the shape compact and legible, with strong blocky facets and only a few clipped highlights to suggest cold metal.",
+    "palette": "Cool charcoal and graphite iron with soft silver wear on the rim, corners, and supports, plus darker soot in the inner bowl. Use restrained contrast and a few muted grey midtones rather than any warm glow.",
+    "details": "The side textures show a dark outer shell with a slightly lighter band near the top rim and a small centered foot below; the top texture is a square opening with a thick rim around a dark interior. The inner texture is a darker basin surface, while the bottom texture reads as a simple underside footprint, and the item icon compresses the whole pot into a compact hanging form with the opening still implied.",
+    "character": "Sturdy, utilitarian, and workshop-made, with a worn frontier-foundry feel rather than a magical vessel.",
+    "metal_treatment": "Use hammered iron planes, subtle edge polish, and tiny scratches along the lip and support edges.",
+    "shadow_grouping": "Keep shadows in two or three bold shapes so the bowl depth and feet read instantly at small size."
+  },
+  "preserve": [
+    "Square top opening with a thick rim.",
+    "Rounded pot body that narrows toward the base.",
+    "Three short supporting feet visible in the side and item views.",
+    "No lid, spout, handle, or extra fittings."
+  ],
+  "avoid": [
+    "Adding handles, chains, vents, or decorative bands.",
+    "Turning the opening into a circular hole or changing its centered position.",
+    "Adding glow, fire, liquid, or smoke."
+  ],
+  "faces": {
+    "minecraft:block/cauldron_bottom": {
+      "part": "underside footprint",
+      "direction": "A simple centered cauldron underside silhouette in dark iron, with a rounded cross-like base shape and no open cavity."
+    },
+    "minecraft:block/cauldron_inner": {
+      "part": "inner basin",
+      "direction": "A dark, nearly featureless bowl interior with subtle square shading and a slightly lighter rimward border, reading as the inside depth of the cauldron."
+    },
+    "minecraft:block/cauldron_side": {
+      "part": "outer wall and foot",
+      "direction": "A blocky side wall of dark iron with a lighter upper band, mottled hammered shading across the body, and a small centered lower support at the base."
+    },
+    "minecraft:block/cauldron_top": {
+      "part": "top rim and opening",
+      "direction": "A square top opening framed by a thick dark iron rim, with the interior shown as a deep dark void inside the border."
+    },
+    "minecraft:item/cauldron": {
+      "part": "inventory icon body",
+      "direction": "A compact front-facing cauldron icon with the square mouth visible, the pot body tucked beneath it, and the small feet suggested in the lower outline."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The bottom texture is very abstract in the source and may function mainly as the underside silhouette rather than a detailed surface."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b1d4ad5307892a7c3f7de425010a2994dd0d6d8bf7e18e05f744d1ab83ee383",
+    "suggested_materials": [
+      "cast_iron"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "9e4aa3edd20265af8a5326483e064f2fec637113d437d00ecde494a60ccb9045",
+      "art_direction": "a3f62730df0495a7063456aa24d9485cb5f1ef58d02f9a35d15c6c3951b86b8b",
+      "preserve": "c3820a7dc0ea11089cc1f0374266faaf29ffc92abec20767be51f69a3f965d2c",
+      "avoid": "0e08a51a35e451a7c47ec62c269cda3a6b2ccbe210880ad9a6a7157376782063",
+      "faces": "c9d7fd9f428b94eecac8f7669c83cbe28f77530d3de97ac1a1e7468c74c3ddea",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4d51fff421b8635873cd5d9f22516ea42cbee2a332dd1f6f7a76dab162872c0d"
+    }
+  }
+}

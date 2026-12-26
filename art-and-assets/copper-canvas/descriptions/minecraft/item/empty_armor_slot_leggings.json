@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/empty_armor_slot_leggings",
+  "name": "Empty Armor Slot Leggings",
+  "family": "items.wearables",
+  "materials": [
+    "iron"
+  ],
+  "identity": "Empty leggings armor-slot icon: a front-view grey trouser silhouette with two separated legs, a squared waist opening at the top, and a narrow central gap running down between the legs to the hem. The shape is flat and symmetrical, with no straps, buttons, pockets, or other fittings.",
+  "art_direction": {
+    "composition": "Paint a simple, blocky leggings icon centered on the canvas, with chunky legs that descend from a broad waistband and a clean inner notch between them. Keep the silhouette crisp and readable at a glance, with the cutout spaces defining the empty slot.",
+    "palette": "Use a subdued cool iron grey with slightly darker inner shading and brighter worn edges, keeping the tone flat and utilitarian. Let the icon read as a neutral equipment placeholder rather than a crafted garment.",
+    "details": "The sprite is an alpha-cut wearable icon: only the leggings silhouette should be visible, with transparent space inside the waist and between the legs. Give the edges a faint hammered-metal feel and subtle tone shifts, but no stitching, seams, or decorative trim.",
+    "character": "A practical, minimal placeholder with the tidy clarity of a workshop stencil. It should feel like an inventory marker for missing leg armor, not an actual pair of pants.",
+    "finish": "Use small controlled highlights on the outer edges and a slightly darker core to suggest solid metal-like material without adding depth or folds.",
+    "readability": "Preserve the wide top bar, the two long leg blocks, and the central negative space exactly so the icon remains instantly recognizable in the UI."
+  },
+  "preserve": [
+    "Front-facing leggings silhouette",
+    "Two separated leg openings",
+    "Broad top waistband",
+    "Central inner gap from waist to hem",
+    "Symmetrical, blocky outline",
+    "Transparent cutout around and within the icon"
+  ],
+  "avoid": [
+    "Buttons, pockets, belts, straps, or seams",
+    "Perspective or body form",
+    "Fabric folds or realistic clothing drape",
+    "Any added ornament or emblem",
+    "Changing the empty-slot cutout shape"
+  ],
+  "faces": {
+    "minecraft:item/empty_armor_slot_leggings": {
+      "part": "inventory icon silhouette",
+      "direction": "A flat front-view leggings shape made of a single cool grey material, with a squared waistband, two straight leg blocks, and a narrow central cutout separating the legs."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "43c4cb6b4f0874a206e90d82ea0343ce84a1c8548af6dea0f75ba0b3425193a8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "bb27a8d1e2503de1672890d236c06bd46cd9b580dbacdb340ff5b0ef1adc6e86",
+      "art_direction": "536a76fccabe0c9930397adc4e86eeac254943b0c80371fb1687fca1acf6c6d2",
+      "preserve": "7e8c6f0934b75dbb075cb547c3204b5ac7b54e3acf2adedfd2c84684ceef45c0",
+      "avoid": "31a264f32ac5d9a725ccabc4548fccb0b820d3802f14d22ac024bd97418c3e06",
+      "faces": "f8f635585b58719defe74859da6a6b2aee24c4f81d3a77fbb645913cedcd1499",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

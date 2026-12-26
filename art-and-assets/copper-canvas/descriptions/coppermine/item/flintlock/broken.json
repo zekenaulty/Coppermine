@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/flintlock/broken",
+  "name": "Broken",
+  "family": "items.goods",
+  "materials": [
+    "forged_iron",
+    "copper",
+    "leather"
+  ],
+  "identity": "A broken flintlock icon: a small dark gun fragment with a longer horizontal barrel-like body and a tiny separate square piece below-left, both floating on transparency.",
+  "art_direction": {
+    "composition": "Paint it as a sparse inventory sprite with one main broken mechanism bar and one detached chip offset below-left, leaving most of the canvas empty. The silhouette should stay compact and legible, with the break implied by the separated piece rather than any extra debris.",
+    "palette": "Use a muted industrial palette of charcoal iron, dull copper-brown warmth, and a few pale worn edges, with very little saturation. Keep the piece mostly dark against transparency so the broken state reads at a glance.",
+    "details": "The main fragment should read as a short, blocky flintlock section with a flat top, heavier lower mass, and a small contact shadow at the underside only. The detached lower-left chip should be a tiny square shard, slightly lighter or warmer to separate it from the main body.",
+    "character": "Damaged, utilitarian, and terse, like a field-repaired weapon part that has snapped cleanly rather than shattered.",
+    "damage_read": "Make the break feel clean and mechanical, with one missing connection implied by the gap between the two pieces.",
+    "surface_finish": "Use worn metal facets and a restrained hand-worked look, with no ornate engraving or decorative trim."
+  },
+  "preserve": [
+    "Two separate sprite elements only: a larger main fragment near the upper middle-right and a tiny detached square fragment below-left.",
+    "Overall orientation should stay horizontal for the main piece, with no added parts, ports, or markings.",
+    "Transparency around the object must remain clear, and the broken state must be obvious from the gap and separation."
+  ],
+  "avoid": [
+    "Adding a complete weapon silhouette or reconstructing the missing half.",
+    "Extra debris, sparks, smoke, wood stock, trigger shapes, or decorative fittings."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/broken": {
+      "part": "the main broken flintlock fragment",
+      "direction": "front view as the sprite presents it, with the long dark body running horizontally and a blunt broken end implied by its compact shape"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b096033284df93eeedcea3413aac5ae5720b21027e730f8dabe04e6edb38f909",
+    "suggested_materials": [
+      "charcoal_steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "a8ea942c71c5447671da2d37f8008ce73a2697b2c50c52399439e6bcfef09f01",
+      "identity": "e41fa705553d6bf27dbef2c222a85f52af9879637656c41a8b589834225c41f4",
+      "art_direction": "47f06c1a17d99be0b9a17adb8e01b28b01fbb8b24bc36464698f3f1201c122ec",
+      "preserve": "6178da1a32261367851268a53686ea3e0e0d66ae48c66c10b3e87d4a6c8a2086",
+      "avoid": "5d200a63283db8beaa445faa017495db75184ad0123a8fa38de7cf38340c277d",
+      "faces": "2dddf5ccfcc831782236b230d8d46ee386e8c752c859248eeb6a8d550c225187",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/seat/side_brown",
+  "name": "Side Brown",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "leather",
+    "iron"
+  ],
+  "identity": "A brown side seat slab for a Create-style bench or chair, shown as a low horizontal cushion with a darker upper band and a lighter padded front strip. The sprite is transparent above the seat and the model region only covers the lower half of the 16x16 texture, so the visible object reads as a single side-facing seating panel.",
+  "art_direction": {
+    "composition": "Paint the lower half as a compact upholstered seat: a dark brown top cushion, a warm tan middle band, and small pale metal end caps at the far left and right. Keep the form flat and blocky with gentle stepped shading and no extra hardware beyond the tiny side supports implied by the sprite.",
+    "palette": "Deep cocoa brown, muted tan, and a few cool grey metal notes, with soft shadow separation and a slightly worn, upholstered warmth.",
+    "details": "Use broad wood or leather-like planes with a slightly softer middle strip, then anchor the ends with small light-grey square caps. The upper edge should feel firm and squared, while the lower strip should read as the contact face of the seat.",
+    "character": "Sturdy, plain, and workshop-made, with the comfort suggested by the warmer center and the solid utility of a built fixture.",
+    "shading": "Group the depth into two or three bold shadow shapes, keeping the front strip lighter so the seat reads clearly at a glance.",
+    "surface": "Add subtle grain or stitched upholstery feel only within the brown body, never as a repeated motif."
+  },
+  "preserve": [
+    "A single low side seat shape occupying the lower half of the sprite.",
+    "Dark brown upper cushion with a lighter tan band across the front.",
+    "Small pale grey end caps at both outer edges.",
+    "Transparent empty space above the seat in the texture."
+  ],
+  "avoid": [
+    "Adding buttons, seams, straps, or decorative patterning not visible in the sprite.",
+    "Turning the object into a full chair back, armrest, or freestanding stool.",
+    "Extending any detail into the transparent upper area."
+  ],
+  "faces": {
+    "create:block/seat/side_brown": {
+      "part": "side seat panel",
+      "direction": "A low horizontal seat cushion with a darker brown top block, a warm tan front band, and small light-grey end caps on both sides; the rest of the sprite is empty transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material is ambiguous between stained wood and leather upholstery, so the brief leans toward a leather-cushioned timber seat with metal end fittings."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e6a81d83d219708e3c8c3fb45f9dd6b56dd1581e55995b8056ea49e32b7d5981",
+    "suggested_materials": [
+      "upholstery"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "3a567b72303a226c50cfc6cabebe3eac3e9374ce1adeae7673051f068519c2ba",
+      "identity": "a412ad8b6db5a5c5109d999ab562a501d39dbd4cfef8e1d3be80281e1d4910d1",
+      "art_direction": "43d4e564574dae115d5c4fb2053eef6cecd1545a091d6e51f64b09953ca71263",
+      "preserve": "089154e1f6c0377084d0a4d80a0e14ecc5a7e51c018e48cca294873cf80afe93",
+      "avoid": "b45fcf5d03ac526a69ff05e8ae75301c8634a1e8a5e038bdf8ba8ddb2d91e0eb",
+      "faces": "d7b7836a85e82e34fcde1effd62a0885646090318eda9e4a77616248724c3289",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "512ad28b612fe70219f9684ae52f09dc605ec59abd6978da1e8d521fae8d4832"
+    }
+  }
+}

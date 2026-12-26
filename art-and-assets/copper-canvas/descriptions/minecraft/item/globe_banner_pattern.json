@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/globe_banner_pattern",
+  "name": "Banner Pattern",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "stone"
+  ],
+  "identity": "A folded banner pattern sheet or template, shown as a small pale paper item with a globe emblem-like motif and irregular cutout edges. It reads as a single inventory icon with no moving parts, openings, or separate components.",
+  "art_direction": {
+    "composition": "A compact, front-facing paper talisman with a mostly cream body, jagged tan edging, and a central pale globe-shaped mark that breaks the silhouette into layered paper-like planes. Keep it simple and emblematic, with the design centered and the item still clearly reading as a banner pattern.",
+    "palette": "Cream, parchment tan, muted stone-grey and soft off-white, with a few darker olive-brown accents in the emblem and edge shadows.",
+    "details": "Paint the item as worn parchment with softly frayed edges and a flat printed globe pattern that feels stamped rather than illustrated. The emblem should stay abstract and symmetrical enough to be legible at a glance, with no extra text or border ornament.",
+    "character": "Quiet, archival, and slightly weathered, like a pattern sheet stored in an engineer’s workshop drawer. It should feel practical and collectible rather than decorative.",
+    "shadowing": "Use just a couple of bold shadow shapes to separate the layered paper forms and keep the center mark readable."
+  },
+  "preserve": [
+    "Single banner pattern item silhouette.",
+    "Pale parchment body with tan-brown irregular edging.",
+    "Central globe-like emblem shape.",
+    "No openings, sockets, handles, or attached tools."
+  ],
+  "avoid": [
+    "Hard photographic texture.",
+    "Any readable text or symbols beyond the globe motif.",
+    "Metal hardware, straps, or framed edges."
+  ],
+  "faces": {
+    "minecraft:item/globe_banner_pattern": {
+      "part": "entire inventory icon",
+      "direction": "A small cream parchment sheet with irregular tan cut edges and a centered pale globe-like emblem, arranged as layered flat shapes with the emblem sitting within the paper silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original emblem reads like a simplified globe mark rather than a literal map, so keep it icon-like and non-literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "63ac9b9cac1e2c1cb4b66d30b3c6c4a6d49812282d3d165ee469bfac47976bce",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "4803b794b232b8d188faadf0279fb78cd68f5b603efcd7d61ed3ea60418ff53b",
+      "identity": "389f612145c78b3ed3372c4cab2993c6625f7d82e6ec7127d3edef17ee049e90",
+      "art_direction": "f85d6988a9fb040f7182585bb8fe5113ec96c94b38c998546b6d14dc3495e6eb",
+      "preserve": "ffee567800bf528a36f7812c65e8b6408b1ec9585535acf0e15061ef2995cf39",
+      "avoid": "2c3dc0a32d87c243166fe067c97e47b779ad3f228f77b88f70c4ba258aa1e1c9",
+      "faces": "6704b499c409184c8089eca88609d333cf38391650f148b07de923a095ff11e8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9d8a59070f27bf5cc4cfc51b98d5d7c699340b896b73cce3326a04a0569970d4"
+    }
+  }
+}

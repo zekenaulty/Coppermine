@@ -1,0 +1,64 @@
+{
+  "asset": "minecraft:item/recovery_compass_09",
+  "name": "Recovery Compass 09",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "crystal"
+  ],
+  "identity": "A recovery compass seen as a small ringed compass with a dark central face and a bright cyan directional needle across the middle. It is front-on as an inventory icon, with a circular metal frame, a pale top highlight, and a tiny lower notch-like bright mark that helps the read of the object.",
+  "art_direction": {
+    "composition": "Keep the compass as a compact round instrument with a thick grey metal rim enclosing a dark inner disk. Preserve the strong horizontal cyan pointer band through the center and the small bright highlight near the top and bottom edges that anchors its orientation.",
+    "palette": "Use cool graphite and pale grey metal for the shell, with a deep blue-black inner field and vivid cyan-teal accents for the pointer and glow-like highlights. Small white-silver catches should punctuate the rim without turning it into a luminous object.",
+    "details": "Emphasise the heavy segmented outer ring and the flat glassy inner window, with crisp inked overlaps where the rim crosses itself. The needle area should feel like a mechanical inlay rather than a painted symbol, with simple angular ends and a restrained polished sheen.",
+    "character": "A precise, useful navigation tool with a clockwork-fabricated look, sturdy and slightly austere. It should feel engineered for rugged travel, not ornate.",
+    "surface_treatment": "Model the rim with brushed metal planes, tiny bevels, and a few worn bright edges, while the center stays smooth and opaque-dark.",
+    "accent_colour": "Push the cyan into a narrow, assertive band that reads instantly at inventory scale, with just enough variation to suggest a manufactured insert."
+  },
+  "preserve": [
+    "Circular compass silhouette with a thick outer ring.",
+    "Dark central face set inside the ring.",
+    "Bright cyan horizontal pointer across the center.",
+    "Small pale highlight at the top and lower center that supports the compass read.",
+    "No extra switches, hands, straps, or side fittings."
+  ],
+  "avoid": [
+    "Adding text, markings, or cardinal letters.",
+    "Turning the center into a visible map or lens scene.",
+    "Introducing ornate engraving or fantasy filigree.",
+    "Changing the object into a pocket watch or handheld device with a handle."
+  ],
+  "faces": {
+    "minecraft:item/recovery_compass_09": {
+      "part": "inventory icon face",
+      "direction": "A compact round compass with a thick grey metal rim, a dark near-black center, a bright cyan horizontal needle band, and small pale highlights at the top and lower center. The sprite reads as a flat front view with a clear circular shell and no visible text or extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended material of the inner dark face is unclear; it may be treated as glass, enamel, or a shaded inset.",
+    "Whether the small lower bright mark is a reflection or part of the compass construction is ambiguous."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5b748f124b00b1fa7b041e79b37cbc61eb23851ee2fb991e022b1691f463ee32",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "814afaaea1940c34dd9d518e05af8880e6c6093b5f2619d19f5733b543581952",
+      "identity": "e4c263fc6adec6d990ec654bdc4c6a49e05fcafc2d594e17b2b1165fefe5329b",
+      "art_direction": "8d8ef90fe7fd43a13e5d3ad2b76b91997a7457d45cec1c995c3971f8f0cccfdc",
+      "preserve": "55d4d6ac0e1b00b8b211ecad24dc1f58506d184272d0c1b12d295fd2e0df524e",
+      "avoid": "9ab05d5a3be6de69281209ab5fca0cc3d98b7a2b10a2b98cc9a3715df04fe19f",
+      "faces": "0d270aadfd6e649c1532cea677fb9cb7ea86d0c7744517a98f3f2854ac5d909d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "9331b07529a1c9cbf1aa0201a740ee899da18712cfdc34ea365a7472595dd0d3"
+    }
+  }
+}

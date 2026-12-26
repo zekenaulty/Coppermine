@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/scrape_pottery_sherd",
+  "name": "Scrape Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A broken pottery sherd fragment, roughly rectangular and irregular, with a clipped top and a stepped lower edge; the sprite shows a raised border-like rim and an inset central scraped motif on a transparent background.",
+  "art_direction": {
+    "composition": "Paint it as a single shard of terracotta pottery with a few angular breaks and a shallow relief design pressed into the surface. Keep the object compact and legible, with the dark central scrape shape and the lighter outer clay forming the recognisable silhouette.",
+    "palette": "Use warm clay browns and muted reddish terracotta, with darker umber shadows in the recessed scrape and slightly lighter worn planes on the raised edges.",
+    "details": "The surface should feel hand-formed and fired, with subtle grain, chipped corners, and a worn archaeologic look rather than a polished ceramic finish. Preserve the transparency around the shard exactly, and keep the relief pattern confined to the shard shape.",
+    "character": "A humble relic with a rough, hand-dug feel, like a pottery fragment recovered from an old ruin or kiln site.",
+    "lighting": "Use small contact shadows only within the shard's relief and along the broken edges."
+  },
+  "preserve": [
+    "Single pottery sherd fragment on transparent background.",
+    "Roughly rectangular silhouette with an uneven top edge and stepped lower contour.",
+    "Raised outer border and darker inset central scrape motif in the same positions.",
+    "No added holes, handles, sockets, or extra ornament."
+  ],
+  "avoid": [
+    "Do not make it a whole pot, vase, or bowl.",
+    "Do not add text, symbols, glaze shine, or decorative repeating pattern.",
+    "Do not soften the broken outline into a smooth icon."
+  ],
+  "faces": {
+    "minecraft:item/scrape_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A single broken terracotta fragment fills the sprite, with a lighter outer clay mass wrapping a darker scraped central shape and jagged cut edges around the silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2a86b566b87a1968ec0c4fe18e509eb51e1c0403d84f3b6fd79fbdac16015ddb",
+    "suggested_materials": [
+      "unglazed pottery"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "792561677e2d2489fac0a982d9d6a08c0823cb679a0b0c1b22e4e0b2bb778b1a",
+      "art_direction": "797b590b5afa7effca66e00505319c8641744739096d19944d4a2b72de57cdbd",
+      "preserve": "699f435bf50c73dd084ba609ee8c481d069fa9abc76f171dfccc29f95f999564",
+      "avoid": "e3e25f05442a0d418a12b2d8933a3d923eac1364998cd0f0d75bb293c62fc41e",
+      "faces": "7bf0cb03f5f8217848e0ef867f9c3f7ac4f187c9c0e4e7f3d0079673f7670f60",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

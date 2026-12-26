@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/refined_radiance_block",
+  "name": "Refined Radiance Block",
+  "family": "architecture.metal",
+  "materials": [
+    "gold",
+    "glass"
+  ],
+  "identity": "A full cube block of refined radiance, read as a luminous compact solid with no openings or fittings. Its face layout is a single continuous material surface on all six sides, with the cube outline preserved and a softly brighter center that suggests contained light.",
+  "art_direction": {
+    "composition": "Paint it as a polished pale-gold block with an almost translucent inner glow, using clean flat planes and only subtle facet shifts to imply depth. Keep the silhouette perfectly cubic and the surface calm, with the brightest value gathered toward the middle and gentler edge cooling around the borders.",
+    "palette": "Pale luminous gold, creamy ivory highlights, and a faint cool green-grey cast at the outer rim. The overall impression should be bright but restrained, like refined metal lit from within.",
+    "details": "Use soft angular patches and broken contour strokes to suggest a faceted crystal-metal body rather than a busy ornament. Leave the surface mostly open and quiet, with only slight variation in tone and a few crisp edge accents to keep the block readable at a glance.",
+    "character": "Precious, engineered, and serene, like a carefully refined power cell or sanctified alloy ingot.",
+    "lighting": "The glow should feel embedded in the block, not spilling beyond it; keep the edges only slightly darker so the cube reads as self-luminous without a halo."
+  },
+  "preserve": [
+    "Perfect cube silhouette.",
+    "No openings, seams, ports, or exposed mechanisms.",
+    "Uniform material across all six faces with the same refined radiance character.",
+    "Center brighter than edges, but still a single block texture.",
+    "Crisp cube outline and orthographic flat presentation."
+  ],
+  "avoid": [
+    "Do not add runes, circuitry, cracks, symbols, or panel lines.",
+    "Do not turn it into a lantern, machine, or glass enclosure.",
+    "Do not create strong shadows, perspective, or a surrounding glow outside the cube."
+  ],
+  "faces": {
+    "create:block/refined_radiance_block": {
+      "part": "main cube body",
+      "direction": "A pale refined-gold field with a softly glowing center and quiet cooler edging, laid out as one continuous solid face with no openings or hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1a47687afea14fbf176c66a3fb06517992bd0250d4967830c3dcf1f50af746e3",
+    "suggested_materials": [
+      "luminous crystal"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "f500ecb61121042dd40daab5952a023e30a60b88f73f22130208522583c038b9",
+      "identity": "c754eeef7f8b9c2387bd1b46d13641c18bb26c931beb4be1ff0de5f7b80ca7db",
+      "art_direction": "75da2b934aa8c1eeb518115097aa20a7d36705232b048eb029af0a460f981c7b",
+      "preserve": "95c3e7ee836f32a9641e9f4521e95c8556dc2ecf2ffde3af647a69682a05365b",
+      "avoid": "0d397e6e2f9ecb4dd8be9cba259e8e80abb2ec84cacb030e7dc28e8c5a1e5b78",
+      "faces": "ee0a19df60849ae9c4baefd47b4288746f911f1435585d0428007b0880609c3c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

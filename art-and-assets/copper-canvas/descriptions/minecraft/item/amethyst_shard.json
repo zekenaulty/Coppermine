@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:item/amethyst_shard",
+  "name": "Amethyst Shard",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A single faceted amethyst shard, a narrow crystal splinter angled up-right with a pointed tip and stepped lower end. Its silhouette is asymmetrical and jagged, with a bright upper face, darker core, and a few tiny separated facets around the edges.",
+  "art_direction": {
+    "composition": "Paint it as one compact translucent shard with chunky geometric facets and a crisp beveled outline, keeping the overall slanted spear-like shape. Use bold shadow blocks to define the underside and inner planes, while leaving small quiet highlights on the upper edge and tip.",
+    "palette": "Lavender and violet crystal tones with a pale pink-lilac highlight and deeper indigo-purple shadows. Keep the brightest area near the upper right face and the richest dark core through the lower-left body.",
+    "details": "The shard should read as cut gemstone, not glass, with sharp angular planes and a luminous inner depth. Keep the edges broken and crystalline, with only a few small highlight streaks and no metal, setting, or mount.",
+    "character": "Delicate, magical, and mineral, like a polished splinter of enchanted quartz with a cool twilight glow.",
+    "highlighting": "Place the strongest highlight on the upper-right facet and a smaller glint near the tip, so the shard feels lit from above.",
+    "shading": "Use one or two bold shadow masses rather than many tiny facets, preserving the clean item-read at small scale."
+  },
+  "preserve": [
+    "Single isolated crystal shard.",
+    "Slanted diagonal orientation leaning up-right.",
+    "Pointed upper tip and broader stepped lower end.",
+    "Asymmetrical faceted silhouette with bright top planes and darker lower body.",
+    "Transparent gemstone feel with no added fittings or container."
+  ],
+  "avoid": [
+    "Do not add a second shard, a handle, a setting, or any metallic prongs.",
+    "Do not turn it into a smooth gem bead or a flat crystal chip without depth."
+  ],
+  "faces": {
+    "minecraft:item/amethyst_shard": {
+      "part": "whole shard",
+      "direction": "A single faceted crystal splinter with a pale lilac highlight on the upper-right face, a medium violet body, and a darker indigo-purple lower-left mass. The sprite shows the shard tapering to a sharp point with stepped, angular facets and no opening, fire, or frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa84455de2edf920f7f26683a44e6f0c216d20ed732fb235c664a343941c99dc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "123ff32107dd798e8cb33b78d91ae1092ac0c3c1f521a1482b677bc3cb5ced1d",
+      "art_direction": "ec6959c50358d18f022cbb90d4fd05fb27918daa26ddd688ec9e513ec0e3aa5d",
+      "preserve": "edb01085a578cd81db432b8e0c66faac85c4269fec31c45dc2d30f626123b073",
+      "avoid": "17e2be0b17b75dddbdf621061f3ad272df9769c83d0ddd2061ed41947b07f089",
+      "faces": "81933576be5e3e037d4aaac56a8d7a2f73548d23df7ea1308ab0e85fd4d94ffb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

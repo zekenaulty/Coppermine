@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/seat/side_purple",
+  "name": "Side Purple",
+  "family": "architecture.furnishing",
+  "materials": [
+    "wool",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A simple side panel for a Create-style seat, shown as a low purple cushion or upholstered slab with a straight upper body and a narrower base. The sprite is an atlas region for the seat’s side-facing surfaces, so the important read is a broad purple upholstered section above a thin supporting strip.",
+  "art_direction": {
+    "composition": "Keep the panel as a clean, blocky vertical slice with a flat purple upholstered upper mass and a thinner structural band below it. Preserve the simple stepped profile and the way the side reads as one continuous piece rather than separate furniture parts.",
+    "palette": "Use a vivid magenta-purple body with darker plum shading beneath, supported by warm brown timber and small cool grey end caps. Keep the colours saturated and game-like, with restrained highlights and no busy patterning.",
+    "details": "Paint the upper region as soft upholstery with a slightly faceted wool feel, then transition into a darker lower strip that suggests the seat’s base or join. Add only subtle edge darkening and a few blocky value shifts; the sprite is plain and should stay readable at a glance.",
+    "character": "Make it feel plush but engineered, like a compact workshop seat upholstered in bold dye over a sturdy frame. The mood should be cheerful, mechanical, and slightly toy-like rather than ornate.",
+    "surface_treatment": "Use broad, even purple planes with minimal texture noise, reserving stronger shadows for the lower band and corners.",
+    "material_contrast": "Let the base read as harder wood or alloy under the fabric, but do not add seams, buttons, studs, or extra fittings."
+  },
+  "preserve": [
+    "One flat purple side surface for the seat’s side region.",
+    "A darker lower band beneath the main purple area.",
+    "Small grey end pieces at the far left and right edges of the lower strip.",
+    "Overall rectangular silhouette with no openings or functional hardware."
+  ],
+  "avoid": [
+    "Buttons, tufting, stitching, or upholstery seams not present in the sprite.",
+    "Windows, ports, handles, hinges, or any added furniture parts.",
+    "Perspective, bevel-heavy 3D rendering, or decorative motifs."
+  ],
+  "faces": {
+    "create:block/seat/side_purple": {
+      "part": "side panel region",
+      "direction": "A wide magenta-purple upholstered body fills the upper portion, with a darker plum band running across the lower third and a tan-brown base strip under it. Small pale grey caps sit at the extreme left and right ends of the lower edge, and the whole sprite is flat with no openings or visible fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb3426545fb9e67a4350e76c545449964c49f883a234dd238bf5553683c67b59",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "69cf569b1becf6fdc3188f923c05eab4abd3b0f6861756f5a32eb4f67a2bca5d",
+      "identity": "9754997676620f71009ca8d23585b4b7acec57c73f99ebda62f3c1f85acbcc1f",
+      "art_direction": "d7f5e0762d77e3248357f674054948d111e61690963bd5373d387fdfa20fc086",
+      "preserve": "258f0767bdd6f676bdc7e26ece14172092632d1027b73657243d1cfa97afdb35",
+      "avoid": "e320a51d1393d38120a3270f684ddee58fad1805bdbebb541ba6795942e8008a",
+      "faces": "d8c688ea1e1eaafae5047a98087b317c8ff98098adc01b7095352387a1137985",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

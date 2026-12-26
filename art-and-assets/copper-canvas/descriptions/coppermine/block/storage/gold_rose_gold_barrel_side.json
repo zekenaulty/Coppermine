@@ -1,0 +1,55 @@
+{
+  "asset": "coppermine:block/storage/gold_rose_gold_barrel_side",
+  "name": "Gold Rose Gold Barrel Side",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "gold",
+    "honey_oak"
+  ],
+  "identity": "The side face of a rose-gold barrel, shown as a curved wooden stave banded by metal hoops. It reads as a storage block side with no opening visible on this texture.",
+  "art_direction": {
+    "composition": "A broad central panel fills most of the sprite, framed by dark horizontal barrel hoops near the top and bottom and narrow vertical side staves at the left and right edges. The silhouette stays simple and rectangular, with the barrel’s cylindrical curvature implied by the banding and edge shading rather than by perspective.",
+    "palette": "Warm rose-gold and salmon copper over honeyed brown wood, with pale pink highlights and deeper burgundy-brown shadow bands. Keep the metal bright on raised edges and the wood subdued and satin-smooth.",
+    "details": "Paint the hoops as polished rose-gold metal bars with crisp edge highlights and dark undersides, and keep the wood as broad honey-oak planks with only a few grain strokes. The middle field should stay open and luminous, acting as the barrel’s smooth side panel between the bands.",
+    "character": "Refined and slightly luxurious, like a frontier storage barrel made from precious alloy accents instead of plain iron. It should feel sturdy, hand-made, and warmly burnished rather than ornate.",
+    "finish": "Give the copper-gold parts a soft metallic sheen with subtle tonal shifts, not mirror shine.",
+    "wood_treatment": "Use simple, straight grain and faint seam lines so the stave construction stays readable at small scale."
+  },
+  "preserve": [
+    "One flat barrel side texture only, with no lid, bung, handle, or opening on this face.",
+    "Top and bottom horizontal hoops, plus the narrow vertical side staves at both outer edges.",
+    "The largely uninterrupted central panel and its rectangular overall silhouette."
+  ],
+  "avoid": [
+    "Adding any hole, spigot, latch, or decorative emblem.",
+    "Turning the face into a full barrel illustration instead of a single laid-out side texture."
+  ],
+  "faces": {
+    "coppermine:block/storage/gold_rose_gold_barrel_side": {
+      "part": "The upper hoop and top edge band of the barrel side.",
+      "direction": "top band"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a4a23fb403e3e476a3a2d3563776d5550e97769407f4247b4eb17ed8ee706de7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "d9dd37762e4a6dbb40bc3c5e91599e581526908ff9df31672ce98f66ec2b6e1a",
+      "identity": "489120506c0ee1770f01b8327b90a801b45e032ab61cbf99b03eefa22b4d0b25",
+      "art_direction": "e87860d2f43828842b4a3ae26c5729643f31a5e8ed8ad005d22cfc15999b0282",
+      "preserve": "95d26af7e8e47efa47c9d4f3d5c85f8e6569b778df93d981a7962d897a514096",
+      "avoid": "5478d30aef34c3a1746a106c2badc02c43d10cb778d82da28b36471116f38042",
+      "faces": "6fb7794f8f70a6626351a781bed124294b8d09e441828b412a0f2a0f6507c991",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

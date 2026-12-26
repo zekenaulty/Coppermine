@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/incomplete_track",
+  "name": "Incomplete Track",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "An unfinished clockwork rail segment, shown as a short angled track assembly with a central brown timber core and pale metal rail parts still exposed. It reads as an incomplete track piece meant to be placed into a larger railway or conveyor line.",
+  "art_direction": {
+    "composition": "Compact diagonal bar with a broken-in midsection: dark timber runs through the center while grey metal track parts sit on both ends, leaving the object visibly unfinished. Keep the silhouette as a short slanted segment with uneven protrusions rather than a clean finished rail.",
+    "palette": "Muted brown wood against cool grey metal, with pale worn highlights on the rail surfaces and a little darker shadowing under overlaps. Overall it should feel utilitarian and mechanical, not polished or decorative.",
+    "details": "Show the center as a wooden spine with a stepped, blocky joint, and let the rail hardware on both sides look bolted-on and partially assembled. Preserve the asymmetry and the sense that one side is more developed than the other, with no extra fittings beyond the track form already present.",
+    "character": "Functional and under-construction, like a workshop piece laid out on the bench before final assembly. It should feel sturdy, heavy, and slightly rough-edged from manufacture.",
+    "surface_finish": "Use crisp rivets, chamfered metal edges, and small worn highlights on contact points, with the timber left matte and grainy.",
+    "readability": "Keep the central wood and the two metal ends clearly separable at a glance so the object reads immediately as an incomplete rail component."
+  },
+  "preserve": [
+    "Single item icon with transparent background.",
+    "Diagonal incomplete track silhouette.",
+    "Brown wooden core in the middle.",
+    "Grey metal track hardware on both ends.",
+    "No added openings, sockets, or extra moving parts."
+  ],
+  "avoid": [
+    "Do not turn it into a full rail line or a complete mechanical device.",
+    "Do not add wheels, switches, flames, or decorative markings.",
+    "Do not make the metal symmetrical or extend the object beyond the short broken segment shape."
+  ],
+  "faces": {
+    "create:item/incomplete_track": {
+      "part": "inventory icon body",
+      "direction": "A short diagonal incomplete rail segment with a brown timber center, pale grey metal rails and brackets at the ends, and an uneven unfinished profile; the sprite shows the whole object on transparency with no background."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c38edc8885de2fd8a0e881e062f5ca20fc900752c12994c1a09334ecd6228137",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "400d2577f1de09924e0ac0ee00cab4a8c52d816a5ddc02ae9f895243ee34beb3",
+      "identity": "0fce54c8b8d666a8e4f467958cdbc10394e2aae4612be6cdebf3a284d8d9eae2",
+      "art_direction": "c77748c33e0259951ff87c54b432377e07873b764dc0c155b92b54bdba713d34",
+      "preserve": "df00f3b71679a9c1cdd9901242ce966da38bf26b4f9d9e93fa0bfd96366203dd",
+      "avoid": "b4fbed67dc1e88d1c2b19bd3fab9768311f844724efc8879deed762fae1681d5",
+      "faces": "7f388e9e0838f9ab58f3af91c1ba936a4577d6f481d34e293604b6b07b539450",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

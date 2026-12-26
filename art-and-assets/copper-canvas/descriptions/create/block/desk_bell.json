@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/desk_bell",
+  "name": "Desk Bell",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A small desk bell with a square wooden base, a brass bell body, and a short grey plunger set on top. It has separate states for the normal bell and the powered/pressed version, but the silhouette stays a compact tabletop switch-like bell.",
+  "art_direction": {
+    "composition": "Paint the bell as a clean little mechanical object with a warm brass dome above a darker wooden plinth and a small metal plunger centered on top. Keep the powered state visually distinct by shifting the upper mechanism and showing the bell as the active top profile, while preserving the same simple blocky footprint.",
+    "palette": "Use bright but slightly aged brass, dark brown timber, and a pale grey metal plunger, with restrained shadows and a soft hand-painted sheen. Let the brass read as the focal material, with the wood heavier and quieter beneath it.",
+    "details": "The bell body should be rounded and polished, with a narrow waist and a darker band where it meets the base. The base is a simple square block of wood with subdued grain, and the plunger is a small capped metal stem that reads clearly against the top.",
+    "character": "A tidy, workshop-made alert bell with a practical Victorian-mechanical feel, compact and a little charming.",
+    "shape": "Keep the bell narrow and centered over the base, with the plunger rising straight up from the top.",
+    "state_read": "Make the powered version feel struck or engaged without adding any new parts, just by changing the visible top arrangement and emphasis."
+  },
+  "preserve": [
+    "Square base under the bell, occupying the lower footprint.",
+    "Brass bell body centered above the base.",
+    "Small grey plunger on top, clearly separate from the bell body.",
+    "Two distinct visual states for the same object, matching the original layout."
+  ],
+  "avoid": [
+    "Extra buttons, screws, labels, or ornamentation.",
+    "Adding any openings, slots, or side fittings that are not present.",
+    "Making the bell look like a hand bell, hanging bell, or lantern."
+  ],
+  "faces": {
+    "create:block/desk_bell": {
+      "part": "top profile, normal state",
+      "direction": "A centered grey plunger rises from a small brass cap above the bell, with the metal stem and cap kept simple and blocky."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact functional difference between the normal and powered states is subtle in the sprite; keep the distinction restrained and positional rather than decorative."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "66419723516161e963516d84908f5d005ad45b2925800810335de4db3f79476d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "357b45d1c19051f14a64441a25b26fe666bcbda927e17b12544382b36a22fa51",
+      "identity": "4dfa80676e281ed1f19806192b58bb2a755d1eae6558b9d7f2a09d050ec1b69b",
+      "art_direction": "778333816de0cdaea5afa9727e249118ae175814bcd685228ab60df51fc0a1cb",
+      "preserve": "dc9b5cfac470ae6f9468b56b1e8c6a74f5094fbcc7e607ab140d3a05ad74fae7",
+      "avoid": "4b08015258fff13e6ca0e78671dc7ceb01fe7c5b56a09c970f5b33c3cee12e56",
+      "faces": "58b699d59c455defa815612d00aa5249ffc4df5dfc69465919034c42f8a3a28c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "fcba3df6c3897b81e4d9b9289f6b84e128c5259fecdc03d6a8d9c1af1a30088c"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/wolf/wolf",
+  "name": "Wolf",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide",
+    "skin"
+  ],
+  "identity": "A Minecraft wolf skin: a compact canine body with a blocky head, chest, four legs and a tail, plus the separate collar area laid out in the classic wolf texture. The layout keeps the face, ears, snout, back, legs and tail in their usual places so the creature reads immediately in-game.",
+  "art_direction": {
+    "composition": "Paint it as a pale, softly shaded wolf with creamy fur, cooler grey-white back fur and a darker muzzle and ear accents. Keep the forms stout and readable, with the collar region as a distinct band of darker detail rather than a new object.",
+    "palette": "Muted winter tones: off-white, soft grey, beige and a few dark charcoal notes for nose, eyes and collar markings.",
+    "details": "Use layered fur tufts and gentle block-shading to suggest thick coat and rounded musculature without making the silhouette fuzzy. The face should stay alert and friendly, with the muzzle and ears clearly separated and the legs short and sturdy.",
+    "character": "A calm, hardy wolf with a domestic, loyal feel rather than a feral one; the finish should feel hand-painted, plush and slightly weathered.",
+    "fur_treatment": "Let the coat read as dense winter fur with subtle directional strokes, brighter on the upper surfaces and darker in creases.",
+    "collar": "Keep the collar area clearly distinct as a narrow band of darker material around the neck, with no extra hardware added."
+  },
+  "preserve": [
+    "Blocky wolf silhouette with head, torso, four legs and tail in the standard wolf layout.",
+    "Distinct snout, ears and facial placement so the creature is readable from a distance.",
+    "Separate collar region around the neck, kept where the original texture places it.",
+    "No added limbs, horns, saddles, tags or other new fittings."
+  ],
+  "avoid": [
+    "Turning the wolf into a different breed or species.",
+    "Adding patterns, scars, accessories or markings not present in the original layout.",
+    "Making the coat glossy, shaggy past the sprite's shape, or overly spotted."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf": {
+      "part": "real head",
+      "direction": "The head box shows the wolf's muzzle, cheeks, forehead and ears in pale creamy fur, with darker nose and ear tips and gentle shading around the snout. By part: real head: The wolf's head, painted with creamy fur, a darker muzzle, small ears and clear facial placement; upper body: The upper torso and back, a broad pale fur mass with smooth winter shading; real head 4: The side of the head and neck, with warmer beige fur and the jaw-side contour; real head 2 + real head 3: The face details for the eyes and nose, kept small and dark for readability; body: The main body and chest, a compact pale-furred torso with soft shadowing; left front leg + left hind leg + right front leg + right hind leg: All four legs, slim and sturdy with pale fur and darker joints; real tail: The tail, short and furred, matching the coat and tapering gently.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b0cc3061cf816ed883c081ddb18fcc0a6824d2646fc2332e2ddd780b493185d6",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "200a928aa3e6a57a2b244993799441389b25fae5dcbc4db344f2da456753200f",
+      "identity": "1d39f56be5e4cd93f3ff20d7a6aa660a769ffa9d2adffea1acf9be35825d9269",
+      "art_direction": "b2c34e8dff531623b8a3bb341fa733bd1a7ef35059e54d6ad82e0394c76b5e3a",
+      "preserve": "a3e198b0bdc428fb2a6751b9188edb1ec00dba098fa1a68ac98d11d102b79228",
+      "avoid": "c9f476786ade9ec09d05b735bbcd7cbcf7729c3726d838434a0e53df9fe24bca",
+      "faces": "0bea1a3a731f858fd2a6dfb2ef1597d7381fcb7690d8c8b328274332f20b03a7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

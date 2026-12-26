@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/iron_bars",
+  "name": "Iron Bars",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A single iron bars tile made of a central vertical bar with short side connectors projecting left and right at several heights. It is a thin, open metal lattice element with transparent gaps around the bars, meant to read as a connectable barrier.",
+  "art_direction": {
+    "composition": "Keep the sprite as a narrow set of vertical and crosswise iron members, with the central shaft dominant and the side stubs breaking out only where the original connects. Paint it as a flat orthographic metal piece with crisp overlaps, small worn edges, and clear empty space between the bars.",
+    "palette": "Cool grey iron with pale highlights on exposed edges, slightly darker inner planes, and restrained shadowing in the joints. The open voids stay fully transparent.",
+    "details": "Emphasise the rolled, squared bar sections and the neat mechanical junctions where the side pieces meet the main bar. Make the silhouette read instantly as iron bars without adding extra braces, caps, or ornamental flourishes.",
+    "character": "Practical, sturdy, and lightly worn, like a utilitarian frontier barrier from a clockwork workshop.",
+    "surface_treatment": "Use subtle scratches and tiny edge gleams rather than heavy pitting, so the metal feels worked but not ornate.",
+    "readability": "Keep the transparent gaps clean and the bar edges sharply separated from the background for easy in-game legibility."
+  },
+  "preserve": [
+    "One vertical central bar running through the full sprite.",
+    "Short horizontal side connectors on both left and right, placed only where the original shows them.",
+    "Transparent gaps between the bars; no filled background.",
+    "Thin, utilitarian silhouette with no extra fittings or corners."
+  ],
+  "avoid": [
+    "Adding hinges, bolts, hooks, or latch hardware.",
+    "Turning the bars into a framed panel or cage mesh.",
+    "Making the sprite look thick, solid, or block-like.",
+    "Any decorative patterning or wood/stone elements."
+  ],
+  "faces": {
+    "minecraft:block/iron_bars": {
+      "part": "left and right connector runs",
+      "direction": "Two narrow iron sections appear as the side-spanning members, with flat grey faces, brighter worn edges, and the open space between them left transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a21f69d5d857a647648ff5b13c18f1c352c80c580546166524ac337f6304dbfb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "fb6647a48773640eeb95688414ff3f3c866f0594df6f90937721cc830375f355",
+      "art_direction": "55010c80d97293460f8ecc2df7978e66e195b03626ddd52bc9fd469630833812",
+      "preserve": "77de9df13853c09d17db6e767a6b9f6c745711a2bf0ecf4dc58e947dac45851e",
+      "avoid": "cfd8ec6bc61932aea53c25c775fa23bee3b21440773707d05d846fd2c81a0887",
+      "faces": "3c3d2f051e2f8eba3c7a8fe21e7f8dc9a38848dcd46851f0e4e87494e0848cd1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

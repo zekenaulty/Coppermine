@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/vault/vault_front_large",
+  "name": "Vault Front Large",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A large square vault front panel with a recessed central door, framed by a thick metal border and four corner fasteners. The door reads as a secure machine access face with a centered inset panel and no openings.",
+  "art_direction": {
+    "composition": "Keep the blocky square silhouette, the outer frame wrapping all four edges, and the inset inner panel centered within it. Preserve the four small round fasteners on the door face and the corner clamp details in the frame.",
+    "palette": "Cool blue-grey iron with pale alloy trim and slightly darker edge shadows, using restrained highlights and a few worn bright touches on corners and bolts.",
+    "details": "Paint the inner door as a smooth solid plate with subtle panel bevels and faint wear near the fasteners. Let the border feel heavier and more engineered than decorative, with crisp chamfers and small scuffed edges at the corners.",
+    "character": "Sturdy, sealed, and utilitarian, like a heavy vault mechanism built for a clockwork stronghold.",
+    "surface": "Use broad calm planes on the central panel and concentrate the strongest ink lines where the frame overlaps the inset door.",
+    "wear": "Add slight polish on touched edges and tiny corner chips, but keep the face clean and intact rather than battered."
+  },
+  "preserve": [
+    "Square front-facing vault shape.",
+    "Thick surrounding frame on all four sides.",
+    "Centered inset inner panel.",
+    "Four small round fasteners on the door face.",
+    "Corner clamp details and reinforced edge structure."
+  ],
+  "avoid": [
+    "Any window, grille, keyhole, handle, or opening.",
+    "Extra seams, ports, or fittings not present in the sprite.",
+    "Round or organic shaping that breaks the square mechanical silhouette."
+  ],
+  "faces": {
+    "create:block/vault/vault_front_large": {
+      "part": "outer frame and corner clamps",
+      "direction": "A heavy square metal border with pale alloy edging, darker inner channel, and reinforced corner brackets that read as a wrapped structural frame."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1029553ee9a919967c7eb5169fa9ff1269a2cdccd8e7af102fa003f5d46816f7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "60c61bdc73bfbd45d02b7ce6246f340f47b7c510f2d77c938c0ff327619056b6",
+      "art_direction": "18183c4a0f2c67cbd63be13c02b7974b5b77a6cbb35418bc2fab0a9dbe386c64",
+      "preserve": "ecd17c888edd8fe77207052b1a5b447ca2161fbc971e27f0147be2679a41b9f8",
+      "avoid": "3270cc8affeff6b9880407349b0bc1932bfdab798ca3aea2fd6704ae47a7d36d",
+      "faces": "1b1ab7985ff49a24058eb77b2ae92fc23f367f70cfe2d2ab3fc303fb6fa4102b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "asset": "coppermine:block/hydraulic_washing_chamber",
+  "name": "Hydraulic Washing Chamber",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "andesite_alloy",
+    "copper",
+    "brass",
+    "iron"
+  ],
+  "identity": "A compact hydraulic washing chamber block: a square stone-and-metal machine with a framed front opening, a plain stone shell, banded sides, and a flat capped top. The front has a centered dark wash window, while the active variant keeps the same layout but reads with brighter lower highlights and a more energized basin line.",
+  "art_direction": {
+    "composition": "Build the block as a sturdy rectangular chamber with heavy stone mass and crisp metal framing, keeping the front opening centered and the side panels plain and boxed in. Use bold edge contours, contact shadows, and a strong contrast between the warm copper frame and the cool stone body.",
+    "palette": "Cool grey stone and blue-grey alloy with warm copper/orange framing, dark teal interior voids, and small brass highlights; the active face adds brighter aqua accents near the lower wash line.",
+    "details": "The front face shows a copper-trimmed square opening with a dark teal interior and a short central horizontal bar or ledge across the middle; the active version adds brighter cyan wash glow along the lower rim and base. The shell and sides are mostly plain stone with narrow metal edging, while the top is a simple capped slab with subtle seams and no extra fittings.",
+    "character": "Solid, utilitarian, and frontier-industrial, like a wash chamber built for ore processing in a workshop yard. It should feel damp, practical, and slightly weathered, with the copper trim giving it a refined machine-made identity.",
+    "surface_treatment": "Keep the stone faces broad and quiet, with only a few chipped corners and soft tonal variation so the machine reads as carved mass rather than tiled masonry.",
+    "metal_accents": "Make the copper frame and edge bands the visual anchor, with polished wear at the front rim and duller protected corners on the side and shell textures.",
+    "active_state": "On the active face, intensify the lower basin area with a vivid aqua glow and brighter reflections, but do not change the opening shape or add new parts."
+  },
+  "preserve": [
+    "Centered square front aperture with a copper frame",
+    "Plain stone shell on the non-front faces",
+    "The same overall block silhouette on every texture",
+    "Side panels that read as machine housing, not separate moving parts",
+    "Active and inactive front textures must keep identical layout and openings"
+  ],
+  "avoid": [
+    "Extra vents, pipes, grates, handles, or hose sockets",
+    "Perspective, scene elements, text, labels, or background",
+    "Adding visible moving mechanisms on the shell faces",
+    "Changing the opening into a different shape or moving it off-center"
+  ],
+  "faces": {
+    "coppermine:block/hydraulic_washing_chamber_front": {
+      "part": "Front face of the chamber with the centered wash opening, copper frame, and dark interior basin.",
+      "direction": "Show the square opening as a framed window into the chamber, with a warm copper border, teal-black interior, and a short darker bar across the middle."
+    },
+    "coppermine:block/hydraulic_washing_chamber_front_active": {
+      "part": "Front face of the active chamber, using the same opening and frame as the idle version.",
+      "direction": "Keep the same layout as the idle front, but add a brighter aqua wash glow along the lower opening and base, with slightly livelier reflections inside."
+    },
+    "coppermine:block/hydraulic_washing_chamber_shell": {
+      "part": "The plain outer shell panel of the chamber body.",
+      "direction": "Paint a quiet square of cool stone-grey housing with subtle seams and chipped corners, leaving it mostly solid and unadorned."
+    },
+    "coppermine:block/hydraulic_washing_chamber_side": {
+      "part": "The side housing panel with a framed machine edge and a hint of internal structure near the lower band.",
+      "direction": "Show a mostly flat stone-and-metal side with the same industrial framing language as the front, but without any opening; use a narrow teal band and copper edge accents where the machine structure meets the face."
+    },
+    "coppermine:block/hydraulic_washing_chamber_side_active": {
+      "part": "The active side housing panel, matching the side layout but energized at the lower band.",
+      "direction": "Keep the same side structure and edging, then brighten the lower strip with an aqua-lit wash accent so the side feels powered without gaining new hardware."
+    },
+    "coppermine:block/hydraulic_washing_chamber_top": {
+      "part": "The top cap of the chamber.",
+      "direction": "Paint a simple capped top slab in muted stone-grey with faint panel lines and a restrained seam, leaving it solid and mechanically finished."
+    }
+  },
+  "shared": [
+    "coppermine:block/processing_band",
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/iron_block"
+  ],
+  "uncertain": [
+    "The exact function of the dark horizontal element inside the front opening is unclear; treat it as a fixed internal ledge or bar rather than a separate external part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "95d5f49addac63ee1d7260cab81b0e94d638e164b86d57fa13407df5db141bdd",
+    "suggested_materials": [
+      "copper_glow"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "cd44eb44311b3d4cc7ce476f42d5f1607dd4333d0cd7db638c5be1ef29d76c2c",
+      "identity": "87c5d10d43f6f69ab7a6dca59ebf315cb81953514d576fc075d3c4db2ff585aa",
+      "art_direction": "054c9a55d14b99437e8cee713f180bee538f386b5abe3f2350c3f2cdbf10adf1",
+      "preserve": "6d715eec2c8c6869135ddff3fc99104176a59c991f96f475e6ca588a85df3856",
+      "avoid": "9d2516908288f8215e95037f9454e24c2778d5fa55be5b35d99e66ca8fa0e563",
+      "faces": "7278daec12bdbf40cbd9830ee900d3f934c4c2efdec510d07b1ec20343666211",
+      "shared": "bf8f4ecb07ec60d705b8cad470049b91f959c209eb7acecc9077f773dec086a8",
+      "uncertain": "b50290e235c07a452295be33c7d4e7abef6b4f5c412851f3bc65f5f5099ba55a"
+    }
+  }
+}

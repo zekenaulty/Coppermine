@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/host_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A small smithing template item, a dark brown lozenge-shaped plate with a beveled rim and a few bright turquoise inlays crossing its face. It reads as a crafted metal pattern plate rather than a tool, with a compact silhouette that is slightly wider than tall.",
+  "art_direction": {
+    "composition": "Paint it as a single inventory icon with a chunky diagonal tilt, crisp edge highlights, and a simple central band of contrasting inlay. Keep the object solid and flatly lit, with the silhouette and internal patterning doing the recognisable work.",
+    "palette": "Deep umber and graphite browns with muted bronze notes, punctuated by small bright cyan-turquoise chips. Use low-saturation midtones and a few sharp light-catching edges.",
+    "details": "The face should show a worn crafted plate with a raised border, a central diagonal seam or inset strip, and a couple of bright trim-like accents embedded into the surface. Keep the corners rounded and heavy, with no text, symbol, or extra fittings.",
+    "character": "Sturdy, workshop-made, and slightly archaic, like a rare template handled often and polished at the edges.",
+    "readability": "Make the turquoise accents immediately visible against the dark body so the item stays legible at inventory size.",
+    "surface_treatment": "Use subtle scratches, softened corners, and darker recesses around the border to suggest a worked template plate."
+  },
+  "preserve": [
+    "Single compact item silhouette with a slightly tilted, lozenge-like outline.",
+    "Dark brown body with a few bright turquoise insets crossing the face.",
+    "Beveled or rimmed edge around the perimeter.",
+    "No added openings, holes, handles, or functional parts."
+  ],
+  "avoid": [
+    "Do not turn it into a book, tablet, gem, or tool head.",
+    "Do not add text, runes, sockets, straps, or any extra hardware."
+  ],
+  "faces": {
+    "minecraft:item/host_armor_trim_smithing_template": {
+      "part": "full icon face",
+      "direction": "A single dark brown plate fills the sprite, cut into a chunky tilted lozenge with a slightly lighter beveled border and a few bright turquoise inset bands crossing the center diagonally."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the body is unclear from the tiny sprite; treat it as a dark worked metal or hardened craft plate rather than wood."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "71f2b795210664b2637f9ab138b0fd3c5e534e1f4447c4030ab3083fd1c5aed1",
+    "suggested_materials": [
+      "darkened copper",
+      "hardened template alloy"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "117e975a02b3e0d512cd623017667790f2f65f7f1055d1ff62cf6c0a5a24356b",
+      "identity": "312ea859bfc71bfe4856d8c8622f71523c35f53796bd7c7e529488f5fd7bfdc6",
+      "art_direction": "4abe0c276581f8f0fe437560fb5dd53896d1b06bf074852988cc7d4b73410dd6",
+      "preserve": "6be384331251d1640d85acd00ceea0c007feac0633877ad255184f31e025cac3",
+      "avoid": "ea3d912bec7ed2101a4cf9dd260d30f21f170950675ee101e9cffcc7a8cfcdef",
+      "faces": "fd8801474baf4f345feedd14440958e45b2ecba03501ca0b562a0f2836277e1f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "aa507ac8d331efc12549fe08372b2ac351c42b5a53b67c4a0810bc2d16c1e151"
+    }
+  }
+}

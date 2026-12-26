@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/creative_motor",
+  "name": "Creative Motor",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "brass",
+    "copper",
+    "redstone"
+  ],
+  "identity": "Create creative motor: a compact square motor block with a recessed central core, a small raised cap on one side, a horizontal banded lower section, and a separate front display face. The silhouette stays boxy and machine-like, with the core opening and display area where the original places them.",
+  "art_direction": {
+    "composition": "Paint it as a layered clockwork module: a sturdy outer frame, a dark inner socket, a narrow side cap, and a segmented lower housing with clean mechanical divisions. Keep the forms planar and centered, with crisp edge hierarchy and only shallow inset depth.",
+    "palette": "Use muted mauves and plum shadows with pale alloy-grey structure, a near-black core, and restrained magenta energy accents. Let the metal read cool and engineered, with small warm highlights only where moving faces catch the light.",
+    "details": "The main face shows a square frame around a dark recessed center, while a small blocky cap sits offset toward one corner. The lower strip is divided into several flat panels, and the separate display texture is a simple dark grid or checker-like field with no extra fittings.",
+    "character": "Solid, precise, and inventive, like a calibrated workshop drive built for constant motion. It should feel polished at contact points but still practical and slightly mysterious.",
+    "finish": "Keep the contours sharp and the shading compact, with dark joints and faint wear on exposed edges.",
+    "surface": "Use broad matte planes for the housing and a darker, smoother finish for the recessed core."
+  },
+  "preserve": [
+    "Square motor body with a centered recessed opening on the main face.",
+    "Small raised cap/offset module on the upper side area.",
+    "Horizontal segmented banding across the lower portion.",
+    "Separate front display face with a dark patterned field.",
+    "No added ports, pipes, handles, or extra openings."
+  ],
+  "avoid": [
+    "Round vents or circular grilles.",
+    "Text, numbers, gauges, or decorative decals.",
+    "Overly bright glow spilling beyond the object outline."
+  ],
+  "faces": {
+    "create:block/creative_motor": {
+      "part": "main square housing and recessed center",
+      "direction": "primary face set: the frame, inner socket, and the surrounding block surfaces"
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/creative_casing",
+    "create:block/flap_display_front"
+  ],
+  "uncertain": [
+    "The exact function of the separate display face is unclear; keep it as a dark patterned panel rather than a readable indicator."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "04d9d2e8c699dc37bda6b444acd09a9c3101eb050ca54ea0058f65aee2da165d",
+    "suggested_materials": [
+      "magenta crystal"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "640d0c87e4894d4116499d2f6951bc0e0c4e69e424b7d710fc411d543f08b563",
+      "identity": "1893537376012d5a81ed441cd54d395cdd769f4c9b9d139130e8955536b8d5db",
+      "art_direction": "989c6a8a371f7e176a05f3061a76d7021739f1909a8374eecd653117242745ce",
+      "preserve": "ddbc65b50019fc0406e0704e7d96224e2dcd60790da11152be3f8e01853ff565",
+      "avoid": "7e853c86096d849e6f47fe9707e0d35bf244c98f5410acb3c2c75554dbbfc6b3",
+      "faces": "22ef9fa90cff7477c77d78a7653c9b401287a1f4487fc94756744de291b1b314",
+      "shared": "24d4dad26f08165a789c025e994cdcaef1cb60e1d72ad8ee85dd9594acd5f481",
+      "uncertain": "bd518f6f982076d2bc6c78421feb43214eaab142c2fb33480a4ead9299f9f226"
+    }
+  }
+}

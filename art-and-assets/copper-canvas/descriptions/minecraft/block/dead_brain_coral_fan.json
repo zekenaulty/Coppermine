@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dead_brain_coral_fan",
+  "name": "Dead Brain Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead brain coral fan: a small, flat coral cluster with branching lobes and thin open gaps, read as a freestanding decorative sea-organic fragment. It is upright in silhouette but drawn as a single cut-out sprite, with the coral mass filling the center and empty space breaking through the branches.",
+  "art_direction": {
+    "composition": "Build the coral as an irregular tangle of rounded, blocky fronds that fork and overlap, with a compact central stem and wider lobes spreading outward. Keep the silhouette airy and porous, with the same overall height and spread the game expects from a coral fan.",
+    "palette": "Use a desaturated dead-reef palette: pale dusty beige, greyed taupe, and muted brown with cooler shadow notes. Keep the tones chalky and sun-bleached rather than vivid, with only subtle variation across the branches.",
+    "details": "Show chunky coral fingers with soft rounded ends, small notches, and a few darker seams where branches overlap. The sprite should feel dry, brittle, and reef-weathered, with no gloss, no living polyps, and no extra base beyond the coral mass itself.",
+    "character": "Make it look like a bleached tidepool relic: delicate, organic, and slightly fragile, but still clearly a branching coral fan at a glance. Preserve the open negative spaces so the shape stays readable in-game.",
+    "lighting": "Keep the shading simple and even, with only a couple of small contact shadows under overlaps and no strong directional cast shadow.",
+    "edge_treatment": "Let the outer contour be crisp and lightly jagged, following the coral’s uneven growth without turning it into a solid blob."
+  },
+  "preserve": [
+    "Branching coral-fan silhouette with multiple open gaps.",
+    "Central cluster of lobes with uneven offshoots around it.",
+    "Single cut-out sprite with transparent empty space around and between branches."
+  ],
+  "avoid": [
+    "Bright living coral colors.",
+    "A leafy, plant-like look or obvious flower petals.",
+    "Any added base, pot, or seabed attached to the sprite."
+  ],
+  "faces": {
+    "minecraft:block/dead_brain_coral_fan": {
+      "part": "full fan sprite",
+      "direction": "A compact dead coral cluster made of rounded branching lobes and thin offshoots, with the center denser than the edges and several transparent holes between branches. Paint it as a chalky bleached coral fragment in muted beige-grey tones, with darker overlaps and no separate support or base."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c9a3eb25e6d372cc5de5a999ba772e102ca12d22f091baf182aad2cb09295b16",
+    "suggested_materials": [
+      "bleached coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "69276e1730faec896ae23480ab4fa25b06287395f502c8203e34960cc52a831c",
+      "art_direction": "93206dc3d82325a15df2a0c31e51f977cdafcfabd1491e918c50ef348a27d556",
+      "preserve": "a54882533d1915a7ae3272991a0474e30e95d43fd2f2cf3b2a0ad100cc92ea1e",
+      "avoid": "cc5fe966eb8b12271b20e510a02853c495bca54645c97d8e5fa6e0079bb1b5e2",
+      "faces": "422770048751903842cdd98db4a1aafd9a126d6caf0b471232eb2fc849fc3de8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

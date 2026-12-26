@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/empty_slot_smithing_template_netherite_upgrade",
+  "name": "Empty Slot Smithing Template Netherite Upgrade",
+  "family": "items.goods",
+  "materials": [
+    "paper"
+  ],
+  "identity": "An empty smithing template item for the netherite upgrade, shown as a flat paper-like token with a single cut-out center and a stepped lower edge. Its silhouette is a tall rounded rectangle with a notch removed from the bottom-left and a wider base bar along the lower middle.",
+  "art_direction": {
+    "composition": "Paint it as a simple ceremonial template card with a crisp outer contour, a central open window, and a slightly heavier lower band to hold the shape. Keep the form readable at inventory scale and let the cut-out remain completely empty.",
+    "palette": "Cream parchment with muted warm tan shading, a touch of grey-brown in the lower band, and restrained darker ink at the contour. The empty cut-out should stay fully transparent and visually clean.",
+    "details": "Use fine paper fibres and a few softly shaded planes to suggest a crafted template rather than a plain note. The lower step and the internal opening should be the only structural features, with no added symbols or text.",
+    "character": "Precise, utilitarian, and a little ceremonial, like a workshop pattern kept in a vault. It should feel valuable but plain, more archive token than decorative charm.",
+    "edge_treatment": "Give the outline a crisp hand-inked border with slightly darker corners and a subtle worn-paper softness at the edges.",
+    "surface": "Keep the center field mostly calm and open, with only very light tonal variation so the empty slot reads clearly."
+  },
+  "preserve": [
+    "Tall template-card silhouette with a stepped lower edge and a large empty cut-out in the lower center area.",
+    "Flat inventory-item orientation with no perspective and no added parts, holes, or markings.",
+    "The object must still read immediately as the empty smithing template for the netherite upgrade."
+  ],
+  "avoid": [
+    "Do not add icons, runes, labels, metal fittings, or extra apertures.",
+    "Do not turn the cut-out into a solid emblem or fill it with decoration."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_smithing_template_netherite_upgrade": {
+      "part": "entire item sprite",
+      "direction": "A flat cream parchment template with a large magenta-transparent cut-out occupying most of the upper body and a solid lower strip with a small left-side step; the shape is simple and symmetrical overall except for the notch, with no additional imagery."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "55116b981f4c26ddd6b240a7e2a351b975264a2f75424c8def393fca7e34a767",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "fab0ace1197b9531dd90046bc86a76a0e185fd1d93ec849c30825ecd245d8f12",
+      "identity": "e81815d9d96dbedda135b144f7360b5b193b8681e85a88266e5085be612e67e1",
+      "art_direction": "8dcc5df9d4fa2d00c6a3bca6df2cfaddb4e760fe7dfb01bf5f8eff229afeda9b",
+      "preserve": "3a6d7f84f01dc1450c9d209a1226fadb12621fb777b7ba41de9ae3df90fdaef4",
+      "avoid": "c0a03fc7878f92f8136cc56d12be026b400ac16682a72ea1f61e6dde5777dcdc",
+      "faces": "ee0647f383b1cef4f63c251eb11c14ac19d668d721623aab7f5ec19b54a4a37b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

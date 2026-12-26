@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/armadillo_scute",
+  "name": "Armadillo Scute",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single armadillo scute, shown as a small curved keratin plate with an irregular rounded diamond silhouette and one darker tucked-over edge on the right. It reads as a compact shell fragment with a lighter central facet and no openings, fittings, or extra parts.",
+  "art_direction": {
+    "composition": "Paint it as one small layered shell chip with a slightly domed front face and a darker folded edge, keeping the sprite centered with generous empty space around it. Use chunky faceted shading and a few soft internal planes so it feels like a natural shed plate rather than a polished gem.",
+    "palette": "Muted earthy pink-brown with dusty rose highlights, warm mauve midtones, and a deeper cocoa-brown shadow on the tucked edge. Keep the overall look dry, matte, and organic, with only mild sheen on the raised facet.",
+    "details": "The form should taper to a blunt point at the lower left and broaden into a thicker cap toward the upper right, with the brightest plane sitting near the left-center. Preserve the simple three-part read of light front, darker lower body, and darkest right-side fold.",
+    "character": "Small, tough, and naturalistic, like a worn shed scale from a desert creature. It should feel sturdy and slightly imperfect, with hand-painted warmth rather than metallic gloss.",
+    "edge_treatment": "Let the outline wobble subtly and break into soft angular steps, like a real irregular plate rather than a perfect icon.",
+    "surface": "Suggest a faint split or growth seam in the central mass, but keep it understated and not patterned."
+  },
+  "preserve": [
+    "Single standalone scute fragment.",
+    "Rounded diamond-like silhouette with a thicker upper-right mass and a darker right-side fold.",
+    "Light central face with darker surrounding body and no added markings, holes, or attachments."
+  ],
+  "avoid": [
+    "Do not turn it into armor, a shell cluster, or a creature part with limbs or joints.",
+    "Do not add seams, rivets, straps, or obvious texture repetition.",
+    "Do not make it glossy, crystalline, or metallic."
+  ],
+  "faces": {
+    "minecraft:item/armadillo_scute": {
+      "part": "whole item",
+      "direction": "A compact scute fragment with one broad pale-pink front facet, a darker brown lower body, and a tucked-over shadowed ridge on the right side. The sprite is an isolated small shell plate with no openings or functional hardware, and the shape should stay irregular and slightly domed. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8c44b60e321a5020a839bf514e6cbbb6ec2eca36bcc1e47361b092c23ac5c468",
+    "suggested_materials": [
+      "keratin"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "9862e2f6797b54925cbf7a28275c3231b093982c23579335761a21b44639eba0",
+      "art_direction": "b8015ead19336e7d5275d1bf11c7f0b876eb9449cc9237ceb1263565c6cdbee4",
+      "preserve": "68c2991de27b597aa8099daa05e39d11f8fb7e539fdf66a66036d799de2c8483",
+      "avoid": "175e775c6e97f1973efa949207db1f2d9fa0fc136056a44608c2420dde0615e5",
+      "faces": "1aec73b014b376ad27a2bcf27624fd2272f27c27797d02e04f62d3d68892067a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

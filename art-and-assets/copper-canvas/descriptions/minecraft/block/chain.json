@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/chain",
+  "name": "Chain",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A hanging chain made of linked iron rings, shown as a narrow vertical length with alternating links and open gaps. The block texture is split into two flat side regions for the north/south and east/west faces, while the item texture is a single dangling chain silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a compact, weighty iron chain with chunky angular links and crisp overlap shadows. Keep the form spare and readable, with the linked pieces stepping down the sprite in a clean vertical rhythm.",
+    "palette": "Cool graphite-grey iron with slightly brighter worn edges and darker inner recesses, kept neutral and subdued. Use a few silvery highlights to catch the edges of the links and small dark seams where they overlap.",
+    "details": "Each linked section should read as a separate metal loop, with alternating orientation to suggest the chain twisting as it hangs. The openings between links must stay clear and transparent, with no extra fittings or hooks.",
+    "character": "Sturdy, utilitarian, and slightly heavy-looking, like a forged workshop chain in a clockwork world. It should feel precise rather than decorative.",
+    "metal_finish": "Use hammered planes, fine scratches, and tiny edge gleams to give the links a worked-metal feel.",
+    "silhouette": "Keep the chain slim and vertical, with the item icon tapering into a simple hanging strand."
+  },
+  "preserve": [
+    "A single chain object with transparent gaps between links.",
+    "The block texture’s two side regions: one for north/south and one for east/west.",
+    "The item texture’s narrow vertical hanging chain silhouette.",
+    "No added fasteners, handles, or attachments."
+  ],
+  "avoid": [
+    "Do not make the chain look like rope, beads, or a solid bar.",
+    "Do not fill the openings between links or add extra ornament.",
+    "Do not suggest a separate hook, clasp, or ring mount."
+  ],
+  "faces": {
+    "minecraft:block/chain": {
+      "part": "north/south link strip",
+      "direction": "A vertical run of iron chain links arranged in a narrow column, with alternating loop segments, dark overlap gaps, and bright worn edges where the metal turns toward the viewer."
+    },
+    "minecraft:item/chain": {
+      "part": "inventory icon chain",
+      "direction": "A single slender hanging chain rendered as a vertical strand of dark iron links, with small highlights on the outer edges and clear gaps between the segments."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b0e7812165516f2ff7fc051e9167296780171e192d1c77c1cc0ba02bf3d57dc9",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "d3e07da74e238b9c62225316ac063241aec93319980c19f3da418256f6bcd670",
+      "art_direction": "11d36b407eedcc16ce937d062a11e0ce3c8ee14ac9dff64bfa0db00a15e58ce2",
+      "preserve": "aab4554d23e9bc4189183a56eece0171053484887a5a646163cee2077054e861",
+      "avoid": "57c341e53217d46b4b18feceb71fe80cab977a83bb18b89ad8295d2217a90400",
+      "faces": "eb1af0e5ccc2573b061b2384359a9947890682bc0c21294e6c3f41c5d61e2c90",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

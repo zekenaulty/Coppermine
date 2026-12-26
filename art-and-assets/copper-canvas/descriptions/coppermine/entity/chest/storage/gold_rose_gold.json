@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:entity/chest/storage/gold_rose_gold",
+  "name": "Gold Rose Gold",
+  "family": "architecture.models",
+  "materials": [
+    "gold",
+    "copper"
+  ],
+  "identity": "A double-wide storage chest with a gold-to-rose-gold coppermine finish, shown as a closed chest with its lid above a lower body and a small centered lock plate on the front. The silhouette must read as a classic chest with a hinged lid and a separate base, with no added openings or fittings.",
+  "art_direction": {
+    "composition": "Paint the chest as a boxed, mechanical container with coppery panels, rose-gold highlights, and darker structural seams. Keep the lid, lock, and base clearly separated, with the lock centered on the front and the lid visually spanning the full top half.",
+    "palette": "Warm salmon copper, dusty rose, and pale peach highlights, with deeper brown-red shadowing in seams and under overlaps. Use small bright metallic touches on the lock and edge wear, but keep the whole piece rich and compact rather than glossy.",
+    "details": "The lid should feel slightly broader and lighter than the base, with clear front edging and a central seam where the two halves meet. The lock is a small vertical metal plate with a stronger reddish tone and brighter highlights, acting as the only focal fitting.",
+    "character": "A finely worked frontier chest that feels warm, valuable, and a little weathered, like copper polished by repeated use. It should read as sturdy storage rather than ornate treasure, with crisp hand-painted metal edges and restrained wear.",
+    "wear": "Place the brightest rub marks on corners, straps, and the lock plate, while keeping protected recesses darker and muted.",
+    "construction": "Use clean rectangular panels and narrow seam lines so the lid and base read as separate mechanical boxes rather than one monolithic block."
+  },
+  "preserve": [
+    "Closed chest form with a hinged lid over a separate lower body.",
+    "Centered front lock plate in the original position.",
+    "Double-wide storage chest silhouette and proportions.",
+    "No new openings, handles, clasps, or side fittings."
+  ],
+  "avoid": [
+    "Do not add windows, vents, or extra latches.",
+    "Do not turn it into a barrel, crate, or bag.",
+    "Do not place decorative motifs or text across the whole chest."
+  ],
+  "faces": {
+    "coppermine:entity/chest/storage/gold_rose_gold": {
+      "part": "lid",
+      "direction": "A broad copper lid section with a dark rose-brown body, pale peach edge highlights, and a central seam pattern that suggests joined panels and a hinged top. The sprite shows the lid’s front edge and top surfaces only, with no openings or extra fittings. By part: lid: The lid is the chest’s hinged top shell, painted as warm copper panels with rose-gold highlights and dark seam shadows. It should feel slightly raised and mechanically fitted, while staying closed; lock: The lock is the small central front latch plate, finished in a darker red-metal tone with brighter worn edges. It should read as the chest’s only active fitting; bottom: The bottom is the chest’s main storage body, a sturdy copper base with darker recesses and lighter corner wear. It should feel heavier and more grounded than the lid."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5dd951e87057ea901317cffbc654671445d1652be36558bd5244d4775befb4c6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "ce3c7fe53f8ce5a9de11a0c8a7cecc39a27d88fd447c072d6413db182e3b8857",
+      "materials": "1e0b6994cb7457042d160f5cccb22df045288cd0ef9e1e3c2965f46c5ceb7c11",
+      "identity": "3e28d73133a229211f3a3b00aaca5267241de0a784235cc26f06a6d3ade13e3a",
+      "art_direction": "f5ccd45e1a8c52b17ca13cc6500376383e83a0ac823848e3b8398db25282cac4",
+      "preserve": "0e01d3420eb0e9291abfb34f4f05ae11e57337ac11ae8bb09f4b1f42533b3709",
+      "avoid": "9deb325796c1e0c26d522ef7ebe2b1e4630deeed1f4966407423db91365e15a3",
+      "faces": "324fd6237d6315ed9243b384d3d9f2e3996c378a5ee0b9e984e5744a271946a7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

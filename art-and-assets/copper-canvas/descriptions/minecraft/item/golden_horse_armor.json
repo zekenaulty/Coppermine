@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/golden_horse_armor",
+  "name": "Golden Horse Armor",
+  "family": "items.wearables",
+  "materials": [
+    "gold",
+    "leather"
+  ],
+  "identity": "A front-facing golden horse armor icon: a broad chest-and-neck plate with a central dark opening under a raised collar, flanked by two lower golden side panels and a small upper right extension. The silhouette is compact and saddle-like, with transparent background around it and no extra fittings beyond the armor shape.",
+  "art_direction": {
+    "composition": "Paint it as a single ornate horse-armor piece with a heavy gold shell and a dark inset center, keeping the blocky stepped outline and the uneven upper-right rise. Use bold faceted highlights on the gold and a deep recessed core to read as protective tack rather than jewelry.",
+    "palette": "Rich yellow gold with amber shadowing, small orange-brown accents, and a deep wine-dark inner opening.",
+    "details": "Keep the left and right lower gold masses distinct from the central dark panel, and let the upper collar step up asymmetrically on the right. The gold should feel polished on raised edges and slightly worn in the recesses, with no added gems or straps.",
+    "character": "Regal, sturdy, and ceremonial, like a prized harness piece forged for a noble mount.",
+    "lighting": "Use bright metallic highlights on the upper edges and a single strong shadow shape under the central overhang.",
+    "material_feel": "The dark inner area should read like leather padding or a shadowed backing, while the outer shell remains solid gold."
+  },
+  "preserve": [
+    "It is horse armor, not a helmet or chestplate.",
+    "The icon has a transparent background and a compact, asymmetrical horse-armor silhouette.",
+    "A dark central recessed area sits beneath the top collar, with golden sections around it.",
+    "The upper-right portion rises higher than the left, matching the original stepped outline."
+  ],
+  "avoid": [
+    "Do not add buckles, rivets, studs, or straps that are not visible in the sprite.",
+    "Do not turn the center into a hole with visible scenery; it should stay a dark inset area only.",
+    "Do not make the piece symmetrical or circular."
+  ],
+  "faces": {
+    "minecraft:item/golden_horse_armor": {
+      "part": "entire inventory icon",
+      "direction": "A blocky gold horse armor silhouette with a dark rectangular inner recess near the center-left, a lower left golden plate, a lower right golden plate, and a stepped upper collar that rises higher on the right. The gold is faceted and bright, with the opening/inset reading as dark leather or shadow rather than a cutout."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7c1823572a971a7f3c805c07dac225f14a1bb7d39d4a459dba8deb5395a78286",
+    "suggested_materials": [
+      "dark leather padding"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "79e0d6ba3b5de35656b725ba0fc1373ad46fa86eb571a4345a0fba7668566d32",
+      "identity": "e72a19acb724a1200fc26ca95d2aeb38987dece9f943ebc9f90cb7667b13e81d",
+      "art_direction": "c0dff82fa36a2386dd2f7343f0ad88d9df650390af497ac69c0a23506b08a2d9",
+      "preserve": "e96043966f91d52dcc8ca8c3affdce3f0c7a4c6a8b7e70b8d55eedfa22da2425",
+      "avoid": "a6193fcf30410b7f9f6874e9f9e7aa2de2f4c7fda2217c813dabd89c8e8a34ea",
+      "faces": "f61d1fb901391384030cd3798f009460f320bdd3111e59f19b3322a63a8107e4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

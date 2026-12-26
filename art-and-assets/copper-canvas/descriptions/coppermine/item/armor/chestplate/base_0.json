@@ -1,0 +1,65 @@
+{
+  "asset": "coppermine:item/armor/chestplate/base_0",
+  "name": "Base 0",
+  "family": "items.wearables",
+  "materials": [
+    "leather",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A front-facing chestplate armour item with a broad shoulder span, a central neck notch at the top, and a tapered waist ending in a small lower point.",
+  "art_direction": {
+    "composition": "Keep the icon compact and symmetrical, with the upper shoulders jutting wide and the body narrowing cleanly toward the bottom point. Build the surface from layered armor plates and straps rather than a single slab, so the silhouette reads as fitted protective gear.",
+    "palette": "Use warm brown leather as the main body, with cool dark metal at the side panels and fastening areas, and coppery highlights on raised edges or trim. Let the colours sit in muted midtones with a few brighter worn accents so the piece feels worked and practical.",
+    "details": "The visible shape is a chest harness or cuirass: broad top corners, a short dark throat opening/notch, and a tapered lower section that suggests overlapping front plates. Keep the left-right structure balanced and the major seams and panel breaks where the sprite shows them, with only small highlight breaks on the metal overlay.",
+    "character": "Make it feel frontier-made and sturdy, with worn leather and utilitarian metal rather than polished ceremony. The mood should be dependable, handmade protection with a little warmth from the copper accents.",
+    "shading": "Use strong overlap shadows under the shoulder band and along the inner torso panels, but keep the overall illumination even and icon-clear.",
+    "surface": "Give the leather a softly grained, hand-cut look and the metal a hammered, slightly angular finish with crisp edges."
+  },
+  "preserve": [
+    "Front-facing chestplate silhouette with broad shoulders and a narrower lower body.",
+    "Central top neck opening/notch and the overall symmetrical armor layout.",
+    "Two separate textures: the main chestplate body and a sparse metal overlay accent texture.",
+    "No added straps, buckles, or openings beyond those already implied by the sprite."
+  ],
+  "avoid": [
+    "Do not turn it into a shirt, vest, or sleeveless garment silhouette.",
+    "Do not add extra emblems, seams, rivets, or decorative hardware that would change the original read.",
+    "Do not place any feature in a texture region that the sprite leaves empty."
+  ],
+  "faces": {
+    "coppermine:item/armor/chestplate/base_0": {
+      "part": "The full chestplate body: broad shoulder caps, the dark central neck opening at the top, side torso panels, and the tapered lower front plate.",
+      "direction": "Paint the leather and base armor as a front-on wearable form, with the dark opening at the collar, broader top corners, and the narrower bottom point clearly separated from the side panels."
+    },
+    "coppermine:item/armor/chestplate/base_0_metal": {
+      "part": "The tiny metal accent inset shown as a small bright mark near the upper center of the atlas.",
+      "direction": "Treat this as a small metal trim detail or fastening highlight, kept isolated and bright against empty space rather than expanded into a larger plate."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact subdivision of the lower center panel is slightly ambiguous from the tiny sprite, so keep the bottom taper simple and readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6ef9de8e25706b3af3a391b02d50152d8caa086fced01bc3d803dce0a35cfa39",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "9e02f88c7f70b5634715e914eb17c48a5c5f8502814260b1f60b54ac9197c138",
+      "identity": "be5f25b54aae011a3ddf14f2191db3f6ba6c509e24a56161ba72af393452864f",
+      "art_direction": "681bc9d36e018c7a4a6d3a787d5f87355069ae3f98bdc417446dc1a89a3c9761",
+      "preserve": "a0fdd5514cbb3bef8e8a69025eee7c3a28d6ef980c2c3b44cfafc330db118ebb",
+      "avoid": "da4e837330db6ee601445ced92bbad85015562f3bd153ad75e3778e6c36ccb3f",
+      "faces": "52fd3e328da0b49ecbb6bb2ea96044b4050e3da6fe91f456bbd6ef32a877cc7c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2785c14855a34df589d1635d98b4fa8b157e5a2d8e23d31320bdb957d634dfdc"
+    }
+  }
+}

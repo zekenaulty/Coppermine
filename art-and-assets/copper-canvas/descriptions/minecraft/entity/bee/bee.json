@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:entity/bee/bee",
+  "name": "Bee",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "leather",
+    "skin",
+    "organic",
+    "bone"
+  ],
+  "identity": "A blocky bee creature skin with a rounded yellow-and-brown striped body, two short dark antennae on top, three pairs of tiny legs below, a pointed dark stinger at the rear, and two translucent wings set behind the body.",
+  "art_direction": {
+    "composition": "Paint the bee as a compact, side-on voxel animal with clear top, front, back, and underside surfaces, keeping the chunky silhouette and the exact placement of antennae, legs, wings, and stinger. Use broad body masses with crisp stripe breaks and lighter wing shapes that read cleanly against empty space.",
+    "palette": "Warm honey yellow and pale gold dominate the body, cut by deep brown bands and dark chocolate joints, with creamy wing whites and near-black accents on the antennae and stinger.",
+    "details": "The body should feel plush and toy-like rather than glossy, with gentle shading across the rounded surfaces and hard stripe edges that wrap cleanly around the model. Wings are thin, pale, and slightly mottled, while the legs and antennae stay spare and dark for sharp readability.",
+    "character": "Friendly and industrious, with a bright hive-coloured shell and a small, tidy profile that suggests movement even at rest.",
+    "readability": "Keep the stripe rhythm and the wing placement obvious at a glance, with the rear stinger and top antennae remaining easy to spot.",
+    "surface_handling": "Let the yellow fields have soft painted variation, but keep the dark bands crisp and geometric, matching a clockwork-world creature without adding mechanical parts."
+  },
+  "preserve": [
+    "Compact bee silhouette with a rounded body",
+    "Two short antennae on the top of the head",
+    "Three pairs of legs under the body",
+    "A pointed stinger at the rear",
+    "Two wings positioned behind the body",
+    "The yellow-and-brown banded bee pattern"
+  ],
+  "avoid": [
+    "Adding extra limbs, eyes, or markings not present on the original",
+    "Turning the wings into opaque armor plates or hard shell parts",
+    "Changing the bee into a mechanical insect"
+  ],
+  "faces": {
+    "minecraft:entity/bee/bee": {
+      "part": "body",
+      "direction": "All body faces show a rounded yellow bee torso with alternating golden-yellow and dark brown bands, plus soft shading that wraps around the volume and keeps the underside and back readable. By part: body: The main torso is a rounded bee abdomen and chest together, painted in broad honey-yellow panels with dark brown stripes and soft form shading; left antenna: A short upright antenna on the left side of the head, thin and dark like a simple feeler; front legs: The front leg pair, tiny dark supports tucked under the front underside of the bee; right antenna: A matching upright antenna on the right side of the head, kept equally slim and dark; middle legs: The middle leg pair, painted as short jointed dark limbs beneath the center of the body; back legs: The rear leg pair, slightly back-set and still slender, used to finish the bee's low hovering stance; stinger: A small pointed rear stinger, dark and sharp against the warm body; left wing + right wing: The wing pair, pale and translucent with a soft creamy finish and faint warm edging, positioned behind the body as delicate flight surfaces."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "539b3695a9c6e879b7e362ef58c638ff5a2b3f1bd5eac5ec749c9ed7c660c490",
+    "suggested_materials": [
+      "honeycomb"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "192fd936b2d7c87c3f58736e9c0a65e45897f2b75462736da660c4823290c3e5",
+      "identity": "6d65b5844dea9aaa82ac5905fab8bea88ea75c110a9ec9282044e435f01dbfa8",
+      "art_direction": "0bc5e8021a310f7f5561ca3637f22dc1047f138b0aae628140f1c5479d6b1652",
+      "preserve": "27469fd759eb39da38cb6a21a9e8b3897b6251115b994612fe0f1b5f208415c5",
+      "avoid": "107d662596824850db4f9819b67a3effd3b63d111975025b5c0596b6924fec29",
+      "faces": "3770c4ad6046660b3f691cfa47b114a4939e3846e61a45407076324399673f66",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

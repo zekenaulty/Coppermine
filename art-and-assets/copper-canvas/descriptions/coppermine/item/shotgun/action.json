@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/shotgun/action",
+  "name": "Action",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "leather",
+    "organic"
+  ],
+  "identity": "A tiny held-action sprite for a shotgun, shown as a small angled hand-and-gun silhouette with a dark grip and a short pale-beige forearm/hand segment. It sits alone on transparency and has no extra attachments, markings, or muzzle detail beyond the compact shape.",
+  "art_direction": {
+    "composition": "Paint the object as a small diagonal icon with a dark compact body at lower left and a short flesh-toned hand or forearm segment rising up to the right. Keep the silhouette very tight and simple, with only a few blocky planes and no background elements.",
+    "palette": "Muted graphite, deep charcoal, warm beige skin tones, and a single soft olive-grey accent if needed for the weapon body. Keep contrast sharp but restrained, with one small bright edge on the upper arm/hand segment.",
+    "details": "Use crisp comic-like contour on the outer edges and one or two tiny shadow facets to separate the hand from the darker grip. The sprite should read instantly at inventory scale, with most of the canvas left empty transparency.",
+    "character": "Compact, practical, and slightly mechanical, like a quick action pose for a frontier firearm. Make it feel utilitarian rather than decorative.",
+    "silhouette": "Preserve the exact small diagonal arrangement: dark block below-left, lighter segment above-right, with no added bulk.",
+    "readability": "Keep the icon readable against any background by using a clear edge contrast between the dark lower portion and pale upper portion."
+  },
+  "preserve": [
+    "Small diagonal action-icon silhouette.",
+    "Dark compact lower grip/body with a short lighter upper hand/arm segment.",
+    "Single isolated sprite on transparent background.",
+    "No added functional parts, text, or scenery."
+  ],
+  "avoid": [
+    "A full shotgun illustration or full-body weapon view.",
+    "Extra barrels, sights, triggers, shells, smoke, or muzzle flash.",
+    "Any background, frame, or decorative insignia."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/action": {
+      "part": "The entire inventory icon, including the compact dark lower weapon-hand mass and the short light upper segment.",
+      "direction": "Front-on item sprite with a tiny diagonal action pose; paint the dark body/grip as the dominant lower-left mass and the pale segment as the raised upper-right hand or forearm, with only minimal shaded facets."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lighter upper segment represents a gloved hand, bare hand, or forearm is ambiguous at this scale."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f3df055d8f4a689b231b2987dc3d111b86b588a9019ea1da4c044826ed15bf56",
+    "suggested_materials": [
+      "skin"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "c2d13c5db01eb451a7b84462bce697047a09576c32f7a84f2d26fe27e58d35ae",
+      "identity": "bdc02abe7354e4b5cee3b53f8361008abab1b4d7e0466e1ac99644363f4ca9e9",
+      "art_direction": "7ad12c20b5ca96657ef6b370b7edeee150a15b676baef415cccb2c985cfc85ee",
+      "preserve": "dc24f4bfc8bc47ef24be2ff99bc2e64a24c7ac3eca1d4005019c141f8c72ba3a",
+      "avoid": "46413de9d9d48cfd328ff77f604923e8b598766bf2d5c89eca3b50825ba282c5",
+      "faces": "fc98369f7170a65e459ecda04cabb6b27739695b3cda94a13d505cbf587fff25",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8379f4c8166dbc9dc2e977cc446eaf5aeb6abc425d531fa2eeed657e39b5f2d6"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "asset": "coppermine:item/flintlock_magazine",
+  "name": "Clockwork Magazine",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A compact clockwork magazine for a flintlock mechanism, shown as a small blocky metal cartridge with a squared body and a short central lower peg. Its silhouette is a near-rectangular canister with a darker lower extension and a lighter capped top.",
+  "art_direction": {
+    "composition": "Build it as a compact hammered metal housing with a pale top cap, dark side walls, and a narrow lower lug centered beneath the body. Keep the form simple and mechanical, with only the existing seams, inset face, and protruding peg implied by the sprite.",
+    "palette": "Use cool graphite and slate-dark shadows for the body, pale grey alloy for the top, and a restrained brass-gold accent for the inner vertical strip and lower highlight. Keep the lighting even and slightly luminous, with small warm reflections and no strong environmental cast.",
+    "details": "The front reads as a dark framed face with a pale upper band, a deep blue-black central recess, and a warm brass-colored vertical element on the right. The lower edge has a short centered tab projecting down, while the corners stay hard and slightly beveled.",
+    "character": "It should feel like a precise frontier machine part: sturdy, utilitarian, and a little worn at the edges from repeated handling. The finish is clean but not shiny, with crisp engineering forms rather than decorative ornament.",
+    "material_separation": "Keep the pale cap, dark body, and brass insert clearly distinct as separate fitted pieces rather than a single painted shell.",
+    "wear": "Add slight polishing on touched edges and tiny scuffs on the darker shell, but keep the object compact and intact."
+  },
+  "preserve": [
+    "Compact rectangular magazine body",
+    "Pale top cap",
+    "Dark central face/recess",
+    "Vertical brass-toned strip on the right side of the face",
+    "Short centered lower peg/tab",
+    "Hard-edged mechanical silhouette"
+  ],
+  "avoid": [
+    "Extra ports, buttons, vents, or markings",
+    "Round bottle-like shaping",
+    "Any strap, hinge, or handle",
+    "Glowing elements or fire",
+    "Decorative text or insignia"
+  ],
+  "faces": {
+    "coppermine:item/flintlock_magazine": {
+      "part": "entire sprite",
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: a compact box magazine for the mod's flintlock, as the sprite shows it, a squared dark-steel canister with a brass band, a lighter capped top and a short darker peg below, front-on and flat",
+      "alone": true,
+      "individual": true,
+      "avoid": [
+        "A gear, cog, disc or round mechanism: it is a squared box magazine"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the dark central recess is ambiguous; preserve it as a visible inset rather than inventing a new opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a746f6389dd31eb5e3951802ad8a4aba5f151f241c8d521a04c282cece6c9ebb",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "9348ce7e9ba6e546c5db74fdb8070af7379ca3c6793570d5043519c3aff7ead7",
+      "identity": "392910168eaa02c53a30b8f1a469e90e6ccd1b6a0bc483b9e8d9ed45f9faa327",
+      "art_direction": "1930148a3ec24293e2b1edbfa33735cb7b50855d88972070f85a8097efef1ac0",
+      "preserve": "07df4e800fe4e10ca343ce5f9e6ac8cbbcb839b92bfce583e2c022f78866a8ac",
+      "avoid": "40e84712632f7e5e5e7e765ba92d39a591f8dc033e1e81431d319d0b0c6e6fba",
+      "faces": "1fb63ef2d387c22a136b04af1a2ab397921fe52d34aa8c65a18681dbe4734120",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c6c8a3322afeaf096397e2b22cbf69711ed5060299a71893b3d1b23c5be9bd4a"
+    }
+  }
+}

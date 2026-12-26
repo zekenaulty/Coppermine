@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/cooked_beef",
+  "name": "Steak",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A cooked steak or beef cut, shown as a compact irregular slab with one thicker end at the upper right and a smaller tapered end at the lower left. It reads as a single edible item with no bone, packaging, or garnish.",
+  "art_direction": {
+    "composition": "Paint it as a hand-cut cooked meat icon, with chunky faceted edges and a slightly uneven silhouette that keeps the same broad diagonal mass. The surface should feel dense and tender, with layered cooked planes rather than a flat cartoon oval.",
+    "palette": "Deep browned umber, warm mahogany, and darker roast shadows, with a few muted reddish-brown midtones and small lighter cooked highlights. Keep the overall look appetising but plain, with no glaze or sauce.",
+    "details": "Show a browned cooked exterior with subtle seared patches and a few softer pink-brown notes in the body, all contained within the irregular meat shape. The sprite should stay transparent around the cut-out silhouette, with only the steak itself filled.",
+    "character": "Hearty, rustic, and simply cooked, like a well-seared ration from a frontier kitchen.",
+    "shading": "Use two or three bold shadow shapes to define the underside and the thicker upper-right mass, with lighter facets on the top-facing surfaces.",
+    "finish": "Keep the meat matte and slightly fibrous, avoiding wet shine; the rendering should feel like a clean inventory icon rather than a realistic food photo."
+  },
+  "preserve": [
+    "Single cooked beef/steak item silhouette.",
+    "Thicker rounded mass toward the upper right and a smaller tapered lower-left end.",
+    "Irregular, chunky outline with no extra objects or garnish."
+  ],
+  "avoid": [
+    "Bone, handle, plate, wrapper, herbs, sauce, or steam.",
+    "Any added markings that imply slicing, skewering, or packaging."
+  ],
+  "faces": {
+    "minecraft:item/cooked_beef": {
+      "part": "inventory icon body",
+      "direction": "An irregular cooked meat slab in diagonal view, with a broad upper-right bulk, a central stepped ridge, and a smaller lower-left taper; the sprite shows browned roast surfaces with darker underside shadow and no bone or garnish."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a403e13fd742cdda7d3809f879d8bca4b2b0e53caa57978bc2149d15908d1e56",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "829c68381b5a2aea62e8ddbb2d5ecd4f818371bde2a53fba54010978d67d9a62",
+      "art_direction": "1b6849027b258f2d670268b0c2068a28db417faed21a151fd1765a8c227bc36e",
+      "preserve": "93d723ae4329f881ae69de5717138173341baf1433f2853a474d42d63b6586bb",
+      "avoid": "143b94866215c1353e73c1307fd3944f4c1979ecf68c359e5bb2d5be741d26ec",
+      "faces": "1e39493636d34604f9ddf01a3a3ebe15359a578229ff2ec33a2b2c03e1df355d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

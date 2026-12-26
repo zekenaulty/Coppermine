@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/cooked_salmon",
+  "name": "Cooked Salmon",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A cooked salmon as a single inventory food icon, shown diagonally with the head to the upper right and the tail to the lower left. It keeps the fish silhouette, with a small head, tapered body, forked tail, and no separate props or container.",
+  "art_direction": {
+    "composition": "Paint it as a compact cooked fish with a simple diagonal read, broad body mass and a slightly raised head. Keep the silhouette crisp and recognisable, with the tail and head clearly separated by shape rather than extra detail.",
+    "palette": "Warm roasted salmon orange with deeper red-brown along the back and belly shadows, plus a muted green-grey tail and small dark accents near the fins. Use soft buttery highlights on the upper flesh and keep the overall look appetising but plain.",
+    "details": "Show the fish as cooked and lightly browned, with a glossy, heated surface rather than raw flesh. Keep the tail fin angular and darker, and preserve the simple pixel-art outline with no bones, plate, garnish, or steam.",
+    "character": "Rustic and appetising, like a straightforward cooked catch from a clockwork fishing village. The mood is practical and hand-prepared rather than luxurious.",
+    "shape": "Preserve the diagonal pose, rounded body, pointed head, and small tail fin exactly as the recognisable cues.",
+    "surface": "Use gentle roasted shading and a few darker toasted patches to suggest cooking without adding texture noise."
+  },
+  "preserve": [
+    "Single fish silhouette only.",
+    "Head at the upper right, tail at the lower left.",
+    "Dark tail fin shape and compact cooked body proportions."
+  ],
+  "avoid": [
+    "Plates, herbs, lemon, smoke, bones, or cut fillet anatomy.",
+    "Overly realistic scales or large reflective highlights.",
+    "Changing the orientation or splitting the fish into separate pieces."
+  ],
+  "faces": {
+    "minecraft:item/cooked_salmon": {
+      "part": "whole inventory icon",
+      "direction": "A diagonal cooked salmon body with a small pale head at the upper right, a tapered midsection, a darker green-grey tail at the lower left, and simple fin shapes along the edges. The sprite shows no opening or glass, only the fish itself with cooked flesh tones and a few darker toasted accents."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6a2e1f43cd052928e0e027c3dba7db28a3a3f2e86dd20c5151be88a71da2d0fe",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "db1dd601e65490b76f67892d85857bb88c06b26c728aadfbfe770a4bb321a260",
+      "art_direction": "a8ea7d9ee602279ac7bd43c373a66a202161d36274699dae7698ba9d72612b7a",
+      "preserve": "38ae947ea9730429337cffa63d066505ecfb77d25dcdff0e8e9abe93bea6f4e7",
+      "avoid": "35704535edfc6ecd0a899667183f51c3bdfd2e979cedfcb0d4ac8db07f1eca93",
+      "faces": "179e79e6758af472016e5e829b05e8cf6fc4fce95f3299f4fdeffe024d9922f8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

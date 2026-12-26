@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/smart_pipe_3",
+  "name": "Smart Pipe 3",
+  "family": "machinery.create",
+  "materials": [
+    "stained_timber",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square pipe module with a single centered inset panel, read as a simple smart pipe block for Create. Its silhouette is just a flat square plate with a smaller square face set in from all sides.",
+  "art_direction": {
+    "composition": "Keep the form ultra-minimal: one centered square inset with a narrow border of frame around it, all aligned straight-on and perfectly orthographic. The whole sprite should read as a tidy mechanical insert rather than a complex assembly.",
+    "palette": "Deep brown body with a slightly warmer, darker inset center and a restrained pale-grey mechanical rim if needed for clarity. Use muted workshop tones, with the center a touch richer so the inset reads cleanly against the frame.",
+    "details": "Paint the inset as a flat, uniform panel with very subtle tonal variation and softly broken contour edges where the frame overlaps it. The outer margin should stay narrow and even, preserving the blocky, socket-like look without adding any visible ports, vents, or markings.",
+    "character": "Quiet, utilitarian, and finely made, like a small machined fitting nested inside a timber-cased module. It should feel dependable and compact, with only enough contrast to make the central square legible.",
+    "surface_handling": "Keep shadows to two small contact shapes at the inner border so the panel feels recessed without becoming three-dimensional.",
+    "readability": "Preserve the strong square-on-square silhouette and the generous empty margin around the center to maintain instant in-game recognition."
+  },
+  "preserve": [
+    "A single centered square inset region inside a square outer boundary.",
+    "Flat orthographic layout with the inset staying centered and evenly spaced from all sides.",
+    "No extra holes, pipes, handles, labels, or asymmetric fittings."
+  ],
+  "avoid": [
+    "Visible openings or sockets beyond the single inset square.",
+    "Any diagonal perspective, depth blur, or background.",
+    "Decorative motifs, bolts, or complex paneling that would break the minimal industrial read."
+  ],
+  "faces": {
+    "create:block/smart_pipe_3": {
+      "part": "centered inset panel",
+      "direction": "A plain square field with a smaller recessed-looking square centered inside it, framed by an even border on all sides; the whole sprite reads as one simple mechanical plate with no visible opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d75529aa45299dded1a8fe36d3b8b9eef356b848d0900e84baea03115799ae56",
+    "suggested_materials": [
+      "dark_oak"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "960811298ee47705ea002ad27ab867cad124bde4a70c2817894a54aec5a024b1",
+      "identity": "486576f4eb59f0588f482197978fae1e3acaad641962912b567b737d890ea55a",
+      "art_direction": "3cf70f24645c09a803b46bc7092a77d85520c3829a512e085453670eb87a059a",
+      "preserve": "0252aeb2436a5bf56c4f4e449831faf0834753126bee2a64fe7574b702f79285",
+      "avoid": "8d0ec90fb0b89a365391099eed204d45a5bc2fd29403dfa89b08b09c443b95ee",
+      "faces": "a37581efd2d99aaba4de7fb78ec54d7c8d39877f5694b44dc5fc39a2d9b3c4d6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

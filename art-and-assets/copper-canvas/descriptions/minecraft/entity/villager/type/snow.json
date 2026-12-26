@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/villager/type/snow",
+  "name": "Snow",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "A snowy-biome villager's clothing layer, drawn over the base villager: a fur-trimmed hood-cap, a warm wool coat and a fur-lined robe.",
+  "art_direction": {
+    "composition": "Paint it as a cold, cloth-heavy villager outfit with simplified winter geometry and crisp edge shading. Keep the hooded hat, folded arms, tucked hands and two-leg shape exactly in place, but give the garments a Copper & Canvas blend of soft felt, muted seams and subtle angular folds.",
+    "palette": "Pale snow-cream cloth, cool grey-blue shadows, and a little dark brown at the hat band and sleeves; the skin tones stay subdued and slightly cool. Use a restrained, wintry contrast with soft off-whites, frosted teal-grey midtones, and small darker accents for the trim and overlaps.",
+    "details": "The hat is a short winter hood/cap with a darker band and light crown, the torso is wrapped in a loose pale robe, and the arms cross in front with the hands gathered low at the center. Legs are shown as a paired lower shape with the robe draping over them, and the layer should leave the rest of the body area empty.",
+    "character": "Quiet, bundled, and practical, with the feel of a village worker dressed for cold weather. The shapes should look hand-painted and sturdy rather than fluffy, with modest folds and a calm, reserved silhouette.",
+    "shading": "Use two or three bold shadow masses under the hood brim, beneath the folded arms, and along the robe hem; keep the illumination even and avoid bright snow sparkle.",
+    "edges": "Let darker ink lines collect where cloth overlaps skin and where sleeves cross the body, then taper them into softer broken strokes within the fabric."
+  },
+  "preserve": [
+    "Front-on villager overlay proportions and the exact placement of hat, torso, folded arms, folded hands, and legs.",
+    "The layer remains a clothing overlay only; no extra body parts, tools, badges, or openings are added.",
+    "The lower robe still reads as a continuous winter garment over the legs, with the crossed-arm pose clearly preserved."
+  ],
+  "avoid": [
+    "Do not add a visible face covering, hood opening, or new decorative markings.",
+    "Do not change the arm pose into hanging arms or separate the legs from the robe shape."
+  ],
+  "faces": {
+    "minecraft:entity/villager/type/snow": {
+      "part": "hood-cap, coat and robe",
+      "direction": "A cream fur hood-cap with a teal wool band; a teal-blue wool coat over the body and folded arms with pale cream fur trim at the collar and cuffs; and a long cream fur-lined robe over the legs with a few teal patches and dark brown boots at the hem. Only where the guide shows clothing."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very compact and partly ambiguous in the folded lower garment, so the exact seam placement of the robe hem is approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "07080113069a54c01d66615736236eaaaf519a35d87274e3e7afe5602d5f6c13",
+    "suggested_materials": [
+      "fur"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "ec30de1b3ebcfb5fcbc0b6086135df065dcde65029ece7f4dba8750755db2fca",
+      "identity": "0894c63446665f3282597ac33254f5d29239604f7ca5fe47a26641aaa84e2e08",
+      "art_direction": "6c4e841f2ec33923d9212dcd7736ca2f84abe3ce72f114dbc5ac069eba03e924",
+      "preserve": "4fb3cccab747968738abc11f94ca75097f374d8981d0c716f9491eb416bbad08",
+      "avoid": "ebb542f38ac65ab5d2a02bd0291dbf51649084854dc93fbf745d1ffbad31ad71",
+      "faces": "c798816f78797cffa14db58ddd4b32972f6110771e6d18533057889564ef7fc9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d9c4596c6e6a0d55d9493a38453e8e54fe4a9b1809a40c2336587987c29f8b9a"
+    }
+  }
+}

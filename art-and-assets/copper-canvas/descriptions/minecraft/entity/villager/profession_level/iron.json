@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/villager/profession_level/iron",
+  "name": "Iron",
+  "family": "creatures.folk",
+  "materials": [
+    "iron"
+  ],
+  "identity": "The iron rank badge of a villager: one tiny badge on the front of the robe, drawn over the villager's clothes; nothing else.",
+  "art_direction": {
+    "composition": "A restrained profession layer with one compact robe piece, painted as an unfolded character-skin overlay rather than a standalone item. Keep the garment flat and readable, with its shape following the villager body beneath and no extra accessories or body parts.",
+    "palette": "Cool grey iron with a slightly matte, worn finish, using pale highlights and deeper graphite shading in folds and overlaps. The tone should feel practical and official, with only subtle variation from panel to panel.",
+    "details": "Paint the robe/apron as a simple iron-toned clothing layer with soft form shading and crisp edge separation from the empty transparent areas. The design should feel like a utilitarian work garment, lightly weathered but clean, with no emblem, text, or added hardware.",
+    "character": "Sturdy and disciplined, like a craft guild uniform made from plain forged iron. It should read as a quiet status layer rather than decorative armor.",
+    "painting": "Use strong but economical contour lines at overlaps, then break them into softer hand-painted shading across the flat cloth surfaces.",
+    "silhouette": "Keep the layer compact and centered on the robe area so the villager's underlying head, arms, and legs remain unchanged and clearly recognizable."
+  },
+  "preserve": [
+    "Front-facing villager profession overlay layout with only the robe clothing layer painted.",
+    "Transparent empty space everywhere outside the robe layer.",
+    "The robe remains aligned to the torso/lower-body clothing region and does not add any new parts."
+  ],
+  "avoid": [
+    "Adding belts, pouches, tools, insignia, straps, buttons, or metal trim not shown by the sprite.",
+    "Painting any background, full-body outfit changes, or body features outside the clothing layer."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession_level/iron": {
+      "part": "rank badge",
+      "direction": "One very small badge of polished iron on the front of the robe at belt height, a pale grey plate with a lighter glint, at exactly the place and size the guide shows. Every other pixel stays empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The source image is nearly blank except for a tiny visible robe fragment, so the exact decorative pattern of the iron profession layer is unclear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0a54fa5e58b69883857192988b2e9a8060685cd0d1f49c10d0741891e635f26e",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "60992bce0ea025362b59ef35848f3c213f7e6e381ff31041aa5f4fb3d281bf99",
+      "art_direction": "608c6f857851be6c413fe6b73013bde9fd7d054c4991f3d3efb1f05247b5d664",
+      "preserve": "2f7b97e421fdad6b55f9278b72bccf6be10ba44062bc344c091d8f2fb18b018d",
+      "avoid": "1a0a72477e23c1763cd24693ea9d83fa898e90ed2b342aae15357bfbf0d4b513",
+      "faces": "339a65e29b6c52d1f1001228d061857258c8518193b65b1f3ec2932aa60f9cd1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "410876183130c47bb65ad6ff3e71f9e27a04559a1190e47a1bfd43c35c446ebc"
+    }
+  }
+}

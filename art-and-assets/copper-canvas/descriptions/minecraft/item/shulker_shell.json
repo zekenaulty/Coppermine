@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/shulker_shell",
+  "name": "Shulker Shell",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "crystal"
+  ],
+  "identity": "A single shulker shell item, shown as a compact, faceted purple shell with a broad rounded top and three downward lobes, one of them forming the central point. It reads as a closed, slightly asymmetrical creature shell rather than a container or fragment.",
+  "art_direction": {
+    "composition": "Paint it as a small floating shell with layered upper plates and a heavier lower shadow mass, keeping the original silhouette crisp against transparency. Use one central body shape with side flares and a tucked-in underside to preserve the item’s recognizable profile.",
+    "palette": "Muted orchid, mauve and plum with deeper violet shadows, plus a few lighter lavender planes on the raised upper shell. Keep the colour saturated but subdued, with no bright accents beyond subtle highlight edges.",
+    "details": "Emphasise the shell-like ridges and folded planes: a lighter crown, darker side masses, and a pointed lower notch that suggests the opened seam without becoming a hole. Let the surface feel organic and slightly crystalline, with smooth transitions between facets and a couple of crisp edge highlights.",
+    "character": "Ancient and alien, like a mollusc shell hardened into a magical relic; quiet, dense and a little menacing.",
+    "silhouette": "Preserve the broad top cap and the three-lobed underside, including the central downward point and the slight asymmetry of the side flanges.",
+    "surface": "Use soft faceted shading rather than texture noise, with heavier ink at overlaps and small broken highlights on the upper ridges."
+  },
+  "preserve": [
+    "Single item silhouette with a rounded upper mass and three downward protrusions",
+    "Central lower point and darker recessed notch beneath the body",
+    "Overall closed shell read, not a bowl, gem, or seed"
+  ],
+  "avoid": [
+    "Adding seams, openings, hinges, or mechanical fittings",
+    "Turning it into a fully symmetrical gem or a flat disk",
+    "Using visible repeating patterning or decorative markings"
+  ],
+  "faces": {
+    "minecraft:item/shulker_shell": {
+      "part": "entire shell icon",
+      "direction": "A compact purple shell body with a broad rounded crown, lighter upper planes, darker side flanges, and a central downward point; no opening is shown, only the folded underside shadow and faceted outer shell. The sprite is a clean cut-out on transparency with crisp edge highlights and no extra symbols. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3bddfc61736bacd1619f5710d1e73308c6b1a666f7611df1f62110c302d5f04b",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "764df3246da9054de640bf2626c6a9dee17ddd64bd9a419a9e982cf5c79bec90",
+      "identity": "cbb06ebc7242857d8d802724b1478953bd78c262f928369f780888863edcae46",
+      "art_direction": "7f08aa822e3e4246b523ad685fe85921aac4e9868d14a93e5310064f8ea9c9ca",
+      "preserve": "3fcb3cfecf80bf59e99e283010e2b6341309c79b13e7c3da3b8e3e1febf9e522",
+      "avoid": "18833cb7b8564e2a74fcba3688aca22269ba70e158b48d33d70262394f8b3326",
+      "faces": "3a941c97ac27ddfecc4f9eb0d2096427ce3ed015b5692bd753f73131aa84d987",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

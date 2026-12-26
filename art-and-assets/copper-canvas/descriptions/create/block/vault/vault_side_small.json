@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/vault/vault_side_small",
+  "name": "Vault Side Small",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "Small side panel for the Create vault, a flat metal face with a darker upper band, a broad central field, and a pale base strip. It reads as a clean rectangular hardware panel with no opening or extra fittings.",
+  "art_direction": {
+    "composition": "Paint it as a single restrained panel: broad cool-grey body, slightly darker top cap, and a narrow light underside band that suggests a joined edge. Keep the silhouette plain and blocky, with the shading doing the work instead of added detail.",
+    "palette": "Cool graphite grey, muted blue-grey, and a pale alloy stripe, with only faint wear on edges. The look should stay subdued and mechanical, with a little brighter metal where light would catch.",
+    "details": "Use crisp horizontal and vertical tonal breaks to imply separate plates and a recessed seam, but avoid any vents, slots, or decorative rivets not present in the sprite. The left edge should carry the strongest vertical accent, while the lower strip stays lighter and more reflective.",
+    "character": "Sturdy, quiet, and industrial, like a precision-made vault component rather than a featured ornament. It should feel dense and engineered, with minimal flourish.",
+    "lighting": "Keep the illumination even and front-facing, with only small contact shadows between bands and at the outer edges."
+  },
+  "preserve": [
+    "Single 16x16 side texture for the vault side small.",
+    "Broad central metal field with a darker upper band and a lighter lower strip.",
+    "Flat rectangular silhouette with no openings, sockets, handles, or moving parts."
+  ],
+  "avoid": [
+    "Adding holes, grilles, bolts, hinges, or any functional opening.",
+    "Turning the panel into wood, stone, or a framed inset object."
+  ],
+  "faces": {
+    "create:block/vault/vault_side_small": {
+      "part": "side panel face",
+      "direction": "A flat vault side plate with a dark charcoal upper cap, a muted blue-grey main field, a slightly lighter vertical band at the left edge, and a pale grey base strip along the bottom."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "74f675f05c3cf3e004f82b3d533c84415f2fd1161136612412604eda15f3876f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "e72b41511eb2c8ea1a68857b89743664d3640201fe9fc212ec5dc300f366e6fe",
+      "art_direction": "c33cf2d30a589a9e00498f8cddc1f3ef8f06f54c40a18b1756cc443c2bfda5e8",
+      "preserve": "b0231b5c16beef46dd6207dbbe131c95522808910fb484f783e3638d3892ad21",
+      "avoid": "5eb84184215f96f233625326962e55361ee804dc8a45ff73ff0897423d3bbf76",
+      "faces": "718ab8bf9ed0de80c38c7d00464d6819f4f640bed29c5c55e998b3ad6a05aa7d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

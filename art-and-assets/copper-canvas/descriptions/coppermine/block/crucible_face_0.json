@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:block/crucible_face_0",
+  "name": "Crucible Face 0",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A square crucible face inset into a heavy masonry-and-metal frame, with a dark central opening or cavity and a thick border around it.",
+  "art_direction": {
+    "composition": "Keep the square frame centered, with the recessed middle reading as a deep hollow and the border built from blocky layered bands. Emphasise the weight of the rim and the inset depth with strong edge shadows and a restrained, industrial silhouette.",
+    "palette": "Cool grey stone, soot-dark recesses, and muted copper-brown accents with a few warm worn highlights.",
+    "details": "Paint the outer surround as rough stone blocks with darker joints, then seat a squared inner bezel around the opening. The cavity should stay nearly black and flat, with only slight internal suggestion of depth and no extra fittings.",
+    "character": "Sturdy and heat-worn, like a forge component that has taken repeated use without ornament.",
+    "surface_treatment": "Use crisp contour lines and two or three bold shadow masses to separate the frame from the opening.",
+    "wear": "Add slight scuffing and softened corners on the rim, but keep the silhouette clean and readable."
+  },
+  "preserve": [
+    "Square crucible face with a centered recessed opening",
+    "Thick border/frame around the opening",
+    "Overall front-on, symmetrical layout",
+    "No added ports, valves, handles, or side details"
+  ],
+  "avoid": [
+    "Roundening the opening",
+    "Adding text, runes, gauges, or decorative trim",
+    "Making the cavity transparent or glowing"
+  ],
+  "faces": {
+    "coppermine:block/crucible_face_0": {
+      "part": "front",
+      "direction": "The whole face of the crucible insert"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the inner dark area is a true hollow or a shallow soot-black recess"
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7982fd777732000951f82c9982bfbb1210387a5617a8d625659a884034d6890c",
+    "suggested_materials": [
+      "soot"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4cdd280ad67ea1737cfca44d82cba0bd284c3c644316eb405c6bb533b71536d2",
+      "identity": "1fe519cde5957192d80e37de4a5d11182de1727ff8757ad3fac1c0d94e560fab",
+      "art_direction": "b1c370ca79b4e1ce9f36fd3ff777dfd3f9220a261ef133f27672c09de4730e82",
+      "preserve": "6b28a23cc09be5081893e6f7372346bea29a800163cb4747e575b8d4e81cb2a0",
+      "avoid": "50b3d1233ba09020973669e28a4e7a81e84a42b8314e1e46b46d67b52ed74a21",
+      "faces": "f390f3885ad811174e42025f66a14258d7a436c0ae3b8c9f075b42b536c822f2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "62b236f60154cd0f53a9020d83bd6d20642fce645228ed852f8ad2de1c649033"
+    }
+  }
+}

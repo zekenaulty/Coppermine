@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/survey_receiver",
+  "name": "Workshop Survey Receiver",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "forged_iron",
+    "glass",
+    "stone"
+  ],
+  "identity": "A compact workshop survey receiver with a low dark base, a warm orange housing, a teal screen-like center, and a short angled arm ending in a small top cap. It reads as a handheld/bench instrument with a clear front display and no extra openings or side fittings.",
+  "art_direction": {
+    "composition": "Keep the squat rectangular silhouette with the darker base spanning the bottom, the orange body sitting above it, and the diagonal arm rising from the upper right to the small cap. Preserve the centered luminous front panel and the dark side blocks that flank the body.",
+    "palette": "Warm copper orange, muted teal glow, cool graphite base, and small pale metal highlights, with restrained shading and a little verdigris in seams.",
+    "details": "Paint the housing as copper plates with crisp edges and a few darker seam lines, while the base stays heavier and darker like iron or stone. The central face should read as a glassy display or lens, softly lit in teal, with the top arm a narrow metal strut and cap.",
+    "character": "Practical and engineered, with a sturdy frontier-workshop feel rather than a decorative instrument.",
+    "surface": "Use bold shadow blocks under the lip of the housing and around the base, but keep the lit display smooth and clean.",
+    "wear": "Add slight worn brightening on the most exposed edges and a trace of darker grime in the lower joints."
+  },
+  "preserve": [
+    "Low rectangular base footprint with a wider bottom than top.",
+    "Orange main housing centered above the base.",
+    "Teal central front panel in the middle of the body.",
+    "Short diagonal upper-right arm ending in a small cap.",
+    "Dark side blocks visible on both left and right edges."
+  ],
+  "avoid": [
+    "Adding buttons, dials, cables, vents, or ports that are not shown.",
+    "Turning the front display into a fully open hole or adding extra windows."
+  ],
+  "faces": {
+    "coppermine:item/survey_receiver": {
+      "part": "Overall sprite of the receiver",
+      "direction": "front-on inventory icon: a dark footed base below, copper housing above, a teal central display inset, side blocks at left and right, and a slim angled arm with a cap rising from the upper right"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f4bb9ffd592eb794f8106488dab9f3a3dbd4b1d498f5be74ba3b77786bb7f195",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "c0402d2ffbc68e4447f9e2bfe43f3b13af8de0c823a2b0f814da945e1f19e00a",
+      "identity": "c74c9b8e2e5bbb89814b8edaf0d652ed0134f52cc6a8524cbc4e6c0138892d14",
+      "art_direction": "9f3a510eb7fc95b37697c1db4e2127cf78ca79c371e13237474bf262e12f22a8",
+      "preserve": "999e72ac84d49493e1279713a590151e281e45df4c9abffe5063f47c37633565",
+      "avoid": "4f46dfcfe1d05bd15d26858303069e8c208a709de24ab30b18e791b163de3918",
+      "faces": "57820baff55087adacbaace5aeac459e6020193440504a6f2fc3f55db0f61289",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

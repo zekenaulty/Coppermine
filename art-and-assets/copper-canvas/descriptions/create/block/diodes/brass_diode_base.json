@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/diodes/brass_diode_base",
+  "name": "Brass Diode Base",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A flat brass diode base: a small rectangular brass plate with a recessed central circuit face and a slim grey mounting strip at the top and bottom. It reads as a compact Create component, wider than tall, with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Paint the center as a warm brass panel with a slightly inset inner field and brighter edging, while the top and bottom form thin pale alloy bands that frame the piece. Keep the silhouette strict and blocky, with the brass mass centered and the grey strips crossing the full width.",
+    "palette": "Golden brass, soft amber highlights, muted ochre shadows, and pale grey-green alloy bands with restrained cool shading.",
+    "details": "Use chunky planar facets and small edge wear to suggest machined metal, with darker seam lines where the brass field tucks under the frame. The center should feel solid and engineered, not decorative, with only subtle tonal shifts and no extra fittings.",
+    "character": "Precise, compact, and industrial, like a finely made clockwork component with a calm, utilitarian presence.",
+    "lighting": "Keep the brass softly luminous without glow, using warm highlights on raised planes and deeper amber in recesses.",
+    "surface": "Let the central field show a faint pressed or milled texture, but remain mostly smooth and readable at a glance."
+  },
+  "preserve": [
+    "Single 16x16 square component.",
+    "Brass central plate spanning most of the sprite.",
+    "Thin pale grey strip at the top and bottom edge.",
+    "No holes, sockets, arrows, or additional attachments."
+  ],
+  "avoid": [
+    "Do not add any visible wiring, screws, text, or redstone symbols.",
+    "Do not turn the top or bottom strips into separate blocks or beveled frames with depth."
+  ],
+  "faces": {
+    "create:block/diodes/brass_diode_base": {
+      "part": "full tile, circuit down",
+      "direction": "A square brass core fills the middle, bordered by a narrow pale grey strip along the top and another along the bottom; the brass reads as a shallow inset plate with soft edge shading and quiet planar wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale grey edging is intended as alloy or simply a neutral metal frame; treat it as pale alloy for clarity."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b4efacecc4f517a3971fa378e254883626687dc6c8d145ed8f519e47f2b063b",
+    "suggested_materials": [
+      "copper_alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "052af85fb4675680dc666b0e17dd04b1249378003ca53c0aff39178e7b980742",
+      "identity": "706981cff580cb831ba32b5d17ddf409c9a8f6db1d4f2b4859ccf90630831653",
+      "art_direction": "4ef9bee61d7c573f01433cb894b69b416f13acf6bcceab0e0c4c22c14d984c71",
+      "preserve": "23cea85cf4bf02332d995d9b58efa1ce483783f8f5819349dc603d404c550932",
+      "avoid": "b88e20528b53d9d6c4f96e4d7730aa0a3bae5d4560d6607ea9be70584933bfc8",
+      "faces": "5f9167bdc57f72fd4ca1772364b83b7aa0a1eb60a6c5327663395600d80a60a9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8f75b3b5e6bccc9a7ea17e2a0790507b7478157404f07120d33383dbf3d017f7"
+    }
+  }
+}

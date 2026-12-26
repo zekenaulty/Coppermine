@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/copper_grate",
+  "name": "Copper Grate",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A flat copper grate panel: a square lattice of copper bars with evenly spaced square openings cut through it. It reads as a thin perforated sheet, with solid copper around the edges and a regular grid of holes across the center.",
+  "art_direction": {
+    "composition": "Keep the sprite as a straight-on square panel with a simple repeated grid and no extra fittings. The bars should feel thin and mechanical, with the openings clearly punched through.",
+    "palette": "Use warm salmon copper with slightly darker seams and a few brighter hand-burnished facets on the bar faces. Let the holes stay dark and empty, with only subtle warm edge light around their rims.",
+    "details": "Paint the lattice as a clean repeating copper weave, with square voids aligned in a tight staggered pattern. Give the metal a lightly hammered finish and crisp edge highlights, but no decorative filigree or frame hardware.",
+    "character": "Compact, practical, and engineered rather than ornate; it should feel like a durable ventilation grate from a clockwork workshop.",
+    "surface": "Use alternating broad copper facets and thinner shadowed joints so the grid remains readable at a glance.",
+    "depth": "Keep the openings clearly cut through the sheet, with dark interior gaps and bright rims only where the copper edge catches light."
+  },
+  "preserve": [
+    "Square grate silhouette filling the full texture.",
+    "Regular grid of square openings across the panel.",
+    "Solid copper bars between openings and around the perimeter.",
+    "No added hinges, bolts, handles, or extra frame pieces."
+  ],
+  "avoid": [
+    "Any wood, stone, or glass elements.",
+    "Round holes, mesh, or hexagonal perforations.",
+    "Heavy embossing or ornate decorative patterns."
+  ],
+  "faces": {
+    "minecraft:block/copper_grate": {
+      "part": "full grate panel",
+      "direction": "A square copper lattice of intersecting bars with evenly spaced square cutouts, the openings shown as dark voids and the bars rendered as flat hammered metal."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8a2a324614945913a021a6e64d57a65d56388793648195d55daac4963f0bdec5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "93dc89a7f070a8bb3ea7cf90b84fa88538af10dc970439f5505ed3d03d66c25a",
+      "art_direction": "8b046bf266f6db76d10bd2c2e70bf49507c44d3733616f429907374b0dd2cf15",
+      "preserve": "ae69f4374cdb9873231e7cd448064b4c9156fc5c2ac575062fff93d95450820b",
+      "avoid": "8ba35fe8b43e6c0283279cf73aa1aba921460d950b6431189cae93c7d292b551",
+      "faces": "a89878ec0d573c4b661b5a711dd46385ad0846b633ed042f35705a1ad6d7f0be",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

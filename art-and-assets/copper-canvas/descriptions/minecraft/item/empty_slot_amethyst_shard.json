@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:item/empty_slot_amethyst_shard",
+  "name": "Empty Slot Amethyst Shard",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "An empty inventory slot shaped to hold an amethyst shard, with no shard drawn and only the slot cutout visible. The silhouette is a simple upright gem-like placeholder with an inset notch and open center area implied by the empty pixels.",
+  "art_direction": {
+    "composition": "Keep the icon as a sparse placeholder mark: a small faceted slot frame with a hollow center, using a few dark contour fragments and one subdued inner accent. Let the surrounding magenta transparency stay empty so the shape reads instantly as an unfilled gem slot.",
+    "palette": "Use a vivid amethyst-magenta field with dark charcoal-violet contouring and a few softer purple notes for the inner edges. Any crystal accents should be cool, luminous, and restrained rather than fully gem-filled.",
+    "details": "The sprite shows a mostly empty cutout with a few blocky edge fragments forming the slot's outline and a small top recess. Preserve the clear negative space and the asymmetrical stepped edges that make it read as an empty amethyst shard slot.",
+    "character": "Make it feel like a workshop inventory marker rather than a polished jewel: crisp, utilitarian, and slightly arcane. The mood should be compact and magical, but still plainly an empty container for a shard.",
+    "shape_language": "Use angular facets and stepped corners, with the darkest shapes concentrated where the slot would catch the eye at the rim and inner notch.",
+    "material_treatment": "Treat the visible accents as crystal-like edging rather than solid metal, with soft luminous transitions and no heavy engraving."
+  },
+  "preserve": [
+    "This is an empty amethyst shard slot, not a filled gem or a general icon.",
+    "Keep the open hollow center and the small notch-like upper interruption.",
+    "Preserve the overall upright, gem-slot silhouette and the sparse pixel layout."
+  ],
+  "avoid": [
+    "Do not add a shard, gem, or any new object inside the slot.",
+    "Do not turn it into a bordered UI panel, a frame, or a fully enclosed shape.",
+    "Do not add text, symbols, or extra decorative hardware."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_amethyst_shard": {
+      "part": "inventory icon",
+      "direction": "A sparse amethyst slot marker with a hollow center, dark stepped outline fragments, and a small upper recess suggesting where the shard would sit."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original icon is very minimal, so the exact meaning of the small dark fragments is slightly ambiguous; they should still read as the slot's outline rather than separate parts."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d20447f2c39633df281b32d81bc43072ae23ce3572d59152f2a9b849d553fda3",
+    "suggested_materials": [
+      "amethyst"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "efe21696bacb9879fde0f73a537a3a4ee903a29e6dd00e57dd2d528e7c8dab8a",
+      "art_direction": "02af69205b2b77176046d30e58d8023a785e446d62b0558dffac038af760d5c5",
+      "preserve": "e92b132966288a0510e33ef461ecaf5980d72502fb4ddb52a4f3584b0fca3bae",
+      "avoid": "54fe77e0fc1535f94e031b8a566e151d3c3b389173667d78ae58f8550dcb2412",
+      "faces": "2cb35f770151cd8db6b23631eff3468a191d574fec5e53483d093c82a7708f34",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f6a80887e05761e31c7e7c25630bf672363bf7ba94013164a996a4db3b56aea7"
+    }
+  }
+}

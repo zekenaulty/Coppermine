@@ -1,0 +1,54 @@
+{
+  "asset": "coppermine:item/flintlock/cock_up",
+  "name": "Cock Up",
+  "family": "items.goods",
+  "materials": [
+    "iron"
+  ],
+  "identity": "The raised hammer/cock for a flintlock mechanism, shown as a small L-shaped metal part with a horizontal top arm and a short vertical stem beneath the left side. It is oriented to read as a single inventory component with no opening or moving seam of its own.",
+  "art_direction": {
+    "composition": "A compact blocky silhouette with one bright top run and a descending stem, keeping the simple stepped profile of the cock. Paint it as a single metal part with crisp edges and a slightly thicker pivot end.",
+    "palette": "Cool pale iron-grey with a brighter highlight along the top edge and softer mid-grey on the lower stem. Keep the surrounding space fully transparent and the form cleanly separated from the background.",
+    "details": "The sprite is a tiny angular cock profile, mostly empty space, with only the metal mass filling the upper-left area. Use a flat, readable metal finish with a small worn sheen at the outer corners.",
+    "character": "Stubby and utilitarian, like a machined lever forged for impact rather than ornament.",
+    "readability": "Preserve the strong L-shaped silhouette and the clear open negative space around it so the part reads instantly at inventory size."
+  },
+  "preserve": [
+    "Single compact cock/hammer part for a flintlock, not a full firearm.",
+    "Horizontal top arm extending right, with a short vertical stem dropping from the left side.",
+    "Transparent background and the object’s small stepped silhouette."
+  ],
+  "avoid": [
+    "Adding a gun barrel, stock, trigger, spring, latch, or any extra fittings.",
+    "Turning it into a decorative emblem or changing it into a broader mechanical assembly."
+  ],
+  "faces": {
+    "coppermine:item/flintlock/cock_up": {
+      "part": "The whole cock/hammer piece as drawn in the sprite.",
+      "direction": "Front-facing inventory icon view; show the top arm and the short downward stem as one solid metal silhouette, with the brightest edge on the upper run and a slightly darker underside."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3947d0e940c7a054f126ea0f93070c762a589763c17a363729afcd513c975733",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "4de7c5e238eac6d2e37949d5140025d24357434ec7e3077b56cdd6aa78f773ff",
+      "art_direction": "efbf9d91d187e02a6f62781b86e238d2b999d5a39ee2bf22ace80ae2dcb76894",
+      "preserve": "3af07f98ebfb06c8485426486f1dfb40d3791078bc7f8e49123bd336861158c1",
+      "avoid": "27b53c566594e3e7debfb521b370e85ad5cc7db0bb38c0c789d6dc54b7a64fb3",
+      "faces": "7ed51d99da883fb15b013e2a5d1b488b15320637412871ff60e86dd8aad50844",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/palettes/limesand",
+  "name": "Limesand",
+  "family": "terrain.loose",
+  "materials": [
+    "sand",
+    "stone"
+  ],
+  "identity": "A square limesand palette tile: a compact mineral-sand surface with no recognisable hardware, openings, or framing. It reads as an even ground material sample rather than a distinct block face.",
+  "art_direction": {
+    "composition": "Soft mottled sand patches are scattered across a quiet pale base, with the whole sprite kept flat and evenly filled to the edges. The arrangement should feel like a natural granular field with subtle clustered variation, not a repeated pattern or scene.",
+    "palette": "Desaturated lime-beige, pale khaki, warm parchment, and a few slightly darker olive-cream specks. Keep the contrast low and the overall value light, with gentle pigment shifts rather than strong shadows.",
+    "details": "Paint fine sand grain and tiny irregular mineral flecks in broad, calm patches, leaving generous open areas between the softer clusters. The surface should look dry, matte, and lightly variegated, with no visible seams, border, or emblem.",
+    "character": "Quiet, dusty, and utilitarian, like a pale lime-tinted construction sand used in a clockwork landscape. It should feel aged only by natural settling, not weathered by deep erosion.",
+    "surface_rhythm": "Use a few loose darker islands and soft midtone clouds to break up the field, but keep the rhythm understated and non-directional."
+  },
+  "preserve": [
+    "A full 16x16 single-texture tile with no alpha, no animation, and no visible frame.",
+    "A pale limesand appearance with scattered mottling across the entire sprite.",
+    "A neutral, flat orthographic presentation suitable for a repeating terrain material."
+  ],
+  "avoid": [
+    "Do not add plants, stones, shells, footprints, cracks, or any scene-like detail.",
+    "Do not introduce a border, label, highlight vignette, or a crafted block edge."
+  ],
+  "faces": {
+    "create:block/palettes/limesand": {
+      "part": "single palette tile",
+      "direction": "A softly mottled sand field with pale lime-beige base colour and scattered slightly darker mineral patches, filling the whole square evenly."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the material should skew slightly greener or slightly more beige in the final pack context."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2292bbdfb783eb4004feb8d45ab0f941475238263c8876e08e1049dc7463bffd",
+    "suggested_materials": [
+      "lime-tinted sand"
+    ],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "6c272b15f24e826d5c73162a3fa7473fbf10679b328b53ae5b3bacd6dfc0477a",
+      "identity": "b19119d1a93fd01c0c748a8833ac8d5f60fa76ca6c169809d0db5c38d1b304ad",
+      "art_direction": "d1902299e82ab8ceac3b1b60489624653110493aa80969894e229cc6dd524ca8",
+      "preserve": "bd9bf2572e780d33b03a8771071b46a96eb8762f3f217a00f66d55227f98dfe1",
+      "avoid": "30eb4afc06fbec0c927efabbd9cf56a25deee3c655a9ed5516f01c4eaf271a36",
+      "faces": "30cb2b613b91f4c6ed27c781d9c89bf760664e65bbbeaedc22170c1d51d3e5f1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3fb4a5608bc17d6f5d25b23f3c6f17e47207e8bf9121de5bb9a26fa2d8ad0209"
+    }
+  }
+}

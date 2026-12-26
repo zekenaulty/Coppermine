@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/short_grass",
+  "name": "Short Grass",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A tiny tuft of short grass rendered as a flat cut-out sprite, with several upright blades rising from a narrow base and empty space between them. The shape stays light and airy, reading as a low clump rather than a full plant or bush.",
+  "art_direction": {
+    "composition": "Use a simple clustered silhouette of overlapping grass blades, with the blades tapering upward and outward in a loose V-like spread. Keep the centre denser than the edges so the tuft still reads as a single small plant.",
+    "palette": "Natural greens with muted mid and dark tones, plus a few lighter highlights on blade edges. Keep the colour variation subtle and fresh, avoiding saturated neon greens.",
+    "details": "Paint crisp blade edges, small internal overlaps, and a few narrow shadow wedges where blades cross. Leave plenty of transparent gaps so the sprite feels sparse, delicate, and cut out cleanly from the background.",
+    "character": "Fresh, lightweight, and slightly untamed, like a common ground tuft growing in open air.",
+    "silhouette": "Keep the low, uneven tuft profile with several blades reaching different heights and no pot, soil mound, or flower head.",
+    "readability": "Make the transparent gaps legible at a glance so the sprite still reads clearly when repeated in terrain."
+  },
+  "preserve": [
+    "A small upright tuft of short grass with multiple separate blades.",
+    "Transparent cut-out alpha around the plant.",
+    "The overall low, sparse silhouette and uneven blade heights."
+  ],
+  "avoid": [
+    "Any ground patch, dirt base, or container.",
+    "Flowers, seed heads, or long flowing grass blades.",
+    "Dense foliage mass that would turn it into a bush."
+  ],
+  "faces": {
+    "minecraft:block/short_grass": {
+      "part": "full sprite",
+      "direction": "Several narrow grass blades overlap in a loose cluster, with a few taller blades near the centre and shorter ones stepping down toward the sides; the sprite is mostly empty space between blades and shows no pot or ground base."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "326352d841ad44eb5a66d1d235c927c991eb457ba73012843cc2fb378d5ee498",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "8602aaf7dc69e455d09bd78628be285565985058241962e3e59845158850a70d",
+      "art_direction": "d78bb2ec3a04ab8f1ee5e9712e4d7dfb4ac87306edc68b746b816eb957fcdc96",
+      "preserve": "a09be5bc80e5c7aff55c133854fccbcf49f671754912332d366a5b9870a3357e",
+      "avoid": "a1e188536117f8688173698ccfe708839470bf3e0ac3929ca14e6c316171ab97",
+      "faces": "3de1e0fcfd0bd1dcef2a3e1a1dfc2cfc5fde7ef82b3511ee31da4fd6b88b22d0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

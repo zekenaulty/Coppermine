@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_40",
+  "name": "Clock 40",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A round handheld clock seen front-on as an inventory icon, with a gold rim, a central dark face, and a single blue-grey hand angled left. Keep the circular silhouette, the bright rim, the dark dial, and the hand’s placement and angle so it reads clearly as the clock’s state.",
+  "art_direction": {
+    "composition": "Paint a compact circular clock filling most of the square, with a thick golden bezel enclosing a dark dial and a small off-centre hand. Keep the edges chunky and icon-like, with crisp contouring and broad shaded facets rather than fine mechanism detail.",
+    "palette": "Rich yellow gold with buttery highlights, a deep charcoal dial, and a cool blue-grey hand; use small amber shadows and restrained warm browns along the lower edge.",
+    "details": "The bezel should feel polished and slightly faceted, while the face stays flat and simple enough to read instantly at small size. Let the hand and central hub be the only strong interior shapes, with minimal extra ornament.",
+    "character": "A sturdy Victorian pocket-clock mood, bright and dependable, with a touch of mechanical precision and no unnecessary decoration.",
+    "lighting": "Use even illumination with tiny contact shadows under the rim and at the hand’s hub, keeping the face legible at a glance.",
+    "surface": "Give the gold a hand-painted metal sheen with subtle wear on the outer ring and darker recesses around the inner edge."
+  },
+  "preserve": [
+    "Circular clock silhouette",
+    "Gold outer rim/frame",
+    "Dark central face",
+    "Single visible hand angled to the left",
+    "Clear readable icon shape"
+  ],
+  "avoid": [
+    "Added numbers or tick marks",
+    "Additional hands",
+    "Open casing or exposed gears",
+    "Perspective tilt or background scene"
+  ],
+  "faces": {
+    "minecraft:item/clock_40": {
+      "part": "entire clock icon",
+      "direction": "A round gold case surrounds a dark dial, with a single pale blue-grey hand crossing the face and a small central hub; the lower arc carries a warmer brown-gold shadow, and the rim is brightest at the top and left."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The hand may be slightly bluish-grey rather than pure iron grey."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e1e08883568552c3f2f73a33ef7405ca5fdf9a645f1f050459a149cf111bb8d5",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c4b89635276a69a208c636d5326088c1a6ac5a18c220b9609ea4cb7bafd3522c",
+      "identity": "77b088fd47c1968001377809a3449bad502567a460f276e56f16d0042203f839",
+      "art_direction": "55850c0d7ad0f557af09710b583f65af22d7d2b3833c85f760013c42bc587bb9",
+      "preserve": "7ed26de57d7169a5b1b36a9bbc543f76b334c0d402975e9f6a20ac1c2f871952",
+      "avoid": "8bc7bf7be7ee769a4f16517a63c63e030c16c951b67ba0f59846f55d316a383f",
+      "faces": "1503e9a3972cf3c3d560109d5bafe3996153abae71822fa6960c39a8807d85ef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "83f60d988b1bc84e798320096000d2764d3fdf195172b5858c04f8166554a007"
+    }
+  }
+}

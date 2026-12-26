@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:item/compass_04",
+  "name": "Compass 04",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "redstone",
+    "glass"
+  ],
+  "identity": "A small round handheld compass seen as an inventory icon, with a dark circular body, a pale rim, and a bright red needle angled toward the upper left. It has no extra fittings, just the compact disc shape with the needle and central pivot area implied by the pixel layout.",
+  "art_direction": {
+    "composition": "Keep the object as a flat circular compass medallion with a darker face, lighter outer ring, and a sharp red directional needle crossing the center. Preserve the slight asymmetry of the needle and the small bright highlight cluster that makes the face read as a polished instrument.",
+    "palette": "Muted graphite and cool grey for the case, with a pale silver rim and a vivid red needle as the main accent. Use restrained highlights and a few darker recesses so the icon stays crisp at small size.",
+    "details": "Paint the face as a simple instrument dial rather than a map: dark field, lighter rim, and a clean central needle with a small metallic pivot impression. The silhouette should stay round and compact, with the brightest marks concentrated on the left-lower edge and the needle tip.",
+    "character": "Precise, utilitarian, and slightly mechanical, like a reliable clockwork navigation tool rather than a magical trinket. It should feel sturdy and readable at a glance.",
+    "lighting": "Use tiny hard highlights on the rim and needle, with shallow contact shadows to keep the icon legible and slightly engineered."
+  },
+  "preserve": [
+    "Round compass silhouette.",
+    "Dark circular body with pale outer rim.",
+    "Red needle crossing the center at a diagonal.",
+    "Compact inventory-icon scale with no added attachments."
+  ],
+  "avoid": [
+    "Adding a handle, chain, button, or bezel details that are not visible in the sprite.",
+    "Turning the face into a literal map or adding compass letters.",
+    "Making it three-dimensional with perspective or a visible background."
+  ],
+  "faces": {
+    "minecraft:item/compass_04": {
+      "part": "inventory icon face",
+      "direction": "A round dark compass dial with a pale silver outer ring, a bright red needle slanting up-left through the center, and a few grey highlight blocks around the rim and lower-left edge; no glass lens or extra opening is shown."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact central pivot detail is only loosely resolved in the sprite, so keep it minimal and subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "21cdf1d87dc6577495a3d121283752767268e445e5bb76c66101229364a8c379",
+    "suggested_materials": [
+      "enamel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "e6a07ea73e7de647c276d520b096791a146e7fada0dc7916708fdede6ce207c1",
+      "identity": "1daf05bb7fd0fe6752507d7e47151fd9720ecf3fb353b67ba8af23bf2b99138e",
+      "art_direction": "b1535d38dabd1d780cc3a7196e461798c56e79de89017d27a42ca01c72c3e378",
+      "preserve": "9b4b6beb6ec1feebf36f790b72e28bd940151ebd3e9c011198e5175e347db196",
+      "avoid": "2028157e60a660c9cf11cf2e083e02c6c6f2de482502356adc64d13dbd8085fe",
+      "faces": "0fb5937210655003abf421463acde966a42c4048ad126f8b9881ccc97d2c368b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0835d0ef68cd1437a86e756b19e40dffedadda50a6246ec07e2abcb9e240ca2e"
+    }
+  }
+}

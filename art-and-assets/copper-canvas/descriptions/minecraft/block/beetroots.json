@@ -1,0 +1,71 @@
+{
+  "asset": "minecraft:block/beetroots",
+  "name": "Beetroots",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A beetroot crop at four growth stages, drawn as a sparse tuft rising from empty transparent space. The plant stays low and centered, with scattered leaves first, then a thicker cluster, then a fuller crown, and finally red roots visible at the base.",
+  "art_direction": {
+    "composition": "Use a cut-out plant silhouette with irregular leaf clusters and a small root mass only in the final stage. Keep the sprite airy at early stages and denser near the end, while preserving the same low crop footprint and central placement.",
+    "palette": "Fresh spring greens shifting from pale new growth to deeper leafy greens, with a brief appearance of earthy red at the mature root. Keep the tones natural, saturated, and soft-edged against transparency.",
+    "details": "The earliest stage is just a few small green sprouts; later stages add more leaves and height without changing the crop's basic footprint. The final stage shows the leafy top over a visible red beet body peeking through the lower center.",
+    "character": "Plain, organic, and quietly lively, with the feeling of a small garden crop progressing toward harvest.",
+    "edge_treatment": "Keep leaf edges crisp and blocky in the sprite style, but vary the greens slightly across adjacent leaf faces for a hand-painted, natural look.",
+    "stage_progression": "Each later stage should read as a clear increase in fullness and maturity, not a redesign of the plant."
+  },
+  "preserve": [
+    "A single beetroot plant centered in the texture with transparent empty background.",
+    "Four distinct growth stages from sparse sprouts to mature plant with visible red beet body in the last stage.",
+    "Low, compact crop silhouette with leaves spreading outward rather than forming a tall stem."
+  ],
+  "avoid": [
+    "Adding soil, potting, or ground beneath the plant.",
+    "Adding flowers, seeds, fruit, or extra roots beyond the visible beet body in the final stage.",
+    "Changing the plant into a different crop shape or a bush-like form."
+  ],
+  "faces": {
+    "minecraft:block/beetroots_stage0": {
+      "part": "early sprout cluster",
+      "direction": "A mostly empty transparent sprite with a few small green sprouts and tiny leaf tips clustered near the bottom center."
+    },
+    "minecraft:block/beetroots_stage1": {
+      "part": "young leaf cluster",
+      "direction": "A sparse low plant with several small green leaves spaced around the lower half, still leaving most of the sprite open."
+    },
+    "minecraft:block/beetroots_stage2": {
+      "part": "developing top",
+      "direction": "A fuller green crown with more overlapping leaves and a thicker central cluster, occupying the lower middle of the sprite."
+    },
+    "minecraft:block/beetroots_stage3": {
+      "part": "mature top and beet body",
+      "direction": "A dense leafy crown above a visible red beet root at the base, with the root partly obscured by leaves and centered low in the sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact leaf count and leaf arrangement on each stage can vary slightly as long as the growth progression remains readable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "936188427deb82629087de1b06b891506a8172b88a1735a3217416b8d718cd44",
+    "suggested_materials": [
+      "beetroot"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "246c54ff01eb3488145bef6543fc1288b87fc65aa7326bcf152f99cd09194338",
+      "art_direction": "87d9c0a1b13f5a1ab62e8721ee5437d78a05cdc974c886eadd9b3468f75b87c0",
+      "preserve": "76c5ca7a062a1042c8a4eac87520e205569ee5a12caca45deacc32612fd84968",
+      "avoid": "7c5c1e3df539e3eda28826cf5894963d1feee971715f4156c4640f36006127d6",
+      "faces": "3d6fcdb22dbec0e20c4eabe4d0f95168eb1ea19d580dc3acee149bcfa2920e05",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "59e7358e98b79e87a163972465297403036d1332d76e8362416b05a27f9ffa0b"
+    }
+  }
+}

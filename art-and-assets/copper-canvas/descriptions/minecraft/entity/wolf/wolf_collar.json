@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/wolf/wolf_collar",
+  "name": "Wolf Collar",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "iron"
+  ],
+  "identity": "A wolf’s collar layer: a simple neck band that wraps around the upper body and sits low under the head, with a small raised front tab and flatter side segments. It must keep the clean collar silhouette and leave the rest of the wolf skin to show through.",
+  "art_direction": {
+    "composition": "A compact fitted collar with one short front notch and a shallow wrap around the neck, painted as a separate layer over the wolf. The shape is plain and functional, with no dangling tag or extra hardware.",
+    "palette": "Cool light grey wool with slightly darker grey shading and a few brighter highlights, keeping a restrained neutral look.",
+    "details": "Use soft felted fibre texture over the band, with the raised center reading a touch thicker than the sides. Shading should stay simple and graphic, emphasizing the collar’s wrap and slight thickness without adding seams or decoration.",
+    "character": "Neat, practical and understated, like a service collar for a disciplined wolf companion.",
+    "surface": "Keep the material smooth and gently padded, with only subtle fibre texture and tiny edge shadows.",
+    "readability": "Preserve the small front rise and the low side extensions so the collar remains instantly recognisable in profile and front view."
+  },
+  "preserve": [
+    "Separate collar layer only, painted over the wolf body.",
+    "Small raised front section centered on the neck.",
+    "Low side segments extending left and right from the center.",
+    "No new straps, buckles, tags, bells or openings."
+  ],
+  "avoid": [
+    "Do not turn it into a harness, harness ring or decorative necklace.",
+    "Do not add any hanging medallion or extra fastening hardware.",
+    "Do not imply the collar covers the head or shoulders."
+  ],
+  "faces": {
+    "minecraft:entity/wolf/wolf_collar": {
+      "part": "collar band and front rise",
+      "direction": "A short grey neck band with a slightly taller center tab, using pale woolly grey planes and a darker underside shadow; the rest of the layer stays empty. By part: upper body: A fitted wool collar layer around the neck, with a small raised front tab and low side wrap, painted in muted greys with gentle shading.",
+      "tint": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "31c1f70ca6f4380b155bb0d3d41bf0eeee1df1025a4f750d059032b44cddeb2d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "9803ab26aca6926a87c55ad002fd1baac3a2470210e7cf47addf5a15dcc69364",
+      "identity": "5f93a379969d31c0c480c9711fe41e005e79dff184abb6ba9d9affb3f0116f61",
+      "art_direction": "b0b0a8ac7ec885498e624d70ebccfbc657dfd047b2094d6b7084feaaa8b9e6eb",
+      "preserve": "fdcdcdc97cfb4e5af61f3bf648f637ae6cfab1f9a8507c27045d3c095b25a5d1",
+      "avoid": "65d5c4d875109b8590e78c6a10540bab0a8b36e95bcaefe256e88180ca5e9332",
+      "faces": "b9b68a6999c1fca0748b755963260c34654ad90a48a28eb8a4cac0570eeb6600",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

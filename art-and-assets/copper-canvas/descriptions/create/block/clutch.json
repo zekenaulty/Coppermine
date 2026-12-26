@@ -1,0 +1,69 @@
+{
+  "asset": "create:block/clutch",
+  "name": "Clutch",
+  "family": "machinery.create",
+  "materials": [
+    "iron",
+    "stained_timber",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A Create clutch block: a square machined housing with a central horizontal band that changes state from dark idle to bright powered red. The block keeps a symmetric face on all sides, with a stronger central detail on the active side and a clean square silhouette players read as a transmission component.",
+  "art_direction": {
+    "composition": "Build it as a compact clockwork unit with a muted iron frame around warm timber-like body panels, keeping the central band perfectly level and centered. Let the powered version swap only the band’s glow, while the surrounding metal and wood stay mechanically unchanged.",
+    "palette": "Pale grey alloy, cool iron grey, warm brown timber, and a deep red powered strip that turns vivid scarlet when active. Use restrained highlights and soft shaded facets rather than bright specular shine.",
+    "details": "The idle sprite shows a dark maroon-red strip across the middle of the square body; the powered sprite makes that strip a brighter glowing red while the rest remains the same. Keep the flat square casing, the metallic border, and the small central socket-like cue on the separate item icon distinct from the block textures.",
+    "character": "Sturdy and utilitarian, with a workshop feel and a simple readable state change. It should feel like a precise clutch plate rather than a decorative emblem.",
+    "state_contrast": "Make the on-state clearly brighter and more energized only in the central horizontal band, with no new shapes or extra lamps.",
+    "surface_treatment": "Use angular, slightly worn panels and crisp seams so the block reads as assembled machinery rather than stone or wood."
+  },
+  "preserve": [
+    "Square block silhouette with the same arrangement on all four sides.",
+    "Horizontal central band across the middle of the side faces.",
+    "On-state changes only the band from dark red to bright glowing red.",
+    "No extra openings, ports, hinges or protruding fittings beyond what the original shows."
+  ],
+  "avoid": [
+    "Do not add vents, screws, gauges or mechanical arms not present in the sprite.",
+    "Do not turn the band into a slot, window or hole.",
+    "Do not introduce perspective or lighting effects beyond the flat atlas style."
+  ],
+  "faces": {
+    "create:block/clutch_off": {
+      "part": "up, down, north, south, east, west",
+      "direction": "The full side-face atlas for the clutch block, including the square casing and its centered horizontal band."
+    },
+    "create:block/clutch_on": {
+      "part": "north, south, east, west",
+      "direction": "The active side-face atlas for the same square casing, with the same layout but a brighter energized center band."
+    }
+  },
+  "shared": [
+    "create:block/axis",
+    "create:block/axis_top",
+    "create:block/funnel/andesite_funnel_frame",
+    "create:block/gearbox"
+  ],
+  "uncertain": [
+    "The exact physical meaning of the central band is ambiguous; treat it as a clutch ring or power band rather than a visible opening."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a4786982c727bb183f80a2bca50c44eb850f913ec27329fb2ee1665c610234ef",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "edbbf3ce5de0b24625a165ef0bcb89216185244d0d6e4d11dbf33e30feda4c47",
+      "identity": "e020f7a01d4da26a4ec80a9efb0ac668f2e58fd71d832efd6a1492c95c52e53c",
+      "art_direction": "4ccc6cbb0154abf09c91f706df0b01eab998ba229f2474eb30a8319a45c468b4",
+      "preserve": "d0776d250ad48e23e5b60291ea500cc1969df4aaf1d0bb76b2649adb97802f99",
+      "avoid": "2e00a29a48a57c82faaafe16db672dbfed3b737e27afe7107107243f0e872b40",
+      "faces": "3bbbde80d4ca3c5c7255a5ecbdb8d3dad61dd25d6c5c13748cb3f5ceef17e19c",
+      "shared": "9d8d585b1cb92edb167cf056a32c468ed8ad26eea3d3ece616a34928d39d75fb",
+      "uncertain": "b0f33fafc319a054c0d78903b14f01cd29b72873d48d66795948e45720b5b6a3"
+    }
+  }
+}

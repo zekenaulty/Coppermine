@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/bamboo",
+  "name": "Bamboo",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A bamboo plant block with two leaf sprites and a segmented stalk, plus a slender bamboo item icon. The stalk texture wraps a straight vertical stem with distinct node bands; the leaf textures are cut-out clusters with empty space around them, and the item is a single thin bamboo shoot viewed diagonally.",
+  "art_direction": {
+    "composition": "Keep the bamboo read as a simple upright plant: a narrow segmented cane with leafy sprays, all softly angular and cleanly cut against transparency. Use a natural, hand-painted look with crisp darker edges at overlaps and broad quiet midtones.",
+    "palette": "Fresh bamboo greens from yellow-green highlights to deeper olive shadows, with a slightly brighter sunlit edge on the stalk and muted darker node bands. The item icon can lean a little brighter and cleaner than the block leaves, but stay within the same green family.",
+    "details": "The large leaves should form a fuller, broader spray with irregular overlapping blades and small gaps punched through by transparency. The small leaves should be a lighter, sparser dangling cluster; the stalk should show vertical bamboo segments with pale node joints and a few lighter top and bottom cap regions.",
+    "character": "Lush, lightweight, and upright, with a lively but restrained botanical feel. It should look freshly grown rather than wild or tangled.",
+    "leaf_shapes": "Give the leaves long tapered blades with slight bends and layered overlaps, avoiding any floral or palm-like silhouette.",
+    "stalk_surface": "Paint the cane as smooth and jointed, with subtle banding at the nodes and no bark texture or woody fissures."
+  },
+  "preserve": [
+    "A bamboo plant made of separate leaf sprites and a stalk sprite.",
+    "The large and small leaf textures must remain transparent cut-outs with their clustered foliage shapes.",
+    "The stalk texture must keep its segmented vertical cane layout with distinct node areas and the top and bottom regions where the original places them.",
+    "The item icon must remain a single slender bamboo sprig on a diagonal.",
+    "No new openings, fittings, markings, or extra plant parts."
+  ],
+  "avoid": [
+    "Hard-edged wooden grain or bark plates.",
+    "Flowers, branches, seeds, or extra leaves not implied by the sprites.",
+    "Turning the item into a bundle or the block into a tree trunk."
+  ],
+  "faces": {
+    "minecraft:block/bamboo_large_leaves": {
+      "part": "large leaf cluster",
+      "direction": "Only a spray of bamboo leaves and nothing else: long tapered green blades fanning out and overlapping across most of the square, darker where they overlap, with small gaps between blades. No cane, stalk, stem or node bands anywhere; the cane is drawn by another texture.",
+      "alone": true
+    },
+    "minecraft:block/bamboo_small_leaves": {
+      "part": "spray of small leaves",
+      "direction": "A sparse spray of small, narrow, pointed green leaves in two or three loose clumps across the square, each leaf a separate tapered blade angled outward, with empty space between the clumps where the shape leaves it; leaves only, each one as wide as the shape shows",
+      "alone": true
+    },
+    "minecraft:block/bamboo_stalk": {
+      "part": "stalk sides",
+      "direction": "A straight vertical bamboo cane with repeating segmented bands, soft green body colour, and darker joint lines running through the full height of the side faces."
+    },
+    "minecraft:item/bamboo": {
+      "part": "inventory sprig",
+      "direction": "A single thin diagonal bamboo shoot with a short leafy tip and a narrow stem, cleanly isolated on transparency and colored in fresh greens with a lighter highlight along one edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "18803303f8cfac5f1f504a5cdc3d0ab80adeae71211521c3a07ae0e010c58f9e",
+    "suggested_materials": [
+      "fresh bamboo"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "fbec6b6de504af556bf3b5d0441b40845935797c2244387a5c7605b935b52acf",
+      "art_direction": "d4b79862abfbefe6729fc23e76cbbb80c634ac7d515c0171a28b591ddae0b6d2",
+      "preserve": "2311d887449fd71f7c2fdc0acc634e6d4ca0c295f9d822c0c3aec181a384a50c",
+      "avoid": "bde7fc3c0ce4e3b65a5505f601e4f9840c5fc6e5ebaf9fa1d49098b1ef7c7398",
+      "faces": "fd00fa3c5f4e848411daf2dd1002b997bd64b8403c893d78307056ee80ff6d76",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

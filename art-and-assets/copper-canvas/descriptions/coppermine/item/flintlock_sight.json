@@ -1,0 +1,61 @@
+{
+  "asset": "coppermine:item/flintlock_sight",
+  "name": "Precision Sight",
+  "family": "machinery.coppermine",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy",
+    "brass"
+  ],
+  "identity": "A compact flintlock sight component, shown as a small angled metal sight body with a short pale front mounting plate and a darker rear block tapering to the right. It reads as a precision accessory rather than a full weapon part, with the silhouette and offsets kept tight and mechanical.",
+  "art_direction": {
+    "composition": "Small diagonal metal assembly with layered plates, a pale top ridge, and a darker tapered base mass. The form is chunky and faceted, with the brightest metal reserved for the front edge and the upper strip.",
+    "palette": "Cool graphite and pale alloy greys with a narrow brass-gold accent and a muted teal-tinted highlight on the right side. Keep the overall tone dim and practical, with only a few bright worn edges.",
+    "details": "Show crisp chamfers, hard overlap shadows, and a few tiny scuffs along the exposed edges. The upper strip should feel like a precision-formed guide or cap, while the body beneath stays heavier and more solid.",
+    "character": "Engineered and utilitarian, like a carefully machined aiming part made for a frontier workshop. It should feel exact and sturdy, not decorative.",
+    "rendering": "Use bold shadow blocks under the overhangs and a narrow rim light on the top ridge to separate the stacked plates.",
+    "surface": "Let the darker body carry fine wear and subtle soot-like staining in recesses, while the pale metal stays cleaner and more reflective."
+  },
+  "preserve": [
+    "Compact single-part sight silhouette with a diagonal left-to-right slant.",
+    "Short pale front piece on the left and a darker main body tapering toward the right.",
+    "Small raised top ridge and layered metal plate structure.",
+    "No added openings, lenses, or extra fittings beyond the observed mechanical shape."
+  ],
+  "avoid": [
+    "Making it look like a full gun barrel, scope, or generic gun accessory.",
+    "Adding screws, slots, or ports not visible in the sprite.",
+    "Turning the right end into a hollow opening or muzzle."
+  ],
+  "faces": {
+    "coppermine:item/flintlock_sight": {
+      "part": "the full inventory icon sprite of the sight assembly",
+      "direction": "This atlas entry is the entire object at once, so paint the left tan mounting end, the central grey stepped body, the pale top ridge, and the dark tapered right end as one compact diagonal component."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the bright cyan-tinted right edge is a colored reflection or a painted accent on the metal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8fa0bdeef60ff1596830878c8796af372f8ff4267988bf2a1c41b25443e2e0ca",
+    "suggested_materials": [
+      "blackened_steel"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "2b6f4483ab13736aca75ed30246e91ce5becb2990760ffe16eee93f3f68bc2ed",
+      "identity": "c66896cef62b605e9b367d3cfa3af15d92ebf0fd4c30f2dd257916da03f2ccf4",
+      "art_direction": "386fd8efe8cde0705518a1a6eeef5f7e57c9e49e1b9d709d6076643b7ad47d86",
+      "preserve": "17f59fc0b29026c1d6bbb6017b088813cb0f9b6b0201868a3472ce4665a6a30c",
+      "avoid": "130b9c16dd7544582da11fb34e65da20cfbbbb155acbefbba76f0dfeab824c38",
+      "faces": "40eab42a1cdd5ce98e861e7958efd0f57c3674bde047153148c31d447105d201",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8fd2f3a80312c28f8ad1ae2872c99596cb0aeeada4643bf21d3517de8d5b6894"
+    }
+  }
+}

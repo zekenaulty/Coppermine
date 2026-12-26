@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/sugar_cane",
+  "name": "Sugar Cane",
+  "family": "flora.plants",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "Sugar cane: a clump of three or four separate upright cane reeds made of stacked jointed segments, with no leaves, roots or flowers. The block texture is a cut-out drawn on two crossed planes, showing the separate reeds standing apart with clear gaps of empty space between them; the item icon is a small diagonal bundle of cane segments.",
+  "art_direction": {
+    "composition": "Paint the block texture as three or four separate upright reeds standing side by side with clear transparent gaps between them, each running the full height with alternating segment bands and narrow nodes, as the game draws them; never one solid wall. The item is a compact angled sprig.",
+    "palette": "Use fresh spring greens from pale lime to medium leaf-green, with slightly darker olive seams and soft shaded nodes. Keep the look bright and living, but not neon or glossy.",
+    "details": "Each reed of the block texture is its own rounded green cane with paler and deeper green bands and node breaks at its own heights, as broad as the game draws it. For the item icon, show a small cut cane cluster with stacked angled segments and one or two darker shadow pockets.",
+    "character": "A crisp, buoyant farm-grown reed clump, more practical than wild: juicy green stalks, not wood or grass.",
+    "finish": "Use soft hand-painted shading with clear segment edges and minimal noise, so the cane stays readable from a distance.",
+    "silhouette": "Keep the icon compact and slightly leaning, with an irregular but clearly plant-like outline and empty space around it."
+  },
+  "preserve": [
+    "It is sugar cane, a clump of separate segmented reeds with no extra attachments.",
+    "The block texture keeps the game's separate reeds and the empty gaps between them.",
+    "The item icon is a small diagonal cane bundle on transparent background."
+  ],
+  "avoid": [
+    "Do not add flowers, roots, soil, pot, or ground.",
+    "Do not turn the stalk into a bamboo pole, a wooden reed, or a leafy grass blade.",
+    "Do not add any ports, openings, or mechanical details."
+  ],
+  "faces": {
+    "minecraft:block/sugar_cane": {
+      "part": "reed clump",
+      "direction": "Three or four separate upright sugar cane reeds standing apart across the square with clear transparent gaps between them, each a rounded green cane running the full height with paler bands and darker node seams at its own heights. Not a solid wall, panel or wrap; empty space shows between every reed.",
+      "alone": true
+    },
+    "minecraft:item/sugar_cane": {
+      "part": "inventory icon",
+      "direction": "A small diagonal cluster of sugar cane segments, painted as layered green stalk pieces with bright lime highlights and deeper olive shadows, floating on transparency with a crisp cut-out edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "42da5a1098f7537268778934fdaad6c36c80289568a68d07deaece5ccbdb67d8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "ad563845dd630145d863be80b086db0783042fcf98e5e89179b2d3e153fea91c",
+      "art_direction": "7fa505dcfc6449b7241cefa2435cb3d7d4072cb132f1fe01ccb5630efcfb5c4b",
+      "preserve": "24c4c51ba8806d907d6e3db154c2abccf4a32731c0ff40f11ff529f2aad482e7",
+      "avoid": "d11a05d30291be4fb58665951b805059ad08b43cb1a44a6e4de0e6be2301603d",
+      "faces": "535979260c098794f2eed8b9ddfaf80a694d07c79a321729f80ed153a3d4de8b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

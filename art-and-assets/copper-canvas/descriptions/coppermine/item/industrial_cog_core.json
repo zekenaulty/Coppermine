@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/industrial_cog_core",
+  "name": "Industrial Cog Core",
+  "family": "items.materials",
+  "materials": [
+    "brass",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A single industrial cog core: a round gear-like metal component seen front-on, with a dark central hub, a pale circular metal ring around it, and toothed outer edges alternating in brass-gold and dark metal. The silhouette is compact and symmetrical, with the central opening/void remaining the visual focus.",
+  "art_direction": {
+    "composition": "Paint it as a centered mechanical medallion with a dark inner core, a bright inner ring, and an evenly spaced toothed rim. Keep the form flat and emblem-like, with bold edge shadows and a few chipped highlights to suggest worn machined metal.",
+    "palette": "Warm brass-gold against cool grey metal and near-black recesses, with a pale bluish steel cast in the inner ring. Use restrained highlights and deep shadow pockets for a compact, industrial look.",
+    "details": "The sprite shows a round gear face with alternating tooth blocks around the perimeter, a pale segmented ring just inside them, and a dark circular center. The corners stay transparent, so the object reads as a floating mechanical part rather than a full block.",
+    "character": "Solid, utilitarian, and slightly worn, like a recovered machine part from a frontier workshop. It should feel precise but heavy, with a little soot-darkened age in the recesses.",
+    "edge_treatment": "Sharpen the outer teeth into crisp, blocky points with small worn corners and darker bases where they meet the ring.",
+    "surface_finish": "Give the metal a hand-worked industrial sheen: polished on exposed edges, duller in protected areas, with subtle tonal variation across the ring and teeth."
+  },
+  "preserve": [
+    "Round cog silhouette with a dark center and pale inner ring.",
+    "Alternating brass-like and dark tooth segments around the outer edge.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Adding bolts, pipes, handles, or extra mechanical fittings not present in the sprite.",
+    "Turning the central opening into a literal socket, face, or decorative emblem."
+  ],
+  "faces": {
+    "coppermine:item/industrial_cog_core": {
+      "part": "The entire item sprite: a front-on cog core with the toothed rim, inner ring, and dark central hub all visible together.",
+      "direction": "Front view of the cog core, showing the full circular assembly as a single inventory icon. Paint the outer teeth as alternating brass and dark metal, the inner ring as pale steel-grey, and the center as a deep shadowed void."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale inner ring is intended as a separate metal band or a highlighted face of the same assembly."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a4b67af5f383707e01bb85cb9f385a3ee03bddc966659a1d3f94e5cf33f7ee7",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "42a974720503cde5412f30109bd05ba59f0ccb26d085c166e16660c4ae4cefd1",
+      "identity": "ae1632cb315b3e6d7365204a37f5bab0a2e1112c02c7ff4424ffd82b00a77496",
+      "art_direction": "c054f0f14f7e2c2ed04301539fc13397f953b94249029f096de8d2f2dbb6a194",
+      "preserve": "de92e97a166edff7a4f781f56c39ec2bf1ad68f569cc3d27ef2aded2c7321944",
+      "avoid": "f4223de4857f7edc52ad4071f5a9927254c4213c6a6232914c0487de8d0776cb",
+      "faces": "a268fed6f07f03089d9b58a142e8b4c8001f95147795c01541e098b095939578",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0db37c010702efc6377105099c9f59b6fc9e2054cb69c2708af16a9f3c8d064a"
+    }
+  }
+}

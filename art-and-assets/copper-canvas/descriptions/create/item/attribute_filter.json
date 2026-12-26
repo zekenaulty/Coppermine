@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/attribute_filter",
+  "name": "Attribute Filter",
+  "family": "items.materials",
+  "materials": [
+    "paper",
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A small rectangular attribute filter icon with a pale central panel framed by warm side bands and a narrow darker base. It reads as a flat mechanical component rather than a container, with no openings or moving parts.",
+  "art_direction": {
+    "composition": "Keep the simple blocky rectangle and the strong contrast between the light center and the warmer border. Paint it as a crafted label-like component with crisp edges, slight corner wear, and a tidy inset look.",
+    "palette": "Cream, warm beige, tan, and muted brown with a soft grey-brown shadow note near the lower edge. Overall it should feel light and parchment-like, with the border a little more saturated and woody.",
+    "details": "Use a fibrous cream center with gentle tonal mottling and a few quiet planar shifts, then frame it in narrow tan-to-brown rails. Let the edge bands feel like stained wood or fitted trim, with only small chipped highlights and no extra markings.",
+    "character": "Neat, utilitarian, and lightly hand-finished, like a compact workshop filter tag made to fit a clockwork interface. It should feel precise and readable, not decorative.",
+    "surface_treatment": "Keep the middle calm and matte, with subtle paper grain or chalky fiber texture rather than obvious patterning.",
+    "border_treatment": "Make the side frame feel slightly darker and more worn than the center, with clean straight edges and tiny corner accents."
+  },
+  "preserve": [
+    "Small horizontal rectangle.",
+    "Light central field with darker vertical side borders.",
+    "Narrow darker strip along the bottom edge.",
+    "Flat, icon-like silhouette with no holes, handles, or attachments."
+  ],
+  "avoid": [
+    "Extra symbols, text, screws, or vents.",
+    "A framed picture, window, or container shape.",
+    "Heavy weathering or strong contrast that breaks the simple read."
+  ],
+  "faces": {
+    "create:item/attribute_filter": {
+      "part": "inventory icon",
+      "direction": "A pale cream center panel fills most of the sprite, bordered by warm tan side rails and capped by a slightly darker lower strip; the whole piece is flat, rectangular, and softly worn at the corners."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "906a84285ed752e4b94d782628cbe17625f4cec58a3e6c7ad0631dd8821e42aa",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "3cee3db4e3b623ba7f3f21533001040ef1a8f5b8f31c1c5f4f9acbf629f40812",
+      "identity": "36451346e4edd837e16a6497dbdef143354791fa468155e492e57e5de13e32f6",
+      "art_direction": "faf9142e2bde3175c8f7774a853c8a523861c2a277000192f750773119836dcd",
+      "preserve": "e62a8d0d705773dc83bb67eae3b831bdd00b0af00d9fcad41309dc99ae6b315b",
+      "avoid": "6db3e318cddc5fb653b78b7481c2f0c9468e7db4839daa532c66a8a8010729c4",
+      "faces": "f337b36946cc38ab724fd425a6809c5cd50d0998007af2a72ba4541986c3988a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

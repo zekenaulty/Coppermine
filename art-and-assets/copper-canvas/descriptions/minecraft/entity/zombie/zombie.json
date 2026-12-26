@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:entity/zombie/zombie",
+  "name": "Zombie",
+  "family": "creatures.monsters",
+  "materials": [
+    "zombie_flesh",
+    "wool",
+    "skin"
+  ],
+  "identity": "Undead humanoid zombie with a blocky head, torso, two arms and two legs in the standard Minecraft biped layout. The head reads as a decayed green face, the body as a torn shirt, and the limbs as mismatched rotten flesh and ragged clothing.",
+  "art_direction": {
+    "composition": "Keep the classic zombie silhouette and body-part layout exactly, with the head, body, arms and legs all fully painted in their normal model boxes. Preserve the face placement and overall limb proportions so the creature remains instantly recognisable at a glance.",
+    "palette": "Sallow green flesh, murky olive shadows, bruised violet-blue cloth, and a cooler cyan-teal shirt accent, all with muted, dirty midtones. Use dark contouring in overlaps and a few lighter, sickly highlights on raised planes.",
+    "details": "Paint the head as mottled zombie flesh with a flat dead-eyed face, a heavy brow, and darker hollows around the eyes and mouth. The torso should read as a torn cyan shirt with darker side panels, while the arms and legs mix exposed green flesh with bluish ragged garments and worn seams.",
+    "character": "Gaunt, shambling, and stale, with a worn dead-patient look rather than gore. Keep it readable from distance and mildly eerie, like an old clockwork-world corpse animated by bad magic.",
+    "surface_treatment": "Use chunky angular shading, with the strongest dark strokes at joint breaks, under the brow, and where clothing overlaps flesh.",
+    "fabric_wear": "Let the shirt and trouser areas feel frayed and dirty, but do not add extra straps, buckles, or accessories not present on the vanilla zombie."
+  },
+  "preserve": [
+    "Standard zombie biped proportions and pose.",
+    "Green, decayed face with the eyes set in the usual Minecraft zombie position.",
+    "Simple torn shirt torso, with no added armor, tools, or props.",
+    "Separate left/right arms and legs painted across the normal skin layout."
+  ],
+  "avoid": [
+    "Extra mouths, horns, wounds, blood, or exposed gore.",
+    "Any new accessories, belts, shoulder pads, or symbols.",
+    "Changing the creature into a skeleton, villager, or armored variant."
+  ],
+  "faces": {
+    "minecraft:entity/zombie/zombie": {
+      "part": "head skin",
+      "direction": "Front, back, top and sides of the head are all mottled zombie flesh in dark olive-green tones, with the face showing the usual hollow eyes and dull mouth area and the other faces carrying darker decay shading. By part: head: The head is a blocky decayed skull-flesh face, mostly olive zombie flesh with darker sockets and a flat, tired expression; left leg + right leg: The legs are ragged trousered limbs in violet-blue tones, with worn shading that suggests torn clothing over decayed movement; body: The body is a torn shirt or tunic in cyan-teal cloth, with darker folds and side shadows that make the torso feel stiff and dead; left arm + right arm: The arms are exposed undead limbs with patchy green flesh and a few darker cloth remnants near the wrists, keeping them thin and shambling."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f97a2366869bd3730eed7929aaf690949aeff4868b399d9235a7ed7521662a86",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e5f8ce66c0d19993ab67e25ae679d3c9b92c2316490b7370b577fd016e8489f1",
+      "materials": "f2bc6b3d5eda4bc791150fd5420859bd1515bd649673edc8c0e8a8601f94c6cf",
+      "identity": "fc0087058f2a7e162370f56abe32e7bfd35587f44bec22d0e1c2f910835e4ae6",
+      "art_direction": "b9e4db40600adda97eceadfbf0c7a061cc13ac2021e47b45ccfc11185c8dac34",
+      "preserve": "71614cadba9ceaa2505f8d6f78f15e308f3f0f528dad783b91a843e216f77bac",
+      "avoid": "86664a13c4368044c81b4401a26599e88a08e7a268d6e8344da533270f33d919",
+      "faces": "5047d0eaf282c389e208ea7390d7d70f70a3ac48b58a0e5008b010fb83b05474",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

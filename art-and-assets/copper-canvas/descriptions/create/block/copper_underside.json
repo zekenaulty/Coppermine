@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/copper_underside",
+  "name": "Copper Underside",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "The underside texture for a Create copper block, a flat copper plate seen from below with a simple centered panel and a border framing the edge. It reads as a single underside face, not a full block, and has no openings or fittings.",
+  "art_direction": {
+    "composition": "A square copper face with a slightly darker perimeter band and a softer central field, all kept flat and evenly lit. Preserve the simple framed layout and the clear distinction between edge and center.",
+    "palette": "Salmon copper with warm peach highlights, muted rose shadows, and a slightly deeper copper rim.",
+    "details": "Paint it as hammered copper with broad planar facets and subtle worn patches, keeping the texture quiet and geometric. Let the center feel a touch smoother than the border, with only small tonal shifts and no extra hardware.",
+    "character": "Sturdy, plain, and utilitarian, like the hidden underside of a clockwork machine part. It should feel worked and finished, but not ornate.",
+    "surface_treatment": "Use soft faceted shading and a few darker seam-like strokes to suggest metal thickness without inventing rivets or holes."
+  },
+  "preserve": [
+    "Square 16x16 underside face.",
+    "A darker rim around the outer edge.",
+    "A centered inner panel that stays fully solid.",
+    "No openings, sockets, or protruding hardware."
+  ],
+  "avoid": [
+    "Do not add bolts, screws, grilles, vents, or cutouts.",
+    "Do not turn it into a full block side, top, or machine casing with extra parts.",
+    "Do not introduce patterns, embossing, or decorative symbols."
+  ],
+  "faces": {
+    "create:block/copper_underside": {
+      "part": "the whole underside face",
+      "direction": "down: a flat copper plate with a framed edge and a centered solid panel"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cc1efb09e9a4363dac44c186bbee95446649d085e72dfc04f12a6015face4891",
+    "suggested_materials": [
+      "patinated copper"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "63352473308e1f8d708ce910e6c3f92a65c5da1ba13a3a6cb7735eb45229cb91",
+      "art_direction": "dbf663c980067aa1ee82cb96d59fff59be1a070ebb1bc32de54c26a1bea28a87",
+      "preserve": "f59514c9f2783e5b154d059e96d7c4c3652e426ef9f26a7d779a4045e37e7a1b",
+      "avoid": "23e8f243cb6ed93e5907720e09c56e5c1287f06f49497e73da83b223ee0b1a30",
+      "faces": "550b4dacee194bd7615e1ec55834466e3a5457ef2285f61e15110495d1b87a6a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

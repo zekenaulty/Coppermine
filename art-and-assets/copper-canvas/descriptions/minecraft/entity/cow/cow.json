@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/cow/cow",
+  "name": "Cow",
+  "family": "creatures.beasts",
+  "materials": [
+    "hide",
+    "skin",
+    "organic"
+  ],
+  "identity": "A Minecraft cow, seen as an unfolded animal skin with the standard head, body, and four legs laid out in the vanilla cow texture arrangement. The silhouette, muzzle placement, horn stubs, pink udder underside, and leg spacing must stay readable so the model still clearly reads as a cow.",
+  "art_direction": {
+    "composition": "Paint the cow as a sturdy farm animal with a dark brown coat broken by pale grey-white patching, keeping the head, body, and leg areas distinct in the exact UV layout. Use broad comic shadows and soft hand-painted form turns, with the underside and muzzle slightly pinker and smoother than the coat.",
+    "palette": "Deep chocolate brown, warm charcoal-brown, pale grey-white patches, muted pink on the muzzle and udder, with soft cream highlights and cool grey shading in recesses.",
+    "details": "Keep the black nostril line, small pale horn tips, pink muzzle, and the light udder patch visible where the original places them. Use irregular patch edges and gentle fur variation, but do not add extra markings, straps, or accessories.",
+    "character": "A calm, practical dairy cow with a slightly rustic, hand-painted look—solid, readable, and a little weathered rather than cute or glossy.",
+    "fur_treatment": "Suggest short, dense hide with a soft directional lay, using tiny clustered strokes only where the coat turns or overlaps.",
+    "patch_shapes": "Let the pale markings feel organic and asymmetrical, with one large body patch and smaller scattered patches across the head and legs."
+  },
+  "preserve": [
+    "Cow anatomy and UV layout as a four-legged bovine skin.",
+    "Head position with muzzle front, horn tips, and ear areas where the original places them.",
+    "Body mass and leg placement, including the visible udder underside.",
+    "The overall brown-and-white dairy cow appearance and readable silhouette."
+  ],
+  "avoid": [
+    "Humanoid features or stylized accessories.",
+    "Changing the model into another animal breed or species.",
+    "Adding horns, udders, markings, or openings not supported by the original layout.",
+    "Heavy pattern repetition or spotted motifs that would hide the cow’s readable form."
+  ],
+  "faces": {
+    "minecraft:entity/cow/cow": {
+      "part": "head",
+      "direction": "The head sprite shows the cow’s front and sides in dark brown hide with lighter brown shading, a pale pink muzzle area, small pale horn tips, and tiny pale ear accents placed near the upper corners. By part: head: The head is a brown bovine head with a pale pink muzzle, small horn tips, and ear details, painted as a sturdy front-facing animal face; head 2 + head 3: These are the tiny head-side horn and ear pieces, rendered as short grey-brown accents that finish the cow’s head silhouette; body 2: This is the underside and udder piece, painted pink and softly shaded to read as the cow’s belly and dairy udder; body: The body is the main torso, covered in dark brown hide with pale patches and gentle shading across the flanks; left front leg + left hind leg + right front leg + right hind leg: These are the four legs, painted as slim brown hide-covered limbs with darker lower portions and consistent bovine shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f16bf4618dac7476bfa2835beabfbe54b797400aee6513916ff535c03b4a9411",
+    "suggested_materials": [
+      "milk"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "63ddf0b0af5a880a2592c1cfec95f63051f41009f5965c241a5360a9665adcc3",
+      "identity": "0b00f704d8ad64ddfa1039d3fd5dfa9820cbcff53826045c2f74f7adf33270fc",
+      "art_direction": "dba95242687c3e4091d99a572763790952c8c68486011d9f4e97ed898f39e066",
+      "preserve": "91261ccf96397130c0551881178579e4ea5dcd6f31be6026c93b2af2ffbbe705",
+      "avoid": "0e069f1f5c29da3cd583a0935c3892868b020ec81e682f733c90fe6e1752ed71",
+      "faces": "9cad79814546eef38392c28a587af20b94c41f8fce2663e8b36d6087717a289f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

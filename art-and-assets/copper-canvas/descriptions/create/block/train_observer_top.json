@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/train_observer_top",
+  "name": "Train Observer Top",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A square top cap for a Create train observer, read as a compact wooden mechanical module with a centered recessed socket and a few pale metal corner fasteners. It is a single top-facing block texture with the central feature kept exactly in the middle and the outer rim staying plain and blocklike.",
+  "art_direction": {
+    "composition": "Paint it as a flat, straight-on top plate of warm timber, divided into chunky inset panels with a darker central recess and a slightly raised border. Keep the shape symmetrical and mechanical, with crisp overlaps and only small metal accents at the corners.",
+    "palette": "Warm honey-brown wood with deeper umber seams, a darker center cavity, and tiny cool grey metal highlights. Use restrained shading and a few brighter worn edges to suggest handled craftsmanship.",
+    "details": "The surface should feel like a timber mechanism cover with visible panel breaks, a square inner depression, and minimal fasteners or corner fittings. Emphasize the block's readable geometry over surface ornament, with quiet planes and one or two bold shadow shapes.",
+    "character": "Solid, practical, and slightly aged, like a well-made inspection cap on a clockwork rail device. It should feel engineered rather than decorative, with a sturdy wooden body and precise metal touches.",
+    "wear": "Add gentle polish on the upper edges and around the recess, as if touched by tools and hands.",
+    "shading": "Keep the center darker and the perimeter lighter, with inked overlaps at the panel seams and no strong cast shadow."
+  },
+  "preserve": [
+    "Single 16x16 top texture for the train observer.",
+    "Centered recessed square feature in the middle of the face.",
+    "Outer square silhouette with a simple bordered rim.",
+    "Small pale metal corner details as part of the top plate."
+  ],
+  "avoid": [
+    "Adding any extra holes, sockets, arrows, lenses, or moving parts not visible in the sprite.",
+    "Turning the top into a full machine diagram, hatch, or lid with depth beyond the flat top face."
+  ],
+  "faces": {
+    "create:block/train_observer_top": {
+      "part": "top cap",
+      "direction": "A square wooden top plate with a darker inset center, a shallow-looking recessed middle, and small pale metal corner fittings near the lower edge of the sprite. The face is mostly honey-brown timber with darker seams and a few worn highlights, and it shows no glass or fire."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f067611081a8dcd6b30c906d00afdb8d89b8f82b84bcf3576422da75fa1ddc63",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "367af44cb9404f41c0a1940bc98372f3b5b7425f1174b9fa03313553f4ffc07b",
+      "identity": "a057e67923cd84d9fd9d72ae93bd2714be5666c7a1e370300f513fc81da2f0df",
+      "art_direction": "68af113cdaddc2e84c96332bdad04aedc6ada0429fa910299aaaa216be1513d9",
+      "preserve": "b93e18cef763de4fdf897bc16bae199684e30738bb7e46858e44e53d24281c3a",
+      "avoid": "ee601a69db36ac7f2cd5c04aed0cbe52dc6e15a3568523378d05b7d7b310ec00",
+      "faces": "c18b60cf266e81d612756478322a0ce08f7202ece515ec4c3a7f19123f565e47",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

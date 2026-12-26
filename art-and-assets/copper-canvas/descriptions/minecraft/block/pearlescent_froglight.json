@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/pearlescent_froglight",
+  "name": "Pearlescent Froglight",
+  "family": "architecture.lighting",
+  "materials": [
+    "glass",
+    "crystal"
+  ],
+  "identity": "A compact glowing froglight block with two faces: a pearly side texture and a brighter, rounder top texture. It reads as a smooth luminous cube with softly mottled edges and no openings or hardware.",
+  "art_direction": {
+    "composition": "Keep the block simple and centered, with the side face framed by a soft pale-lavender border that blooms into an almost white core. The top face should feel broader and more luminous, with a gentle rounded square glow and faint cloudy variation rather than sharp patterning.",
+    "palette": "Milk-white light with blush-lilac and pale mauve at the margins, cooled by tiny hints of lavender-grey in the shadowed edge cells.",
+    "details": "Use soft faceted patches and a few irregular translucent-looking flecks to suggest internal glow, while keeping the surface clean and blocklike. The edges should stay subtly tinted and slightly darker, with the centre nearly pure white.",
+    "character": "Make it feel like a polished magical light source: serene, pearly, and quietly radiant rather than fiery or mechanical.",
+    "lighting": "Concentrate the brightest value in the middle of each sprite, with only a thin, softened rim at the perimeter.",
+    "surface": "Break the glow into chunky pixel facets and cloudy bands so it feels hand-painted, not airbrushed."
+  },
+  "preserve": [
+    "Two distinct textures only: one for the side and one for the top.",
+    "The object is a full cube-like light block with no cutouts, seams, hinges, or fittings.",
+    "The top face must read brighter and more expansive than the side face, while both stay pale and luminous."
+  ],
+  "avoid": [
+    "Hard outlines, metallic trim, or any industrial casing.",
+    "Fire, flames, lantern glass, candles, or visible bulbs.",
+    "Strong color shifts; keep the palette restrained and pearly."
+  ],
+  "faces": {
+    "minecraft:block/pearlescent_froglight_side": {
+      "part": "side shell",
+      "direction": "A softly luminous square face with a pale white centre, blush-lavender edge cells, and a gentle mottled transition between them; no opening or frame is shown."
+    },
+    "minecraft:block/pearlescent_froglight_top": {
+      "part": "top cap",
+      "direction": "A brighter square face with a broad near-white centre and a faint pink-lilac perimeter, laid out as a smooth glowing surface with subtle cloudy patches and no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "22b61d946b25aecbdd16ba0d01cb7efdd67eff9ce75f4cd0ea4352073fae6e65",
+    "suggested_materials": [
+      "pearlescent_lightstone"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "dc6db5bb320d8200fb521bbadfd47e9fa93afac032056a7a3c20b656774705b6",
+      "identity": "6dc7c5b2383e68119de45313f4cd345dd8daf859ba3f262359b0f77ec3b683d6",
+      "art_direction": "becc4bc94dd1c95d2fb4f15a3326f6ce71df0a812a55de54c97d3c6941da0867",
+      "preserve": "c4475eb4ca8fa6569ce6c76f95b1e4032954d87d647f23609e31543b9114b012",
+      "avoid": "11f3f20ca8503ff122b60e9abe4fadcdfa78b58196c28fe04222f1c82251a7ad",
+      "faces": "8bc00dcfd6c3e33b7b4ccae94246bc2500893e022f23ba72dfcbdc17977c4a11",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

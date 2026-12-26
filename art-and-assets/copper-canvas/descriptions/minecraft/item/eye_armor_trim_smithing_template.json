@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/eye_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "gold",
+    "crystal"
+  ],
+  "identity": "A smithing template item shaped like a small irregular parchment tag with an inset eye emblem in the center. It reads as a single flat inventory icon with a clipped, faceted silhouette and no handle, text, or extra attachments.",
+  "art_direction": {
+    "composition": "A compact off-rectangular card with a pale parchment body, a warm border band, and a centered eye-like gem motif set into the middle. Keep the silhouette chunky and slightly tilted, with the central emblem clearly separated from the edge.",
+    "palette": "Creamy parchment, muted tan-gold edging, and a soft aqua-to-cyan eye with pale highlights. The overall look should feel luminous but worn, with low-contrast antique tones rather than bright metal.",
+    "details": "Paint the outer shape as layered paper with slightly darker corners and a few faceted cuts along the perimeter. The center should hold a stylized eye made from pale cyan glassy shapes and a small bright core, framed by the parchment like a seal.",
+    "character": "Ancient, precious, and ceremonial, like a guild token or ritual crafting slip. It should feel crafted and rare, not technological.",
+    "shading": "Use bold but compact shadow shapes to separate the border, center emblem, and edge facets, while leaving small flat rests for readability.",
+    "surface": "Give the parchment a soft fibrous grain and the eye motif a smoother, gem-like sheen with a few crisp highlights."
+  },
+  "preserve": [
+    "Single inventory item with a small irregular template silhouette.",
+    "Central eye emblem positioned in the middle of the object.",
+    "Warm outer border surrounding the pale center.",
+    "Flat icon presentation with transparent background."
+  ],
+  "avoid": [
+    "Any added handles, straps, sockets, or three-dimensional hardware.",
+    "Text, runes, symbols, or extra ornaments beyond the eye motif.",
+    "A round medallion shape; keep it as a template-like cutout piece."
+  ],
+  "faces": {
+    "minecraft:item/eye_armor_trim_smithing_template": {
+      "part": "entire template icon",
+      "direction": "A pale cream paper-like tag with a tan-gold border, cut into an uneven shielded shape and centered on a turquoise eye emblem with a brighter inner highlight."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f2cf20d665bd67fa92f19eb17329ca57e48a4937bb816851635b47ace8f916fc",
+    "suggested_materials": [
+      "lapis"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "548e9471a62cfaf1f49621c9f11ee033fbaa5f2f035c868de4f835dda01082ed",
+      "identity": "15b464690874ec2da058a800ddc3862b77d8e4049223901135404e5288328201",
+      "art_direction": "c6f00907b6a3c74c45ede467329ccf5ab9ad692880a08ba4095202cab50e35c6",
+      "preserve": "aff426920f961ac3de5632c6b0e5827c5d49ec3f162194c4b48fdf0259de657b",
+      "avoid": "8c792aa3b8e7e9108106cb52535d1aa0ff2bc091b8b62769457d930c8243d13a",
+      "faces": "83a1c6ee32bec9305780b38db562326e25f9ea8b9fc367013d33202c3c789fdb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

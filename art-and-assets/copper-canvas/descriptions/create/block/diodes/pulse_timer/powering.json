@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/diodes/pulse_timer/powering",
+  "name": "Powering",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "brass",
+    "redstone"
+  ],
+  "identity": "Create pulse timer powering state, shown as a flat 16x16 top circuit tile with a square central element, a surrounding metal frame, purple side capacitors, and red power markers on the top and bottom edges. The overall silhouette stays a compact square with the center block and edge components exactly where players read the state.",
+  "art_direction": {
+    "composition": "A square, orthographic circuit plate with a pale metal border, a warm central core, vertical purple energy columns on the left and right, and small red powered segments centered at the top and bottom. Keep the layout symmetrical and mechanical, with crisp edges and only small contact shadows between layers.",
+    "palette": "Cool grey iron with soft highlights, muted violet energy bands, warm brass-gold in the center, and deep red power accents. Use restrained shading and a few brighter worn edges so the powered state reads clearly without glare.",
+    "details": "Paint the outer rim as a segmented iron frame with darker joints, then set the purple side elements as tall inset bars with a lighter inner glow. The center reads as a brass contact block, while the red marks at the top and bottom are small, solid powered indicators rather than large lights.",
+    "character": "Precise and clockwork-like, with a tidy engineering feel and a faintly charged glow in the side components. It should feel like a carefully built redstone instrument rather than a magical emblem.",
+    "state_readability": "Make the powered state obvious at a glance through the red top and bottom markers and the vivid side channels, while keeping the rest of the plate calmly metallic."
+  },
+  "preserve": [
+    "Square 16x16 tile with a centered square core.",
+    "Pale iron frame around the edges.",
+    "Purple vertical elements on the left and right sides.",
+    "Small red powered segments centered at the top and bottom.",
+    "Flat top-down circuit layout with no added openings, parts, or perspective."
+  ],
+  "avoid": [
+    "Adding any new sockets, vents, hinges, or raised machinery parts.",
+    "Turning the side purple elements into pipes or lamps.",
+    "Changing the object into a full block face with 3D depth or a different silhouette."
+  ],
+  "faces": {
+    "create:block/diodes/pulse_timer/powering": {
+      "part": "full circuit tile",
+      "direction": "A compact square plate with a pale iron border, a brass center block, purple side energy columns, and red powered marks at the top and bottom; the whole sprite reads as an energized mechanism with no openings or separate moving parts visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1a2ada910fa2deb0b08682f4f29dba4c45dd443cfa7a7345047b06d15c85bc21",
+    "suggested_materials": [
+      "emerald"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "b93cfbecd30a10ecd99163d62c75195d64be1184c7f1c829eaf12ead8b4f2738",
+      "identity": "311087904de83450caa9a4ef01a5df1985d47f5109695bfd17ed9bfa344bbc07",
+      "art_direction": "5cb568137b18dd5efc9b0ba482dc3111d2fdaf36799ca152b13bd7fa899fb134",
+      "preserve": "c3aa575e4f91d6588c9cc4d8b0af0f9808346d0b51c52e5aa3919e88d150c317",
+      "avoid": "3302e640ff37e30cb6ed06b1c2737d69fc13a955b604f335a339831e1b394031",
+      "faces": "7128923dbea038654b8c5c3d37c5bbc0b0a17f2978129b81515d4718889515c6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

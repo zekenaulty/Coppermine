@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/milk_bucket",
+  "name": "Milk Bucket",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic"
+  ],
+  "identity": "A single metal bucket filled nearly to the brim with white milk, shown front-on as an inventory icon with the bucket opening visible at the top. The handle curves up at the sides, and the pail keeps its squat tapered silhouette with the milk surface seated inside it.",
+  "art_direction": {
+    "composition": "Paint the bucket as a compact, slightly tapered metal pail with a dark rim, pale inner fill, and a visible loop handle rising from both sides. Keep the milk mass centered in the opening, with the bucket body occupying most of the sprite and the handle reading as a clear upper arc.",
+    "palette": "Cool grey iron against bright milky white, with a few soft blue-grey shadows and a darker charcoal underside for weight. The milk should stay clean and opaque, while the bucket remains neutral and utilitarian.",
+    "details": "Use crisp comic-like contouring on the rim, handle, and lower taper, then soften the bucket body with broad planar highlights. Let the milk sit as a simple bright pool with slight unevenness at the edge, and keep the whole icon readable at a glance.",
+    "character": "Plain, practical, and a little handmade, like a sturdy farm pail rendered with careful mechanical clarity.",
+    "shading": "Group the form into two or three bold shadow masses, with the deepest shade under the rim and along the lower right body.",
+    "surface": "Give the iron a lightly hammered, worn look with subtle edge shine, but keep the milk smooth and untextured."
+  },
+  "preserve": [
+    "It must remain a single bucket filled with milk, not an empty pail or a different container.",
+    "Keep the opening visible at the top with the handle attached to the bucket body, and preserve the squat tapered silhouette."
+  ],
+  "avoid": [
+    "Do not add labels, seams that suggest a different vessel, or decorative ornament.",
+    "Do not turn the milk into foam, spill, or a separate object outside the bucket."
+  ],
+  "faces": {
+    "minecraft:item/milk_bucket": {
+      "part": "main icon",
+      "direction": "A front-on bucket body in dark iron-grey with a pale milk fill across the top opening and a handle arching over the rim. The lower half narrows slightly to a rounded base, with the milk staying bright and opaque inside the bucket."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "705da1ac53a5c1e3f00aa5904ccd0dbf93e6e8692ad6a2ee0584b2ffeb56806f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d44efc40fe1d5c735e074d0e6177076730f2b4abb62313df2a44f51cdab7515f",
+      "identity": "be1ef4ccbdc37981c3f7703c7ff30f39511380150ba68d0f8ee1af15785f2a94",
+      "art_direction": "16f52a035a525e29a7cb2ef3f4904650f7485a81b3846b770606358b83aaa50c",
+      "preserve": "995faf3af0cec9f29fa66c9b9161f82e916521185a54fce3e9e6f9d0f5ba8798",
+      "avoid": "0dfe688d6db287b47bc543beec06bb799a7f61a916f2d6a6a410968be0d1cded",
+      "faces": "bdf7f9eeea287c07616f4c25c27d034c3cd85aae259531b3fbfa7ca06e6dcc3a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

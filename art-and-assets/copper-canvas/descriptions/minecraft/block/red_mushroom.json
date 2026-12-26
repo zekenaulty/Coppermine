@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/red_mushroom",
+  "name": "Red Mushroom",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small red mushroom with a low rounded cap and a slender pale stem, shown as a cut-out plant sprite. The cap spreads wider than the stalk and slightly overhangs it, with a simple side-view silhouette and no ground or pot.",
+  "art_direction": {
+    "composition": "Paint it as a compact mushroom with a squat cap floating above a short stem, keeping the cap broad and the stalk centered beneath it. Use bold flat shapes and a few softened interior shifts to suggest volume without adding any extra parts.",
+    "palette": "Bright mushroom red for the cap, a pale cream-to-beige stem, and a tiny cool grey-blue shadow note for the shaded edge.",
+    "details": "The cap is a simple smooth dome with one lower edge visible, and the stem is a narrow vertical column tapering gently where it meets the cap. Keep the form clean and readable, with the plant isolated against transparency.",
+    "character": "A cheerful, clean woodland mushroom with a toy-like simplicity and a slightly hand-painted edge.",
+    "lighting": "Keep the lighting even and direct, with only a small contact shadow where the cap meets the stem.",
+    "paint_handling": "Let the red cap read as a single lively mass with subtle tonal variation, not a spotted or patterned surface."
+  },
+  "preserve": [
+    "One small mushroom organism with a red cap and pale stem.",
+    "The cap sits above and wider than the stem, with the stem centered under it.",
+    "Transparent cut-out silhouette with no extra base, soil, or background.",
+    "Simple readable plant form suitable for an inventory/plant sprite."
+  ],
+  "avoid": [
+    "Do not add spots, gills, a second cap, roots, or a visible pot.",
+    "Do not turn it into a tufted plant or make the stem thick and woody.",
+    "Do not add perspective, scene elements, or decorative markings."
+  ],
+  "faces": {
+    "minecraft:block/red_mushroom": {
+      "part": "whole mushroom sprite",
+      "direction": "A small red cap with a pale stem below, arranged as a single cut-out plant with the cap occupying the upper mass and the stem dropping from its center."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is very minimal, so the cap edge shape may be interpreted with slight artistic freedom as long as the mushroom remains unmistakable."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "45b59522d8e17ddccffcf0042c23afa2666a2d507b812f38dd8f40227d14aa90",
+    "suggested_materials": [
+      "spore"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "94f60e09b76bbc807c2329d0a6e37913dc032cd9d20aaa86520bf9dc5af8724c",
+      "art_direction": "3cc57b27a4472031c5c01f23f8a4a64c177bf14ba37b2203112a21207be38575",
+      "preserve": "ec55df9c7e9c833b535ab496487acfcba915c18e2e6c345b0c876e613292e290",
+      "avoid": "ac3b89037fd598e73f75ced4bafd37f6e99851473a6044bcfe0c18978ad0c769",
+      "faces": "7da31ba04e8e50d1a7b81d8eab440da11ab4fdd6257906615fb3dcff4e05d89e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a7373b54129fb32671d49558b2ed4cc276bbf73031142ac0486e0d74e3cb0c63"
+    }
+  }
+}

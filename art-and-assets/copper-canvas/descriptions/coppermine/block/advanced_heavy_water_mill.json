@@ -1,0 +1,78 @@
+{
+  "asset": "coppermine:block/advanced_heavy_water_mill",
+  "name": "Advanced Heavy Water Mill",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "forged_iron",
+    "stained_timber"
+  ],
+  "identity": "A heavy water mill module with a square rim, a slatted top lid, and a central drive plate visible through the opening. It reads as a compact mechanical rotor housing with the lid framing the plate and the rim enclosing the assembly.",
+  "art_direction": {
+    "composition": "Build the object as a tight, square mechanical frame with a dark central recess, a bright inset lid, and a separate enclosing rim. Keep the lid, plate, and rim as distinct layered parts so the opening and centerline remain instantly readable.",
+    "palette": "Cool blue-grey metal, pale alloy highlights, deep navy shadows, with warm brass-gold accents and a small copper-toned base note.",
+    "details": "The lid shows a dark central slot with three warm vertical inner bars, framed by heavy blue-grey metal and a bright blue lower strip. The plate is a maroon-toned mechanical face with a narrow central gold mechanism under a bluish upper brace, while the rim is a simple banded metal border with clean light edges and sparse rivet-like highlights.",
+    "character": "Sturdy, engineered, and slightly ceremonial, like a durable mill component made to look precise and expensive.",
+    "contrast": "Keep the center darker and warmer than the frame so the working core stands out against the cool outer casing.",
+    "surface_treatment": "Use crisp wear on edges and quiet flat fields on the larger planes, with only small contact shadows at overlaps."
+  },
+  "preserve": [
+    "Square outer silhouette with a framed opening around the center.",
+    "Central vertical machine core aligned in the middle of the lid and plate textures.",
+    "Distinct separation of lid, plate, and rim parts, with the rim acting as the enclosing border.",
+    "No extra ports, handles, or openings beyond the existing central recess and slatted structure."
+  ],
+  "avoid": [
+    "Do not turn the rim into a full solid block without the inset framing effect.",
+    "Do not add pipes, valves, windows, or decorative motifs not present in the original layout.",
+    "Do not make the object look wooden overall; wood appears only as a related shared material, not the main read here."
+  ],
+  "faces": {
+    "coppermine:block/advanced_heavy_water_mill_lid": {
+      "part": "The lid surface and its recessed center opening.",
+      "direction": "Show the dark inner slot centered within a rigid blue-grey frame, with three warm vertical bars inside and a brighter blue band along the lower edge; paint it as a metal lid with an opening rather than a flat panel."
+    },
+    "coppermine:block/advanced_heavy_water_mill_plate": {
+      "part": "The exposed central plate beneath the lid.",
+      "direction": "Show a maroon mechanical plate with a slim gold core element running through the middle and a cool brace above it; keep the face compact and structural, with the center darker than the border."
+    },
+    "coppermine:block/advanced_heavy_water_mill_rim": {
+      "part": "The enclosing outer rim.",
+      "direction": "Show a plain rectangular metal rim with layered horizontal banding and pale corner highlights, keeping it as the surrounding frame that closes the silhouette around the other parts."
+    }
+  },
+  "shared": [
+    "coppermine:block/project_table_copper",
+    "coppermine:block/quarry_band",
+    "create:block/axis",
+    "create:block/axis_top",
+    "minecraft:block/iron_block",
+    "minecraft:block/stripped_spruce_log"
+  ],
+  "uncertain": [
+    "The exact mechanical function of the inner gold bars is unclear; treat them as structural rotor or drive elements rather than a gauge or grille."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dc90dbb5340827cf0e50a66092e546c81f7b84d0da31442d85878275188a373c",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "cd42a01ff3344f625e30a9097d45433051281925e8045c64addd76efcdb1c519",
+      "identity": "dce91e22a71682a3cbcbbfb45f9bd0aead863093d78b40da0e3db18bd556d169",
+      "art_direction": "9e8cb8ee1df03bdbf4c12850daf4001496189c0d9c5acb71384bca0f99760820",
+      "preserve": "a46841c291a32d7d9ba4da89fc76300f4f8a979e71207f543fdf618fb8c058cf",
+      "avoid": "0bb4c7340cba9974570cd208d074220e8f48a225c03ea677b8a17e2b9c359c63",
+      "faces": "75fe26773ba73a21c824029752355abc45039931b166c0133d91bba59a5cd947",
+      "shared": "d8a17d4b09874c7306067cd1858173bb5bd67ce783b0585c2a35c47372f20590",
+      "uncertain": "eae7e2121136f23a46ea2eeb73f96024f4bdbcba8b03e7a0fa4ce178e8b2c065"
+    }
+  }
+}

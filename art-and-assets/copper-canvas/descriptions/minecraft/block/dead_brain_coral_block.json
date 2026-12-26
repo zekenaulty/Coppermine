@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/dead_brain_coral_block",
+  "name": "Dead Brain Coral Block",
+  "family": "flora.blocks",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A dead brain coral block, read as a compact organic mass with no seams, openings, or separate parts. Its silhouette is just a full cube face filled with irregular coral nodules and creases, the same specimen pattern continuing as a repeatable block texture.",
+  "art_direction": {
+    "composition": "Tightly packed lobes and folds arranged as an all-over coral surface, with no directional feature beyond the natural variegation. Keep the form dense and lumpy, so the block reads as a dead coral cluster rather than stone or cloth.",
+    "palette": "Muted warm greys and dusty mauves with soft beige highlights, like dried marine tissue under flat light. Use low-contrast patching and a few darker recesses to suggest depth without making any single lump dominant.",
+    "details": "Paint a crabbed, weathered coral skin with rounded bumps, shallow grooves, and scattered soft-edged planes. The texture should feel mineral-dry and organic, with gentle tonal shifts and no bright living saturation.",
+    "character": "Quiet, brittle, and sea-worn, as if the coral has bleached and cooled into a chalky relic. It should feel natural but subdued, with the comic-style contouring kept subtle and the surface doing most of the work.",
+    "surface_rhythm": "Vary the nubs and folds enough to avoid a tiled look, but keep the whole face evenly busy so it repeats cleanly as a block.",
+    "lighting": "Use only small contact shadows inside creases and between lobes; avoid any glossy wetness or glowing highlights."
+  },
+  "preserve": [
+    "Single block cube face with no openings, hardware, or separate components.",
+    "Irregular dead-coral surface structure with dense nodules, folds, and creases.",
+    "Natural organic read that stays neutral and non-living.",
+    "Overall flat, repeatable texture layout suitable for all sides of the block."
+  ],
+  "avoid": [
+    "Bright tropical coral colors or living neon tones.",
+    "Stone, brick, or wood grain cues.",
+    "Large directional cracks, holes, or a framed edge that would make it read as a different block."
+  ],
+  "faces": {
+    "minecraft:block/dead_brain_coral_block": {
+      "part": "full block surface",
+      "direction": "An all-over dead coral skin of clustered rounded lobes, shallow grooves, and uneven organic plates, with muted pale and mid-tone patches woven together across the entire sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "396cb1f3392cae2f122d9ce52cb0f66af10ce9313b2407aae97d6c7aeb78b03e",
+    "suggested_materials": [
+      "dead_coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "152956223776dfe5940cc5520d0e8e8db10d993c2d61d156da665ee5ad37a745",
+      "art_direction": "9ee89eec594b4c93ab315e00a877a0d24f5fe743021d25ae33a9346cf9d5bd38",
+      "preserve": "ac824237dab21b4f46df388498efe78cb3744d926b5cb4510e3f786ea1fcfdc2",
+      "avoid": "a4c1dce37825e684d8a372b1ecc5905c8198a6be8a33e851649e7b02be104377",
+      "faces": "6fda09a25cf8e7b29a785c6cbb6c1dab89295adf219e2d7053e8ac66426fbfd1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

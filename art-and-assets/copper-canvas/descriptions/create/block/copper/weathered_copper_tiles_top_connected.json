@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/copper/weathered_copper_tiles_top_connected",
+  "name": "Weathered Copper Tiles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper",
+    "andesite_alloy"
+  ],
+  "identity": "A top-face copper tile surface with connected weathered tiles, reading as a flat repeating roof or plated cap of linked square panels. The layout is a continuous field of diagonal tile seams with a few larger tile centers and small junction points, with no openings or separate fittings.",
+  "art_direction": {
+    "composition": "Build the sprite as an even tiled metal plane made from linked square plates, with diagonal seam lines dividing the field and slightly different panel centers to keep the connections readable. Keep the silhouette flat and uninterrupted, relying on the tile grid and edge breaks rather than any protruding hardware.",
+    "palette": "Weathered copper greens and turquoise oxidation over muted salmon copper, cooled by pale grey seam accents and darker seam shadows. Let the surface stay bright enough to read as metal, but subdued and aged rather than shiny.",
+    "details": "Use a patchwork of connected tile faces, each panel slightly varied with soft oxidation speckling, worn edges, and narrow joint lines. Emphasize the diagonal lattice and the few thicker connection nodes so the top reads as a mechanical roofing sheet or plated cover.",
+    "character": "A calm, aged industrial surface with gentle corrosion and tidy manufacture, more workshop roofing than ornate decoration. It should feel durable, weathered, and quietly precise.",
+    "surface_rhythm": "Keep the diagonal seam rhythm strong and regular, with only subtle variation inside each tile so the connection pattern stays legible at a glance.",
+    "weathering": "Place verdigris more heavily in joints and recesses, with broader worn copper flats on raised areas and tiny darker specks at intersections."
+  },
+  "preserve": [
+    "Flat top-face tile surface only; no openings, handles, vents, or bolts added.",
+    "Diagonal connected tile seams and the larger square panel divisions exactly as the object relies on for recognition.",
+    "Uninterrupted square sprite coverage with no perspective or border ornament."
+  ],
+  "avoid": [
+    "Do not turn the surface into loose individual scales or shingles that break the connected tile structure.",
+    "Do not add raised ridges, rivets, or cutouts that are not part of the original silhouette."
+  ],
+  "faces": {
+    "create:block/copper/weathered_copper_tiles_top_connected": {
+      "part": "top",
+      "direction": "the entire top tile field, including the connected square panel centers and the diagonal seam lattice between them"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact 3D model category is not shown, so this is interpreted as a connected copper tile top surface rather than a specific machine part."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3e652caa3d1d91175ada73189b7f23d93c309c91b284576b590b89876e41f65f",
+    "suggested_materials": [
+      "verdigris_copper"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "08666c782f01409405e954cd8e4259593fa5ffce83f1e63f6c4fdcd4e517f04e",
+      "identity": "047f2256c882ef2df4c3aad6f8087a7e2ec69e9e618e1d0388a2994720321746",
+      "art_direction": "07f265b21b3776ba9b48d9bdffe8314018c907c2cc33169c2b65aafa3670f34e",
+      "preserve": "adb4441f81e62aee022644cb886da266bad1dcff15bdbaef7ec65a74a9193e98",
+      "avoid": "5f697278451e6b15829700c25353729cbe2a7413f9f5cfaf7074bf7c8e178ffe",
+      "faces": "73821412abbb0a6a2cf939490dc748ecacf4c4efdfd214d8857cffae38ff93d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f94aafb2bb42d20482b3a04c9edbf0ef4176fa145b59cc42a9116c8448ee7d85"
+    }
+  }
+}

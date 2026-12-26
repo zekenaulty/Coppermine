@@ -1,0 +1,1324 @@
+{
+ "about": "Entity textures of minecraft in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader, entity/cow/, entity/pig/, entity/sheep/, entity/chicken, entity/zombie/, entity/skeleton/, entity/creeper/creeper, entity/spider/, entity/spider_eyes, entity/chest/, entity/signs/, entity/bed/, entity/bell/, entity/shulker/shulker, entity/decorated_pot/, entity/conduit/, entity/banner_base, entity/horse/, entity/wolf/, entity/llama/, entity/cat/, entity/rabbit/, entity/panda/, entity/parrot/, entity/bee/, entity/axolotl/, entity/fox/, entity/frog/, entity/tadpole/, entity/turtle/, entity/goat/, entity/camel/, entity/sniffer/, entity/armadillo, entity/bear/, entity/allay/, entity/dolphin, entity/squid/, entity/fish/, entity/bat, entity/strider/, entity/illager/, entity/witch, entity/enderman/, entity/slime/, entity/ghast/, entity/blaze, entity/guardian, entity/guardian_elder, entity/phantom, entity/phantom_eyes, entity/silverfish, entity/endermite, entity/piglin/, entity/hoglin/, entity/breeze/, entity/warden/, entity/snow_golem, entity/iron_golem/iron_golem_crackiness, entity/enderdragon/, entity/wither/, entity/end_crystal/), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
+ "jobs": [
+  {
+   "object": "minecraft:entity/allay/allay"
+  },
+  {
+   "object": "minecraft:entity/armadillo"
+  },
+  {
+   "object": "minecraft:entity/axolotl/axolotl_blue"
+  },
+  {
+   "object": "minecraft:entity/axolotl/axolotl_cyan"
+  },
+  {
+   "object": "minecraft:entity/axolotl/axolotl_gold"
+  },
+  {
+   "object": "minecraft:entity/axolotl/axolotl_lucy"
+  },
+  {
+   "object": "minecraft:entity/axolotl/axolotl_wild"
+  },
+  {
+   "object": "minecraft:entity/banner_base"
+  },
+  {
+   "object": "minecraft:entity/bat"
+  },
+  {
+   "object": "minecraft:entity/bear/polarbear"
+  },
+  {
+   "object": "minecraft:entity/bed/white"
+  },
+  {
+   "object": "minecraft:entity/bee/bee"
+  },
+  {
+   "object": "minecraft:entity/bell/bell_body"
+  },
+  {
+   "object": "minecraft:entity/blaze"
+  },
+  {
+   "object": "minecraft:entity/breeze/breeze"
+  },
+  {
+   "object": "minecraft:entity/breeze/breeze_eyes"
+  },
+  {
+   "object": "minecraft:entity/camel/camel"
+  },
+  {
+   "object": "minecraft:entity/cat/all_black"
+  },
+  {
+   "object": "minecraft:entity/cat/black"
+  },
+  {
+   "object": "minecraft:entity/cat/british_shorthair"
+  },
+  {
+   "object": "minecraft:entity/cat/calico"
+  },
+  {
+   "object": "minecraft:entity/cat/cat_collar"
+  },
+  {
+   "object": "minecraft:entity/cat/jellie"
+  },
+  {
+   "object": "minecraft:entity/cat/ocelot"
+  },
+  {
+   "object": "minecraft:entity/cat/persian"
+  },
+  {
+   "object": "minecraft:entity/cat/ragdoll"
+  },
+  {
+   "object": "minecraft:entity/cat/red"
+  },
+  {
+   "object": "minecraft:entity/cat/siamese"
+  },
+  {
+   "object": "minecraft:entity/cat/tabby"
+  },
+  {
+   "object": "minecraft:entity/cat/white"
+  },
+  {
+   "object": "minecraft:entity/chest/christmas"
+  },
+  {
+   "object": "minecraft:entity/chest/christmas_left"
+  },
+  {
+   "object": "minecraft:entity/chest/christmas_right"
+  },
+  {
+   "object": "minecraft:entity/chest/ender"
+  },
+  {
+   "object": "minecraft:entity/chest/normal"
+  },
+  {
+   "object": "minecraft:entity/chest/normal_left"
+  },
+  {
+   "object": "minecraft:entity/chest/normal_right"
+  },
+  {
+   "object": "minecraft:entity/chicken"
+  },
+  {
+   "object": "minecraft:entity/conduit/base"
+  },
+  {
+   "object": "minecraft:entity/conduit/cage"
+  },
+  {
+   "object": "minecraft:entity/conduit/closed_eye"
+  },
+  {
+   "object": "minecraft:entity/conduit/open_eye"
+  },
+  {
+   "object": "minecraft:entity/cow/brown_mooshroom"
+  },
+  {
+   "object": "minecraft:entity/cow/cow"
+  },
+  {
+   "object": "minecraft:entity/cow/red_mooshroom"
+  },
+  {
+   "object": "minecraft:entity/creeper/creeper"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/angler_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/archer_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/arms_up_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/blade_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/brewer_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/burn_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/danger_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/decorated_pot_base"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/decorated_pot_side"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/explorer_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/flow_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/friend_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/guster_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/heart_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/heartbreak_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/howl_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/mourner_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/plenty_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/prize_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/scrape_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/sheaf_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/shelter_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/skull_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/decorated_pot/snort_pottery_pattern"
+  },
+  {
+   "object": "minecraft:entity/dolphin"
+  },
+  {
+   "object": "minecraft:entity/end_crystal/end_crystal"
+  },
+  {
+   "object": "minecraft:entity/enderdragon/dragon"
+  },
+  {
+   "object": "minecraft:entity/enderdragon/dragon_eyes"
+  },
+  {
+   "object": "minecraft:entity/enderman/enderman"
+  },
+  {
+   "object": "minecraft:entity/enderman/enderman_eyes"
+  },
+  {
+   "object": "minecraft:entity/endermite"
+  },
+  {
+   "object": "minecraft:entity/fish/cod"
+  },
+  {
+   "object": "minecraft:entity/fish/pufferfish"
+  },
+  {
+   "object": "minecraft:entity/fish/salmon"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_a"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_a_pattern_1"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_a_pattern_2"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_a_pattern_3"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_a_pattern_4"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_a_pattern_5"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_a_pattern_6"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_b"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_b_pattern_1"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_b_pattern_2"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_b_pattern_3"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_b_pattern_4"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_b_pattern_5"
+  },
+  {
+   "object": "minecraft:entity/fish/tropical_b_pattern_6"
+  },
+  {
+   "object": "minecraft:entity/fox/fox"
+  },
+  {
+   "object": "minecraft:entity/fox/snow_fox"
+  },
+  {
+   "object": "minecraft:entity/frog/cold_frog"
+  },
+  {
+   "object": "minecraft:entity/frog/temperate_frog"
+  },
+  {
+   "object": "minecraft:entity/frog/warm_frog"
+  },
+  {
+   "object": "minecraft:entity/ghast/ghast"
+  },
+  {
+   "object": "minecraft:entity/goat/goat"
+  },
+  {
+   "object": "minecraft:entity/guardian"
+  },
+  {
+   "object": "minecraft:entity/guardian_elder"
+  },
+  {
+   "object": "minecraft:entity/hoglin/hoglin"
+  },
+  {
+   "object": "minecraft:entity/hoglin/zoglin"
+  },
+  {
+   "object": "minecraft:entity/horse/armor/horse_armor_diamond"
+  },
+  {
+   "object": "minecraft:entity/horse/armor/horse_armor_gold"
+  },
+  {
+   "object": "minecraft:entity/horse/armor/horse_armor_iron"
+  },
+  {
+   "object": "minecraft:entity/horse/armor/horse_armor_leather"
+  },
+  {
+   "object": "minecraft:entity/horse/donkey"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_black"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_brown"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_chestnut"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_creamy"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_darkbrown"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_gray"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_markings_blackdots"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_markings_white"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_markings_whitedots"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_markings_whitefield"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_skeleton"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_white"
+  },
+  {
+   "object": "minecraft:entity/horse/horse_zombie"
+  },
+  {
+   "object": "minecraft:entity/horse/mule"
+  },
+  {
+   "object": "minecraft:entity/illager/evoker"
+  },
+  {
+   "object": "minecraft:entity/illager/evoker_fangs"
+  },
+  {
+   "object": "minecraft:entity/illager/illusioner"
+  },
+  {
+   "object": "minecraft:entity/illager/pillager"
+  },
+  {
+   "object": "minecraft:entity/illager/ravager"
+  },
+  {
+   "object": "minecraft:entity/illager/vex"
+  },
+  {
+   "object": "minecraft:entity/illager/vindicator"
+  },
+  {
+   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_high"
+  },
+  {
+   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_low"
+  },
+  {
+   "object": "minecraft:entity/iron_golem/iron_golem_crackiness_medium"
+  },
+  {
+   "object": "minecraft:entity/llama/brown"
+  },
+  {
+   "object": "minecraft:entity/llama/creamy"
+  },
+  {
+   "object": "minecraft:entity/llama/decor/trader_llama"
+  },
+  {
+   "object": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "object": "minecraft:entity/llama/gray"
+  },
+  {
+   "object": "minecraft:entity/llama/spit"
+  },
+  {
+   "object": "minecraft:entity/llama/white"
+  },
+  {
+   "object": "minecraft:entity/panda/brown_panda"
+  },
+  {
+   "object": "minecraft:entity/panda/panda"
+  },
+  {
+   "object": "minecraft:entity/parrot/parrot_blue"
+  },
+  {
+   "object": "minecraft:entity/parrot/parrot_green"
+  },
+  {
+   "object": "minecraft:entity/parrot/parrot_grey"
+  },
+  {
+   "object": "minecraft:entity/parrot/parrot_red_blue"
+  },
+  {
+   "object": "minecraft:entity/parrot/parrot_yellow_blue"
+  },
+  {
+   "object": "minecraft:entity/phantom"
+  },
+  {
+   "object": "minecraft:entity/phantom_eyes"
+  },
+  {
+   "object": "minecraft:entity/pig/pig"
+  },
+  {
+   "object": "minecraft:entity/pig/pig_saddle"
+  },
+  {
+   "object": "minecraft:entity/piglin/piglin"
+  },
+  {
+   "object": "minecraft:entity/piglin/piglin_brute"
+  },
+  {
+   "object": "minecraft:entity/piglin/zombified_piglin"
+  },
+  {
+   "object": "minecraft:entity/rabbit/black"
+  },
+  {
+   "object": "minecraft:entity/rabbit/brown"
+  },
+  {
+   "object": "minecraft:entity/rabbit/gold"
+  },
+  {
+   "object": "minecraft:entity/rabbit/salt"
+  },
+  {
+   "object": "minecraft:entity/rabbit/toast"
+  },
+  {
+   "object": "minecraft:entity/rabbit/white"
+  },
+  {
+   "object": "minecraft:entity/rabbit/white_splotched"
+  },
+  {
+   "object": "minecraft:entity/sheep/sheep"
+  },
+  {
+   "object": "minecraft:entity/sheep/sheep_fur"
+  },
+  {
+   "object": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "object": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "object": "minecraft:entity/signs/oak"
+  },
+  {
+   "object": "minecraft:entity/silverfish"
+  },
+  {
+   "object": "minecraft:entity/skeleton/bogged"
+  },
+  {
+   "object": "minecraft:entity/skeleton/bogged_overlay"
+  },
+  {
+   "object": "minecraft:entity/skeleton/skeleton"
+  },
+  {
+   "object": "minecraft:entity/skeleton/stray"
+  },
+  {
+   "object": "minecraft:entity/skeleton/stray_overlay"
+  },
+  {
+   "object": "minecraft:entity/skeleton/wither_skeleton"
+  },
+  {
+   "object": "minecraft:entity/slime/magmacube"
+  },
+  {
+   "object": "minecraft:entity/slime/slime"
+  },
+  {
+   "object": "minecraft:entity/sniffer/sniffer"
+  },
+  {
+   "object": "minecraft:entity/snow_golem"
+  },
+  {
+   "object": "minecraft:entity/spider/cave_spider"
+  },
+  {
+   "object": "minecraft:entity/spider/spider"
+  },
+  {
+   "object": "minecraft:entity/spider_eyes"
+  },
+  {
+   "object": "minecraft:entity/squid/glow_squid"
+  },
+  {
+   "object": "minecraft:entity/squid/squid"
+  },
+  {
+   "object": "minecraft:entity/strider/strider"
+  },
+  {
+   "object": "minecraft:entity/strider/strider_saddle"
+  },
+  {
+   "object": "minecraft:entity/tadpole/tadpole"
+  },
+  {
+   "object": "minecraft:entity/turtle/big_sea_turtle"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/armorer"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/butcher"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/cartographer"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/cleric"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/farmer"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/fisherman"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/fletcher"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/leatherworker"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/librarian"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/mason"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/nitwit"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/shepherd"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/toolsmith"
+  },
+  {
+   "object": "minecraft:entity/villager/profession/weaponsmith"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/diamond"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/emerald"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/gold"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/iron"
+  },
+  {
+   "object": "minecraft:entity/villager/profession_level/stone"
+  },
+  {
+   "object": "minecraft:entity/villager/type/desert"
+  },
+  {
+   "object": "minecraft:entity/villager/type/jungle"
+  },
+  {
+   "object": "minecraft:entity/villager/type/plains"
+  },
+  {
+   "object": "minecraft:entity/villager/type/savanna"
+  },
+  {
+   "object": "minecraft:entity/villager/type/snow"
+  },
+  {
+   "object": "minecraft:entity/villager/type/swamp"
+  },
+  {
+   "object": "minecraft:entity/villager/type/taiga"
+  },
+  {
+   "object": "minecraft:entity/villager/villager"
+  },
+  {
+   "object": "minecraft:entity/wandering_trader"
+  },
+  {
+   "object": "minecraft:entity/warden/warden"
+  },
+  {
+   "object": "minecraft:entity/warden/warden_bioluminescent_layer"
+  },
+  {
+   "object": "minecraft:entity/warden/warden_heart"
+  },
+  {
+   "object": "minecraft:entity/warden/warden_pulsating_spots_1"
+  },
+  {
+   "object": "minecraft:entity/warden/warden_pulsating_spots_2"
+  },
+  {
+   "object": "minecraft:entity/witch"
+  },
+  {
+   "object": "minecraft:entity/wither/wither"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_armor"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_armor_crackiness_high"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_armor_crackiness_low"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_armor_crackiness_medium"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_armor_overlay"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_ashen"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_black"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_chestnut"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_collar"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_rusty"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_snowy"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_spotted"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_striped"
+  },
+  {
+   "object": "minecraft:entity/wolf/wolf_woods"
+  },
+  {
+   "object": "minecraft:entity/zombie/drowned"
+  },
+  {
+   "object": "minecraft:entity/zombie/drowned_outer_layer"
+  },
+  {
+   "object": "minecraft:entity/zombie/husk"
+  },
+  {
+   "object": "minecraft:entity/zombie/zombie"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/armorer"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/butcher"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/cartographer"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/cleric"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/farmer"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/fisherman"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/fletcher"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/leatherworker"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/librarian"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/mason"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/nitwit"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/shepherd"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/toolsmith"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession/weaponsmith"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/diamond"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/emerald"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/gold"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/iron"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/profession_level/stone"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/desert"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/jungle"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/plains"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/savanna"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/snow"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/swamp"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/type/taiga"
+  },
+  {
+   "object": "minecraft:entity/zombie_villager/zombie_villager"
+  },
+  {
+   "target": "minecraft:entity/bed/black",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/brown",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/cyan",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/green",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/light_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/light_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/lime",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/magenta",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/orange",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/pink",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/purple",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/red",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/bed/yellow",
+   "kind": "recolor",
+   "from": "minecraft:entity/bed/white"
+  },
+  {
+   "target": "minecraft:entity/chest/trapped",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal"
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_left",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal_left"
+  },
+  {
+   "target": "minecraft:entity/chest/trapped_right",
+   "kind": "recolor",
+   "from": "minecraft:entity/chest/normal_right"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/black",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/brown",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/cyan",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/green",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/light_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/light_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/lime",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/magenta",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/orange",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/pink",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/purple",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/red",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/llama/decor/yellow",
+   "kind": "recolor",
+   "from": "minecraft:entity/llama/decor/white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_black",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_brown",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_cyan",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_green",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_light_blue",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_light_gray",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_lime",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_magenta",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_orange",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_pink",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_purple",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_red",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/shulker/shulker_yellow",
+   "kind": "recolor",
+   "from": "minecraft:entity/shulker/shulker_white"
+  },
+  {
+   "target": "minecraft:entity/signs/acacia",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/bamboo",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/birch",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/cherry",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/crimson",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/dark_oak",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/acacia",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/bamboo",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/birch",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/cherry",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/crimson",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/dark_oak",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/jungle",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/mangrove",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/spruce",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/hanging/warped",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/hanging/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/jungle",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/mangrove",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/spruce",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/signs/warped",
+   "kind": "recolor",
+   "from": "minecraft:entity/signs/oak"
+  },
+  {
+   "target": "minecraft:entity/strider/strider_cold",
+   "kind": "recolor",
+   "from": "minecraft:entity/strider/strider"
+  },
+  {
+   "target": "minecraft:entity/wither/wither_invulnerable",
+   "kind": "recolor",
+   "from": "minecraft:entity/wither/wither"
+  },
+  {
+   "target": "minecraft:entity/decorated_pot/miner_pottery_pattern",
+   "kind": "derive",
+   "from": "minecraft:entity/decorated_pot/shelter_pottery_pattern"
+  },
+  {
+   "target": "minecraft:entity/bee/bee_angry",
+   "kind": "state",
+   "from": "minecraft:entity/bee/bee"
+  },
+  {
+   "target": "minecraft:entity/bee/bee_angry_nectar",
+   "kind": "state",
+   "from": "minecraft:entity/bee/bee"
+  },
+  {
+   "target": "minecraft:entity/bee/bee_nectar",
+   "kind": "state",
+   "from": "minecraft:entity/bee/bee"
+  },
+  {
+   "target": "minecraft:entity/fox/fox_sleep",
+   "kind": "state",
+   "from": "minecraft:entity/fox/fox"
+  },
+  {
+   "target": "minecraft:entity/fox/snow_fox_sleep",
+   "kind": "state",
+   "from": "minecraft:entity/fox/snow_fox"
+  },
+  {
+   "target": "minecraft:entity/ghast/ghast_shooting",
+   "kind": "state",
+   "from": "minecraft:entity/ghast/ghast"
+  },
+  {
+   "target": "minecraft:entity/illager/vex_charging",
+   "kind": "state",
+   "from": "minecraft:entity/illager/vex"
+  },
+  {
+   "target": "minecraft:entity/panda/aggressive_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/lazy_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/playful_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/weak_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/panda/worried_panda",
+   "kind": "state",
+   "from": "minecraft:entity/panda/panda"
+  },
+  {
+   "target": "minecraft:entity/rabbit/caerbannog",
+   "kind": "state",
+   "from": "minecraft:entity/rabbit/white"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_ashen_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_ashen"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_ashen_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_ashen"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_black_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_black"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_black_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_black"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_chestnut_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_chestnut"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_chestnut_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_chestnut"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_rusty_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_rusty"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_rusty_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_rusty"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_snowy_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_snowy"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_snowy_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_snowy"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_spotted_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_spotted"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_spotted_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_spotted"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_striped_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_striped"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_striped_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_striped"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_woods_angry",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_woods"
+  },
+  {
+   "target": "minecraft:entity/wolf/wolf_woods_tame",
+   "kind": "state",
+   "from": "minecraft:entity/wolf/wolf_woods"
+  }
+ ]
+}

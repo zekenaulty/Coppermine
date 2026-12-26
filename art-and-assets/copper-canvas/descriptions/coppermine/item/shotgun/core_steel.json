@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/shotgun/core_steel",
+  "name": "Core Steel",
+  "family": "items.materials",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact shotgun core component: a small central steel piece with a few separated grey connector marks floating around it in the sprite. The silhouette is minimal and asymmetric, meant to read as a mechanical internal part rather than a full weapon.",
+  "art_direction": {
+    "composition": "Paint it as a tiny precision-machined core with sparse detached fittings, keeping the object visually light and centered against the empty transparent field. Use clean, angular metal shapes with only a few bold shadow planes and no extra attachments.",
+    "palette": "Cool grey steel with pale alloy highlights and slightly darker graphite shadows, plus tiny touches of worn silver on edges.",
+    "details": "The main body is a small blocky steel segment with a notch-like step and one or two short protruding tabs, while the separate grey marks read as loose clips or embedded connector segments spaced away from it. Keep the forms crisp and mechanical, with no glow, no opening, and no decorative markings.",
+    "character": "Utilitarian, engineered, and sturdy, like a precision internal firearm part made for a clockwork workshop.",
+    "shape_language": "Favor compact right-angled geometry and a few offset fragments, so the item feels modular and assembled.",
+    "surface_treatment": "Use matte steel planes with bright worn edges and darker sheltered corners, keeping the finish restrained rather than shiny."
+  },
+  "preserve": [
+    "This is the Core Steel item.",
+    "The sprite consists of a small central mechanical piece with several separated grey fragments positioned around it.",
+    "The object is oriented as a single inventory icon on a transparent background, with no added ports or openings."
+  ],
+  "avoid": [
+    "Do not turn the detached fragments into text or symbols.",
+    "Do not add flames, glass, screws, or extra weapon parts that are not present."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/core_steel": {
+      "part": "overall icon silhouette",
+      "direction": "front view of the inventory sprite, showing the central core piece and its separated grey fragments as one flat icon"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact mechanical function of the small separated fragments is unclear; treat them as connector or inset details rather than named hardware."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3441515ec8fdf5db510edaa5976424554d589d3c1524eb191c39a12d8bd974df",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "33a3587a1aa405b7c8ec0c653b5211e9e3bdf95cb202c80aff9d59a2a921eec0",
+      "art_direction": "c08bf7a74bb6707f389bcd211dd29ab46abf8c403eb6f47771bf9157fb1ca552",
+      "preserve": "d3756759cc102dcc513d0f40a675253309eda259d429c392789df7d870a13a8d",
+      "avoid": "24e18666d79e66bfa9867034625b5592bfe7c559a2cfad1a14244ea53ab1300e",
+      "faces": "71536a54f9ff803c65014683626f134fcd9e4e8bd4233658d7ff27b5c2fb124c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "63d47675b9f1aa4c4fc8bf51785e3ddf674af5f2170dbc9a0a717e6a0cd6ef24"
+    }
+  }
+}

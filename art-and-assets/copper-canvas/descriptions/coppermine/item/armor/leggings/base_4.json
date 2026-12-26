@@ -1,0 +1,65 @@
+{
+  "asset": "coppermine:item/armor/leggings/base_4",
+  "name": "Base 4",
+  "family": "items.wearables",
+  "materials": [
+    "stained_timber",
+    "forged_iron"
+  ],
+  "identity": "A front-on pair of segmented leggings for a wearable armour set, with a broad waistband, a central crotch seam, two leg tubes, and short hem cuffs at the bottom. The metal overlay texture is a separate atlas for the armour's hardware regions and small accent plates, not a whole second garment.",
+  "art_direction": {
+    "composition": "Keep the leggings symmetrical and compact, with the waistband reading as the top anchor, the thighs widening slightly before narrowing into the lower legs. Let the plating feel modular and clockwork-built, with clean separations between cloth body and metal accents.",
+    "palette": "Deep charcoal and blue-grey cloth with muted olive-brown trim, accented by pale worn metal and small warm brass notes. Use subdued shadows and a few brighter worn edges so the shape reads clearly against the empty atlas background.",
+    "details": "The base sprite shows the full front of the leggings with dark cloth panels, lighter grey-blue center sections, and small gold-brown trim pieces at the waist, knees, and cuffs. The metal sprite contains only a few small detached accent shapes for the armour's hardware and trims, painted as pale industrial metal fragments on transparency.",
+    "character": "Practical frontier armour with a sturdy, hand-finished look: tough, slightly battered, and mechanically precise rather than ornate. It should feel wearable and utilitarian, with crisp paneling and restrained wear at contact points.",
+    "surface": "Use flat painted cloth planes with bold inked separations, then add only a little worn sheen on the metal accents and buckle-like pieces.",
+    "silhouette": "Preserve the blocky, split-leg silhouette and the clear waistband-to-hem reading so it is instantly recognisable as leggings."
+  },
+  "preserve": [
+    "Front-facing leggings silhouette with waistband at the top and two separate legs below.",
+    "Dark central crotch area and symmetrical leg placement.",
+    "Small trim accents at the waist and lower legs.",
+    "Separate metal overlay atlas with only the tiny hardware pieces it originally shows."
+  ],
+  "avoid": [
+    "Adding pockets, straps, buckles, seams or plates that are not already present in the sprite.",
+    "Turning the metal atlas into a full garment or adding new body coverage.",
+    "Changing the item into boots, a skirt, or a chest piece."
+  ],
+  "faces": {
+    "coppermine:item/armor/leggings/base_4": {
+      "part": "The front cloth body of the leggings, including the waistband, crotch, thighs, knees, and lower hems.",
+      "direction": "Paint the front-facing garment as a symmetrical pair of dark textile legs with lighter central panels and small warm trim blocks at the top and bottom. Keep the openings implied only by the leg shapes and do not add any extra closures or pockets."
+    },
+    "coppermine:item/armor/leggings/base_4_metal": {
+      "part": "The armour's small hardware accents and trim fragments, as separate atlas pieces rather than a full garment.",
+      "direction": "Paint each fragment as a small pale metal plate or fitting with crisp worn edges and simple shading, leaving the rest transparent. Do not introduce any new fasteners, studs, or straps beyond the tiny shapes already laid out."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world material intent of the cloth body is not explicit, so treat the main garment as dark stained textile with metal fittings.",
+    "The metal overlay pieces appear extremely sparse and detached; keep them minimal and do not overdevelop them."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1c5d22802b95c8599eb1f08756b26976431db7fd648a017ddf8cf4841cf56106",
+    "suggested_materials": [
+      "dark cloth"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "7b8172a8cedba964617b19937556d0634902ef8764ba45dd53d7cfb8911bd05e",
+      "identity": "6195a350a36d1078d97a555777470cb6da7f72ebe0a914a63ee08e75f633b3ac",
+      "art_direction": "d2809081b8c1b458d707de894433e70f1b4419aa73b26a42c3d22210d25bc41b",
+      "preserve": "66879d37d22d3f1ea1d98df6cc1be75a4cd8bb153432e267a8752cbb28ef736f",
+      "avoid": "9d90c195d5223eb94c5b5555bd1e78fb98c9ea55e881041e65fb62c68c48476e",
+      "faces": "d467d09eb6a65691e26d34d96e500cc13c7853a18a5f1bb028a75943dbdc4bb7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "92478fc4625788625c9b9f48d11b8cfe14abb5008f5ed11cacca371af4bfb05d"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/music_disc_13",
+  "name": "Music Disc",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "gold",
+    "wool"
+  ],
+  "identity": "A small vinyl music disc, seen as a flat inventory icon with a dark round body and a central label band crossing the middle, with a tiny highlight and notch-like edge irregularities that keep it recognisable as a record.",
+  "art_direction": {
+    "composition": "Paint it as a compact, slightly irregular black record with a simple inset label area and a few sharp facet-like highlights. Keep the silhouette broad and disc-like, with the central mark offset across the face as in the original layout.",
+    "palette": "Muted charcoal and near-black dominate, with a bright warm yellow accent and a small pale white highlight. Use cool grey notes in the body and keep the overall contrast crisp against transparency.",
+    "details": "The face should read as a worn record surface with blocky angular shading, a dark rim, and a short bright label stripe near the center. Leave the surrounding canvas transparent and avoid adding grooves, text, or extra symbols.",
+    "character": "Make it feel like a rare analogue artifact from a clockwork archive: simple, utilitarian, and a little mysterious.",
+    "finish": "Use matte dark planes with one or two crisp lighter strokes, rather than glossy reflections.",
+    "label": "The center mark should feel like a small inset emblem or band, not readable writing."
+  },
+  "preserve": [
+    "Single disc silhouette with a broad circular body.",
+    "Dark main body with a central yellow-and-white mark crossing the middle.",
+    "Compact icon proportions and transparent empty corners around the object."
+  ],
+  "avoid": [
+    "Grooves, runout text, or label typography.",
+    "Extra openings, hubs, or hardware parts.",
+    "A shiny plastic look or bright rainbow coloration."
+  ],
+  "faces": {
+    "minecraft:item/music_disc_13": {
+      "part": "disc face",
+      "direction": "A dark circular record body with chunky angular shading, a warmer grey patch on the left, and a short bright yellow stripe interrupted by a white highlight near the center.",
+      "avoid": [
+        "A gear, cog, teeth or a notched or octagonal rim: this is a round vinyl record with a smooth circular edge, fine grooves and a coloured centre label"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "23f53259467f6135f436b3b0e3389414ab035aa9f22ffd753f93b5330f3dc044",
+    "suggested_materials": [
+      "shellac"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c0c3c14b7264623b55eac8f12525b262cf3c5710b0ba8bde63a5be7818005d8a",
+      "identity": "e06becf6e8120149a58cae7cf13e6956f16818224a973e2888c1ad6aa80a9504",
+      "art_direction": "d0e02bc8d440e9d90abcb3e6b9025dbe596b729f30c000e747f0905ccba6e526",
+      "preserve": "41f645d4d9257f42ebf1d535eed28c8d063b417cd5709da0f52d67c34b17d5e6",
+      "avoid": "3d270632da002d65827d0078af4e028f21a312e702896050075a7fcd48357f97",
+      "faces": "2b3c33219f76477c23a5fea6a5c38ec5b21197e52d52829f59fa1ef09c91bc35",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

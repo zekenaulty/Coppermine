@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/end_stone_bricks",
+  "name": "End Stone Bricks",
+  "family": "architecture.masonry",
+  "materials": [
+    "end_stone",
+    "stone_brick"
+  ],
+  "identity": "A single full block of end stone bricks: pale yellow masonry made from small fitted stone units with the familiar brick patterning across all faces. The silhouette is a plain cube with no openings, fittings, or special state changes.",
+  "art_direction": {
+    "composition": "Keep the block as an evenly repeating brickwork surface, with each face reading as a tight grid of small rectangular stones and soft mortar seams. Let the layout stay simple and continuous so it tiles cleanly on all sides.",
+    "palette": "Use chalky end-stone yellow, warm cream, and muted olive-beige shadows, with slightly darker seams and only gentle variation between bricks. Keep the value range soft and luminous rather than high contrast.",
+    "details": "Paint the bricks as lightly porous dressed stone with rounded chipped edges, faint pits, and subtle tonal shifts from block to block. The joints should be crisp enough to read as masonry, but quiet and understated, with no decorative carving or added hardware.",
+    "character": "Ancient, sun-bleached masonry with a soft desert glow and a weathered but orderly fit.",
+    "surface_rhythm": "Vary the brick tones subtly so the block feels hand-laid rather than mechanically uniform.",
+    "edge_treatment": "Keep edges softly worn and slightly rounded, with small chips only where the block corners would naturally catch."
+  },
+  "preserve": [
+    "One cube-shaped solid block.",
+    "The end-stone brick layout must cover the entire texture as repeating masonry.",
+    "No openings, frames, switches, or other functional features."
+  ],
+  "avoid": [
+    "Do not introduce cracks that read as damage stages.",
+    "Do not add engraved symbols, moss, vines, or metal fittings.",
+    "Do not make the surface look like plain sand or raw end stone instead of brickwork."
+  ],
+  "faces": {
+    "minecraft:block/end_stone_bricks": {
+      "part": "full block face",
+      "direction": "A repeating field of pale end-stone brick units laid in staggered courses, each brick slightly different in tone with soft porous texture and thin darker mortar lines between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7cbc828a9be0005bcf9e64c8166e1a2954c40192d07c784d3497ebaa473e4525",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "9d211a24724d6a38d49e385941cccbeaf26abd8741be96fdd1799dca5fa1a5ad",
+      "identity": "85aa332cf86dd806a7b2914c221e32ce10d46f160a1b9779b3f0f3b2221b8962",
+      "art_direction": "9a1025d2fa1a3105a116fe964e3a9ffa2c26a10d4579abf2ffd7882eb96ed869",
+      "preserve": "5b88fd4323ce820965665716ceb73afbd56d57530cc48ec90af735f121076393",
+      "avoid": "24ba977f019389342d22cdc7a69a215c5307310bc05af2eedcd29c91aca87a6f",
+      "faces": "6e994d7532b34fd77c684a090ecb417850f25a5325b2c64f9b0686ab6bf5e1d1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

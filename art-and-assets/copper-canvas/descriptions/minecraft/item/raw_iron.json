@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:item/raw_iron",
+  "name": "Raw Iron",
+  "family": "items.materials",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A chunky, irregular clump of raw iron ore for the inventory, with faceted lumps and a few bright exposed highlights against dark void between pieces.",
+  "art_direction": {
+    "composition": "Paint it as one compact mineral chunk with overlapping broken facets, rounded knuckles and a few flatter planes catching light on the upper left. Keep the silhouette lumpy and asymmetric, with darker recesses tucked under the overhangs.",
+    "palette": "Cool grey-brown iron with pale peachy silver highlights and deep umber shadowed seams.",
+    "details": "Use broad blocky planes and a couple of sharp glints to suggest rough metal and stone mixed together. Let the darkest shapes sit in the lower and inner gaps so the clump reads clearly at small size.",
+    "character": "Heavy, crude and freshly broken from the rock, with a matte mineral look rather than polished metal.",
+    "lighting": "Keep the brightest faces toward the upper-left side and reserve only small sparkle points, not a glossy shine."
+  },
+  "preserve": [
+    "Single inventory icon depicting one raw iron clump.",
+    "Irregular lobed silhouette with multiple protrusions and recesses.",
+    "Bright pale highlights concentrated on upper surfaces, with darker undercuts and inner gaps.",
+    "Readable as raw iron at a glance, not as a finished ingot or machine part."
+  ],
+  "avoid": [
+    "Any straps, seams, handles, holes or crafted edges.",
+    "A smooth ingot-like outline or symmetrical gem shape.",
+    "Strong metallic polish or uniform silver fill."
+  ],
+  "faces": {
+    "minecraft:item/raw_iron": {
+      "part": "inventory icon",
+      "direction": "The sprite shows one uneven raw iron chunk made of connected rounded facets, with pale reflective patches on the upper left and darker brown-grey mass below and between the lumps."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a71efc041dd2a0f4938a061f860b10df9810f38ef5ab27222b47d8ccf5d37ffd",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "ad8f4cf7d30fd36f5fd6a372362ee2a31b9d113f2f1dff9052884350ee4e13d3",
+      "art_direction": "a366282afc6d347f691dca7bbb0ca44fbd56c072840af21a75bab3a67ba2d029",
+      "preserve": "cfd9f1e00a8c0b93ccad45b95bcf6f96c31611f1288957fb48df086d223f7abc",
+      "avoid": "f48b5e5ed544a5770d93bced2cd666369842b9860d71c4a688beddf7265c91ee",
+      "faces": "ed782bc3e5b5cef16f3b6da67c05f358bf0539cf3900d751d72fd2bb14535c38",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "asset": "coppermine:item/industrial_storage_matrix",
+  "name": "Industrial Storage Matrix",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "gold",
+    "redstone",
+    "andesite_alloy"
+  ],
+  "identity": "A compact square industrial storage matrix: a dark metal plate with a recessed central module and a bright yellow indicator in the upper-left corner. The face reads as a tech item or block component rather than a container, with a framed border around a central grid-like core.",
+  "art_direction": {
+    "composition": "Square and heavy, with a thick outer frame, a darker inset center, and a small illuminated corner marker. The central area is organized as a symmetrical four-cell module with sharp blocky corners and strong contrast.",
+    "palette": "Charcoal grey, muted graphite, pale steel edges, warm gold accents, and a small pale-yellow light. Use restrained highlights and deep shadow blocks, with the glowing elements kept crisp and contained.",
+    "details": "The outer body is a dark iron plate with a slightly lighter rim and squared inner opening. In the center, four dark blocks are arranged around a vertical and horizontal gap, with two gold-lit cells at the upper-left and lower-left positions and a dimmer cool-toned pair on the right.",
+    "character": "Precise, engineered, and utilitarian, like a compact data or storage component from a clockwork factory. It should feel sturdy and expensive, but not ornate.",
+    "finish": "Keep the face flat and readable, with bold contouring and only small contact shadows at the frame edges.",
+    "lighting": "Treat the yellow corner and the gold cells as contained indicators, not a spill of glow beyond their shapes."
+  },
+  "preserve": [
+    "Square overall silhouette.",
+    "Dark framed border surrounding a recessed central module.",
+    "Small bright marker in the upper-left corner.",
+    "Symmetrical central four-cell layout with dark negative space between cells.",
+    "No extra ports, hinges, handles, or protruding fittings."
+  ],
+  "avoid": [
+    "Round dials, pipes, screws, or vents.",
+    "A visible screen, text, numbers, or labels.",
+    "Any added openings or missing-corner cutouts.",
+    "Organic or wooden styling."
+  ],
+  "faces": {
+    "coppermine:item/industrial_storage_matrix": {
+      "part": "The full front sprite of the matrix, including the outer border and the recessed center module.",
+      "direction": "front; the sprite shows a dark iron-like frame with a slightly lighter edge, a pale yellow corner light at the upper-left, and the central module arranged as a compact four-cell grid with gold-lit cells on the left and darker cells on the right."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8e15939c7cb02361a0826a95afaf20a17a76ef4f11466c069dafc91b5cfaf717",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "be0894cf87943af78ae1389e415b6f8f178bf4646e5797731c53e12ef59b53f7",
+      "identity": "9af8729ee58e5a09381debf723dcd13726209444bdd816a58e8d260743d0a3e4",
+      "art_direction": "fe1a725cf6315fe11259e0cf88ed76fefd5ac0eac0f7b9c1ca0a63d85181bbd1",
+      "preserve": "c3b4c59d2ba22793a4083197b43ded35ccc5b9930a50020497a07fa39ed294ea",
+      "avoid": "24604ef21357a5aab0f642b23037ccc19fa977a7687bd50cf46e3af28fe38722",
+      "faces": "d9cbdf0264a343abcc089854dcf3811f25b286453fb3fb334dbde9c09cbcd1d9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

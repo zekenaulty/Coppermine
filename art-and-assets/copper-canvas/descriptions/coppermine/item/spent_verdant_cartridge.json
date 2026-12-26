@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/spent_verdant_cartridge",
+  "name": "Spent Verdant Cartridge",
+  "family": "items.goods",
+  "materials": [
+    "copper",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A spent verdant cartridge, shown as a small upright metallic item with a capped top and bottom and a narrow central body. It reads as a fired or empty power cell, with the silhouette staying simple and symmetrical.",
+  "art_direction": {
+    "composition": "Keep the object centered and front-on, with a short rounded cap at the top, a matching base at the bottom, and a slimmer body between them. Use the sprite's blocky vertical banding and two-toned core to suggest a layered cartridge shell around a used interior chamber.",
+    "palette": "Verdant copper greens and teal shadows balanced by warm brass-gold bands, with salmon copper accents and a muted grey-blue inner body. Keep the overall tone worn, dim, and spent rather than bright or glowing.",
+    "details": "The top and bottom ends are darker copper-brown with small warm highlights, while the middle section carries a subdued blue-grey core framed by greenish-gold bands. Use crisp ink edges and a few tiny worn facets, but no vents, buttons, or extra fittings.",
+    "character": "A utilitarian frontier cartridge with a weathered, depleted look, as if it has already discharged its charge. It should feel sturdy, compact, and slightly aged without becoming ornate.",
+    "surface_handling": "Paint the shell with small polished catches on the edges and softer matte planes in the recesses, keeping the center subdued.",
+    "readability": "Preserve the vertical stacked structure and the clear contrast between the dark cap ends, the colored collar bands, and the cool central body."
+  },
+  "preserve": [
+    "Small upright cartridge silhouette.",
+    "Dark capped top and bottom.",
+    "Narrower middle section with a cool inner core.",
+    "Symmetrical, centered layout.",
+    "Simple item icon with no added attachments or openings."
+  ],
+  "avoid": [
+    "Adding holes, seams that read as ports, or any moving parts.",
+    "Turning it into a tube, bottle, or weapon.",
+    "Strong glow, flames, or powered effects."
+  ],
+  "faces": {
+    "coppermine:item/spent_verdant_cartridge": {
+      "part": "whole item sprite",
+      "direction": "front-on inventory view: a compact cartridge with a dark top cap, a darker bottom cap, a green-gold collar around the upper body, and a muted blue-grey central core framed by olive and brass tones"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8d8ae0331e5cbce496d0ba4301775a5399722ecfeb45711602f62a06de097aa3",
+    "suggested_materials": [
+      "verdigris copper"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "a9de1b16404433bbe687d01aa4c29a40773c872bffb6f628ac6c331301690c49",
+      "identity": "f68d0f6095aa1b3e64c4cba0f11d1275aad5c88b860309b8b4016cd6757693bb",
+      "art_direction": "46f1f964ae9502a7a153ef9e47fa8221b10245b7a6e4268fdc03c31721dfd694",
+      "preserve": "97155b9b65725b649f7ea6bdfd4ed816febe247cacf740d72a0524a10dcf5cde",
+      "avoid": "c108fe2989ed35faa08e484ccab069000778185f36dca61523bbf4e70294ebe0",
+      "faces": "273147f8a1dc5a6615761c9a06dd3acdb19b77ed05c2fef68a27fd80eb540100",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

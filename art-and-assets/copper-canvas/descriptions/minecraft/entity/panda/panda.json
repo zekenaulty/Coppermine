@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/panda/panda",
+  "name": "Panda",
+  "family": "creatures.beasts",
+  "materials": [
+    "wool",
+    "hide"
+  ],
+  "identity": "A panda creature skin for Minecraft, with a round white head and body, black limbs, black ear patches, black eye patches, and a small dark snout. The layout must keep the head, body, four legs, ears and facial markings in their original positions and proportions so the panda remains instantly readable.",
+  "art_direction": {
+    "composition": "Paint it as a soft, chunky animal skin with broad white forms and bold black markings, using gentle shading to suggest plush fur without adding extra pattern noise. Keep the silhouette simple and heavy, with the face centered by the eye patches and snout and the limbs solidly dark.",
+    "palette": "Predominantly warm white and pale grey fur, with deep charcoal-black limbs, ears and eye patches, and a tiny black nose. Use subtle grey shading in the white fur and slightly bluish-black depth in the darkest areas.",
+    "details": "The head is mostly white with dark eye patches and small black ears, while the body stays a large pale mass with rounded shading and only minimal form breaks. The legs are almost entirely black, making the panda’s squat shape and contrast clear at a glance.",
+    "character": "Soft, calm, and slightly sleepy, with a plush toy-like solidity rather than a wild or aggressive look. The markings should feel clean and iconic, not fussy.",
+    "fur_finish": "Use fine fur softness only through gentle shading and soft edge transitions, not visible strands.",
+    "contrast": "Keep the black markings bold and crisp so the face and legs read clearly at distance."
+  },
+  "preserve": [
+    "Round panda head with white face",
+    "Black eye patches positioned around both eyes",
+    "Small black nose and snout area",
+    "Black ears on top of the head",
+    "Large pale body with darker shading underneath",
+    "Four dark legs with the same black tone family",
+    "Creature-skin layout and all parts in their original positions"
+  ],
+  "avoid": [
+    "Adding collars, harnesses, scars, clothing, or decorative markings",
+    "Changing the panda into a different bear species",
+    "Moving the eye patches, ears, snout, or leg placements",
+    "Making the fur look spiky, woolly, or striped"
+  ],
+  "faces": {
+    "minecraft:entity/panda/panda": {
+      "part": "left front leg + left hind leg + right front leg + right hind leg",
+      "direction": "All four legs are painted as short, solid black furred limbs with very dark charcoal shading and a slightly cooler black on the deepest folds. The legs read as compact and heavy, with no extra markings beyond subtle tonal variation. By part: left front leg + left hind leg + right front leg + right hind leg: Four compact animal legs, all painted as dark black fur with subtle charcoal shading and no separate accessories; head: The main panda face and front head, mostly white fur with black eye patches, a small black nose, and soft grey shading around the muzzle and cheeks; head 2: The upper and side crown of the head, a pale grey-white fur section that continues the rounded skull shape; body: The rounded torso, mostly white fur with soft shading and a heavy plush shape; head 3 + head 4: The small rear head pieces for the ears and side accents, painted as deep black fur with dark shading."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "145713e26172a78125db1a90e8e15f47a3d94b44eb4d80ae2951b62c1a069a50",
+    "suggested_materials": [],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "285440016e7e7486e9afce9e910faf5764ffc142ca04a9582f23abcd23a3708d",
+      "identity": "d0cb5e738cbc55f8990850e41032d092f9e10c280e134b420657b690604087dd",
+      "art_direction": "94c70308713a356a0be3058609c729c1400c2be2d67ce3b3214edf80a66c1d74",
+      "preserve": "2e3506cf4b5da0b191d36fb65400af9e54bbf070441051a7961aa1e041a69188",
+      "avoid": "6a4369e6ada797c8b6582f0c378559aa29f5eba5d7b91f1329c9b02b1a9f1d21",
+      "faces": "4c0860ecaa594db84f3b7daf0be18583f4dd6fb26f74253212a5809203c72246",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

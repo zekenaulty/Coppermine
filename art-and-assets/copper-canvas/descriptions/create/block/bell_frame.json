@@ -1,0 +1,55 @@
+{
+  "asset": "create:block/bell_frame",
+  "name": "Bell Frame",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "A vertical bell frame: a simple timber support with a top cap and lower beam, built as a narrow rectangular stand rather than a hollow housing. Its silhouette is all solid structure, with no openings or moving parts visible in the sprite.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy clockwork support in stacked wooden blocks, with the upper and lower crosspieces reading as separate horizontal members and the upright body running through the center. Keep the form compact and weighty, using clear edge contrast and broad, quiet planes.",
+    "palette": "Use dark umber-brown wood with warm honey highlights and deeper chocolate shadows, plus a slightly darker stained timber tone in the recessed joints. Let the finish feel handled and worn, but still clean and engineered.",
+    "details": "Show the frame as a solid timber assembly with plank-like faces and subtle grain shifts, the top cap slightly lighter than the body and the lower beam a touch heavier in shadow. Keep the texture flat and orthographic, with the sprite’s broad dark shapes and small lighter patches suggesting carved or joined wood rather than metal.",
+    "character": "A plain, functional workshop support with a hand-made, old-world machine feel: sturdy, calm, and a little roughened by use.",
+    "surface_treatment": "Give the wood crisp inked seams and soft planar shading, with only a few worn highlights on edges and corners.",
+    "readability": "Preserve the simple stacked-block structure so the frame reads instantly as a solid support piece at game distance."
+  },
+  "preserve": [
+    "Vertical bell-frame silhouette with a central support body and horizontal top and bottom members.",
+    "No openings, sockets, hinges, or decorative cutouts.",
+    "The texture occupies a single 16x16 atlas sprite with separate regions for the side faces and the top/down faces."
+  ],
+  "avoid": [
+    "Any metal straps, bolts, or fittings not shown in the original.",
+    "Hollow or ladder-like construction.",
+    "Perspective, background, or any text/labeling."
+  ],
+  "faces": {
+    "create:block/bell_frame": {
+      "part": "east, west",
+      "direction": "These broad side regions are the main vertical timber body, painted as dark stained wood with blocky grain shifts and a few lighter worn patches where the support catches light."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c9448a7ef53ec367a75376afbf252bde3ec2bc695593dfd9bc40ae9de70386f8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "aad8c0fa840b901536a24ab971b6f8f100f8a4872395d97e4293de6c50d0a86e",
+      "identity": "1fcffd462b10cd7ed75a9c38927e74e03dd424aaba3eafb33499c9c43859a31b",
+      "art_direction": "23f2b1fdcaabe165bc76fb556f8d738f1ae959172355c7615f618f0878cfc80d",
+      "preserve": "6ca47174a85dd48ea394e895d8c102daa771ebfeea944532b177595e19891751",
+      "avoid": "669dc6e2210fb6e64c1169d0c1aba85ac92861d9b07a67ab7e63e5e19e2c3a86",
+      "faces": "e98bf976269b71574900a7d40c1aa7872b4d3368056f44404680f8db1d91d2d4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

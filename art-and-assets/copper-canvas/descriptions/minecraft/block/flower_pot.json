@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/flower_pot",
+  "name": "Flower Pot",
+  "family": "architecture.furnishing",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A small terracotta flower pot with a flared rim, narrow waist, and squat rounded base. It reads as an empty planter with no drainage hole, handle, or ornament, and the inventory icon keeps the same simple pot silhouette.",
+  "art_direction": {
+    "composition": "Paint it as a compact handmade clay vessel with a slightly wider lip, a shallow shoulder, and a blunt foot. Give the body a gentle bowl-like taper and keep the form centered and plain so the plant inside, if any, remains the focus.",
+    "palette": "Warm reddish-brown terracotta with slightly darker seams and soft matte highlights. Keep the tones earthy and quiet, with only subtle value shifts between rim, shoulder, and base.",
+    "details": "Use faint clay grain, soft hand-thrown asymmetry, and a darker inner lip to suggest thickness. The visible opening should be a simple dark hollow at the top; no extra holes, ports, straps, or hardware.",
+    "character": "A humble workshop planter, sturdy and unfussy, like a little kiln-fired vessel waiting for a cutting or sapling. It should feel practical and handcrafted rather than decorative.",
+    "surface_treatment": "Add a few gentle tonal patches and a tiny bit of fired-clay mottling, but keep the surface largely even and calm.",
+    "shadow_design": "Use one or two compact shadow shapes under the rim and around the lower curve to define volume without making it look heavy."
+  },
+  "preserve": [
+    "Small upright pot shape.",
+    "Open top with a visible inner cavity.",
+    "Flared rim above a narrower middle and wider lower body.",
+    "No added attachments, handles, or feet beyond the simple pot form."
+  ],
+  "avoid": [
+    "Do not add a visible drain hole.",
+    "Do not add plant matter to the pot texture itself.",
+    "Do not turn it into a bucket, vase, or jar with a neck."
+  ],
+  "faces": {
+    "minecraft:block/flower_pot": {
+      "part": "main pot body",
+      "direction": "A compact terracotta side view with a dark rim band at the top, a narrower waist, and a rounded lower belly tapering to a small base. The sprite shows the pot’s vertical body as a plain fired-clay surface with subtle shading and the open interior implied at the top edge."
+    },
+    "minecraft:item/flower_pot": {
+      "part": "inventory icon pot",
+      "direction": "A front-on icon of the same small planter, with a dark open mouth, a simple clay rim, and a rounded body beneath. The silhouette is centered and clean, with the opening clearly readable and no added contents."
+    }
+  },
+  "shared": [
+    "minecraft:block/dirt"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3a520be24721fadea029cb017f3c609e6ff2490851e2160bc42fbafab541a2a6",
+    "suggested_materials": [],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "b199bcd42e93881103a4535bb0b55714079780cb518a67411ff658344d9f8075",
+      "art_direction": "332e8a80d9b3661645d6b23beb942a363fbc1625d846745a338702f89f9a1e11",
+      "preserve": "5122c00150a7333cfc80d13651996ebfc339cc716019a52b94c823943901676b",
+      "avoid": "9788692e5760749aeccc0e9c2ae53f3e0625a0fbd2f4708b1e92b1b2ccc50131",
+      "faces": "c56666b1e63610b85f2dd816b76608cc1f91ffffbefe4f132f9a9f91c5d96452",
+      "shared": "10bd518145c05875d837382d75fa42ae5fee233bda92ffea9d01e97e4b603d69",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

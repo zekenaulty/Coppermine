@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:block/quarry_millstone",
+  "name": "Quarry Millstone",
+  "family": "machinery.coppermine",
+  "materials": [
+    "stone",
+    "andesite_alloy"
+  ],
+  "identity": "A quarry millstone: a broad round stone wheel shown as a flat front/back disc, with a pale upper band and darker lower band indicating its worn face and rim shading. The silhouette stays simple and solid, with no cutouts, ports, or moving parts shown.",
+  "art_direction": {
+    "composition": "Build the sprite as a heavy circular stone disc with blocky faceting and a slightly darker lower arc for weight. Keep the surface calm and planar, with only subtle seam-like value shifts rather than any busy carving.",
+    "palette": "Muted quarry greys and slatey blue-grey shadows, with a dusty beige highlight band near the top. Use low-saturation mineral tones and soft hand-painted transitions.",
+    "details": "The face should read as dense stone with broad vertical value divisions and a darker band anchoring the bottom edge. Let the surface feel worn and worked, but not engraved, with no visible opening or machinery detail.",
+    "character": "Sturdy, utilitarian, and weathered from grinding use; it should feel like a frontier stone tool component rather than a decorative object.",
+    "lighting": "Keep lighting even and orthographic, with only small local shadows where the rim and body meet.",
+    "surface": "Suggest mineral grain and faint chipped facets, but avoid strong cracks or high contrast speckling."
+  },
+  "preserve": [
+    "Round millstone silhouette.",
+    "Single flat disc face filling the sprite.",
+    "Pale upper band and darker lower band across the stone.",
+    "No openings, sockets, handles, or attachments."
+  ],
+  "avoid": [
+    "Do not add engravings, spokes, or a central hole.",
+    "Do not make it look metallic, wooden, or glazed.",
+    "Do not introduce perspective, background, or cast shadow."
+  ],
+  "faces": {
+    "coppermine:block/quarry_millstone": {
+      "part": "millstone front and back flats north",
+      "direction": "A flat stone wheel face with broad vertical blocks of mineral colour, a light dusty top band, and a darker grounded lower band; paint it as solid stone with no opening or inset detail."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "511d12dbe0db1386ebbb1fffe5db5cc05f8c515a5690782567304b3578f54081",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "c4ff997944dd8e9fae4f312473ef5373d941aa5cfd765aa6ccfdf3230e48f011",
+      "identity": "3a0b10ac0a944b337985efe1a1c62c556d7da671cdc7b028d3b38caf1431e46c",
+      "art_direction": "ac000a31236a4e1f13a6d2418c51f674c727ab807f807b446b28398ddebb928f",
+      "preserve": "212d564b8d0a6aea376dc36886231844304fd5cb7a4c382134b036e922908f3c",
+      "avoid": "cc0a78abd2621b43ab7397f3ec6e7ce4592de501b60a20463e413377c7f8ba43",
+      "faces": "8036485421e24f4979398d849ce676649365ba3b07900fe5a00984424cffded2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

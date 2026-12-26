@@ -1,0 +1,61 @@
+{
+  "asset": "create:block/crate_creative",
+  "name": "Crate Creative",
+  "family": "architecture.furnishing",
+  "materials": [
+    "brass",
+    "stained_timber"
+  ],
+  "identity": "A compact Create-style crate with a square, framed body and a dark slatted center, shown in a single atlas texture with separate regions for the top and bottom faces plus the side band and end face. It reads as a closed storage crate with no openings, handles, or extra fittings.",
+  "art_direction": {
+    "composition": "Build it as a dark timber crate with a bright magenta-brass trim band around the edges and a deep, nearly black interior lattice on the broad faces. Keep the form boxy and symmetrical, with the frame and inset panels clearly separated.",
+    "palette": "Rich magenta and plum for the trim, deep indigo-black for the inner slats, and muted shadowed brown beneath the decorative edging. Small warm highlights can catch the frame edges to keep the object readable and mechanical.",
+    "details": "The large faces should show a dense checker of narrow vertical and horizontal slats, while the lower left atlas region reads as the side band with a stepped corner and a small hanging tab-like corner detail. The lower right region is the end face: a framed square with a centered raised disc or boss, painted as a solid mechanical panel rather than an opening.",
+    "character": "Precise, ornamental, and engineered, like a storage box from a polished workshop rather than a rough cargo crate.",
+    "surface_treatment": "Use crisp comic-ink edges and smooth hand-painted planes, with darker joints tucked into overlaps and only a few bright wear marks on the trim.",
+    "shape_language": "Keep the silhouette slightly beveled and robust, with the frame thicker at the corners and the inset faces set back visually by shadow shapes."
+  },
+  "preserve": [
+    "Square crate form with a framed outer edge",
+    "Dark slatted main faces",
+    "Separate atlas regions for top/bottom, side band, and end face",
+    "No openings, hinges, handles, or visible contents"
+  ],
+  "avoid": [
+    "Wood grain that makes it look like a barrel or chest",
+    "Any lid seam or latch",
+    "Added vents, slots, or ports",
+    "Perspective distortion or scene elements"
+  ],
+  "faces": {
+    "create:block/crate_creative": {
+      "part": "up/down",
+      "direction": "top face region (upper-left atlas area)"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the frame is stylized and may read as painted metal rather than a literal wood trim."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "872451d02149a2658856a5a18cbe04a2f1692d91c87899ad49dd56281c790bd2",
+    "suggested_materials": [
+      "magenta lacquered metal"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "d5667423aebc228d3a65592ae60b7f79f83ffa65499f07d3f354afbe7933f4b1",
+      "identity": "9ca200a0149d4725df42d4ae11312e807a8f3856e2f592318c00ed21a22f69b7",
+      "art_direction": "d16129c1d86a0e096821cf9b3a76b096503177911f547a7dde7d9feeb6b256cb",
+      "preserve": "0af659c6181f4d927d91ba497d27e3593fac85e258af4d0413dab5e0030d3b34",
+      "avoid": "3537877d0b98536469bb422e00c343e2b424538c3cb41b249eee7079867e4543",
+      "faces": "9d36a7ad571b81bdd0aaabbc87bdff10d1654d2d01bcf8a30398c450f1832878",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "883fdea69176f253832c29d1c2abaebd73036598c137c752e83f0f63a8617812"
+    }
+  }
+}

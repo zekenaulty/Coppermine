@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/totem_of_undying",
+  "name": "Totem of Undying",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "gold",
+    "wool"
+  ],
+  "identity": "A small carved idol on a transparent background, front-facing and centered, with a broad head, narrow body, short side arms, and a tiny lower stem. The recognisable state is the simple humanoid silhouette with symmetrical outstretched arms and the pale face-like centre.",
+  "art_direction": {
+    "composition": "Paint it as a compact talisman carved from warm wood, with a pale gilded face panel and a simple wrapped or inset chest-band. Keep the silhouette chunky and totemic, with the head and body reading as one vertical figure rather than separate articulated parts.",
+    "palette": "Warm honey-brown wood, soft gold highlights, pale cream accents, and two small vivid green insets at the face. Use darker brown for the underside and inner edges, with restrained shadow shapes and a gentle hand-painted glow in the lighter planes.",
+    "details": "The sprite shows a flat, front-facing totem figure with a rectangular head, narrow torso, short horizontal arms, and a small base. The face area is a pale mask-like strip with green eye accents, while the torso is banded by a lighter central panel and darker lower wood.",
+    "character": "A ceremonial charm with a friendly, protective presence, like a little carved guardian icon. Keep it handmade and slightly mystical, but not ornate or literal in anatomy.",
+    "shape_language": "Emphasize blocky symmetry, with the face and torso as stacked geometric shapes and the arms as simple protruding tabs.",
+    "surface_treatment": "Use carved wood grain only as subtle directional strokes, then reserve the brightest light for the face panel and upper brow area."
+  },
+  "preserve": [
+    "Front-facing centered humanoid idol silhouette.",
+    "Broad head over narrow body with short horizontal arms.",
+    "Pale face strip with two green eye-like accents.",
+    "Small lower stem and symmetrical layout on transparent background."
+  ],
+  "avoid": [
+    "Adding any extra openings, sockets, handles, or moving parts.",
+    "Turning the arms into separate tools, wings, or a crossbar mechanism.",
+    "Introducing text, background scenery, or a realistic statue base."
+  ],
+  "faces": {
+    "minecraft:item/totem_of_undying": {
+      "part": "full inventory icon",
+      "direction": "A front-on carved idol with a tan-gold head, pale vertical face band, bright green eye blocks, short side arms, and a darker brown lower body tapering to a small foot. The sprite reads as a single wooden charm with a slightly brighter chest panel and no extra hardware or openings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "08d5a149c4ed3efcbaebedfcc029d900fe8fe57c882908ea1ba4360082760c1f",
+    "suggested_materials": [
+      "lacquer"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "8ab8a8586d68f28f5f292ba230131f754d595ed7d09e4dfbbdecfc863fb81882",
+      "identity": "606c497d21f98a852e9efe14418db5a38393399b2d71ba3edc1d7b8f509efe84",
+      "art_direction": "ce9793e917ffa642fdf6daec975d515c70789f33d568384d9b2bee923bd135bd",
+      "preserve": "4c425476e2c624d4ae37a2f40e683349c87db155cbab0387284d09c8cb7d5a22",
+      "avoid": "428836b1090b962fd921b89dffe72932bdfb30f78a329ee0b65814385e7a85a8",
+      "faces": "a3d83a6296359e27649cd8478119a37add07bca9e1a8d382ebeca5477577769a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/deepslate_redstone_ore",
+  "name": "Deepslate Redstone Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "slate",
+    "redstone"
+  ],
+  "identity": "A deepslate block broken by embedded redstone ore veins, shown as a single solid stone cube surface with scattered glowing mineral clusters. The ore appears as bright red crystal flecks and short seams sitting within the dark deepslate matrix, with no openings or extra hardware.",
+  "art_direction": {
+    "composition": "Build the surface as an even deepslate field first, then place several irregular redstone clusters that read as inset mineral patches rather than painted spots. Keep the clusters broken and angular, with a few larger glowing cores and smaller fragments around them.",
+    "palette": "Deep blue-black and charcoal deepslate with muted grey planes, punctuated by saturated red crimson glints and brighter scarlet highlights in the ore. Let the glow feel mineral and local, not luminous spill.",
+    "details": "The host rock should stay quiet and rocky, with chipped slate-like facets and sparse pale fracture edges. The redstone is concentrated in a few uneven bands and blobs, each cluster distinct in shape and brightness.",
+    "character": "Heavy, ancient, and mechanically charged, like a dormant fuel vein in cold stone.",
+    "surface_rhythm": "Balance broad dark rock areas with a few vivid ore concentrations so the block stays readable at a glance.",
+    "lighting": "Use small bright red accents only inside the ore, with no halo outside the stone."
+  },
+  "preserve": [
+    "A full solid block surface with no openings, frames, or separate parts.",
+    "Dark deepslate host rock with scattered redstone ore embedded across the face.",
+    "The ore clusters must remain irregular and clearly inset within the stone.",
+    "The block must read instantly as deepslate redstone ore."
+  ],
+  "avoid": [
+    "Any metallic trim, devices, cracks that imply damage, or carved ornament.",
+    "Large uniform red patches that erase the stone context.",
+    "Glow spilling beyond the mineral clusters."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_redstone_ore": {
+      "part": "whole ore block face",
+      "direction": "A dark deepslate field broken by several embedded redstone clusters, with one larger bright seam near the upper left and smaller glowing fragments spread across the center and lower areas."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a32056b7e64203c9499c4bba9113b0297f66586fd6d07690a3c41f4158ec5d36",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "fd3e731be9c6715c62795e43ab327dd71a869354a349ddf08d4851d143bb1899",
+      "identity": "3f556d86f1bd42d9a374c6b24d60c9d0edc9634d42e287b6bdac7c664adac09e",
+      "art_direction": "903be23e297d61dfd368dc93979e18100b1098e6597bc064f55bf946205c1ca1",
+      "preserve": "15aebd8182845dac9483a8221ba6a974a865d175a14dc0c3ae8e19de7c186c7f",
+      "avoid": "cc4bebb68fc41011e7b7f0963ab897dc034357c3a3997e53c2ded8e38255c0a9",
+      "faces": "967f10e42a7d3567e7fcee10bc1b22561bb7a36047f3db51dfd27a3ec210b80e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

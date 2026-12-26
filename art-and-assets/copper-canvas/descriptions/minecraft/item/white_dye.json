@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/white_dye",
+  "name": "White Dye",
+  "family": "items.materials",
+  "materials": [
+    "paper",
+    "stone"
+  ],
+  "identity": "A small loose pile of white dye powder, shown as a single inventory icon with an irregular diagonal mound of pale clumps and a few separated specks. It reads as a dry crafting pigment rather than a container or tool.",
+  "art_direction": {
+    "composition": "Paint it as a compact scattered heap with chunky angular lumps, brighter centers and darker cool-grey edge shadows to keep the white powder legible against transparency. Keep the silhouette broken and uneven, with a few tiny detached flecks around the main mass.",
+    "palette": "Soft chalk white, pale cool grey, and muted lavender-grey shadowing with gentle contrast. The color should feel clean and powdery, not glossy or metallic.",
+    "details": "Use fine grain, soft fibrous chalk texture, and a few faceted-looking clumps to suggest compressed dye dust. Preserve the icon's diagonal flow and the open transparent background around the pile.",
+    "character": "Plain, dry, and utilitarian, with a hand-made pigment feel and slight irregularity rather than perfection.",
+    "shading": "Group shadows into a couple of bold undercut shapes beneath the larger clumps, with lighter planes on the upper surfaces.",
+    "edge_treatment": "Keep the outline crisp and broken in a few places so the powder looks scattered, not like a solid chunk."
+  },
+  "preserve": [
+    "Single inventory icon.",
+    "Irregular diagonal pile of white dye with separated small specks.",
+    "Transparent background around the object.",
+    "No container, handle, label, or extra parts."
+  ],
+  "avoid": [
+    "Do not make it look like a gem, pearl, snowball, or liquid.",
+    "Do not add text, seams, or any functional hardware."
+  ],
+  "faces": {
+    "minecraft:item/white_dye": {
+      "part": "entire dye pile",
+      "direction": "A diagonal scatter of pale white powder clumps with a few small detached flecks, built from irregular rounded-faceted shapes and cool grey shadow blocks on a transparent field."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original sprite is highly abstracted; the material may read as chalk, paper dust, or powdery pigment in-game."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "677f4f38f622dc197e67f17c69a423b1b8156bbc4b16268b66fc958da0bdaefe",
+    "suggested_materials": [
+      "chalk"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "4803b794b232b8d188faadf0279fb78cd68f5b603efcd7d61ed3ea60418ff53b",
+      "identity": "8cb63c72d21a45da89b5485c027ebcf2bd2e841614429cec982b31c57b910cc3",
+      "art_direction": "734e5f107afd6ffc5a6704fb124de976cfe7d3d99cd14d81cf94153ae14ffa33",
+      "preserve": "55636b7ea094d271c5ba110668873936b9917631dfd2d07fa03927612d701fb9",
+      "avoid": "8a7f94508e60cf62b94100a2cbd6918d9a4ab157345c2d958873602d88a455b0",
+      "faces": "d1f68b82397fe96ea947f336bbe8ad637c6790c18cdb77471965748d0d855480",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6ac7a3e0d6795dad3386d2d57a710e8592a977b85a7d6057aeef58ad967bf765"
+    }
+  }
+}

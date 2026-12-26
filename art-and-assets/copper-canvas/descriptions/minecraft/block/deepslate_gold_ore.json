@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/deepslate_gold_ore",
+  "name": "Deepslate Gold Ore",
+  "family": "terrain.ore",
+  "materials": [
+    "slate",
+    "gold"
+  ],
+  "identity": "A deepslate ore block with a dark deepslate stone field and scattered gold ore flecks, including one bright central cluster and several smaller gold patches around it.",
+  "art_direction": {
+    "composition": "Keep the block as an even deepslate surface with irregular embedded gold clusters, spaced so the ore reads clearly at a glance without forming a pattern. The gold should sit within the stone rather than on top of it, with no border or frame.",
+    "palette": "Deep blue-black slate, charcoal grey, and warm yellow gold with a few orange-brown midtones in the ore glints.",
+    "details": "Paint the deepslate as chipped layered rock with quiet planes and sparse pale fracture edges, then set the gold as angular mineral inclusions with bright faceted centers and darker amber edges. Use bold clustered shapes for the ore and leave the rest of the stone subdued and matte.",
+    "character": "Heavy, cold, and subterranean, with the gold flashing like buried treasure in a rough seam of deep rock.",
+    "readability": "Make the gold clusters immediately legible as mineral veins embedded in stone, not as surface paint or cracks.",
+    "surface_treatment": "Keep the deepslate visually dense and low-gloss, with only subtle mineral speckling and broken stone facets."
+  },
+  "preserve": [
+    "One 16x16 block texture with a dark deepslate host and embedded gold ore clusters.",
+    "The ore flecks are irregularly scattered, with a prominent brighter cluster near the center and smaller clusters elsewhere.",
+    "No openings, hardware, or directional features; it must still read as a mined ore block."
+  ],
+  "avoid": [
+    "Do not make the gold into veins, stripes, or a uniform spread across the block.",
+    "Do not lighten the host stone into ordinary grey stone or add polished metal surfaces."
+  ],
+  "faces": {
+    "minecraft:block/deepslate_gold_ore": {
+      "part": "whole ore block",
+      "direction": "A dark deepslate stone surface broken by scattered gold mineral clusters, including a bright central inclusion and several smaller embedded patches. The gold is faceted and luminous against the matte slate, with no opening or separate structure."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fc5a8e1b5a585e2c162549e6f6934f9b48cac7a3405ccfdd6d9e5bedab93083b",
+    "suggested_materials": [],
+    "generated": {
+      "family": "32c8e5002cb26ed0da685d0d6b2e95450065e6a2d4f85dc8a0a08c93f5a77801",
+      "materials": "0c28cb91947448f867cac1a3861b366362dbd13e19c0dcbcfcf730275446156d",
+      "identity": "fe45a28278e8f4a184c275b31f88242d94ac641ed69e20acb93d769ecc4a108f",
+      "art_direction": "952acb5a832570b2dffb1d680b053d6322753e35638fe83afa24d69235645c21",
+      "preserve": "4228b6aa362dcd8e44540273a5bcfe70a0203812f587f6e7306e14b171c0448e",
+      "avoid": "6c86e54a74f69a494105a6eb4e87068a8de0503714d765a5f0a13c0099dd418b",
+      "faces": "9bb606cdacb8a0403e9ced1e93a1111e86ccf380103f9a6d4b32a747bbe60256",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

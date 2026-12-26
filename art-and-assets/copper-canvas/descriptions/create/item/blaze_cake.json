@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/blaze_cake",
+  "name": "Blaze Cake",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A small, round cake with a dark baked base and a bright golden-orange top, shown as a single inventory item sprite. It reads as a cake topped with a blaze-like embered layer, with no separate decorations, text or container.",
+  "art_direction": {
+    "composition": "A compact domed cake wedge with a broad top surface and thicker shaded sides, centered in the canvas with a simple silhouette. The top is a warm glowing baked layer, while the lower half is a darker crust and underside.",
+    "palette": "Burnt umber, deep brick red, amber orange and pale honey-yellow highlights, with only a few dark maroon shadows.",
+    "details": "Keep the top as an uneven glowing baked surface with chunky angular highlights and a slightly brighter center. The sides should stay dark and dense, with soft baked shading and no added candles, plate, frosting swirls or extra garnish.",
+    "character": "Appetising but arcane, like a dessert heated by contained fire rather than ordinary icing.",
+    "lighting": "Use small bright highlight patches on the top and keep the underside warmly shadowed, with no external glow beyond the object."
+  },
+  "preserve": [
+    "Round cake silhouette with a flat-ish top and darker lower body.",
+    "Bright golden-orange top layer and darker red-brown base.",
+    "Single centered inventory icon with transparent background."
+  ],
+  "avoid": [
+    "Adding a plate, stand, tray or candle.",
+    "Turning the top into liquid fire or adding flames outside the cake's outline.",
+    "Making it look like a slice instead of a whole small cake."
+  ],
+  "faces": {
+    "create:item/blaze_cake": {
+      "part": "whole inventory icon",
+      "direction": "A compact round cake with a glowing golden top and a darker baked base, all within one cut-out sprite on transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact recipe identity beyond a blaze-themed cake is not visible from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9766eaf92cb64384a295a7b3c3f6ad856a9b9414c25738e59e57f4a577554884",
+    "suggested_materials": [
+      "caramel"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "097b3c056e504eaba866e7d13bcb4003067866589b0b01255f95fed4d212f74a",
+      "art_direction": "7ccca1dc7e6918fc49737726affa1961c12c75e763e80b10ea0d3319fb8729e6",
+      "preserve": "dc706c14eddaf75ee289c8d34553745062e8d7113450e12077099dda314d2949",
+      "avoid": "a8dc86db8bf6b2b7234d472373b2a17cb19df9622fad1e2dec7bc55636664e8f",
+      "faces": "d52eead11bbcfc170692c84d0258c8813ebc43aa3d88315b15e1f4ac7fb2621f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "59bb021dc2eb7fb4406e8a85aefa8ae2639c62e484e90720674781f032ada189"
+    }
+  }
+}

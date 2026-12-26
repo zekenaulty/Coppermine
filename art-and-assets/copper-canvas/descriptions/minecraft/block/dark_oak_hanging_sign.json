@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:block/dark_oak_hanging_sign",
+  "name": "Dark Oak Hanging Sign",
+  "family": "items.goods",
+  "materials": [
+    "honey_oak",
+    "iron"
+  ],
+  "identity": "A dark oak hanging sign item: a horizontal top rail with two short metal hanger stems above a small rectangular wooden signboard. It reads as a suspended sign with a flat plank body and no carved text on the sprite.",
+  "art_direction": {
+    "composition": "Keep the sign compact and centered, with the top bar spanning the width, two dangling support stems beneath it, and the plaque occupying the lower half. Preserve the simple hanging silhouette and the clean separation between metal hardware and wood panel.",
+    "palette": "Deep walnut brown wood with muted amber highlights, paired with cool grey iron fittings; use a restrained, slightly warm finish with darker seams and soft edge wear.",
+    "details": "Paint the wood as dark planks with subtle grain blocks and a few lighter worn patches, while the metal bar and hangers stay flat, matte, and slightly beveled. Keep the underside of the top rail and the lower signboard edges a touch darker to suggest weight and overlap.",
+    "character": "Sturdy, practical, and slightly old-fashioned, like a small workshop marker made for a clockwork street.",
+    "surface_treatment": "Use chunkier comic-style shadow blocks on the wood panel and thinner broken ink lines around the iron parts, leaving broad calm areas where the forms are flat.",
+    "wear": "Add only light edge softening and tiny scuffs on the corners; the object should still feel tidy and legible at inventory size."
+  },
+  "preserve": [
+    "Horizontal top rail across the top of the sprite.",
+    "Two short hanger stems dropping from the rail, positioned left and right of center.",
+    "Rectangular hanging signboard beneath the rail.",
+    "Dark wood body with separate iron hardware.",
+    "No extra openings, symbols, hooks, chains, or text."
+  ],
+  "avoid": [
+    "Do not turn the sign into a post sign or wall sign.",
+    "Do not add carved lettering, symbols, or decorative filigree.",
+    "Do not add extra brackets, chains, or lantern parts."
+  ],
+  "faces": {
+    "minecraft:item/dark_oak_hanging_sign": {
+      "part": "inventory icon",
+      "direction": "A small hanging sign with a dark wooden plaque below a cool grey top rail, plus two short iron hanger stems dropping down from the bar. The plaque is plain and blocky with subtle lighter wear patches, and there is no text or opening."
+    }
+  },
+  "shared": [
+    "minecraft:block/stripped_dark_oak_log"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "20657b043103990664d35fa15e9ea655f3faa0648bcf87592f1890d62d593907",
+    "suggested_materials": [
+      "charred_wood"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "be3a9c207cc639d5ba7ed6c64e0e38e318674d47b90465803c9b558607f57fae",
+      "identity": "3130560226d0767e54f5cd2d37d1aeca422ea0e7f4977af9abc9299a6edf9985",
+      "art_direction": "9771468eb8ac2791359888148047abdd061a1f7dc1074bc8dc5ae24b10d37c45",
+      "preserve": "b9ed927d70dfb7a06710988707d45da6c65f518b1b816c7b8d6f259a07d61298",
+      "avoid": "ffb7eb103ca4a48dec33ffbdeb2b4c8dd01d9595e05da02ae1624a600318c51d",
+      "faces": "6575dbad595be65c966f767d1001cef007da565349391455ff60f7ed8b2faf12",
+      "shared": "a20680f57750162048a5578fff04ac39711c2c4d2512f12dcd3fc8a2b9c827ce",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

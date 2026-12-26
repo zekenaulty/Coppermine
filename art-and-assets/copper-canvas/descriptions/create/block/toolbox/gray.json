@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/toolbox/gray",
+  "name": "Gray",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "brass",
+    "forged_iron",
+    "iron"
+  ],
+  "identity": "A compact gray Create toolbox with a rectangular body, shallow lid seam, and a small front latch/handle assembly. The sprite is split into separate atlas regions for the top, front, sides, underside and tiny metal fittings, all kept in the same positions as the original model.",
+  "art_direction": {
+    "composition": "Paint it as a sturdy boxed toolbox built from dark stained boards with a lighter worn front panel and a slim lid line across the upper half. Use crisp metal trim and fittings only where the sprite shows them, keeping the mass compact and blocky with clear edge breaks.",
+    "palette": "Deep charcoal wood, smoky grey-brown panels, warm brass highlights, and small muted iron accents; keep the whole piece subdued with a few brighter worn edges.",
+    "details": "The top region should read as a closed lid with narrow brass-capped corners and a dark central plank field. The larger side and front regions should show panelled wooden faces, a small rectangular latch or inset handle on one face, and thin metal banding only at the shown edges; the underside and narrow connector regions stay darker and simpler.",
+    "character": "Practical, workshop-worn, and slightly luxurious in its brass trim, like a carefully maintained portable tool chest. It should feel dense and dependable rather than ornate.",
+    "wear": "Add subtle rubbed corners, softened board edges, and tiny bright nicks on the brass where hands would catch it.",
+    "shadow": "Group the form shadow into two or three flat shapes so the toolbox still reads as a clean voxel object."
+  },
+  "preserve": [
+    "Rectangular toolbox silhouette with a clear top lid and lower body.",
+    "All atlas regions remain in their original positions and proportions.",
+    "Small brass fittings/caps at the lid corners and a visible latch/handle element on the indicated face.",
+    "Dark underside and narrow connector strips stay present but understated."
+  ],
+  "avoid": [
+    "Do not add extra drawers, vents, hinges, straps, labels, or new openings.",
+    "Do not turn the latch into a full lock mechanism or move it to another face.",
+    "Do not introduce bright paint, warnings, text, or decorative patterns."
+  ],
+  "faces": {
+    "create:block/toolbox/gray": {
+      "part": "top lid and corner caps",
+      "direction": "A dark plank lid panel with warm brass caps at the outer corners and a slim seam dividing the lid from the body; the surface is mostly flat with a little edge wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1923b974324084feb0eda3b3707289e7f3abdf2893a36143db98672375efd64f",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "3764c09bf19aa57845d81e680bda030d8073c80b1616c7a8be1c05b36513206c",
+      "identity": "fc21bc8b14556999eefb1ccd8dd22ab23ab560e2b7723c3f2dd649e5504c3067",
+      "art_direction": "7c38d78ab300786fa0178f2fe69a939ba862ff46762767648530ca1028408097",
+      "preserve": "f61501964ba6799be6df96840a7eada87f1fc7bb4151433b9e9b1b806a50157b",
+      "avoid": "8433e108fcbffb2feefb64d4acc5c67e852c1f04f1a80989f4bc38f68b1c7f88",
+      "faces": "dadfdb59f5939fbb35d98dd71728672bd73e7ae8b1e486b85faeead56658d73c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

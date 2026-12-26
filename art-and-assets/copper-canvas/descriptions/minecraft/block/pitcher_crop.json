@@ -1,0 +1,100 @@
+{
+  "asset": "minecraft:block/pitcher_crop",
+  "name": "Pitcher Crop",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "soil",
+    "foliage",
+    "glass"
+  ],
+  "identity": "A pitcher crop plant in its growth stages, with a low brown seedling base, leafy green intermediate forms, and the mature pitcher/flower top. It reads as a slender organic crop sprite with separate bottom, side, and top-stage textures, not a container or tool.",
+  "art_direction": {
+    "composition": "Paint the plant as a compact vertical sprout with irregular clustered leaves rising from a small earthy base, then a taller stalk with broader leaf fans and finally a vivid pitcher bloom. Keep the silhouette sparse and readable against transparency, with each growth stage becoming more upright and elaborate.",
+    "palette": "Muted jungle greens and olive-yellow new growth, transitioning to deeper forest green and a cool turquoise-blue mature bloom, anchored by warm brown stem and soil tones.",
+    "details": "Use chunky angular leaf facets, soft gouache transitions, and dark local-shadow accents tucked under overlaps. The mature stage should feel slightly exotic and luminous, while the earliest stage stays low, small, and earthy.",
+    "character": "A cultivated wetland plant with a strange, clockwork-garden elegance: fresh, tender, and a little alien without becoming ornate.",
+    "stage_progression": "Make each stage clearly more developed than the last, with the final stage showing the most elaborate crown and the distinct blue pitcher/flower form.",
+    "readability": "Preserve the thin central stem, the asymmetric leaf clusters, and the open transparent background so the plant stays crisp in-game."
+  },
+  "preserve": [
+    "Low ground-hugging base on the bottom sprite.",
+    "Asymmetric leafy sprout shapes in the middle stages.",
+    "Distinct mature top with a cool blue pitcher/flower crown.",
+    "Transparent magenta-keyed background with no extra scenery."
+  ],
+  "avoid": [
+    "Adding any pot, soil mound, or ground plane beyond the crop itself.",
+    "Turning the mature stage into a generic flower or a fruit cluster.",
+    "Inventing extra stems, bulbs, or decorative markings not present in the plant."
+  ],
+  "faces": {
+    "minecraft:block/pitcher_crop_bottom": {
+      "part": "young base",
+      "direction": "A small rounded brown sprout base with a darker vertical center and soft blocky edges, like packed stem and earth-tone tissue at the plant’s start. The sprite is compact and mostly solid, with no opening or glass."
+    },
+    "minecraft:block/pitcher_crop_bottom_stage_1": {
+      "part": "first growth stage",
+      "direction": "Only the lower half of a growing pitcher plant, seen from the side: a small cluster of pale yellow-green leaves around a short green stem near the bottom of the square. No flower head, pot, soil or ground.",
+      "alone": true
+    },
+    "minecraft:block/pitcher_crop_bottom_stage_2": {
+      "part": "second growth stage",
+      "direction": "Only the lower half of a growing pitcher plant, seen from the side: a taller leafy cluster of olive and green blades with a small dark bud forming at its top. No flower head, pot, soil or ground.",
+      "alone": true
+    },
+    "minecraft:block/pitcher_crop_bottom_stage_3": {
+      "part": "third growth stage",
+      "direction": "Only the lower half of a tall crop, seen from the side: a fan of long narrow green leaves spreading up and outward from one point at the bottom middle, widest at the top, around a strong central stalk that runs off the top edge into the upper half, with plain clear space around the fan.",
+      "alone": true
+    },
+    "minecraft:block/pitcher_crop_bottom_stage_4": {
+      "part": "mature bottom stage",
+      "direction": "Only the lower half of a tall crop, seen from the side: a wide fan of broad olive-green leaves spreading up and outward from one point at the bottom middle, around a stalk that runs off the top edge into the upper half with a cool blue tinge where it leaves the square, and plain clear space around the fan.",
+      "alone": true
+    },
+    "minecraft:block/pitcher_crop_side": {
+      "part": "side growth strip",
+      "direction": "A narrow horizontal plant segment with a short brown base and a small tuft of green growth above it, designed as the plant's side profile piece. It is thin and partial rather than a full plant image, with no opening or glass."
+    },
+    "minecraft:block/pitcher_crop_top": {
+      "part": "top growth base",
+      "direction": "A small square top sprite with pale yellow-tan outer tones and a muted green center, like the top-down crown of an early plant stage. It stays compact and abstracted, with no opening or glass."
+    },
+    "minecraft:block/pitcher_crop_top_stage_3": {
+      "part": "top stage three",
+      "direction": "Only the upper half of a growing pitcher plant, seen from the side: a green stem rising from the bottom edge with a few leaves and a closed mint and teal bud with a dark purple centre at its top. No pot, soil or ground; the stem continues below the square.",
+      "alone": true
+    },
+    "minecraft:block/pitcher_crop_top_stage_4": {
+      "part": "top mature crown",
+      "direction": "Only the upper half of a grown pitcher plant, seen from the side: a teal stem rising from the bottom edge with a few leaves and a large open blue-violet pitcher flower with a dark centre at its top. No pot, soil or ground; the stem continues below the square.",
+      "alone": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact botanical reading of the mature blue top is slightly ambiguous; it may represent the pitcher flower rather than a true pitcher vessel."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e3a373148afe7914d66a80c7f366d887c12748bc7107873162400ffea1523bfc",
+    "suggested_materials": [
+      "sap"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "8b92e06edbffd2bf1c41b8779337817cfe118928a4ca87d78f54e59944b9a903",
+      "identity": "54613563583678ee78218b8b42eceba38bec4257fe290b6c67e0ed83bab08ed0",
+      "art_direction": "b09347846949bfc862a0afdf4d874502df0f7c53c747bcd5123211b849d2f37c",
+      "preserve": "ee49748078ea6f1593a69f0fbe03f776da55d35ef37a89f9d1995a0c73c1cb6d",
+      "avoid": "0f9abf63d0a0abfde1ddaf8f62e2710b7d69b53ad728afcb0d251c28ecf5260f",
+      "faces": "969b93bdcee266ff605e8101aa7b84cf9b26da1aa81d1b59484bef0b82f138bd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6a545edfbec1e9a16ac66bb8cbce4718a1532fc0746b6ac35b116b955d4825f5"
+    }
+  }
+}

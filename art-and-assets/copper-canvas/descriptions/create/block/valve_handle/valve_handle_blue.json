@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_blue",
+  "name": "Valve Handle Blue",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron",
+    "copper"
+  ],
+  "identity": "A small blue valve handle knob with a square cap and a short central stem, seen as a single inventory-style sprite. The top face reads as a broad blue square with a darker central inset, while the lower portion shows the narrowing stem in stacked blue-grey bands.",
+  "art_direction": {
+    "composition": "Keep the object as a compact mechanical handle with crisp square geometry, a centered vertical stem, and a darker inset on the cap. Use a restrained industrial finish with a few worn edges and subdued contact shine.",
+    "palette": "Cool cobalt and indigo blues with blue-grey metal, a muted grey-green stem, and tiny bright edge catches. Keep the value contrast simple and readable, with darker recesses and slightly lighter top planes.",
+    "details": "The cap should feel like a machined block rather than a soft knob, with straight edges and a shallow central depression. The stem is narrow and utilitarian, with stacked segments that suggest a connector rather than decoration.",
+    "character": "Sturdy, compact, and practical, like a valve control meant for repeated hand use in a clockwork machine.",
+    "surface_treatment": "Use clean flat planes with a few subtle worn highlights on corners and contact areas, avoiding heavy grime.",
+    "shape_language": "Emphasize square proportions and a centered, symmetrical silhouette so the control reads instantly in inventory."
+  },
+  "preserve": [
+    "Single valve handle with a square blue cap and a short centered stem.",
+    "Dark central inset on the cap.",
+    "Vertical stacked lower section in blue-grey tones.",
+    "Overall compact, symmetrical mechanical silhouette."
+  ],
+  "avoid": [
+    "Adding any extra levers, screws, labels, pipes, or side ports.",
+    "Turning the cap into a round wheel or adding visible handgrips."
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_blue": {
+      "part": "cap and stem",
+      "direction": "The sprite shows a blue square cap with a darker square inset near the upper right of the main face, plus a short vertical stem below in grey-green and blue-grey bands. Paint it as a flat machined control with crisp edges, a shallow inset, and small worn highlights on the corners, with no opening or transparent part.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact depth relationship between the cap inset and the stem is subtle in the sprite, so keep the transition modest rather than deeply recessed."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "fb5d9fd5a3045d02188280020d240d2a1ffeca25b68433fec776ae4ef74451f4",
+    "suggested_materials": [
+      "blue-painted iron"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "ebdd7d64a0d99a646d10f7bf1e01142ee69e31623d236f7916c79174f5f7f862",
+      "identity": "fce662fb98900bda7962a786ab4dfa863337f0ad0baf5715241ab0a39645da0d",
+      "art_direction": "04e1c5bc171a57b5cb57c263c1218f4511422c48077318744a70947cbddda0b3",
+      "preserve": "a8e89fd3d846e89338e14630f631f57ce64ab92ae94d0d67b1a891fac760f111",
+      "avoid": "7c40617983423f5fc1e115908b99a880aae7bd59cb4f1f9503816c26b075d458",
+      "faces": "c48d02e0bc465018e94b5a674824b2ac9a4369454f4906753ee1a49a65bf224f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a0f5ffb33782acaf79756c6ce864ff25b0651d0fca2b0692a37e698d5859f01d"
+    }
+  }
+}

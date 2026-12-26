@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/redstone_bridge",
+  "name": "Redstone Bridge",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "honey_oak",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A Create-style redstone bridge block made of a central wooden bridge body with a compact controller assembly attached, shown in one atlas texture with separate mapped regions for the body, controller, and a few small top fittings. Its silhouette is boxy and industrial, with the bridge span and controller kept distinct so the player can read the machine at a glance.",
+  "art_direction": {
+    "composition": "Build it as a compact clockwork-redstone device: a plank-bodied bridge module banded with alloy hardware, with the controller as a smaller offset unit in the same visual language. Keep the forms flat and readable, using crisp edge breaks and small mechanical joints rather than ornament.",
+    "palette": "Warm honey-brown wood, pale grey alloy, and deep redstone accents, with restrained shadowing and a few cooler steel notes in the hardware. Use richer midtones on the timber and slightly darker, oily recesses around the metal seams.",
+    "details": "The body reads as layered wooden blocks and panels framed by metal trim, while the controller regions are narrower and more technical, with a slim vertical strip and separate cap-like pieces. Redstone appears only as compact inset accents, not as a glow or exposed circuitry, and the overall look should feel sturdy, calibrated, and hand-built.",
+    "character": "A precise frontier-redstone instrument with a practical, engineered feel rather than a decorative one. It should suggest linkage, transfer, and control through tight geometry and careful material contrast.",
+    "surface_treatment": "Give the wood visible grain and slightly varied boards, while the alloy gets chamfered edges, neat seams, and small worn highlights on contact points.",
+    "readability": "Keep the controller visually subordinate but clearly separate from the bridge body, so the part divisions stay obvious in-game."
+  },
+  "preserve": [
+    "Keep the object as a redstone bridge block with one main body and a separate controller assembly.",
+    "Preserve the atlas layout: distinct regions for controller up/down, body up/down, side strips, lower edge strips, and the small top fittings.",
+    "Keep the bridge’s rectangular, mechanical silhouette and its compact, low-profile proportions.",
+    "Preserve the small red inset accents used as redstone indicators on the body."
+  ],
+  "avoid": [
+    "Do not add new sockets, pipes, handles, screens, or hinges.",
+    "Do not make it look like a door, chest, lamp, or furnace.",
+    "Do not turn the red accents into glowing strips or exposed wiring.",
+    "Do not introduce perspective, scene lighting, or a background."
+  ],
+  "faces": {
+    "create:block/redstone_bridge": {
+      "part": "controller up",
+      "direction": "A compact upper controller face with a vertical wood-and-metal build, including a narrow central body and alloy edging around it; the layout is stacked and technical, with no opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small top fittings are hard to read from the sprite; they appear as two tiny cap-like parts with a short connecting strip, but their exact mechanism is unclear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d273203f556e8c0a01f68f03344bc6d757c5373b639d08b1db02cc2f76c674b9",
+    "suggested_materials": [
+      "cogsteel"
+    ],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "b8040a780648a519c5e4a07c0abfa85649187e3cf00b2a2d18f65861f36e95fc",
+      "identity": "a57ff34fc679602065fb2fbd97b22ca1997aa77fc087e7f64f0fdd4677f7e229",
+      "art_direction": "443747ff9a4d0725dcc56cd826efed7d48046b0044ee0c87ac8a8a0619496f68",
+      "preserve": "c4d9edbe6fa52dec02b6eeaa8adaa3596ebd812603d26c9a32953afbc18f40df",
+      "avoid": "903b08ddf690758828a7f351920b2d9ebacde2007e603053262d926c40066731",
+      "faces": "4194f56e608b0ee6504975fbd2347a258e5e4d5a66cbcb860a6882f4692f0d30",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "3a1fcf94c9828795dcf4ffe4f4bb4c8f975a7a791cf68881bb7e89c6eabf78ef"
+    }
+  }
+}

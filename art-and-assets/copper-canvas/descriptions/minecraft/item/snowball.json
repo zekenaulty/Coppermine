@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/snowball",
+  "name": "Snowball",
+  "family": "items.goods",
+  "materials": [
+    "ice"
+  ],
+  "identity": "A small rounded snowball icon, seen as a single compact lump with no separate parts, centered in its square sprite. Its silhouette is nearly circular with soft uneven edges and a few faceted snowy protrusions, and the background remains fully transparent.",
+  "art_direction": {
+    "composition": "Paint it as a dense packed snow sphere with a slightly faceted, hand-formed surface and a soft chalky core. Keep the form simple and readable, with subtle irregular lumps rather than a perfectly smooth ball.",
+    "palette": "Very pale white with cool blue-grey shadowing and faint icy cyan in the shaded edge areas. Use a bright near-white center and a softer, colder rim to give the snow a crisp winter feel.",
+    "details": "The sprite shows a single snowball mass with no markings, bindings, seams, or attachments, only gentle blocky shading around the edge and a brighter center. Leave the interior clean and snow-like, with soft translucent-looking highlights rather than any hard material features.",
+    "character": "Crisp, cold, and lightly packed, like a freshly rolled snowball that still holds a bit of airy fluff. It should feel simple, clean, and tactile rather than glossy or wet.",
+    "lighting": "Use even front lighting with small contact shadows tucked into the lower and side edges, and keep the highlight broad and soft.",
+    "shape": "Preserve the compact rounded silhouette and the uneven snowy lobes that make it read as a snowball at inventory size."
+  },
+  "preserve": [
+    "Single isolated snowball icon.",
+    "Rounded compact silhouette with soft irregular edges.",
+    "Bright pale center with cooler shaded perimeter.",
+    "Transparent background and no extra props or markings."
+  ],
+  "avoid": [
+    "Any seams, stitching, handles, or manmade container forms.",
+    "Glassy shine, metal sheen, or hard crystalline facets.",
+    "Multiple snow clumps or a piled snow mound."
+  ],
+  "faces": {
+    "minecraft:item/snowball": {
+      "part": "inventory icon",
+      "direction": "A single rounded snowball fills the sprite, with a bright white center and blocky pale-blue shaded facets around the outer edge. The sprite shows only the snow mass itself, with transparent space around it and no opening, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c4e2587082ae3707a2b5c225eaefcbdaa616e10cea1eb4f18d301f21c4e46e89",
+    "suggested_materials": [
+      "snow"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1c683977ec650882ce62951576e4a234df35e13644e500c71a5b482b5f945e4c",
+      "identity": "470fd43a87ff10827f1ce78cf84a83a4033f1bf334a695cd9163b41e1fddcdf5",
+      "art_direction": "4272dcca5ee289b361e0d9bb65425c9aa3ee67ae9d969c3a604ac7e1c7de6d7a",
+      "preserve": "ad6b7fc959483ea94c90b3d40bcf80ae991f81bef4413cca27ce45560a8d1b5c",
+      "avoid": "335d8c8dbabc2e131d614e257b9f01dd98da8cfcc2347b5e2e160de0dc201b78",
+      "faces": "39b4a1d5cb0b6c031d245c6447fc1860e65e616b89b17344ad053a87f5946261",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/chicken",
+  "name": "Chicken",
+  "family": "creatures.beasts",
+  "materials": [
+    "feathers",
+    "organic"
+  ],
+  "identity": "A chicken skin for the Minecraft-style model: a compact bird with a small rounded head, short beak, red wattle, plump body, folded wings and thin legs. The face layout and part placement must stay readable as a chicken, with the beak projecting from the front of the head and the red wattle hanging beneath it.",
+  "art_direction": {
+    "composition": "Paint it as a clean naturalist field-guide bird with a slightly clockwork-world polish: pale feathers, warm tan beak, and a vivid red wattle set against a cooler grey-white body. Keep the forms simple and readable, with gentle form shading and crisp edges rather than busy speckling.",
+    "palette": "Soft white and cool grey feathers, warm straw-gold legs, brown-tan beak, and a bright saturated red wattle accent.",
+    "details": "Use broad feather masses with subtle directional feathering on the head and wings, and slightly softer shading on the body to keep the bird airy and light. The wattle should be a small, bright, clearly separate accent, while the beak stays short, blunt and neatly faceted.",
+    "character": "A lively barnyard chicken with a tidy, lightly stylized look—alert, small, and approachable rather than comedic or realistic.",
+    "rendering": "Keep the model-box skin fully painted on every part, with neighboring faces matching cleanly around corners and no empty body pixels.",
+    "readability": "Preserve the iconic chicken silhouette: rounded head, compact torso, tiny wings, and thin legs with the red wattle immediately visible under the beak."
+  },
+  "preserve": [
+    "Rounded chicken head with beak attached at the front.",
+    "Small red wattle under the beak.",
+    "Compact oval body and folded wings at the sides.",
+    "Thin legs placed low beneath the body."
+  ],
+  "avoid": [
+    "Adding horns, comb spurs, feathers that resemble armor, or any extra appendages.",
+    "Turning the beak into a long snout or changing the bird into another species.",
+    "Decorative markings that obscure the chicken's simple vanilla shape.",
+    "One bird's head painted across the head's strip, or an eye on its sides."
+  ],
+  "faces": {
+    "minecraft:entity/chicken": {
+      "part": "head",
+      "direction": "By part: head: each face of the head is its own flat square of white feathers. The front square is the chicken's face: a small dark eye in each of its two upper corners and a small red patch at its bottom middle, where the game places them; the top, back and sides are plain white feathers with no eye; beak: The beak is short, blunt and warm brown-tan, sitting neatly on the front of the head; left leg + right leg: The legs are thin straw-gold chicken legs with simple jointed forms and no extra adornment; red thing: The red thing is a small bright wattle hanging under the beak, the strongest color accent on the bird; body: The body is a compact plump torso of pale white-grey feathers with gentle shading and a soft underside; left wing + right wing: The wings are small folded side wings, pale and feathered, tucked close to the body.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c78916c6b53c325bd0c3074c13e6aae0dbdd28e87f473c316a080285a71212e3",
+    "suggested_materials": [
+      "down"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "658760cb80a066c1a1e928b09e7a8c15f0ff0d70cdd96984b35c56e577f163b1",
+      "identity": "3101c0e5c38785718023314ffdc25baa317c2dddc6e2b9ae60567711c6794141",
+      "art_direction": "2d6060d2e2af083f5a58e0d0416dbfdf7d22741060a709e7d662d48c02e28cd1",
+      "preserve": "5367dbdb2b61d019d052f47afdbf17621b9b88076981d79928b782058fa05cd2",
+      "avoid": "f97df4dd114f8136c962c47983747aa93cb50e498fb4ca6506e006e66c5d307c",
+      "faces": "f43ddb8e88a8659c3d5eeecea196b290f65249b96329111231f89ca8e6c59272",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

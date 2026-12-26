@@ -1,0 +1,66 @@
+{
+  "asset": "create:block/gearbox",
+  "name": "Gearbox",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "honey_oak",
+    "forged_iron"
+  ],
+  "identity": "A square gearbox housing with a centered square opening, framed by a metal rim and set into a wooden body. Its silhouette reads as a flat mechanical block with the hollow core clearly visible on the main faces.",
+  "art_direction": {
+    "composition": "Build it as a layered square machine block: pale alloy outer casing, warm wooden face field, and a dark iron collar around the central opening. Keep the opening perfectly centered and the surrounding frame crisp and symmetrical.",
+    "palette": "Pale grey-green alloy against honey-brown wood, with dark graphite iron around the socket and a black void in the center. Use subtle warm highlights on the wood and restrained cool wear on the metal.",
+    "details": "The face is dominated by a square cutout with a narrow iron bolted frame around it, while the rest of the body is a wood panel bordered by alloy. Keep the bolts, bevels, and frame proportions readable, but paint them with clean hand-crafted facets and soft contact shadows rather than heavy grime.",
+    "character": "Sturdy, precise, and workshop-built, like a compact power transmission unit in a clockwork factory. It should feel engineered and dependable rather than ornate.",
+    "metal_treatment": "Give the outer casing and inner collar crisp chamfers, tiny edge chips, and a few worn bright spots where hands would touch.",
+    "wood_treatment": "Paint the wooden field as smooth honey oak with long grain flow and a few subtle knots, letting the grain wrap around the frame naturally.",
+    "opening": "The central square void should stay pitch-dark and clean-edged so the gearbox reads as hollow at its core."
+  },
+  "preserve": [
+    "Square gearbox block shape.",
+    "Centered square opening on the main faces.",
+    "Metal frame around the opening with visible fasteners.",
+    "Outer alloy border and wood body layout.",
+    "Symmetrical, industrial silhouette.",
+    "The opening remains a true hole, not a glazed panel."
+  ],
+  "avoid": [
+    "Adding extra ports, gears, handles, or moving parts not shown by the sprite.",
+    "Turning the center into glass or a solid plate.",
+    "Breaking the centered square opening or shifting the frame off-center."
+  ],
+  "faces": {
+    "create:block/gearbox": {
+      "part": "main block face",
+      "direction": "A square alloy-framed wooden face with a centered square void, a dark iron collar around the hole, and pale casing around the outside edge."
+    }
+  },
+  "shared": [
+    "create:block/andesite_casing",
+    "create:block/axis",
+    "create:block/axis_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "748d6f05bbbe5f30d4f46ea2c64defef0a637c9e23577bf245fa9d47ad553f7b",
+    "suggested_materials": [
+      "dark_oiled_wood"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "a613265399ff855550a5b050eeb7060955b693a6cccba702bf92fc0933ae0f5d",
+      "identity": "97688e737ba341b5906144afb27c2bab7f00b1f78b8e46fb969bbd2cf2e28ab9",
+      "art_direction": "078512f6d67ff198237b3163c7c1046608ca46a37a72b4c352e3f0005acc4df0",
+      "preserve": "4808299c90cac9e9351882c8490322b3cc06dcfd58a5922ecd2e4167c92de8ad",
+      "avoid": "fb88c8039141d623d517ac944b73c815c3f0e0dc0e58dbcd4f5e73e8d0cc8647",
+      "faces": "7ee085ae23b8eb1cae8c94b29abd7f28f1453b42cad5d0b7977a400f3bd13433",
+      "shared": "5dfdea6943c8f29fd8d876db9e08949447a8b9dd77f55119493b38ede3239d09",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

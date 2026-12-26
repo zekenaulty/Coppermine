@@ -1,0 +1,63 @@
+{
+  "asset": "coppermine:block/refinery_netherite_weave",
+  "name": "Refinery Netherite Weave",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "forged_iron",
+    "iron",
+    "slate"
+  ],
+  "identity": "A square removable sorting tray insert for the refinery, seen from above, with a dark outer frame and a fitted woven mesh filling the center. The weave is the whole visible object and the corners stay squared and enclosed.",
+  "art_direction": {
+    "composition": "Paint it as a compact industrial insert with a rigid perimeter frame and a taut lattice set flush inside it. Keep the center open and gridded, with the frame heavier at the corners and along the edges.",
+    "palette": "Muted graphite, pale alloy grey, soft slate green-grey, and a few worn off-white highlights at the top corners. Use deep shadow in the recesses of the weave and lighter worn edges on the frame.",
+    "details": "The sprite reads as a square grate or woven tray top: a dark border surrounds a 4-by-4 style mesh of pale bars and gaps. Keep the central crossings chunky and mechanical, with small bright wear marks at the upper corners and no extra holes beyond the gridded openings.",
+    "character": "Functional, heavy, and slightly worn, like a refinery part that has seen hot dust and repeated handling. It should feel precise rather than decorative, with a hand-built clockwork utility.",
+    "surface_treatment": "Use crisp dark contours around the frame and thicker shadow blocks beneath the weave intersections, then soften the bar faces with matte hand-painted planes.",
+    "wear": "Add subtle scuffing and corner polish where trays would be lifted and slid, but keep the silhouette clean and square."
+  },
+  "preserve": [
+    "Square tray-like silhouette filling the full 16x16 area.",
+    "Dark outer frame around the perimeter.",
+    "Central woven grid/open lattice layout.",
+    "Small bright wear accents at the upper corners.",
+    "No added fittings, hinges, labels, or side ports."
+  ],
+  "avoid": [
+    "Rounding the corners.",
+    "Turning the center into solid metal.",
+    "Adding handles, bolts, or extra openings not present in the sprite."
+  ],
+  "faces": {
+    "coppermine:block/refinery_netherite_weave": {
+      "part": "removable sorting tray up; sample of fitted weave north",
+      "direction": "top view of the tray insert and its woven center"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the mesh is intended as a removable insert or a fixed grille in the model."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1cc2af9d7c45d666b184e72cb48929b83c88a45b5044ff4f36a9bdc0d4261c35",
+    "suggested_materials": [
+      "netherite"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "dfb1e58b66f7dd3ecd32b94f58d70da75102b1892f251660ab49f4715b8edd49",
+      "identity": "5c95bd9e972f9ef083faf40967930dfb0709448dbbe7f9009c2078151d9102b3",
+      "art_direction": "705e75af59b783ecaf882766230c74f2092dbbd9325bf8b96930dcc934ade457",
+      "preserve": "a9fb49cd7a00a43d4c92e9a05fd840d8a3586584f523fa1bd6ea3e148e5aa8b6",
+      "avoid": "4099142a306e34a833624f0d7b7705f68e8b9f47c05d55b7be23c37f4895b94a",
+      "faces": "f754d76bec9152c684d18e06061aacb1b8ce6da80266d6b8262b7ad373e6da83",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d03b266dd4a3c6c2213146e2a9f2d83c439eb00a83b95317862300bc9c5be6ea"
+    }
+  }
+}

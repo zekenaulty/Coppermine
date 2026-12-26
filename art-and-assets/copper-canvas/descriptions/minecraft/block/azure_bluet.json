@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/azure_bluet",
+  "name": "Azure Bluet",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A tiny azure bluet flower with a thin central stem and a small cross-like cluster of pale petals around a green center. It reads as a simple wildflower sprig with no pot, soil, or extra foliage.",
+  "art_direction": {
+    "composition": "Keep the flower compact and airy, with the bloom slightly offset above the stem and the petals arranged in a loose four-point cluster. Use crisp cut-out silhouettes and a few small pixel clusters to keep the blossom readable at a glance.",
+    "palette": "Use a cool spring palette of pale blue-white petals, fresh yellow accents, and clear green for stem and calyx, with soft contrast and no heavy saturation. Let the flower feel delicate against transparency rather than shaded as a solid mass.",
+    "details": "Show a single slender stem leading into a small, simple blossom made of a few square petal clusters around the center. Keep the edges irregular and natural, with only minimal shadowing where petals overlap.",
+    "character": "Delicate, fresh, and lightly wind-touched, like a modest wildflower picked from a meadow edge. It should feel botanical and clean rather than decorative or ornate.",
+    "silhouette": "Preserve the small upright sprig shape and the compact bloom centered above the stem.",
+    "readability": "Make the blossom instantly recognizable as a tiny flower, with clear separation between petals, center, and stem."
+  },
+  "preserve": [
+    "Single azure bluet bloom on a thin stem.",
+    "Transparent background around the plant.",
+    "Compact upright silhouette with the flower clustered near the top."
+  ],
+  "avoid": [
+    "Any pot, dirt clump, vase, or ground patch.",
+    "Extra leaves, buds, or multiple blossoms.",
+    "A full bouquet or a larger plant form."
+  ],
+  "faces": {
+    "minecraft:block/azure_bluet": {
+      "part": "entire cut-out sprite",
+      "direction": "A small azure bluet sprig with a green stem and tiny leaflike calyx, topped by a few pale blue-white petals and a yellow center. The sprite is sparse and airy on transparency, with no background, container, or added ground."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0b3815479320b73c982aebcdfaf011fa28b1ef1a14e1356b44dc7315466654fb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "b8ed5eefa60cfafc1274cc662a66d081b33568dfe78526ee26b5a7218c20f668",
+      "art_direction": "cffa04413004ab6a2cb2f4f9ef1cf88891ce51ef35511ec574f001a46268825c",
+      "preserve": "b96c555019d303056084c95ec2557994a4088bde275329a489bdf07db7de8bfc",
+      "avoid": "a1ba85f161ae725dc910c767b89a639f989e30716b16b1da1f69c94be2d60f81",
+      "faces": "21389a8bba462db2e751f7af75f40b005b278dd233f33fe859e703acbb072a48",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

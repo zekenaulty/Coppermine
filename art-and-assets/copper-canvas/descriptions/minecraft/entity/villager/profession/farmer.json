@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/profession/farmer",
+  "name": "Farmer",
+  "family": "creatures.folk",
+  "materials": [
+    "organic",
+    "leather"
+  ],
+  "identity": "The farmer's profession layer for a villager: a wide straw hat and a work belt; nothing else.",
+  "art_direction": {
+    "composition": "Paint the hat as woven straw with a bright sunlit crown and a darker banded brim, then give the robe a plain farmcloth look with only a few warm stitched or dyed accents. Keep the layer flat and readable, with the rest of the overlay left empty where the base villager skin shows through.",
+    "palette": "Golden straw yellow, muted tan, and earthy brown accents over a mostly transparent field. Use warm midtones, soft shadow shapes, and a slightly sun-faded rural feel.",
+    "details": "The top region is the hat crown and brim edge, the large lower region is the front robe panel, and the small lower accent marks belong to the clothing edge rather than the body. Keep the silhouette simple and recognisable, with no extra tools, crops, or badges added.",
+    "character": "Quiet, practical, and sun-worn, like a steady field worker in a handmade rural uniform. The look should feel humble and dependable rather than decorative.",
+    "hat": "Make the hat read as woven plant fibre, with a tighter crown texture and a broader flatter brim band around it.",
+    "robe": "Paint the robe as a simple work garment with soft vertical folds and a tidy, worn hem; leave the surrounding transparent pixels empty."
+  },
+  "preserve": [
+    "Wide straw farmer hat at the top of the texture.",
+    "Circular brim with a darker band and clear hat silhouette.",
+    "Front robe layer centered low on the texture.",
+    "Transparent empty space around the clothing pieces as part of the overlay layout."
+  ],
+  "avoid": [
+    "Adding any tools, crops, belts, pockets, or other profession props.",
+    "Turning the overlay into the villager's base body or filling empty areas with cloth.",
+    "Moving the hat or robe pieces away from their original layout."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/farmer": {
+      "part": "straw hat and belt",
+      "direction": "A wide woven straw hat: the crown on the head piece and the round brim, seen from above, in the hat-rim piece, golden straw with a darker band; and a thin brown leather belt across the robe with a small pouch at the front. Everything else stays empty."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is partially obscured by transparency handling, so the robe edges and band details should stay conservative and follow the original placement closely."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa4e2e31540fd54ae3c44154c7b9d9eedf41cabacd96197b6f526fd9777235a0",
+    "suggested_materials": [
+      "straw"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "0ba01c53a9c9243794929f288c391ed5adfd72fe2d34777c2679ec53b3518d74",
+      "identity": "f0c9b9148d11e3502707ca9dc894d7a3a318e281b9f27cd707af1fb88b1c5615",
+      "art_direction": "52bdc8656510158c5e3b357799c2a60fcc94a123d85436363caaa53af1d20085",
+      "preserve": "1fe29eef6e811dabaf39051ca91bda7998a7c911104b59cf74b3581b9c8eb4c3",
+      "avoid": "c2cacade0d1971a5332a24069836cdc4273a9da82ac385485368b432f9d3652e",
+      "faces": "6a6f0c0b4c6c60a72b87ca98f9c2286d816a020453cda7a3370c88e1e733c88e",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "2b132816232ee3a77c836e69425478e2a3868474408a0a6eb9246e7392b0c0fd"
+    }
+  }
+}

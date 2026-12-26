@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/palettes/stone_types/cap/andesite_cut_cap",
+  "name": "Andesite Cut Cap",
+  "family": "architecture.masonry",
+  "materials": [
+    "stone"
+  ],
+  "identity": "A single square cut-stone cap block for Create, made of andesite alloy-toned masonry with a framed inset pattern. It reads as a flat top piece with a raised border and a recessed central field, kept symmetrical and blocklike.",
+  "art_direction": {
+    "composition": "Build it as a centered square cap with a slightly darker perimeter frame and a lighter interior field. Keep the geometry strict and geometric, with the inset shape and edge bands clearly separated by crisp joints.",
+    "palette": "Cool grey stone with muted blue-grey shadows, pale chalky mids, and a few darker slate-like accents at the borders. The surface should feel weathered but controlled, with no strong color shifts.",
+    "details": "Use fine chipped edges, shallow tool-softened planes, and subtle mortar-like seams to suggest dressed stone rather than rough rock. Let the center sit a touch lighter than the rim so the cap reads as a fitted architectural top.",
+    "character": "Quiet, sturdy, and engineered, like a refined stone component from a clockwork build. It should feel heavy and precise rather than decorative.",
+    "surface_rhythm": "Keep the pattern broad and blocky, with the darker border wrapping around the lighter center in a clean stepped layout.",
+    "wear": "Add only slight corner wear and faint mineral mottling; avoid dramatic cracks or rubble."
+  },
+  "preserve": [
+    "Square cap block silhouette.",
+    "A bordered frame surrounding a recessed central panel.",
+    "Symmetrical, centered layout with clear edge-to-center distinction."
+  ],
+  "avoid": [
+    "Organic stone breakage or heavy erosion.",
+    "Open cavities, holes, or protruding fittings.",
+    "High-contrast veining or decorative ornament unrelated to the original layout."
+  ],
+  "faces": {
+    "create:block/palettes/stone_types/cap/andesite_cut_cap": {
+      "part": "entire cap face",
+      "direction": "A square stone surface with a darker outer frame, a lighter inset center, and crisp stepped bands that read as a fitted cut-stone top."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "46e0de998545185ca105287d5d32b93c1100a81dec1c27bc8ee1e8bcc05ac311",
+    "suggested_materials": [
+      "andesite"
+    ],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "055ef6a5030cff1d5ab2e6a20bebad1cbc2e59179318e9d5b78d9f1140ac1360",
+      "identity": "ceb9522ea2ea04e0cedb52602769767af9efe64511ad8e75adc93313ee953efd",
+      "art_direction": "3a8af5bba2cac58b7772e5d10968fa2e75e22a3eeec8544d0728f434da95b28a",
+      "preserve": "936023311cbbbca4e5f43a6becd832d9ac32823e828c3f6fdfd90e9cefc3c3eb",
+      "avoid": "cd17fc202511a1151eab740eff4032763edd09076291791736bc9249785c67de",
+      "faces": "6072f1c71094fa7129acb6a68db1886470c0ee4d8090e70d30d18e79c2babefb",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

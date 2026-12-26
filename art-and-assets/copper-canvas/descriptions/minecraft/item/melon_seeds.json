@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/melon_seeds",
+  "name": "Melon Seeds",
+  "family": "items.goods",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small loose scattering of melon seeds for the inventory icon, shown as several separate seed kernels floating on transparent space. The silhouette is an irregular cluster with no container, stem, or extra parts.",
+  "art_direction": {
+    "composition": "Paint a handful of tiny seed forms spaced apart across the square, with each kernel slightly different in angle and size. Keep the cluster airy and recognizable as loose seeds rather than a pile or a single mass.",
+    "palette": "Muted olive-brown and dark seed husk tones with a little warm tan on lit faces, set against full transparency.",
+    "details": "Each seed should read as a simple flattened teardrop or grain-like kernel with a darker body and a small lighter face. Use crisp edges, small hand-painted shading, and enough empty space that the individual seeds remain easy to count.",
+    "character": "Plain, natural, and lightly rustic, with a harvested farm feel rather than a polished crafted object.",
+    "shading": "Use only small contact shadows and subtle tonal variation, keeping the seeds matte and simple.",
+    "shape": "Preserve the scattered arrangement and the uneven spacing of the kernels; do not merge them into one blob."
+  },
+  "preserve": [
+    "A loose scatter of multiple separate melon seeds",
+    "Transparent background with no tray, pouch, or plant material",
+    "Small dark kernels with simple seed silhouettes",
+    "The overall count and spacing feel of the original icon"
+  ],
+  "avoid": [
+    "A single seed cluster silhouette",
+    "Leaves, rind, fruit flesh, or stems",
+    "Glossy highlights or wet surfaces",
+    "Any frame, border, text, or background fill"
+  ],
+  "faces": {
+    "minecraft:item/melon_seeds": {
+      "part": "seed kernels",
+      "direction": "Several separate tiny seeds are scattered diagonally across the icon, each a compact dark husk with a small lighter plane and no supporting material around them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c2b66a3d69d99a1ed79765d9d638ebce76bb269cd13971a71d0f3c89d20f577a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "efe66d9554db024df12a0471de7b8a26a3fba7a7a41fb8aa9bb58bbf7531790f",
+      "art_direction": "203e15a7df042833e32edbe207c62df79e4c4a8524a020df2a37fd0120d0904b",
+      "preserve": "7c8f9b4b9a52233d5d7cf1a02f08ba35d673189e8c56f389bfbf0673c8a19622",
+      "avoid": "65cc16302e598c8ef3e559eb3f96b4e30a68c7d4a61f9edee330ab7a030de51d",
+      "faces": "6ee83aee11dbac3d2888d2c774c6a22514b71151aa16f589b27e61a4fe69366a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

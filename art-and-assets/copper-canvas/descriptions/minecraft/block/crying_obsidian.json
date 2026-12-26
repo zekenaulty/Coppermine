@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/crying_obsidian",
+  "name": "Crying Obsidian",
+  "family": "terrain.rock",
+  "materials": [
+    "crystal",
+    "netherrack"
+  ],
+  "identity": "A single obsidian block with a dark, glassy black-violet base and scattered glowing purple streaks and flecks across the face. It reads as a solid mineral cube surface with no openings, fittings, or separate parts.",
+  "art_direction": {
+    "composition": "Build a dense, nearly black mineral field broken by jagged violet fissures and scattered luminous patches, keeping the surface flat and blocklike. Let the bright purple marks feel embedded in the rock rather than painted on top.",
+    "palette": "Deep obsidian black, ink-purple shadows, and vivid magenta-violet glow with a few muted lavender highlights.",
+    "details": "Use chunky angular fragments and irregular glow shapes that drift across the surface without forming a repeatable pattern. Keep the overall block very dark, with the brightest purple reserved for a few concentrated streaks and sparks.",
+    "character": "Ancient and volatile, as if heat or sorrow is trapped under a cooled volcanic crust.",
+    "surface_rhythm": "Cluster the glowing marks in broken diagonal streaks and isolated embers, leaving large quiet black areas between them.",
+    "finish": "Give the dark stone a hard, glassy mineral sheen with crisp faceted transitions rather than soft gradients."
+  },
+  "preserve": [
+    "It is a full solid block texture with no holes, frame, handle, or separate hardware.",
+    "The surface is predominantly black with scattered purple glowing veins and patches.",
+    "The glow must remain embedded within the stone and not spill beyond the block silhouette."
+  ],
+  "avoid": [
+    "Do not introduce cracks that open into cavities or suggest transparency in the block body.",
+    "Do not add metal trim, runes, or any geometric frame-like border."
+  ],
+  "faces": {
+    "minecraft:block/crying_obsidian": {
+      "part": "entire block face",
+      "direction": "A dark obsidian field with irregular violet glow streaks, broken ember-like patches, and scattered deep purple stones set into the black surface; the bright marks are embedded mineral veins rather than surface paint."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4c11a27bc7e913888ff3315d9b5849c727666319a55588a3d3c60b21367ad193",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "add9af30e553a96e1e8123e64fe634a18e826222871306fe5128db4339de9f24",
+      "materials": "3966765dbe8432b3bce792461fe05fac9b556fd3d3799df336a69b2bcdbdc0ff",
+      "identity": "fe7c562b3a2a9b80a8500a3bea74c472a8f4df8431177a3a7867d322ad2aa348",
+      "art_direction": "a5b7a4407314839c0786c77518bcd19a2c291e929b93a5428eeadbda050ab138",
+      "preserve": "449e3a609f5e96e15af7860523ac915a7b6ced452007876cbe6d72b7f316a20e",
+      "avoid": "891e73dd1a0ba9401d09aae3162e537e35f68bd8181b161bd8ac92b16fb3c2fd",
+      "faces": "bf0242aeab3c4dbf43bdcfbd1aac9bde07ea6f4fbe2b6c41fcd666322abfeb59",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

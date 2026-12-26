@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/refinery_badge",
+  "name": "Refinery Badge",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "gold"
+  ],
+  "identity": "A small square refinery badge plaque, seen front-on as a flat maker plate. It has a thick copper outer border, a dark inset field, two pale horizontal bands near the top and middle, and blocky tan-orange emblem shapes in the lower half.",
+  "art_direction": {
+    "composition": "Keep the badge as a compact square emblem with a strong outer frame and a centered inset field. Preserve the two horizontal highlight bands and the lower emblem blocks as the main recognisable layout.",
+    "palette": "Salmon copper frame, dark blue-green or blackened interior, and warm amber-gold accents with a few muted shadow greens. Use bright metal on the border and softer painted tones inside.",
+    "details": "Paint the border as polished copper with heavier dark contouring at the corners and slight verdigris in recesses. The inner field should read as a flat, dark metal plate with two clean pale bars and simplified amber shapes below, all arranged with crisp industrial clarity.",
+    "character": "A sturdy frontier works insignia with a weathered but proud factory look. It should feel stamped, utilitarian, and slightly ceremonial rather than decorative.",
+    "surface": "Use chunky angular facets and restrained highlights so the plaque reads as hammered metal rather than printed graphics.",
+    "contrast": "Make the top and middle bars lighter than the field, while the lower emblem blocks stay warm and weighty against the dark base."
+  },
+  "preserve": [
+    "Square badge silhouette with a copper outer frame.",
+    "Dark central field inset inside the border.",
+    "Two horizontal pale bands positioned near the upper half and midline.",
+    "Blocky tan-orange emblem forms in the lower half.",
+    "Front-on, flat plate appearance with no added openings or hardware."
+  ],
+  "avoid": [
+    "Any extra ports, screws, hinges, or handles.",
+    "Circular logo treatment or curved ornament that changes the badge’s blocky read.",
+    "Perspective, bevel depth, or scene background."
+  ],
+  "faces": {
+    "coppermine:block/refinery_badge": {
+      "part": "maker plate north",
+      "direction": "front face of the badge plaque, including the full square frame and inset emblem layout"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf2912ef24c0db23fd9e62a59c8c86f805368fba82dde670da43bea8c9be4adf",
+    "suggested_materials": [
+      "blackened_copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "e8d4a8fcb201b893c44a02d4e51b3524c08eb97ad70292f0513e7c2f6a1c5894",
+      "identity": "f2395cb0b68d34a2c4b6a1355bb22633e326d142a6414c57902d02f4f6e07f9b",
+      "art_direction": "b04a6820b07491617a6e03bdbc657ce1b3a914649bdb549c476037fd161aecba",
+      "preserve": "8d2e3f23e0aacd36b3e87fde3ca68c83cc49afbdffc1754809e3c5762377b4ea",
+      "avoid": "0e89f68642e93709373344141b8526f363bef5d23efaf48185b255a8a765624b",
+      "faces": "3c265b03589bb4abdefa1a1342e38edc269dba85f7d2a63e52f90579d291a019",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

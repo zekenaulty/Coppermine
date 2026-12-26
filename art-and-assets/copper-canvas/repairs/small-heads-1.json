@@ -1,0 +1,61 @@
+{
+  "about": "Audit, Dec 25: axolotls cyan and lucy have gills painted on their head sides and gold a gill fan on its head top, though the gills are their own boxes; the polar bear's muzzle front is painted as a paw.",
+  "words": "Each axolotl's gills are separate boxes fixed to its head, so its head is plain: in the selected axolotl head cells paint smooth axolotl skin in that axolotl's own colour and lighting, continuing its front cell, with no gills, feathery fronds or fan (keep the one small eye already at the front edge of a side, if present). The polar bear's muzzle is a small block (polar bear head 2) jutting from the front of its head: in its front cell paint the end of a bear's snout, white fur with a black nose at the top and a short mouth line below, with no claws, toes, pads or paw; its other cells are plain white fur.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/axolotl/axolotl_cyan",
+      "label": "cyan axolotl",
+      "faces": [
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/axolotl/axolotl_lucy",
+      "label": "lucy axolotl",
+      "faces": [
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/axolotl/axolotl_gold",
+      "label": "gold axolotl",
+      "faces": [
+        "head top"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/bear/polarbear",
+      "label": "polar bear",
+      "faces": [
+        "head 2 front"
+      ],
+      "show": [
+        "head front",
+        "head 2 top",
+        "head 2 right",
+        "head 2 front",
+        "head 2 left"
+      ]
+    }
+  ]
+}

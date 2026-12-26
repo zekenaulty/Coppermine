@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:entity/horse/horse_markings_whitefield",
+  "name": "Horse Markings Whitefield",
+  "family": "creatures.beasts",
+  "materials": [
+    "organic"
+  ],
+  "identity": "Whitefield horse markings: a sparse pale-white pattern layer for the horse skin, broken into small irregular patches on the head, muzzle, body and tiny head-detail areas. It must stay a transparent overlay with the same placement and empty space, only adding the whitefield markings and never the base horse body.",
+  "art_direction": {
+    "composition": "Paint the markings as scattered, irregular white blotches and short streaks floating over transparent space, with a few larger clustered shapes on the body and smaller chips on the head and muzzle. Keep the silhouette airy and fragmented, so the underlying horse texture reads clearly through the gaps.",
+    "palette": "Soft white, warm pearl-grey and faint cool grey shading, with the brightest whites used on the centers of the markings and slightly darker grey along their lower edges.",
+    "details": "Use clean, crisp edges with a hand-painted softness inside each patch, like chalky paint laid over the hide. Keep the marks asymmetrical and lightly mottled, avoiding any repeating motif or added anatomy.",
+    "character": "A winter-pale, frost-kissed marking set that feels quiet and refined rather than bold, like scattered snow caught on the horse's coat.",
+    "opacity": "Preserve the transparent background exactly; only the white markings themselves should be painted.",
+    "readability": "Keep the largest markings concentrated where the sprite already shows them, so the pattern is recognisable at a glance as the whitefield variant."
+  },
+  "preserve": [
+    "Transparent cut-out overlay with empty pixels everywhere except the markings.",
+    "Small marking pieces on the head, upper muzzle and body in the same positions as the original.",
+    "Irregular, non-symmetrical white patch shapes with no added straps, spots or facial features."
+  ],
+  "avoid": [
+    "Filling the whole sprite or turning it into a solid coat color.",
+    "Adding outlines that make the marks look like separate objects or accessories.",
+    "Inventing new markings, symbols, or any features not present in the overlay."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_markings_whitefield": {
+      "part": "head marking patches",
+      "direction": "A few small irregular white patches and flecks for the horse's head area, floating over transparency with soft grey shading inside the white shapes. By part: head: The head marking areas are small white patches and flecks placed sparsely over the horse's head, with no change to the underlying form; upper mouth: The upper mouth area carries a tiny pale marking, tucked close to the muzzle and kept compact so it reads as a natural coat pattern; body: The body is marked by the largest whitefield blotches, broken into separate soft-edged islands that sit across the torso; head parts: The remaining head-detail pieces are minute white accents, just enough to complete the pattern without filling the sprite."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a758149df8f691e3dced1d5fc6e7c49b27b3629b4c16e420100e75016f8c9d37",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "03c32e5f465922b0a49ffacd55d2add8e01bf3aa1787dc16eac433df56208aa0",
+      "art_direction": "d5d1d73522d08cff242020e5e19f62f790b4c07d4ad9e436525ee60ae963de8e",
+      "preserve": "7e2d9213af534a61daa284fdf87eaf0909dccfe086a7348140d01244ad1ed5ce",
+      "avoid": "8450eff66b087e42649532b7de08892b78c9ed1280682791edd351258a7f804e",
+      "faces": "ee42718974bcdaaa28e182b8392c7c2cf22dccbe94f4aa6fb5b828a970be6141",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "create:block/jungle_window",
+  "name": "Jungle Window",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "honey_oak"
+  ],
+  "identity": "A jungle wood window block with a thick plank frame and two clear vertical panes set into it. The openings stay centered in the left and right bays, with a narrow wood mullion between them and wood bands around the outer edge.",
+  "art_direction": {
+    "composition": "Build the frame as chunky honey-oak boards with straight grain and slightly softened corners, then inset the glazing as tall, clean rectangles. Keep the glass pale and translucent with simple streaking, and let the wood do most of the visual weight.",
+    "palette": "Warm honey-brown timber against cool pale glass, with small darker joints and restrained shadow shapes. The overall feel should be bright, tidy, and slightly handcrafted.",
+    "details": "Each pane is a separate clear opening rather than one continuous sheet, and the central wood strip divides them cleanly. The frame reads as thick timber from all sides, with only minimal trim detail and no extra fittings.",
+    "character": "A sturdy tropical workshop window: practical, airy, and neatly carpentered, with a calm handmade finish rather than ornate carving.",
+    "surface_treatment": "Give the wood a few varied plank tones and subtle grain direction shifts, but keep the silhouette simple and blocky.",
+    "glass": "Use pale transparent glass with soft cool streaks and crisp edges, avoiding heavy tint or decorative leadwork."
+  },
+  "preserve": [
+    "Two tall window openings split by a central vertical wood mullion.",
+    "A continuous wooden frame around the perimeter.",
+    "Simple rectangular geometry with the glazing centered in the block face.",
+    "The object reads as a window, not a shutter or door."
+  ],
+  "avoid": [
+    "Extra hinges, handles, latches, or iron fittings.",
+    "Arched, paneled, or barred openings.",
+    "Any change that turns the two panes into one large uninterrupted sheet."
+  ],
+  "faces": {
+    "create:block/palettes/jungle_window": {
+      "part": "left glazing bay and frame strip",
+      "direction": "A tall clear pane fills the left opening, bordered by thick wood on three sides and cropped by the central mullion on its inner edge. The sprite shows a pale glass field with a little soft streaking and the surrounding timber frame as flat brown bands."
+    }
+  },
+  "shared": [
+    "minecraft:block/jungle_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c690ae96c8c93f8993913721e6025b5d8d9066f29551de7998b5d525538ab32a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "a9d95f3be74ee4ef831c5aab2fa44d17550989e7b3f84c59a306e3bf8b954089",
+      "identity": "1a650f485db3f097b67ac173acdfe1809051f5eb71aba05487c8fad8237fe71a",
+      "art_direction": "5a286de0ffb35d684b42182a4d1980fea4d06a539330e7deb629b2975ead0bd0",
+      "preserve": "7662ef7c55326ece82289eab5200990f9d36ceff507c2f92b3f7da041130278c",
+      "avoid": "19032179c0e7efb97a702260987df2d1adf18a7fecfae85e04e79ee2cf8650a9",
+      "faces": "9de92fa9225e5c1c4064c2df6b7e0a43a76a6137eefa1c40f061e35988de3b58",
+      "shared": "cdf4e4174331236692894bc8d1138143e63cafa6cd8e4c76eb66e1f58a562331",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:entity/iron_golem/iron_golem_crackiness_high",
+  "name": "Iron Golem Crackiness High",
+  "family": "effects.overlay",
+  "materials": [
+    "iron",
+    "stone",
+    "stone_brick"
+  ],
+  "identity": "High-crack overlay for an iron golem, showing heavy fracture marks across the head, torso, arms and legs in the creature's standard skin layout.",
+  "art_direction": {
+    "composition": "Sparse crack fragments and broken fissure chains are scattered over the mapped body regions, with the densest damage on the torso and limbs and lighter breaks on the head. The marks are isolated on transparency and do not fill the whole square, so the base skin shows through everywhere else.",
+    "palette": "Dry iron-grey, sooty black and warm rust-brown chips, with a few pale grey highlights on the broken edges.",
+    "details": "Use jagged, branching crack lines, small chipped islands and a few heavier fracture clusters that read clearly at a glance. Keep the overlay thin and broken so it feels like damage sitting on top of the golem rather than a new material skin.",
+    "character": "Severe but readable wear, like a frontier machine pushed near failure, with cracked metal and scuffed stone-like chips.",
+    "overlay_treatment": "Paint only the fracture marks and leave all other pixels empty so the underlying iron golem texture remains visible.",
+    "readability": "Keep the cracks bold enough to show the high-damage state, but avoid turning any region into a solid fill."
+  },
+  "preserve": [
+    "Match the iron golem's existing skin layout exactly, including the placement of head, body, arms and legs.",
+    "Keep the overlay transparent everywhere except for the crack marks.",
+    "Retain the recognisable high-damage state with broken, scattered fissures rather than a smooth surface."
+  ],
+  "avoid": [
+    "Adding new parts, symbols, seams or openings.",
+    "Covering the whole sprite with colour or texture.",
+    "Making the cracks look like text, ornament, or separate armor plates."
+  ],
+  "faces": {
+    "minecraft:entity/iron_golem/iron_golem_crackiness_high": {
+      "part": "head cracks",
+      "direction": "Scattered fracture marks over the head region, mostly thin brown-black crack branches with a few pale chipped flecks and no filled background. By part: head: The head region is a damage overlay only, with scattered high-crack fragments in iron-grey, black and rust tones; right leg: The right leg region is a vertical chain of fracture marks, showing a badly stressed metal-and-stone surface; left leg: The left leg region is a looser spread of cracks and chips, with broken edges and small isolated flecks; right arm: The right arm region carries narrow, joint-following fissures and chipped rust marks; body: The body region is the most shattered area, with heavy branching cracks and dense dark breaks across the torso; left arm: The left arm region shows a second arm's worth of fracture lines and chips, uneven but readable; body 2: The lower body region is a compact damaged patch with dark seams and a few pale chipped breaks.",
+      "keep_original": "Kept as the game's cracks (Dec 25): the cracks are lines one texel wide over a 128-pixel overlay, and all three paintings came back as pink and white speckles (48-68% guide magenta refilled), not dark cracks. The game's dark cracks over the painted golem read correctly."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ae766d4d77ee34034ff23448ab0102de1f7b78daacea5c5fcea69627bfaef2d0",
+    "suggested_materials": [
+      "oxidized_iron"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "30a79a14505646bf6c4c5777a2480e5099189d0faf47a071c0577a70b85a49cb",
+      "identity": "c97f32b373d57f6fff7becffd560cdaee4f9acc66867907670a2c6ee791a63d3",
+      "art_direction": "17871651d2096728cadb1659964508b690daaeb004285bf805c83b6f47ca4cf9",
+      "preserve": "b78115ed0be67c6462a5f37f3938767fa01fc7324cf1835bb9d5e52eac89ba1d",
+      "avoid": "59b86d753e592bb120c598f33b7667bc1a785df9e53fa821df60b1942531a065",
+      "faces": "2467ac9af9eb3b365882cd2e75ae17f8ad86a391b6fe3a31ee0a58a7b75c9647",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

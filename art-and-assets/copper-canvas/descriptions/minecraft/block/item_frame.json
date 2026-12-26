@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:block/item_frame",
+  "name": "Item Frame",
+  "family": "architecture.furnishing",
+  "materials": [
+    "leather",
+    "honey_oak"
+  ],
+  "identity": "An item frame. Its block texture is only the frame's backing: the smooth leather-brown board an item rests against (in the game its border is birch sticks drawn from another texture). Its inventory icon is the whole little frame: a wooden square border around that leather backing, with a tiny hanger on top.",
+  "art_direction": {
+    "composition": "The block texture is one smooth, even backing filling the square edge to edge, a little lighter toward the middle as in the game's texture, with no frame, border, cells or repeat. The icon is a front-on frame plaque: a narrow wooden border around a darker leather centre and a tiny hanger.",
+    "palette": "Warm leather browns for the backing, softly lighter in the middle and low in contrast; warm wood for the icon's border.",
+    "details": "The backing has only faint leather grain and a few soft scuffs, never honeycomb, hexagons, cells, planks or a pattern. The icon's border has narrow board-like sides with darker corner joints.",
+    "character": "A plain, practical display frame: a calm leather backing behind whatever item it shows.",
+    "wear": "Barely any on the backing, a slight soft sheen in the middle; light polish on the icon's outer edges.",
+    "structure": "The backing is flat and even across the whole square, its lighter middle fading smoothly into a darker rim. The icon keeps a thin even border, an open centre and a tiny centred hanger."
+  },
+  "preserve": [
+    "The block texture is a smooth backing with a softly lighter middle, no frame or pattern.",
+    "The icon is a front-facing square frame with a thin even border, an open centre and a small top hanger."
+  ],
+  "avoid": [
+    "Do not add extra straps, clasps, screws, or side fittings not present in the original.",
+    "Do not turn the center into a solid picture or glass pane.",
+    "Do not make the frame thick, ornate, or asymmetrical."
+  ],
+  "faces": {
+    "minecraft:block/item_frame": {
+      "part": "frame backing",
+      "direction": "The item frame's backing: a smooth leather-brown surface edge to edge, softly lighter in the middle and a little darker toward the rim, with faint grain only. No frame, border, honeycomb, hexagons, cells or pattern."
+    },
+    "minecraft:item/item_frame": {
+      "part": "inventory icon frame",
+      "direction": "A small front-on frame plaque with a golden-wood border around a darker center and the diagonal item-slot shape suggested inside. The sprite should stay crisp and readable, with the open center and top hanger remaining the key features."
+    }
+  },
+  "shared": [
+    "minecraft:block/birch_planks"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "32ab3382211ad6cc5242eadec9702035959639003ebb3f765d84d8583ca05d31",
+    "suggested_materials": [
+      "maple_wood"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "21590bcd67add8f575a317678061e99bafb6b4c9d6623acbb057a6a4fbd6f250",
+      "identity": "90a49bbffc41013ba7e02c219171ea27aca58e7789d9e1e1fb850d07e6a8f8c3",
+      "art_direction": "408f061d9294a2d021ac1a744a6e0285b8ddf2df4f8c70986c055e13a9f31149",
+      "preserve": "dec535e3e6c9ddd33e29a5d658a2a97183d443f898476a13e6b19bc5a903c26f",
+      "avoid": "c3be2ee365ea1cfbae361052222c3728b5401d55400ea6ddc178d38906030653",
+      "faces": "797c95ac09c0bf7c50068cf25a5c881601bcc3b32719194f56f2761c478c0080",
+      "shared": "5057dd0827b1fdaca0160b8211edebd5780e4019dba555552d1dc1881c1110b4",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

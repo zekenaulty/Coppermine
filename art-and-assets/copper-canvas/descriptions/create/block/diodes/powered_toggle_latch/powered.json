@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/diodes/powered_toggle_latch/powered",
+  "name": "Powered",
+  "family": "mechanisms.redstone",
+  "materials": [
+    "iron",
+    "gold",
+    "redstone"
+  ],
+  "identity": "A powered Create toggle latch viewed as a square top-mounted circuit tile, with a bright central plate set inside a grey metal frame and a small red powered indicator at the bottom edge. The whole sprite is read as a compact mechanical component with no openings or moving parts exposed.",
+  "art_direction": {
+    "composition": "A flat square device with a pale metal border enclosing a warm golden central field, plus a single red power mark centered along the lower rim. Keep the silhouette rigid and symmetrical, with the frame and center clearly separated.",
+    "palette": "Cool grey metal, muted gold, and a sharp red accent for the powered state, all under even neutral light. Use restrained shadows in the corners and along the inner frame for clarity.",
+    "details": "The border should feel like a squared iron housing with slightly chamfered edges and soft wear on the corners. The middle panel is a smooth golden insert, while the bottom red segment reads as an energized contact or indicator rather than a separate button.",
+    "character": "Neat, technical, and slightly heavy, like a precision latch component from a clockwork workshop. It should feel clearly powered without looking flashy.",
+    "contrast": "Keep the central gold area the largest field of color, with the grey frame and red power mark acting as crisp accents.",
+    "surface": "Use hard-edged pixel shading and small contact shadows only at the frame joints and inner recesses."
+  },
+  "preserve": [
+    "Square 16x16 top-face circuit tile.",
+    "Grey outer frame surrounding a centered inner plate.",
+    "Small red powered mark centered on the lower edge.",
+    "No extra openings, sockets, levers, or asymmetrical fittings."
+  ],
+  "avoid": [
+    "Bulky 3D depth or perspective.",
+    "Decorative engraving, labels, or extra indicators.",
+    "Glass, wood, or organic textures."
+  ],
+  "faces": {
+    "create:block/diodes/powered_toggle_latch/powered": {
+      "part": "entire top circuit face",
+      "direction": "A square grey metal frame encloses a flat warm gold center panel, with a narrow red powered segment inset at the bottom edge. The sprite is evenly lit and reads as a single compact machine plate rather than a full block model."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "22fab466c1c6c2a395a660bee3baf28adaf2b5a18a4a24353b4ace4896c72cc8",
+    "suggested_materials": [],
+    "generated": {
+      "family": "7c055a1d8651cc24599ef889ba5934f9b584e8524a14e478f0828d4ecde09d06",
+      "materials": "c781e9174b024397ced086afc20788a6f7f3023623d5777b36ab67dd5ecb9d86",
+      "identity": "29a2af9c7733941f3d1e3b0b6e36cf26b0729fce480bf6ee81a682aba34c5304",
+      "art_direction": "b4992a394dcd5498ff33156b1636b964db442aac2c178a23460e833a420caf1d",
+      "preserve": "605fe3b94f96f1629d1811668a76eaf39ffe976dec5c4f63a3e5b896fd321b3f",
+      "avoid": "0a990cf79078999296641f0460878e393b2d2ab8b2103a8280e8ebb81610a8e3",
+      "faces": "d6f2e885a445fa03b7b0dfd6ef337235e416357167a04e783c28686ea3cc4557",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

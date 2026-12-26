@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/quarry_roll",
+  "name": "Quarry Roll",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "stone",
+    "forged_iron"
+  ],
+  "identity": "A compact quarry roll surface: three diagonal tan bands cross a dark green-grey base, like a wrapped industrial roller or tread with alternating raised ribs and recessed channels. It reads as a repeating mechanical strip with no openings, ports, or separate fittings.",
+  "art_direction": {
+    "composition": "Paint it as a flat repeating mechanical band with two broad pale copper ribs and dark troughs between them, all angled from upper left to lower right. Keep the forms chunky and rhythmic, with crisp edge breaks and a little worn polish on the lighter ridges.",
+    "palette": "Warm pale copper, muted beige highlights, and deep blue-green shadowed grooves with charcoal undertones.",
+    "details": "Give the bright stripes a slightly hammered metallic feel and let the darker lanes sit lower, matte and compressed. Add only subtle seam hints and wear at the rib edges; nothing like bolts, holes, or text.",
+    "character": "Sturdy, utilitarian, and a little weathered, like a frontier machine part that has been polished by contact over time.",
+    "surface_rhythm": "Keep the diagonal striping evenly spaced and continuous so the object still reads as a roll or tread when tiled visually.",
+    "lighting": "Use soft, even illumination with small contact shadows at the transitions between light ribs and dark channels."
+  },
+  "preserve": [
+    "Three diagonal light bands across the texture.",
+    "Dark recessed bands between the light bands.",
+    "Simple mechanical, rolling/tread-like reading with no openings or attachments."
+  ],
+  "avoid": [
+    "Extra seams, bolts, grilles, sockets, or holes.",
+    "Curved perspective; keep the stripes flat and graphic.",
+    "A wood, cloth, or organic look."
+  ],
+  "faces": {
+    "coppermine:block/quarry_roll": {
+      "part": "the ribbed roll surface and its recessed channels",
+      "direction": "All visible areas of the atlas are the same continuous wrap: two pale metallic ribs and the darker lanes between them, painted as alternating raised and sunken bands."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the block is meant to imply a wrapped roller or a conveyor-like tread; the sprite only clearly shows a diagonal ribbed strip."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2342c7a7863a3a1c5ae73f54a0c6b8cc3842f8faa2ef7b503e78119888413e13",
+    "suggested_materials": [
+      "darkened copper"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "f2d07af94ef30b5dddd4674623cd6111362404f97d7473594c41f654aca3d5e8",
+      "identity": "4ca854378e8094ba35e295e39180c0b204c2d87a429074db54a62dec5df92394",
+      "art_direction": "73d05f95fd83632710b9310011518332256e0d54a270d6236fe7cdf0db83f8c6",
+      "preserve": "1bfebcf24fbc91615be1869cf234b047c605579b0bea9ce555f4519fe4bdb96b",
+      "avoid": "af892e2ba182e2616a497059b34054ee6da7a5f81b4980b919fdff72baa5d8b0",
+      "faces": "1e1eaf2bc34859f607d7fd92d027c7471561e4f883dd6f445a2cba32fc1dac74",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "7363942a415720f004f1bde758245cb2766856229f8aafbaeb29dc1e87dbbd47"
+    }
+  }
+}

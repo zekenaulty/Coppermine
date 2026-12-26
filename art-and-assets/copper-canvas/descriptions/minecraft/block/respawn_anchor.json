@@ -1,0 +1,91 @@
+{
+  "asset": "minecraft:block/respawn_anchor",
+  "name": "Respawn Anchor",
+  "family": "architecture.metal",
+  "materials": [
+    "crystal",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A cubic respawn anchor block with a dark hollow central socket on the top face, purple crystalline bands around the body, and a dark underside. The lit state is shown by a small bright ember in the socket, while the unlit state leaves it black and empty.",
+  "art_direction": {
+    "composition": "Keep the block as a heavy, compact cube with the same recessed top opening and the same banded side structure on every face. Treat the top as the only active face: a square cavity set into a bordered frame, with the other faces reading as wrapped structural panels rather than separate mechanisms.",
+    "palette": "Deep void-black and indigo for the core, with saturated violet and magenta glows breaking through the surrounding shell. Use muted graphite and pale alloy notes for the frame, and a small warm yellow-orange spark only in the lit top state.",
+    "details": "Paint the sides as layered purple mineral plates with darker seam blocks and occasional bright violet facets, giving a chipped, charged look. The top-off texture should stay cold and empty, while the animated top cycle should read as a tiny ember growing warmer in the center without changing the opening's shape.",
+    "character": "A restrained, arcane power block: dense, ritual, and mechanical at once, with a contained magical pulse rather than a flame-like blaze.",
+    "lit_state": "On the animated top, keep the central ember small and upright, brightening from pale yellow to warm orange while the surrounding socket stays dark.",
+    "surface_treatment": "Use crisp angular shading and broken highlight streaks so the purple shell feels faceted and mineral, not smooth or glossy."
+  },
+  "preserve": [
+    "Cubic block silhouette.",
+    "Square recessed socket centered on the top face.",
+    "Dark, empty top when unlit.",
+    "Small central ember visible only in the lit top animation.",
+    "Purple banded body with darker seam structure.",
+    "Bottom face remains mostly dark and plain compared with the sides."
+  ],
+  "avoid": [
+    "Adding any new openings, handles, pipes, or switches.",
+    "Turning the top socket into a bowl with a different outline.",
+    "Putting the ember or glow on the sides or bottom."
+  ],
+  "faces": {
+    "minecraft:block/respawn_anchor_bottom": {
+      "part": "underside plate",
+      "direction": "A mostly black underside with a faint purple border and a subdued central patch, reading as the block's heavy base rather than a separate mechanism."
+    },
+    "minecraft:block/respawn_anchor_side0": {
+      "part": "side band panel",
+      "direction": "A dark violet face with a recessed central dark square motif and brighter purple edging, built from stacked angular bands around the core."
+    },
+    "minecraft:block/respawn_anchor_side1": {
+      "part": "side band panel",
+      "direction": "A matching purple shell face with a deep black center and a brighter upper border, keeping the block's charged, faceted wrap consistent."
+    },
+    "minecraft:block/respawn_anchor_side2": {
+      "part": "side band panel",
+      "direction": "A similar banded side with the same central dark void shape, trimmed by violet blocks and shadowed corners."
+    },
+    "minecraft:block/respawn_anchor_side3": {
+      "part": "side band panel",
+      "direction": "A mirrored purple side panel with the same black center and luminous edge blocks, maintaining the cube's symmetrical casing."
+    },
+    "minecraft:block/respawn_anchor_side4": {
+      "part": "side band panel",
+      "direction": "A final matching side face with the same dark core and violet framing, so the body reads as a continuous wrapped shell."
+    },
+    "minecraft:block/respawn_anchor_top": {
+      "part": "top socket and charge",
+      "direction": "A square recessed opening with a black central cavity inside a purple frame, animated through a tiny bright ember that flickers from pale yellow toward orange without changing the hole's shape."
+    },
+    "minecraft:block/respawn_anchor_top_off": {
+      "part": "top socket, unlit",
+      "direction": "The same square recess seen from above, but empty and dark, bordered by a purple rim and a black interior with no glow."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the side textures are meant to imply separate rotated faces or a continuous wrap-around band; keep the layout faithful to the original sprite arrangement."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6e10e2573d59fff21701cfa939659e03574880699273aa5a2c221f66fa60bf8f",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "a429a626650c1e63e2ec095247e17dee84c3bcaebc0a43c5a817c5544452b864",
+      "identity": "25a733bf6ea6e8acd35fcb2558f72d56831bebbcb5b0ba9e12159cbdf274c396",
+      "art_direction": "5b96582041c38faa85788766ce0b4c81ccec6d7609b8f8db05a8a220637e1b74",
+      "preserve": "adfebb4336dd2122275e4f3e151cad97867d0dc2e4fd421be19f36c57daeb8ec",
+      "avoid": "78ae97b0ba1c181d0be15e62683485cdbcffaf47dc9cffe539cf1602e7effb28",
+      "faces": "b9b8a64f2bc974b0812581afdda9c26c2d5df3e3ed8e8b6b9ad0cdd50ca6d3cd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5cb0437cd87287f86969f8dc7cf95b583a7d1746aa334a9a5527800e9991db80"
+    }
+  }
+}

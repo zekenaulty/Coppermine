@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/chocolate_bucket",
+  "name": "Chocolate Bucket",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "organic"
+  ],
+  "identity": "A metal bucket filled with thick chocolate, shown as a single inventory item with a round open top and a small side handle implied by the bucket silhouette. The chocolate sits flush with the rim and the vessel narrows into a pointed base, so the whole icon reads as a loaded pail rather than a bowl.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with a compact bucket body centered in the square, dark metal forming the outer shell and a rich chocolate mass occupying the upper opening. Keep the silhouette chunky and slightly tapered, with the handle and lower lip only as implied shapes, not extra parts.",
+    "palette": "Cool iron grey against deep cocoa browns, with a few lighter milk-chocolate and pale metal highlights. Use restrained contrast so the chocolate mass feels glossy but still matte enough to read as a thick drinkable substance.",
+    "details": "The bucket body should have flat metallic planes with small bright edge catches and a simple rim framing the contents. The chocolate itself should show a smooth, heavy surface with one or two soft highlight patches and darker shade bands near the edges.",
+    "character": "Plain, practical and appetising, like a sturdy workshop container repurposed for dessert. It should feel handmade and slightly rustic rather than polished or ornamental.",
+    "readability": "Make the filled top and narrowing metal body instantly recognizable at a glance in a tiny inventory square.",
+    "surface": "Let the chocolate read as dense and creamy, with gentle tonal variation instead of drippy motion or bubbles."
+  },
+  "preserve": [
+    "Single bucket container filled to the rim with chocolate.",
+    "Front-facing icon silhouette with a round open top and tapered lower body.",
+    "Dark metal exterior with light catches on the rim and lower edges.",
+    "No extra openings, labels, straps, or decorative markings."
+  ],
+  "avoid": [
+    "Do not add steam, splashes, drips, or a separate spoon/ladle.",
+    "Do not turn it into a mug, cauldron, or barrel."
+  ],
+  "faces": {
+    "create:item/chocolate_bucket": {
+      "part": "full bucket icon",
+      "direction": "A front-on bucket silhouette in iron grey with a broad open rim, a thick chocolate fill visible at the top, and a narrow pointed base below. The chocolate occupies the upper opening as a smooth dark brown mass, while the metal body wraps around it with simple blocky highlights and no extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "95b150830bd9b131280d63743cde0c894c9c994c521961af3aa2bd476cc9d319",
+    "suggested_materials": [
+      "chocolate"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "d44efc40fe1d5c735e074d0e6177076730f2b4abb62313df2a44f51cdab7515f",
+      "identity": "ca6a20cb80670167943abd4cd4f83654acc06fd1bf1622af427e3c095bfcf28e",
+      "art_direction": "5a90a331b91bcfe44610c27e8305f14728906445526cd076054f54b8a22c1d0b",
+      "preserve": "278beb73a9b37e6086054171ad92f4f88a2f5dcf1f5e61cea54a369086287469",
+      "avoid": "a6e8b25a51ac7abaded7b8a89fdf0911418b6395b166398c92bd46bfb5739da1",
+      "faces": "9ad25c0a57e6061f38c468b70696523f123e46c5bc37c619f9d6d8fedde3b3c8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

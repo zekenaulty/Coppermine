@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/profession/fisherman",
+  "name": "Fisherman",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "leather",
+    "wool",
+    "organic"
+  ],
+  "identity": "Villager profession skin for a fisherman, showing the head, hat, robe and both legs in the unfolded villager layout. The layer-over adds only the fisherman gear and hat pieces; the rest of the base skin stays empty in those regions.",
+  "art_direction": {
+    "composition": "Front-on villager profession skin atlas with separate rectangles for head, hat, legs, robe and hat rim. The fisherman layer is built from a simple brown cap and brim plus workwear tones, while the base figure stays warm and earthy.",
+    "palette": "Honey-brown skin tones, dark brown clothing, and a muted tan brim with a small accent of dusty blue-green tool colour. Keep the overall look subdued, warm and practical, with gentle shading and only small bright highlights.",
+    "details": "The head is plain villager skin with simple facial planes and no extra markings. The hat is a compact dark brown cap, and the wide hat rim reads as a flatter tan-brown band; the robe and legs are covered in darker workwear browns with a coarse, utilitarian feel.",
+    "character": "A practical river-worker look: sturdy, quiet, and weathered, with low-key browns that suggest a fisherman’s apron or coat rather than decorative clothing.",
+    "shading": "Use soft blocky shading on each body part, with darker folds where the robe bends and slightly brighter wear on the hat rim and head edges.",
+    "material_feel": "Let the clothing read as worn cloth and leather-like work gear, while the exposed head remains smooth skin with warm hand-painted form shading."
+  },
+  "preserve": [
+    "Keep the villager head, hat, robe, leg layout and the fisherman hat brim exactly where the original places them in the skin atlas.",
+    "Keep both legs, the robe rectangle, the separate hat rectangle and the thin hat-rim strip as distinct regions.",
+    "Keep the layer limited to the fisherman gear pieces and the apron's net and fish."
+  ],
+  "avoid": [
+    "Tools, ropes or props beyond the apron's net pattern and its one small fish.",
+    "Do not turn the hat brim into a full-face mask or expand any clothing beyond its original rectangle."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/fisherman": {
+      "part": "head",
+      "direction": "The fisherman's profession layer, worn over the villager's own skin: a cap with a brim, an apron with a net pattern and a small fish, and trouser legs; it has no face of its own. By part: head: nothing but the cap's crown, with no face or skin, because the villager's own face lies beneath; hat: The hat is a small dark brown fisherman cap, fitted close to the head with simple cloth-or-leather shading; left leg + right leg: Both legs are dark brown trouser legs or boots, plain and sturdy with utilitarian shading; robe: The robe is a brown work apron with broad, quiet cloth planes and deeper folds at the edges, carrying a fishing-net pattern and one small blue fish on its front, where the game draws them; hat rim: The hat rim is a separate tan-brown brim strip, broader and lighter than the cap above it."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The small blue-green accent in the source reads like a work item or cloth detail, but its exact object is not fully clear."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "8b6ef50670b5cf4531ae5f0d47fadda52c643b8eb4b20462410a8f5d77f63f99",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "c6bdb71f0e2c892ab6e956a020211ff8703539b8f939607084faf31ccd92da81",
+      "identity": "20a4f824a7aae2e66866f02367d1a80d35c62f43fa6fcfe1aa2cd762c8df9921",
+      "art_direction": "0d6dafbfb176771b72d0671409d2018a03d38e12a3ca03cc637a90ccbe022fdc",
+      "preserve": "01f4c53d2c47c4383bf7908c6aeb0cb79d1385dc6a320d27f008c9035373b905",
+      "avoid": "d81783682b5ba4dbec048526e4960d1e04de2d3683dc0f213964c4615710af0b",
+      "faces": "5bf38242e23c83491da94fd37318c6b45de7ce75ad09dc7040b78efa31733255",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "0b1f6fa08327b73acbc4b7979a5fb8658230403acd78c71097b95f36120bf114"
+    }
+  }
+}

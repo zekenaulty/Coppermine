@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/carved_pumpkin",
+  "name": "Carved Pumpkin",
+  "family": "flora.blocks",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A carved pumpkin block's face side: a flat cut of the ribbed orange rind with two eye cutouts and a jagged mouth carved into it. The stem belongs to the top face, never to this side.",
+  "art_direction": {
+    "composition": "Paint it as a chunky orange pumpkin with broad faceted planes and a carved mask cut into one face. Keep the cube silhouette crisp, with the face reading clearly from a distance and the other sides staying smooth and uncarved.",
+    "palette": "Warm pumpkin orange with deeper burnt-orange shadows, dark brown cutouts, and a small yellow-green stem accent. Use gentle tonal shifts rather than heavy patterning.",
+    "details": "The carved face should be asymmetrical enough to feel hand-cut, with two uneven eye voids above a wide, toothless grin. The remaining faces are plain ribbed pumpkin skin with soft vertical banding and small darker seams; the top shows the stem emerging from a shallow, mottled crown.",
+    "character": "Cheerful but a little eerie, like a festival lantern turned into a rustic clockwork-world gourd.",
+    "lighting": "Keep the cutouts very dark inside, but do not add a glowing halo outside the block.",
+    "surface": "Give the pumpkin skin broad, painterly facets and subtle fiber-like grain, while the carved openings stay crisp and flat-black."
+  },
+  "preserve": [
+    "Cube-shaped pumpkin block.",
+    "One carved face with two eyes and a jagged mouth opening.",
+    "Plain pumpkin sides with vertical ribbing.",
+    "Top with a small stem and no extra ports, hinges, or hardware."
+  ],
+  "avoid": [
+    "Extra facial markings, teeth, nose holes, or decorative patterns not present on the original.",
+    "Any perspective, scene elements, or cast shadow beyond the block silhouette."
+  ],
+  "faces": {
+    "minecraft:block/carved_pumpkin": {
+      "part": "carved face",
+      "direction": "A front-facing pumpkin surface with two dark eye cutouts near the upper half and a wide jagged mouth opening below, all carved into the orange rind. The face is a flat cut of the rind, as if the pumpkin went on above and below it: the ribs run straight off the top and bottom edges. No stem, crown, top or outline of a whole pumpkin anywhere on it.",
+      "avoid": [
+        "A stem, stalk, crown or the top of a pumpkin on this side face: the stem is drawn only on the top face"
+      ]
+    }
+  },
+  "shared": [
+    "minecraft:block/pumpkin_side",
+    "minecraft:block/pumpkin_top"
+  ],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4485ad34df509d3481c7cc1eecf3cbcc8bb32f8c099d7135aed6bd723f62eda6",
+    "suggested_materials": [
+      "pumpkin"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "5d75a34a6be1bd83eeb91e0117d9f4b48f215c60894c5757883d730d953c179b",
+      "art_direction": "f0aed2e4bc8918d1df9f82d93a398aacc47cd56d9adf7d5ec63e5cbec6bb6c1b",
+      "preserve": "b76f826edb1a73ca94b4ece610f27dff37e6c8846edd8c235f2b8597c5b43784",
+      "avoid": "278b783ec7d49f101aa4162bb31dbb7d550ecb38cb4f212623940e33f0b2beb2",
+      "faces": "fb53d8dcf7ed63bcd9fd193912bda74f01d993f512250dde4607bde01917512d",
+      "shared": "10b5ee658e75e96169c80525891df5b8c1db6c74cb06078b531d1848c560f66b",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

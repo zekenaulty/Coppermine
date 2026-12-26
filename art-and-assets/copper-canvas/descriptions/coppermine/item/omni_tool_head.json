@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni_tool_head",
+  "name": "Omni Tool Head",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact omni-tool head: a curved hooked metal head with a squared shoulder on the left, a small top collar near the left end, and a pointed lower heel on the right.",
+  "art_direction": {
+    "composition": "Paint the head as one small forged metal part with a bent main blade and a short offset top piece, keeping the silhouette chunky and angular. Use separate bright wear planes on the outer bends and darker inset planes under the curve.",
+    "palette": "Cool iron-grey body with pale alloy highlights, soft charcoal shadows, and a few brighter silvery edge catches.",
+    "details": "Keep the hook-like curve, the left-side attachment block, and the stepped lower-right point exactly where they are. Preserve the simple single-part read with no extra holes, teeth, inscriptions, or added fittings.",
+    "character": "Sturdy, utilitarian, and slightly overbuilt, like a tool head meant to survive hard workshop use.",
+    "surface_treatment": "Give the broad planes a hand-forged feel with fine scratches and small chipped edge lights, but keep the overall finish clean and readable.",
+    "shadow_shape": "Group the underside and inner bend into two bold shadow masses so the profile stays crisp at inventory scale."
+  },
+  "preserve": [
+    "Single item silhouette with a curved hooked head and squared left shoulder.",
+    "Small top block near the left end and a lower pointed right end.",
+    "No openings, sockets, or moving parts visible in the sprite."
+  ],
+  "avoid": [
+    "Adding a handle, shaft, or any extra tool attachment.",
+    "Turning the head into a blade, axe, or pick shape with teeth or a cutting edge."
+  ],
+  "faces": {
+    "coppermine:item/omni_tool_head": {
+      "part": "The whole inventory icon of the tool head",
+      "direction": "front-on icon view; show the hooked main body, the left shoulder block, the short top collar, and the right-hand lower point as one compact metal silhouette"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact metal blend is not explicit; it reads primarily as iron with pale alloy-like highlights."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9b504da0f0b265954c34dabf70530c24fa6c4a91418edd68cc5ba663819e9469",
+    "suggested_materials": [
+      "none"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "9c05f5cc9d09b2dbb1675c9f7d55564736fd3b88875e240fc33048a6b92debef",
+      "art_direction": "f83bd3dbec1357e18ccfbc323851020a2f19b1659d330bbc6137395ddce261e2",
+      "preserve": "c8ac2fb1489d131806ad4cc4324f2b4149f872b106d9f673a9486c2613d69ece",
+      "avoid": "8caaf4d3abc03874e23a9b5ce9dae9f68888d23d45ad6950cbbfcee9ed4b8c55",
+      "faces": "6815bb0ac0f5093c9e1ca75e38dadab3f37d6628c7c1442544ebf07880027151",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "843e0410c6338e3778ff3507bb41b633356cc28705a50b832e21f3677b66df1c"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/gold_ingot",
+  "name": "Gold Ingot",
+  "family": "items.materials",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A single gold ingot, a compact rectangular metal bar with beveled corners and a slightly stepped top profile. It reads as a heavy cast-and-worked bullion piece, wider than tall, with a crisp silhouette and no holes or attachments.",
+  "art_direction": {
+    "composition": "Paint it as one solid ingot with stacked planar facets: a broad bright top face, a slimmer front lip, and darker lower planes tucked under the overhang. Keep the form simple and blocky, with the highlight logic doing most of the modelling.",
+    "palette": "Rich buttery yellow gold with pale lemon highlights and deeper amber-orange shadows in the lower planes. Use small warm transitions rather than metallic rainbow sheen, so it feels like polished precious metal.",
+    "details": "The sprite shows a flat top ridge offset over the main body, with the left side stepping down more abruptly than the right. The underside and lower right edge are darker and slightly orange, while the upper surfaces catch a broad light band.",
+    "character": "Precious, weighty, and cleanly forged, with a ceremonial treasure feel rather than a rough smelted lump.",
+    "surface_finish": "Keep the metal smooth and refined, with only subtle facet breaks and no pits, scratches, or decorative marks.",
+    "lighting": "Use a soft, even gleam across the top plane and a compact shadow mass under the lower ledge to preserve the icon's chunky readability."
+  },
+  "preserve": [
+    "Single isolated ingot shape.",
+    "Wide rectangular silhouette with beveled corners.",
+    "Stepped top profile and offset upper block.",
+    "Darker lower edge and right/bottom shadow planes.",
+    "No symbols, seams, holes, handles, or extra parts."
+  ],
+  "avoid": [
+    "Coins, nuggets, bars with stamps, or wrapped bundles.",
+    "Excessive shine, lens flare, or mirrored reflections.",
+    "Any opening, inset, or functional hardware."
+  ],
+  "faces": {
+    "minecraft:item/gold_ingot": {
+      "part": "inventory icon",
+      "direction": "A compact gold bar with a broad bright top face, a stepped upper ridge, and a darker lower body tucked beneath the overhang. The left side falls more sharply while the right edge is squared and slightly shaded, with no markings or cutouts."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb1ac917f4ba00c3ba4dbe4ca6254f5fbefd73e49266a740ea0f52ef9bc0347a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "7ddb58d291074db39a8767cf175522bc9ae31f23ba90b32aee58bf06cbae1c82",
+      "art_direction": "40b66d32ff951304038fc7e6058a9e96a49a45c0ebf1c338461c21aa85149e03",
+      "preserve": "c9b759474683d38eca7606b2bd9f1facf823fef715c5b58a513b4ef5160ed03a",
+      "avoid": "4340f53b0d5636adbd0ed086796eb1016983ad8344d1a816d033a0caa89c2d2b",
+      "faces": "75f6701cdaf2cc3fa76d129282a05591e2850ee8c71e73360e3d5c4efefe8870",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

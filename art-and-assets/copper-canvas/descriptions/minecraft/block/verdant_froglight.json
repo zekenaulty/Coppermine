@@ -1,0 +1,63 @@
+{
+  "asset": "minecraft:block/verdant_froglight",
+  "name": "Verdant Froglight",
+  "family": "architecture.lighting",
+  "materials": [
+    "glass",
+    "crystal"
+  ],
+  "identity": "A glowing verdant froglight block: a simple cube of luminous pale mint light with soft green edging. It has two textures, one for the sides and one for the top, both read as a translucent, softly mottled glowing stone with no openings or fittings.",
+  "art_direction": {
+    "composition": "Paint it as a compact luminous cube with a bright near-white core and a gentle mint-green falloff toward the edges. Keep the faces broad and calm, with subtle irregular patches suggesting internal glow rather than surface pattern.",
+    "palette": "Pale mint, celadon, and soft spring green around a white-hot center, with slightly cooler green in the corners and seams. Use very light contact shading only, so the block feels radiant but still solid.",
+    "details": "The side face should read as a square glow field with a stronger green rim and a softly clouded interior that brightens toward the center. The top face is similar but a touch more even and luminous, with no markings, hardware, or cutouts.",
+    "character": "Clean, magical, and gently biological in spirit, like a polished lantern-stone grown from a swamp glow. It should feel calm and airy rather than fiery or mechanical.",
+    "lighting": "Let the brightness live inside the block, not as a halo outside it, with the edges only slightly dimmer than the center.",
+    "surface": "Use faint painterly variation and chunky soft-edged patches so the glow feels hand-painted, not airbrushed."
+  },
+  "preserve": [
+    "Perfectly square block silhouette.",
+    "Separate side and top textures with the same glowing material language.",
+    "No openings, frames, seams, or attached parts.",
+    "Soft green border with a brighter pale center."
+  ],
+  "avoid": [
+    "Hard grid lines or obvious tile repetition.",
+    "Metal, wood, stone, or flame cues.",
+    "Any halo spilling beyond the block outline.",
+    "Strong texture noise or busy surface detail."
+  ],
+  "faces": {
+    "minecraft:block/verdant_froglight_side": {
+      "part": "side face",
+      "direction": "A square glowing panel with a pale white center fading into mint-green edges, softly mottled with cloudlike light patches and faint corner darkening."
+    },
+    "minecraft:block/verdant_froglight_top": {
+      "part": "top face",
+      "direction": "A bright top panel that is nearly white through the middle, ringed by a thin soft green border and kept smooth, calm, and evenly luminous."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f6cb9981624da28782f21cec38effccae80895fe1b67e543efe488e7fd1e4869",
+    "suggested_materials": [
+      "luminous_verdigris_glass"
+    ],
+    "generated": {
+      "family": "faea15d55113c772ecafd0c889197bb1807bd80f92c5ad60f5b08c57150801bf",
+      "materials": "dc6db5bb320d8200fb521bbadfd47e9fa93afac032056a7a3c20b656774705b6",
+      "identity": "ffa5f811d43e64ffa4bf61ed63ecfd96888ca567b54218ff48134372d1bafc00",
+      "art_direction": "8dfd9fa5a7275ec847074f2fab98ccf638d3f8750e76f7229d2587408fe01e60",
+      "preserve": "1d6653f0709bf811be229e6ea03fc3b87f952be3462651d3323aa6d19f540ce0",
+      "avoid": "8ab6800e1620a618b167ebe5e43743069b595d582496deea1b7ff4f85461196b",
+      "faces": "74543b3119f4c6d6c3ee59459ce8c6d0a9154b7e42215c8378862c6a0d930ee4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni/base_0_fixed",
+  "name": "Base 0 Fixed",
+  "family": "items.tools",
+  "materials": [
+    "forged_iron",
+    "honey_oak"
+  ],
+  "identity": "A small hand tool with a pale grey metal head set at an angle on a dark wooden handle, shown as a single inventory sprite.",
+  "art_direction": {
+    "composition": "Paint the head as a compact faceted wedge with one bright edge and a darker working face, and set it diagonally so the handle runs down-left from the head. Keep the silhouette simple and readable, with the handle tapering slightly toward its end.",
+    "palette": "Cool grey metal, muted tan wood, and a few warm amber-brown shadows with high contrast at the head-handle join.",
+    "details": "The handle should read as plain worn wood with a small wrapped or darkened grip near the upper section, while the head shows a blunt working end and a narrow neck. Use crisp contour lines and a couple of bold shadow shapes to separate the metal from the shaft.",
+    "character": "Practical, sturdy, and slightly old-fashioned, like a well-used frontier workshop tool.",
+    "edge_treatment": "Give the metal a few tiny chips and silvery wear points along exposed edges.",
+    "wood_grain": "Let the shaft show long straight grain with darker joints in the shadowed areas, but keep it uncluttered."
+  },
+  "preserve": [
+    "One diagonal tool silhouette with the head at the upper-right and the handle descending toward the lower-left.",
+    "A compact metal head attached to a wooden shaft, with no extra parts or secondary tools.",
+    "The simple, readable separation between pale metal and darker wood."
+  ],
+  "avoid": [
+    "Do not add straps, blades, teeth, screws, labels, or decorative emblems.",
+    "Do not turn it into a pickaxe, axe, shovel, or hammer with a broader head shape."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_0_fixed": {
+      "part": "inventory sprite",
+      "direction": "The upper-right cluster is the metal head, with a pale grey cap and a darker brown-gold working mass beneath it; the lower-left diagonal is the wooden handle."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact tool type is not clear from the sprite, so keep the form generic rather than naming a specific tool."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "1dc87daa2d66e916add8ef932209e37b7cb3b9cfcfd023357dd679df72320358",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "2b9266c10dc207980d2f1f96ff3026866c4bc00b370c851185be9de4abb4722b",
+      "identity": "986952e05245b7bdf1cafa445541f216d200cb85810c8c82a66a02b1a0c7a930",
+      "art_direction": "52ac339f56ca613fd37a3a025ff0800d5b2a34f57c050e5e8bbe3b84001f2718",
+      "preserve": "1650921ff4be3ea6c9a99fa7656aae15e56ea5cecb350721f6a72d872cd9a678",
+      "avoid": "b375b6fad2b71b6df515cb079d1ea309952486016b77d1e34391953563f9e1b8",
+      "faces": "35dee1451165f9d69d089f8572fbaedc242f6c1385edd9ef0d8c1f61f96f0c6b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "de1613bfb8a01118735e05109395db3cbaa6a395d90ce102adbb15874e4ab08f"
+    }
+  }
+}

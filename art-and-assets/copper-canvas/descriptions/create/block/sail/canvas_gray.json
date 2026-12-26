@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/sail/canvas_gray",
+  "name": "Canvas Gray",
+  "family": "architecture.cloth",
+  "materials": [
+    "wool"
+  ],
+  "identity": "A square sail cloth panel used on Create wind sails, read as a single taut canvas sheet with no openings or hardware. Its silhouette is a plain 16x16 square, with the same fabric shown on all six drawn directions as one continuous material.",
+  "art_direction": {
+    "composition": "Flat, even canvas-grey cloth with a subtly darker central field and slightly lighter edge bands, kept simple so the sail reads as a clean utilitarian sheet. Use broad quiet planes and gentle stitched-like tonal shifts rather than a printed pattern.",
+    "palette": "Muted blue-grey canvas with charcoal shadows and soft slate highlights, overall cool and restrained. The edges may lean a little lighter and warmer than the center for a hand-painted cloth feel.",
+    "details": "The sprite is a uniform sail surface, with faint fibre texture and a few soft vertical and horizontal tonal bands that suggest woven tension. Keep the cloth flat and readable, with only minimal seam-like shading around the perimeter and no emblem, hole, rope, mast, or frame.",
+    "character": "Calm, practical, and weathered by use, like sturdy rigging cloth on a clockwork vessel. It should feel dense enough to catch wind but visually quiet and disciplined.",
+    "surface_treatment": "Paint the field as matte woven cloth with subtle grain and very light edge wear, avoiding any loud motif or patchwork.",
+    "shape_language": "Keep the sail perfectly square in the sprite and let the texture read as a single piece of canvas rather than separate panels."
+  },
+  "preserve": [
+    "Single square sail cloth with no cutouts, straps, seams, or fittings drawn separately.",
+    "Same canvas texture used for all listed model regions, one continuous cloth surface.",
+    "Plain utilitarian sail identity, with no decorative insignia or hardware."
+  ],
+  "avoid": [
+    "Ropes, rings, grommets, poles, stitching arrays, or any hardware not present in the original.",
+    "Visible pattern repeats, logos, stripes, or patchwork blocks.",
+    "Perspective, folds that imply a hanging curtain, or any opening in the cloth."
+  ],
+  "faces": {
+    "create:block/sail/canvas_gray": {
+      "part": "entire sail cloth",
+      "direction": "A square canvas sheet with a darker central body, lighter border bands, and faint woven grain across the whole surface; no openings, hardware, or printed design."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3719db2c86e97d0c3097b25a2153a0adef64a6bacbcc2641ca8872b10a13d1c6",
+    "suggested_materials": [
+      "canvas"
+    ],
+    "generated": {
+      "family": "241630097185f43f9b116f6d3405095cbc80d5be595ddac1fa8448d392bc3266",
+      "materials": "3d3222707171738e85aacb6e316b1f413169d8937bf7e40250fd7884e9814d8e",
+      "identity": "ff942b9ae3ebdbba5dd2b192bfa0592b73fb1fbd58d21c1366d1ef87041822c1",
+      "art_direction": "26cab6338ac1f7d931d2f10dfbdc02924dd672b3ec58811e389c9ca966ad2862",
+      "preserve": "6ae0417fbd31b37f8c5fc1df7aec6400734242110ff306dfd680e2834ac92d95",
+      "avoid": "f2a787aebc17337e4e771df485974e07ace2c3044798286d6516806c83062a34",
+      "faces": "4e0be5b32f998b0eb5433bad8c2adb1ae7e5836d57c2d0eb7f91831de35c5170",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

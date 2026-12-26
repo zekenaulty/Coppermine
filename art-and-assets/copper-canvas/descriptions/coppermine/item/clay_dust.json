@@ -1,0 +1,57 @@
+{
+  "asset": "coppermine:item/clay_dust",
+  "name": "Clay Dust",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "fired_clay"
+  ],
+  "identity": "A small loose heap of clay dust or powdered clay, shown as one inventory item with an irregular mound silhouette and no container, handle, or openings. It reads as a granular material with layered clumps rather than a solid block or tool.",
+  "art_direction": {
+    "composition": "Build the sprite as a compact scatter of angled dust clumps and little pebble-like facets, with the mass rising slightly toward the center and breaking into uneven edges. Keep the outline blobby and asymmetrical, with a few darker under-shapes to suggest thickness and loose piling.",
+    "palette": "Use muted clay greys, pale taupe, and chalky off-white, with a few deeper charcoal accents for shadowed gaps. The overall look should feel dry, dusty, and mineral rather than wet or muddy.",
+    "details": "Paint the pile with soft faceted chunks, small grainy speckles, and a few brighter planes catching light on the upper ridges. Let darker cavities sit between clumps so the heap feels loosely packed and sifted.",
+    "character": "Plain, utilitarian, and earthy, like a handful of crushed kiln clay ready for crafting. It should feel weightless in texture but still mineral and tactile.",
+    "shape_clarity": "Preserve the compact mound silhouette and the scattered clod arrangement, so it reads immediately as a dust material icon.",
+    "surface_treatment": "Use subtle broken strokes and tiny tonal shifts rather than smooth gradients, keeping the image crisp and hand-painted."
+  },
+  "preserve": [
+    "Irregular heap shape",
+    "Loose clumpy dust structure",
+    "No extra tools, vessels, or labels"
+  ],
+  "avoid": [
+    "Liquid shine",
+    "Metallic highlights",
+    "Any visible container or scoop"
+  ],
+  "faces": {
+    "coppermine:item/clay_dust": {
+      "part": "The whole inventory icon is the dust heap itself, so the sprite should show a compact mound of pale clay powder with several chunky clods layered across it.",
+      "direction": "Front-on item view with the central mass painted as the top and front surfaces together, and the darker gaps indicating the underside and spaces between clumps."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cea23875890ba384219193146e7eb77aecd40b8a389a2bed68286aaf83213f82",
+    "suggested_materials": [
+      "clay"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "7e4fe3ee8d9335f9603045eab1e8cb646fd8cadbdddcf3227532932bf31d0942",
+      "identity": "dc84a8dfa3406ced5904ce5e2754224ed552646a32145be7efd2d405a5a3cbe2",
+      "art_direction": "e35b4799d52cdde17e954eb90fb51398a2b4f2ff7b14b1b743a355fb64409701",
+      "preserve": "4bf4481df9db801e542607e0b5cb91c94dd9a30d1ddefed05e4fbb7bed0d3cf7",
+      "avoid": "59f7781e320b3a1e09da7f21d500705540d09630e84f6db35650fcf98403b245",
+      "faces": "d03d53dc475e6acfbfe8895ce63588a7975c544b3e1f4e772b745a45a3cfe6a2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

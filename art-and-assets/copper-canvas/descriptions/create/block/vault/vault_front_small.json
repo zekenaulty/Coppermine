@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/vault/vault_front_small",
+  "name": "Vault Front Small",
+  "family": "architecture.metal",
+  "materials": [
+    "stone",
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A small vault front panel: a square metal face with a centered inset door plate, surrounded by a thick outer frame and a narrow inner border. The recognizable state is the flat front only, with no visible handle or opening beyond the recessed center.",
+  "art_direction": {
+    "composition": "Paint it as a compact, symmetrical industrial plate with a broad outer frame, a darker recessed middle, and a slim inner surround. Keep the geometry blocky and centered, with the frame reading as a separate rim around the panel.",
+    "palette": "Muted slate-grey and pale alloy with a slightly bluer inner field, trimmed by lighter stone-grey edges and darker shadow seams. Use restrained highlights on the rim and a subdued, work-worn finish overall.",
+    "details": "The face should show a heavy square border, corner blocks, and a central inset panel with softened edges and a few tiny light nicks. Preserve the flat, mechanical symmetry and the clear distinction between outer rim, inner border, and center field.",
+    "character": "Sturdy, utilitarian, and slightly weathered, like a secure machine access plate on a clockwork vault. It should feel weighty and precise rather than decorative.",
+    "surface_treatment": "Use crisp chamfers on the frame and shallow tonal steps between the border and the center panel.",
+    "wear": "Add small scuffs and corner brightening on the outer rim, but keep the center mostly clean and matte."
+  },
+  "preserve": [
+    "Square front-facing vault panel.",
+    "Centered inset middle surrounded by a distinct border.",
+    "Thick outer frame with symmetric corner structure.",
+    "No extra openings, hinges, handles, or slots."
+  ],
+  "avoid": [
+    "Any visible keyhole, latch, or separate door hardware.",
+    "Round ornament, embossing, or decorative insignia.",
+    "Perspective tilt or depth beyond the shallow inset already implied by the sprite."
+  ],
+  "faces": {
+    "create:block/vault/vault_front_small": {
+      "part": "full front panel",
+      "direction": "A square metal vault face with a thick pale frame, darker corner blocks, and a recessed central plate set inside a slim inner border. The middle reads as a separate solid insert rather than an opening, with only shallow shading and edge wear."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "787486c60beda0bf57a967c52f7a1f61e673bcb0f9f9bc9959bf00126d109ddc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "c6eaceb5dbd006cc55b2d82ae42f07a336f78230aa59d7609e7e68acfcb0b254",
+      "identity": "5909a935dc79efdd39f228c6b378e32df39bac82c2fbe78aa0f2fb7d479f82bf",
+      "art_direction": "20e57740d61c3c28d3d06908b0f9a4a4aec8ac2556a78cbb7f12e07b8c0cc2f2",
+      "preserve": "c12735f6fa96bbdaf7619f140f7cc77406f28251f3625edfc93dbd126e6c29ce",
+      "avoid": "9e57df6f6ab4600c72deeb4b067b4e7df0ccce1de7f21453532d550d73b2f3fc",
+      "faces": "d005733e997f76f17d3187bf2b14f8e77f18a273be005edd53a452c0e9e0a208",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

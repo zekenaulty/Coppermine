@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/crushed_raw_copper",
+  "name": "Crushed Raw Copper",
+  "family": "items.materials",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A small loose chunk of crushed raw copper for an inventory icon, irregular and pebble-like with no tools, casing, or attached parts. It reads as a single lump with a low, squat silhouette and uneven edges rather than a clean ingot shape.",
+  "art_direction": {
+    "composition": "Paint it as a compact broken mass of copper fragments with overlapping angular facets and a few softened crushed planes. Keep the form centered and compact, with the brightest copper faces stepping across the top and one darker underside anchoring the shape.",
+    "palette": "Salmon copper, peachy highlights, and muted brown-red shadowing with a few greenish oxidized notes in recessed seams. Use warm midtones overall, with only small dark contact shadows under overlaps.",
+    "details": "The sprite should show a shattered copper nugget made of several merged chunks, with sharp little breaks and compact depth. Let the surface vary between bright rubbed facets, darker seam lines, and a couple of cooler tarnished patches without turning it into ore rock.",
+    "character": "Heavy, fresh, and hand-broken, like a small scrap gathered from a foundry floor. It should feel valuable but rough, with a worn workshop character rather than a polished treasure look.",
+    "shading": "Use bold grouped shadows beneath the upper lumps and between overlaps, but keep the overall icon readable against transparency.",
+    "surface": "Suggest chipped metallic planes and a slightly granular cast-metal feel, not smooth polished jewelry."
+  },
+  "preserve": [
+    "Single inventory icon for crushed raw copper.",
+    "Irregular clustered lump silhouette with no handles, shafts, or container.",
+    "Copper fragment layout with brighter upper faces and darker lower overlaps.",
+    "Transparent background around the object."
+  ],
+  "avoid": [
+    "Any distinct ore matrix or host stone.",
+    "Any ingot-like rectangular outline.",
+    "Any extra hardware, straps, or manufactured parts."
+  ],
+  "faces": {
+    "create:item/crushed_raw_copper": {
+      "part": "inventory icon",
+      "direction": "A compact broken copper lump built from overlapping shard-like planes, with bright peach-copper top facets, darker brown-red lower mass, and a small greenish oxidized patch tucked into a recess."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "868ccbfbdff4c260d4e6efd6f0c5025cacb7df38661155bb17a41f7275b92fb1",
+    "suggested_materials": [
+      "oxidized_copper"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "e508d024eae11781756b9b149fb5d42658f87af3b0dcfce5b16787636b43082e",
+      "art_direction": "ba155f5ac84cb066c046a43b00220dc46e571e8765e78de44f1d8f38f990e045",
+      "preserve": "a90e2c97d0941f2a1ff54ceea9e280acfa15dc372f74ccdfdcf6d472929b3f35",
+      "avoid": "495b7ac984b519b64e4b4796657d79e4be9300b711e4ef3007db1c8aee8b51ae",
+      "faces": "4ece053536de8347cd035ab912e621186809f3eb49ec9fa74ce3db08a2cc5f35",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "asset": "minecraft:block/fire_coral",
+  "name": "Fire Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A flat, cut-out fire coral colony with branching antler-like lobes, seen as a single translucent sprite with empty gaps between the branches. The silhouette is irregular and coral-like, with no base, pot, or attached block.",
+  "art_direction": {
+    "composition": "Paint it as a compact branching coral mass that fills the square while leaving open negative spaces between the forked tips. Keep the forms layered and irregular, with small offshoots stepping out from the central cluster.",
+    "palette": "Use hot coral reds and dark crimson shadows over a vivid magenta base, with a few brighter pink highlights on the upper facets. Let the negative space stay transparent and lively, so the shape reads sharply against any background.",
+    "details": "Show thick central branches splitting into shorter stubby arms, with blocky facets and small voids where the coral parts separate. The edges should feel organic and slightly rough, but still readable at a glance as a coral growth.",
+    "character": "Bright, reeflike, and a little electric, as if lit from within by warm volcanic water. The overall mood should be vivid and strange rather than realistic.",
+    "material_feel": "Treat it as a living organic texture, not stone or wood, with soft volumetric color and crisp cut-out edges."
+  },
+  "preserve": [
+    "One isolated coral colony filling the sprite.",
+    "Branching antler-like silhouette with open gaps between lobes.",
+    "Transparent background around the coral shape.",
+    "No pot, trunk, or attached support."
+  ],
+  "avoid": [
+    "Any hard shell or rock texture.",
+    "Symmetrical flower petals or leafy foliage.",
+    "Adding a container, seabed, or other scene elements."
+  ],
+  "faces": {
+    "minecraft:block/fire_coral": {
+      "part": "coral colony sprite",
+      "direction": "A single cut-out branching coral mass made of thick red-magenta lobes and short offshoots, with irregular transparent gaps between the branches and no base or support. The sprite shows only the colony itself, with no fire effect or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5f4ccdb9847a8ec540a3675c04734beccecbb23892246e1752b5ca29cab3dd84",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "fc833cd1017045afd5660069d82a8d0640af8a1dfb420d88aea61cef85a7773a",
+      "art_direction": "8bba0d57be3e03f1ad3f003dd3664736acbd168a2b418d52803f923a40d0764e",
+      "preserve": "2da8bd490d96f4a37f02a99ad6a74425c7a09fbceb0a82eba7496b80556b8a3a",
+      "avoid": "e4325ac77c7fa4b69fae7a043d7c4f51c77fec07b9e338d745b121a07a4a0858",
+      "faces": "ee5859b021d34d8efd83d69d3e15d461c2ab18bf04c95bcb04c6fd45db12fe10",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

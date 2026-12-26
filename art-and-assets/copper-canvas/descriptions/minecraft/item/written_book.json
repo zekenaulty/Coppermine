@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/written_book",
+  "name": "Written Book",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "leather"
+  ],
+  "identity": "A closed written book seen as a small inventory icon, tilted slightly with a visible stacked cover and page block. It reads as a thick brown volume with a lighter page edge along the lower front and a darker spine/corner mass on the left.",
+  "art_direction": {
+    "composition": "Paint it as a compact hand-held book with a broad leather cover wrapping around a block of pages, keeping the simple angled silhouette and the clear lower page edge. Use chunky comic shadows to separate the cover from the page wedge and to define the spine, while leaving the center planes calm and readable.",
+    "palette": "Deep brown leather, warm chestnut shadows, and cream-to-grey paper edges with a few muted midtones. Keep the overall look earthy and low-glare, with the brightest notes only on the paper edge and a few worn cover facets.",
+    "details": "The sprite shows a dark brown cover mass forming the upper and side silhouette, with a lighter page stack peeking along the lower front edge. A small paler notch and darker corner shapes suggest the binding and thickness rather than any markings or text.",
+    "character": "Make it feel like a well-used adventurer’s journal: sturdy, quiet, and slightly worn at the corners. The mood should be practical and archival rather than ornate.",
+    "shading": "Use two or three bold shadow shapes to separate cover, spine, and pages, with fine broken strokes only where the material turns.",
+    "surface": "Add subtle leather creases and soft paper grain, but no visible title, runes, bookmark, clasp, or page text."
+  },
+  "preserve": [
+    "Closed book silhouette with a thick, slightly tilted body.",
+    "Brown cover dominating the form with the lighter page edge exposed along the lower front.",
+    "Dark binding/spine mass at the left side and no opening or readable pages.",
+    "Small inventory-icon scale and simple orthographic layout."
+  ],
+  "avoid": [
+    "Open-book spread.",
+    "Any visible lettering, symbols, or page contents.",
+    "Added straps, clasps, ribbons, or decorative hardware.",
+    "Changing it into a tome, ledger, or diary with extra fittings."
+  ],
+  "faces": {
+    "minecraft:item/written_book": {
+      "part": "book body",
+      "direction": "A compact closed volume with a chestnut leather cover wrapping around the upper and rear mass, plus a pale paper page wedge exposed along the lower front edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b891308ad9b0dd36ab8095b68b7400b6d83ee55bb36acb09badda4d30c70edd8",
+    "suggested_materials": [
+      "vellum"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "7327d9c964a4bbbd2cec74c455a75bb8f18be07f485cd35d501262f8b35097bf",
+      "identity": "c9716c7745b6fdbff4c1e4d7e210fdc7358ec0580fbe3294d2a8419077266885",
+      "art_direction": "86c3fc6a0e61e88b49a287dc2c3594ec378cad9bc4ac56042fc1f1f1bfc5ec6b",
+      "preserve": "bb20ae754af337c9d58149fab30f0014cc737d23b9be277b796d6cbb749e8404",
+      "avoid": "e0f8e8f54d7aa613713ef94d72d0a0b1683fa72463ad3d14dc5e596264e33a24",
+      "faces": "ce43a8febaaa3dd218963dbf6fae765c092e836b8e420a1a1472e12ad8cbb05b",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/clock_51",
+  "name": "Clock 51",
+  "family": "items.goods",
+  "materials": [
+    "gold",
+    "brass",
+    "crystal"
+  ],
+  "identity": "An inventory clock with a round gold case and a small top tab, holding a bright blue face with a dark wedge-shaped shadow that reads as the time indicator.",
+  "art_direction": {
+    "composition": "Front-on circular medallion with a raised gold rim, a compact blue dial filling most of the center, and a dark moving indicator mass offset to one side. Keep the silhouette clean and coin-like, with the little top attachment and the lower base nub preserved.",
+    "palette": "Rich yellow gold with warm amber shadows, a saturated blue center, and a near-black indicator shape for contrast. Use small bright highlights on the rim and softer midtones across the dial.",
+    "details": "Paint the rim as polished gold with a few brighter edge catches and deeper amber along the lower curve. Let the dial be a flat, luminous blue plane with the dark indicator occupying the upper-right area and a small pale sliver near the upper-left edge for balance.",
+    "character": "A precise, clockwork talisman feel: compact, legible, and slightly ornamental rather than mechanical-looking. It should feel like a treasured brass-and-gold instrument pocketed by an explorer.",
+    "readability": "Preserve the strong circular silhouette and the offset dark time-mark so the clock remains instantly recognisable at inventory scale.",
+    "style": "Use crisp comic ink edges and broad clean shadow shapes, with the face kept simple and jewel-like rather than busy."
+  },
+  "preserve": [
+    "Round gold outer body with the small top tab and bottom nub",
+    "Blue inner face occupying most of the center",
+    "Dark asymmetrical indicator mass on the right side of the face",
+    "Overall compact coin-like silhouette"
+  ],
+  "avoid": [
+    "Adding hands, numerals, ticks, or extra mechanical fittings",
+    "Turning it into a full pocket watch with a chain or hinge",
+    "Introducing openings or a glass lens frame that the original does not show"
+  ],
+  "faces": {
+    "minecraft:item/clock_51": {
+      "part": "inventory icon",
+      "direction": "A round gold clock body with a small top tab and lower base nub, enclosing a blue dial with a dark wedge-like indicator mass on the right and a small pale highlight on the upper-left edge. The sprite has no visible opening or glass lens, just a flat emblem-like face."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The tiny pale sliver at the upper-left of the dial may be part of the indicator or a highlight; keep it subtle rather than explicit."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "eb7f7514f1f5ca3c7cc91cd607d9ce16a6f0bc4e780dce85ffcd1cc0316f4dc1",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "00edb068841a39cb32356bd17a14e3bb521113ab311a078f2a599db896bdc7b1",
+      "identity": "d2d9abe1938775a9f388b49de95a784af0783b1dac045b892f1ab34f5add59b2",
+      "art_direction": "1169e116c8fddc3b49a07c8e708fe9c037bd13634621434d0520037396973327",
+      "preserve": "1d8125380041598847cfb92c6318429bad2cd4fe85daa76e88a43805006062d4",
+      "avoid": "0558563ee709c27ee277dfb695ebfe85f5280f90bdfa8a0a561089b0ea086a3f",
+      "faces": "dc21e2f661a8ecf2bbc9826dbcb9497828078e80000daed11e1f4ef0785f9064",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e3d37741df92d98b7ddc93a8c8a3d2deac5e813d2b2a086d7c39ef8511df6f1f"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/mushroom_block_inside",
+  "name": "Mushroom Block Inside",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "organic"
+  ],
+  "identity": "A flat mushroom interior block surface: a single uninterrupted square face with no seams, openings, or hardware. It reads as the inner flesh of a fungus block, meant to repeat seamlessly on all sides.",
+  "art_direction": {
+    "composition": "Paint it as a quiet, even fungal flesh plane with soft irregular blotches and slightly mottled patches, keeping the surface flat and featureless rather than fibrous or rocky. Use broad low-contrast shapes to suggest natural organic variation without introducing any edges or landmarks.",
+    "palette": "Warm beige and muted tan with slightly darker sandy-brown blotches, all kept pale and dry under even light.",
+    "details": "The sprite should feel like soft mushroom tissue or earthy flesh, with scattered square-ish color blocks and gently uneven tone across the whole tile. Keep the pattern subtle, non-repeating in obvious rows, and free of cracks, pores, or directional grain.",
+    "character": "Plain, natural, and softly organic, like the underside interior of a giant mushroom rendered as a calm surface material.",
+    "surface_treatment": "Use small irregular patches and gentle tonal shifts to break up the flatness, but keep every mark soft-edged and abstract."
+  },
+  "preserve": [
+    "Single 16x16 full-face texture with no cutouts, borders, or attached parts.",
+    "Overall square silhouette and completely flat, continuous coverage.",
+    "Mottled natural variation across the entire tile, suitable for a mushroom block interior."
+  ],
+  "avoid": [
+    "Do not add stems, gills, pores, cracks, seams, or any recognizable mushroom anatomy.",
+    "Do not introduce lighting gradients, shadows, perspective, or a framed edge."
+  ],
+  "faces": {
+    "minecraft:block/mushroom_block_inside": {
+      "part": "entire block face",
+      "direction": "A single flat square of mottled mushroom interior flesh, with soft beige-tan patches spread evenly across the whole tile and no openings or structure. The sprite is fully filled edge to edge and should remain visually neutral when tiled."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original intended this as mushroom flesh, soil-like material, or a generic organic interior surface."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "50728c4fc0fc886491f6841048a32b6b713877ad22015e3d3da2363d362130ea",
+    "suggested_materials": [
+      "mushroom_flesh"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "1e12b0c3e1eb049513d2172de234d879f6638c17bf97508e73b5fe33b2797ddf",
+      "identity": "d16a3c7a61d0fdddd4f49bbc6213953b59330d4a89d8a31023fc411003e0867d",
+      "art_direction": "857c33627033b9be29e99c1392f1b8765dc2f8392384511cb57a0998fdf32adb",
+      "preserve": "ff1edb4ec8de0ccbc448ff134f089d3f40ccd9ae3a7c823c78abc04883cc4238",
+      "avoid": "a6b2f970703f152fdc4f349fa971b412127131365fc43b95bf999ada7ab01098",
+      "faces": "a083f6c9cfd70d834f75becc592fb61fd9b2cb273654a59cbb1366b037f78d84",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "b215e8490ee6ce1a1ff8bb75a11baddeeceb78c3e7b26069ea632bc0b4604a45"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/cyan_dye",
+  "name": "Cyan Dye",
+  "family": "items.materials",
+  "materials": [
+    "crystal"
+  ],
+  "identity": "A small pile of cyan dye crystals as an inventory icon, read as a compact lump with no container or handle. It should keep the irregular rounded silhouette and the tiny top nub that makes it recognisable as dye.",
+  "art_direction": {
+    "composition": "Paint it as a clustered mineral dust or crushed pigment lump, built from a few faceted clumps with soft overlap and a slightly brighter central mass. Keep the form dense and low, with the edges breaking into smaller chunks rather than a smooth blob.",
+    "palette": "Deep cyan-teal with lighter blue-green planes and a few darker blue shadows, all within a saturated mineral range. Use a restrained bright highlight only on a couple of upper facets so the icon reads as a vivid dye rather than a gem.",
+    "details": "Let the surface suggest tiny crystalline grains and broken facets, but keep the overall icon simple and readable at inventory size. Use sparse dark separations between the clumps and a few small light catches to imply powdery mineral texture.",
+    "character": "Precise, clean, and slightly rough, like a hand-ground artisan pigment made from bright stone. It should feel compact and useful rather than decorative.",
+    "silhouette": "Preserve the squat rounded mound with the slight top protrusion and uneven side lobes.",
+    "value_structure": "Keep the middle a touch lighter than the edges, with two or three grouped shadow shapes instead of many small noises."
+  },
+  "preserve": [
+    "Single compact dye pile with no bottle, bag, or tied bundle.",
+    "Irregular rounded silhouette with a small top nub.",
+    "Alpha-cutout inventory icon shape and scale."
+  ],
+  "avoid": [
+    "Do not add a flask, sachet, label, rope tie, or any packaging.",
+    "Do not make it look like a liquid spill or a flat puddle."
+  ],
+  "faces": {
+    "minecraft:item/cyan_dye": {
+      "part": "inventory icon body",
+      "direction": "A compact cyan mineral lump with several chunky rounded facets, a darker upper nub, and uneven side bulges; the sprite is filled by the object alone against empty transparency."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2bc585e5d1c4813cb3ac1960fbdf7a02d9c794e1c04f8d07719664cbb7818c2d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96a6d31d28f715d7ac8a4eb0cc07f36bda0b7d4408f6d1bf33c989a85c62cbc8",
+      "identity": "14c44cfff7e8a1e188eb2566153692264900487ee8b12032d079091342fdcbac",
+      "art_direction": "7362c97ffc74ea2c3f29400ad8046eecd368c862333992a994362277727cb8ad",
+      "preserve": "d0685ea7557690a248caf5a52715972b5bb4d93c4a36008dd73235b6a7ca223c",
+      "avoid": "1ff4483af7ba9713ccd6fe0a5cab82a395a6e428aadc310a0783e8ccc64e983d",
+      "faces": "ff31385dfb50b13e4d805f8abba349732e1ca2ed19599a64e3297e395c9fe7d7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

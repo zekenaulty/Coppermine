@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:item/bow",
+  "name": "Bow",
+  "family": "items.tools",
+  "materials": [
+    "honey_oak",
+    "leather",
+    "iron"
+  ],
+  "identity": "A single wooden bow, angled from lower left to upper right, with a curved stave, a squared grip near the center, and a small top nock at one end. The string runs as a thin diagonal line between the tips and must remain clearly readable as a taut bowstring.",
+  "art_direction": {
+    "composition": "Keep the compact diagonal silhouette with the left limb bending down and the right limb extending upward, preserving the central grip block and the string connection between the two ends. The bow should read as a lightweight hand weapon, with the thicker midsection and slimmer limbs obvious at a glance.",
+    "palette": "Warm honey-brown wood with slightly darker recesses, a muted leather wrap at the grip, and a small cool iron reinforcement/fastener note where the original shows its pale accent. Use restrained contrast so the string and limb edges stay crisp against the wood.",
+    "details": "Paint the stave as layered wood with long grain following the curve, heavier shadow at the inner bend, and slightly lighter worn facets on the outer edges. Keep the grip as a compact wrapped section that contrasts from the bare wood, and leave the overall surface plain and functional with no extra carvings or fittings.",
+    "character": "A sturdy but elegant hunting bow, more practical than decorative, with a hand-made clockwork frontier feel.",
+    "silhouette": "Preserve the exact diagonal pose and the uneven thickness between the grip and the two limbs.",
+    "surface_treatment": "Use chunky ink contours and small worn highlights along the curved edges, with the string kept thin and sharply legible."
+  },
+  "preserve": [
+    "Single bow form with no added parts",
+    "Diagonal orientation from lower left to upper right",
+    "Central grip area",
+    "Curved upper and lower limbs",
+    "Taut bowstring between the tips",
+    "Small pale accent near the grip/upper limb junction as shown"
+  ],
+  "avoid": [
+    "Turning it into a crossbow",
+    "Adding arrow rests, pulleys, limbs joints, or extra bindings",
+    "Adding metal fittings beyond the small existing accent",
+    "Making it symmetrical or overly ornate"
+  ],
+  "faces": {
+    "minecraft:item/bow": {
+      "part": "whole bow icon",
+      "direction": "A diagonal wooden bow with the lower limb curving down-left, the upper limb extending up-right, a compact central grip, and a thin bowstring spanning the ends; the sprite shows a small pale accent near the upper-middle section."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the pale accent is meant as a metal plate, wrapping, or highlight; keep it modest and integrated."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "83ba75d29bb95209044a05f0cf9a68b6620b5bd0ba1d6ff79e7454dd7c63eab4",
+    "suggested_materials": [],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "393c68b3b85ccd256a6fbcab43230bee74ac4e235960d2f7c48c297a5284007a",
+      "identity": "12970f28807d8ee12b3e772fac8355abd3e7876daffd249dc0410f6c0c12ffe7",
+      "art_direction": "24be359bd26037774489500b89eb306d5e5a451ef3df9ef2f56bb5a577252afd",
+      "preserve": "3b46a73486ad78a756ff74c70767d7bf20dad115662c546049e93ee618bbe2b9",
+      "avoid": "ea917cb6c44a600dcf0edabbd5dbfef34622d1a75888f48e68a551706dccacc5",
+      "faces": "f9585f65c557c0419b29b75d3aa68c8329ff0eeb66f6d4487d0b96efe9052f4a",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "dcf35f3c040e92b6674cad7fa052ef5b77601c8a200fbf36c4eb9656f10b96f3"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/copper/oxidized_copper_tiles_top_connected",
+  "name": "Oxidized Copper Tiles Top Connected",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A flat top tile sheet for oxidized copper, shown as a connected grid of square copper tile faces with diagonal seam bands crossing between them. It reads as a continuous rooftop or floor surface rather than a separate block object.",
+  "art_direction": {
+    "composition": "Arrange the surface as repeating square tile fields with raised diagonal borders forming an X-like lattice between neighboring tiles. Keep the connected seams aligned to the edges so the pattern can tile seamlessly at the top face.",
+    "palette": "Oxidized copper in muted teal-green and blue-green, with slightly brighter minty highlights on worn tile centers and darker verdigris in the seams.",
+    "details": "Paint the tile plates as smooth oxidized metal with subtle faceted wear, tiny chips, and darker groove lines where the seams meet. Let the connected border bands be a little stronger and darker than the tile centers so the grid stays readable at a glance.",
+    "character": "Quiet, weathered, and engineered, like a sealed copper roof that has settled into a soft verdigris patina over time.",
+    "readability": "Keep the square tile units and diagonal connective bands very clear, since the sprite relies on that repeating geometry for recognition.",
+    "surface": "Use gentle pigment variation inside each tile, but avoid busy speckling; the surface should feel worn, not noisy."
+  },
+  "preserve": [
+    "A single top-surface tile pattern made of connected square copper plates.",
+    "Diagonal seam bands that join neighboring tiles in a repeating lattice.",
+    "No openings, fittings, or separate structural parts beyond the tile pattern."
+  ],
+  "avoid": [
+    "Any hinges, rivets, pipes, vents, or other mechanical fixtures.",
+    "Perspective, bevelled 3D depth, or a framed border around the entire sprite.",
+    "Random motifs or ornamental engraving that breaks the tile repeat."
+  ],
+  "faces": {
+    "create:block/copper/oxidized_copper_tiles_top_connected": {
+      "part": "the entire top surface of the connected tile sheet",
+      "direction": "top face; a repeating array of square oxidized copper tiles with diagonal seam bands linking adjacent tiles, and no openings or raised fittings"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "463c409c763cc953f06efd9a85cf60012022aeff5d0c0446950a70793ca9a3a4",
+    "suggested_materials": [
+      "oxidized copper"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "5743ed0dcd3d76755f148293d762604c8af12320681f69a1adb30cc3745e2f4d",
+      "art_direction": "2223192a938edfaa3efb0fecf0f3328b28e87c6698c566e7b5c8ee4c59f38a7b",
+      "preserve": "d93ebd9d6cf9345f93fd8ba53171a07595ea8349f1f5268067f596538e22e4e0",
+      "avoid": "451fc3db6f63f271af4d684542b6c9c49a348c75dccd51e3a1e0b84534d8fd62",
+      "faces": "df53e1f316899fd5cc88871cf2242e59cdf7de44c4c8bf9812ef89edfbceebec",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

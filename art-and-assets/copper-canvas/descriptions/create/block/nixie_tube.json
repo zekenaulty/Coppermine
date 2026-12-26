@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/nixie_tube",
+  "name": "Nixie Tube",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "forged_iron"
+  ],
+  "identity": "A compact vertical nixie tube module: a thin glassy display with a small dark socket/foot visible near the lower center and a short base band beneath it. The silhouette is simple and blocky, with the top and main body reading as a single transparent housing and the lower portion as a solid mount.",
+  "art_direction": {
+    "composition": "Keep the tube centered and upright, with a clear body occupying most of the sprite and the darker base elements anchored low. The design should feel like a single embedded instrument rather than a freestanding lamp or container.",
+    "palette": "Use luminous pink-magenta glass with warm mauve shading, a darker plum core, and a nearly black-brown mount for contrast. Let the glass glow feel saturated but flat, with only soft internal variation and no external halo.",
+    "details": "The upper body should read as translucent glass with a smooth rectangular outline and subtle tonal shifts through the center. The lower area keeps a small dark insertion point and a short supporting band, both plain and mechanical rather than decorative.",
+    "character": "Elegant, antique, and slightly eerie, like a precision-made indicator from an arcane clockwork console.",
+    "surface_treatment": "Paint the glass with broad translucent fields and a few gentle streaks, while the mount uses dense opaque shading and hard edges.",
+    "readability": "Preserve the clear separation between glowing tube body and dark base so the block state stays legible at a glance."
+  },
+  "preserve": [
+    "Vertical nixie-tube silhouette with a clear main body above a darker lower mount.",
+    "Small dark central socket/foot near the lower middle.",
+    "Single compact block texture with transparent regions on the sprite."
+  ],
+  "avoid": [
+    "Extra dials, numbers, letters, wires, or added openings.",
+    "A halo that extends beyond the object’s shape.",
+    "Turning the base into a full machine casing or adding side fittings not present in the sprite."
+  ],
+  "faces": {
+    "create:block/nixie_tube": {
+      "part": "main tube body",
+      "direction": "A tall translucent rectangular glass mass in bright magenta-pink, with soft internal shading and a darker central core; the lower edge meets a darker mount cleanly."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the lower dark shape represents a socket, support, or internal stand; keep it visually compact and unadorned."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dda0efb5028c6ec0f1fb5c9442b43732065b46db4e47e8ff6a96d60d12d84310",
+    "suggested_materials": [
+      "colored_glass"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "7fbc53b58bb67da24915522d594989b1365543c3021048e5ad0b7e6a5406daf8",
+      "identity": "59d12e9e3ae879d836b9b211367120102992e078a3526ed2b698c98f650cfbc0",
+      "art_direction": "4d51462abc0c1e8e49a5194e5dc0d0dee8bebbc05cadf1b2bcc6e36f78f412ac",
+      "preserve": "46c4cd39acf7690a9a90cef1b8a19199bc8173436046fd6beb8ec46b031be24a",
+      "avoid": "298fb5e308ee62cfe58744b823860cedd7677313dd94e4843dc74c01199130c8",
+      "faces": "861b935cf4567ea9a4b2b6f51df8102ee5bda38d603460cc55c4f748e67c34b1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "6d29bfa11bfcbad6d7188b3a0d4b0241a85d3e2ee22cb7dca9f5081971fed746"
+    }
+  }
+}

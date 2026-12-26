@@ -1,0 +1,62 @@
+{
+  "asset": "minecraft:entity/zombie_villager/type/snow",
+  "name": "Snow",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "wool",
+    "leather",
+    "organic"
+  ],
+  "identity": "Zombie villager snow variant skin, an unfolded humanoid creature texture with a pale winter hat, teal-grey clothing, dark boots and a light robe layer.",
+  "art_direction": {
+    "composition": "Paint the base body as a cold teal-grey undead villager with simple blocky form shading and a dark, heavy lower half. Add a pale snow-toned cap and a lighter robe layer that reads as winter-worn cloth over the torso and legs.",
+    "palette": "Muted snow-beige, ash-grey teal, deep brown-black, and a few warm tan highlights; keep the overall look cold and subdued with darker shadows in folds and seams.",
+    "details": "Keep the hat, body, arms, legs and robe clearly separated in the unfolded skin, with the robe layer lighter than the body and the feet ending in dark, sturdy footwear. Use crisp but minimal contouring, with broad shaded planes and small worn accents rather than decorative patterning.",
+    "character": "A frozen, stoic undead villager with improvised winter clothes, more practical than festive.",
+    "surface": "Let the cloth read as thick and slightly rough, with soft wear at corners and restrained shading on each box face.",
+    "mood": "Aim for a cold, dusted-over feeling rather than bright snow; the character should feel subdued and weathered."
+  },
+  "preserve": [
+    "Unfolded zombie villager skin layout with separate hat, body, arms, legs and robe regions.",
+    "Pale hat/cap area at the top of the skin.",
+    "Dark lower legs and boots, with the robe layer covering only its own regions.",
+    "Villager-like humanoid proportions and readable front/back/sides for each part."
+  ],
+  "avoid": [
+    "Extra accessories, tools, belts or markings not present in the skin.",
+    "Bright festive colours, strong ornament, or detailed face changes that break the zombie villager read.",
+    "Empty or unpainted regions in the layer_over robe areas."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/type/snow": {
+      "part": "hat",
+      "direction": "A pale snow-beige hooded cap with soft tan shading and a small darker brim band, wrapped around the head area as a simple winter cover. By part: hat: A pale snow-beige winter cap or hood, softly shaded with tan and cream tones; body: The main torso clothing, a cold teal-grey shirt or coat with dark recessed shading; left leg + right leg: Both lower legs and boots, painted as dark sturdy footwear and shadowed trousers; left arm + right arm: Both sleeves or arms, in muted teal-green cloth with darker underside shadows; robe: The overlaid robe garment, a lighter beige winter layer with gentle cloth folds."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact intended anatomy under the layer is partially obscured by the sprite, so keep the robe and clothing shapes faithful to the existing UV layout without inventing new seams."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "89b9939c57ea0784f08dda32d2220d8317ac2ab19353755774502982d3d7e4fb",
+    "suggested_materials": [
+      "frosted cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "f863f150c5b2cb902a2677323bea169b1c9b86c9a69544bf5a25fb2ed90e5863",
+      "identity": "97a4ee79b5ebca4220f4e6eddc909119bf9b945f22ffb2fcadb9c28d25ead321",
+      "art_direction": "9e3bf9f47074e0ecb63e79da5c66562e4caf63dfc1d7cb566c508edf3a81e5e4",
+      "preserve": "6e5609a12ada033fa2e65ef8c359c8d3fcbb72769962f14230becac59399381b",
+      "avoid": "d0303a6b0367eaa2fe588de006c5bfcc8f35b1888294c5df0b643b8e039c8322",
+      "faces": "06c376d9f215bec24758045c3eed4bde5bb3cee7fd60e613cb04d6713a2595c8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "1ea3ea58af17f7053e5b2a7eb1cbe1136632ccf1f958bb90a1c11d87b275613b"
+    }
+  }
+}

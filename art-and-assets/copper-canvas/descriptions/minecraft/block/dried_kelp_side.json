@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/dried_kelp_side",
+  "name": "Dried Kelp Side",
+  "family": "flora.blocks",
+  "materials": [
+    "organic",
+    "foliage"
+  ],
+  "identity": "A flat side texture for a dried kelp block, reading as a dark bundled plant mass with a faint central seam and irregular leafy patches. It should still feel like a single side face on a block, not a loose item or a whole plant.",
+  "art_direction": {
+    "composition": "Use a mostly dark olive-green field with blocky, layered patches that suggest pressed kelp fronds crossing the face. Keep the layout simple and tile-friendly, with a subtle vertical division and a few heavier overlap shadows to imply the packed plant material.",
+    "palette": "Deep olive, dull moss green, near-black green, and a few muted yellow-green flecks for worn highlights.",
+    "details": "The surface should look dry and compressed, with uneven leafy shapes and soft edge break-up rather than clear veins or broad stems. Keep the value contrast low, using only a few darker seam shapes and slightly lighter patches to keep the side readable at a glance.",
+    "character": "Quiet, earthy, and heavily desiccated, like bundled seaweed flattened into a block face.",
+    "shadow": "Group the darker overlaps into two or three bold shadow masses instead of many tiny marks.",
+    "texture": "Let the vegetation read as layered plant matter, with small angular facets and broken brushwork rather than smooth gradients."
+  },
+  "preserve": [
+    "One continuous 16x16 side texture for the dried kelp block.",
+    "Dark plant mass with irregular patching across the whole face.",
+    "A faint central vertical division and clustered darker overlaps that help the side read as packed kelp."
+  ],
+  "avoid": [
+    "Bright green living foliage.",
+    "Clear stems, flowers, or distinct leaf silhouettes that would make it read as a different plant.",
+    "Any openings, hardware, frames, or non-plant construction details."
+  ],
+  "faces": {
+    "minecraft:block/dried_kelp_side": {
+      "part": "full side wrap",
+      "direction": "A compressed wall of dried kelp fronds fills the square, with a subdued vertical seam and uneven overlapping patches that darken where the bundles cross. Paint it as matte, desiccated plant matter with a few muted lighter flecks, and no glass, opening, or separate inset panel."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "4ca211d1fcb1e0839b4e3607a058d8f441884e37ce5b72510100d5278ba43fbe",
+    "suggested_materials": [
+      "dried_plant"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "775fe30ab48965955a57556ae62654eed960bb25eb0b207e5f33df86c1a26de3",
+      "identity": "8761545a1312134ba33b1ee6d194dc904a957cca5d95d102aa66ba0ad826aa73",
+      "art_direction": "243b791e3ef81536b2d28022976883c6d4effc34744b6330ee853160fbe5b68f",
+      "preserve": "3f56f040892a8444bc4921b54d8f460e33cd49c9fb048ca3e2374390dfc8bd52",
+      "avoid": "20e0ee3b194805f02b7deb13137462b01e71e373960a8d0398f0f2a78b53d5b2",
+      "faces": "f6c433a86e1dd9ca5e2b4f1fe33a7ab0f36549ed728c533abd700121e986682f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

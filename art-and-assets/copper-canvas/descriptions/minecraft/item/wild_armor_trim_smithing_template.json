@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/wild_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "crystal",
+    "foliage"
+  ],
+  "identity": "A smithing template item in the shape of a small dark metal plaque with an irregular top notch, a bright cyan gem-like center, and olive-green leaf forms on the right and lower left. It reads as a wild armor trim template, with the decorative motif kept compact and centered inside the item silhouette.",
+  "art_direction": {
+    "composition": "Keep the item as a single compact icon with a dark metal body, a central luminous inlay, and leaf-like ornamental masses tucked to the right and lower left. Preserve the asymmetrical top notch and the chunky rounded silhouette that makes it instantly read as a smithing template.",
+    "palette": "Use cool graphite and charcoal for the body, vivid aqua-cyan for the center, and muted olive green for the leaf ornament. Let the metal stay subdued while the central accent carries the brightest color.",
+    "details": "Shape the body like a worn metal template plate with a few angular facets and a heavier lower mass, then set a faceted crystal-like core into the middle. Paint the green forms as stylized foliage clusters, slightly layered and blocky, with dark separations and no extra symbols or text.",
+    "character": "Practical and ceremonial at once: a rare crafting pattern with a wild, earthy emblem and a machine-made edge. It should feel compact, collectible, and unmistakably a template item.",
+    "surface_treatment": "Use crisp inked edges and small worn highlights on the metal, with the central accent treated as a polished inset rather than a painted mark.",
+    "motif": "Make the leaf shapes feel decorative and organic, but keep them abstract enough to remain a clear item icon rather than a scene."
+  },
+  "preserve": [
+    "Single item icon with transparent background.",
+    "Asymmetrical template silhouette with the small top notch.",
+    "Dark metal outer body with the bright center and green ornament placed as in the source.",
+    "No added parts, holes, handles, straps, or labels."
+  ],
+  "avoid": [
+    "Do not turn it into a flat paper card or a framed plaque.",
+    "Do not add runes, text, extra gemstones, or additional leaf clusters.",
+    "Do not make the center spill glow beyond the item shape."
+  ],
+  "faces": {
+    "minecraft:item/wild_armor_trim_smithing_template": {
+      "part": "whole template icon",
+      "direction": "A compact dark metal template plate with an irregular notch at the top, a bright cyan crystal-like center, and olive leaf-like ornament clustered to the right and lower left, all arranged as a single inventory sprite with transparent empty space around it."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "68c99cceb3df9286a101b7689fb0bcb1b6042fd1171bc3fd9a2cdf971b08d17d",
+    "suggested_materials": [
+      "obsidian"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "c674f190ae6edc638bc1965a1a579dd3b0f8ab11bf3a98b752f07170a97aa496",
+      "identity": "4ea6fd29917c71e531819e7d8309dd87571919ea0439fe2ad3a2f4d0a1185a55",
+      "art_direction": "4589b0a94d89e0e86555d9d0cb56cb86ce15c9b4c809e59c43898b7ff45ca21d",
+      "preserve": "97f69b01fabc2dcf329d74318b19f719b821d768a6e8fda2c3e7997d3e521952",
+      "avoid": "f2f5fbd9bc5f1ebc7149d019ecbbfe7e5c32f0758b9db7d84d17836bb9597aea",
+      "faces": "7ea26cd3a23a70768c09d069b6dfa808d9943a33b958fd9c7c9b1f0aa0b3a90f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:entity/villager/profession/sawyer",
+  "name": "Sawyer",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "wool"
+  ],
+  "identity": "Sawyer villager profession skin layer for a villager, with a small cap/hat and a work robe overlay.",
+  "art_direction": {
+    "composition": "An unfolded villager profession overlay with two painted parts: a compact hat at the top area of the texture and a robe section below it. The rest is empty transparency, so the base villager skin shows through.",
+    "palette": "Deep brown and reddish-brown cloth tones with a muted tan band and a few pale worn accents.",
+    "details": "The hat reads as a simple worker’s cap with a low brim-like band and a plain crown, while the robe is a short, blocky garment panel with a darker body and a small lighter trim or fastening detail. Keep the shapes crisp, flat, and compact, with only gentle shaded planes and no extra ornaments.",
+    "character": "Practical, plain, and sturdy, like a sawyer’s working clothes made for daily labor.",
+    "surface": "Use matte cloth-like shading with subtle wear at edges and folds, not shiny fabric.",
+    "silhouette": "Keep the hat and robe shapes small and tidy, emphasizing a utilitarian profession look rather than a decorative outfit."
+  },
+  "preserve": [
+    "This is a villager profession overlay, not a full body skin.",
+    "The texture must remain mostly transparent outside the hat and robe pieces.",
+    "The hat occupies the upper area of the texture and the robe occupies the lower clothing area as laid out in the sprite."
+  ],
+  "avoid": [
+    "Do not add new body parts, tools, straps, pockets, or symbols.",
+    "Do not fill the transparent background.",
+    "Do not turn the overlay into a whole-body outfit or change the villager silhouette."
+  ],
+  "faces": {
+    "coppermine:entity/villager/profession/sawyer": {
+      "part": "hat overlay",
+      "direction": "A compact top garment piece with a dark brown crown, a reddish-brown body, and a thin tan band near the lower edge; the rest of the rectangle stays transparent. By part: hat: A small work cap in deep reddish-brown cloth with a muted tan band, plain and sturdy; robe: A simple sawyer’s robe overlay in dark brown cloth with subtle lighter trim and worn shading, leaving the rest transparent."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact garment cut is abstracted by the tiny sprite, so the hat and robe should stay simple and readable rather than overly specific."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "96486f20358fa12806b654fab3e1eccce21079ba9b6be47321479c6ebf3f11c3",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "1fa47f8d117dced1165ab41aef5df4ad42c8e2e6f95d10a2089b2ad391a52e40",
+      "identity": "936d44121bb1d991b2ecc0e5b6c3237a59789a7b8d3ddf09a980951855e6c09e",
+      "art_direction": "efc7595de69903e637f1414a29b462c5a4d6f0afb6242b3c33e75a6b3c234dd6",
+      "preserve": "57f7b443fab5c1cbc4f7c9e741a6008002b630e3dea03253d569f867bcd033f2",
+      "avoid": "2f57746b8855b7a7802f0866ff7c4d6bce2566feb5e6e372dce4d2208214ade5",
+      "faces": "d30f7a7ace18bbbcbf0699180145409681046028ec3823c1a88129382e7d5864",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "f358f9ccfeb9fa46a0e8bf7c80ee60b46f84e79b279d0cbae9831d90e8e475a8"
+    }
+  }
+}

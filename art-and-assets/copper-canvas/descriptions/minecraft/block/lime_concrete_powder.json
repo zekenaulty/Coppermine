@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:block/lime_concrete_powder",
+  "name": "Lime Concrete Powder",
+  "family": "terrain.loose",
+  "materials": [
+    "sand"
+  ],
+  "identity": "A loose powder block of lime concrete, shown as a simple full-tile material sample with no hardware, openings or separate parts. It reads as a compact granular surface that repeats cleanly in all directions.",
+  "art_direction": {
+    "composition": "Use a flat, evenly lit field of lime mineral powder with tiny blocky granules and soft tonal shifts between slightly yellower and cooler green patches. Keep the surface quiet and abstract, with no borders, seams, symbols or contained forms.",
+    "palette": "Bright lime green overall, tempered by a few slightly darker olive squares and lighter yellow-green flecks; keep saturation lively but not neon. Shadows should be minimal and absorbed into the grain.",
+    "details": "Paint a fine, powdery mosaic of small square-like grains, irregular but subtle, so the tile feels loose and dusty rather than smooth or painted. Preserve the impression of a uniform loose material with gentle color variation and no directional structure.",
+    "character": "Fresh, chalky and game-readable, like packed colored dust under even light.",
+    "pattern_scale": "Keep the granularity fine enough to read as loose powder at block distance, but not so tiny that it becomes noise."
+  },
+  "preserve": [
+    "Single full-coverage lime concrete powder texture with no distinct object silhouette.",
+    "Even, borderless tile that can repeat seamlessly.",
+    "Loose granular read with a soft, powdery appearance."
+  ],
+  "avoid": [
+    "Any hard edges, cracks, bricks or poured-solid slab appearance.",
+    "Motifs, symbols, veins, rings, or directional streaks.",
+    "Dark vignette, highlights that imply a glossy plastic surface, or visible frame lines."
+  ],
+  "faces": {
+    "minecraft:block/lime_concrete_powder": {
+      "part": "full tile",
+      "direction": "An even field of lime powder granules covering the whole sprite, broken into small blocky patches with subtle value shifts and no separate object features."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ef3de81091ed78408f2c00cc9a3937bc81cbc73cd28d27f15358fd71e409b851",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "8b4f0eae58009470eea930c27b5b62b8907bb5d91d3aabe0410531b20709b66e",
+      "identity": "b4ed4a6fe2b445de11fbb430811f1be6a39bc8a0969c2b038d130bb3105c18a8",
+      "art_direction": "ccfbd24b5cd44099992291451fdd83b3275103d520947182553eee3a19e89d3a",
+      "preserve": "7fdc610833c044c1055368ae995a550fce74e90105ac5f6ceeeaf6e1af2ce391",
+      "avoid": "3ab8889bb393fb9fb10bb489724e932143b80ba069f7099aa78a87862167dd23",
+      "faces": "619243125122049d0ce8a3dbaa21fced2daec68b72305b025c225482a4623942",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

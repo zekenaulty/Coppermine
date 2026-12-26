@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/conduit/cage",
+  "name": "Cage",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A conduit cage: an 8-pixel cubic shell made of looping metal bands and small bracket-like supports wrapped around an unseen core. It reads as a compact mechanical lattice with open gaps through the middle and no other attachments.",
+  "art_direction": {
+    "composition": "Paint the cage as a small square metal frame with curved bars, corner struts, and a central opening that stays clearly empty. Keep the silhouette compact and symmetrical, with the bands arcing around the unseen centre and the protruding pieces staying in the same places the sprite shows.",
+    "palette": "Use warm brass-gold highlights, pale alloy greys, and deeper brown-olive shadow tones in the recesses. Keep the colour transitions subdued and handcrafted, with small bright worn edges on the most exposed ridges.",
+    "details": "Emphasise joined segments, tiny rivet-like nodes, and polished contact wear where the bands bend or overlap. Let the open centre and the negative spaces between arms remain readable, with only light contact shadows under the overlaps.",
+    "character": "A refined clockwork relic rather than a crude cage, with delicate engineering and a slightly archaic ceremonial feel. It should look sturdy but airy, as if it is both containment frame and ornamental mechanism.",
+    "surface_treatment": "Use crisp inked overlaps and a few broken stroke textures to suggest hammered metal and aged handling without adding extra fixtures.",
+    "lighting": "Keep the highlights restrained and even, with only small local glints on edges and no dramatic glow or halo."
+  },
+  "preserve": [
+    "Compact cubic cage silhouette around a central empty opening.",
+    "Curved metal bands and bracket-like supports in the same positions as the sprite.",
+    "No added ports, latches, hinges, or extra fittings."
+  ],
+  "avoid": [
+    "Wood grain or plank construction.",
+    "Heavy industrial bulk or enclosing solid walls.",
+    "Any markings that would read as text or symbols."
+  ],
+  "faces": {
+    "minecraft:entity/conduit/cage": {
+      "part": "cage shell",
+      "direction": "A small square metal lattice with curved bands wrapping around the centre, pale metal on the main frame and warmer brown-gold accents on the bends, with the middle left open and empty. By part: shell: The entire cage shell, shown as a compact looping metal frame with open gaps, worn edges, and a few darker shadowed joins around the centre."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material mix is ambiguous from the tiny sprite; it can read as brass and pale iron with darker aged shading."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "dde81c970f6393c66f24e585623e78469fe610e78fa925d3195d5180d9d162c8",
+    "suggested_materials": [
+      "verdigris brass"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "9348ce7e9ba6e546c5db74fdb8070af7379ca3c6793570d5043519c3aff7ead7",
+      "identity": "8f9e90825c1f0b4907e3f42e74b413879c903e70d69c80e45ee81ddc26896cb1",
+      "art_direction": "6ac36b4bb257eb54fae71533c2a96a735e5478f4608b02f088cc356df80d22f1",
+      "preserve": "a205cc258c5906605ab4cc0f42d4bbd7ac214f79f6c1262f7da948ef7afeed23",
+      "avoid": "5bf813033e7b28665a61fe731278da31b03a04e7eb8ad01d411bba72fbf6b168",
+      "faces": "eaed3f39e7aafab235b2d11313a012b01cc26037508357a902d860684e6c51f9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "337d88d32998b97d5a77e707d903044c350120f2411bc71e6ca1bfb2517ceb41"
+    }
+  }
+}

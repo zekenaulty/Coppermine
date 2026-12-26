@@ -1,0 +1,64 @@
+{
+  "asset": "create:block/valve_handle/valve_handle_green",
+  "name": "Valve Handle Green",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "copper"
+  ],
+  "identity": "A small round valve handle wheel for a machine, seen as a compact top-down sprite with a central hub and a green circular grip around it. The hub sits in the center and the green handle ring fills the rest of the object; transparency is part of the sprite around the shape.",
+  "art_direction": {
+    "composition": "A flat circular control with a square-ish central hub and a broader green outer handle, built from clean geometric blocks and a simple concentric layout. Keep the handle readable as a mechanical wheel rather than a knob or button.",
+    "palette": "Bright machine green with a muted grey metal core, using darker green recesses and a few pale metallic highlights. The overall feel should be crisp, saturated, and slightly worn at edges.",
+    "details": "Paint the outer grip as a segmented green ring with darker inner shading and a slightly faceted, engineered look. The center should be a compact metal hub with layered grey tones and a subtle square geometry, clearly distinct from the handle.",
+    "character": "Practical and sturdy, with a cheerful factory-green finish and a precise, clockwork-made presence. It should feel like a small hand-operated machine part that has seen light use.",
+    "edge_treatment": "Use hard, clean contours with only slight wear on the most touched edges.",
+    "shading": "Group the shadows into a few bold shapes so the hub and ring read instantly at inventory scale."
+  },
+  "preserve": [
+    "Circular valve handle silhouette with a central hub",
+    "Green outer wheel/grip surrounding the center",
+    "Small grey metal hub in the middle",
+    "Transparent empty space around the sprite outside the object shape"
+  ],
+  "avoid": [
+    "Adding spokes, bolts, or markings not present in the original",
+    "Turning it into a full wheel, gear, or dial face",
+    "Adding extra openings or ports"
+  ],
+  "faces": {
+    "create:block/valve_handle/valve_handle_green": {
+      "part": "outer handle ring",
+      "direction": "A compact green circular grip with darker inset shading and a squared inner opening around the center, rendered as a solid mechanical loop.",
+      "avoid": [
+        "Bevelled, raised or embossed edges and drop shadows on each rectangle: each rectangle in the guide is a flat strip of the handle's surface, painted flat to its edges like an unfolded box"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material of the green outer ring is unclear; it reads as painted metal or coated machine parts rather than bare material."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "a8a874373fd12ae435362a4aa7f7dda27d246706967a2baffbd2ec29db33a066",
+    "suggested_materials": [
+      "painted_metal"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "59c2f4d5c1cc1bf4dc8b988b883bc954dc657e234b014b0b409afe7d35281b74",
+      "identity": "21182461d374da67a5e58ceb44c67575ff29bac0243f5c7fdf844c65a7513543",
+      "art_direction": "e568c512372beefb9ac77a2d6ac5377961658d968c1529a27646b34774fc5466",
+      "preserve": "98dfb80200801ad557252a156d316adc39b454850f63f34721ae72d76fec3e66",
+      "avoid": "931867afc91992c3015ff4461fd5fb1efada7a2f13f8c6ecbb8b9369e96fd7fb",
+      "faces": "db8291b156b5e0ad45bfeb97dfb52cd84bce74ef894f6c7b39960d44c01e33fc",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "5c7f99b51aa5b988d0224a63576183a2590934c25ba7b6b2123062907427c98b"
+    }
+  }
+}

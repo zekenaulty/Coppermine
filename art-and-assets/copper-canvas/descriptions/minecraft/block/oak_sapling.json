@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/oak_sapling",
+  "name": "Oak Sapling",
+  "family": "flora.plants",
+  "materials": [
+    "organic",
+    "bark",
+    "foliage"
+  ],
+  "identity": "An oak sapling: a leafy young oak drawn as one cut-out plant sprite, a clump of broad green leaf clusters on a short brown stem, as wide and full as the game's shape, on a transparent background.",
+  "art_direction": {
+    "composition": "Keep the sapling as a cut-out sprite filling the game's shape edge to edge: a rounded, slightly ragged crown of overlapping leaf clusters reaching left, right and up, on a short stem. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
+    "palette": "Fresh spring greens with a muted sapling brown stem, underlit by darker olive shadows and a few brighter leaf tips. Overall it should feel lively and youthful, but still small and understated.",
+    "details": "Paint the leaves as several chunky clustered fans that overlap into one full crown, with small shadow pockets where they overlap and a few leaf tips breaking the outline.",
+    "character": "A healthy, newly sprouted oak that is already filling out, in a clockwork forest. Natural and leafy.",
+    "rendering": "Use soft layered shading on the leaves and a darker core along the stem, with no outline around the transparent edges.",
+    "silhouette": "Preserve the same small, upright, branching profile so the sapling is instantly recognizable at a glance."
+  },
+  "preserve": [
+    "Transparent background with no ground tile or container.",
+    "Single sapling centered in the sprite.",
+    "Leafy crown as wide and full as the original's shape, on a short brown stem."
+  ],
+  "avoid": [
+    "Do not add flowers, fruit, roots, soil, or a pot.",
+    "Do not add repeated patterns or decorative markings."
+  ],
+  "faces": {
+    "minecraft:block/oak_sapling": {
+      "part": "entire sapling sprite",
+      "direction": "A leafy young oak: broad overlapping green leaf clusters filling the square's shape, a short brown stem at the base, on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "443d817846cdea7fbf81c8bb69a2393c24589571ce2e02be6350f17cd3f37f01",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "ee3100562f43036af31d960eca018f5c5ee21534b019319321e85bd9362c5c83",
+      "identity": "89434b66a4272765111b94839847972ef9373853516db516396fad96cc750925",
+      "art_direction": "60f8a362b0a5e5f7a0fd76a6ce4e35bd8d35d6cf815dc5709e92bba9ceca5386",
+      "preserve": "8a99cf7ccf47f577c237a7599e5792bf8d311073e46d7a112b4da8135a48098d",
+      "avoid": "3b61c6de6da45116aa92cb1f5a1d7d5a226d792fe2712dd7a3af17e18d095557",
+      "faces": "e07823d4e4282fc7614d0148f0fba8bf33ed74819253dc509a370dbba2e0c835",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

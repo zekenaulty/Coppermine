@@ -1,0 +1,55 @@
+{
+  "asset": "minecraft:block/birch_sapling",
+  "name": "Birch Sapling",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "organic"
+  ],
+  "identity": "A birch sapling: a leafy young birch drawn as one cut-out plant sprite, two full tiers of bright leaf clusters around a pale stem, as wide as the game's shape, on a transparent background.",
+  "art_direction": {
+    "composition": "Keep the plant upright with two broad, full tiers of clustered leaves, the lower tier widest, filling the game's shape. The leaf masses are as broad as the shape shows and cover most of the square; the woody stem is short and shows only at the base and in a few gaps.",
+    "palette": "Fresh birch greens with pale yellow-green highlights and a soft cream stem, using slightly muted tones so the silhouette reads clearly against backgrounds.",
+    "details": "Use angular leaf shapes packed into full clusters, darker where they overlap and lighter on upper edges. The pale stem shows only between the tiers and at the base.",
+    "character": "A fresh, sunlit young birch with a clean woodland feel, already leafy.",
+    "edge_treatment": "Keep the outer leaf edges crisp against transparency, with no background fill or soil base.",
+    "lighting": "Use gentle local shading only, enough to separate leaf layers without making the plant look volumetric."
+  },
+  "preserve": [
+    "Single sapling silhouette as wide and full as the original",
+    "Two full leafy tiers, one higher and one lower",
+    "Pale stem, no pot, dirt, or ground",
+    "Transparent cut-out background around the plant"
+  ],
+  "avoid": [
+    "Adding flowers, fruit or vines",
+    "Adding any container, terrain, or frame"
+  ],
+  "faces": {
+    "minecraft:block/birch_sapling": {
+      "part": "whole sapling sprite",
+      "direction": "A leafy birch sapling: two full tiers of light green leaf clusters filling the square's shape, a short pale cream stem showing between them, on transparent space."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "9ebc10feeed431e6eb4eabac0b79a4297a59bc7f4e93f72de6bcb47e796d9cfc",
+    "suggested_materials": [],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "846ee0d219dd87982d45c5a2fecc5fbc9080b350c4f085a14f8c847346d7807c",
+      "identity": "79aebe37d50c8062633152e5e9dbab34cdf41ede31d62249b7caaf90a8c99600",
+      "art_direction": "5165f9d82c8641a55ad006151ef7d18bcbb5e5a0268d4e5e42374c35c8fdaac9",
+      "preserve": "7104a686c02aef6c7fdcba309ea28dd1af95b293bc2882ff4b8896b52c19e58d",
+      "avoid": "7ad318e01448b65c51613c90ffee7bd8d5239710b546e969934e8ba4ed4a94ab",
+      "faces": "6827ac0e5ac822cd0aed16302c002fa451c6cbd5d326b8403dc99c234eac0f69",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

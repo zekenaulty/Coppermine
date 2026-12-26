@@ -1,0 +1,67 @@
+{
+  "asset": "minecraft:block/suspicious_gravel",
+  "name": "Suspicious Gravel",
+  "family": "terrain.loose",
+  "materials": [
+    "stone",
+    "sand"
+  ],
+  "identity": "Suspicious gravel: a loose gravel block surface with four subtly different clue variants, each still reading as compacted gravel with a few darker embedded patches.",
+  "art_direction": {
+    "composition": "Build each sprite as an even gravel field of chunky angular pebbles, with a few darker seams and scattered lighter chips, keeping the silhouette completely full and blocklike. Let each variant differ only in the placement and density of the darker embedded patches so the player can tell them apart at a glance.",
+    "palette": "Cool grey and taupe gravel with muted charcoal shadows, occasional pale stone chips, and rare soft pink-beige flecks in the embedded patches.",
+    "details": "Keep the texture dry, matte, and granular, with no large stones, no border, and no obvious directional flow. The distinguishing marks should feel like buried suspicious inclusions tucked among the gravel, not surface decoration.",
+    "character": "Plain and mineral, but with a quiet unease from the slightly darker hidden patches.",
+    "variant_separation": "Make the four atlas sprites distinct by changing only the internal distribution of the suspicious darker clusters while preserving the same overall gravel balance.",
+    "surface_rhythm": "Use small angular facets and broken pebble edges, with soft contact shadows between grains rather than broad noise."
+  },
+  "preserve": [
+    "A fully filled 16x16 gravel tile with no openings or hardware.",
+    "The block reads as loose gravel throughout, with a compact, all-over pebble texture.",
+    "Four separate texture variants that remain recognisably the same material."
+  ],
+  "avoid": [
+    "Any plants, shells, bones, treasure shapes, or obvious illustrated objects.",
+    "Large repeated motifs, stripes, rings, or directional banding.",
+    "Bright saturated colours or glossy mineral shine."
+  ],
+  "faces": {
+    "minecraft:block/suspicious_gravel_0": {
+      "part": "gravel field variant 0",
+      "direction": "A dense pebble mosaic in cool grey and brownish grey, with a few darker buried patches and sparse pale chips scattered across the tile."
+    },
+    "minecraft:block/suspicious_gravel_1": {
+      "part": "gravel field variant 1",
+      "direction": "A similar loose gravel surface, but with the darker suspicious patches shifted to different positions so the tile feels newly arranged yet still natural."
+    },
+    "minecraft:block/suspicious_gravel_2": {
+      "part": "gravel field variant 2",
+      "direction": "An even gravel texture with slightly more broken dark clusters and a few lighter flecks, preserving the same stone size and density."
+    },
+    "minecraft:block/suspicious_gravel_3": {
+      "part": "gravel field variant 3",
+      "direction": "A gravel surface with the most pronounced dark buried cluster among the four, still embedded in the same coarse pebble field and not breaking the block's full coverage."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c31d7477d35945064eea0da5e2c9c285e39b2db81b4d9d2140231a5976482c2d",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8286e2a1587a554bc0fc9477ad9ddddde38f352a944f5da646a25959131d71c7",
+      "materials": "a441cbe685ed8b4c18e07ca2c2956492c094ca0700597ef1d4fc50c8ef4b82da",
+      "identity": "6cd24403cb8f7e87e79c36fbffa02cd4fb30d19f277a8a7c55d04e6f1a2bf13a",
+      "art_direction": "1ffa0636da8f8b6b09c6fb90930e1cf0b887fe79fb12143d00ab5dd12077ee8a",
+      "preserve": "a53352e4c5298a71545819292870bdb6bf40c1081606f42b73399f776bf71535",
+      "avoid": "be07586f19d0cb568848caaace19d47c6185862bf3b1e5134b667505f8c36b49",
+      "faces": "4ec9f89511c075a9f58dd88b59f659ec50d9db798e77cf929b119165f89b68ed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

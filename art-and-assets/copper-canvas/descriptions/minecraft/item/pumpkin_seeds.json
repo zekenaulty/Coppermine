@@ -1,0 +1,53 @@
+{
+  "asset": "minecraft:item/pumpkin_seeds",
+  "name": "Pumpkin Seeds",
+  "family": "items.food",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small loose pile of pumpkin seeds, shown as a handful of pale kernels scattered separately across the icon. The shape is irregular and sparse, with several tiny seed pieces floating in empty space rather than forming a single mass.",
+  "art_direction": {
+    "composition": "Paint each seed as a tiny flattened oval with a gentle taper and slightly uneven edges, spaced apart so the icon reads as scattered seeds. Keep the silhouettes simple and chunky, with only a few soft shadow facets to suggest thickness.",
+    "palette": "Use muted pumpkin-cream and yellowed tan with a few warmer olive-beige notes, keeping the seeds natural and softly lit against empty transparency.",
+    "details": "The sprite shows a loose scatter of individual seeds, not a bowl, packet, or sprouting plant. Preserve the airy spacing and the small, simple seed shapes so the icon reads instantly in inventory.",
+    "character": "Plain, dry, and agricultural, like a few saved seeds laid out for planting.",
+    "lighting": "Use small contact shadows only, with no glow and no background fill."
+  },
+  "preserve": [
+    "Several separate seed pieces scattered across the icon.",
+    "Irregular spacing and the overall sparse, lightweight arrangement.",
+    "Simple seed silhouettes with no stem, shell, or container."
+  ],
+  "avoid": [
+    "A single connected pile or mound.",
+    "Any bowl, pouch, paper packet, or plant sprout.",
+    "Heavy detailing that makes the seeds look like nuts or grains."
+  ],
+  "faces": {
+    "minecraft:item/pumpkin_seeds": {
+      "part": "seed cluster icon",
+      "direction": "A loose scatter of tiny flattened seed kernels, each a pale tan shape with subtle darker shading on one edge and plenty of transparent space between them."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d843acb7f0f1a047f7b3cd197b48d50125d3fe90f38b50f50e90cbe7e0a6f86c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "1c9e3f16feeccbd800bda7d1e56773a3a953449e8e91b70a4e2ff577e871e25c",
+      "art_direction": "6ca2fdb6a9dabb9b5d062d30097aa3b5148b874e22b0ae95b56382cb41fdd826",
+      "preserve": "53c8360c107c2a3680c1c050e033541a723826f77e60b5636e7a18a2e89b654b",
+      "avoid": "100d2a0f47db2d5db4853567075dcbb93b4c77fa2dcac5f03c13fbb2d24d1d53",
+      "faces": "a69506e23607249fe0cd8e1884da0be49574328b1f8289efa980a03f382c07d2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

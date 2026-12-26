@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/powder_snow_bucket",
+  "name": "Powder Snow Bucket",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "ice"
+  ],
+  "identity": "A metal bucket filled with powder snow, shown as a single inventory icon with a visible pale mound above the rim. The bucket body is centered and front-facing, with the snow sitting inside and slightly overhanging the top.",
+  "art_direction": {
+    "composition": "A compact bucket silhouette with a bright pale fill rising above a dark grey metal rim and tapered lower body. Keep the snow mass clearly separated from the bucket so the item reads instantly as a filled container.",
+    "palette": "Cold whites and icy blue-cyans for the snow, against cool neutral greys with darker shadowed sides on the bucket. Use a bright highlight on the upper snow and a subdued metallic body below.",
+    "details": "Paint the bucket as a simple round-sided iron container with a darker lip, lighter front plate, and a small hint of side handles by shape rather than extra parts. The snow should look soft, packed, and slightly frosted, with a blocky crystal sheen but no dripping or melt.",
+    "character": "Clean, chilly, and utilitarian, with the snow reading as soft and powdery rather than liquid. Keep the icon crisp and readable at small size.",
+    "lighting": "Use even neutral lighting with one strong pale highlight across the snow cap and a few soft contact shadows where it meets the rim."
+  },
+  "preserve": [
+    "A single bucket-shaped container holding powder snow.",
+    "The snow sits inside the bucket and rises above the rim.",
+    "The object remains a front-facing inventory icon with no extra attachments or openings beyond the bucket mouth."
+  ],
+  "avoid": [
+    "No steam, splash, or liquid water cues.",
+    "No extra labels, lid, or secondary container parts.",
+    "No ornate decoration or changed silhouette that would hide the filled-bucket read."
+  ],
+  "faces": {
+    "minecraft:item/powder_snow_bucket": {
+      "part": "inventory icon",
+      "direction": "A centered iron bucket in dark cool greys with a pale snow fill bulging above the rim, the body tapering slightly toward the base and reading as a filled container."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "722bb7ecc9d5d060a35f6ef75ef48a6a8b249e0eb02fa15e08b504dc178193ed",
+    "suggested_materials": [
+      "snow"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "7679f650e3d8846b28abb27f472d5259cb935c7e1bc8b0c6a2d9f3e6f3bfa39e",
+      "identity": "cc1a4966b260effcdd098e9c6c81ad67eb7655e40d911327fb9b0e513d9fb88f",
+      "art_direction": "d4df9ab4cb973782dc122c7ebe0108ccb9a1fb44a39d36a46d3ee3848e87f8fb",
+      "preserve": "81ec0b7c834e4aad23d6c072b88bdae89276e9315f5646ccfe1f5dfdb6f7a587",
+      "avoid": "aded0f067d6a0f4378738d8707127d27833f7c3394ddae429ef668d59da2425c",
+      "faces": "befcd27c0c9c95ab65bcdb4a0cee7617de3e117036e7f8be4540b87a9c8ed572",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/tube_coral_fan",
+  "name": "Tube Coral Fan",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A single tube coral fan, a flat branching sea-fan silhouette with one central stem and several short radiating lobes. It is a cut-out plant sprite with transparent empty space around and between the branches, and no base, pot, or extra attachments.",
+  "art_direction": {
+    "composition": "Build it as a compact fan of thick, uneven coral arms spreading outward from a slightly lower central cluster. Keep the silhouette airy and irregular, with a few small gaps carved between branches so the shape reads clearly at a glance.",
+    "palette": "Use vivid tropical blues with deeper indigo shadows and a few electric violet accents in the lighter planes. Keep the color field luminous but cool, with the darkest tones tucked into overlaps and the brightest notes on the upper edges.",
+    "details": "The sprite should read as a living coral fan with chunky lobes and soft branching edges, not a leafy plant. Paint subtle surface variation across each branch, with the darkest ink lines only where branches overlap or turn inward.",
+    "character": "Give it a crisp, oceanic, slightly jewel-like look, as if lit in clear water. It should feel delicate but sturdy, with a decorative underwater silhouette rather than a fluffy canopy.",
+    "edge_treatment": "Keep the outer tips rounded and slightly uneven, with small forked notches rather than sharp points.",
+    "shading": "Use only a few bold shadow shapes to separate the arms, leaving generous flat areas in the midtones."
+  },
+  "preserve": [
+    "A single coral fan silhouette with transparent cut-out background.",
+    "One central low stem-like base leading into several short branching lobes.",
+    "Flat front-view plant sprite with no added pot, ground, or frame.",
+    "The object remains recognizable as tube coral fan at a glance."
+  ],
+  "avoid": [
+    "Adding leaves, petals, or bark-like surfaces.",
+    "Turning it into a full bush, tree, or seabed scene.",
+    "Adding any extra structure beyond the natural coral branching."
+  ],
+  "faces": {
+    "minecraft:block/tube_coral_fan": {
+      "part": "entire fan sprite",
+      "direction": "A compact branching coral fan fills the square, with a low central base and short lobes spreading outward in an irregular semicircle. The shape is made of opaque blue coral masses with transparent empty gaps around the branches, and no openings, fire, or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number of branch tips is small and irregular; keep the overall fan shape rather than matching a specific count."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "04fbb0b575ecf708d0a72f6c8b3d1c7e2ae8c191b86b582967cb8b583f51726d",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "75d54c6b2b665da515f8e730e8a2772e4ebf6a1a306ae3d17941ecef4a2fbb61",
+      "art_direction": "1f89cf262b1b4dd2c6f4d4c31b2ed6f851a345e217a17766d027556f9c53ca89",
+      "preserve": "2ddc7a473dbab0218347505ec6a0e52ee0c55dda6adc72be8b6376686c6c1662",
+      "avoid": "15394f91d1fb62f711d896f6151e968fdab20880c9825610fe027963bf50f585",
+      "faces": "c11e0fdc82b635e5447d44ff6fd7972a5418324044218bfd794ee6aedf18b993",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "32abcc140c99bb2078ac1cf7989e7bd8db30f4ea59abaf6845289302a9c54302"
+    }
+  }
+}

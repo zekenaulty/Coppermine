@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/toolmaking_module",
+  "name": "Toolmaking Module",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "iron"
+  ],
+  "identity": "A compact toolmaking module icon, read as a small blocky machine part with a dark base, a broad orange band through the middle, and a pale capped top. Its silhouette is a low rectangular form with a slightly narrower upper section and no visible ports, handles, or text.",
+  "art_direction": {
+    "composition": "Front-on inventory icon with a stacked mechanical build: dark lower body, warm brass-toned middle band, and a pale alloy top cap. Keep the simple block silhouette and the clearly separated horizontal layers.",
+    "palette": "Muted industrial greys with a warm orange-brass stripe and a few pale highlights; the base stays dark and heavy while the top reads cool and metallic.",
+    "details": "Show crisp chamfered edges, subtle worn corners, and a few small shadow blocks where the tiers overlap. The middle band should feel like a polished contact strip, while the upper cap is flatter and lighter, with no extra fittings.",
+    "character": "Sturdy, compact, and practical, like a workshop module built to slot into a clockwork bench.",
+    "shading": "Use bold but restrained shadow shapes under the upper cap and along the lower lip, with fine broken strokes inside each material.",
+    "surface": "Let the dark base read as a heavier iron body, while the middle band carries the warmer brass accent and the top cap reads as pale alloy."
+  },
+  "preserve": [
+    "Small blocky module shape with a dark lower section, warm orange middle strip, and pale grey top section.",
+    "Front-on icon orientation and simple stacked silhouette.",
+    "No openings, no moving parts, no text, and no added attachments."
+  ],
+  "avoid": [
+    "Complex machinery detail that would change the clean stacked read.",
+    "Extra sockets, vents, or handles not present in the sprite.",
+    "Perspective, scene lighting, or background elements."
+  ],
+  "faces": {
+    "coppermine:item/toolmaking_module": {
+      "part": "entire icon sprite",
+      "direction": "front-on inventory icon showing the module as a stacked rectangular machine: a dark base with a wide warm orange band across the middle and a pale grey cap on top, all rendered as one compact object with no openings"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "90e57ea7ffefc47686a68e7dc7649af7659b1ca7969a0356ff7096d7c2275c57",
+    "suggested_materials": [
+      "copper alloy"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "af1cb0ba91667073a8bf1d829b7ec4234b4044311ffd43b17af546834f81e9f0",
+      "identity": "7893cdbae841b33614d23621633ac6e9dacddc6b9229d3c2253e42db18d7ee98",
+      "art_direction": "537b1f7811c3b56755d16637589e509071ba5b2e4e0d418b6656f3b2aa05de34",
+      "preserve": "c1e643fd5fdac7e2463131b2c8f2b0ca7545caeca8ef7d5c387240fcd40088f3",
+      "avoid": "f35b62ad09b873b7de16393f9b12b7921d7cfa99f11c91d935190937e8b79d30",
+      "faces": "7a41ad8acf7fd0be58b2aa5dc3b0c6b3dfc26138723fc4f18e44967837080fdd",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

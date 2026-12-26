@@ -1,0 +1,53 @@
+{
+  "asset": "create:block/funnel/copper_funnel_frame",
+  "name": "Copper Funnel Frame",
+  "family": "architecture.metal",
+  "materials": [
+    "copper"
+  ],
+  "identity": "A square copper funnel frame with a large open centre, shown front-on as a thin bordered ring rather than a filled block. The frame is a simple continuous outer rim with small corner accents and a clear empty interior.",
+  "art_direction": {
+    "composition": "Keep the silhouette as a flat square ring with an open middle and slightly thicker corner masses. Emphasise the frame as a light mechanical surround, with the center left transparent and the edges reading as a narrow structural lip.",
+    "palette": "Warm salmon copper with peach highlights, deeper copper-brown along the inner and outer edges, and small verdigris hints tucked into seams.",
+    "details": "Paint a clean copper border with subtle hammered planes, soft bevels, and darker seam lines where the frame turns. The centre must remain fully open, and the corner blocks should read as the only reinforced points.",
+    "character": "Precise, sturdy, and lightly worn, like a small foundry fitting kept in working condition.",
+    "surface": "Use restrained metallic sheen and a few polished wear spots on exposed edges, while keeping the overall form matte enough to read clearly in-game.",
+    "shape_language": "Let the frame feel engineered and symmetrical, with crisp corners and no added pipes, vents, or fasteners."
+  },
+  "preserve": [
+    "Square frame silhouette with a large open centre.",
+    "Corner accents at all four corners.",
+    "No added openings, sockets, or attachments beyond the original frame shape."
+  ],
+  "avoid": [
+    "Filling the centre with material or decoration.",
+    "Turning the frame into a solid block or adding extra hardware."
+  ],
+  "faces": {
+    "create:block/funnel/copper_funnel_frame": {
+      "part": "full frame face",
+      "direction": "A flat copper ring surrounds a large transparent square opening, with small reinforced corner pads and slightly thicker copper along the outer border. The border should show gentle hammered facets, darker seams at the joins, and a narrow inner lip framing the void."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f7f8dffa5938594357cc1dad5281df5d4dde27c59b9049952999e8503690d820",
+    "suggested_materials": [],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "82ebc6ebc158ec3750ae434f3e5405d72f48ab4f25f5648e33bd646acd54bc2e",
+      "identity": "d60388b4b9ad6d5cbb1b15a8a58994e10e0048e8b6c56463595ba71f1be69b68",
+      "art_direction": "9b50405dd05740ebecf7d6253fe141a17523a1a7941963888297871fdcaff55b",
+      "preserve": "9507e72f140c9a26989f061b87b3c471ef07a6bb21c559f94847556359129f97",
+      "avoid": "2ab4cd7afda5a0e6b77c85e74b173f3117ff278de5dcfc46d7e1f146fd1a70b0",
+      "faces": "096ee79b5eed288f4f3e09168ce274308c8fe94df4fd03aa99972249a67417e4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

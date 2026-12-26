@@ -1,0 +1,59 @@
+{
+  "asset": "create:item/honeyed_apple",
+  "name": "Honeyed Apple",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "gold",
+    "bark"
+  ],
+  "identity": "A honeyed apple: a round apple with a short brown stem, glazed with honey and shown as a single inventory icon. It reads as a compact fruit silhouette with no extra props, cutaways, or container.",
+  "art_direction": {
+    "composition": "Keep the apple as a softly faceted orb centered in the sprite, with the stem emerging from the top and the underside rounding into a slightly heavier base. The honey coating should pool as brighter, thicker patches across the crown and shoulders while the lower fruit stays deeper and richer.",
+    "palette": "Use warm orange and amber for the apple body, honey-gold highlights, and a deep red underside with a small brown stem. Shadows should lean toward burnt orange and maroon, with luminous buttery notes where the glaze catches light.",
+    "details": "Paint a smooth, appetising fruit with chunky comic-plane highlights and a few broad shadow shapes to suggest the glossy honey layer. Keep the silhouette simple and readable, with the stem short, upright, and slightly offset as in the source layout.",
+    "character": "Make it feel sticky, ripe, and handcrafted rather than polished or synthetic, with a warm confectionery richness.",
+    "surface": "Let the honey read as a shiny glaze that breaks into bright, blocky highlights and thin darker seams, not as dripping strands.",
+    "form": "The apple should feel slightly irregular and hand-turned, with the top crown and lower belly clearly separated by light and shadow."
+  },
+  "preserve": [
+    "Single apple silhouette centered in the icon.",
+    "Short brown stem at the top.",
+    "Bright honey-glazed top and orange body with a darker red lower section.",
+    "No added bite marks, leaves, plate, or background elements."
+  ],
+  "avoid": [
+    "Do not add a visible leaf or any extra garnish.",
+    "Do not turn it into a whole fruit basket, pie, or sliced apple.",
+    "Do not introduce hard metallic shine or wet liquid drips beyond the glaze sheen."
+  ],
+  "faces": {
+    "create:item/honeyed_apple": {
+      "part": "inventory icon",
+      "direction": "A single round apple fills the square, with a short vertical stem on top and a glazed honey layer across the upper and central surfaces. The body is built from warm orange planes with a darker red underside and a few bright honey highlights, all on transparent background. "
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "23d2d762278d9fcf153200808d8984bbdea9535989fc383227ab003be9bd0267",
+    "suggested_materials": [
+      "honey"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "209d869b4245369e38d899fe09c753c4deb7b2f1cefdff0f68641f5ce481614c",
+      "identity": "aec5746bd5b6f79f3beabf4ecfe3d03e39dabccd2ae89e43ea79f49969018217",
+      "art_direction": "6ed8fb3e22c31257dd90225344f6a2deee3d79d2671ab1ee1325af5eb7b72a30",
+      "preserve": "8d14e0f70d2dc115ed153eb98c30ca65b46758ee1013e3eb3a01e311602b2baa",
+      "avoid": "e3434153c0633f6e01a3b8c0f9885aacc033e8b13b498ded53df2b00fa7e3852",
+      "faces": "58fc88861874fbef72c649472a7f41e14fb63f36cbba232179d39e2f7ab9bbaf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

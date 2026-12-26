@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:block/black_glazed_terracotta",
+  "name": "Black Glazed Terracotta",
+  "family": "architecture.masonry",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "Black glazed terracotta block with a single seamless 16x16 face used on all sides, showing a repeating interlocking ornamental pattern with no distinct top, bottom, or edge pieces.",
+  "art_direction": {
+    "composition": "Keep the all-over tile as a flat, repeating decorative tessellation that reads cleanly from every angle, with the same motif continuing across the whole block. Preserve the block’s uniform full-face coverage and its hard-edged, non-directional silhouette.",
+    "palette": "Deep charcoal black ground with dark soot-grey planes and strong brick-red accents, using restrained contrast and a few muted mid-grey notes. The look should feel dense, lacquered, and slightly worn rather than glossy.",
+    "details": "Paint the surface as a bold geometric terracotta ornament made of angular bands and hooked shapes that interlock into a continuous tile. Let the pattern feel hand-fired and slightly irregular at the edges, with crisp separation between dark field and red motif.",
+    "character": "Moody, ceremonial, and archaic, like a kiln-baked emblem tile recovered from a clockwork ruin.",
+    "surface_feel": "Use subtle matte clay grain beneath the pattern so the ornament still reads as terracotta, not enamel or metal.",
+    "pattern_rhythm": "Keep the design balanced and tileable, with the red shapes breaking the black field in a symmetrical, puzzle-like way."
+  },
+  "preserve": [
+    "One 16x16 texture applied to all six faces.",
+    "The block must remain a continuous glazed terracotta tile with no openings, hardware, or separate parts.",
+    "The original high-contrast black-and-red ornamental pattern language and full-face coverage."
+  ],
+  "avoid": [
+    "Any seams, bevels, bricks, or panel divisions that would suggest masonry blocks.",
+    "Glossy ceramic shine, pictorial imagery, text, symbols, or added symbols that change the block’s read."
+  ],
+  "faces": {
+    "minecraft:block/black_glazed_terracotta": {
+      "part": "single all-over tile face",
+      "direction": "A full-face ornamental terracotta pattern of dark charcoal ground interrupted by angular brick-red bands and blocks, with a few muted grey-black shapes tying the motif together across the square.",
+      "preserve": [
+        "Smooth painted curves and diagonals: where the guide shows a staircase of squares, paint the curve, swirl or slanted edge it stands for, in the same place and meeting the edges at the same points"
+      ],
+      "avoid": [
+        "Squares or stair-steps copied from the guide's pixels"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "28f37d0da63a33720a9356a182db5c54d3d44888d83aff86a19a51692ac68094",
+    "suggested_materials": [],
+    "generated": {
+      "family": "87b90911a81fefaedf4db215bb65e87d301d5122c4a7e013a3279aef77b72022",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "66bfc2c0e0b0ac9e13f4c9a7994f6e515520ea0d2f78ede736ed0624ffa26f36",
+      "art_direction": "b623824e3ccf0e8cadddf4c9f2bfb2d75dcea0478e09ab6c78c91c166fbf68b3",
+      "preserve": "69ee7750627209459527ff5507d21af4a9586629961d1c19e238a1943c7e115b",
+      "avoid": "1b109271bd59b93a395b6a5fccc1f8761db5bf652c8d734907735904d54b4b11",
+      "faces": "bb1845c1e62b4b533a8c266da093bf835543d24799834e5b34ff999b8a1e0ebf",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

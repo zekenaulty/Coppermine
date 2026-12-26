@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/mechanical_saw_top_vertical",
+  "name": "Mechanical Saw Top Vertical",
+  "family": "machinery.create",
+  "materials": [
+    "honey_oak",
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A vertical mechanical saw top for a Create machine, read as a compact timber-and-metal cap with a single dark saw slot across the middle and a pale metal base edge. Its silhouette is a plain square block face with stacked horizontal bands, no extra openings or controls.",
+  "art_direction": {
+    "composition": "Build it as layered horizontal planks in warm wood, with the saw channel cut as a single deep dark strip through the center and a narrow alloy foot at the bottom. Keep the mass flat and engineered, with crisp banding and small contact shadows around the slot and lower edge.",
+    "palette": "Warm honey-brown wood, charcoal iron, and pale grey-green alloy, with subdued contrast and a clean industrial read. Let the wood carry the warmth while the saw opening stays almost black and the base edge reads cool and sturdy.",
+    "details": "The wood surface should show straight grain and board seams running horizontally, with darker joint lines and a slightly varied plank rhythm. The central saw slot is a long, uninterrupted dark opening, and the bottom band is a pale alloy strip with small blocky facets and worn corners.",
+    "character": "Solid, practical, and a little old-workshop worn, like a dependable machine part made from timber cladding around a metal core. The mood should be precise and utilitarian rather than ornate.",
+    "shading": "Use two or three bold shadow shapes only, keeping the block readable at a glance and avoiding tiny busy noise.",
+    "surface_treatment": "Give the wood gentle hand-planed variation and the alloy a matte, machined finish with slight edge wear."
+  },
+  "preserve": [
+    "Single square top texture with horizontal banding.",
+    "One long dark saw opening across the middle.",
+    "Pale metal base strip along the bottom edge.",
+    "No added ports, handles, or secondary openings."
+  ],
+  "avoid": [
+    "Curved ornament or decorative carving.",
+    "Extra slots, bolts, or vents not present in the sprite.",
+    "Heavy perspective or a three-dimensional rendered look."
+  ],
+  "faces": {
+    "create:block/mechanical_saw_top_vertical": {
+      "part": "main top cap",
+      "direction": "A stack of warm timber bands fills the sprite, with a broad dark horizontal saw channel cutting cleanly across the center and a pale metal band anchoring the bottom edge."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "0365f2dcfdc2156399c0f0981893da7b00fe6e0c9d914e106e7411db55f75efb",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "9606000b4c3a3fc43787c011b2fd794cd8ca28554d6dc222eb09d365dbd0c5dd",
+      "identity": "4341f38dd564769fe573dc7c802fb9df5f533ec387262868e360a9fdd274e673",
+      "art_direction": "bb27feabef6fbe8e5e4290e1727fb7d2d3ecbea8143db272c8abc116179b9b60",
+      "preserve": "40bddc3e693539e7ed50fc47dd80e4f2030f40eba77cddffee31b50685e742b6",
+      "avoid": "6b394cc201dc4675e313a577c3e816db1f9281000e42ccc6cf5d315da6e5ecea",
+      "faces": "d0dfe7ccb5bc6e56303006dacf309a6ae63e142d5dfb95ee3a9459b4084de015",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

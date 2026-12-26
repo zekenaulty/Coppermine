@@ -1,0 +1,58 @@
+{
+  "asset": "create:item/crushed_raw_osmium",
+  "name": "Crushed Raw Osmium",
+  "family": "items.materials",
+  "materials": [
+    "crystal",
+    "andesite_alloy"
+  ],
+  "identity": "A small loose heap of crushed raw osmium, shown as an item icon with irregular angular fragments clustered into a compact nugget-like pile. It reads as broken ore pieces rather than a single ingot, with no container, handle, or added fittings.",
+  "art_direction": {
+    "composition": "Build the icon from overlapping shard-like chunks, keeping a low compact silhouette with a few brighter chips perched on top and darker masses tucked underneath. Leave the edges jagged and uneven so it feels like crushed mineral pieces piled together.",
+    "palette": "Use cold blue-grey osmium tones: pale icy highlights, muted teal midtones, and deeper slate-blue shadows. Keep the overall look cool and metallic, with the brightest facets concentrated on the upper fragments.",
+    "details": "Show several broken faceted pieces packed closely together, with hard angular highlights and darker seam gaps between them. The surface should feel stony-metallic and crushed, not smooth, with a few larger light chips and smaller dark fragments around the base.",
+    "character": "Heavy, cold, and mineral-rich, like a freshly broken heap from a machine-cut ore seam. It should feel valuable but raw, with a clean industrial glint rather than a natural gem sparkle.",
+    "lighting": "Keep the lighting even and front-facing, with only small contact shadows between fragments and no cast shadow beyond the pile.",
+    "shape": "Preserve the compact irregular mound shape and the clear separation of the bright top chips from the darker lower pieces."
+  },
+  "preserve": [
+    "Compact clustered pile shape.",
+    "Irregular crushed fragments rather than a single solid piece.",
+    "Cool pale highlights with darker blue-grey mass beneath.",
+    "No new parts, sockets, tools, or container forms."
+  ],
+  "avoid": [
+    "Do not make it look like a crystal cluster or polished gem.",
+    "Do not add dirt, ore rock matrix, or extra debris outside the pile.",
+    "Do not introduce any text, border, or background element."
+  ],
+  "faces": {
+    "create:item/crushed_raw_osmium": {
+      "part": "inventory icon pile",
+      "direction": "A compact heap of overlapping crushed fragments with two or three pale top chips, darker blue-grey pieces around the sides and base, and small seam gaps between the shards; no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "7a8552c0b16c99900390ea04c03489c9caf2967f5c79912a528bdc61d5897e58",
+    "suggested_materials": [
+      "osmium"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "96ef49eb2aa9d678af4becc4738492ce8cd9abffa38e75fd297f0d9cc37d3b60",
+      "identity": "db227f69de954ea7c46d19ff36f69786f5d39ab96a8ba7f539aa8df82484706b",
+      "art_direction": "99d36541dbcf413465e63d0a2f386e14bf56710fe8674d00623e5de4659cd2bd",
+      "preserve": "04ccda3ef3eab9c79b3ab96e500d140cb39c7c189d42899dd1eddeff525ef0bd",
+      "avoid": "dec10c84ef4576ba93f6e75febcf188798d278743d6bdd7f4849a4036c2dad15",
+      "faces": "01db11cb9d6af82c60b7479b27d697221ba5b7dd84f14cb4239c8ac1e9673d33",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

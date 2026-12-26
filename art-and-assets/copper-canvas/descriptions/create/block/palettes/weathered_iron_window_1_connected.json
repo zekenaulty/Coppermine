@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/palettes/weathered_iron_window_1_connected",
+  "name": "Weathered Iron Window 1 Connected",
+  "family": "architecture.glass",
+  "materials": [
+    "iron",
+    "glass"
+  ],
+  "identity": "A connected weathered iron window panel with a thin iron lattice, a brown mounting band at the top and bottom, and transparent glazing divided into vertical panes. The sprite is a single connected window section, with the iron bars and frame staying in fixed positions to read as one continuous architectural piece.",
+  "art_direction": {
+    "composition": "Keep the window as a flat, connected grid of narrow vertical panes framed by iron mullions, with darker weathering concentrated in the crossbars and edges. The top and bottom bands should feel like the same mounted assembly continuing through the piece, not separate furniture or trim.",
+    "palette": "Use cool graphite and pale grey iron with restrained rust-brown weathering, plus muted lavender-tinted glass that shifts lighter in the highlights. Let the glass stay luminous but subdued, with the iron doing most of the structural contrast.",
+    "details": "Paint the panes as mostly clear translucent glass with soft streaks and uneven opacity, while the bars have chipped worn edges and slightly darker seams. Emphasize the connected rhythm of repeated vertical openings and the heavier top and bottom rails that anchor the whole sprite.",
+    "character": "A sturdy industrial window with a worn, practical elegance, like a preserved factory frame softened by age. It should feel precise and readable, but a little timeworn and repaired.",
+    "weathering": "Concentrate subtle grime and oxidation in the iron joints and along the crossbars, leaving the glass cleaner in the center of each pane.",
+    "light": "Keep the glazing bright enough to read as a window, but never so reflective that it stops looking like a transparent opening."
+  },
+  "preserve": [
+    "Single connected window piece with a fixed rectangular silhouette.",
+    "Thin iron frame and mullions dividing the opening into tall narrow panes.",
+    "Top and bottom mounting bands remain part of the object and continue across the full width.",
+    "Transparent glazing is present in the openings and stays readable as glass."
+  ],
+  "avoid": [
+    "Adding extra handles, hinges, locks, or shutters.",
+    "Turning the piece into a solid wall panel or fully opaque grille.",
+    "Changing the layout of the panes or inventing new openings."
+  ],
+  "faces": {
+    "create:block/palettes/weathered_iron_window_1_connected": {
+      "part": "connected window body",
+      "direction": "A flat lattice of weathered iron bars framing vertical glass panes, with the top and bottom rails running straight across the full width and the central mullions repeating in even intervals.",
+      "avoid": [
+        "Pink, purple or magenta glass: the glass is pale clear grey-green, see-through",
+        "Books, shelves or coloured spines: every cell of this sheet is the same iron-framed window of pale glass"
+      ]
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5264b402c02d4501b6f412c0a96a47c58a6f2b0cfd3d3b665ef01f6dbcf749f9",
+    "suggested_materials": [
+      "weathered iron"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "df9db0d584f143a8a38810dd6bc380ef2ea74369168a7c95b85dc4c23d15dbdd",
+      "identity": "0ef54978246f201ddc8bf462fe74e6777de834489c3e70d741bc14293a699c5e",
+      "art_direction": "7a4a50a94caee9ecc6fb85707ba2f64150d6b726803ec1496f77734c52cb2484",
+      "preserve": "353aed5046bb857bacec422d39c2e255b8dc412d66145a2f971d3c49667b3cbb",
+      "avoid": "90c3b980980cd35d2da0ea560340f27eba902b6c7caf91438c7853a57d1ac94e",
+      "faces": "a6e43325b0acc448a9ad64f032f464cae3b8ef478dc6dda1ff6f7ab27cb24a26",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

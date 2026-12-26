@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/zombie_villager/profession/leatherworker",
+  "name": "Leatherworker",
+  "family": "creatures.folk",
+  "materials": [
+    "leather"
+  ],
+  "identity": "Zombie villager leatherworker profession layer: a brown leather apron/robe piece worn over the torso with a short neck opening and side tie details.",
+  "art_direction": {
+    "composition": "A compact over-robe layer for the villager body, centered on the chest and belly with small strap and collar accents. The silhouette stays blocky and practical, with the coat pieces painted only where this profession layer covers the base skin.",
+    "palette": "Deep tanned browns with slightly lighter worn panels and a few darker seam shadows. Keep the finish matte and hand-painted, with warm leather tones and restrained contrast.",
+    "details": "The robe should read as rugged workwear for a leatherworker: worn, stitched, and slightly uneven at the edges. Use broad shadow masses and a few crisp seam lines, leaving the base body absent everywhere this layer does not cover.",
+    "character": "Utilitarian and tradesman-like, with the feel of a sturdy apron made for tanning and workshop labor.",
+    "surface": "Paint subtle leather grain and small wear scuffs, especially around edges and folds.",
+    "structure": "Keep the neck opening and the small side/waist attachments exactly where the skin layout places them."
+  },
+  "preserve": [
+    "This is a profession layer for a zombie villager leatherworker, not a full body skin.",
+    "The robe/apron pieces must remain in the same positions and proportions as the original layout.",
+    "Only the robe layer is painted; all non-clothing areas stay empty in this texture.",
+    "Keep the neckline opening and side-tie accents as distinct shape cues."
+  ],
+  "avoid": [
+    "Adding new clothing parts, pockets, buckles, or symbols not present in the layout.",
+    "Turning the layer into a full outfit or painting the base zombie villager body here.",
+    "High-gloss leather, metal hardware, or decorative motifs.",
+    "Changing the silhouette of the robe pieces or moving the openings."
+  ],
+  "faces": {
+    "minecraft:entity/zombie_villager/profession/leatherworker": {
+      "part": "robe front and torso",
+      "direction": "A brown leather apron-like chest panel with a short front opening at the neck and darker vertical seam shapes down the body. The lower portion reads as layered leather panels with worn highlights and compact shadow blocks. By part: robe: A leatherwork apron/robe layer in warm brown hide, with stitched-looking seams, worn edges, and a small neck opening; the rest of the creature remains empty in this texture."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The sprite is very small, so the exact seam placement on the folded robe may be approximate."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5d2cc5a3b2881b2792a413334e4ec2e2c0b2c852db69892edf509c0b947c806c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "6add565f970b1e427a1f695d606e27580e7e718079ff1fde4cb1253de511486e",
+      "identity": "856b103ddfb23b6d8623e5e2e9317ee714852e609a0c8cbb68038d4760d34eb9",
+      "art_direction": "49f48e07b3cc0d681748a2002da66b901e171a47b9eefa12368b5214cf1481f3",
+      "preserve": "42db0031e638792c6b048f91055c8e000188b86aa5ceadcdba8105975b42b955",
+      "avoid": "b08a4514aa860c8f985f966bd2df6175e50ec84ca4e98456cb96019d2c998103",
+      "faces": "287a30bd94d6f051b6dd45d103a429f31fa09927601c032c5fb767a756ab6f7d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "8498d6735f0bcbcd45bb2741a5a08e5ed5036f281b79c11728f822d7adc7bedf"
+    }
+  }
+}

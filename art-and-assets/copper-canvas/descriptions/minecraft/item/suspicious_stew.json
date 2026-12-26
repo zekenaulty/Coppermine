@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/suspicious_stew",
+  "name": "Suspicious Stew",
+  "family": "items.food",
+  "materials": [
+    "stone",
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A shallow bowl of suspicious stew, seen as a single inventory icon with a round brown rim, a lighter brown body, and a central mound of stew with green and tan ingredient blocks peeking above the edge.",
+  "art_direction": {
+    "composition": "Keep the compact side-on bowl silhouette centered, with the wide rim wrapping around a low filled middle and the small top ingredients breaking the surface near the back edge. The form should read instantly as a stew bowl, not a soup cup or plate.",
+    "palette": "Earthy browns and muted tan with small olive-green and pale yellow ingredient accents; use darker brown for the rim and base, lighter clay-like browns for the bowl body, and a few subdued greens for the stew contents.",
+    "details": "Paint the rim as a thick oval band with chunky shaded edges, and let the body read as a simple rounded vessel beneath it. The stew surface should have a few blocky color patches rather than a smooth liquid shine, with minimal highlights and soft contact shadows only.",
+    "character": "Plain, hearty, and a little mysterious, like a rustic meal with odd ingredients hidden inside.",
+    "shape": "Preserve the low, squat bowl profile and the slightly offset top surface that makes the contents visible.",
+    "surface": "Use chunky, hand-painted shadow shapes and soft pigment variation to separate rim, bowl, and stew without extra ornament."
+  },
+  "preserve": [
+    "One centered bowl of stew as a single item icon.",
+    "Visible bowl rim surrounding the contents.",
+    "Blocky green and tan ingredient patches rising above the stew surface.",
+    "Compact, shallow silhouette with no handle, lid, or extra dishware."
+  ],
+  "avoid": [
+    "Adding steam, utensils, garnish, or a second container.",
+    "Turning the stew into a soup bowl with a glossy liquid surface.",
+    "Adding patterns, labels, or decorative pottery motifs."
+  ],
+  "faces": {
+    "minecraft:item/suspicious_stew": {
+      "part": "inventory icon",
+      "direction": "A shallow brown bowl with a thick rim and a rounded base, holding a blocky stew mass in tan and muted green with a few ingredient cubes visible above the surface."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f6502967032f38e64cfbb15cb62e50b35a101303e6b1317fe4dd65b8c39a6e4e",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "2f48741b01dbe2dc1cab7998917e39df4e3870c315749ecfc416ab2fe9568fa7",
+      "identity": "ca407427a85ea63141d3cea94269f4d8b97a666ecbe1ab4f145cac9c6f380490",
+      "art_direction": "b161aebe192a5e757437a1a08be072a48dabb2363b5cb0768d6fa8a4ae894039",
+      "preserve": "4485fda9b19bab69ff57e3e8997a001f82893c704cb9b96d233dc1fa34c0aa8d",
+      "avoid": "ec07693511d82daf56dbc7c3eba6a5b92eb336c1449f783e11513cafeb4a0cfa",
+      "faces": "3e2eac4ef51dc09bb4b5392304b93f897516eca3df3dd2ae56f8994eff2f6336",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

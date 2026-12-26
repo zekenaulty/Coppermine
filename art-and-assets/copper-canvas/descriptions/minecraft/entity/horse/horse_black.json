@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/horse/horse_black",
+  "name": "Horse Black",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin",
+    "leather"
+  ],
+  "identity": "A black horse skin with a dark charcoal coat, black mane and tail, and a brown saddle set that wraps the torso, neck and muzzle.",
+  "art_direction": {
+    "composition": "Keep the horse’s body proportions and part layout exactly: head, upper muzzle, ears, body, four legs, mane and tail, with the saddle set fixed across the back, neck and nose. Preserve the readable black horse silhouette and the empty-pixel cutout around the legs, tail and head edges.",
+    "palette": "Deep black and charcoal hide with cool graphite shadows, a few muted blue-black accents, and worn brown leather straps and saddle pads. Use restrained highlights so the horse stays dark and solid, with the tack standing out in warm earthy browns.",
+    "details": "Paint the coat as short, smooth dark hide with subtle form shading and a few soft lighter planes on the shoulders, flanks and legs. The saddle should feel like practical worn leather with blocky straps, a small seat pad and muzzle wrap, all kept in their original positions.",
+    "character": "Sturdy, calm and workmanlike, with a heavy dark presence and practical tack rather than decorative trim.",
+    "saddle_wear": "Show gentle edge wear and slightly varied browns on the saddle pieces, but keep them clean and functional.",
+    "coat_finish": "Let the black coat have faint warm and cool shifts so the body reads as animal hide, not flat ink."
+  },
+  "preserve": [
+    "Black horse head shape with pointed ears and dark face.",
+    "Upper muzzle and noseband area wrapped by the saddle piece.",
+    "Four-legged stance and the cutout negative space between the legs.",
+    "Long black mane along the neck and dark tail hanging behind.",
+    "Leather saddle pieces crossing the back and chest in the original layout."
+  ],
+  "avoid": [
+    "Adding markings, blaze, socks or spotted patterns not present in the sprite.",
+    "Changing the saddle position, adding new straps, buckles or openings.",
+    "Making the horse glossy, metallic, furry like wool, or cartoon-bright."
+  ],
+  "faces": {
+    "minecraft:entity/horse/horse_black": {
+      "part": "mouth saddle wrap",
+      "direction": "A brown leather wrap around the muzzle, with compact banded straps and slightly darker seams, painted as a small fitted nosepiece. By part: mouth saddle wrap: The muzzle wrap is the horse’s noseband, a snug brown leather band encircling the snout with darker seam lines; saddle: The saddle is the main riding gear on the back, a worn brown leather seat and base with soft shadowed folds; head saddle: The head saddle is the brow-and-neck tack piece, a fitted brown leather pad that sits high on the head and flows back toward the neck; left saddle line + right saddle line: These are the side straps, narrow leather lines running down from the saddle to hold it in place; left saddle mouth + right saddle mouth: These are the lower tack fittings beneath the muzzle, shown as compact pale hardware pieces on the bridle line; head: The head is the horse’s face and skull mass, painted as a dark black hide block with a strong snout and eye placement; left ear + right ear: The ears are the two pointed triangular ears, kept small, dark and upright; left front baby leg + left front leg + left hind baby leg + left hind leg + right front baby leg + right front leg + right hind baby leg + right hind leg: The legs are the four horse limbs in their different age and side pieces, all rendered as sturdy black legs ending in small hooves; upper mouth: The upper mouth is the top front of the muzzle, a dark rounded snout bridge that frames the horse’s nose; body: The body is the torso and chest, a broad black coat area with subdued shading and no markings; head parts: The head parts are the remaining side, jaw and underhead pieces, all continuing the dark facial hide and contouring; tail: The tail is the long hanging hair plume, deep black and heavy at the tip; mane: The mane is the neck hair ridge, a dark short strip of coarse hair running along the crest of the neck."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material finish of the small saddle hardware is not clearly separated from the leather in the sprite."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2c886d992b8c043f97498d8ada3fbd89c6a6ce8701df0edf2c1a508edeb07eeb",
+    "suggested_materials": [
+      "reinforced leather"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "e87e0e97cdd5949246de21c158efef8f5351e3c9020f2b88888ddc40527524a1",
+      "identity": "c7ab896a32bdce2b114bebe6c64b502215c03648581475b8de38c4e61be16ba4",
+      "art_direction": "3f39e8b81d8fb4d8bf67384ada975c3788b5ddc14c8abae480d999483a4e5d72",
+      "preserve": "f68bd1809c15f3b7146dcf9fec8854697c752d7484f9fba11c4bfc369e3e6d3e",
+      "avoid": "e4c70593f0d8ca7d08be367ce64f637a0f158de8974c84272191d14881f83c1b",
+      "faces": "cc818e67a753bcbe74c4f601c774315b8d9267741ca9759fdf2e52acfd5337ee",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "59560dbf72f82e506971ad80acf610ea486d6ce929b458dbf51a2635b5a82f9e"
+    }
+  }
+}

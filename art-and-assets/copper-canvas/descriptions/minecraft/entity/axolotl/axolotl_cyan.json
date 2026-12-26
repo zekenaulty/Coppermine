@@ -1,0 +1,58 @@
+{
+  "asset": "minecraft:entity/axolotl/axolotl_cyan",
+  "name": "Axolotl Cyan",
+  "family": "creatures.beasts",
+  "materials": [
+    "skin",
+    "organic"
+  ],
+  "identity": "A cyan axolotl, shown as a small four-legged salamander with a broad rounded head, compact body, short side legs, a tapering tail and three external gill fronds on each side plus a top pair.",
+  "art_direction": {
+    "composition": "Front-facing creature skin laid out as separate body rectangles for head, torso, limb strip, rear body, tail and gills, with the model's facial placement and silhouette preserved exactly.",
+    "palette": "Pale icy blue and white skin with deeper blue shading, plus bright pink-magenta and violet accents in the gills and limb markings.",
+    "details": "The head is blocky and pale, with tiny dark eyes set wide apart and a small mouth line; the body and tail are light blue with soft striped shading and the limbs carry vivid pink-blue striping. The gills are the strongest colour accent, reading as translucent frilled fins that flare outward from the head and back.",
+    "character": "Gentle and amphibious, with a cool luminous look and a slightly toy-like, hand-painted clarity that keeps the creature readable at a glance.",
+    "form_shading": "Use broad, clean shadow planes to round the head and body, keeping the creature soft rather than bumpy.",
+    "gills": "Make the gills feel like bright fin-fronds with crisp colour transitions, not flower petals or feathers."
+  },
+  "preserve": [
+    "Keep the axolotl's recognizable salamander silhouette: wide head, compact torso, four short legs, long tail, and three paired external gill fronds.",
+    "Keep the face placement with small eyes near the front of the head and the mouth low and centered.",
+    "Keep the strong gill extensions and the distinct separation between head, body, rear body and tail parts.",
+    "Keep the model's orientation and the creature-skin box layout exactly as the game expects."
+  ],
+  "avoid": [
+    "Do not add horns, fins, armor, scales, spots or new appendages.",
+    "Do not turn the gills into ears, flowers or decorative ribbons.",
+    "Do not change the creature into a fish or lizard shape, and do not alter the eye placement."
+  ],
+  "faces": {
+    "minecraft:entity/axolotl/axolotl_cyan": {
+      "part": "head",
+      "direction": "By part: head: the head's front square is the axolotl's face: pale icy blue-white skin filling that whole square edge to edge, two small dark eyes set wide apart in its upper half and a small mouth at its lower middle. The head's top, back and two sides are plain pale icy blue-white skin with faint cooler blue shading. Paint each face of the head as its own flat square, not one picture of an axolotl's head across the strip; body: the torso is a plain box of pale icy blue-white skin: its top, its two long sides, its front and its back are each a flat panel of smooth skin with faint cooler blue shading, lighter and darker where the game's texture is. Paint each face of the torso as its own flat panel, not one picture of an axolotl across the strip; left front leg + left hind leg + right front leg + right hind leg: The four legs are short, stubby limb forms with bright pink and cyan striping, painted as small supporting fins rather than long limbs; body 2: The rear body section is a pale continuation behind the torso, slightly lighter and cleaner to separate the midsection from the tail; tail: The tail is a long tapering fin-like extension with pink-magenta accents and cool blue highlights as it narrows away from the body; top gills: The top gills are a small pair of frilled lobes above the head, coloured in pink and violet with a soft translucent look; left gills: The left gills are three outward fronds along the head's left side, pale blue with pink and lavender striping; right gills: The right gills are three outward fronds along the head's right side, matching the left and keeping the axolotl's signature silhouette."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b189f38895c99b237ac6e2e5b394a8a5278721d67f2a263dad7eddd82d2f3c8a",
+    "suggested_materials": [
+      "amphibian skin"
+    ],
+    "generated": {
+      "family": "a4d1af5678d290dd9740c18ac9340239288fc545c1303b06f291c5569d5febd5",
+      "materials": "a1d3bbfba939aa57a5e3a1773bac4580775b37f005de6036df602dc3ae54897a",
+      "identity": "5c9a2e46353f87bbb0f56e9dcd05acd1b0806856667790a8c1618db5ac26571f",
+      "art_direction": "847af1eb0f94ba7a88ce161a103b624c39098aedfacd50d4f6aaff6a7aa02082",
+      "preserve": "7b14ce32637a036f7fb94b60df898249c77ed96fdf0512ccfcf8605061718f2a",
+      "avoid": "e60621f2973fd4f292f96ee0f5477edba6e94d8044fbe1f1c005a0afeb23db6f",
+      "faces": "0db714b4d1dd8f101ec53436cf46d90c94ae062f8bda509d2ff5769c20bed5c8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

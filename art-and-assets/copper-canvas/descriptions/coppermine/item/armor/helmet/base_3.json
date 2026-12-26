@@ -1,0 +1,64 @@
+{
+  "asset": "coppermine:item/armor/helmet/base_3",
+  "name": "Base 3",
+  "family": "items.wearables",
+  "materials": [
+    "forged_iron",
+    "copper"
+  ],
+  "identity": "A front-facing armor helmet base with a rounded open visor ring, a narrow brow, and a darker lower rim wrapping around the face opening. The second texture is the matching metal overlay that only covers the helmet's raised hardware and highlights, leaving the same helmet silhouette intact.",
+  "art_direction": {
+    "composition": "Use a compact, circular helmet profile with a strong dark outer shell and a brighter metal accent layer placed on the brow, crown, and lower edge. Keep the central face opening clear and readable, with the overlay aligned to the same helmet geometry rather than becoming a separate object.",
+    "palette": "Deep teal-black body tones with muted iron shadows, small warm copper accents, and pale silvery highlights on the metal overlay. Keep the look subdued and mechanical, with a few brighter notes around the most worn edges.",
+    "details": "Paint the shell as chunky faceted plates with tight seam lines, darker shading under the brow, and a slightly heavier lower band to suggest protective thickness. The metal layer should read as clean bright fittings and trim, with crisp pale shapes that sit on top of the base texture and do not fill the open face hole.",
+    "character": "Sturdy, utilitarian, and a little worn, like frontier gear built for hard work rather than ceremony. The silhouette should feel compact and practical, with just enough polished metal to imply quality craftsmanship.",
+    "surface_language": "Keep the body matte and slightly rough, while the overlay reads smoother and more reflective, with small bright worn spots on the most exposed ridges.",
+    "shape_emphasis": "Preserve the helmet's rounded top, side cheeks, and open front as the main recognisable forms; do not add horns, flares, or extra vents."
+  },
+  "preserve": [
+    "Front-facing helmet base with a clear open face area.",
+    "Rounded top and enclosing side shape that reads as a wearable helmet.",
+    "Separate metal overlay texture that matches the same helmet layout and only decorates the existing form.",
+    "Compact silhouette and the original placement of the bright overlay shapes."
+  ],
+  "avoid": [
+    "Do not add new openings, rivets, straps, or decorative parts not shown by the sprite.",
+    "Do not turn the overlay into a full solid helmet or change the hole/negative space layout.",
+    "Do not use cloth, leather padding, or organic ornamentation."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/base_3": {
+      "part": "The full helmet shell and its open face area, including the rounded crown, cheek curve, and darker lower rim.",
+      "direction": "Front view of the wearable helmet body, with the opening and dark rim placed exactly as the sprite lays them out; paint the shell as a faceted dark metal form with a few warmer worn accents."
+    },
+    "coppermine:item/armor/helmet/base_3_metal": {
+      "part": "The raised metal trim and highlight pieces that sit on the helmet's brow, upper crown, and lower edge.",
+      "direction": "Front view of the metal fitting layer only, shown as bright pale hardware shapes that follow the helmet's existing outline and accent the same regions without filling the opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact in-world material of the dark shell is ambiguous from the sprite, so it should be treated as a dark metal-like armor body rather than wood or cloth."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "badf1cf2420c704bae6c7aca4e276a392d6f485355eb6cd377288758ca935252",
+    "suggested_materials": [
+      "dark_iron"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "117e975a02b3e0d512cd623017667790f2f65f7f1055d1ff62cf6c0a5a24356b",
+      "identity": "9cbdc059948ec24612b63228fb14900fbe596837b62f3978ee0658380e3c29db",
+      "art_direction": "cf449bd32754d7583e1c996ddcad9c97780a3441e50a6f83146d926a69b05dc1",
+      "preserve": "82d9a6c9164237f276ae4953eaf29e675b401529f4b566994b13d2f2fa5852a2",
+      "avoid": "751f898dff25646563c16044b916ad4f689c23e032e3e88527a4fb010305e26a",
+      "faces": "f5ae8629bbc76a37314f34297c0223ebe7f6a59ac9ae70581d7b3f518863fff8",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "c4f5cf495605ace86306af5fbfec420c60a71ed0ddd7c1af125133ce6daf330d"
+    }
+  }
+}

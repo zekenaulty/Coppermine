@@ -1,0 +1,62 @@
+{
+  "asset": "create:block/seat/side_black",
+  "name": "Side Black",
+  "family": "architecture.furnishing",
+  "materials": [
+    "stained_timber",
+    "leather",
+    "iron"
+  ],
+  "identity": "A black seat side panel for a Create-style chair or bench, shown as a low horizontal strip with a darker upper band and a lighter framed lower band. It reads as a padded or upholstered side face rather than a full object, with the visible element centered across the width of the sprite.",
+  "art_direction": {
+    "composition": "Keep the sprite as a compact side-facing upholstery panel with a dark top cushion, a slim shadowed divider, and a warmer lower base framed by small pale edge caps. Use strong horizontal blocks and crisp seams so the seat side remains readable at a glance.",
+    "palette": "Near-black charcoal and deep grey for the upper mass, muted brown-black for the middle band, and restrained tan-brown with pale grey end accents below. Finish with low-sheen, slightly worn surfaces and very limited highlight.",
+    "details": "The upper portion is a broad dark padded band, the middle is a narrow darker join, and the lower portion is a lighter brown strip with small pale square ends at left and right. Preserve the flat, centered, rectangular silhouette and the simple stepped layering with no extra fittings or openings.",
+    "character": "Sturdy, practical, and slightly worn, like a workshop seat side that has seen daily use. The look should feel hand-made and engineered, with a quiet utilitarian elegance.",
+    "surface_treatment": "Use subtle material shifts rather than patterning: soft leather-like matte on the dark upper band, then a cleaner stained-wood or framed lower band.",
+    "shading": "Keep shadows as two or three bold horizontal shapes only, with gentle contact darkening at the seams and corners."
+  },
+  "preserve": [
+    "Single side-panel texture with a flat rectangular silhouette.",
+    "Dark upper band spanning the full width.",
+    "Narrow darker mid-seam beneath the upper band.",
+    "Lighter lower band with pale end caps on both sides.",
+    "No openings, handles, or extra hardware beyond the shown layered form."
+  ],
+  "avoid": [
+    "Repeating motifs or decorative stitching across the whole face.",
+    "Perspective, bevelled depth illusion, or curved upholstery bulges.",
+    "Adding buttons, bolts, straps, or cutouts not present in the sprite."
+  ],
+  "faces": {
+    "create:block/seat/side_black": {
+      "part": "seat side panel",
+      "direction": "A horizontal banded side face with a dark charcoal upper section, a thin darker joint, and a warmer tan lower strip framed by small pale end blocks; no opening or visible mechanism."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact construction may be leather over timber or a painted seat side; keep the distinction subtle."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "382eb4bcf89ea5ce19744d766bee5d8732d6b8945c34e8dd96121637a8def3db",
+    "suggested_materials": [
+      "upholstery cloth"
+    ],
+    "generated": {
+      "family": "17837a35074f38e88a6859f21b9b105f5018f21b9c7dc14030f62dc2ee160480",
+      "materials": "3a567b72303a226c50cfc6cabebe3eac3e9374ce1adeae7673051f068519c2ba",
+      "identity": "c15c04b21a6ea33d9a3aaa81e74b070f7e5978fb7ce375e3e2c4475591687683",
+      "art_direction": "1f943e9385bc934b399fad3489fb55adeeb540b0a7a10ad210142d5c5d19c311",
+      "preserve": "9777afca8308127eb677f1d0810dd7d0d3fffc0bd9211e1717269c37558b978e",
+      "avoid": "ebfacb0dfbf7af934cce6ed9e199f7b3f468cb2e0043ef1d2348e78d6b8a76f3",
+      "faces": "986dd8a70cf2482f987f143ff4e4e001f45372c75c31bf27c15be371626a26fe",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e297567861fc52757c90b33e9722b9634510195378579b51a9d096f60500dfa9"
+    }
+  }
+}

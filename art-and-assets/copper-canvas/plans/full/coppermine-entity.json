@@ -1,0 +1,86 @@
+{
+ "about": "Entity textures of coppermine in the #504 entity phase so far (entity/villager/, entity/zombie_villager/, entity/wandering_trader, entity/cow/, entity/pig/, entity/sheep/, entity/chicken, entity/zombie/, entity/skeleton/, entity/creeper/creeper, entity/spider/, entity/spider_eyes, entity/chest/, entity/signs/, entity/bed/, entity/bell/, entity/shulker/shulker, entity/decorated_pot/, entity/conduit/, entity/banner_base, entity/horse/, entity/wolf/, entity/llama/, entity/cat/, entity/rabbit/, entity/panda/, entity/parrot/, entity/bee/, entity/axolotl/, entity/fox/, entity/frog/, entity/tadpole/, entity/turtle/, entity/goat/, entity/camel/, entity/sniffer/, entity/armadillo, entity/bear/, entity/allay/, entity/dolphin, entity/squid/, entity/fish/, entity/bat, entity/strider/, entity/illager/, entity/witch, entity/enderman/, entity/slime/, entity/ghast/, entity/blaze, entity/guardian, entity/guardian_elder, entity/phantom, entity/phantom_eyes, entity/silverfish, entity/endermite, entity/piglin/, entity/hoglin/, entity/breeze/, entity/warden/, entity/snow_golem, entity/iron_golem/iron_golem_crackiness, entity/enderdragon/, entity/wither/, entity/end_crystal/), written by scripts/art/catalog.py --entities. Each is painted from its description with the face legend of the game model that draws it (entity_uv.py).",
+ "jobs": [
+  {
+   "object": "coppermine:entity/chest/storage/copper"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/copper_tin"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/copper_zinc"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/diamond"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/gold"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/gold_rose_gold"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/gold_steel"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/iron"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/iron_brass"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/iron_bronze"
+  },
+  {
+   "object": "coppermine:entity/chest/storage/netherite"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/crusher"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/line_fitter"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/miller"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/ore_dresser"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/presswright"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/sawyer"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/smelter"
+  },
+  {
+   "object": "coppermine:entity/villager/profession/washer"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/crusher"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/line_fitter"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/miller"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/ore_dresser"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/presswright"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/sawyer"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/smelter"
+  },
+  {
+   "object": "coppermine:entity/zombie_villager/profession/washer"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:block/iron_trapdoor",
+  "name": "Iron Trapdoor",
+  "family": "architecture.metal",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A flat iron trapdoor panel with four square cut-through windows arranged in a 2x2 grid. It reads as a square metal hatch with a thin outer frame and solid crossbars dividing the openings.",
+  "art_direction": {
+    "composition": "Keep the piece as a single square metal plate with a rigid framed border and four evenly spaced square openings. Emphasise the cross-shaped structure between the openings and the slightly heavier corners and edges.",
+    "palette": "Cool rolled grey iron with pale alloy highlights, darker seams in the frame, and soft silvery wear on exposed edges. The openings remain empty and dark, with no extra colour or glow.",
+    "details": "Paint the frame as a simple worked-metal border with crisp bevels and faint scratches, and give each opening a clean square void with hard inner edges. Let the central bars and corner surrounds carry the strongest ink lines so the lattice reads clearly at a glance.",
+    "character": "Practical, sturdy and lightly worn, like a utilitarian hatch from a clockwork workshop. The finish should feel precise and engineered rather than decorative.",
+    "surface_handling": "Use broad calm planes on the frame, with only small contact scuffs and edge shine to keep the silhouette legible.",
+    "openings": "Treat the four square holes as empty cut-outs, not glazed panels or sockets, and keep them identical in size and placement."
+  },
+  "preserve": [
+    "Square metal trapdoor silhouette.",
+    "Thin outer frame around four evenly spaced square openings.",
+    "The openings stay cut through and visible on the full sprite.",
+    "No added hinges, handles, latches, or extra fittings."
+  ],
+  "avoid": [
+    "Turning the openings into solid insets or glass panes.",
+    "Adding straps, bolts, or ornament that would change the reading of the original hatch."
+  ],
+  "faces": {
+    "minecraft:block/iron_trapdoor": {
+      "part": "full trapdoor plate",
+      "direction": "A square iron grid with a thin border and four cut-through square windows arranged evenly in a 2x2 layout. The metal is light grey with subtle panel divisions and darker inner edges around each opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "df6498c7ff6c7bb4d66249ed2d49c6fb1a142be3865c53ba32dc5dd973842c9b",
+    "suggested_materials": [
+      "pale steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "cd288b88e9468380de138b46cc868f49b5c035f484c771c6a7046abf3c9fb3d4",
+      "art_direction": "d544c16e00aa09d1ca44015ccc845d5ac7073df7767bfbe19924b536e5469941",
+      "preserve": "96242f4a8933939dd8cb7761155bc63388006168a25ac7114159dddc1ecca368",
+      "avoid": "98adadfe95c4528fc7aa594d92b3cb1fcd8701e6f32da31e9fd924eccc789613",
+      "faces": "1bae95e09e7e2d772bf8858f3891d6ce0fc172c589adce52dce1c34d7c4f703d",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

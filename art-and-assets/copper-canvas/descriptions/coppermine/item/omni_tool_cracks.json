@@ -1,0 +1,58 @@
+{
+  "asset": "coppermine:item/omni_tool_cracks",
+  "name": "Omni Tool Cracks",
+  "family": "effects.overlay",
+  "materials": [
+    "forged_iron"
+  ],
+  "identity": "An overlay sprite of jagged crack damage for the omni tool, drawn as a few separated fracture clusters on a transparent field. The cracks run diagonally from upper left toward lower right and leave most of the canvas empty.",
+  "art_direction": {
+    "composition": "Sparse broken crack marks with three main dark clusters and thin stepped branches, centered slightly above the middle and spaced so the overlay reads as damage rather than a solid object. Keep the marks crisp and angular, with no fill outside the crack strokes.",
+    "palette": "Near-black graphite cracks with a few muted iron-grey highlights, set against full transparency.",
+    "details": "The sprite shows only the crack lines themselves, in blocky stepped segments with small offshoots and no frame, border or background. Preserve the alpha-heavy layout and the diagonal, irregular spacing of the fracture marks.",
+    "character": "Sharp, utilitarian damage markings that feel worn into metal by stress and impact. The look should be dry and mechanical, not smoky or magical.",
+    "line_quality": "Use tight, angular fracture strokes with slightly thicker nodes where cracks meet, and taper them to fine broken ends.",
+    "readability": "Keep the clusters clearly separated so the damage reads quickly over any underlying item texture."
+  },
+  "preserve": [
+    "Transparent background with only crack marks visible.",
+    "Three main crack clusters arranged diagonally from upper left to lower right.",
+    "Blocky, stepped fracture geometry and sparse offshoots.",
+    "No added object silhouette, frame, text, or surface fill."
+  ],
+  "avoid": [
+    "Any solid magenta or background color fill.",
+    "Smooth curves, glow, smoke, or decorative ornament.",
+    "Extra cracks beyond the observed sparse layout.",
+    "A full-outline item shape or any port/opening-like feature."
+  ],
+  "faces": {
+    "coppermine:item/omni_tool_cracks": {
+      "part": "The upper crack cluster and its short downward branch",
+      "direction": "upper-left region of the overlay sprite; paint as a broken fracture node with a small stepped tail"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c94c0e4810cea683e89f8d0acb2af501158b74ef3c9a5b39e5643150fbb65386",
+    "suggested_materials": [
+      "graphite"
+    ],
+    "generated": {
+      "family": "cdf8029dbf584b6200a824c8edf254fcf0668eb1da350fb4df05a9d22d11487d",
+      "materials": "2dd9c795d65e460a202a8f58d60957f0708873dcd517ee8baac110e85fc2bfe5",
+      "identity": "8b7c64c9b8854073b6a732ca88925e8364c0e24f565bb922b79e1d9af0f5aad0",
+      "art_direction": "6c42212a7e58d4fa88983945126d9c7fe885ae3f6fd15bba515db864dfe29a52",
+      "preserve": "25d58e1e7627871c9e8c04ec05d8990885e456ed1c1d54de70f1b0e2d5754ef9",
+      "avoid": "a9ce583fbd0f6b149380d6f8a8000737784aa17eca7cd93ff398c0b0243e9a4a",
+      "faces": "7c07a633097e297baccf59524e0a50c8ebd5837bdc7da395f6c184a779006875",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

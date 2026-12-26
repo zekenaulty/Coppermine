@@ -1,0 +1,56 @@
+{
+  "asset": "coppermine:item/armor/helmet/damper_2",
+  "name": "Damper 2",
+  "family": "items.wearables",
+  "materials": [
+    "gold"
+  ],
+  "identity": "A small helmet icon for the Damper 2 armor piece, shown as a mostly empty transparent sprite with a tiny pale yellow rectangular part near the lower-right quadrant. The silhouette relies on that single offset fragment and the rest of the texture is clear.",
+  "art_direction": {
+    "composition": "Keep the sprite nearly all transparent, with one compact, upright rectangular plate placed slightly right of center and low in the frame. Let it read as a minimal helmet component rather than a full object illustration.",
+    "palette": "Mostly empty transparency with one soft buttery pale-yellow accent, lightly warmed and clean against the void.",
+    "details": "Paint the visible piece as a small flat metal insert with crisp edges and a simple, even fill. No extra seams, markings, or fittings should be added beyond the lone rectangle already present.",
+    "character": "Sparse, utilitarian, and schematic, like a single retained armor module or calibration tile.",
+    "opacity": "Preserve the large transparent field; the object should feel intentionally minimal rather than unfinished.",
+    "placement": "Keep the visible part anchored in the lower-right area with the same tiny scale and upright orientation."
+  },
+  "preserve": [
+    "One tiny rectangular visible element near the lower-right area.",
+    "Large transparent negative space across the rest of the sprite.",
+    "No additional parts, openings, or decorative markings."
+  ],
+  "avoid": [
+    "Filling the canvas with a full helmet shape.",
+    "Adding straps, vents, lenses, or ornament.",
+    "Changing the element into a centered emblem or broad panel."
+  ],
+  "faces": {
+    "coppermine:item/armor/helmet/damper_2": {
+      "part": "front",
+      "direction": "The only visible helmet fragment, a small upright rectangular plate in the lower-right quadrant."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d161eac366506956cc4496237210bb928d642ecab7552ee179a4dab69ef4c250",
+    "suggested_materials": [
+      "pale brass"
+    ],
+    "generated": {
+      "family": "103f7b3004ce74de2560201db235fcfa4ff148c297e21cc9bf2ace145c284740",
+      "materials": "ffa94ea444e5ac43a3b31aa2c17b81a8dc115dda4ca18f7748bfe7533b2079fd",
+      "identity": "b4aca57d1c872eeb95755b68365a32036cb0a38bc1ab860bbb8edac98f6dfefc",
+      "art_direction": "831bbe270313ef55d37948c49d5185b735dddc4fd2a24d71ec1e3cd6b7dab929",
+      "preserve": "b67a4e2f454e7c0ce50bcfb0dae9ff3955735d636045ed2785907c92a958030f",
+      "avoid": "b9ac8ca9bbdfd2a908f4a5a075a30543ba937812744006ea6b68af85e390e166",
+      "faces": "5532b5dbe7c2694d88da1c889dc351b617b1ca3faa4ca71df6805fd2c68d8958",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

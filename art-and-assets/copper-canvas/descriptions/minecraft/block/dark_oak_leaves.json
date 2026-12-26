@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/dark_oak_leaves",
+  "name": "Dark Oak Leaves",
+  "family": "flora.leaves",
+  "materials": [
+    "foliage"
+  ],
+  "identity": "A leafy foliage block for dark oak leaves, meant to read as a dense canopy cube from any angle. It is a single 16×16 cutout sprite used on all six faces, with irregular leaf mass and gaps so the block feels airy rather than solid.",
+  "art_direction": {
+    "composition": "Build the texture as overlapping leaf clusters in a loose mosaic, with dark voids threading between rounded leaf shapes. Keep the silhouette fully filled within the square, but let the interior break into small clustered patches and negative space.",
+    "palette": "Deep woodland greens, shadowed olive, and a few muted grey-green highlights, staying natural and slightly cool. Use soft contrast so the leaves remain legible without becoming noisy.",
+    "details": "Paint simple leaf forms with layered edges, small angular overlaps, and sparse dark gaps between clusters. The sprite should suggest dense foliage while still reading clearly as a transparent leaf block, with no trunk, branches, flowers, or obvious repeating motif.",
+    "character": "Quiet, shaded canopy foliage with a slightly heavy, mature oak feel. It should look thick and natural, with restrained contrast and a handmade painted surface.",
+    "alpha": "Leave the background transparent wherever the leaf mass does not reach, preserving the cutout nature of the sprite.",
+    "readability": "Keep the leaf clusters distinct at small scale, with enough contrast between mass and holes to recognise the block instantly."
+  },
+  "preserve": [
+    "Single leaf-block sprite used on all faces.",
+    "Dense foliage silhouette with irregular transparent gaps.",
+    "No stems, trunks, branches, or decorative markings."
+  ],
+  "avoid": [
+    "Any visible fruit, flowers, or autumn coloration.",
+    "A flat solid square with no internal holes.",
+    "Branch-like structures or wood grain."
+  ],
+  "faces": {
+    "minecraft:block/dark_oak_leaves": {
+      "part": "shared leaf block sprite",
+      "direction": "A full square field of overlapping leaf clusters fills the atlas tile for every face, with irregular transparent holes and soft stepped edges that make the canopy feel layered rather than solid."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d61241fb5e229c631d253abf541427af9123f515096e741dcc7f855cb1d85fba",
+    "suggested_materials": [
+      "dark foliage"
+    ],
+    "generated": {
+      "family": "ed49d1394511895c8dbce720082c3183dcbde63ee6d1827c24ba986053d3e641",
+      "materials": "3076deba36708a4efa1601fe6b49466921b336d40ebcf2218c8b864a354719a3",
+      "identity": "a192bf323aa12425e0fd8a596b73bc31962f35c7d24dc601152f2681e5265de5",
+      "art_direction": "c6587213cb9ca65b8aea185f43ba11fde14915dcfca0cb619fcc6a1dbff85b09",
+      "preserve": "6c301cd61924e9e542c64e9b88b3f20381876956ed8c20a52f1c9ea1d9194199",
+      "avoid": "55898d163ae7a0e65f86520bf586ee00a06b239cd57ec7a632351fb4bab344db",
+      "faces": "338878dcdddf7bdd8171b751688675cea363ffa47c882a186217f016f1e582a4",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

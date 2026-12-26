@@ -1,0 +1,63 @@
+{
+  "asset": "create:block/crafter_thingies",
+  "name": "Crafter Thingies",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "andesite_alloy",
+    "iron",
+    "copper"
+  ],
+  "identity": "A compact Create-style crafter module with a square valve lid on the upper left, two small opening panels across the top, a dark belt section down the left side, and slim arrow indicators on the right. The silhouette is boxy and mechanical, with the openings and directional markers kept exactly where the game reads them.",
+  "art_direction": {
+    "composition": "Paint it as a tight industrial assembly of three top modules over a darker machine body, with the lid and openings reading as separate flat plates. Keep the left belt strip vertical and the right-side arrows as tiny precise glyphs, all aligned to the atlas rectangles.",
+    "palette": "Warm brass, pale alloy grey, and deep charcoal iron against a muted copper-brown machine body, with small bright edge catches and restrained oil-dark shadows. The openings can read as darker voids with a slightly cooler cast so they separate cleanly from the surrounding plates.",
+    "details": "The upper left region is a brass-toned lid plate with a neat square profile and a darker corner seam. The top middle and top right regions are the two opening faces, each a flat dark aperture plate with crisp mechanical framing, while the left strip is a dark animated belt run and the rightmost narrow strips are tiny arrow markers with hard-edged contrast.",
+    "character": "Stoic and precision-built, like a workshop machine that has been handled often but kept clean. The finish should feel engineered and dependable rather than ornate, with simple color blocks and fine worn edges.",
+    "surface_handling": "Use heavy local ink at overlaps, then break it into fine strokes within each metal tone so the parts feel fabricated rather than painted as one slab.",
+    "readability": "Keep the three top regions visually distinct at a glance: lid, opening, opening, with the belt strip clearly darker and more textured than the rest."
+  },
+  "preserve": [
+    "Square valve lid on the upper left.",
+    "Two separate opening faces across the top center and top right.",
+    "Vertical belt section on the left side.",
+    "Slim arrow markers on the right side.",
+    "Flat, orthographic sprite layout with no added parts or openings."
+  ],
+  "avoid": [
+    "Do not add handles, bolts, pipes, windows, or extra vents.",
+    "Do not merge the openings into one continuous slot.",
+    "Do not change the positions of the belt strip or arrow markers."
+  ],
+  "faces": {
+    "create:block/crafter_thingies": {
+      "part": "up, west",
+      "direction": "valve lid on the upper left"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact function of the belt strip is unclear; treat it as a dark moving band rather than a readable exposed mechanism."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "aa89fffc9bda16d7501b8284d96e46448d0b2d7806e9a0f454d9a964c5fc711b",
+    "suggested_materials": [
+      "dark rubber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "07e82ca617e0876c5da0c9326ff2d16d46836352ce6af2496d90cb8acb20ee65",
+      "identity": "3a55a3d9c259c5b66643fc2a0545290bd3aecba8fdd9fb57c00dbe1c81f478fa",
+      "art_direction": "a5cf4e717fffcab3c4d615be983065efb92a11da6605ca449f15547fbcac5b4a",
+      "preserve": "a5c5a1d7cf60171c45414009aa7429241f4eb5349147cb4b9aef7425bdea5ca5",
+      "avoid": "b1705c39bb34f36458d0e8002bcaf1b072f36ba33a29a24bd306cdf32a2ddf2c",
+      "faces": "02dfa2f2ccaaa4037d81230331cefbe42334b56689f5297952a3675200ea4fb0",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "bbf9fc3e73a4a42e187d45de752d7f87f345a98bc6eba28023f71c7ba4fec528"
+    }
+  }
+}

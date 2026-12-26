@@ -1,0 +1,60 @@
+{
+  "asset": "minecraft:entity/villager/profession/cartographer",
+  "name": "Cartographer",
+  "family": "creatures.folk",
+  "materials": [
+    "wool",
+    "leather"
+  ],
+  "identity": "A cartographer villager profession overlay: a small brimmed hat and a robe layer for the villager skin, with the head and body coverage laid out as a Minecraft character texture.",
+  "art_direction": {
+    "composition": "Keep the hat as a tiny compact cap perched on the head area, with the robe forming the long front garment and sleeve-side shapes on the body and arms. Preserve the sparse painted coverage and the empty magenta transparency around it.",
+    "palette": "Use a warm mapmaker palette of honeyed yellow, amber gold, soft tan and brown leather tones, with a few brighter light catches and darker umber folds. The overall read should be earthy, tidy and practical, not ornate.",
+    "details": "The hat should read as a small, simple professional cap with a bright warm crown and a slightly darker edge. The robe should feel like a modest work garment with vertical folds, a few stitched seams and broad brown shadow blocks, while the rest of the layer stays transparent.",
+    "character": "Quiet, scholarly and practical, like a careful field surveyor rather than a flashy mage or noble.",
+    "surface_treatment": "Paint the forms with crisp contours and compact shaded shapes, letting the cloth and leather feel hand-made and slightly worn.",
+    "silhouette": "Keep the hat tiny and the robe narrow and vertical so the profession is instantly readable on the villager model."
+  },
+  "preserve": [
+    "The texture is an alpha overlay for the villager profession skin, not a full body texture.",
+    "Only the hat and robe are painted; all other pixels remain transparent.",
+    "The hat stays on the head region and the robe stays on the body and arm regions in the standard villager skin layout."
+  ],
+  "avoid": [
+    "Adding extra accessories, tools, map straps or pouches not shown by the original overlay.",
+    "Turning the layer into a full outfit that paints the base body, legs or face.",
+    "Using motifs, emblems or text across the cloth."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/cartographer": {
+      "part": "hat piece",
+      "direction": "A small warm yellow-gold cap with a simple band and a tiny bright highlight, painted as a compact headpiece with no extra attachments. By part: hat: A small professional cap in warm gold and amber cloth tones, simple and tidy with just enough shading to show its rounded shape; robe: A modest brown robe layer with vertical folds and worn leather-like shadows, covering the torso and sleeve areas while leaving the rest empty.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact seam placement on the tiny hat is hard to resolve from the sparse sprite, so keep it minimal and compact."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "b1ff6756f34da55d6dac591c3ba0beb2688bf92a7760a948f2aba2c930bd63b2",
+    "suggested_materials": [
+      "linen"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "dc21cfc5113bbb9698a9f04aadbe44b1f1215a26932b2fa6f461050188dff4e2",
+      "identity": "cc0dbc1dd77480facca890040c9b65033cf716b2e05f3cad18b835db29222a92",
+      "art_direction": "1860197de25c1e347d09b8fc189ff857694cdb7201be9b2a804b11a079a099b7",
+      "preserve": "37e86d300e91f18d3eead2bbddd3cc09029c4834602ccf7b5a3b4a4f1b30946a",
+      "avoid": "6dfaaaa36c0f93c0cd0dc75d5c61313e1d0a9e79c6da3dc8ef1ca3d0d104ef97",
+      "faces": "63a3041f028179ab672dd72e030750ae17827e3492c99ea65e4c50e436d7fd71",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "da6bd6b4b593ba754acf5a4cf066c81d67493718eeef1373e9fdb597cd5b36cf"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "asset": "create:item/pulp",
+  "name": "Pulp",
+  "family": "items.materials",
+  "materials": [
+    "organic",
+    "paper"
+  ],
+  "identity": "A small irregular heap of pulp with layered fibrous lumps and soft torn edges, shown as a single inventory icon. It reads as a compact organic mass rather than a container or tool, with no cutaway or internal opening.",
+  "art_direction": {
+    "composition": "Build the sprite as stacked, loosely flattened mounds with uneven corners and a slightly broader base. Keep the silhouette compact and chunky, with the top broken into a few soft ridges and the lower edge settling into a shallow, wavy line.",
+    "palette": "Muted parchment beige, dusty tan and pale grey-brown, with a few darker olive-grey shadow notes and small creamy highlights. Keep the tones dry and fibrous, not glossy or wet.",
+    "details": "Use short broken strokes and soft layered shading to suggest mashed fibres and compressed scraps. Leave the form simple and readable, with only a few darker contact shadows between the lumps and no repeated pattern.",
+    "character": "Plain utilitarian material, slightly shabby and handmade, like processed paper fibre waiting to be used. It should feel light, dry and softly compressed.",
+    "edge_treatment": "Keep the outline uneven and torn-looking, but do not add separate strands that would make it read as hair, hay or leaves.",
+    "lighting": "Use even top-light with modest shadowing under overlaps, avoiding strong contrast or specular shine."
+  },
+  "preserve": [
+    "Single isolated pile of pulp centered in the 16x16 icon.",
+    "Irregular layered heap with a slightly wider lower mass and a broken top ridge.",
+    "No vessel, no handle, no opening, no tools or extra attachments."
+  ],
+  "avoid": [
+    "Wet sheen or glossy paste appearance.",
+    "Leafy, grassy or woven-cord read.",
+    "Any printed marks, labels, or background element."
+  ],
+  "faces": {
+    "create:item/pulp": {
+      "part": "inventory icon body",
+      "direction": "A compact layered heap of pale fibre mass with a few stacked lumps, darker shadow seams between them, and softened torn edges around the silhouette. The sprite is fully filled by the pulp itself, with no separate object or opening visible."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "5d8f26ebc25eede06d489a69074dd4147c0562703e8b41e0362f3442bd6839c2",
+    "suggested_materials": [
+      "pulp"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "c37fe68fd06e3a4586cf0697449612e264a9dc28129dfd04efd972354dfb51f0",
+      "identity": "edcdf210227afb128b8fe778782c9ba1d3fe8d3545c54995fad5a4e54c12a573",
+      "art_direction": "243011b3535cfc4deaeaa9a52668582ca3f7ff847eeae15e06354bf7fc35be3a",
+      "preserve": "98a08f57efc53f33187d418fd13cbf7ea9986a6e91491ade3d9921f3dc4c4650",
+      "avoid": "d591f52a4bd7d1f550079df3c78310761b96218f87d9fca5976106ffba77af22",
+      "faces": "17cd43024dcebf12859b32428e8f3e6a7fa7999ddba3c366c35d9afa6cef9e07",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

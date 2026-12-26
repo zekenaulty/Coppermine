@@ -1,0 +1,171 @@
+{
+  "about": "Interface pilot (#504, Dec 25; notes/interface.md). The inventory is painted as a plain oak board in a riveted copper frame, the pack's panel: every screen in INTERFACE_SCREENS is built from its board and frame on the game's exact layout, with the painted socket in each slot. One sheet holds the HUD icons and the socket, one band sheet the widgets. The pack derives the rest: half hearts, hunger and armour, the furnaces' flame and arrow, button and slider states, and the nine-slice borders. A furnace screen was painted first (Dec 25) and is no longer used: painted screens drift a few pixels from the game's layout.",
+  "style": "copper-canvas",
+  "jobs": [
+    {
+      "target": "minecraft:gui/container/inventory",
+      "kind": "screen",
+      "calibrate": 0.0,
+      "anchors": [
+        "minecraft:block/oak_planks",
+        "minecraft:block/copper_block"
+      ],
+      "brief": "the player's inventory screen. Copper & Canvas interface, made of the same painted materials as the pack's blocks so the screens and the world look like one game: a board of pale, finely grained oak planks held in a frame of riveted copper strip, warm orange copper with a little green patina in its joints. The pure black window, where the game shows the player, gets a slim copper bezel and stays pure black inside.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/container/slot",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.0,
+      "brief": "an empty item socket for the interface: a square dark walnut well, recessed, with a thin brass rim in shadow along its top and left and lit along its bottom and right; its floor is plain and even, because the game draws items over it.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/heart/container",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.0,
+      "brief": "the empty heart container of the health bar: a heart-shaped dark iron rim around a dark, hollow middle.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/heart/full",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.6,
+      "brief": "one full heart of the health bar: a glossy ruby-red glass heart with a small white highlight at its upper left, rimmed in dark red.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/food_empty",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.0,
+      "brief": "the empty hunger point: the dark, hollow outline of a roast drumstick.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/food_full",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.6,
+      "brief": "one full hunger point: a roast drumstick, golden-brown meat with a white bone end.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/armor_empty",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.0,
+      "brief": "the empty armour point: the dark, hollow outline of a chestplate.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/armor_full",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.6,
+      "brief": "one full armour point: a small polished iron chestplate with a copper trim.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/air",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.6,
+      "brief": "one air bubble of the breath bar: a clear, pale blue water bubble with a bright highlight.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/hotbar_selection",
+      "kind": "silhouette",
+      "sprite": true,
+      "sheet": "ui-icons-1",
+      "grid": "3x3",
+      "canvas": "1024x1024",
+      "calibrate": 0.0,
+      "brief": "the hotbar's selection frame: a bright polished brass and copper square frame with a rivet at each corner, open in the middle.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/widget/button",
+      "kind": "widget",
+      "sheet": "ui-widgets-1",
+      "grid": "1x5",
+      "canvas": "1536x1024",
+      "bands": true,
+      "calibrate": 0.0,
+      "brief": "a menu button: a long copper plate with a softly bevelled raised rim and a rivet at each end; its face is evenly brushed copper, mid-dark and calm, because the game writes the button's label on it in white. Copper & Canvas interface, made of the same painted materials as the pack's blocks so the screens and the world look like one game: a board of pale, finely grained oak planks held in a frame of riveted copper strip, warm orange copper with a little green patina in its joints; recessed sockets are dark walnut wells with a thin bright brass rim.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/widget/slider",
+      "kind": "widget",
+      "sheet": "ui-widgets-1",
+      "grid": "1x5",
+      "canvas": "1536x1024",
+      "bands": true,
+      "calibrate": 0.0,
+      "brief": "a slider track: a long recessed dark walnut groove framed in copper, plain inside, because the game writes a value label on it in white. Copper & Canvas interface, made of the same painted materials as the pack's blocks so the screens and the world look like one game: a board of pale, finely grained oak planks held in a frame of riveted copper strip, warm orange copper with a little green patina in its joints; recessed sockets are dark walnut wells with a thin bright brass rim.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/hotbar",
+      "kind": "widget",
+      "sheet": "ui-widgets-1",
+      "grid": "1x5",
+      "canvas": "1536x1024",
+      "bands": true,
+      "calibrate": 0.0,
+      "brief": "the hotbar: nine square dark walnut sockets side by side in one riveted copper frame; each socket is a plain, even well because items are drawn over it. Copper & Canvas interface, made of the same painted materials as the pack's blocks so the screens and the world look like one game: a board of pale, finely grained oak planks held in a frame of riveted copper strip, warm orange copper with a little green patina in its joints; recessed sockets are dark walnut wells with a thin bright brass rim.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/experience_bar_background",
+      "kind": "widget",
+      "sheet": "ui-widgets-1",
+      "grid": "1x5",
+      "canvas": "1536x1024",
+      "bands": true,
+      "calibrate": 0.0,
+      "brief": "the empty experience bar: a thin dark walnut groove in a copper rim, with small copper divisions where the original has them. Copper & Canvas interface, made of the same painted materials as the pack's blocks so the screens and the world look like one game: a board of pale, finely grained oak planks held in a frame of riveted copper strip, warm orange copper with a little green patina in its joints; recessed sockets are dark walnut wells with a thin bright brass rim.",
+      "tint": false
+    },
+    {
+      "target": "minecraft:gui/sprites/hud/experience_bar_progress",
+      "kind": "widget",
+      "sheet": "ui-widgets-1",
+      "grid": "1x5",
+      "canvas": "1536x1024",
+      "bands": true,
+      "calibrate": 0.0,
+      "brief": "the full experience bar: a thin glowing rod of bright green-and-lime glass with the same divisions, bright and even. Copper & Canvas interface, made of the same painted materials as the pack's blocks so the screens and the world look like one game: a board of pale, finely grained oak planks held in a frame of riveted copper strip, warm orange copper with a little green patina in its joints; recessed sockets are dark walnut wells with a thin bright brass rim.",
+      "tint": false
+    }
+  ]
+}

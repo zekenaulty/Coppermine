@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/omni/base_2_metal",
+  "name": "Base 2 Metal",
+  "family": "items.materials",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A small metal base component: two separate pale-grey bracket-like forms on a transparent background, each made of a short vertical stem with a diagonal arm and a tiny pale cap, both oriented in the same up-right direction.",
+  "art_direction": {
+    "composition": "Keep the two detached pieces exactly where they sit in the 16x16 sprite, with crisp pixel-angled edges and no extra hardware, text or background. Paint them as compact forged metal fittings with a little brightness on the upper faces and slightly darker side planes.",
+    "palette": "Pale grey metal with a cool iron body, faint warm highlights, and very light shading against transparency.",
+    "details": "Each piece should read as a tiny mechanical connector or bracket, with a short upright block, a slanted arm, and a brighter tip. Preserve the generous empty space around both forms and the simple, icon-like silhouette.",
+    "character": "Plain, utilitarian, and lightly worn, like a small workshop part from a clockwork system.",
+    "edge_treatment": "Use clean beveled edges and a couple of tiny worn corners, but keep the shape sharp and minimal.",
+    "shading": "Limit shading to one or two small shadow planes per piece so the sprite stays readable at inventory size."
+  },
+  "preserve": [
+    "Two separate metal pieces, not connected to each other.",
+    "Each piece's upright stem with a diagonal arm and pale cap.",
+    "The same upper-right tilt and approximate placement of both forms.",
+    "Transparent empty space everywhere else."
+  ],
+  "avoid": [
+    "Any extra bolts, holes, slots, or seams.",
+    "A full-frame object, shadow, border, or background color.",
+    "Turning the pieces into tools, weapons, or decorative emblems."
+  ],
+  "faces": {
+    "coppermine:item/omni/base_2_metal": {
+      "part": "the first small metal bracket at upper left",
+      "direction": "front-on icon view"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the original item represents a generic base part rather than a specific functional component."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "368083326e86891fc827302a33165fc7521ad638c88b7df0fc9ad6f50ab5b816",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "444734e9f0fd7a8a844a2099897ba24e382a64de7168f8e0bfd8274128fc9be5",
+      "art_direction": "d1c97e670398c984c07dd8ad0fea12a849482283feda8e0d34e423dd7b28de8b",
+      "preserve": "62251a3a67af1ef3bc8c1ceb0088d27fe44c48dfb591434f0bbe0d83eb15a18a",
+      "avoid": "4cb7566aa29ffb651995d18edbcc1c0bfd8c5441165a8fd58e7509f6c4c9ad0c",
+      "faces": "e2eafcdeac5a7191d757352d84c362e17bb96f1a9dd8dac8dce4b16962896a86",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a815e15b2891baa1351a987ae9c69a5e1b085937771416a86c038ee92259c7b2"
+    }
+  }
+}

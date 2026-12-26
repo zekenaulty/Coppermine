@@ -1,0 +1,59 @@
+{
+  "asset": "create:block/threshold_switch_back",
+  "name": "Threshold Switch Back",
+  "family": "machinery.create",
+  "materials": [
+    "brass",
+    "honey_oak",
+    "stained_timber"
+  ],
+  "identity": "The back face of a Create threshold switch, shown as a compact rectangular metal-and-wood panel with a broad upper plate, a darker lower band, and a centered square mount. It reads as a mechanical rear housing rather than a full block, with no openings or moving parts visible from this side.",
+  "art_direction": {
+    "composition": "Paint the sprite as a single front-on mechanical panel: a warm brass top section, a dark timber lower section, and a centered square fastening block bridging them. Keep the silhouette flat and blocky, with the lower edge and middle seam carrying the strongest contrast.",
+    "palette": "Golden brass, honeyed amber wood, and a deep brown base, with muted shadow shapes and a little darker warmth in recesses.",
+    "details": "Use broad brass planes with soft brushed variation and only a few crisp edge accents. The center should be a square wooden or timber fastening piece with a slightly darker inner square, suggesting the back mount without implying a hole.",
+    "character": "Sturdy, utilitarian, and a little refined, like a workshop part meant to be seen in motionless profile.",
+    "lighting": "Keep the lighting even and flat, with only small contact shadows under the central mount and along the main horizontal seam.",
+    "surface": "Let the brass feel polished but worn at the edges, while the darker lower section stays matte and solid."
+  },
+  "preserve": [
+    "Single 16x16 back-face sprite for the threshold switch.",
+    "Broad upper rectangular plate, darker lower band, and centered square mount.",
+    "No openings, handles, arrows, or extra fittings added.",
+    "Flat orthographic readability with the original silhouette and part placement."
+  ],
+  "avoid": [
+    "Do not turn the lower section into a framed cavity or grate.",
+    "Do not add wires, bolts, labels, or a visible hinge.",
+    "Do not introduce perspective, bevel-heavy depth, or decorative motifs."
+  ],
+  "faces": {
+    "create:block/threshold_switch_back": {
+      "part": "entire back plate with center mount",
+      "direction": "A warm brass upper panel fills most of the sprite, a darker brown lower band anchors the bottom, and a centered square mount sits across the seam as a small inset block. The surface is solid and opaque, with no opening or transparent part."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "14324e335f2017e1283158663cd7921dd09db75ba8ee69e3c68c9bc97d006f88",
+    "suggested_materials": [
+      "bronze"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "38a9f4b0e10f999b2ef34b70924c7520c97204ddb1759f2c5d115c41177b5c73",
+      "identity": "93bce78074766b393eedff97019bdd7ba1e0ea435393e35c256b3265a2f5739c",
+      "art_direction": "e92e815c6ffa4567cfb8ae7940f142f947f45f5896cb7d928bece0dddde12e08",
+      "preserve": "322cfa7551b8f54dfb1bd50f6fa806247d0203902d913690bdd9d7c0a01990a0",
+      "avoid": "b7104783410010e201ce8268e53021fcd54b77fbe5d20ee3beaf7b42ff97e87f",
+      "faces": "f7e977d80c8ed294c22809bc28818721bed464e1877afbceb2b0452178ff17c2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

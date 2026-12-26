@@ -1,0 +1,56 @@
+{
+  "asset": "create:block/standard_track_crossing",
+  "name": "Standard Track Crossing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A square rail crossing plate for a track intersection, centered and viewed straight-on as a flat top surface. It reads as a mechanical railway crossing with a framed border, inner square, and four corner fasteners.",
+  "art_direction": {
+    "composition": "A pale grey crossing slab with a nested square rail pattern, the border running close to the edge and the track channels crossing through the center. Four dark corner caps anchor the piece and give it a bolted, engineered presence.",
+    "palette": "Cool grey alloy and iron with slightly warmer grey shading, dark seam lines, and small brownish shadow notes in the corners.",
+    "details": "Keep the clean square silhouette, the inset inner square, and the crossing rail geometry exactly where they appear. Use crisp chamfered edges, subtle wear on the traffic surfaces, and stronger inked overlaps at the corners and along the rail seams.",
+    "character": "Sturdy, precise, and lightly worn from use, like a maintained machine part in a clockwork rail network.",
+    "surface": "Paint the main plane as smooth rolled metal with only mild plate variation, not stone or wood.",
+    "wear": "Reserve the brightest wear for the raised border and the most used crossing lines, leaving the center slightly quieter."
+  },
+  "preserve": [
+    "Square crossing plate with a centered cross-track layout.",
+    "Thin outer frame and nested inner frame remain visible.",
+    "Four small dark corner fittings stay at the corners.",
+    "Flat orthographic top-view readability with no added openings or moving parts."
+  ],
+  "avoid": [
+    "Do not add bolts, switches, arrows, or labels that are not already implied by the sprite.",
+    "Do not turn the crossing into a raised bridge, tunnel, or road sign.",
+    "Do not introduce perspective, scenery, or extra hardware beyond the observed frame and corner caps."
+  ],
+  "faces": {
+    "create:block/standard_track_crossing": {
+      "part": "crossing plate top",
+      "direction": "A square metal plate with a lighter outer border, a nested inner border, and the rail crossing laid as pale bands through the center, with darker corner caps anchoring each corner."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "126f39d3b4b4b26d2d9e5663853f8d0dccd016ad4bc425966012a66d5b1d012f",
+    "suggested_materials": [],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "f7f7c596788a6897b17feafd1abd98007a26765e57739f8948dbb4281a8d3580",
+      "identity": "dfd1ae3a8cdf70b6b91b2f71fd5efeb83b235e629fd8e60bd8fd200e1ce704c7",
+      "art_direction": "470c568367869c741e5a39a00f84b94308c305fa555aeb009d41f5bf4d942cb6",
+      "preserve": "da3ea1f26864e1f0161487d9d533e974d9b862cb525f4f1f979e839928e6e818",
+      "avoid": "26b3b86675077ad25bed403d7be4603a84247dcad764d65019968650de46c39e",
+      "faces": "34a4d330b17209862e9fa49071917e40ad140dfab21fa260884f7a8bcc7c0b66",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

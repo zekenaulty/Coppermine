@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:item/shotgun/barrel",
+  "name": "Barrel",
+  "family": "items.tools",
+  "materials": [
+    "iron",
+    "andesite_alloy"
+  ],
+  "identity": "A compact shotgun barrel component, shown as a single slim metal tube with a slightly thicker muzzle end and a short rear base/collar, angled up toward the right. It reads as one isolated weapon part with no stock, trigger, or other attachments.",
+  "art_direction": {
+    "composition": "Keep the barrel as a small diagonal metal cylinder in open space, with the muzzle at the upper-right end and a squared base at the lower-left. Preserve the simple silhouette and the tiny stepped change in thickness near the rear.",
+    "palette": "Cool graphite and pale grey metal with a few bright worn edges, lightly warmed by subtle steel-blue shading in the recesses.",
+    "details": "Paint the long tube as rolled iron with clean facet breaks and a crisp highlight along its upper edge, then shift to a slightly chunkier muzzle lip at the far end. Use a darker collar or breech cap near the rear, with tiny chips and contact wear but no extra fittings.",
+    "character": "A practical frontier-gun part, precise and utilitarian, with a hand-finished mechanical feel rather than ornate decoration.",
+    "lighting": "Keep the illumination even and flat, with only small local shadows where the collar meets the tube and at the stepped ends."
+  },
+  "preserve": [
+    "Single detached shotgun barrel only.",
+    "Diagonal up-right orientation.",
+    "Thin cylindrical body with a slightly thicker muzzle end.",
+    "Short rear base/collar with a small stepped transition.",
+    "No stock, no handle, no trigger assembly, no extra openings or attachments."
+  ],
+  "avoid": [
+    "Adding screws, sights, vents, or decorative engravings.",
+    "Making it look wooden, hollowed out, or like a full firearm.",
+    "Using broad gradients, perspective, or strong cast shadows."
+  ],
+  "faces": {
+    "coppermine:item/shotgun/barrel": {
+      "part": "the barrel tube and its ends",
+      "direction": "Game asset art for the Coppermine Minecraft mod's Copper & Canvas resource pack, one inventory sprite: front-on sprite of the full item silhouette",
+      "alone": true,
+      "individual": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ce418c173af4d771a99d18407c44e57dac49fb22c920a3ff013173cdd9305383",
+    "suggested_materials": [
+      "steel"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "532011347486758a892b74f17f00dddc2c4f1b1d62e70d1899d34f61bfa848d5",
+      "identity": "4570fa106008b66984d2b765aeed9517dd2eaadfef38118a051e1bdedaa55cd8",
+      "art_direction": "66f0eed26a0c2c51bb63c278267f17af34fd2c2d0b5551e759e58203e039280f",
+      "preserve": "129cc5080965b61cc60d561d4c433e81c6340dbf00726f77e9cd29f6200c55b5",
+      "avoid": "6c4450331546c459cb386d11fc723e6f30a4f2338b30923b0ce6afcdc887c99e",
+      "faces": "1fff6fda99c035a3e0ebcc857412bde802cd86fbd65157f85627f2860580dfa7",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

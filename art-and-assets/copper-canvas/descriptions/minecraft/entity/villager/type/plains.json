@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/villager/type/plains",
+  "name": "Plains",
+  "family": "creatures.folk",
+  "materials": [
+    "leather",
+    "skin",
+    "organic",
+    "wool"
+  ],
+  "identity": "A plains villager skin with the vanilla box layout, including headless body, both legs, folded arms, robe, and folded hands painted as a single character texture. The overlay layer for the villager outfit sits on top of the base skin and keeps the same figure layout.",
+  "art_direction": {
+    "composition": "Paint the villager as a compact upright figure in the unfolded skin layout, with the robe and folded arms dominating the midsection and the legs separated below. Keep the layer-over outfit pieces aligned to the underlying body parts and leave the uncovered areas plain.",
+    "palette": "Use muted plains-villager browns and taupes: deep umber shadows, warm walnut midtones, and slightly rosy brown highlights. Keep the palette earthy and quiet, with only small lighter accents on the raised folds.",
+    "details": "Give the robe soft angular folds and stitched-cloth weight, with darker creases under the crossed arms and around the waist. The arms should read as folded across the chest, the hands as a small clasped shape, and the legs as simple straight trousers with subtle shading.",
+    "character": "Plain, sturdy, and practical, with a modest village-cloth look rather than ornate clothing. The overall feel should be calm and work-worn, with gentle hand-painted volume and no decorative insignia.",
+    "surface_treatment": "Use broad shadow masses and a few fine broken contour strokes to suggest cloth folds and body form without busy patterning.",
+    "layer-over_outfit": "Paint only the robe and accessory layer elements here; the rest of the skin stays empty where the overlay does not cover it."
+  },
+  "preserve": [
+    "Keep the villager skin layout exactly as the model boxes require, with each part separated and readable.",
+    "Keep the folded arms and folded hands in their original positions and proportions.",
+    "Keep the robe covering the torso area as drawn, and do not add new openings, tools, or markings."
+  ],
+  "avoid": [
+    "Do not add a hat, face details, or profession symbols.",
+    "Do not turn the robe into armor, belts, or patterned fabric.",
+    "Do not invent extra seams, pockets, buttons, or hanging accessories not present in the sprite."
+  ],
+  "faces": {
+    "minecraft:entity/villager/type/plains": {
+      "part": "body",
+      "direction": "A dark brown torso and upper body block with quiet skin-toned shading in the exposed areas, mostly covered by the overlay clothing. The visible paint is plain and muted, with no special emblem or opening. By part: body: The torso and upper body beneath the robe layer, shown as a dark, plain villager body with muted brown shading; left leg + right leg: Both lower legs, painted as simple trousered forms in earthy browns with subtle cloth folds; folded arms: The crossed forearms, shown in warm skin tones with compact shading and a restrained, folded pose; robe: The main outer garment, a plain brown villager robe with broad cloth folds and soft worn shading; folded hands: The joined hands at the center, a small brown skin-toned shape tucked under the crossed arms."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The base skin is mostly hidden by the villager overlay layer, so only the visible parts of the layer can be described confidently."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "82a63cb2664fb90e17e99dc2e243b2bdf47347fd06011a9da176841a1506e479",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "7fb4a5bd9e0ad590a71019e0af55e71d2a1c4046b4861c498fc38a5d19a6e805",
+      "identity": "0570d39a4df153f9582a3489aa4e20afe5c08865b8fffdb6415b0415cba79a4f",
+      "art_direction": "eaa51127ab671d6f4b475386df90c48139d4f20859d686788523f8fe8d894959",
+      "preserve": "5a1abba8d8b74275c9440b245e25e71fa2fad7f0be28c0aac9b740484277a2ed",
+      "avoid": "30ca4aba238caed72c2131f11d9f722e0861409c9888b3554927ac1a16fef828",
+      "faces": "4fe252165af7d1a0c3110611430978a3df3d36ef3ef51e06a1337d2f2fd3f2c2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "e015e20e6c792c4958e971a0b86e45e7ed56242b3e0ab3dd9c476949d539e70d"
+    }
+  }
+}

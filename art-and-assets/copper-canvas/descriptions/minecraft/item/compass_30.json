@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:item/compass_30",
+  "name": "Compass 30",
+  "family": "items.goods",
+  "materials": [
+    "iron",
+    "andesite_alloy",
+    "redstone"
+  ],
+  "identity": "A small round handheld compass seen front-on as an inventory icon, with a dark circular body, a lighter metal rim, a pale lower-left highlight, and a red needle-like pointer near the center. The silhouette stays compact and disc-like with no lid, text, or extra attachments.",
+  "art_direction": {
+    "composition": "Paint it as a simple mechanical compass case with a dark face, cool metal edging, and a single red directional needle anchored at the center. Keep the form flat and centered, with the outer ring and inner dial separated by bold comic shadows rather than engraved detail.",
+    "palette": "Charcoal black, cool grey metal, pale silver highlight, and a sharp red needle accent. Use restrained contrast with a few bright edge catches and soft mid-grey planes.",
+    "details": "The face should read as a smooth instrument dial with a dark circular field, a slightly faceted rim, and a small central hub holding the needle. Keep the lower-left light patch and the right-side red pointer as the main visual cues for orientation and state.",
+    "character": "Tough, practical, and a little weathered, like a reliable survey tool built from workshop metal. The look should feel precise but handmade, with slight asymmetry in the highlights.",
+    "rendering": "Use clean orthographic pixel art with crisp contouring and compact shadow shapes; do not imply depth beyond the visible rim and dial layers.",
+    "surface": "Let the body feel matte and worn, while the rim and central hub catch a brighter metallic sheen."
+  },
+  "preserve": [
+    "Circular compass silhouette and centered layout.",
+    "Dark face with lighter metallic rim.",
+    "Small red needle/pointer near the center.",
+    "Pale highlight mass in the lower-left area.",
+    "No added text, marks, straps, or cover."
+  ],
+  "avoid": [
+    "Open lid or hinged parts.",
+    "Needle extending beyond the compact round body.",
+    "Extra buttons, ports, or decorative inscriptions.",
+    "Transparent glass face or visible map beneath."
+  ],
+  "faces": {
+    "minecraft:item/compass_30": {
+      "part": "entire compass icon",
+      "direction": "A compact round instrument body with a dark inner dial, a cool grey outer rim, a pale lower-left highlight, and a short red needle angled near center. The sprite shows no opening or glass pane, only the flat face of the tool with its central hub and metallic edging."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "63aeae50cc572f5804ca64ee897a33fbd662b98b95131f528ab0df8c326cd7ec",
+    "suggested_materials": [
+      "darkened steel"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "edb85dfb6d1dd9f66970dfaf0475aefaf6613fd24317b4d7eb8a7d05f52dd49a",
+      "identity": "46c8a9415bff1c122b18ec1e2877107a8543e4bd733810aab3fe0e336c9fd314",
+      "art_direction": "d6a6f12f5860a242cca03f569abb006532cbce42aafa71e7d5f032f08f3fdc74",
+      "preserve": "857444ef7fae8fce07de03e223ecb8c5a4c76e21e13b8a7f108026844b6b54e2",
+      "avoid": "905602954422f7ffc2a824575567cde7f71541d68b2080a4c9a3f01da6da337c",
+      "faces": "6613be2fdb902bda6aaf1998e31c2b7e7a80f86316564822debb4e973274f788",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "about": "Test 6 review: these cats' head sides (and some head tops) carry ear shapes; a cat's ears are their own small boxes on top of its head, so the sides should be plain fur.",
+  "words": "In each cat's head top, head right and head left cells, paint the top and sides of that cat's head as plain fur that continues the colours, markings and lighting of its own front cell, with no ear, ear tip, inner-ear pink, eye or second face on them: each cat's ears are separate small boxes standing on top of its head. Keep every cat's own coat.",
+  "pieces": [
+    {
+      "target": "minecraft:entity/cat/ocelot",
+      "label": "ocelot",
+      "faces": [
+        "head top",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/cat/red",
+      "label": "red",
+      "faces": [
+        "head top",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/cat/tabby",
+      "label": "tabby",
+      "faces": [
+        "head top",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/cat/british_shorthair",
+      "label": "british shorthair",
+      "faces": [
+        "head top",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/cat/siamese",
+      "label": "siamese",
+      "faces": [
+        "head top",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    },
+    {
+      "target": "minecraft:entity/cat/black",
+      "label": "black",
+      "faces": [
+        "head top",
+        "head right",
+        "head left"
+      ],
+      "show": [
+        "head top",
+        "head right",
+        "head front",
+        "head left"
+      ]
+    }
+  ]
+}

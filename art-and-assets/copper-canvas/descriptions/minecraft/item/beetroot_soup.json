@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/beetroot_soup",
+  "name": "Beetroot Soup",
+  "family": "items.food",
+  "materials": [
+    "organic",
+    "fired_clay"
+  ],
+  "identity": "A small brown bowl filled nearly to the rim with dark red beetroot soup, shown as a single inventory icon with the bowl centered and the soup surface visible from above.",
+  "art_direction": {
+    "composition": "Keep the round, low bowl silhouette and the visible red soup fill with its slightly raised surface. The bowl should read as a simple handmade vessel supporting the liquid, with no extra handles or garnish.",
+    "palette": "Deep beet reds and maroon in the soup, with a warm earthy brown bowl and muted darker shadowing under the rim. Let the food feel hearty and rustic rather than glossy.",
+    "details": "Paint the soup as a broad red mass with a darker central band and a few subtle tonal shifts, while the bowl is a compact brown shape with a thicker lip. Keep the icon compact and readable, with the top opening clearly visible and the lower body tapering into a shallow base.",
+    "character": "Cozy, earthy, and homemade, like a simple frontier meal in a clockwork world.",
+    "surface": "Use soft painterly variation in the soup so it feels thick and freshly served, not flat or neon.",
+    "vessel": "Shape the bowl with simple ceramic-like planes and a slightly uneven handmade feel."
+  },
+  "preserve": [
+    "One small bowl filled with soup.",
+    "Visible open top with the soup surface inside the rim.",
+    "Compact centered silhouette that reads immediately as a food item."
+  ],
+  "avoid": [
+    "Adding a spoon, steam, herbs, or garnish.",
+    "Changing the bowl into a cup, pot, or covered container.",
+    "Introducing handles, labels, or decorative patterns."
+  ],
+  "faces": {
+    "minecraft:item/beetroot_soup": {
+      "part": "inventory icon",
+      "direction": "A centered brown bowl seen in icon form, with a wide open top and dark red soup filling most of the interior; the bowl body is short and rounded with a slightly thicker rim and no extra fittings."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6d40d527066138f5a045163d72dcde43635e4c3f55b3fef1897384f1f2ea5bb7",
+    "suggested_materials": [
+      "ceramic"
+    ],
+    "generated": {
+      "family": "eb328c80b2b4dc64099bf4dd055eb8b728ef6b2b590117e117bea7673a0a96d1",
+      "materials": "531910e8f27b2a56169d23db87cef9667a0e15dbb216e446152853c03e2e6205",
+      "identity": "37a747d69e36848068281ffcb8ce7d46e74325d70edf2316674e09b2e6e60a87",
+      "art_direction": "a196cdb485492942ad73cdbbcc358f7053d4fc699f80269116126530cda92889",
+      "preserve": "f1bcd7d8ae81caa9ae202c9cab56373cef402e532dc586155ffadb110731f180",
+      "avoid": "4796bf19e6cc3fcc4832b18916ea5a08a64631031a00998f11c9e6088f07efa4",
+      "faces": "e5d2f2dae14b801c136ede73103a358aa04090d6281f4c1a5e245e743f716a3c",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "asset": "create:block/glass_door_bottom",
+  "name": "Glass Door Bottom",
+  "family": "architecture.glass",
+  "materials": [
+    "glass",
+    "iron"
+  ],
+  "identity": "The lower half of a hinged glass door leaf, drawn as a tall transparent panel with a thin frame and a small handle-side detail near the lower edge. It must read as the bottom segment of a two-block door, with the central glass area and outer border kept in the same positions and proportions.",
+  "art_direction": {
+    "composition": "A flat, straight-on rectangular pane fills most of the sprite, with the frame hugging the perimeter and a small inset structural detail near one lower corner. Keep the lower-door silhouette clean and vertical, with the clear middle dominating and only a thin mechanical edge around it.",
+    "palette": "Pale cool glass with faint blue-green tint, backed by a muted grey metal frame and tiny worn highlights along the edges. Shadows stay light and local, with a slightly darker accent where the lower hardware meets the frame.",
+    "details": "The glass should be mostly clear with soft streaks and a few subtle edge reflections, while the frame is slim and rigid with crisp corners. Preserve the distinctive small lower-corner fitting and the slightly thicker border along the base.",
+    "character": "Clean, practical, and lightly industrial, like a workshop door made to feel precise and sturdy rather than ornate.",
+    "transparency": "Let the central pane feel see-through, with only faint color and streaking so the door still reads as glass at a glance.",
+    "hardware": "Keep the bottom-edge fitting small and restrained, using it only as a readable cue for the lower half of the door."
+  },
+  "preserve": [
+    "Two-block glass door lower-half identity.",
+    "Tall rectangular silhouette with a central transparent pane.",
+    "Thin outer frame and the small lower-corner fitting exactly where the original places them.",
+    "No new openings, hinges, or extra handles."
+  ],
+  "avoid": [
+    "Heavy opacity in the main pane.",
+    "Ornate muntins, extra bars, or added panels.",
+    "Any reshaping that would hide it as a door half."
+  ],
+  "faces": {
+    "create:block/glass_door_bottom": {
+      "part": "door lower half atlas",
+      "direction": "A single square atlas for the lower door segment, showing the transparent door pane with its slim surrounding frame and the small lower-corner hardware accent. The main field is mostly clear glass, while the border and fitting are opaque metal with a few bright worn edges; the sprite also includes the clipped notch-like step in the frame layout that helps the model read as a door segment."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact material mix of the frame is visually close to pale iron or alloy; treat it as a cool grey metal frame if matching the pack style."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e5d74d10bae99811083a71f0d049bfbd78c39456a5146b9bb99ebfa03ede9cba",
+    "suggested_materials": [
+      "pale alloy"
+    ],
+    "generated": {
+      "family": "cc20a6dcfbb432f6504c36539d8bfe6c7d03d23ca59cd7e1058c89ab0bcef9ae",
+      "materials": "55ac163551986816adfbf754cc65e983b241014c5789429bf40a58de3bf44809",
+      "identity": "d3f009c416ac5204fda240bc140a8fcd06ebba1056a9c882455ea5fa0ff25f93",
+      "art_direction": "c290122ea9e8fb08c0c94967f96067fb8a3fb441ce92d20db0c5675cde7d5cb8",
+      "preserve": "fb96328a93dceb0f768de01b0f020e8e1e5a4a24576e5220fe5518ae4ff1682c",
+      "avoid": "538a00cf042193b7787bbab65669dfa08b278b2ec1227c440460d5d9781e21ff",
+      "faces": "4c0183e41a0d7b970529b8cbddb8fe688d5d11291200a343ff7910342e81a5e9",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "38eb83d6562154ec438e185542fdbba5cfff28deb6361ce5604f3b09518ecf79"
+    }
+  }
+}

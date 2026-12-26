@@ -1,0 +1,73 @@
+{
+  "asset": "minecraft:block/potatoes",
+  "name": "Potatoes",
+  "family": "flora.plants",
+  "materials": [
+    "foliage",
+    "soil"
+  ],
+  "identity": "A tiny potato sprout viewed as a cut-out crop sprite, with a single central stem and progressively more side leaves from stage 0 to stage 3. It has no pot, soil patch, fruit, or ground base; only the plant silhouette grows fuller from one texture to the next.",
+  "art_direction": {
+    "composition": "Keep the plant centered in a narrow vertical silhouette, with one upright stem and sparse leaflets that thicken into a fuller seedling by the final stage. Preserve the empty surrounding space and the irregular, cut-out crop shape for all four growth stages.",
+    "palette": "Use fresh spring greens from yellow-green to deeper leaf green, with small muted brown hints only where the stem meets the base in later stages. Shadows should stay compact and dark, while highlights remain soft and bright on upper leaf edges.",
+    "details": "Paint each stage as a simple crop sprout with chunky voxel leaves, small angular leaf clusters, and a few darker shadow shapes tucked beneath overlaps. The progression should read clearly from a lone shoot to a denser young plant without adding flowers, tubers, or extra stems.",
+    "character": "Make it lively and organic, like a resilient kitchen-garden seedling drawn with crisp ink and gentle hand-painted color. It should feel modest, fresh, and slightly untidy rather than ornamental.",
+    "growth_progression": "Stage 0 is a lone thin sprout, stage 1 adds a small pair of leaves, stage 2 becomes a taller tuft with more branching, and stage 3 is the fullest young plant with several leaf clusters.",
+    "silhouette": "Keep the profile asymmetrical and natural, with leaves reaching out at different heights instead of forming a mirrored shape."
+  },
+  "preserve": [
+    "One centered crop plant per texture.",
+    "Transparent background around the plant.",
+    "The visual read of a potato crop at four growth stages.",
+    "No roots, tubers, pot, or soil mound in the sprite."
+  ],
+  "avoid": [
+    "Any visible potato bulbs or underground parts.",
+    "Decorative flowers, fruit, or vines.",
+    "A symmetrical icon-like plant shape.",
+    "Background color or framing elements."
+  ],
+  "faces": {
+    "minecraft:block/potatoes_stage0": {
+      "part": "young sprout",
+      "direction": "A single short green shoot rises from a tiny base, with only one or two small leaf pixels and lots of empty space around it."
+    },
+    "minecraft:block/potatoes_stage1": {
+      "part": "first leaves",
+      "direction": "The sprout is taller and slightly branched, with a few small side leaves forming a fragile upright seedling."
+    },
+    "minecraft:block/potatoes_stage2": {
+      "part": "developing plant",
+      "direction": "A thicker central stem carries several leaf clusters, reading as an established but still compact crop plant."
+    },
+    "minecraft:block/potatoes_stage3": {
+      "part": "full seedling",
+      "direction": "The sprite shows the fullest young potato plant, with multiple leafy offshoots spreading upward and outward while remaining cut-out and sparse."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact number of leaf clusters in each stage can vary as long as the growth reads clearly."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "bf80d4eb97c39db338a9870a548567ee8435383b8ee1d97571ee3a0303e674e6",
+    "suggested_materials": [
+      "sprout"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "1e862668a84b66901111f6c9b08adff193046368f651e3fc511ceb9e4274c7d7",
+      "identity": "505f6d6110e8d8e2d7d1de13229089fda95775d244b4657ccd37670ef2b5d0ef",
+      "art_direction": "7b9b9a62d40a8f0b4aa4284f7e3071d36aa3f394bcce08697e86d3de217a46dd",
+      "preserve": "492b68d4639dbb045c33fac9adbd595d8f77b7a84c8edbdf1f3fe2c8ebe9f2bf",
+      "avoid": "1222ca60a6353586dbc86d73ed95cdde649784a05cd197f72229b2357ce2d1f9",
+      "faces": "8a9bb8ea07c65f66fac0635979a13eac7a99ae47bd921d1f7823eb4939dad611",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "a380359391cce56b505dc10d1d7aac2a2975d02b591e4188516fa49df15aee8c"
+    }
+  }
+}

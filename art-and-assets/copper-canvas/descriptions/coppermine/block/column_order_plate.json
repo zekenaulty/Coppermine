@@ -1,0 +1,60 @@
+{
+  "asset": "coppermine:block/column_order_plate",
+  "name": "Column Order Plate",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "brass",
+    "andesite_alloy"
+  ],
+  "identity": "A square coppermine column order plate: a framed plaque with a dark field and a centered brass-like emblem, meant to read as a mounted machine component rather than a scene. Its silhouette is a simple flat square with a narrow border and no openings.",
+  "art_direction": {
+    "composition": "Paint it as a compact decorative control plate with a warm border, a dark enamelled face, and three pale vertical bars organized around a central glowing blocky mark. Keep the layout rigid and symmetrical enough to feel engineered, but let the brushwork suggest hand-finished metal.",
+    "palette": "Deep teal-green base, muted copper edging, pale grey-green structural bars, and small warm brass accents at the center and lower corners.",
+    "details": "The face should read as a machine order emblem: a dark inner field crossed by three tall vertical bands, with a small bright central block and two lower warm highlights offset left and right. Use crisp riveted edges and slight worn sheen only on the border and emblem shapes, with no extra text or openings.",
+    "character": "Sturdy, ceremonial, and clockwork-formal, like a numbered plate on a frontier machine that has been polished by use.",
+    "surface_handling": "Use flat graphic shadow shapes and fine broken contour strokes so the bars feel inset rather than printed on top.",
+    "wear": "Add only subtle edge wear and corner dulling; keep the center emblem clearer and brighter than the surrounding field."
+  },
+  "preserve": [
+    "Square single-tile plate format.",
+    "Dark central field with three vertical pale bars.",
+    "Small warm central block and two warm lower corner accents.",
+    "Narrow border around the full face.",
+    "No openings, sockets, hinges, or text."
+  ],
+  "avoid": [
+    "Do not turn it into a room, sign, or window.",
+    "Do not add gears, bolts, or extra icons beyond the observed plate geometry.",
+    "Do not introduce perspective or background."
+  ],
+  "faces": {
+    "coppermine:block/column_order_plate": {
+      "part": "order plate north",
+      "direction": "front face of the square plate; the full tile is one flat mounted plaque with its emblem arranged across the surface"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The exact symbolic meaning of the plate is unclear; treat it as a decorative order marker rather than literal machinery labeling."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "80272fd5185f108e5ec823c6806af916a06e35bbe8f2583ac7373b181ec0159c",
+    "suggested_materials": [],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "a9de1b16404433bbe687d01aa4c29a40773c872bffb6f628ac6c331301690c49",
+      "identity": "a441012298a6f67524de48e4cc8018e30fb2a916aa79f32d6912c3a0536add65",
+      "art_direction": "4f03af5cbb4c835cbaeadbe9f654f98dfd32b1f1e7a9722bc03a2454acbf9e7b",
+      "preserve": "6918724e0e90136040c9cbb914facc30a6e8a5383221a6663333b56c251a2b0d",
+      "avoid": "2cffacc3d232d8ed53e13ba174f6d8deddb34aa45a8de46e41ac5c9a1f8b803a",
+      "faces": "251668650315d572b4f9eb855905bf4fbfcd66afc60e2a05ecc33141404cdaef",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "91e8104e08c0eeaa42c94e51d128558edebf5154719f37c8bec53c7aaaf5aebb"
+    }
+  }
+}

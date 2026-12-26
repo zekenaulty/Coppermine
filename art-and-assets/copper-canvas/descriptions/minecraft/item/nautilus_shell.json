@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/nautilus_shell",
+  "name": "Nautilus Shell",
+  "family": "items.goods",
+  "materials": [
+    "organic",
+    "stone"
+  ],
+  "identity": "A small nautilus shell inventory icon, shown as a coiled spiral shell with a rounded opening and layered ridges. The spiral mass sits central with the aperture implied by the darker lower-left hollow and the shell’s outer edge wrapping around it.",
+  "art_direction": {
+    "composition": "Paint it as a compact curled shell with broad spiral bands, a pale outer rim, and darker recessed seams that step inward toward the center. Keep the silhouette tight and slightly irregular, with the opening reading as a shadowed notch rather than a cut-through hole.",
+    "palette": "Soft sea-washed beige, taupe, sand-brown and muted shell grey, with a few warm coral and russet accents in the ridges. Use deeper umber only in the recesses so the form stays readable at small size.",
+    "details": "Emphasize the layered whorls and the rough, shell-like striations that arc around the spiral. Add a few warm highlights on the raised ridges and keep the underside heavier and darker to anchor the opening.",
+    "character": "Weathered but elegant, like a found coastal relic with a hand-painted natural history look. It should feel organic, slightly pearled, and distinctly marine without becoming shiny or gemlike.",
+    "rendering": "Use confident contour lines and two or three grouped shadow shapes to model the spiral depth. Keep the center mass solid and readable, with only a modest suggestion of translucency or sheen."
+  },
+  "preserve": [
+    "A single curled nautilus shell shape.",
+    "The spiral shell silhouette with layered rings around a central core.",
+    "The darker lower-left opening/hollow and the thicker outer rim.",
+    "No added fittings, seams, or extra appendages."
+  ],
+  "avoid": [
+    "Do not turn it into a full snail or creature.",
+    "Do not add barnacles, pearls, text, or decorative patterns beyond natural shell banding.",
+    "Do not make the shell transparent or glassy."
+  ],
+  "faces": {
+    "minecraft:item/nautilus_shell": {
+      "part": "whole shell icon",
+      "direction": "A compact spiral shell with a pale outer band, darker inner whorls, and a shadowed lower-left opening. The sprite shows layered shell growth wrapping clockwise around a central mass, with warm coral notes tucked into a few ridge breaks and the rest kept matte and organic."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "099080b223f74c10f803ef5be3a6581d27ed073982ce822f9a7623de7882ad52",
+    "suggested_materials": [
+      "shell"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "1df95194c86296838e88537bb8aef0f7fc1f47b17133f0292466d5e7eb765a79",
+      "identity": "f4be50e3a66285d358c73bea299829a5357bd8d5023c10c747839afd153f1449",
+      "art_direction": "10dee9e95aa4d6ebc0869b4be445ea531932e5674499780a93f5022cbd4543c8",
+      "preserve": "fb0e17a57f25df60807779e297291da5984847657a6a9cec22fac241a007e1d6",
+      "avoid": "dac16b5cc299c032912e8c7cd581b0dcb97ca2c1f8ad3665e1d945444ca166f8",
+      "faces": "8a9639b0511f75ae8c93c7f30ca1ce0ceeb3ccb135e29b2555c42167ce5d6a9f",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

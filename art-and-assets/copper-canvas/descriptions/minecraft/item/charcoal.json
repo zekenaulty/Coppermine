@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/charcoal",
+  "name": "Charcoal",
+  "family": "items.materials",
+  "materials": [
+    "stone",
+    "organic"
+  ],
+  "identity": "A single lump of charcoal, chunky and irregular, with a roughly blocky silhouette and a small lower protrusion. It reads as a dark carbon piece rather than a polished gem or coal lump.",
+  "art_direction": {
+    "composition": "Paint it as one compact broken chunk with uneven facets and a squat, weighty profile. Keep the shape asymmetrical, with a broad upper mass and a slightly narrower base.",
+    "palette": "Very dark charcoal brown-black with a few muted umber-grey planes and soft midtone patches. Highlights should stay subdued, just enough to separate the facets from the shadow mass.",
+    "details": "Use coarse, matte surface planes with a few angular breaks and patchy lighter streaks to suggest burned wood. The sprite should feel dry, dense, and hand-sorted, with no sheen or crystalline sparkle.",
+    "character": "Plain, utilitarian fuel with a soot-dark, earthy look. It should feel like a spent, familiar material from a workshop or campfire.",
+    "shading": "Cluster the darker shadow into two or three bold masses and let the lighter facets sit sparsely across the top and sides.",
+    "silhouette": "Preserve the lumpy outline and the small bottom nub so it stays instantly recognisable as a single charcoal piece."
+  },
+  "preserve": [
+    "One isolated charcoal lump.",
+    "Overall dark, irregular blocky silhouette with a small lower protrusion.",
+    "No tools, bands, labels, or added hardware."
+  ],
+  "avoid": [
+    "Do not make it glossy, metallic, or crystalline.",
+    "Do not turn it into a coal seam, pile, or container of fuel.",
+    "Do not add flames, glow, or ember edges."
+  ],
+  "faces": {
+    "minecraft:item/charcoal": {
+      "part": "entire lump",
+      "direction": "A compact dark chunk with an uneven top ridge, broader middle mass, and a small nub below, painted with a few lighter broken planes amid the black-brown body."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "3fd6f086bb89de18fdf49c2d1b42c58fc3e59a3c47135f17325881eb92814270",
+    "suggested_materials": [
+      "charcoal"
+    ],
+    "generated": {
+      "family": "e88d53dd0f2c744db39f1e1f78b4f431256ef1acdae1b6a531a5ed8beca21e29",
+      "materials": "ea787d7b9a531aaa8d8d12e460f773bd3f60e0ee8d7a0e8d49a5d67f768c149e",
+      "identity": "816f2fabd73745986cb1db9f3666a492e384661194fcd8e176527df1e4a5ef04",
+      "art_direction": "063ea52dbb1f9fde2d2cf6eb318c7267909bf146c8ab2e216305999061a08cee",
+      "preserve": "9886714e39c581ff8bca661554930b7628f04982d2897500e805157805ae9733",
+      "avoid": "54f9bd559a46b62026d6c70b01b9815185e9847c318f3c11b87396b8d4860b5f",
+      "faces": "62dad4c547947fbd74b86cf6d5a0b17810b34e74f7864f2cb2a41856b9ee0546",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

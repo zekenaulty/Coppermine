@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:item/danger_pottery_sherd",
+  "name": "Danger Pottery Sherd",
+  "family": "items.goods",
+  "materials": [
+    "fired_clay"
+  ],
+  "identity": "A single broken pottery sherd, irregular and roughly triangular with a hooked lower edge and a notched upper shoulder. It reads as an item icon with one flat shard face and no holes or extra parts.",
+  "art_direction": {
+    "composition": "Paint it as a compact shard with chunky faceted breaks and slightly uneven thickness, keeping the silhouette jagged and the central mass offset toward the upper right. Let the form feel hand-broken and ancient rather than cleanly cut.",
+    "palette": "Muted terracotta browns with deeper umber shadows and a few warmer clay highlights, all kept close to the original earthy range. Use a soft magenta-friendly silhouette edge only as the transparent item background, not as part of the shard.",
+    "details": "The face should show simple pottery surface blocks with darker angular cracks and a few inset shadow shapes suggesting worn relief, but no readable symbol. Keep the surface matte and mineral, with the broken edges darker and heavier than the interior planes.",
+    "character": "Worn, archaeological, and slightly ominous, like a shard rescued from a dangerous ruin. It should feel solid and utilitarian, not decorative.",
+    "edge_treatment": "Emphasize chipped corners and stepped break lines with crisp ink contours and a couple of bold shadow wedges.",
+    "surface": "Use subtle tonal variation in the clay body so the shard feels fired and aged, not painted flat."
+  },
+  "preserve": [
+    "Single isolated shard item.",
+    "Irregular broken silhouette with a broad upper mass and a smaller lower extension.",
+    "No openings, sockets, handles, or attached fittings."
+  ],
+  "avoid": [
+    "Any repeating pottery pattern or glyph.",
+    "Smooth symmetrical ceramic shape.",
+    "Extra fragments separate from the main shard."
+  ],
+  "faces": {
+    "minecraft:item/danger_pottery_sherd": {
+      "part": "entire shard icon",
+      "direction": "A single broken pottery piece in mottled fired clay, with darker carved-looking blocks and angular shadow patches concentrated through the middle and lower right. The outline is jagged and asymmetrical, and the sprite shows no opening, fire, glass, or attached hardware."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "The original icon may be a little abstract, so the internal relief should stay suggestive rather than literal."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d8100b0b097a70a6b9c5f98058a3e08d9e06a9ea7c676b96b9a8f02acf0f0a3a",
+    "suggested_materials": [],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "f3f163973ee992972bdcbaca26f3e2b9fc2176e66498d13dbaba595bee65016b",
+      "identity": "ce7ee37c12ca07bf757e252edf56e67ff5944e63432e7503b6743d2b390a4d67",
+      "art_direction": "69ce62f1eba9ab49ab275affa1b30ac11ceb665de8ba23f40c7afc969ab3ae4e",
+      "preserve": "4f86ee55ab4bc935f111d02c5510be7f700a8fbf8ee79b4a4190f59fe58ec903",
+      "avoid": "48213d199588c3cd25ade5df14c5d8fee6ffe8eb6cebddf82bc59bd3c8dea4c7",
+      "faces": "70cfa50430082bfedc9c0f93a14497dbea630d18d3b7a5a7025a62c12b184f36",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "40ef821f1df73bfb86e6113f1e4ddbb975aba5290968663fb6786138c5f2fc58"
+    }
+  }
+}

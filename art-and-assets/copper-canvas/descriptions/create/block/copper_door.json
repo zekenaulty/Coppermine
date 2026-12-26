@@ -1,0 +1,85 @@
+{
+  "asset": "create:block/copper_door",
+  "name": "Copper Door",
+  "family": "architecture.doors",
+  "materials": [
+    "copper",
+    "glass",
+    "forged_iron"
+  ],
+  "identity": "A copper double door leaf with two vertical panels, a central seam, and a hinged frame for a two-block-tall opening. The lower and upper door textures keep the same left-right symmetry cues, while the side texture carries the bands and inset glazed windows that identify the openable leaf.",
+  "art_direction": {
+    "composition": "Paint it as a tall plated copper leaf built from stacked panels, with a slim framed window section in the upper half and a solid lower half. Keep the heavy border, hinge-side hardware cues, and the central vertical divide clear so the door reads instantly in every state.",
+    "palette": "Warm salmon copper with peach highlights, muted teal oxidation in seams, pale cool glass, and dark iron accents with a few bright worn edges.",
+    "details": "Use crisp panel joints, beveled borders, and bold shadow blocks to separate the upper glazed section from the lower solid boards. The item icon should read as a compact front view of the same copper door, with the center seam and inset window shape kept prominent.",
+    "character": "A refined frontier mechanism: sturdy, practical, and slightly ceremonial, with polished handling wear and restrained verdigris.",
+    "surface_treatment": "Let the copper panels feel hand-worked and slightly faceted, not mirror-smooth, with darker ink in overlaps and tiny bright edge wear on exposed rims.",
+    "glass_treatment": "Make the window panes pale and translucent with a few soft streaks, sitting cleanly inside the frame without extra ornament."
+  },
+  "preserve": [
+    "Two-block-tall hinged door leaf",
+    "Central vertical split between the two halves",
+    "Upper window openings in the side/open-state texture",
+    "Solid copper framing around the panels",
+    "Hinge and handle cues staying on the same side as drawn",
+    "No new holes, ports, or fittings"
+  ],
+  "avoid": [
+    "Adding grilles, handles, locks, or straps not shown by the sprite",
+    "Turning the window openings into solid panels",
+    "Changing the door into a single slab or a different silhouette"
+  ],
+  "faces": {
+    "create:block/copper_door_bottom": {
+      "part": "east, west",
+      "direction": "Lower solid leaf and its framed paneling, shown as a copper surface with the central vertical split and edge bands. Paint it as mostly solid plated copper with darker seams and a few muted iron-dark details at the margins.",
+      "linked": "create:block/copper_door_top"
+    },
+    "create:block/copper_door_side": {
+      "part": "up, down, north, south",
+      "direction": "Stacked horizontal bands of the copper door's edge: warm copper frame strips with darker seams between them, flat and lit evenly.",
+      "alone": true,
+      "preserve": [
+        "Each band of the guide is a thin strip of the door's edge seen from the side: a narrow band of its frame material running the full width, painted flat in place, with the magenta gaps between bands left magenta"
+      ],
+      "avoid": [
+        "A whole door, panels, windows, hinges or handles: these strips are only the door's edges"
+      ]
+    },
+    "create:block/copper_door_top": {
+      "part": "east, west",
+      "direction": "Upper leaf and frame end, shown as the copper border around the door’s top edge in a compact flat view. Keep it mostly solid copper with the same warm oxidation and a clean structural outline."
+    },
+    "create:item/copper_door": {
+      "part": "front",
+      "direction": "Inventory icon of the full door leaf, front-on and centered, with the frame and inset window shape compressed into a readable emblem. Use the same copper body, pale window glass, and dark iron accents as a small clear object."
+    }
+  },
+  "shared": [
+    "create:block/copper_casing"
+  ],
+  "uncertain": [
+    "The exact in-world hinge side and whether the item icon implies a left- or right-handed placement are not fully clear from the sprite alone."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "d91991069e779519b9dae46eb3e5186261c5bdac0f5e447cdcf9427419a7c190",
+    "suggested_materials": [
+      "verdigris"
+    ],
+    "generated": {
+      "family": "4ee92eea3ddf485778edf1ce562c585b4af38114afdbc3ef1c8fa80cc8d98868",
+      "materials": "e5b394d8210691c7eb37c88324b701fab43535202f1bed7bc5a84023a85f0cb5",
+      "identity": "f4d10d07d29c54cc923d569cda630ec98bef3707555573931d6ac0f5087e067f",
+      "art_direction": "6477fd525f542ec5ed65bf061e3e3949533b3bd371aeb4044a1b37b7c9541c44",
+      "preserve": "13f7c16f593017745fe2d0b5d670891a4f99c70cc3b633a63cdbc18aa17cbe0a",
+      "avoid": "487821dec394d93aa9af4fa5fbd50e866e3832eb4ea56aa080c0a33c0128abdd",
+      "faces": "8cba6dbbc7f529b683306f04d1b46c645c1c02ab969e01e399c9b6c8648a082e",
+      "shared": "203368e79f9bde5fedc2cba3d0c71d7f2173f70cf20446953dbea2ffdb13ef02",
+      "uncertain": "d0eeb9d10b160b3984333f94bea93b5afa71c8d91c55de919cc560941a575762"
+    }
+  }
+}

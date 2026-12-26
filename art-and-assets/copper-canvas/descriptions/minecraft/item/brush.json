@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/brush",
+  "name": "Brush",
+  "family": "items.tools",
+  "materials": [
+    "organic",
+    "stained_timber",
+    "leather"
+  ],
+  "identity": "A small handheld brush, angled diagonally with a short bristled tip, a wrapped handle, and a pale finger-friendly shaft leading to a compact head. The silhouette is simple and tapered, with the brush end lower-left and the grip end upper-right.",
+  "art_direction": {
+    "composition": "Paint it as a compact craft tool with a stout dark handle, a narrow lighter shaft, and a softly rounded bristle bundle at the working end. Keep the form clean and readable, with bold material separations and a few worn highlights where the hand would hold it.",
+    "palette": "Earthy browns, warm tan, and muted beige with slightly darker seams and a small warm accent near the ferrule. The overall feel should be practical and handmade rather than shiny.",
+    "details": "The head should read as tightly packed bristles, slightly fanned at the tip, while the middle section suggests a smooth wood stem transitioning into a wrapped grip. Add subtle wear on the handle and tiny tonal shifts within each material, but keep the brush compact and uncluttered.",
+    "character": "A humble artisan’s tool, sturdy and trusted, with the plain utility of a field brush or workshop dusting brush.",
+    "shading": "Use two or three clear shadow shapes to separate the handle, shaft, and bristle end without making it look bulky.",
+    "edge_treatment": "Keep the contour crisp and slightly faceted, with the bristles and grip tapering naturally toward their ends."
+  },
+  "preserve": [
+    "Diagonal handheld brush silhouette.",
+    "Short bristle cluster at one end.",
+    "Wrapped or bound grip near the handle end.",
+    "A narrow shaft connecting grip and bristles."
+  ],
+  "avoid": [
+    "Extra heads, hooks, or metal fittings.",
+    "Any broad flat surface that would make it read as a paddle or club.",
+    "Decorative markings or labels."
+  ],
+  "faces": {
+    "minecraft:item/brush": {
+      "part": "bristle end and shaft",
+      "direction": "The lower-left tip is a compact tuft of warm tan bristles with a darker base, tapering into a slim light shaft that runs diagonally through the middle. Keep the bristle bundle visibly separate from the handle and let the shaft read as a thin wooden core."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "817b83e24ead1deef1816f7b45b4a0193102026a242ef3cd05eeaebd662689fd",
+    "suggested_materials": [
+      "animal_hair"
+    ],
+    "generated": {
+      "family": "1dc3bb4c3611f87f2cc2b447a9844fdf7dea7005da1d7eb0a3de11d7afb17c55",
+      "materials": "fd3376f218a7640ad7485c1b3ce0508248e626f325ed810077f4ecbd0b26e7c5",
+      "identity": "c35cadd6556731b700e9424ab842913df0d38e4fe7fc28ca078805ce93ba90ca",
+      "art_direction": "2903cc74fe0e714da77bf694a9d83652fe4196bd18d8cc515fc99aba437c51af",
+      "preserve": "dd73173c90ccb66231f1534ccaab9f9a7c5eab3759a9bf2ea7f6b8becbf9e2a7",
+      "avoid": "22ccd039c6f9fd3c191572c7837f2ed753666b71c50e6654548d1be57036f993",
+      "faces": "bc0e4c7a2ad83e3fd7ab02af1741a7c5aeb810bd890995327348584e934cb7d2",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

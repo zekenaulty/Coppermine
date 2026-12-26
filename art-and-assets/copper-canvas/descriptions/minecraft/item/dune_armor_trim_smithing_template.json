@@ -1,0 +1,59 @@
+{
+  "asset": "minecraft:item/dune_armor_trim_smithing_template",
+  "name": "Smithing Template",
+  "family": "items.goods",
+  "materials": [
+    "paper",
+    "gold",
+    "sand"
+  ],
+  "identity": "A small smithing template item shaped like a rounded tablet or shard, with a broad sandy body, a lighter inset central band, and a tiny cut-in notch at the lower left edge. It reads as a dune-themed trim pattern artifact, with a compact silhouette and no separate handle or fastener.",
+  "art_direction": {
+    "composition": "Keep the item as a single flat icon with layered, faceted blocks of pale sand and warm tan, plus a lighter central strip that steps through the middle of the silhouette. Let the edges feel chipped and irregular, like a carved relic worn smooth by desert use.",
+    "palette": "Use muted desert tones: cream, pale sand, warm beige, and a restrained teal accent in the inset markings. Shadows should be soft ochre-brown, with brighter highlights on the raised top-left and central planes.",
+    "details": "Paint the face as a compact relic with a pale cream top section, a lighter vertical core, and warmer tan shoulders and lower body around it. Keep the little lower-left notch and the slight bulge on the right side so the silhouette is instantly recognisable.",
+    "character": "Ancient, crafted, and desert-worn, like a ceremonial pattern tablet made from sun-bleached parchment and gilded mineral dust. The mood should be refined but weathered, with gentle geometric symmetry and a hint of burial sand.",
+    "surface_treatment": "Use chunky angular facets and thin dark contours between planes, with only a few small turquoise accents as inlaid decoration rather than full coverage.",
+    "lighting": "Keep the shading even and icon-like, with modest contact shadows and brighter top-left highlights to suggest a hand-held object rather than a flat seal."
+  },
+  "preserve": [
+    "Single small inventory icon with a rounded, slightly asymmetrical shard/tablet silhouette.",
+    "Light inset band running through the middle of the object.",
+    "Lower-left edge notch and the compact protrusion on the right side.",
+    "Desert-trim identity and overall pale sand coloration."
+  ],
+  "avoid": [
+    "Turning it into a bottle, plaque, scroll, or framed card.",
+    "Adding any hole, socket, strap, or separate handle.",
+    "Using a busy repeating motif or covering it with text, symbols, or borders."
+  ],
+  "faces": {
+    "minecraft:item/dune_armor_trim_smithing_template": {
+      "part": "entire inventory icon",
+      "direction": "A single rounded desert tablet/shard with a pale cream upper cap, a lighter central vertical band, and warmer tan flanks and lower edge. The sprite shows a few turquoise inlay-like accents and a small lower-left notch, with no opening or transparent part."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "cd561ea2dda880310e3fea3473fffe31759dbaa20fa79fdbaa4e619d9caa82ea",
+    "suggested_materials": [
+      "None"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "09d75b19188d0d3cdba559fcb0ed511aebb273c8fae0e2444b0e2b8999abe5ac",
+      "identity": "0eb4788387bf78a8996160588366350db9d633fa11f53869b89deca38502a7b3",
+      "art_direction": "f1c43fcd7d05b4c9ecea31e1e1cf6aa70de960d115a3b5a1b21d40b4e5f48c21",
+      "preserve": "8cdc4c7d33f8593058f3684f47f748b0aa0e481a4aa95ec9df84313e24f5ff16",
+      "avoid": "c5e00e7f919b668d11afe09f1beb4254fe3f6a228dda7ca5aa80b30a6846e746",
+      "faces": "e7a2a6d0067f26da85a57379b909c18a492a35e0c350b1dcad1577e44090fb95",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

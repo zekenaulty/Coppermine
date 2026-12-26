@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/coarse_dirt",
+  "name": "Coarse Dirt",
+  "family": "terrain.soil",
+  "materials": [
+    "soil",
+    "stone"
+  ],
+  "identity": "Coarse dirt block: a flat, seamless ground tile of packed earth and exposed grit with no features, openings, or hardware. It reads as a full cube surface only through its repeating dirt-and-pebble pattern.",
+  "art_direction": {
+    "composition": "Build an even repeating field of irregular soil clumps with scattered small stone flecks and a few darker earthy patches. Keep the surface quiet and non-directional, with no large landmark shapes or obvious seams.",
+    "palette": "Muted umber, sienna, and warm brown with sparse cool grey pebbles and darker chocolate recesses.",
+    "details": "Use chunky, angular clods separated by thin darker joints, with subtle pigment variation inside each patch. Let the pebbles stay small and occasional so the tile feels dry, rough, and worn-in rather than rocky.",
+    "character": "Dry, stubborn, and practical, like trampled field soil that has lost its grass cover.",
+    "readability": "Make the tile tileable and evenly distributed so repeated copies do not form lines or motifs.",
+    "surface_feel": "Keep the material matte with only soft local contrast and no sheen."
+  },
+  "preserve": [
+    "Seamless coarse dirt ground texture with a mottled brown-earth-and-grit look.",
+    "No openings, tools, borders, or directional parts.",
+    "Read as a repeatable block face at a glance."
+  ],
+  "avoid": [
+    "Grass, roots, plants, or organic leaf litter.",
+    "Large stones, wood fragments, or wet mud gloss."
+  ],
+  "faces": {
+    "minecraft:block/coarse_dirt": {
+      "part": "entire block face",
+      "direction": "An even mosaic of compacted soil clumps in varied brown tones, broken by scattered small grey stone flecks and darker dirt seams with no dominant shape. Small grey pebbles and gravel bits are mixed all through the dirt"
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "415ecd88816136308f3dd59b25b3b2efe9511ecaffb54e9c64558c984b7d5a04",
+    "suggested_materials": [
+      "gravelly_soil"
+    ],
+    "generated": {
+      "family": "117ed0fb8f54d5f97e062c0ec44acddb84a4f9d2d3d0f55b84d130f6113f814e",
+      "materials": "a8811190571f4a6d3eba0f801a52381d666a6d60b375047a8c3936c9b52bd1e9",
+      "identity": "ebc4edfa5e2207b902bf067772a38a703a1667d938026d4a16f106ab4e959ae6",
+      "art_direction": "4c6fa06436ca2eac9f61d55eeec8873ed6d67aeb4216e9170007d86eccb97806",
+      "preserve": "fce7057636557bf4918b232f2c856048e30c616b74de18ba3c8471fe2c29e886",
+      "avoid": "c1c735915580abbf67070ddbdf5a32c7a27da7760297d3e404003612a11fb08e",
+      "faces": "85360ec0baab3290dd06993a108dda67601a49c5a8c5c10b4c710097604fcd61",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

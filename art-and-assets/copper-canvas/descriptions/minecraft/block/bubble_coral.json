@@ -1,0 +1,56 @@
+{
+  "asset": "minecraft:block/bubble_coral",
+  "name": "Bubble Coral",
+  "family": "flora.plants",
+  "materials": [
+    "organic"
+  ],
+  "identity": "A small, branching bubble coral cluster with several knobby arms and uneven lobes, centered in the sprite and cut out by transparency. It reads as a compact living coral tuft with no base, pot, or extra fittings.",
+  "art_direction": {
+    "composition": "Build the coral from a few chunky branching forms that overlap tightly, with a compact silhouette and small gaps between lobes. Keep the shape airy and asymmetric, with the branches spreading outward from a dense core.",
+    "palette": "Use vivid magenta, violet, and plum tones with lighter pink highlights and deeper purple shadows. Let the colours shift subtly across each lobe so it feels alive and marine rather than flat.",
+    "details": "Paint the branch surfaces with soft, fleshy facets and rounded edges, using dark inner seams where arms overlap. Keep the sprite crisp against empty space, with translucent-looking colour variation but no separate background or enclosure.",
+    "character": "Lively, buoyant, and slightly alien, like a coral tuft glowing with briny color. The forms should feel organic and delicate, yet still chunky enough to read clearly at game scale.",
+    "silhouette": "Preserve the small central cluster with short side branches and uneven protrusions, so the coral remains instantly recognisable as a coral tuft.",
+    "texture": "Use layered colour blocks and broken contour strokes rather than fine detail, with darker ink only in overlaps and recessed folds."
+  },
+  "preserve": [
+    "The object is a single bubble coral cluster with no container or stem.",
+    "The sprite is cut out with transparent empty space around the coral.",
+    "The silhouette must stay compact, branching, and irregular, with a dense center and short offshoots."
+  ],
+  "avoid": [
+    "Adding a pot, sand base, or any support under the coral.",
+    "Turning it into a sea plant with leaves, fronds, or a rooted stalk.",
+    "Adding markings, openings, or hardware of any kind."
+  ],
+  "faces": {
+    "minecraft:block/bubble_coral": {
+      "part": "the whole coral cluster",
+      "direction": "A compact branching tuft of fleshy coral lobes, painted as overlapping purple-magenta forms with darker seams between branches and lighter pink planes on the outer faces. The sprite is fully transparent around the shape, with no base, frame, or additional object."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "6bba43b3fdb0754aef16e4bf47109d1bb3a78ac4d69079c01f3cf8dd7a2c5eaf",
+    "suggested_materials": [
+      "coral"
+    ],
+    "generated": {
+      "family": "f617b09d96a69b974775be3dbff4764fd6d54f7767c4fa8844dab519b1f83f4d",
+      "materials": "2ad15e2361d7e15e21eea0c46223c7ed112e77afa6196affed26e0d8bd363dc7",
+      "identity": "f8115bba748e3b1d6c2840be6886557aa778ee511c7657204ce565fabd5d7be1",
+      "art_direction": "5c230bed626cc5611364484480f1423f2ff90c85a6eae2f08694de7a3453f209",
+      "preserve": "e8f3a2e4d365dbe779d30e460c592ab19b648966ecdfdd62ddf299c47409d631",
+      "avoid": "e25db17b6967eec41795a4243647b7f33039a247859fd0579844c583cc2137a1",
+      "faces": "c76d8b205f2a4ebc02aa8e7c4394da8bedfa85a188afd7559977a81733884c18",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

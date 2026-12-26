@@ -1,0 +1,57 @@
+{
+  "asset": "minecraft:item/empty_slot_diamond",
+  "name": "Empty Slot Diamond",
+  "family": "items.goods",
+  "materials": [
+    "iron"
+  ],
+  "identity": "An empty diamond-shaped inventory slot frame, a hollow pixel icon with no fill and a central opening. It reads as a beveled diamond panel with stepped arms and a separate lower tab, centered on transparent space.",
+  "art_direction": {
+    "composition": "Keep the icon as a compact, symmetrical frame in dark metal, with the open center clearly cut out. The silhouette should stay crisp and blocky, with the lower stub and side shoulders preserving the original's recognisable slot shape.",
+    "palette": "Use a restrained cool grey metal against transparency, with slightly lighter worn edges and deeper shadow in the inner turns. The look should feel like a small forged inset rather than a bright gem or decorative badge.",
+    "details": "Paint the perimeter as a simple mechanical opening frame: a top cap, two stepped side shoulders, a broad lower arch and a short central base tab. Use bold shadow shapes only where the arms overlap, and keep the inside fully empty.",
+    "character": "Make it feel like a compact clockwork socket, sober and utilitarian, as if a fitting is waiting for a diamond component that is not there. The mood should be precise and slightly austere, with minimal ornament.",
+    "readability": "The empty center must remain the strongest signal; keep the transparent hole clean and obvious at a glance.",
+    "edge_treatment": "Use small chipped highlights on the outer corners and darker joints at the bends to suggest a worn metal inset."
+  },
+  "preserve": [
+    "Transparent hollow center with no fill.",
+    "Symmetrical diamond-like frame with stepped side arms.",
+    "Separate short lower tab centered beneath the opening.",
+    "Blocky pixel silhouette and overall proportions."
+  ],
+  "avoid": [
+    "Adding a gem, symbol, or decorative engraving inside the opening.",
+    "Turning the frame into a circular ring or full square.",
+    "Introducing extra ports, hinges, or unrelated hardware."
+  ],
+  "faces": {
+    "minecraft:item/empty_slot_diamond": {
+      "part": "entire icon",
+      "direction": "A dark iron diamond-frame opening with a hollow center, stepped shoulders at the upper sides, and a short centered base tab below. The sprite shows only the frame pieces and empty space, with no interior object or marking."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "56b4a510d6c38e50c8c4925549cc27cba549034b0314437c7508b63aaf754dcd",
+    "suggested_materials": [
+      "crystal"
+    ],
+    "generated": {
+      "family": "8142ae713c28a08935652aaa62d5eb50946115cd67cc060f8a40bb7a3c0d728c",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "8880f1aaa3add4071337bd03f5fb01b49f3064bb9b714c633625ac385d2a86b7",
+      "art_direction": "a15819be54f7d56a398aaed3dedc78b766829bf74b5c1723ec04131940988395",
+      "preserve": "e25c108759b11cb6dea51846917f84d42caf20f171c893461b5eac80705841ec",
+      "avoid": "a60d4f64badb58e0fead1bbb9dd2016566d0361fef7ef3e8f0f1f02f4843ddd4",
+      "faces": "50fb5600f382837bf41100304ac4fbc9a4656f2f3bbae70e6b77c41b94b17e82",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

@@ -109,7 +109,7 @@ This is the whole workflow for one block, from the list of its textures to the b
    python scripts/copper_canvas.py paint art-and-assets/copper-canvas/plans/PLAN.json --only create:block/mechanical_press_top --max-requests 1
    ```
 
-   A finished response is saved, and the same job is never paid for twice. A changed brief, anchor or style text is a new job; the earlier master moves to `history/`.
+   A finished response is saved, and the same job is never paid for twice. A changed brief, anchor or style text is a new job; the earlier master moves to `history/`. A master already finished from its saved request is left alone, and saving the same painting again files nothing in `history/`. To re-apply a changed finish, use `finish PLAN` (step 7).
 
 5. **Review it.** `review` draws each master alone and repeated 2 × 2 at 64 px. Repeating textures also print a seam report as they are painted.
 
@@ -121,6 +121,37 @@ This is the whole workflow for one block, from the list of its textures to the b
    ```
 
 7. **Repair it.** If a finish or a guide that is never sent changes, `finish PLAN` rebuilds the masters for free. If the painting itself is wrong, edit the description, a material or the brief, check it with `preview`, and paint again.
+
+## The full pack
+
+The whole pack is planned from the game, not by hand.
+
+1. **Catalogue.** `python scripts/art/catalog.py` sorts every block and item texture of the game, Create and Coppermine.
+   - It writes `plans/full/<namespace>-<folder>.json`.
+   - Each texture becomes an object to describe and paint, a `recolor` of a variant's base, a `derive` (connected sheets), or an animated texture left to the game for now.
+   - `--report CSV` lists each texture with what makes it.
+2. **Describe.** `python scripts/art_descriptions.py generate --plan art-and-assets/copper-canvas/plans/full/*.json --workers 8 --max-calls 2000` writes the missing records.
+   - Review what matters; repairs are text edits.
+3. **Paint plans.** `python scripts/art/catalog.py --paint art-and-assets/copper-canvas/plans/paint` turns each catalogue plan and its descriptions into a paint plan.
+   - Each texture is individual or one cell of a 3x3 sheet on 2048, by family, following the comparison in `docs/evidence/canvas-layouts/`.
+   - Individual: planks, masonry, ores, wood, doors, terrain, and anything with a door guide, model regions, anchors or a non-square texture.
+   - Sheets: everything else, grouped by family and kind.
+   - Rerun it after description changes. A sheet cell whose words and guide are unchanged stays painted whichever sheet it lands on.
+4. **Paint.** `python scripts/copper_canvas.py paint PLAN --workers 4 --max-requests N --budget USD`.
+   - Sheets repaint only cells whose words changed: one alone, several as a smaller sheet.
+5. **Pack and check.** Build `pack` at 64x, the owner's size, check each family in McBotty, then repair through the text.
+
+### Sheets
+
+Plan entries with the same `"sheet"` name paint in one request:
+- `"grid"` and `"canvas"` set the layout (default 3x2 on 1536x1024; the full pack uses 3x3 on 2048x2048);
+- Image 1 holds every cell's own guide on magenta;
+- material and family words shared by the cells are said once, then each cell's own words follow;
+- the sheet's words are `sheet` in `profiles.json`.
+
+The painter fills the margins between cells and fades each cell's edge into them. Plain tiles lose that fade when they are re-seamed, but surfaces that keep their edges (planks, masonry) would show the block grid. That is why those families paint individually.
+
+`paint --out DIR` saves trial textures beside the masters instead of over them. `scripts/art/compare_layouts.py` compares such trials with the individual masters: boards, measurements and per-layout packs for McBotty.
 
 ## Checks and limits
 

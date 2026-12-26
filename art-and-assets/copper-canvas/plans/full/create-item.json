@@ -1,0 +1,372 @@
+{
+ "about": "Every create item texture (#504 full pack), written by scripts/art/catalog.py. Object entries are painted from their descriptions; recolor and derive entries are rebuilt at pack time.",
+ "jobs": [
+  {
+   "object": "create:item/andesite_alloy"
+  },
+  {
+   "object": "create:item/antioxidant",
+   "standalone": true
+  },
+  {
+   "object": "create:item/attribute_filter"
+  },
+  {
+   "object": "create:item/bar_of_chocolate"
+  },
+  {
+   "object": "create:item/belt_connector"
+  },
+  {
+   "object": "create:item/blaze_cake"
+  },
+  {
+   "object": "create:item/blaze_cake_base"
+  },
+  {
+   "object": "create:item/brass_hand"
+  },
+  {
+   "object": "create:item/brass_ingot"
+  },
+  {
+   "object": "create:item/brass_nugget"
+  },
+  {
+   "object": "create:item/brass_sheet"
+  },
+  {
+   "object": "create:item/builders_tea"
+  },
+  {
+   "object": "create:item/cardboard"
+  },
+  {
+   "object": "create:item/cardboard_boots"
+  },
+  {
+   "object": "create:item/cardboard_chestplate"
+  },
+  {
+   "object": "create:item/cardboard_helmet"
+  },
+  {
+   "object": "create:item/cardboard_leggings"
+  },
+  {
+   "object": "create:item/cardboard_sword"
+  },
+  {
+   "object": "create:item/cardboard_sword_in_hand",
+   "standalone": true
+  },
+  {
+   "object": "create:item/chest_minecart_contraption"
+  },
+  {
+   "object": "create:item/chocolate_bucket"
+  },
+  {
+   "object": "create:item/chocolate_glazed_berries"
+  },
+  {
+   "object": "create:item/chromatic_compound"
+  },
+  {
+   "object": "create:item/cinder_flour"
+  },
+  {
+   "object": "create:item/clipboard_and_quill",
+   "standalone": true
+  },
+  {
+   "object": "create:item/copper_diving_boots"
+  },
+  {
+   "object": "create:item/copper_diving_helmet"
+  },
+  {
+   "object": "create:item/copper_ingot",
+   "standalone": true
+  },
+  {
+   "object": "create:item/copper_nugget"
+  },
+  {
+   "object": "create:item/copper_sheet"
+  },
+  {
+   "object": "create:item/crafter_slot_cover"
+  },
+  {
+   "object": "create:item/crafting_blueprint"
+  },
+  {
+   "object": "create:item/creative_blaze_cake"
+  },
+  {
+   "object": "create:item/crushed_raw_aluminum"
+  },
+  {
+   "object": "create:item/crushed_raw_copper"
+  },
+  {
+   "object": "create:item/crushed_raw_gold"
+  },
+  {
+   "object": "create:item/crushed_raw_iron"
+  },
+  {
+   "object": "create:item/crushed_raw_lead"
+  },
+  {
+   "object": "create:item/crushed_raw_nickel"
+  },
+  {
+   "object": "create:item/crushed_raw_osmium"
+  },
+  {
+   "object": "create:item/crushed_raw_platinum"
+  },
+  {
+   "object": "create:item/crushed_raw_quicksilver"
+  },
+  {
+   "object": "create:item/crushed_raw_silver"
+  },
+  {
+   "object": "create:item/crushed_raw_tin"
+  },
+  {
+   "object": "create:item/crushed_raw_uranium"
+  },
+  {
+   "object": "create:item/crushed_raw_zinc"
+  },
+  {
+   "object": "create:item/dough"
+  },
+  {
+   "object": "create:item/electron_tube"
+  },
+  {
+   "object": "create:item/empty_clipboard",
+   "standalone": true
+  },
+  {
+   "object": "create:item/empty_schematic"
+  },
+  {
+   "object": "create:item/experience_nugget"
+  },
+  {
+   "object": "create:item/extendo_grip"
+  },
+  {
+   "object": "create:item/factory_panel_connector",
+   "standalone": true
+  },
+  {
+   "object": "create:item/filter"
+  },
+  {
+   "object": "create:item/furnace_minecart_contraption"
+  },
+  {
+   "object": "create:item/glass_door",
+   "standalone": true
+  },
+  {
+   "object": "create:item/goggles"
+  },
+  {
+   "object": "create:item/goggles_model",
+   "standalone": true
+  },
+  {
+   "object": "create:item/golden_sheet"
+  },
+  {
+   "object": "create:item/honey_bucket"
+  },
+  {
+   "object": "create:item/honeyed_apple"
+  },
+  {
+   "object": "create:item/incomplete_precision_mechanism"
+  },
+  {
+   "object": "create:item/incomplete_track"
+  },
+  {
+   "object": "create:item/integrated_circuit",
+   "standalone": true
+  },
+  {
+   "object": "create:item/iron_sheet"
+  },
+  {
+   "object": "create:item/lapis_sheet",
+   "standalone": true
+  },
+  {
+   "object": "create:item/linked_controller"
+  },
+  {
+   "object": "create:item/linked_controller_powered",
+   "standalone": true
+  },
+  {
+   "object": "create:item/logistical_dial",
+   "standalone": true
+  },
+  {
+   "object": "create:item/logistical_dial_overlay",
+   "standalone": true
+  },
+  {
+   "object": "create:item/minecart_contraption"
+  },
+  {
+   "object": "create:item/minecart_coupling"
+  },
+  {
+   "object": "create:item/netherite_diving_boots"
+  },
+  {
+   "object": "create:item/netherite_diving_helmet"
+  },
+  {
+   "object": "create:item/package/cardboard",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/cardboard_particle",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_creeper",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_darcy",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_evan",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_jinx",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_kryppers",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_simi",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_starlotte",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_thunder",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_up",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package/rare_vector",
+   "standalone": true
+  },
+  {
+   "object": "create:item/package_filter"
+  },
+  {
+   "object": "create:item/polished_rose_quartz"
+  },
+  {
+   "object": "create:item/potato_cannon"
+  },
+  {
+   "object": "create:item/powdered_obsidian"
+  },
+  {
+   "object": "create:item/precision_mechanism"
+  },
+  {
+   "object": "create:item/propeller"
+  },
+  {
+   "object": "create:item/pulp"
+  },
+  {
+   "object": "create:item/raw_zinc"
+  },
+  {
+   "object": "create:item/red_sand_paper"
+  },
+  {
+   "object": "create:item/refined_radiance"
+  },
+  {
+   "object": "create:item/rose_quartz"
+  },
+  {
+   "object": "create:item/sand_paper"
+  },
+  {
+   "object": "create:item/schedule"
+  },
+  {
+   "object": "create:item/schematic"
+  },
+  {
+   "object": "create:item/schematic_and_quill"
+  },
+  {
+   "object": "create:item/shadow_steel"
+  },
+  {
+   "object": "create:item/shopping_list"
+  },
+  {
+   "object": "create:item/sturdy_sheet"
+  },
+  {
+   "object": "create:item/super_glue"
+  },
+  {
+   "object": "create:item/sweet_roll"
+  },
+  {
+   "object": "create:item/transmitter"
+  },
+  {
+   "object": "create:item/tree_fertilizer"
+  },
+  {
+   "object": "create:item/unprocessed_obsidian_sheet"
+  },
+  {
+   "object": "create:item/wheat_flour"
+  },
+  {
+   "object": "create:item/whisk"
+  },
+  {
+   "object": "create:item/wrench"
+  },
+  {
+   "object": "create:item/zinc_ingot"
+  },
+  {
+   "object": "create:item/zinc_nugget"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "asset": "create:block/mechanical_bearing",
+  "name": "Mechanical Bearing",
+  "family": "machinery.create",
+  "materials": [
+    "andesite_alloy",
+    "brass",
+    "copper",
+    "forged_iron",
+    "honey_oak",
+    "stone"
+  ],
+  "identity": "A compact mechanical bearing block: a square metal-and-wood assembly with a central dark socket, a framed brown body, and pale grey caps at the top and bottom. It reads as a rotating support piece, with the side sprite showing the bearing’s body and the shared top texture carrying the circular opening.",
+  "art_direction": {
+    "composition": "Keep the block’s square silhouette, the centered circular bore on the top face, and the layered side construction with a metal frame around a warm wooden core. Preserve the strong top and bottom edging and the simple, readable mechanical symmetry on all four sides.",
+    "palette": "Use muted workshop tones: pale alloy grey, dark graphite metal, honey-brown wood, and a restrained accent of warm brass or copper. Keep the socket nearly black and the highlights crisp but small, with soft midtones rather than high contrast.",
+    "details": "Paint the side as a framed wooden panel with a small square metal plate centered in it, surrounded by a darker metal border and a slim pale cap along the bottom edge. Give the top and bottom bands a clean machined feel with worn corners and subtle oil-darkened seams, but no extra openings or fittings.",
+    "character": "Solid, engineered, and slightly aged, like a dependable clockwork support from a busy workshop. The finish should feel hand-made and precise rather than glossy or futuristic.",
+    "surface_wear": "Add gentle polish on contact edges and faint grime in the recesses, especially around the socket rim and frame joints.",
+    "material_emphasis": "Let the wood read as stained timber or honey oak, while the surrounding trim stays in pale alloy and dark iron tones."
+  },
+  "preserve": [
+    "A square mechanical bearing block with a centered round opening on the top face.",
+    "The side texture’s central metal square inset inside a wooden field.",
+    "The upper and lower horizontal bands framing the body, with no new ports or attachments."
+  ],
+  "avoid": [
+    "Extra holes, gears, handles, or visible shafts not present in the original.",
+    "Turning the side texture into a full picture of the block instead of a flat UV face."
+  ],
+  "faces": {
+    "create:block/mechanical_bearing_side": {
+      "part": "main side body",
+      "direction": "A brown wooden field fills most of the sprite, framed by darker metal bands at the top and bottom, with a centered pale grey square plate inset around a darker inner square. The face is flat and mechanical, with the frame and inset suggesting a solid bearing housing rather than an opening."
+    }
+  },
+  "shared": [
+    "create:block/bearing_top",
+    "create:block/gearbox"
+  ],
+  "uncertain": [
+    "Whether the side’s central inset is intended as brass, iron, or alloy in the shared model textures."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "ac002f2a89ed5168e46e859999accc62541941284147befe81462500e274bfbc",
+    "suggested_materials": [
+      "stained_timber"
+    ],
+    "generated": {
+      "family": "61fc734af76956d332587ffa16d1e4a9541cfec0fa2f5eff9505e5b03370f584",
+      "materials": "0060f17b664185f54049b0a0d609b2df23ed7f3268a04509ebde96ca270c588a",
+      "identity": "528244d5a5350a539f33344c37ea230e5f482a3349b9e371fd0990755823c18b",
+      "art_direction": "e893cc00c36c9f310995d99b5d74ebef23f5279fa03c462146f29c7fe84acb21",
+      "preserve": "34519ba0479f9d787b0b095d3c35ca91635e7d60deb0e1b8fbfb1dd73e680dcd",
+      "avoid": "30b1cad2a4e4bdbad96ec731386d9beb3307e8055cdcd206b17e851d0b9be58c",
+      "faces": "d93d147c4cbe33e1f017a0b307bfe4100090a78c11606b5cd9a3be0faf471073",
+      "shared": "655ebe9115f8daadbb288d7e2d75311329d75ccfa3f90b0bc42755bcefa15d7d",
+      "uncertain": "213e0ef413cd3742fbad340797d38804c70ec356725ccc47f5b045d070a7ec61"
+    }
+  }
+}

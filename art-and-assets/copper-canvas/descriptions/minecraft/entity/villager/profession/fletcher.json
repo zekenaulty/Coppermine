@@ -1,0 +1,61 @@
+{
+  "asset": "minecraft:entity/villager/profession/fletcher",
+  "name": "Fletcher",
+  "family": "creatures.folk",
+  "materials": [
+    "skin",
+    "stained_timber",
+    "leather"
+  ],
+  "identity": "Villager fletcher profession layer: a felt cap with a narrow brim and a work robe, worn over the villager's own skin, so it has no face of its own.",
+  "art_direction": {
+    "composition": "Paint the villager base as a front-on folded skin layout, with the head occupying the upper band and the robe pieces below, while the profession layer adds only the fletcher's clothing and gear accents. Keep the silhouette readable as a villager skin: a square head, a small hat, and a long robe with separate limb panels left mostly empty by the overlayer.",
+    "palette": "Use muted brown and tan skin tones with dark umber shadows, a slightly lighter hat band, and warm leather-brown robe pieces with coppery highlights. Let the colours stay earthy and subdued, with gentle contrast between the hat, face, and work clothes.",
+    "details": "The head should read as a plain villager face block with simple shaded planes and no extra ornament beyond the profession layer where it overlaps. The hat is a compact fletcher cap with a darker crown and a lighter brim edge, and the robe layer should suggest sturdy workwear with clean blocky seams and modest warm shading.",
+    "character": "Practical, craft-focused, and rustic, like a village bowyer's working clothes rather than a flashy uniform. Keep it plain, sturdy, and slightly handmade.",
+    "finish": "Use crisp flat UV painting with bold but minimal shadow shapes and subtle hand-painted variation inside each cloth and skin area.",
+    "layering": "The profession layer paints only hat and robe elements; the rest of the villager body remains empty in that layer."
+  },
+  "preserve": [
+    "Villager head proportions and placement.",
+    "Separate hat piece above the head.",
+    "Robe layer positioned on the torso and lower body.",
+    "Unfolded creature skin layout with each body part kept in its original place."
+  ],
+  "avoid": [
+    "Adding tools, bows, arrows, pockets, belts, or other gear not shown by the texture.",
+    "Turning the texture into a whole-body illustration or adding background.",
+    "Inventing extra openings, seams, emblems, or markings on the hat or robe.",
+    "Painting a face, eyes or nose anywhere on this layer."
+  ],
+  "faces": {
+    "minecraft:entity/villager/profession/fletcher": {
+      "part": "head",
+      "direction": "By part: head: this layer's head is only the fletcher's cap: a brown felt crown on top with a lighter stripe, and a narrow brim band running around the front and sides at forehead height; everything below the brim is left empty so the villager's own face shows, and the brim carries no face, eyes or nose; hat: The hat is a small fletcher cap in dark brown cloth tones with a slightly lighter edge, sitting snugly above the head; robe: The robe is a simple work garment in warm brown leather-cloth tones, covering the torso and lower body with sturdy, plain folds.",
+      "facesheet": true
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "f1c03a932e46162d11383721ddbddb50b9c1fcb96e9fcde8caf92bf7e155cd0b",
+    "suggested_materials": [
+      "cloth"
+    ],
+    "generated": {
+      "family": "8c6cfbe9005638c555a2ae2fb007d583396ec618959c09c5b9060d6dfcd3c63a",
+      "materials": "4f58e6b9de10d0e528e84e860a8abf5d0c102dd5ec6df464fc6ee0bf67e03a47",
+      "identity": "5e22ffc2cac8c961ca2f485186dabacc78a90cf27ee1d5d16b6b8e37cbbab8ef",
+      "art_direction": "0ef1205558e1b709378d500c4f8267f762bc60bb88fff308bdb55de4315f951e",
+      "preserve": "1ff7464e67dcd5e77530dc81cf33c019dc31e157a7f768bbf37ddf1975e649bf",
+      "avoid": "1c176436e00db557b9b3ff8626a386030abee933b9dddca5f4bdc8b3205cca1a",
+      "faces": "889ea16fd50fdbf406528733a0e3ad62599c91b31bdf16d012a0a7e6f1437e77",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

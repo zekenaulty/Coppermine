@@ -1,0 +1,59 @@
+{
+  "asset": "coppermine:block/storage/copper_tin_barrel_top",
+  "name": "Copper Tin Barrel Top",
+  "family": "architecture.metal",
+  "materials": [
+    "iron"
+  ],
+  "identity": "A square barrel lid insert for a copper-tin storage barrel, shown as a centered filled panel with a narrow pale border visible on the left and a thin pale strip across the top. The main face is a single uninterrupted plate-like field, with no openings, handle, or lettering.",
+  "art_direction": {
+    "composition": "Flat front-on square with a large central plate and a slim exposed rim along the top and left edges. The silhouette is simple and blocky, with the interior read as one continuous lid surface.",
+    "palette": "Muted dark violet-magenta field against cool pale grey framing, with a restrained metal impression and no busy accents. Keep the colours even and bold, with slight edge contrast to separate the rim from the plate.",
+    "details": "Paint the central surface as a smooth, solid metal top with very subtle tonal variation and clean flat shading. Let the thin border read as a separate lighter structural frame, crisp and tidy, with no extra fittings.",
+    "character": "Compact, practical, and slightly alchemical, like a painted metal cap for a workshop barrel. It should feel sturdy and sealed rather than decorative.",
+    "finish": "Use a mostly matte surface with gentle worn-lightening near the exposed edge, keeping the centre calm and uniform.",
+    "contrast": "Keep the border clearly lighter than the face so the lid reads instantly in small scale."
+  },
+  "preserve": [
+    "Square lid shape with a single flat central field.",
+    "Thin pale strip along the top edge.",
+    "Thin pale strip along the left edge.",
+    "No openings, latch, or additional hardware."
+  ],
+  "avoid": [
+    "Adding rivets, straps, seams, or a visible hinge.",
+    "Turning it into a wooden barrel or an open container.",
+    "Introducing text, symbols, or circular metal bands."
+  ],
+  "faces": {
+    "coppermine:block/storage/copper_tin_barrel_top": {
+      "part": "the full top lid surface and its exposed rim",
+      "direction": "front-facing sprite showing a large dark central plate with a narrow pale strip along the top and left edges, all flat and opaque with no opening"
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the magenta centre represents a tinted metal plate or a stylized shaded fill; keep it as an opaque solid surface either way."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "c263490d296d467a7be05fb2426ee8964704911d8df46c7e5bbccb73701bd45a",
+    "suggested_materials": [
+      "tinned_iron"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "856432cc663923a7e5e5abc4d782bd6060925d6329e1c77787faa31ba9388e6d",
+      "identity": "6a98ae6a0ece2d871b1658a798f8798a0e7575b00e4544167feb227b57a8fac6",
+      "art_direction": "e8425fa7dc69413043938ab61c29a22f26ce0dbc329428909779e4e961c7e91e",
+      "preserve": "439e3b17fe919259cd28b06c856b55c30aa8bc20198a7a4ccedca899f5a49e63",
+      "avoid": "dbc3b0c2c8b400d0e67b9356c2b18c9e4910995ae9a16213e0ef3dfb85d4fc61",
+      "faces": "22fb113a6eb1a9cf3708e7b6970c10dbcddc65f4b7690e5fad6b7c05565509ed",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "d42d4b71c24f8143e0221eb55297bc416e20f9a12415dfe0e41781071499fe87"
+    }
+  }
+}

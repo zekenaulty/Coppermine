@@ -1,0 +1,57 @@
+{
+  "asset": "create:block/shadow_steel_casing",
+  "name": "Shadow Casing",
+  "family": "architecture.metal",
+  "materials": [
+    "forged_iron",
+    "andesite_alloy"
+  ],
+  "identity": "A shadow steel casing block: a square, recessed metal panel with a raised outer frame and a smaller inset square at the center. Its silhouette is perfectly cubic, with the face reading as layered plates rather than an opening or hollow.",
+  "art_direction": {
+    "composition": "Keep the block front-on and symmetrical, with a thick dark frame around a flatter center panel and a smaller inset square nested inside it. Let the metal read as machined and heavy, with crisp bevels and only slight contact shadowing between tiers.",
+    "palette": "Near-black graphite and blue-grey steel with muted violet shadowing, edged by faint pale wear on the bevels. Use restrained contrast so the form relies on layered value shifts rather than bright highlights.",
+    "details": "The outer border should feel like a bolted or pressed casing rim, while the inner square sits slightly deeper and smoother, marked by soft diagonal brushing and panel wear. Add tiny scuffs and corner brightening, but no vents, seams, handles, or openings.",
+    "character": "Quiet, severe, and engineered for secrecy; it should feel like a sealed occult machine housing or protected core. The mood is cold, weighty, and refined rather than rusty or industrial.",
+    "surface_treatment": "Paint the faces with broad matte planes and a few darker diagonal sweeps, then reserve the lightest edges for the outer corners and inner frame ridges.",
+    "wear": "Keep wear minimal and controlled: softened corners, slight polishing on the most exposed edges, and no obvious dents or damage."
+  },
+  "preserve": [
+    "Square block silhouette with a full outer frame.",
+    "A centered inset square panel on the visible face.",
+    "Layered, sealed casing look with no openings or functional ports."
+  ],
+  "avoid": [
+    "Do not add grilles, bolts that change the shape, hinges, or handles.",
+    "Do not turn the inner square into a window, hatch, or socket.",
+    "Avoid wood, copper patina, or ornate ornamentation."
+  ],
+  "faces": {
+    "create:block/shadow_steel_casing": {
+      "part": "main face panel",
+      "direction": "A dark square plate fills most of the sprite, with a recessed central square and a narrow raised rim around it. The surface shows broad diagonal shadow bands, subtle brushed metal grain, and faint edge wear, with no opening or glass."
+    }
+  },
+  "shared": [],
+  "uncertain": [],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "2bf84d72533de726f1411e8b4b5c1619c01e1946e99a1c8318dace530c4c3d91",
+    "suggested_materials": [
+      "shadow steel"
+    ],
+    "generated": {
+      "family": "23e1e3d8a77796d09f8c1cee376379cdc5aad19d13283131117c67701db738ed",
+      "materials": "f6a145ed0906f536037df3cc83e15416f477d41fdc31bec35cd9881d6b56e28e",
+      "identity": "6d4727abe66a2bcf958b9cafeb44bb747920f68d2e760f42ad6e31c90a9f6fc4",
+      "art_direction": "8f88fd9608eeef9bb96cbcebd12f9a036b01830e6b17eba593ef055d6588f99b",
+      "preserve": "8f7e71e4cdf1fcd12983a246f286c1df963f5c38fc46940064374e5c9e52dc39",
+      "avoid": "5a5b915189fec0833e23da2d367d75be605d69c60293bf41126db7d2a5726aad",
+      "faces": "3ac22353c7c5cf8a9d56c47ca89e20f299b45bfc007140d3c556cc7e0620fbd1",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

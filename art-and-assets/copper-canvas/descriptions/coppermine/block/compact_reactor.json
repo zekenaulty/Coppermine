@@ -1,0 +1,75 @@
+{
+  "asset": "coppermine:block/compact_reactor",
+  "name": "Compact Reactor",
+  "family": "machinery.coppermine",
+  "materials": [
+    "copper",
+    "andesite_alloy",
+    "iron"
+  ],
+  "identity": "A compact reactor block: a square machine face with a central circular core, a dark outer body, and a lit variant where the core glows bright green. The side texture stays as a plain machine casing panel, while the top shows the reactor ring and central hub aligned to the block face.",
+  "art_direction": {
+    "composition": "Build it as a compact, symmetrical industrial block with a thick coppery frame, darker machine body, and a centered reactor aperture or lens on the front. Keep the square silhouette and the strong circular core motif, with the lit version simply intensifying the center rather than changing the layout.",
+    "palette": "Burnished copper oranges, deep teal-black machinery shadows, dull graphite greys, and a vivid toxic green glow in the lit core. Use warm highlights on edges and darker recessed tones to make the circle read crisply against the body.",
+    "details": "The front and lit front both keep a centered circular core with concentric rings and a small inner hub, while the side is a broad, darker panel with only subtle seams and corner wear. The top face reads like a mechanical cap with a circular arrangement around the center, framed by copper and muted metal tones.",
+    "character": "Tight, engineered, and slightly hazardous, like a frontier reactor built from heavy parts and guarded heat. The visual mood should feel sturdy and contained, with the glow suggesting controlled power rather than open flame.",
+    "lighting": "For the lit texture, concentrate the brightness into the core only, using sharp lime-to-yellow-green facets and a darker ring around it so the emission feels trapped inside the machine.",
+    "surface": "Use worn copper trim, darkened joints, and small graphite planes to give the block a hand-built industrial finish without adding extra vents or controls."
+  },
+  "preserve": [
+    "Square block silhouette with a centered circular reactor feature on the front textures.",
+    "The unlit and lit front textures must share the same layout, with only the core brightness changing.",
+    "The side texture remains a mostly plain machine casing panel with no opening.",
+    "The top texture keeps the circular reactor cap/ring arrangement centered on the face."
+  ],
+  "avoid": [
+    "Extra pipes, levers, gauges, handles, or vents not present in the original layout.",
+    "Changing the position or scale of the central circle, ring, or hub.",
+    "Halo glow spilling outside the block shape.",
+    "Perspective, scene elements, labels, or decorative glyphs."
+  ],
+  "faces": {
+    "coppermine:block/compact_reactor": {
+      "part": "Front reactor face: a dark square panel framed by warm copper and a centered circular core with concentric rings and a small inner hub.",
+      "direction": "The front should show the circular opening or lens-like reactor center, ringed by darker metal and copper edging, with the core area kept dim and contained."
+    },
+    "coppermine:block/compact_reactor_lit": {
+      "part": "Front reactor face when active: the same ringed circular core, but the center is flooded with bright green light and yellow-green highlights.",
+      "direction": "The front should keep the exact same reactor center and framing as the unlit version, but paint the core as a vivid powered glow inside the same circular structure."
+    },
+    "coppermine:block/compact_reactor_side": {
+      "part": "Side casing panel: a broad dark machine wall with subtle seams, corner wear, and a few muted copper accents near the edges.",
+      "direction": "This face is the side of the reactor body, a mostly solid panel with no opening, showing only casing materials and restrained structural detail."
+    },
+    "coppermine:block/compact_reactor_top": {
+      "part": "Top reactor cap: a circular mechanical arrangement centered on the face, with copper and dark metal rings surrounding a small hub.",
+      "direction": "This face is the top of the block, showing the reactor’s capped circular assembly and surrounding frame rather than a window or opening."
+    }
+  },
+  "shared": [],
+  "uncertain": [
+    "Whether the front face is meant to read as a lens, furnace mouth, or shielded reactor window; keep it abstractly mechanical.",
+    "Subtle differences between the lit and unlit ring colours beyond the obvious green core."
+  ],
+  "provenance": {
+    "method": "generated",
+    "model": "gpt-5.4-mini",
+    "style": "copper-canvas",
+    "revision": 1,
+    "inputs_sha256": "e35a31ca3cd52723c5a24271732da807845e37051348d7946488a567cab3b12c",
+    "suggested_materials": [
+      "heatglass"
+    ],
+    "generated": {
+      "family": "da35141abd735555f698d6fca75fff7fe2615fcd730cae3d5114a3c84e6b8473",
+      "materials": "4225f2dd3eb975610a4cd1078e0f91a2a14ff486b9ff54f509ba9eadd331a2e1",
+      "identity": "6db8eef1e64422715f802b004d754ff5572c206fcac5e78fee35153479d6a2c1",
+      "art_direction": "7742c90cd0b358b7f8fdbc301e699cec9ab39f5652c64e3f3cf7799472251075",
+      "preserve": "d8f90f30e0e42373dc3f2a560e53cfcac99bc0017149888588904ff2099b723d",
+      "avoid": "3de2b4548b2297855444daab038acb81dca5cbb8dcccad4e3c67721b9c4213a3",
+      "faces": "33faa3f18cf7a6b073ce79faf69da849a3e16f68a5ee2123ecd9c97eba4832b6",
+      "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uncertain": "df6b6aec624bff287854d12884a271d6e99fbbb437f2acf648437ccfc6d88ac1"
+    }
+  }
+}
