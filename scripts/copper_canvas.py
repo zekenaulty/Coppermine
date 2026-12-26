@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import banner_cloth, canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
+from art import banner_cloth, boat_planks, canvas, chest_interior, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, pack_audit, repair as repairs, tiling, variety
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2588,6 +2588,25 @@ def pack(args):
         image.save(target)
         copy_meta(target_name, sources, out)
         written += 1
+    def drawn(resource):
+        path = out / Sources.entry(resource)
+        return Image.open(path).convert("RGBA") if path.is_file() else None
+    if not args.only or any("chest" in t for t in args.only):
+        # An open chest shows its lower box's top: the painting's floor is rebuilt dark where it drew it bright.
+        floors = chest_interior.floors(sources, drawn, entity_uv.load())
+        for resource, image in floors.items():
+            image.save(out / Sources.entry(resource))
+        if floors:
+            print(f"{len(floors)} chests had a bright inside floor; rebuilt dark from their own underside")
+    if not args.only or any(t.endswith("_planks") or "boat" in t for t in args.only):
+        # Boats and rafts in the edition's painted planks, chest boats with its painted chest (after the floors).
+        for resource, image in boat_planks.boats(sources, drawn, entity_uv.load()).items():
+            if library.master_path(resource).is_file():
+                continue  # a boat painted in its own right wins
+            target = out / Sources.entry(resource)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            image.save(target)
+            written += 1
     cloth = out / Sources.entry(banner_cloth.CLOTH)
     if cloth.is_file() and (not args.only or any(t == banner_cloth.CLOTH or t.startswith(banner_cloth.PREFIX)
                                                   for t in args.only)):

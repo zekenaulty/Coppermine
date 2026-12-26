@@ -48,8 +48,15 @@ The paint tool's dry run prices each batch before anything is spent.
   without paint, but measured Dec 26 only iron (neutral where the game's runs cool) and gold (more muted) would
   visibly change. Do them with the armour.
 - **Banners and shields:** banners are done without paint (`art/banner_cloth.py`): the base pattern and all 43 masks carry the painted banner cloth's folds, each mask's shape kept texel for texel; checked in the game with McBotty (`scenarios/banner_cloth.py`). Shields' 43 masks wait on a painted `shield_base`.
+- **Boats are done without paint** (`art/boat_planks.py`, Dec 26): every face of the boat, chest boat and raft models
+  takes the edition's painted planks of its wood, boards along the face, narrow faces cut within one board, each
+  face at the game's brightness for it; the raft keeps its green bindings and the chest boat carries the painted
+  chest. Checked in the game (`scenarios/boat_planks.py`).
+- **Chest floors fixed** (`art/chest_interior.py`, Dec 26): the plain, double, Christmas and Lootr chests had a bright
+  inside floor (the plain chest even had its lock plate there), seen when a chest opens. It's rebuilt from each
+  chest's painted underside, darkened as the game's floor is. Checked as textures; the lid only opens behind the
+  chest screen, so not in a shot.
 - **Small entities:**
-  - boats and chest boats (18);
   - arrows (4), the minecart, experience orb, fishing hook, lead knot and armour stand;
   - beams, the end portal and the conduit's spark.
 - **Create's entities and helpers:**
