@@ -8,6 +8,7 @@ Joins the most recently played world and plays in survival. It shoots:
   furnace    a burning furnace smelting raw iron, with its flame and arrow drawn
   chest      a chest's screen, which the game draws in two parts
   crafting   a crafting table's screen
+  chat       a chat line in the pack's font: accented, Cyrillic and Greek letters, digits and descenders
   pause      the pause menu's buttons, then the same with the mouse over one
 Each block is placed two blocks in front of the player and looked at; nothing else in the world is changed.
 """
@@ -62,7 +63,9 @@ def main():
             "item replace entity @s hotbar.4 with minecraft:oak_planks 64",
             "item replace entity @s inventory.0 with minecraft:copper_ingot 20",
             "item replace entity @s inventory.10 with minecraft:raw_iron 9",
-            "xp set @s 12 levels", "xp set @s 30 points", "damage @s 5 minecraft:generic",
+            "xp set @s 12 levels", "xp set @s 30 points",
+            # full health first: health carries over between runs, and the damage once killed the player
+            "effect give @s minecraft:instant_health 1 10 true", "damage @s 5 minecraft:generic",
             "effect give @s minecraft:hunger 4 120 true")
     session.act("hud", "key", "key.hotbar.2", "click")
     time.sleep(5)
@@ -78,6 +81,10 @@ def main():
     open_block(session, "chest", 'minecraft:chest[facing=north]{Items:[{Slot:0b,id:"minecraft:copper_block",count:12},'
                                  '{Slot:13b,id:"minecraft:apple",count:5}]}')
     open_block(session, "crafting", "minecraft:crafting_table")
+    command(session, 'tellraw @s {"text":"Copper & Canvas: Sphinx of black quartz, judge my vow. '
+                     '\\u00c9\\u00e9 \\u00c0\\u00c7 \\u0150\\u0151 \\u0416\\u0436 \\u03a9\\u03c9 0123456789 gjpqy"}')
+    time.sleep(1)
+    session.frame("chat", 2)
     command(session, "setblock ~ ~ ~2 minecraft:air replace")
     session.act("pause", "raw-key", "key.keyboard.escape", "click")
     time.sleep(1.5)

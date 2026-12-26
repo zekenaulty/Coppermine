@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_guides as guides, entity_uv, facesheet, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, entity_uv, facesheet, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2359,6 +2359,10 @@ def pack(args):
     cleared = blacken_clear(out)
     if cleared:
         print(f"{cleared} textures had colour under clear texels; now black")
+    if not getattr(args, "no_font", False):
+        drawn = font_pass(out, sources, args.size)
+        if drawn:
+            print(f"font: {drawn} glyphs drawn from {', '.join(canvas_font.FACES)}; the rest left to the game's own")
     if getattr(args, "zip", None):
         print(f"zipped {zip_pack(out, args.zip)}")
     return 0
@@ -2401,6 +2405,28 @@ def nine_slice_meta(resource, border, sources):
     multiple), with the pack's own BORDER: the caps and edges drawn once, round the middle the game repeats."""
     width, height = sources.image(resource).size
     return {"gui": {"scaling": {"type": "nine_slice", "width": width, "height": height, "border": border}}}
+
+
+FONT_INCLUDE = "assets/minecraft/font/include/default.json"
+
+
+def font_pass(out, sources, size):
+    """The pack's font (canvas_font): its three sheets under copper_canvas:font/, and include/default.json listing
+    them before the game's own providers, which then draw any character our faces lack. Written after the texture
+    passes, which are about painted art. A 16x edition keeps the game's pixel font, which suits it; returns the
+    number of glyphs drawn."""
+    if size < 32:
+        return 0
+    game = json.loads(sources.raw(FONT_INCLUDE))["providers"]
+    providers, sheets = canvas_font.font_sheets(game)
+    folder = Path(out) / "assets" / canvas_font.NAMESPACE / "textures" / "font"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, sheet in sheets.items():
+        sheet.save(folder / f"{name}.png", optimize=True)
+    target = Path(out) / FONT_INCLUDE
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({"providers": providers + game}, indent=1, ensure_ascii=True) + "\n", encoding="utf-8")
+    return sum(1 for p in providers for row in p["chars"] for char in row if char != "\0")
 
 
 def interface_pass(out, sources, size, library=None):
@@ -2696,6 +2722,8 @@ def main(argv=None):
     p.add_argument("--alternates-addon", action="store_true", help="instead: write only the weighted alternatives of "
                    "alternates.json, with their models and blockstates, as an add-on pack to place above the main one")
     p.add_argument("--zip", metavar="FILE", help="also write the finished pack as this resource-pack ZIP")
+    p.add_argument("--no-font", action="store_true", help="leave the game's font (by default the pack draws its own "
+                   "font sheets from open-licence system fonts; see art/canvas_font.py)")
     p.add_argument("--cutout-pilot", action="store_true", help="opt-in trial: also take the cutouts of CUTOUT_PILOT's "
                    "textures from their paintings (guides.painted_cutout) instead of the game's enlarged alpha")
     p = sub.add_parser("review")

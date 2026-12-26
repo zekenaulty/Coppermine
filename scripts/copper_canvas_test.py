@@ -15,7 +15,7 @@ try:
 except ModuleNotFoundError:
     raise unittest.SkipTest("Copper & Canvas needs NumPy and Pillow") from None
 
-from art import canvas, canvas_guides as guides
+from art import canvas, canvas_font, canvas_guides as guides
 import copper_canvas
 
 
@@ -46,6 +46,74 @@ class FakeSources:
 
     def origin(self, resource):
         return "test"
+
+
+def _font_faces():
+    try:
+        return [canvas_font.Face(canvas_font.find_face(name)) for name in canvas_font.FACES]
+    except FileNotFoundError:
+        return None
+
+
+@unittest.skipUnless(_font_faces(), "the pack's open-licence fonts are not installed")
+class FontTest(unittest.TestCase):
+    """The font sheets keep the game's metrics: baseline, capital height, room for accents and descenders, and an
+    advance that leaves one GUI pixel after every letter."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.faces = _font_faces()
+        cls.side = canvas_font.CELL * canvas_font.SCALE
+        cls.base = canvas_font.ASCENT * canvas_font.SCALE
+
+    def test_capitals_sit_on_the_baseline_at_the_games_height(self):
+        box = canvas_font.glyph("H", self.faces).getbbox()
+        self.assertAlmostEqual(box[3], self.base, delta=1)
+        self.assertAlmostEqual(self.base - box[1], canvas_font.CAP * canvas_font.SCALE, delta=2)
+
+    def test_descenders_and_accents_stay_inside_the_cell(self):
+        for char in "gjpqyÇ":
+            box = canvas_font.glyph(char, self.faces).getbbox()
+            self.assertGreater(box[3], self.base + 2, char)  # it still hangs below the baseline
+            self.assertLessEqual(box[3], self.side, char)
+        for char in "ÉÅÂŐ":
+            box = canvas_font.glyph(char, self.faces).getbbox()
+            self.assertGreaterEqual(box[1], 0, char)
+            self.assertLess(box[1], self.base - canvas_font.CAP * canvas_font.SCALE - 2, char)  # above the capitals
+
+    def test_every_letter_gets_one_gui_pixel_after_it_and_no_faint_fringe(self):
+        scale = canvas_font.SCALE
+        for char in "ABCDEHKMNORSWXabdeghmnoqwx":
+            cell = canvas_font.glyph(char, self.faces)
+            box = cell.getbbox()
+            self.assertEqual(box[0], 0, char)
+            gap = canvas_font.advance(cell) * scale - box[2]  # what the game leaves after the ink
+            self.assertTrue(scale <= gap <= scale + 2, (char, gap))
+            values = [v for v in cell.get_flattened_data() if v] if hasattr(cell, "get_flattened_data") else \
+                [v for v in cell.getdata() if v]
+            self.assertGreaterEqual(min(values), canvas_font.FAINT, char)
+
+    def test_digits_line_up_and_text_is_about_as_wide_as_the_games(self):
+        tops = {canvas_font.glyph(d, self.faces).getbbox()[1] for d in "0123456789"}
+        bottoms = {canvas_font.glyph(d, self.faces).getbbox()[3] for d in "0123456789"}
+        self.assertLessEqual(max(bottoms) - min(bottoms), 2)  # lining figures: none hangs below the baseline
+        self.assertLessEqual(max(tops) - min(tops), 3)
+        # "Save and Quit to Title" is 107 GUI pixels in the game's font; buttons have fixed widths
+        width = sum(4 if c == " " else canvas_font.advance(canvas_font.glyph(c, self.faces)) for c in "Save and Quit to Title")
+        self.assertLess(abs(width - 107), 107 * 0.08)
+
+    def test_sheets_keep_the_games_grid_and_leave_missing_characters_to_the_game(self):
+        game = [{"type": "bitmap", "file": f"minecraft:font/{name}.png", "ascent": 7, "chars": ["A\ue000", "\0 "]}
+                for name in canvas_font.SHEETS]
+        providers, sheets = canvas_font.font_sheets(game, faces=self.faces)
+        self.assertEqual([p["file"] for p in providers], [f"copper_canvas:font/{n}.png" for n in canvas_font.SHEETS])
+        first = providers[0]
+        self.assertEqual((first["height"], first["ascent"]), (canvas_font.CELL, canvas_font.ASCENT))
+        self.assertEqual(first["chars"], ["A\0", "\0\0"])  # a private-use character no face has falls through
+        sheet = sheets[canvas_font.SHEETS[0]]
+        self.assertEqual(sheet.size, (2 * self.side, 2 * self.side))
+        self.assertEqual(sheet.getpixel((self.side // 3, self.base - 8))[:3], (255, 255, 255))
+        self.assertIsNone(sheet.crop((self.side, 0, 2 * self.side, 2 * self.side)).getchannel("A").getbbox())
 
 
 class TintTest(unittest.TestCase):

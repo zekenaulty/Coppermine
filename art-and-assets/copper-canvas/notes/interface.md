@@ -85,6 +85,37 @@ opened locally to see its approach. Nothing was copied, traced or sent anywhere.
   (`plans/menu-panorama.json`). Create's own menu panorama (`create:gui/title/background`) is the same six faces
   (`PANORAMA_TWINS`).
 
+## The font (Dec 26)
+
+The game draws text from three bitmap sheets listed in `font/include/default.json`: ascii, accented and
+nonlatin_european. PureBDcraft (studied locally, structure only) replaces just `ascii.png`, at four times the
+size, and keeps the game's JSON, so its accented and non-Latin letters stay at the game's size. Copper & Canvas
+draws all three from one face, with no paint requests (`art/canvas_font.py`, `font_pass`):
+
+- **Faces.** Zilla Slab Bold, whose slab serifs read as stamped plate lettering. Noto Serif Bold covers the
+  accented, Greek and Cyrillic letters Zilla Slab lacks, and the digits: Zilla Slab's default figures are
+  old-style, and Pillow can't switch on its lining ones without libraqm. Both are under the SIL Open Font
+  License and installed on the build machine; the font files are never copied into the pack.
+- **Weight.** The game draws text with nearest sampling. At GUI scale 2 it keeps every other sheet pixel, so the
+  regular weights' strokes broke up; the bold ones hold.
+- **Metrics.** Cells are 12 GUI pixels at 4 sheet pixels per GUI pixel. The baseline is 10 down and capitals are
+  7 tall, as in the game, which leaves room for accents above and two pixels of descender below. A deeper
+  descender or a taller accent is squeezed into that room, not cut off.
+- **Width.** The game measures each glyph's advance from its ink, rounded to GUI pixels, plus one. Each glyph is
+  cropped to its ink, and a wide one is resized by a sheet pixel or two to a whole width, so every letter gets
+  the same gap. Faint fringes (under the shader's 0.1 alpha cut) are cleared, because they would still widen the
+  advance.
+- **Condensed to 90%.** At the game's capital height the face ran 11% wider than the game's font over 3,000
+  English UI strings, and buttons have fixed widths. Condensed, "Save and Quit to Title" is within a few pixels
+  of the game's 107.
+- **Fallback.** A character neither face has is left out of our sheets, and the game's own providers follow ours
+  in the written `include/default.json`. Our sheets live under `copper_canvas:font/`, so a pack above ours that
+  replaces the game's `ascii.png` doesn't mix with them.
+- **Editions.** A 16x edition keeps the game's pixel font. `pack --no-font` leaves the font out of any edition.
+- **Test 13** (Test 12 plus the font), checked in game: container labels, stack counts, chat with accented,
+  Cyrillic and Greek letters, the HUD level, and buttons at GUI scale 2. "Advancements" and "Give Feedback" come
+  close to the rivets on the narrow buttons, as close as the game's own text does.
+
 ## The pilot
 
 `plans/interface-pilot.json`, five requests on Dec 25:
