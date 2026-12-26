@@ -170,11 +170,15 @@ final class FilterOverlay {
         }
         void sync() {
             var mode = view.mode(category);
-            setMessage(switch (mode) {
+            Component message = switch (mode) {
                 case ANY -> category.label();
                 case ONLY -> Component.literal("✔ ").append(category.label());
                 case HIDE -> Component.literal("✖ ").append(category.label());
-            });
+            };
+            // A long name drops the space after its mark rather than scroll: "✔Machines" fits where "✔ Machines" doesn't (#626).
+            if (mode != ItemFilters.Mode.ANY && Minecraft.getInstance().font.width(message) > getWidth() - 4)
+                message = Component.literal(mode == ItemFilters.Mode.ONLY ? "✔" : "✖").append(category.label());
+            setMessage(message);
             setTooltip(Tooltip.create(Component.empty().append(category.help()).append("\n").append(switch (mode) {
                 case ANY -> label("any_help", "Not filtering. Click to show only these items.");
                 case ONLY -> label("only_help", "Showing only these (and any other Only choice). Click to hide them instead.");

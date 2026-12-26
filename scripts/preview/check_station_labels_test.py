@@ -10,7 +10,7 @@ import check_station_labels as labels
 
 
 ADVANCES = {**dict.fromkeys("RequestMachines+19/", 6), "t": 4, "i": 2, "✔": 7, " ": 4}
-REQUEST = ("Table request", "Request", 38)
+REQUEST = ("Table request", "Request", 40)  # fits since #636 widened the button
 ONLY = ("Filter Only machinery", "✔ Machines", 52)
 
 
@@ -64,6 +64,7 @@ class StationLabelTest(unittest.TestCase):
 
     def test_exact_baseline_only(self):
         for case in (("Table request", "Request", 37), ("Table request", "Request+", 38),
+                     ("Table request", "Request", 38),  # the old budget: no longer an accepted miss
                      ("Other control", "Request", 38), ("Filter Only machinery", "✔ Machines", 51)):
             row = labels.measure(ADVANCES, *case)
             self.assertFalse(row["passes"] or row["known_miss"], case)
@@ -72,8 +73,8 @@ class StationLabelTest(unittest.TestCase):
         self.assertEqual((unknown["passes"], unknown["width_px"], unknown["missing_glyphs"]), (False, None, ["✖"]))
 
     def test_exit_status_and_receipt_even_on_failure(self):
-        for cases, flags, expected, passed in (([REQUEST, ONLY], [], 0, 0), ([REQUEST, ONLY], ["--strict"], 1, 0),
-                                               ([REQUEST, ("Other", "Request", 38)], [], 1, 0),
+        for cases, flags, expected, passed in (([REQUEST, ONLY], [], 0, 1), ([REQUEST, ONLY], ["--strict"], 1, 1),
+                                               ([REQUEST, ("Other", "Request", 38)], [], 1, 1),
                                                ([("Wider", "Request", 40)], ["--strict"], 0, 1)):
             with (self.subTest(cases=cases, flags=flags),
                   patch.object(labels, "font_advances", return_value=(ADVANCES, {})),
@@ -82,7 +83,7 @@ class StationLabelTest(unittest.TestCase):
                 self.assertEqual(labels.main(["--output", "receipt.json", *flags]), expected)
                 receipt = json.loads(write.call_args.args[0])
                 self.assertEqual(receipt["total"], len(cases))
-                self.assertEqual(receipt["known_misses"], sum(c in (REQUEST, ONLY) for c in cases))
+                self.assertEqual(receipt["known_misses"], sum(c == ONLY for c in cases))
                 self.assertEqual(receipt["passed"], passed)
 
 
