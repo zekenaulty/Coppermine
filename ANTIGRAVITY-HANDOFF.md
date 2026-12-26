@@ -1,4 +1,4 @@
-Read [AGENTS.md](AGENTS.md) for current project guidance and [continuity](docs/agents/continuity.md) for recovery. The notes below describe earlier builds.
+> **Archived support handoff.** Antigravity left development on December 25, 2026. Keep this record for historical credit and earlier playtest results. Its launch, workspace and assignment instructions have expired. Start with [AGENTS.md](AGENTS.md) and [continuity](docs/agents/continuity.md) for current guidance.
 
 > Latest implementation: Copperline **0.36.1**, December 10, 2026. Read [Advanced Refinery and benchhands](docs/advanced-refinery.md) and the newest [support-log entry](docs/handoff/support-log.md) before using older build notes below.
 

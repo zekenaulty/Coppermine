@@ -7,4 +7,4 @@ description: Finds relevant Coppermine lessons at task start and after correctio
 
 # copperline-work-learning
 
-This is Claude Code's entry point for a skill shared with Codex and Antigravity. Read and follow [the canonical instructions](../../../.agents/skills/copperline-work-learning/SKILL.md) (`.agents/skills/copperline-work-learning/SKILL.md`). Its relative links resolve from that folder.
+This is Claude Code's entry point for a shared Coppermine skill. Read and follow [the canonical instructions](../../../.agents/skills/copperline-work-learning/SKILL.md) (`.agents/skills/copperline-work-learning/SKILL.md`). Its relative links resolve from that folder.

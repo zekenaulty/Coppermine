@@ -6,7 +6,7 @@ Create: Coppermine is a NeoForge 1.21.1 modpack built around Create 6.0.10, on J
 
 ## Project skills
 
-Shared skills live in `.agents/skills/`, where Codex and Antigravity read them. `.claude/skills/` holds generated entry points that send you back to the shared file. To change a skill, edit the shared file, then run `py -3 scripts/agent_skills.py sync`. Run `py -3 scripts/agent_skills.py check` to validate. [docs/agents/README.md](docs/agents/README.md) explains the layout and where each skill came from.
+Shared skills live in `.agents/skills/`, where Codex discovers them. `.claude/skills/` holds generated entry points that send you back to the shared file. To change a skill, edit the shared file, then run `py -3 scripts/agent_skills.py sync`. Run `py -3 scripts/agent_skills.py check` to validate. [docs/agents/README.md](docs/agents/README.md) explains the layout and where each skill came from.
 
 | Skill | Use it for |
 | --- | --- |
@@ -18,4 +18,4 @@ Shared skills live in `.agents/skills/`, where Codex and Antigravity read them. 
 | `copperline-villages` | Village buildings and pools, job houses, studio districts, WorldEdit templates, Proving Ground exports |
 | `copperline-underworks` | Dungeon rooms and encounters, studio drafts, the room library, fight halls and survey vault ruins |
 
-Lessons that would save the next agent time go in the shared [learning lane](.agents/learning/MEMORY.md), not only in your own memory. Your private memory can't reach Codex or Antigravity.
+Lessons that would save the next agent time go in the shared [learning lane](.agents/learning/MEMORY.md), not only in your own memory. Codex cannot read your private memory.

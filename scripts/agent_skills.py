@@ -1,7 +1,7 @@
 """Check the shared agent skills and keep the Claude Code entry points in step.
 
-Canonical skills live in .agents/skills/<name>/SKILL.md, where Codex and Antigravity
-discover them. Claude Code discovers project skills in .claude/skills/, so `sync` writes a
+Canonical skills live in .agents/skills/<name>/SKILL.md, where Codex discovers
+them. Claude Code discovers project skills in .claude/skills/, so `sync` writes a
 thin generated entry point there for each canonical skill. `check` (the default) validates
 frontmatter, relative links and repository paths, and reports stale or missing entry points.
 It also validates the lessons in .agents/learning/records/ against version 1 of the lesson
@@ -76,7 +76,7 @@ def wrapper(name, description):
     return (f"---\nname: {name}\ndescription: {description}\n---\n\n"
             f"{MARKER} from .agents/skills/{name}/SKILL.md. Edit that file, then run sync. -->\n\n"
             f"# {name}\n\n"
-            "This is Claude Code's entry point for a skill shared with Codex and Antigravity. "
+            "This is Claude Code's entry point for a shared Coppermine skill. "
             f"Read and follow [the canonical instructions](../../../.agents/skills/{name}/SKILL.md) "
             f"(`.agents/skills/{name}/SKILL.md`). Its relative links resolve from that folder.\n")
 
