@@ -138,6 +138,8 @@ class Gallery:
         self.run(f"setblock {BLOCK} coppermine:copper_barrel[facing=north]")
         require(self.check(f"if block {BLOCK} coppermine:copper_barrel"), "missing fixture barrel")
 
+    arrival_frame = "empty-aisle"
+
     def enter(self, key="alpha"):
         s = self.players[key]
         self.world(s.name, WORLD)
@@ -183,7 +185,7 @@ class Gallery:
         require(visit and visit not in self.receipts, "missing or reused visit identifier")
         self.receipts.add(visit)
         self.snapshot(key, "inside-ledger")
-        self.frame(key, "empty-aisle")
+        self.frame(key, self.arrival_frame)
         return pos
 
     def exit(self, key="alpha"):

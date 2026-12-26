@@ -40,6 +40,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = "coppermine")
 public final class FoldGallery {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, Copperline.id("fold_gallery"));
+    private static final String ADA = "FoldGalleryAda";
     private static final String RETURN = "coppermine_gallery_return";
     private static final int DURATION = 90 * 20;
     // Radius zero is FULL (level 33), below block/entity ticking. Each visitor releases only their own lease.
@@ -60,7 +61,8 @@ public final class FoldGallery {
                     || !level.getWorldBorder().isWithinBounds(pos) || !level.mayInteract(player, pos)
                     || barrel.isRemoved() || level.getBlockEntity(pos) != barrel || lifetime != barrel.galleryLifetime()
                     || !(barrel.getBlockState().getBlock() instanceof TieredBarrelBlock)
-                    || barrel.getLootTable() != null || player.isSpectator() || !barrel.canOpen(player)
+                    || barrel.getLootTable() != null || barrel.getContainerSize() > GalleryView.LIMIT
+                    || player.isSpectator() || !barrel.canOpen(player)
                     || !FTBChunksAPI.api().isManagerLoaded()) return false;
             var manager = FTBChunksAPI.api().getManager();
             var current = manager.getChunk(new ChunkDimPos(level, pos));
@@ -169,6 +171,14 @@ public final class FoldGallery {
             if (!inside(p)) p.getPersistentData().remove(RETURN);
             return fail(p, "The crossing was interrupted.");
         }
+        // Recheck after travel hooks, before the only stock read of this visit.
+        if (!source.valid(p) || !VISITS.containsKey(p.getUUID())) {
+            leave(p);
+            return false;
+        }
+        var view = new GalleryView(address.getUUID("Visit"), center, Copperline.data(p).getBoolean(ADA),
+                GalleryView.inspect(source.barrel()));
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, view);
         p.sendSystemMessage(Component.literal("Two threads a finger apart outside. Twenty paces here."));
         return true;
     }
@@ -298,9 +308,18 @@ public final class FoldGallery {
     }
 
     @SubscribeEvent static void stopped(ServerStoppedEvent event) { VISITS.clear(); OFFERS.clear(); }
+    private static int toggleAda(ServerPlayer player) {
+        var data = Copperline.data(player);
+        boolean enabled = !data.getBoolean(ADA);
+        data.putBoolean(ADA, enabled);
+        player.sendSystemMessage(Component.literal(enabled ? "Gallery captions from Ada are on." : "Gallery captions from Ada are off."));
+        return 1;
+    }
+
     @SubscribeEvent static void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(Copperline.COMMAND)
-                .then(Commands.literal("fold").executes(c -> accept(c.getSource().getPlayerOrException()) ? 1 : 0))
+                .then(Commands.literal("fold").executes(c -> accept(c.getSource().getPlayerOrException()) ? 1 : 0)
+                        .then(Commands.literal("ada").executes(c -> toggleAda(c.getSource().getPlayerOrException()))))
                 .then(Commands.literal("unfold").executes(c -> leave(c.getSource().getPlayerOrException()) ? 1 : 0)));
     }
 }
