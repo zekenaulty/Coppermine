@@ -44,7 +44,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     private String neighbor = "";
     private boolean compactHeader, wide, compactScene = true;
     private ConduitScene scene;
-    private IconButton switchView, configure, turnLeft, turnRight, rule, copyClip, pasteClip;
+    private IconButton switchView, configure, turnLeft, turnRight, rule, copyClip, pasteClip, fitting;
     private static final String[] AXES = {"-Y", "+Y", "-Z", "+Z", "-X", "+X"};
 
     private String heading(){
@@ -130,6 +130,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         clear=button(274,GHOST_Y,18,ConduitMenu.CLEAR,ConduitIcons.Icon.CLEAR);
         paletteInfo=addRenderableWidget(new InfoBadge(leftPos+8,topPos+161,53,47,ConduitIcons.Icon.HELP,"Samples","Copy only"));
         heatInfo=addRenderableWidget(new InfoBadge(leftPos+240,topPos+161,52,27,ConduitIcons.Icon.HEAT,"Heat","Shared"));
+        fitting=addRenderableWidget(new IconButton(leftPos+237,topPos+165,57,18,null,ignored->{
+            if(!menu.conduit.fitted(menu.side()))send(ConduitMenu.FIT);
+            else if(Screen.hasShiftDown())send(ConduitMenu.REMOVE);
+        }));
         shaft=button(237,191,57,ConduitMenu.SHAFT,null);
         refresh();
     }
@@ -359,8 +363,57 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         shaft.state(coupled?"Cut shaft":"Link shaft","Shaft · "+FACES[menu.face]+" · "+(coupled?"linked · ":"cut · ")+speedLabel,
                 closed?"Reopen this arm to change its shaft.":
                 "Click to "+(coupled?"cut":"link")+" this end. Shift-click for both ends. Fit another axis for a 1:1 bevel turn. Conflicting drives can break blocks.",coupled);
+        refreshFitting(port,editing,closed);
         heatInfo.detail("Heat: shared automatically","Heat flows automatically across open connected faces. It has no separate insert or extract switches.\n"+
             "Closing a whole face also disconnects heat."+(menu.conduit.telemetry().isEmpty()?"":"\n\n"+menu.conduit.telemetry()));
+    }
+
+    private void refreshFitting(ConduitPort port,boolean editing,boolean closed){
+        var side=menu.side();
+        var filter=menu.filter();
+        var level=menu.conduit.getLevel();
+        var at=menu.pos.relative(side);
+        boolean installed=takesItems()&&menu.conduit.fitted(side);
+        boolean open=level!=null&&level.hasChunkAt(at)&&(level.isEmptyBlock(at)
+            ||level.getBlockState(at).is(net.minecraft.world.level.block.Blocks.WATER));
+        fitting.visible=takesItems()&&!editing&&(installed||open);
+        heatInfo.visible=!fitting.visible;
+        insert.active=extract.active=filterSide.active=true;
+        shaft.active=!closed&&!installed;
+        if(!fitting.visible)return;
+        boolean nozzle=menu.conduit.nozzle(side);
+        var part=minecraft.player.getOffhandItem();
+        boolean dropper=part.is(net.minecraft.world.item.Items.DROPPER);
+        boolean hopper=part.is(net.minecraft.world.item.Items.HOPPER);
+        fitting.active=installed||!closed&&(dropper||hopper)&&!menu.conduit.shaftOpen(side)
+            &&!menu.conduit.hasAdditionalRoutes(ConduitDomain.ITEM,side);
+        if(!installed){
+            fitting.state(dropper?"Fit out":hopper?"Fit in":"Fit port","World fitting · "+FACES[menu.face],
+                "Put a plain Dropper (eject) or Hopper (collect) in your off hand. Click to install one on this open arm. Disconnect shafts and extra item rules first. Starts paused.",false);
+            return;
+        }
+        String name=nozzle?"Nozzle":"Intake";
+        fitting.state(name,name+" · "+menu.fittingStatus(),
+            (nozzle?"Use an opposite barrel set to Insert on the same colour. Release into water or over a solid floor.":
+                "Collect unowned, pickup-ready items in the adjacent cell into matching receivers.")+
+            "\nSet an Allow sample and signal rule. Stay online in this dimension. Shift-click to recover the fitting.",true);
+        insert.active=nozzle;
+        extract.active=!nozzle;
+        insert.detail=nozzle?enabled(port.insert):"";
+        extract.detail=nozzle?"":enabled(port.extract);
+        insert.state(nozzle?"Eject":"Off","World nozzle","Enable release from the opposite barrel only.",nozzle&&port.insert);
+        extract.state(nozzle?"Off":"Collect","World intake","Enable pickup from this cell only.",!nozzle&&port.extract);
+        insertChannel.visible=nozzle;
+        extractChannel.visible=!nozzle;
+        priorityDown.visible=priorityUp.visible=selfFeed.visible=false;
+        roundRobin.visible=!nozzle;
+        int rate=Math.min(8,port.rate());
+        speed.state(rate+"/s","World transfer · "+rate+" items/s","One packet per pulse, up to four items every ten ticks. Click to cycle 1, 4 or 8 items/s.",false);
+        control.state("",name+" · "+port.control.label(),"Click to change when this fitting may run.",port.control==ConduitPort.Control.ALWAYS);
+        filterSide.state(nozzle?"Eject filter":"Intake filter",name+" filter","Requires at least one Allow sample. Empty or Deny pauses this fitting.",true);
+        filterSide.active=false;
+        deny.state(filter.deny?"Paused":"Allow","Fitting allowlist","An empty list or Deny pauses transfers.",filter.deny);
+        limit.state("Stock","Adjacent cell stock",nozzle?"Fill to the sample count.":"Leave the sample count in the cell.",stockActive(filter));
     }
 
     /** Shared with JEI; ghost samples never consume the player's items. */
@@ -447,7 +500,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         StationUi.line(graphics,font,Component.literal(heading()),compactHeader?112:70,7,compactHeader?46:88,StationUi.INK);
         boolean redstone=menu.domain()==ConduitDomain.REDSTONE;
         if(flow()){
-            String priority="Prio "+menu.port().priority;
+            String priority=takesItems()&&menu.conduit.fitted(menu.side())?"1 cell":"Prio "+menu.port().priority;
             graphics.drawString(font,priority,136-font.width(priority)/2,96,StationUi.PANEL_TEXT,false);
             var filter=menu.filter();
             String amount=takesItems()?(filter.items[menu.selected].isEmpty()?"Empty":"×"+filter.items[menu.selected].getCount()):

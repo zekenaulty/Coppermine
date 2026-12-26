@@ -67,6 +67,10 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     private final EnumSet<ConduitDomain> domains = EnumSet.of(ConduitDomain.HEAT, ConduitDomain.ITEM, ConduitDomain.ENERGY,
             ConduitDomain.FLUID, ConduitDomain.REDSTONE);
     private final EnumMap<ConduitDomain, List<List<ConduitPort>>> ports = new EnumMap<>(ConduitDomain.class);
+    final EnumMap<Direction, ConduitWorld> fittings = new EnumMap<>(Direction.class);
+    public boolean fitted(Direction face) { return fittings.containsKey(face); }
+    public boolean nozzle(Direction face) { return fitted(face) && fittings.get(face).eject; }
+
     private int closedMask;
     // New player placements may follow adjacent shafts. Old saves and explicit choices stay manual.
     private boolean awaitingShaft;
@@ -430,13 +434,20 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     /** Extracting faces pull on their own schedule; redstone faces keep their network's channels current. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, CopperlineConduitEntity be) {
         if ((be.energyLight | be.fluidLight | be.heatLight | be.signalLight) != 0) be.expireSamples(level.getGameTime());
-        if (be.work == 0 || !(level instanceof ServerLevel sl)) return;
+        if (!(level instanceof ServerLevel sl)) return;
+        if (!be.fittings.isEmpty()) {
+            for (var face : Direction.values()) {
+                if (be.fitted(face) && Math.floorMod(level.getGameTime() + pos.asLong() + face.ordinal(), ConduitWorld.INTERVAL) == 0)
+                    ConduitWorld.pulse(sl, be, face);
+            }
+        }
+        if (be.work == 0) return;
         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
         if ((be.work & 7) == 0) return;
         long t = level.getGameTime() + pos.asLong();
         for (var side : Direction.values()) {
             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
-            for (var item : be.routes(ConduitDomain.ITEM, side))
+            if (!be.fitted(side)) for (var item : be.routes(ConduitDomain.ITEM, side))
                 if (item.extract && Math.floorMod(t, item.itemInterval()) == 0 && be.allows(sl, item)) ConduitTransfer.items(sl, be, side, item);
             for (var fluid : be.routes(ConduitDomain.FLUID, side))
                 if (fluid.extract && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0 && be.allows(sl, fluid)) ConduitTransfer.fluids(sl, be, side, fluid);
@@ -636,6 +647,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 continue;
             }
             var parts = new ArrayList<String>();
+            if (fitted(d)) parts.add(nozzle(d) ? "World nozzle" : "World intake");
             for (var domain : PORTS) {
                 var primary = port(domain, d);
                 var what = describe(primary);
@@ -693,6 +705,11 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
             if (!faces.isEmpty()) all.put(domain.getSerializedName(), faces);
         }
         tag.put("Ports", all);
+        if (!fittings.isEmpty()) {
+            var arms = new CompoundTag();
+            fittings.forEach((face, fitting) -> arms.put(face.getName(), fitting.save(packet)));
+            tag.put("WorldFittings", arms);
+        }
         var rules = new ListTag();
         for (var domain : PORTS) for (var arm : Direction.values()) {
             var entries = routes(domain, arm);
@@ -748,6 +765,12 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         closedMask = tag.getInt("ClosedSides") & 63;
         transparent = tag.getBoolean("Transparent");
         displayRevision = Math.max(0, tag.getLong("DisplayRevision"));
+        fittings.clear();
+        var arms = tag.getCompound("WorldFittings");
+        for (var face : Direction.values()) {
+            var arm = arms.getCompound(face.getName());
+            if (arm.contains("Nozzle", Tag.TAG_BYTE)) fittings.put(face, ConduitWorld.load(arm));
+        }
         var all = tag.getCompound("Ports");
         for (var domain : PORTS) {
             var faces = all.getCompound(domain.getSerializedName());
