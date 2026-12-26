@@ -87,7 +87,7 @@ public class ExpeditionGameTests {
         var level=h.getLevel(); var seal=h.absolutePos(new BlockPos(5,3,5));
         // The spawn ring extends beyond this 8-wide template. Keep native entity ticks alive
         // in its bounded approach, owning only additional tickets introduced by this fixture.
-        var covered=new ArrayList<ChunkPos>(); var owned=new ArrayList<ChunkPos>();
+        var covered=new ArrayList<ChunkPos>();
         var min=new ChunkPos(seal.offset(-13,0,-13)); var max=new ChunkPos(seal.offset(13,0,13));
         h.testInfo.addListener(new GameTestListener(){
             private boolean closed;
@@ -98,7 +98,7 @@ public class ExpeditionGameTests {
                     var ledger=SurveyVault.Ledger.of(level);
                     ledger.sites.remove(seal.asLong());ledger.setDirty();
                 } finally {
-                    for(var chunk:owned)TestChunkHolds.release(level,chunk.x,chunk.z);
+                    for(var chunk:covered)TestChunkHolds.release(level,chunk.x,chunk.z);
                 }
             }
             @Override public void testStructureLoaded(GameTestInfo info){}
@@ -107,24 +107,31 @@ public class ExpeditionGameTests {
             @Override public void testAddedForRerun(GameTestInfo previous,GameTestInfo next,GameTestRunner runner){close();}
         });
         for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++) {
-            var chunk=new ChunkPos(x,z);covered.add(chunk);
-            if(owned.add(chunk))TestChunkHolds.hold(level,x,z);
-            level.getChunk(x,z);
+            TestChunkHolds.hold(level,x,z);
+            covered.add(new ChunkPos(x,z));
         }
+        TestChunkHolds.prepareEntityTerrain(level,covered);
         for(var pos:BlockPos.betweenClosed(seal.offset(-4,-1,-4),seal.offset(4,2,4)))
             level.setBlockAndUpdate(pos,pos.getY()==seal.getY()-1?Blocks.STONE.defaultBlockState():Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(seal,ExpeditionContent.VAULT.get().defaultBlockState());
         var first=actor(h,"FirstScout"); var second=actor(h,"SecondScout");
-        SurveyVault.open(level,seal,first); SurveyVault.open(level,seal,second);
-        var roster=vaultGuards(level,seal);
-        h.assertTrue(roster.size()>=2 && roster.size()<=3,"wrong shared roster: "+roster.size());
-        roster.forEach(guard->guard.setNoAi(true));
+        var roster=new ArrayList<Raider>();
         var ledger=SurveyVault.Ledger.of(level);
-        // Native death removal follows entity ticks, which need not match a fixed GameTest delay.
+        // The guards can land in different chunks. Terrain alone does not make both entities
+        // visible to a UUID lookup. Check readiness before the first use, not after the roster read.
         h.startSequence().thenWaitUntil(()->{
-            for(var chunk:covered)h.assertTrue(level.areEntitiesLoaded(chunk.toLong())
-                &&level.getChunkSource().isPositionTicking(chunk.toLong()),"waiting for vault fixture entity-ticking chunk "+chunk);
-        }).thenExecute(()->roster.getFirst().kill()).thenWaitUntil(()->h.assertTrue(Integer.bitCount(ledger.sites.get(seal.asLong()).fallen)==1,
+            for(var chunk:covered) TestChunkHolds.assertEntitiesReady(h,level,chunk);
+        }).thenExecute(()->{
+            SurveyVault.open(level,seal,first); SurveyVault.open(level,seal,second);
+            roster.addAll(vaultGuards(level,seal));
+            var encounter=ledger.sites.get(seal.asLong());
+            h.assertTrue(encounter!=null,"missing shared encounter at "+seal);
+            h.assertTrue(roster.size()>=2 && roster.size()<=3 && roster.size()==Integer.bitCount(encounter.roster)
+                && encounter.issued==encounter.roster,"wrong shared roster at "+seal+": visible="+roster.size()
+                +", issued mask="+encounter.issued+", roster mask="+encounter.roster);
+            roster.forEach(guard->guard.setNoAi(true));
+            roster.getFirst().kill();
+        }).thenWaitUntil(()->h.assertTrue(Integer.bitCount(ledger.sites.get(seal.asLong()).fallen)==1,
             "waiting for the first guard's actual defeat to reach the ledger")).thenExecute(()->{
             var saved=SurveyVault.Ledger.load(ledger.save(new CompoundTag(),level.registryAccess()),level.registryAccess());
             h.assertTrue(Integer.bitCount(saved.sites.get(seal.asLong()).fallen)==1,"one defeated guard did not survive a ledger round trip");

@@ -236,72 +236,144 @@ public final class IntegratedKilnEntity extends AbstractFurnaceBlockEntity imple
         var now=getItem(e.slot());
         return ItemStack.isSameItemSameComponents(now,e.sample())?Math.min(now.getCount(),e.sample().getCount()):0;
     }
-    private boolean anyBatchOutputFits(){
+    /** A valid, blocked sample retains its work. Unrelated new inputs cannot inherit an abandoned cycle. */
+    private boolean anyBatchOutputFits(boolean fresh){
+        boolean valid=false;
         for(var e:batch){
             if(present(e)==0)continue;
-            var job=fanJob(getItem(e.slot()),false);
-            if(job!=null&&space(OUTPUT,job.output())>=job.output().getCount())return true;
+            var job=fanJob(getItem(e.slot()),fresh);
+            if(job==null)continue;
+            valid=true;
+            if(space(OUTPUT,job.output())>=job.output().getCount())return true;
         }
+        if(!valid){clearFanWork();setChanged();}
         return false;
     }
-    private void completeBatch(){
+
+    private record Firing(int slot,int units,KilnFanHeat.Job job){}
+    /** Resolve shared space in slot order before paying. No inventory calls between debit and publication. */
+    private boolean completeBatch(ElectricKilnHeaterEntity heater,int steps){
+        var output=new ItemStack[capacity()];
+        for(int i=0;i<output.length;i++)output[i]=getItem(baySlot(OUTPUT,i)).copy();
+        var firing=new java.util.ArrayList<Firing>();
         for(var e:batch){
             int units=present(e);if(units==0)continue;
-            // Re-resolve even after a datapack reload. The snapshot never serves as authority to mint a product.
             var job=KilnFanHeat.find(level,getItem(e.slot()));if(job==null)continue;
-            int per=job.output().getCount();
-            units=Math.min(units,space(OUTPUT,job.output())/per);if(units<=0)continue; // stays in the intake for the next cycle
-            removeItem(e.slot(),units);
-            deposit(OUTPUT,job.output().copyWithCount(per*units));
-            VillageSchematics.produced(this, "smelting", per * units);
-            MiningProof.fired(this, job.recipe(), job.output());
-            if(e.slot()==0)dataAccess.set(2,0);
+            var product=job.output();
+            int per=product.getCount(), room=0;
+            for(var stack:output)if(fits(stack,product))room+=Math.max(0,getMaxStackSize(product)-stack.getCount());
+            units=Math.min(units,room/per);if(units==0)continue;
+            int left=units*per;
+            for(int pass=0;pass<2;pass++)for(int i=0;i<output.length&&left>0;i++){
+                var old=output[i];
+                if(old.isEmpty()!=(pass==1)||!fits(old,product))continue;
+                int n=Math.min(left,getMaxStackSize(product)-old.getCount());if(n<=0)continue;
+                output[i]=product.copyWithCount(old.getCount()+n);left-=n;
+            }
+            firing.add(new Firing(e.slot(),units,job));
         }
-        clearFanWork();changed=true;setChanged();
-    }
-    private boolean advanceBatch(boolean recheck){
-        if(recheck||fanTicks+1>=KilnFanHeat.ticks())fanOutputFits=anyBatchOutputFits();
-        if(!fanOutputFits)return false;
-        if(fanTicks+1>=KilnFanHeat.ticks())completeBatch();
-        else{
-            fanTicks++;level.blockEntityChanged(worldPosition); // dirty the chunk, without firing a comparator update or scanning bins each tick
+        if(firing.isEmpty()||!debit(heater,steps))return false;
+        for(var f:firing){
+            items.get(f.slot()).shrink(f.units());
+            if(f.slot()==0)dataAccess.set(2,0);
+        }
+        for(int i=0;i<output.length;i++)items.set(baySlot(OUTPUT,i),output[i]);
+        clearFanWork();setChanged();
+        for(var f:firing){
+            VillageSchematics.produced(this,"smelting",f.job().output().getCount()*f.units());
+            MiningProof.fired(this,f.job().recipe(),f.job().output());
         }
         return true;
+    }
+    private boolean debit(ElectricKilnHeaterEntity heater,int steps){
+        return heater==null||(!isRemoved()&&heatMode!=HeatMode.FUEL_ONLY&&level.getBlockEntity(worldPosition)==this
+                &&level.getBlockEntity(worldPosition.below())==heater&&heater.pay(steps));
+    }
+    private boolean advanceBatch(boolean recheck,ElectricKilnHeaterEntity heater){
+        int remaining=Math.max(1,KilnFanHeat.ticks()-fanTicks);
+        int steps=heater==null?1:Math.min(remaining,heater.availableSteps());
+        if(steps<1)return false;
+        if(heater!=null||recheck||remaining==steps)fanOutputFits=anyBatchOutputFits(heater!=null||remaining==steps);
+        if(!fanOutputFits)return false;
+        if(remaining==steps)return completeBatch(heater,steps);
+        if(!debit(heater,steps))return false;
+        fanTicks+=steps;
+        level.blockEntityChanged(worldPosition);
+        return true;
+    }
+    /** Never move a sampled item out of its slot on a speculative fuel fallback. */
+    private boolean canResumeFuel(){
+        if(!getItem(2).isEmpty())return false;
+        if(dataAccess.get(0)<=1&&!isCharge(getItem(1))){
+            if(!getItem(1).isEmpty())return false;
+            boolean fuel=false;
+            for(int i=0;i<capacity();i++)if(isCharge(getItem(baySlot(FUEL,i)))){fuel=true;break;}
+            if(!fuel)return false;
+        }
+        if(!getItem(0).isEmpty())return canCook(getItem(0));
+        for(int i=0;i<capacity();i++)if(canCook(getItem(baySlot(INTAKE,i))))return true;
+        return false;
+    }
+    private boolean canCook(ItemStack stack){
+        var result=cooked(stack);
+        return !result.isEmpty()&&space(OUTPUT,result)>=result.getCount();
     }
     private void light(boolean lit){
         var state=getBlockState();
         if(state.getValue(AbstractFurnaceBlock.LIT)!=lit)level.setBlock(worldPosition,state.setValue(AbstractFurnaceBlock.LIT,lit),3);
     }
+    // The menu carries the actual provider, even while inhibited or using fuel.
+    private int heaterEnergy;
+    int heaterEnergy(){return heaterEnergy;}
+    enum ElectricState { ABSENT, FUEL_ONLY, INHIBITED, LOW, EMPTY, BLOCKED, HEATING, READY }
+    private ElectricState electricState=ElectricState.ABSENT;
+    ElectricState electricState(){return electricState;}
     public static void tick(net.minecraft.world.level.Level l,BlockPos pos,BlockState state,IntegratedKilnEntity k){
         if(!(l instanceof ServerLevel))return;
-        KilnHeatProvider source=l.getBlockEntity(pos.below()) instanceof KilnHeatProvider heat?heat:null;
-        boolean drive=k.heatMode!=HeatMode.FUEL_ONLY&&source!=null&&source.suppliesHeat();
+        var below=l.getBlockEntity(pos.below());
+        var heater=below instanceof ElectricKilnHeaterEntity h?h:null;
+        var source=below instanceof KilnHeatProvider heat?heat:null;
+        boolean supplied=heater!=null?heater.availableSteps()>0:source!=null&&source.suppliesHeat();
+        boolean drive=k.heatMode!=HeatMode.FUEL_ONLY&&supplied;
         boolean permitFuel=k.heatMode!=HeatMode.MECHANICAL_ONLY;
         boolean recheck=k.changed||drive!=k.lastDrive||((l.getGameTime()+pos.asLong())&127)==0||k.dataAccess.get(0)==1;
         k.lastDrive=drive;
-        k.heatState=source==null?0:source.suppliesHeat()?2:1;
+        k.heatState=below instanceof ThermalExchangeEntity?supplied?2:1:source==null?0:supplied?5:4;
+        k.heaterEnergy=heater==null?0:heater.energy();
+        k.electricState=heater==null?ElectricState.ABSENT:k.heatMode==HeatMode.FUEL_ONLY?ElectricState.FUEL_ONLY:
+                heater.inhibited()?ElectricState.INHIBITED:!supplied?ElectricState.LOW:ElectricState.EMPTY;
+        boolean hold=false;
         if(recheck){
-            k.feed(drive,permitFuel);
+            if(!drive&&permitFuel&&!k.batch.isEmpty()){
+                k.retire(2,OUTPUT);
+                hold=!k.canResumeFuel();
+            }
+            if(!hold)k.feed(drive,permitFuel);
             if(drive&&k.batch.isEmpty())k.startBatch();
             k.changed=false;
-        }
+        }else hold=!drive&&!k.batch.isEmpty();
         boolean batching=drive&&!k.batch.isEmpty();
-        if(batching||!permitFuel){
-            k.fanActive=batching&&k.advanceBatch(recheck);
-            if(k.fanActive)k.heatState=3;
-            if(source!=null)source.showHeat(k.fanActive);
+        k.fanActive=batching&&k.advanceBatch(recheck,heater);
+        if(heater!=null){
+            if(batching)k.electricState=k.fanActive?ElectricState.HEATING:k.batch.isEmpty()?ElectricState.EMPTY:
+                    k.fanOutputFits?ElectricState.READY:ElectricState.BLOCKED;
+            k.heaterEnergy=heater.energy();
+            heater.showHeat(k.fanActive);
+        }
+        if(source!=null){
+            if(k.fanActive)k.heatState=source instanceof ThermalExchangeEntity?3:6;
+            source.showHeat(k.fanActive);
+        }
+        if(batching||hold||!permitFuel){
             k.light(k.fanActive);
-            // No furnace tick: paid fuel, its duration and its charge cannot be consumed by this heat source.
             return;
         }
-        if(source!=null)source.showHeat(false);
-        k.fanActive=false;
         // If fuel actually takes over, its own cook timer is authoritative for this charge.
-        int heat=k.dataAccess.get(0), previousOutput=k.getItem(2).getCount(); boolean hadInput=!k.getItem(0).isEmpty();
+        int heat=k.dataAccess.get(0), previousCook=k.dataAccess.get(2), previousOutput=k.getItem(2).getCount(); boolean hadInput=!k.getItem(0).isEmpty();
         AbstractFurnaceBlockEntity.serverTick(l,pos,state,k);
         if (k.getItem(2).getCount() > previousOutput)
             VillageSchematics.produced(k, "smelting", k.getItem(2).getCount() - previousOutput);
-        if(!k.batch.isEmpty()&&k.dataAccess.get(0)>0){k.clearFanWork();k.setChanged();} // fuel took over
+        if(!k.batch.isEmpty()&&(k.dataAccess.get(2)>previousCook||k.getItem(2).getCount()>previousOutput)){k.clearFanWork();k.setChanged();} // fuel took over
         k.light(k.dataAccess.get(0)>0);
         if(heat==0&&k.dataAccess.get(0)>0&&k.getItem(0).is(Items.WET_SPONGE))k.changed=true;
         if(!k.getItem(2).isEmpty() && (hadInput&&k.getItem(0).isEmpty())) {k.retire(2,OUTPUT);k.changed=true;}

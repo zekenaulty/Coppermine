@@ -46,6 +46,8 @@ public final class ExplorationSkill {
     }
     static void travel(ServerPlayer player, int x, int z) {
         if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return;
+        // Login and section changes both supply the destination chunk. The Hub claim covers its full height.
+        if (HubContent.exhibit(player.level(), new BlockPos(x << 4, 0, z << 4))) return;
         var atlas = atlas(player);
         if (!visit(atlas, player.level().dimension().location().toString(), x, z)) return;
         for(var stack:player.getArmorSlots())if(stack.getItem() instanceof EquipmentContent.Armor)
@@ -74,6 +76,7 @@ public final class ExplorationSkill {
     /** Both persisted structure arrivals and real encounter entries share the same personal atlas. */
     static boolean discover(ServerPlayer player, ExplorationSites.Type type, BlockPos center, String title) {
         if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return false;
+        if (HubContent.exhibit(player.level(), center)) return false;
         var atlas = atlas(player);
         var sites = Copperline.child(Copperline.child(atlas,"Landmarks"),player.level().dimension().location().toString());
         // Revisits change the return bearing without paying a second discovery reward.
