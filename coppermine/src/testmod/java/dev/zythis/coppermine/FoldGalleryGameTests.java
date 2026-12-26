@@ -78,6 +78,9 @@ public final class FoldGalleryGameTests {
         h.assertTrue(FoldGallery.enter(p, source) && FoldGallery.inside(p), "protected entry failed");
         h.assertFalse(FoldGallery.enter(p, source), "recursive return overwrite");
         h.assertFalse(p.connection.shouldHandleMessage(new ServerboundSetCarriedItemPacket(2)), "inventory packet accepted");
+        float before = p.getFoodData().getExhaustionLevel();
+        p.causeFoodExhaustion(2);
+        h.assertTrue(p.getFoodData().getExhaustionLevel() == before, "walk cost hunger");
         var world = p.serverLevel();
         var dropped = new ItemEntity(world, p.getX(), p.getY(), p.getZ(), new ItemStack(Items.DIAMOND));
         h.assertFalse(world.addFreshEntity(dropped), "collectible item in aisle");
@@ -85,6 +88,8 @@ public final class FoldGalleryGameTests {
         h.assertTrue(p.isAlive() && FoldGallery.inside(p), "visitor died");
         h.assertTrue(FoldGallery.leave(p) && p.level() == h.getLevel() && p.position().equals(origin), "departure lost");
         h.assertFalse(FoldGallery.leave(p), "double return");
+        p.causeFoodExhaustion(2);
+        h.assertTrue(p.getFoodData().getExhaustionLevel() == before + 2, "hunger did not resume");
         h.assertTrue(p.getInventory().countItem(Items.DIAMOND) == 23
                 && p.getInventory().getItem(12).getCount() == 23, "inventory changed");
         h.succeed();

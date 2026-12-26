@@ -42,6 +42,8 @@ This document is the maintained integration reference for **Create: Coppermine 0
 
 The gallery uses the pinned FTB Chunks manager to recheck the **original** dimension and chunk every tick. Missing authority, a changed claim or another team closes the visit. Each cell uses the same server-team protection as monster arenas. Neither the player’s team nor its claim quota owns a gallery cell.
 
+On upgrade check `GalleryHungerMixin` against Player.tick, causeFoodExhaustion and the separate Peaceful recovery rule in aiStep. Normal hunger must resume on return.
+
 Recheck the vanilla `GalleryInputMixin` on `ServerGamePacketListenerImpl.shouldHandleMessage` when upgrading Minecraft or NeoForge. Inventory, interaction and custom payload requests must stay blocked during a visit, including from an unmodified client. Keep movement, connection acknowledgements and `/coppermine unfold` working. The empty-shell tests require both FTB managers, a real connection fixture and native dimension changes.
 
 ## Dependency Integration Matrix
