@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "fc69b79793ba6cf9efda3b90bd66bac72bdb454944cc8814ea15f9e76f8ede8c",
+  "checks": {
+    "dark_intrusion": 0.0003,
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b85ec9fa68535402999256d2a9409da094686a1a11052fdfbc2a9c396905a1d3",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/power/battery_coil from coppermine",
+  "object": "coppermine:block/battery",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "74fc1409e44a2ec2b49d592bc4cacf64ccb895045ff34217091673dc066c4346",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/power/battery_coil",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/battery.json",
+      "e3819d248873de84e0620da355ac16e6e5ffc0ea33ccdcfd83ec8b1adde39587"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/battery.json",
+      "eee6ddbda23a7862f35fcd3f171c3c71a28bc559c39601ae9d6ba222d4a4909f"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/battery.json",
+      "02870ce7c235584d75a86bff991058a9f554f5fcb69858f6bb0668b4dc5bebc2"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/battery.json",
+      "a45f9a12c62a02cec317b89a227a67ecdf99f8eb5b0710c028fec6b6ca1b3c91"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:38",
+  "sha256": "5f1c3c83a31206c12ff7bd7b5a79abd152ae18e69850e9c195e9ff050e54f916",
+  "sheet": "coppermine-block-machinery.coppermine-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/power/battery_coil",
+  "tint": false,
+  "wrap": false
+}

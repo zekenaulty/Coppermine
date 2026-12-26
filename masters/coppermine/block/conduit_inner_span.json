@@ -1,0 +1,78 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "cell_sha256": "d5147c29915569eb0a0066e2e083ca8bd27e6fd3f1daf1bccd446a0945f4d6e1",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 0.53,
+    "magenta": 0.1545
+  },
+  "job": "bd2c1326acbc33d16dda8bf9a5a7cfed35681fbd3e9998fa3d671a3b37e2629b",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/conduit_inner_span from coppermine",
+  "object": "coppermine:block/conduit_inner_span",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "31aa16e294cded4cfb17ab05285d1f4f6a20838218f6fd7a71475caa797c454b",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/conduit_inner_span",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/architecture.glass.json",
+      "daf76209d5ce622c9dd0ed9903745d72de68f594e41f09766bdbf1d30fcca558"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/conduit_inner_span.json",
+      "b71167e3091f27bb985c936f12212b507b578e3eb939b7995774cc93c4a51747"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/conduit_inner_span.json",
+      "5bbb3fda5ca43540dfc9bf9861c60a9c6d8715917e6bcfe1d84c2d132ff399e1"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/conduit_inner_span.json",
+      "a3504eb7b729c81ad17bd4cc97795e4df11573bc92502359b3706df495fa9eaa"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/conduit_inner_span.json",
+      "299d8090e4441d9020f31fbdac227b64550dceca81c6bc370ae5410d276432cf"
+    ]
+  ],
+  "saved": "2026-12-23T15:59:55",
+  "sha256": "04bc09b01f83cad6154ccdfe064d7fbb536b093a30d0129599cca3281f4d35fc",
+  "sheet": "coppermine-block-architecture.glass-guided-001",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/conduit_inner_span",
+  "tint": false,
+  "wrap": false
+}

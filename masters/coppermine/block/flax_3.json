@@ -1,0 +1,76 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "e00865cd6d852a84436f833250534cc27daadf91b3256dbdf7d63e3e8b3809da",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of coppermine:block/flax_3 from coppermine",
+  "object": "coppermine:block/flax",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "db7b13e6958900519e60f5fc0a0340ca90994b1e41e585d7037a3a865ce24278",
+  "resource": "coppermine:block/flax_3",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/foliage.json",
+      "cd67f409b3b28669f05f8d21407f5b49cb541c62ecbf99162de49ee11c4ac836"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/flax.json",
+      "838bd95afda906d2bb131cc24118dfb2656e6122b0dc14fd36148702a1d143ae"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/flax.json",
+      "ca3ad37d84c5fa3cbea865f92498fc5f9013e7eaf3a6bf087c76637cf1e19cc2"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/flax.json",
+      "a89fa8842ade5775a056db293d6acd47fa76526d522e657bfee597f76d2ee88c"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/flax.json",
+      "b1e18bc097bc4aba4aa334e589a5064f54b7ff04b8309820c91ac3b31e912240"
+    ]
+  ],
+  "saved": "2026-12-24T12:08:43",
+  "sha256": "26e3b752dc2f309b4de5db3626a10b70339b0244f86ded72926f23591ba5f094",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "coppermine:block/flax_3",
+  "tint": false,
+  "wrap": false
+}

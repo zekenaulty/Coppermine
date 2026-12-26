@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "8e0a4bfc7d59d2f3d97dc9957047c12c3fce4645d82ff1bbf06895b2c5773014",
+  "checks": {
+    "dark_intrusion": 0.0158,
+    "grid": 2.4,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "b05013b8d29e3a416882ca3fb6dab7861a0e3513d33773d5c349c32c961983f2",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/column_order_plate from coppermine",
+  "object": "coppermine:block/column_order_plate",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "e0de138ce305cae6229040e4ddb664e54fe76c0361d22c861a9b9eb6032175e9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/column_order_plate",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/column_order_plate.json",
+      "88c23ad93a23f0db5ec6330775eb8462cd7d9493805ce887919bc81f05b1c668"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/column_order_plate.json",
+      "29428b64f6961489f1fe0cc337eeb2b99ccf2733eb1b1dc57f215f8cbbb3eec3"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/column_order_plate.json",
+      "6918724e0e90136040c9cbb914facc30a6e8a5383221a6663333b56c251a2b0d"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/column_order_plate.json",
+      "2cffacc3d232d8ed53e13ba174f6d8deddb34aa45a8de46e41ac5c9a1f8b803a"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:34",
+  "sha256": "cba2612ad2aa48ce2dccce7e80b8ab0691d03fb8e6360dfec957ee7145786bdc",
+  "sheet": "coppermine-block-machinery.coppermine-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/column_order_plate",
+  "tint": false,
+  "wrap": false
+}

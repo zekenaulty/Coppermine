@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "bd13994d303e1f66a4ccc660b4761f7ffba3f048bf6f4bbdf15732a62b8cc486",
+  "checks": {
+    "dark_intrusion": 0.0337,
+    "grid": 1.32,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b85ec9fa68535402999256d2a9409da094686a1a11052fdfbc2a9c396905a1d3",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/integrated_kiln_top from coppermine",
+  "object": "coppermine:block/integrated_kiln",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "74fc1409e44a2ec2b49d592bc4cacf64ccb895045ff34217091673dc066c4346",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/integrated_kiln_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/integrated_kiln.json",
+      "ef0cb42d26c544cbc3078a9086e8642972d9f6c2925ea77672d7b9928ff5c043"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/integrated_kiln.json",
+      "8c5444caa19fd61e81ef3afc40366d4ae3d7fd8e449a999dae56db5426b86258"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/integrated_kiln.json",
+      "0ba1ad319f124c196aa6ea030a2372bdda6004c1482166fc2fc031e9b74ed46d"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/integrated_kiln.json",
+      "f93042f5bf869358fb5042dff9d80b0626e88393ed682b75faa2205b851b0032"
+    ]
+  ],
+  "saved": "2026-12-24T11:59:38",
+  "sha256": "4d4faeb9eb441fcc8935f5f9aa7d9665985cab6bcc908db1ec130e8dcb91fd73",
+  "sheet": "coppermine-block-machinery.coppermine-guided-006",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/integrated_kiln_top",
+  "tint": false,
+  "wrap": false
+}

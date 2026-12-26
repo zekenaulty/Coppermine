@@ -1,0 +1,95 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "3158f886c177678226a55c34aebb4fb8530b39753c5559f70471cf68ad0ec83f",
+  "checks": {
+    "dark_intrusion": 0.0414,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "dcd97acf163c2b40e3b409c2b4a7ded626187f6938e9e80262cccfb29f8c92b9",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/compact_reactor_top from coppermine",
+  "object": "coppermine:block/compact_reactor",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "0f76bb5564dbeddb0f7e5c5320fda2042739577b1a5ce94ec9d3ce5807762e27",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/compact_reactor_top",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/compact_reactor.json",
+      "f9c0c02af9f6d5832e4ab6e8d32b7d908465a98d59895afdd2495980b1635949"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/compact_reactor.json",
+      "419e0941d7db4cc33144ab1c47c904834d20882537b40ed7727545ddb8cf6364"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/compact_reactor.json",
+      "d8f90f30e0e42373dc3f2a560e53cfcac99bc0017149888588904ff2099b723d"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/compact_reactor.json",
+      "3de2b4548b2297855444daab038acb81dca5cbb8dcccad4e3c67721b9c4213a3"
+    ]
+  ],
+  "saved": "2026-12-23T09:55:10",
+  "sha256": "5bc4f1023ec88f1bcecd199a24cedf82278954e51ca7fa4b853e0e82b2d3a4f2",
+  "sheet": "coppermine-block-machinery.coppermine-guided-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/compact_reactor_top",
+  "tint": false,
+  "wrap": false
+}

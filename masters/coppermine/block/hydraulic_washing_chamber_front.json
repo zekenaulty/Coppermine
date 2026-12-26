@@ -1,0 +1,105 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "c6bdcfab6318c4c038d1c0dfb37c4ed165e08599a257578a1831a1903567fdc8",
+  "checks": {
+    "dark_intrusion": 0.0175,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "0c32f7d76a30c81928b9f81a0b4b9f9c20e03a4ff1e521f9db2053355605bf83",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/hydraulic_washing_chamber_front from coppermine",
+  "object": "coppermine:block/hydraulic_washing_chamber",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "15230bc4ea4e1de33ba33c42764de09499849d345911ac3572c30177bd674763",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/hydraulic_washing_chamber_front",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/brass.json",
+      "7cd984435f6cf55e65b262703adee9b44398d34dac67680a30edf5db7e502123"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/machinery.coppermine.json",
+      "488a55c9ae595f3bb1669245ce8a7f18ed9da43fe9570c2dc5840dfa693782ef"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/hydraulic_washing_chamber.json",
+      "558a2d99fea9051ef7e4ddf88bf42cdf39a08083ca4dbcb5288625aea3d8bf56"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/hydraulic_washing_chamber.json",
+      "c736e2e5a4c105b08022f78284f47376c550cf288b2b9777b237d45bfc54aff5"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/hydraulic_washing_chamber.json",
+      "6d715eec2c8c6869135ddff3fc99104176a59c991f96f475e6ca588a85df3856"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/hydraulic_washing_chamber.json",
+      "9d2516908288f8215e95037f9454e24c2778d5fa55be5b35d99e66ca8fa0e563"
+    ]
+  ],
+  "saved": "2026-12-23T09:55:43",
+  "sha256": "94f1c4a10218af07a4d6bc1a98c5ab656eae4a4a3d821dbf09686d9957d4627c",
+  "sheet": "coppermine-block-machinery.coppermine-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/hydraulic_washing_chamber_front",
+  "tint": false,
+  "wrap": false
+}

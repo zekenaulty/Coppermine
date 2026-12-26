@@ -1,0 +1,90 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.5,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "1f80be7eec67a5e526dd7fe497508f0895c0768228a00eead44ca653043a64a6",
+  "checks": {
+    "dark_intrusion": 0.003,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "579d3772a95ac2428ffe5dd5ac3c3ced11778976fb319f4375c37f17e204b6ba",
+  "kind": "guided",
+  "layout": "traced: enlarged coppermine:block/conduit_shaft from coppermine",
+  "object": "coppermine:block/conduit_shaft",
+  "origin": "coppermine",
+  "plan": "coppermine-block.json",
+  "prompt_sha256": "94bc5f23d4f56df4a5beed08d7c98eab8d8947d143dbd45abf43ab20f8b44f53",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "coppermine:block/conduit_shaft",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/machinery.create.json",
+      "3f47bc5351c05e1d916dc482f2c20c0346b12ff5a69e7636f55d15e1095f4cd8"
+    ],
+    [
+      "object",
+      "descriptions/coppermine/block/conduit_shaft.json",
+      "6a414c10e6a0881ed034b1e98502d2ad4541decc6c4eb3cdd61137515835aa96"
+    ],
+    [
+      "face",
+      "descriptions/coppermine/block/conduit_shaft.json",
+      "1a1b7d1a5f6bcbf682cb1cac1991043a377f834b56ff9e82ae4db9d8ce07f84c"
+    ],
+    [
+      "preserve",
+      "descriptions/coppermine/block/conduit_shaft.json",
+      "5dffd4b39df4ce45a60bf019e1e3b7cf3d259625adf0cd3b3288039753fc4681"
+    ],
+    [
+      "avoid",
+      "descriptions/coppermine/block/conduit_shaft.json",
+      "d3663d0c669bb77088415a4dc79c031f2515083e1fe92a4e552d04a30017cd19"
+    ]
+  ],
+  "saved": "2026-12-23T10:02:09",
+  "sha256": "c8135089e3c39708d6a122f7158497b9712a9e6c6af01f20f1d271939d2b551e",
+  "sheet": "coppermine-block-machinery.create-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "coppermine:block/conduit_shaft",
+  "tint": false,
+  "wrap": false
+}
