@@ -6,7 +6,8 @@ by the game and the world keeps ticking between actions.
   see | wait TICKS | bookmark | finish
   look RIGHT DOWN                 relative degrees (-180..180, -90..90)
   key NAME                        inventory, quests, 1..9, swap, drop, drop-stack,
-                                  attack, use, jump, sneak+use
+                                  attack, use, sneak+use. Movement keys below
+                                  (including jump) are two-tick taps.
   hold KEYS TICKS                 join with +, e.g. forward+jump, sneak+use
                                   forward/back/left/right/sneak/sprint/jump/attack/use
   hover X Y | shift-hover X Y     PNG pixels from the top left

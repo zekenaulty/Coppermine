@@ -102,7 +102,7 @@ class Trial(ui.Session):
     def post(self, route, **body):
         s = self.check(cleanup=route == "release-all")
         if route != "release-all":
-            if self.cancel.is_set() or s["screen"].get("class") != self.screen_at_start:
+            if self.cancel.is_set() or self.view(s) != self.view_at_start:
                 raise Cancelled
         code, reply = self.bridge.call("POST", "/control/" + route, body, timeout=5)
         self.bridge.log(dict(step=self.step, tick=s["world"].get("game_time"), route=route,
@@ -138,7 +138,7 @@ class Trial(ui.Session):
 
     def dispatch(self, args, window):
         action, *params = args
-        gui = self.screen_at_start
+        gui = self.view_at_start[0].get("class")
         if action in ("see", "bookmark", "finish") and not params:
             self.done = action == "finish"
         elif action == "wait" and len(params) == 1:
@@ -163,8 +163,10 @@ class Trial(ui.Session):
                 key = "drop" if key == "drop-stack" else "use"
                 self.wait(2)
             require(key in SLOTS or (key in MENU if gui else key in WORLD or key in BUTTON))
-            self.press_key(key.replace("-", ".") if gui else WORLD.get(key, key))
-            # Minecraft consumes clicks on the next tick. Releasing everything earlier clears that queue.
+            # Movement polls isDown each tick. Keep a tap down until execute's guaranteed release.
+            # Other actions consume queued clicks, which also need a tick before release-all.
+            self.press_key(key.replace("-", ".") if gui else WORLD.get(key, key),
+                           "down" if not gui and key in MOVE else "click")
             self.wait(2)
         elif action == "text" and gui == INVENTORY:
             text = " ".join(params)
@@ -201,21 +203,20 @@ class Trial(ui.Session):
     def execute(self, args):
         before = self.check()
         self.check_release(before)
-        self.screen_at_start = before["screen"].get("class")
-        if self.screen_at_start and self.screen_at_start not in SCREENS:
-            raise RuntimeError("screen not qualified")
+        initial = self.view(before)
+        self.view_at_start = initial
         self.bridge.log(dict(step=self.step, phase="intent", action=args, wall=time.time(),
                              tick=before["world"]["game_time"]))
         self.result = "inspect frame"
-        png = None
+        capture = None
         try:
             try:
                 if args[0] not in ("see", "finish", "bookmark"):
-                    require(self.previous == (before["screen"], before["window"]))
+                    require(self.previous == initial)
                 self.dispatch(args, before["window"])
                 if args[0] == "shift-hover":
                     self.wait(5)
-                    png = self.capture()
+                    capture = self.capture()
             except Unsupported:
                 self.result = "unsupported input or changed view"
             except (Cancelled, ui.NoDrag):
@@ -223,28 +224,39 @@ class Trial(ui.Session):
         finally:
             self.post("release-all")
             self.check_release(self.check(cleanup=True))
-        if png is None:
+        if capture is None:
             self.cancel.clear()
             self.wait(4)
-            png = self.capture()
+            capture = self.capture()
+        png, view = capture
+        # The bridge reads status and pixels separately. Discard a frame if either the
+        # player or the view changed during capture, including release after a shift-hover.
+        after = self.check()
+        if view != self.view(after):
+            raise RuntimeError("view changed during capture")
+        self.previous = view
         frame = f"{self.step:04d}.png"
         for root in (self.bridge.evidence, self.public):
             with (root / frame).open("xb") as out:
                 out.write(png)
         self.done |= self.step >= self.limit
         receipt = dict(step=self.step, result=self.result, frame=frame, next=None if self.done else self.step + 1)
-        self.bridge.log(dict(**receipt, phase="result", wall=time.time(), tick=self.check()["world"]["game_time"]))
+        self.bridge.log(dict(**receipt, phase="result", wall=time.time(), tick=after["world"]["game_time"]))
         return receipt
 
-    def capture(self):
-        s = self.check()
-        if s["screen"].get("class") not in SCREENS | {None}:
+    @staticmethod
+    def view(s):
+        screen = s["screen"]
+        if screen.get("class") not in SCREENS and (screen.get("present") or "class" in screen):
             raise RuntimeError("unsupported screen")
-        self.previous = (s["screen"], s["window"])
+        return screen.copy(), s["window"].copy()
+
+    def capture(self):
+        view = self.view(self.check())
         status, data = self.bridge.call("GET", "/control/frame", raw=True, timeout=10)
         if status != 200 or not data.startswith(b"\x89PNG\r\n\x1a\n"):
             raise RuntimeError("missing PNG")
-        return data
+        return data, view
 
     def handle(self, args):
         if not isinstance(args, list) or not all(isinstance(s, str) for s in args):

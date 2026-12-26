@@ -5,7 +5,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, call, patch
 
 if sys.platform == "linux":
     import player_host as host
@@ -69,6 +69,59 @@ class PlayerControls(unittest.TestCase):
         self.assertIn("error", self.trial.handle(["4", "key", "use"]))
         self.assertEqual(self.sent(), [("/control/raw-key", dict(action="down", key="key.keyboard.w"))])
 
+    def test_movement_taps_stay_down_across_ticks_but_menu_arrows_click(self):
+        actions = Mock()
+        actions.attach_mock(self.trial.bridge.call, "bridge")
+        actions.attach_mock(self.trial.wait, "wait")
+        for step, (key, physical) in enumerate(host.MOVE.items(), 2):
+            with self.subTest(key=key):
+                self.trial.handle([str(step), "key", key])
+                actions.assert_has_calls([
+                    call.bridge("POST", "/control/raw-key", dict(key="key.keyboard." + physical, action="down"), timeout=5),
+                    call.wait(2),
+                    call.bridge("POST", "/control/release-all", {}, timeout=5),
+                ])
+                actions.reset_mock()
+        self.status["screen"] = {"class": host.INVENTORY}
+        self.trial.handle([str(step + 1), "see"])
+        self.trial.handle([str(step + 2), "key", "left"])
+        self.assertEqual(self.sent(), [("/control/raw-key", dict(action="click", key="key.keyboard.left"))])
+
+    def test_capture_discards_changed_target_or_view_before_writing_png(self):
+        self.status["screen"] = {"class": host.INVENTORY, "title": "Inventory"}
+        self.trial.handle(["2", "see"])
+        self.trial.step = 3
+        for group, key, value in [("player", "uuid", "other"), ("world", "dimension", "elsewhere"),
+                                  ("screen", "class", "ChatScreen"), ("screen", "title", "Different"),
+                                  ("window", "width", 1600)]:
+            with self.subTest(field=key), patch.dict(self.status[group]):
+                def changed(method, *args, **kwargs):
+                    if method == "GET":
+                        self.status[group][key] = value
+                        return 200, b"\x89PNG\r\n\x1a\n"
+                    return 200, {}
+
+                self.trial.bridge.call.side_effect = changed
+                with self.assertRaises(RuntimeError):
+                    self.trial.execute(["see"])
+                for folder in (self.trial.public, self.trial.bridge.evidence):
+                    self.assertFalse((folder / "0003.png").exists())
+
+    def test_shift_hover_rechecks_view_after_releasing_shift(self):
+        self.status["screen"] = {"class": host.INVENTORY}
+        self.trial.handle(["2", "see"])
+
+        def changed(method, path, *args, **kwargs):
+            if path == "/control/release-all":
+                self.status["screen"] = {}
+            return 200, b"\x89PNG\r\n\x1a\n" if method == "GET" else {}
+
+        self.trial.bridge.call.side_effect = changed
+        with self.assertRaises(RuntimeError):
+            self.trial.handle(["3", "shift-hover", "20", "20"])
+        self.assertTrue(self.trial.done)
+        self.assertFalse((self.trial.public / "0003.png").exists())
+
     def test_cancel_releases_and_rechecks(self):
         self.trial.wait.side_effect = [host.Cancelled(), None]
         receipt = self.trial.handle(["2", "hold", "attack", "3"])
@@ -78,6 +131,16 @@ class PlayerControls(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.trial.handle(["3", "see"])
         self.assertTrue(self.trial.done)
+
+    def test_same_class_drift_blocks_dispatch_but_allows_release(self):
+        self.status["screen"] = {"class": host.INVENTORY, "title": "Inventory"}
+        self.trial.view_at_start = self.trial.view(self.status)
+        for group, key, value in [("window", "width", 1400), ("screen", "title", "Other")]:
+            with self.subTest(field=key), patch.dict(self.status[group], {key: value}):
+                with self.assertRaises(host.Cancelled):
+                    self.trial.post("mouse", action="click", x=10, y=10, button=0)
+                self.trial.post("release-all")
+        self.assertEqual(self.sent(), [])
 
     def test_target_change_disarms_before_dispatch(self):
         self.status["player"]["uuid"] = "someone else"
