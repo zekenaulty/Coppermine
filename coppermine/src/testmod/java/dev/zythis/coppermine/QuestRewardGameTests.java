@@ -164,7 +164,7 @@ public final class QuestRewardGameTests {
 
     @GameTest(template="test_room")
     public static void livePortableRecipeSeesRewardStockAndConsumesItOnce(GameTestHelper h){
-        var p=actor(h,"BenchPay");var belt=wear(p);BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p);
+        var p=actor(h,"BenchPay");var belt=wear(p);BeltWorkshopGameTests.socket(belt);BeltWorkshop.fit(belt,new ItemStack(ProjectTableContent.ITEM.get()),p);
         var table=BeltWorkshop.live(p,belt).table();table.setItem(0,new ItemStack(Items.OAK_PLANKS));table.setItem(3,new ItemStack(Items.OAK_PLANKS));table.setPinned(true);
         table.removeItem(0,1);table.removeItem(3,1);table.setChanged();var menu=new ProjectTableMenu(9,p.getInventory(),table);p.containerMenu=menu;menu.broadcastChanges();
         h.assertTrue(menu.getSlot(0).getItem().isEmpty(),"empty pinned plan had a result before reward");

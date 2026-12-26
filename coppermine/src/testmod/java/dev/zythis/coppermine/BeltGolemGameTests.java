@@ -236,6 +236,7 @@ public final class BeltGolemGameTests {
     static BeltWorkshop workshop(GameTestHelper h){
         var p=new ProjectTableGameTests.Bench(h).p;
         var belt=new ItemStack(BeltContent.BELT.get());BeltContent.identify(belt);p.setItemInHand(InteractionHand.OFF_HAND,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"no refinery");
         var work=BeltWorkshop.live(p,belt);
         h.assertFalse(work.docks.available(),"docks before engine");

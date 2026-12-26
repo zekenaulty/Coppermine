@@ -137,6 +137,7 @@ public final class PlacedBeltJeiGameTests {
                 "JEI did not refresh to the newly worn belt before preparing its source list");
         harvest(h,p,plant.table());
 
+        BeltWorkshopGameTests.socket(replacement);
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"portable fixture table did not fit");
         var table=BeltWorkshop.live(p,replacement).table();var portable=new ProjectTableMenu(13,p.getInventory(),table);
         p.containerMenu=portable;portable.broadcastChanges();var personal=portable.playerInventory();

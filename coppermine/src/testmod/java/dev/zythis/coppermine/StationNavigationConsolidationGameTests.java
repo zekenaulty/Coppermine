@@ -121,6 +121,7 @@ public final class StationNavigationConsolidationGameTests {
         roundTripBlock(h,p,((AdvancedRefineryMenu)p.containerMenu).playerInventory().beltSlot(0).index,cell);p.closeContainer();
         h.assertTrue(BeltContent.openFromInventoryKey(p),"Failed to open worn storage");
         roundTripBlock(h,p,0,cell);p.closeContainer();
+        BeltWorkshopGameTests.socket(belt);
         for(var fitting:List.of(ProjectTableContent.ITEM.get(),AdvancedWorksContent.REFINERY_ITEM.get())){
             h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(fitting),p)==1&&BeltContent.openFromInventoryKey(p),"Failed to open upgraded belt");
             roundTripBlock(h,p,drawer,cell);roundTripBlock(h,p,1,cell);roundTripBlock(h,p,drawer,new ItemStack(Items.STONE,16));
@@ -217,6 +218,7 @@ public final class StationNavigationConsolidationGameTests {
         supplies.clicked(supplies.playerInventory().beltSlot(0).index,0,ClickType.QUICK_MOVE,p);
         h.assertTrue(count(p,worn,Items.DIAMOND)==11&&count(p,held,Items.DIAMOND)==0&&count(p,held,Items.IRON_INGOT)==37,
             "Worn stock shifted into hidden held-host supplies from controls");go(h,p,SUPPLIES,bareMask);p.closeContainer();
+        BeltWorkshopGameTests.socket(held);
         h.assertTrue(BeltWorkshop.fit(held,new ItemStack(ProjectTableContent.ITEM.get()),p)==1,"Fixture table did not fit");
         openHeld(p,held);int tableMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,CHANNELS,BELT_SETTINGS);view(h,p,WORKBENCH,tableMask);
         h.assertTrue(p.containerMenu instanceof ProjectTableMenu&&((ProjectTableMenu)p.containerMenu).playerInventory().beltTabAvailable(),
@@ -230,6 +232,7 @@ public final class StationNavigationConsolidationGameTests {
         h.assertTrue(!stale.stillValid(p)&&!stale.clickMenuButton(p,EQUIPMENT.action()),"Same-UUID replacement revived retired held host");
         h.assertTrue(count(p,replacement,Items.IRON_INGOT)==37&&count(p,worn,Items.DIAMOND)==11,"Stale navigation modified paid stock");
         p.closeContainer();openHeld(p,replacement);view(h,p,WORKBENCH,tableMask);p.closeContainer();
+        BeltWorkshopGameTests.socket(replacement);
         h.assertTrue(BeltWorkshop.fit(replacement,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"Fixture refinery did not fit");
         openHeld(p,replacement);int plantMask=mask(WORKBENCH,RESERVES,EQUIPMENT,COMPONENTS,CHANNELS,REFINE,SMELT,FLUIDS,ENGINES,BELT_SETTINGS);
         view(h,p,WORKBENCH,plantMask);go(h,p,REFINE,plantMask);go(h,p,SMELT,plantMask);go(h,p,ENGINES,plantMask);
@@ -285,6 +288,7 @@ public final class StationNavigationConsolidationGameTests {
     public static void equippedBeltBucketsSurviveReloadAndPowerItsInternalKiln(GameTestHelper h){
         var b=new ProjectTableGameTests.Bench(h);var p=b.p;socketless(p);
         var belt=belt();wear(p,belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt,new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()),p)==1,"Refinery did not fit");
         var plant=BeltWorkshop.live(p,belt).refinery();
         plant.cobbleEnabled=false;plant.deepslateEnabled=false;plant.refiningEnabled=false;

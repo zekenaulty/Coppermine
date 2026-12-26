@@ -205,6 +205,7 @@ public final class RefineryComponentGameTests {
         BeltContent.identify(belt);
         BeltContent.install(belt, new ItemStack(ProjectTableContent.BARREL_DRAWER.get()));
         player.setItemInHand(InteractionHand.OFF_HAND, belt);
+        BeltWorkshopGameTests.socket(belt);
         h.assertTrue(BeltWorkshop.fit(belt, new ItemStack(ProjectTableContent.ITEM.get()), player) == 1
                 && BeltWorkshop.fit(belt, new ItemStack(AdvancedWorksContent.REFINERY_ITEM.get()), player) == 1,
             "belt refinery fixture failed");
