@@ -343,7 +343,18 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
             super.clicked(index, button, type, player);
             return;
         }
-        if (!(player instanceof ServerPlayer) || player.containerMenu != this) return;
+        if (!(player instanceof ServerPlayer)) {
+            // An occupied player slot must see the incoming stack for vanilla to predict a swap.
+            // Predict only the cursor. The server owns stock, return-on-close and any correction.
+            if (type == ClickType.PICKUP && button == 0 && getCarried().isEmpty() && showingSupplies()
+                    && player.containerMenu == this && player.isAlive() && !player.isSpectator()
+                    && confirmedRevision == state.get(PAGE_REVISION)) {
+                var key = getSlot(index).getItem();
+                int amount = Math.min(count(index), Math.min(64, key.getMaxStackSize()));
+                if (!key.isEmpty() && amount > 0) setCarried(key.copyWithCount(amount));
+            }
+            return;
+        }
         var belt = belt();
         var data = BeltContent.read(belt);
         if (type == ClickType.QUICK_MOVE) {
@@ -473,7 +484,8 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
 
     @Override public boolean canDragTo(Slot slot){return slot.isActive()&&super.canDragTo(slot);}
     @Override public boolean canTakeItemForPickAll(ItemStack stack,Slot slot){
-        return slot.container!=output&&slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
+        // Supply previews cannot be collected. A second quick click must still deposit the held stack.
+        return slot.container!=visible&&slot.container!=output&&slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
     }
 
     /** A real cursor transfer. Neither the screen's displayed charge nor an old open belt authorizes payment. */

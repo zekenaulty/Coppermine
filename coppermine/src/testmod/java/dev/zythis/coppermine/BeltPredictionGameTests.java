@@ -7,6 +7,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleMenuProvider;
@@ -54,7 +55,7 @@ public final class BeltPredictionGameTests {
     }
 
     @GameTest(template = "test_room")
-    public static void beltSwapPredictionKeepsOccupiedSlotUntilPickupReply(GameTestHelper h) {
+    public static void beltSwapPredictionKeepsOccupiedSlotThroughBothReplies(GameTestHelper h) {
         var player = new BeltCursorTransitionGameTests.Viewer(h);
         var belt = BeltCursorTransitionGameTests.stockedBelt(player);
         player.getInventory().setItem(10, emeralds());
@@ -70,15 +71,20 @@ public final class BeltPredictionGameTests {
         // Deliver both inputs without giving the client either reply.
         var first = click(client, local, 0);
         var second = click(client, local, TARGET);
-        player.connection.handleContainerClick(first);
         var iron = new ItemStack(Items.IRON_INGOT, 37);
+        h.assertTrue(ItemStack.matches(first.getCarriedItem(), iron) && first.getChangedSlots().isEmpty()
+            && local.count(0) == 37, "The first click should predict the cursor without editing the supply");
+        h.assertTrue(ItemStack.matches(second.getCarriedItem(), emeralds()) && second.getChangedSlots().size() == 1
+            && ItemStack.matches(second.getChangedSlots().get(TARGET), iron), "Did not predict the actual swap");
+        player.connection.handleContainerClick(first);
         h.assertTrue(ItemStack.matches(server.getCarried(), iron) && server.count(0) == 0
             && ItemStack.matches(server.getSlot(TARGET).getItem(), emeralds()), "Server failed to withdraw once");
         player.connection.handleContainerClick(second);
         h.assertTrue(ItemStack.matches(server.getCarried(), emeralds()) && server.count(0) == 0
             && ItemStack.matches(server.getSlot(TARGET).getItem(), iron), "Server failed to swap immediately");
 
-        boolean blank = !local.getSlot(TARGET).hasItem();
+        // Apply the authoritative player-slot and carried replies in order, including stale-state recovery.
+        boolean replayedFull = false;
         for (var packet : player.sent) {
             if (packet instanceof ClientboundContainerSetSlotPacket update) {
                 if (update.getContainerId() == ClientboundContainerSetSlotPacket.CARRIED_ITEM)
@@ -86,14 +92,62 @@ public final class BeltPredictionGameTests {
                 else if (update.getContainerId() == local.containerId && update.getSlot() == TARGET)
                     local.setItem(TARGET, update.getStateId(), update.getItem().copy());
             } else if (packet instanceof ClientboundContainerSetContentPacket full && full.getContainerId() == local.containerId) {
+                replayedFull = true;
                 local.setItem(TARGET, full.getStateId(), full.getItems().get(TARGET).copy());
                 local.setCarried(full.getCarriedItem().copy());
-            }
-            blank |= !local.getSlot(TARGET).hasItem();
+            } else continue;
+            h.assertTrue(ItemStack.matches(local.getCarried(), emeralds()) && ItemStack.matches(local.getSlot(TARGET).getItem(), iron),
+                "A reply reversed the predicted swap");
         }
-        h.assertTrue(ItemStack.matches(local.getCarried(), emeralds())
-            && ItemStack.matches(local.getSlot(TARGET).getItem(), iron), "Replies did not reconcile the swap");
-        h.assertFalse(blank, "Predicted an empty player slot while the supply pickup was still in flight");
+        h.assertTrue(replayedFull, "Emptying the supply should have made the second packet's state stale");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void beltSwapPredictionCannotBypassThePageGuard(GameTestHelper h) {
+        var player = new BeltCursorTransitionGameTests.Viewer(h);
+        var belt = BeltCursorTransitionGameTests.stockedBelt(player);
+        player.openMenu(new SimpleMenuProvider((id, inv, p) ->
+            new BeltMenu(id, inv, BeltContent.identify(belt), null, null), Component.literal("Work Belt")));
+        var server = (BeltMenu) player.containerMenu;
+        var original = belt.get(DataComponents.CUSTOM_DATA);
+        player.connection.handleContainerButtonClick(new ServerboundContainerButtonClickPacket(server.containerId, 1));
+        h.assertTrue(server.pageIndex() == 1 && server.count(0) == 3, "Wrong page fixture");
+        player.sent.clear();
+        // Even a client claiming the NEW state and stack before confirmation has no authority to take it.
+        InventorySyncGameTests.click(player, server, server.getStateId(), 0, new ItemStack(Items.DIAMOND, 3));
+        h.assertTrue(server.getCarried().isEmpty() && belt.get(DataComponents.CUSTOM_DATA) == original
+            && player.sent.stream().anyMatch(p -> p instanceof ClientboundContainerSetSlotPacket update
+                && update.getContainerId() == ClientboundContainerSetSlotPacket.CARRIED_ITEM && update.getItem().isEmpty()),
+            "An unconfirmed pickup changed stock or left a predicted cursor uncorrected");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void beltSwapPredictionUsesTheDisplayedKeyAndStackLimit(GameTestHelper h) {
+        var client = h.makeMockPlayer(GameType.SURVIVAL);
+        var stock = BeltCursorTransitionGameTests.stockedBelt(new BeltCursorTransitionGameTests.Viewer(h));
+        var local = mirror(client, stock, 3, 1);
+        var key = new ItemStack(Items.ENDER_PEARL);
+        key.set(DataComponents.CUSTOM_NAME, Component.literal("Pocket supply"));
+        local.setItem(0, 1, key.copy());
+        local.setData(6, 230); // First supply count, low half.
+        local.clicked(0, 0, ClickType.QUICK_MOVE, client);
+        local.clicked(0, 1, ClickType.PICKUP, client);
+        local.clicked(1, 0, ClickType.PICKUP, client);
+        h.assertTrue(local.getCarried().isEmpty(), "Predicted a shortcut, right-click or empty supply");
+        local.coverSupplies(true);
+        click(client, local, 0);
+        h.assertTrue(local.getCarried().isEmpty(), "Predicted a covered supply");
+        local.coverSupplies(false);
+        click(client, local, 0);
+        h.assertTrue(ItemStack.matches(local.getCarried(), key.copyWithCount(16)) && local.count(0) == 230
+            && ItemStack.matches(local.getSlot(0).getItem(), key), "Wrong withdrawal limit, key or displayed count");
+        h.assertFalse(local.canTakeItemForPickAll(ItemStack.EMPTY, local.getSlot(0)), "Double-click swallowed the return");
+        local.setCarried(ItemStack.EMPTY);
+        click(client, local, TARGET);
+        h.assertTrue(ItemStack.matches(local.getCarried(), emeralds()) && !local.getSlot(TARGET).hasItem(),
+            "Ordinary inventory pickup stopped predicting");
         h.succeed();
     }
 }
