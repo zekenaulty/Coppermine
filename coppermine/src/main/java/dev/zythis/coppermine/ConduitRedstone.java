@@ -81,6 +81,19 @@ public final class ConduitRedstone {
         return net;
     }
 
+    /** A direct signal can look through a conducting neighbour one more cell.
+     * For a world fitting, an unknown signal must not count as an unpowered one. */
+    static boolean signalAreaLoaded(ServerLevel level, BlockPos pos) {
+        return Postmark.loaded(level, pos.offset(-2, 0, -2)) && Postmark.loaded(level, pos.offset(-2, 0, 2))
+                && Postmark.loaded(level, pos.offset(2, 0, -2)) && Postmark.loaded(level, pos.offset(2, 0, 2));
+    }
+
+    static boolean channelLoaded(ServerLevel level, BlockPos pos) {
+        var net = net(level, pos);
+        for (var member : net.members) if (!signalAreaLoaded(level, member)) return false;
+        return true;
+    }
+
     /** A channel's level on the network of the conduit at {@code pos}. */
     public static int level(ServerLevel l, BlockPos pos, int channel) {
         var net = net(l, pos);

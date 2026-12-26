@@ -17,7 +17,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -29,12 +33,25 @@ final class ConduitWorld {
     private static final String ORIGIN = "CoppermineMouth";
     private static final Map<ServerLevel, Budget> budgets = new WeakHashMap<>();
 
-    private static final class Budget {
-        long tick;
-        int used;
+    /** Rotate the admission window independently for each ten-tick phase. Never retain a level or fitting. */
+    static final class Budget {
+        private final int[] demand = new int[INTERVAL], first = new int[INTERVAL];
+        private long tick = Long.MIN_VALUE;
+        private int previous, used;
+
         boolean take(long now) {
-            if (tick != now) { tick = now; used = 0; }
-            return used++ < QUERIES;
+            int phase = Math.floorMod(now, INTERVAL);
+            if (tick != now) {
+                tick = now;
+                previous = demand[phase];
+                first[phase] = previous > QUERIES ? (first[phase] + QUERIES) % previous : 0;
+                demand[phase] = used = 0;
+            }
+            int index = demand[phase]++;
+            if (used >= QUERIES || previous > QUERIES && index < first[phase]
+                    && index + previous - first[phase] >= QUERIES) return false;
+            used++;
+            return true;
         }
     }
 
@@ -53,6 +70,7 @@ final class ConduitWorld {
     private final ConduitWorldAccess access;
     private long next;
     private boolean busy;
+    private int sampleOffset;
     Status status = Status.READY;
 
     private ConduitWorld(boolean eject, ConduitWorldAccess access) {
@@ -85,6 +103,8 @@ final class ConduitWorld {
         var pos = be.getBlockPos();
         if (be.getLevel() != level || be.isRemoved() || be.isSideClosed(face) || be.fittings.containsKey(face)
                 || be.hasAdditionalRoutes(ConduitDomain.ITEM, face) || be.shaftOpen(face)) return false;
+        var rear = face.getOpposite();
+        if (be.nozzle(rear) || eject && be.fitted(rear)) return false;
         var access = ConduitWorldAccess.grant(owner, pos, face, eject);
         if (access == null || level.getBlockEntity(pos) != be || !open(level, pos.relative(face))) return false;
         be.fittings.put(face, new ConduitWorld(eject, access));
@@ -111,26 +131,25 @@ final class ConduitWorld {
                 || !install(player, be, face, eject)) return false;
         stack.consume(1, player);
         var port = be.port(ConduitDomain.ITEM, face);
-        port.insert = eject;
-        port.extract = !eject;
+        // Cycling from Never passes Always. Keep the physical switch off until explicitly armed.
+        port.insert = port.extract = false;
         port.control = ConduitPort.Control.NEVER;
         be.portsChanged();
-        player.displayClientMessage(Component.literal("Fitted. Set an Allow filter and change Never to start."), true);
+        player.displayClientMessage(Component.literal("Fitted. Set Allow samples and a signal rule, then enable the fitting."), true);
         return true;
     }
 
     private static boolean open(ServerLevel level, BlockPos at) {
         var state = level.getBlockState(at);
-        return state.isAir() || state.is(Blocks.WATER);
+        // Create's working wheel gap can behave like air. Never authorize a machine as a loose outlet.
+        return state.is(Blocks.AIR) || state.is(Blocks.CAVE_AIR) || state.is(Blocks.WATER);
     }
 
     private static boolean enabled(ServerLevel level, CopperlineConduitEntity be, Direction face, ConduitPort port, boolean eject) {
         if (be.isSideClosed(face) || be.shaftOpen(face) || port.insert != eject || port.extract == eject) return false;
-        if (port.signalChannel < 0 && (port.control == ConduitPort.Control.WITH_SIGNAL
-                || port.control == ConduitPort.Control.WITHOUT_SIGNAL)) {
-            // Direct signal can look through a conducting neighbour. Never read across an unloaded edge.
-            for (int dx : new int[]{-2, 2}) for (int dz : new int[]{-2, 2})
-                if (!Postmark.loaded(level, be.getBlockPos().offset(dx, 0, dz))) return false;
+        if (port.control == ConduitPort.Control.WITH_SIGNAL || port.control == ConduitPort.Control.WITHOUT_SIGNAL) {
+            if (port.signalChannel < 0 ? !ConduitRedstone.signalAreaLoaded(level, be.getBlockPos())
+                    : !ConduitRedstone.channelLoaded(level, be.getBlockPos())) return false;
         }
         return be.allows(level, port);
     }
@@ -163,7 +182,10 @@ final class ConduitWorld {
         if (!open(level, mouth)) return Status.BLOCKED;
         if (!budgets.computeIfAbsent(level, key -> new Budget()).take(now)) return Status.BUSY;
         var loose = new ArrayList<ItemEntity>(SAMPLE);
-        level.getEntities(EntityType.ITEM, new AABB(mouth), item -> true, loose, SAMPLE);
+        // Page through crowded cells. Skip earlier pages in the query, before any component or owner checks.
+        int[] skipped = {0};
+        level.getEntities(EntityType.ITEM, new AABB(mouth), item -> skipped[0]++ >= sampleOffset, loose, SAMPLE);
+        if (!eject) sampleOffset = loose.size() < SAMPLE ? 0 : sampleOffset + SAMPLE;
         if (eject) return release(level, be, face, port, mouth, loose);
         loose.removeIf(item -> !mouth.equals(item.blockPosition()) || !eligible(item) || !filter.test(item.getItem()));
         if (loose.isEmpty()) return Status.WAITING;
@@ -192,7 +214,7 @@ final class ConduitWorld {
         return barrel;
     }
 
-    private static boolean unlocked(net.minecraft.world.level.block.entity.BaseContainerBlockEntity be) {
+    private static boolean unlocked(BaseContainerBlockEntity be) {
         return be.collectComponents().getOrDefault(DataComponents.LOCK, LockCode.NO_LOCK).equals(LockCode.NO_LOCK);
     }
 
@@ -300,11 +322,20 @@ final class ConduitWorld {
                 || !(level.getBlockEntity(r.conduit()) instanceof CopperlineConduitEntity c)
                 || c.isSideClosed(r.face()) || c.fitted(r.face()) || !r.port().insert || r.port().insertChannel != channel
                 || !c.routes(ConduitDomain.ITEM, r.face()).contains(r.port()) || staging(level, r.pos())) return null;
-        var block = level.getBlockEntity(r.pos());
-        if (block instanceof net.minecraft.world.RandomizableContainer loot && loot.getLootTable() != null
-                || block instanceof net.minecraft.world.level.block.entity.BaseContainerBlockEntity container && !unlocked(container))
-            return null;
+        if (!accessible(level, r.pos())) return null;
+        // NeoForge's vanilla chest capability wraps both halves, even when queried from one face.
+        var state = level.getBlockState(r.pos());
+        if (state.getBlock() instanceof ChestBlock && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+            var other = r.pos().relative(ChestBlock.getConnectedDirection(state));
+            if (!ConduitWorldAccess.permitted(owner, other) || !accessible(level, other)) return null;
+        }
         return ConduitItemRouting.resolve(level, r);
+    }
+
+    private static boolean accessible(ServerLevel level, BlockPos pos) {
+        var block = level.getBlockEntity(pos);
+        if (block instanceof RandomizableContainer loot && loot.getLootTable() != null) return false;
+        return !(block instanceof BaseContainerBlockEntity container) || unlocked(container);
     }
 
     /** Even after vanilla merges erase origin data, a catcher never feeds a nozzle's backing barrel. */

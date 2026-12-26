@@ -23,6 +23,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -374,12 +375,12 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         var level=menu.conduit.getLevel();
         var at=menu.pos.relative(side);
         boolean installed=takesItems()&&menu.conduit.fitted(side);
-        boolean open=level!=null&&level.hasChunkAt(at)&&(level.isEmptyBlock(at)
-            ||level.getBlockState(at).is(net.minecraft.world.level.block.Blocks.WATER));
+        var state=level!=null&&level.hasChunkAt(at)?level.getBlockState(at):null;
+        boolean open=state!=null&&(state.is(Blocks.AIR)||state.is(Blocks.CAVE_AIR)||state.is(Blocks.WATER));
         fitting.visible=takesItems()&&!editing&&(installed||open);
         heatInfo.visible=!fitting.visible;
         insert.active=extract.active=filterSide.active=true;
-        shaft.active=!closed&&!installed;
+        shaft.active=!closed&&!menu.conduit.fitted(side);
         if(!fitting.visible)return;
         boolean nozzle=menu.conduit.nozzle(side);
         var part=minecraft.player.getOffhandItem();
@@ -396,7 +397,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         fitting.state(name,name+" · "+menu.fittingStatus(),
             (nozzle?"Use an opposite barrel set to Insert on the same colour. Release into water or over a solid floor.":
                 "Collect unowned, pickup-ready items in the adjacent cell into matching receivers.")+
-            "\nSet an Allow sample and signal rule. Stay online in this dimension. Shift-click to recover the fitting.",true);
+            "\nSet Allow samples and signal first. Click Eject or Collect last. Stay online in this dimension. Shift-click to recover.",true);
         insert.active=nozzle;
         extract.active=!nozzle;
         insert.detail=nozzle?enabled(port.insert):"";

@@ -131,7 +131,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         for (var side : Direction.values()) {
             var pos = worldPosition.relative(side);
             int bit = 1 << side.ordinal();
-            if (isSideClosed(side) || !sl.hasChunkAt(pos)) {
+            if (isSideClosed(side) || fitted(side) || !sl.hasChunkAt(pos)) {
                 ends |= shaftMask & bit;
                 continue;
             }
@@ -149,7 +149,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         // Expose the spare end of a straight shaft for the next placement.
         if (Integer.bitCount(ends) == 1) {
             Direction end = Direction.values()[Integer.numberOfTrailingZeros(ends)];
-            if (!isSideClosed(end.getOpposite())) ends = axisBits(end);
+            if (!isSideClosed(end.getOpposite()) && !fitted(end.getOpposite())) ends = axisBits(end);
         }
         if (ends != shaftMask) setShaftEnds(sl, ends);
     }
@@ -167,7 +167,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     /** A manual selection pins the whole fitting, including explicit off. */
     boolean toggleShaft(Direction dir, boolean pair) {
         if (!(level instanceof ServerLevel sl) || isRemoved() || isSideClosed(dir)
-                || pair && isSideClosed(dir.getOpposite())) return false;
+                || fitted(dir) || pair && (isSideClosed(dir.getOpposite()) || fitted(dir.getOpposite()))) return false;
         int bits = pair ? axisBits(dir) : 1 << dir.ordinal();
         awaitingShaft = false;
         setShaftEnds(sl, (shaftMask & bits) == bits ? shaftMask & ~bits : shaftMask | bits);

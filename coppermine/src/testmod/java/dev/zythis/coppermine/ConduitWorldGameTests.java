@@ -34,6 +34,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
@@ -296,6 +298,58 @@ public final class ConduitWorldGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "test_room", batch = "conduit_world")
+    public static void fittingBudgetRotatesAndIntakeAdvancesPastRejectedStacks(GameTestHelper h) {
+        var budget = new ConduitWorld.Budget();
+        var seen = new boolean[145];
+        for (int t = 0; t <= 20; t += 10) {
+            int queried = 0;
+            for (int i = 0; i < seen.length; i++) if (budget.take(t)) {
+                seen[i] = true;
+                queried++;
+            }
+            h.assertTrue(queried == 64, "level exceeded or wasted its query budget");
+            budget.take(t + 1);
+        }
+        for (boolean admitted : seen) h.assertTrue(admitted, "a fitting never received a turn");
+        var mouth = h.absolutePos(new BlockPos(3, 2, 3));
+        var in = line(h, actor(h, mouth.south(2)), mouth, Direction.EAST, false, cargo(1));
+        for (int i = 0; i < 8; i++) drop(h, mouth, new ItemStack(Items.STONE));
+        drop(h, mouth, cargo(4));
+        in.pulse();
+        in.pulse();
+        h.assertTrue(ItemStack.matches(in.barrel.getItem(0), cargo(4)) && in.loose().size() == 8,
+                "a page of rejected items hid eligible freight or was consumed");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "conduit_world")
+    public static void anIntakeChecksTheFarHalfOfADoubleChestBeforeInsertion(GameTestHelper h) {
+        var level = h.getLevel();
+        var mouth = h.absolutePos(new BlockPos(4, 2, 3));
+        var in = line(h, actor(h, mouth.south(2)), mouth, Direction.EAST, false, cargo(1));
+        var near = mouth.west(2);
+        var left = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.EAST)
+                .setValue(ChestBlock.TYPE, ChestType.LEFT);
+        var far = near.relative(ChestBlock.getConnectedDirection(left));
+        level.setBlock(near, left, 18);
+        level.setBlock(far, left.setValue(ChestBlock.TYPE, ChestType.RIGHT), 18);
+        var remote = level.getBlockEntity(far);
+        var before = remote.saveCustomOnly(level.registryAccess());
+        var locked = before.copy();
+        new net.minecraft.world.LockCode("Freight key").addToTag(locked);
+        remote.loadCustomOnly(locked, level.registryAccess());
+        var item = drop(h, mouth, cargo(3));
+        in.pulse();
+        var front = (Container)level.getBlockEntity(near);
+        h.assertTrue(item.isAlive() && front.isEmpty() && ((Container)remote).isEmpty(), "bypassed a locked chest half");
+        remote.loadCustomOnly(before, level.registryAccess());
+        in.pulse();
+        h.assertTrue(!item.isAlive() && front.countItem(Items.COPPER_INGOT)
+                + ((Container)remote).countItem(Items.COPPER_INGOT) == 3, "unlocked chest did not receive the packet once");
+        h.succeed();
+    }
+
     @GameTest(template = "works_lot", batch = "conduit_claims")
     public static void aNewClaimOnEitherSideOfTheSeamAndADisconnectedOwnerStopRelease(GameTestHelper h) {
         var level = h.getLevel();
@@ -422,8 +476,9 @@ public final class ConduitWorldGameTests {
             line.barrel.setItem(0, new ItemStack(Items.SAND, 7));
             line.pulse();
             var nativeIn = level.getCapability(Capabilities.ItemHandler.BLOCK, gap, Direction.UP);
-            h.assertTrue(line.barrel.countItem(Items.SAND) == 7 && line.loose().isEmpty() && nativeIn != null
-                    && nativeIn.getStackInSlot(0).isEmpty(), "nozzle bypassed the controller or changed its native handler");
+            h.assertTrue(line.barrel.countItem(Items.SAND) == 7, "nozzle released into a working wheel gap");
+            h.assertTrue(line.loose().stream().noneMatch(i -> i.getItem().is(Items.SAND)), "sand escaped into the gap");
+            h.assertTrue(nativeIn != null && nativeIn.getStackInSlot(0).isEmpty(), "expected an empty native gap handler");
         }).thenSucceed();
     }
 
@@ -442,14 +497,19 @@ public final class ConduitWorldGameTests {
         owner.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.DROPPER));
         h.assertTrue(menu.clickMenuButton(owner, ConduitMenu.FIT) && owner.getOffhandItem().isEmpty()
                 && node.nozzle(Direction.EAST) && !node.fitted(Direction.WEST)
-                && menu.port().insert && !menu.port().extract && menu.port().control == ConduitPort.Control.NEVER,
+                && !menu.port().active() && menu.port().control == ConduitPort.Control.NEVER,
                 "installation failed to pay once or started live");
+        h.assertTrue(!ConduitWorld.install(visitor, node, Direction.WEST, false)
+                && !node.toggleShaft(Direction.WEST, true), "nozzle feed taken by a fitting or shaft");
         ConduitMenu.open(visitor, node, Direction.EAST);
         var competing = (ConduitMenu) visitor.containerMenu;
         h.assertTrue(!competing.clickMenuButton(visitor, ConduitMenu.CONTROL)
                 && !competing.clickMenuButton(visitor, ConduitMenu.REMOVE)
                 && menu.port().control == ConduitPort.Control.NEVER && visitor.getInventory().countItem(Items.DROPPER) == 0,
                 "a second viewer activated or removed another player's nozzle");
+        h.assertTrue(menu.clickMenuButton(owner, ConduitMenu.CONTROL) && !menu.port().active()
+                && menu.clickMenuButton(owner, ConduitMenu.INSERT) && menu.port().insert,
+                "cycling past Always armed the nozzle or explicit Eject failed");
         h.assertTrue(menu.clickMenuButton(owner, ConduitMenu.REMOVE) && !menu.clickMenuButton(owner, ConduitMenu.REMOVE)
                 && owner.getInventory().countItem(Items.DROPPER) == 1 && !node.fitted(Direction.EAST) && !menu.port().active(),
                 "removal failed to return exactly one part and disable its port");
