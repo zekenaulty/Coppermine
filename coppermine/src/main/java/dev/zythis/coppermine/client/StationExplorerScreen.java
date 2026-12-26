@@ -5,6 +5,7 @@ import dev.zythis.coppermine.ConduitDomain;
 import dev.zythis.coppermine.ConduitPort;
 import dev.zythis.coppermine.ProjectTableMenu;
 import dev.zythis.coppermine.StationExplorer.*;
+import dev.zythis.coppermine.StationExplorerEdit.Apply;
 import dev.zythis.coppermine.StationExplorerCamera;
 import dev.zythis.coppermine.StationExplorerCamera.Hit;
 import java.util.List;
@@ -38,7 +39,12 @@ final class StationExplorerScreen extends Screen {
     private final ProjectTableMenu menu;
     private final Direction branch, front;
     private final Button[] faces = new Button[6];
-    private Button nextRule;
+    private Button nextRule, edit, to, from, previousColor, nextColor, apply, cancel;
+    private Snapshot snapshot;
+    private Apply draft, submitted;
+    private int submittedAt, noticeUntil;
+    private String notice;
+    private boolean refreshing;
     private Scene scene = new Scene(List.of(), Stop.UNAVAILABLE);
     private Hit selected;
     private Request pending;
@@ -91,7 +97,15 @@ final class StationExplorerScreen extends Screen {
             faces[i] = add(shortName(side), MachineItemSidePanel.direction(side), cardX + 4 + 21 * i, TOP + 42,
                     20, () -> select(new Hit(selected.offset(), side)));
         }
-        nextRule = add(text("rules"), text("rules_tip"), cardX + 5, TOP + 137, CARD - 10, () -> rule++);
+        int left = cardX + 5, right = left + 64;
+        nextRule = add(text("rules"), text("rules_tip"), left, TOP + 137, 60, () -> { if (draft == null) rule++; });
+        edit = add(text("edit"), text("edit_tip"), right, TOP + 137, 60, this::beginEdit);
+        to = add(text("to"), text("to_tip"), left, TOP + 80, 60, () -> direction(false));
+        from = add(text("from"), text("from_tip"), right, TOP + 80, 60, () -> direction(true));
+        previousColor = add(Component.literal("-"), text("prev_color"), left, TOP + 115, 18, () -> color(-1));
+        nextColor = add(Component.literal("+"), text("next_color"), left + 106, TOP + 115, 18, () -> color(1));
+        cancel = add(text("cancel"), text("cancel_tip"), left, TOP + 137, 60, () -> draft = null);
+        apply = add(text("apply"), text("apply_tip"), right, TOP + 137, 60, this::submit);
         home();
         if (pending == null) refresh();
     }
@@ -109,9 +123,29 @@ final class StationExplorerScreen extends Screen {
             return;
         }
         ticks++;
+        if (submitted != null) {
+            var result = menu.explorer.edits.received();
+            if (result != null && result.view() == submitted.view()) {
+                notice(switch (result.verdict()) {
+                    case APPLIED -> "applied";
+                    case STALE -> "stale";
+                    case DENIED -> "denied";
+                    case BUSY -> "try_again";
+                });
+            } else if (ticks - submittedAt > 60) notice("unknown");
+            else return;
+            submitted = null;
+            refreshing = true;
+            // A scene already in flight predates the write. Respect the server's ten-tick scan interval.
+            pending = null;
+            sent = Math.max(sent, ticks - 10);
+        }
         var reply = menu.explorer.received();
         if (pending != null && reply != null && pending.equals(reply.request())) {
             pending = null;
+            refreshing = false;
+            if (draft != null && draft.view() != reply.view()) notice("stale");
+            snapshot = reply;
             boolean fit = scene.nodes().isEmpty();
             scene = reply.scene();
             // Stagger viewers that collided on the global scan budget.
@@ -125,10 +159,67 @@ final class StationExplorerScreen extends Screen {
             if (fit) home();
         }
         if (ticks - lastUpdate > 60) {
+            if (draft != null) notice("expired");
+            snapshot = null;
             scene = new Scene(List.of(), Stop.UNAVAILABLE);
             waiting = false;
         }
-        if (ticks - sent >= (pending == null ? 20 : 60)) refresh();
+        // Lag can bunch two refreshes inside the server's ten-tick cooldown. Retry the same read once
+        // before the 60-tick expiry. A late response still matches and an Apply is never retried.
+        if (pending != null && ticks - sent == 20) PacketDistributor.sendToServer(pending);
+        if (ticks - sent >= (pending != null ? 60 : refreshing ? 10 : 20)) refresh();
+    }
+
+    private void notice(String key) {
+        draft = null;
+        notice = key;
+        noticeUntil = ticks + 80;
+    }
+
+    private record Connection(Node conduit, List<Rule> rules) {}
+
+    private Connection connection(Node node) {
+        Direction side = selected.side();
+        var conduit = node.kind() == Kind.CONDUIT ? node : scene.at(node.offset().relative(side));
+        Direction arm = conduit == node ? side : side.getOpposite();
+        return new Connection(conduit, !connected(node, side) ? List.of()
+                : conduit.rules().stream().filter(r -> r.arm() == arm).toList());
+    }
+
+    private void beginEdit() {
+        var node = scene.at(selected.offset());
+        if (node == null || snapshot == null || draft != null || submitted != null || refreshing) return;
+        var link = connection(node);
+        if (link.rules.isEmpty()) return;
+        var entry = link.rules.get(Math.floorMod(rule, link.rules.size()));
+        int n = scene.nodes().indexOf(link.conduit), r = link.conduit.rules().indexOf(entry);
+        if (!snapshot.canEdit(n, r)) return;
+        notice = null;
+        boolean extracting = entry.insert() < 0;
+        draft = new Apply(menu.containerId, snapshot.view(), n, r, extracting, extracting ? entry.extract() : entry.insert());
+    }
+
+    private Rule entry() { return scene.nodes().get(draft.node()).rules().get(draft.rule()); }
+    private int current(boolean extracting) { return extracting ? entry().extract() : entry().insert(); }
+
+    private void direction(boolean extracting) {
+        if (draft == null || current(extracting) < 0) return;
+        draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), extracting, current(extracting));
+    }
+
+    private void color(int delta) {
+        if (draft == null) return;
+        draft = new Apply(menu.containerId, draft.view(), draft.node(), draft.rule(), draft.extracting(),
+                (draft.channel() + delta) & 15);
+    }
+
+    private void submit() {
+        if (draft == null || snapshot == null || draft.view() != snapshot.view()
+                || current(draft.extracting()) == draft.channel()) return;
+        submittedAt = ticks;
+        submitted = draft;
+        draft = null;
+        PacketDistributor.sendToServer(submitted);
     }
 
     private float centerX() { return LEFT + viewW / 2f; }
@@ -137,7 +228,7 @@ final class StationExplorerScreen extends Screen {
     private void focus() { camera.focus(selected.offset(), centerX(), centerY(), Math.min(68, viewW / 3f)); }
     private void zoom(float factor) { camera.zoom(centerX(), centerY(), factor); }
     private void turn(int delta) { camera.orbit(selected.offset(), Mth.HALF_PI * delta, 0); }
-    private void select(Hit hit) { selected = hit; rule = 0; }
+    private void select(Hit hit) { draft = null; selected = hit; rule = 0; }
 
     private void cycle(int delta) {
         if (scene.nodes().isEmpty()) return;
@@ -218,16 +309,23 @@ final class StationExplorerScreen extends Screen {
         StationUi.panel(g, cardX, TOP, CARD, viewH);
         var node = scene.at(selected.offset());
         for (int i = 0; i < faces.length; i++) {
+            faces[i].visible = draft == null;
             faces[i].active = node != null;
             StationUi.select(faces[i], selected.side() == SIDES[i]);
         }
-        nextRule.visible = false;
+        nextRule.visible = edit.visible = false;
+        to.visible = from.visible = previousColor.visible = nextColor.visible = cancel.visible = apply.visible = draft != null;
         if (node != null) {
             renderScene(g, mx, my);
             inspect(g, node);
         } else {
             StationUi.status(g, font, status, LEFT + 10, TOP + 12, viewW - 20, 4, StationUi.WARNING);
         }
+        if (submitted != null) line(g, text("saving"), viewH - 16, StationUi.WARNING);
+        else if (notice != null && ticks < noticeUntil)
+            line(g, text(notice), viewH - 16, notice.equals("applied") ? StationUi.SUCCESS : StationUi.WARNING);
+        else if (node != null) line(g, text(draft != null ? "proposal" : refreshing ? "waiting"
+                : edit.visible ? "channel" : "readonly"), viewH - 16, StationUi.SUCCESS);
         int y = TOP + sceneH + 2;
         for (var line : controls) {
             g.drawString(font, line, LEFT + 4, y, StationUi.SUCCESS, false);
@@ -237,11 +335,12 @@ final class StationExplorerScreen extends Screen {
     }
 
     @Override public void setTooltipForNextRenderPass(Tooltip tip, ClientTooltipPositioner position, boolean focused) {
-        // Keep the native delay and keyboard behavior, but leave link details below the face strip readable.
-        for (var face : faces) {
-            if (face != null && tip == face.getTooltip()) {
+        // Keep the native delay and keyboard behavior. Leave all settings and actions on the card readable.
+        for (var child : children()) {
+            if (child instanceof Button button && button.getX() >= cardX && button.getY() >= TOP
+                    && button.getY() < TOP + viewH && tip == button.getTooltip()) {
                 position = (w, h, x, y, tw, th) -> new Vector2i(Math.max(6, cardX - tw - 9),
-                        Math.clamp(face.getY() + (face.getHeight() - th) / 2, 6, Math.max(6, h - th - 6)));
+                        Math.clamp(button.getY() + (button.getHeight() - th) / 2, 6, Math.max(6, h - th - 6)));
                 break;
             }
         }
@@ -335,6 +434,24 @@ final class StationExplorerScreen extends Screen {
         line(g, node.model().getBlock().getName(), 6, StationUi.WARNING);
         line(g, Component.literal(pos.toShortString()), 17, StationUi.PANEL_TEXT);
         line(g, text("face", MachineItemSidePanel.direction(side)), 30, StationUi.SUCCESS);
+        g.drawCenteredString(font, text("node", scene.nodes().indexOf(node) + 1, scene.nodes().size()),
+                x + (CARD - 10) / 2, height - 21, StationUi.PANEL_TEXT);
+        if (draft != null) {
+            line(g, other.model().getBlock().getName(), 42, StationUi.PANEL_TEXT);
+            var entry = entry();
+            line(g, text("rule", entry.domain().label(), entry.number() + 1), 55, StationUi.SUCCESS);
+            line(g, text("target", MachineItemSidePanel.direction(entry.target())), 67, StationUi.PANEL_TEXT);
+            to.active = entry.insert() >= 0;
+            from.active = entry.extract() >= 0;
+            StationUi.select(to, !draft.extracting());
+            StationUi.select(from, draft.extracting());
+            int now = current(draft.extracting());
+            apply.active = now != draft.channel();
+            line(g, text("current", ConduitPort.channelName(now)), 101, StationUi.PANEL_TEXT);
+            g.drawCenteredString(font, text("new", ConduitPort.channelName(draft.channel())),
+                    cardX + CARD / 2, TOP + 119, StationUi.WARNING);
+            return;
+        }
         for (int i = 0; i < faces.length; i++) {
             if (connected(node, SIDES[i])) {
                 int left = faces[i].getX();
@@ -345,9 +462,9 @@ final class StationExplorerScreen extends Screen {
         line(g, linked ? other.model().getBlock().getName() : text(node.boundary(side) ? "boundary"
                 : node.closed(side) ? "closed" : "no_link"), 65, StationUi.PANEL_TEXT);
 
-        var conduit = node.kind() == Kind.CONDUIT ? node : other;
-        Direction arm = conduit == node ? side : side.getOpposite();
-        List<Rule> rules = !linked ? List.of() : conduit.rules().stream().filter(r -> r.arm() == arm).toList();
+        var link = connection(node);
+        var conduit = link.conduit;
+        var rules = link.rules;
         if (!rules.isEmpty()) {
             int index = Math.floorMod(rule, rules.size());
             var entry = rules.get(index);
@@ -358,12 +475,12 @@ final class StationExplorerScreen extends Screen {
             nextRule.visible = true;
             nextRule.active = rules.size() > 1;
             nextRule.setMessage(text("cycle", index + 1, rules.size(), conduit.clipped() ? "+" : ""));
+            edit.visible = snapshot != null && snapshot.canEdit(scene.nodes().indexOf(conduit), conduit.rules().indexOf(entry));
+            edit.active = edit.visible && submitted == null && !refreshing;
+            nextRule.setWidth(edit.visible ? 60 : CARD - 10);
         } else if (linked) {
             line(g, text(conduit.clipped() ? "more" : "no_rules"), 83, StationUi.SUCCESS);
         }
-        line(g, text("readonly"), viewH - 16, StationUi.SUCCESS);
-        g.drawCenteredString(font, text("node", scene.nodes().indexOf(node) + 1, scene.nodes().size()),
-                x + (CARD - 10) / 2, height - 21, StationUi.PANEL_TEXT);
     }
 
     private void flow(GuiGraphics g, String key, ConduitDomain domain, int channel, Filter filter, int y, int color) {
