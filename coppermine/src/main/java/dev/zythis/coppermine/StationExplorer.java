@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** A single station viewer's read-only projection. No block targets, NBT or routes are accepted from the client. */
+/** One viewer's bounded projection. No block targets, NBT or routes are accepted from the client. */
 public final class StationExplorer {
     static final int MAX_NODES = 32, MAX_RULES = 24;
     private static final Direction[] SIDES = Direction.values();
@@ -29,6 +29,7 @@ public final class StationExplorer {
     private long nextScan;
     private int serial;
     private Snapshot received;
+    public final StationExplorerEdit edits = new StationExplorerEdit();
 
     // Server thread only. Discard excess work instead of building a queue of obsolete snapshots.
     private static final class Budget {
@@ -61,20 +62,27 @@ public final class StationExplorer {
                 if (menu.explorer.nextScan > level.getGameTime()) return;
                 menu.explorer.nextScan = level.getGameTime() + 10;
                 if (!menu.canExplore(player) || menu.front() != r.front) {
+                    menu.explorer.edits.invalidate();
                     ctx.reply(new Snapshot(r, Scene.empty(Stop.UNAVAILABLE)));
                     return;
                 }
-                var server = level.getServer();
-                if (!BUDGETS.computeIfAbsent(server, key -> new Budget()).allow(server.getTickCount())) {
+                if (!allow(level.getServer())) {
+                    menu.explorer.edits.invalidate();
                     ctx.reply(new Snapshot(r, Scene.empty(Stop.BUSY)));
                     return;
                 }
-                ctx.reply(new Snapshot(r, scan(level, menu.pos(), r.branch, pos ->
-                    player.getChunkTrackingView().contains(pos.getX() >> 4, pos.getZ() >> 4)
-                    && !player.connection.chunkSender.isPending(ChunkPos.asLong(pos)),
-                    pos -> Copperline.canUse(player, pos, InteractionHand.MAIN_HAND))));
+                ctx.reply(menu.explorer.edits.open(player, menu, r, tracked(player)));
             });
         }
+    }
+
+    static boolean allow(MinecraftServer server) {
+        return BUDGETS.computeIfAbsent(server, key -> new Budget()).allow(server.getTickCount());
+    }
+
+    static Predicate<BlockPos> tracked(ServerPlayer player) {
+        return pos -> player.getChunkTrackingView().contains(pos.getX() >> 4, pos.getZ() >> 4)
+                && !player.connection.chunkSender.isPending(ChunkPos.asLong(pos));
     }
 
     public enum Stop { COMPLETE, UNAVAILABLE, UNLOADED, LIMIT, BUSY, DISCONNECTED }
@@ -116,8 +124,14 @@ public final class StationExplorer {
         }
     }
 
-    /** At most 32 * (16 + 24 * 8) bytes plus the request header. Validate both counts before allocation. */
-    public record Snapshot(Request request, Scene scene) implements CustomPacketPayload {
+    /** One bit per visible rule. A maximum of 32 * (20 + 24 * 8) bytes plus the header. */
+    public record Snapshot(Request request, Scene scene, long view, List<Integer> editable) implements CustomPacketPayload {
+        Snapshot(Request request, Scene scene) { this(request, scene, 0, List.of()); }
+        public Snapshot { editable = List.copyOf(editable); }
+        public boolean canEdit(int node, int rule) {
+            return view != 0 && node >= 0 && node < editable.size() && rule >= 0 && rule < MAX_RULES
+                    && (editable.get(node) & (1 << rule)) != 0;
+        }
         static final Type<Snapshot> TYPE = new Type<>(Copperline.id("station_scene"));
         static final StreamCodec<RegistryFriendlyByteBuf, Snapshot> CODEC = StreamCodec.of(
             (b, s) -> {
@@ -138,6 +152,8 @@ public final class StationExplorer {
                         out.writeEnum(rule.outFilter);
                     });
                 });
+                b.writeLong(s.view);
+                if (s.view != 0) for (int mask : s.editable) b.writeInt(mask);
             },
             b -> {
                 var request = Request.CODEC.decode(b);
@@ -153,7 +169,10 @@ public final class StationExplorer {
                             in.readByte(), in.readByte(), in.readEnum(Filter.class), in.readByte(), in.readEnum(Filter.class)));
                     return new Node(pos, model, kind, links, closed, boundary, rules, clipped);
                 });
-                return new Snapshot(request, new Scene(nodes, stop));
+                long view = b.readLong();
+                var masks = new ArrayList<Integer>();
+                if (view != 0) for (int i = 0; i < nodes.size(); i++) masks.add(b.readInt());
+                return new Snapshot(request, new Scene(nodes, stop), view, masks);
             });
 
         private static <T> ArrayList<T> bounded(int count, int max) {

@@ -177,10 +177,19 @@ public final class ConduitMenu extends AbstractContainerMenu {
     }
 
     private boolean mayEditArm(ServerPlayer sp) {
-        if (domain() != ConduitDomain.ITEM) return true;
-        var arm = conduit.fittings.get(side());
-        var opposite = conduit.fittings.get(side().getOpposite());
+        return mayEditArm(sp, conduit, side(), domain());
+    }
+
+    static boolean mayEditArm(ServerPlayer sp, CopperlineConduitEntity conduit, Direction side, ConduitDomain domain) {
+        if (domain != ConduitDomain.ITEM) return true;
+        var arm = conduit.fittings.get(side);
+        var opposite = conduit.fittings.get(side.getOpposite());
         return (arm == null || arm.ownedBy(sp)) && (opposite == null || !opposite.eject || opposite.ownedBy(sp));
+    }
+
+    static void setChannel(ConduitPort port, boolean extracting, int channel) {
+        if (extracting) port.extractChannel = channel & 15;
+        else port.insertChannel = channel & 15;
     }
 
     public boolean editable(Player p) {
@@ -276,10 +285,10 @@ public final class ConduitMenu extends AbstractContainerMenu {
         switch (id) {
             case INSERT -> port.insert = !port.insert;
             case EXTRACT -> port.extract = !port.extract;
-            case INSERT_CHANNEL -> port.insertChannel = (port.insertChannel + 1) & 15;
-            case INSERT_CHANNEL_BACK -> port.insertChannel = (port.insertChannel + 15) & 15;
-            case EXTRACT_CHANNEL -> port.extractChannel = (port.extractChannel + 1) & 15;
-            case EXTRACT_CHANNEL_BACK -> port.extractChannel = (port.extractChannel + 15) & 15;
+            case INSERT_CHANNEL -> setChannel(port, false, port.insertChannel + 1);
+            case INSERT_CHANNEL_BACK -> setChannel(port, false, port.insertChannel - 1);
+            case EXTRACT_CHANNEL -> setChannel(port, true, port.extractChannel + 1);
+            case EXTRACT_CHANNEL_BACK -> setChannel(port, true, port.extractChannel - 1);
             case CONTROL -> port.control = ConduitPort.Control.values()[(port.control.ordinal() + 1) % ConduitPort.Control.values().length];
             case SIGNAL -> port.signalChannel = port.signalChannel >= 15 ? -1 : port.signalChannel + 1;
             case SIGNAL_BACK -> port.signalChannel = port.signalChannel < 0 ? 15 : port.signalChannel - 1;

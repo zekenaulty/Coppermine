@@ -405,8 +405,13 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         portsChanged();
     }
 
+    // Server-side Explorer leases must notice even a change away and back. Traffic and cursors are unrelated.
+    private long portRevision;
+    long portRevision() { return portRevision; }
+
     /** Call after changing a port: saves, updates the client, and redraws arms, energy routes and redstone. */
     public void portsChanged() {
+        portRevision++;
         updateWork();
         setChanged();
         syncClient();
@@ -539,6 +544,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         int bit = 1 << side.ordinal();
         int next = closed ? (closedMask | bit) : (closedMask & ~bit);
         if (next != closedMask) {
+            portRevision++;
             boolean mechanical = level instanceof ServerLevel && (shaftMask & bit) != 0;
             if (mechanical) disconnectShaft();
             closedMask = next;
@@ -737,6 +743,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
+        portRevision++;
         int previousMask = shaftMask;
         shaftMask = tag.getInt("ShaftEnds") & 63;
         awaitingShaft = tag.getBoolean("AwaitingShaft");

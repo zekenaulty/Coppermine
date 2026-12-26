@@ -549,6 +549,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
         }
         if(button==SIDES||button==BACK_TO_DRAWER){
             if(sp.containerMenu!=this||button==SIDES&&!getCarried().isEmpty())return false;
+            explorer.edits.invalidate();
             sidePanel.set(button==SIDES?1:0);broadcastChanges();return true;
         }
         if(button==TAKE_BUFFER||button==RESET_SIDES||sideButton(button)||transferButton(button)){
