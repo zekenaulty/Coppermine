@@ -4,8 +4,8 @@ python tools/mcbotty/scenarios/fold_gallery.py --evidence /path/to/new-folder [-
 Defaults to runs/qa-server-visit478 and runs/qa-client-visit478. Add --bravo runs/qa-client-visit478b
 for a second visitor. The server prepares a platform, an empty barrel and a known Survival inventory.
 Only the clients request visits, accept and leave. No barrel stock is inspected. Use a fresh evidence
-folder per run. Repeat --phase to select checks. The default runs roundtrip, blocked, removed, revoked,
-logout and (with --bravo) pair. Optional protected checks a denied inventory screen and remote journal.
+folder per run. Repeat --phase to select checks. The default runs roundtrip, blocked, removed, revoked, denied,
+logout and (with --bravo) pair. Optional unload releases the last source ticket. Optional protected checks a denied inventory screen and remote journal.
 For restart recovery, use --phase park, stop the server promptly while the client stays inside, restart
 it with the same build, then run --phase recover against the same evidence folder and client(s).
 """
@@ -27,7 +27,7 @@ RECEIPT = "NeoForgeData.coppermine_gallery_return"
 BARREL = (264, 80, 264)
 BLOCK = "264 80 264"
 STANDS = {"alpha": (264.5, 80, 261.5), "bravo": (264.5, 80, 267.5)}
-SOLO = ("roundtrip", "blocked", "removed", "revoked", "logout")
+SOLO = ("roundtrip", "blocked", "removed", "revoked", "denied", "logout")
 
 
 def require(ok, message):
@@ -163,6 +163,12 @@ class Gallery:
         time.sleep(.35)
         self.world(s.name, WORLD, timeout=0)
         s.act(self.phase, "command", "coppermine fold")
+        if self.phase == "denied":
+            time.sleep(1)
+            self.world(s.name, WORLD, timeout=0)
+            require(not self.check(f"if data entity {s.name} {RECEIPT}"), "receipt for a denied visit")
+            self.record("denied", player=s.name, chat=s.chat_since(mark))
+            return
         try:
             self.world(s.name, GALLERY)
         finally:
@@ -203,8 +209,17 @@ class Gallery:
 
     def solo(self):
         s = self.pair.alpha
+        if self.phase == "denied":
+            self.run(f'data merge block {BLOCK} {{Lock:"closed-for-visit"}}')
+            require(self.check(f'if data block {BLOCK} {{Lock:"closed-for-visit"}}'), "barrel did not lock")
         self.enter()
-        if self.phase == "roundtrip":
+        if self.phase == "unload":
+            start = time.monotonic()
+            self.run("forceload remove 264 264")
+            self.world(s.name, WORLD, timeout=60)
+            self.record("source-released", seconds=round(time.monotonic() - start, 2))
+            self.run("forceload add 264 264")
+        elif self.phase == "roundtrip":
             self.exit()
         elif self.phase == "protected":
             s.act(self.phase, "key", "key.inventory", "click")
@@ -239,7 +254,7 @@ class Gallery:
             self.record("spent-offer-rejected")
         elif self.phase == "blocked":
             self.run("fill 264 80 261 264 83 261 minecraft:air")
-        elif self.phase in ("removed", "revoked"):
+        elif self.phase in ("removed", "revoked", "denied"):
             self.run(f"setblock {BLOCK} minecraft:air")
             self.place()
 
@@ -289,7 +304,7 @@ def main():
     parser.add_argument("--server", default="runs/qa-server-visit478")
     parser.add_argument("--digest", help="revision under test, recorded with the evidence")
     parser.add_argument("--evidence", type=Path, required=True)
-    parser.add_argument("--phase", action="append", choices=(*SOLO, "protected", "pair", "park", "recover"))
+    parser.add_argument("--phase", action="append", choices=(*SOLO, "protected", "unload", "pair", "park", "recover"))
     args = parser.parse_args()
     args.heap = None  # Pair connects to the running loopback server. The operator owns its lifetime.
     phases = args.phase or [*SOLO, *(["pair"] if args.bravo else [])]
