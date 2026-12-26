@@ -15,6 +15,8 @@ A new reader had access only to the three files for the unfiltered 4+1 case. In 
 
 A minimal server replay loads four chips, waits for intake, adds one dust, waits for intake, cranks from the east and reconciles quartz, dust and possible seal output across every store. Compare with 2+1, 4+2 and filtered 4+1. Use the existing IndustrialRecipeGameTests named by the [offline inspector](../../../tools/mcbotty/scenarios/incident_basin.py). The unfiltered uneven test checks conservation. Turning the observed choice into a universal priority rule requires a separate design decision. This pilot generated no new gameplay verdict.
 
+The recovered load maps to [`oneSealsWorthWithExtraChipsIsRecordedAndConserved`](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L350). This existing GameTest loads the stopped machine with four chips and one dust and checks conservation. The filtered comparison has a stronger expectation in [`aSealFilterMakesOneSealFromFourChipsAndOneClayDust`](../../../coppermine/src/testmod/java/dev/zythis/coppermine/IndustrialRecipeGameTests.java#L325). The paired live runs below reproduced the difference on the pilot build. Use those two cases and the exact and bulk controls to examine a report. An assertion that an unfiltered machine must prefer a seal would require a separate recipe priority decision.
+
 ## Paired observations
 
 Each row used one off and one on pass. Order alternated across rows. The hotbar changed with the inventory closed after each mark. The four unarmed marks created no files. All complete incidents matched the expected build, sequence, pre/result receipts and file digest. All three files per incident were owner-only. Each complete capture ended 100 server ticks after the mark.
@@ -28,7 +30,6 @@ Each row used one off and one on pass. Order alternated across rows. The hotbar 
 
 Tick columns are the integrated server’s last 100 ticks from each `/tick query`. They include other game work and do not isolate recorder overhead. Server sample times measure elapsed time in the observer only, excluding action hooks, serialization, file IO and rendering. Even unarmed peaks were high. Neither these single pairs nor the software renderer establish a sub-millisecond p99 budget. Profile the observer and repeat on a stable worker before broadening the prototype.
 
-
 The four complete bundles totaled 260,944 bytes. The median end-of-tick sample by case was 0.107–0.134 ms, while the corresponding p99s were 10.0–14.8 ms. Keep sampling opt-in. These measurements include scheduling delays. Profile on a less contended machine before choosing between event-driven updates and cheaper per-tick scans.
 
 The round trip through McBotty for a marked key ranged from 130 to 2,129 ms. That includes the bridge’s state read, virtual input and software-rendered client scheduling. It is not a human key-to-display latency measurement. The first frame can still show the prior HUD. An additional local QA observation showed the six-character ID with the hotbar already on a different slot. The QA chat overlay can obscure that message. The trial did not prove a one-client-tick display bound or measure display frame times. The final driver samples two delayed frames after the slot change. The live pilot used a separate observer for those delayed frames. Remain within eight blocks of the same rig until the confirmation. Leaving early, quitting or opening to LAN can invalidate the capture.
@@ -36,3 +37,7 @@ The round trip through McBotty for a marked key ranged from 130 to 2,129 ms. Tha
 ## Deliberate gap
 
 A fifth armed check used a fresh unheated rig, one dirt dropped into the basin, eleven cobblestone in the inventory and two custom-named quartz. After the command overlay cleared, the player marked once, saw a short ID on the HUD and changed hotbar slot. The local manifest reported `unsupported_basin_item`. The offline inspector rejected the partial capture. None of the three files contained the unsupported item ID, unrelated cobblestone ID, custom-name sentinel, player name or player UUID. The export still includes the session identifier, timestamp and allowed slot counts. Those details could be linkable. Keep the files private.
+
+## Cleanup
+
+After comparing the five local archives with their private evidence copies, the operator checked saved dimensions, input release, shutdown, the closed loopback listener and the identity of the marked disposable client. The bridge timed out on a secondary shutdown release after acknowledging explicit release. The private client was removed after the separate neutral control rehearsal. The final transport recovery and HUD receipt changes passed local tests. They have not had a second live paired trial.
