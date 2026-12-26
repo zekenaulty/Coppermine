@@ -208,15 +208,17 @@ def compare_frames(folder, label, row):
         def pixel(i, j):
             return image.getpixel((cx * scale + i, cy * scale + j))[:3]
 
-        # Empty cells have a flat centre whose colour changes under the selection highlight.
+        # Empty cells change tint under selection and the parchment under an empty cursor
+        # varies a little. Only compare the textured sand itself (light top and dark side).
         centre = tuple(pixel(i, j) for i in range(6 * scale, 10 * scale) for j in range(3 * scale, 7 * scale))
+        textured = any(max(channel) - min(channel) >= 32 for channel in zip(*centre))
         digits = set()
         for i in range(17 * scale):
             for j in range(17 * scale):
                 r, g, b = pixel(i, j)
                 if min(r, g) > 244 and (b > 244 or b < 100):
                     digits.add((i, j))
-        return (() if len(set(centre)) == 1 else centre), digits
+        return (centre if textured else ()), digits
 
     frames = []
     for phase in ("clear", "release"):
