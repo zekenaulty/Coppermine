@@ -1,14 +1,18 @@
 """Offline reconciliation tests using disposable stores and independent CLI processes."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
+from io import StringIO
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
+from scoped_guidance import Host, Match, Snapshot
 import work_learning as wl
 
 
@@ -110,6 +114,134 @@ class LearningTest(unittest.TestCase):
         self.assertEqual([r["id"] for r in self.store.find("export")], ["new"])
         self.add("withdrawn", status="retracted", replaces=["new"])
         self.assertEqual(self.store.find("export"), [])
+
+    def test_task_start_ranks_reviewed_lessons_only_and_observes_changes(self):
+        self.add("accepted")
+        self.add("proposal", status="candidate", tags=["export", "proposal"])
+        self.add("withdrawn")
+        self.add("withdrawal", status="retracted", replaces=["withdrawn"])
+        self.add("old")
+        for key in ("left", "right"):
+            self.add(key, replaces=["old"])
+        query = ("proposal", "export", "--limit", "1")
+        self.assertEqual(self.cli("find", *query)[0]["status"], "pending")
+        self.assertEqual(self.cli("start", *query)["local"], self.cli("find", "accepted"))
+        self.add("replacement", replaces=["accepted"])
+        self.assertEqual([x["id"] for x in self.cli("start", "export")["local"]], ["replacement"])
+        self.add("remove", status="retracted", replaces=["replacement"])
+        self.assertEqual(self.cli("start", "export")["local"], [])
+
+    def test_optional_guidance_needs_a_host_grant_for_this_scope(self):
+        lookup = Mock()
+        host = Host(self.root, "coppermine", 2, lookup, Mock())
+        self.assertEqual(wl.receipt(self.store, host)["status"], "wrong-scope")
+        store = Mock(scope="coppermine", root=self.root)
+        for changes in (dict(grant="demo"), dict(root=self.root.parent)):
+            self.assertEqual(wl.receipt(store, replace(host, **changes))["status"], "wrong-scope")
+        self.assertEqual(wl.receipt(store, replace(host, grant=""))["status"], "no-grant")
+        self.assertEqual(wl.receipt(store, None)["status"], "no-grant")
+        lookup.assert_not_called()
+
+    def test_global_entitlement_is_additional_and_preserves_source_scope(self):
+        now = datetime.now(timezone.utc)
+        scope = "coppermine"
+        store = Mock(scope=scope, root=self.root)
+        shared = Match("global", "accepted", True)
+        view = Snapshot(scope, 7, now - DAY, now + DAY,
+                        (Match("demo", "accepted", True), replace(shared, owner_approved=False),
+                         replace(shared, status="withdrawn"), shared, Match(scope, "accepted", True)))
+        lookup, deliver = Mock(return_value=view), Mock(return_value=True)
+        host = Host(self.root, scope, 7, lookup, deliver)
+
+        def request(caller):
+            return wl.receipt(store, caller, ("export",), 2)
+
+        self.assertEqual(request(host)["global_matches"], 0)
+        deliver.assert_called_once_with(view, (4,))
+        deliver.reset_mock()
+        granted = replace(host, allow_global=True)
+        answer = request(granted)
+        self.assertEqual((answer["scope"], answer["matches"], answer["global_matches"]), (scope, 2, 1))
+        deliver.assert_called_once_with(view, (3, 4))
+        self.assertIs(deliver.call_args.args[0].matches[3], shared)
+        self.assertEqual(shared.scope, "global")
+        lookup.reset_mock()
+        deliver.reset_mock()
+        self.assertEqual(request(replace(granted, grant=""))["status"], "no-grant")
+        self.assertEqual(request(replace(granted, grant="global"))["status"], "wrong-scope")
+        self.assertEqual(request(replace(granted, root=self.root.parent))["status"], "wrong-scope")
+        lookup.assert_not_called()
+        deliver.assert_not_called()
+
+    def test_start_and_status_with_synthetic_host_do_not_publish_private_content(self):
+        scope = "coppermine"
+        (self.files.parent / "scope.json").write_bytes(wl.encode({"schema_version": 1, "scope": scope}))
+        store = wl.Store(self.root)
+        store.capture(wl.encode(lesson("local", scope=scope)))
+        self.assertEqual(self.cli("status")["optional"], {"status": "no-grant"})
+        local = self.cli("start", "export")["local"]
+        self.assertEqual([x["id"] for x in local], ["local"])
+        before = store.path.read_bytes()
+        now = datetime.now(timezone.utc)
+        accepted = Match(scope, "accepted", True)
+        matches = (replace(accepted, scope="demo"), replace(accepted, owner_approved=False),
+                   *(replace(accepted, status=s) for s in ("candidate", "disputed", "retired", "withdrawn")),
+                   accepted, accepted)
+        data = Snapshot(scope, 3, now - DAY, now + DAY, matches)
+        deliver = Mock(return_value=True)
+        lookup = Mock(return_value=data)
+        host = Host(self.root, scope, 3, lookup, deliver)
+
+        def run(*args):
+            out, err = StringIO(), StringIO()
+            with patch.object(sys, "argv", ["helper", "--repo", str(self.root), *args]), \
+                    redirect_stdout(out), redirect_stderr(err):
+                wl.main(host=host)
+            self.assertEqual(err.getvalue(), "")
+            self.assertNotIn("synthetic diagnostic", out.getvalue())
+            answer = json.loads(out.getvalue())
+            if args[0] == "start":
+                self.assertEqual(answer["local"], local)
+            self.assertEqual(store.path.read_bytes(), before)
+            return answer["optional"]
+
+        meta = run("status")
+        self.assertEqual(meta, dict(scope=scope, status="current", version=3,
+                                    published_utc=data.published.isoformat(), expires_utc=data.expires.isoformat()))
+        lookup.assert_called_once_with(scope, ())
+        deliver.assert_not_called()
+        self.assertEqual(run("start", "export", "--limit", "1"), dict(meta, matches=1, global_matches=0))
+        lookup.assert_called_with(scope, ("export",))
+        deliver.assert_called_once_with(data, (6,))
+        deliver.reset_mock()
+        lookup.return_value = replace(data, version=4, matches=(replace(accepted, status="withdrawn"),))
+        self.assertEqual(run("start", "export")["matches"], 0)
+        lookup.return_value = data
+        self.assertEqual(run("start", "export"), {"status": "rollback"})
+        data = replace(data, version=5)
+        for change, expected in ((dict(version=2), "rollback"), (dict(scope="demo"), "wrong-scope"),
+                                 (dict(version=True), "unavailable"), (dict(published=now + DAY), "unavailable"),
+                                 (dict(published=now - 2 * DAY, expires=now - DAY), "stale")):
+            lookup.return_value = replace(data, **change)
+            report = run("start", "export")
+            self.assertEqual(report["status"], expected)
+            self.assertNotIn("matches", report)
+        deliver.assert_not_called()
+
+        def offline(*args):
+            print("synthetic diagnostic")
+            print("synthetic diagnostic", file=sys.stderr)
+            raise OSError("synthetic diagnostic")
+
+        lookup.side_effect = offline
+        self.assertEqual(run("start", "export"), {"status": "unavailable"})
+        deliver.assert_not_called()
+        lookup.side_effect = None
+        lookup.return_value = data
+        deliver.return_value = False
+        self.assertEqual(run("start", "export"), {"status": "unavailable"})
+        deliver.side_effect = offline
+        self.assertEqual(run("start", "export"), {"status": "unavailable"})
 
     def test_alias_correction_retires_both_and_compact_summary_keeps_pending_work(self):
         guidance = ("Exercise the public export path with a fresh profile. Compare the exported file's "

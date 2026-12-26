@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 
 from agent_skills import LESSON_ID, PRIVATE, lesson_record_problems
+from scoped_guidance import receipt
 
 
 def encode(obj):
@@ -259,7 +260,7 @@ class Store:
                     source_bytes=source, summary_bytes=index, total_bytes=source + index,
                     lessons={k: state["cards"][k]["title"] for k in state["active"]})
 
-    def find(self, query, limit=3):
+    def find(self, query, limit=3, *, accepted_only=False):
         # Never recommend obsolete guidance during cooldown. An explicit lookup can refresh changes.
         self.run("reconcile", force=True)
         state = self.current()
@@ -267,7 +268,8 @@ class Store:
             raise ValueError("source changed before lookup, retry")
         terms = set(re.findall(r"[a-z0-9]+", query.lower()))
         ranked = []
-        for key in state["active"] + state["pending"]:
+        keys = state["active"] if accepted_only else state["active"] + state["pending"]
+        for key in keys:
             names = [key] + state["duplicates"].get(key, [])
             fields = []
             for name in names:
@@ -292,7 +294,14 @@ class Store:
         return found
 
 
-def main():
+def task_start(store, terms, limit, *, host=None):
+    """Look up the task, without letting pending questions displace reviewed guidance."""
+    local = store.find(" ".join(terms), limit, accepted_only=True)
+    return {"scope": store.scope, "local": local,
+            "optional": receipt(store, host, tuple(terms), limit)}
+
+
+def main(*, host=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     sub = parser.add_subparsers(dest="action", required=True)
@@ -301,9 +310,11 @@ def main():
     rec = sub.add_parser("reconcile")
     rec.add_argument("--force", action="store_true")
     rec.add_argument("--reviewed", metavar="CURSOR", default=False)
-    search = sub.add_parser("find")
-    search.add_argument("terms", nargs="+")
-    search.add_argument("--limit", type=int, choices=range(1, 11), default=3)
+    for name, help_text in (("find", "search lessons and pending questions"),
+                            ("start", "look up accepted guidance for a non-blind task")):
+        search = sub.add_parser(name, help=help_text)
+        search.add_argument("terms", nargs="+")
+        search.add_argument("--limit", type=int, choices=range(1, 11), default=3)
     sub.add_parser("capture").add_argument("file", type=Path)
     args = parser.parse_args()
     store = Store(args.repo)
@@ -313,8 +324,12 @@ def main():
         answer = store.summary()
     elif args.action == "find":
         answer = store.find(" ".join(args.terms), args.limit)
+    elif args.action == "start":
+        answer = task_start(store, args.terms, args.limit, host=host)
     else:
         answer = store.run(args.action, force=getattr(args, "force", False), reviewed=getattr(args, "reviewed", False))
+        if args.action == "status":
+            answer["optional"] = receipt(store, host)
     print(json.dumps(answer, indent=2, ensure_ascii=False))
 
 
