@@ -122,7 +122,7 @@ public final class EquipmentContent {
         @Override public int getBarColor(ItemStack stack){return 0xdca64b;}
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
             lines.add(Component.literal("Tier "+tier+" · "+DriveBattery.charge(stack)+"/"+DriveBattery.capacity(stack)+" drive units"));
-            lines.add(Component.literal("Wind at a powered refinery's Toolmaking bench."));
+            lines.add(Component.literal("Wind at a powered Toolmaking bench or with a fitted Belt Charger."));
         }
     }
     public static final class Fitting extends Item {
