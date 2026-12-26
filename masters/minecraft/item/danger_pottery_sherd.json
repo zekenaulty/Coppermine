@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "99d3643a4c71650d6b25114a88d8d8fc2a094f5fb18eb0d61ac2718ca1e04f2e",
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "207cda739be45c94d101912df8bbad21ca7cfb956eaaf17379502a21c7fd47a5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/danger_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/danger_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "23a7adb204ad8b0e5b54563cde121c0a6b5d45be3a3d76fdc767616f14694587",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/danger_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/danger_pottery_sherd.json",
+      "0c30e4a4b8a5c5877899b8e8c0f62f96fd25d05ddaaed7f46e24454774a83a3f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/danger_pottery_sherd.json",
+      "559dc5867dc14e4d68a209c2292e9d725db6f5d86482cb5cff80d1860226e450"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/danger_pottery_sherd.json",
+      "4f86ee55ab4bc935f111d02c5510be7f700a8fbf8ee79b4a4190f59fe58ec903"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/danger_pottery_sherd.json",
+      "48213d199588c3cd25ade5df14c5d8fee6ffe8eb6cebddf82bc59bd3c8dea4c7"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:14",
+  "sha256": "68b13184a11aea20d6d2917be523c51d63b620791d60b6cd491dd92f71eb1e6c",
+  "sheet": "minecraft-item-items.goods-silhouette-013",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/danger_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

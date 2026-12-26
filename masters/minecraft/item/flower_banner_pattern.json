@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "4aebdc67855c13c55b674b8b69e876bc5efb7ae7acc85667ea9b5c0b51df013b",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.77,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "8c4d51bc9d395fd4578cc776f859dc3ecc1c4ae043de5df86073c309fb8a34b1",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/flower_banner_pattern from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/flower_banner_pattern",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0fb7c23fc205f0cac72a5cea0f9c2f9d936ad1fd855f7bb0d0cfe5125ad8f446",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/flower_banner_pattern",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/flower_banner_pattern.json",
+      "33e7f1714cf1baa814ed678d3b4d67e94caf59d7bda9a746f55f7e91651dc746"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/flower_banner_pattern.json",
+      "0e64051410b184901127137b7421b15f45bd128c1dfc5670d06069cd208cfc19"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/flower_banner_pattern.json",
+      "c60d39d1efc499eaea41b1f7afbe830019fc067dea6890713ecc3f9236b33cb7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/flower_banner_pattern.json",
+      "ac6b33b7a055e46a81ba8d5964882b5bfce7b7c3490c750cc7d0cb06b9e90df3"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:25",
+  "sha256": "4a09ae0e9032058df581cb0e455b0c8d8842059d952ee5a87e75bbbf08013b34",
+  "sheet": "minecraft-item-items.goods-silhouette-016",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/flower_banner_pattern",
+  "tint": false,
+  "wrap": false
+}

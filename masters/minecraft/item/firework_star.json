@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "257da9dc3f764d307dbed7d7c3663707d157de8dc7e5fb9313d38856e473341a",
+  "checks": {
+    "dark_intrusion": 0.0148,
+    "grid": 1.31,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "272aa415c2c474b0b890a7d28f0bda7cd5c00c9e86ef2ceeb0770b9d7c997de4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/firework_star from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/firework_star",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "76acb1f0fb36293f32b0659fc0257722c99c7f1d35b215f6fccbc3d4908307c1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/firework_star",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/firework_star.json",
+      "d3595bf26e34d8c706bd8709bb00793f3cebde750ba5f94bab5b21c9f9bfabf9"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/firework_star.json",
+      "e2ab0e47d6ffd4265287b2edad8683f6a4ba661f52f929dc806c00da1c037d0a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/firework_star.json",
+      "7147beb8c5dde0431819303668bb8a7ffd8fad09a4fd3816e16e5b4be305f6a4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/firework_star.json",
+      "2f133542c70736bb5d3bb29e6b512576a8b016c8027130a39d4adceca5657a11"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:21",
+  "sha256": "dc60781ac85253d3cde423ae4deb85e3cc97bb6a5a981cfe6194864aa29d8484",
+  "sheet": "minecraft-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/firework_star",
+  "tint": false,
+  "wrap": false
+}

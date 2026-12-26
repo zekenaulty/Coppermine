@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "da74857a2d08f738e8a66ac587051d6d479d99610e3db54ccb0b24921daf5152",
+  "checks": {
+    "dark_intrusion": 0.0091,
+    "grid": 3.0,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_armor_slot_boots from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_armor_slot_boots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_armor_slot_boots",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_armor_slot_boots.json",
+      "710400991951706bc7018bc526c5a0f2ee2ba178369afce30766f763ba3dc30a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_armor_slot_boots.json",
+      "a7ddd115956f33cb46b9bc2d7c24f6195b7e21f2e67f22fcc1fa49f4c3ca74c8"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_armor_slot_boots.json",
+      "a4c9a587eabc46ef4f64efd0ece467a8eb13843674e0ea8ba304f392fe599ad4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_armor_slot_boots.json",
+      "3e573e260a56270bd761c53e303abd4c06885079407b1f0db4cd2983089d2e2e"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:10",
+  "sha256": "bdb9120643f9698a1ab13385ead6086c53b7f6a101349ac7f1359bc14147c575",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_armor_slot_boots",
+  "tint": true,
+  "wrap": false
+}

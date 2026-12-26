@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "4bce2137c7e05ccac665852f71135d4436580816d54498fe00cd9323135ecdc0",
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.57,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/golden_boots from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/golden_boots",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/golden_boots",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/golden_boots.json",
+      "77b20576d6157e42c06893d941c66e3a222b875c7042b1436e0dfa51b01e54b4"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/golden_boots.json",
+      "1813700033f9d3a4ddbba63af669bfaf8cdb3426e6b1ee6289e58edc284d5642"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/golden_boots.json",
+      "af0735ff0668d7cfb2a90cb544986e678cc629d420d1b7d603d3ddc0472444d5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/golden_boots.json",
+      "885eafe24900011cd89c41ec442bc54c3e54d54e10dd98a27b0d9627a7d2e6eb"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:11",
+  "sha256": "66b284817b4b789dda0dd8f3fe12691ceec5af40ac4b4eb179f44affa59b4cb7",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/golden_boots",
+  "tint": false,
+  "wrap": false
+}

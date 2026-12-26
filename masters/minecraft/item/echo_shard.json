@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "8c23639d52ca39f312af31266a6323851021b7c3bf9d098923085ce72425da84",
+  "checks": {
+    "dark_intrusion": 0.0008,
+    "grid": 1.2,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "272aa415c2c474b0b890a7d28f0bda7cd5c00c9e86ef2ceeb0770b9d7c997de4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/echo_shard from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/echo_shard",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "76acb1f0fb36293f32b0659fc0257722c99c7f1d35b215f6fccbc3d4908307c1",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/echo_shard",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/echo_shard.json",
+      "44f5e887031008a9215fd446f9fb910f32ffc9c2c5a00a739fdc66efbe20afeb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/echo_shard.json",
+      "d0a19afe6de3dc6d0740c60048b0de00ff4c3a5bb85a381b5a1fce2cd534ed9c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/echo_shard.json",
+      "397d9f85ac96a9aea49bd3faf2f5d10ca7eedacfa4b2ca9e8939bb14e6c1f610"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/echo_shard.json",
+      "5755a6730cd716502396c931c63ab63e774f1de9e798e37ff574c65470bf1071"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:20",
+  "sha256": "de9767f6e605f7c737181c5bc8c57e61fa99fc7ace7978dbecc4906fff7b5e01",
+  "sheet": "minecraft-item-items.materials-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/echo_shard",
+  "tint": false,
+  "wrap": false
+}

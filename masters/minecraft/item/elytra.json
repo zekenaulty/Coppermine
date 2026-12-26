@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "d2eff7d1a829b74ead8d3a17204803ae8d8cbd69ae04636a7ac47a88c0d3910c",
+  "checks": {
+    "dark_intrusion": 0.0076,
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "deca2906386a8f6d23f3f36fca592bac806d5742c086662a8e6e6b900b34883f",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/elytra from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/elytra",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "36265e033ee3240e02bfa178e5f40d069a928d70aed70aa08926326f42b8a324",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/elytra",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "family",
+      "families/items.wearables.json",
+      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/elytra.json",
+      "b4eef868424e5ab1d2cf7e6beba4c65f0f554fe257794f1420081fc0173e6bf7"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/elytra.json",
+      "15ab2ab07c4cc2247775ac0dd23f9eb6c03c1cfb034901c9dc7ebcdb537a7071"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/elytra.json",
+      "e51a9ee563c6e67cc9a192b20ecfca62051a00dbe97223cbdcf67b57f9182e8c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/elytra.json",
+      "924a729406d18264d9622629ca8aee66e98a2fd84247b142dd65c3ce3ba688eb"
+    ]
+  ],
+  "saved": "2026-12-24T06:53:10",
+  "sha256": "9f48696a7734aab02fbcb3780d37317c536890fa693fe8a070ea48fecf02ba77",
+  "sheet": "minecraft-item-items.wearables-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/elytra",
+  "tint": false,
+  "wrap": false
+}

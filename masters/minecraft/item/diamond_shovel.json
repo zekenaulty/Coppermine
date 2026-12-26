@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "14cabd8cdf8219beeb7da1ce5b83bbf08ed282805b6dd78586835959faa10bb0",
+  "checks": {
+    "dark_intrusion": 0.0039,
+    "grid": 1.36,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "44ac104390d0444c7304796d33d8d68aadd639a512abd80978c753529256cd1b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/diamond_shovel from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/diamond_shovel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3f10e60b52040cc405d6372788915b04f282e53179cedea4a5fe891d8d705bff",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/diamond_shovel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/diamond_shovel.json",
+      "300a4df5bba838ef84ffbe609126a9d41425a7c193636f4023cd5d398a5fb689"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/diamond_shovel.json",
+      "9e611d5c755ddccc8276e12f8f49409f5d2370662d0a72cf79cf87553d12ed09"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/diamond_shovel.json",
+      "b0cfe2a4538fe237e6b617dd03b0fc91e53fc0a5f7c2d7a4bf7aff304086b4a1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/diamond_shovel.json",
+      "682fdcf034b862d1178d180c4f65ebb0bd86a32990c0fb3214f4daf669040bd9"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:55",
+  "sha256": "e6183964ec156f2191946ad17116c2dc5adbc7744bd0b5f3f9dc9ecf0a6c4246",
+  "sheet": "minecraft-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/diamond_shovel",
+  "tint": false,
+  "wrap": false
+}

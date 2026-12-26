@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "c187b4842d58ee181f92148e8d3533b4ab54f05899a4b82d1ddf497ab964d12c",
+  "checks": {
+    "dark_intrusion": 0.0015,
+    "grid": 1.24,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "48bd0cd54034968ee7a5a7b6b419fb0ca9b07aacfebfea6780d8d0939f95c48a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/experience_bottle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/experience_bottle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b7990072f0c89c83bd00fff0a8a166df6e83581e7527cf8972c63ac1f3c9be1a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/experience_bottle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/experience_bottle.json",
+      "18f2796bd3780f606619d91b7a7861c492593d33a74d1c3f9136dbec7da97e2f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/experience_bottle.json",
+      "6ecf082ac014479fccd9d85d5a1d101d9d2cfb1b5dd90728a838ba030c0acebb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/experience_bottle.json",
+      "5d22fe384cc408ffc3f41f2ecec4a74c2fd28086951be03aecbbedda016fbc3f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/experience_bottle.json",
+      "4ea3174d2aafa51e3655b8e09e273c4d88e970a669ef0ecf6e1439f74b150084"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:20",
+  "sha256": "34597762e77f7dc3c90ca6790fe07bb668750e23d309ee5e60f21325b7b0f2e6",
+  "sheet": "minecraft-item-items.goods-silhouette-015",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/experience_bottle",
+  "tint": false,
+  "wrap": false
+}

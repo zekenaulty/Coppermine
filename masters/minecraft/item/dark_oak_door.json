@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0098,
+    "grid": 0.97,
+    "magenta": 0.0
+  },
+  "job": "365762a8c1b13a469386eed42a0e40fa08451c73dcfd20eff7eb0afbb0b7f007",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/dark_oak_door from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dark_oak_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "ae371f222c2d88d37a6c958ae7bde519f9cfd5aa7d7b43e169f55e29db5d17af",
+  "resource": "minecraft:item/dark_oak_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dark_oak_door.json",
+      "394111b887d2b1fb39acccbcd2605c8a0f9e7bf9476c7fc3228d34f1ff60c606"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dark_oak_door.json",
+      "7f519ef75e37ea289e776b0245f852a9c8f5fb8d89f8fccb28eee76dc0556f76"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dark_oak_door.json",
+      "0cd7d4280456e6145dd460db5d18daa03423cf928771749109c5098391f623e2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dark_oak_door.json",
+      "26ba14d103c5fa43b6c70e4c99fd3090c8c5f456e3db56ac306ef2d3dda88b73"
+    ]
+  ],
+  "saved": "2026-12-24T13:08:55",
+  "sha256": "61e0983dc37355a96be37361779717df00ad1912c3c9fb9c484c67f3ad48524f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/dark_oak_door",
+  "tint": false,
+  "wrap": false
+}

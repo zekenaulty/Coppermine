@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "23d90c93fecdc61a52185723859381ec0e7268f08dd6632caa38f03fc257fc26",
+  "checks": {
+    "dark_intrusion": 0.0049,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e151da237e55ef8448a445fe972162defd2169aeda27767bb63bc9269e41d9e4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/dark_oak_hanging_sign from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dark_oak_hanging_sign",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "79ba27a1475c424a351f19583c8a1597d59f4cebafd454331a0c9a895fe69925",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/dark_oak_hanging_sign",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dark_oak_hanging_sign.json",
+      "b81266476050b0ea93ed33bef0537ba578d47db03a2f6c73bb534190c8a92509"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dark_oak_hanging_sign.json",
+      "2357c8c115151377c0dbea8239086c5c3578a5f3690bbbba989d1d7798d93f56"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dark_oak_hanging_sign.json",
+      "b9ed927d70dfb7a06710988707d45da6c65f518b1b816c7b8d6f259a07d61298"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dark_oak_hanging_sign.json",
+      "ffb7eb103ca4a48dec33ffbdeb2b4c8dd01d9595e05da02ae1624a600318c51d"
+    ]
+  ],
+  "saved": "2026-12-24T03:37:14",
+  "sha256": "74ae3ef3684b86c0a095b837467560f79e71fdb84f6df2115daf1ee161a0087e",
+  "sheet": "minecraft-block-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/dark_oak_hanging_sign",
+  "tint": false,
+  "wrap": false
+}

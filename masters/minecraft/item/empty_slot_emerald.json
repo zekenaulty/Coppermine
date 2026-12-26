@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "3d293ec0bdb013c3bdd2782d832873b34d3fcb0f3d5eb0e93260873595917f00",
+  "checks": {
+    "dark_intrusion": 0.0035,
+    "grid": 2.83,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9dcebf02f413ec1663f44ec9b32768914516e61ee56c7a6af910dac22c1a4635",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_slot_emerald from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_slot_emerald",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1b8be8405b83fd890b0d136732395aa4077432a8098529c7176d832f1ad79e5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_slot_emerald",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_slot_emerald.json",
+      "6cf35fb6a0e97bc60251ca1261e54e4fa2866ef283c8d4524692bddc97c65124"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_slot_emerald.json",
+      "fdcb68b7f0c5dd5ce752a8b805e3c4b5e60024b0534ceba14422744061514c50"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_slot_emerald.json",
+      "743dc48864a631dae7b0b7dfaebcd8051bb0109c3b6258b53d6bb94e463dfad2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_slot_emerald.json",
+      "1ab88377576be9f6797c39b34d318e788aa739111c8445be3af2acc41dceef84"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:17",
+  "sha256": "7d1b06b698ba0e5283d070f25073d81c4c91baac80b989c10067dfc710f673fc",
+  "sheet": "minecraft-item-items.goods-silhouette-014",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_slot_emerald",
+  "tint": true,
+  "wrap": false
+}

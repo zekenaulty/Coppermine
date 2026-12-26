@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "7eb1269eae9041c3f608d5727545a008ad55f4640a51945992fa0565c4e67069",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.14,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b0f6ec744a51c68370de22e6c7bb051db64eb34602467eb51dae8a04134e1d3d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/glowstone_dust from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/glowstone_dust",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b4dcf5506e9cb921956d0765bd80ba597b328dd14296ad66b13215ea4606aea2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/glowstone_dust",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/glowstone_dust.json",
+      "1c04d14202832605633bf3b9172177c942f093f64b3599a0f08c51641ab7544c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/glowstone_dust.json",
+      "8322a417796f5472f5886ed1875c3fea76b99ff266c34a28d3f108b0fbaa5f14"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/glowstone_dust.json",
+      "a24bc23ca9cb8c0dd844169a3321ca73144e386e55f0a623b4dda3c4f6e96e7e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/glowstone_dust.json",
+      "469f1eeb24b6d0fcba940fa476edbe7b41aad86f5373dbbad4120feccd8f7e8a"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:24",
+  "sha256": "023df00d7f673da4594cc2e7de117ce0173e1ea4b6462da1bfd8e332c311ca85",
+  "sheet": "minecraft-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/glowstone_dust",
+  "tint": false,
+  "wrap": false
+}

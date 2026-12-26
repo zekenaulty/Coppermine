@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "fa0495ae59b839102ce8c9732870d3f6160c9d6cfaa5d49a003410c5c5f361c1",
+  "checks": {
+    "dark_intrusion": 0.0005,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "bc92232d2674e13d72bda7c115303935c11f170c6d5c411194df813abc4aa81c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/glistering_melon_slice from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/glistering_melon_slice",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4c887d7a59321a03bad6172474c36a47f6ba937b0a633cc2c3e99a2451264fa8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/glistering_melon_slice",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/glistering_melon_slice.json",
+      "abd73dde5169caa7484f7307a5d8ceb80c4e37bd83a5c4e0640a41e5b22f8c4e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/glistering_melon_slice.json",
+      "3aeca3e296293ff63d16fa24d0efe3d71ee998ccee2aa1e495569c2889f2b675"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/glistering_melon_slice.json",
+      "7fa9f0bab499a79503d268ccec4a1c9d25e232d1e1b66317f4b1488b4bbd72bb"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/glistering_melon_slice.json",
+      "8aec9f8907fa032dfdd57be59d5721d1c9de684dca2258ea27d21f017d35e65f"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:09",
+  "sha256": "ef4681fae6c142613ac5c24fc3a501dc951b73fe864d92b95826169ad6c2fbb0",
+  "sheet": "minecraft-item-items.food-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/glistering_melon_slice",
+  "tint": false,
+  "wrap": false
+}

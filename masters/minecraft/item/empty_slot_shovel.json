@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "53fcf04e7cc1bba4f837dbda702502c1361cd627d50bea1b36e85dc396a6654e",
+  "checks": {
+    "dark_intrusion": 0.0292,
+    "grid": 2.84,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "44ac104390d0444c7304796d33d8d68aadd639a512abd80978c753529256cd1b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_slot_shovel from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_slot_shovel",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3f10e60b52040cc405d6372788915b04f282e53179cedea4a5fe891d8d705bff",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_slot_shovel",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_slot_shovel.json",
+      "59e651b9ace464cdf9ebae9eecfd5ee5ba9665f72b1ded47053af6eade5c06b6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_slot_shovel.json",
+      "cf1c5737aedd9c97ed5567ed17a41804a9252717d008474d28c181fffc796c8d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_slot_shovel.json",
+      "27c408c54c50ed8e5281a9734584c657fe02925f351773bbc2f3abf9f7fd4ce6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_slot_shovel.json",
+      "8eb3576633bdcf683cb1fcc110bcddfd44091ba1b7179f957576e6f628f03c30"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:55",
+  "sha256": "cf53fd1fb92d7d6ca586b244f8b8c49d3100d8d29b03b931b12186c755cc532e",
+  "sheet": "minecraft-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_slot_shovel",
+  "tint": true,
+  "wrap": false
+}

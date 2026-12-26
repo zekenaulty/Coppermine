@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "b3aaf31cdd8e43c5fe366c6662ada400a4fe904e4362691c749f6e2d454cd098",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.21,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "bc92232d2674e13d72bda7c115303935c11f170c6d5c411194df813abc4aa81c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/golden_apple from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/golden_apple",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4c887d7a59321a03bad6172474c36a47f6ba937b0a633cc2c3e99a2451264fa8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/golden_apple",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/golden_apple.json",
+      "18ecc8cc51451fba0115498e54bafd5718436014f0074836ac1ce1efad98e7ba"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/golden_apple.json",
+      "ed7f411458d78bc1473a458e5073c01b521ee81d80799abf065283f34711038f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/golden_apple.json",
+      "0f1ccd30145b02b67e2e6613f0eaf2d176856c5b9e27912d1ab13f41a2449e23"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/golden_apple.json",
+      "5dd4a7c50021d072b1b4a37c155142c3ace4936d8b65c0d7d03de133c7ca077e"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:09",
+  "sha256": "157507f1807269d8ad6e3cf4418db2ca7240dd697ad9ffdf7c167a2dc01aff57",
+  "sheet": "minecraft-item-items.food-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/golden_apple",
+  "tint": false,
+  "wrap": false
+}

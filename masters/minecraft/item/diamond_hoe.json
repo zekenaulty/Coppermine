@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "a2de64716278b170708e7a8d0d1aa7081a0d41dab6c571c339f0f7e04e289412",
+  "checks": {
+    "dark_intrusion": 0.0077,
+    "grid": 1.61,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "44ac104390d0444c7304796d33d8d68aadd639a512abd80978c753529256cd1b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/diamond_hoe from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/diamond_hoe",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3f10e60b52040cc405d6372788915b04f282e53179cedea4a5fe891d8d705bff",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/diamond_hoe",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/diamond_hoe.json",
+      "effb997b09c51b2a1676a09da1e72c3271af8b4a0dbe66b6a07e8dc467cfc2ca"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/diamond_hoe.json",
+      "c7ac3c077899e7d97ce0bb586f51e96d745052697d096bbf52d1643fede9ffc6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/diamond_hoe.json",
+      "c4602f4601230fa400bbe6f941cccdcc1f1aa3b561bfadedf3407ed5945ae7ce"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/diamond_hoe.json",
+      "4f297046fe5f2871149ef47b406fd4d98ae0cce7c627ae629f0f47fb5997b82b"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:55",
+  "sha256": "9190ecef276bf61567d7ce598c5a652c2b579c834aa20dc84c496763919c472e",
+  "sheet": "minecraft-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/diamond_hoe",
+  "tint": false,
+  "wrap": false
+}

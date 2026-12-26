@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "ab7fb4879a79460c4dc920c57ace6a65416d00103a270e705aec70eca007567c",
+  "checks": {
+    "dark_intrusion": 0.01,
+    "grid": 1.86,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "9dcebf02f413ec1663f44ec9b32768914516e61ee56c7a6af910dac22c1a4635",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_armor_slot_shield from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_armor_slot_shield",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1b8be8405b83fd890b0d136732395aa4077432a8098529c7176d832f1ad79e5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_armor_slot_shield",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_armor_slot_shield.json",
+      "48c0c0f42ec110cac7792c42bd4fb2593b9c7e1a243344dffade2a35a89779f0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_armor_slot_shield.json",
+      "5c25dcff1e9c357d2dc4e97bec5fc66731defdfe69497c38bac84722a0ff6e79"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_armor_slot_shield.json",
+      "64eef443188fe2db992715b5a18d297ccf2f6bb164242e8d18dce5ff236ddba8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_armor_slot_shield.json",
+      "f6c9b6302af22c6f855a7c123167a01c81b162bcb51531b2fa2f7e98447d644a"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:17",
+  "sha256": "3d22231e74557828364e1cf24c7b97f5636f8e048f32b067914a3043654442b3",
+  "sheet": "minecraft-item-items.goods-silhouette-014",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_armor_slot_shield",
+  "tint": false,
+  "wrap": false
+}

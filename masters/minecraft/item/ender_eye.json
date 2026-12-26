@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "47301c8ca97deb6eac29cbf91b4acd0db11f3638364fa109ec89bfb85d434190",
+  "checks": {
+    "dark_intrusion": 0.0016,
+    "grid": 1.26,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "9dcebf02f413ec1663f44ec9b32768914516e61ee56c7a6af910dac22c1a4635",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/ender_eye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/ender_eye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "e1b8be8405b83fd890b0d136732395aa4077432a8098529c7176d832f1ad79e5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/ender_eye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/ender_eye.json",
+      "7b303e6c6dfa3eb1b8161750dd9162d3c448c2ffd657b3fb9ddddfb5f291756b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/ender_eye.json",
+      "6943c3ad7b05d970859665fe1b595ba61fb6eeabd975c7930b83bcf6e09cd874"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/ender_eye.json",
+      "73b58be54a8b0f21e936fcf4f12f979ebf66824952eb668017cdcd036806dd48"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/ender_eye.json",
+      "26295ce164fff44c32871abf12897ae55595018d3bfe28cdb0fa67d09eb6c7b1"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:18",
+  "sha256": "d8766843d7554574c03b38e69bc55382976bcce18f717a74cc37cfa6fac5164f",
+  "sheet": "minecraft-item-items.goods-silhouette-014",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/ender_eye",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "dd2967d770da5247871c2b62d8d42ef8eb219268dc2e1331624d0b96a1fadf88",
+  "checks": {
+    "dark_intrusion": 0.0045,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "bc92232d2674e13d72bda7c115303935c11f170c6d5c411194df813abc4aa81c",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/golden_carrot from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/golden_carrot",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4c887d7a59321a03bad6172474c36a47f6ba937b0a633cc2c3e99a2451264fa8",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/golden_carrot",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/golden_carrot.json",
+      "055bb8fda83bc4a13a5ac991dbb48c4d1043d8500925ce335b254bd691b5ca40"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/golden_carrot.json",
+      "77c462cbd6309bfa650af0e27ee223b5f31eeea09964ac4bc3bb6d73ee3a07cf"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/golden_carrot.json",
+      "3b4a8bfe2eb05a6485789a3a03b0c4ab8da41fa48afb8b1d627e5994ac914d28"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/golden_carrot.json",
+      "ba390802487ee4360d61b77459e41a23f6ec34065c3b83dbc0541e148a7b257c"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:09",
+  "sha256": "abea046f63ff3c17d464cb81595469bc80b1cdb026a031e072ae6d56886b237e",
+  "sheet": "minecraft-item-items.food-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/golden_carrot",
+  "tint": false,
+  "wrap": false
+}

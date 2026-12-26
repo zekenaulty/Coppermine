@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "404027c1fe5906f42905eef7b10906cdf15d267f8a9c3147bf21320cc4f24afd",
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 1.38,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "48bd0cd54034968ee7a5a7b6b419fb0ca9b07aacfebfea6780d8d0939f95c48a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/filled_map from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/filled_map",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b7990072f0c89c83bd00fff0a8a166df6e83581e7527cf8972c63ac1f3c9be1a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/filled_map",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/filled_map.json",
+      "e07755b06b978b4c9ec3b877c8174a2f347d12f26bf7fdf3df13cc7e5b5ce893"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/filled_map.json",
+      "abf8907c88c4f8a0eb9b1bcc7b48b59afeecc055c8c39009e5f70c152c8a0a4d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/filled_map.json",
+      "67570cdf1545c8a9054c7558cf9f7d8fbf514d4ba6729a776beb47b4d11bd9f5"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/filled_map.json",
+      "7bb2c24e50b6d75cf24eb3d06eac262ec13815a587969c8189bec4dc0b40e310"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:21",
+  "sha256": "a249fbe775d712b3e2c3dd0344bca3deb425f1e6971c6fd9a261e67688b7c19e",
+  "sheet": "minecraft-item-items.goods-silhouette-015",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/filled_map",
+  "tint": false,
+  "wrap": false
+}

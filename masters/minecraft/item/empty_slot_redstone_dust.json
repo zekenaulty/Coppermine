@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "0954ef8f95f7bf4cc4b945c9fab865ae2830b64970db81d4e7629fd8d2e3f72f",
+  "checks": {
+    "dark_intrusion": 0.0122,
+    "grid": 1.92,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "f098a67b19c859c4e97640b02e7abdc985c7c283b881b9dbf7e4689b52d980f6",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/empty_slot_redstone_dust from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/empty_slot_redstone_dust",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5754f6f48652a78944eb39eaada9af1f869205d83e02ebe4151b3351aeca9db5",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/empty_slot_redstone_dust",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/empty_slot_redstone_dust.json",
+      "71af0a0a3974388e65805df8ef4397381e84812d1dd808254bd8a0b15523a549"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/empty_slot_redstone_dust.json",
+      "c4836d61c447e653d3b2a75419990231404d1e58d4fceb86e1f27608b3f50d03"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/empty_slot_redstone_dust.json",
+      "5e56609aacc17c4c55f666e4b887ae9a386484f43e53b68421003b7c39699add"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/empty_slot_redstone_dust.json",
+      "d265f16ca2ae5ed17c21f44b67239a7635b5f7a2373ca794b6b9b423883ef6f5"
+    ]
+  ],
+  "saved": "2026-12-24T06:49:55",
+  "sha256": "fe85c238ed9f0cefbe21bead6921f0665e557878f051bf6672684248ff4c738b",
+  "sheet": "minecraft-item-effects.overlay-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/empty_slot_redstone_dust",
+  "tint": true,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "407bc647d3509c08b9d1be73b121994b227ed06a94000063726ffe9e211ddb24",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "e151da237e55ef8448a445fe972162defd2169aeda27767bb63bc9269e41d9e4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/dark_oak_sign from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dark_oak_sign",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "79ba27a1475c424a351f19583c8a1597d59f4cebafd454331a0c9a895fe69925",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/dark_oak_sign",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/bark.json",
+      "8b92b511c8b5e286307731781c29f2ff4f0524fb4796af0170ef4da597ac3b92"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dark_oak_sign.json",
+      "10a80a00039a8e0747da67b2003c2aee2eae9d298b27c18175f502bb2f0e0c6a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dark_oak_sign.json",
+      "13b5b75c8d5d48c107dee5c07b355285a26098ccc30edb793572730b944bb12e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dark_oak_sign.json",
+      "3b0a1426d259e3b0eb0800f60782a164f80a80bd25e56cab12d79fd7bb3e8736"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dark_oak_sign.json",
+      "7ce1766c57dd0289e29127102425f58df1719ea22dc209b0e37e28f664e169e0"
+    ]
+  ],
+  "saved": "2026-12-24T03:37:15",
+  "sha256": "f6f57a2d3fb8af1f95e52b03419ec368290259d9ddaa2d72777f39488201bcb3",
+  "sheet": "minecraft-block-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/dark_oak_sign",
+  "tint": false,
+  "wrap": false
+}

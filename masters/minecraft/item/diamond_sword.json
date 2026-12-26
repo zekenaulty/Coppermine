@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "598bbba5c2de7d853896ed7bc0681c1033b33b8ae0842bc7396a484ef25bfdc6",
+  "checks": {
+    "dark_intrusion": 0.0183,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "44ac104390d0444c7304796d33d8d68aadd639a512abd80978c753529256cd1b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/diamond_sword from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/diamond_sword",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "3f10e60b52040cc405d6372788915b04f282e53179cedea4a5fe891d8d705bff",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/diamond_sword",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/diamond_sword.json",
+      "50f62d5b32209af8d9226f5198a9f7ec4ce0b231f68e391c5c118255133c21bc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/diamond_sword.json",
+      "b96998e198d2a1bd5091c5f2a311b0df556ed24dd65c2d4ee23b1cae98e53a67"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/diamond_sword.json",
+      "d823fd754b58fe7f24eb6eb2e6a5fd2efa55f537a5c10cc086ff209d5e4738b6"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/diamond_sword.json",
+      "f3b030384ac580c8f4beb96527d89a2b4164d72f1641fb961bebe90729da23d2"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:55",
+  "sha256": "51aedb975c905082d450282e610857b4ea82399f47f098c8d0a1daa490aed1ea",
+  "sheet": "minecraft-item-items.tools-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/diamond_sword",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "6ccd577aa4c2bdaae41148e5274bb1cf4568bb3c97071ccb0192cfb2887c1002",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.22,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "8c4d51bc9d395fd4578cc776f859dc3ecc1c4ae043de5df86073c309fb8a34b1",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/glass_bottle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/glass_bottle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0fb7c23fc205f0cac72a5cea0f9c2f9d936ad1fd855f7bb0d0cfe5125ad8f446",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/glass_bottle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/glass_bottle.json",
+      "befb332318693ef0917075a8b6d4b8a2f665187406f4e2e49feae1e6809e5274"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/glass_bottle.json",
+      "04c6b3056fe7477ebaaea3b201f972d141096a3a84ece8bdad094250264fa77d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/glass_bottle.json",
+      "16e395d862a89fc3fde3856f3c73416a3cc36be3532b5a056539e31cc122e122"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/glass_bottle.json",
+      "2cb43bd91dd711e37bf8b3631a165679d07a878f0ccb8461996c650246d6460a"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:25",
+  "sha256": "665a4c200be4e6dc57978bf426093a1b60275fe551f94db4e5aac604ec333976",
+  "sheet": "minecraft-item-items.goods-silhouette-016",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/glass_bottle",
+  "tint": false,
+  "wrap": false
+}

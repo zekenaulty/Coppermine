@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "17a4d8de475b5f68504b9d7c3a6bcb082b8a39d271237f3c6f08ea03558e9d92",
+  "checks": {
+    "dark_intrusion": 0.0026,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "207cda739be45c94d101912df8bbad21ca7cfb956eaaf17379502a21c7fd47a5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/dragon_breath from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/dragon_breath",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "23a7adb204ad8b0e5b54563cde121c0a6b5d45be3a3d76fdc767616f14694587",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/dragon_breath",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/dragon_breath.json",
+      "08e615d053c75d69462ec521b3a20e601d33146024a09c120706ea19b954ecf8"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/dragon_breath.json",
+      "591d82e54db5203bcbcf1e93a3fd9b8a1e536c47e36f1c4a3f22879c6f3f8f03"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/dragon_breath.json",
+      "d2197774849c25ef13c738ade9e1979801843759028a70fc8dc82c84276a323d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/dragon_breath.json",
+      "429551de09916e8441a9e7408630a007be689dbc2dd497a07de986717a03be1f"
+    ]
+  ],
+  "saved": "2026-12-24T06:51:15",
+  "sha256": "263d3c7d7fd748072652cbf6f7dd8530b18aaf5fcdf1f15c425546a9ab0a64b3",
+  "sheet": "minecraft-item-items.goods-silhouette-013",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/dragon_breath",
+  "tint": false,
+  "wrap": false
+}

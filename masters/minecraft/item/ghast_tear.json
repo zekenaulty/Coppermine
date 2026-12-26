@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "c3da04867bc02216d0ca111e3b77a8e04da02ef92c68704c25e0901e666a3aad",
+  "checks": {
+    "dark_intrusion": 0.001,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "b0f6ec744a51c68370de22e6c7bb051db64eb34602467eb51dae8a04134e1d3d",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/ghast_tear from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/ghast_tear",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "b4dcf5506e9cb921956d0765bd80ba597b328dd14296ad66b13215ea4606aea2",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/ghast_tear",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/ghast_tear.json",
+      "e0d54fca96bcd94154213986d21c4cd25c31b2f6e3df1e4699bb07503126b8a6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/ghast_tear.json",
+      "d3fbd9e3a35aee3858f1ca3dddb6f081570fcd8c6c473452daee59411af8c9bc"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/ghast_tear.json",
+      "a5a5c62fe64aff7d11425a40dbc0dae1beddceda66795f9c4e6286fb231d03a3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/ghast_tear.json",
+      "09f4af6992cc4e85c98a2601ab77ec2a0f61fd8de4f25c921773dbfabf5f02ce"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:24",
+  "sha256": "2d4c6e19dcfd543ba3a623bc68cac2ba6f0a04609b8cd50d13de3710183ec754",
+  "sheet": "minecraft-item-items.materials-silhouette-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/ghast_tear",
+  "tint": false,
+  "wrap": false
+}

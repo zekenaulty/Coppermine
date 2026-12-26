@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "0f7cadc1aefd3c2440dc13d13a6ca4f335987238ea6fbf85cbdab4db7fc249b0",
+  "checks": {
+    "dark_intrusion": 0.0047,
+    "grid": 1.7,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "4a893b0399c375bfb049aed348d708a637fc612166a3de94933fe33ab9b5bc0a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/glow_item_frame from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/glow_item_frame",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c42b34035fc22b36b487378b483d9f17319aa07bfbcad5dd713d8f6b9ef9b604",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/glow_item_frame",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "material",
+      "materials/glass.json",
+      "313036c94a87301ce184c808fb3aceab8d705b0443b6d847d34d976d57330865"
+    ],
+    [
+      "family",
+      "families/architecture.furnishing.json",
+      "b4fac39c09db5467cd04cdf7daa44bf66bae816da821c394fedfab45daed63b1"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/glow_item_frame.json",
+      "b09a24ca1e36ed54a4ea0fef1d296611e8b613d36efd294878ce9bb431728999"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/glow_item_frame.json",
+      "0ab71301b4db998e067e912489b3628f8399878eeb437ae8d2d2a04e0648fac2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/glow_item_frame.json",
+      "65d51608a05f1931d43895ca889aa3d3b02bb31b7c429425bdec91b7daebdfd9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/glow_item_frame.json",
+      "fc083086e2a1a9350c33d31376bebb4afb72df9ebc151d964fbb618654bc3a80"
+    ]
+  ],
+  "saved": "2026-12-23T17:16:40",
+  "sha256": "eb2b7b4083f1275ecb9b49d29099b69ed4dd197a6e145f69a999505a7108a48a",
+  "sheet": "minecraft-block-architecture.furnishing-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/glow_item_frame",
+  "tint": false,
+  "wrap": false
+}
