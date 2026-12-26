@@ -13,8 +13,9 @@ filled fills only its new texels, so faces sharing texels agree. Only the misrea
 them by their master's SHA-256 (its first 16 hex digits), so a repainted sheet keeps its painting. Found by comparing
 every model face with its painting (docs/evidence/504-sheets).
 
-The lit candles' wick is one texel (WICK), dark in the game whether lit or not (the flame is a particle). Most lit
-paintings drew it pale, so each lit candle takes its own colour's unlit painting's wick (wicks).
+A candle's wick is one texel (WICK), dark in the game whether lit or not (the flame is a particle). Most lit
+paintings drew a flame there and some unlit ones a pale wick, so both states take the unlit painting's wick,
+darkened where needed to at most WICK_LIFT above the game's own wick (wicks).
 """
 import hashlib
 
@@ -32,6 +33,7 @@ CANDLES = ["candle"] + [f"{colour}_candle" for colour in (
     "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple",
     "blue", "brown", "green", "red", "black")]
 WICK = (0, 5)  # the wick's texel (x, y) in every candle texture
+WICK_LIFT = 24  # how much brighter than the game's wick a painted wick may be
 MATCH = (0.6, 1.6)  # the most a channel's mean is scaled to meet the game cell's
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 SOLID = 250  # a patch must be opaque everywhere the game's cell is (alpha, after shrinking)
@@ -143,18 +145,29 @@ def sheets(sources, edition, chosen):
 
 
 def wicks(sources, edition):
-    """{lit candle: image}: each lit candle's painting with its wick texel from the same colour's unlit painting.
-    EDITION maps a resource to the edition's image of it, or None."""
+    """{candle: image} for both states of every candle: its painting with the wick texel from the same colour's unlit
+    painting, no brighter than WICK_LIFT above the game's wick. EDITION maps a resource to the edition's image of it,
+    or None."""
     made = {}
     for candle in CANDLES:
-        unlit, lit = (edition(f"minecraft:block/{candle}{state}") for state in ("", "_lit"))
-        if unlit is None or lit is None or unlit.size != lit.size or not sources.has(f"minecraft:block/{candle}_lit"):
+        unlit = edition(f"minecraft:block/{candle}")
+        if unlit is None or not sources.has(f"minecraft:block/{candle}"):
             continue
-        k = lit.width // sources.image(f"minecraft:block/{candle}_lit").width
+        k = unlit.width // sources.image(f"minecraft:block/{candle}").width
         if k < 1:
             continue
         box = (WICK[0] * k, WICK[1] * k, (WICK[0] + 1) * k, (WICK[1] + 1) * k)
-        mended = lit.convert("RGBA").copy()
-        mended.paste(unlit.convert("RGBA").crop(box), box[:2])
-        made[f"minecraft:block/{candle}_lit"] = mended
+        wick = np.asarray(unlit.convert("RGBA").crop(box)).astype(float)
+        for state in ("", "_lit"):
+            resource = f"minecraft:block/{candle}{state}"
+            painting = unlit if not state else edition(resource)
+            if painting is None or painting.size != unlit.size or not sources.has(resource):
+                continue
+            game = np.asarray(sources.image(resource).convert("RGB")).astype(float)[WICK[1], WICK[0]] @ LUMA
+            lum = wick[..., :3].reshape(-1, 3).mean(axis=0) @ LUMA
+            scaled = wick.copy()
+            scaled[..., :3] *= min(1.0, (game + WICK_LIFT) / max(lum, 1))
+            mended = painting.convert("RGBA").copy()
+            mended.paste(Image.fromarray(np.round(scaled).astype(np.uint8), "RGBA"), box[:2])
+            made[resource] = mended
     return made

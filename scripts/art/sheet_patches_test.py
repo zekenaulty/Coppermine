@@ -68,25 +68,29 @@ class SheetPatchesTest(unittest.TestCase):
         self.assertLess(np.abs(green[..., :3].mean(axis=(0, 1)) - (40, 120, 40)).max(), 3)
         self.assertTrue((mended[16:32, 32:64] == paint[16:32, 32:64]).all())  # unsampled texels keep the painting
 
-    def test_lit_candles_take_their_unlit_paintings_wick(self):
+    def test_candles_take_their_unlit_paintings_wick_no_brighter_than_the_games(self):
         class Game:
             def has(self, resource):
-                return resource == "minecraft:block/red_candle_lit"
+                return resource in ("minecraft:block/red_candle", "minecraft:block/red_candle_lit")
 
             def image(self, resource):
-                return Image.new("RGBA", (16, 16))
+                image = Image.new("RGBA", (16, 16), (200, 40, 40, 255))
+                image.putpixel((0, 5), (30, 30, 30, 255))  # the game's dark wick
+                return image
         unlit = Image.new("RGBA", (64, 64), (200, 40, 40, 255))
-        unlit.paste((30, 25, 20, 255), (0, 20, 4, 24))  # the dark wick
+        unlit.paste((40, 30, 20, 255), (0, 20, 4, 24))  # a dark painted wick
         lit = Image.new("RGBA", (64, 64), (230, 60, 60, 255))
-        lit.paste((220, 200, 150, 255), (0, 20, 4, 24))  # painted pale
+        lit.paste((220, 200, 150, 255), (0, 20, 4, 24))  # a flame painted on the wick
         paintings = {"minecraft:block/red_candle": unlit, "minecraft:block/red_candle_lit": lit}
         made = sheets.wicks(Game(), paintings.get)
-        self.assertEqual(list(made), ["minecraft:block/red_candle_lit"])
+        self.assertEqual(sorted(made), ["minecraft:block/red_candle", "minecraft:block/red_candle_lit"])
         out = np.asarray(made["minecraft:block/red_candle_lit"])
-        self.assertEqual(out[20:24, 0:4, :3].tolist(), [[[30, 25, 20]] * 4] * 4)
+        self.assertEqual(out[20:24, 0:4, :3].tolist(), [[[40, 30, 20]] * 4] * 4)  # dark enough: kept as painted
         self.assertEqual(out[30, 30, :3].tolist(), [230, 60, 60])  # the rest is the lit painting
         self.assertEqual(np.asarray(lit)[21, 1, :3].tolist(), [220, 200, 150])  # the edition's image is not changed
-
+        unlit.paste((150, 150, 150, 255), (0, 20, 4, 24))  # a pale painted wick
+        out = np.asarray(sheets.wicks(Game(), paintings.get)["minecraft:block/red_candle"]).astype(float)
+        self.assertLessEqual(out[20:24, 0:4, :3].mean(), 30 + sheets.WICK_LIFT + 1)
 
 if __name__ == "__main__":
     unittest.main()
