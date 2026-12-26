@@ -1,0 +1,22 @@
+// Opt-in #617 cottage trial. The reviewed NBT stays outside the classpath and pools.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    if (!p.shippingGame || !p.hasProperty('copperTests') || p.findProperty('gameTests') != 'archive617')
+        throw new GradleException('Supply -Pcoppermine -PcopperTests -PgameTests=archive617')
+    def template = new File(p.findProperty('houseTemplate') ?: '')
+    if (!template.isAbsolute() || !template.isFile() || !template.name.endsWith('.nbt'))
+        throw new GradleException('Supply -PhouseTemplate=/absolute/path/cottage.nbt')
+    def trial = p.findProperty('houseTrial') ?: Long.toString(System.currentTimeMillis())
+    if (trial == 'build' || !(trial ==~ /[a-zA-Z0-9_-]{1,64}/)) throw new GradleException('Choose a short, unique -PhouseTrial name')
+    def run = p.file("runs/house-617/${trial}")
+    if (run.exists()) throw new GradleException("Cannot reuse a trial directory: ${run}")
+    p.layout.buildDirectory = p.file('runs/house-617/build')
+    p.sourceSets.main.java.srcDir('coppermine/src/housetest/java')
+    // Use the already staged quest resources. This harness must not regenerate tracked files.
+    p.tasks.named('compileCopperlineQuests').configure { enabled = false }
+    p.neoForge.runs.named('gameTestServer') {
+        gameDirectory = run
+        systemProperty 'coppermine.houseTemplate', template.canonicalPath
+        jvmArgument '-Xmx2560m'
+    }
+}

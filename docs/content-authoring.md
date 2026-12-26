@@ -49,6 +49,8 @@ Record the printed **receipt SHA-256** at independent review time. This hashes t
 
 The fixture operator exports an offline brief with `--blind`. It omits the worked example and, for the first estate edition, earlier proposals and notes. The builder receives the skill, packet and documented command access in a clean session. Keep the exact instruction file with the packet. Repeat the same selectors and `--blind` on submission and local saved replay. Seal attempts, errors and receipt digests before inspecting any solution. Use a separate evaluator to test the candidate in a disposable world.
 
+See the [sealed cottage exercise and native route check](evidence/authoring-617/README.md) after the independent submission. The structured design chooses a room type. Verify the actual bed, workstation and movement in the compiled result.
+
 ## Choose a task
 
 Replace `room` in the examples. The [adapters](../scripts/authoring_tasks.py) select the schema, example and builder. Inputs for the current editions are checked against [saved fingerprints](../scripts/accepted_designs.json). The same validation runs for all three methods. Vary the author only, keeping design, compiler, inputs and environment fixed when comparing outputs.
