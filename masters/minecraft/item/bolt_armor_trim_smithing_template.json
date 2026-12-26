@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "5866f1429c04bee628c1ce11c7d38468cfcee547f4771c8011cc216f8d27f987",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "736913fab137acb4ff6db8ed3819570b808f554cb580d8ec53e86769c6686701",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bolt_armor_trim_smithing_template from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bolt_armor_trim_smithing_template",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0ca601d1d1f9f0decd76098e0193ecff06751846ec8fa6479dc6d84ea89a7f41",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bolt_armor_trim_smithing_template",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bolt_armor_trim_smithing_template.json",
+      "61592a162371d9c968252af63d6844ab3ee636598dae4096d1267782cbb09ca0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bolt_armor_trim_smithing_template.json",
+      "a21ff31bedd83e438fec5c2b6ccc948a5a997de489f2936524e45e19d12aaa94"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bolt_armor_trim_smithing_template.json",
+      "e5ad171270a9bc63c31137b650fe642a2185966761a91e88755ff5df25e67a85"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bolt_armor_trim_smithing_template.json",
+      "33b5cfde8d5560dc09f17c1c95d4ed863bcdc792f921b757c9a3f092fa0073c9"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:25",
+  "sha256": "1b1d1c47ab9b6fd732e3b0c86358704048e04cc3cb40333d838ca4f7b4ea88e9",
+  "sheet": "minecraft-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bolt_armor_trim_smithing_template",
+  "tint": false,
+  "wrap": false
+}

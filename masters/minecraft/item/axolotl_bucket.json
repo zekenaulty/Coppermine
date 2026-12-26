@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "0b2cf0e9c673a5cd8d979a38943872059e82a64b05ad6728652e19878cfde897",
+  "checks": {
+    "dark_intrusion": 0.0013,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9c677f5adaa1bdcdd6556ad2df1f5014d6253ed686e687fbb84e6c3ee3f94489",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/axolotl_bucket from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/axolotl_bucket",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4ed4c4dcba05a9de0500a4407114055be521453543760f224d471e60fbb6778d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/axolotl_bucket",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/axolotl_bucket.json",
+      "d61146f399737d890ff1c6dc908c79d5895e9a6cbfb1266ab926402329f0bcdc"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/axolotl_bucket.json",
+      "84df0236786d30fcfa6b6bf6612ceaa907461bf539d02c963ef5b1277739b46f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/axolotl_bucket.json",
+      "cd2ba207270d77ac2db3612e6707d079c0b6e3ce4bf693ea89c441c4a97b50d1"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/axolotl_bucket.json",
+      "5e732b7aeb65e8654762b25a3802e751f6d2de45da9fe8610d3c6e5aace8feb4"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:21",
+  "sha256": "bc941b4fa88bfdc9f813315dcedfa4fc3d004efc3ac8889d1b29270cd80b7d65",
+  "sheet": "minecraft-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/axolotl_bucket",
+  "tint": false,
+  "wrap": false
+}

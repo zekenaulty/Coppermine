@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0018,
+    "grid": 1.23,
+    "magenta": 0.0
+  },
+  "job": "77769225fdd4c6a1b057fc792542cc78e70350e51dd5fa52d79d3bf8006d9914",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/zombie_villager/profession/farmer from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/zombie_villager/profession/farmer",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "377a139fe7344a165addcc9aa2237412352f8a914e273a99b56eff5bc2c8a3e0",
+  "resource": "minecraft:entity/zombie_villager/profession/farmer",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession/farmer.json",
+      "d3d7cd07bbeac1712fd4a5e068493bedee638f328deebeb95b389de3fe4fae93"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession/farmer.json",
+      "1d1d5e556e38c360410331967905cad8eee737d4b5f00ea9a87e171cfd5637af"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession/farmer.json",
+      "d3af2db559b298b539b8e7ed63a80dea1a3f12c46acdec97732908ae90a3fe23"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession/farmer.json",
+      "bb8f25243b754532bd8d5b4b83768b8f0112a7580a9ad6e0e6e6dc53b44b0cae"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:36",
+  "sha256": "f3060a6a77bcfe927eb651ceac1bfd72480163c458591c6879b8ce31f813e0ab",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession/farmer",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,42 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:block/oak_planks",
+    "minecraft:block/copper_block"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0035,
+    "magenta": 0.0
+  },
+  "job": "e1f9e2677ef05e15589f83565a6db8ca39a4075c3d1269be9901f17902c7b660",
+  "kind": "screen",
+  "layout": "none",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "interface-pilot.json",
+  "prompt_sha256": "054af40ae36cf10288ae309d1757450919a8f350c995cb788c08ee9e47f829cb",
+  "resource": "minecraft:gui/container/furnace",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#screen",
+      "836d199509143c46a270df6fbbcb562a9ea3fbf0c664143246ac8aa0e4784113"
+    ]
+  ],
+  "saved": "2026-12-25T17:41:10",
+  "sha256": "40ba6c3723afecf69603f06a8c75bfa0a4e395ccf8d6fdef96a13bceefcf28f0",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:gui/container/furnace",
+  "tint": false,
+  "wrap": false
+}

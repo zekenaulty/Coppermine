@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0013,
+    "grid": 1.16,
+    "magenta": 0.0
+  },
+  "job": "98a4df4018f5c2905841f93f74dc6e1994372648e3c6da96c3852ccf9b9a2e6b",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/birch_door from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/birch_door",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "3fb2fd42b47f2d496d479f1eb7ca92362827b9411f8a0290e8bc90eef9b0d01e",
+  "resource": "minecraft:item/birch_door",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/forged_iron.json",
+      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
+    ],
+    [
+      "family",
+      "families/architecture.doors.json",
+      "0a917ceeb7cd9783f9c8877a0e00198f55039c0befbe31c939802b02e076acf2"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/birch_door.json",
+      "543c1093f68fe3c5eff3bd742c9589146195cb9addf1496cac3f58fbf2a85c5f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_door.json",
+      "07a6c86db876310da23e80a92b7e6ce89b2360683881d089131ca0bc8fb31981"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_door.json",
+      "1400c8ff33e13df49cb15675d898fc25ebcefa5c8ba9fdfe1946e080932d5528"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_door.json",
+      "498f7ed45f9bc1b89d03782b6e5d466652bbd09eb82b873cd31d1658e0d976f1"
+    ]
+  ],
+  "saved": "2026-12-24T12:40:06",
+  "sha256": "4dc836118adf471b9ec4ff0789c57c15d66d3d9fc71bda0beada230f218f3e29",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/birch_door",
+  "tint": false,
+  "wrap": false
+}

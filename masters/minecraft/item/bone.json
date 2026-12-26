@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "1a8b906dc92ec2da10dab34940e4ab98f993f1e5ab518447f11d940f8a33c3ad",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.08,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "736913fab137acb4ff6db8ed3819570b808f554cb580d8ec53e86769c6686701",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0ca601d1d1f9f0decd76098e0193ecff06751846ec8fa6479dc6d84ea89a7f41",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bone",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bone.json",
+      "ab6fb9c21603f56203f9a96688b68ba4de9b6813ce3b8d963ee5c017bc04397a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bone.json",
+      "cb854c50ed80777f69bbc2edcace38e053fe43d3735c03945b8a63ea423ad02c"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bone.json",
+      "bc2145751f7e70632da257aa6e653085b30e0c19e5b238b721d4488aa5c5cf4c"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bone.json",
+      "f9e174b1dd25d463e3c3988d137f6fa9ed61a861bcdb1d8f9a24f72790194042"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:25",
+  "sha256": "db5dd597d50a87c56504b586fdff8fc1faa5bd3a4ead058025c3cdda6d94f263",
+  "sheet": "minecraft-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bone",
+  "tint": false,
+  "wrap": false
+}

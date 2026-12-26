@@ -1,0 +1,82 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0024,
+    "grid": 1.47,
+    "magenta": 0.0
+  },
+  "job": "c61da5f8add272ac63fdca077ee564dd374b25af05a306342014c33af784060f",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/zombie_villager/profession/fisherman from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/zombie_villager/profession/fisherman",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "30e353085635c219b5d283d555999cf037d9503757a51cf8b724e923d03ea3c0",
+  "resource": "minecraft:entity/zombie_villager/profession/fisherman",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession/fisherman.json",
+      "8b61622e16a5eecbb732ec6957287294807ec2cfc85ed0ea4b075be5f0a46521"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession/fisherman.json",
+      "bbc750fcc9400a51821edcd2d58307d1f1ed2cd5ccd7f1e49e0dbf10c8e5b7a9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession/fisherman.json",
+      "54086562cf5418839099270da3883b134001cbf5ef4c9faf94c266bb0f1585f7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession/fisherman.json",
+      "0b2e55bf75aaf7db2cac24e3add649133984ecd2a861d35c5050de2b69a0b055"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:37",
+  "sha256": "4c4fc2ce561089abe94dabd4a1408926a738be63731ff4da3cf70dc9c78f454c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession/fisherman",
+  "tint": false,
+  "wrap": false
+}

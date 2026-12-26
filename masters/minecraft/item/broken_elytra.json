@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "4393a133c6c563f874be4a24eab742308e00a0ea0bf9e2e87cb0ccc2c243b359",
+  "checks": {
+    "dark_intrusion": 0.0092,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "736913fab137acb4ff6db8ed3819570b808f554cb580d8ec53e86769c6686701",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/broken_elytra from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/broken_elytra",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "0ca601d1d1f9f0decd76098e0193ecff06751846ec8fa6479dc6d84ea89a7f41",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/broken_elytra",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/broken_elytra.json",
+      "62f7cf409a8909bb2c57d5514ad0da6cefc6680bd671922819051c9431aa1542"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/broken_elytra.json",
+      "c6301061184908646e4dca9ed0f6e3695bae4518cfcdabd183dc1cd478b4ac0d"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/broken_elytra.json",
+      "44d1c00a3a3296bfb2d72dcfe8f4dc757514cbc60b0d0ac757bc2f026d21c7c7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/broken_elytra.json",
+      "6e5ffdb086c2e24a8314bf762a772dfe8356a934fa8632692899bf9672a517b6"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:26",
+  "sha256": "49df9fe7f0724548a5ef05da24c4a5aa7ac75f413dbd971dfa42fab899ef60a8",
+  "sheet": "minecraft-item-items.goods-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/broken_elytra",
+  "tint": false,
+  "wrap": false
+}

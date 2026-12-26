@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0143,
+    "grid": 1.58,
+    "magenta": 0.0
+  },
+  "job": "9ad06e6c1dfb34fd275a7405f73662837565fb8acd5508d479e4b1485e65c3dd",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/zombie_villager/profession/butcher from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/zombie_villager/profession/butcher",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "9f0c78c9c0d2a8e34a398ad7c4a48741136a60dceafe854ad0d21a2257524c2e",
+  "resource": "minecraft:entity/zombie_villager/profession/butcher",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession/butcher.json",
+      "cc95e3632a8e948a3e0d23711f80fcf13624830e47ba2e8878fd422805dffc05"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession/butcher.json",
+      "bcf5f2696b24b2b0078c9153dce843650ae2a2326783fad3733a1c5f2679e5fa"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession/butcher.json",
+      "9a9cbc1671499db6cfab162d3a2babcbe00bd51e13bbe89380aaa3bd5cc7aeaa"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession/butcher.json",
+      "68ab3d9660db4767e66edaf2a501959eae7c777aaef1792165fad26de9443563"
+    ]
+  ],
+  "saved": "2026-12-24T01:11:31",
+  "sha256": "a8049365a7614b783285164d3749f76953ef3819a450f62573839ab988b83156",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession/butcher",
+  "tint": false,
+  "wrap": false
+}

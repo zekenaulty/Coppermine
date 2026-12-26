@@ -1,0 +1,55 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.0,
+  "canvas": "1536x1024",
+  "cell": 4,
+  "cell_sha256": "00800b58053e204fd8b7263fe5d8bdb80037f591256ed207bcc187ec8b2f4337",
+  "checks": {
+    "dark_intrusion": 0.0151,
+    "magenta": 0.0
+  },
+  "crop": [
+    6,
+    693,
+    1530,
+    735
+  ],
+  "grid": "1x5",
+  "job": "e67f552594aa1a92420408a371fec79fc0ce1c8628dafad976bb000dd3f62cb4",
+  "kind": "widget",
+  "layout": "none",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "interface-pilot.json",
+  "prompt_sha256": "f98288f0d19cb8717bb565d1ff2c48db7fdf9148368857749f4f9de421205fea",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:gui/sprites/hud/experience_bar_background",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "9d198db5df49ee9c924da067fa8931c84a80f1a656b26d383824895f288730ed"
+    ]
+  ],
+  "saved": "2026-12-25T17:43:31",
+  "sha256": "4f4efe8b35efe59f2aca181bef0b0dbe235fe9d663a34aa9e75ca899f3465c0b",
+  "sheet": "ui-widgets-1",
+  "size": [
+    1524,
+    42
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:gui/sprites/hud/experience_bar_background",
+  "tint": false,
+  "wrap": false
+}

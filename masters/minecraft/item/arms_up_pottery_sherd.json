@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "6c2e9bc1fd9851d5ff9f4ef4dae014ee665037a4104bc3501670eeaabeb44ab6",
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.42,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9c677f5adaa1bdcdd6556ad2df1f5014d6253ed686e687fbb84e6c3ee3f94489",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/arms_up_pottery_sherd from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/arms_up_pottery_sherd",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4ed4c4dcba05a9de0500a4407114055be521453543760f224d471e60fbb6778d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/arms_up_pottery_sherd",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/arms_up_pottery_sherd.json",
+      "a90814575a2d4da06d74753c37448932f35dd7ed49f0de85c4494ee3546ec434"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/arms_up_pottery_sherd.json",
+      "616df972f8ad2ee8277715831e298a5a9e0a8a90b9d7a0049b5ffb1e1936504a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/arms_up_pottery_sherd.json",
+      "6fac2224dfa0e0e1facec0d84713b9fca85f2f0700c4f194b1a7f2d20662611b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/arms_up_pottery_sherd.json",
+      "71ccd0ab46864ac1ca114902342cd8e06d4411ffcb9b638eedfebd0623c1138a"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:21",
+  "sha256": "57828c5782307d7afa3becb395d442fedbbfa356c882cc96050c29c41bf024ba",
+  "sheet": "minecraft-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/arms_up_pottery_sherd",
+  "tint": false,
+  "wrap": false
+}

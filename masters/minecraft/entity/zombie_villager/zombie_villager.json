@@ -1,0 +1,75 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0123,
+    "grid": 1.35,
+    "magenta": 0.0
+  },
+  "job": "f373468cdf7ca6c59c9af31c566a2cd8d7360697b2a5f8037c2b550474bdb02c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/zombie_villager/zombie_villager from minecraft_1.21.1_client.jar",
+  "object": "minecraft:entity/zombie_villager/zombie_villager",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "d4b66624fe147d4f499789e5725aff633e240b6b23fdf832d940c80f398309b1",
+  "resource": "minecraft:entity/zombie_villager/zombie_villager",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/zombie_flesh.json",
+      "15136ae61a46e9bfdc116d5aed24b7c42a7e228dcd87e540839963a163de21b5"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/zombie_villager.json",
+      "7b225ce0e29a888607713035ccc9c5b6b1614c411a9821a26ceca84343ec918e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/zombie_villager.json",
+      "9562452ae39116535f802bffd426a5238059323d1f98874d3780805e0cff98b5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/zombie_villager.json",
+      "d6fc0900578e21c0a9650ec9ea911c24939afbaa72858dc85d2de4d873e61edf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/zombie_villager.json",
+      "8a8c473cc4dda4a116e3e36326877aa5e385ca827971ee4ad548b5a69799573c"
+    ]
+  ],
+  "saved": "2026-12-24T01:10:03",
+  "sha256": "89038b32697c3360b3f6d3511e9e3dc9127003363baed0b251d94f119102e8af",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/zombie_villager",
+  "tint": false,
+  "wrap": false
+}

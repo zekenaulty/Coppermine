@@ -1,0 +1,42 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:block/oak_planks",
+    "minecraft:block/copper_block"
+  ],
+  "calibrate": 0.0,
+  "checks": {
+    "dark_intrusion": 0.0017,
+    "magenta": 0.0223
+  },
+  "job": "844fd68a99f31f9040d740ebb4dfd54b28829e674b739f39eff611d013164ea5",
+  "kind": "screen",
+  "layout": "none",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "interface-pilot.json",
+  "prompt_sha256": "558e25601b3dac10104deeeb3eb78a07af496af2e6e5557249e00a0101163c9d",
+  "resource": "minecraft:gui/container/inventory",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#screen",
+      "4722facd47273e50ca8ea56f4c8cdfeb894df6209c8a7f04f50ddaa0899989d6"
+    ]
+  ],
+  "saved": "2026-12-25T17:50:41",
+  "sha256": "c809a015992b87b176cb898ec0a577ab82046aa47bc8a5ad7ccc5dd0fbd132ad",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:gui/container/inventory",
+  "tint": false,
+  "wrap": false
+}

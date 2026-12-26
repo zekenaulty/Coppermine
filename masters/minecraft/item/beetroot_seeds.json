@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "3a5c8ce87ec7a7753a2703a8b8955cf4d78302cf1610da0001e9a29f9278b0a4",
+  "checks": {
+    "dark_intrusion": 0.0019,
+    "grid": 1.07,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "9c677f5adaa1bdcdd6556ad2df1f5014d6253ed686e687fbb84e6c3ee3f94489",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/beetroot_seeds from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/beetroot_seeds",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4ed4c4dcba05a9de0500a4407114055be521453543760f224d471e60fbb6778d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/beetroot_seeds",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/beetroot_seeds.json",
+      "991fc0f22cf98a153ed7bd0502d05059adfe61a839e8742480d3e6a598a60365"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/beetroot_seeds.json",
+      "1d7b934a806ab7e8c37d0f04732cbba040ac6e2b476b1dcd6fb56d32c408ab53"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/beetroot_seeds.json",
+      "310619ca8592b2db9569c5b6c18bfcff5323c00a5fa6eb87e4913878b5f52661"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/beetroot_seeds.json",
+      "416d36dc98b1c83ce61ed883697b14f176308008956c0d3d3d68dd111a1f9aee"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:22",
+  "sha256": "d89971eeff10c1d2442a7b336e55fa2b56eb6c358c9c67f29d396b8748847f85",
+  "sheet": "minecraft-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/beetroot_seeds",
+  "tint": false,
+  "wrap": false
+}

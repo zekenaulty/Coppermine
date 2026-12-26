@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "1d16e90df3cbe49bff91e537fec71e0b12f6c6dc1f155a406c81f188b7c40ac0",
+  "checks": {
+    "dark_intrusion": 0.0103,
+    "grid": 1.47,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "73bb6fec6e14811ede287dd2c51d95dec000aba3f23d24316be4826b78fe7bbc",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/black_candle from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/black_candle",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "8d3b9e99c39d2b7fe8ea25c575c4819a45ec9aa1fdec22b29b00abecc8839b45",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/black_candle",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/black_candle.json",
+      "854d252d0bc1d1214005267654394955f21f19757e7c579e75f3dda2a11b5edf"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/black_candle.json",
+      "98a21c7fe63c6cbf10f429bb2a3baac3801de958da76bb8489d5ed4f79c529b9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/black_candle.json",
+      "c8cd9e48e8d20355509c9533aa1cd0667af3a8f5f675f2fc35f856f3f72011df"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/black_candle.json",
+      "a4678e39c887963b40d0220b3f7f6dcb9d9585345c95dc1ff3568d40a0651cd5"
+    ]
+  ],
+  "saved": "2026-12-24T15:33:10",
+  "sha256": "0fc9b1542d1dd582f8fe6f26e12e63441beb49f784e922b99203289f8220bd5f",
+  "sheet": "minecraft-block-architecture.lighting-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/black_candle",
+  "tint": false,
+  "wrap": false
+}

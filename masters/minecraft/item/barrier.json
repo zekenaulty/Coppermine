@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "84afb588cd2278b8bce37f0c82b9bb9f6a1f6824e54d7e5360213e056196f296",
+  "checks": {
+    "dark_intrusion": 0.0014,
+    "grid": 1.28,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e151da237e55ef8448a445fe972162defd2169aeda27767bb63bc9269e41d9e4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/barrier from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/barrier",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "79ba27a1475c424a351f19583c8a1597d59f4cebafd454331a0c9a895fe69925",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/barrier",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/barrier.json",
+      "fa227b7f03a95fff9473815069c7334e246c492b37f9bc096266ffa0c9459d42"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/barrier.json",
+      "8b28f80672620c6899396a9f978d078af5560a9916a5dd6b38104ef1a35613cd"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/barrier.json",
+      "35fe6f48e47bab512bd69cdf9f26c3466e928064ce88cde89c45eb89794554ee"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/barrier.json",
+      "c39652a12ff69316a24d55ede56d31e6cdf1b76c869c63d3b7d8d0f9a53bc28c"
+    ]
+  ],
+  "saved": "2026-12-24T03:37:14",
+  "sha256": "343e075042e3bc684de1532b3a7b24457540fe7d6898a8cf878146342f96b977",
+  "sheet": "minecraft-block-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/barrier",
+  "tint": false,
+  "wrap": false
+}

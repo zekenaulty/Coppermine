@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 9,
+  "cell_sha256": "f23a71785fcefcbdef27a9d8ae6339a57c8739edf86313896da65c98139c360e",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.37,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    1385,
+    2025,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "fdb7b5343388afd6f8ecb80a64182ad4c2cbfadedd60dd5135218152e09532c5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/brick from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/brick",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4090cf08e486f5e8a2e12047523aee7514f0c49d3a54ec51803a87a7f95f1f8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/brick",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/brick.json",
+      "6b88e70cc7b1c393a48636820f52b3a9be6f2d40c30b48d00337874556d55321"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/brick.json",
+      "3f14a5b740596976fb0ea208c5c5560a4133732424e33d80f0476a18ef270dbb"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/brick.json",
+      "5ca2e50b8d2bb799e9f4d8c2d121ad487377b82d4bce7b3818ab84f863fedec9"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/brick.json",
+      "b96e372825bc37e7b220168dd9a064202e1279256f32353f906a15fbd1eb5d83"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:13",
+  "sha256": "45735b1f541d18163f72fb296e144d285d4ee5f35da59e2807bddc30a3565b6a",
+  "sheet": "minecraft-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/brick",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 7,
+  "cell_sha256": "f813284dc611bfff62a1861eb37da54d75b3997881ac71767669f16e7b14fbbc",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    1385,
+    661,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "fdb7b5343388afd6f8ecb80a64182ad4c2cbfadedd60dd5135218152e09532c5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/bone_meal from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/bone_meal",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4090cf08e486f5e8a2e12047523aee7514f0c49d3a54ec51803a87a7f95f1f8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/bone_meal",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/bone_meal.json",
+      "436dc338b8eee63bd71845422d218c8a452cafd803df1fd37778d08b6c8be299"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/bone_meal.json",
+      "30986acc7ff4decc3c25fcb03c877deeecfbf3a77a2b52c861d770bcdb67c822"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/bone_meal.json",
+      "43518dd6e8085d9a5d23dc30cd7f203474d4857a395f5f54759954ea045e82b8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/bone_meal.json",
+      "e9b9e62d21424173fdbd3c3a3bf2409694e3631053fe31d009fcdef4345c1b58"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:12",
+  "sha256": "bb2d3a372c9487911e02950c4916c5b4ed4cd5576dbf92b220741c708a550772",
+  "sheet": "minecraft-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/bone_meal",
+  "tint": false,
+  "wrap": false
+}

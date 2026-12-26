@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "5f0d990d6f269a4a6c2a384062595b8a0adb2e3988deb167480515f185066a96",
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.1,
+    "magenta": 0.0524
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "fdb7b5343388afd6f8ecb80a64182ad4c2cbfadedd60dd5135218152e09532c5",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/amethyst_shard from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/amethyst_shard",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4090cf08e486f5e8a2e12047523aee7514f0c49d3a54ec51803a87a7f95f1f8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/amethyst_shard",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/amethyst_shard.json",
+      "39a964f79f18f901e11c2136aa08b2bb1de217a75b835fd55f30e9de1bf871df"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/amethyst_shard.json",
+      "012ac70b9a578e55bb5f3ca2cf16cdc51d7afefa3d2f111e1b15980481b9a31a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/amethyst_shard.json",
+      "edb01085a578cd81db432b8e0c66faac85c4269fec31c45dc2d30f626123b073"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/amethyst_shard.json",
+      "17e2be0b17b75dddbdf621061f3ad272df9769c83d0ddd2061ed41947b07f089"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:11",
+  "sha256": "2d0948ca04a4e0024077c6d86b71056e93c19260c58f12e9c5c062c32d50c6f2",
+  "sheet": "minecraft-item-items.materials-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/amethyst_shard",
+  "tint": false,
+  "wrap": false
+}

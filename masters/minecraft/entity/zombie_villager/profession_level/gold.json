@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 10.53,
+    "magenta": 0.0
+  },
+  "job": "46d62b9ecfa430c00fb45fa75487833b2041b13ee4a91406899c2355579a9a51",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/zombie_villager/profession_level/gold from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/zombie_villager/profession_level/gold",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "00a7fcc9bd25ca63171b343bb9371c3891690a064aeb3ccbc680791dae5a1e9b",
+  "resource": "minecraft:entity/zombie_villager/profession_level/gold",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/gold.json",
+      "c56a0c453c252d65613792eac1213acc9b51d5057792e20fc8d967a2f55d2ab6"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/gold.json",
+      "fa94723781e9b47b1a4f9c9405656285f7c5cac305057c2da67352ec3607953e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/gold.json",
+      "ee73953cd5a8bf554b79832cdf318228d6d151becef6d39d78bc554cfa069e79"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/gold.json",
+      "08c216c9c223282e5aa619b7c30868e479cab915292086d9a8f4c97cc774790b"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:12",
+  "sha256": "53d3d83af355c872af35e821eaa15bb6a85b6d73c31d1a2dace6c83d14cbff34",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession_level/gold",
+  "tint": false,
+  "wrap": false
+}

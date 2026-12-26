@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 11.45,
+    "magenta": 0.0
+  },
+  "job": "6b17a63c179cc112dea90f0f7a4ad52350987022d5e72dfd673e90abb6ee8916",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/zombie_villager/profession_level/emerald from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/zombie_villager/profession_level/emerald",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "959adcb4db124939208d78703c8daa65ba008d41d5ae2e9fe28806d0b1151f34",
+  "resource": "minecraft:entity/zombie_villager/profession_level/emerald",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/emerald.json",
+      "8f7d8c90400db3793a9bbfc067fb670b808181dce323094587963c02c92411c0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/emerald.json",
+      "3b763865975e382b1683efc426a5d799c3f560ef01a638608308b6ef8048bbd4"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/emerald.json",
+      "cecb3b7664bf737cb76af4250aa001707c3c95bfc20a41788ccce47dfd0993f7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession_level/emerald.json",
+      "16cfda2ed8035b0927e100a68373280ea47f387493e0d60a093fa06dc52b1b96"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:11",
+  "sha256": "9254ca55d4185f626174aa73a191e6e65b5db0b53b8239b2bef729d4d77b1c1e",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession_level/emerald",
+  "tint": false,
+  "wrap": false
+}

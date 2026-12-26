@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "53ab85468a66ef1ebf74d3f10c70c7d1a3c157b45382cc932c5f8070b8665050",
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "5fc386c5d32deb9abe75978ba3b18b4b0f38c93b490a5174d43217514e265d96",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/brown_dye from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/brown_dye",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "5d4ef386ac8a0d67acd6bd719564cf7054bd44ba129fa008bb4ba42763241b4a",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/brown_dye",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/items.materials.json",
+      "107e0f7a7ddf955e0cffa23af6cda7b90806cc68bdf57684f43850e7cf123506"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/brown_dye.json",
+      "def7f3e43d07b2ef25fc85785aa0b7df566d5c29d3892fe2602852d85b2f3b8a"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/brown_dye.json",
+      "a2f064e4f74fb78c87eff5a161b2e2364931c0a542a4280270910823c89c3017"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/brown_dye.json",
+      "5672f321e388adb29c10bdde49a79338484bd68e5cca7df51fcd17e27c31a32a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/brown_dye.json",
+      "b9ee5be0eacec115f4659ffdf0ccdc50ee6d9a5756639f58b285069b19c06806"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:15",
+  "sha256": "ebf10ac57e77b1006a781243aa72e2be636e71db35df6deaeb79250e0f1eccfe",
+  "sheet": "minecraft-item-items.materials-silhouette-002",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/brown_dye",
+  "tint": false,
+  "wrap": false
+}

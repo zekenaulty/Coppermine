@@ -1,0 +1,77 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:entity/zombie_villager/zombie_villager"
+  ],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0002,
+    "grid": 3.1,
+    "magenta": 0.1843
+  },
+  "job": "17aae10c19252b7565fb0e1266e5c1cff4d528b539e8c9bf4716c5fa5ce582a2",
+  "kind": "guided",
+  "layout": "face-work sheet: faces of minecraft:entity/zombie_villager/profession/mason from minecraft_1.21.1_client.jar, packed back to their UVs",
+  "object": "minecraft:entity/zombie_villager/profession/mason",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-entity.json",
+  "prompt_sha256": "3a104d8326d97dca2031d6a9706f9e0524f09b793a9a018f1c86d24bb0473bd5",
+  "resource": "minecraft:entity/zombie_villager/profession/mason",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#facesheet",
+      "634de95f650ecf3c24ed29a2c3dd3814dd4cfd7e93f980c1f73717930b8ed071"
+    ],
+    [
+      "material",
+      "materials/wool.json",
+      "98d4179516d36221fdae925a0a0605cbfa0b8b3b3e80c29becde701123ee67b4"
+    ],
+    [
+      "material",
+      "materials/skin.json",
+      "97e26b5a507ba683d0bd343c80fe027304d29fd138460352e32a4239960fab1c"
+    ],
+    [
+      "family",
+      "families/creatures.folk.json",
+      "f4485cf37334f0033bbad18bc576427624b6ee3fe29f72c7de58647d916793e7"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/entity/zombie_villager/profession/mason.json",
+      "df74d7ea9061fa75a924ea3683d9ccc8198f0a65361ddd1f08dee6c10b5e4780"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/entity/zombie_villager/profession/mason.json",
+      "52b17859c42931a19dfd26f66fc188b26acdefe7d4beea3c6170c7ffc9840d12"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/entity/zombie_villager/profession/mason.json",
+      "7058313a0184d69abf7209718f1008579a36cc77fed47c1df9a7c478499b64cf"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/entity/zombie_villager/profession/mason.json",
+      "d393cba0e81cd830e1ac32148b4c05f1ab6ef0be307a34f27d29cfecd46d3fd8"
+    ]
+  ],
+  "saved": "2026-12-24T01:12:02",
+  "sha256": "cb0322812f76cdf326234fab49048f77d792cd22eb875a0bbe2630a74bd0c65f",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/zombie_villager/profession/mason",
+  "tint": false,
+  "wrap": false
+}

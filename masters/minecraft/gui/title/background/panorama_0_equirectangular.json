@@ -1,0 +1,19 @@
+{
+  "alpha": false,
+  "anchors": [
+    "minecraft:block/stone",
+    "minecraft:block/oak_planks"
+  ],
+  "calibrate": 0.0,
+  "kind": "panorama-source",
+  "layout": "none",
+  "resource": "minecraft:gui/title/background/panorama_0_equirectangular",
+  "saved": "2026-12-23T08:16:37",
+  "sha256": "9fad7acea6fd3d2ee0d767c859d38c4f7dc2a5b1b48df12e21ca3b441969b5e5",
+  "size": [
+    1413,
+    1024
+  ],
+  "tint": false,
+  "wrap": false
+}

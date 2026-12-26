@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 5,
+  "cell_sha256": "41a88b5fb59f118f7f53fcddcc196300fddf6aa272155f385ede67a6a1d70b83",
+  "checks": {
+    "dark_intrusion": 0.0004,
+    "grid": 1.1,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    703,
+    1343,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "a3202ca84ea161d9cfdd70aa1aaad20a3f3222be7c1c4d332ec1f771a371b139",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/beetroot_soup from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/beetroot_soup",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "9a270cd8014f5a319704b31967e85b4b088665224749a5d197aee0a8badcde0f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/beetroot_soup",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "family",
+      "families/items.food.json",
+      "0957e04d17d4178bfb5041bd29febb30aad78e93d330e9b8f674bd4de7f81724"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/beetroot_soup.json",
+      "040b06347ceec673d79008784377e32d3170c1a45d7106e36a61cb8cab24b873"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/beetroot_soup.json",
+      "93a032c19c6126e60e42e3dff6e4dafe02b4c5f8832f31a06df96f0b490864c9"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/beetroot_soup.json",
+      "f1bcd7d8ae81caa9ae202c9cab56373cef402e532dc586155ffadb110731f180"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/beetroot_soup.json",
+      "4796bf19e6cc3fcc4832b18916ea5a08a64631031a00998f11c9e6088f07efa4"
+    ]
+  ],
+  "saved": "2026-12-24T06:49:59",
+  "sha256": "3e650c57912e54d6aeec841bdb3b20e5942a185033a8ab1f842246677e0ec51f",
+  "sheet": "minecraft-item-items.food-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/beetroot_soup",
+  "tint": false,
+  "wrap": false
+}

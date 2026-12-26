@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 4,
+  "cell_sha256": "164c6c13b917785f153e3a16353f4edf6677924b13f5712b704c7deef15f2f0a",
+  "checks": {
+    "dark_intrusion": 0.0026,
+    "grid": 1.29,
+    "magenta": 0.0
+  },
+  "crop": [
+    21,
+    703,
+    661,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "9c677f5adaa1bdcdd6556ad2df1f5014d6253ed686e687fbb84e6c3ee3f94489",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/armor_stand from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/armor_stand",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "4ed4c4dcba05a9de0500a4407114055be521453543760f224d471e60fbb6778d",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/armor_stand",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/armor_stand.json",
+      "cf4a6ed464bb032ea5541b8ca81268e4df302e983eb5f33cf7426e77b3c9a94e"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/armor_stand.json",
+      "3147ec640b90c5bbbcd180b364329ecce2257b054f1e5402de9339f221072c32"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/armor_stand.json",
+      "358ed68c8d388fa12a118aefe2f34d5ac6969bcf75cc882e878732b72dd17a47"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/armor_stand.json",
+      "35d704440ceca68d36411143fd01482a396e2745ff3609c7f1059efe29e0929d"
+    ]
+  ],
+  "saved": "2026-12-24T06:50:21",
+  "sha256": "cae89868bdca058f31bbb7283c8fd2ee6a7b724ad4f0fd843a371155399d13e9",
+  "sheet": "minecraft-item-items.goods-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/armor_stand",
+  "tint": false,
+  "wrap": false
+}

@@ -1,0 +1,91 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "2a12579de88f5f8e6951fb88d6df5112fdf565b9b56bbd2619b4ed50d351705c",
+  "checks": {
+    "dark_intrusion": 0.002,
+    "grid": 1.62,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "e151da237e55ef8448a445fe972162defd2169aeda27767bb63bc9269e41d9e4",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/birch_sign from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/birch_sign",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "79ba27a1475c424a351f19583c8a1597d59f4cebafd454331a0c9a895fe69925",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/birch_sign",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "family",
+      "families/items.goods.json",
+      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/birch_sign.json",
+      "8b3be5b5b708b5f72dc8308091e1605996ae6f09d68e8dfe3e9de2c59bc9d715"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/birch_sign.json",
+      "1103d85fab3ae5d3310b67717083c32358c75dbd166a41e5ab1bb455a20e98e6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/birch_sign.json",
+      "4c5f609f73d00d6bb04266ca61b5b64b90fabe6bceeb98d8cb996398287b680a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/birch_sign.json",
+      "1155ea615d9a0365740be7753685df224c1dfd00c37706288a9519476591a1d8"
+    ]
+  ],
+  "saved": "2026-12-24T03:37:14",
+  "sha256": "c6394632ba5d638077dc4b5bdab1ecf7c6186a3a9e2ef10a4e552716bd311272",
+  "sheet": "minecraft-block-items.goods-silhouette-003",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/birch_sign",
+  "tint": false,
+  "wrap": false
+}

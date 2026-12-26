@@ -1,0 +1,96 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "1bfe90b910c9da82d997a7707b4bac84b35cc163c5e26f3337046889eaa4dedc",
+  "checks": {
+    "dark_intrusion": 0.109,
+    "grid": 1.05,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "53a8febc98701aa2bed8eeffa42e4a96af7e9f5a2927f985b462c55fe42a0f9a",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:item/brush from minecraft_1.21.1_client.jar",
+  "object": "minecraft:item/brush",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-item.json",
+  "prompt_sha256": "c36a6e4a1df104a0c19d3ddc1c77762e5e8d82b2a9246562efdc98c11e6a93ba",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:item/brush",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "material",
+      "materials/leather.json",
+      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
+    ],
+    [
+      "family",
+      "families/items.tools.json",
+      "8cf230c1e5f9265dee78f9ff918d6b4d7a562110c4259fe448297c70a5dd6d68"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/item/brush.json",
+      "bdd2a1c6ed547463a88b115dc4ecab0f6526d7b96ebe6443b28c557dae8974b0"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/item/brush.json",
+      "aeca788e5b4789e7bfc8be0d418d85e668634ffa7d30cb18777d657064a5ecf6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/item/brush.json",
+      "dd73173c90ccb66231f1534ccaab9f9a7c5eab3759a9bf2ea7f6b8becbf9e2a7"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/item/brush.json",
+      "22ccd039c6f9fd3c191572c7837f2ed753666b71c50e6654548d1be57036f993"
+    ]
+  ],
+  "saved": "2026-12-24T06:52:47",
+  "sha256": "086f6e3671a52d4b4cca514d8ed7ac49cd2477c1408dafe307c8d641c267cd2f",
+  "sheet": "minecraft-item-items.tools-silhouette-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:item/brush",
+  "tint": false,
+  "wrap": false
+}
