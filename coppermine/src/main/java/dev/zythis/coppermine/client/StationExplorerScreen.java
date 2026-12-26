@@ -159,11 +159,14 @@ final class StationExplorerScreen extends Screen {
             if (fit) home();
         }
         if (ticks - lastUpdate > 60) {
-            if (draft != null) notice("stale");
+            if (draft != null) notice("expired");
             snapshot = null;
             scene = new Scene(List.of(), Stop.UNAVAILABLE);
             waiting = false;
         }
+        // Lag can bunch two refreshes inside the server's ten-tick cooldown. Retry the same read once
+        // before the 60-tick expiry. A late response still matches and an Apply is never retried.
+        if (pending != null && ticks - sent == 20) PacketDistributor.sendToServer(pending);
         if (ticks - sent >= (pending != null ? 60 : refreshing ? 10 : 20)) refresh();
     }
 
@@ -332,11 +335,12 @@ final class StationExplorerScreen extends Screen {
     }
 
     @Override public void setTooltipForNextRenderPass(Tooltip tip, ClientTooltipPositioner position, boolean focused) {
-        // Keep the native delay and keyboard behavior, but leave link details below the face strip readable.
-        for (var face : faces) {
-            if (face != null && tip == face.getTooltip()) {
+        // Keep the native delay and keyboard behavior. Leave all settings and actions on the card readable.
+        for (var child : children()) {
+            if (child instanceof Button button && button.getX() >= cardX && button.getY() >= TOP
+                    && button.getY() < TOP + viewH && tip == button.getTooltip()) {
                 position = (w, h, x, y, tw, th) -> new Vector2i(Math.max(6, cardX - tw - 9),
-                        Math.clamp(face.getY() + (face.getHeight() - th) / 2, 6, Math.max(6, h - th - 6)));
+                        Math.clamp(button.getY() + (button.getHeight() - th) / 2, 6, Math.max(6, h - th - 6)));
                 break;
             }
         }

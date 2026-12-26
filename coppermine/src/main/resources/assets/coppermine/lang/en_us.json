@@ -639,6 +639,7 @@
   "gui.coppermine.explorer.saving": "Applying change\u2026",
   "gui.coppermine.explorer.applied": "Channel saved",
   "gui.coppermine.explorer.stale": "View changed \u00b7 Retry",
+  "gui.coppermine.explorer.expired": "View expired \u00b7 Retry",
   "gui.coppermine.explorer.denied": "Change denied",
   "gui.coppermine.explorer.try_again": "Busy \u00b7 Edit again",
   "gui.coppermine.explorer.unknown": "Unconfirmed \u00b7 Check",

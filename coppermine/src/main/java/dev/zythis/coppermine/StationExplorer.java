@@ -192,10 +192,15 @@ public final class StationExplorer {
 
     private static int bit(Direction side) { return 1 << side.ordinal(); }
 
+    static boolean loaded(ServerLevel level, BlockPos pos) {
+        // A ticket for a chunk still being prepared is insufficient. Never wait for it to become readable.
+        return level.hasChunkAt(pos) && level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+    }
+
     private static Stop access(ServerLevel level, BlockPos pos, Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
         if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos) || !tracked.test(pos))
             return Stop.UNAVAILABLE;
-        if (!level.hasChunkAt(pos)) return Stop.UNLOADED;
+        if (!loaded(level, pos)) return Stop.UNLOADED;
         return permitted.test(pos) ? Stop.COMPLETE : Stop.UNAVAILABLE;
     }
 

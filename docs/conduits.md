@@ -4,6 +4,8 @@ One Coppermine Conduit carries heat, items, fluids, FE, redstone and optional Cr
 
 Create boilers accept water and heat and drive steam engines. This pack has no registered steam fluid. Route water to a boiler and take rotation from its engine. A fluid pipe can only move a fluid exposed by a compatible tank.
 
+At a connected Project Table or Advanced Refinery, open **Station → Item sides → Explore** to [inspect a branch and change one channel](factory/network-explorer.md). Select a machine and its connected face, cycle to an active item or fluid rule and choose **Edit**. Compare **To** or **From** with the proposed color before pressing **Apply**.
+
 ## Reading the four corners
 
 Two miniature Create cogwheels on the free sides of straight runs and planar junctions show item movement. The gears turn in opposite directions and stop between deliveries. A slim brass and teal mount stays fixed in both casing modes. The end socket stays open. Four colored channels run along fixed corners around a hollow, square 4 × 4 shaft. Clear mode keeps a ⅛-pixel copper edge on each corner of the moving glass. Idle channels stay dim. The glow is part of the model and does not light nearby blocks.

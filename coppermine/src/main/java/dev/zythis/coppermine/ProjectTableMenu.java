@@ -165,7 +165,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
         return player.containerMenu == this && player.isAlive() && !player.isSpectator()
                 && table != null && !table.portable() && table.getLevel() == player.serverLevel()
                 && !crafting && showingSides() && getCarried().isEmpty()
-                && player.serverLevel().hasChunkAt(pos()) && ProjectTableEntity.at(player.level(), pos()) == table
+                && StationExplorer.loaded(player.serverLevel(), pos()) && ProjectTableEntity.at(player.level(), pos()) == table
                 && stillValid(player);
     }
     private static Container clientMirror(BlockPos pos) {
