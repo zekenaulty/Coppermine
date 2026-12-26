@@ -3,7 +3,7 @@
 python tools/mcbotty/scenarios/belt_lower_drag.py --alpha runs/qa-client-astra --bravo runs/qa-client-bravo \
     --server runs/qa-server-belts --evidence EVIDENCE_DIR
 
-Use two named survival clients on the same disposable flat server, GUI scale 2. Start in-world with
+Use two named survival clients on the same disposable flat server, GUI scales 2 or 3. Start in-world with
 empty one-page worn starter belts, empty last hotbar slots, no dirt or sand in either player's inventory or
 on the ground, and an empty Project Table at 0 -60 3. Leaves the items in place for inspection.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import ui  # noqa: E402
-from belt_reach import click, holding, origin, press, slot_at, use  # noqa: E402
+from belt_reach import click, holding, named, press, use  # noqa: E402
 from belt_two_players import Run  # noqa: E402
 from project_find_memory import close  # noqa: E402
 
@@ -33,7 +33,6 @@ def lower(s):
     use(s)
     require(s.screen_class().endswith("ProjectTableScreen"), f"{s.name} missed the table")
     require(press(s, "Belt", 30), f"{s.name} needs a worn belt")
-    return origin(s)
 
 
 def inventory(run, s, item):
@@ -86,6 +85,11 @@ def trial(run, row):
                        for v in player["inventory"] if v["slot"] < 9}
                 record["hotbar"] = [bar[i] for i in range(9)]
                 record["selected"] = player["selected_slot"]
+                # With the lower Belt selected, only the hotbar should show this marker
+                # among the result, grid, drawer and player slots through index 72.
+                visible = {i: n for i, n in record["visible"].items() if i <= 72}
+                expected_bar = {64 + i: stack[1] for i, stack in bar.items() if stack and stack[0] == item}
+                require(visible == expected_bar, f"{phase}: menu {visible} differs from hotbar {expected_bar}")
                 visible_bag = sum(v["count"] for v in player["inventory"]
                                   if not v["empty"] and v["id"] == item)
                 require(visible_bag == record["bag"], f"{phase}: stale bag {record}")
@@ -101,10 +105,13 @@ def trial(run, row):
     snapshot("opened", {s: (count, 0, 0) for s, (_, count, _) in tests.items()}, True)
     points = {}
     for s, (item, _, _) in tests.items():
-        left, top = origin(s)
+        # Compact screens omit Reserves. Anchor the lower rows to their own tab.
+        tab = named(s, "Inventory")
+        require(tab and holding(s, item) == [72], "expected the marker in the last hotbar slot")
+        left, top = tab["x"] - 7, tab["y"] - 145
         # Vanilla adds cells on a drag event. Include movement inside the first cell before crossing.
         points[s] = [(left + offset, top + 166) for offset in (15, 17, 34, 52)]
-        click(s, *slot_at(s, holding(s, item)[0]))
+        click(s, left + 160, top + 224)
     snapshot("held", {s: (0, count, 0) for s, (_, count, _) in tests.items()}, True)
     start = time.monotonic()
     times = row["gestures"] = {}
