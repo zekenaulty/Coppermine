@@ -76,7 +76,11 @@ The paint tool's dry run prices each batch before anything is spent.
   refills each cell from the painting's best-matching patch). Left, all small: the lit candles' wick texel (16
   colours), 1-pixel tassel and frame rows on Create's table cloths and casings, the inside cell of Create's
   vertical fluid pipe, a texel of the conduit hallmark, and the hanging mangrove propagule's stem cells
-  (`docs/evidence/504-sheets/audit-test-23.jpg`).
+  (`docs/evidence/504-sheets/audit-test-23.jpg`). With `--entities` it audits mobs and other entities by their
+  rigs: it found the double chest's right latch half painted near black (normal and trapped), now rebuilt from the
+  left half's painting (`art/chest_interior.py`). Its other entity suspects are a few texels each: hat brims, ear
+  and nose tips, a horse's ear, the bell's rim underside, the elder guardian's eye
+  (`docs/evidence/504-sheets/audit-entities-test-23.jpg`).
 
 ## Questions for the owner
 

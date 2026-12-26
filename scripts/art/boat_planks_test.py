@@ -90,6 +90,33 @@ class ChestFloorTest(unittest.TestCase):
         self.assertEqual(chest_interior.rig_name("lootr:chest"), "ChestRenderer.createSingleBodyLayer")
 
 
+class ChestLatchTest(unittest.TestCase):
+    def test_a_black_latch_half_takes_the_other_halfs_metal(self):
+        cells = [("/lock", 2, (0, 1, 1, 5)), ("/lock", 3, (1, 1, 2, 5)), ("/lock", 5, (3, 1, 4, 5))]
+        rigs = {chest_interior.RIGS["left"]: rig(cells, (64, 64)), chest_interior.RIGS["right"]: rig(cells, (64, 64))}
+        game = np.full((64, 64, 4), (150, 110, 60, 255), np.uint8)
+        game[1:5, 0:4, :3] = 160  # a grey latch
+        wood = np.full((256, 256, 4), (150, 110, 60, 255), np.uint8)
+        left, right = wood.copy(), wood.copy()
+        left[4:20, 0:16, :3] = (150, 165, 180)  # the left half's latch: blue-grey metal
+        right[4:20, 0:16, :3] = 5  # the right half's: near black
+
+        class Sources:
+            index = ["assets/minecraft/textures/entity/chest/normal_left.png",
+                     "assets/minecraft/textures/entity/chest/normal_right.png"]
+
+            def image(self, resource):
+                return Image.fromarray(game, "RGBA")
+        edition = {"minecraft:entity/chest/normal_left": Image.fromarray(left, "RGBA"),
+                   "minecraft:entity/chest/normal_right": Image.fromarray(right, "RGBA")}.get
+        made = chest_interior.latches(Sources(), edition, rigs)
+        self.assertEqual(sorted(made), ["minecraft:entity/chest/normal_right"])
+        latch = np.asarray(made["minecraft:entity/chest/normal_right"]).astype(int)[4:20][:, [*range(8), *range(12, 16)], :3]
+        self.assertGreater(latch[..., 2].mean(), latch[..., 0].mean() + 10)  # the left's blue-grey hue
+        self.assertGreater(latch.mean(), 120)  # at the game's brightness, not black (the cells the rig draws)
+        self.assertTrue((np.asarray(made["minecraft:entity/chest/normal_right"])[40:] == right[40:]).all())
+
+
 class MaterialEntitiesTest(unittest.TestCase):
     def setUp(self):
         game = np.zeros((64, 64, 4), np.uint8)

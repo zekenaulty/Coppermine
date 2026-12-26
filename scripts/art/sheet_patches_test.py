@@ -39,6 +39,18 @@ class SheetPatchesTest(unittest.TestCase):
         self.assertEqual((y, x), (40, 20))
         self.assertLess(score, 1)
 
+    def test_halves_keep_a_patch_from_straddling_two_materials(self):
+        paint = np.zeros((32, 32, 4))
+        paint[..., 3] = 255
+        paint[..., :3] = (150, 110, 60)  # wood, with a strip of blue-grey metal 13 pixels wide
+        paint[:, 3:16, :3] = (150, 165, 180)
+        cell = np.zeros((4, 1, 4))
+        cell[..., :3], cell[..., 3] = 160, 255  # a grey latch column, one texel wide
+        _, _, x = sheets.best_patch(paint, cell, 4)
+        self.assertIn(x, (2, 13))  # by the texel alone: three pixels of metal and one of wood average nearer grey
+        _, _, x = sheets.best_patch(paint, cell, 4, halves=True)
+        self.assertTrue(3 <= x <= 12)  # with halves: all metal
+
     def test_mend_fills_each_cell_cut_and_coloured_as_the_game(self):
         game = np.zeros((16, 16, 4), np.uint8)
         game[0:4, 0:4] = (240, 230, 200, 255)  # a pale shell cell

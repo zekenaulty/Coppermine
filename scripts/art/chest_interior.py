@@ -88,3 +88,59 @@ def floors(sources, edition, rigs):
         if needs_floor(game, painted, rig):
             made[resource] = floor(game, painted, rig)
     return made
+
+
+# The double chest's latch (Dec 26): each half draws half the latch from its own texture. The painted right half drew
+# its latch cells near black, so every double chest's latch was half black. A half's latch is rebuilt when it is far
+# from the game's (LATCH_MISREAD) while the other half's is close: each of its cells is refilled from the other half's
+# painting (the best-matching patch, art/sheet_patches.py), cut as the game's cell and at its brightness, in the
+# painting's own hue so the two halves match.
+LATCH = "/lock"
+LATCH_MISREAD = (100.0, 40.0)  # the bad half's mean cell score at least this, the good half's at most this
+
+
+def latch_cells(rig):
+    """The latch's face rectangles in RIG's texels."""
+    return sorted({rect for part, _, _, rect in rig["faces"] if part == LATCH})
+
+
+def latch_score(game, painted, cells):
+    """The mean face score (art/face_audit.py) of PAINTED's latch CELLS against GAME's, over the cells the game
+    draws; None when it draws none."""
+    from art import face_audit
+    game = np.asarray(game.convert("RGBA")).astype(float)
+    painted = np.asarray(painted.convert("RGBA")).astype(float)
+    small = face_audit.shrink(painted, painted.shape[1] // game.shape[1])
+    scores = [face_audit.score(small[y0:y1, x0:x1], game[y0:y1, x0:x1]) for x0, y0, x1, y1 in cells]
+    scores = [s for s in scores if s is not None]
+    return float(np.mean(scores)) if scores else None
+
+
+def latches(sources, edition, rigs):
+    """{resource: image} for each double chest half whose painted latch is misread, rebuilt from the other half's."""
+    from art import sheet_patches
+    made = {}
+    found = set(chests(sources))
+    for left in sorted(r for r in found if r.endswith("_left")):
+        right = left[:-len("_left")] + "_right"
+        if right not in found:
+            continue
+        halves = {}
+        for resource in (left, right):
+            painted, rig = edition(resource), rigs.get(rig_name(resource))
+            if painted is None or rig is None or sources.image(resource).size != tuple(rig["size"]):
+                break
+            game = sources.image(resource)
+            halves[resource] = (game, painted, latch_cells(rig))
+        if len(halves) != 2:
+            continue
+        scores = {r: latch_score(*halves[r]) for r in halves}
+        if None in scores.values():
+            continue
+        bad_at, good_at = LATCH_MISREAD
+        for bad, good in ((left, right), (right, left)):
+            if scores[bad] >= bad_at and scores[good] <= good_at:
+                game, painted, cells = halves[bad]
+                made[bad] = sheet_patches.mend(painted, np.asarray(game.convert("RGBA")), cells, source=halves[good][1],
+                                                 hue=True, halves=True)
+    return made

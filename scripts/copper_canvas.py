@@ -2624,6 +2624,10 @@ def pack(args):
             image.save(out / Sources.entry(resource))
         if floors:
             print(f"{len(floors)} chests had a bright inside floor; rebuilt dark from their own underside")
+        # A double chest half whose painted latch is misread takes the other half's latch.
+        for resource, image in chest_interior.latches(sources, drawn, entity_uv.load()).items():
+            image.save(out / Sources.entry(resource))
+            print(f"rebuilt {resource}'s latch from its other half's painting")
     if not args.only or any(t.endswith("_planks") or "boat" in t for t in args.only):
         # Boats and rafts in the edition's painted planks, chest boats with its painted chest (after the floors).
         for resource, image in boat_planks.boats(sources, drawn, entity_uv.load()).items():

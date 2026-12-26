@@ -1,8 +1,9 @@
 """Block sheets mended from their own painting (#504): turtle eggs, sea pickles and bamboo.
 
 Turtle eggs, one to four, at each crack stage; sea pickles, one to four, dry and in water; bamboo at each leaf
-state. Each of these blocks samples small cells of its texture, which art/sheet_patches.py refills from the
-painting's best-matching patches.
+state; a double chest and a trapped double chest facing the camera. Each of these blocks samples small cells of its
+texture, which art/sheet_patches.py refills from the painting's best-matching patches (the chests' latch halves:
+art/chest_interior.py).
 
     python tools/mcbotty/scenarios/sheets.py --game-dir runs/qa-client-NAME --evidence DIR [--build] [--suffix=-x]
 """
@@ -21,6 +22,7 @@ GROUND = -61
 X0, Z0 = 376, -180
 EYE = 1.62
 SPAN = 12
+CHEST_Z = Z0 + 8
 
 
 def build():
@@ -42,6 +44,10 @@ def build():
         x = X0 + SPAN - 1 + i
         commands.append(f"fill {x} {GROUND + 1} {Z0 + 1} {x} {GROUND + 3} {Z0 + 1} minecraft:bamboo[leaves=none,age={age}]")
         commands.append(f"setblock {x} {GROUND + 4} {Z0 + 1} minecraft:bamboo[leaves={leaves},age={age}]")
+    # double chests, normal and trapped, facing the camera: each half draws half the latch
+    for x, kind in ((X0, "chest"), (X0 + 3, "trapped_chest")):
+        commands += [f"setblock {x} {GROUND + 1} {CHEST_Z} minecraft:{kind}[facing=south,type=right]",
+                     f"setblock {x + 1} {GROUND + 1} {CHEST_Z} minecraft:{kind}[facing=south,type=left]"]
     return commands
 
 
@@ -57,7 +63,8 @@ def shots():
     views = [("row", (X0 + 8.0, GROUND + 4.0, Z0 + 12.0), (X0 + 8.0, GROUND + 1.5, Z0 + 1.0)),
              ("eggs", (eggs[0], GROUND + 2.3, Z0 + 4.6), eggs),
              ("pickles", (pickles[0], GROUND + 2.0, Z0 + 6.2), pickles),
-             ("bamboo", (bamboo[0], GROUND + 2.4, Z0 + 5.5), bamboo)]
+             ("bamboo", (bamboo[0], GROUND + 2.4, Z0 + 5.5), bamboo),
+             ("chests", (X0 + 2.5, GROUND + 1.7, CHEST_Z + 3.4), (X0 + 2.5, GROUND + 1.5, CHEST_Z + 0.5))]
     return [(name, camera + facing(camera, target)) for name, camera, target in views]
 
 

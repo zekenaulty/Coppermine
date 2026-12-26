@@ -3,9 +3,9 @@
 Some block textures are sheets of small cells that a model's cubes sample one by one: a turtle egg's shell pieces, a
 sea pickle's sides and tops, the bamboo stalk's strips and leaf cells. Their paintings drew a scene instead (a pile of
 eggs, a cluster of pickles, a bamboo grove), so each cube showed a slice of a picture. No paint is needed to mend
-them: for each cell a model samples, the painting is searched for the patch whose shrunken copy best matches the
-game's cell (best_patch, over every placement at the painting's own pixel offsets), and that patch, brought to the
-game cell's colour, fills the cell. A cube's face then shows the painting's shell, skin or stalk brushwork, laid out
+them: for each cell a model samples, the painting is searched for the patch that best matches the game's cell
+(best_patch, at every pixel offset, scored at the game's texel size), and that patch, brought to the game cell's
+colour, fills the cell. A cube's face then shows the painting's shell, skin or stalk brushwork, laid out
 as the game's is.
 
 The cells come from the models' explicit face UVs (Sources.uses), largest first; a cell that overlaps one already
@@ -26,6 +26,7 @@ SHEETS = {
     "minecraft:block/bamboo_stalk": "abbe275ddf1fd2ca",
 }
 MATCH = (0.6, 1.6)  # the most a channel's mean is scaled to meet the game cell's
+LUMA = np.array([0.2126, 0.7152, 0.0722])
 SOLID = 250  # a patch must be opaque everywhere the game's cell is (alpha, after shrinking)
 
 
@@ -51,50 +52,66 @@ def cells(uses, width):
     return sorted(found, key=lambda r: (-(r[2] - r[0]) * (r[3] - r[1]), r))
 
 
-def best_patch(paint, cell, k):
-    """(score, y, x): the k-scaled patch of PAINT (an RGBA array, k pixels a texel) whose box-shrunk copy best
-    matches CELL (an RGBA array of game texels), as the mean channel difference over the cell's opaque texels; its
-    top left at (y, x) in the painting's pixels. (inf, 0, 0) when no patch is solid where the cell is."""
-    h, w = cell.shape[:2]
-    opaque = cell[..., 3] > 0
+def best_patch(paint, cell, k, halves=False):
+    """(score, y, x): the patch of PAINT (an RGBA array, k pixels a texel) that best matches CELL (an RGBA array of
+    game texels), its top left at (y, x) in the painting's pixels, at any pixel offset. A patch is scored at the
+    game's texel size (shrunk k times, so painted brushwork inside a texel costs nothing): the mean channel
+    difference over the cell's opaque texels. With HALVES it is scored at half a texel too and the two averaged, so a
+    patch that straddles two flat materials cannot pass for their average (a latch's metal against its wood); left
+    off, a painting's detailed stalk or speckled shell is not marked down for its detail. (inf, 0, 0) when no patch
+    is solid where the cell is."""
+    from numpy.lib.stride_tricks import sliding_window_view
+    h, w = cell.shape[0] * k, cell.shape[1] * k
+    if paint.shape[0] < h or paint.shape[1] < w:
+        return float("inf"), 0, 0
+    blocks = sorted({k, max(k // 2, 1)} if halves else {k}, reverse=True)
+    targets = []
+    for b in blocks:
+        big = np.kron(cell.astype(float), np.ones((k // b, k // b, 1)))
+        targets.append((b, big, big[..., 3] > 0))
+    opaque = np.kron(cell[..., 3] > 0, np.ones((k, k), bool))
     best = (float("inf"), 0, 0)
-    for oy in range(k):
-        for ox in range(k):
-            sub = paint[oy:, ox:]
-            gh, gw = sub.shape[0] // k, sub.shape[1] // k
-            if gh < h or gw < w:
-                continue
-            small = sub[:gh * k, :gw * k].reshape(gh, k, gw, k, 4).mean(axis=(1, 3))
-            for y in range(gh - h + 1):
-                for x in range(gw - w + 1):
-                    window = small[y:y + h, x:x + w]
-                    if (window[..., 3] < SOLID)[opaque].any():
-                        continue
-                    score = float(np.abs(window[..., :3] - cell[..., :3]).mean(axis=-1)[opaque].mean())
-                    if score < best[0]:
-                        best = (score, oy + y * k, ox + x * k)
+    for y in range(paint.shape[0] - h + 1):
+        windows = sliding_window_view(paint[y:y + h], (h, w, 4))[0, :, 0]  # (x, h, w, 4)
+        n = windows.shape[0]
+        total = np.zeros(n)
+        for b, big, mask in targets:
+            small = windows.reshape(n, h // b, b, w // b, b, 4).mean(axis=(2, 4))
+            diff = np.abs(small[..., :3] - big[..., :3]).mean(axis=-1)
+            total += (diff * mask).sum(axis=(1, 2)) / max(int(mask.sum()), 1)
+        scores = total / len(targets)
+        scores[((windows[..., 3] < SOLID) & opaque).any(axis=(1, 2))] = np.inf
+        x = int(np.argmin(scores))
+        if scores[x] < best[0]:
+            best = (float(scores[x]), y, x)
     return best
 
 
-def mend(painting, game, rects):
-    """PAINTING (RGBA, k pixels a game texel) with each of RECTS refilled from its best patch (above), cut to the
-    game cell's alpha and brought to its colour. GAME is the game's texture (RGBA array)."""
-    paint = np.asarray(painting.convert("RGBA")).astype(float)
-    k = paint.shape[1] // game.shape[1]
-    out = paint.copy()
-    written = np.zeros(paint.shape[:2], bool)
+def mend(painting, game, rects, source=None, hue=False, halves=False):
+    """PAINTING (RGBA, k pixels a game texel) with each of RECTS refilled from its best patch (above) in SOURCE (a
+    painting at the same scale: the painting itself by default), cut to the game cell's alpha and brought to its
+    colour: channel by channel, or with HUE kept, its brightness only. GAME is the game's texture (RGBA array);
+    HALVES as for best_patch."""
+    out = np.asarray(painting.convert("RGBA")).astype(float).copy()
+    paint = out if source is None else np.asarray(source.convert("RGBA")).astype(float)
+    k = out.shape[1] // game.shape[1]
+    paint = paint.copy()
+    written = np.zeros(out.shape[:2], bool)
     for x0, y0, x1, y1 in rects:
         cell = game[y0:y1, x0:x1].astype(float)
         opaque = cell[..., 3] > 0
         if not opaque.any():
             continue
-        score, py, px = best_patch(paint, cell, k)
+        score, py, px = best_patch(paint, cell, k, halves)
         if score == float("inf"):
             continue
         patch = paint[py:py + (y1 - y0) * k, px:px + (x1 - x0) * k].copy()
         want = cell[..., :3][opaque].mean(axis=0)
         have = patch[..., :3].reshape(-1, 3).mean(axis=0)
-        patch[..., :3] *= np.clip(want / np.maximum(have, 1.0), *MATCH)
+        if hue:
+            patch[..., :3] *= np.clip((want @ LUMA) / max(float(have @ LUMA), 1.0), *MATCH)
+        else:
+            patch[..., :3] *= np.clip(want / np.maximum(have, 1.0), *MATCH)
         patch[..., 3] = np.kron(opaque, np.ones((k, k))) * 255
         fresh = ~written[y0 * k:y1 * k, x0 * k:x1 * k]
         region = out[y0 * k:y1 * k, x0 * k:x1 * k]

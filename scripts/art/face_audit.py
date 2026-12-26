@@ -7,7 +7,10 @@ than its texture is as a whole is a suspect: a painting that drew a picture wher
 cells (the campfire's log end, turtle eggs, the sea pickle, the bamboo stalk). Plants and other cut-outs that were
 repainted on purpose differ everywhere, so they score high on both and are not suspects.
 
-    python -m art.face_audit --pack PACK.zip --out DIR [--ratio 1.8] [--floor 45]
+    python -m art.face_audit --pack PACK.zip --out DIR [--ratio 1.8] [--floor 45] [--entities]
+
+With --entities, entity textures are audited instead, each by the faces of its rigs (art/entity_uv.py). That found
+the double chest's right latch half painted near black (Dec 26), now rebuilt by art/chest_interior.py.
 
 writes DIR/faces.json (every face: score, texture score, texture, rectangle in game texels) and DIR/suspects.png
 (game and painting side by side, the face outlined), and prints the suspects.
@@ -75,6 +78,43 @@ def faces(sources, pack, namespaces=("minecraft", "create", "coppermine")):
     return sorted(rows, key=lambda row: (-row[0], row[2], row[3]))
 
 
+def entity_faces(sources, pack, rigs):
+    """As faces, for entity textures: each texture's rigs (art/entity_uv.match, by name only) give its faces."""
+    from art import entity_uv
+    rows = []
+    for member in sorted(pack.namelist()):
+        if "/textures/entity/" not in member or not member.endswith(".png"):
+            continue
+        namespace = member.split("/")[1]
+        texture = f"{namespace}:" + member.split("/textures/", 1)[1][:-4]
+        if not sources.has(texture):
+            continue
+        image = sources.image(texture).convert("RGBA")
+        rig_list, _recall, _precision, how = entity_uv.match(texture, image, rigs)
+        if not rig_list or how != "name":
+            continue
+        game = np.asarray(image).astype(float)
+        painted = np.asarray(Image.open(io.BytesIO(pack.read(member))).convert("RGBA")).astype(float)
+        if painted.shape[1] % game.shape[1] or painted.shape[0] != game.shape[0] * (painted.shape[1] // game.shape[1]):
+            continue
+        small = shrink(painted, painted.shape[1] // game.shape[1])
+        whole = score(small, game)
+        seen = set()
+        for rig in rig_list:
+            width, height = rigs[rig]["size"]
+            sx, sy = game.shape[1] / width, game.shape[0] / height
+            for _part, _cube, _face, (x0, y0, x1, y1) in rigs[rig]["faces"]:
+                rect = (round(min(x0, x1) * sx), round(min(y0, y1) * sy), round(max(x0, x1) * sx), round(max(y0, y1) * sy))
+                if rect in seen or rect[2] <= rect[0] or rect[3] <= rect[1]:
+                    continue
+                seen.add(rect)
+                region = game[rect[1]:rect[3], rect[0]:rect[2]]
+                face = score(small[rect[1]:rect[3], rect[0]:rect[2]], region)
+                if face is not None and whole is not None and (region[..., 3] > 0).sum() >= 4:
+                    rows.append((round(face, 1), round(whole, 1), texture, rect))
+    return sorted(rows, key=lambda row: (-row[0], row[2], row[3]))
+
+
 def suspects(rows, ratio=RATIO, floor=FLOOR):
     """Each texture's worst face, where that face is at least FLOOR from the game and RATIO times its texture."""
     found, seen = [], set()
@@ -120,12 +160,17 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--ratio", type=float, default=RATIO)
     parser.add_argument("--floor", type=float, default=FLOOR)
+    parser.add_argument("--entities", action="store_true", help="audit entity textures by their rigs instead")
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     sources = copper_canvas.Sources()
     with zipfile.ZipFile(args.pack) as pack:
-        rows = faces(sources, pack)
+        if args.entities:
+            from art import entity_uv
+            rows = entity_faces(sources, pack, entity_uv.load())
+        else:
+            rows = faces(sources, pack)
         (out / "faces.json").write_text(json.dumps(rows), encoding="utf-8")
         found = suspects(rows, args.ratio, args.floor)
         sheet(sources, pack, found, out / "suspects.png")
