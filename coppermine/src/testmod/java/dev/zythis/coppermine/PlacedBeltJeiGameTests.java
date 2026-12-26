@@ -7,9 +7,11 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -48,6 +50,88 @@ public final class PlacedBeltJeiGameTests {
             var paid=table.removeItem(i,64);
             if(!paid.isEmpty())h.assertTrue(player.getInventory().add(paid)&&paid.isEmpty(),"paid JEI ingredients did not fit in the fixture backpack");
         }
+    }
+
+    private static ProjectTableGameTests.Bench fullBench(GameTestHelper h){
+        var b=new ProjectTableGameTests.Bench(h);
+        for(int i=0;i<36;i++)b.p.getInventory().setItem(i,new ItemStack(Items.DIRT,64));
+        for(int i=0;i<9;i++)b.item(i,Items.GOLD_INGOT,1);
+        CountedDrawerMenuGameTests.add(h,b.table,0,new ItemStack(Items.OAK_PLANKS),200);
+        CountedDrawerMenuGameTests.add(h,b.table,1,new ItemStack(Items.COBBLESTONE),300);
+        CountedDrawerMenuGameTests.add(h,b.table,2,new ItemStack(Items.IRON_INGOT),100);
+        CountedDrawerMenuGameTests.add(h,b.table,3,new ItemStack(Items.REDSTONE),100);
+        for(int i=4;i<27;i++)
+            CountedDrawerMenuGameTests.add(h,b.table,i,ProjectTableGameTests.marked(Items.FLINT,"Group "+i,1),1);
+        return b;
+    }
+    private static List<TransferOperation> piston(){
+        int[] groups={0,0,0,1,2,1,1,3,1};
+        return java.util.stream.IntStream.range(0,9)
+                .mapToObj(i->new TransferOperation(ProjectTableMenu.drawerMenuSlot(groups[i]),i+1)).toList();
+    }
+    private static void noDrops(ProjectTableGameTests.Bench b){
+        b.h.assertTrue(b.h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(b.at).inflate(3)).isEmpty(),
+                "JEI dropped an item beside the bench");
+    }
+
+    @GameTest(template="test_room",timeoutTicks=120)
+    public static void fullJeiPistonRefusesBothClicksUntilAllDisplacedItemsFit(GameTestHelper h){
+        var b=fullBench(h);var p=b.p;var m=b.open(p);var other=b.open(b.viewer("Observer"));
+        m.setCarried(ProjectTableGameTests.marked(Items.DIAMOND,"Cursor",3));
+        for(boolean maximum:new boolean[]{false,true}){
+            p.getAbilities().instabuild=maximum;
+            h.assertTrue(!transfer(p,m,piston(),maximum),"full + or Shift+ accepted an unsafe grid change");
+            b.sync(other);
+            for(int i=0;i<9;i++)b.slot(i,new ItemStack(Items.GOLD_INGOT));
+            h.assertTrue(other.drawerTotal(0)==200&&other.drawerTotal(1)==300&&other.drawerTotal(2)==100
+                    &&other.drawerTotal(3)==100&&p.getInventory().countItem(Items.DIRT)==36*64
+                    &&ItemStack.matches(m.getCarried(),ProjectTableGameTests.marked(Items.DIAMOND,"Cursor",3)),
+                    "refused JEI transfer changed the second viewer's stock, bag or cursor");
+            noDrops(b);
+        }
+        p.getAbilities().instabuild=false;
+        // The final fallback can put eight of nine away. Reject the entire change, then retry with room for nine.
+        p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.GOLD_INGOT,56));
+        h.assertTrue(!transfer(p,m,piston(),false)&&p.getOffhandItem().getCount()==56&&m.drawerTotal(1)==300,
+                "partial offhand merge escaped rollback");
+        for(int i=0;i<9;i++)b.slot(i,new ItemStack(Items.GOLD_INGOT));
+        p.setItemSlot(EquipmentSlot.OFFHAND,new ItemStack(Items.GOLD_INGOT,55));
+        h.assertTrue(transfer(p,m,piston(),false)&&p.getOffhandItem().getCount()==64&&m.drawerTotal(1)==296,
+                "JEI refused a complete vanilla offhand merge");
+        b.slot(4,new ItemStack(Items.IRON_INGOT));noDrops(b);h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=120)
+    public static void fullJeiInventoryCanUseRoomFreedByPayment(GameTestHelper h){
+        var b=fullBench(h);var m=b.open(b.p);
+        // Shift+ spends 64 redstone, making this counted address available to the old grid.
+        b.table.withdrawDrawer(ProjectTableEntity.GRID+3,36,false);
+        h.assertTrue(transfer(b.p,m,piston(),true)&&m.drawerTotal(0)==8&&m.drawerTotal(1)==44
+                &&m.drawerTotal(2)==36&&m.matchingDrawerCount(new ItemStack(Items.GOLD_INGOT))==9,
+                "JEI failed to reuse a drawer emptied by this same transfer");
+        b.slot(7,new ItemStack(Items.REDSTONE,64));noDrops(b);h.succeed();
+    }
+
+    @GameTest(template="test_room",timeoutTicks=120)
+    public static void fullJeiInventoryRestoresExactBeltAndBagAfterPartialStow(GameTestHelper h){
+        var b=fullBench(h);var p=b.p;var belt=belt(p);
+        var copper=ProjectTableGameTests.marked(Items.COPPER_INGOT,"Off-page source",1);
+        stock(p,belt,53,copper,300);stock(p,belt,52,new ItemStack(Items.GOLD_INGOT),135);
+        for(int i=0;i<52;i++)stock(p,belt,i,ProjectTableGameTests.marked(Items.FLINT,"Belt "+i,1),1);
+        var before=belt.copy();
+        p.getInventory().setItem(9,new ItemStack(Items.DIAMOND,64));
+        b.item(8,Items.EMERALD,1);
+        var m=b.open(p);var far=m.playerInventory().beltSlot(53);
+        var recipe=List.of(new TransferOperation(far.index,1),new TransferOperation(37,2));
+        h.assertTrue(!transfer(p,m,recipe,false)&&BeltContent.worn(p)==belt&&ItemStack.matches(before,belt)
+                &&p.getInventory().getItem(9).getCount()==64,"JEI kept a partial belt deposit or payment");
+        for(int i=0;i<8;i++)b.slot(i,new ItemStack(Items.GOLD_INGOT));
+        b.slot(8,new ItemStack(Items.EMERALD));noDrops(b);
+        p.getInventory().setItem(9,new ItemStack(Items.DIAMOND,1));
+        h.assertTrue(transfer(p,m,recipe,false)&&p.getInventory().getItem(9).is(Items.EMERALD)
+                &&count(p,belt,copper)==299&&count(p,belt,new ItemStack(Items.GOLD_INGOT))==143,
+                "JEI refused a safe swap using both an off-page counted merge and the emptied bag slot");
+        b.slot(0,copper);b.slot(1,new ItemStack(Items.DIAMOND));noDrops(b);h.succeed();
     }
 
     @GameTest(template="test_room",timeoutTicks=80)
