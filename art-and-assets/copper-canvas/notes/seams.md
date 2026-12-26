@@ -147,4 +147,32 @@ McBotty `brick_wall.py --floor` frames, kept locally in `.local/mcbotty/canvas-v
   - In game, all three load with no missing textures and no block edges.
   - The moss and cracks still repeat block to block, since they keep the game's layout. Moving them would break the
     shared edge; a moss layout spread over several blocks would be its own piece of work.
-- **The moiré sweep and the Fusion waterline pilot.**
+- **The Fusion waterline pilot.**
+
+## Moiré sweep (#579, Dec 26)
+
+Lumina asked for a sweep of regular materials, brickwork included, across camera distance and angle with animation
+frozen. The aim was to tell sampling artifacts from repeated artwork by varying the mip filtering. Zeke hadn't seen
+moiré; this was a coverage request.
+
+- **Fixture:** McBotty `moire_sweep.py` builds eight panels at x 300, six blocks wide and sixteen high, with a floor of
+  the same panels: stone bricks, bricks, deepslate tiles, deepslate bricks, nether bricks, mud bricks, polished
+  blackstone bricks and end stone bricks.
+- **Shots:** square on at 4 to 64 blocks, turned 30, 60 and 80 degrees, the floor at a grazing angle, and a dolly
+  back a quarter block at a time.
+- **Rounds:** Test 21 with Varied Surfaces 2 at the game's default mipmap level 4; the same with mipmaps off; and the
+  game's own textures at level 4 as the control.
+- **Score:** per panel, the spread of lightness left after a blur one block wide. A flat wall has almost none, so
+  beats and bands are what survive.
+- **Result:**
+  - At level 4 every panel stays under 1 (of 255) at every distance, the same as the game's own textures. No moiré.
+  - With mipmaps off, beats appear at 32 and 64 blocks: up to 5.6 on end stone bricks, 2 to 3 on the others. There's
+    sparkle along the 80-degree wall and on the grazing floor.
+  - That is sampling, not our artwork. It shows in the pack's frames and goes away with mipmaps.
+- **Not measured:**
+  - the game's own textures with mipmaps off, so how much more a 64x pack aliases than 16x without mipmaps is
+    unknown;
+  - other window sizes or GUI scales;
+  - anisotropic filtering, which the game doesn't offer.
+- **Spectator FOV:** a spectator is always flying, which widens the field of view by a tenth. At FOV 70 the camera
+  sees 77 degrees; the scenario's projection uses that.
