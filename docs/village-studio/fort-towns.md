@@ -29,14 +29,20 @@ The existing automatic village layout has a 78-block reach. Use the larger plot 
 
 ## Reproduce
 
-Use a fresh output folder. The build reads checked-in plans and needs no provider. Only the separate generate command makes a paid request.
+Use the [studio dependencies](../../scripts/underworks/requirements.txt) from the repository root. Replay the reviewed plans in a new folder, then inspect the twelve layouts. The [authoring guide](../content-authoring.md) explains how to try a different `towns` plan offline.
 
 ```powershell
-python scripts/village_towns.py build .local/town3
-python scripts/village_towns_test.py .local/town3
-python scripts/village_towns_gallery.py .local/town3
-.\gradlew.bat --offline --project-cache-dir .local/town-gt-cache -Pcoppermine -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/towns.zip" runGameTestServer
-.\gradlew.bat --offline -Pcoppermine -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/towns.zip" runClient
+$env:COPPERMINE_OFFLINE = '1'
+python scripts/author_content.py replay towns --out .local/town3
+python scripts/village_towns_test.py .local/town3/compiled
+python scripts/village_towns_gallery.py .local/town3/compiled
+```
+
+For an isolated [native review](README.md#native-review) use Java 21 and the prepared Coppermine caches.
+
+```powershell
+.\gradlew.bat --offline --project-cache-dir .local/town-gt-cache -Pcoppermine -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/compiled/towns.zip" runGameTestServer
+.\gradlew.bat --offline -Pcoppermine -PcopperTests -Ptowns -I gradle/village-pilot.gradle "-PvillagePack=.local/town3/compiled/towns.zip" runClient
 ```
 
 Use a fresh flat save named **Copperline Fort Towns II**, enable commands and run `/village_workshop_review display`. Run `/village_workshop_review view 11` for the completed Crown town. Views 0–3 are Highland, 4–7 River and 8–11 Crown. Append `back` for the barracks approach. Allow the island to finish building before moving to another plot.

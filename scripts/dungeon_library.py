@@ -1,4 +1,4 @@
-"""Build, test and publish append-only batches of Underworks rooms."""
+"""Verify and extend the Underworks catalog offline. Publication uses the normal PR workflow."""
 import argparse
 import gzip
 from hashlib import sha256
@@ -7,12 +7,13 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import sys
-from uuid import uuid4
+from tempfile import NamedTemporaryFile
+import zlib
 
-from dungeon_studio import emit, read, unique_keys
+from authoring_io import fingerprint, load, parse
+from dungeon_studio import emit, read
 from underworks.proof import compile_room
-from underworks.provider import generate, write_json
+from underworks.provider import generate, require_paid, write_json
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = Path("coppermine/src/main/resources/data/coppermine")
@@ -20,25 +21,88 @@ LIBRARY = Path("underworks_library/v1")
 MANIFEST = DATA / LIBRARY / "rooms.json"
 PLANS = Path("coppermine/content/underworks")
 STRUCTURES = DATA / "structure" / LIBRARY
-
-
-def load(path):
-    return json.loads(read(path, 1_048_576), object_pairs_hook=unique_keys)
+MIGRATION = Path(__file__).with_name("underworks") / "library_migration.json"
+# Frozen independently of the checkout being checked. The namespace migration (#383)
+# changed NBT bytes but deliberately retained the eight original ordered identities.
+MIGRATION_SHA256 = "f12f9e688836f9ba06f725355e0d516225d80e961b98fee360444dac7f4208d9"
 
 
 def layout(plan):
     return tuple(sorted(tuple(sorted(link.split("-"))) for link in plan["links"]))
 
 
-def prepare(root, batch, keep_repeat_layouts=False):
-    manifest = root / MANIFEST
-    library = load(manifest) if manifest.is_file() else []
+def base_json(root, ref, path):
+    """Read a local base without checking it out or fetching missing objects."""
+    if not ref or ref.startswith("-") or ":" in ref:
+        raise ValueError("Supply a local Git revision for --base.")
+    result = subprocess.run(["git", "cat-file", "blob", f"{ref}:{path.as_posix()}"],
+                            cwd=root, stdout=subprocess.PIPE, check=True,
+                            env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL=""))
+    return parse(result.stdout.decode("utf-8"), 1_048_576)
+
+
+def validate_library(root, base=None):
+    """Require the frozen prefix even in an archive. A Git base also protects later additions."""
+    migration = load(MIGRATION)
+    if fingerprint(migration) != MIGRATION_SHA256:
+        raise ValueError("Underworks namespace migration evidence changed.")
+    original = migration["rooms"]
+    prefix = [{k: room[k] for k in ("name", "title", "sha256")} for room in original]
+    entries = load(root / MANIFEST, 1_048_576)
+    if not isinstance(entries, list) or entries[:len(prefix)] != prefix:
+        raise ValueError("The original eight Underworks rooms must retain their identities and order.")
+    baseline = base_json(root, base, MANIFEST) if isinstance(base, str) else base
+    if baseline is not None and (not isinstance(baseline, list) or entries[:len(baseline)] != baseline):
+        raise ValueError("The library is append-only. Changing an earlier room can split a saved dungeon cell.")
+
+    seen = set()
+    for i, entry in enumerate(entries):
+        name = entry.get("name") if isinstance(entry, dict) else None
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9_]{2,30}_[0-9a-f]{8}", name) or name in seen:
+            raise ValueError(f"Invalid or duplicate room ID: {name}")
+        seen.add(name)
+        path = PLANS / (name + ".json")
+        plan = load(root / path)
+        if i < len(original):
+            if fingerprint(plan) != original[i]["blueprint_sha256"]:
+                raise ValueError(f"Published blueprint changed: {name}")
+        elif isinstance(base, str) and i < len(baseline):
+            if fingerprint(plan) != fingerprint(base_json(root, base, path)):
+                raise ValueError(f"Published blueprint changed since {base}: {name}")
+
+        template, _, _ = compile_room(plan)
+        expected = template.encode()
+        with gzip.open(root / STRUCTURES / (name + ".nbt"), "rb") as stream:
+            actual = stream.read(len(expected) + 1)
+        if actual != expected:
+            raise ValueError(f"Room and source blueprint differ: {name}")
+        digest = sha256(actual).hexdigest()
+        if i < len(original) and digest != original[i]["payload_sha256"]:
+            raise ValueError(f"Room differs from its migrated payload: {name}")
+        identity = original[i]["sha256"] if i < len(original) else digest
+        if entry != dict(name=plan["slug"] + "_" + identity[:8], title=plan["title"], sha256=identity):
+            raise ValueError(f"Room identity, title or digest differs: {name}")
+
+    if {path.stem for path in (root / PLANS).glob("*.json")} != seen:
+        raise ValueError("Blueprint files and library entries differ.")
+    if {path.stem for path in (root / STRUCTURES).glob("*.nbt")} != seen:
+        raise ValueError("Structure files and library entries differ.")
+    print(f"Verified {len(entries)} reproducible structures and manifest entries.", flush=True)
+    return entries
+
+
+def prepare(root, batch, keep_repeat_layouts=False, *, base=None):
+    """Preflight the shipped catalog and the entire batch before creating any output."""
+    paths = sorted(batch.glob("*/blueprint.json"))
+    if not paths:
+        raise ValueError("Supply a batch with at least one draft folder containing blueprint.json.")
+    library = validate_library(root, base)
     names = {entry["name"] for entry in library}
     slugs = {name.rsplit("_", 1)[0] for name in names}
     titles = {entry["title"].casefold() for entry in library}
     layouts = {layout(load(root / PLANS / (name + ".json"))) for name in names}
     additions = []
-    for path in sorted(batch.glob("*/blueprint.json")):
+    for path in paths:
         plan = load(path)
         template, _, _ = compile_room(plan)
         raw = template.encode()
@@ -60,119 +124,66 @@ def prepare(root, batch, keep_repeat_layouts=False):
         layouts.add(shape)
     if not additions:
         return []
-    for folder in (PLANS, STRUCTURES, MANIFEST.parent):
-        (root / folder).mkdir(parents=True, exist_ok=True)
-    new_paths = [root / folder / (entry["name"] + ext)
-                 for entry, _, _ in additions for folder, ext in ((PLANS, ".json"), (STRUCTURES, ".nbt"))]
-    if any(path.exists() for path in new_paths):
-        raise ValueError("A candidate's destination exists outside the library manifest.")
-    for entry, plan, raw in additions:
-        name = entry["name"]
-        write_json(root / PLANS / (name + ".json"), plan)
-        (root / STRUCTURES / (name + ".nbt")).write_bytes(gzip.compress(raw, mtime=0))
-        library.append(entry)
-    write_json(manifest, library)
+
+    # Never overwrite existing plans or structures. Install the catalog last and
+    # undo only files created here if writing the batch fails.
+    manifest = root / MANIFEST
+    created = []
+    try:
+        for entry, plan, raw in additions:
+            name = entry["name"]
+            with (root / PLANS / (name + ".json")).open("x", encoding="utf-8") as stream:
+                created.append(Path(stream.name))
+                json.dump(plan, stream, indent=2)
+                stream.write("\n")
+            with (root / STRUCTURES / (name + ".nbt")).open("xb") as stream:
+                created.append(Path(stream.name))
+                stream.write(gzip.compress(raw, mtime=0))
+            library.append(entry)
+        with NamedTemporaryFile(dir=manifest.parent, delete=False) as stream:
+            pending = Path(stream.name)
+            created.append(pending)
+        write_json(pending, library)
+        pending.replace(manifest)
+    except BaseException:
+        for path in created:
+            path.unlink(missing_ok=True)
+        raise
     print(f"Added {len(additions)} rooms to the library ({len(library)} total).", flush=True)
     return [entry["name"] for entry, _, _ in additions]
 
 
-def validate_library(root, base=None):
-    entries = load(root / MANIFEST)
-    if base is not None and entries[:len(base)] != base:
-        raise ValueError("The shipped library is append-only. Changing an earlier room can split a saved dungeon cell.")
-    seen = set()
-    for entry in entries:
-        name = entry["name"]
-        if not re.fullmatch(r"[a-z][a-z0-9_]{2,30}_[0-9a-f]{8}", name) or name in seen:
-            raise ValueError(f"Invalid or duplicate room ID: {name}")
-        seen.add(name)
-        plan = load(root / PLANS / (name + ".json"))
-        template, _, _ = compile_room(plan)
-        expected = template.encode()
-        actual = gzip.decompress((root / STRUCTURES / (name + ".nbt")).read_bytes())
-        digest = sha256(actual).hexdigest()
-        if actual != expected or entry != dict(name=plan["slug"] + "_" + digest[:8], title=plan["title"], sha256=digest):
-            raise ValueError(f"Room and source blueprint differ: {name}")
-    if {path.stem for path in (root / PLANS).glob("*.json")} != seen:
-        raise ValueError("Blueprint files and library entries differ.")
-    if {path.stem for path in (root / STRUCTURES).glob("*.nbt")} != seen:
-        raise ValueError("Structure files and library entries differ.")
-    print(f"Verified {len(entries)} reproducible structures and manifest entries.", flush=True)
-
-
-def run(root, *command, capture=False, check=True):
-    result = subprocess.run(command, cwd=root, check=check, text=True, encoding="utf-8",
-                            stdout=subprocess.PIPE if capture else None)
-    return result.stdout.strip() if capture else result.returncode
-
-
 def test_native(root, names, log):
-    wrapper = root / ("gradlew.bat" if os.name == "nt" else "gradlew")
+    """Run focused trials only when requested, keeping evidence outside the catalog."""
+    entries = validate_library(root)
+    if not names or set(names) - {entry["name"] for entry in entries} or len(set(names)) != len(names):
+        raise ValueError("Select distinct names from the verified library.")
+    wrapper = [str(root / "gradlew.bat")] if os.name == "nt" else ["bash", "gradlew"]
+    selection = log.with_name(log.name + ".rooms")
+    if log.exists() or selection.exists():
+        raise ValueError("Choose a new trial log path.")
     log.parent.mkdir(parents=True, exist_ok=True)
-    selection = log.with_suffix(".txt")
-    selection.write_text("\n".join(names) + "\n", encoding="utf-8")
+    with selection.open("x", encoding="utf-8") as stream:
+        stream.write("\n".join(names) + "\n")
     print(f"Running native trials. Follow {log}", flush=True)
-    with log.open("w", encoding="utf-8") as stream:
-        subprocess.run([str(wrapper), "--console=plain", "-Pcoppermine", "-PcopperTests", "-I", "gradle/dungeon-studio.gradle",
-                        f"-PstudioLibrary={selection}", "runGameTestServer"],
+    with log.open("x", encoding="utf-8") as stream:
+        subprocess.run([*wrapper, "--offline", "-x", "downloadAssets", "--console=plain", "-Pcoppermine", "-PcopperTests",
+                        "-I", "gradle/dungeon-studio.gradle", f"-PstudioLibrary={selection.resolve()}",
+                        "runGameTestServer"], env=dict(os.environ, COPPERMINE_OFFLINE="1"),
                        cwd=root, stdout=stream, stderr=subprocess.STDOUT, check=True)
     result = log.read_text(encoding="utf-8", errors="replace")
-    for name in names:
-        if "STUDIO_LIBRARY_PASS " + name not in result:
-            raise ValueError(f"Missing native encounter evidence for {name} in {log}")
+    found = re.findall(r"\bSTUDIO_LIBRARY_PASS ([a-z0-9_]+)\s*$", result, re.MULTILINE)
+    if sorted(found) != sorted(names):
+        raise ValueError(f"Expected exactly one native encounter result for each selected room in {log}")
+    if re.findall(r"All (\d+) required tests passed", result) != [str(len(names))]:
+        raise ValueError(f"Expected {len(names)} required tests to pass in {log}")
     print(f"Native encounter trials passed. Log at {log}", flush=True)
 
 
-def preflight(remote):
-    slug = run(REPO, "gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner", capture=True)
-    push = run(REPO, "git", "remote", "get-url", "--push", remote, capture=True)
-    if not re.fullmatch(r"https://github\.com/" + re.escape(slug) + r"(?:\.git)?", push, re.IGNORECASE):
-        raise ValueError(f"Expected {remote} to push to https://github.com/{slug}.git")
-    run(REPO, "gh", "auth", "status", "--hostname", "github.com", capture=True)
-    return slug
-
-
-def publish(batch, remote, keep_repeat_layouts, slug):
-    run(REPO, "git", "fetch", remote, "main")
-    base = run(REPO, "git", "rev-parse", "FETCH_HEAD", capture=True)
-    suffix = uuid4().hex[:10]
-    branch = "codex/underworks-batch-" + suffix
-    root = REPO / ".local" / ("underworks-batch-" + suffix)
-    run(REPO, "git", "worktree", "add", "-b", branch, str(root), base)
-    old_path = root / MANIFEST
-    old = load(old_path) if old_path.exists() else []
-    names = prepare(root, batch, keep_repeat_layouts)
-    if not names:
-        print(f"No new rooms to publish. Checkout at {root}")
-        return
-    validate_library(root, old)
-    # Let Gradle verify every pinned cache entry. Share bytes by copying the existing cache.
-    from shutil import copytree
-    cache = REPO / ".local" / "mod-cache" / "coppermine"
-    if cache.is_dir():
-        copytree(cache, root / ".local" / "mod-cache" / "coppermine")
-    test_native(root, names, root / ".local" / "native-trials.log")
-    run(root, "git", "add", "--", str(MANIFEST), str(PLANS), str(STRUCTURES))
-    run(root, "git", "diff", "--cached", "--check")
-    title = f"Add {len(names)} Underworks library rooms"
-    run(root, "git", "commit", "-m", title)
-    head = run(root, "git", "rev-parse", "HEAD", capture=True)
-    run(root, "git", "push", "-u", remote, branch)
-    pr = run(root, "gh", "pr", "create", "--repo", slug, "--base", "main", "--head", branch,
-             "--title", title, "--body", "Adds compiled Underworks rooms and their source blueprints. "
-             "Offline compilation and the focused native encounter tests passed.", capture=True)
-    print(pr, flush=True)
-    # Keep the PR open if the target moves while tests are running or repository rules block it.
-    run(root, "git", "fetch", remote, "main")
-    if run(root, "git", "rev-parse", "FETCH_HEAD", capture=True) != base:
-        raise ValueError(f"Main advanced during testing. Update and retest {pr} before merging.")
-    run(root, "gh", "pr", "merge", pr, "--repo", slug, "--merge", "--match-head-commit", head)
-    run(root, "git", "fetch", remote, "main")
-    run(root, "git", "merge-base", "--is-ancestor", head, "FETCH_HEAD")
-    print(f"Merged and verified {pr}")
-
-
-def generate_batch(briefs, count, out):
+def generate_batch(briefs, count, out, *, allow_paid=False):
+    require_paid(allow_paid)
+    if not 1 <= count <= 500:
+        raise ValueError("Request 1–500 drafts per run. Each draft uses one Terra call.")
     brief_paths = sorted(briefs.glob("*.txt")) if briefs.is_dir() else [briefs]
     if not brief_paths:
         raise ValueError("Supply a brief or a directory of .txt briefs.")
@@ -186,7 +197,7 @@ def generate_batch(briefs, count, out):
         folder = out / f"{index + 1:04}"
         brief = prompts[index % len(prompts)] + f"\nDraft {index + 1} of {count}. Give it a distinctive layout and cast."
         try:
-            plan, compiled = generate(brief, "terra", 0, folder, compile_room)
+            plan, compiled = generate(brief, "terra", 0, folder, compile_room, allow_paid=allow_paid)
         except ValueError as error:
             if not (folder / "proposal-1.json").is_file():
                 raise
@@ -196,40 +207,34 @@ def generate_batch(briefs, count, out):
         print(f"{index + 1}/{count}: {plan['title']}", flush=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check", help="Verify the checked-in manifest against its plan and NBT files")
-    build = commands.add_parser("admit", help="Compile a batch into this checkout without any Git operation")
-    upload = commands.add_parser("publish", help="Take an existing batch through native trials, a PR and merge")
-    new = commands.add_parser("generate", help="Make one Terra API request per requested draft")
-    for command in (build, upload):
-        command.add_argument("batch", type=Path)
-    for command in (build, upload, new):
-        command.add_argument("--keep-repeat-layouts", action="store_true", help="Allow repeated floor plans")
+    check = commands.add_parser("check", help="Verify blueprints, payloads and append-only identities")
+    build = commands.add_parser("admit", help="Compile a reviewed batch into this checkout")
+    for command in (check, build):
+        command.add_argument("--base", help="Also protect the prefix published in this local Git revision")
+    build.add_argument("batch", type=Path)
+    build.add_argument("--keep-repeat-layouts", action="store_true", help="Allow repeated floor plans")
+    trial = commands.add_parser("trial", help="Run focused native tests for named library entries only")
+    trial.add_argument("names", nargs="+")
+    trial.add_argument("--log", type=Path, required=True)
+    new = commands.add_parser("generate", allow_abbrev=False, help="Request paid Terra drafts without admitting them")
+    new.add_argument("--allow-paid", action="store_true", help="Confirm separate approval for one paid request per draft")
     new.add_argument("--brief", type=Path, required=True, help="Text brief or folder of text briefs")
     new.add_argument("--count", type=int, required=True)
     new.add_argument("--out", type=Path, required=True)
-    new.add_argument("--publish", action="store_true", help="Open and merge a PR after native trials pass")
-    for command in (new, upload):
-        command.add_argument("--remote", default="dev-play")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.command == "check":
-            validate_library(REPO)
+            validate_library(REPO, args.base)
         elif args.command == "admit":
-            prepare(REPO, args.batch.resolve(), args.keep_repeat_layouts)
-            validate_library(REPO)
-        elif args.command == "publish":
-            publish(args.batch.resolve(), args.remote, args.keep_repeat_layouts, preflight(args.remote))
+            prepare(REPO, args.batch, args.keep_repeat_layouts, base=args.base)
+        elif args.command == "trial":
+            test_native(REPO, args.names, args.log)
         else:
-            if not 1 <= args.count <= 500:
-                raise ValueError("Request 1–500 drafts per run. Each draft uses one Terra call.")
-            slug = preflight(args.remote) if args.publish else None
-            generate_batch(args.brief, args.count, args.out)
-            if args.publish:
-                publish(args.out.resolve(), args.remote, args.keep_repeat_layouts, slug)
-    except (ValueError, RuntimeError, OSError, subprocess.CalledProcessError) as error:
+            generate_batch(args.brief, args.count, args.out, allow_paid=args.allow_paid)
+    except (ValueError, RuntimeError, OSError, EOFError, zlib.error, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Library stopped: {error}\n")
 
 

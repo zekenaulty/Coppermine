@@ -1,0 +1,320 @@
+{
+  "original": "68d31b803f7d89f21439dd004be78c7447443988",
+  "current": "ec83a2925bee84c26697807c934c461a57c3e3e3",
+  "workshops": {
+    "expedition/v1/fitters_shop.nbt": {
+      "mycraft": "5c8343dc7259f4fbf893ad3e214899a8ed41f8b19f9ca7b5abb9290b820dbad7",
+      "coppermine": "ccc3e6d762ed7ec58785c77f0dd7da8114b62f0665983d40cd69e769d67dd119"
+    },
+    "village/jobs/blast_house.nbt": {
+      "mycraft": "08d03e9d7758e57d5c2c5a87e60852f97435d02f3e8606998240f07f4b62d9c1",
+      "coppermine": "f5215e5cf7a15b355e3e145faf404a70ee3aadd671be4afc7abc8e9b3306b448"
+    },
+    "village/jobs/crushing_house.nbt": {
+      "mycraft": "6ce38812ac024ad235d934d5975dcb4b7eee14f96742321f6c2c21d74ecfdac3",
+      "coppermine": "6320bc6c5805fb3b625def5fed809b8a7dd7f4297137a761aa42f75f68ae527b"
+    },
+    "village/jobs/pressing_house.nbt": {
+      "mycraft": "bdc517fbf5bac5f96940aee7f6557280c0f912dc6541d4f2750a25716e90b285",
+      "coppermine": "4a037e5de0d9f2b50a3ee25596a5c016ad61bfbc573e1d099ea07636538b7157"
+    },
+    "village/jobs/sand_mill.nbt": {
+      "mycraft": "441660155f701faf2652a350e5cd5cfeeaa43166a3783ee00114c7a00b4932e2",
+      "coppermine": "11a79e59eb21f1d99e7d805995fe65a2a9f08278ad745f51b2d34d199ca8bf2e"
+    },
+    "village/jobs/washhouse.nbt": {
+      "mycraft": "dbb6bb941a3bb4e6a6d737f64e54cfb5e403cbce47614ad0c0239a6bee49636c",
+      "coppermine": "fe990343629a49e22f379d4d06626bc151057901601e1bc75003ed41c747e467"
+    },
+    "village/v1/assay_archive.nbt": {
+      "mycraft": "72e2cb1cebd1e6e48dcff1cbd63d75f1cb515b164201ef6b60e24175077b24d9",
+      "coppermine": "72e2cb1cebd1e6e48dcff1cbd63d75f1cb515b164201ef6b60e24175077b24d9"
+    },
+    "village/v1/contraption_bench.nbt": {
+      "mycraft": "250bc0d33a06aafd48fdd613b459115f4e0c67d650c5775a0865c64ea48f4b27",
+      "coppermine": "250bc0d33a06aafd48fdd613b459115f4e0c67d650c5775a0865c64ea48f4b27"
+    },
+    "village/v1/dispatch_post.nbt": {
+      "mycraft": "f1dc737a51b3f3ad31ff309991c3e5bc3346c94150a712464e94b0c1e073ed52",
+      "coppermine": "9d08d119eea47353ed4730e6c4ca40560c735e66c8b116ae3c5540d132437e3d"
+    },
+    "village/v1/dungeon_cache.nbt": {
+      "mycraft": "7e3ec8fb6dad4ee9db9259f1711a38a393436f07fc1649063ad993aa66be541c",
+      "coppermine": "7e3ec8fb6dad4ee9db9259f1711a38a393436f07fc1649063ad993aa66be541c"
+    },
+    "village/v1/dungeon_supply.nbt": {
+      "mycraft": "48ad0f7b839c54a49105d0504012e6b52284dd488454c38db7983e9f99a342ae",
+      "coppermine": "48ad0f7b839c54a49105d0504012e6b52284dd488454c38db7983e9f99a342ae"
+    },
+    "village/v1/freight_yard.nbt": {
+      "mycraft": "888a017d6fcf5739529664b91df5bdf7702b6473b453c44b56375daab9a572d5",
+      "coppermine": "00eda418dc10b250fb0ef0bdd0ca22eb3f435cc00c112594e27a20235cbf681d"
+    },
+    "village/v1/gardener_yard.nbt": {
+      "mycraft": "797960b02611610307697cf4a649fd0a5c3900517a11cd46b8bb83371865fd61",
+      "coppermine": "caaa35b485c5fc1ce4d65ccc487c52adc6bab97b7c217cb273905ba768e56c23"
+    },
+    "village/v1/mixer_shed.nbt": {
+      "mycraft": "73a78c733634351c03e280934184d3a66fe52a1879778a2b552b6578da41fe67",
+      "coppermine": "da47a8549af6a38ba9c9223073a55be3c7307a86105ac43d24f9c6f487f897ab"
+    },
+    "village/v1/ore_crusher.nbt": {
+      "mycraft": "6582f582085954ad2a0abb4f31270633300dc734e040f244f4574c5604b7998f",
+      "coppermine": "74f04b00aae1c74c2803d5ec76eeed30a9caf6b8c555541471130bf6e859636c"
+    },
+    "village/v1/ore_mill.nbt": {
+      "mycraft": "cdee220f1cc2f79d122de257bd558203541a2b5c860532450d243307ae814c6d",
+      "coppermine": "6a9535b7c865602a9565e33995ed0a75e6adda54e7585c1f9f3964fb46a8eb1b"
+    },
+    "village/v1/power_gallery.nbt": {
+      "mycraft": "5ae8dcb93ffa944d800ec05e338dd024d14aeafe8ff2308add0e87bf6cd9dff8",
+      "coppermine": "5ae8dcb93ffa944d800ec05e338dd024d14aeafe8ff2308add0e87bf6cd9dff8"
+    },
+    "village/v1/press_shed.nbt": {
+      "mycraft": "d94ffa33a128b2d5950fcb2f07c1778131631e34018c6e0df031ea7b50b12fc4",
+      "coppermine": "9335ac46f683bbe44f869248cd5dd688596ebe1e17c86d13e974c75ff495b8e6"
+    },
+    "village/v1/quarry_station.nbt": {
+      "mycraft": "8105de590aedb6b0db0b06aa8199483e439d23d359f39f9a404155db119fc265",
+      "coppermine": "98e28b60fe57a9600e79f796b2568e474473adc0889f1460ee2804ee052159ce"
+    },
+    "village/v1/refinery_crew.nbt": {
+      "mycraft": "562c4040376d54f4ce41619fc52c0177f4dafb03f6e22cd06a73104466a2ba5a",
+      "coppermine": "bd4034054c03c1062a0e94100910b17090643f1df571e6a9cb9e526f9e5d7174"
+    },
+    "village/v1/wash_crusher.nbt": {
+      "mycraft": "0aeecc81857c525ef732174ee7a2b67f5a5caf2eb6bf7117d368c9d3e7150f24",
+      "coppermine": "cc76297e9b2bcce0da23afd67855d14de8c54404d0327bfd4acec594670b11fc"
+    },
+    "village/v1/wash_mill.nbt": {
+      "mycraft": "b52f8f18ffcdea5574e6eb55cfdabecd7131fae1519d64ff735fefbc55179800",
+      "coppermine": "0fddef615ff3e4409b23eefa00d44fe8173f074677b2ca8508dcbb10f1dde98e"
+    },
+    "village/v1/watch_store.nbt": {
+      "mycraft": "8bd9ddfa2fa274805a7d418fcdd170a116f0687b859ee3f097efbd47b225bcd1",
+      "coppermine": "8bd9ddfa2fa274805a7d418fcdd170a116f0687b859ee3f097efbd47b225bcd1"
+    },
+    "village/works/dressing_works.nbt": {
+      "mycraft": "4ea6b907b21fee52c9552298a8dd49333a9204d745b471a99f2ba9b20cf8854b",
+      "coppermine": "3cd08984e4f15cc6f72c50cbd6324a6c7f3a3ee59254f3d0a1d8b396674c3741"
+    },
+    "village/works/lumber_mill.nbt": {
+      "mycraft": "2bd5b6ddad86c6c509678b6c98479e794df84869f533ed5cd4cb5ba40029b743",
+      "coppermine": "a62bc7065331dead36b024f0aea8cb836e6bcf1831b73e4dea4b7d76d496b15d"
+    }
+  },
+  "astra": {
+    "assay_archive": {
+      "mycraft": "95058dd123a81a6d2a3504a16880fb2e6c7aeb10394e26354a4dbfd50de27eec",
+      "coppermine": "95058dd123a81a6d2a3504a16880fb2e6c7aeb10394e26354a4dbfd50de27eec",
+      "request_gzip": "7657828a7f3d2216ce2c996a6b8f41225be13c7f141b20f86e62be771af6bc5a"
+    },
+    "barracks": {
+      "mycraft": "e26aa182e3ce138adeef2ee0c29bcbe1f1860fd856af6e965c29b5897dc6c7b6",
+      "coppermine": "b91a5fe3dbd70dc870a0e54674cd997286fe067597350424e609754365a95a5d",
+      "request_gzip": "dba6cff427ce863421f9f5261de4387f97e9d3d9fde27d572dbf8570e538cc50"
+    },
+    "blast_house": {
+      "mycraft": "705fb547e8d8dcfc40891c68282f46e70b5e2d6d0f977059ccd8c9b50377f5cc",
+      "coppermine": "e7e0c3989944b2589a90e5fc679f3a44adbc2681ead7cf6a4833b2daca93e2df",
+      "request_gzip": "feaa375a144110536aad32dd1aa68481cc6b3b13d875f43e38ae42b70d1c2f7d"
+    },
+    "contraption_bench": {
+      "mycraft": "d12f887a32bf965f2157d6f41225cf4af7956958f4cf7615cd030c3e43b8f02c",
+      "coppermine": "d12f887a32bf965f2157d6f41225cf4af7956958f4cf7615cd030c3e43b8f02c",
+      "request_gzip": "777b51ebcafb9b783f853821a75d89cede93e2ce4b373d3cd14e87d8fe93768f"
+    },
+    "cottage": {
+      "mycraft": "5f19798f0f0e2dfd0d1c18f9c0dbde2db338ff963bd44b5d4f7de78d62188744",
+      "coppermine": "5f19798f0f0e2dfd0d1c18f9c0dbde2db338ff963bd44b5d4f7de78d62188744",
+      "request_gzip": "183ac2678e977fe5b677f945d07cff31819909b8570810ce91f267af2f6e9531"
+    },
+    "crown": {
+      "mycraft": "241d85fb30dff7da8a75c3cad76000ec045250821f2ad49fbc7dad31584ea831",
+      "coppermine": "693df73833269cfdb48d14526605ff2bef5fd79b5a65254ba71f99b6c7cf5729",
+      "request_gzip": "b3ced875bac399ff836b22445e5b899ee859cbf9539a78250465b9dd252ecc5f"
+    },
+    "crown_green": {
+      "mycraft": "f88a638e9ca3650ec0e4a1c849f61c668281f5f9a7b4e8e180d29fb65e517be1",
+      "coppermine": "f88a638e9ca3650ec0e4a1c849f61c668281f5f9a7b4e8e180d29fb65e517be1"
+    },
+    "crushing_house": {
+      "mycraft": "3489f8c75a4f9c3d92f1124850d6e989f6e914c1ca1c1280946232ab8b14ac24",
+      "coppermine": "82667c174b7397ff18a13da896bc9e71dd3bd897e9fbb50441a325f21995cf4a",
+      "request_gzip": "5c67e5ece1277c6a1dc490fd9407f6d685f7c8158c3c5014c7bbde74f8a693be"
+    },
+    "dispatch_post": {
+      "mycraft": "83a889d86aeb77748d68d867df6ac1f1e0fbe6f9e843664020b0da8b6940c226",
+      "coppermine": "1e03d1d5c71e0bbd0f512a40ff69288c223e93b50255d05064a48ffb41097bb8",
+      "request_gzip": "628e66ffee8bb08b30a917b3165232e0a19a1a7af0aaeaab8a9fbdd670606f66"
+    },
+    "dressing_works": {
+      "mycraft": "5d5a8a45bb3788e88d0f4b3dd9acaa5ff0554e90e1a27f9510b8d57546764478",
+      "coppermine": "075a98d196900ada781ad7c645352f3ade76373e2646680669c113f9f00fbd8d",
+      "request_gzip": "cb7741d72422aac19b44956061d45c93a5f95a9637fbab2f6c344d64d6da2970"
+    },
+    "dungeon_cache": {
+      "mycraft": "0ca9e429175947795f8b16e2a7a24075389624571b767018dfdf2e8749a087ee",
+      "coppermine": "0ca9e429175947795f8b16e2a7a24075389624571b767018dfdf2e8749a087ee",
+      "request_gzip": "8ba592398c8c1f5a222350b1a66517cd9aa1bd5a43f7036397f6ea518b71de02"
+    },
+    "dungeon_supply": {
+      "mycraft": "ac07dd5c840ca26cd7949c7eba976ebd39a03f027c7bc1916bc36b6352be66d3",
+      "coppermine": "ac07dd5c840ca26cd7949c7eba976ebd39a03f027c7bc1916bc36b6352be66d3",
+      "request_gzip": "797f1f012c84a5df62be21b49b90c1846c00e044a6e8366db3516201b8ef5eb1"
+    },
+    "farm": {
+      "mycraft": "a47d0b6d76bb1cb683a6e181167127460b1215538a3582824654fc94eb70d262",
+      "coppermine": "e979789b8ab720c02067dd343f46f532334ba8a4511035f9921f15e0745e057d",
+      "request_gzip": "b2c1e7f6fa7f18eba787cd6c34352abdbc44433ca062b923dc7870ac8ca4b816"
+    },
+    "fitters_shop": {
+      "mycraft": "b6f71601f48984ab3b060f95bb8b2c9a3abbbd90c2f8bfdeb330efc3936f3eb1",
+      "coppermine": "cb1088589f657c07488153426580cff99642381cd5d9b17e7d679151b0ed36f2",
+      "request_gzip": "9abc2ebd34811a35ee12d42b976ecb609c63b1fa71538ad4ab25cf227102501c"
+    },
+    "freight_yard": {
+      "mycraft": "84757fa9476ddc7a6f11ab0e27ec58c4488836c6bc4424e9125614e202d090d3",
+      "coppermine": "e91418fc84fae670cf866c1c53e917b0538c16fe3aca78f94dc9864993ff44bf",
+      "request_gzip": "d78e1ae97e5e46a79b29a2ae785613a1af59dcc26da1a9994ecffa65a90761ab"
+    },
+    "gardener_yard": {
+      "mycraft": "e2266e23ea743b6d356072904d207724d39c533135fb21b9f50fead603305de5",
+      "coppermine": "2a4de16d411fe0f80c7bced80e247dc505d0dd93ba8b08533091f9945149b209",
+      "request_gzip": "2a5d4aabdfc9d88a2484983214eb137cd87bf6cef9736b1c149890f65b83939d"
+    },
+    "gate": {
+      "mycraft": "eb634183defec830e8260fb7c1cd435cf6762504c9fbc6832ab36dab93ec2a8d",
+      "coppermine": "eb634183defec830e8260fb7c1cd435cf6762504c9fbc6832ab36dab93ec2a8d",
+      "request_gzip": "06975e2e0f712e12bc1ae57385bf32fd700cc20ef1d6d40c92a8f308d6172864"
+    },
+    "highland": {
+      "mycraft": "c070508517e0dd9473b40a484d4029292c1d15a21c3cecebe26a51240567d004",
+      "coppermine": "d3a5291e4be6f28fedfc3c53c1f3fd98263b181eaa7eca443743f2689ef5fce8",
+      "request_gzip": "b52894361e4ba796bd193810e4984db4387c00a61e1fea5a8fa18dac64fd00c9"
+    },
+    "highland_green": {
+      "mycraft": "4ef920844c74f94896773c5d702f6a63b67b0737cfc80fd2a80593f99530a92b",
+      "coppermine": "4ef920844c74f94896773c5d702f6a63b67b0737cfc80fd2a80593f99530a92b"
+    },
+    "inn": {
+      "mycraft": "7e6e43769310eafaf47b0f5dd4601492f00b38a8c7f2b7396749670fdb8a2fda",
+      "coppermine": "7e6e43769310eafaf47b0f5dd4601492f00b38a8c7f2b7396749670fdb8a2fda",
+      "request_gzip": "1e78f5ddf06971f80bdfe00e559162a75fae1446c18287bd0d6d6c2c0f32d46a"
+    },
+    "keep": {
+      "mycraft": "0848d395af21cb6f80feaa793ef03dd07ea685de04d32bb6218e1e89a705e8c3",
+      "coppermine": "0848d395af21cb6f80feaa793ef03dd07ea685de04d32bb6218e1e89a705e8c3",
+      "request_gzip": "8926c01f7bc9f5b74328bf154af9e95fb719a94c4c17c4cce1304b02880455a8"
+    },
+    "lumber_mill": {
+      "mycraft": "d75f527e30fee925845679e146013b464a552619aab935ab5f6eec8ff9606e13",
+      "coppermine": "c772ad299b4219a7c8f8899e8469591e1a07cd3e2c0d9e178fd84c2ec9898ebc",
+      "request_gzip": "4c0971886decf1de55efb65b52ecb11a544f45eb484e28c6087e147105dd8ed3"
+    },
+    "mayor": {
+      "mycraft": "628a994e11f077d4a8d4e46133c3ff70bf13159d24d2f2e92a4d6667638d526f",
+      "coppermine": "628a994e11f077d4a8d4e46133c3ff70bf13159d24d2f2e92a4d6667638d526f",
+      "request_gzip": "93c4b145946ffca19c505ea5aaf3d332d67eee610cc32a2e587bb33078405089"
+    },
+    "mill": {
+      "mycraft": "b510a4a870a0d8efb3b14f19edd0348019393b46dcd9557429480141e3f7a676",
+      "coppermine": "8f55521699021e130c7bbb8fd4ca05c82c6325d125cc05d5b8c21d2b6866db7b",
+      "request_gzip": "8181598b19a1468526d630dfc7d163f8156d5ca3f0e4109bcb4fbc6f437bbbe7"
+    },
+    "mixer_shed": {
+      "mycraft": "baf4f15c404e40cf7803965c05187cd8e757acda8cf54ea5eec552c4c597019f",
+      "coppermine": "db885fed8f2ceaffbd2379ddda57a088d98a91bc1ee8a14d93206bc31e951e2a",
+      "request_gzip": "9c8f91178ca69d1e1bb9368fd6f489ab578d474ab79285059e9dd4ce72193c1f"
+    },
+    "ore_crusher": {
+      "mycraft": "68d073e4a3ab705e454b1175d94398320ea3a217b848055e0bcc3db75db78052",
+      "coppermine": "aa6f6e5954cdabd91c042f25da56934420e134fc8cf6546258b52c96d7fb853a",
+      "request_gzip": "3839a1e2873376e7be00277ce8c7bcf82f9024b6098f349c05632ec0d88a4e47"
+    },
+    "ore_mill": {
+      "mycraft": "d1888b7bdb0da751c1ec034f81a53eeb754c27896b07d9f9c1d2c439dc9c3b68",
+      "coppermine": "450a23a7c62ed48be030acffb9d8df3a71016ef436dcb40431b6b695ae091498",
+      "request_gzip": "b7f654def4ce942685a0743c4da411874bd20db9a74991607b73f1c06e17d304"
+    },
+    "power_gallery": {
+      "mycraft": "2080d02ad8fad0049b4f95ce2c6a3e8818f9fbb944a2637f258d6d60233155df",
+      "coppermine": "2080d02ad8fad0049b4f95ce2c6a3e8818f9fbb944a2637f258d6d60233155df",
+      "request_gzip": "60d24ce74c2ab13048c01594e7311bcf256ccd49642c276b33834ec4804fbbe1"
+    },
+    "press_shed": {
+      "mycraft": "6ef6d634ddd355af2157e3c7ca07b0eac5d92eb6a531acfcb7636c579e9922a1",
+      "coppermine": "26c030583e91be26b89e0616daf3c7cca2048ee6f8dd6d963c05b148a5a43ba6",
+      "request_gzip": "1d2f884332cbe59d0fd63b25d0b03999546d42664572c6698cab24d00b635fcc"
+    },
+    "pressing_house": {
+      "mycraft": "d5e24b28799ce5bb0ae230d147c0f99f3b71e3e684341b65cdf47aa406ba09ea",
+      "coppermine": "42f1ddbea4b9fc7f6112630a419f6dd95bb40a04046bf28cef115a6293e4cac9",
+      "request_gzip": "1ab7a5a37c73c56c0be3a686303c2cbe229d0bd9928508d008f62a8a4e8f4d9d"
+    },
+    "quarry_station": {
+      "mycraft": "06544c914beafc9e31e47d237e3edf35a94bf6eb87ca06cbb8eea555f3bca95a",
+      "coppermine": "7f5951bf0281f93c020c01029fcdcfb584ab3d20527afdb391559c015695d9ba",
+      "request_gzip": "39ed144a7b3b29176251056915907edfd02a712840846aba1400b2a067e549e5"
+    },
+    "refinery_crew": {
+      "mycraft": "f84a4e7c6e19672973209aeef5f2389ee6c9b65d7d4d0ff9a4fac6f1c58b5486",
+      "coppermine": "74a30114208ec94a525687177f0c2314d6a88b7374939360aa6030d45818e7d5",
+      "request_gzip": "40f37974cdb4f402b0de1d81d344a764d87766335119480c7c71a8ca8f13c25d"
+    },
+    "river": {
+      "mycraft": "1cc814e5224443b60000d6f6c992562d4347a2da130c9bfaaf1c5b4777fefa58",
+      "coppermine": "ec5306be968b8a739b532c6bb88673fadc913dd620ed5cb56f127b23b4d6596d",
+      "request_gzip": "80679819acf376e36e01be6a0683c60cf45d5b714f3e31674be537120f922e9a"
+    },
+    "river_green": {
+      "mycraft": "a78d641e2d9adac5ace973f29bd32f4b8dc2b057176410810a6ae09218821bec",
+      "coppermine": "a78d641e2d9adac5ace973f29bd32f4b8dc2b057176410810a6ae09218821bec"
+    },
+    "sand_mill": {
+      "mycraft": "8c99345e9fed18f5ea1b9dfe2bf76e317c377d0abd87b18f4aad8d775e700533",
+      "coppermine": "ac31784153f1d48106a63e9b156d10c1b12d8684dbb17ff2a426866a25c32039",
+      "request_gzip": "f8b58961f81db8a46b5dd297e50c8272b210c5ee961ac27c6c30052565502f02"
+    },
+    "stables": {
+      "mycraft": "394b6c6d612901de1f2d2d1d0616da735b185351fea4719c85ce42a10f13b2e4",
+      "coppermine": "394b6c6d612901de1f2d2d1d0616da735b185351fea4719c85ce42a10f13b2e4",
+      "request_gzip": "38bfc4056cbf106c3b3205e70fa0ab4749f3ceda4928f27a06b5f385eb6bf77f"
+    },
+    "stars": {
+      "mycraft": "d752038e9041b9fed33021ac9b7249b71bab3a1c4d12e0da2123537b3b08719c",
+      "coppermine": "d752038e9041b9fed33021ac9b7249b71bab3a1c4d12e0da2123537b3b08719c",
+      "request_gzip": "a88b34eaa8cab73989e188713eccff9813b07d0db118dc0ccf25ae33a19f819a"
+    },
+    "tower": {
+      "mycraft": "195b844262f0a658d10d8c6adb82e32252e88714a0bdc5fcaae0a01d9501307e",
+      "coppermine": "195b844262f0a658d10d8c6adb82e32252e88714a0bdc5fcaae0a01d9501307e",
+      "request_gzip": "103c75e047b0ce5f280c81a8e95889dde297a8c42f98d6c76165dc4820690f93"
+    },
+    "townhall": {
+      "mycraft": "3b50c4ef336c6807897c2bdf6f6f7b7032b01b6aed91b5379ec2c6598d335822",
+      "coppermine": "3b50c4ef336c6807897c2bdf6f6f7b7032b01b6aed91b5379ec2c6598d335822",
+      "request_gzip": "fa52abd49951f01fd6ea687a6eb0860b867534b354d3ded9f354f4c5cc0254bd"
+    },
+    "wash_crusher": {
+      "mycraft": "e36ea4fb7d3ff26503f307926b851745b4ace9a18db6ebaa13e67727d367aa47",
+      "coppermine": "e92000cc3ad566116d06ad196473f020261dc73b2340dd41dfd86d5cb8a5bb99",
+      "request_gzip": "eda43ede67454c5152e817262222fef1aa7dac8398ac0462258a36cb74762b41"
+    },
+    "wash_mill": {
+      "mycraft": "7fa94af562bae2a89a0675ce80152e983d8ce691e174ac3f73f81dbbc85b94f4",
+      "coppermine": "c311eaf314703b79ea3d34c992b7220ed550ed05b1e1666005ed111a44d0ba99",
+      "request_gzip": "fc4c31030ccf76c1725000ea996b7d159953442df19df4f60241ced831dd5e93"
+    },
+    "washhouse": {
+      "mycraft": "2ac20249916e19e96dbce160dcef58a5342932fe134a32a3f7acb4069ea42577",
+      "coppermine": "c0ad4c7db1d6b8c2c8a1c8c8bf331a7185b32acede4114f2121d33ecc2d0eab6",
+      "request_gzip": "14a5a56997928356d7fdeb1cbdd7fbd096a9df2dc0a7db6480737882ac71f555"
+    },
+    "watch_store": {
+      "mycraft": "2c15c97fa9839266d2e53d1fe829dff4203548f6065ed528de31111269ed0a4a",
+      "coppermine": "2c15c97fa9839266d2e53d1fe829dff4203548f6065ed528de31111269ed0a4a",
+      "request_gzip": "224d121e413a291905395882e4baa3517397a9f927d1eda1b47654a2a3e0f3bc"
+    }
+  }
+}

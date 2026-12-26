@@ -20,7 +20,7 @@ This is owner policy, set on issue #262 (December 18, 2026):
 - **Focused isolated checks** follow the [standard engineering authorization](../../../AGENTS.md#standard-engineering-authorization). Keep automated suites in CI by default. For a local GameTest run or another local suite, give a reason or cite owner approval. Valid reasons include CI being down, or a harness CI can't run, such as the Underworks studio trial. State the reason on the pull request.
 - **Local graphical playtesting is a separate thing** and stays local; see [copperline-playtest](../copperline-playtest/SKILL.md).
 
-[`.github/workflows/copperline-gametest.yml`](../../../.github/workflows/copperline-gametest.yml) runs the full GameTest suite on Temurin 21 on Ubuntu for every pull request and every push to main. It takes about five minutes.
+[`.github/workflows/copperline-gametest.yml`](../../../.github/workflows/copperline-gametest.yml) runs the full GameTest suite on Temurin 21 on Ubuntu for every pull request and every push to main. [Offline authoring](../../../docs/content-authoring.md#verify-a-rebuild) follows the server run. Check the pinned wheel install, client prerequisites, skipped suites, generator matches, ordered receipts and standalone readbacks before reporting success.
 
 ### The loop
 
@@ -37,6 +37,7 @@ This is owner policy, set on issue #262 (December 18, 2026):
 
 ### Report what CI proved
 
+- Check [expected batch minima](../../../scripts/fixtures/gametest_batches.json) and [production scenarios](../../../scripts/production_benchmark.py) even if the total increased. Reconcile moved or removed tests against main. Use `python tools/mcbotty/scenario_index.py --strict` to audit scenario discovery when changing QA tooling.
 - Give the commit the run tested and the run link. A later push needs its own run.
 - Give the required-test count and compare it with the last green main run. A count that drops means tests stopped running.
 - Name each failure and what you changed in response.
@@ -57,7 +58,7 @@ These run locally because CI doesn't cover them, or because they are builds and 
 | Java compiles (main and test sources) | `./gradlew.bat --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests compileJava --console=plain -q` |
 | Quest chapters, journal or shop | `py -3 scripts/quests.py check` (procedure in [copperline-quests](../copperline-quests/SKILL.md)) |
 | Skill files | `py -3 scripts/agent_skills.py check` |
-| Python authoring scripts you changed | That script's own test file, for example `python -m unittest discover -s scripts -p 'village_studio_test.py'`. Needs `scripts/underworks/requirements.txt`; on the owner's workstation only `python` has those packages, and under `py -3` the village tests fail to import `nbtlib`. |
+| Python authoring scripts | PR CI runs [the pinned checks](../../../scripts/verify_authoring.py). For uncovered cases follow the [local environment instructions](../../../docs/content-authoring.md#verify-a-rebuild) and record which prerequisite or harness needed separate evidence. |
 | A release package | `scripts/guidance.py build` and then `scripts/check_demo_export.py`, as in the [engineering runbook](../../../docs/handoff/engineering.md) |
 
 Check the current workflow before a local Python run. It includes skill, work-learning and McBotty tests. Document any missing coverage that requires a local exception in the PR.

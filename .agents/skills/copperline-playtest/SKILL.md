@@ -7,6 +7,8 @@ description: Plans and records Copperline client and in-world checks. Covers whi
 
 Headless GameTests ([copperline-verify](../copperline-verify/SKILL.md)) can't see screens, models, held poses, particles, sounds, controls, JEI pages or feel. Those need a real client. Since #447, agents own the objective client checks: script them with McBotty first. Then ask the owner only for the judgment a script can't make, in specific terms.
 
+After clearing blind-review restrictions, [find a scenario](../../../tools/mcbotty/README.md#find-a-scenario) with `python tools/mcbotty/scenario_index.py`. Document new file paths, prerequisites, measured results and limits. Use `--strict` before handoff. A listed scenario still needs an actual verdict and accounting evidence.
+
 ## Safety first
 
 - **Client launches.** Follow the [standard engineering authorization](../../../AGENTS.md#standard-engineering-authorization). Use only isolated `runs/qa-client-<name>` and `runs/qa-server-<name>` fixtures. Check existing processes first. Reserve distinct names and ports for concurrent runs. Keep virtual input isolated, bind servers to loopback and stop only processes you started.

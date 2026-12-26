@@ -4,6 +4,8 @@
 
 **Design history and build dependencies differ.** At [fc7c0a37](https://github.com/zekenaulty/Coppermine/tree/fc7c0a3786d5832afe7140482720e0cbd153d6a0), the [provider](../../scripts/underworks/provider.py) names Terra and Astra. The saved proposals constrain room use, materials and relationships. Python builds cells, geometry and NBT. Java places the packaged results. A new model response is unnecessary for a rebuild and would change the evidence.
 
+[Use the common authoring command](../content-authoring.md) for new proposals and isolated replays. The original audit findings below refer to the old compiler.
+
 ## Start with the shipping inputs
 
 Use the [offline baseline](README.md#offline-baseline) in a clean disposable checkout. Start from the pinned tree for comparison. Rebuild against your target separately. Keep the first pass read-only. The checks below ran with assertions enabled. For intentional changes omit `--check` only on the owning generator, examine the complete diff, rebuild any consumers and rerun checks. The conventional roots are [data](../../coppermine/src/main/resources/data/coppermine) and [assets](../../coppermine/src/main/resources/assets/coppermine).
@@ -49,7 +51,7 @@ for group in ("landfall", "astra", "astra_lane"):
 PY
 ```
 
-**V · Separate island input.** The [six saved choices](../village-studio/islands/islands.json) matched the parsed [astra_islands.json](../../coppermine/src/main/resources/data/coppermine/copperline/astra_islands.json) consumed by [AstraIsland](../../coppermine/src/main/java/dev/zythis/coppermine/AstraIsland.java). [village_astra_islands.py](../../scripts/village_astra_islands.py) reuses a matching receipt and result but can submit a paid request if both disappear. Exclude it from unattended regeneration until it has a fail-closed offline mode. The same spending boundary applies to `generate` commands and [Astra queue](../../scripts/village_astra.py) `run` and `revise`. Missing evidence calls for recovery, never an automatic retry.
+**Island replay** · [Six saved choices](../village-studio/islands/islands.json) match the [shipping file](../../coppermine/src/main/resources/data/coppermine/copperline/astra_islands.json) consumed by [AstraIsland](../../coppermine/src/main/java/dev/zythis/coppermine/AstraIsland.java). The [exporter](../../scripts/village_astra_islands.py) now requires both the receipt and result and checks the prior network. The [ordered queue](../../scripts/village_astra.py) checks decisions and receipts offline, including the last batch. Missing evidence stops replay. No key is needed.
 
 ## Review worlds and historical controls
 
@@ -57,11 +59,11 @@ Run each command separately under the same interpreter, choosing an unused outpu
 
 | Design lineage | Offline command | V · Result and remaining work |
 |---|---|---|
-| [Pilot Street](../village-studio/README.md) · one documented Terra proposal, [renovation compiler](../../scripts/village_studio.py) | `python scripts/village_studio.py build docs/village-studio/pilot.json .local/street` | Stops on sand mill before writing. All three decompressed source hashes in [pilot.json](../village-studio/pilot.json) match the pre-rename sources and none match current sources. Reconcile protected cells, entities, machine proofs and [landing tests](../../scripts/village_studio_test.py) before adopting a new baseline. |
+| [Pilot Street](../village-studio/README.md) · one documented Terra proposal, [renovation compiler](../../scripts/village_studio.py) | `python scripts/village_studio.py build docs/village-studio/pilot.json .local/street` | The original three decompressed hashes still match the pre-rename sources. [Reviewed mappings](../../scripts/village_parents.json) allow the current edition as a unit. [Regressions](../../scripts/village_preservation_test.py) exercise protected cells, machine approaches, historical tags and wrong parents alongside [landing tests](../../scripts/village_studio_test.py). |
 | [Four Ages](../village-studio/four-ages.md) · documented Terra proposal, [landmarks](../../scripts/village_landmarks.py) | `python scripts/village_landmarks.py build docs/village-studio/landmarks.json .local/district` | 16 NBT entries in landmarks.zip. Inspect transitions and walk the stair from both ends. |
 | [Three Wards](../village-studio/three-wards.md) · [citadel](../../scripts/village_citadel.py) offers Terra proposals | `python scripts/village_citadel.py build docs/village-studio/citadel.json .local/wards` | 171 NBT in citadel.zip. Check circuits, sockets and wall joins. A provider call in source alone gives no receipt for a particular plan. |
 | [Fort towns](../village-studio/fort-towns.md) · documented Astra proposal, [town kit](../../scripts/village_towns.py) | `python scripts/village_towns.py build .local/town3` | 75 NBT in towns.zip from towns.json and shared kits. The [standalone checker](../../scripts/village_towns_test.py) verified all 12 stages. Use the [gallery](../../scripts/village_towns_gallery.py) with that directory. Check actual mill output in the review profile. |
-| [Second pass](../village-studio/islands/README.md#repeat-the-second-pass-offline) · [offline reviser](../../scripts/village_astra_revise.py) | `python scripts/village_astra_revise.py --plans docs/village-studio/revision-2 --out .local/edition2` | Stops on the first workshop receipt even against untouched shipping files. The request includes raw compressed parent hashes. All eight receipts validated and 40 structures were revised with the historical parent below. The standalone checker verified protected cells, occupants, placements and handoffs. Keep this candidate separate from shipping. |
+| [Second pass](../village-studio/islands/README.md#repeat-the-second-pass-offline) · [offline reviser](../../scripts/village_astra_revise.py) | `python scripts/village_astra_revise.py --plans docs/village-studio/revision-2 --out .local/edition2` | Both parent editions now pass. Match decompressed input fingerprints before reconstructing the archived request with its original compressed byte hashes. Run `python scripts/village_astra_revision_test.py .local/edition2` to check 40 revised structures. Keep this overlay separate from shipping. |
 
 **Control for [#383](https://github.com/zekenaulty/Coppermine/pull/383).** Use a clean folder and the [original parent tree](https://github.com/zekenaulty/Coppermine/tree/68d31b803f7d89f21439dd004be78c7447443988). Only the historical **data** is needed. Keep it out of the active resource tree. Never change the request receipts to force acceptance.
 
@@ -69,6 +71,7 @@ Run each command separately under the same interpreter, choosing an unused outpu
 mkdir -p .local/old-605
 git archive 68d31b803f7d89f21439dd004be78c7447443988 demo/src/main/resources/data/mycraft | tar -x -C .local/old-605
 parent=.local/old-605/demo/src/main/resources/data/mycraft
+python scripts/village_preservation_test.py --historical "$parent"
 python scripts/village_astra_revise.py --parent "$parent" --plans docs/village-studio/revision-2 --out .local/old-candidate
 python scripts/village_astra_revision_test.py --parent "$parent" .local/old-candidate
 ```

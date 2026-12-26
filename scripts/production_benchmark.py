@@ -15,6 +15,7 @@ import math
 import pathlib
 import sys
 
+LOGGER = "[de.zy.co.ProductionBenchmarkGameTests/"
 MARKER = "COPPERMINE-BENCHMARK "
 BASELINE = pathlib.Path(__file__).resolve().parent.parent / "coppermine/src/testmod/resources/benchmarks/production-baseline.json"
 # Small whole-number results such as levels and ranks may shift by one when a seeded draw lands on either side of a
@@ -34,16 +35,45 @@ ABOUT = ("One hour (72,000 ticks) of real production code under Expert progressi
          "scripts/production_benchmark.py rebaseline LOG, and explain the change in the pull request.")
 
 
-def reports(text):
-    """Every scenario reported in a log, by name. A later line for the same scenario wins."""
+def reports(text, *, strict=False):
+    """Ad hoc inspection keeps the last result. Verification requires one report per scenario."""
     found = {}
     for line in text.splitlines():
+        if strict:
+            prefix, _, message = line.partition("]: ")
+            if not prefix.endswith(LOGGER) or not message.strip().startswith(MARKER):
+                continue
         at = line.find(MARKER)
         if at < 0:
             continue
         report = json.loads(line[at + len(MARKER):])
-        found[report["scenario"]] = report
+        name = report.get("scenario") if isinstance(report, dict) else None
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Missing benchmark scenario name")
+        if strict:
+            if name in found:
+                raise ValueError(f"Repeated benchmark scenario: {name}")
+            groups = [report.get(kind, {}) for kind in ("exact", "near", "seeded")]
+            if any(not isinstance(group, dict) or any(type(v) is not int for v in group.values())
+                   for group in groups):
+                raise ValueError(f"Malformed measurements for benchmark scenario: {name}")
+            if not any(groups):
+                raise ValueError(f"No measured values for benchmark scenario: {name}")
+        found[name] = report
     return found
+
+
+def require_scenarios(found, baseline, *, adding=False):
+    """Keep the reviewed scenario set even when the total number of reports looks right."""
+    expected = baseline.get("scenarios") if isinstance(baseline, dict) else None
+    if not isinstance(expected, dict) or not expected:
+        raise ValueError("Missing production benchmark baseline scenarios")
+    missing = expected.keys() - found.keys()
+    if missing:
+        raise ValueError("Missing benchmark scenarios: " + ", ".join(sorted(missing)))
+    new = found.keys() - expected.keys()
+    if new and not adding:
+        raise ValueError("No benchmark baseline for: " + ", ".join(sorted(new)))
 
 
 def tolerance(key, value):
@@ -125,16 +155,21 @@ def main(argv=None):
     parser.add_argument("log", type=pathlib.Path)
     parser.add_argument("--baseline", type=pathlib.Path, default=BASELINE)
     args = parser.parse_args(argv)
-    found = reports(args.log.read_text(encoding="utf-8", errors="replace"))
-    if not found:
-        print(f"No {MARKER.strip()} lines in {args.log}", file=sys.stderr)
+    try:
+        found = reports(args.log.read_text(encoding="utf-8", errors="replace"), strict=True)
+        if not found:
+            raise ValueError(f"No {MARKER.strip()} lines in {args.log}")
+        if args.command == "report" or args.baseline.exists():
+            baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
+            require_scenarios(found, baseline, adding=args.command == "rebaseline")
+    except (ValueError, OSError) as error:
+        print(error, file=sys.stderr)
         return 2
     if args.command == "rebaseline":
         args.baseline.parent.mkdir(parents=True, exist_ok=True)
         args.baseline.write_text(json.dumps(baseline_from(found), indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {len(found)} scenarios to {args.baseline}. Explain the change in the pull request.")
         return 0
-    baseline = json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline.exists() else {}
     failures = render(found, baseline)
     print(f"\n{failures} value(s) outside the baseline." if failures else "\nAll values within the baseline.")
     return 1 if failures else 0

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "bind-authoring-decisions-to-reviewed-inputs",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-25",
+  "title": "Verify the final saved design separately from its request receipt",
+  "trigger": "Astra, Terra, ordered queue replay, model migration, agent brief, historical parent or catalog admission",
+  "guidance": "A successful request receipt authenticates neither the returned choices nor the final batch in a chain. Earlier answers may appear in later prompts. The last answer has no successor. Preserve the reviewed decisions and request bytes separately, verify the actual parent payload before mapping its historical identity, and reject a changed last decision even if the old request still matches. Test replay without credentials and never translate a missing decision into a request.",
+  "evidence": [
+    {
+      "kind": "offline_test",
+      "reference": "scripts/village_preservation_test.py",
+      "revision": "a9acee11",
+      "note": "Mutating the last batch or losing its receipt stops replay. The original control compared 25 workshop and 43 estate payloads."
+    },
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/614#issuecomment-8085117199"
+    }
+  ],
+  "recheck": "Re-run after changing submission storage, editions, serialization, wire schema, namespace or the reviewed design set.",
+  "tags": ["replay", "authoring", "astra", "receipt", "validation", "provider", "migration"]
+}

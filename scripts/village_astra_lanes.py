@@ -55,7 +55,11 @@ def common(kind):
 
 
 if __name__=="__main__":
-    out=BASE.parent/"astra_lane"
+    import argparse
+    from pathlib import Path
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=BASE.parent/"astra_lane")
+    out = parser.parse_args().out
     out.mkdir(exist_ok=True)
     for length in (1,4,8):
         blocks={(0,0,z):(material("stone_bricks" if z%4 else "andesite",()),None) for z in range(length)}

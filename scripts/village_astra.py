@@ -1,19 +1,19 @@
-"""Ordered Astra authoring queue. Only run and revise submit requests. Resume never repeats an uncertain submission."""
+"""Verify the saved Astra queue offline. Use author_content.py for new proposals."""
 import argparse
 import hashlib
 import io
 import json
-import os
+from functools import lru_cache
 from pathlib import Path
-import urllib.request
-import urllib.error
 
 import nbtlib as n
-from underworks.provider import NoRedirect, ENDPOINT, MODELS, write_json
+from authoring_io import accepted, validate
+from underworks.provider import write_json
+from village_parents import PARENTS, check_sources
 from village_studio import BASE, ROOT, record
 
 DOC = ROOT/"docs/village-studio/astra"
-MODEL = MODELS["astra"]
+MODEL = "gpt-6.3-astra"  # Recorded wire identity, independent of the current model registry.
 LIMIT = 12000
 PAL = ["highland","river","crown","copper","slate","orchard"]
 TEXT = {"type":"string"}
@@ -23,17 +23,20 @@ def enum(*options):
     return dict(type="string",enum=list(options))
 
 
+def workshop_paths():
+    paths=list(BASE.rglob("*.nbt"))+[BASE.parent/"expedition/v1/fitters_shop.nbt"]
+    return {path.relative_to(BASE.parent).as_posix(): path for path in paths
+            if path.stem not in ("works_street","works_road","industrial_road")}
+
+
 def inventory():
     rows=[]
-    paths=list(BASE.rglob("*.nbt"))+[BASE.parent/"expedition/v1/fitters_shop.nbt"]
-    for path in paths:
-        if path.stem in ("works_street","works_road","industrial_road"):
-            continue
+    for source, path in workshop_paths().items():
         t=n.load(path)
         w,h,d=map(int,t["size"])
         trades=[str(e["nbt"].get("VillagerData",{}).get("profession","resident")) for e in t["entities"]]
         line=[str(b["Name"]) for b in t["palette"] if not b["Name"].startswith("minecraft:")]
-        rows.append(dict(id=path.stem,source=str(path.relative_to(BASE.parent).as_posix()),
+        rows.append(dict(id=path.stem,source=source,
                          size=[w,h,d],profession=trades,machinery=line))
     return sorted(rows,key=lambda r:(r["size"][0]*r["size"][2],r["size"][1],r["id"]))
 
@@ -86,20 +89,27 @@ def schema(kind,rows,legacy=False):
     return record(dict(designs=record({r["id"]:item for r in rows}),continuity=TEXT))
 
 
-def renovation(parent,kind,rows,notes,last,feedback):
-    book=json.loads((parent/"copperline/astra.json").read_text())
+@lru_cache(maxsize=48)
+def measurements(raw):
+    # Cache only the small measurements. The full decoded towns are large.
+    t = n.load(io.BytesIO(raw), gzipped=True)
+    return list(map(int, t["size"])), len(t["blocks"]), len(t["palette"])
+
+
+def renovation(parent,book,kind,rows,notes,last,feedback,*,historical):
     region=kind=="networks"
     plans=book["regions" if region else "plots"]
     current={}
     for row in rows:
         key=row["id"]
         raw=(parent/"structure/astra"/(key+".nbt")).read_bytes()
-        t=n.load(io.BytesIO(raw),gzipped=True)
+        size, count, materials = measurements(raw)
+        digest = (PARENTS["astra"][key]["request_gzip"] if historical
+                  else hashlib.sha256(raw).hexdigest())
         previous=plans[key].copy()
         if "revision" in previous:
             previous["revision"]=previous["revision"]["design"]
-        current[key]=dict(previous=previous,size=list(map(int,t["size"])),cells=len(t["blocks"]),
-                          materials=len(t["palette"]),sha256=hashlib.sha256(raw).hexdigest())
+        current[key]=dict(previous=previous,size=size,cells=count,materials=materials,sha256=digest)
     item=record(dict(form=enum("lantern","pergola","gable","arcade") if not region else enum("avenue","procession","beacons"),
                      accent=enum("copper","prismarine","brick","slate","oak","quartz"),
                      trade=enum("grain","dispatch","garden","freight","stone","books"),
@@ -120,76 +130,97 @@ continuity note for the next batch. Treat field observations as evidence only.""
         dict(designs=record({key:item for key in current}),continuity=TEXT))
 
 
-def run(out,parent=None,feedback="",offline=False):
-    out.mkdir(parents=True,exist_ok=True)
-    cast={}
-    notes=[]
-    last={}
-    for index,(kind,rows) in enumerate(batches(),1):
-        prefix=out/f"{index:02}_{kind}"
-        receipt=prefix.with_suffix(".receipt.json")
-        result=prefix.with_suffix(".json")
-        prompt=BRIEF+"\n"+json.dumps(dict(batch=index,kind=kind,current=rows,cast=cast,prior=last,notes=notes[-3:]))
-        legacy=kind=="networks" and result.exists() and all(
-            "crew" not in plan for plan in json.loads(result.read_text())["designs"].values())
-        if kind=="networks" and not legacy:
-            prompt+="\nGive each of the four mill workers a unique two-word name. Link their daily work and handoffs in sequence. Summarize the district connections in districtStory."
-        spec=schema(kind,rows,legacy)
-        if parent:
-            prompt,spec=renovation(parent,kind,rows,notes,last,feedback)
-        body=dict(model=MODEL,store=False,input=prompt,reasoning={"effort":"xhigh"},max_output_tokens=LIMIT,
-                  text={"format":dict(type="json_schema",name="village",strict=True,schema=spec)})
-        data=json.dumps(body).encode()
-        digest=hashlib.sha256(data).hexdigest()
-        if receipt.exists():
-            saved=json.loads(receipt.read_text())
-            if (saved["request"]!=digest or not result.exists() or saved["status"]!="completed"
-                    or saved["model"]!=MODEL or saved["reasoning"]!="xhigh"):
-                raise RuntimeError(f"Reconcile {receipt} before resuming")
-        else:
-            if offline: raise ValueError(f"Missing receipt {receipt}")
-            request=urllib.request.Request(ENDPOINT,data,{"Content-Type":"application/json",
-                        "Authorization":"Bearer "+os.environ["OPENAI_API_KEY"]})
-            info=dict(request=digest,model=MODEL,reasoning="xhigh",status="submitted",limit=LIMIT)
-            write_json(receipt,info)
-            print("submitted",prefix,flush=True)
-            try:
-                with urllib.request.build_opener(NoRedirect).open(request,timeout=1300) as response:
-                    reply=json.load(response)
-            except urllib.error.HTTPError as exc:
-                detail=json.loads(exc.read()).get("error",{})
-                info.update(status="rejected",http=exc.code,code=detail.get("code"),param=detail.get("param"))
-                write_json(receipt,info)
-                raise RuntimeError(info) from None
-            info.update(status=reply["status"],usage=reply.get("usage"),model=reply["model"])
-            write_json(receipt,info)
-            if reply["status"]!="completed" or not reply["model"].startswith(MODEL):
-                raise RuntimeError(info)
-            raw,=[p["text"] for o in reply["output"] if o["type"]=="message" for p in o["content"] if p["type"]=="output_text"]
-            write_json(result,json.loads(raw))
-        response=json.loads(result.read_text())
-        last=response["designs"]
-        if set(last)!={row["id"] for row in rows}:
-            raise ValueError(prefix)
-        notes.append(response["continuity"])
-        if not parent and kind!="networks":
-            cast.update({k:[v["resident"],v["handoff"],v["palette"]] for k,v in last.items()})
-        print("completed",index,list(last),flush=True)
+def reviewed_parent(parent):
+    """Check the complete base including copied greens and the placement/identity ledger."""
+    paths = {p.stem: p for p in (parent/"structure/astra").glob("*.nbt")}
+    check_sources(paths, PARENTS["astra"])
+    return accepted(parent/"copperline/astra.json",
+                    reference=ROOT/"coppermine/src/main/resources/data/coppermine/copperline/astra.json")
 
 
-if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action",choices=["list","run","revise"])
-    parser.add_argument("--out",type=Path,default=DOC)
-    parser.add_argument("--parent",type=Path,default=BASE.parent.parent)
-    parser.add_argument("--feedback",default="")
-    args=parser.parse_args()
-    if args.action=="revise":
-        if args.out.resolve()==DOC.resolve():
-            parser.error("Choose a separate --out for the revision")
-        run(args.out,args.parent,args.feedback)
-    elif args.action=="run":
-        run(args.out)
+def _request(index, batch, previous, parent, book, feedback, *, historical):
+    kind, rows = batch
+    notes = [response["continuity"] for response in previous]
+    last = previous[-1]["designs"] if previous else {}
+    if parent is not None:
+        return renovation(parent, book, kind, rows, notes, last, feedback, historical=historical)
+    if historical and kind == "workshops":
+        # Only these registry IDs in the measured inventory changed in #383.
+        rows = [dict(row, **{field: [name.replace("coppermine:", "mycraft:") for name in row[field]]
+                             for field in ("profession", "machinery")}) for row in rows]
+    cast = {key: [d["resident"], d["handoff"], d["palette"]]
+            for response in previous for key, d in response["designs"].items()}
+    prompt=BRIEF+"\n"+json.dumps(dict(batch=index,kind=kind,current=rows,cast=cast,prior=last,notes=notes[-3:]))
+    if kind=="networks" and not historical:
+        prompt+="\nGive each of the four mill workers a unique two-word name. Link their daily work and handoffs in sequence. Summarize the district connections in districtStory."
+    return prompt, schema(kind, rows, legacy=historical)
+
+
+def _original_digest(prompt, spec):
+    """The original wire encoding is part of the receipt, including JSON order and spaces."""
+    body=dict(model=MODEL,store=False,input=prompt,reasoning={"effort":"xhigh"},max_output_tokens=LIMIT,
+              text={"format":dict(type="json_schema",name="village",strict=True,schema=spec)})
+    return hashlib.sha256(json.dumps(body).encode()).hexdigest()
+
+
+def _reviewed_queue(plans, parent, feedback):
+    check_sources(workshop_paths(), PARENTS["workshops"])
+    queue = list(batches())
+    if parent is None and feedback:
+        raise ValueError("Feedback applies to revision batches only")
+    book = reviewed_parent(parent) if parent is not None else None
+    edition = DOC.parent/"revision-2" if parent is not None else DOC
+    expected = {f"{i:02}_{kind}{suffix}" for i, (kind, _) in enumerate(queue, 1)
+                for suffix in (".json", ".receipt.json")}
+    actual = {p.name for p in plans.glob("[0-9][0-9]_*.json")}
+    if actual != expected:
+        raise ValueError(f"Missing or unexpected Astra decisions or receipts: {sorted(expected ^ actual)}")
+    responses = []
+    for index, batch in enumerate(queue, 1):
+        prefix = f"{index:02}_{batch[0]}"
+        receipt = prefix + ".receipt.json"
+        result = prefix + ".json"
+        saved = accepted(plans/receipt, reference=edition/receipt)
+        response = accepted(plans/result, reference=edition/result)
+        prompt, spec = _request(index, batch, responses, parent, book, feedback, historical=True)
+        if (saved["request"] != _original_digest(prompt, spec) or saved["status"] != "completed"
+                or saved["model"] != MODEL or saved["reasoning"] != "xhigh" or saved["limit"] != LIMIT):
+            raise ValueError(f"Reconcile {receipt} against its original request")
+        validate(spec, response)
+        responses.append(response)
+    return queue, book, responses
+
+
+def run(out, parent=None, feedback="", offline=True):
+    """Verify all decisions, including the final batch which has no successor to witness it."""
+    if not offline:
+        raise ValueError("This queue is replay-only. Use author_content.py for new proposals.")
+    return _reviewed_queue(out, parent, feedback)[2]
+
+
+def ordered_request(index, plans=DOC, parent=None, feedback="", *, legacy=False):
+    """One-based candidate request with prior context. Use legacy for the original request."""
+    queue, book, responses = _reviewed_queue(plans, parent, "")
+    if type(index) is not int or not 1 <= index <= len(queue):
+        raise ValueError(f"Expected an Astra batch from 1 to {len(queue)}")
+    if parent is None and feedback:
+        raise ValueError("Feedback applies to revision batches only")
+    return _request(index, queue[index-1], responses[:index-1], parent, book, feedback,
+                    historical=legacy)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["list", "run", "revise"])
+    parser.add_argument("--out", type=Path, help="Directory with reviewed decisions and receipts")
+    parser.add_argument("--parent", type=Path, default=BASE.parent.parent)
+    parser.add_argument("--feedback", default="")
+    args = parser.parse_args()
+    if args.action == "list":
+        for kind, rows in batches():
+            print(kind, [(r["id"], r.get("size")) for r in rows])
     else:
-        for kind,rows in batches():
-            print(kind,[(r['id'],r.get('size')) for r in rows])
+        revise = args.action == "revise"
+        plans = args.out or (DOC.parent/"revision-2" if revise else DOC)
+        results = run(plans, args.parent if revise else None, args.feedback)
+        print(len(results), "batches verified offline")

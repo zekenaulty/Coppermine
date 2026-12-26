@@ -2,7 +2,7 @@
 
 [Capability map](README.md) · [Underworks skill](../../.agents/skills/copperline-underworks/SKILL.md) · [All 16 encounters](../gameplay-audit/encounters.md#all-16-scripted-encounters)
 
-At [fc7c0a37](https://github.com/zekenaulty/Coppermine/tree/fc7c0a3786d5832afe7140482720e0cbd153d6a0), **the expedition rebuild matches and the room library check fails**. All eight library rooms still compile to the shipped bytes. Their catalog carries earlier hashes. Keep the published names until the migration is reconciled.
+The [original audit](https://github.com/zekenaulty/Coppermine/issues/605) found a stale identity check. [#614](https://github.com/zekenaulty/Coppermine/issues/614) preserves all eight published names, positions and source plans while verifying the current payloads independently. See [the authoring guide](../content-authoring.md) for new candidates.
 
 ## Reproduce offline
 
@@ -24,7 +24,7 @@ python scripts/dungeon_library.py check
 
 ## Library migration evidence
 
-V · [Library checker](../../scripts/dungeon_library.py) exits 1 at `maras_dark_seed_363c60eb`. Separate a bad build from stale metadata for **every** [blueprint](../../coppermine/content/underworks) with this read-only probe.
+The [library checker](../../scripts/dungeon_library.py) used to stop at `maras_dark_seed_363c60eb`. To inspect the historical difference for every [blueprint](../../coppermine/content/underworks), use this read-only probe.
 
 ```sh
 PYTHONPATH=scripts python - <<'PY'
@@ -42,11 +42,9 @@ PY
 
 All eight print `True` for the bytes and `False` for the digest. The first current prefix is `b1ec2ec9`. The [catalog](../../coppermine/src/main/resources/data/coppermine/underworks_library/v1/rooms.json) equals the [pre-#383 catalog](https://github.com/zekenaulty/Coppermine/blob/68d31b803f7d89f21439dd004be78c7447443988/demo/src/main/resources/data/mycraft/underworks_library/v1/rooms.json). Each recorded digest matched its old decompressed NBT. As a control, changing only the namespace from `coppermine:` back to `mycraft:` in palette names, seal ID and embedded schematic **in memory** and re-encoding recovered all eight old hashes and the historical Bellworks prefix `0c506725`. See the [namespace migration](https://github.com/zekenaulty/Coppermine/pull/383).
 
-D · [DungeonLibrary](../../coppermine/src/main/java/dev/zythis/coppermine/DungeonLibrary.java) reads names, titles and resource existence. [Court history](../../coppermine/src/main/java/dev/zythis/coppermine/DungeonCourtHistory.java) depends on ordered catalog prefixes, including partially generated cells. The Python checker also derives each filename suffix from the digest. Changing just the hash field would still fail. This evidence establishes a tooling fault. A runtime load failure is unproven.
+D · [DungeonLibrary](../../coppermine/src/main/java/dev/zythis/coppermine/DungeonLibrary.java) reads names, titles and resource existence. [Court history](../../coppermine/src/main/java/dev/zythis/coppermine/DungeonCourtHistory.java) depends on ordered catalog prefixes, including partially generated cells. The [migration record](../../scripts/underworks/library_migration.json) binds the original names and suffixes to current blueprint and payload hashes. [Negative fixtures](../../scripts/dungeon_library_test.py) cover corruption, order and admission alongside [saved-cell tests](../../coppermine/src/testmod/java/dev/zythis/coppermine/DungeonCourtHistoryGameTests.java). New entries use current payload digests. Revisit DataVersion 3955 and draft data pack format 48 together on upgrade.
 
-**Before another admission** have the [#114](https://github.com/zekenaulty/Coppermine/pull/114) library maintainer separate stable IDs from current payload digests, document the historical suffixes, compare order and identities against the base revision, and reject unreviewed byte drift. Cover migration, corrupted bytes, removal and reordering alongside [saved-cell tests](../../coppermine/src/testmod/java/dev/zythis/coppermine/DungeonCourtHistoryGameTests.java). Gate CI on all eight and the draft fixture. Revisit NBT `DataVersion=3955` and draft data pack format 48 together on upgrade.
-
-**Publication hazard** · `admit` writes into the checkout before validating. `publish` and `generate --publish` can push, open an unsigned PR and attempt a merge after focused trials without waiting for the full CI and review cycle. Keep those operations out of verification. Separate admission in an isolated branch from [signed review and authorized merge](../../.agents/skills/copperline-issue-flow/SKILL.md).
+**Admission** · `check --base origin/main` also compares later published entries against a local baseline. [Admit reviewed drafts](../dungeon-studio/README.md#play-and-publish-the-shipped-library) in an isolated checkout. Run native trials and use [signed PR review](../../.agents/skills/copperline-issue-flow/SKILL.md) for publication. The library CLI cannot push, open a PR or merge.
 
 ## Walk Tide Pump from source to reward
 
