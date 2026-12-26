@@ -3,16 +3,20 @@ package dev.zythis.coppermine.incident;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.FileAttribute;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.HexFormat;
+import java.util.Set;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -44,14 +48,29 @@ final class IncidentArchive {
         }
     }
 
+    // Apply modes at creation, including the manifest staging file. Other providers inherit local ACLs.
+    private static FileAttribute<?>[] ownerOnly(Path path, String mode) {
+        if (!path.getFileSystem().supportedFileAttributeViews().contains("posix")) return new FileAttribute<?>[0];
+        return new FileAttribute<?>[]{PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString(mode))};
+    }
+
+    private static void writeNew(Path path, byte[] bytes) throws IOException {
+        var options = Set.of(StandardOpenOption.WRITE, StandardOpenOption.CREATE_NEW);
+        try (var channel = Files.newByteChannel(path, options, ownerOnly(path, "rw-------"))) {
+            var data = ByteBuffer.wrap(bytes);
+            while (data.hasRemaining()) channel.write(data);
+        }
+    }
+
     static void write(Path root, IncidentLog.Capture capture, Build build) throws IOException {
-        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(root);
+        var directories = ownerOnly(root, "rwx------");
+        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(root, directories);
         if (!Files.isDirectory(root, LinkOption.NOFOLLOW_LINKS)) throw new IOException("Unsafe incident folder");
         try (var bundles = Files.list(root)) {
             if (bundles.limit(MAX_BUNDLES).count() >= MAX_BUNDLES) throw new IOException("Incident folder full");
         }
         // Creating a new directory fails closed on ID collision. A missing manifest means incomplete.
-        Path dir = Files.createDirectory(root.resolve(capture.incident()));
+        Path dir = Files.createDirectory(root.resolve(capture.incident()), directories);
         var lines = new StringBuilder();
         var timeline = new StringBuilder("Incident " + capture.incident() + " · " + build.profile
                 + "\nServer ticks. Client ticks are independent. Gaps " + capture.gaps() + "\n");
@@ -76,14 +95,14 @@ final class IncidentArchive {
             timeline.append('\n');
         }
         byte[] bytes = lines.toString().getBytes(StandardCharsets.UTF_8);
-        Files.write(dir.resolve("events.jsonl"), bytes, StandardOpenOption.CREATE_NEW);
-        Files.writeString(dir.resolve("timeline.txt"), timeline, StandardOpenOption.CREATE_NEW);
+        writeNew(dir.resolve("events.jsonl"), bytes);
+        writeNew(dir.resolve("timeline.txt"), timeline.toString().getBytes(StandardCharsets.UTF_8));
         JsonObject manifest = manifest(capture, build);
         manifest.addProperty("events_sha256", HexFormat.of().formatHex(sha256().digest(bytes)));
         manifest.addProperty("coppermine_sha256", jarDigest(build.jar));
         manifest.addProperty("saved_at", Instant.now().toString());
         var staging = dir.resolve("manifest.part");
-        Files.writeString(staging, JSON.toJson(manifest) + "\n", StandardOpenOption.CREATE_NEW);
+        writeNew(staging, (JSON.toJson(manifest) + "\n").getBytes(StandardCharsets.UTF_8));
         Files.move(staging, dir.resolve("manifest.json"));
     }
 

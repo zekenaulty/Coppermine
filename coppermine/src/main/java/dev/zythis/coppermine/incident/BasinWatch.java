@@ -111,7 +111,7 @@ public final class BasinWatch {
             feedback.accept("inactive");
             return;
         }
-        feedback.accept("saving " + active.log.mark(active.tick(), clientTick));
+        feedback.accept("saving " + active.log.mark(active.tick(), clientTick, active.state()));
     }
 
     private int tick() { return owner.server.getTickCount(); }
@@ -129,7 +129,7 @@ public final class BasinWatch {
         long start = System.nanoTime();
         if (!watch.valid()) {
             active = null;
-            watch.feedback.accept(watch.log.marked() ? "failed" : "stopped");
+            watch.feedback.accept(watch.log.interruption("stopped"));
             return;
         }
         int tick = watch.tick();
@@ -150,7 +150,7 @@ public final class BasinWatch {
     private void stop(String reason) {
         active = null;
         if (!log.marked() || !valid()) {
-            feedback.accept(log.marked() ? "failed" : reason);
+            feedback.accept(log.interruption(reason));
             return;
         }
         var result = log.finish(tick(), state());

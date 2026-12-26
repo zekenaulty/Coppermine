@@ -16,7 +16,7 @@ final class IncidentLog {
     private final Set<String> gaps = new LinkedHashSet<>();
     private final long[] timings = new long[HISTORY + AFTER];
     private final String session = id() + id();
-    private int samples, seq, deadline;
+    private int samples, seq, firstMark;
     private String incident;
     private State last;
 
@@ -41,7 +41,8 @@ final class IncidentLog {
 
     void gap(String reason) { gaps.add(reason); }
     boolean marked() { return incident != null; }
-    boolean due(int tick) { return marked() && tick >= deadline; }
+    boolean due(int tick) { return marked() && tick >= firstMark + AFTER; }
+    String interruption(String reason) { return marked() ? "failed " + incident : reason; }
     void timed(long nanos) { timings[samples++ % timings.length] = nanos; }
 
     void observe(int tick, State state) {
@@ -50,7 +51,9 @@ final class IncidentLog {
     }
 
     void add(int tick, String kind, String initiator, String executor, String phase, String outcome, Evidence evidence) {
-        while (!events.isEmpty() && events.getFirst().tick < tick - HISTORY) {
+        // Freeze the time window at the first bookmark. The record cap still applies to the whole incident.
+        int oldest = (marked() ? firstMark : tick) - HISTORY;
+        while (!events.isEmpty() && events.getFirst().tick < oldest) {
             events.removeFirst();
             gap("history_expired");
         }
@@ -70,13 +73,13 @@ final class IncidentLog {
         events.addLast(new Event(number, tick, action, kind, initiator, executor, phase, outcome, evidence));
     }
 
-    String mark(int tick, long clientTick) {
+    String mark(int tick, long clientTick, State current) {
         if (!marked()) {
             incident = id();
-            deadline = tick + AFTER;
+            firstMark = tick;
         }
         add(tick, "bookmark", "local", "observer", "result", "queued",
-                new Evidence(last, null, null, null, null, clientTick));
+                new Evidence(current, null, null, null, null, clientTick));
         return incident;
     }
 
