@@ -40,7 +40,10 @@ public final class FanCommission {
         if(flags==0){Copperline.say(player,"The depot plate is blank. Wash metal fines or blast sand into glass here with an Encased Fan, then read it again with paper or an Omni-Tool.");return;}
         if((flags&1)!=0)Copperline.record(player,WET);
         if((flags&2)!=0)Copperline.record(player,HOT);
-        Copperline.say(player,flags==3?"The depot bears both service marks. Both fan trials are in your folio.":
-                (flags==1?"Wash trial recorded. The Hydraulic Washing Chamber drawing is available at your Project Table.":"Glass trial recorded. Complete the kiln trial to use the Thermal Exchanger drawing at your Project Table."));
+        String receipt=flags==3?"The depot bears both service marks. Both fan trials are in your folio.":
+                (flags==1?"Wash trial recorded.":"Glass trial recorded.");
+        if((flags&2)!=0&&!IntegrationPlan.Mastery.KILN.in(IntegrationPlan.Mastery.earned(player)))
+            receipt+=" Complete the kiln trial to use the Thermal Exchanger drawing at your Project Table.";
+        Copperline.say(player,receipt);
     }
 }

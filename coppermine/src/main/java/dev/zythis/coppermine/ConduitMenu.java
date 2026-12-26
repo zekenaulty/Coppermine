@@ -31,7 +31,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
             MUCH_MORE = 43, FACE = 44, INSERT_CHANNEL_BACK = 45, EXTRACT_CHANNEL_BACK = 46, SIGNAL_BACK = 47,
             NETWORK_VIEW = 48, CONFIGURE = 49, TARGET = 50, NEXT_RULE = 56, PREVIOUS_RULE = 57, SHAFT = 58, SHAFT_PAIR = 59,
             /** Copy with a {@link ConduitClipboard.Scope} (60-63), and paste (64) (#231). */
-            COPY = 60, PASTE = 64;
+            COPY = 60, PASTE = 64, FIT = 65, REMOVE = 66;
 
     public final BlockPos pos;
     public final CopperlineConduitEntity conduit;
@@ -40,6 +40,11 @@ public final class ConduitMenu extends AbstractContainerMenu {
     /** Client presentation only. The compact port map shares the sample palette area. */
     public boolean showPalette = true;
     private final Inventory inventory;
+    private int status;
+
+    public String fittingStatus() {
+        return ConduitWorld.Status.values()[status].message;
+    }
 
     public ConduitMenu(int id, Inventory inv, RegistryFriendlyByteBuf b) {
         this(id, inv, b.readBlockPos(), b.readByte());
@@ -51,6 +56,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
         inventory = inv;
         this.face = Math.floorMod(face, 6);
         conduit = inv.player.level().getBlockEntity(p) instanceof CopperlineConduitEntity c ? c : null;
+        selectFittingFilter();
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) palette(inv, 9 + row * 9 + col, PALETTE_X + col * 18, PALETTE_Y + row * 18);
         for (int col = 0; col < 9; col++) palette(inv, col, PALETTE_X + col * 18, PALETTE_Y + 58);
         addDataSlot(new DataSlot() { public int get() { return ConduitMenu.this.face; } public void set(int n) { ConduitMenu.this.face = n; } });
@@ -58,6 +64,13 @@ public final class ConduitMenu extends AbstractContainerMenu {
         addDataSlot(new DataSlot() { public int get() { return filterSide; } public void set(int n) { filterSide = n; } });
         addDataSlot(new DataSlot() { public int get() { return blockFace; } public void set(int n) { blockFace = n; } });
         addDataSlot(new DataSlot() { public int get() { return rule; } public void set(int n) { rule = n; } });
+        addDataSlot(new DataSlot() {
+            public int get() {
+                var fitting = conduit == null ? null : conduit.fittings.get(side());
+                return fitting == null ? 0 : fitting.status.ordinal();
+            }
+            public void set(int n) { status = n; }
+        });
         addDataSlot(new DataSlot() { public int get() { return selected; } public void set(int n) { selected = n; } });
     }
 
@@ -92,6 +105,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
     }
 
     public boolean hasTarget() {
+        if (domain() == ConduitDomain.ITEM && conduit.fitted(side())) return false;
         var level = inventory.player.level();
         var at = pos.relative(side());
         return level.hasChunkAt(at) && !level.isEmptyBlock(at) && !(level.getBlockState(at).getBlock() instanceof CopperlineConduitBlock);
@@ -99,6 +113,11 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     private boolean canConfigure(ServerPlayer player) {
         return hasTarget() && Copperline.canUse(player, pos.relative(side()), InteractionHand.MAIN_HAND);
+    }
+
+    private void selectFittingFilter() {
+        if (conduit != null && domain() == ConduitDomain.ITEM && conduit.fitted(side()))
+            filterSide = conduit.nozzle(side()) ? 0 : 1;
     }
 
     private void selectRule() {
@@ -157,7 +176,18 @@ public final class ConduitMenu extends AbstractContainerMenu {
         return result.changed() > 0;
     }
 
+    private boolean mayEditArm(ServerPlayer sp) {
+        if (domain() != ConduitDomain.ITEM) return true;
+        var arm = conduit.fittings.get(side());
+        var opposite = conduit.fittings.get(side().getOpposite());
+        return (arm == null || arm.ownedBy(sp)) && (opposite == null || !opposite.eject || opposite.ownedBy(sp));
+    }
+
     public boolean editable(Player p) {
+        return usable(p) && mayEditArm((ServerPlayer)p);
+    }
+
+    private boolean usable(Player p) {
         return p == inventory.player && p.containerMenu == this && stillValid(p) && p instanceof ServerPlayer sp
                 && Copperline.canUse(sp, pos, InteractionHand.MAIN_HAND)
                 && (blockFace < 0 || canConfigure(sp));
@@ -201,8 +231,8 @@ public final class ConduitMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player p, int id) {
         if (id >= COPY && id <= PASTE) return clipboard(p, id);
-        if (!editable(p)) return false;
-        if (id >= 0 && id < 6) { face = id; blockFace = -1; rule = selected = 0; return true; }
+        if (!usable(p)) return false;
+        if (id >= 0 && id < 6) { face = id; blockFace = -1; rule = selected = 0; selectFittingFilter(); return true; }
         if (id == CONFIGURE) {
             if (blockFace < 0 && !canConfigure((ServerPlayer)p)) return false;
             blockFace = blockFace < 0 ? side().getOpposite().ordinal() : -1;
@@ -220,10 +250,17 @@ public final class ConduitMenu extends AbstractContainerMenu {
             selected = 0;
             return true;
         }
-        if (id >= 10 && id < 10 + CopperlineConduitEntity.PORTS.length) { tab = id - 10; filterSide = 0; selectRule(); return true; }
+        if (id >= 10 && id < 10 + CopperlineConduitEntity.PORTS.length) { tab = id - 10; filterSide = 0; selectRule(); selectFittingFilter(); return true; }
+        if (!mayEditArm((ServerPlayer)p)) return false;
+        if (id == FIT || id == REMOVE) {
+            if (blockFace >= 0 || domain() != ConduitDomain.ITEM
+                    || !ConduitWorld.change((ServerPlayer)p, conduit, side(), id == REMOVE)) return false;
+            filterSide = conduit.fitted(side()) && !conduit.nozzle(side()) ? 1 : 0;
+            return true;
+        }
         if (id >= 100 && id < 100 + ConduitFilter.SIZE) { selected = id - 100; return true; }
         if (id >= 110 && id < 110 + ConduitFilter.SIZE) return setGhost(id - 110, ItemStack.EMPTY, FluidStack.EMPTY);
-        if (id == FILTER_SIDE) { filterSide = 1 - filterSide; return true; }
+        if (id == FILTER_SIDE) { filterSide = 1 - filterSide; selectFittingFilter(); return true; }
         if (id == NETWORK_VIEW) return ConduitVisualization.toggle((ServerPlayer)p, pos);
         if (id == SHAFT || id == SHAFT_PAIR)
             return blockFace < 0 && conduit.toggleShaft(side(), id == SHAFT_PAIR);
@@ -231,6 +268,8 @@ public final class ConduitMenu extends AbstractContainerMenu {
             CopperlineConduitBlock.toggleFace(p.level(), pos, side());
             return true;
         }
+        if (domain() == ConduitDomain.ITEM && conduit.fitted(side())
+                && (id == INSERT && !conduit.nozzle(side()) || id == EXTRACT && conduit.nozzle(side()))) return false;
         var port = port();
         var f = filter();
         boolean fluid = domain() == ConduitDomain.FLUID;
@@ -248,7 +287,8 @@ public final class ConduitMenu extends AbstractContainerMenu {
             case PRIORITY_UP -> port.priority = Math.min(ConduitPort.MAX_PRIORITY, port.priority + 1);
             case ROUND_ROBIN -> port.roundRobin = !port.roundRobin;
             case SELF_FEED -> port.selfFeed = !port.selfFeed;
-            case SPEED -> port.speed = (port.speed + 1) % ConduitPort.speeds(port.domain);
+            case SPEED -> port.speed = domain() == ConduitDomain.ITEM && conduit.fitted(side())
+                    ? (port.speed >= 2 ? 0 : port.speed + 1) : (port.speed + 1) % ConduitPort.speeds(port.domain);
             case INVERT -> port.invert = !port.invert;
             case STRONG -> port.strong = !port.strong;
             case DENY -> f.deny = !f.deny;

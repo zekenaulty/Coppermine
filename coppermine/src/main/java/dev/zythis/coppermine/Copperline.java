@@ -79,6 +79,7 @@ public class Copperline {
         CompressedFuel.register(modBus);
         IndustrialProfile.register(modBus);
         QuestBundles.register();
+        if (net.neoforged.fml.ModList.get().isLoaded("ftbquests")) QuestClaims.register(modBus);
         IndustrialParts.register(modBus);
         ToolmakingContent.register(modBus);
         OmniAttachments.register(modBus);
@@ -358,7 +359,7 @@ public class Copperline {
         }
         int n=c.countItem(Items.STONE);
         if (n>=4 && smeltCount(l,f)-w.getInt("before")>=4 && h.getPersistentData().getInt("CopperlineDelivered")-w.getInt("deliveredBefore")>=4) {
-            d.remove("batch");record(p,KILN);age(p);say(p,"Four stone, delivered. Claim your workshop parts in Fieldwork. Your Project Table now has the Integrated Kiln plan.");ring(l,pos,.8f);
+            d.remove("batch");record(p,KILN);age(p);say(p,"Four stone, delivered. Claim your workshop parts in Fieldwork.");ring(l,pos,.8f);
         }
     }
     static boolean owns(net.minecraft.world.level.block.entity.BlockEntity b,ServerPlayer p) {
@@ -523,7 +524,7 @@ public class Copperline {
         d.remove(k);d.remove(k+"Dim");d.remove(k+"Biome");d.remove(k+"Label");d.putBoolean("attuned",false);Journal.refresh(p);say(p,"Station released. History is kept, and a new pair will need tuning.");return Command.SINGLE_SUCCESS;
     }
     static void login(PlayerEvent.PlayerLoggedInEvent e) {
-        if(e.getEntity() instanceof ServerPlayer p){IntegrationPlan.creditLesserMills(p);GearTrain.creditEarlierMakers(p);IntegrationPlan.Mastery.earned(p);IndustrialProfile.welcome(p);if(!data(p).getBoolean("issued")){Journal.issue(p);say(p,"Ada Pike left a ledger in your pack. Read it, then open your inventory's quest book to begin Fieldwork.");}else Journal.refresh(p);}
+        if(e.getEntity() instanceof ServerPlayer p){IntegrationPlan.creditLesserMills(p);GearTrain.creditEarlierMakers(p);PlanUnlocks.baseline(p);IndustrialProfile.welcome(p);if(!data(p).getBoolean("issued")){Journal.issue(p);say(p,"Ada Pike left a ledger in your pack. Read it, then open your inventory's quest book to begin Fieldwork.");}else Journal.refresh(p);}
     }
 
     static void commands(RegisterCommandsEvent e) {
