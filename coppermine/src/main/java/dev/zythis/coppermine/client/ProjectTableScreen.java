@@ -26,8 +26,6 @@ import java.util.List;
 
 public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMenu> {
     private static final String KEY = "gui.coppermine.project_table.";
-    private static final int INK = StationUi.INK;
-    private static final int CREAM = StationUi.PANEL_TEXT;
     private static final int GRID_START = 1; // menu slot 0 is the result
     private Button pin;
     private Button sort, prev, next;
@@ -601,24 +599,24 @@ public final class ProjectTableScreen extends TransferDockScreen<ProjectTableMen
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         if(!finding){
-            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,INK);
-            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,INK,false);
+            StationUi.line(g,font,menu.showingSides()?StationUi.text("routing","Item sides"):title,8,5,menu.showingSides()?128:130,StationUi.INK);
+            if(!menu.showingSides())g.drawString(font,"Lv "+menu.stationLevel(),143,5,StationUi.INK,false);
         }else {
             if(searching()){
                 Component counter=matches.isEmpty()?label("find_none","No hits")
                         :Component.translatable(KEY+"find_hits",matches.size());
-                g.drawCenteredString(font,counter,142,4,INK);
+                g.drawCenteredString(font,counter,142,4,StationUi.INK);
             }
         }
-        if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,INK);
+        if(menu.showingSides())sideEditor.renderLabels(g,font,7,74,StationUi.INK);
         else if(!filterPanel.open()){
-            if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,CREAM,false);
-            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,CREAM);
+            if(!menu.requestable())g.drawString(font,StationUi.text("supplies","Supplies"),8,77,StationUi.PANEL_TEXT,false);
+            if(viewPages()>1)StationUi.pageLabel(g,font,targetPage(),viewPages(),80,77,28,StationUi.PANEL_TEXT);
         }
         if(menu.showingSides())return;
-        g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, CREAM);
+        g.drawCenteredString(font, menu.missingMastery()!=0?label("locked","Locked"):label("output","Result"), 149, 19, StationUi.PANEL_TEXT);
         Component mode = menu.isPinned() ? label("pinned", "Pinned") : label("loose", "Loose");
-        g.drawString(font, mode, 89, 18, INK, false);
+        g.drawString(font, mode, 89, 18, StationUi.INK, false);
         // A pinned plan has a filled diamond. A loose grid has an open diamond.
         int c = menu.isPinned() ? 0xff275c51 : 0xff775d46;
         g.fill(79, 19, 82, 20, c);

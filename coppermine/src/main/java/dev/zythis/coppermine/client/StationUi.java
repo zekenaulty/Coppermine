@@ -8,25 +8,50 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Copperline's small, pixel-aligned UI vocabulary. Screens own their menus and actions; this class only draws
  * them. Keep the vanilla 16 px item, 18 px slot pitch, keyboard focus, narration and tooltip behavior intact.
  * A fitted capability should reuse these primitives instead of inventing another panel/button/slot palette.
+ *
+ * <p>The rim, panels, slots, progress bars and buttons are GUI sprites under {@code coppermine:station/}, so a
+ * resource pack can restyle them; the mod's own sprites reproduce the original flat fills pixel for pixel. The six
+ * text and status colours come from {@code assets/coppermine/station_theme.json} (see {@link StationTheme}) and
+ * change on a resource reload, so read them at draw time and never copy them into a constant.
  */
 public final class StationUi {
-    public static final int INK = 0xff302e28;
-    public static final int MUTED = 0xff514638;
+    public static int INK = StationTheme.INK;
+    public static int MUTED = StationTheme.MUTED;
     public static final int PAPER = 0xffd9d1bb;
     public static final int PAPER_LIGHT = 0xffeee6cf;
     public static final int EDGE = 0xff1b302e;
     public static final int PANEL = 0xff344e47;
-    public static final int PANEL_TEXT = 0xfffff0d3;
+    public static int PANEL_TEXT = StationTheme.PANEL_TEXT;
     public static final int COPPER = 0xffd98950;
-    public static final int SUCCESS = 0xff90c4a7;
-    public static final int WARNING = 0xffffce79;
-    public static final int ERROR = 0xffb84f3e;
+    public static int SUCCESS = StationTheme.SUCCESS;
+    public static int WARNING = StationTheme.WARNING;
+    public static int ERROR = StationTheme.ERROR;
+    private static final ResourceLocation FRAME = sprite("frame"), PANEL_SPRITE = sprite("panel"),
+            SLOT = sprite("slot"), SLOT_DISABLED = sprite("slot_disabled"), GHOST_SLOT = sprite("ghost_slot"),
+            PROGRESS_BACKGROUND = sprite("progress_background"), PROGRESS_FILL = sprite("progress_fill");
     private StationUi() {}
+
+    private static ResourceLocation sprite(String name) {
+        return ResourceLocation.fromNamespaceAndPath("coppermine", "station/" + name);
+    }
+
+    /** Blend like {@code fill} does, so the translucent panel sprite matches the fill it replaced. */
+    private static void blit(GuiGraphics g, ResourceLocation sprite, int x, int y, int w, int h) {
+        if (w <= 0 || h <= 0) return;
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        try {
+            g.blitSprite(sprite, x, y, w, h);
+        } finally {
+            RenderSystem.disableBlend();
+        }
+    }
 
     public static Component text(String key, String fallback, Object... args) {
         return Component.translatableWithFallback("gui.coppermine.station." + key, fallback, args);
@@ -49,27 +74,13 @@ public final class StationUi {
         StationLoop.draw(g::fill, net.minecraft.Util.getMillis(), x + 1, y + 1, w - 2, h - 2, art.sparkColor(), false);
     }
 
+    /** The riveted copper rim; anything drawn 3 px inside it covers its centre. */
     static void rim(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x, y, x + w, y + h, EDGE);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xff904624);
-        g.fill(x + 1, y + 1, x + w - 2, y + 2, 0xffffc279);
-        g.fill(x + 1, y + 2, x + 2, y + h - 2, COPPER);
-        g.fill(x + 2, y + 2, x + w - 2, y + h - 2, 0xff49382c);
-        rivet(g, x + 1, y + 1);
-        rivet(g, x + w - 4, y + 1);
-        rivet(g, x + 1, y + h - 4);
-        rivet(g, x + w - 4, y + h - 4);
-    }
-
-    private static void rivet(GuiGraphics g, int x, int y) {
-        g.fill(x, y, x + 3, y + 3, 0xff633720);
-        g.fill(x, y, x + 2, y + 2, WARNING);
-        g.fill(x, y, x + 1, y + 1, PAPER_LIGHT);
+        blit(g, FRAME, x, y, w, h);
     }
 
     public static void panel(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x, y, x + w, y + h, 0xe022403e);
-        g.fill(x, y, x + w, y + 1, 0xff607c6d);
+        blit(g, PANEL_SPRITE, x, y, w, h);
     }
 
     /** The coordinates are the item centre's top left, exactly the coordinates stored on a vanilla Slot. */
@@ -78,30 +89,26 @@ public final class StationUi {
     }
 
     public static void slot(GuiGraphics g, int x, int y, boolean enabled) {
-        g.fill(x - 1, y - 1, x + 17, y + 17, enabled ? 0xff614638 : 0xff666a5c);
-        g.fill(x, y, x + 16, y + 16, enabled ? 0xffaf9c7e : 0xff797d6b);
-        g.fill(x, y + 16, x + 17, y + 17, enabled ? PAPER_LIGHT : 0xff969985);
-        g.fill(x + 16, y, x + 17, y + 16, enabled ? PAPER_LIGHT : 0xff969985);
+        blit(g, enabled ? SLOT : SLOT_DISABLED, x - 1, y - 1, 18, 18);
     }
 
     /** Ghost choices are dark with opposed brass corners, so they are distinct without relying on colour. */
     public static void ghostSlot(GuiGraphics g, int x, int y) {
-        g.fill(x - 1, y - 1, x + 17, y + 17, 0xff253a33);
-        for (int dy : new int[]{-1, 16}) {
-            g.fill(x - 1, y + dy, x + 4, y + dy + 1, WARNING);
-            g.fill(x + 12, y + dy, x + 17, y + dy + 1, WARNING);
-        }
-        for (int dx : new int[]{-1, 16}) {
-            g.fill(x + dx, y - 1, x + dx + 1, y + 4, WARNING);
-            g.fill(x + dx, y + 12, x + dx + 1, y + 17, WARNING);
-        }
+        blit(g, GHOST_SLOT, x - 1, y - 1, 18, 18);
     }
 
+    /** The bar's colour carries information, so it tints the fill sprite (white in the mod's own copy). */
     public static void progress(GuiGraphics g, int x, int y, int width, int height, double fraction, int color) {
-        g.fill(x, y, x + width, y + height, 0xff22372f);
+        blit(g, PROGRESS_BACKGROUND, x, y, width, height);
         if (!Double.isFinite(fraction)) return;
         int fill = (int)Math.round(Math.clamp(fraction, 0.0, 1.0) * width);
-        if (fill > 0) g.fill(x, y, x + fill, y + height, color);
+        if (fill <= 0) return;
+        g.setColor((color >> 16 & 255) / 255f, (color >> 8 & 255) / 255f, (color & 255) / 255f, (color >>> 24) / 255f);
+        try {
+            blit(g, PROGRESS_FILL, x, y, fill, height);
+        } finally {
+            g.setColor(1, 1, 1, 1);
+        }
     }
 
     // Keep the current page legible between the arrows even with three-digit page counts.
@@ -169,23 +176,27 @@ public final class StationUi {
         }
     }
 
+    private static final ResourceLocation[] BUTTONS = java.util.stream.Stream.of("button", "button_highlighted",
+            "button_disabled", "button_primary", "button_primary_highlighted", "button_selected",
+            "button_selected_highlighted", "button_selected_disabled").map(StationUi::sprite).toArray(ResourceLocation[]::new);
+
     public static class StationButton extends Button {
         private boolean selected, primary;
         public StationButton(int x, int y, int width, int height, Component label, OnPress action) {
             super(x, y, width, height, label, action, DEFAULT_NARRATION);
         }
         @Override protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float delta) {
-            int x = getX(), y = getY(), w = getWidth(), h = getHeight();
-            boolean focus = active && isHoveredOrFocused();
-            int fill = selected ? 0xff166357 : !active ? 0xffb6ae98 : primary ? 0xff3f6c5b : 0xff304e4d;
-            g.fill(x, y, x + w, y + h, focus ? WARNING : EDGE);
-            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
-            if (active) g.fill(x + 1, y + 1, x + w - 1, y + 2, focus ? PAPER_LIGHT : 0xffb98657);
-            if (selected) {
-                g.fill(x + 1, y + 2, x + 3, y + h - 2, WARNING);
-                g.fill(x + 3, y + h - 2, x + w - 2, y + h - 1, WARNING);
-            }
+            blit(g, BUTTONS[state()], getX(), getY(), getWidth(), getHeight());
             renderString(g, Minecraft.getInstance().font, active || selected ? PANEL_TEXT : MUTED);
+        }
+
+        /** Selected outranks disabled, which outranks primary; only an active button shows the cursor or focus. */
+        private int state() {
+            boolean lit = active && isHoveredOrFocused();
+            if (selected) return !active ? 7 : lit ? 6 : 5;
+            if (!active) return 2;
+            if (primary) return lit ? 4 : 3;
+            return lit ? 1 : 0;
         }
     }
 }
