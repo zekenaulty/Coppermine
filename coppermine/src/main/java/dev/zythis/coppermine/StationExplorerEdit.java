@@ -10,9 +10,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** One proposal against the last authorized scene of this station menu. All addresses stay server-side. */
@@ -62,16 +64,20 @@ public final class StationExplorerEdit {
     void invalidate() { current = null; }
 
     // Never hold a disconnected chunk alive. Same-looking replacements and hidden setting changes invalidate drafts.
-    private record Identity(WeakReference<BlockEntity> ref, long revision) {
-        Identity(BlockEntity be) {
-            this(be == null ? null : new WeakReference<>(be),
+    private record Identity(WeakReference<?> ref, BlockState plain, long revision) {
+        static Identity of(ServerLevel level, BlockPos pos, BlockEntity be) {
+            if (be != null) return new Identity(new WeakReference<>(be), null,
                     be instanceof CopperlineConduitEntity conduit ? conduit.portRevision() : 0);
+            // A Spring exposes its fluid handler directly on the block. Pin its full state and loaded chunk
+            // privately, without projecting extra properties or treating a missing machine entity as a Spring.
+            var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            return new Identity(new WeakReference<>(chunk), level.getBlockState(pos), 0);
         }
 
         boolean matches(Identity other) {
-            if (ref == null || other.ref == null) return ref == other.ref;
-            var be = ref.get();
-            return be != null && !be.isRemoved() && be == other.ref.get() && revision == other.revision;
+            var object = ref.get();
+            return object != null && object == other.ref.get() && plain == other.plain && revision == other.revision
+                    && !(object instanceof BlockEntity be && be.isRemoved());
         }
     }
 
@@ -103,8 +109,10 @@ public final class StationExplorerEdit {
         for (var node : scene.nodes()) {
             var pos = origin.offset(node.offset());
             var be = level.getBlockEntity(pos);
-            identities.add(new Identity(be));
-            if (be != null && !be.isRemoved() && IntegrationContent.mightModify(player, pos, HAND))
+            var identity = Identity.of(level, pos, be);
+            identities.add(identity);
+            boolean present = be != null ? !be.isRemoved() : node.kind() == Kind.ENDPOINT && !identity.plain.hasBlockEntity();
+            if (present && IntegrationContent.mightModify(player, pos, HAND))
                 modifiable.add(pos);
         }
         var masks = new ArrayList<Integer>();

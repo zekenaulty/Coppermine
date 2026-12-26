@@ -409,6 +409,12 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     private long portRevision;
     long portRevision() { return portRevision; }
 
+    @Override public void setBlockState(BlockState state) {
+        // Removing and replacing a plain endpoint (e.g. a Spring) disconnects and reconnects the arm.
+        if (getBlockState() != state) portRevision++;
+        super.setBlockState(state);
+    }
+
     /** Call after changing a port: saves, updates the client, and redraws arms, energy routes and redstone. */
     public void portsChanged() {
         portRevision++;

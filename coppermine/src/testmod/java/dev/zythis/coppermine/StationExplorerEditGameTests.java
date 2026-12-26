@@ -211,4 +211,25 @@ public final class StationExplorerEditGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerEditsSpringExtractionButRejectsAReplacement(GameTestHelper h) {
+        var rig = new Rig(h);
+        var level = h.getLevel();
+        var at = rig.pipe.getBlockPos().south();
+        var spring = StartContent.SPRING.get().defaultBlockState();
+        level.setBlockAndUpdate(at, spring);
+        h.runAfterDelay(10, () -> {
+            h.assertTrue(level.getBlockEntity(at) == null, "expected a plain Spring");
+            var proposal = rig.change(rig.read(), true);
+            level.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(at, spring);
+            h.assertTrue(rig.submit(proposal) == Verdict.STALE && rig.fluid.extractChannel == 0,
+                    "accepted a stale Spring after arm disconnection");
+            var retry = rig.change(rig.read(), true);
+            h.assertTrue(rig.submit(retry) == Verdict.APPLIED && rig.fluid.extractChannel == 11
+                    && rig.item.insertChannel == 3, "fresh Spring edit failed or changed another rule");
+            h.succeed();
+        });
+    }
 }
