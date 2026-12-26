@@ -374,7 +374,7 @@ final class VillageIndustry {
         VillageCommissions.increment(site, "VillageXp", civic);
         VillageCommissions.increment(Copperline.child(site, "DistrictXp"), plan.district(), civic);
         creditJob(giver, job);
-        TradeRanks.add(Copperline.child(Copperline.data(player), entry.skill), project.getInt("Marks"));
+        var guidance = VillageCommissions.commissionMarks(player, entry.skill, project.getInt("Marks"));
         player.giveExperiencePoints(entry.xp);
         Copperline.child(site, "Plots").putLongArray(project.getUUID("Id").toString(), space.stream().mapToLong(Long::longValue).toArray());
         registry.setDirty();
@@ -383,6 +383,7 @@ final class VillageIndustry {
             + " " + entry.skill + " marks · +" + civic + " village XP and reputation · +" + job + " job XP and trust.");
         ledger.remove(ACTIVE);
         offerBoard(player, giver, village);
+        guidance.ifPresent(player::sendSystemMessage);
         return 1;
     }
 

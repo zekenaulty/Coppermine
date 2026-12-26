@@ -1,0 +1,12 @@
+sample,tick,pad,owner,bond,entity,ticket,oak_logs,oak_planks,crafting,charge,paid,work,remaining,pending_planks
+craft-arm-configured,5924,sky,A,B1,E1,T1,2,0,0,-1,False,0,1,0
+body-paid,5941,sky,A,B1,E1,T1,1,0,0,0,True,2048,1,4
+body-blocked,6065,sky,A,B1,E1,T1,1,0,0,0,True,2048,1,4
+body-loaded,21262,stone,A,B1,E1,T1,1,0,0,0,True,2048,1,4
+body-safe,21341,sky,A,B1,E1,T1,1,0,0,0,True,2048,1,4
+craft-release-delivered,21614,sky,A,B1,E1,T1,1,4,1,384,False,0,0,0
+craft-release-stable,23352,sky,A,B1,E1,T1,1,4,1,384,False,0,0,0
+body-rotor-stone,23562,stone,A,B1,E1,T1,1,4,1,384,False,0,0,0
+body-rotor-sky,23619,sky,A,B1,E1,T1,1,4,1,384,False,0,0,0
+body-redeployed,37512,sky,A,B1,E2,T3,1,4,1,384,False,0,0,0
+body-revalidated,39254,sky,A,B1,E2,T3,1,4,1,384,False,0,0,0

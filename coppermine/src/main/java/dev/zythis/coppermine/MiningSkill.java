@@ -159,7 +159,7 @@ public final class MiningSkill {
         if(xp>0)p.giveExperiencePoints(xp);
     }
     /** Hand-sifting four cobblestone in a stream advances mining skill, rolls panning flecks and can hit a mineral pocket. */
-    static void onHandSift(ServerPlayer p,BlockPos pos){
+    static void onHandSift(ServerPlayer p,BlockPos pos,HandSifting.Receipt receipt){
         if(p==null||p instanceof FakePlayer||p.isCreative()||p.isSpectator()||!p.isAlive())return;
         var l=p.serverLevel();
         var d=data(p);long old=marks(p),next=Math.min(Long.MAX_VALUE-2,old)+2;
@@ -177,7 +177,8 @@ public final class MiningSkill {
             d.putBoolean("Found",true);d.putInt("Dry",0);xp+=pocketXp(r);
             ItemStack gift=MiningPockets.personal(p,r).roll(rand,true,PassiveSkillEffects.handSiftingYield(p,true));
             ItemStack specimen=specimen(p,true);
-            showPocket(p,gift,specimen,xp);
+            receipt.find(gift,true);
+            if(!specimen.isEmpty())receipt.specimen(specimen);
             Copperline.ring(l,pos,1.2f);
             RewardDelivery.give(p,gift);
             if(!specimen.isEmpty())RewardDelivery.give(p,specimen);
@@ -186,12 +187,14 @@ public final class MiningSkill {
             if(r>=2&&rand.nextInt(100)<15+5*TradeRanks.manual(r)){
                 ItemStack fleck=panningFleck(rand,TradeRanks.manual(r));
                 PassiveSkillEffects.richer(p,fleck,PassiveSkillEffects.handSiftingYield(p,false));
-                p.displayClientMessage(Component.literal("Stream find · +"+fleck.getCount()+" ")
-                    .append(fleck.getHoverName()).withStyle(ChatFormatting.GOLD),true);
+                receipt.find(fleck,false);
                 RewardDelivery.give(p,fleck);
             }
         }
-        if(xp>0)p.giveExperiencePoints(xp);
+        if(xp>0){
+            receipt.xp(xp);
+            p.giveExperiencePoints(xp);
+        }
     }
     /** The ledger key of a golem's mineral pockets in {@link GolemSkills}. */
     static final String GOLEM_POCKETS="mining";
@@ -329,6 +332,7 @@ public final class MiningSkill {
         e.getDispatcher().register(Commands.literal(Copperline.COMMAND).then(Commands.literal("mining").executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();
             Copperline.say(p,summary(p)+". Quarry stone earns 1 mark and ore earns 3. Each swing can uncover a richer supply pocket and vanilla XP.");
+            HandSifting.Receipt.recall(p);
             return 1;
         })));
     }

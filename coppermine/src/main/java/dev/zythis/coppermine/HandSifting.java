@@ -1,7 +1,10 @@
 package dev.zythis.coppermine;
 
 import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
@@ -61,9 +64,11 @@ final class HandSifting {
             boolean grain=!(sp instanceof FakePlayer)&&!sp.isCreative()&&!ProvingGround.inside(sp)&&!MonsterArena.inside(sp)
                     &&(!FoldstoneContent.discovered(sp)||material==Items.COBBLESTONE&&sp.isShiftKeyDown());
             if(!pay(sp,material,grain))return InteractionResultHolder.fail(tool);
+            var receipt = new Receipt(material, tool.getItem(), grain);
             double bonus=PassiveSkillEffects.handSiftingYield(sp,false);
             for(var earned:recipe.get().value().roll(level.random)){
                 RewardDelivery.give(sp,PassiveSkillEffects.richer(sp,earned,bonus));
+                receipt.product(earned);
                 MiningProof.sifted(sp,earned);
             }
             // Switching to another material's mesh cannot skip the shared two-second rinse.
@@ -71,11 +76,93 @@ final class HandSifting {
                 sp.getCooldowns().addCooldown(kind.sample().getItem(),COOLDOWN);
             boolean firstSift=!Copperline.has(sp,"quarry/first_hand_sift");
             if(firstSift)Copperline.record(sp,"quarry/first_hand_sift");
-            sp.displayClientMessage(Component.translatable("message.coppermine.sifting.hand_yield",HANDFUL,new ItemStack(material).getHoverName(),tool.getHoverName()),true);
-            MiningSkill.onHandSift(sp,pos);
+            MiningSkill.onHandSift(sp,pos,receipt);
+            boolean firstGrain=grain&&!FoldstoneContent.discovered(sp);
             if(grain)FoldstoneContent.delivered(sp);
+            receipt.show(sp,firstSift||firstGrain);
         }
         return InteractionResultHolder.sidedSuccess(tool,level.isClientSide);
+    }
+
+    /** Only the latest paid handful. Keep server item translation keys and counts, never the tool's custom text. */
+    static final class Receipt {
+        private static final String LAST = "LastSift";
+        private final CompoundTag data = new CompoundTag();
+        private final CompoundTag products = new CompoundTag();
+
+        Receipt(Item feed, Item mesh, boolean grain) {
+            data.putString("Feed", feed.getDescriptionId());
+            data.putString("Mesh", mesh.getDescriptionId());
+            data.putBoolean("Grain", grain);
+            data.put("Products", products);
+        }
+
+        void product(ItemStack stack) {
+            // Higher meshes can roll the same product twice. Each stack already had its own yield roll.
+            String key = stack.getItem().getDescriptionId();
+            products.putInt(key, products.getInt(key) + stack.getCount());
+        }
+
+        void find(ItemStack stack, boolean pocket) {
+            data.putString("Find", stack.getItem().getDescriptionId());
+            data.putInt("Count", stack.getCount());
+            data.putBoolean("Pocket", pocket);
+        }
+
+        void specimen(ItemStack stack) {
+            data.putString("Specimen", stack.getItem().getDescriptionId());
+            data.putInt("SpecimenCount", stack.getCount());
+        }
+
+        void xp(int amount) { data.putInt("Xp", amount); }
+
+        void show(ServerPlayer player, boolean tutorial) {
+            Copperline.child(Copperline.data(player), "Mining").put(LAST, data);
+            // Ada's introduction covers the action bar on small screens. Put the full receipt after it.
+            if (tutorial) {
+                player.sendSystemMessage(message(data, false));
+                return;
+            }
+            // Reserve room for the grain, pocket and specimen on a 640-wide HUD.
+            int extras = (data.getBoolean("Grain") ? 1 : 0) + (data.contains("Find") ? 1 : 0)
+                    + (data.contains("Specimen") ? 1 : 0);
+            player.displayClientMessage(message(data, products.size() > 3 || products.size() + extras > 4), true);
+        }
+
+        static void recall(ServerPlayer player) {
+            var saved = Copperline.data(player).getCompound("Mining").getCompound(LAST);
+            if (!saved.isEmpty()) player.sendSystemMessage(message(saved, false));
+        }
+
+        private static MutableComponent quantity(int count, String key) {
+            return Component.literal(count + " ").append(Component.translatable(key));
+        }
+
+        private static Component message(CompoundTag data, boolean brief) {
+            var line = Component.translatable("message.coppermine.sifting.hand_yield", HANDFUL,
+                    Component.translatable(data.getString("Feed")), Component.translatable(data.getString("Mesh")));
+            var products = data.getCompound("Products");
+            var keys = products.getAllKeys().stream().limit(SiftingRecipe.MAX_RESULTS).sorted().toList();
+            if (brief || keys.isEmpty()) {
+                int total = keys.stream().mapToInt(products::getInt).sum();
+                line.append(" · ").append(Component.translatable("message.coppermine.sifting.total", total));
+            } else {
+                for (String key : keys) line.append(" · ").append(quantity(products.getInt(key), key));
+            }
+            if (data.getBoolean("Grain")) line.append(" · ").append(quantity(1, FoldstoneContent.GRAIN.get().getDescriptionId()));
+            if (brief && data.contains("Specimen")) {
+                line.append(" · ").append(Component.translatable("message.coppermine.sifting.pocket_specimen",
+                        data.getInt("Count"), data.getInt("SpecimenCount")).withStyle(ChatFormatting.GOLD));
+            } else if (data.contains("Find")) {
+                var label = data.getBoolean("Pocket") ? "message.coppermine.sifting.pocket" : "message.coppermine.sifting.fleck";
+                var find = Component.translatable(label, quantity(data.getInt("Count"), data.getString("Find")));
+                if (data.contains("Specimen")) find.append(" + ").append(quantity(data.getInt("SpecimenCount"), data.getString("Specimen")));
+                line.append(" · ").append(find.withStyle(ChatFormatting.GOLD));
+            }
+            if (data.contains("Xp")) line.append(" · ").append(Component.translatable("message.coppermine.sifting.xp", data.getInt("Xp")));
+            if (brief) line.append(" · ").append(Component.literal("/coppermine mining").withStyle(ChatFormatting.AQUA));
+            return line;
+        }
     }
 
     private static boolean isFeed(ItemStack stack){return FEEDS.contains(stack.getItem());}

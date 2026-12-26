@@ -25,6 +25,19 @@ if (shippingGame) {
                      fileTree('coppermine/content/chapters'), fileTree('coppermine/schema'),
                      fileTree('coppermine/src/main/resources/data/coppermine/data_maps/item'),
                      fileTree('coppermine/src/main/resources/data/coppermine/advancement'))
+        // Pricing checks optional prepared vanilla recipes. If both tasks run, read the finished JAR.
+        mustRunAfter('createMinecraftArtifacts')
+        inputs.files('scripts/shop_pricing.py', 'pack.lock.json',
+                     'coppermine/src/main/java/dev/zythis/coppermine/BuilderSkill.java',
+                     'coppermine/src/main/resources/assets/coppermine/lang/en_us.json',
+                     'coppermine/src/main/resources/data/coppermine/copperline/shop_pricing.json',
+                     fileTree('scripts/fixtures') { include 'minecraft-bucket-*.json' },
+                     fileTree('coppermine/src/main/resources/data') {
+                         include '*/recipe/**/*.json', 'coppermine/industrial_profiles/*/coppermine/integration/*.json'
+                     },
+                     fileTree('build') { include '*/moddev/artifacts/*minecraft-resources.jar' })
+        outputs.file(file('docs/quest-rewards.md'))
+        outputs.file(file('coppermine/src/testmod/resources/fixtures/coppermine/quest_lessons.json'))
         // One FTB bundle per industrial profile: Normal in FTB's own folder, the others beside it (#432).
         ['quests', 'quests-easy', 'quests-expert', 'quests-extreme'].each { outputs.dir(file("coppermine/overrides/config/ftbquests/${it}")) }
         outputs.file(file('coppermine/src/main/resources/data/coppermine/copperline/journal.json'))

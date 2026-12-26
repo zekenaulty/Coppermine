@@ -50,6 +50,8 @@ Add a survey hint to try a Lens before the first exploration rank. Compare the s
 
 ## Decisions to preserve
 
+**Follow-up · [Team credit and individual claims](../evidence/recovery-rewards-414/README.md#team-credit-and-individual-claims).** A returning teammate saw a completed quest without personal survey credit. The named compass paid once for the party. The two redstone paid once per player, including the late claim after restart.
+
 | Question | Disposition and evidence |
 |---|---|
 | Did onboarding work? | **Complete and verified** for [#386](https://github.com/zekenaulty/Coppermine/issues/386#issuecomment-7980715230) opening the 41-page manual via starter, lectern, guide, craft and reload, and [#387](https://github.com/zekenaulty/Coppermine/issues/387#issuecomment-8054440617) withholding exhibit progress in the recorded Expert and two-player checks. W4 concerns separate delivery and instruction cases. |

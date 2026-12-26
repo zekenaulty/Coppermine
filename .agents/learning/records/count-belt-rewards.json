@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "count-belt-rewards",
+  "scope": "coppermine",
+  "kind": "practice",
+  "recorded_on": "2026-12-26",
+  "status": "accepted",
+  "title": "Include Work Belt stock in live reward counts",
+  "trigger": "McBotty missing rewards ledger RCON inventory Work Belt Stock quest hand sift village commission",
+  "guidance": "Capture inventory before and after payout. A count-only clear command can report zero while the equipped belt has the reward. Sum loose stacks and the belt's custom data Stock entries, matching Type (including components for named items) and counting Quantity. Type.count is the exemplar size. Query the equipped stack separately if a long inventory reply is truncated. On disk, check Curios attachments as well as Inventory. Check drops if storage was full.",
+  "evidence": [
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/RewardDelivery.java#L22-L53",
+      "revision": "7a71811d3faa94fd4123dbb3b3819457dc06349d"
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/recovery-rewards-414/README.md",
+      "revision": "7a71811d3faa94fd4123dbb3b3819457dc06349d",
+      "note": "A fiber sift added an andesite and an iron nugget to the worn starter belt. Both count-only queries stayed at zero. The first garden's Crop Pot also landed in belt stock."
+    }
+  ],
+  "recheck": "After reward routing, belt storage or Curios changes, verify where the equipped stack is saved and compare both loose and stored counts around a single known payout.",
+  "tags": ["mcbotty", "belt", "payout", "inventory", "quest"]
+}

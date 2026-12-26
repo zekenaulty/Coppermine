@@ -1,0 +1,16 @@
+Checkpoint,A compasses,A redstone,A advancements,B compasses,B redstone,B advancements,Completed cards,Team collector,Fare collectors,Original receipts
+Before setup,0,0,None,0,0,None,,,,
+A received the advancement grants,0,0,Survey + Tuning,Offline,Offline,Offline,,,,
+A claimed the team compass,1,0,Survey + Tuning,Offline,Offline,Offline,,,,
+A claimed the fares,1,2,Survey + Tuning,Offline,Offline,Offline,,,,
+B returned,1,2,Survey + Tuning,0,0,None,,,,
+B tried the team reward,1,2,Survey + Tuning,0,0,None,,,,
+B viewed the fares,1,2,Survey + Tuning,0,0,None,,,,
+First shutdown,1,2,Survey + Tuning,0,0,None,2,A,A,Initial
+Both rejoined after restart,1,2,Survey + Tuning,0,0,None,,,,
+B retried the team reward,1,2,Survey + Tuning,0,0,None,,,,
+B claimed the fares,1,2,Survey + Tuning,0,2,None,,,,
+B retried the fares,1,2,Survey + Tuning,0,2,None,,,,
+A retried the fares,1,2,Survey + Tuning,0,2,None,,,,
+A retried the team reward,1,2,Survey + Tuning,0,2,None,,,,
+Final shutdown,1,2,Survey + Tuning,0,2,None,2,A,A and B,Preserved
