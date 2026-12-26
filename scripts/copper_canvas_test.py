@@ -1514,6 +1514,19 @@ class PlanTest(unittest.TestCase):
         self.assertTrue(abs(arrow - (128, 86, 42)).max() < 40, arrow)  # the arrow inlaid in dark brass
         self.assertGreater(built[100:110, 60:70, 0].mean(), 150)  # and the board round it
 
+    def test_the_source_log_names_each_source_its_terms_and_what_to_replace(self):
+        row = lambda layout, texture="minecraft:block/stone": copper_canvas.log_row({"texture": texture,
+                                                                                     "layout": layout})
+        create = row("traced: enlarged create:block/andesite_casing from create-1.21.1-6.0.10.jar")
+        self.assertEqual((create["source"], create["version"], create["replace_before_commercial_use"]),
+                         ("Create", "6.0.10", "yes"))
+        self.assertIn("All Rights Reserved", create["terms"])
+        shape = row("shape only: alpha of minecraft:item/clock_00", "minecraft:item/clock_00")
+        self.assertEqual((shape["source"], shape["replace_before_commercial_use"]), ("Minecraft", "review"))
+        own = row("traced: enlarged coppermine:block/kiln from coppermine, packed back to their UVs")
+        self.assertEqual((own["source"], own["replace_before_commercial_use"]), ("Coppermine", "no"))
+        self.assertEqual(row("none")["replace_before_commercial_use"], "no")
+
     def test_a_small_editions_walnut_tile_still_quilts(self):
         # Dec 26: the 32x edition's recess walnut is 29 texels wide, under the quilt's 16-texel band twice over.
         from art import canvas

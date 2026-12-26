@@ -3464,37 +3464,115 @@ def textures(args):
     return 0
 
 
+# #504's source log: for each source of game or mod art a texture was made from, its version and the terms its
+# files state, read from what ships (Dec 26). Keys are the names the layout notes give a source.
+LOG_SOURCES = {
+    "minecraft": ("Minecraft", "1.21.1 client", "Mojang Studios' art: the Minecraft EULA and Usage Guidelines"),
+    "create": ("Create", "6.0.10", "All Rights Reserved: Create's assets (LICENSE.md in create-1.21.1-6.0.10.jar)"),
+    "lootr": ("Lootr", "1.11.38.127", "its mods.toml names https://github.com/noobanidus/Lootr/blob/1.16/LICENSE "
+                                      "(not read here)"),
+    "coppermine": ("Coppermine", "this repository", "the project's own art"),
+}
+# How a layout note says the source was used, in its words, and whether that use carries the source's pixels.
+LOG_USES = [
+    ("traced: enlarged", "the source texture, enlarged, guided the painting (layout and palette)", True),
+    ("traced: texel map", "the source's texels were mapped onto a painting", True),
+    ("face-work sheet", "the source's faces were laid out as the painting's guide", True),
+    ("traced:", "a painting was moved where the source's own variant differs", True),
+    ("shape only", "only the source's outline (its alpha) shaped the painting", False),
+    ("own guide", "the pack's own guide", False),
+]
+# Families the pack builds in code from game or mod art, not from a master (#504's "one shared entry can cover a
+# family"): what each takes from its source.
+LOG_BUILT = [
+    ("minecraft", "interface screens and HUD", "built on the game's exact layouts; its marks inlaid in the pack's "
+     "colours", "minecraft:gui/*"),
+    ("minecraft", "interface sprites", "the game's small sprites retinted into the pack's materials",
+     "minecraft:gui/sprites/*"),
+    ("create", "Create's interface sheets", "built on Create's exact layouts; its marks inlaid, and its loose "
+     "sprites smaller than 24 GUI pixels kept as Create drew them, enlarged", "create:gui/*"),
+    ("minecraft", "relief entities (armour, chests and others)", "the game's texel lighting kept, times the "
+     "painted material's tone and grain", "minecraft:entity/*, minecraft:models/armor/*"),
+]
+
+
+def log_source(layout, resource):
+    """The LOG_SOURCES key a layout note names (the JAR it was traced from, or the namespace whose outline or faces
+    it took), or "" for none."""
+    for key in ("minecraft_", "create-", "lootr-"):
+        if key in layout:
+            return key.rstrip("_-")
+    if layout.endswith("coppermine") or "from coppermine" in layout:
+        return "coppermine"
+    named = layout.split(" of ", 1)[1].split(":", 1)[0] if " of " in layout else resource.split(":", 1)[0]
+    return named if named in LOG_SOURCES and layout != "none" else ""
+
+
+def log_row(row):
+    """ROW (texture, layout, ...) with the source's name, version and terms, its use, and whether to replace it
+    before any commercial use: yes where the source's pixels are carried, review where only its outline is."""
+    layout = row["layout"]
+    source = log_source(layout, row["texture"])
+    use, carries = next(((u, c) for prefix, u, c in LOG_USES if layout.startswith(prefix)), ("none", False))
+    name, version, terms = LOG_SOURCES.get(source, ("", "", ""))
+    own = source in ("", "coppermine")
+    row.update({"source": name, "version": version, "terms": terms, "use": use,
+                "replace_before_commercial_use": "no" if own else "yes" if carries else "review",
+                "third_party_layout": "no" if own else "yes" if carries else "shape"})
+    return row
+
+
 def source_log(args):
-    """One row per texture in the library: how its layout was found, its anchors and its job."""
+    """#504's source log. OUT (CSV) has one row per texture in the library: how its layout was found, its anchors
+    and its job, and, from LOG_SOURCES and LOG_USES, the source's name, version and terms, how it was used and
+    whether it should be replaced before any commercial use. Beside it, OUT's stem + "-families.csv" groups those
+    rows into families (source, use and plan) with LOG_BUILT's code-built families: the lightweight log #504 keeps
+    with the asset manifest."""
     import csv
+    from collections import defaultdict
     library, sources = canvas.Library(), Sources()
+
     rows = []
     for record, path in masters(library):
-        layout = record.get("layout", "")
-        rows.append({"texture": record["resource"], "kind": record["kind"], "layout": layout,
-                     "third_party_layout": "yes" if layout.startswith("traced") and not layout.endswith("coppermine")
-                     else "shape" if layout.startswith("shape") else "no",
+        rows.append({"texture": record["resource"], "kind": record["kind"], "layout": record.get("layout", ""),
                      "anchors": " ".join(record.get("anchors", [])), "job": record.get("job", ""),
                      "plan": record.get("plan", ""), "sha256": record.get("sha256", "")})
     derived = library.root / "derived.json"
     for target, base in (json.loads(derived.read_text(encoding="utf-8")).items() if derived.is_file() else []):
         if library.master_path(base).is_file():
             rows.append({"texture": target, "kind": "derive", "layout": f"traced: texel map of {target} from "
-                         f"{sources.origin(target)}", "third_party_layout": "yes", "anchors": base, "job": "",
-                         "plan": "", "sha256": ""})
+                         f"{sources.origin(target)}", "anchors": base, "job": "", "plan": "", "sha256": ""})
     states = library.root / "states.json"
     for target, base in (json.loads(states.read_text(encoding="utf-8")).items() if states.is_file() else []):
         if library.master_path(base).is_file() and not library.master_path(target).is_file():
             rows.append({"texture": target, "kind": "state", "layout": f"traced: {base}'s painting moved where the "
-                         f"game's {target} differs ({sources.origin(target)})", "third_party_layout": "yes",
-                         "anchors": base, "job": "", "plan": "", "sha256": ""})
-    rows.sort(key=lambda r: r["texture"])
+                         f"game's {target} differs ({sources.origin(target)})", "anchors": base, "job": "",
+                         "plan": "", "sha256": ""})
+    rows = sorted((log_row(r) for r in rows), key=lambda r: r["texture"])
+    fields = ["texture", "kind", "source", "version", "terms", "use", "replace_before_commercial_use", "layout",
+              "third_party_layout", "anchors", "job", "plan", "sha256"]
     with open(args.out, "w", newline="", encoding="utf-8") as out:
-        writer = csv.DictWriter(out, fieldnames=list(rows[0]) if rows else ["texture"])
+        writer = csv.DictWriter(out, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
-    traced = sum(r["third_party_layout"] == "yes" for r in rows)
-    print(f"{len(rows)} textures, {traced} with a layout traced from game or mod art -> {args.out}")
+    families = defaultdict(list)
+    for r in rows:
+        families[(r["source"], r["version"], r["terms"], r["use"], r["replace_before_commercial_use"],
+                  r["plan"] or r["kind"])].append(r["texture"])
+    out_families = Path(args.out).with_name(Path(args.out).stem + "-families.csv")
+    with open(out_families, "w", newline="", encoding="utf-8") as out:
+        writer = csv.writer(out)
+        writer.writerow(["family", "source", "version", "terms", "use", "outputs", "count",
+                         "replace_before_commercial_use"])
+        for (name, version, terms, use, replace, plan), textures in sorted(families.items()):
+            writer.writerow([plan, name or "none", version, terms, use, f"{textures[0]} ... {textures[-1]}",
+                             len(textures), replace])
+        for source, family, use, outputs in LOG_BUILT:
+            name, version, terms = LOG_SOURCES[source]
+            writer.writerow([family + " (built in code)", name, version, terms, use, outputs, "", "yes"])
+    flagged = sum(r["replace_before_commercial_use"] == "yes" for r in rows)
+    print(f"{len(rows)} textures, {flagged} carrying game or mod art to replace before any commercial use -> "
+          f"{args.out}; {len(families) + len(LOG_BUILT)} families -> {out_families}")
     return 0
 
 
