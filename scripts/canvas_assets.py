@@ -1001,7 +1001,8 @@ def main(argv=None):
     state = Path(args.state)
     try:
         if args.command == "plan":
-            _, _, report = make_plan(args)
+            with Lock(state):  # never replace the plan under a running build, upload or verify (#643 review)
+                _, _, report = make_plan(args)
             print(report)
             return OK
         if args.command == "status":

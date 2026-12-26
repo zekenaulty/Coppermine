@@ -308,11 +308,15 @@ class CanvasAssetsTest(unittest.TestCase):
         self.assertEqual(fresh.head(self.staging), fresh.commits()[-1])
 
     def test_a_running_copy_holds_the_lock(self):
-        self.f.state.mkdir(parents=True)
+        self.f.plan()
+        plan = (self.f.state / "plan.json").read_bytes()
         (self.f.state / "lock.json").write_text(json.dumps(
             {"pid": os.getpid(), "host": ca.socket.gethostname(), "started": ca.process_started(os.getpid())}))
-        self.f.plan()
         self.f.run(check=ca.LOCKED)
+        self.f.cli("build", check=ca.LOCKED)
+        (self.f.library / "masters/minecraft/block/face_00.png").write_bytes(png(48, 48, 4242))
+        self.f.cli("plan", "--library", str(self.f.library), "--fonts-dir", str(self.f.fonts), check=ca.LOCKED)
+        self.assertEqual((self.f.state / "plan.json").read_bytes(), plan)  # the running copy's plan is untouched
 
     def test_a_checked_out_branch_is_judged_by_its_own_manifest(self):
         self.f.plan()
