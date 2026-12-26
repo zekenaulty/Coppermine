@@ -77,8 +77,9 @@ final class HandSifting {
             boolean firstSift=!Copperline.has(sp,"quarry/first_hand_sift");
             if(firstSift)Copperline.record(sp,"quarry/first_hand_sift");
             MiningSkill.onHandSift(sp,pos,receipt);
+            boolean firstGrain=grain&&!FoldstoneContent.discovered(sp);
             if(grain)FoldstoneContent.delivered(sp);
-            receipt.show(sp);
+            receipt.show(sp,firstSift||firstGrain);
         }
         return InteractionResultHolder.sidedSuccess(tool,level.isClientSide);
     }
@@ -115,8 +116,13 @@ final class HandSifting {
 
         void xp(int amount) { data.putInt("Xp", amount); }
 
-        void show(ServerPlayer player) {
+        void show(ServerPlayer player, boolean tutorial) {
             Copperline.child(Copperline.data(player), "Mining").put(LAST, data);
+            // Ada's introduction covers the action bar on small screens. Put the full receipt after it.
+            if (tutorial) {
+                player.sendSystemMessage(message(data, false));
+                return;
+            }
             // Reserve room for the grain, pocket and specimen on a 640-wide HUD.
             int extras = (data.getBoolean("Grain") ? 1 : 0) + (data.contains("Find") ? 1 : 0)
                     + (data.contains("Specimen") ? 1 : 0);

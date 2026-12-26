@@ -36,6 +36,9 @@ public final class HandSiftReceiptGameTests {
             setXRot(90);
             setItemInHand(InteractionHand.MAIN_HAND, mesh.sample());
             setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.COBBLESTONE, 8));
+        }
+
+        void returning() {
             // A returning sifter can still request a grain without Ada's separate introductory parcel.
             Copperline.data(this).putBoolean(FoldstoneContent.RECEIPT, true);
             Copperline.record(this, "quarry/first_hand_sift");
@@ -56,10 +59,40 @@ public final class HandSiftReceiptGameTests {
     }
 
     @GameTest(template = "test_room", timeoutTicks = 220)
+    public static void firstGrainKeepsOneFullChatReceiptSeparateFromAdasParcel(GameTestHelper h) {
+        CumulativeHandSiftingGameTests.river(h, stream -> {
+            for (boolean legacy : new boolean[]{false, true}) {
+                var player = new Sifter(h, stream, legacy ? RefineryMesh.NETHERITE : RefineryMesh.FIBER);
+                if (legacy) Copperline.record(player, "quarry/first_hand_sift");
+                // Isolate Ada's copper from a possible copper pocket.
+                Copperline.child(Copperline.data(player), "Mining").putLong("LastStroke", player.server.overworld().getGameTime());
+                CumulativeHandSiftingGameTests.use(player);
+                var receipts = player.chat.stream().filter(line -> line.getContents() instanceof TranslatableContents text
+                        && text.getKey().equals("message.coppermine.sifting.hand_yield")).toList();
+                h.assertTrue(player.overlays.isEmpty() && receipts.size() == 1 && receipts.getFirst() == player.chat.getLast(),
+                        "the tutorial should end with one receipt in chat only");
+                var detail = receipts.getFirst().getString();
+                var copper = AllItems.COPPER_NUGGET.get();
+                var inv = player.getInventory();
+                h.assertTrue(inv.countItem(copper) == 4 && !detail.contains(copper.getDescription().getString())
+                        && inv.countItem(FoldstoneContent.GRAIN.get()) == 1 && inv.countItem(Items.ANDESITE) == 1
+                        && inv.countItem(Items.IRON_NUGGET) == 1, "first grain or separate copper parcel miscounted");
+                for (var stack : inv.items) {
+                    if (stack.isEmpty() || stack.is(copper) || stack == player.getMainHandItem()) continue;
+                    var item = stack.getItem();
+                    h.assertTrue(detail.contains(inv.countItem(item) + " " + item.getDescription().getString()),
+                            "tutorial receipt missed " + item + " or its combined quantity");
+                }
+            }
+        });
+    }
+
+    @GameTest(template = "test_room", timeoutTicks = 220)
     public static void oneReceiptIncludesMasteredBeltProductsAndTheSimultaneousFind(GameTestHelper h) {
         CumulativeHandSiftingGameTests.river(h, stream -> {
             for (boolean pocket : new boolean[]{true, false}) {
                 var player = new Sifter(h, stream, RefineryMesh.FIBER);
+                player.returning();
                 var belt = CumulativeHandSiftingGameTests.belt(player);
                 var ranks = Copperline.child(SkillTrees.allocation(player, SkillTrees.Skill.MINING), "Ranks");
                 ranks.putInt("mining_mastery", 20);
@@ -91,6 +124,7 @@ public final class HandSiftReceiptGameTests {
     public static void longSiftKeepsAnItemizedReceiptAfterARefusedRetry(GameTestHelper h) {
         CumulativeHandSiftingGameTests.river(h, stream -> {
             var player = new Sifter(h, stream, RefineryMesh.NETHERITE);
+            player.returning();
             player.setShiftKeyDown(true);
             // Another stroke in this tick has used the pocket roll. The paid recipe and grain still count.
             Copperline.child(Copperline.data(player), "Mining").putLong("LastStroke", player.server.overworld().getGameTime());
