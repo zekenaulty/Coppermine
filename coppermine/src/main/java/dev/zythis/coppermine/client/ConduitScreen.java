@@ -200,6 +200,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     }
 
     private static String enabled(boolean value){return value?"on":"off";}
+    private String fittingState(Direction side,ConduitPort port){
+        boolean nozzle=menu.conduit.nozzle(side);
+        return (nozzle?"Nozzle":"Intake")+((nozzle?port.insert:port.extract)?" armed":" off");
+    }
     static boolean inputPaused(ConduitPort port){
         return port.domain==ConduitDomain.REDSTONE&&port.insert&&port.extract;
     }
@@ -267,7 +271,9 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             faces[i].selected=i==menu.face;faces[i].closed=menu.conduit.isSideClosed(side);
             faces[i].connected=CopperlineConduitBlock.connected(menu.conduit.getBlockState(),side);
             boolean extra=menu.conduit.hasAdditionalRoutes(menu.domain(),side);
-            String state=faces[i].closed?"Closed to all transport":extra?"Block faces configured":inputPaused(p)?"Output on, input paused":p.active()?
+            String state=faces[i].closed?"Closed to all transport":
+                takesItems()&&menu.conduit.fitted(side)?fittingState(side,p):
+                extra?"Block faces configured":inputPaused(p)?"Output on, input paused":p.active()?
                 (p.insert&&p.extract?"Both directions":p.insert?"To block":"From block"):"Off for "+menu.domain().label().toLowerCase(java.util.Locale.ROOT);
             faces[i].state("",FACES[i]+" · "+neighbors[i]+" · "+state,FACES[i]+" face. "+state+".\n"+
                 (faces[i].closed?"Select this face, then click Open to reopen it.":
@@ -459,7 +465,9 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
             }
             int hover=scene.pick(mouseX,mouseY);
             var port=menu.port();
-            String state=menu.conduit.isSideClosed(menu.side())?"Face closed":inputPaused(port)?"Output only":
+            String state=menu.conduit.isSideClosed(menu.side())?"Face closed":
+                takesItems()&&menu.conduit.fitted(menu.side())?fittingState(menu.side(),port):
+                inputPaused(port)?"Output only":
                 port.insert&&port.extract?"Both directions":port.insert?"To block":port.extract?"From block":"Off";
             scene.draw(graphics,menu,hover,menu.blockFace<0?heading():FACES[menu.face]+" · "+neighbor+" · "+state,TABS[menu.tab]+" · "+state);
         }
