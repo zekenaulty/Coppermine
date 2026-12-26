@@ -44,8 +44,13 @@ public final class ExplorationSkill {
         atlas.putLong("Charted", Math.min(Long.MAX_VALUE - 1, Math.max(0, atlas.getLong("Charted"))) + 1);
         return true;
     }
+    // Crossing the aisle or logging back into a pending return must never train equipment or the atlas.
+    private static boolean exploring(ServerPlayer player) {
+        return !player.isSpectator() && !player.isCreative() && !(player instanceof FakePlayer)
+                && !FoldGallery.inside(player) && !FoldGallery.crossing(player);
+    }
     static void travel(ServerPlayer player, int x, int z) {
-        if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return;
+        if (!exploring(player)) return;
         var atlas = atlas(player);
         if (!visit(atlas, player.level().dimension().location().toString(), x, z)) return;
         for(var stack:player.getArmorSlots())if(stack.getItem() instanceof EquipmentContent.Armor)
@@ -59,7 +64,7 @@ public final class ExplorationSkill {
             player.displayClientMessage(Component.literal("Exploration · " + TITLES[grade] + " · " + charted + " chunks charted"), true);
     }
     @SubscribeEvent static void moved(EntityEvent.EnteringSection event) {
-        if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator() && !player.isCreative() && !(player instanceof FakePlayer)) {
+        if (event.getEntity() instanceof ServerPlayer player && exploring(player)) {
             var pos = event.getNewPos();
             if (event.didChunkChange()) travel(player, pos.x(), pos.z());
             discover(player);
@@ -73,7 +78,7 @@ public final class ExplorationSkill {
     }
     /** Both persisted structure arrivals and real encounter entries share the same personal atlas. */
     static boolean discover(ServerPlayer player, ExplorationSites.Type type, BlockPos center, String title) {
-        if (player.isSpectator() || player.isCreative() || player instanceof FakePlayer) return false;
+        if (!exploring(player)) return false;
         var atlas = atlas(player);
         var sites = Copperline.child(Copperline.child(atlas,"Landmarks"),player.level().dimension().location().toString());
         // Revisits change the return bearing without paying a second discovery reward.

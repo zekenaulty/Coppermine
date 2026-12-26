@@ -50,7 +50,7 @@ final class LegacyFieldBag extends BundleItem {
     }
 
     @Override public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
-        if (!(holder instanceof ServerPlayer player) || player.tickCount % 10 != 0) return;
+        if (!(holder instanceof ServerPlayer player) || player.tickCount % 10 != 0 || FoldGallery.inside(player)) return;
         var inventory = player.getInventory();
         // The native tick's slot index is local to each inventory list; locate the original stack itself.
         for (int index = 0; index < inventory.getContainerSize(); index++) {
