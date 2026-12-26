@@ -1,5 +1,6 @@
 """Exercise village replay controls. --historical PATH also checks the original extracted data tree."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -13,7 +14,7 @@ import nbtlib as n
 from authoring_io import accepted, load, validate
 import village_astra as astra
 import village_astra_revise as revision
-from village_parents import PARENTS, check_sources
+from village_parents import PARENTS, check_sources, payload_digest
 import village_studio as studio
 
 PARENT = astra.BASE.parent.parent
@@ -134,6 +135,24 @@ class Preservation(unittest.TestCase):
                     astra.run(plans, parent)
                 path.write_bytes(original)
 
+    def test_stair_edition_is_atomic_and_current_briefs_use_current_measurements(self):
+        paths = {p.stem: p for p in (PARENT/"structure/astra").glob("*.nbt")}
+        pins = PARENTS["astra"]
+        self.assertEqual(check_sources(paths, pins, stairs=astra.STAIRS), "stairs")
+        # Even an authentic pre-repair inn mixed into a repaired town is invalid.
+        def mixed(path):
+            return pins["inn"]["coppermine"] if path.stem == "inn" else payload_digest(path)
+        with patch("village_parents.payload_digest", side_effect=mixed):
+            with self.assertRaisesRegex(ValueError, "mixed parent"):
+                astra.reviewed_parent(PARENT)
+        prompt, _ = astra.ordered_request(8, REVISIONS, PARENT)
+        current = json.loads(prompt.splitlines()[-1])["current"]
+        for key,row in current.items():
+            raw = paths[key].read_bytes()
+            self.assertEqual((row["size"], row["cells"], row["materials"]), astra.measurements(raw))
+            self.assertEqual(row["sha256"], hashlib.sha256(raw).hexdigest())
+            self.assertNotEqual(row["cells"], astra.STAIRS[key]["cells"])
+
     def test_wrong_revision_parent_is_not_a_candidate(self):
         parent = self.temp/"parent"
         src = Path("structure/astra")
@@ -180,14 +199,22 @@ def historical(old):
         paths = {key: Path("structure") / (f"astra/{key}.nbt" if group == "astra" else key)
                  for key in pins}
         for root, edition in ((old, "mycraft"), (PARENT, "coppermine")):
-            if check_sources({k: root/p for k, p in paths.items()}, pins) != edition:
+            stairs = group == "astra" and root == PARENT
+            actual = check_sources({k: root/p for k, p in paths.items()}, pins,
+                                   stairs=astra.STAIRS if stairs else None)
+            if actual != ("stairs" if stairs else edition):
                 raise ValueError(f"Wrong {edition} parent")
         for key, path in paths.items():
             raw = pins[key].get("request_gzip")
             if raw and hashlib.sha256((old/path).read_bytes()).hexdigest() != raw:
                 raise ValueError(f"Wrong original gzip file for {key}")
             if pins[key]["mycraft"] != pins[key]["coppermine"]:
-                if n.load(old/path).snbt().replace("mycraft:", "coppermine:") != n.load(PARENT/path).snbt():
+                # Verify the exact pre-stair namespace migration even when the
+                # working tree contains the later approved stair payload.
+                renamed = n.load(old/path).snbt().replace("mycraft:", "coppermine:")
+                stream = io.BytesIO()
+                n.File(n.parse_nbt(renamed)).write(stream)
+                if hashlib.sha256(stream.getvalue()).hexdigest() != pins[key]["coppermine"]:
                     raise ValueError(f"Non-namespace change in {key}")
         print(group, len(paths), "payloads compared")
     with patch.object(astra, "BASE", old/"structure/village"), patch.object(studio, "BASE", old/"structure/village"):
