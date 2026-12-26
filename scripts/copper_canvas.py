@@ -2667,9 +2667,11 @@ def pack(args):
             target.parent.mkdir(parents=True, exist_ok=True)
             image.save(target)
             written += 1
-    if not args.only or any("shield" in t or "armorstand" in t or "minecart" in t
-                            or t.endswith(("_planks", "iron_block", "smooth_stone")) for t in args.only):
-        # Shields, the armour stand and the minecart in the edition's painted wood, iron and stone (after the planks).
+    if not args.only or any("shield" in t or "armorstand" in t or "minecart" in t or "models/armor/" in t
+                            or t.endswith(("_planks", "iron_block", "gold_block", "diamond_block", "netherite_block",
+                                           "smooth_stone")) for t in args.only):
+        # Shields, the armour stand, the minecart and the metal armour in the edition's painted wood, metals and stone
+        # (after the planks).
         for resource, image in material_entities.entities(sources, drawn, entity_uv.load()).items():
             if library.master_path(resource).is_file():
                 continue  # painted in its own right wins

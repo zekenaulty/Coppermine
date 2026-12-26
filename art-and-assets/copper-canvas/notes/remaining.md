@@ -1,7 +1,7 @@
 # What's left for a complete pack (Dec 26)
 
 Counted with `scripts/art/coverage.py` on Test 25. Of the 4,974 textures Minecraft, Create and Coppermine draw, the
-pack changes 4,174 and leaves 758 to the game with no plan (Test 21: 4,060 and 866). The face audit lists 20
+pack changes 4,174 (4,184 with the metal armour since) and leaves 758 to the game with no plan (Test 21: 4,060 and 866). The face audit lists 20
 suspects (Test 24: 47), each a texel or a 1-pixel rim. Blocks, items, the interface and most mobs are done. What's left falls into three groups.
 
 ## 1. Keep on purpose (needs only the owner's nod)
@@ -42,7 +42,12 @@ The paint tool's dry run prices each batch before anything is spent.
   - **The clean route is one paint request:** a 3x3 sheet of seamless materials in this pack's style, then the
     existing relief pass for all 13 textures. The other choice is to keep the mod's look.
 - **Armour:**
-  - the game's 15 layers, plus the elytra and trident (the shield is done, under banners below);
+  - the metal armour is done without paint (Dec 26): iron, gold, diamond, netherite and chainmail, both layers, are
+    the game's plates and light in the painted metal block's tone and grain (`art/material_entities.py` `ARMOUR`, the
+    minecart's relief). The grain is held to the painted iron's own range, so diamond's facet edges don't read as
+    cracks. Checked in the game on armour stands and a husk (`scenarios/armour.py`, `docs/evidence/504-armour/`);
+  - left: leather (dyed, with its overlay) and the turtle helmet, the elytra and the trident (the shield is done,
+    under banners below);
   - Create's cardboard and diving armour (6);
   - Coppermine's clockwork armour (5) goes with the creatures above: it's a material atlas too.
 - **Armour trims:** 72 pattern layers and 8 item overlays. The 15 trim palettes could follow the pack's metals

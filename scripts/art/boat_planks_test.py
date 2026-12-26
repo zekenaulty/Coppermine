@@ -168,6 +168,24 @@ class MaterialEntitiesTest(unittest.TestCase):
         self.assertGreater(plate.mean(axis=-1).std(), 5)  # and its grain
         self.assertEqual(made[20:, 100:, 3].max(), 0)  # clear stays clear
 
+    def test_armour_grain_is_bounded_and_faces_past_the_layer_are_skipped(self):
+        game = np.zeros((32, 64, 4), np.uint8)
+        game[0:16, 0:32] = (120, 120, 120, 255)
+        rig = {"size": (64, 64), "assumed": True,
+               "faces": [("/body", 0, "north", (0, 0, 32, 16)), ("/left_leg", 0, "north", (16, 48, 20, 60))]}
+        cracked = planks(64, (7, 23, 39, 55), (200, 200, 230))  # deep seams, far past the bounds
+        made = np.asarray(material_entities.relief(Image.fromarray(game, "RGBA"), rig, cracked,
+                                                   np.array([220.0, 220, 220]), name="t",
+                                                   clip=material_entities.ARMOUR_GRAIN)).astype(float)
+        self.assertEqual(made.shape[:2], (128, 256))  # the 64 x 64 rig's leg face, past the layer, is skipped
+        tone = cracked[..., :3].reshape(-1, 3).mean(axis=0) / 220  # the painting's mean over the game's
+        low, high = material_entities.ARMOUR_GRAIN
+        light = made[:64, :128, :3] / (120 * tone)
+        self.assertGreaterEqual(light.min(), low - 0.02)
+        self.assertLessEqual(light.max(), high + 0.02)
+        self.assertEqual(material_entities.RELIEF["minecraft:models/armor/gold_layer_2"][1], "minecraft:block/gold_block")
+        self.assertNotIn("minecraft:entity/minecart", material_entities.RELIEF_CLIP)  # the minecart keeps its grain
+
 
 if __name__ == "__main__":
     unittest.main()

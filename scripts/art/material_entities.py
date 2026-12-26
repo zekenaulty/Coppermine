@@ -36,8 +36,23 @@ ENTITIES = {
                                           "d": "minecraft:block/smooth_stone"}),
 }
 RELIEF = {"minecraft:entity/minecart": ("MinecartModel.createBodyLayer", "minecraft:block/iron_block")}
+# The worn armour of each metal, both layers, in its painted block (Dec 26): the game's plates, rivets and shading in
+# the painting's tone and grain. Chainmail is iron rings. Leather (dyed) and turtle have no painted material.
+ARMOUR_RIG = "HumanoidArmorModel.createBodyLayer"
+ARMOUR = {"iron": "minecraft:block/iron_block", "gold": "minecraft:block/gold_block",
+          "diamond": "minecraft:block/diamond_block", "netherite": "minecraft:block/netherite_block",
+          "chainmail": "minecraft:block/iron_block"}
+RELIEF.update({f"minecraft:models/armor/{metal}_layer_{layer}": (ARMOUR_RIG, block)
+               for metal, block in ARMOUR.items() for layer in (1, 2)})
+# The grain a worn plate may take, as a factor on the game's light: the painted iron's own range (its 1st to 99th
+# percentile is 0.87 to 1.14). Diamond's facet edges (down to 0.67) read as cracks on armour, and netherite's
+# highlights (up to 1.43) as scratches.
+ARMOUR_GRAIN = (0.85, 1.15)
+RELIEF_CLIP = {resource: ARMOUR_GRAIN for resource in RELIEF if resource.startswith("minecraft:models/armor/")}
 RELIEF_BLUR = 1.5  # texels: what the grain is measured against
-FRAMED = {"minecraft:block/iron_block"}  # paintings with a frame at the edge: cut from inside it
+# Paintings with a frame at the edge: cut from inside it.
+FRAMED = {"minecraft:block/iron_block", "minecraft:block/gold_block", "minecraft:block/diamond_block",
+          "minecraft:block/netherite_block"}
 GREY, DARK, LIGHT = 28, 45, 200  # channel spread under GREY is grey; grey under DARK is dark, over LIGHT is canvas
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 CANVAS = 215.0  # the canvas's mean, under white so the grain survives
@@ -105,19 +120,23 @@ def compose(game, rig, materials, name=""):
     return Image.fromarray(np.round(out).astype(np.uint8), "RGBA")
 
 
-def relief(game, rig, painted, game_mean, name=""):
+def relief(game, rig, painted, game_mean, name="", clip=None):
     """GAME (a PIL image, the rig's size) in PAINTED's tone and grain, keeping the game's light texel by texel.
-    GAME_MEAN is the game's own texture of the material, as an RGB mean."""
+    GAME_MEAN is the game's own texture of the material, as an RGB mean. CLIP, (low, high), bounds the grain."""
     game = np.asarray(game.convert("RGBA")).astype(float)
     texel = painted.shape[0] // 16
     tone = painted[..., :3].reshape(-1, 3).mean(axis=0) / np.maximum(game_mean, 1)
     big = np.kron(game, np.ones((texel, texel, 1)))
     out = np.zeros_like(big)
     for part, face, (x0, y0, x1, y1) in boat_planks.faces(rig):
+        if x1 > game.shape[1] or y1 > game.shape[0]:
+            continue  # a face past the texture (the armour rig is sized 64 x 64, its layers 64 x 32)
         w, h = (x1 - x0) * texel, (y1 - y0) * texel
         piece = material_cut(painted, w, h, f"{name}{part}{face}").astype(float)
         lum = piece[..., :3] @ LUMA
         grain = 1 + (lum - fire_family.blur(lum, RELIEF_BLUR * texel)) / max(lum.mean(), 1)
+        if clip:
+            grain = np.clip(grain, *clip)
         region = big[y0 * texel:y1 * texel, x0 * texel:x1 * texel]
         out[y0 * texel:y1 * texel, x0 * texel:x1 * texel, :3] = region[..., :3] * tone * grain[..., None]
         out[y0 * texel:y1 * texel, x0 * texel:x1 * texel, 3] = region[..., 3]
@@ -137,8 +156,8 @@ def material(sources, edition, resource):
 
 
 def entities(sources, edition, rigs):
-    """{resource: image} for the shields, the armour stand and the minecart, where the edition has painted their
-    materials. EDITION maps a resource to the edition's image of it, or None."""
+    """{resource: image} for the shields, the armour stand, the minecart and the metal armour, where the edition has
+    painted their materials. EDITION maps a resource to the edition's image of it, or None."""
     made = {}
     for resource, (rig_name, classes) in ENTITIES.items():
         if not sources.has(resource) or rig_name not in rigs:
@@ -154,5 +173,6 @@ def entities(sources, edition, rigs):
     for resource, (rig_name, name) in RELIEF.items():
         found = material(sources, edition, name) if sources.has(resource) and rig_name in rigs else None
         if found is not None:
-            made[resource] = relief(sources.image(resource), rigs[rig_name], *found, name=resource)
+            made[resource] = relief(sources.image(resource), rigs[rig_name], *found, name=resource,
+                                    clip=RELIEF_CLIP.get(resource))
     return made
