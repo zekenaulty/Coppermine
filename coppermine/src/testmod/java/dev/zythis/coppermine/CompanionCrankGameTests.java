@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,6 +24,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -74,6 +78,21 @@ public final class CompanionCrankGameTests {
             return (HandCrankBlockEntity) h.getLevel().getBlockEntity(crank);
         }
 
+        BlockHitResult hit() {
+            return new BlockHitResult(Vec3.atCenterOf(crank), Direction.EAST, crank, false);
+        }
+
+        void useHandle() {
+            owner.gameMode.useItemOn(owner, owner.serverLevel(), owner.getMainHandItem(), InteractionHand.MAIN_HAND, hit());
+        }
+
+        void select(GameTestHelper h, CompanionGolem golem) {
+            owner.setItemInHand(InteractionHand.MAIN_HAND, OmniToolGameTests.fresh());
+            owner.setShiftKeyDown(true);
+            golem.mobInteract(owner, InteractionHand.MAIN_HAND);
+            h.assertTrue(CompanionWork.selected(owner) == golem, "Shift-use did not select the fitted companion");
+        }
+
         void drop(GameTestHelper h, Item item) {
             var entity = new ItemEntity(h.getLevel(), saw.getX() + .5, saw.getY() + .9, saw.getZ() + .5, new ItemStack(item));
             entity.setDeltaMovement(Vec3.ZERO);
@@ -122,7 +141,15 @@ public final class CompanionCrankGameTests {
         var rig = Rig.build(h, false);
         var level = h.getLevel();
         var golem = companion(h, rig.owner, rig.crank.south());
-        golem.assign(new CompanionWork(CompanionWork.CRANK, level.dimension(), rig.crank));
+        rig.select(h, golem);
+        float exhaustion = rig.owner.getFoodData().getExhaustionLevel();
+        rig.useHandle();
+        var job = golem.work();
+        h.assertTrue(job != null && job.site == CompanionWork.CRANK && job.pos.equals(rig.crank)
+                && golem.links().size() == 1 && CompanionWork.selected(rig.owner) == null,
+            "the selected Omni-Tool click did not link the Hand Crank");
+        h.assertTrue(rig.handle(h).inUse == 0 && !rig.handle(h).backwards && BuilderSkill.marks(rig.owner) == 0
+                && rig.owner.getFoodData().getExhaustionLevel() == exhaustion, "linking also turned the crank by hand");
         int[] tick = {0};
         h.onEachTick(() -> {
             golem.tickCount++;
@@ -139,6 +166,46 @@ public final class CompanionCrankGameTests {
         });
         h.succeedWhen(() -> h.assertTrue(tick[0] > 20 && rig.loose(h, part("mill_bushing")) == 8 && rig.loose(h, part("pressure_frame")) == 0,
             "the companion's crank cut " + rig.loose(h, part("mill_bushing")) + " bushings so far"));
+    }
+
+    @GameTest(template = "test_room")
+    public static void deniedCrankUseKeepsTheSelectionWithoutLinkingOrTurning(GameTestHelper h) {
+        var rig = Rig.build(h, false);
+        var golem = companion(h, rig.owner, rig.crank.south());
+        rig.select(h, golem);
+        float exhaustion = rig.owner.getFoodData().getExhaustionLevel();
+        for (boolean denyBlock : new boolean[] {true, false}) {
+            var denied = new PlayerInteractEvent.RightClickBlock(rig.owner, InteractionHand.MAIN_HAND, rig.crank, rig.hit());
+            if (denyBlock) denied.setUseBlock(TriState.FALSE);
+            else denied.setUseItem(TriState.FALSE);
+            NeoForge.EVENT_BUS.post(denied);
+            h.assertTrue(denied.isCanceled() && denied.getCancellationResult() == InteractionResult.FAIL,
+                "a prior " + (denyBlock ? "block" : "item") + " denial reached Create");
+        }
+        boolean mayBuild = rig.owner.getAbilities().mayBuild;
+        rig.owner.getAbilities().mayBuild = false;
+        try {
+            rig.useHandle();
+        } finally {
+            rig.owner.getAbilities().mayBuild = mayBuild;
+        }
+        h.assertTrue(golem.links().isEmpty() && CompanionWork.selected(rig.owner) == golem
+                && rig.handle(h).inUse == 0 && BuilderSkill.marks(rig.owner) == 0
+                && rig.owner.getFoodData().getExhaustionLevel() == exhaustion, "denied crank use assigned, turned or lost selection");
+        rig.useHandle();
+        h.assertTrue(golem.work() != null && golem.work().site == CompanionWork.CRANK, "allowed retry lost the assignment");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room")
+    public static void anUnselectedOmniToolStillTurnsTheCrankByHand(GameTestHelper h) {
+        var rig = Rig.build(h, false);
+        rig.owner.setItemInHand(InteractionHand.MAIN_HAND, OmniToolGameTests.fresh());
+        rig.owner.setShiftKeyDown(true);
+        rig.useHandle();
+        h.assertTrue(rig.handle(h).inUse > 0 && rig.handle(h).backwards && BuilderSkill.marks(rig.owner) == 1,
+            "ordinary crouch-use lost the manual reverse or its Building practice");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", timeoutTicks = 200)
@@ -246,6 +313,11 @@ public final class CompanionCrankGameTests {
 
         level.setBlockAndUpdate(rig.crank, AllBlocks.COPPER_VALVE_HANDLE.getDefaultState().setValue(BlockStateProperties.FACING, Direction.EAST));
         h.assertTrue(CompanionWork.site(level, rig.crank) == null, "a valve handle was accepted as crank work");
+        rig.select(h, golem);
+        rig.useHandle();
+        h.assertTrue(golem.links().isEmpty() && CompanionWork.selected(rig.owner) == golem,
+            "a valve handle took the crank assignment or dropped the selection");
+        CompanionWork.cancelSelection(golem);
         h.succeed();
     }
 }
