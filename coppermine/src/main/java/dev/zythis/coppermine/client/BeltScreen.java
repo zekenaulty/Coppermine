@@ -132,6 +132,7 @@ public final class BeltScreen extends TransferDockScreen<BeltMenu> {
     }
 
     private void send(int action) {
+        menu.notePageRequest(action);
         stationButton(action);
     }
 

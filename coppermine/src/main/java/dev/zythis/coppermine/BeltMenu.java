@@ -60,6 +60,7 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
     private final SimpleContainer visible = new SimpleContainer(GROUPS);
     private final ContainerData state = new SimpleContainerData(PAGE_REVISION+1);
     private int confirmedRevision;
+    private int requestedPage = -1, requestedRevision;
     private boolean filters;
     private int page;
     private CustomData shownData;
@@ -183,10 +184,48 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
     public int pageIndex() { return state.get(0); }
     int pageConfirmation() { return CONFIRM_PAGE + state.get(PAGE_REVISION); }
 
+    /** Client only. The old page can still look confirmed between sending Next and receiving its reply. */
+    public void notePageRequest(int action) {
+        if (owner instanceof ServerPlayer || !showingSupplies() || !getCarried().isEmpty()) return;
+        int from = requestedPage < 0 ? pageIndex() : requestedPage;
+        int target = switch (action) {
+            case 0 -> from - 1;
+            case 1 -> from + 1;
+            case SORT_BY_ID, SORT_BY_NAME, SORT_BY_COUNT -> 0;
+            default -> action >= SELECT_PAGE ? action - SELECT_PAGE : -1;
+        };
+        if (target < 0 || target >= pages() || target == from) return;
+        // A drag can visit the same page twice before the first reply arrives.
+        requestedRevision = nextPageRevision(requestedPage < 0 ? state.get(PAGE_REVISION) : requestedRevision);
+        requestedPage = target;
+    }
+
+    private static int nextPageRevision(int revision) {
+        return (revision + 1) & 0x7fff;
+    }
+
+    @Override public void setData(int id, int value) {
+        super.setData(id, value);
+        if (id == PAGE_REVISION && value == requestedRevision) requestedPage = -1;
+    }
+
+    // A server cursor refuses the turn. It can fill and empty again between two renders.
+    @Override public void setCarried(ItemStack stack) {
+        super.setCarried(stack);
+        if (!stack.isEmpty()) requestedPage = -1;
+    }
+
+    @Override public void initializeContents(int stateId, java.util.List<ItemStack> items, ItemStack carried) {
+        super.initializeContents(stateId, items, carried);
+        if (!carried.isEmpty()) requestedPage = -1;
+    }
+
     /** Send once after drawing the changed page, ahead of subsequent clicks on the same connection. */
     public void confirmRenderedPage(java.util.function.IntConsumer send) {
         int revision = state.get(PAGE_REVISION);
-        if (owner instanceof ServerPlayer || confirmedRevision == revision || !getSlot(0).isActive()) return;
+        if (owner instanceof ServerPlayer) return;
+        if (requestedPage >= pages()) requestedPage = -1; // A filter removed the destination.
+        if (confirmedRevision == revision || !getSlot(0).isActive()) return;
         send.accept(pageConfirmation());
         confirmedRevision = revision;
     }
@@ -319,7 +358,7 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
         }
         // Compare the final, clamped page. Stock updates on the same page never invalidate a click.
         if (shownPage >= 0 && page != shownPage)
-            state.set(PAGE_REVISION, (state.get(PAGE_REVISION) + 1) & 0x7fff);
+            state.set(PAGE_REVISION, nextPageRevision(state.get(PAGE_REVISION)));
         hiddenGroups.set(hidden);
         for (int i = 0; i < GROUPS; i++) {
             int index = group(i);
@@ -340,10 +379,24 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
                 || index >= 0 && !getSlot(index).isActive()) return;
         if (playerInventory.clicked(index, button, type, player)) return;
         if (index < 0 || index >= GROUPS) {
+            // Vanilla's local prediction also calls setCarried. It cannot tell us whether a turn was refused.
+            int pending = requestedPage;
             super.clicked(index, button, type, player);
+            requestedPage = pending;
             return;
         }
-        if (!(player instanceof ServerPlayer) || player.containerMenu != this) return;
+        if (!(player instanceof ServerPlayer)) {
+            // An occupied player slot must see the incoming stack for vanilla to predict a swap.
+            // Predict only the cursor. The server owns stock, return-on-close and any correction.
+            if (type == ClickType.PICKUP && button == 0 && getCarried().isEmpty() && showingSupplies()
+                    && player.containerMenu == this && player.isAlive() && !player.isSpectator()
+                    && requestedPage < 0 && confirmedRevision == state.get(PAGE_REVISION)) {
+                var key = getSlot(index).getItem();
+                int amount = Math.min(count(index), Math.min(64, key.getMaxStackSize()));
+                if (!key.isEmpty() && amount > 0) setCarried(key.copyWithCount(amount));
+            }
+            return;
+        }
         var belt = belt();
         var data = BeltContent.read(belt);
         if (type == ClickType.QUICK_MOVE) {
@@ -473,7 +526,8 @@ public final class BeltMenu extends StationInventoryMenu implements BeltSupplyMe
 
     @Override public boolean canDragTo(Slot slot){return slot.isActive()&&super.canDragTo(slot);}
     @Override public boolean canTakeItemForPickAll(ItemStack stack,Slot slot){
-        return slot.container!=output&&slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
+        // Supply previews cannot be collected. A second quick click must still deposit the held stack.
+        return slot.container!=visible&&slot.container!=output&&slot.isActive()&&super.canTakeItemForPickAll(stack,slot);
     }
 
     /** A real cursor transfer. Neither the screen's displayed charge nor an old open belt authorizes payment. */
