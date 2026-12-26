@@ -41,6 +41,8 @@ public final class EndJourney {
     }
     @SubscribeEvent static void changed(PlayerEvent.PlayerChangedDimensionEvent event){
         if(!(event.getEntity() instanceof ServerPlayer player))return;
+        // A visit from the End is neither a homecoming nor a new expedition.
+        if(event.getFrom()==FoldGallery.DIMENSION||event.getTo()==FoldGallery.DIMENSION)return;
         if(event.getTo()==Level.END)rememberHome(player);
         if(event.getFrom()==Level.END&&event.getTo()!=Level.END&&event.getTo()!=MonsterArena.DIMENSION)Copperline.record(player,"journey/returned");
         deliverNotice(player);
