@@ -201,9 +201,10 @@ to its other 28 sheets, and a look at JEI's recipe window, which McBotty can't o
 
 ## Left for later
 
-Realms, the server and world lists, social interactions, pending invites, notifications, the player list,
-spectator, statistics, transferable lists, presets and the demo screen: about 110 sprites, mostly small icons on
-title-side screens. They get the retint pass once it exists, after everything above.
+Mostly done by Dec 26: the server and world lists, social interactions, pending invites, notifications, the player
+list, spectator, statistics and transferable lists are all in the pack. Of the game's 476 interface textures, 24
+are left: Realms (9), the title logo (6, Phase 5), the crosshair (4), the book (Phase 5), the demo screen, the
+isles preset, the transparent tab header and the container error sprite. `remaining.md` has the whole pack's list.
 
 ## Checking
 
