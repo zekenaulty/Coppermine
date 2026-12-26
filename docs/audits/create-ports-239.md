@@ -43,10 +43,27 @@ The crusher accepts items even without a recipe. Create clears those inputs duri
 
 The remote test covers a receiver unloading between paid batches. It does not interrupt a synchronous server transaction. Additional cases for investigation include competing extractors, live facing changes, denied claims, connected crafter products and powered saw output. None of these fixtures adds an adapter.
 
-## Proposal requiring owner approval
+## Approved scope for a separate implementation
+
+The [owner approved opt-in, face-specific ejection and collection](https://github.com/zekenaulty/Coppermine/issues/239#issuecomment-7974585558). The [native client checks](../evidence/create-ports-239/README.md) established backpressure and conservation on stock Create endpoints. They did not exercise a world fitting. At [7ec8a9a](https://github.com/zekenaulty/Coppermine/tree/7ec8a9a) the fitting remains a feature assignment. The following names and numerical limits are proposals.
+
+### Candidate behavior
 
 Keep automatic spill disabled. Offer a paid chute nozzle or screened intake on one exposed physical arm only. No virtual machine-face outlet. Require an explicit mode, direction, item allowlist, channel and redstone enable. Permission-check placement and operation against both cells, suspend on unknown owner or changed claim, and never load a chunk. Exclude portable hosts.
 
 Trial one four-item packet per 10 ticks. Sample at most eight entities within the immediately adjacent cell, using a shared per-level work budget and bounded entity query. Pause at four loose stacks, a blocked mouth, inactive processing path or uncertain destination. Track origin and cooldown to prevent recapture. Collection respects owners, pickup delay, filters, stock limits and exact components. Simulate insert before reducing a world stack by only the accepted amount. Ejection needs a reserved refund path if spawn fails. Recheck the actual handler and permission before committing on the server thread.
 
 For wheels aim into the supported gap from above, for fans use a protected downstream catcher, and for streams require a clear downstream collection cell. Compare against a chest, chute and hopper first. Test canceled spawns, simultaneous players, backpressure, chunk edges and redstone changes. No adapter or world transfer is enabled by this audit.
+
+### Acceptance for the first fitting build
+
+Use one named packet and a second distinct control. Log source, route, catcher, both players and nearby item entities before release and at rest. Include the cursor and any pending return or refund. Count products against the actual recipe and its secondary roll.
+
+| Test | Required evidence |
+| --- | --- |
+| Native controls | Run the same line with a chute and hopper first. Keep the ordinary inventory transfer when available. A full receiver never spills. |
+| Wrong side, denied permission or missing filter | Neither source nor world changes. Repeat after the owner or claim changes at either cell. |
+| Canceled spawn, congestion, blocked mouth or disabled redstone | No debit or a single complete refund. Exercise the actual configured rate, batch and congestion boundaries. |
+| Two players and a competing pickup | Each component-preserving unit has one destination. Check pickup delay, ownership, partial capacity and origin cooldown. |
+| Wheels, fan lane and stream | Verify the physical target, successful processing, downstream catch and blocked return independently. |
+| Unloaded neighbor or edge of pickup range | Work stays inside the configured range. Record chunk availability before and after the failed attempt and verify no forced load. |

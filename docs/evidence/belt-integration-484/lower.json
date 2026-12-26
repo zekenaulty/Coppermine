@@ -1,0 +1,111 @@
+{
+  "pass": false,
+  "initial": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 0
+    },
+    "QA_Bravo": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 0
+    }
+  },
+  "opened": {
+    "QA_Astra": {
+      "bag": 10,
+      "cursor": 0,
+      "belt": 0,
+      "visible": {
+        "72": 10
+      }
+    },
+    "QA_Bravo": {
+      "bag": 11,
+      "cursor": 0,
+      "belt": 0,
+      "visible": {
+        "72": 11
+      }
+    }
+  },
+  "held": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 10,
+      "belt": 0,
+      "visible": {}
+    },
+    "QA_Bravo": {
+      "bag": 0,
+      "cursor": 11,
+      "belt": 0,
+      "visible": {}
+    }
+  },
+  "gestures": {
+    "QA_Astra": {
+      "button": 0,
+      "held_ms": [
+        4477,
+        10985,
+        17592
+      ],
+      "events": 4
+    },
+    "QA_Bravo": {
+      "button": 1,
+      "held_ms": [
+        3383,
+        8874,
+        14090
+      ],
+      "events": 4
+    }
+  },
+  "right_drag": "single pickup fallback",
+  "released": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 10,
+      "visible": {}
+    },
+    "QA_Bravo": {
+      "bag": 0,
+      "cursor": 10,
+      "belt": 1,
+      "visible": {}
+    }
+  },
+  "closed": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 10
+    },
+    "QA_Bravo": {
+      "bag": 10,
+      "cursor": 0,
+      "belt": 1
+    }
+  },
+  "reopened": {
+    "QA_Astra": {
+      "bag": 0,
+      "cursor": 0,
+      "belt": 10,
+      "visible": {}
+    },
+    "QA_Bravo": {
+      "bag": 10,
+      "cursor": 0,
+      "belt": 1,
+      "visible": {
+        "65": 10
+      }
+    }
+  },
+  "conserved": true
+}
