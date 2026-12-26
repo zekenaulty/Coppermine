@@ -23,8 +23,12 @@ public final class TextureProbe implements VertexConsumer {
     private int vertex;
 
     private void trace(String rig, LayerDefinition layer) {
+        trace(rig, layer.bakeRoot());
+    }
+
+    private void trace(String rig, net.minecraft.client.model.geom.ModelPart root) {
         int before = rows.size();
-        layer.bakeRoot().visit(new PoseStack(), (pose, path, index, cube) -> {
+        root.visit(new PoseStack(), (pose, path, index, cube) -> {
             if (!path.matches("[a-zA-Z0-9_./-]*")) throw new IllegalStateException("Unexpected model path " + path);
             key = rig + "," + path + "," + index + ",";
             vertex = 0;
@@ -146,9 +150,56 @@ public final class TextureProbe implements VertexConsumer {
                 String.join("\n", sizes) + "\n", StandardOpenOption.CREATE_NEW);
     }
 
+    /** Coppermine's own creatures, wearables and armour (#504), traced like the vanilla layers into the same two CSVs.
+     *  These factories sit in this package, so package-private ones are reachable. The rotor harness builds its mesh
+     *  in its constructor, so it is made with no renderer and its root read back. The bestiary's liveries
+     *  (rivet_axeman, ratchet_marksman, slag_warden) are drawn on the game's illager and iron golem models, which the
+     *  vanilla trace already holds. */
+    private static void traceCoppermine(String csv) throws IOException {
+        var probe = new TextureProbe();
+        probe.strict = false;
+        var sizes = new ArrayList<String>();
+        var layers = new java.util.LinkedHashMap<String, java.util.function.Supplier<LayerDefinition>>();
+        layers.put("AssemblyGolemRenderer.createBodyLayer", AssemblyGolemRenderer::createBodyLayer);
+        layers.put("ClockworkGolemModel.createLayer", ClockworkGolemModel::createLayer);
+        layers.put("ChopperRenderer.geometry", ChopperRenderer::geometry);
+        layers.put("WorkBeltLayer.mesh", WorkBeltLayer::mesh);
+        layers.put("DungeonBestiaryClient.colossus", DungeonBestiaryClient::colossus);
+        layers.put("DungeonBestiaryClient.goblin", DungeonBestiaryClient::goblin);
+        layers.put("ClockworkArmorModel.createLayer", ClockworkArmorModel::createLayer);
+        for (var entry : layers.entrySet()) {
+            var layer = entry.getValue().get();
+            var size = textureSize(layer);
+            probe.trace(entry.getKey(), layer);
+            sizes.add(entry.getKey() + "," + size[0] + "," + size[1] + ",declared");
+        }
+        try {
+            var harness = new RotorHarnessLayer(null);
+            var root = RotorHarnessLayer.class.getDeclaredField("root");
+            root.setAccessible(true);
+            probe.trace("RotorHarnessLayer.root", (net.minecraft.client.model.geom.ModelPart) root.get(harness));
+            sizes.add("RotorHarnessLayer.root,64,64,declared");  // LayerDefinition.create(mesh, 64, 64) in its constructor
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot read the rotor harness's model", e);
+        }
+        Collections.sort(probe.rows);
+        Collections.sort(sizes);
+        probe.rows.add(0, "Rig,Part,Cube,Face,Corner,U,V,X,Y,Z,NormalX,NormalY,NormalZ");
+        sizes.add(0, "Rig,Width,Height,Size");
+        var output = Path.of(csv).toAbsolutePath();
+        Files.createDirectories(output.getParent());
+        Files.writeString(output, String.join("\n", probe.rows) + "\n", StandardOpenOption.CREATE_NEW);
+        Files.writeString(Path.of(csv.replaceAll("\\.csv$", "") + "-sizes.csv").toAbsolutePath(),
+                String.join("\n", sizes) + "\n", StandardOpenOption.CREATE_NEW);
+    }
+
     public static void main(String[] args) throws IOException {
         if (args.length > 1 && args[1].equals("all")) {
             traceAll(args[0]);
+            return;
+        }
+        if (args.length > 1 && args[1].equals("coppermine")) {
+            traceCoppermine(args[0]);
             return;
         }
         var probe = new TextureProbe();

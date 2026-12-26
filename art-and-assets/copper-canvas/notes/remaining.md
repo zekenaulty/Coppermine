@@ -26,15 +26,27 @@ Recording these would stop the audit calling them missing.
 
 The paint tool's dry run prices each batch before anything is spent.
 
-- **Coppermine's own creatures** (8 skins): assembly and bench golems, clockwork chopper, dungeon bestiary, ratchet
-  marksman, rivet axeman, slag warden and the work belt. They're the most worth doing: the pack's own mobs still
-  wear their original look.
+- **Coppermine's own creatures** (8 textures and the clockwork armour's 5): these aren't skins. Checked Dec 26:
+  - **Material atlases.** The bench golem, chopper, dungeon bestiary, work belt and clockwork armour are banks of
+    flat material cells (brass, steel, leather, glass and so on). The mod's models sample them cube by cube:
+    2,808 faces on the bench golem's 64x64. `TextureProbe.java` now traces them (`-PtextureLayers=coppermine`).
+  - **Liveries.** The assembly golem is a brass weave with a few details. The ratchet marksman, rivet axeman and slag
+    warden are small trim overlays worn over the game's pillager, vindicator and iron golem.
+  - **So they want material grain, not character painting.** The earlier collection did this in
+    `art/crew_materials.py`: each cell keeps its colour and takes the relief of a seamless material swatch.
+    Its swatches come from one painted 3x3 materials sheet.
+  - **Tried with the pack's block paintings as swatches:** brass reads well. But block faces carry frames, and tiling
+    one crop shows a grid or, mirrored, diamonds. The old seamless Workshop sheet would work but brings that pack's
+    angular look.
+  - **The clean route is one paint request:** a 3x3 sheet of seamless materials in this pack's style, then the
+    existing relief pass for all 13 textures. The other choice is to keep the mod's look.
 - **Armour:**
   - the game's 15 layers, plus the elytra, shield and trident (5);
   - Create's cardboard and diving armour (6);
-  - Coppermine's clockwork armour (5).
+  - Coppermine's clockwork armour (5) goes with the creatures above: it's a material atlas too.
 - **Armour trims:** 72 pattern layers and 8 item overlays. The 15 trim palettes could follow the pack's metals
-  without paint.
+  without paint, but measured Dec 26 only iron (neutral where the game's runs cool) and gold (more muted) would
+  visibly change. Do them with the armour.
 - **Banners and shields:** 86 pattern masks the game dyes; a cloth grain could go on without paint.
 - **Small entities:**
   - boats and chest boats (18);
@@ -54,4 +66,5 @@ The paint tool's dry run prices each batch before anything is spent.
 
 1. Record group 1 as kept on purpose?
 2. Create's pilot: build the other 28 sheets, or leave Create's look?
-3. Which paint batches, and in what order? Coppermine's creatures first is my suggestion.
+3. Which paint batches, and in what order? Coppermine's creatures first is my suggestion: they need only the one
+   materials sheet described above.
