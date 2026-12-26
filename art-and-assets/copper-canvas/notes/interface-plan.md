@@ -172,6 +172,12 @@ The pack supplies the Copper & Canvas sprites, made deterministically from our p
 
 ## Phase 4: the other mods (no paint)
 
+**Done in Test 20 (Dec 26):** JEI, Jade, FTB Quests and FTB Library, Lootr, and the Create pilot (the inventory,
+filter and toolbox sheets, built rather than retinted). Curios and Inventory Tweaks were already done in Test 16.
+Details are in interface.md, "Phase 4: the other mods". Waiting on the owner: whether the Create pilot should extend
+to its other 28 sheets, and a look at JEI's recipe window, which McBotty can't open.
+
+
 - **JEI** (50 sprites): panel backgrounds, recipe and preview backgrounds, button states, slots, tabs, scrollbar,
   arrow, plus sign and search field. They map directly onto our pieces, as nine-slice where JEI has it.
 - **FTB Quests:** a pack copy of `ftb_quests_theme.txt` with our board as the background texture and our panel,

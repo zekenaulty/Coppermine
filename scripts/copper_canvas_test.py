@@ -2381,3 +2381,86 @@ class TextTest(unittest.TestCase):
                 canvas_text.audit({"furnace": panel}, lambda text: 6 * len(text))}
         self.assertLess(rows[("furnace", "Furnace")][canvas_text.LABEL][1], 1.5)
         self.assertAlmostEqual(rows[("furnace", "Inventory")][canvas_text.LABEL][0], 6.07, places=1)
+
+
+class ModsTest(unittest.TestCase):
+    """The other mods' interfaces (canvas_mods, Phase 4): nine-slice drawing, the oak frame's repeat, JEI's tabs,
+    Create's sheets cut into panels with their title plates made light, and the FTB Quests and Jade themes."""
+
+    def test_a_nine_slice_draws_its_corners_once_and_repeats_its_middle(self):
+        from art import canvas_mods
+        self.assertEqual(canvas_mods._axis(6, 10, 2, 1), [0, 1, 2, 3, 4, 2, 3, 4, 2, 5])
+        sprite = Image.new("RGBA", (6 * 2, 4 * 2), (10, 20, 30, 255))
+        sprite.paste((200, 0, 0, 255), (0, 0, 2, 2))  # the top left corner pixel, 2 image pixels to a GUI pixel
+        drawn = canvas_mods.render_nine(sprite, {"width": 6, "height": 4, "border": 1}, 9, 5, 2)
+        self.assertEqual(drawn.size, (18, 10))
+        a = np.asarray(drawn)
+        self.assertEqual(tuple(a[0, 0, :3]), (200, 0, 0))
+        self.assertEqual(tuple(a[0, 2, :3]), (10, 20, 30))  # not repeated along the edge
+
+    def test_create_panels_that_touch_are_cut_apart_at_their_double_outline(self):
+        from art import canvas_mods
+        sheet = Image.new("RGBA", (40, 30), (0, 0, 0, 0))
+        for box, width in (((0, 0, 30, 14), 30), ((0, 14, 40, 30), 40)):
+            sheet.paste((198, 198, 198, 255), box)
+            x0, y0, x1, y1 = box
+            for x in range(x0, x1):
+                sheet.putpixel((x, y0), (0, 0, 0, 255))
+                sheet.putpixel((x, y1 - 1), (0, 0, 0, 255))
+            for y in range(y0, y1):
+                sheet.putpixel((x0, y), (0, 0, 0, 255))
+                sheet.putpixel((x1 - 1, y), (0, 0, 0, 255))
+        (whole,) = canvas_mods.regions(sheet.getchannel("A"))
+        self.assertEqual(whole, (0, 0, 40, 30))
+        self.assertEqual(canvas_mods.split(sheet, whole), [(0, 0, 30, 14), (0, 14, 40, 30)])
+
+    def test_a_title_plate_becomes_the_panels_grey_and_its_outline_stays(self):
+        from art import canvas_mods
+        panel = Image.new("RGBA", (40, 30), (198, 198, 198, 255))
+        a = np.asarray(panel).copy()
+        a[0], a[:, 0], a[:, -1] = (0, 0, 0, 255), (0, 0, 0, 255), (0, 0, 0, 255)
+        a[1] = (255, 235, 140, 255)  # the plate's highlight
+        a[2:12, 1:-1] = (228, 183, 99, 255)  # the brass plate
+        a[12, 1:-1] = (89, 36, 36, 255)  # its shade
+        a[13] = (0, 0, 0, 255)  # the line under it
+        made = np.asarray(canvas_mods.light_band(Image.fromarray(a, "RGBA")))
+        self.assertEqual(tuple(made[5, 20, :3]), (198, 198, 198))
+        self.assertEqual(tuple(made[1, 20, :3]), (198, 198, 198))
+        self.assertEqual(tuple(made[13, 20, :3]), (0, 0, 0))
+        self.assertEqual(tuple(made[5, 0, :3]), (0, 0, 0))  # the outline is kept
+        plain = Image.new("RGBA", (40, 30), (198, 198, 198, 255))
+        self.assertIs(canvas_mods.light_band(plain), plain)  # no outline, no plate: left alone
+
+    def test_the_ftb_theme_keeps_every_line_and_sets_the_walnut_background_and_copper_border(self):
+        from art import canvas_mods, canvas_sprites
+        materials = canvas_sprites.Materials(Image.new("RGB", (8, 8), (170, 90, 50)),
+                                             Image.new("RGB", (8, 8), (198, 160, 110)),
+                                             Image.new("RGB", (8, 8), (70, 44, 30)))
+        game = "\n".join(f"{key}: old" for key in canvas_mods.FTB_KEYS) + "\nsymbol_in:         #9BC600\n"
+        made = canvas_mods.ftb_theme(game, materials)
+        self.assertIn("background: copper_canvas:textures/gui/quest_background.png; color=#FFFFFFFF; tile_size=64",
+                      made)
+        self.assertIn("hollow_rectangle:{{widget_border}}; round_edges + {{background}}", made)
+        self.assertIn("symbol_in:         #9BC600", made)
+        self.assertRegex(made, r"widget_border: #[0-9A-F]{6}")
+        with self.assertRaises(ValueError):
+            canvas_mods.ftb_theme("text_color: #FFFFFF\n", materials)
+        theme = canvas_mods.jade_theme(materials)
+        self.assertEqual(theme["version"], 100)
+        self.assertEqual(len(theme["tooltipStyle"]["borderColor"]), 4)
+        from art import canvas_text
+        back = canvas_text.rgb(int(theme["tooltipStyle"]["backgroundColor"][1:], 16))
+        name = canvas_text.rgb(int(theme["text"]["modNameStyle"]["color"][1:], 16))
+        self.assertGreaterEqual(canvas_text.contrast(canvas_text.luminance(name), canvas_text.luminance(back)), 4.5)
+
+    def test_the_quest_background_repeats_without_a_seam(self):
+        from art import canvas_mods
+        socket = Image.new("RGB", (96, 96), (90, 50, 30))
+        for x in range(0, 96, 5):
+            for y in range(96):
+                socket.putpixel((x, y), (60, 34, 20))
+        tile = np.asarray(canvas_mods.quest_background(socket, 4).convert("RGB"), dtype=float)
+        self.assertEqual(tile.shape[:2], (canvas_mods.QUEST_TILE * 4,) * 2)
+        inside = np.abs(np.diff(tile, axis=1)).mean()
+        across = np.abs(tile[:, 0] - tile[:, -1]).mean()
+        self.assertLess(across, inside * 3 + 1)

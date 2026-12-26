@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, repair as repairs, tiling
+from art import canvas, canvas_font, canvas_guides as guides, canvas_hud, canvas_mods, canvas_sprites, canvas_station, canvas_text, entity_uv, facesheet, repair as repairs, tiling
 from art.descriptions import Art, sha
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1954,6 +1954,7 @@ RIVETED = {"minecraft:gui/sprites/widget/button"}
 # little button and mark the game and the mods draw on our screens, Inventory Tweaks' sort buttons and Curios's
 # panel and toggles among them.
 _C = "minecraft:gui/sprites/container/"
+_J = "jei:gui/sprites/"
 _W = "minecraft:gui/sprites/widget/"
 _CU = "curios:gui/curios/"
 _R = "minecraft:gui/sprites/recipe_book/"
@@ -2032,6 +2033,17 @@ INTERFACE_SPRITES = {
     **{f"minecraft:gui/sprites/toast/{name}": "copper" for name in ("mouse", "right_click", "movement_keys")},
     **{f"minecraft:gui/sprites/toast/{name}": "keep" for name in ("recipe_book", "social_interactions", "tree")},
     "minecraft:gui/sprites/toast/wooden_planks": ("block", "minecraft:block/oak_planks"),
+    # Phase 4 (Dec 26): JEI's icons and its brewing stand in the inlay's walnut and brass; JEI's panels, buttons,
+    # slots and tabs are built from the pack's pieces instead (canvas_mods). Lootr's toast marks likewise.
+    **{_J + name: "mark" for name in (
+        "icons/arrow_next_v2", "icons/arrow_previous_v2", "icons/bookmark_button_disabled",
+        "icons/bookmark_button_enabled", "icons/bookmarks_first", "icons/craftable_first", "icons/config_button",
+        "icons/config_button_cheat", "icons/flame", "icons/flame_empty", "icons/history_button_disabled",
+        "icons/history_button_enabled", "icons/list_badge", "icons/tag_badge", "icons/recipe_bookmark",
+        "icons/recipe_transfer", "icons/shapeless_icon_v2", "recipe_arrow", "recipe_arrow_filled", "recipe_plus_sign",
+        "brewing_stand_arrow", "brewing_stand_bubbles", "brewing_stand_background_v2")},
+    "lootr:gui/sprites/toast/decay": "mark", "lootr:gui/sprites/toast/refresh": "mark",
+    "jade:gui/sprites/progress": "mark", "jade:gui/sprites/progress_base": "mark", "jade:gui/sprites/energy": "mark",
     _A + "box_obtained": "keep", _A + "box_unobtained": "plate", _A + "title_box": "inset",
     **{_A + f"{kind}_frame_obtained": "keep" for kind in ("challenge", "goal", "task")},
     **{_A + f"{kind}_frame_unobtained": "copper" for kind in ("challenge", "goal", "task")},
@@ -2713,6 +2725,7 @@ def interface_pass(out, sources, size, library=None):
     if panel.is_file() and socket.is_file() and library.master_path(NINE_SLICE_BUTTON).is_file():
         written += sprites_pass(out, sources, size, library, pieces, socket_image)
         written += station_pass(out, size, library, pieces, socket_image)
+        written += mods_pass(out, sources, size, library, pieces, socket_image)
     written += text_pass(out, sources)
     return written
 
@@ -2759,6 +2772,79 @@ def station_pass(out, size, library, pieces, socket):
     made = canvas_station.theme(materials, Image.open(paper) if paper.is_file() else None)
     (out / STATION_THEME).write_text(json.dumps(made, indent=2) + "\n", encoding="utf-8")
     return written + 1
+
+
+def mod_file(name, mod_cache=MOD_CACHE):
+    """The bytes of NAME (an assets/ path) from the first mod jar that has it, or None: for the files Sources doesn't
+    index, such as FTB Quests' theme text."""
+    for jar in sorted(Path(mod_cache).glob("*.jar")):
+        with zipfile.ZipFile(jar) as archive:
+            if name in archive.namelist():
+                return archive.read(name)
+    return None
+
+
+def mods_pass(out, sources, size, library, pieces, socket):
+    """The other mods' interfaces (canvas_mods, Phase 4): JEI's and Lootr's sprites from the pack's built pieces,
+    FTB Library's buttons, FTB Quests' theme and background, and Jade's default theme. Written after the station
+    kit, whose pieces they reuse; each only where its mod is installed. Returns how many files it wrote."""
+    scale = size / 16
+    if scale < 2:
+        return 0
+    out = Path(out)
+    where = lambda resource: out / Sources.entry(resource)
+    edition = lambda resource: Image.open(where(resource)).convert("RGBA")
+
+    def scaling_of(resource):
+        meta = Path(str(where(resource)) + ".mcmeta")
+        if not meta.is_file():
+            return None
+        return json.loads(meta.read_text(encoding="utf-8")).get("gui", {}).get("scaling")
+
+    def station(name):
+        resource = canvas_station.NAMESPACE + name
+        scaling = scaling_of(resource)
+        return edition(resource), (None if scaling is None else {"gui": {"scaling": scaling}})
+
+    def write(resource, image, meta):
+        target = where(resource)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        mcmeta = Path(str(target) + ".mcmeta")
+        if meta is None:
+            mcmeta.unlink(missing_ok=True)
+        else:
+            mcmeta.write_text(canvas_mods.dumps(meta), encoding="utf-8")
+
+    materials = sprite_materials(library, pieces, socket)
+    grain = canvas_station.oak_tile(materials, scale)
+    written = 0
+    made = canvas_mods.sprites(edition, scaling_of, pieces, socket, grain, scale, station)
+    for resource, (image, meta) in made.items():
+        if sources.has(resource):
+            write(resource, image, meta)
+            written += 1
+    if all(sources.has(resource) for resource in canvas_mods.FTB_BUTTONS):
+        for resource, image in canvas_mods.ftb_buttons(edition, scaling_of, scale).items():
+            write(resource, image, None)
+            written += 1
+    for resource in canvas_mods.CREATE_SHEETS:
+        if sources.has(resource):
+            write(resource, canvas_mods.build_sheet(sources.image(resource), pieces, size, socket), None)
+            written += 1
+    theme = mod_file("assets/ftbquests/ftb_quests_theme.txt")
+    if theme is not None:
+        write(canvas_mods.QUEST_BACKGROUND, canvas_mods.quest_background(socket, scale), None)
+        target = out / "assets" / "ftbquests" / "ftb_quests_theme.txt"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(canvas_mods.ftb_theme(theme.decode("utf-8"), materials), encoding="utf-8", newline="\n")
+        written += 2
+    if "assets/jade/jade_themes/dark.json" in sources.index:
+        target = out / "assets" / "jade" / "jade_themes" / "dark.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(canvas_mods.dumps(canvas_mods.jade_theme(materials)), encoding="utf-8")
+        written += 1
+    return written
 
 
 NINE_SLICE_BUTTON = "minecraft:gui/sprites/widget/button"

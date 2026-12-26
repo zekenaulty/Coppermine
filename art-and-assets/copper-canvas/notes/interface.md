@@ -436,3 +436,47 @@ made for the game's font. Each glyph is now fitted to the game's own width, read
   and with Complementary Reimagined: the ink, font, buttons and theme are the same both ways. The kiln's "Output"
   tab fits. The text shader compiled with no errors in either client.
 
+
+## Phase 4: the other mods (Dec 26)
+
+The owner went to bed with "keep working through the remain phases" (Dec 26). Phase 4 uses no paint.
+`scripts/art/canvas_mods.py` builds it, and `mods_pass` writes it after the station kit, whose pieces it reuses.
+Each part is written only where its mod is installed.
+
+| Mod | What the pack draws | Made from |
+|---|---|---|
+| JEI (50 sprites) | the recipe window, side lists, catalyst and options tabs, ingredient tooltip | `oak_frame`: an oak board in the riveted copper frame, its middle exactly one seamless oak tile |
+| | the recipe area | the station kit's paper |
+| | slots (18 and 26) | the painted socket |
+| | buttons (plain, lit, disabled, pressed, pressed and lit) | the station kit's copper buttons |
+| | scrollbar and marker | the kit's walnut track; a copper button |
+| | search field | the game's text field, as the pack draws it |
+| | category tabs | the oak frame cut off above its bottom edge, so a tab opens into the window; unselected ones darker |
+| | icons, arrows, plus sign, brewing stand | retinted into the inlay's walnut and brass |
+| Jade | its default theme (`jade_themes/dark.json`); its progress and energy sprites | walnut with a copper border, like the station tooltip; retinted |
+| FTB Quests | its theme file, with a walnut background and copper widget border; FTB Library's three buttons | a seamless walnut tile a whole 64 GUI px repeat, calmed and softened so the repeat sits back; the pack's copper button at 200 x 20 |
+| Lootr | its toast background and two marks | the game's toast as the pack builds it; retinted |
+| Create (pilot) | `player_inventory`, `filters`, `toolbox` | built on their exact layout like the game's container screens (`build_sheet`) |
+
+**Create.** The sheets are built, not retinted: the same builder the game's screens use (`compose_screen`) reads
+Create's panels, slots and recesses well. Two fixes made it work:
+- A sheet packs several panels, and Create draws each on its own. `regions` finds each opaque part, and `split`
+  cuts parts that touch where two black outline lines meet. So each panel gets its own frame.
+- Create's grey or brass title plate would become sunken walnut, and Create's dark title would vanish into it.
+  `light_band` turns the plate into the panel's grey first, so it becomes oak and the title reads.
+
+The other 28 Create sheets keep Create's look until the owner judges the pilot.
+
+**Checked in game** with `mods_gallery.py` (new) on the canvas client, using a copy of Test 19 with Phase 4:
+- **JEI's overlay:** the page buttons, search field, config button and bookmark buttons are in the pack's style.
+- **Create:** the filter, attribute filter and toolbox screens show the pack's frame, and the inventory under them
+  matches the container screens.
+- **Jade:** its tooltip is walnut and copper.
+- **FTB Quests:** the book shows its background. The first try was a stripe every 22 GUI px; it now repeats every 64
+  and sits back.
+
+**Not checked in game:**
+- **JEI's recipe window.** JEI finds the item under the game's own cursor, which McBotty doesn't move, so neither R
+  nor a click on JEI's list or on its recipe area opened it. It was checked as an offline mock built from the
+  sprites, with the window, tabs, paper, slots, arrow, buttons, scrollbar and search field.
+- **Lootr's toast and FTB Library's buttons** don't come up without their events.
