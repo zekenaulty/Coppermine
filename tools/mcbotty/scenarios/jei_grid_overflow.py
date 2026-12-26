@@ -119,7 +119,7 @@ def expected(case, transferred, shift=False):
     bag.update({GLASS: 64 * (30 if case == "relieved" else 31), PISTON: 1})
     grid = [GOLD] * 9
     belt = {} if case == "belt" else None
-    drawer = Counter(GOODS) if case in ("blocked", "relieved") else {}
+    drawer = Counter(GOODS) if case in ("belt", "blocked", "relieved") else {}
     if transferred:
         grid = PISTON_GRID
         bag.subtract(grid)
@@ -243,11 +243,15 @@ def run(s, cmd, report):
     for slot in (*range(8), *range(13, 36)):
         put(cmd, s.name, slot, GLASS)
     put(cmd, s.name, 8, PISTON, 1)
+    # An empty table drawer can accept the gold before it reaches the worn Belt.
+    # Leave exactly one kind of storage with a free address in each positive control.
+    fill_drawer(cmd)
     seed(cmd, s.name)
     trial(s, cmd, report, "belt")
 
     reserved(s, cmd)
     cmd(f"curios replace belt 0 {s.name} with minecraft:air")
+    cmd(f"data modify block {T} TableDrawerGroups set value []")
     seed(cmd, s.name)
     trial(s, cmd, report, "drawer")
 
