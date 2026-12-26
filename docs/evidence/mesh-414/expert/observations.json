@@ -1,0 +1,608 @@
+{
+  "profile": "expert",
+  "bundle": "Coppermine expert world: FTB Quests reads config/ftbquests/quests-expert",
+  "control": [
+    {
+      "category": "minecraft:crafting",
+      "id": "coppermine:solar_heat_receiver",
+      "outputs": [
+        "coppermine:solar_heat_receiver"
+      ]
+    }
+  ],
+  "initialBits": "0000000",
+  "tiers": [
+    {
+      "tier": "fiber",
+      "quest": "117A40B5081AAB4F",
+      "requires": [],
+      "task": "5D7C56519C0687E8",
+      "prematureOpen": "no dependency",
+      "openedAt": "2026-12-26T09:34:38",
+      "gridAt": "2026-12-26T09:35:20",
+      "grid": {
+        "0": [
+          "coppermine:fiber_mesh",
+          1
+        ],
+        "1": [
+          "minecraft:stick",
+          1
+        ],
+        "2": [
+          "minecraft:string",
+          1
+        ],
+        "3": [
+          "minecraft:stick",
+          1
+        ],
+        "4": [
+          "minecraft:string",
+          1
+        ],
+        "6": [
+          "minecraft:string",
+          1
+        ],
+        "7": [
+          "minecraft:stick",
+          1
+        ],
+        "8": [
+          "minecraft:string",
+          1
+        ],
+        "9": [
+          "minecraft:stick",
+          1
+        ]
+      },
+      "before": {
+        "minecraft:stick": 4,
+        "minecraft:string": 4,
+        "coppermine:fiber_mesh": 0
+      },
+      "after": {
+        "minecraft:stick": 0,
+        "minecraft:string": 0,
+        "coppermine:fiber_mesh": 1
+      },
+      "progressBits": "1000000",
+      "completedMs": 1798277725923,
+      "earnedAt": "2026-12-26T09:37:45",
+      "recipesAt": "2026-12-26T09:37:57",
+      "jei": [
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:fiber_mesh",
+          "outputs": [
+            "coppermine:fiber_mesh"
+          ]
+        },
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:fiber_mesh_from_straw",
+          "outputs": [
+            "coppermine:fiber_mesh"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "iron",
+      "quest": "438F1FFE461A9413",
+      "requires": [
+        "117A40B5081AAB4F"
+      ],
+      "task": "6E3578C9B836C85A",
+      "prematureOpen": "no screen",
+      "openedAt": "2026-12-26T09:38:10",
+      "gridAt": "2026-12-26T09:38:31",
+      "grid": {
+        "0": [
+          "coppermine:iron_mesh",
+          1
+        ],
+        "2": [
+          "create:iron_sheet",
+          1
+        ],
+        "5": [
+          "coppermine:fiber_mesh",
+          1
+        ],
+        "8": [
+          "create:iron_sheet",
+          1
+        ]
+      },
+      "before": {
+        "create:iron_sheet": 2,
+        "coppermine:fiber_mesh": 1,
+        "coppermine:iron_mesh": 0
+      },
+      "after": {
+        "create:iron_sheet": 0,
+        "coppermine:fiber_mesh": 0,
+        "coppermine:iron_mesh": 1
+      },
+      "progressBits": "1100000",
+      "completedMs": 1798277915290,
+      "earnedAt": "2026-12-26T09:38:37",
+      "recipesAt": "2026-12-26T09:38:47",
+      "jei": [
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:iron_mesh",
+          "outputs": [
+            "coppermine:iron_mesh"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "copper",
+      "quest": "5F86D1A0B20E06A3",
+      "requires": [
+        "438F1FFE461A9413"
+      ],
+      "task": "596B08EA9C1270D5",
+      "prematureOpen": "no screen",
+      "openedAt": "2026-12-26T09:39:01",
+      "gridAt": "2026-12-26T09:39:18",
+      "grid": {
+        "0": [
+          "coppermine:copper_mesh",
+          1
+        ],
+        "2": [
+          "create:copper_sheet",
+          1
+        ],
+        "5": [
+          "coppermine:iron_mesh",
+          1
+        ],
+        "8": [
+          "create:copper_sheet",
+          1
+        ]
+      },
+      "before": {
+        "create:copper_sheet": 2,
+        "coppermine:iron_mesh": 1,
+        "coppermine:copper_mesh": 0
+      },
+      "after": {
+        "create:copper_sheet": 0,
+        "coppermine:iron_mesh": 0,
+        "coppermine:copper_mesh": 1
+      },
+      "progressBits": "1110000",
+      "completedMs": 1798277961292,
+      "earnedAt": "2026-12-26T09:39:23",
+      "recipesAt": "2026-12-26T09:39:32",
+      "jei": [
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:copper_mesh",
+          "outputs": [
+            "coppermine:copper_mesh"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "brass",
+      "quest": "3E1C124CFBFD1AAD",
+      "requires": [
+        "5F86D1A0B20E06A3"
+      ],
+      "task": "6B0136835B8B196C",
+      "prematureOpen": "no screen",
+      "openedAt": "2026-12-26T09:39:42",
+      "gridAt": "2026-12-26T09:40:01",
+      "grid": {
+        "0": [
+          "coppermine:brass_mesh",
+          1
+        ],
+        "2": [
+          "create:brass_sheet",
+          1
+        ],
+        "4": [
+          "minecraft:quartz",
+          1
+        ],
+        "5": [
+          "coppermine:copper_mesh",
+          1
+        ],
+        "6": [
+          "minecraft:quartz",
+          1
+        ],
+        "8": [
+          "create:brass_sheet",
+          1
+        ]
+      },
+      "before": {
+        "create:brass_sheet": 2,
+        "minecraft:quartz": 2,
+        "coppermine:copper_mesh": 1,
+        "coppermine:brass_mesh": 0
+      },
+      "after": {
+        "create:brass_sheet": 0,
+        "minecraft:quartz": 0,
+        "coppermine:copper_mesh": 0,
+        "coppermine:brass_mesh": 1
+      },
+      "progressBits": "1111000",
+      "completedMs": 1798278003892,
+      "earnedAt": "2026-12-26T09:40:08",
+      "recipesAt": "2026-12-26T09:40:22",
+      "jei": [
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:brass_mesh",
+          "outputs": [
+            "coppermine:brass_mesh"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "gold",
+      "quest": "432F287799E14E8B",
+      "requires": [
+        "3E1C124CFBFD1AAD"
+      ],
+      "task": "4AFBFB6FCCBB1034",
+      "prematureOpen": "no screen",
+      "openedAt": "2026-12-26T09:40:39",
+      "gridAt": "2026-12-26T09:41:11",
+      "grid": {
+        "0": [
+          "coppermine:gold_mesh",
+          1
+        ],
+        "2": [
+          "create:golden_sheet",
+          1
+        ],
+        "5": [
+          "coppermine:brass_mesh",
+          1
+        ],
+        "8": [
+          "create:golden_sheet",
+          1
+        ]
+      },
+      "before": {
+        "create:golden_sheet": 2,
+        "coppermine:brass_mesh": 1,
+        "coppermine:gold_mesh": 0
+      },
+      "after": {
+        "create:golden_sheet": 0,
+        "coppermine:brass_mesh": 0,
+        "coppermine:gold_mesh": 1
+      },
+      "progressBits": "1111100",
+      "completedMs": 1798278075201,
+      "earnedAt": "2026-12-26T09:41:19",
+      "recipesAt": "2026-12-26T09:41:33",
+      "jei": [
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:gold_mesh",
+          "outputs": [
+            "coppermine:gold_mesh"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "diamond",
+      "quest": "0C5690AE0DFCE0B8",
+      "requires": [
+        "432F287799E14E8B"
+      ],
+      "task": "6CC91F303AA174E0",
+      "prematureOpen": "no screen",
+      "openedAt": "2026-12-26T09:41:51",
+      "gridAt": "2026-12-26T09:42:16",
+      "grid": {
+        "0": [
+          "coppermine:diamond_mesh",
+          1
+        ],
+        "2": [
+          "minecraft:diamond",
+          1
+        ],
+        "4": [
+          "minecraft:diamond",
+          1
+        ],
+        "5": [
+          "coppermine:gold_mesh",
+          1
+        ],
+        "6": [
+          "minecraft:diamond",
+          1
+        ],
+        "8": [
+          "minecraft:diamond",
+          1
+        ]
+      },
+      "before": {
+        "minecraft:diamond": 4,
+        "coppermine:gold_mesh": 1,
+        "coppermine:diamond_mesh": 0
+      },
+      "after": {
+        "minecraft:diamond": 0,
+        "coppermine:gold_mesh": 0,
+        "coppermine:diamond_mesh": 1
+      },
+      "progressBits": "1111110",
+      "completedMs": 1798278139641,
+      "earnedAt": "2026-12-26T09:42:22",
+      "recipesAt": "2026-12-26T09:42:31",
+      "jei": [
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:diamond_mesh",
+          "outputs": [
+            "coppermine:diamond_mesh"
+          ]
+        }
+      ]
+    },
+    {
+      "tier": "netherite",
+      "quest": "2B2D57129CA8B101",
+      "requires": [
+        "0C5690AE0DFCE0B8"
+      ],
+      "task": "0381BCC8D0DCBA99",
+      "prematureOpen": "no screen",
+      "openedAt": "2026-12-26T09:47:27",
+      "gridAt": "2026-12-26T09:47:43",
+      "grid": {
+        "0": [
+          "coppermine:netherite_mesh",
+          1
+        ],
+        "2": [
+          "coppermine:netherite_sheet",
+          1
+        ],
+        "5": [
+          "coppermine:diamond_mesh",
+          1
+        ],
+        "8": [
+          "coppermine:netherite_sheet",
+          1
+        ]
+      },
+      "before": {
+        "coppermine:netherite_sheet": 2,
+        "coppermine:diamond_mesh": 1,
+        "coppermine:netherite_mesh": 0
+      },
+      "after": {
+        "coppermine:netherite_sheet": 0,
+        "coppermine:diamond_mesh": 0,
+        "coppermine:netherite_mesh": 1
+      },
+      "progressBits": "1111111",
+      "completedMs": 1798278466096,
+      "earnedAt": "2026-12-26T09:47:48",
+      "recipesAt": "2026-12-26T09:47:58",
+      "jei": [
+        {
+          "category": "minecraft:crafting",
+          "id": "coppermine:netherite_mesh",
+          "outputs": [
+            "coppermine:netherite_mesh"
+          ]
+        }
+      ]
+    }
+  ],
+  "chapterCompletionMs": 1798277725923,
+  "claimsEmptyAfterFiber": true,
+  "afterFiber": {
+    "event": "reward-check",
+    "inventory": "ArchMesh has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:fiber_mesh\"}]\n",
+    "levels": "ArchMesh has the following entity data: 0\n"
+  },
+  "minedInventory": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "conversions": {
+    "smelted": {
+      "scrap": 8,
+      "debris": 0
+    },
+    "made-ingots": {
+      "before": {
+        "minecraft:netherite_scrap": 8,
+        "minecraft:gold_ingot": 8,
+        "minecraft:netherite_ingot": 0
+      },
+      "after": {
+        "minecraft:netherite_scrap": 0,
+        "minecraft:gold_ingot": 0,
+        "minecraft:netherite_ingot": 2
+      }
+    },
+    "depot": {
+      "held": 0,
+      "result": "9, -60, 3 has the following block data: {HeldItem: {PrevPos: 0.5f, Item: {count: 1, id: \"coppermine:netherite_sheet\"}, Locked: 1b, Angle: 203, Pos: 0.5f, PrevOffset: 0.037037037f, InSegment: 0, InDirection: 3, Offset: 0.037037037f}, x: 9, y: -60, z: 3, id: \"create:depot\", OutputBuffer: {Size: 8, Items: [{count: 1, Slot: 0, id: \"coppermine:netherite_sheet\"}]}}\n"
+    },
+    "retrieved": {
+      "ingots": 0,
+      "sheets": 2
+    },
+    "made-debris": {
+      "before": {
+        "coppermine:netherite_fleck": 9,
+        "minecraft:ancient_debris": 0
+      },
+      "after": {
+        "coppermine:netherite_fleck": 0,
+        "minecraft:ancient_debris": 1
+      }
+    }
+  },
+  "additionalJeiPages": {
+    "jei-ancient_debris": [
+      {
+        "recipe": "coppermine:ancient_debris_from_flecks",
+        "category": "minecraft:crafting",
+        "outputs": [
+          "minecraft:ancient_debris"
+        ]
+      }
+    ],
+    "jei-netherite_fleck-1": [
+      {
+        "recipe": "",
+        "category": "coppermine:hand_sifting",
+        "outputs": [
+          "coppermine:quartz_chips",
+          "minecraft:flint",
+          "coppermine:tin_fines",
+          "coppermine:coal_dust",
+          "coppermine:luminous_grit",
+          "coppermine:gold_fines",
+          "coppermine:lapis_concentrate",
+          "coppermine:lapis_concentrate",
+          "minecraft:amethyst_shard",
+          "coppermine:gold_fines",
+          "minecraft:amethyst_shard",
+          "coppermine:uranium_fleck",
+          "coppermine:netherite_fleck"
+        ]
+      }
+    ],
+    "jei-netherite_fleck-2": [
+      {
+        "recipe": "",
+        "category": "coppermine:refinery_sifting",
+        "outputs": [
+          "coppermine:quartz_chips",
+          "minecraft:flint",
+          "coppermine:tin_fines",
+          "coppermine:coal_dust",
+          "coppermine:luminous_grit",
+          "coppermine:gold_fines",
+          "coppermine:lapis_concentrate",
+          "coppermine:lapis_concentrate",
+          "minecraft:amethyst_shard",
+          "coppermine:gold_fines",
+          "minecraft:amethyst_shard",
+          "coppermine:uranium_fleck",
+          "coppermine:netherite_fleck"
+        ]
+      }
+    ],
+    "jei-netherite_fleck-use": [
+      {
+        "recipe": "coppermine:ancient_debris_from_flecks",
+        "category": "minecraft:crafting",
+        "outputs": [
+          "minecraft:ancient_debris"
+        ]
+      }
+    ],
+    "jei-netherite_ingot": [
+      {
+        "recipe": "minecraft:netherite_ingot",
+        "category": "minecraft:crafting",
+        "outputs": [
+          "minecraft:netherite_ingot"
+        ]
+      },
+      {
+        "recipe": "minecraft:netherite_ingot_from_netherite_block",
+        "category": "minecraft:crafting",
+        "outputs": [
+          "minecraft:netherite_ingot"
+        ]
+      }
+    ],
+    "jei-netherite_scrap": [
+      {
+        "recipe": "minecraft:netherite_scrap_from_blasting",
+        "category": "minecraft:blasting",
+        "outputs": [
+          "minecraft:netherite_scrap"
+        ]
+      }
+    ],
+    "jei-netherite_sheet": [
+      {
+        "recipe": "",
+        "category": "coppermine:supply_shelf",
+        "outputs": [
+          "coppermine:netherite_sheet"
+        ]
+      }
+    ],
+    "jei-sheet-link-1": [
+      {
+        "recipe": "",
+        "category": "coppermine:supply_shelf",
+        "outputs": [
+          "coppermine:netherite_sheet"
+        ]
+      }
+    ],
+    "jei-sheet-link-2": [
+      {
+        "recipe": "coppermine:pressing/netherite_sheet",
+        "category": "create:pressing",
+        "outputs": [
+          "coppermine:netherite_sheet"
+        ]
+      }
+    ]
+  },
+  "transfers": [
+    "give ArchMesh coppermine:solar_heat_receiver 1",
+    "give ArchMesh minecraft:stick 4",
+    "give ArchMesh minecraft:string 4",
+    "give ArchMesh create:iron_sheet 2",
+    "give ArchMesh create:copper_sheet 2",
+    "give ArchMesh create:brass_sheet 2",
+    "give ArchMesh minecraft:quartz 2",
+    "give ArchMesh create:golden_sheet 2",
+    "give ArchMesh minecraft:diamond 4",
+    "item replace entity ArchMesh weapon.mainhand with minecraft:diamond_pickaxe",
+    "give ArchMesh minecraft:coal 1",
+    "give ArchMesh minecraft:gold_ingot 8",
+    "give ArchMesh coppermine:netherite_fleck 9"
+  ],
+  "pressSpeed": "9, -58, 3 has the following block data: -64.0f",
+  "miningCheck": "ArchMesh has the following entity data: {components: {\"minecraft:damage\": 8}, count: 1, id: \"minecraft:diamond_pickaxe\"}",
+  "lastInventory": "ArchMesh has the following entity data: [{count: 1, Slot: 0b, id: \"coppermine:netherite_mesh\"}, {count: 1, Slot: 1b, id: \"minecraft:flint\"}, {count: 4, Slot: 2b, id: \"create:copper_nugget\"}, {count: 1, Slot: 3b, id: \"minecraft:ancient_debris\"}, {count: 1, Slot: 8b, components: {\"minecraft:damage\": 8}, id: \"minecraft:diamond_pickaxe\"}]"
+}
