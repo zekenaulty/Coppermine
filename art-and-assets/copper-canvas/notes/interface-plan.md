@@ -31,6 +31,25 @@ filter menu's cover, the village board, the grids' tiles, the bars). What a fill
 18 new pieces; paper, wash and board are sized to a seamless oak tile so their repeat doesn't show. See
 `notes/interface.md`, "Phase 3, step 4".
 
+**Next (owner, Dec 26): text visibility and the font.** Zeke: text visibility "was already an issue before the font
+change". The game writes container titles and "Inventory" in a fixed `0x404040` with no shadow, made for its
+`c6c6c6` panel (6.1:1). On our oak, measured on Test 12 and Test 14 frames (furnace, chest, enchanting, anvil), the
+contrast is 4.0–4.3:1 against the oak's middle tone and 2.3–2.9:1 over the darker grain. Coppermine's layouts also
+clip some labels in our wider font (the kiln's "Output" tab, the village board's note). Plan, posted in #504 comment
+8086504308:
+1. A McBotty contrast report over every container screen and the station gallery, label pixels against what is
+   behind them, vanilla against the pack. Target: the game's ratio, and at least 4.5:1 over the darkest grain.
+2. Paler, calmer oak under the title and Inventory rows of the built screens.
+3. A pilot remapping exactly `0x404040` in the core text shader to a walnut ink, checked with Iris, Sodium, signs,
+   books and mod screens. Drop it if it's fragile.
+4. Glyph advances fitted to the game's widths at GUI scales 2 to 4.
+5. Coppermine's six theme text colours set from the measurements where needed.
+
+**Queue after that, as posted on #625 (comment 8086508695):** Phase 4 (JEI, FTB Quests theme, Jade, Curios, a Create
+retint pilot); the #504 coverage audit (comment 8081566543: PNGs that cleanup and the magenta scan skipped, grouped by
+reason; mod UI targets against the zip); the #583/#584 reconciliation and inventory, with Archivist's controls
+(#583 comment 8084199055); #579's repetition and seam items, cobblestone and gravel first.
+
 Before Phase 1 (Dec 25):
 
 - **Game textures.** The pack covers 41 of the game's 476 GUI textures.
