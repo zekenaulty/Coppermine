@@ -1,0 +1,29 @@
+[
+  {
+    "stage": "before",
+    "tick": 11335,
+    "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+    "receiver": "[]",
+    "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+    "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b, Cursor: 2}}, fluid: {east: {ExtractChannel: 13b, Extract: 1b, Insert: 0b}}}",
+    "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Cursor: 0, Arm: \"south\"}]"
+  },
+  {
+    "stage": "staged",
+    "tick": 11604,
+    "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+    "receiver": "[]",
+    "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+    "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b, Cursor: 2}}, fluid: {east: {ExtractChannel: 13b, Extract: 1b, Insert: 0b}}}",
+    "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Cursor: 0, Arm: \"south\"}]"
+  },
+  {
+    "stage": "after",
+    "tick": 11737,
+    "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+    "receiver": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}]",
+    "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+    "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b, Cursor: 3}}, fluid: {east: {ExtractChannel: 13b, Extract: 1b, Insert: 0b}}}",
+    "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Cursor: 0, Arm: \"south\"}]"
+  }
+]
