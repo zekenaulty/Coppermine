@@ -22,6 +22,7 @@ import java.util.List;
 /** Pack-authored, shaped fabrication plans. Only the Project Table queries this recipe type. */
 public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, ResourceLocation receipt) implements CraftingRecipe {
     public static final int STORED_CONTENTS = 8;
+    private static final int HEATER_PARTS = 1 << 19;
     public IntegrationPlan { requires=List.copyOf(requires); }
     public enum Mastery implements StringRepresentable {
         KILN("kiln",Copperline.KILN,1), PRESS("press",Copperline.PRESS,2), RETURN("return_freight",Copperline.RETURN_FREIGHT,4),
@@ -66,7 +67,11 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     /** The Advanced Refinery plan carries a packed Project Table's (and Integrated Kiln's) stock into the new block. */
     boolean carriesStock(){return RefineryUpgrade.isRefinery(shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY));}
     private boolean carriesCrew(){return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).is(ArtisanGolemContent.ITEM.get());}
-    public static Component transferProblem(int flags) {
+    private boolean heater() { return shape.getResultItem(net.minecraft.core.RegistryAccess.EMPTY).is(PowerContent.HEATER.get().asItem()); }
+    public List<Component> assemblyHints() { return heater() ? HeaterAssembly.hints() : List.of(); }
+    public static Component transferProblem(int flags) { return transferProblem(flags, List.of()); }
+    public static Component transferProblem(int flags, List<ItemStack> parts) {
+        if ((flags & HEATER_PARTS)!=0) return HeaterAssembly.inspect(parts).problem();
         if ((flags & ArtisanInheritance.BUSY)!=0) return Component.translatable("integration.coppermine.busy_parts");
         if ((flags & ArtisanInheritance.FLUID)!=0) return Component.translatable("integration.coppermine.incompatible_fluids");
         if ((flags & ArtisanInheritance.IDENTITY)!=0) return Component.translatable("integration.coppermine.conflicting_finishes");
@@ -153,6 +158,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
         return out;
     }
     int blockers(int earned,CraftingInput input,HolderLookup.Provider regs){
+        if(heater())return missing(earned)|(HeaterAssembly.inspect(input.items()).fits()?0:HEATER_PARTS);
         if (carriesCrew()) return missing(earned) | ArtisanInheritance.combine(getResultItem(regs),input.items(),regs).blocker();
         if(carriesWell()){
             int flags=missing(earned);
@@ -215,6 +221,7 @@ public record IntegrationPlan(ShapedRecipe shape, List<Mastery> requires, Resour
     @Override public boolean matches(CraftingInput input, Level l){return shape.matches(input,l);}
     @Override public ItemStack assemble(CraftingInput input, HolderLookup.Provider regs){
         var out=shape.assemble(input,regs);
+        if(heater())return HeaterAssembly.inspect(input.items()).assemble(out);
         if(carriesCrew())return ArtisanInheritance.combine(out,input.items(),regs).output();
         if(carriesStock())return RefineryUpgrade.fromConstituents(regs,input.items())
             .map(shared->RefineryUpgrade.withSharedTable(out,shared)).orElse(ItemStack.EMPTY);
