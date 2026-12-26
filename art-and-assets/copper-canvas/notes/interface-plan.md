@@ -23,8 +23,13 @@ so every game GUI sprite folder is now covered.
 **Phase 3 steps 1 to 3 done (Dec 26), carried by Test 17 with Coppermine PR #622:** the owner said "Start Phase 3".
 `StationUi` draws its kit from `coppermine:station/` sprites, and its text and tooltip colours come from
 `station_theme.json`. The pack makes its copies from our pieces (`art/canvas_station.py`, `station_pass`). Without
-the pack, the PR's screens match main's pixel for pixel. See `notes/interface.md`, "Phase 3". Next: step 4, the
-screens' own direct fills.
+the pack, the PR's screens match main's pixel for pixel. See `notes/interface.md`, "Phase 3".
+
+**Phase 3 step 4 done (Dec 26), carried by Test 18 with the same PR:** the owner said "Start step 4". Where a screen
+drew a kit shape by hand it now asks `StationUi` (buttons, title bands, paper, washes, wells, rules, scrollbars, the
+filter menu's cover, the village board, the grids' tiles, the bars). What a fill shows stays a fill. The pack draws the
+18 new pieces; paper, wash and board are sized to a seamless oak tile so their repeat doesn't show. See
+`notes/interface.md`, "Phase 3, step 4".
 
 Before Phase 1 (Dec 25):
 

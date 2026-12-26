@@ -331,3 +331,53 @@ item tooltip.
 Table's small side buttons and filter icon, the kiln's header band, the chute's ghost row, the crafting grid
 buttons, the Conduit icons and the village board. The compact water mill and milling column didn't open from a bare
 block, so they weren't framed.
+
+## Phase 3, step 4: the screens' hand-drawn shapes (Dec 26)
+
+The owner said "Start step 4". The Coppermine commit is on PR #622's branch, after steps 1 to 3.
+
+**The mod side.** Where a screen filled a kit shape by hand, it now asks `StationUi` for it:
+- **Buttons** use `buttonFace` and `buttonInk`: the Project Table's page arrows, the crafting grid buttons, the filter
+  toggles and categories (a red `dangerFace` for Hide), and the Conduit icon buttons.
+- **Title bands and dark cards** use `panel`. **Paper areas** use `paper`, **washes** `wash`, **trays and result
+  boxes** `well`, and **dividers** `rule`.
+- **Scrollbars.** `PageScrollbar`, the village board's and the workshop request list's use `scrollTrack` and
+  `scrollThumb`.
+- **Covers, boards and tiles.** The filter menu is a `cover` and the village board is a `board`. The Channels grid,
+  the block-face tiles and the Precision Chute's samples are `tile`s.
+- **Bars.** The kiln's, water mill's, assembly's and the station plate's bars use `progress`.
+
+What a fill shows stays a fill: lamps, dyes, status and role colours, markers, glyphs, the Conduit pictograms, the
+skill tree's rank colours, the port map and the station explorer.
+
+**Without a pack** the screens move a little towards the rest of the kit: one teal for title bands, the kit's button
+edges, and kit tiles for the chute's samples with a gold edge on the chosen one. The filter menu and the village board
+keep their look exactly.
+
+**The pack side** draws 18 more pieces in `canvas_station.py`.
+
+| Sprite | Made from |
+|---|---|
+| paper, wash | the panel's oak, made to repeat both ways, 40% of the way to the art's parchment so dark labels read; the paper with a fine dark edge, the wash at alpha 110 |
+| well | sunken walnut with a shadowed top edge |
+| rule | a brass line |
+| cover | opaque walnut lined in brass top and bottom |
+| board | three oak planks over a walnut frame and heading band; the joints fall where the mod draws its plank lines |
+| tile, tile_on | small walnut tiles with a copper edge; lifted, in brass |
+| button_danger(_highlighted) | the copper button turned red |
+| scroll_track, scroll_thumb, scroll_grip and their states | a sunken walnut track in brass; a copper thumb, lit under the cursor and more when dragged, pewter when unusable |
+
+**Repeats.** The game repeats a sliced sprite's middle at the sprite's own size. A 64 px oak card broke its grain at
+every repeat, and the board's shadow line inside the repeat drew an extra line every 18 rows. So paper and wash are
+now as big as one seamless oak tile (152 x 71 GUI px). The board repeats three planks as wide as that tile, with no
+shadow in the repeat. The walnut pieces are even enough that their repeat doesn't show.
+
+**Checked with `station_gallery.py`**, which now also frames the drawers' filter menu and the village board.
+- **Main's jar against the step 4 jar, without a pack:** the intended changes above. The village board and filter
+  menu match.
+- **The step 4 jar with Test 18:** every moved shape is in the pack's style, and no sprite errors were logged.
+- **Not framed:** the garden pot and quarry refinery didn't open from a bare block, and neither did the water mill or
+  milling column. The scrollbars only show with a long enough list, and the Conduit screens need a conduit network.
+
+**Seen, not fixed:** with the pack's font, some labels are wider than the mod's layout allows. The kiln's "Output"
+tab is clipped, and the village board's note runs past its paper. That is for the font, not the kit.

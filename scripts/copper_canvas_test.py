@@ -2174,6 +2174,74 @@ class StationKitTest(unittest.TestCase):
             self.assertRegex(value, r"^#[0-9a-f]{8}$")
         self.assertTrue(theme["tooltip"]["background"].startswith("#f0"))
 
+    def test_the_paper_is_pale_enough_for_the_mods_ink_and_the_wash_lets_the_screen_through(self):
+        from art import canvas_station
+        grain = Image.new("RGB", (64, 32), (198, 160, 110))
+        paper = np.asarray(canvas_station.oak(grain, 4)).astype(float)
+        self.assertEqual(paper.shape[:2], (32 + 8, 64 + 8))  # one GUI pixel of border round the tile
+        ink = np.array([0x30, 0x2e, 0x28], dtype=float)  # StationUi.INK
+        self.assertGreater(paper[8:32, 8:64, :3].mean() - ink.mean(), 110)
+        self.assertTrue((paper[..., 3] == 255).all())
+        self.assertLess(paper[0, 30, :3].mean(), paper[20, 30, :3].mean())  # a fine dark edge
+        wash = np.asarray(canvas_station.oak(grain, 4, edge=False, alpha=110))
+        self.assertEqual(wash.shape[:2], (32, 64))
+        self.assertTrue((wash[..., 3] == 110).all())
+
+    def test_the_oak_tile_repeats_both_ways_in_whole_gui_pixels(self):
+        from art import canvas_sprites, canvas_station
+        rng = np.random.default_rng(3)
+        board = Image.fromarray(rng.integers(90, 200, (71, 153, 3), dtype=np.uint8), "RGB")
+        materials = canvas_sprites.Materials(Image.new("RGB", (8, 8), (170, 90, 50)), board,
+                                             Image.new("RGB", (8, 8), (70, 44, 30)))
+        tile = canvas_station.oak_tile(materials, 4)
+        self.assertEqual((tile.width % 4, tile.height % 4), (0, 0))
+        a = np.asarray(tile).astype(float)
+        inner = np.abs(np.diff(a, axis=1)).mean()
+        self.assertLess(np.abs(a[:, 0] - a[:, -1]).mean(), inner * 1.5)  # the wrap is no worse than a step inside
+        self.assertLess(np.abs(a[0] - a[-1]).mean(), np.abs(np.diff(a, axis=0)).mean() * 1.5)
+
+    def test_the_board_repeats_a_plank_every_18_rows_with_its_joint_where_the_mod_draws_one(self):
+        from art import canvas_station
+        grain = Image.new("RGB", (128, 192), (150, 100, 60))
+        socket = Image.new("RGBA", (96, 96), (90, 60, 40, 255))
+        board = np.asarray(canvas_station.board(grain, socket, 4)).astype(float)  # the 64x edition: 4 pixels a GUI pixel
+        self.assertEqual(board.shape[:2], (4 * (28 + 3 * 18 + 3), 128 + 4 * 6))  # three planks repeat
+        middle = board[:, board.shape[1] // 2, :3].mean(-1)
+        self.assertLess(middle[40], middle[4 * 28 + 20] - 30)  # the walnut band over the planks
+        for row in (11, 29, 47):  # where the mod's board draws its plank lines
+            self.assertLess(middle[4 * (28 + row) + 2], middle[4 * (28 + row - 6)] - 20)
+        self.assertAlmostEqual(middle[4 * 28], middle[4 * 28 + 20], delta=1)  # no shadow where the repeat starts
+
+    def test_the_scroll_thumb_lights_under_the_cursor_and_more_when_dragged(self):
+        from art import canvas_sprites, canvas_station
+        materials = canvas_sprites.Materials(Image.new("RGB", (8, 8), (170, 90, 50)),
+                                             Image.new("RGB", (8, 8), (150, 100, 60)),
+                                             Image.new("RGB", (8, 8), (70, 44, 30)))
+        lum = {state: np.asarray(canvas_station.scroll_thumb(materials, 1, state))[4:12, :, :3].mean()
+               for state in ("plain", "highlighted", "pressed", "disabled")}
+        self.assertLess(lum["plain"], lum["highlighted"])
+        self.assertLess(lum["highlighted"], lum["pressed"])
+        grey = np.asarray(canvas_station.scroll_thumb(materials, 1, "disabled"))[8, 1, :3].astype(float)
+        self.assertLess(grey.max() - grey.min(), 25)  # pewter, not copper
+
+    def test_the_danger_button_is_red_and_keeps_its_shape(self):
+        from art import canvas_station
+        button = np.zeros((18, 20, 4), dtype=np.uint8)
+        button[2:16, 2:18] = (170, 90, 50, 255)
+        made = np.asarray(canvas_station.danger(Image.fromarray(button, "RGBA"))).astype(int)
+        self.assertTrue((made[..., 3] == button[..., 3]).all())
+        r, g, b = made[8, 10, :3]
+        self.assertGreater(r, 2 * g)
+        self.assertGreater(r, 2 * b)
+
+    def test_a_lifted_tile_is_edged_in_brass_and_a_plain_one_in_copper(self):
+        from art import canvas_station
+        socket = Image.new("RGBA", (96, 96), (90, 60, 40, 255))
+        plain = np.asarray(canvas_station.tile(socket, 4, False)).astype(float)
+        lifted = np.asarray(canvas_station.tile(socket, 4, True)).astype(float)
+        self.assertGreater(lifted[0, 32, 1], plain[0, 32, 1] + 40)  # brass is far greener than copper
+        self.assertGreater(lifted[32, 32, :3].mean(), plain[32, 32, :3].mean())
+
 
 class HudTest(unittest.TestCase):
     """The HUD's colour variants and extras made from the pack's own paintings (canvas_hud, Dec 26)."""

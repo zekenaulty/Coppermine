@@ -15,6 +15,18 @@ from pieces the pack already has, so the station screens match the game's built 
 - button_selected(_highlighted, _disabled): pressed walnut in a brass rim, like a socket; a selected tab is usually
   also disabled, and must still read as chosen.
 
+Step 4 moved the screens' hand-drawn shapes onto the kit, with these pieces:
+
+- paper, wash, well: an oak card with a fine dark edge; the oak see-through; sunken walnut with a shadowed top edge.
+  Paper and wash are as big as one seamless oak tile, so where the game repeats their middle the grain runs on.
+- rule: a brass divider. cover: opaque walnut lined in brass top and bottom, for a menu opened over slots.
+- board: the village board, oak planks (a joint every 18 GUI rows, where the mod draws its plank lines) in a walnut
+  frame with a walnut heading band 28 GUI pixels deep; three planks as wide as the oak tile repeat.
+- tile, tile_on: the Channels and block-face grids' small walnut tile with a fine copper edge; lifted, in brass.
+- button_danger(_highlighted): the copper button turned red, for a filter that hides things.
+- scroll_track(_highlighted), scroll_thumb(_highlighted, _pressed, _disabled), scroll_grip(_disabled): a sunken
+  walnut track in brass; a copper thumb, lit under the cursor and more when dragged, pewter when unusable.
+
 Sizes and nine-slice borders are in GUI pixels, as the game reads them, whatever the edition's scale.
 """
 import numpy as np
@@ -168,6 +180,139 @@ def selected(socket, scale, size=BUTTON):
     return _image(a)
 
 
+def tiled(w, h):
+    return {"gui": {"scaling": {"type": "tile", "width": w, "height": h}}}
+
+
+def _swatch(materials, name, w, h):
+    s = materials.swatches[name]
+    reps = (-(-w // s.width), -(-h // s.height))
+    a = np.tile(np.asarray(s, dtype=np.float64), (reps[1], reps[0], 1))[:h, :w]
+    return np.dstack([a, np.full((h, w), 255.0)])
+
+
+def oak_tile(materials, scale):
+    """The panel's oak made to repeat both ways, its sides a whole number of GUI pixels: the game repeats a sliced
+    sprite's middle at its own size, so a piece built on this tile repeats without a break in the grain."""
+    from art import canvas
+    t = canvas.seamless_x(materials.swatches["board"].convert("RGB"))
+    t = canvas.seamless_x(t.transpose(Image.ROTATE_90)).transpose(Image.ROTATE_270)
+    size = (max(1, round(t.width / scale)) * round(scale), max(1, round(t.height / scale)) * round(scale))
+    return t.resize(size, Image.LANCZOS) if size != t.size else t
+
+
+def oak(tile, scale, edge=True, alpha=255, pale=0.4):
+    """TILE, PALE of the way to the station art's parchment, so a dark label reads on it as on paper. With EDGE, one
+    GUI pixel of the tile's own wrap-around frames it, its outer half darkened: a nine-slice border of 1."""
+    a = np.dstack([np.asarray(tile.convert("RGB"), dtype=np.float64), np.full((tile.height, tile.width), 255.0)])
+    a[..., :3] = a[..., :3] * (1 - pale) + np.array([226, 212, 182]) * pale
+    if edge:
+        e = round(scale)
+        a = np.pad(a, ((e, e), (e, e), (0, 0)), mode="wrap")
+        a[_ring(a.shape[1], a.shape[0], 0, max(1, round(scale / 2))), :3] *= 0.55
+    a[..., 3] = alpha
+    return _image(a)
+
+
+def well(socket, scale, size=(64, 64)):
+    w, h = round(size[0] * scale), round(size[1] * scale)
+    a = walnut(socket, w, h, scale, tone=0.85)
+    line = max(1, round(scale / 2))
+    a[:line, :, :3] *= 0.55
+    a[:, :line, :3] *= 0.7
+    return _image(a)
+
+
+def rule(scale):
+    n = max(2, round(4 * scale))
+    a = np.zeros((n, n, 4))
+    a[..., :3] = BRASS * 0.85
+    a[..., 3] = 255
+    return _image(a)
+
+
+def cover(socket, scale, size=(64, 32)):
+    w, h = round(size[0] * scale), round(size[1] * scale)
+    a = walnut(socket, w, h, scale, tone=0.75)
+    line = max(1, round(scale))
+    a[:line] = _brass(a, np.ones((h, w), bool))[:line]
+    a[-line:] = _brass(a, np.ones((h, w), bool), shade=np.full((h, w), 90.0))[-line:]
+    return _image(a)
+
+
+def board(tile, socket, scale, planks=3):
+    """Oak planks in a walnut frame 3 GUI pixels wide, under a walnut heading band 28 deep. The middle the game repeats
+    is PLANKS planks, each 18 rows deep, cut from different rows of TILE and as wide as it, their joints in rows 11,
+    29 and so on, where the mod's own board draws them; each plank's top meets the one before under a joint, so the
+    repeat doesn't show."""
+    f, top, deep = round(3 * scale), round(28 * scale), round(18 * scale)
+    grain = np.asarray(tile.convert("RGB"), dtype=np.float64)
+    if grain.shape[0] < deep * planks:
+        grain = np.tile(grain, (-(-deep * planks // grain.shape[0]), 1, 1))
+    step = (grain.shape[0] - deep) // max(1, planks - 1) if planks > 1 else 0
+    joint = max(1, round(scale / 2))
+    cut = []
+    for n in range(planks):
+        plank = grain[n * step:n * step + deep].copy()
+        plank[-joint:] *= 0.5
+        plank[-2 * joint:-joint] *= 0.85
+        cut.append(plank)
+    middle = np.roll(np.concatenate(cut), round(12 * scale), axis=0)
+    w, h = middle.shape[1] + 2 * f, top + middle.shape[0] + f
+    a = walnut(socket, w, h, scale, tone=0.6)
+    a[top:top + middle.shape[0], f:f + middle.shape[1], :3] = middle
+    return _image(a)
+
+
+def tile(socket, scale, on):
+    n = round(16 * scale)
+    a = walnut(socket, n, n, scale, tone=1.05 if on else 0.7)
+    edge = _ring(n, n, 0, max(1, round(scale / 2)))
+    if on:
+        a = _brass(a, edge)
+    else:
+        a[edge, :3] = np.array([150, 82, 48]) * 0.8
+    return _image(a)
+
+
+def danger(button):
+    a = _rgba(button)
+    lum = a[..., :3].mean(-1, keepdims=True) / 140.0
+    a[..., :3] = np.clip(np.array([176, 58, 44]) * (0.35 + 0.75 * lum), 0, 255)
+    return _image(a)
+
+
+def scroll_track(socket, scale, hot):
+    w, h = round(6 * scale), round(16 * scale)
+    a = walnut(socket, w, h, scale, tone=0.45 if hot else 0.6)
+    a = _brass(a, _ring(w, h, 0, max(1, round(scale / 2))), shade=np.full((h, w), 110.0))
+    return _image(a)
+
+
+def scroll_thumb(materials, scale, state):
+    w, h = round(4 * scale), round(16 * scale)
+    if state == "disabled":
+        a = np.dstack([np.full((h, w, 3), 160.0) * np.array([1.0, 0.97, 0.88]), np.full((h, w), 255.0)])
+    else:
+        a = _swatch(materials, "copper", w, h)
+        lift = {"plain": 0.0, "highlighted": 0.16, "pressed": 0.3}[state]
+        a[..., :3] = a[..., :3] + (255 - a[..., :3]) * lift
+    line = max(1, round(scale / 2))
+    a[:line, :, :3] = a[:line, :, :3] + (255 - a[:line, :, :3]) * 0.55
+    a[-line:, :, :3] *= 0.55
+    return _image(a)
+
+
+def scroll_grip(scale, live):
+    w, h = round(2 * scale), round(4 * scale)
+    a = np.zeros((h, w, 4))
+    colour = np.array([110, 56, 30]) if live else np.array([96, 96, 88])
+    line = max(1, round(scale))
+    a[:line, :, :3], a[:line, :, 3] = colour, 255
+    a[-line:, :, :3], a[-line:, :, 3] = colour, 255
+    return _image(a)
+
+
 def sprites(edition, pieces, socket, materials, scale):
     """Every station sprite: name -> (image, .mcmeta dict or None). EDITION(resource) opens one of the edition's
     already written interface textures (the copper button and its states, the socket)."""
@@ -176,6 +321,8 @@ def sprites(edition, pieces, socket, materials, scale):
     lit = small_button(edition("minecraft:gui/sprites/widget/button_highlighted"), scale)
     dim = pale(plain)
     chosen = selected(socket, scale)
+    grain = oak_tile(materials, scale)
+    paper, wash, planks = oak(grain, scale), oak(grain, scale, edge=False, alpha=110), board(grain, socket, scale)
     border = 3
     made = {
         "frame": (frame(pieces, socket, scale), nine_slice(64, 64, 4)),
@@ -193,7 +340,26 @@ def sprites(edition, pieces, socket, materials, scale):
         "button_selected": (chosen, nine_slice(*BUTTON, border)),
         "button_selected_highlighted": (guides.lit_widget(chosen, scale), nine_slice(*BUTTON, border)),
         "button_selected_disabled": (chosen, nine_slice(*BUTTON, border)),
+        "button_danger": (danger(plain), nine_slice(*BUTTON, border)),
+        "button_danger_highlighted": (danger(lit), nine_slice(*BUTTON, border)),
+        "paper": (paper, nine_slice(paper.width // round(scale), paper.height // round(scale), 1)),
+        "wash": (wash, tiled(wash.width // round(scale), wash.height // round(scale))),
+        "well": (well(socket, scale), nine_slice(64, 64, 1)),
+        "rule": (rule(scale), None),
+        "cover": (cover(socket, scale), nine_slice(64, 32, {"left": 0, "top": 1, "right": 0, "bottom": 1})),
+        "board": (planks, nine_slice(planks.width // round(scale), planks.height // round(scale),
+                                     {"left": 3, "top": 28, "right": 3, "bottom": 3})),
+        "tile": (tile(socket, scale, False), nine_slice(16, 16, 1)),
+        "tile_on": (tile(socket, scale, True), nine_slice(16, 16, 1)),
+        "scroll_track": (scroll_track(socket, scale, False), nine_slice(6, 16, 1)),
+        "scroll_track_highlighted": (scroll_track(socket, scale, True), nine_slice(6, 16, 1)),
+        "scroll_grip": (scroll_grip(scale, True), None),
+        "scroll_grip_disabled": (scroll_grip(scale, False), None),
     }
+    thumb = {"left": 0, "top": 1, "right": 0, "bottom": 1}
+    for state, name in (("plain", "scroll_thumb"), ("highlighted", "scroll_thumb_highlighted"),
+                        ("pressed", "scroll_thumb_pressed"), ("disabled", "scroll_thumb_disabled")):
+        made[name] = (scroll_thumb(materials, scale, state), nine_slice(4, 16, thumb))
     return made
 
 
