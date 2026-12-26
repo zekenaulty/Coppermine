@@ -1,0 +1,2929 @@
+{
+ "visit1": {
+  "digest": "c944245dc4a77a8947073c715c14fcc9859c31dee2b7a6a11460614412fe8210",
+  "players": {
+   "alpha": "VisitAlpha"
+  },
+  "events": [
+   {
+    "phase": "setup",
+    "step": "roster",
+    "wall": "2026-12-25T22:05:35",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:05:37",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "roundtrip",
+    "step": "start",
+    "wall": "2026-12-25T22:05:37"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "aim",
+    "wall": "2026-12-25T22:05:38",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "outside",
+    "wall": "2026-12-25T22:05:42",
+    "player": "VisitAlpha",
+    "frame": "roundtrip-outside.png"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "roster",
+    "wall": "2026-12-25T22:05:42",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "roundtrip",
+    "step": "invitation",
+    "wall": "2026-12-25T22:05:56",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "roundtrip",
+    "step": "inside",
+    "wall": "2026-12-25T22:05:57",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; -365409440, 200557960, -1579023012, -932971254], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:05:57",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "roundtrip",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:06:15",
+    "player": "VisitAlpha",
+    "frame": "roundtrip-empty-aisle.png"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "returned",
+    "wall": "2026-12-25T22:06:17",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "roundtrip",
+    "step": "after",
+    "wall": "2026-12-25T22:06:17",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "roundtrip",
+    "step": "back",
+    "wall": "2026-12-25T22:06:35",
+    "player": "VisitAlpha",
+    "frame": "roundtrip-back.png"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "spent-offer-rejected",
+    "wall": "2026-12-25T22:06:36"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "passed",
+    "wall": "2026-12-25T22:06:36"
+   },
+   {
+    "phase": "roundtrip",
+    "step": "complete",
+    "wall": "2026-12-25T22:06:36"
+   }
+  ]
+ },
+ "solo478": {
+  "digest": "c944245dc4a77a8947073c715c14fcc9859c31dee2b7a6a11460614412fe8210",
+  "players": {
+   "alpha": "VisitAlpha"
+  },
+  "events": [
+   {
+    "phase": "setup",
+    "step": "roster",
+    "wall": "2026-12-25T22:06:45",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:06:48",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "blocked",
+    "step": "start",
+    "wall": "2026-12-25T22:06:48"
+   },
+   {
+    "phase": "blocked",
+    "step": "aim",
+    "wall": "2026-12-25T22:06:51",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "blocked",
+    "step": "roster",
+    "wall": "2026-12-25T22:06:51",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "blocked",
+    "step": "invitation",
+    "wall": "2026-12-25T22:06:58",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "blocked",
+    "step": "inside",
+    "wall": "2026-12-25T22:06:58",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; 1522561972, 1789742610, -1503100762, 867970291], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "blocked",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:06:59",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "blocked",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:07:13",
+    "player": "VisitAlpha",
+    "frame": "blocked-empty-aisle.png"
+   },
+   {
+    "phase": "blocked",
+    "step": "returned",
+    "wall": "2026-12-25T22:07:15",
+    "player": "VisitAlpha",
+    "position": [
+     263.5,
+     80.0,
+     260.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "blocked",
+    "step": "after",
+    "wall": "2026-12-25T22:07:16",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "blocked",
+    "step": "back",
+    "wall": "2026-12-25T22:07:27",
+    "player": "VisitAlpha",
+    "frame": "blocked-back.png"
+   },
+   {
+    "phase": "blocked",
+    "step": "passed",
+    "wall": "2026-12-25T22:07:27"
+   },
+   {
+    "phase": "removed",
+    "step": "start",
+    "wall": "2026-12-25T22:07:27"
+   },
+   {
+    "phase": "removed",
+    "step": "aim",
+    "wall": "2026-12-25T22:07:28",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "removed",
+    "step": "roster",
+    "wall": "2026-12-25T22:07:28",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "removed",
+    "step": "invitation",
+    "wall": "2026-12-25T22:07:36",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "removed",
+    "step": "inside",
+    "wall": "2026-12-25T22:07:36",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; 1312028757, 1626162747, -1299238547, 48743041], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "removed",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:07:36",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "removed",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:07:47",
+    "player": "VisitAlpha",
+    "frame": "removed-empty-aisle.png"
+   },
+   {
+    "phase": "removed",
+    "step": "returned",
+    "wall": "2026-12-25T22:07:47",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "removed",
+    "step": "after",
+    "wall": "2026-12-25T22:07:47",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "removed",
+    "step": "back",
+    "wall": "2026-12-25T22:07:53",
+    "player": "VisitAlpha",
+    "frame": "removed-back.png"
+   },
+   {
+    "phase": "removed",
+    "step": "passed",
+    "wall": "2026-12-25T22:07:54"
+   },
+   {
+    "phase": "revoked",
+    "step": "start",
+    "wall": "2026-12-25T22:07:54"
+   },
+   {
+    "phase": "revoked",
+    "step": "aim",
+    "wall": "2026-12-25T22:07:55",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "revoked",
+    "step": "roster",
+    "wall": "2026-12-25T22:07:55",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "revoked",
+    "step": "invitation",
+    "wall": "2026-12-25T22:07:59",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "revoked",
+    "step": "inside",
+    "wall": "2026-12-25T22:07:59",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; 41929074, -774225493, -2061801570, -758466917], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "revoked",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:07:59",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "revoked",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:08:13",
+    "player": "VisitAlpha",
+    "frame": "revoked-empty-aisle.png"
+   },
+   {
+    "phase": "revoked",
+    "step": "returned",
+    "wall": "2026-12-25T22:08:13",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "revoked",
+    "step": "after",
+    "wall": "2026-12-25T22:08:14",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "revoked",
+    "step": "back",
+    "wall": "2026-12-25T22:08:20",
+    "player": "VisitAlpha",
+    "frame": "revoked-back.png"
+   },
+   {
+    "phase": "revoked",
+    "step": "passed",
+    "wall": "2026-12-25T22:08:20"
+   },
+   {
+    "phase": "denied",
+    "step": "start",
+    "wall": "2026-12-25T22:08:20"
+   },
+   {
+    "phase": "denied",
+    "step": "aim",
+    "wall": "2026-12-25T22:08:22",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "denied",
+    "step": "roster",
+    "wall": "2026-12-25T22:08:22",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "denied",
+    "step": "denied",
+    "wall": "2026-12-25T22:08:26",
+    "player": "VisitAlpha",
+    "chat": []
+   },
+   {
+    "phase": "denied",
+    "step": "returned",
+    "wall": "2026-12-25T22:08:26",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "denied",
+    "step": "after",
+    "wall": "2026-12-25T22:08:26",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "denied",
+    "step": "back",
+    "wall": "2026-12-25T22:08:29",
+    "player": "VisitAlpha",
+    "frame": "denied-back.png"
+   },
+   {
+    "phase": "denied",
+    "step": "passed",
+    "wall": "2026-12-25T22:08:29"
+   },
+   {
+    "phase": "protected",
+    "step": "start",
+    "wall": "2026-12-25T22:08:29"
+   },
+   {
+    "phase": "protected",
+    "step": "aim",
+    "wall": "2026-12-25T22:08:30",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "protected",
+    "step": "roster",
+    "wall": "2026-12-25T22:08:30",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "protected",
+    "step": "invitation",
+    "wall": "2026-12-25T22:08:33",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "protected",
+    "step": "inside",
+    "wall": "2026-12-25T22:08:33",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; 1423789090, -2105127677, -1665442513, 1798715749], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "protected",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:08:33",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "protected",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:08:46",
+    "player": "VisitAlpha",
+    "frame": "protected-empty-aisle.png"
+   },
+   {
+    "phase": "protected",
+    "step": "inventory-request",
+    "wall": "2026-12-25T22:08:48",
+    "screen": {
+     "present": false
+    }
+   },
+   {
+    "phase": "protected",
+    "step": "journal-request",
+    "wall": "2026-12-25T22:08:50",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "protected",
+    "step": "returned",
+    "wall": "2026-12-25T22:08:52",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "protected",
+    "step": "after",
+    "wall": "2026-12-25T22:08:52",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "protected",
+    "step": "back",
+    "wall": "2026-12-25T22:08:59",
+    "player": "VisitAlpha",
+    "frame": "protected-back.png"
+   },
+   {
+    "phase": "protected",
+    "step": "passed",
+    "wall": "2026-12-25T22:08:59"
+   },
+   {
+    "phase": "logout",
+    "step": "start",
+    "wall": "2026-12-25T22:08:59"
+   },
+   {
+    "phase": "logout",
+    "step": "aim",
+    "wall": "2026-12-25T22:09:01",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "logout",
+    "step": "roster",
+    "wall": "2026-12-25T22:09:02",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "logout",
+    "step": "invitation",
+    "wall": "2026-12-25T22:09:06",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "logout",
+    "step": "inside",
+    "wall": "2026-12-25T22:09:06",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; 1303552049, 710820338, -1122715905, -1582987558], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "logout",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:09:06",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "logout",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:09:19",
+    "player": "VisitAlpha",
+    "frame": "logout-empty-aisle.png"
+   },
+   {
+    "phase": "logout",
+    "step": "roster",
+    "wall": "2026-12-25T22:09:28",
+    "online": []
+   },
+   {
+    "phase": "logout",
+    "step": "disconnected",
+    "wall": "2026-12-25T22:09:28",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "logout",
+    "step": "roster",
+    "wall": "2026-12-25T22:10:47",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "logout",
+    "step": "returned",
+    "wall": "2026-12-25T22:10:47",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "logout",
+    "step": "after",
+    "wall": "2026-12-25T22:10:48",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "logout",
+    "step": "back",
+    "wall": "2026-12-25T22:10:52",
+    "player": "VisitAlpha",
+    "frame": "logout-back.png"
+   },
+   {
+    "phase": "logout",
+    "step": "passed",
+    "wall": "2026-12-25T22:10:52"
+   },
+   {
+    "phase": "unload",
+    "step": "start",
+    "wall": "2026-12-25T22:10:52"
+   },
+   {
+    "phase": "unload",
+    "step": "aim",
+    "wall": "2026-12-25T22:10:54",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "unload",
+    "step": "roster",
+    "wall": "2026-12-25T22:10:54",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "unload",
+    "step": "invitation",
+    "wall": "2026-12-25T22:11:01",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "unload",
+    "step": "inside",
+    "wall": "2026-12-25T22:11:01",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; 1384386321, 1791051287, -1732805664, 1342296962], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "unload",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:11:01",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "unload",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:11:22",
+    "player": "VisitAlpha",
+    "frame": "unload-empty-aisle.png"
+   },
+   {
+    "phase": "unload",
+    "step": "source-released",
+    "wall": "2026-12-25T22:11:24",
+    "seconds": 1.87
+   },
+   {
+    "phase": "unload",
+    "step": "returned",
+    "wall": "2026-12-25T22:11:25",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "unload",
+    "step": "after",
+    "wall": "2026-12-25T22:11:26",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "unload",
+    "step": "back",
+    "wall": "2026-12-25T22:11:39",
+    "player": "VisitAlpha",
+    "frame": "unload-back.png"
+   },
+   {
+    "phase": "unload",
+    "step": "passed",
+    "wall": "2026-12-25T22:11:39"
+   },
+   {
+    "phase": "unload",
+    "step": "complete",
+    "wall": "2026-12-25T22:11:39"
+   }
+  ]
+ },
+ "park478": {
+  "digest": "c944245dc4a77a8947073c715c14fcc9859c31dee2b7a6a11460614412fe8210",
+  "players": {
+   "alpha": "VisitAlpha"
+  },
+  "events": [
+   {
+    "phase": "setup",
+    "step": "roster",
+    "wall": "2026-12-25T22:11:47",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:11:48",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "park",
+    "step": "start",
+    "wall": "2026-12-25T22:11:48"
+   },
+   {
+    "phase": "park",
+    "step": "aim",
+    "wall": "2026-12-25T22:11:50",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "park",
+    "step": "roster",
+    "wall": "2026-12-25T22:11:50",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "park",
+    "step": "invitation",
+    "wall": "2026-12-25T22:11:56",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only. Keep looking at the barrel. Leave through either lit arch or /coppermine unfold."
+    ]
+   },
+   {
+    "phase": "park",
+    "step": "inside",
+    "wall": "2026-12-25T22:11:56",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Visit: [I; -1487753530, -1297463513, -1374808808, -2000679038], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "park",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:11:57",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "park",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:12:11",
+    "player": "VisitAlpha",
+    "frame": "park-empty-aisle.png"
+   },
+   {
+    "phase": "park",
+    "step": "saved-inside",
+    "wall": "2026-12-25T22:12:52"
+   },
+   {
+    "phase": "recover",
+    "step": "roster",
+    "wall": "2026-12-25T22:22:43",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "recover",
+    "step": "returned",
+    "wall": "2026-12-25T22:22:44",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "recover",
+    "step": "after",
+    "wall": "2026-12-25T22:22:45",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "recover",
+    "step": "back",
+    "wall": "2026-12-25T22:22:48",
+    "player": "VisitAlpha",
+    "frame": "recover-back.png"
+   },
+   {
+    "phase": "recover",
+    "step": "recovered",
+    "wall": "2026-12-25T22:22:48"
+   },
+   {
+    "phase": "recover",
+    "step": "complete",
+    "wall": "2026-12-25T22:22:48"
+   }
+  ]
+ },
+ "resident478": {
+  "digest": "09dcf8c6c5061d1f0db1f556ffad5ec8764f698ba4e2d3fbc2d101714752bf79",
+  "players": {
+   "alpha": "VisitAlpha"
+  },
+  "events": [
+   {
+    "phase": "setup",
+    "step": "roster",
+    "wall": "2026-12-25T22:41:13",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:41:14",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "residency",
+    "step": "start",
+    "wall": "2026-12-25T22:41:14"
+   },
+   {
+    "phase": "residency",
+    "step": "aim",
+    "wall": "2026-12-25T22:41:16",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "residency",
+    "step": "roster",
+    "wall": "2026-12-25T22:41:16",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "residency",
+    "step": "invitation",
+    "wall": "2026-12-25T22:41:25",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "residency",
+    "step": "inside",
+    "wall": "2026-12-25T22:41:26",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; 767161, -156545407, -2010309843, -1564103387], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "residency",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:41:26",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "residency",
+    "step": "empty-aisle",
+    "wall": "2026-12-25T22:41:45",
+    "player": "VisitAlpha",
+    "frame": "residency-empty-aisle.png"
+   },
+   {
+    "phase": "residency",
+    "step": "solo-resident",
+    "wall": "2026-12-25T22:42:04",
+    "ticks": 387
+   },
+   {
+    "phase": "residency",
+    "step": "returned",
+    "wall": "2026-12-25T22:42:05",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "residency",
+    "step": "after",
+    "wall": "2026-12-25T22:42:05",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "residency",
+    "step": "back",
+    "wall": "2026-12-25T22:42:17",
+    "player": "VisitAlpha",
+    "frame": "residency-back.png"
+   },
+   {
+    "phase": "residency",
+    "step": "passed",
+    "wall": "2026-12-25T22:42:17"
+   },
+   {
+    "phase": "residency",
+    "step": "complete",
+    "wall": "2026-12-25T22:42:17"
+   }
+  ]
+ },
+ "loads478": {
+  "digest": "09dcf8c6c5061d1f0db1f556ffad5ec8764f698ba4e2d3fbc2d101714752bf79",
+  "players": {
+   "alpha": "VisitAlpha"
+  },
+  "events": [
+   {
+    "phase": "setup",
+    "step": "roster",
+    "wall": "2026-12-25T22:36:42",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:36:44",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "start",
+    "wall": "2026-12-25T22:36:44"
+   },
+   {
+    "phase": "dirt",
+    "step": "counts",
+    "wall": "2026-12-25T22:36:44",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "counts",
+    "wall": "2026-12-25T22:36:44",
+    "block": "264 80 264",
+    "expected": {
+     "*": 1,
+     "minecraft:dirt": 1
+    },
+    "actual": {
+     "*": 1,
+     "minecraft:dirt": 1
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "entry-view",
+    "wall": "2026-12-25T22:36:44",
+    "player": "VisitAlpha",
+    "expected": {
+     "minecraft:dirt": 1
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "aim",
+    "wall": "2026-12-25T22:36:45",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "dirt",
+    "step": "roster",
+    "wall": "2026-12-25T22:36:45",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "dirt",
+    "step": "invitation",
+    "wall": "2026-12-25T22:36:52",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "dirt",
+    "step": "inside",
+    "wall": "2026-12-25T22:36:52",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; -1997742335, -1212594098, -2063474135, 1020619402], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "dirt",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:36:52",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:37:02",
+    "player": "VisitAlpha",
+    "frame": "dirt-stock-aisle.png"
+   },
+   {
+    "phase": "dirt",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:37:02",
+    "visitors": [
+     "alpha"
+    ]
+   },
+   {
+    "phase": "dirt",
+    "step": "returned",
+    "wall": "2026-12-25T22:37:02",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "dirt",
+    "step": "after",
+    "wall": "2026-12-25T22:37:02",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "back",
+    "wall": "2026-12-25T22:37:10",
+    "player": "VisitAlpha",
+    "frame": "dirt-back.png"
+   },
+   {
+    "phase": "dirt",
+    "step": "counts",
+    "wall": "2026-12-25T22:37:10",
+    "block": "264 80 264",
+    "expected": {
+     "*": 1,
+     "minecraft:dirt": 1
+    },
+    "actual": {
+     "*": 1,
+     "minecraft:dirt": 1
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:37:10",
+    "visitors": []
+   },
+   {
+    "phase": "dirt",
+    "step": "counts",
+    "wall": "2026-12-25T22:37:10",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "dirt",
+    "step": "passed",
+    "wall": "2026-12-25T22:37:10"
+   },
+   {
+    "phase": "quarry",
+    "step": "start",
+    "wall": "2026-12-25T22:37:10"
+   },
+   {
+    "phase": "quarry",
+    "step": "counts",
+    "wall": "2026-12-25T22:37:11",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "quarry",
+    "step": "counts",
+    "wall": "2026-12-25T22:37:11",
+    "block": "264 80 264",
+    "expected": {
+     "*": 2880,
+     "minecraft:cobblestone": 2880
+    },
+    "actual": {
+     "*": 2880,
+     "minecraft:cobblestone": 2880
+    }
+   },
+   {
+    "phase": "quarry",
+    "step": "entry-view",
+    "wall": "2026-12-25T22:37:11",
+    "player": "VisitAlpha",
+    "expected": {
+     "minecraft:cobblestone": 2880
+    }
+   },
+   {
+    "phase": "quarry",
+    "step": "aim",
+    "wall": "2026-12-25T22:37:13",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "quarry",
+    "step": "roster",
+    "wall": "2026-12-25T22:37:13",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "quarry",
+    "step": "invitation",
+    "wall": "2026-12-25T22:37:26",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "quarry",
+    "step": "inside",
+    "wall": "2026-12-25T22:37:26",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; -1645119426, 2039500196, -1750725078, -82908528], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "quarry",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:37:27",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "quarry",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:37:48",
+    "player": "VisitAlpha",
+    "frame": "quarry-stock-aisle.png"
+   },
+   {
+    "phase": "quarry",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:37:48",
+    "visitors": [
+     "alpha"
+    ]
+   },
+   {
+    "phase": "quarry",
+    "step": "returned",
+    "wall": "2026-12-25T22:37:51",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "quarry",
+    "step": "after",
+    "wall": "2026-12-25T22:37:52",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "quarry",
+    "step": "back",
+    "wall": "2026-12-25T22:38:09",
+    "player": "VisitAlpha",
+    "frame": "quarry-back.png"
+   },
+   {
+    "phase": "quarry",
+    "step": "counts",
+    "wall": "2026-12-25T22:38:09",
+    "block": "264 80 264",
+    "expected": {
+     "*": 2880,
+     "minecraft:cobblestone": 2880
+    },
+    "actual": {
+     "*": 2880,
+     "minecraft:cobblestone": 2880
+    }
+   },
+   {
+    "phase": "quarry",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:38:09",
+    "visitors": []
+   },
+   {
+    "phase": "quarry",
+    "step": "counts",
+    "wall": "2026-12-25T22:38:10",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "quarry",
+    "step": "passed",
+    "wall": "2026-12-25T22:38:10"
+   },
+   {
+    "phase": "gravel",
+    "step": "start",
+    "wall": "2026-12-25T22:38:10"
+   },
+   {
+    "phase": "gravel",
+    "step": "counts",
+    "wall": "2026-12-25T22:38:10",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "gravel",
+    "step": "counts",
+    "wall": "2026-12-25T22:38:10",
+    "block": "264 80 264",
+    "expected": {
+     "*": 64,
+     "minecraft:gravel": 64
+    },
+    "actual": {
+     "*": 64,
+     "minecraft:gravel": 64
+    }
+   },
+   {
+    "phase": "gravel",
+    "step": "captions",
+    "wall": "2026-12-25T22:38:14",
+    "already_on": false,
+    "chat": []
+   },
+   {
+    "phase": "gravel",
+    "step": "entry-view",
+    "wall": "2026-12-25T22:38:14",
+    "player": "VisitAlpha",
+    "expected": {
+     "minecraft:gravel": 64
+    }
+   },
+   {
+    "phase": "gravel",
+    "step": "aim",
+    "wall": "2026-12-25T22:38:15",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "gravel",
+    "step": "roster",
+    "wall": "2026-12-25T22:38:15",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "gravel",
+    "step": "invitation",
+    "wall": "2026-12-25T22:38:19",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "gravel",
+    "step": "inside",
+    "wall": "2026-12-25T22:38:19",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; -1488451922, 763053363, -1960611005, -529395958], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "gravel",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:38:20",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "gravel",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:38:31",
+    "player": "VisitAlpha",
+    "frame": "gravel-stock-aisle.png"
+   },
+   {
+    "phase": "gravel",
+    "step": "first-look",
+    "wall": "2026-12-25T22:38:35",
+    "frame": "gravel-first-look.png",
+    "tick_window": [
+     1,
+     59
+    ]
+   },
+   {
+    "phase": "gravel",
+    "step": "floor",
+    "wall": "2026-12-25T22:38:41",
+    "frame": "gravel-floor.png",
+    "tick_window": [
+     60,
+     184
+    ]
+   },
+   {
+    "phase": "gravel",
+    "step": "after-pause",
+    "wall": "2026-12-25T22:38:44",
+    "frame": "gravel-after-pause.png",
+    "tick_window": [
+     184,
+     236
+    ]
+   },
+   {
+    "phase": "gravel",
+    "step": "footing",
+    "wall": "2026-12-25T22:38:44",
+    "before": {
+     "Health": "VisitAlpha has the following entity data: 20.0f\n",
+     "FallDistance": "VisitAlpha has the following entity data: 0.0f\n"
+    },
+    "after": {
+     "Health": "VisitAlpha has the following entity data: 20.0f\n",
+     "FallDistance": "VisitAlpha has the following entity data: 0.0f\n"
+    },
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "rotation": "VisitAlpha has the following entity data: [0.0f, 65.0f]\n"
+   },
+   {
+    "phase": "gravel",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:38:44",
+    "visitors": [
+     "alpha"
+    ]
+   },
+   {
+    "phase": "gravel",
+    "step": "returned",
+    "wall": "2026-12-25T22:38:45",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "gravel",
+    "step": "after",
+    "wall": "2026-12-25T22:38:45",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "gravel",
+    "step": "back",
+    "wall": "2026-12-25T22:38:57",
+    "player": "VisitAlpha",
+    "frame": "gravel-back.png"
+   },
+   {
+    "phase": "gravel",
+    "step": "counts",
+    "wall": "2026-12-25T22:38:57",
+    "block": "264 80 264",
+    "expected": {
+     "*": 64,
+     "minecraft:gravel": 64
+    },
+    "actual": {
+     "*": 64,
+     "minecraft:gravel": 64
+    }
+   },
+   {
+    "phase": "gravel",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:38:57",
+    "visitors": []
+   },
+   {
+    "phase": "gravel",
+    "step": "counts",
+    "wall": "2026-12-25T22:38:57",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "gravel",
+    "step": "passed",
+    "wall": "2026-12-25T22:38:57"
+   },
+   {
+    "phase": "gravel",
+    "step": "complete",
+    "wall": "2026-12-25T22:38:57"
+   }
+  ]
+ },
+ "walk478": {
+  "digest": "09dcf8c6c5061d1f0db1f556ffad5ec8764f698ba4e2d3fbc2d101714752bf79",
+  "players": {
+   "alpha": "VisitAlpha"
+  },
+  "events": [
+   {
+    "phase": "setup",
+    "step": "roster",
+    "wall": "2026-12-25T22:43:07",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:43:09",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "walk",
+    "step": "start",
+    "wall": "2026-12-25T22:43:09"
+   },
+   {
+    "phase": "walk",
+    "step": "counts",
+    "wall": "2026-12-25T22:43:09",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "walk",
+    "step": "counts",
+    "wall": "2026-12-25T22:43:09",
+    "block": "264 80 264",
+    "expected": {
+     "*": 64,
+     "minecraft:gravel": 64
+    },
+    "actual": {
+     "*": 64,
+     "minecraft:gravel": 64
+    }
+   },
+   {
+    "phase": "walk",
+    "step": "captions",
+    "wall": "2026-12-25T22:43:09",
+    "already_on": true,
+    "chat": []
+   },
+   {
+    "phase": "walk",
+    "step": "aim",
+    "wall": "2026-12-25T22:43:10",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "walk",
+    "step": "roster",
+    "wall": "2026-12-25T22:43:10",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "walk",
+    "step": "invitation",
+    "wall": "2026-12-25T22:43:37",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "walk",
+    "step": "inside",
+    "wall": "2026-12-25T22:43:37",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; -1671914151, -1076540240, -1699280160, -189565367], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "walk",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:43:38",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "walk",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:43:51",
+    "player": "VisitAlpha",
+    "frame": "walk-stock-aisle.png"
+   },
+   {
+    "phase": "walk",
+    "step": "reply",
+    "wall": "2026-12-25T22:44:03",
+    "player": "VisitAlpha",
+    "frame": "walk-reply.png"
+   },
+   {
+    "phase": "walk",
+    "step": "walked",
+    "wall": "2026-12-25T22:44:34",
+    "key": "key.forward",
+    "distance": 20.03,
+    "ticks": 566
+   },
+   {
+    "phase": "walk",
+    "step": "returned",
+    "wall": "2026-12-25T22:44:34",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "walk",
+    "step": "after",
+    "wall": "2026-12-25T22:44:35",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "walk",
+    "step": "back",
+    "wall": "2026-12-25T22:44:58",
+    "player": "VisitAlpha",
+    "frame": "walk-back.png"
+   },
+   {
+    "phase": "walk",
+    "step": "counts",
+    "wall": "2026-12-25T22:44:59",
+    "block": "264 80 264",
+    "expected": {
+     "*": 64,
+     "minecraft:gravel": 64
+    },
+    "actual": {
+     "*": 64,
+     "minecraft:gravel": 64
+    }
+   },
+   {
+    "phase": "walk",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:44:59",
+    "visitors": []
+   },
+   {
+    "phase": "walk-near",
+    "step": "aim",
+    "wall": "2026-12-25T22:45:01",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "walk-near",
+    "step": "roster",
+    "wall": "2026-12-25T22:45:01",
+    "online": [
+     "VisitAlpha"
+    ]
+   },
+   {
+    "phase": "walk-near",
+    "step": "invitation",
+    "wall": "2026-12-25T22:45:37",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "walk-near",
+    "step": "inside",
+    "wall": "2026-12-25T22:45:37",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; -2137857924, 324161353, -1823991425, -1860752102], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "walk-near",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:45:37",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "walk-near",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:46:02",
+    "player": "VisitAlpha",
+    "frame": "walk-near-stock-aisle.png"
+   },
+   {
+    "phase": "walk-near",
+    "step": "walked",
+    "wall": "2026-12-25T22:46:10",
+    "key": "key.back",
+    "distance": 0.4299999999999997,
+    "ticks": 130
+   },
+   {
+    "phase": "walk-near",
+    "step": "returned",
+    "wall": "2026-12-25T22:46:10",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "walk-near",
+    "step": "after",
+    "wall": "2026-12-25T22:46:10",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "walk-near",
+    "step": "back",
+    "wall": "2026-12-25T22:46:28",
+    "player": "VisitAlpha",
+    "frame": "walk-near-back.png"
+   },
+   {
+    "phase": "walk-near",
+    "step": "counts",
+    "wall": "2026-12-25T22:46:28",
+    "block": "264 80 264",
+    "expected": {
+     "*": 64,
+     "minecraft:gravel": 64
+    },
+    "actual": {
+     "*": 64,
+     "minecraft:gravel": 64
+    }
+   },
+   {
+    "phase": "walk-near",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:46:28",
+    "visitors": []
+   },
+   {
+    "phase": "walk",
+    "step": "counts",
+    "wall": "2026-12-25T22:46:28",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "walk",
+    "step": "passed",
+    "wall": "2026-12-25T22:46:28"
+   },
+   {
+    "phase": "walk",
+    "step": "complete",
+    "wall": "2026-12-25T22:46:28"
+   }
+  ]
+ },
+ "pair478": {
+  "digest": "09dcf8c6c5061d1f0db1f556ffad5ec8764f698ba4e2d3fbc2d101714752bf79",
+  "players": {
+   "alpha": "VisitAlpha",
+   "bravo": "VisitBravo"
+  },
+  "events": [
+   {
+    "phase": "setup",
+    "step": "roster",
+    "wall": "2026-12-25T22:53:31",
+    "online": [
+     "VisitAlpha",
+     "VisitBravo"
+    ]
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:53:33",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "setup",
+    "step": "before",
+    "wall": "2026-12-25T22:53:35",
+    "player": "VisitBravo",
+    "state": {
+     "UUID": "VisitBravo has the following entity data: [I; -161983960, 1442788307, -1114744165, 1570354619]\n",
+     "Inventory": "VisitBravo has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1823792406, -1661648712, -1742418357, 661497528]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitBravo has the following entity data: 0\n",
+     "XpLevel": "VisitBravo has the following entity data: 0\n",
+     "XpP": "VisitBravo has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitBravo has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "start",
+    "wall": "2026-12-25T22:53:35"
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:53:35",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:53:36",
+    "block": "268 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:53:36",
+    "block": "264 80 264",
+    "expected": {
+     "*": 1,
+     "minecraft:dirt": 1
+    },
+    "actual": {
+     "*": 1,
+     "minecraft:dirt": 1
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:53:36",
+    "block": "265 80 264",
+    "expected": {
+     "*": 10,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    },
+    "actual": {
+     "*": 10,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:53:36",
+    "block": "268 80 264",
+    "expected": {
+     "*": 1,
+     "minecraft:dirt": 1
+    },
+    "actual": {
+     "*": 1,
+     "minecraft:dirt": 1
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:53:36",
+    "block": "269 80 264",
+    "expected": {
+     "*": 10,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    },
+    "actual": {
+     "*": 10,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:53:36",
+    "visitors": []
+   },
+   {
+    "phase": "pair",
+    "step": "entry-view",
+    "wall": "2026-12-25T22:53:36",
+    "player": "VisitAlpha",
+    "expected": {
+     "Dirt": 1
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "aim",
+    "wall": "2026-12-25T22:53:37",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "pair",
+    "step": "roster",
+    "wall": "2026-12-25T22:53:37",
+    "online": [
+     "VisitAlpha",
+     "VisitBravo"
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "invitation",
+    "wall": "2026-12-25T22:53:52",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "inside",
+    "wall": "2026-12-25T22:53:53",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; 1266082322, -1772010196, -1128289938, 1388546761], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "pair",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:53:53",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:54:08",
+    "player": "VisitAlpha",
+    "frame": "pair-stock-aisle.png"
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:08",
+    "ticks": 2,
+    "visited": 9,
+    "control": 9
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:08",
+    "ticks": 11,
+    "visited": 8,
+    "control": 8
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:09",
+    "ticks": 20,
+    "visited": 7,
+    "control": 7
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:09",
+    "ticks": 29,
+    "visited": 6,
+    "control": 6
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:09",
+    "ticks": 38,
+    "visited": 5,
+    "control": 5
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:10",
+    "ticks": 49,
+    "visited": 4,
+    "control": 4
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:12",
+    "ticks": 56,
+    "visited": 3,
+    "control": 3
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:13",
+    "ticks": 62,
+    "visited": 2,
+    "control": 2
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:13",
+    "ticks": 73,
+    "visited": 1,
+    "control": 1
+   },
+   {
+    "phase": "pair",
+    "step": "hopper-progress",
+    "wall": "2026-12-25T22:54:14",
+    "ticks": 82,
+    "visited": 0,
+    "control": 0
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:54:14",
+    "block": "264 80 264",
+    "expected": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    },
+    "actual": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:54:14",
+    "block": "265 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:54:14",
+    "block": "268 80 264",
+    "expected": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    },
+    "actual": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:54:14",
+    "block": "269 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:54:14",
+    "visitors": [
+     "alpha"
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "entry-view",
+    "wall": "2026-12-25T22:54:14",
+    "player": "VisitBravo",
+    "expected": {
+     "Dirt": 1,
+     "Cobblestone": 6,
+     "Cobblestone #1": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "aim",
+    "wall": "2026-12-25T22:54:15",
+    "player": "VisitBravo"
+   },
+   {
+    "phase": "pair",
+    "step": "roster",
+    "wall": "2026-12-25T22:54:15",
+    "online": [
+     "VisitAlpha",
+     "VisitBravo"
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "invitation",
+    "wall": "2026-12-25T22:54:22",
+    "player": "VisitBravo",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "inside",
+    "wall": "2026-12-25T22:54:22",
+    "player": "VisitBravo",
+    "position": [
+     2056.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitBravo has the following entity data: {Rescue: 4036L, Visit: [I; -869063443, -1917368173, -2008131731, 2123031686], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 267.5d, World: \"minecraft:overworld\", Yaw: -180.0f}\n"
+   },
+   {
+    "phase": "pair",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:54:22",
+    "player": "VisitBravo",
+    "state": {
+     "UUID": "VisitBravo has the following entity data: [I; -161983960, 1442788307, -1114744165, 1570354619]\n",
+     "Inventory": "VisitBravo has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1823792406, -1661648712, -1742418357, 661497528]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitBravo has the following entity data: 0\n",
+     "XpLevel": "VisitBravo has the following entity data: 0\n",
+     "XpP": "VisitBravo has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitBravo has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:54:35",
+    "player": "VisitBravo",
+    "frame": "pair-stock-aisle.png"
+   },
+   {
+    "phase": "pair",
+    "step": "simultaneous",
+    "wall": "2026-12-25T22:54:35",
+    "alpha": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "bravo": [
+     2056.5,
+     80.0,
+     7.5
+    ],
+    "old_view": {
+     "Dirt": 1
+    },
+    "new_view": {
+     "Dirt": 1,
+     "Cobblestone": 6,
+     "Cobblestone #1": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:54:35",
+    "visitors": [
+     "alpha",
+     "bravo"
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "original-after-hoppers",
+    "wall": "2026-12-25T22:54:41",
+    "player": "VisitAlpha",
+    "frame": "pair-original-after-hoppers.png"
+   },
+   {
+    "phase": "pair",
+    "step": "returned",
+    "wall": "2026-12-25T22:54:45",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "after",
+    "wall": "2026-12-25T22:54:46",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "back",
+    "wall": "2026-12-25T22:54:58",
+    "player": "VisitAlpha",
+    "frame": "pair-back.png"
+   },
+   {
+    "phase": "pair",
+    "step": "returned",
+    "wall": "2026-12-25T22:55:11",
+    "player": "VisitBravo",
+    "position": [
+     264.5,
+     80.0,
+     267.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     267.5
+    ]
+   },
+   {
+    "phase": "pair",
+    "step": "after",
+    "wall": "2026-12-25T22:55:11",
+    "player": "VisitBravo",
+    "state": {
+     "UUID": "VisitBravo has the following entity data: [I; -161983960, 1442788307, -1114744165, 1570354619]\n",
+     "Inventory": "VisitBravo has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1823792406, -1661648712, -1742418357, 661497528]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitBravo has the following entity data: 0\n",
+     "XpLevel": "VisitBravo has the following entity data: 0\n",
+     "XpP": "VisitBravo has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitBravo has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "back",
+    "wall": "2026-12-25T22:55:12",
+    "player": "VisitBravo",
+    "frame": "pair-back.png"
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "entry-view",
+    "wall": "2026-12-25T22:55:12",
+    "player": "VisitAlpha",
+    "expected": {
+     "Dirt": 1,
+     "Cobblestone": 6,
+     "Cobblestone #1": 4
+    }
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "aim",
+    "wall": "2026-12-25T22:55:14",
+    "player": "VisitAlpha"
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "roster",
+    "wall": "2026-12-25T22:55:14",
+    "online": [
+     "VisitAlpha",
+     "VisitBravo"
+    ]
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "invitation",
+    "wall": "2026-12-25T22:55:15",
+    "player": "VisitAlpha",
+    "chat": [
+     "Two short marks don't quite meet. [Step inside] Read only, 90 s. Exit at either light."
+    ]
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "inside",
+    "wall": "2026-12-25T22:55:15",
+    "player": "VisitAlpha",
+    "position": [
+     8.5,
+     80.0,
+     7.5
+    ],
+    "receipt": "VisitAlpha has the following entity data: {Rescue: 4036L, Visit: [I; -754273643, -1441839887, -1183780600, 1144050915], X: 264.5d, Pitch: 20.5f, Y: 80.0d, Z: 261.5d, World: \"minecraft:overworld\", Yaw: 0.0f}\n"
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "inside-ledger",
+    "wall": "2026-12-25T22:55:16",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "stock-aisle",
+    "wall": "2026-12-25T22:55:23",
+    "player": "VisitAlpha",
+    "frame": "pair-reentry-stock-aisle.png"
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:55:23",
+    "visitors": [
+     "alpha"
+    ]
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "returned",
+    "wall": "2026-12-25T22:55:25",
+    "player": "VisitAlpha",
+    "position": [
+     264.5,
+     80.0,
+     261.5
+    ],
+    "origin": [
+     264.5,
+     80,
+     261.5
+    ]
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "after",
+    "wall": "2026-12-25T22:55:25",
+    "player": "VisitAlpha",
+    "state": {
+     "UUID": "VisitAlpha has the following entity data: [I; -825327726, -1491324225, -2144884160, 1663648546]\n",
+     "Inventory": "VisitAlpha has the following entity data: [{count: 17, Slot: 9b, id: \"minecraft:clay_ball\"}, {count: 1, Slot: 10b, id: \"minecraft:iron_pickaxe\"}, {count: 1, Slot: 94b, components: {\"minecraft:custom_data\": {Pages: 1, BeltFormat: 1, BeltId: [I; -1783006638, -1845540132, -1676014521, -171482668]}}, id: \"coppermine:work_belt\"}]\n",
+     "XpTotal": "VisitAlpha has the following entity data: 0\n",
+     "XpLevel": "VisitAlpha has the following entity data: 0\n",
+     "XpP": "VisitAlpha has the following entity data: 0.0f\n",
+     "SelectedItemSlot": "VisitAlpha has the following entity data: 0\n"
+    }
+   },
+   {
+    "phase": "pair-reentry",
+    "step": "back",
+    "wall": "2026-12-25T22:55:35",
+    "player": "VisitAlpha",
+    "frame": "pair-reentry-back.png"
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:55:35",
+    "block": "264 80 264",
+    "expected": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    },
+    "actual": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:55:35",
+    "block": "265 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:55:35",
+    "block": "268 80 264",
+    "expected": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    },
+    "actual": {
+     "*": 11,
+     "minecraft:dirt": 1,
+     "minecraft:cobblestone": 10,
+     "minecraft:cobblestone[minecraft:custom_data={sample:478}]": 4
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:55:35",
+    "block": "269 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "no-drops",
+    "wall": "2026-12-25T22:55:35",
+    "visitors": []
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:55:35",
+    "block": "264 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "counts",
+    "wall": "2026-12-25T22:55:35",
+    "block": "268 80 264",
+    "expected": {
+     "*": 0
+    },
+    "actual": {
+     "*": 0
+    }
+   },
+   {
+    "phase": "pair",
+    "step": "passed",
+    "wall": "2026-12-25T22:55:35"
+   },
+   {
+    "phase": "pair",
+    "step": "complete",
+    "wall": "2026-12-25T22:55:35"
+   }
+  ]
+ }
+}

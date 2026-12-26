@@ -357,7 +357,7 @@ public class FlintlockPistol extends Item {
     // ---------------- carried upkeep: auto-loading, field repair, solar charging ----------------
 
     @Override public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
-        if (level.isClientSide || !(holder instanceof ServerPlayer player)) return;
+        if (level.isClientSide || !(holder instanceof ServerPlayer player) || FoldGallery.inside(player)) return;
         long time = level.getGameTime();
         if ((time + slot) % 40 == 0) {
             PistolProgression.identify(stack);
