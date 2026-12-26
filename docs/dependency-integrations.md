@@ -58,6 +58,8 @@ On Minecraft or NeoForge upgrades, recheck the foreground event order, signed da
 
 In Minecraft 1.21.1, `MultiPlayerGameMode.handleInventoryMouseClick` runs the menu click locally, then sends the predicted cursor and changed slots. A left pickup from a visible standalone supply predicts only the carried stack. Its key includes the synced components, and its amount is bounded by the displayed quantity, the stack limit and 64. The server alone withdraws stock and tracks its return on close. A second click on an occupied inventory slot can immediately predict a swap. A supply preview cannot participate in vanilla pick-all, so a second quick click on that preview can put the stack back.
 
+A pending turn can revisit the same page before all replies arrive. The client tracks the expected page revision until `setData` delivers it, then waits for the existing render confirmation before predicting. A nonempty cursor update can indicate a refused turn, even if it empties before rendering. Check both `setCarried` and full `initializeContents` replies on upgrades. Vanilla player-slot prediction also calls `setCarried` locally and must preserve pending turns.
+
 On upgrades, run `BeltPredictionGameTests` and check a rapid supply pickup followed by a swap with a named stack on a dedicated server. Repeat with 200 ms added round trip and with the first reply allowed to arrive. Watch the cursor and destination during the swap, then compare both inventories after closing and reopening. Check that stale client predictions still receive authoritative corrections.
 
 ### Foldstone gallery boundary (#478)
