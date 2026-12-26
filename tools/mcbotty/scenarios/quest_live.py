@@ -9,7 +9,7 @@ Party, with two named clients and a fresh flat server already running:
 
 The setup grants advancement witnesses, not the rewards. The clicks are real. Check the frames for text,
 placement and live updates; report.json measures inventory counts and the solo Compound Gearbox chat notice.
-The locked quest is requested directly by ID because the authored graph hides it until its dependency is done.
+FTB hides dependency-locked quests. Reset the prerequisite while the dependent card is already open.
 """
 import argparse
 import json
@@ -32,6 +32,29 @@ IDS = {slug: quest for slug, quest, _ in CARDS}
 IDS.update(gravel="51754600DE6D680D", sand="0C9AD686A9B3B6D0", pots="05E3BF85D332779F", gauges="696BF1B9CCD63E67")
 PIPES = "create:fluid_pipe"
 REDSTONE = "minecraft:redstone"
+
+
+class SoloSession(ui.Session):
+    def click(self, step, prefix):
+        # World transitions can outlast the bridge response deadline on a cold software-rendered client.
+        # Never repeat the click. Accept that specific timeout only after observing its destination.
+        try:
+            return super().click(step, prefix)
+        except SystemExit:
+            last = json.loads((self.bridge.evidence / "actions.jsonl").read_text().splitlines()[-1])
+            if last.get("cmd") != "mouse" or last.get("reply", {}).get("error") != "minecraft_thread_timeout":
+                raise
+            if prefix == "Singleplayer":
+                goal = lambda v: v.get("screen", {}).get("class", "").endswith(("CreateWorldScreen", "SelectWorldScreen"))
+            elif prefix == "Save and Quit":
+                goal = lambda v: v.get("screen", {}).get("class", "").endswith("TitleScreen")
+            elif prefix in ("Play Selected World", "Yes", "Create New World"):
+                goal = lambda v: ((v.get("in_world") and not v["screen"].get("present")) or
+                                  v.get("screen", {}).get("class", "").endswith(("ConfirmScreen", "CreateWorldScreen")))
+            else:
+                raise
+            self.wait_for(step, goal, timeout=600)
+            return prefix
 
 
 def card(session, slug, label):
@@ -106,15 +129,19 @@ def profiles(session, args, report):
 
 
 def solo(args):
-    s = ui.Session(args.game_dir, args.evidence)
+    s = SoloSession(args.game_dir, args.evidence)
     if args.world:
         s.create_world("434")
     s.act("ready", "settle", 40)
     report = {"scale": s.status()["window"]["gui_scale"]}
-    for command in ("gamerule sendCommandFeedback false", "clear @s", "time set 6000"):
+    for command in ("gamerule sendCommandFeedback false", "clear @s", "curios clear @s", "time set 6000"):
         s.act("setup", "command", command)
 
-    card(s, "sand", "sand-locked")
+    s.act("unlock", "command", f"ftbquests change_progress @s complete {IDS['gravel']}")
+    s.act("unlock", "settle", 12)
+    card(s, "sand", "sand-before-reset")
+    s.act("lock", "command", f"ftbquests change_progress @s reset {IDS['gravel']}")
+    s.frame("sand-locked", 20)
     close(s)
     s.act("partial", "command", "give @s minecraft:gravel 3")
     s.act("partial", "settle", 35)
@@ -184,22 +211,33 @@ def team(args):
     join_party(pair, report)
     for player in (a, b):
         server.run("setup", f"clear {player.name}")
+        server.run("setup", f"curios clear {player.name}")
+
+    def view(player, slug, label):
+        # Open the specified book page via the server. Neither player needs operator rights.
+        server.run(label, f"execute as {player.name} run ftbquests open_book {IDS[slug]}")
+        player.wait_for(label, lambda v: v.get("screen", {}).get("class", "").endswith("ScreenWrapper"))
+        player.act(label, "mouse", "move", "--x", 4, "--y", 4)
+        return player.frame(label, 15)
 
     def counts(item):
         return [count(server.run("count", f"clear {s.name} {item} 0")) for s in (a, b)]
 
     server.run("setup", f"advancement grant {a.name} only coppermine:fanworks/water_trial")
     time.sleep(2)
-    card(b, "second-grain", "team-available")
-    claim(a, card(a, "second-grain", "team-available"), "team-claimed")
+    view(b, "second-grain", "team-available")
+    claim(a, view(a, "second-grain", "team-available"), "team-claimed")
     b.frame("teammate-claimed-live", 15)
     report["pipes_after_claim"] = counts(PIPES)
+    # Same shared claim, independent personal lesson. Keep Bravo's card open through the second witness.
+    server.run("lesson", f"advancement grant {b.name} only coppermine:fanworks/water_trial")
+    b.frame("teammate-lesson-live", 25)
     close(a)
     close(b)
     b.disconnect()
     b.join_server(server.address)
     b.act("reconnect", "settle", 35)
-    claim(b, card(b, "second-grain", "teammate-claimed-rejoined"), "teammate-repeat")
+    claim(b, view(b, "second-grain", "teammate-claimed-rejoined"), "teammate-repeat")
     close(b)
     report["pipes_after_repeat"] = counts(PIPES)
     save(args, report)
@@ -207,13 +245,24 @@ def team(args):
     for quest in ("3E5A8DF754833EF6", IDS["first-two-fares"]):
         server.run("setup", f"ftbquests change_progress {a.name} complete {quest}")
     time.sleep(2)
-    claim(a, card(a, "first-two-fares", "personal-available"), "personal-claimed")
+    claim(a, view(a, "first-two-fares", "personal-available"), "personal-claimed")
     close(a)
     report["redstone_after_first"] = counts(REDSTONE)
-    claim(b, card(b, "first-two-fares", "personal-still-available"), "personal-claimed")
+    claim(b, view(b, "first-two-fares", "personal-still-available"), "personal-claimed")
     close(b)
     report["redstone_after_both"] = counts(REDSTONE)
     save(args, report)
+
+    # Repeat the reset on Bravo's more compact layout and check long lists at that scale.
+    server.run("unlock", f"ftbquests change_progress {b.name} complete {IDS['gravel']}")
+    b.act("unlock", "settle", 12)
+    view(b, "sand", "sand-before-reset")
+    server.run("lock", f"ftbquests change_progress {b.name} reset {IDS['gravel']}")
+    b.frame("sand-locked", 20)
+    close(b)
+    view(b, "skyfire", "long-list")
+    scroll_to_end(b, "long-list-end")
+    close(b)
     if (report["pipes_after_claim"] != [2, 0] or report["pipes_after_repeat"] != [2, 0]
             or report["redstone_after_first"] != [2, 0] or report["redstone_after_both"] != [2, 2]):
         raise SystemExit(f"Unexpected team/personal payouts: {report}")
