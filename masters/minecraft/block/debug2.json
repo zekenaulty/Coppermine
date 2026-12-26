@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 1,
+  "cell_sha256": "51b7e2934577e8154298416fdebe98d804483ab6057140700570cd80fad89bfc",
+  "checks": {
+    "dark_intrusion": 0.0992,
+    "grid": 1.88,
+    "magenta": 0.0014
+  },
+  "crop": [
+    21,
+    21,
+    661,
+    661
+  ],
+  "grid": "3x3",
+  "job": "7782833bdd8f49f5dec3e47e6e8014fd661b1b986c88d6c9b7ca796f960c74cd",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/debug2 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/debug2",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d3144f464cb5c28119a61c30bcd1fffbfda01d7095bf498a88b29b88db1003f9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/debug2",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/paper.json",
+      "fc6587d65701466ae5e33bb4fceaa91f298f3b254c4f9a31fda2434f82c8e02f"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/debug2.json",
+      "a3d8e428e11291f592fa1019316a425261193b2ba6f0a5e87508965c2c480b35"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/debug2.json",
+      "dafb660c61f0460098cfd510e6b7663b55916cdb2637a04491e9d074a13972ae"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/debug2.json",
+      "8789fdf504ca4c8cb9cf07c5052e9cbc675455b03b0f92435dd20c3f4a05a7f2"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/debug2.json",
+      "d1f80a9b88f504517ff91dfb3054547c2e5c95c135ea6b3207230f3354dad54c"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:40",
+  "sha256": "403ebd1e8aebdff9bb9cb210305aeca1a62ca02e37122ee14ead525bdf7992f3",
+  "sheet": "minecraft-block-effects.overlay-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/debug2",
+  "tint": false,
+  "wrap": false
+}

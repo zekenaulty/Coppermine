@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.0,
+    "magenta": 0.0
+  },
+  "job": "82daa51fcb88cbb5fc7ca2854ec79865614576a02d1db3532571354e36184f37",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/dirt",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "147054d5c4c4c9ddf077d3dee280f25736cb0e7241f3df88ab9d46f451fe89b5",
+  "resource": "minecraft:block/dirt",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/terrain.soil.json",
+      "d35b627759e97ce118c0b32909b9dcbbdfcd6f92e9048492bd65ded9e3b9f4b4"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dirt.json",
+      "1e107216ea32021d274ca9a96900c618cd32bf80a21d46f2d6352c6c2aaca05b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dirt.json",
+      "7f451f58f5cfedeed770bd680c2c2763869aca133fe4be26cf990adb02da5625"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dirt.json",
+      "8f6c76feed12d88b9b2b89bceab680d3d152f7dc05f2b1e3c35695aba005abc3"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dirt.json",
+      "6195d92dbff203a202eb428beaa7510bf113b14f9193c4e5b2dcb22f1f7fbf2c"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:37",
+  "sha256": "60ca21f7a96b9ffa9b0eac7c61c25a0d9bef1531e5292dde2a766ef940ce14a4",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dirt",
+  "tint": false,
+  "wrap": true
+}

@@ -1,0 +1,86 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 6,
+  "cell_sha256": "86a9713c6d81ab22b696457d0cb6989a425871fb7a9633d44cb4d6fbf55961b1",
+  "checks": {
+    "dark_intrusion": 0.0006,
+    "grid": 1.55,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    703,
+    2025,
+    1343
+  ],
+  "grid": "3x3",
+  "job": "7782833bdd8f49f5dec3e47e6e8014fd661b1b986c88d6c9b7ca796f960c74cd",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/destroy_stage_4 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/destroy_stage_4",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d3144f464cb5c28119a61c30bcd1fffbfda01d7095bf498a88b29b88db1003f9",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/destroy_stage_4",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/effects.overlay.json",
+      "64e6d500912b31fbd835baeab4e726a3ff973447feca8d373a80f7dc0fb88e1c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/destroy_stage_4.json",
+      "0b929c584996bbf87c8259a39763c8f8bc803d07183547f43fab82dbd9cac7d5"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/destroy_stage_4.json",
+      "1ae5dfaf7506cafe6aaf4cfcd54ca000fdf809bf772fdb38cdf6169d7d450bc0"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/destroy_stage_4.json",
+      "dd5ec3426c44df789e0568e8ddd22c3e7b268d30608fcfdc55bf445a61d23e3e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/destroy_stage_4.json",
+      "7af63e1f37043dc4ec450f4973eb76a35f1f19e23badb703d5797f3b02420934"
+    ]
+  ],
+  "saved": "2026-12-24T15:34:41",
+  "sha256": "1c0b8374f9f44bae8ed877decf16314465b9b73d61a44bcbdb449da97ae015d3",
+  "sheet": "minecraft-block-effects.overlay-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/destroy_stage_4",
+  "tint": false,
+  "wrap": false
+}

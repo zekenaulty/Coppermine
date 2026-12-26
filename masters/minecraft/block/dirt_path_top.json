@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "c959726a6aa41fbbacfa30e542057cb8b456d1a5b84a3c01052af6e7223d3daf",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/dirt_path",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b41328555fba8be312486ee65ef1e69c846872c72697c9ab97d6f1ac9d55e3d1",
+  "resource": "minecraft:block/dirt_path_top",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.soil.json",
+      "d35b627759e97ce118c0b32909b9dcbbdfcd6f92e9048492bd65ded9e3b9f4b4"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dirt_path.json",
+      "bb61dc0afd0400b1cd36ba1e01b558771946fe511a8c159db7f8e0c7b8f25098"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dirt_path.json",
+      "ea1db8bd33167ee804d14884aac20eae3d83d6f9e0df6f6c61dec1cc598ed14b"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dirt_path.json",
+      "1b04c9712034f86a4ed295dc2f43e77458537802bfeb2e4869c6d3e0a1bd310e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dirt_path.json",
+      "55b22095667f4ce2ce09e3fe2e425d980c363267b195579322a78cbc7afd5200"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:43",
+  "sha256": "068a44ab1a49015aa72a901f9af2e64ba00573f8bd071744f998449cc4358f64",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dirt_path_top",
+  "tint": false,
+  "wrap": true
+}

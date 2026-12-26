@@ -1,0 +1,96 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 2,
+  "cell_sha256": "02edb58a0711a8e8d1a34431de8af0fbd2dde0290442b442b363f2d4b8140a68",
+  "checks": {
+    "dark_intrusion": 0.0053,
+    "grid": 1.13,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    21,
+    1343,
+    661
+  ],
+  "grid": "3x3",
+  "job": "71ddb48a24d45a84e7202aca379646bc92457a62aa03de311858222698867727",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/dropper_front from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/dropper",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "7feff5a1cf6338e48426e3e49513bd0fc9f720ac8c485793b12a64bc2d819cc7",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/dropper_front",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/dropper.json",
+      "b8a0e6dc51666180bc96573848c9136bc084ced990553447aee1e73629383649"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/dropper.json",
+      "741f12417d68c2fd2b3552c77c7bfb39cfb70170287855b76e49378b1c816ebf"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/dropper.json",
+      "200d524a1065036f260e19078b0eef56b8e780e9315a5923482c03043f2200e0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/dropper.json",
+      "e49b104debccc8017cda73ca896324cefe76f8ba7fc8296a9dd976002bccbfac"
+    ]
+  ],
+  "saved": "2026-12-24T15:35:49",
+  "sha256": "4d90fb47831c1544d5f9e5f1e1dbd27e754cd17b6ee7832e769830445eab1399",
+  "sheet": "minecraft-block-mechanisms.redstone-guided-004",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/dropper_front",
+  "tint": false,
+  "wrap": false
+}

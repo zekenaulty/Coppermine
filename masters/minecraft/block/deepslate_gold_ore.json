@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0116,
+    "grid": 1.06,
+    "magenta": 0.0
+  },
+  "job": "923cc93186cdd194cdcb2a42c3a5d3e15c78977bad7da19947048aabef678239",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_gold_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_gold_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "876c81c38e9f68fce7a242010c4bbee6bcfbc24c8bb64b125baa3d2e27459366",
+  "resource": "minecraft:block/deepslate_gold_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/gold.json",
+      "232afbfb7dbbad948613f6d9028fa93c20896f933cd7dd8304086c84c57090d0"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_gold_ore.json",
+      "bf066a7883ffb52d775807670e9d7444ca7e4aae756145e79329a706b6dd229b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_gold_ore.json",
+      "baf7ffea8800327bca0b2c46dca24f679f9a62c48bab6be433b8cae10fc87bf6"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_gold_ore.json",
+      "4228b6aa362dcd8e44540273a5bcfe70a0203812f587f6e7306e14b171c0448e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_gold_ore.json",
+      "6c86e54a74f69a494105a6eb4e87068a8de0503714d765a5f0a13c0099dd418b"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:16",
+  "sha256": "6b1984d646d3b09462fd6d885beb871a765f2a2a1ef9a2294fce9e3e6ff6cb89",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_gold_ore",
+  "tint": false,
+  "wrap": false
+}

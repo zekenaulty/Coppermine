@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "13e38056ec017d2390bd3fa1f7c347661e0513c9fbe34531d86c84fa5c68db5c",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/farmland",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b54d426fb483b80f94d747d659fa0ac751d43ef7fd743dfe31f2d1bdf1fd8e6b",
+  "resource": "minecraft:block/farmland",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "family",
+      "families/terrain.soil.json",
+      "d35b627759e97ce118c0b32909b9dcbbdfcd6f92e9048492bd65ded9e3b9f4b4"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/farmland.json",
+      "399c4e9f059600f5996be5a459b0a587984cceefacb2381ee498aad1995f4dfd"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/farmland.json",
+      "da1aad14d094514d4cfba3ae7a27b4f5401a4689449b426ca48d670a46de88b2"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/farmland.json",
+      "220c7e251e53f63011cfeb417abd9d388ec798bdaf6fd00f24edbacfff44f06e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/farmland.json",
+      "faa892f89217db95fc013f93698e033890ef70620bd281d0f6c8e3a023233eb7"
+    ]
+  ],
+  "saved": "2026-12-24T13:27:11",
+  "sha256": "83f49b306bb94ef02d32742a889aee5d6427cf153cc2f4c7170e45290ca9530e",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/farmland",
+  "tint": false,
+  "wrap": true
+}

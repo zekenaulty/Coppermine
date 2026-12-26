@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 0.99,
+    "magenta": 0.0
+  },
+  "job": "5b34a2a3678cd4ef4e054c01d1c5f1d7861c436417c856b553c24ae4f189ff0d",
+  "kind": "tile",
+  "layout": "none",
+  "object": "minecraft:block/diorite",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "0729f4b18f6c1f54bf2937c59064d56669fdc35de00cd071de02e82fab5d3027",
+  "resource": "minecraft:block/diorite",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#tile",
+      "4fa125ed97729cd7f3771356a2c41b57d564bc0ac6b6017c3423ebdc9077694b"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/terrain.rock.json",
+      "05845010b149614d775c23b15285042ed41fe81f7b576d5428e38d0196f8cf1f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/diorite.json",
+      "71ad502076422565981064d382b8bb50f49551abc78fae20c9f4c100cec741da"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/diorite.json",
+      "94c0ecebca8325755fc8f33b6d0ae7cf3117f28c0b46c308085bda4658aab079"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/diorite.json",
+      "ab41821f7740f3c5057f395ebdeab1857b26e6adfa0055ce911488695c02e655"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/diorite.json",
+      "b411f0f1b7015e75d87a9c7968d9595b0ee275a34bcf23a936cb8bd3f579e03f"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:31",
+  "sha256": "3bf934903ef26ce302e61cea144d97e106babf4e5245c211fd2b20e6356cacfd",
+  "size": [
+    896,
+    896
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/diorite",
+  "tint": false,
+  "wrap": true
+}

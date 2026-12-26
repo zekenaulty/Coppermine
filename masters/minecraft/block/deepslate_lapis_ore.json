@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0011,
+    "grid": 1.64,
+    "magenta": 0.0
+  },
+  "job": "f645beb5b042d0ed258deb5f9551b224ca65944ebf825aa5da37a1f59818f801",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_lapis_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_lapis_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "d5b21c5f1ea2c5e82247d9da9119cd821083eff0289001f579048145b154c8f9",
+  "resource": "minecraft:block/deepslate_lapis_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_lapis_ore.json",
+      "c3f6e782b8e7dccef523295ba173927cd7d49576c31e174cb95005e7adcf2afd"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_lapis_ore.json",
+      "3f09d5cb117f89138602cc2cb32865762d9e2f1e271a4b11dc8e42cb79e88f4e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_lapis_ore.json",
+      "a4eecb408e8549868e86d13541f24da381b3cbaa6b621ec602e941067a4225fd"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_lapis_ore.json",
+      "89f6f444f7fe570108d0907c3e1f708e21c0ff03b8d07071ab172e2ada98c3f2"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:18",
+  "sha256": "825436e5db321e4f3cbc24c5fb20c5a8afbc50d466fa11604459cc24ca77bc57",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_lapis_ore",
+  "tint": false,
+  "wrap": false
+}

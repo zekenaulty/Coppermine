@@ -1,0 +1,80 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0153,
+    "grid": 2.62,
+    "magenta": 0.0
+  },
+  "job": "7ca6d8317d1a5f7e3adb149519b7d1c653853a64d0f0228e3a588985feb73263",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/end_portal_frame_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/end_portal_frame",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "776b0b69e543476394d18218fc38c9d02ddc35225a7993b5d0a36fe542c6abf5",
+  "resource": "minecraft:block/end_portal_frame_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/end_stone.json",
+      "834407206f863eb1865c7a3c0821fec90061a64db87ae1b37b4f64942694a5f7"
+    ],
+    [
+      "material",
+      "materials/stone_brick.json",
+      "27f369476e7d918e65393d64a3fd46fb078abe289c806cf4dbe4ba3e97531de1"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/end_portal_frame.json",
+      "c90f3ba20692a76034d320883f91980310a2a2a59ded80dab56e308471e0007d"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/end_portal_frame.json",
+      "fe348ff73c931eb2b68cd80d4f82ddbc9fd1a5abf94aba4778365288ff8c0906"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/end_portal_frame.json",
+      "3027600f7c5c712b1e5c4f382641c319731878224112885e4a399ac3acbcb2f4"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/end_portal_frame.json",
+      "a814a4f4d15c408e6de0456c4e206883388e50c99285a14a591d30f74499837a"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:59",
+  "sha256": "56dc030a1c51d50a85ba1ffacbc22e3029b71ac78b51e1026c325fe7cca54693",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/end_portal_frame_side",
+  "tint": false,
+  "wrap": false
+}

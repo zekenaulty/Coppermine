@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0102,
+    "grid": 1.18,
+    "magenta": 0.0
+  },
+  "job": "aa3757921f9a9620b23e057066120b60484b4938cff0235d8bc91a039ce8699a",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/deepslate_redstone_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/deepslate_redstone_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "75f3cc873c5a643eab977c138a8e9fa67c3393e2d29a9be575d970b160995e84",
+  "resource": "minecraft:block/deepslate_redstone_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/deepslate_redstone_ore.json",
+      "2ea00b22dce30e1220a05558918123fc73760ae42b63fa0279cf1272a00a7fe2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/deepslate_redstone_ore.json",
+      "025119e1efd1fb6ad4a48763738ca7e07437fb1a2d53b958d8e5e79679610f43"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/deepslate_redstone_ore.json",
+      "15aebd8182845dac9483a8221ba6a974a865d175a14dc0c3ae8e19de7c186c7f"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/deepslate_redstone_ore.json",
+      "cc4bebb68fc41011e7b7f0963ab897dc034357c3a3997e53c2ded8e38255c0a9"
+    ]
+  ],
+  "saved": "2026-12-24T13:26:19",
+  "sha256": "817dc45ed2683e8c33d08748569a2e4af8d8dbcc8747ce00419f2ff967a951cc",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/deepslate_redstone_ore",
+  "tint": false,
+  "wrap": false
+}
