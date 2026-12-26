@@ -54,6 +54,12 @@ On NeoForge 21.1.268, `ContainerScreenEvent.Render.Foreground` fires after the s
 
 On Minecraft or NeoForge upgrades, recheck the foreground event order, signed data-slot values and VarInt button IDs. Run `BeltPageGameTests` and the inventory sync budget test. On a matching client and dedicated server, try Next and immediately click the still-visible first supply, then click again after the new page draws. Only the second click should withdraw from the new page. Repeat with added latency, rapid return trips, Shift-click and concurrent magnet pickups. Verify cursor and saved counts through reopen, and check that an earlier client cannot join.
 
+### Work Belt supply pickup (#250)
+
+In Minecraft 1.21.1, `MultiPlayerGameMode.handleInventoryMouseClick` runs the menu click locally, then sends the predicted cursor and changed slots. A left pickup from a visible standalone supply predicts only the carried stack. Its key includes the synced components, and its amount is bounded by the displayed quantity, the stack limit and 64. The server alone withdraws stock and tracks its return on close. A second click on an occupied inventory slot can immediately predict a swap. A supply preview cannot participate in vanilla pick-all, so a second quick click on that preview can put the stack back.
+
+On upgrades, run `BeltPredictionGameTests` and check a rapid supply pickup followed by a swap with a named stack on a dedicated server. Repeat with 200 ms added round trip and with the first reply allowed to arrive. Watch the cursor and destination during the swap, then compare both inventories after closing and reopening. Check that stale client predictions still receive authoritative corrections.
+
 ### Foldstone gallery boundary (#478)
 
 The gallery uses the pinned FTB Chunks manager to recheck the **original** dimension and chunk every tick. Missing authority, a changed claim or another team closes the visit. Each cell uses the same server-team protection as monster arenas. Neither the player’s team nor its claim quota owns a gallery cell.
