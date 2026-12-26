@@ -14,15 +14,18 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.joml.Vector2i;
 import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
 
@@ -39,7 +42,8 @@ final class StationExplorerScreen extends Screen {
     private Scene scene = new Scene(List.of(), Stop.UNAVAILABLE);
     private Hit selected;
     private Request pending;
-    private int ticks, sent, lastUpdate, cardX, viewW, viewH, rule, drag = -1;
+    private int ticks, sent, lastUpdate, cardX, viewW, viewH, sceneH, rule, drag = -1;
+    private List<FormattedCharSequence> controls = List.of();
     private double startX, startY;
     private long lastClick;
     private boolean moved, waiting = true;
@@ -69,6 +73,9 @@ final class StationExplorerScreen extends Screen {
         cardX = width - LEFT - CARD;
         viewW = cardX - LEFT - 5;
         viewH = height - TOP - 34;
+        // At 320 px the gestures need two lines. Keep the same bounds for drawing and picking.
+        controls = font.split(text("controls"), viewW - 8);
+        sceneH = viewH - 4 - controls.size() * 10;
         int x = LEFT, y = height - 25;
         add(text("back"), text("back_tip"), width - LEFT - 45, 7, 45, this::onClose);
         add(Component.literal("<"), text("turn_left"), x, y, 18, () -> turn(-1));
@@ -125,8 +132,8 @@ final class StationExplorerScreen extends Screen {
     }
 
     private float centerX() { return LEFT + viewW / 2f; }
-    private float centerY() { return TOP + viewH / 2f; }
-    private void home() { camera.home(scene, centerX(), centerY(), viewW - 12, viewH - 22); }
+    private float centerY() { return TOP + sceneH / 2f; }
+    private void home() { camera.home(scene, centerX(), centerY(), viewW - 12, sceneH - 8); }
     private void focus() { camera.focus(selected.offset(), centerX(), centerY(), Math.min(68, viewW / 3f)); }
     private void zoom(float factor) { camera.zoom(centerX(), centerY(), factor); }
     private void turn(int delta) { camera.orbit(selected.offset(), Mth.HALF_PI * delta, 0); }
@@ -143,7 +150,7 @@ final class StationExplorerScreen extends Screen {
     }
 
     private boolean inside(double x, double y) {
-        return x >= LEFT && x < LEFT + viewW && y >= TOP && y < TOP + viewH;
+        return x >= LEFT && x < LEFT + viewW && y >= TOP && y < TOP + sceneH;
     }
 
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
@@ -221,13 +228,29 @@ final class StationExplorerScreen extends Screen {
         } else {
             StationUi.status(g, font, status, LEFT + 10, TOP + 12, viewW - 20, 4, StationUi.WARNING);
         }
-        StationUi.line(g, font, text("controls"), LEFT + 4, TOP + viewH - 12, viewW - 8, StationUi.SUCCESS);
+        int y = TOP + sceneH + 2;
+        for (var line : controls) {
+            g.drawString(font, line, LEFT + 4, y, StationUi.SUCCESS, false);
+            y += 10;
+        }
         super.render(g, mx, my, partial);
+    }
+
+    @Override public void setTooltipForNextRenderPass(Tooltip tip, ClientTooltipPositioner position, boolean focused) {
+        // Keep the native delay and keyboard behavior, but leave link details below the face strip readable.
+        for (var face : faces) {
+            if (face != null && tip == face.getTooltip()) {
+                position = (w, h, x, y, tw, th) -> new Vector2i(Math.max(6, cardX - tw - 9),
+                        Math.clamp(face.getY() + (face.getHeight() - th) / 2, 6, Math.max(6, h - th - 6)));
+                break;
+            }
+        }
+        super.setTooltipForNextRenderPass(tip, position, focused);
     }
 
     private void renderScene(GuiGraphics g, int mx, int my) {
         g.flush();
-        g.enableScissor(LEFT, TOP, LEFT + viewW, TOP + viewH - 14);
+        g.enableScissor(LEFT, TOP, LEFT + viewW, TOP + sceneH);
         var pose = g.pose();
         pose.pushPose();
         try {
@@ -256,7 +279,7 @@ final class StationExplorerScreen extends Screen {
             g.disableScissor();
         }
 
-        g.enableScissor(LEFT, TOP, LEFT + viewW, TOP + viewH - 14);
+        g.enableScissor(LEFT, TOP, LEFT + viewW, TOP + sceneH);
         pose.pushPose();
         pose.translate(0, 0, 220);
         try {
