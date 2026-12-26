@@ -10,6 +10,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
+from authoring_io import parse
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path("coppermine/src/main/resources/data/coppermine")
 DOCS = Path("docs/village-studio")
@@ -18,6 +20,11 @@ DOCS = Path("docs/village-studio")
 def run(script, *arguments):
     print("+", script, *arguments, flush=True)
     subprocess.run([sys.executable, script, *arguments], cwd=ROOT, check=True)
+
+
+def canonical_json(data):
+    # Python equality would silently accept 0 in place of false.
+    return json.dumps(parse(data.decode("utf-8"), 1_048_576), sort_keys=True, allow_nan=False)
 
 
 def compare(original, rebuilt, pattern, count):
@@ -30,7 +37,7 @@ def compare(original, rebuilt, pattern, count):
         raise ValueError(f"{original}: expected {count} {pattern}, found {len(names)}, changed {sorted(changes)}")
     for name in sorted(names):
         left, right = ((root / name).read_bytes() for root in (original, rebuilt))
-        decode = gzip.decompress if name.suffix == ".nbt" else json.loads
+        decode = gzip.decompress if name.suffix == ".nbt" else canonical_json
         if decode(left) != decode(right):
             raise ValueError(f"Generated content differs: {original / name}")
     print("Matched", count, pattern, "in", original, flush=True)

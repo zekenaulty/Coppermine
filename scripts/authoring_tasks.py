@@ -56,6 +56,8 @@ def studio_task(kind):
     import village_citadel as citadel
     import village_towns as towns
 
+    if kind in ("landmarks", "towns"):
+        landmarks.mill_parent()
     path = DOCS / (kind + ".json")
     example = accepted(path)
     source = path.relative_to(ROOT).as_posix()

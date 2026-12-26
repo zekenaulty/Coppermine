@@ -1,6 +1,6 @@
 """Offline towns compiler. New proposals use author_content.py."""
 import argparse
-from authoring_io import ReviewZip, load, validate
+from authoring_io import ReviewZip, accepted, load, validate
 import json
 import hashlib
 import gzip
@@ -191,7 +191,7 @@ def plots(age,design):
 
 def house(kind,level,plan,design):
     if kind in ("mill","stars","inn"):
-        values=json.loads((DOCS/"landmarks.json").read_text())[kind]
+        values = accepted(DOCS / "landmarks.json")[kind]
         site=Site(kind,dict(values,**{k:plan[k] for k in ("frame","stone","banner","plaster")}))
         for step in range(1,level+1):
             site.stage(step)
@@ -321,8 +321,9 @@ def verify(blocks,layout):
 
 def build(out,designs):
     validate(design_schema(), designs)
+    palette = accepted(DOCS / "citadel.json")
+    accepted(DOCS / "landmarks.json")
     out.mkdir(parents=True)
-    palette=json.loads((DOCS/"citadel.json").read_text())
     with ReviewZip(out/"towns.zip","w",ZIP_DEFLATED) as pack:
         pack.writestr("pack.mcmeta",json.dumps(dict(pack=dict(pack_format=48,description="Copperline | Fort towns"))))
         for style in STYLES:

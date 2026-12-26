@@ -36,8 +36,8 @@ def check(lines):
                 # A repeat can run a subset (defaultBatch:0 runs 50, then 1 on ec83a292).
                 name = match[1]
                 sizes[name] = max(sizes.get(name, 0), int(match[2]))
-            if prefix.endswith("[de.zy.co.ProductionBenchmarkGameTests/") and message.startswith(benchmark.MARKER):
-                reports.append(message)
+            if prefix.endswith(benchmark.LOGGER) and message.startswith(benchmark.MARKER):
+                reports.append(line.rstrip())
         if not prefix.endswith("[minecraft/GameTestServer"):
             continue
         if "required tests failed" in message or "Game test server crashed" in message:

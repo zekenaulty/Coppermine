@@ -68,6 +68,7 @@ class ProductionBenchmarkTest(unittest.TestCase):
             args = [str(log), "--baseline", str(target)]
             for command in ("report", "rebaseline"):
                 for text, reason in ((a, "Missing benchmark scenarios: b"),
+                                     (a + "\n[another/logger]: " + b, "Missing benchmark scenarios: b"),
                                      (a + "\n" + c, "Missing benchmark scenarios: b"),
                                      (a + "\n" + a, "Repeated benchmark scenario: a"),
                                      (a + "\n" + line("b", {}, {}), "No measured values"),

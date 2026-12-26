@@ -3,6 +3,7 @@ import argparse
 import json
 import nbtlib as n
 
+from authoring_io import accepted
 from village_astra import BASE, DOC, batches, run, write_json
 from village_studio import cells, encode, xyz
 from village_citadel import Lot, material, structure
@@ -10,7 +11,8 @@ import village_towns as towns
 
 OUTPUT=BASE.parent/"astra"
 BOOK=BASE.parent.parent/"copperline/astra.json"
-PALETTES=json.loads((DOC.parent/"citadel.json").read_text())
+PALETTES = accepted(DOC.parent / "citadel.json")
+LANDMARKS = accepted(DOC.parent / "landmarks.json")
 for name,base,roof,frame,plaster,banner in [
         ("copper","river","waxed_cut_copper","dark_oak","calcite","cyan"),
         ("slate","highland","deepslate_tile","spruce","white_terracotta","purple"),
@@ -231,7 +233,7 @@ def civic(key,d,level=None):
         lot.audit()
         return lot.blocks
     if key in ("mill","stars","inn","gate"):
-        values=json.loads((DOC.parent/"landmarks.json").read_text())[key]
+        values = LANDMARKS[key].copy()
         values.update({k:plan[k] for k in ("frame","roof","stone","plaster","banner","ridge")})
         values.update(east_tower={"spire":"lantern_spire","lantern":"copper_dome","merlons":"battlements"}[d["crown"]],
                       forecourt=plan["forecourt"],tower_siting="forward" if d["shape"]=="square" else "setback")

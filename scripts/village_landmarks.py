@@ -10,7 +10,17 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED
 
 import nbtlib as n
+from village_parents import PARENTS, check_sources
 from village_studio import ROOT, cells, changes, encode, record, write_json
+
+def mill_parent():
+    key = "village/v1/ore_mill.nbt"
+    path = ROOT / "coppermine/src/main/resources/data/coppermine/structure" / key
+    edition = check_sources({key: path}, {key: PARENTS["workshops"][key]})
+    if edition != "coppermine":
+        raise ValueError("Use the reviewed Coppermine ore mill for the studio")
+    return path
+
 
 FAMILIES = {
     "mill": "Riverside mill. Reference 5: russet roofs, two projecting timber wings above twin exposed waterwheels, a trussed hoist balcony. Add a Copperline ore mill inside the west hall.",
@@ -260,7 +270,7 @@ class Site:
 
     def ore_line(self,z):
         # Reuse the shipping plant's inventory tags, power and hopper order.
-        t = n.load(ROOT/"coppermine/src/main/resources/data/coppermine/structure/village/v1/ore_mill.nbt")
+        t = n.load(mill_parent())
         for (x,y,k),cell in cells(t).items():
             if k==4 and (x==4 and 4<=y<=8 or x==5 and y in (6,8)):
                 self.blocks[6+x-4,y-3,z+4] = cell

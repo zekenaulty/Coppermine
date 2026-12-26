@@ -5,7 +5,7 @@ from hashlib import sha256
 import io
 import os
 from pathlib import Path
-from shutil import copytree
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
@@ -22,9 +22,16 @@ class LibraryTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "archive"
         self.batch = Path(tmp.name) / "drafts"
+        # Freeze the original eight here. The live check separately verifies every
+        # shipped addition, including any future admission of this test draft.
+        self.entries = load(REPO / MANIFEST, 1_048_576)[:8]
         for folder in (MANIFEST.parent, PLANS, STRUCTURES):
-            copytree(REPO / folder, self.root / folder)
-        self.entries = load(self.root / MANIFEST)
+            (self.root / folder).mkdir(parents=True)
+        write_json(self.root / MANIFEST, self.entries)
+        for entry in self.entries:
+            for folder, suffix in ((PLANS, ".json"), (STRUCTURES, ".nbt")):
+                path = folder / (entry["name"] + suffix)
+                copyfile(REPO / path, self.root / path)
         self.first = self.entries[0]["name"]
         self.bellworks = load(REPO / "docs/dungeon-studio/last-shift-bellworks.json")
         self.enterContext(patch("urllib.request.build_opener", side_effect=AssertionError("Network access")))

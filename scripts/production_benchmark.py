@@ -15,6 +15,7 @@ import math
 import pathlib
 import sys
 
+LOGGER = "[de.zy.co.ProductionBenchmarkGameTests/"
 MARKER = "COPPERMINE-BENCHMARK "
 BASELINE = pathlib.Path(__file__).resolve().parent.parent / "coppermine/src/testmod/resources/benchmarks/production-baseline.json"
 # Small whole-number results such as levels and ranks may shift by one when a seeded draw lands on either side of a
@@ -38,6 +39,10 @@ def reports(text, *, strict=False):
     """Ad hoc inspection keeps the last result. Verification requires one report per scenario."""
     found = {}
     for line in text.splitlines():
+        if strict:
+            prefix, _, message = line.partition("]: ")
+            if not prefix.endswith(LOGGER) or not message.strip().startswith(MARKER):
+                continue
         at = line.find(MARKER)
         if at < 0:
             continue

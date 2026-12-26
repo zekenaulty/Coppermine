@@ -14,7 +14,7 @@ Use the outside stairs to reach each loft. In spectator mode you can fly through
 
 ## Rebuild offline
 
-From the repository root, use Python 3.11+ with [studio dependencies](../../scripts/underworks/requirements.txt) and assertions enabled. Choose a new output folder. The [authoring guide](../content-authoring.md) covers all four methods. Use `replay` for saved choices, `brief` to export a task and schema, or `agent` to submit a local JSON design with its author's identity. These three methods work offline. Only `provider` can send a paid request. It requires separate owner approval, an explicit model and `--allow-paid`. Missing inputs stop a replay.
+From the repository root, use Python 3.11+ with [studio dependencies](../../scripts/underworks/requirements.txt) and assertions enabled. Choose a new output folder. The [authoring guide](../content-authoring.md) covers all three authoring methods. Export a task and schema with `brief`. Use `replay` for saved choices or `agent` to submit a local JSON design with its author's identity. Both run offline. Only `provider` can send a paid request. It requires separate owner approval, an explicit model and `--allow-paid`. Missing inputs stop a replay.
 
 ~~~powershell
 $env:COPPERMINE_OFFLINE = '1'

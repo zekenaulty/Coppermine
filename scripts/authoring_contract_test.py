@@ -118,6 +118,20 @@ class Contract(unittest.TestCase):
         self.rejected("replay", "room", "corrupt", *options)
         self.rejected("replay", "room", "unverified", "--saved", second)
 
+    def test_missing_dependencies_block_transport(self):
+        with patch.dict(os.environ, COPPERMINE_OFFLINE="0"), patch.object(provider, "respond") as call, \
+                patch("village_landmarks.ROOT", self.tmp):
+            for task in ("landmarks", "towns"):
+                self.rejected("provider", task, task, "--model", "terra", "--allow-paid")
+                self.assertFalse((self.tmp / task).exists())
+            call.assert_not_called()
+
+    def test_regeneration_comparison_preserves_json_types_and_rejects_duplicates(self):
+        from verify_authoring import canonical_json
+        self.assertNotEqual(canonical_json(b'{"bonus_rolls":0}'), canonical_json(b'{"bonus_rolls":false}'))
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            canonical_json(b'{"bonus_rolls":1,"bonus_rolls":0}')
+
     def test_blank_identity_and_incomplete_design(self):
         self.rejected("replay", "room", "empty", "--room", "")
         design = islands.replay()
