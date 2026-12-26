@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -11,14 +12,16 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 public final class WorkshopShutdown {
     private WorkshopShutdown() {}
 
-    // Let the arena's normal-priority settlement handle its own players and overflow first.
+    // The arena runs at normal priority and has separate overflow handling.
     @SubscribeEvent(priority = EventPriority.LOW)
     static void stopping(ServerStoppingEvent event) {
-        for (var player : event.getServer().getPlayerList().getPlayers()) close(player);
+        for (var player : List.copyOf(event.getServer().getPlayerList().getPlayers())) close(player);
     }
 
     static void close(ServerPlayer player) {
         // Player NBT omits the cursor. Normal removal also returns Belt loans and clears transient docks.
-        if (player.containerMenu instanceof StationInventoryMenu) player.closeContainer();
+        if (!(player.containerMenu instanceof StationInventoryMenu)) return;
+        if (MonsterArena.inside(player) || MonsterArena.active(player)) return;
+        player.closeContainer();
     }
 }
