@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.02,
+    "magenta": 0.0
+  },
+  "job": "28d94c63b462bbe3edc7ff3a5b1819334d5a99a72b0d7bd15dae2826d8be3483",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/mycelium_side from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/mycelium",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "b0a55176a8480041fa6c635157a56dc2481387edacd89eee903ad49ab5a8a41a",
+  "resource": "minecraft:block/mycelium_side",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/soil.json",
+      "e37bf869b65a2d2413945c6c52227b9886b220dd5a8d8793c50d1273df0383b1"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/terrain.soil.json",
+      "d35b627759e97ce118c0b32909b9dcbbdfcd6f92e9048492bd65ded9e3b9f4b4"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/mycelium.json",
+      "47b3224f11676aa8e1b22e686853ce5b44495c6e03f250b5ee4c5c104f3ad74c"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/mycelium.json",
+      "6abf64a1370697683e71a42b273a34cd1f3cb0792953b016b86632a4533e76ef"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/mycelium.json",
+      "b07ad7848457ad74fb993e886e79d51dd76bcac4150ab415e940f4ee83fb46af"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/mycelium.json",
+      "9683f5de18aff1fa509fa3cf30ec2e889701f8c46d0c850269bf2b22f4118ce3"
+    ]
+  ],
+  "saved": "2026-12-24T13:49:20",
+  "sha256": "c04cca387d145e8d812a174c0f1899b4bfa1962789d26f70500e0a07c0e6a2ce",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/mycelium_side",
+  "tint": false,
+  "wrap": "x"
+}

@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0001,
+    "grid": 1.44,
+    "magenta": 0.0
+  },
+  "job": "6f47ceffdf27a2d5b0ed81840f2f55aba77aa6067090ce8c61bfcfb8fd6bf8ad",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/nether_quartz_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/nether_quartz_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "1223bded7991a197a0a7073dd175f4d9cbb0330a47b9d8535381c61d73330495",
+  "resource": "minecraft:block/nether_quartz_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/nether_quartz_ore.json",
+      "e7c4adb4023c8342b4d3978ce47effb5ffa491f07c3c21a1f065cc022226f92b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/nether_quartz_ore.json",
+      "73bd13cc2bdf74b55100750245aa0d6d4f8ba7bfc07ff028b6e1073742c7d91a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/nether_quartz_ore.json",
+      "7e651ecb8af8965a7752efed1748d98eb235bf6f1c9926430cb567d3c488fb7d"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/nether_quartz_ore.json",
+      "00378e26bc18b35a3c5597f95172f82145d02d6fdead42d1f3d5b7599f6e1061"
+    ]
+  ],
+  "saved": "2026-12-24T13:49:29",
+  "sha256": "06d69362d07e471f0f532898f94c18f6977ab405c5a49d77fa9c9fb98bc0bfcc",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/nether_quartz_ore",
+  "tint": false,
+  "wrap": false
+}

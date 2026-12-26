@@ -1,0 +1,72 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "cover": 1.116,
+    "dark_intrusion": 0.0005,
+    "grid": 0.91,
+    "magenta": 0.0
+  },
+  "job": "69d097becdcc91718fca3ed773ee3a849340e8bc5203476aaf4182297a706aab",
+  "kind": "silhouette",
+  "layout": "shape only: alpha of minecraft:block/nether_wart_stage0 from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/nether_wart",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "90dbb4d6286ca2070f57ebd6092692ff440143fc5d9a581ce6efbb2072a5285e",
+  "resource": "minecraft:block/nether_wart_stage0",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#silhouette",
+      "22c2c27e0e11e7b66cb0e124b911e1a4cb34a2c7320eac7053bae8260ee878a8"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/nether_wart.json",
+      "0f699c004ecb3b7745100b1c4e22f287283ee3c8de9cb7dceeafa6d6535b650b"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/nether_wart.json",
+      "295b272762f3f1a90c2f5bfa0537ea5aca701dbabc9327f3adbfda0eb8b76ec5"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/nether_wart.json",
+      "6d910c8ccd202958095b0822fa86cdddeefca84466ddf9667b7c2515975ab1e0"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/nether_wart.json",
+      "7286e6d7cd12ec206505743436eb6c4d67f6dc34ad01d1e10a1e7e147ae2da0b"
+    ]
+  ],
+  "saved": "2026-12-24T13:53:48",
+  "sha256": "0c722d5e607dca9c6dc865db5806be21047730547b8e8c5b59279e0bbfe52e36",
+  "size": [
+    1024,
+    1024
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/nether_wart_stage0",
+  "tint": false,
+  "wrap": false
+}

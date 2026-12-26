@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0104,
+    "grid": 2.71,
+    "magenta": 0.0
+  },
+  "job": "fae95cccc403dddb02017018ae6b293dd5a6c5d1ee997cbdc52fe9d8bc7a5a1e",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/note_block from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/note_block",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "99023db6fa9bbf193403c8c516fff782199fbda20b7e1c8d78b10ea2af156998",
+  "resource": "minecraft:block/note_block",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/stained_timber.json",
+      "cc836f05ee98d210d80549aee51a5fa64954063a4a68d7028560dd6ff1fe588b"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/note_block.json",
+      "c9554c5272acf4e06d6b2e45362d9064c6ea6dad81e99ad7459b8553a5ae7a92"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/note_block.json",
+      "ade04395f7668112363e400b78397d6274cac4e371839db3eefd02a38f3d2bbc"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/note_block.json",
+      "01868adef1d045119abe5db5232040e78a74406a57acd4ff3225c72ff43f75f8"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/note_block.json",
+      "fc25ac3d62eaff4931c6a499e870477e7a1ab83fbfeaecfe047f27bd991bcad9"
+    ]
+  ],
+  "saved": "2026-12-24T13:58:22",
+  "sha256": "e040a683158ed8afe30e06fead79f443f86e5ded89cf42e11490aa89cdb5c24c",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/note_block",
+  "tint": false,
+  "wrap": false
+}
