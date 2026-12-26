@@ -101,6 +101,8 @@ The earlier reward-delivery consistency fix is included in **The Copperline 0.36
 
 A **Belt Charger** is an optional fitting. At a crafting table put a shaft in the middle, an electron tube above it, a brass sheet below it and Red Alloy Wire on either side. Hold your Work Belt offhand and crouch-use the fitting on a Project Table. The charger stays fitted. Its Battery comes out.
 
+Without Curios, wear the belt in the chest slot. It takes the place of chest armor or a Rotor Harness.
+
 1. Charge a base [Battery](fe-power.md) on your FE line, then break it to take the charge along. Reinforced and larger batteries do not fit.
 2. Wear the belt. Press **E** and choose **Belt** if you start in the Workbench. Open **Charger**. Pick up one Battery from inventory and click **Insert**.
 3. Use **+** and **−** to keep a reserve in steps of 4,000 FE. Select target groups. **Hands** covers the selected hotbar slot and offhand. **Hotbar** covers the other eight. **Inventory** covers the 27 main slots. **Belt** uses unreserved supplies. **Armor** and **Curios** cover worn equipment and active accessories.

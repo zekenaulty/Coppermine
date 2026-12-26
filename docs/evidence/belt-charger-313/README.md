@@ -28,3 +28,9 @@ Reinsert it, turn off Hotbar, enable Curios and reduce the reserve to zero. The 
 | Final | 0 | 1,000 | 4,000 |
 
 The Battery item stayed installed when empty. The client disconnected and both processes stopped cleanly. This trial exercised one real player with Curios. The no-Curios chest fallback, two-player behavior, protected drawers and a generic FE tool were outside this live run.
+
+## Separate run without Curios
+
+Both processes launched with `-PcopperNoCurios` on [980ef15a](https://github.com/zekenaulty/Coppermine/commit/980ef15a9549e3dafab4353058653da55a83ddec), SHA-256 `9eb25b017d05a0f66b77c0517b7ded49f5678748cbe1a8e9f211812a3ba0b363`. In a fresh Survival world the player moved a prepared belt from the hotbar into the vanilla chest slot with the mouse. Hands and Wind were enabled. Selecting an empty Spring Cell took 4,320 FE down to the 4,000 reserve and added 80 units. **E** opened [the belt, showing the chest slot and unavailable Curios switch](fallback.png).
+
+For a separate stock test, equip a prepared one-page belt with two empty Spring Cells in one counted group, a 4,032 FE Battery and 4,000 reserve. Enable only Power, Wind and Belt. The server recorded one empty unit in group 0 and one unit with eight drive units in group 1. The Battery retained 4,000 FE. The previously held cell stayed at 80.
