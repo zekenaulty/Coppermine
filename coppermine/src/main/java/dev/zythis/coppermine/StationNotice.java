@@ -11,14 +11,20 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Why the server refused a click in an open station menu (#534). The client shows it beside the pointer. */
+/** Server feedback for a click in an open station menu (#534, #483). The client shows it beside the pointer. */
 public record StationNotice(int menuId, Kind kind) implements CustomPacketPayload {
     public enum Kind {
         BELT_FULL("belt_full", "No room left in your belt for this."),
         NOT_STORABLE("not_storable", "This can't be stored in a belt."),
         CURSOR_FULL("cursor_full", "Put down what you're carrying before taking off the belt."),
         WORN_OPEN("worn_open", "This belt is open. Click it with an empty cursor to take it off."),
-        HELD_OPEN("held_open", "This belt is open, so it stays here until you close it.");
+        HELD_OPEN("held_open", "This belt is open, so it stays here until you close it."),
+        MOVE_CHANGED("move_changed", "The worn belt or inventory changed. Check it and try again."),
+        MOVE_NO_STORAGE("move_no_storage", "Wear a Work Belt with storage to move your inventory."),
+        MOVE_EMPTY("move_empty", "Your main inventory is empty."),
+        MOVE_INELIGIBLE("move_ineligible", "None of these items can move to the worn belt in bulk."),
+        MOVE_PARTIAL("move_partial", "Partly moved to the worn belt. The rest stayed in your inventory."),
+        MOVE_DONE("move_done", "Moved your inventory to the worn belt.");
 
         private final String key, fallback;
         Kind(String key, String fallback) { this.key = key; this.fallback = fallback; }
