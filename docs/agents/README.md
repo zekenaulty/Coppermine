@@ -2,6 +2,8 @@
 
 Claude Code and Codex use the same repository guidance. See the [December 25 handoff audit](antigravity-retirement.md) for prior assignments and recovery notes.
 
+Use the [standard engineering authorization](../../AGENTS.md#standard-engineering-authorization) for assigned work. Carry forward any narrower instructions. See [recipe and machine balancing](../../AGENTS.md#balance-recipes-and-machines) for tuning decisions.
+
 See [work learning](work-learning.md) for per-repository lesson discovery, reconciliation and recovery.
 
 ## Layout

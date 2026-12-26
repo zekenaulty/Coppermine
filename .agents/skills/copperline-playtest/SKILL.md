@@ -9,14 +9,13 @@ Headless GameTests ([copperline-verify](../copperline-verify/SKILL.md)) can't se
 
 ## Safety first
 
-- **Client launches.** Never start the owner's played client, the shared instance or a server built from it without asking. McBotty's disposable clients and QA servers are different:
-  - **Claude** has the owner's standing authorization to launch them in `runs/qa-client-<name>` and `runs/qa-server-<name>`. The owner granted it on December 23, 2026 ("use your McBotty you have full permission"), as [recorded on #262](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-7992319820). It doesn't cover played saves, the shared instance or downloads.
-  - **Astra** has the owner's December 25, 2026 approval to use disposable cloud clients and loopback QA servers for #239, #232 and #148 and the [subsequent stabilization assignment](https://github.com/zekenaulty/Coppermine/issues/262#issuecomment-8081723194), including #484. The owner accepted the Minecraft EULA for this setup. Reuse the operator's acceptance when preparing a server. This does not grant desktop, shared install, played save or paid service access.
-  - **Other agents** ask the owner first, until the owner extends this to them.
-  - Check whether a client is already running first, and stop only the processes you started.
-- **Played worlds are never test fixtures.** Copy a closed world to a new folder before any diagnosis, migration or command.
+- **Client launches.** Follow the [standard engineering authorization](../../../AGENTS.md#standard-engineering-authorization). Use only isolated `runs/qa-client-<name>` and `runs/qa-server-<name>` fixtures. Check existing processes first. Reserve distinct names and ports for concurrent runs. Keep virtual input isolated, bind servers to loopback and stop only processes you started.
+- **QA servers.** Pass the operator's accepted `eula.txt` with `prepare-server --eula-file`. See [McBotty's rules](../../../tools/mcbotty/README.md#rules) when the file is missing.
+- **Played worlds are never test fixtures.** With separate authorization for diagnosis, copy a closed world to a new folder before migration, commands or other changes.
 - **The source snapshot holds no played worlds.** `git clean` or a reset can't recover a player's table inventory.
 - **Ask before paying.** Paid image or model requests (OpenAI Images, Responses) cost money. Ask first; [copperline-retexture](../copperline-retexture/SKILL.md) covers art, including Claude's limited standing art authorization.
+
+For machine and recipe trials, apply the [balancing guidance](../../../AGENTS.md#balance-recipes-and-machines) when comparing live results with projections.
 
 ## Know which build the player has
 
