@@ -1,0 +1,70 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0043,
+    "grid": 2.34,
+    "magenta": 0.0
+  },
+  "job": "f5194bdbff564dd713b98b0139afe4dba8319f7116f7f75f3788c687160c59a2",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chiseled_nether_bricks from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chiseled_nether_bricks",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "3f887a9d8c2017e50f0d933e01f2f9b5520b494419362807ff3a1f0ea3b78401",
+  "resource": "minecraft:block/chiseled_nether_bricks",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/netherrack.json",
+      "71a9d14dc41a6a95858707eec1399edb40a58cf469a19ee0bc77cd3338e09546"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chiseled_nether_bricks.json",
+      "554972e1a377957b7a81c721d6486c228f4b03a8ccbad9256ccbcd7ff2cd5884"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chiseled_nether_bricks.json",
+      "96347247fa0eb98283304d7329928b9f051bada886c78da65b7fef9c0ee20a89"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chiseled_nether_bricks.json",
+      "40042f24c4f01a8d1ce53a781e62ae8c09c1d8abb4f95a1af6ae284d2df28b2a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chiseled_nether_bricks.json",
+      "ac6731c894f354feb6f7fae317320acd34c278c22ce4b515166402a42978936c"
+    ]
+  ],
+  "saved": "2026-12-24T12:58:44",
+  "sha256": "a1612b0bf41cb411c05aad1379d8fdbdfc174c8dcefac39f7ea3def343e51b1a",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chiseled_nether_bricks",
+  "tint": false,
+  "wrap": false
+}

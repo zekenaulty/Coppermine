@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.03,
+    "magenta": 0.0
+  },
+  "job": "f27e22359caaa798aad4fa6955fc52bbf0d59dfe459c27cfb6bdda885d3538f9",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/copper_ore from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/copper_ore",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "72478fa81fd441294706d3c45874ef680171a2e50fda2986a2735685fc29f72a",
+  "resource": "minecraft:block/copper_ore",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "family",
+      "families/terrain.ore.json",
+      "ca5914b94996b19ec79a6d07d7cb38c986370a58067aa3a9371141aaaf971449"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/copper_ore.json",
+      "4cddbe8ce94163bb9d3d18d348c0b6ad029bd8a7c0877e08b59e6359a98e8ddb"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/copper_ore.json",
+      "b6b39c801aab452a34d0614671b50cea372b0488aa229d41f4ad5d89ccad9f06"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/copper_ore.json",
+      "b4742ee4add8cc53b8cfb303e12e0d27a99572b8634ce2a2fee0210148964987"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/copper_ore.json",
+      "643cfeb803988a6ed51a37425d38b5d7b0f3bdda56520cf502dda22d03247ff1"
+    ]
+  ],
+  "saved": "2026-12-24T13:01:09",
+  "sha256": "1937d00097646576976d79769283cd2b673d6ba26919abcec2f5b7bb8c899013",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/copper_ore",
+  "tint": false,
+  "wrap": false
+}

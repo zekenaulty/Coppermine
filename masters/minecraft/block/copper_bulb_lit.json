@@ -1,0 +1,91 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 8,
+  "cell_sha256": "486d81be20edc15d8d56bee765c3f6be8aaf18ee4cc16a2c68b56c54ff4a6af8",
+  "checks": {
+    "dark_intrusion": 0.0059,
+    "grid": 0.75,
+    "magenta": 0.0
+  },
+  "crop": [
+    703,
+    1385,
+    1343,
+    2025
+  ],
+  "grid": "3x3",
+  "job": "9c0924fbe208dfae4ab3c7f74bee5fbed3264d76748cd158bbc14814b9572f00",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/copper_bulb_lit from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/copper_bulb",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "fd4313d92c7ae536b94a5b8a5d5c0a68d0501afeffcfcf09e30932cb07a5dd01",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:block/copper_bulb_lit",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
+    ],
+    [
+      "material",
+      "materials/copper.json",
+      "11cdc0138aafca9f29cfa4e3bd57747be637ee9d6fa6a784d16d8dd0fb8269bd"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "family",
+      "families/architecture.lighting.json",
+      "5f62fde051aabdea6e4cd96ac268562ea9a9b4a407a30f934e06036e039864da"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/copper_bulb.json",
+      "a6c004a0b0ca944b52174c9da7ea36961308362601f3e7a9441048401f6bf342"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/copper_bulb.json",
+      "dc07ebad6cc8a2fdb2da6338ba2412d2cfd2c7fd8e4d943cb340b8821726cf50"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/copper_bulb.json",
+      "0452e2bff5ea6f2b7865b81cc3cc09b9f35524dc3f7d7c5835efcb3d8541c602"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/copper_bulb.json",
+      "763c3879b6363e1e38a60c11c5ef0f0084e124d1e87cd2311e49cf250c869b01"
+    ]
+  ],
+  "saved": "2026-12-24T15:32:57",
+  "sha256": "2faa0664dc9b0addf1d285e0a4409b9a16f86b3f584475a2e579f05e501bfbe6",
+  "sheet": "minecraft-block-architecture.lighting-guided-001",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/copper_bulb_lit",
+  "tint": false,
+  "wrap": false
+}

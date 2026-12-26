@@ -1,0 +1,75 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.3,
+    "magenta": 0.0
+  },
+  "job": "fdd320e462e2d17925b05674455cbccae96e7a6abeaebdff7ffb3c40e6e71319",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chiseled_sandstone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chiseled_sandstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "c0007ab37846fe1d3136e7317574701bd0fb4e3b0464362412e6ba196b350ca5",
+  "resource": "minecraft:block/chiseled_sandstone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chiseled_sandstone.json",
+      "c90fb196c2d7476e9d64e73c35976d8b90aabda70b3b13aaeefeab73fe2e281f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chiseled_sandstone.json",
+      "fd5a785e8defc9eca3ad1ae1e6c2fd07e1fd382ccd82a1acbf223ad7ad38b066"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chiseled_sandstone.json",
+      "0f0abb2d5b90296bed8812355c77966d13042769628883b1f78b038b7df91aac"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chiseled_sandstone.json",
+      "e7d6414c475381f2a228f3226ee56b0010ef2d4d78a10081c89a7cdf29a6dc4f"
+    ]
+  ],
+  "saved": "2026-12-24T12:58:49",
+  "sha256": "51aff8ea72638e56b5dfa00eabd51073c8ea26731a09b03bf453f4c05278c737",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chiseled_sandstone",
+  "tint": false,
+  "wrap": false
+}

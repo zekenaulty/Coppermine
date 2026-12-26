@@ -1,0 +1,80 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.25,
+    "magenta": 0.0
+  },
+  "job": "68eb1ee1abee540a47d08edae0c65089f1600c81bd280e4dcd172abc3b549d5c",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/chiseled_red_sandstone from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/chiseled_red_sandstone",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "87b8f8b7418e69d654eceacc282797f0b0520f79f6dd479bb4caeec03ac3a932",
+  "resource": "minecraft:block/chiseled_red_sandstone",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/fired_clay.json",
+      "b9b024f72620a2bbc780eef4c87b2933929fc39eebeed9978cc8c9d7c77e5e51"
+    ],
+    [
+      "material",
+      "materials/sand.json",
+      "0ca29ea5fd4391e6a158de791cef12630f995d1bbc1aebf26b2d76697585936a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/architecture.masonry.json",
+      "048b1eccf3bc28a4501cd60ef9d892e3d83fe09271bd7504a2aabf0b1f9ec5dd"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/chiseled_red_sandstone.json",
+      "e39659d1e8fe3b23799e0135b736bf4600a21e248fc972756720f40af61176da"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/chiseled_red_sandstone.json",
+      "25e4fb8d2fb43d86a3fa28b1fbf3da268d06a97540a8790d5e43a198a422048e"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/chiseled_red_sandstone.json",
+      "0a23d91d51470e75f5aea41f0f020ee1c5248debad8785fef8d2792e15acfb41"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/chiseled_red_sandstone.json",
+      "859066bcb6131ed6cea392306201717acf2072983ee9b6122568bec5d466faef"
+    ]
+  ],
+  "saved": "2026-12-24T12:58:48",
+  "sha256": "e5873a048e04dd6d82133a26ee869914933a391a81d39d68f322cc000eef06f3",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/chiseled_red_sandstone",
+  "tint": false,
+  "wrap": false
+}

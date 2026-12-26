@@ -1,0 +1,70 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.012,
+    "grid": 1.17,
+    "magenta": 0.0
+  },
+  "job": "7e081a6c15150c3e8ae951801a2fbb05a71c1fd9e3bd282a12a22f9efcc37b61",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:block/composter_compost from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/composter",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "minecraft-block.json",
+  "prompt_sha256": "bb19815ca9295262e68716a367172f1029bc5db80d0ff655ed249833a8d5b5fc",
+  "resource": "minecraft:block/composter_compost",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ],
+    [
+      "material",
+      "materials/honey_oak.json",
+      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/architecture.planks.json",
+      "5479b9891f9b4cd95c956c27971501eb7c2ac1a5dad1cf9dfc825b330147121f"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/composter.json",
+      "cf63ff8f2721a9282bd881b65b3b95fd8d0631b30d6895b732c9646388ec5502"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/composter.json",
+      "acab74180948be41ad3d0099274ea17c71648f3aeb811a42d896687c21f48f7b"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/composter.json",
+      "a793e1b871a124d53595c6683a30788ea4956c5e05647cba4273e7482564a4ac"
+    ]
+  ],
+  "saved": "2026-12-24T13:00:51",
+  "sha256": "14d4d0ef691096047649d7b8924c80a242e5ed7fb5aee73093031edeec3c671b",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/composter_compost",
+  "tint": false,
+  "wrap": false
+}
