@@ -217,7 +217,21 @@ already ships: no Java, dependencies or block IDs. Stop before Java whatever the
   - Waterlogged slabs at the foot: the bank stays plain, because the rule only knows water.
 - **What Fusion can't do here:**
   - Waterlogged blocks need naming one by one; the documented predicates take no block tags.
-  - The band's moss repeats once per block along a long bank, under cobblestone that varies. Fusion's random texture
-    type might vary it, but I haven't tried it.
+  - Pilot 1's moss repeats once per block along a long bank. Pilot 2 fixes that (below).
   - Only cobblestone is covered. Other stone would need its own moss source and an entry in `TARGETS`.
 - **Not tested:** shader packs on, and Sodium's own options beyond the defaults.
+- **Pilot 2: a bank that doesn't repeat every block** (`waterline.py --blocks 7`, `bbcf45a6`).
+  - **Why not random:** Fusion's random texture type picks per block. The upper and lower bands sit on different
+    blocks, so they'd stop meeting across the waterline.
+  - **What it uses instead:** Fusion's continuous type. Each band is one texture 7 blocks wide, and a block shows the
+    slice its position picks, so a bank repeats every 7 blocks. Fusion allows 1 to 9 columns.
+  - **New moss without paint:** the alternatives in Varied Surfaces 2 share one moss layer, so they add nothing new.
+    Instead, the strip is the mossy face with its rows drifting down two face heights across the strip, about half a
+    pixel a column. Both bands of one block column come from the same drifted face, so they still meet across the
+    waterline. The drift wraps where the strip does. The cut line's waves run over the whole strip, so no two blocks
+    share one.
+  - **In game:** the same scenario and states as pilot 1. A hue-ramp marker in place of the moss showed Fusion reads
+    the strip left to right on the bank, the return wall, the pillar and both walls of the inner corner. The hue runs
+    on across every joint, and the upper and lower bands match.
+  - **Evidence:** `pilot2-states.jpg`, `pilot2-detail.jpg` and `pilot2-marker.jpg`.
+  - **Also untested here:** Fusion's continuous type under shader packs.
