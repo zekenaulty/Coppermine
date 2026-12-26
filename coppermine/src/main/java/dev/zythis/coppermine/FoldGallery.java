@@ -117,7 +117,10 @@ public final class FoldGallery {
                 || inside(p) || MonsterArena.inside(p) || MonsterArena.active(p) || ProvingGround.inside(p)
                 || p.isChangingDimension() || p.level() != source.level() || VISITS.containsKey(p.getUUID())
                 || !source.valid(p)) return false;
-        if (p.isPassenger() || p.isVehicle() || p.isSleeping() || p.isFallFlying() || p.isUsingItem()
+        if (!p.getShoulderEntityLeft().isEmpty() || !p.getShoulderEntityRight().isEmpty())
+            return fail(p, "Let your shoulder passengers down before stepping inside.");
+        if (!p.onGround() || p.fallDistance > 0 || p.getAbilities().flying || FlightHarness.active(p)
+                || p.isPassenger() || p.isVehicle() || p.isSleeping() || p.isFallFlying() || p.isUsingItem()
                 || p.isOnFire() || p.hurtTime > 0 || (p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < 200) || !p.getActiveEffects().isEmpty()
                 || p.containerMenu != p.inventoryMenu || !p.inventoryMenu.getCarried().isEmpty()
                 || !p.inventoryMenu.getCraftSlots().isEmpty() || !p.getMainHandItem().isEmpty() || !p.getOffhandItem().isEmpty()
@@ -125,22 +128,27 @@ public final class FoldGallery {
             return fail(p, "Stand on safe ground out of combat with empty hands, no effects and an empty crafting grid.");
         var gallery = p.server.getLevel(DIMENSION);
         if (gallery == null) return fail(p, "The gallery dimension is unavailable.");
+        var outside = p.server.overworld();
+        var rescue = nearby(p, outside, outside.getSharedSpawnPos(), true);
+        if (rescue == null) return fail(p, "No safe emergency exit is available at world spawn.");
         BlockPos center = null;
         for (int i = 0; i < GalleryShell.LIMIT; i++) {
             var spot = GalleryShell.center(i);
             if (VISITS.values().stream().noneMatch(v -> v.center().equals(spot))
-                    && gallery.players().stream().noneMatch(other -> other.distanceToSqr(Vec3.atCenterOf(spot)) < 1024)) {
+                    && gallery.players().stream().noneMatch(other -> other.distanceToSqr(Vec3.atCenterOf(spot)) < 1024)
+                    && GalleryShell.prepare(gallery, spot)) {
                 center = spot;
                 break;
             }
         }
-        if (center == null || !GalleryShell.prepare(gallery, center) || !source.valid(p))
+        if (center == null || !source.valid(p))
             return fail(p, "No protected aisle is available right now.");
 
         var address = new CompoundTag();
         address.putString("World", p.level().dimension().location().toString());
         address.putDouble("X", p.getX()); address.putDouble("Y", p.getY()); address.putDouble("Z", p.getZ());
         address.putFloat("Yaw", p.getYRot()); address.putFloat("Pitch", p.getXRot());
+        address.putLong("Rescue", BlockPos.containing(rescue.at()).asLong());
         address.putUUID("Visit", UUID.randomUUID());
         p.getPersistentData().put(RETURN, address);
         VISITS.put(p.getUUID(), new Visit(source, center, p.server.getTickCount() + DURATION));
@@ -192,7 +200,22 @@ public final class FoldGallery {
             if (nearby != null) return nearby;
         }
         var outside = p.server.overworld();
+        if (address.contains("Rescue", net.minecraft.nbt.Tag.TAG_LONG)) {
+            var rescue = BlockPos.of(address.getLong("Rescue"));
+            if (rescue.closerThan(outside.getSharedSpawnPos(), 12) && mayLandAtSpawn(p, outside, rescue)
+                    && safe(p, outside, Vec3.atBottomCenterOf(rescue)))
+                return new Landing(outside, Vec3.atBottomCenterOf(rescue));
+        }
         return nearby(p, outside, outside.getSharedSpawnPos(), true);
+    }
+
+    // Vanilla spawn protection restricts building. It does not make the public spawn a forbidden arrival.
+    static boolean mayLandAtSpawn(ServerPlayer p, ServerLevel level, BlockPos at) {
+        if (!FTBChunksAPI.api().isManagerLoaded()) return false;
+        var manager = FTBChunksAPI.api().getManager();
+        var claim = manager.getChunk(new ChunkDimPos(level, at));
+        return claim == null || ServerClaims.owns(level, at)
+                || claim.getTeamData().getTeam().getId().equals(manager.getOrCreateData(p).getTeam().getId());
     }
 
     private static Landing nearby(ServerPlayer p, ServerLevel world, BlockPos origin, boolean spawn) {
@@ -201,8 +224,8 @@ public final class FoldGallery {
             for (int dy : new int[] {0, 1, -1, 2, -2, 3, -3}) {
                 var at = origin.offset(dx, dy, dz);
                 var candidate = Vec3.atBottomCenterOf(at);
-                if (safe(p, world, candidate) && ((spawn && HubContent.isHub(world))
-                        || StationEndpoint.canAccess(p, world, at, InteractionHand.MAIN_HAND)))
+                if (safe(p, world, candidate) && (spawn ? mayLandAtSpawn(p, world, at)
+                        : StationEndpoint.canAccess(p, world, at, InteractionHand.MAIN_HAND)))
                     return new Landing(world, candidate);
             }
         }

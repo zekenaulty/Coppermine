@@ -20,11 +20,44 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class FoldGalleryGameTests {
     private FoldGalleryGameTests() {}
 
+    // The flat GameTest world can have its default spawn high above the ground.
+    private static BlockPos spawn;
+    private static float angle;
+
+    @net.minecraft.gametest.framework.BeforeBatch(batch = "gallery")
+    public static void surfaceSpawn(net.minecraft.server.level.ServerLevel world) {
+        spawn = world.getSharedSpawnPos();
+        angle = world.getSharedSpawnAngle();
+        world.setDefaultSpawnPos(world.getHeightmapPos(
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spawn), angle);
+    }
+
+    @net.minecraft.gametest.framework.AfterBatch(batch = "gallery")
+    public static void restoreSpawn(net.minecraft.server.level.ServerLevel world) {
+        world.setDefaultSpawnPos(spawn, angle);
+    }
+
     private static BlockPos place(ServerPlayer p) {
+        p.setOnGround(true);
         var pos = p.blockPosition().south(2);
         p.serverLevel().setBlockAndUpdate(pos, TieredStorageContent.barrel(StorageTier.COPPER).defaultBlockState());
         p.getInventory().setItem(12, new ItemStack(Items.DIAMOND, 23));
         return pos;
+    }
+
+    @GameTest(template = "test_room", batch = "gallery")
+    public static void perchedPetsStayWithTheirOwner(GameTestHelper h) {
+        var p = new MonsterArenaProtectionGameTests.Scope(h).actor();
+        var source = FoldGallery.source(p, place(p));
+        var parrot = new net.minecraft.nbt.CompoundTag();
+        parrot.putString("id", "minecraft:parrot");
+        h.assertTrue(source != null && p.setEntityOnShoulder(parrot), "shoulder fixture failed");
+        h.assertFalse(FoldGallery.enter(p, source), "left passenger allowed");
+        h.assertTrue(p.setEntityOnShoulder(parrot.copy()), "right shoulder fixture failed");
+        p.getShoulderEntityLeft().remove("id");
+        h.assertFalse(FoldGallery.enter(p, source), "right passenger allowed");
+        h.assertTrue(p.level() == h.getLevel() && !p.getShoulderEntityRight().isEmpty(), "pet lost");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", batch = "gallery")
@@ -34,6 +67,11 @@ public final class FoldGalleryGameTests {
         var pos = place(p);
         var origin = p.position();
         var source = FoldGallery.source(p, pos);
+        p.setOnGround(false);
+        p.fallDistance = 12;
+        h.assertFalse(FoldGallery.enter(p, source), "visitor escaped a fall");
+        p.fallDistance = 0;
+        p.setOnGround(true);
         p.inventoryMenu.setCarried(new ItemStack(Items.BRICK));
         h.assertFalse(FoldGallery.enter(p, source), "cursor allowed");
         p.inventoryMenu.setCarried(ItemStack.EMPTY);
@@ -85,6 +123,7 @@ public final class FoldGalleryGameTests {
         h.getLevel().setBlockAndUpdate(q.blockPosition(), Blocks.AIR.defaultBlockState());
         h.getLevel().setBlockAndUpdate(q.blockPosition().above(), Blocks.AIR.defaultBlockState());
         var source = FoldGallery.source(p, pos);
+        q.setOnGround(true);
         var second = FoldGallery.source(q, pos);
         h.assertTrue(FoldGallery.enter(p, source) && FoldGallery.enter(q, second), "second visit failed");
         h.assertTrue(p.distanceTo(q) > 1500, "visitors share tracking range");
@@ -98,7 +137,10 @@ public final class FoldGalleryGameTests {
         h.assertTrue(api.getOrCreateData(p).claim(scope.source().withLevel(h.getLevel()), chunk, false).isSuccess(),
                 "could not change access");
         FoldGallery.tick(q, q.server.getTickCount());
-        h.assertTrue(q.level() == h.getLevel() && !second.valid(q), "guest survived revocation");
+        h.assertFalse(second.valid(q), "foreign claim retained access");
+        h.assertTrue(q.level() == h.getLevel() && HubContent.safeHome(h.getLevel(), q.blockPosition())
+                && StationEndpoint.canAccess(q, h.getLevel(), q.blockPosition(), net.minecraft.world.InteractionHand.MAIN_HAND),
+                "guest did not reach safe ground outside the revoked claim");
         var unloaded = new BlockPos(25_000_000, 80, 25_000_000);
         h.assertFalse(new FoldGallery.Source(h.getLevel(), unloaded, source.barrel(), source.lifetime(), null).valid(p),
                 "unloaded source still valid");
