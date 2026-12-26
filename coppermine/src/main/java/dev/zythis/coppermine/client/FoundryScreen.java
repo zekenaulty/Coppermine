@@ -91,11 +91,13 @@ public final class FoundryScreen extends StationScreen<FoundryMenu> {
 
         StationUi.panel(g, x + 6, y + 82, 224, 27);
         var label = !menu.commissioned() ? text("test")
-                : menu.output() ? text("complete") : text("heat", menu.heat());
+                : menu.output() ? text("complete")
+                : menu.tipping() ? text("turns")
+                : menu.quenching() ? text("cooling")
+                : text("heat", menu.heat());
         StationUi.line(g, font, label, x + 12, y + 87, 177, StationUi.PANEL_TEXT);
         StationUi.line(g, font, Component.literal(menu.progress() + "%"), x + 195, y + 87, 30, StationUi.PANEL_TEXT);
         StationUi.progress(g, x + 12, y + 99, 212, 4, menu.progress() / 100d, StationUi.COPPER);
-
 
         for (int i = 0; i < 3; i++)
             StationUi.line(g, font, text("service" + i), x + 10, y + 115 + i * 12, 216, StationUi.INK);

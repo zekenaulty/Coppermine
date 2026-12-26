@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 /** No virtual item slots. Charge and collection happen in the world at the two supports. */
 public final class FoundryMenu extends AbstractContainerMenu {
     public static final int FORM = 0, POUR = 1, RELEASE = 2;
-    private static final int SIZE = 11;
+    private static final int SIZE = 12;
     private final FoundryEntity target;
     private final Player viewer;
     private final SimpleContainerData data;
@@ -41,6 +41,7 @@ public final class FoundryMenu extends AbstractContainerMenu {
                     case 8 -> target.hot() ? 1 : 0;
                     case 9 -> batch.heat();
                     case 10 -> target.commissioned() ? 1 : 0;
+                    case 11 -> batch.phase().ordinal();
                     default -> 0;
                 };
             }
@@ -59,6 +60,8 @@ public final class FoundryMenu extends AbstractContainerMenu {
     public boolean hot() { return data.get(8) != 0; }
     public int heat() { return data.get(9); }
     public boolean commissioned() { return data.get(10) != 0; }
+    public boolean tipping() { return data.get(11) == FoundryCharge.Phase.TIP.ordinal(); }
+    public boolean quenching() { return data.get(11) == FoundryCharge.Phase.QUENCH.ordinal(); }
 
     @Override public boolean stillValid(Player p) {
         if (p != viewer) return false;
