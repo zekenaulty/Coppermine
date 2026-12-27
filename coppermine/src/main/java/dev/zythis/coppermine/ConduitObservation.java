@@ -34,7 +34,7 @@ final class ConduitObservation {
     }
 
     /** Counts are pulses, except limit through elsewhere (items) and the final two (target offers). */
-    record Flow(Endpoint source, int pulses, int signalBlocked, int unavailable,
+    record Flow(Endpoint source, int pulses, int signalBlocked, int deferred, int unavailable,
                 int empty, int excluded, int noRoute, int limit, int offered,
                 int attempted, int accepted, int elsewhere, int fullPulses,
                 int receiverExcluded, int refused) {}
@@ -115,7 +115,7 @@ final class ConduitObservation {
         final long opened;
         long last;
         Flow prior;
-        int pulses, signalBlocked, unavailable, empty, excluded, noRoute, limit, offered,
+        int pulses, signalBlocked, deferred, unavailable, empty, excluded, noRoute, limit, offered,
                 attempted, accepted, elsewhere, fullPulses, receiverExcluded, refused;
 
         Counter(Endpoint source, Endpoint receiver, long opened) {
@@ -126,7 +126,7 @@ final class ConduitObservation {
         }
 
         Flow read(long now) {
-            return last == now ? prior : new Flow(source, pulses, signalBlocked, unavailable, empty,
+            return last == now ? prior : new Flow(source, pulses, signalBlocked, deferred, unavailable, empty,
                     excluded, noRoute, limit, offered, attempted, accepted, elsewhere, fullPulses,
                     receiverExcluded, refused);
         }
@@ -167,6 +167,11 @@ final class ConduitObservation {
         private final List<Counter> counters = new ArrayList<>();
         boolean stock;
         int offered;
+
+        /** This enabled rule was due but had no turn. Its stock and route are unknown. */
+        void defer() {
+            for (var c : counters) c.deferred++;
+        }
 
         void offer(ConduitRoutes.Receiver receiver, int room, int simulated, int moved) {
             for (var c : counters) {
