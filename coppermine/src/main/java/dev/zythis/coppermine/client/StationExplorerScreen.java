@@ -557,10 +557,9 @@ final class StationExplorerScreen extends Screen {
         try {
             if (!scene.continued()) {
                 outline(g, new Hit(BlockPos.ZERO, branch), StationUi.COPPER);
-                g.drawCenteredString(font, text("origin", shortName(branch)), Math.round(camera.x()),
-                        Math.round(camera.y() - camera.scale() * .84f) - 9, StationUi.WARNING);
+                marker(g, BlockPos.ZERO, text("origin", shortName(branch)), StationUi.WARNING);
             }
-            if (edge >= 0) markPivot(g, scene.nodes().get(edge).offset());
+            if (edge >= 0) marker(g, scene.nodes().get(edge).offset(), text("marker"), StationUi.SUCCESS);
             outline(g, selected, StationUi.WARNING);
             var hover = inside(mx, my) && drag == -1 ? camera.pick(scene, mx, my) : null;
             if (hover != null && !hover.equals(selected)) outline(g, hover, StationUi.SUCCESS);
@@ -575,17 +574,16 @@ final class StationExplorerScreen extends Screen {
         }
     }
 
-    private void markPivot(GuiGraphics g, BlockPos pivot) {
+    private void marker(GuiGraphics g, BlockPos pivot, Component label, int color) {
         var point = camera.project(new Vector3f(pivot.getX(), pivot.getY(), pivot.getZ()));
         if (!inside(point.x, point.y)) return;
-        var label = text("marker");
         int half = (font.width(label) + 1) / 2 + 2;
         int x = Mth.clamp(Math.round(point.x), LEFT + half, LEFT + viewW - half);
         int y = Math.round(point.y - camera.scale() * .84f) - 9;
         if (y < TOP + 2) y = Math.round(point.y + camera.scale() * .84f);
         y = Math.min(y, TOP + sceneH - 11);
         g.fill(x - half, y - 1, x + half, y + 9, StationUi.EDGE);
-        g.drawCenteredString(font, label, x, y, StationUi.SUCCESS);
+        g.drawCenteredString(font, label, x, y, color);
     }
 
     private void outline(GuiGraphics g, Hit hit, int color) {
