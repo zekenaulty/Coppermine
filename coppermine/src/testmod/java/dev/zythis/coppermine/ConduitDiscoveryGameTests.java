@@ -85,7 +85,7 @@ public final class ConduitDiscoveryGameTests {
         var level = h.getLevel();
         var pos = line.node.getBlockPos();
         var source = pos.west();
-        var pull = new ConduitRoutes.Pull();
+        var pull = new ConduitRoutes.Pull(true);
         for (boolean allow : new boolean[]{false, true, false}) {
             port.selfFeed = allow;
             var shared = ConduitRoutes.Pull.find(pull, level, pos, source, port);
@@ -163,7 +163,7 @@ public final class ConduitDiscoveryGameTests {
             far.priority = i % 3 - 1;
         }
         line.configure();
-        var pull = new ConduitRoutes.Pull();
+        var pull = new ConduitRoutes.Pull(false);
         var pos = line.node.getBlockPos();
         var level = h.getLevel();
         for (int i = 0; i < 16; i++) {
