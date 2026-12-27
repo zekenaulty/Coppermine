@@ -275,7 +275,8 @@ public final class FoundryEntity extends KineticBlockEntity {
             return;
         }
         tag.put("Charge", charge.save(regs));
-        if (formed()) {
+        // Creative pick-block can serialize a client entity. Only the server knows the operator.
+        if (owner != null) {
             tag.putUUID("Operator", owner);
             tag.putFloat("DryTurn", dry);
         }
@@ -294,8 +295,8 @@ public final class FoundryEntity extends KineticBlockEntity {
         }
         charge = FoundryCharge.load(tag.getCompound("Charge"), regs);
         owner = tag.hasUUID("Operator") ? tag.getUUID("Operator") : null;
-        dry = formed() ? net.minecraft.util.Mth.clamp(tag.getFloat("DryTurn"), 0, FoundryCharge.TURN) : 0;
-        status = formed() ? Status.STRUCTURE : Status.UNFORMED;
+        dry = owner == null ? 0 : net.minecraft.util.Mth.clamp(tag.getFloat("DryTurn"), 0, FoundryCharge.TURN);
+        status = owner == null ? Status.UNFORMED : Status.STRUCTURE;
         scene = FoundryScene.of(charge, status, dry);
         source = null;
         lastStep = Long.MIN_VALUE;
