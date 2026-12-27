@@ -30,7 +30,7 @@ public final class RoomLatchGameTests {
         Entrance witness;
         UUID scope = UUID.randomUUID();
         long generation = 1;
-        boolean allowed = true, visitor, arrival, sponsored;
+        boolean allowed = true, visitor, arrival, sponsored, unavailable;
         boolean isolated = true, stopped = true, unloaded = true;
 
         Trial() {
@@ -47,6 +47,7 @@ public final class RoomLatchGameTests {
         }
 
         Inspection now() {
+            if (unavailable) return null;
             var room = book.room(door.binding().room()).orElseThrow();
             return new Inspection(room, witness, scope, generation, allowed, visitor, arrival, sponsored,
                     isolated, stopped, unloaded);
@@ -171,6 +172,12 @@ public final class RoomLatchGameTests {
         id = t.saved(h);
         t.witness = new Entrance(HERE, UUID.randomUUID(), t.door.binding());
         h.assertTrue(t.latch.confirm(OWNER, id, 12) == CHANGED, "Same-site substitution");
+        t.witness = t.door;
+        id = t.saved(h);
+        t.unavailable = true;
+        h.assertTrue(t.latch.confirm(OWNER, id, 12) == CHANGED, "Missing installation evidence");
+        t.unavailable = false;
+        h.assertTrue(t.latch.confirm(OWNER, id, 13) == STALE, "Restored evidence revived a prompt");
         t.intact(h);
         h.succeed();
     }

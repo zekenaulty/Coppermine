@@ -78,6 +78,8 @@ class Trial:
             time.sleep(.5)
         require(self.sample("start")["status"] == "idle", "trial already started")
         require(all(not s.status()["in_world"] for s in (self.a, self.b)), "clients already connected")
+        require(all(s.status().get("input_isolation", {}).get("enabled") for s in (self.a, self.b)),
+                "both clients need isolated bridge input")
         for s in (self.a, self.b):
             s.join_server(self.address)
             s.act("joined", "settle", 30)
@@ -218,15 +220,18 @@ class Trial:
         start = self.sample("repeat-start")
         try:
             self.a.act("hold-use", "key", "key.use", "down")
-            down = self.wait("held-use", lambda v: v["uses"] > start["uses"], 30)
+            self.wait("held-use", lambda v: v["uses"] > start["uses"], 30)
             self.signal("ack")
+            ready = self.wait("held-after-ack", lambda v: v["status"] == "CONFIRM"
+                              or v["previews"] > 0 or not v["active"], 30)
             end = self.wait("held-after-ack", lambda v: v["previews"] > 0
-                            or v["tick"] >= down["tick"] + 40, 45)
+                            or v["tick"] >= ready["tick"] + 40, 45)
         finally:
             self.a.act("release-use", "key", "key.use", "up")
         self.a.act("released", "settle", 8)
-        require(end["status"] == "CONFIRM" and end["previews"] == 0
-                and end["uses"] > down["uses"] and end["attempts"] == start["attempts"],
+        require(ready["status"] == end["status"] == "CONFIRM" and end["previews"] == 0
+                and end["uses"] > ready["uses"] and end["start"] == start["start"]
+                and end["attempts"] == start["attempts"],
                 f"held use confirmed or did not repeat: {end}")
         self.click("stop-repeat", "CANCELLED", cancel=True)
 
