@@ -47,6 +47,8 @@ final class ConduitTransfer {
         }
         // Keep the turn order even when an earlier receiver disappears during a write.
         List<ConduitItemRouting.Target> ordered = null;
+        ConduitItemRouting.Space space = null;
+        boolean canInspect = true;
         // Rebind on demand after each attempted write. A read-only refusal doesn't invalidate
         // the prefix already checked, so a nearly full sink needn't be looked up once per slot.
         int fresh = 0;
@@ -93,11 +95,24 @@ final class ConduitTransfer {
                 }
                 if (t.handler() == null) continue;
                 int room = t.room(offered);
-                int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
+                int accepted = 0;
+                if (room > 0 && (space == null || !space.excludes(index, offered))) {
+                    accepted = room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
+                    if (accepted <= 0) {
+                        if (canInspect) {
+                            canInspect = false;
+                            space = ConduitItemRouting.Space.inspect(l, sourcePos, source, ordered);
+                        }
+                        if (space != null && !space.refused(index, t.handler())) space = null;
+                    }
+                }
                 if (accepted <= 0) {
                     if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
                     continue;
                 }
+                // After any attempted write, subsequent slots can see different inventories.
+                space = null;
+                canInspect = false;
                 var sample = offered.getItem();
                 if (routes != null) routes.beforeWrite();
                 // Even a refusal can rebind a capability. Resolve live providers before the next slot.
