@@ -99,7 +99,9 @@ Reserve a separate protected landing two blocks deep beyond a divider with a two
 
 The glass enclosure tested physical space and a compact drive. A large wheel, extra storage, a moving gantry or a change in the machine geometry would need new clearance checks. These are provisional usable dimensions. A smaller layout could fit a different service route. Leave habitation space and daylight controls for the larger upgrade.
 
-Before fixing dimensions or costs, remove a blocked buffer without obstructing the exit. Recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery) with any added quench or drive equipment. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
+[Blocked output trial](../evidence/foldstone-service-396/) · The rear aisle let a player lift a full barrel, collect its 32 conduits and replace it from the back wall. The second 32 waited in the drawer until the barrel returned. The player collected both orders and reached the lit landing twice without climbing or moving the mill. The filter, plate and four line segments survived. Preserve the rear working space as well as the passage down either side.
+
+Before fixing dimensions or costs, recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery) with any added quench or drive equipment. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
 
 ## Can I pick it up yet?
 

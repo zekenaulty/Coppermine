@@ -39,16 +39,31 @@ final class ConduitTransfer {
                      ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Pull routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
-        var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, port.target);
+        var face = port.target;
+        var source = l.hasChunkAt(sourcePos) ? l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, face) : null;
         if (source == null) {
             if (pulse != null) pulse.finish(batch, 0, false, false);
             return 0;
         }
-        // Poll once, and share one receiver order across all eligible offers in this pull.
+        // Keep the turn order even when an earlier receiver disappears during a write.
         List<ConduitItemRouting.Target> ordered = null;
+        // Rebind on demand after each attempted write. A read-only refusal doesn't invalidate
+        // the prefix already checked, so a nearly full sink needn't be looked up once per slot.
+        int fresh = 0;
+        Object topology = null;
         int advance = 1;
         int budget = batch;
-        for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
+        int slots = source.getSlots();
+        for (int slot = 0; slot < slots && budget > 0; slot++) {
+            if (topology != null) {
+                if (topology != ConduitRedstone.topology(l) || !l.hasChunkAt(sourcePos)) break;
+                topology = null;
+                source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, face);
+                if (source == null) break;
+                slots = Math.min(slots, source.getSlots());
+                if (slot >= slots) break;
+                fresh = 0;
+            }
             var offered = source.extractItem(slot, budget, true);
             if (offered.isEmpty()) continue;
             if (pulse != null) pulse.stock = true;
@@ -57,15 +72,26 @@ final class ConduitTransfer {
             if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
             if (pulse != null) pulse.offered += offered.getCount();
             if (ordered == null) {
-                var targets = ConduitItemRouting.targets(l, ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port));
+                var receivers = ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port);
+                var targets = ConduitItemRouting.targets(l, receivers);
                 if (targets.isEmpty()) break;
                 ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
+                fresh = ordered.size();
             }
             // If a filtered receiver declines, resume after the first actual recipient in its tier.
             int rank = 0, prior = 0;
-            for (var t : ordered) {
+            for (int index = 0; index < ordered.size(); index++) {
+                var t = ordered.get(index);
                 rank = t.priority() == prior ? rank + 1 : 1;
                 prior = t.priority();
+                if (index == fresh) {
+                    var live = l.hasChunkAt(t.pos()) ? ConduitItemRouting.resolve(l, t.receiver()) : null;
+                    // Keep a missing address in its original turn. A later write can restore it.
+                    t = live != null ? live : new ConduitItemRouting.Target(t.pos(), null, t.priority(), t.receiver());
+                    ordered.set(index, t);
+                    fresh++;
+                }
+                if (t.handler() == null) continue;
                 int room = t.room(offered);
                 int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
                 if (accepted <= 0) {
@@ -74,7 +100,13 @@ final class ConduitTransfer {
                 }
                 var sample = offered.getItem();
                 if (routes != null) routes.beforeWrite();
-                int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
+                // Even a refusal can rebind a capability. Resolve live providers before the next slot.
+                topology = ConduitRedstone.topology(l);
+                int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> {
+                    if (!l.hasChunkAt(sourcePos)) return rest;
+                    var live = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, face);
+                    return live == null ? rest : ItemHandlerHelper.insertItemStacked(live, rest, false);
+                });
                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
                 if (moved < 0) break;
                 if (moved > 0 && budget == batch) advance = rank;
@@ -112,7 +144,10 @@ final class ConduitTransfer {
                 other.getY() - at.getY(), other.getZ() - at.getZ()) : null;
     }
 
-    record FluidTarget(IFluidHandler handler, ConduitFilter filter, int priority, ConduitRoutes.Route route) {}
+    private record FluidTarget(IFluidHandler handler, ConduitRoutes.Receiver receiver) {
+        int priority() { return receiver.port().priority; }
+        ConduitRoutes.Route route() { return receiver.route(); }
+    }
 
     /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
     static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
@@ -123,16 +158,29 @@ final class ConduitTransfer {
                       ConduitRoutes.Pull routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
-        var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, port.target);
+        var face = port.target;
+        var source = l.hasChunkAt(sourcePos) ? l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, face) : null;
         if (source == null) return 0;
         // A nonempty tank may refuse extraction. Wait for a simulated drain before walking.
         List<FluidTarget> ordered = null;
+        int fresh = 0;
+        Object topology = null;
         int advance = 1;
         int budget = batch;
         // Emptying a pooled entry shifts later types down, even if a new fill slot hides the change.
         // Keep each original type once. All reserve checks and typed drains still use the live port.
         List<FluidStack> types = source instanceof WorkshopFluidPort workshop ? workshop.compactingOffers() : List.of();
-        for (int tank = 0; budget > 0 && tank < (types.isEmpty() ? source.getTanks() : types.size()); tank++) {
+        int tanks = types.isEmpty() ? source.getTanks() : types.size();
+        for (int tank = 0; tank < tanks && budget > 0; tank++) {
+            if (topology != null) {
+                if (topology != ConduitRedstone.topology(l) || !l.hasChunkAt(sourcePos)) break;
+                topology = null;
+                source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, face);
+                if (source == null) break;
+                if (types.isEmpty()) tanks = Math.min(tanks, source.getTanks());
+                if (tank >= tanks) break;
+                fresh = 0;
+            }
             var inTank = types.isEmpty() ? source.getFluidInTank(tank) : types.get(tank);
             if (inTank.isEmpty()) continue;
             int spare = port.extractFilter.spare(source, inTank.copyWithAmount(Math.min(budget, inTank.getAmount())));
@@ -141,33 +189,49 @@ final class ConduitTransfer {
             if (offered.isEmpty()) continue;
             if (ordered == null) {
                 var targets = new ArrayList<FluidTarget>();
-                for (var r : ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port)) {
+                var receivers = ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port);
+                for (var r : receivers) {
                     if (!l.hasChunkAt(r.pos())) continue;
                     var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
-                    if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
+                    if (h != null) targets.add(new FluidTarget(h, r));
                 }
                 if (targets.isEmpty()) return 0;
                 ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
+                fresh = ordered.size();
             }
             int rank = 0, prior = 0;
-            for (var t : ordered) {
+            for (int index = 0; index < ordered.size(); index++) {
+                var t = ordered.get(index);
                 rank = t.priority() == prior ? rank + 1 : 1;
                 prior = t.priority();
-                int room = t.filter().room(t.handler(), offered);
+                var receiver = t.receiver();
+                var handler = t.handler();
+                if (index == fresh) {
+                    handler = l.hasChunkAt(receiver.pos())
+                            ? l.getCapability(Capabilities.FluidHandler.BLOCK, receiver.pos(), receiver.port().target) : null;
+                    if (handler != t.handler()) ordered.set(index, new FluidTarget(handler, receiver));
+                    fresh++;
+                }
+                if (handler == null) continue;
+                int room = receiver.port().insertFilter.room(handler, offered);
                 if (room <= 0) continue;
-                int fits = t.handler().fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
+                int fits = handler.fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
                 if (fits <= 0) continue;
                 if (routes != null) routes.beforeWrite();
+                topology = ConduitRedstone.topology(l);
                 var request = offered.copyWithAmount(Math.min(room, fits));
                 int filled;
                 if (source instanceof ConduitFluidOutlet outlet) {
-                    filled = outlet.deliverTo(request, t.handler());
+                    filled = outlet.deliverTo(request, handler);
                 } else {
                     var drained = source.drain(request, IFluidHandler.FluidAction.EXECUTE);
                     if (drained.isEmpty()) break;
-                    filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
-                    if (filled < drained.getAmount())
-                        source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                    filled = handler.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                    if (filled < drained.getAmount() && l.hasChunkAt(sourcePos)) {
+                        var live = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, face);
+                        if (live != null)
+                            live.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                    }
                 }
                 if (filled > 0 && budget == batch) advance = rank;
                 budget -= filled;

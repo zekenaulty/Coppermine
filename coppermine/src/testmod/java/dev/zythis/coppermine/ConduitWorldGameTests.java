@@ -58,7 +58,7 @@ import static dev.zythis.coppermine.RollCrusherGameTests.motor;
 public final class ConduitWorldGameTests {
     private static ItemStack cargo(int n) { return marked(Items.COPPER_INGOT, "Morning freight", n); }
 
-    private static ServerPlayer actor(GameTestHelper h, BlockPos at) {
+    static ServerPlayer actor(GameTestHelper h, BlockPos at) {
         var id = UUID.randomUUID();
         var player = CopperlineGameTests.actor(h.getLevel(), new GameProfile(id, "Fitter" + id.toString().substring(0, 8)));
         var wire = player.connection.getConnection();
