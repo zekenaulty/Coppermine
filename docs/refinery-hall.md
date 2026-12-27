@@ -26,6 +26,8 @@ Leave the space above each support clear for the end bearings. The carriage cros
 3. Open the refinery and stock its shared drawer. In [JEI](evidence/refinery-hall-673/jei.png), press **R** on a Coppermine Conduit and select **Refinery Hall** to see your bill. The supports and plate stay installed.
 4. At the right end choose **Draw 32** for a single order. **Repeat** starts a new order whenever the Hall is clear and the drawer has supplies. **Stop** finishes any paid draw and prevents the next one.
 
+**Sizing a slow drive.** Two small water wheels ran the bare refinery at 8 RPM. Form raised the load from 464 to 592 SU, over their 512 SU capacity. With no other machines on the shaft, [a third wheel](evidence/refinery-hall-673/README.md#how-many-water-wheels) brought capacity to 768 SU and the Hall turned again. If the panel reads 0 RPM after Form, check stress. Use Release to run the refinery alone while you add power.
+
 ## What to put in the drawer
 
 Every draw takes **8 Andesite Alloy, 4 Redstone Dust, 4 Shafts and 4 Fluid Pipes** plus the row below. Use plain parts. Drawer reserves stay protected.

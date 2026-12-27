@@ -14,6 +14,7 @@ Matched disposable client and dedicated server on each run. Flat 673, Normal ind
 | --- | --- | --- |
 | Compact | `2a7f080c` | `2d4c6fb354e076131c59bf6cd16c574c2db031f9441339d5af66819254e67d36` |
 | Hall | `3c0a94f3` | `e2c3ae894fb97053a750c3bd400b3bc6f2a2374a704acca50134c6efcc6f23f0` |
+| Display fixes and water wheels | `379107fe` | `5da16fbfe805f5a4fb2976ce9b58a3afee5940fabd60afe5a9a7f0fc13946609` |
 
 | Measured work | One compact | Four compacts | Hall |
 | --- | ---: | ---: | ---: |
@@ -89,3 +90,28 @@ Supply one more bill with 256 already in the drawer and the barrel set to 33. St
 3. Set spawn chunk radius to zero. Move the only player 352 blocks east. At 28,391 both the refinery and right end failed the loaded test and both block reads reported an unloaded position. Return in Adventure. Remove the barrel cap. While the operator lacked build access, the existing 256 could export through Products. At 28,556 and 28,617 the box held 289 and the Hall still held its paid 32. On restoring Survival the box reached **321**, the drawer emptied and the lot cleared at 28,701. There was no new material supply during recovery.
 
 The first build exposed two display issues. The [goggles](goggles-before.png) reported 3,712 SU at 26,173 with the server drawing 74 × 64 = 4,736 SU. After a refused one-shot draw, the [shortage message](shortage-before.png) still requested copper at 29,310 even though the drawer already held a full bill.
+
+## Reading the repaired controls
+
+On a fresh copy of the same layout, [the network](display.csv) read 3,712 SU at tick 4,508. After Form, the [goggles](coupled.png) agreed with the server at 4,736 SU. [Release](released.png) brought both back to 3,712. The [commissioning samples](commissioning.csv) caught the dry turn at 64, 448, 832 and 1,200 RPM-ticks. Their read intervals are consistent with 19 ticks at 64 RPM.
+
+Choose Draw 32 with no parts. After the refusal, supply one full bill and leave the panel open. At 5,815 the [refilled panel](refilled.png) said Ready. All 34 parts remained and no lot had started. Press Draw 32 again. This time the charge cleared the drawer at 5,960–61. At 6,034 the paid draw had reached 4,736 / 4,800. At 6,035 the drawer held 32 and at 6,036 the barrel held all 32.
+
+## How many water wheels?
+
+Leave that barrel full. Replace the mill with shafts on x47, y−59, z36 through 38. Put two south-facing small water wheels on the same axis at z34 and 35. Under each, run a water channel at y−60, x46 through 49, with the source at x46. Keep other loads off the shaft. Follow the second half of [the stress ledger](display.csv). Its RPM column records saved shaft speed. An overloaded network still saved 8 RPM while the panel showed zero effective speed.
+
+| Action | Used / available SU | What moved |
+| --- | ---: | --- |
+| Feed one bill on two wheels | 464 / 512 | The bare refinery turned. |
+| Form | 592 / 512 | [Dry turn stopped at zero](two-wheels.png). All 34 parts remained. |
+| Release and Form again | 464 then 592 / 512 | The drive recovered and stopped again. |
+| Add a third wheel and matching channel at z33 | 592 / 768 | The dry turn finished with all 34 parts still present. |
+| Press Draw 32, then remove the third wheel | 592 / 512 | The [carriage](three-wheels.png) had started. Paid travel held at 1,184 / 4,800 at ticks 8,038 and 8,121. |
+| Restore that wheel | 592 / 768 | By 8,841–42 the drawer held 32 new pieces, the barrel still held the first 32 and no lot remained. |
+
+## Hookup and discovery
+
+The frame occupies a five-wide, two-deep, two-high work area. Allow extra room for the hearth, drive, pipes and access as in [the field setup](#walk-the-first-order). Facing south, the west face takes Input and the east exports Products. Plan for bursts of 32 out every 76 ticks at 64 RPM with stocked inputs. Each bill brings in 26 items on Easy and 34 on Normal, Expert or Extreme. The two harder bills substitute eight industrial parts for eight sheets relative to Normal.
+
+The optional [Advanced Refinery quest](../../../coppermine/content/chapters/07-quarryworks.json) gained a discovery paragraph. The task still checks `coppermine:quarry/made_advanced_refinery` and [refinery_drawer](../../../coppermine/schema/rewards.json) still gives one packed Barrel Drawer to the team. The quest build, check and preview covered all four generated books. The live check used Normal JEI. It did not claim a quest reward.
