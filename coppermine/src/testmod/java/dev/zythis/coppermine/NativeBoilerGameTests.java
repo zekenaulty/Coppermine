@@ -74,7 +74,7 @@ public final class NativeBoilerGameTests {
         }
     }
 
-    private static final class Rig {
+    static final class Rig {
         final GameTestHelper h;
         final ServerLevel level;
         final CompactReactorEntity reactor;

@@ -1,0 +1,184 @@
+{
+  "orders": [
+    {
+      "step": "order",
+      "start": 4715,
+      "end": 4819,
+      "bill": {
+        "create:copper_sheet": 14,
+        "create:andesite_alloy": 8,
+        "minecraft:redstone": 4,
+        "create:shaft": 4,
+        "create:fluid_pipe": 4
+      },
+      "delivered": 32
+    },
+    {
+      "step": "account",
+      "delivered": 32,
+      "carried": 0,
+      "seated": 1
+    },
+    {
+      "step": "account",
+      "delivered": 32,
+      "carried": 0,
+      "seated": 1
+    },
+    {
+      "step": "second-bill",
+      "bill": {
+        "create:copper_sheet": 14,
+        "create:andesite_alloy": 8,
+        "minecraft:redstone": 4,
+        "create:shaft": 4,
+        "create:fluid_pipe": 4
+      }
+    },
+    {
+      "step": "blocked",
+      "tick": 5667,
+      "drawer": 32,
+      "barrel": 32,
+      "carried": 0,
+      "loose": 0,
+      "recoveredBarrel": 0,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    },
+    {
+      "step": "still-blocked",
+      "tick": 5709,
+      "drawer": 32,
+      "barrel": 32,
+      "carried": 0,
+      "loose": 0,
+      "recoveredBarrel": 0,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    },
+    {
+      "step": "lifted",
+      "tick": 6104,
+      "drawer": 32,
+      "barrel": 0,
+      "carried": 32,
+      "loose": 0,
+      "recoveredBarrel": 1,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    },
+    {
+      "step": "still-lifted",
+      "tick": 6174,
+      "drawer": 32,
+      "barrel": 0,
+      "carried": 32,
+      "loose": 0,
+      "recoveredBarrel": 1,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    },
+    {
+      "step": "reseated",
+      "tick": 6334,
+      "drawer": 0,
+      "barrel": 32,
+      "carried": 32,
+      "loose": 0,
+      "recoveredBarrel": 0,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    },
+    {
+      "step": "both-orders",
+      "tick": 6871,
+      "drawer": 0,
+      "barrel": 0,
+      "carried": 64,
+      "loose": 0,
+      "recoveredBarrel": 0,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    },
+    {
+      "step": "landing",
+      "tick": 9449,
+      "drawer": 0,
+      "barrel": 0,
+      "carried": 64,
+      "loose": 0,
+      "recoveredBarrel": 0,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    },
+    {
+      "step": "landing",
+      "tick": 10514,
+      "drawer": 0,
+      "barrel": 0,
+      "carried": 64,
+      "loose": 0,
+      "recoveredBarrel": 0,
+      "plate": 1,
+      "installedConduits": 4,
+      "limit": 32
+    }
+  ],
+  "stopped": {
+    "chunk": 10768,
+    "level": 10816,
+    "landing": [
+      40.83184793144369,
+      -59.0,
+      46.69999998807907
+    ],
+    "inventory": [
+      {
+        "count": 64,
+        "Slot": 0,
+        "id": "coppermine:copperline_conduit"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "components": {
+          "minecraft:damage": 1
+        },
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "filter": {
+      "Items": [
+        {
+          "count": 32,
+          "Slot": 0,
+          "id": "coppermine:copperline_conduit"
+        }
+      ],
+      "Limit": 1
+    },
+    "seated": {
+      "count": 1,
+      "id": "coppermine:one_piece_bedplate"
+    },
+    "barrels": 2,
+    "barrelItems": 0,
+    "drawerItems": 0,
+    "grid": 0,
+    "drops": 0,
+    "installedConduits": 4
+  }
+}

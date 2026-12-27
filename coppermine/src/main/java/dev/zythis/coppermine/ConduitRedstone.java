@@ -49,8 +49,16 @@ public final class ConduitRedstone {
         if (level instanceof ServerLevel) NETS.remove(level);
     }
 
+    // The map is replaced on conduit edits, closures, pair changes and unloads.
+    // Only compare its identity across a synchronous callback. Never retain it across ticks.
+    static Object topology(ServerLevel level) { return networks(level); }
+
+    private static Map<BlockPos, Net> networks(ServerLevel level) {
+        return NETS.computeIfAbsent(level, k -> new HashMap<>());
+    }
+
     private static Net net(ServerLevel l, BlockPos pos) {
-        var byPos = NETS.computeIfAbsent(l, k -> new HashMap<>());
+        var byPos = networks(l);
         var net = byPos.get(pos);
         if (net != null) return net;
         net = new Net();
@@ -92,6 +100,15 @@ public final class ConduitRedstone {
         var net = net(level, pos);
         for (var member : net.members) if (!signalAreaLoaded(level, member)) return false;
         return true;
+    }
+
+    /** Observe without refreshing or emitting. An idle network with no possible inputs reads zero
+     * even between scheduled pulls. A potentially driven network needs a current sample. */
+    static int sampledLevel(ServerLevel level, BlockPos pos, int channel) {
+        if (!channelLoaded(level, pos)) return -1;
+        var net = net(level, pos);
+        if (net.stamp == level.getGameTime()) return net.levels[channel & 15];
+        return !net.ports && net.stations.isEmpty() ? 0 : -1;
     }
 
     /** A channel's level on the network of the conduit at {@code pos}. */

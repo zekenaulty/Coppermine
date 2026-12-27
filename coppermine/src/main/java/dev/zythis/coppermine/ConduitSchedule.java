@@ -40,6 +40,8 @@ final class ConduitSchedule {
             if (routes != null && port.signalChannel >= 0 && (port.control == ConduitPort.Control.WITH_SIGNAL
                     || port.control == ConduitPort.Control.WITHOUT_SIGNAL)) routes.beforeWrite();
             boolean enabled = node.allows(level, port);
+            // A previous attempt or signal notification can close the source during this pull.
+            if (node.isRemoved() || node.isSideClosed(side) || !port.extract) return 0;
             ConduitObservation.Pulse pulse = null;
             if (item) {
                 pulse = ConduitObservation.begin(level, node.getBlockPos(), side, port, enabled);

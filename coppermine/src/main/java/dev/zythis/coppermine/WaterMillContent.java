@@ -35,6 +35,7 @@ public final class WaterMillContent {
     public static final DeferredHolder<MenuType<?>,MenuType<CompactWaterMillMenu>> MENU=MENUS.register("water_mill_gears",
         ()->IMenuTypeExtension.create(CompactWaterMillMenu::new));
     private WaterMillContent(){}
+    static Item gearStage() { return STAGE.get(); }
     private static DeferredHolder<Item,Item> part(String id){return ITEMS.register(id,()->new Item(new Item.Properties()));}
     private static DeferredHolder<Block,CompactWaterMillBlock> mill(WaterMillTier tier){return mill(tier,false);}
     private static DeferredHolder<Block,CompactWaterMillBlock> mill(WaterMillTier tier,boolean dynamo){
