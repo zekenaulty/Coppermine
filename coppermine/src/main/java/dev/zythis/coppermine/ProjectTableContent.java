@@ -93,9 +93,10 @@ public final class ProjectTableContent {
                 .playToServer(ProjectTableReturnPayload.TYPE,ProjectTableReturnPayload.CODEC,ProjectTableReturnPayload::handle)
                 .playToClient(ProjectTableReturnClosedPayload.TYPE,ProjectTableReturnClosedPayload.CODEC,ProjectTableReturnClosedPayload::handle));
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
-            // #483 adds notice kinds and shifts station menu data slots. Reject older peers before a menu opens.
-            event.registrar("2")
+            // #692 adds tank refusal ordinals. Reject clients that cannot decode these notices before play.
+            event.registrar("3")
                 .playToClient(StationNotice.TYPE,StationNotice.CODEC,StationNotice::handle)
+                .versioned("2")
                 .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
                 .playToServer(StationChannelsMenu.Configure.TYPE,StationChannelsMenu.Configure.CODEC,StationChannelsMenu.Configure::handle));
         BLOCKS.register(bus);
