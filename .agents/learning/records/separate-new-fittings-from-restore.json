@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "separate-new-fittings-from-restore",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-27",
+  "title": "Test saved sockets independently of new fittings",
+  "trigger": "Tightening tank, equipment, socket or workshop admission when an older format also stores an installed count",
+  "guidance": "Seed an ordered list with a named part between two distinguishable neighbors. Compare serialized components, position and separate stored resources before and after reload, packing and ejection. Test count-only saves separately. An old reader can discard a fitted item, shift its neighbor and append a blank while preserving the total. Check the locked writer too. A parser for a different fluid encoding can report zero on a filled item.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/692#issuecomment-8113541073",
+      "revision": "4a7aa13b"
+    },
+    {
+      "kind": "offline_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/692#issuecomment-8113620938",
+      "revision": "4a7aa13b"
+    }
+  ],
+  "recheck": "Check the item and block writers again on a dependency update, and repeat recovery when the socket format or ejection order changes.",
+  "tags": ["restore", "tank", "components", "workshop", "migration", "inventory", "fluid"]
+}

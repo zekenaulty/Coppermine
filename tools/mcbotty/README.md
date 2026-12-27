@@ -78,6 +78,8 @@ Read the selected file's opening instructions for arguments and initial state. T
 | [scenarios/foldroom_latch.py](scenarios/foldroom_latch.py) · #396 | Only the [latch396 disposable preview](fixtures/foldlatch/). Two players, cancellation, late save, return, timeout and fresh confirmation. |
 | [scenarios/foldroom_nested.py](scenarios/foldroom_nested.py) · #396 | Only the [nest396 loopback fixture](fixtures/foldroom/). Compare FTB reservations and actual ticket withdrawal with parent, child and neighboring hopper balances. |
 | [scenarios/foldroom_placement.py](scenarios/foldroom_placement.py) · #396 | New disposable door396 client and loopback server, flat seed 396, player DoorKeeper. Run `place` then relaunch the server and run `reopen` with the same evidence path. Both phases stop the server. Compare the player, barrel, native counts and a deliberately copied fixture. |
+| [scenarios/foldroom_service.py](scenarios/foldroom_service.py) · #396 | Fresh hall396 pair. [Lift a full collector](../../docs/evidence/foldstone-service-396/), recover both draws and return through the workshop exit on foot. |
+| [scenarios/foldroom_witness.py](scenarios/foldroom_witness.py) · #396 | Only the [witness396 loopback pair](fixtures/foldwitness/). Cancel one native placement and follow the next through live replacement and a cold restart. |
 | [scenarios/foldstone_fitting.py](scenarios/foldstone_fitting.py) · #270 | Start at title in a fresh disposable instance with the bridge patches, 1280×720, GUI scale 2. Check the rinse, JEI transfer, equipment and rejoin. The fixture supplies stock and tools. |
 | [scenarios/foldstone_discovery.py](scenarios/foldstone_discovery.py) · #396 | Fresh disposable English title screen, patched isolated bridge, 1280×720 scale 2. Select a book with `--profile`. Inspect search before and after a paid rinse, the opened card, the chat click and the walk back. Use a separate evidence directory per profile. |
 | [scenarios/landfall_loft.py](scenarios/landfall_loft.py) · #606 | Walk a prepared Survival client up and down a fresh farmer cottage. See [setup, stat checks and input limits](../../docs/evidence/stairs-606/README.md#survival-client). |
@@ -102,6 +104,7 @@ Read the selected file's opening instructions for arguments and initial state. T
 ### Other scenarios
 
 - [scenarios/refinery_hall.py](scenarios/refinery_hall.py) (#673) measures one and four compact refineries on a 64 RPM shaft. Use a fresh disposable flat world with seed 673 and a Normal Survival client. Measures staged work and conduit supply separately.
+- [scenarios/tank_admission.py](scenarios/tank_admission.py) (#692) compares a new and a previously fitted 375 mB tank. Join a fresh flat 692 loopback fixture alone in Survival, GUI 2. Inspect the cursor and Shift-click notices. Commands supply both items. [Receipts](../../docs/evidence/tank-admission-692/README.md) cover separate pickup and migration checks.
 
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 - `scenarios/click_latency.py` (#250) joins a QA server through a relay that adds delay, times each Project Table action, and checks that rapid clicks lose nothing. Evidence: `docs/evidence/click-latency-250`.
