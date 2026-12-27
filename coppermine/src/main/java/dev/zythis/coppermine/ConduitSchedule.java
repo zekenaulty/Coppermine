@@ -31,7 +31,7 @@ final class ConduitSchedule {
                     && port.roundRobin == other.roundRobin && port.extractFilter.equivalent(other.extractFilter, port.domain));
         }
 
-        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining) {
+        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
             boolean item = port.domain == ConduitDomain.ITEM;
             if (item && Math.floorMod(time, port.itemInterval()) != 0) return 0;
             boolean enabled = node.allows(level, port);
@@ -49,9 +49,9 @@ final class ConduitSchedule {
                 return 0;
             }
             return switch (port.domain) {
-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()));
+                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
-                        Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL));
+                        Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
                 case ENERGY -> ConduitTransfer.energy(level, node, side, port);
                 default -> throw new IllegalStateException("Unsupported extraction domain");
             };
@@ -123,11 +123,11 @@ final class ConduitSchedule {
             return due && faster;
         }
 
-        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining) {
+        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
             int moved = 0, winner = -1;
             for (int i = 0; i < rules.size(); i++) {
                 var rule = rules.get(i);
-                int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0);
+                int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0, routes);
                 if (n > 0) {
                     moved = n;
                     if (rule.port.roundRobin) cursor = rule.port.cursor;
@@ -220,11 +220,13 @@ final class ConduitSchedule {
         int opportunity = shift / 4;
         int waiting = 0, peak = 0;
         boolean missedAfterDelivery = false;
+        var routes = domain != ConduitDomain.ENERGY && (queue.size() > 1 || queue.getFirst().rules.size() > 1)
+                ? new ConduitRoutes.Pull() : null;
         // Each original entry runs once. Move every successful color behind those still waiting,
         // including colors that took a partial turn after a smaller offer.
         for (int n = queue.size(); n > 0; n--) {
             var channel = queue.get(waiting);
-            int moved = channel.move(level, node, side, time, remaining);
+            int moved = channel.move(level, node, side, time, remaining, routes);
             if (moved == 0) {
                 if (remaining < base) missedAfterDelivery = true;
                 waiting++;
