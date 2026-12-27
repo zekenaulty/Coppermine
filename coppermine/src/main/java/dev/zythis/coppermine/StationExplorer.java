@@ -1,9 +1,9 @@
 package dev.zythis.coppermine;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
@@ -23,7 +23,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** One viewer's bounded projection. No block targets, NBT or routes are accepted from the client. */
 public final class StationExplorer {
-    static final int MAX_NODES = 32, MAX_RULES = 24;
+    static final int MAX_NODES = 32, MAX_RULES = 24, MAX_HOPS = 64;
     private static final Direction[] SIDES = Direction.values();
     private static final WeakHashMap<MinecraftServer, Budget> BUDGETS = new WeakHashMap<>();
     private long nextScan;
@@ -40,18 +40,29 @@ public final class StationExplorer {
         }
     }
 
-    public Request request(ProjectTableMenu menu, Direction branch) {
+    public Request request(ProjectTableMenu menu, Direction branch, long cursor, int via) {
         received = null;
-        return new Request(menu.containerId, ++serial, menu.front(), branch);
+        return new Request(menu.containerId, ++serial, menu.front(), branch, cursor, via);
     }
 
     public Snapshot received() { return received; }
 
-    public record Request(int menuId, int serial, Direction front, Direction branch) implements CustomPacketPayload {
+    /** Zero cursor starts at the station. Otherwise renew the page (-1) or follow a marked conduit index. */
+    public record Request(int menuId, int serial, Direction front, Direction branch, long cursor, int via)
+            implements CustomPacketPayload {
+        Request(int menuId, int serial, Direction front, Direction branch) {
+            this(menuId, serial, front, branch, 0, -1);
+        }
         static final Type<Request> TYPE = new Type<>(Copperline.id("station_explore"));
         static final StreamCodec<RegistryFriendlyByteBuf, Request> CODEC = StreamCodec.of(
-            (b, r) -> { b.writeVarInt(r.menuId); b.writeInt(r.serial); b.writeEnum(r.front); b.writeEnum(r.branch); },
-            b -> new Request(b.readVarInt(), b.readInt(), b.readEnum(Direction.class), b.readEnum(Direction.class)));
+            (b, r) -> {
+                b.writeVarInt(r.menuId).writeInt(r.serial);
+                b.writeEnum(r.front);
+                b.writeEnum(r.branch);
+                b.writeLong(r.cursor).writeByte(r.via);
+            },
+            b -> new Request(b.readVarInt(), b.readInt(), b.readEnum(Direction.class), b.readEnum(Direction.class),
+                    b.readLong(), b.readByte()));
         @Override public Type<Request> type() { return TYPE; }
 
         static void handle(Request r, IPayloadContext ctx) {
@@ -67,7 +78,7 @@ public final class StationExplorer {
                     return;
                 }
                 if (!allow(level.getServer())) {
-                    menu.explorer.edits.invalidate();
+                    menu.explorer.edits.cancelEdit();
                     ctx.reply(new Snapshot(r, Scene.empty(Stop.BUSY)));
                     return;
                 }
@@ -85,7 +96,7 @@ public final class StationExplorer {
                 && !player.connection.chunkSender.isPending(ChunkPos.asLong(pos));
     }
 
-    public enum Stop { COMPLETE, UNAVAILABLE, UNLOADED, LIMIT, BUSY, DISCONNECTED }
+    public enum Stop { COMPLETE, UNAVAILABLE, UNLOADED, LIMIT, DEPTH, BUSY, DISCONNECTED }
     public enum Kind { STATION, CONDUIT, ENDPOINT }
     public enum Filter {
         NONE, ALLOW, DENY, STOCK;
@@ -115,8 +126,15 @@ public final class StationExplorer {
         public boolean boundary(Direction side) { return (boundary & bit(side)) != 0; }
     }
 
-    public record Scene(List<Node> nodes, Stop stop) {
-        public Scene { nodes = List.copyOf(nodes); }
+    /** Exits are conduits with neighbours omitted by the page budget. Never advertise denied arms as exits. */
+    public record Scene(List<Node> nodes, Stop stop, int exits) {
+        public Scene {
+            nodes = List.copyOf(nodes);
+            if (nodes.size() < MAX_NODES && exits >>> nodes.size() != 0)
+                throw new IllegalArgumentException("Invalid station scene exits");
+        }
+        public Scene(List<Node> nodes, Stop stop) { this(nodes, stop, 0); }
+        public boolean continued() { return !nodes.isEmpty() && nodes.getFirst().kind == Kind.CONDUIT; }
         static Scene empty(Stop stop) { return new Scene(List.of(), stop); }
         public Node at(BlockPos pos) {
             for (var node : nodes) if (node.offset.equals(pos)) return node;
@@ -125,8 +143,9 @@ public final class StationExplorer {
     }
 
     /** One bit per visible rule. A maximum of 32 * (20 + 24 * 8) bytes plus the header. */
-    public record Snapshot(Request request, Scene scene, long view, List<Integer> editable) implements CustomPacketPayload {
-        Snapshot(Request request, Scene scene) { this(request, scene, 0, List.of()); }
+    public record Snapshot(Request request, Scene scene, long cursor, long view, List<Integer> editable)
+            implements CustomPacketPayload {
+        Snapshot(Request request, Scene scene) { this(request, scene, 0, 0, List.of()); }
         public Snapshot { editable = List.copyOf(editable); }
         public boolean canEdit(int node, int rule) {
             return view != 0 && node >= 0 && node < editable.size() && rule >= 0 && rule < MAX_RULES
@@ -152,7 +171,7 @@ public final class StationExplorer {
                         out.writeEnum(rule.outFilter);
                     });
                 });
-                b.writeLong(s.view);
+                b.writeInt(s.scene.exits).writeLong(s.cursor).writeLong(s.view);
                 if (s.view != 0) for (int mask : s.editable) b.writeInt(mask);
             },
             b -> {
@@ -169,10 +188,11 @@ public final class StationExplorer {
                             in.readByte(), in.readByte(), in.readEnum(Filter.class), in.readByte(), in.readEnum(Filter.class)));
                     return new Node(pos, model, kind, links, closed, boundary, rules, clipped);
                 });
-                long view = b.readLong();
+                int exits = b.readInt();
+                long cursor = b.readLong(), view = b.readLong();
                 var masks = new ArrayList<Integer>();
                 if (view != 0) for (int i = 0; i < nodes.size(); i++) masks.add(b.readInt());
-                return new Snapshot(request, new Scene(nodes, stop), view, masks);
+                return new Snapshot(request, new Scene(nodes, stop, exits), cursor, view, masks);
             });
 
         private static <T> ArrayList<T> bounded(int count, int max) {
@@ -214,42 +234,107 @@ public final class StationExplorer {
         return safe;
     }
 
-    /** Breadth-first across saved physical arms only. Never walk through a machine or a wireless link. */
+    /** Extend the path using only reciprocal links in the previous projection. Keep the last conduit on
+     * both pages so that even a machine just outside the node budget has its rule card. */
+    static List<BlockPos> follow(List<BlockPos> path, Scene scene, int via) {
+        if (via < 0 || via >= scene.nodes.size() || (scene.exits & (1 << via)) == 0) return List.of();
+        var target = scene.nodes.get(via);
+        var start = scene.at(path.getLast());
+        if (start == null || target == start || target.kind != Kind.CONDUIT) return List.of();
+        var parent = new HashMap<BlockPos, BlockPos>();
+        var queue = new ArrayList<Node>();
+        queue.add(start);
+        parent.put(start.offset, start.offset);
+        for (int i = 0; i < queue.size(); i++) {
+            var node = queue.get(i);
+            if (node == target) {
+                var result = new ArrayList<>(path);
+                for (var p = node.offset; !p.equals(start.offset); p = parent.get(p))
+                    result.add(path.size(), p);
+                return result.size() < MAX_HOPS ? List.copyOf(result) : List.of();
+            }
+            for (var side : SIDES) {
+                if (!node.linked(side)) continue;
+                var next = scene.at(node.offset.relative(side));
+                if (next != null && next.kind == Kind.CONDUIT && next.linked(side.getOpposite())
+                        && parent.putIfAbsent(next.offset, node.offset) == null) queue.add(next);
+            }
+        }
+        return List.of();
+    }
+
     static Scene scan(ServerLevel level, BlockPos station, Direction branch,
                       Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
-        var first = station.relative(branch);
-        for (var pos : List.of(station, first)) {
+        return scan(level, station, List.of(BlockPos.ZERO.relative(branch)), tracked, permitted);
+    }
+
+    private static boolean open(CopperlineConduitEntity conduit, Direction side) {
+        return !conduit.isRemoved() && !conduit.isSideClosed(side)
+                && CopperlineConduitBlock.connected(conduit.getBlockState(), side);
+    }
+
+    /** Verify the hidden prefix first, then walk one bounded page. Never cross a machine or wireless link. */
+    static Scene scan(ServerLevel level, BlockPos station, List<BlockPos> path,
+                      Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
+        var host = access(level, station, tracked, permitted);
+        if (host != Stop.COMPLETE) return Scene.empty(host);
+        boolean continued = path.size() > 1;
+        var hidden = new HashSet<BlockPos>();
+        var first = station;
+        CopperlineConduitEntity root = null;
+        for (var offset : path) {
+            var pos = station.offset(offset);
             var stop = access(level, pos, tracked, permitted);
             if (stop != Stop.COMPLETE) return Scene.empty(stop);
+            var step = Direction.fromDelta(pos.getX() - first.getX(), pos.getY() - first.getY(), pos.getZ() - first.getZ());
+            if (step == null || root != null && !open(root, step)
+                    || !(level.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit)
+                    || !open(conduit, step.getOpposite())) return Scene.empty(Stop.DISCONNECTED);
+            if (continued) hidden.add(first);
+            first = pos;
+            root = conduit;
         }
-        var back = branch.getOpposite();
-        if (!(level.getBlockEntity(first) instanceof CopperlineConduitEntity root)
-                || root.isSideClosed(back) || !CopperlineConduitBlock.connected(root.getBlockState(), back))
-            return Scene.empty(Stop.DISCONNECTED);
 
         var nodes = new ArrayList<Node>();
-        nodes.add(new Node(BlockPos.ZERO, model(level.getBlockState(station)), Kind.STATION,
-                bit(branch), 0, 0, List.of(), false));
-        Set<BlockPos> admitted = new HashSet<>(List.of(station, first));
+        var distance = new HashMap<BlockPos, Integer>();
+        if (!continued) {
+            var exit = path.getFirst();
+            var branch = Direction.fromDelta(exit.getX(), exit.getY(), exit.getZ());
+            nodes.add(new Node(BlockPos.ZERO, model(level.getBlockState(station)), Kind.STATION,
+                    bit(branch), 0, 0, List.of(), false));
+            distance.put(station, 0);
+        }
+        distance.put(first, path.size());
         var queue = new ArrayList<CopperlineConduitEntity>();
         queue.add(root);
         var stop = Stop.COMPLETE;
+        int exits = 0;
         for (int i = 0; i < queue.size(); i++) {
             var conduit = queue.get(i);
             var pos = conduit.getBlockPos();
+            int depth = distance.get(pos);
             var state = conduit.getBlockState();
             var shape = state.getBlock().defaultBlockState();
             var rules = new ArrayList<Rule>();
-            boolean clipped = false;
+            boolean clipped = false, more = false;
             int links = 0, closed = 0, boundary = 0;
             for (var arm : SIDES) {
                 if (conduit.isSideClosed(arm)) { closed |= bit(arm); continue; }
                 if (!CopperlineConduitBlock.connected(state, arm)) continue;
                 var next = pos.relative(arm);
+                if (hidden.contains(next)) { boundary |= bit(arm); continue; }
                 if (next.equals(station) && conduit != root) continue;
-                var end = admitted.contains(next) ? Stop.COMPLETE : admitted.size() >= MAX_NODES
-                        ? Stop.LIMIT : access(level, next, tracked, permitted);
+                // The final contact counts, even when a different arm reached that machine earlier.
+                boolean seen = distance.containsKey(next);
+                var end = Stop.COMPLETE;
+                if (depth >= MAX_HOPS && !(seen && level.getBlockState(next).getBlock() instanceof CopperlineConduitBlock))
+                    end = Stop.DEPTH;
+                else if (!seen) {
+                    end = access(level, next, tracked, permitted);
+                    if (end == Stop.COMPLETE && distance.size() >= MAX_NODES) end = Stop.LIMIT;
+                }
                 if (end != Stop.COMPLETE) {
+                    if (end == Stop.LIMIT) more = true;
                     boundary |= bit(arm);
                     if (stop.ordinal() < end.ordinal()) stop = end;
                     continue;
@@ -260,10 +345,10 @@ public final class StationExplorer {
                     var reverse = arm.getOpposite();
                     if (!(level.getBlockEntity(next) instanceof CopperlineConduitEntity peer)
                             || peer.isSideClosed(reverse) || !CopperlineConduitBlock.connected(other, reverse)) continue;
-                    if (admitted.add(next)) queue.add(peer);
+                    if (distance.putIfAbsent(next, depth + 1) == null) queue.add(peer);
                 } else {
-                    if (admitted.add(next)) nodes.add(new Node(next.subtract(station), model(other), Kind.ENDPOINT,
-                            0, 0, 0, List.of(), false));
+                    if (distance.putIfAbsent(next, depth + 1) == null)
+                        nodes.add(new Node(next.subtract(station), model(other), Kind.ENDPOINT, 0, 0, 0, List.of(), false));
                     for (var domain : CopperlineConduitEntity.PORTS) {
                         for (var port : conduit.routes(domain, arm)) {
                             if (!port.active()) continue;
@@ -277,9 +362,11 @@ public final class StationExplorer {
                 shape = shape.setValue(property, state.getValue(property));
             }
             var facade = conduit.facade();
-            nodes.add(new Node(pos.subtract(station), facade == null ? shape : model(facade),
+            int index = continued && conduit == root ? 0 : nodes.size();
+            if (more) exits |= 1 << index;
+            nodes.add(index, new Node(pos.subtract(station), facade == null ? shape : model(facade),
                     Kind.CONDUIT, links, closed, boundary, rules, clipped));
         }
-        return new Scene(nodes, stop);
+        return new Scene(nodes, stop, exits);
     }
 }
