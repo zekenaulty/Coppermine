@@ -15,7 +15,7 @@ python3 tools/mcbotty/scenarios/explorer_supply.py \
   --evidence .local/m33/supply1
 ```
 
-Check both rendered panels manually. The script verifies inventories, settings, the source cursor and timing. It cannot read the pixels. **Done** must show 100 ticks on both clients. The two clients have overlapping windows, so do not add their readings. A result that ran out of stock or room before the windows finished is inconclusive.
+Check both rendered panels manually. The script verifies inventories, settings, the source cursor and timing. It cannot read the pixels. **Done** must show 100 ticks on both clients. The windows can overlap. Never add readings from the two clients. A result that ran out of stock or room before the windows finished is inconclusive.
 
 ## Shared extraction schedule
 
@@ -31,7 +31,7 @@ Two new disposable servers used the same setup and the combined development buil
 | 4956, after both readings | 960 | 716 | 5 |
 | 5270, after drain | 0 | 1,676 | 5 |
 
-One batch had moved before the restock sample. In the next ten scheduled pulls, 640 copper left north and entered south. The [scale 2](shared/limit-2.png) and [scale 3](shared/limit-3.png) readings each cover 100 ticks within that interval. Each showed five full pulls and 320 items. The [counts](shared/limit-counts-3.png) included five filtered offers of the iron. The camera centers the selected barrel and can crop the far barrel. **Fit** restores the overview.
+One batch had moved before the restock sample. In the next ten scheduled pulls, 640 copper left north and entered south. The [scale 2](shared/limit-2.png) and [scale 3](shared/limit-3.png) readings each cover 100 ticks within that interval. Both had begun by tick 4823, within 66 ticks of the first click, so these two readings overlap. Each showed five full pulls and 320 items. The [counts](shared/limit-counts-3.png) included five filtered offers of the iron. The camera centers the selected barrel and can crop the far barrel. **Fit** restores the overview.
 
 **Recovery on the other server.** Both initial readings [expired](shared/expired-2.png) during slow rendering, before staging. The screen returned to the same receiver. After checking the barrels, ports and rule against the baseline, we [reopened Supply](shared/reopened-3.png) and resumed at the first capture. No Apply was retried. Fourteen scheduled pulls between 14255 and 14531 moved 896 copper. The final counts matched the fresh run.
 

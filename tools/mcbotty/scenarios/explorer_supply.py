@@ -4,7 +4,7 @@ python3 tools/mcbotty/scenarios/explorer_supply.py --server-dir runs/qa-server-N
     --writer runs/qa-client-A --peer runs/qa-client-B --evidence NEW_DIR
 
 Use a fresh McBotty flat server, seed 232, Peaceful, Industry normal, with only the named English
-clients joined in Survival. Use 960x720, writer at GUI 2, peer at GUI 3. Close all screens and
+clients joined in Survival and no operators. Use 960x720, writer at GUI 2, peer at GUI 3. Close all screens and
 empty hotbar slot 8 and the offhand. The fixture teleports both players and builds into air.
 It leaves the assembly intact and restores the peer to Survival. Leave other RCON readers idle.
 
@@ -243,6 +243,13 @@ def shared_arm(cmd, both, out, drained):
     print("Inventories and settings preserved. Check both copies for five deferrals and no offers.")
 
 
+def peer_mode(cmd, name, mode):
+    cmd(f"gamemode {mode} {name}")
+    require("Test passed" in cmd(f"execute if entity @a[name={name},gamemode={mode}]"),
+            f"Server did not confirm {mode} for {name}")
+    print("Server confirmed peer mode", mode)
+
+
 def check(cmd, writer, peer, out, check_shared=False):
     def both(action):
         ui.together(lambda: action(writer), lambda: action(peer))
@@ -253,7 +260,7 @@ def check(cmd, writer, peer, out, check_shared=False):
     outside(cmd, writer, peer)
     both(enter)
     try:
-        cmd(f"gamemode adventure {peer.name}")
+        peer_mode(cmd, peer.name, "adventure")
         wait(peer, "Supply", "Rule 2/3", absent=("Edit", "Apply"))
         observe(cmd, both, "mismatch", out)
         both(lambda s: capture(s, "mismatch"))
@@ -297,7 +304,7 @@ def check(cmd, writer, peer, out, check_shared=False):
         verify(before, end, 1 + batches + pulls, 26)
         print(f"All {pulls} scheduled pulls in the bracket moved 64 items. Check both 100-tick panels for 320.")
     finally:
-        cmd(f"gamemode survival {peer.name}")
+        peer_mode(cmd, peer.name, "survival")
     wait(peer, "Edit", "Supply")
     deadline = time.monotonic() + 60
     while "copper_ingot" in cmd(f"data get block {SUPPLY} Items"):
@@ -322,6 +329,8 @@ if __name__ == "__main__":
     folders = [disposable(p, "client") for p in (args.writer, args.peer)]
     users = [mc.client_user(p) for p in folders]
     require(all(users) and users[0] != users[1], "Prepare two distinct named clients")
+    ops = server / "ops.json"
+    require(ops.is_file() and json.loads(ops.read_text(encoding="utf-8")) == [], "Use a QA server without operators")
     props = rcon.properties(server)
     require(props.get("level-type", "").replace("\\:", ":") == "minecraft:flat" and props.get("level-seed") == "232",
             "Use a fresh flat QA server with seed 232")

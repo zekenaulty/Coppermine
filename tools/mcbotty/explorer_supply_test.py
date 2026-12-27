@@ -27,6 +27,18 @@ SAVED = dict(BEFORE, stage="saved", supply=barrel(0, 5), receiver=barrel(12),
 
 
 class ExplorerSupplyTest(unittest.TestCase):
+    def test_mode_change_requires_confirmation_from_the_server(self):
+        for mode in ("adventure", "survival"):
+            commands = []
+
+            def answer(command):
+                commands.append(command)
+                return "Set game mode" if command.startswith("gamemode ") else "Test failed"
+
+            with self.subTest(mode=mode), self.assertRaisesRegex(SystemExit, mode):
+                run.peer_mode(answer, "Guest", mode)
+            self.assertEqual(commands, [f"gamemode {mode} Guest", f"execute if entity @a[name=Guest,gamemode={mode}]"])
+
     def test_one_edit_and_five_full_pulls_then_drain(self):
         run.verify_fixture(BEFORE)
         run.verify(BEFORE, dict(BEFORE, stage="staged"), 0)
