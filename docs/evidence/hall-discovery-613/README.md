@@ -21,3 +21,20 @@ Informed McBotty run on [ff3bfcc8](https://github.com/zekenaulty/Coppermine/comm
 We supplied the visible lesson's two dependencies and the other three dependencies of the Advanced Refinery card. We granted the mill, roll, crusher grit and quarry fines trials and supplied the Project Table and loose Works parts. The player placed the parts and Shift-clicked the real output. The Works receipt changed from false to true. The Advanced Refinery receipt stayed false. Quest checks used the normal book key, rail, map clicks and Ctrl + F. McBotty copied query text from unsent chat on the isolated client, then pasted it into the search field. Source knowledge helped identify the chapter and node. An unfamiliar player's success rate remains unknown.
 
 After the search checks, we supplied JEI examples and a separate powered refinery, supports, plumbing and one bill. The player installed the bedplate and used Form and Draw 32. The first lot tested the controls available before the next one. Use the linked earlier proof for actual Advanced Refinery fabrication, claims and sustained production.
+
+## Comparing the four books before the lesson change
+
+[Easy, Expert and Extreme checks](other-profiles.jsonl) · [32 visual comparisons](book-comparison.csv) · [Follow-up on #704](https://github.com/zekenaulty/Coppermine/issues/704)
+
+| Profile and JEI frame | Works inputs | Took Works | Read card from map | Conduit R, next category | Bedplate U |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Normal](normal-plate-uses.png) | 6 | 7906 | 8552 | 13516 | 13800 |
+| [Easy](easy-plate-uses.png) | 6 | 18743 | 19111 | 20946 | 21137 |
+| [Expert](expert-plate-uses.png) | 8 | 23307 | 23578 | 25061 | 25274 |
+| [Extreme](extreme-plate-uses.png) | 9 | 27657 | 27962 | 29614 | 29816 |
+
+Ticks above are event readbacks. Frame ticks are recorded separately. We restarted the same disposable server between profiles, checked the active industry setting after reconnect and reset the two cards and receipts. Earlier masteries could persist. Each profile used its own loose parts and a real Works take from the Project Table. These are paired checks of one route with supplied prerequisites. Only Normal included the extra search terms, other JEI starting items and a live second-order prompt.
+
+All four books put the next card to the right. After the Works take, each search for “Advanced Refinery” or “Refinery Hall” returned zero rows. “works beneath” returned one. Both JEI paths reached the Hall for 32. The screenshots show the profile and its particular bill. The CSV compares matching rectangles on each frame to Normal using SHA-256 of the decoded pixels in row order. It covers the two title areas, a lower text area, three search results and both JEI headings. It does not equate ingredient lists. The four generated Quarry Works chapter files also have identical bytes, SHA-256 `340113db7d88ded808bcbcab12b3910cfcde5d426f777d9de49a2940ed399516`. The English entries for `25019665CA1C9047` and `3385D580B3540820` agree across all four.
+
+For a second order, check the drawer before drawing again. [Foldsmith's full-collector trial](https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8115008935) found the next 32 in the refinery while the collector still showed the previous 32.

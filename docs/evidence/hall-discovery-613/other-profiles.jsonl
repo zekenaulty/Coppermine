@@ -1,0 +1,30 @@
+{"mode": "easy", "tick": 17655, "tag": "seed-priors", "works": false, "advanced": false, "deps": ["55E912DCCE879893", "006D9ECD24452ED8", "2BAFDB4EAD4BB147", "26B98E1854179472", "7FFA64887B8C7F29"]}
+{"mode": "easy", "tick": 18272, "tag": "parts", "works": false, "advanced": false, "bag": "[{count: 1, Slot: 9b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 10b, id: \"coppermine:deepslate_crucible_core\"}, {count: 1, Slot: 11b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 12b, id: \"create:gearbox\"}, {count: 1, Slot: 13b, id: \"coppermine:paired_roll_crusher\"}, {count: 1, Slot: 14b, id: \"coppermine:quarry_refinery\"}]"}
+{"mode": "easy", "tick": 18743, "tag": "took-works", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "easy", "tick": 19111, "tag": "opened-from-map", "works": true, "advanced": false}
+{"mode": "easy", "tick": 19771, "tag": "quest-search", "works": true, "advanced": false, "query": "Refinery Hall", "frame": "find-hall"}
+{"mode": "easy", "tick": 20190, "tag": "quest-search", "works": true, "advanced": false, "query": "Advanced Refinery", "frame": "find-advanced"}
+{"mode": "easy", "tick": 20585, "tag": "quest-search", "works": true, "advanced": false, "query": "works beneath", "frame": "find-beneath"}
+{"mode": "easy", "tick": 20686, "tag": "jei-items", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 1b, id: \"coppermine:advanced_refinery\"}, {count: 1, Slot: 2b, id: \"coppermine:copperline_conduit\"}, {count: 1, Slot: 3b, id: \"coppermine:one_piece_bedplate\"}, {count: 1, Slot: 4b, id: \"coppermine:foundry_support\"}, {count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "easy", "tick": 20946, "tag": "wire-jei", "works": true, "advanced": false}
+{"mode": "easy", "tick": 21137, "tag": "plate-uses", "works": true, "advanced": false, "ui": "mezz.jei.gui.recipes.RecipesGui"}
+{"mode": "expert", "tick": 22263, "tag": "seed-priors", "works": false, "advanced": false, "deps": ["55E912DCCE879893", "006D9ECD24452ED8", "2BAFDB4EAD4BB147", "26B98E1854179472", "7FFA64887B8C7F29"]}
+{"mode": "expert", "tick": 22890, "tag": "parts", "works": false, "advanced": false, "bag": "[{count: 1, Slot: 9b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 10b, id: \"coppermine:deepslate_crucible_core\"}, {count: 1, Slot: 11b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 12b, id: \"create:gearbox\"}, {count: 1, Slot: 13b, id: \"coppermine:paired_roll_crusher\"}, {count: 1, Slot: 14b, id: \"coppermine:quarry_refinery\"}, {count: 1, Slot: 15b, id: \"coppermine:pressure_frame\"}, {count: 1, Slot: 16b, id: \"coppermine:tool_drive_bearing\"}]"}
+{"mode": "expert", "tick": 23307, "tag": "took-works", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "expert", "tick": 23578, "tag": "opened-from-map", "works": true, "advanced": false}
+{"mode": "expert", "tick": 23926, "tag": "quest-search", "works": true, "advanced": false, "query": "Refinery Hall", "frame": "find-hall"}
+{"mode": "expert", "tick": 24248, "tag": "quest-search", "works": true, "advanced": false, "query": "Advanced Refinery", "frame": "find-advanced"}
+{"mode": "expert", "tick": 24650, "tag": "quest-search", "works": true, "advanced": false, "query": "works beneath", "frame": "find-beneath"}
+{"mode": "expert", "tick": 24766, "tag": "jei-items", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 1b, id: \"coppermine:advanced_refinery\"}, {count: 1, Slot: 2b, id: \"coppermine:copperline_conduit\"}, {count: 1, Slot: 3b, id: \"coppermine:one_piece_bedplate\"}, {count: 1, Slot: 4b, id: \"coppermine:foundry_support\"}, {count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "expert", "tick": 25061, "tag": "wire-jei", "works": true, "advanced": false}
+{"mode": "expert", "tick": 25274, "tag": "plate-uses", "works": true, "advanced": false, "ui": "mezz.jei.gui.recipes.RecipesGui"}
+{"mode": "extreme", "tick": 26422, "tag": "seed-priors", "works": false, "advanced": false, "deps": ["55E912DCCE879893", "006D9ECD24452ED8", "2BAFDB4EAD4BB147", "26B98E1854179472", "7FFA64887B8C7F29"]}
+{"mode": "extreme", "tick": 27193, "tag": "parts", "works": false, "advanced": false, "bag": "[{count: 1, Slot: 9b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 10b, id: \"coppermine:deepslate_crucible_core\"}, {count: 1, Slot: 11b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 12b, id: \"create:gearbox\"}, {count: 1, Slot: 13b, id: \"coppermine:paired_roll_crusher\"}, {count: 1, Slot: 14b, id: \"coppermine:quarry_refinery\"}, {count: 1, Slot: 15b, id: \"coppermine:frame_bank\"}, {count: 1, Slot: 16b, id: \"coppermine:tool_drive_bearing\"}, {count: 1, Slot: 17b, id: \"coppermine:regulator_bank\"}]"}
+{"mode": "extreme", "tick": 27657, "tag": "took-works", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "extreme", "tick": 27962, "tag": "opened-from-map", "works": true, "advanced": false}
+{"mode": "extreme", "tick": 28361, "tag": "quest-search", "works": true, "advanced": false, "query": "Refinery Hall", "frame": "find-hall"}
+{"mode": "extreme", "tick": 28769, "tag": "quest-search", "works": true, "advanced": false, "query": "Advanced Refinery", "frame": "find-advanced"}
+{"mode": "extreme", "tick": 29219, "tag": "quest-search", "works": true, "advanced": false, "query": "works beneath", "frame": "find-beneath"}
+{"mode": "extreme", "tick": 29348, "tag": "jei-items", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 1b, id: \"coppermine:advanced_refinery\"}, {count: 1, Slot: 2b, id: \"coppermine:copperline_conduit\"}, {count: 1, Slot: 3b, id: \"coppermine:one_piece_bedplate\"}, {count: 1, Slot: 4b, id: \"coppermine:foundry_support\"}, {count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "extreme", "tick": 29614, "tag": "wire-jei", "works": true, "advanced": false}
+{"mode": "extreme", "tick": 29816, "tag": "plate-uses", "works": true, "advanced": false, "ui": "mezz.jei.gui.recipes.RecipesGui"}

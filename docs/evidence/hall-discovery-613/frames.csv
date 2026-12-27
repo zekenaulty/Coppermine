@@ -1,4 +1,7 @@
 frame,client_tick_before,client_tick_after,screen
+easy-plate-uses.png,21112,21121,RecipesGui
+expert-plate-uses.png,25228,25246,RecipesGui
+extreme-plate-uses.png,29775,29792,RecipesGui
 normal-bottom.png,8538,8541,ScreenWrapper
 normal-card.png,8357,8364,ScreenWrapper
 normal-find-advanced.png,9889,9929,ScreenWrapper
