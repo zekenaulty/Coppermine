@@ -8,9 +8,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -29,6 +32,9 @@ public final class FoundryEntity extends KineticBlockEntity {
     private long delivery = Long.MIN_VALUE;
     private long lastStep = Long.MIN_VALUE;
     private Status status = Status.UNFORMED;
+    private FoundryScene scene = FoundryScene.LOOSE;
+    private float previousTip;
+    private long received;
 
     FoundryEntity(BlockPos pos, BlockState state) {
         super(FoundryContent.ENTITY.get(), pos, state);
@@ -38,9 +44,25 @@ public final class FoundryEntity extends KineticBlockEntity {
         return lastStressApplied = (float) BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get());
     }
 
-    boolean formed() { return owner != null; }
+    boolean formed() { return level != null && level.isClientSide ? scene.stage() != FoundryScene.Stage.LOOSE : owner != null; }
     UUID owner() { return owner; }
-    Direction front() { return getBlockState().getValue(FoundryBlock.FACING); }
+    public Direction front() { return getBlockState().getValue(FoundryBlock.FACING); }
+    public FoundryScene scene() { return scene; }
+
+    /** Interpolate only between two paid readings. A stop snaps to the last accepted position. */
+    public float tip(float partialTick) {
+        if (!scene.pouring() || level == null) return scene.tipped();
+        float elapsed = level.getGameTime() - received + partialTick;
+        return net.minecraft.util.Mth.clampedLerp(previousTip, scene.tipped(), elapsed / 4);
+    }
+
+    private void show() {
+        var next = FoundryScene.of(charge, status, dry);
+        if (!next.equals(scene)) {
+            scene = next;
+            sendData();
+        }
+    }
     FoundryCharge charge() { return charge; }
     Status status() { return status; }
     boolean commissioned() { return dry >= FoundryCharge.TURN; }
@@ -73,6 +95,8 @@ public final class FoundryEntity extends KineticBlockEntity {
         dry = 0;
         status = Status.DRY;
         setChanged();
+        show();
+        level.playSound(null, worldPosition, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, .65f, .72f);
         return true;
     }
 
@@ -83,6 +107,7 @@ public final class FoundryEntity extends KineticBlockEntity {
         status = Status.UNFORMED;
         DryRefinerControls.setActive(this, false);
         setChanged();
+        show();
     }
 
     boolean release(ServerPlayer player) {
@@ -98,6 +123,7 @@ public final class FoundryEntity extends KineticBlockEntity {
         lastStep = level.getGameTime();
         status = Status.MELT;
         setChanged();
+        show();
         return true;
     }
 
@@ -113,6 +139,7 @@ public final class FoundryEntity extends KineticBlockEntity {
             held.consume(1, player);
         }
         setChanged();
+        show();
         return true;
     }
 
@@ -136,6 +163,7 @@ public final class FoundryEntity extends KineticBlockEntity {
             if (!player.isCreative()) player.setItemInHand(hand, new ItemStack(fill ? Items.BUCKET : Items.WATER_BUCKET));
         } else return false;
         setChanged();
+        show();
         return true;
     }
 
@@ -184,7 +212,9 @@ public final class FoundryEntity extends KineticBlockEntity {
             if (now > lastStep) {
                 lastStep = now;
                 if (charge.phase() != FoundryCharge.Phase.MELT || delivery == now) {
+                    var before = charge.phase();
                     charge.advance(getSpeed(), delivery == now);
+                    effects(server, before);
                     setChanged();
                 }
             }
@@ -200,6 +230,28 @@ public final class FoundryEntity extends KineticBlockEntity {
         else if (charge.water() < FoundryCharge.WATER) status = Status.WATER;
         else status = Status.READY;
         DryRefinerControls.setActive(this, status == Status.MELT || status == Status.TIP || status == Status.QUENCH);
+        // Service changes must reach the aisle immediately. Only moving parts need periodic updates.
+        if (status != scene.status() || status == Status.MELT && delivery == now
+                || now % 4 == 0 && (status == Status.DRY || status == Status.TIP || status == Status.QUENCH)) show();
+    }
+
+    private void effects(ServerLevel server, FoundryCharge.Phase before) {
+        var right = front().getCounterClockWise();
+        var mold = worldPosition.relative(right).above();
+        if (before != charge.phase()) {
+            var sound = switch (charge.phase()) {
+                case TIP -> SoundEvents.LAVA_POP;
+                case QUENCH -> SoundEvents.FIRE_EXTINGUISH;
+                default -> SoundEvents.ANVIL_LAND;
+            };
+            server.playSound(null, mold, sound, SoundSource.BLOCKS, .5f, 1.25f);
+        }
+        if (before == FoundryCharge.Phase.QUENCH && charge.water() % 100 == 0) {
+            double along = .6 + 1.55 * (1 - (double) charge.water() / FoundryCharge.WATER);
+            server.sendParticles(ParticleTypes.CLOUD,
+                    worldPosition.getX() + .5 + along * right.getStepX(), worldPosition.getY() + 1.25,
+                    worldPosition.getZ() + .5 + along * right.getStepZ(), 3, .09, .05, .09, .018);
+        }
     }
 
     int progress() {
@@ -214,6 +266,10 @@ public final class FoundryEntity extends KineticBlockEntity {
 
     @Override protected void write(CompoundTag tag, HolderLookup.Provider regs, boolean packet) {
         super.write(tag, regs, packet);
+        if (packet) {
+            tag.put("Aisle", FoundryScene.of(charge, status, dry).write());
+            return;
+        }
         tag.put("Charge", charge.save(regs));
         if (formed()) {
             tag.putUUID("Operator", owner);
@@ -223,9 +279,20 @@ public final class FoundryEntity extends KineticBlockEntity {
 
     @Override protected void read(CompoundTag tag, HolderLookup.Provider regs, boolean packet) {
         super.read(tag, regs, packet);
+        if (packet) {
+            var next = FoundryScene.read(tag.getCompound("Aisle"));
+            if (!scene.equals(next)) {
+                previousTip = scene.pouring() && next.pouring() ? scene.tipped() : next.tipped();
+                received = level == null ? 0 : level.getGameTime();
+                scene = next;
+            }
+            return;
+        }
         charge = FoundryCharge.load(tag.getCompound("Charge"), regs);
         owner = tag.hasUUID("Operator") ? tag.getUUID("Operator") : null;
         dry = formed() ? net.minecraft.util.Mth.clamp(tag.getFloat("DryTurn"), 0, FoundryCharge.TURN) : 0;
+        status = formed() ? Status.STRUCTURE : Status.UNFORMED;
+        scene = FoundryScene.LOOSE;
         source = null;
         lastStep = Long.MIN_VALUE;
     }

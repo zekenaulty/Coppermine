@@ -1,6 +1,6 @@
 {
   "block.coppermine.industrial_foundry": "Industrial Foundry",
-  "block.coppermine.industrial_foundry.hint": "Build a 5 × 3 brick frame. Open empty-handed for assembly instructions.",
+  "block.coppermine.industrial_foundry.hint": "Open empty-handed for the 5 × 3 plan. Select Form or use a Smart Omni-Tool to seat the crucible.",
   "block.coppermine.foundry_support": "Foundry Support",
   "block.coppermine.foundry_support.hint": "Set two blocks to either side of the Foundry or Advanced Refinery.",
   "item.coppermine.bed_mold": "Bed Mold",
