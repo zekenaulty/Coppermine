@@ -29,6 +29,7 @@ class Trial(Room):
         require(self.s.status().get("input_isolation", {}).get("enabled"), "need isolated input")
         require(not any((SERVER / "world/playerdata").glob("*.dat"))
                 and self.cmd("stopprobe") == "idle" and not (SERVER / "stop-trace.json").exists(), "fresh trial")
+        self.cmd("gamerule doMobSpawning false")
         self.join()
         self.cmd("gamerule spawnChunkRadius 0")
         require(self.cmd("gamerule spawnChunkRadius").endswith(" 0"), "spawn retention")
@@ -40,6 +41,12 @@ class Trial(Room):
         self.cmd(f"tp {PLAYER} 31.5 -60 31.5 0 0")
         self.s.act("room-settle", "settle", 60)
         self.wait("room", lambda: "Test passed" in self.cmd("execute if loaded 40 -60 38"))
+        # The initial spawn can leave livestock in the footprint even with new spawns disabled.
+        area = "x=32,y=-63,z=32,dx=15,dy=12,dz=15"
+        for animal in ("chicken", "pig", "cow", "sheep", "horse", "donkey"):
+            self.cmd(f"tp @e[type=minecraft:{animal},{area}] 16.5 -60 16.5")
+        require("Test failed" in self.cmd(f"execute if entity @e[type=!minecraft:player,{area}]"),
+                "need a clear enclosure before placing the floor")
         self.enclosure()
         self.install()
         for z in (34, 38, 42):
@@ -53,6 +60,7 @@ class Trial(Room):
             require("Replaced a slot" in result, result)
         self.stand(39, 40, 65, 0)
         self.s.frame("controls", 12)
+        require("Test failed" in self.cmd(f"execute if entity @e[type=minecraft:item,{area}]"), "setup drops")
         self.commission()
 
     def depart(self, mode):
