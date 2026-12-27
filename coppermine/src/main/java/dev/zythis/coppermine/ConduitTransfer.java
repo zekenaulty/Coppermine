@@ -33,21 +33,20 @@ final class ConduitTransfer {
 
     /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
-        items(l, be, side, port, null);
+        items(l, be, side, port, null, port.itemBatch());
     }
 
-    static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
-                      ConduitObservation.Pulse pulse) {
+    static int items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
+                     ConduitObservation.Pulse pulse, int batch) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, port.target);
         if (source == null) {
-            if (pulse != null) pulse.finish(port.itemBatch(), 0, false, false);
-            return;
+            if (pulse != null) pulse.finish(batch, 0, false, false);
+            return 0;
         }
         // Poll once, and share one receiver order across all eligible offers in this pull.
         List<ConduitItemRouting.Target> ordered = null;
-        int batch = port.itemBatch();
         int budget = batch;
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
             var offered = source.extractItem(slot, budget, true);
@@ -80,6 +79,7 @@ final class ConduitTransfer {
         }
         if (pulse != null) pulse.finish(batch, batch - budget, true, ordered != null);
         if (budget < batch) delivered(l, be, side, port, port.itemInterval());
+        return batch - budget;
     }
 
     /**
@@ -110,13 +110,16 @@ final class ConduitTransfer {
 
     /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
     static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+        fluids(l, be, side, port, port.rate() * ConduitPort.FLUID_INTERVAL);
+    }
+
+    static int fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port, int batch) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, port.target);
-        if (source == null) return;
+        if (source == null) return 0;
         // A nonempty tank may refuse extraction. Wait for a simulated drain before walking.
         List<FluidTarget> ordered = null;
-        int batch = port.rate() * ConduitPort.FLUID_INTERVAL;
         int budget = batch;
         for (int tank = 0; tank < source.getTanks() && budget > 0; tank++) {
             var inTank = source.getFluidInTank(tank);
@@ -131,7 +134,7 @@ final class ConduitTransfer {
                     var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
                     if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
                 }
-                if (targets.isEmpty()) return;
+                if (targets.isEmpty()) return 0;
                 ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
             }
             for (var t : ordered) {
@@ -158,19 +161,21 @@ final class ConduitTransfer {
             }
         }
         if (budget < batch) delivered(l, be, side, port, ConduitPort.FLUID_INTERVAL);
+        return batch - budget;
     }
 
     /**
      * Draws FE from the block beside the face into the network. Energy from a Copperline battery serves only
      * machines, as a battery's own push does; energy from anything else may also fill batteries.
      */
-    static void energy(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+    static int energy(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
         var sourcePos = be.getBlockPos().relative(side);
         var cap = l.getCapability(Capabilities.EnergyStorage.BLOCK, sourcePos, port.target);
-        if (cap == null || !cap.canExtract()) return;
+        if (cap == null || !cap.canExtract()) return 0;
         int available = cap.extractEnergy(port.rate() * FeNetwork.STEP, true);
-        if (available <= 0) return;
+        if (available <= 0) return 0;
         int given = FeNetwork.push(l, be.getBlockPos(), available, cap instanceof FeNetwork.Storage, sourcePos);
         if (given > 0 && cap.extractEnergy(given, false) > 0) be.extracted(l, side, FeNetwork.STEP);
+        return given;
     }
 }
