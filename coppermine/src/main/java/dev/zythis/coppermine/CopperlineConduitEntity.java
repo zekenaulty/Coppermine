@@ -432,6 +432,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     }
 
     private void updateWork() {
+        if (level != null && level.isClientSide) return;
         int w = 0;
         for (var d : Direction.values()) {
             if (ConduitSchedule.configure(routes(ConduitDomain.ITEM, d))) w |= 1;
@@ -456,12 +457,16 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
         if ((be.work & 7) == 0) return;
         long t = level.getGameTime() + pos.asLong();
-        if (Math.floorMod(t, 5) != 0) return;
+        // The item intervals are 5, 10 and 20 ticks. Fluid and FE have their own steps.
+        boolean items = (be.work & 1) != 0 && Math.floorMod(t, 5) == 0;
+        boolean fluids = (be.work & 2) != 0 && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0;
+        boolean energy = (be.work & 4) != 0 && Math.floorMod(t, FeNetwork.STEP) == 0;
+        if (!items && !fluids && !energy) return;
         for (var side : Direction.values()) {
             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
-            if ((be.work & 1) != 0 && !be.fitted(side)) be.pull(sl, side, ConduitDomain.ITEM, t);
-            if ((be.work & 2) != 0) be.pull(sl, side, ConduitDomain.FLUID, t);
-            if ((be.work & 4) != 0) be.pull(sl, side, ConduitDomain.ENERGY, t);
+            if (items && !be.fitted(side)) be.pull(sl, side, ConduitDomain.ITEM, t);
+            if (fluids) be.pull(sl, side, ConduitDomain.FLUID, t);
+            if (energy) be.pull(sl, side, ConduitDomain.ENERGY, t);
         }
     }
 

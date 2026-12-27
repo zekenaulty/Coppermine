@@ -49,13 +49,14 @@ public final class ConduitPort {
 
     void writeTurns(CompoundTag tag) {
         if (cursor != 0) tag.putInt("Cursor", cursor);
-        if (channelRank != 0) tag.putByte("ChannelRank", (byte) channelRank);
+        if (channelRank != 0) tag.putInt("ChannelRank", channelRank);
         if (ruleRank != 0) tag.putByte("RuleRank", (byte) ruleRank);
     }
 
     void readTurns(CompoundTag tag) {
         cursor = tag.getInt("Cursor");
-        channelRank = Math.clamp(tag.getByte("ChannelRank"), 0, 15);
+        schedule = null;
+        channelRank = tag.getInt("ChannelRank") & 0xfff;
         ruleRank = Math.clamp(tag.getByte("RuleRank"), 0, 95);
     }
 

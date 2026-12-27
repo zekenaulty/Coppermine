@@ -10,6 +10,9 @@ import net.minecraft.server.level.ServerLevel;
 final class ConduitSchedule {
     private final List<Channel> channels = new ArrayList<>();
     private final ConduitDomain domain;
+    // A fast fallback in one color can otherwise take every turn when its slower sibling isn't due.
+    // Separate the coincident opportunities only where a color actually mixes polling intervals.
+    private List<Channel> tens, twenties;
 
     private ConduitSchedule(ConduitDomain domain) { this.domain = domain; }
 
@@ -76,9 +79,10 @@ final class ConduitSchedule {
         Channel(int id) { this.id = id; }
 
         void add(ConduitPort p) {
-            // A new copy should not jump ahead of an existing competitor after a settings change.
-            if (rules.isEmpty() || p.channelRank > rank || p.ruleRank > 0) cursor = p.cursor;
-            rank = Math.max(rank, p.channelRank);
+            if (rules.isEmpty()) {
+                cursor = p.cursor;
+                rank = p.channelRank;
+            }
             for (var r : rules) {
                 if (r.samePull(p)) {
                     r.port.ruleRank = Math.max(r.port.ruleRank, p.ruleRank);
@@ -89,6 +93,31 @@ final class ConduitSchedule {
             rules.add(new Rule(p));
         }
 
+        /** The previous schedule owns the destination's turns even if a paste recreated its ports. */
+        void restore(Channel previous) {
+            cursor = previous.cursor;
+            rank = previous.rank;
+            for (var rule : rules) {
+                int place = 0;
+                for (int i = 0; i < previous.rules.size(); i++) {
+                    var old = previous.rules.get(i);
+                    if (old.port.target == rule.port.target && old.port.rule == rule.port.rule
+                            || old.samePull(rule.port)) place = i;
+                }
+                rule.port.ruleRank = place;
+            }
+        }
+
+        boolean mixesAt(int interval) {
+            boolean due = false, faster = false;
+            for (var rule : rules) {
+                int t = rule.port.itemInterval();
+                if (t == interval) due = true;
+                if (t < interval) faster = true;
+            }
+            return due && faster;
+        }
+
         int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining) {
             int moved = 0, winner = -1;
             for (int i = 0; i < rules.size(); i++) {
@@ -96,7 +125,7 @@ final class ConduitSchedule {
                 int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0);
                 if (n > 0) {
                     moved = n;
-                    cursor = rule.port.cursor;
+                    if (rule.port.roundRobin) cursor = rule.port.cursor;
                     winner = i;
                 }
             }
@@ -104,8 +133,8 @@ final class ConduitSchedule {
             return moved;
         }
 
-        void remember(int index) {
-            for (int j = 0; j < rules.size(); j++) rules.get(j).remember(index, j, cursor);
+        void remember() {
+            for (int j = 0; j < rules.size(); j++) rules.get(j).remember(rank, j, cursor);
         }
     }
 
@@ -117,26 +146,43 @@ final class ConduitSchedule {
             if (!p.extract) continue;
             if (schedule == null) schedule = new ConduitSchedule(primary.domain);
             int color = primary.domain == ConduitDomain.ENERGY ? 0 : p.extractChannel;
-            schedule.channel(color).add(p);
+            var channel = schedule.find(color);
+            if (channel == null) {
+                channel = new Channel(color);
+                schedule.channels.add(channel);
+            }
+            channel.add(p);
         }
+        var previous = primary.schedule;
         primary.schedule = schedule;
         if (schedule == null) return false;
-        schedule.channels.sort(Comparator.comparingInt(c -> c.rank));
-        for (var channel : schedule.channels)
+        boolean ten = false, twenty = false;
+        for (var channel : schedule.channels) {
+            var old = previous == null ? null : previous.find(channel.id);
+            if (old != null) channel.restore(old);
             channel.rules.sort(Comparator.comparingInt(r -> r.port.ruleRank));
-        schedule.remember();
+            channel.remember();
+            if (primary.domain == ConduitDomain.ITEM) {
+                ten |= channel.mixesAt(10);
+                twenty |= channel.mixesAt(20);
+            }
+        }
+        // Each order has at most 16 entries, so three four-bit ranks suffice per color.
+        schedule.channels.sort(Comparator.comparingInt(c -> c.rank & 15));
+        if (ten) schedule.tens = schedule.order(4);
+        if (twenty) schedule.twenties = schedule.order(8);
         return true;
     }
 
-    private Channel channel(int color) {
+    private Channel find(int color) {
         for (var channel : channels) if (channel.id == color) return channel;
-        var channel = new Channel(color);
-        channels.add(channel);
-        return channel;
+        return null;
     }
 
-    private void remember() {
-        for (int i = 0; i < channels.size(); i++) channels.get(i).remember(i);
+    private List<Channel> order(int shift) {
+        var copy = new ArrayList<>(channels);
+        copy.sort(Comparator.comparingInt(c -> (c.rank >> shift) & 15));
+        return copy;
     }
 
     void pull(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
@@ -146,17 +192,29 @@ final class ConduitSchedule {
             case ENERGY -> ConduitPort.ENERGY_RATES[ConduitPort.ENERGY_RATES.length - 1] * FeNetwork.STEP;
             default -> throw new IllegalStateException("Unsupported extraction domain");
         };
-        int first = -1;
-        for (int i = 0; i < channels.size(); i++) {
-            int moved = channels.get(i).move(level, node, side, time, remaining);
-            if (moved > 0 && first < 0) first = i;
+        int shift = twenties != null && Math.floorMod(time, 20) == 0 ? 8
+                : tens != null && Math.floorMod(time, 10) == 0 ? 4 : 0;
+        var queue = shift == 8 ? twenties : shift == 4 ? tens : channels;
+        boolean delivered = false;
+        // Each original entry runs once. Move every successful color behind those still waiting,
+        // including colors that took a partial turn after a smaller offer.
+        for (int n = queue.size(), index = 0; n > 0; n--) {
+            var channel = queue.get(index);
+            int moved = channel.move(level, node, side, time, remaining);
+            if (moved == 0) {
+                index++;
+                continue;
+            }
             remaining -= moved;
+            delivered = true;
+            if (index < queue.size() - 1) queue.add(queue.remove(index));
         }
-        // Rotate only the first delivery. Advancing past the last partial can starve an intermittent
-        // channel whose due time always coincides with another channel's turn.
-        if (first < 0) return;
-        if (first < channels.size() - 1) channels.add(channels.remove(first));
-        remember();
-        node.setChanged();
+        if (!delivered) return;
+        for (int i = 0; i < queue.size(); i++) {
+            var channel = queue.get(i);
+            channel.rank = (channel.rank & ~(15 << shift)) | i << shift;
+            channel.remember();
+        }
+        if (domain == ConduitDomain.ENERGY) node.setChanged();
     }
 }
