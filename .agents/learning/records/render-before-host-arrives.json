@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "render-before-host-arrives",
+  "scope": "coppermine",
+  "kind": "practice",
+  "recorded_on": "2026-12-27",
+  "status": "accepted",
+  "title": "Open a client menu before its block arrives",
+  "trigger": "McBotty server menu client block entity missing null renderWidget disabled button JEI ghost slots",
+  "guidance": "A disabled button can still draw and dereference the menu host. In an isolated server fixture, send air at the contact to one client before opening a real menu, then restore the block after a frame. Verify the unavailable screen hides host-dependent widgets, slots and ghost targets, survives input, and stays inert after restoration. Close and reopen normally to check the live controls. Keep the server host valid throughout.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/638#issuecomment-8113354020",
+      "revision": "11eae7433eba84ed57e7c87f1b4c1ce567090806",
+      "note": "Immediately opening a just-placed conduit crashed the connected QA client in FaceButton.renderWidget. The server remained live and the paid state survived a clean stop."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/client/ConduitScreen.java#L228-L240",
+      "revision": "852212b99561d9cdd8fb5a426b0a8222acc9ed04"
+    }
+  ],
+  "recheck": "Revisit if menu construction waits for a synchronized host, the client can replace the host safely, or the screen no longer uses vanilla widget rendering.",
+  "tags": [
+    "mcbotty",
+    "conduit",
+    "client",
+    "menu"
+  ]
+}

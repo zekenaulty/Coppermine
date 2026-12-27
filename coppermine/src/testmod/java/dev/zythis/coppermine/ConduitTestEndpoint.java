@@ -43,7 +43,7 @@ public final class ConduitTestEndpoint {
             var endpoint = be.getExistingDataOrNull(DATA);
             if (endpoint == null) return null;
             endpoint.fluidLookups++;
-            return endpoint.fluids;
+            return endpoint.receiver == null ? endpoint.fluids : endpoint.receiver;
         });
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BlockEntityType.ENCHANTING_TABLE, (be, face) -> {
             var endpoint = be.getExistingDataOrNull(DATA);
@@ -63,6 +63,7 @@ public final class ConduitTestEndpoint {
     boolean locked, rejectCommit;
     final ItemStackHandler items;
     final FluidTank[] tanks;
+    FluidTank receiver;
     final CombinedTankWrapper fluids;
     final EnergyStorage energy = new EnergyStorage(500_000) {
         @Override public int extractEnergy(int amount, boolean simulate) {

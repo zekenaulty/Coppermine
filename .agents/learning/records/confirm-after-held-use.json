@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "confirm-after-held-use",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Hold Use across readiness before trusting a second click",
+  "trigger": "McBotty player input repeated use confirmation packing pickup save asynchronous callback",
+  "guidance": "One press can send multiple interactions while a server action is waiting. Hold the real Use key across readiness and count interactions again after readiness is observed. Keep the start, attempt and effect counters. For consequential actions require a distinct confirmation bound to the current attempt. Recheck authority and conditions when it arrives. Test a cancelled prompt against a new request, a consumed prompt against success and a late reply against both. Always release held input in a finally block.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/foldstone-latch-396/pilot.csv",
+      "revision": "79c5cef7",
+      "note": "The pilot accepted a repeated Use as confirmation. At tick 8051 it was ready. At 8056 it had previewed pickup and opened a second attempt."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/foldstone-latch-396/revised.csv",
+      "revision": "79c5cef7",
+      "note": "Attempt 6 moved from 12 observed uses at confirmation to 23 while still held. No preview. On attempt 7 only the current prompt succeeded. The underlying room and save inputs were simulated."
+    }
+  ],
+  "recheck": "Repeat with game or bridge input changes and any new confirmation mechanism. Verify the actual downstream inventory or saved result when the action can move real items.",
+  "tags": [
+    "mcbotty",
+    "input",
+    "repeat",
+    "confirmation",
+    "save",
+    "foldstone"
+  ],
+  "recorded_on": "2026-12-26"
+}

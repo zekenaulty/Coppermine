@@ -1,0 +1,22 @@
+Running test batch 'steam_reserve_hall:0' (6 tests)...
+STEAM_RESERVE_HALL dry_ticks=22 dry_mB=440 rpm=64.0 load_SU=4736.0 capacity_SU=16384.0
+STEAM_RESERVE_HALL dry_ticks=22 dry_mB=440 rpm=64.0 load_SU=4736.0 capacity_SU=16384.0
+STEAM_RESERVE_HALL dry_ticks=22 dry_mB=440 rpm=64.0 load_SU=4736.0 capacity_SU=16384.0
+STEAM_RESERVE_HALL stations=3 load_SU=14208.0 capacity_SU=16384.0 warmup_mB=440
+STEAM_RESERVE_HALL dry_ticks=19 dry_mB=380 rpm=64.0 load_SU=4736.0 capacity_SU=16384.0
+STEAM_RESERVE_HALL overload_SU=19584.0 rpm=0.0 held_travel=768.0 spent_mB=640
+STEAM_RESERVE_HALL paused_ticks=20 travel=2048.0 residue_mB=19 spent_mB=640
+STEAM_RESERVE_HALL lot=1 cold_ticks=97 draw_ticks=75 spent_mB=1500 drawer=32
+STEAM_RESERVE_HALL resumed_ticks=43 spent_mB=1500 drawer=32
+STEAM_RESERVE_HALL release_ticks=2 spent_mB=2040 drawer=256
+STEAM_RESERVE_HALL lot=2 cold_ticks=173 draw_ticks=151 spent_mB=3020 drawer=64
+STEAM_RESERVE_HALL row_tick=151 sealed=160 finite=64 held=3 travel=1984
+STEAM_RESERVE_HALL row_tick=195 sealed=160 finite=160 run_mB=3020 held=0
+STEAM_RESERVE_HALL lot=3 cold_ticks=249 draw_ticks=227 spent_mB=4540 drawer=96
+STEAM_RESERVE_HALL lot=4 cold_ticks=325 draw_ticks=303 spent_mB=6060 drawer=128
+STEAM_RESERVE_HALL lot=5 cold_ticks=401 draw_ticks=379 spent_mB=7580 drawer=160
+STEAM_RESERVE_HALL empty_ticks=400 spent_mB=8000 drawer=160
+STEAM_RESERVE_HALL delayed_start=24 held_travel=4608.0 extra_mB=60 bank_mB=340 cell_J=40250
+Running test batch 'steam_reserve:0' (4 tests)...
+All 10 required tests passed :)
+BUILD SUCCESSFUL in 1m 53s
