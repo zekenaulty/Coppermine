@@ -220,13 +220,24 @@ public final class StationExplorerSupplyGameTests {
         var report = edits.report();
         h.assertTrue(report != null && report.partial() && report.sources().size() == 1
                 && report.sources().getFirst().offset().equals(root.subtract(origin)), "lost earlier supply " + report);
-        edits.open(run.bench.p, menu, request, pos -> !pos.equals(source));
+        // Same coordinates, same model, same hidden path. Only the off-page inventory was replaced.
+        level.setBlockEntity(new BarrelBlockEntity(source, level.getBlockState(source)));
+        var replaced = edits.open(run.bench.p, menu, request, pos -> true);
+        h.assertTrue(replaced.cursor() == page.cursor() && edits.report() != null && edits.report().sources().isEmpty(),
+                "same attempt silently restarted on a different off-page inventory");
+        edits.open(run.bench.p, menu, request, pos -> true);
+        h.assertTrue(edits.report().sources().isEmpty(), "retry revived a retired reading");
+        var again = new Focus(focus.node(), focus.rule(), 2);
+        var restart = new Request(menu.containerId, ++run.serial, menu.front(), Direction.UP, page.cursor(), -1, again);
+        edits.open(run.bench.p, menu, restart, pos -> true);
+        h.assertTrue(edits.report().sources().size() == 1, "fresh inspection missed the new source");
+        edits.open(run.bench.p, menu, restart, pos -> !pos.equals(source));
         h.assertTrue(edits.report() != null && edits.report().sources().isEmpty(), "disclosed an untracked source");
         level.setBlockAndUpdate(source, block.defaultBlockState());
         level.setBlockAndUpdate(source, block.computeArms(level, source, level.getBlockState(source)));
         var fresh = run.read(page.cursor(), -1);
         edits.open(run.bench.p, menu, new Request(menu.containerId, ++run.serial, menu.front(), Direction.UP,
-                fresh.cursor(), -1, new Focus(focus.node(), focus.rule(), 2)), pos -> true);
+                fresh.cursor(), -1, new Focus(focus.node(), focus.rule(), 3)), pos -> true);
         h.assertTrue(edits.report() != null && edits.report().sources().isEmpty(),
                 "counted a pipe-to-pipe link as a machine");
         edits.invalidate();
