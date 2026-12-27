@@ -1,0 +1,106 @@
+{
+  "alpha": false,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 1,
+  "checks": {
+    "dark_intrusion": 0.0447,
+    "grid": 0.98,
+    "magenta": 0.0
+  },
+  "crop": [
+    11,
+    11,
+    330,
+    330
+  ],
+  "frame": 0,
+  "grid": "4x3",
+  "job": "2074e5ead50d854a429871c8a5d65f2d7d3cf8fbf88949cbf1bb6ecc4a6cb594",
+  "kind": "guided",
+  "layout": "frame 0 of minecraft:block/sculk_shrieker_inner_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/sculk_shrieker",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "animated.json",
+  "prompt_sha256": "36df1c31f57b1630b8456759476d617a1d71137f1ee4fd0cbea590f67d402aa6",
+  "resource": "minecraft:block/sculk_shrieker_inner_top@00",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/slate.json",
+      "74ae63240dd73d6d03b8dc88e27246aae9b43db6d9ff929239b7ac1e9009af45"
+    ],
+    [
+      "material",
+      "materials/redstone.json",
+      "2a32cbff77877b3957547ed0dc7c29cf6eb8f5c701435fc885568bb32892712a"
+    ],
+    [
+      "material",
+      "materials/stone.json",
+      "9cc35d0428ad8bf0c2bc84b261fc7c89c9757f4251f243abce25e0fd00e4d516"
+    ],
+    [
+      "family",
+      "families/mechanisms.redstone.json",
+      "3c5cd321feec61eb2db3dfe00bfbbda18566113eefe8ee6f5a7023bc8d837c9c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/sculk_shrieker.json",
+      "4d21644332878cc846550489cd26d9f0072c2340113a66c8e6b054cd8e2f1eff"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/sculk_shrieker.json",
+      "b82c7c153d175cb10b7c306ba8296a18d6b45a6510dfc09ebc148c54f89d97ff"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/sculk_shrieker.json",
+      "d693b0fece7ea62be40b9d304404be76a87d13d224812397320cf1153c115b1e"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/sculk_shrieker.json",
+      "dddcf41432a68f8481cac017ca73bf1dcbfa48db4befd3b15856d11d63323596"
+    ]
+  ],
+  "saved": "2026-12-26T17:41:27",
+  "sha256": "75d320f879eb845a133fce8e7a9292f59e41f223561d68290a8b229ebea418a2",
+  "sheet": "minecraft:block/sculk_shrieker_inner_top frames 1",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/sculk_shrieker_inner_top@00",
+  "texture": "minecraft:block/sculk_shrieker_inner_top",
+  "tint": false,
+  "wrap": false
+}

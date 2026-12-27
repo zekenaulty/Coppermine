@@ -1,0 +1,88 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 11,
+  "checks": {
+    "cover": 1.046,
+    "dark_intrusion": 0.0,
+    "grid": 1.35,
+    "magenta": 0.0
+  },
+  "crop": [
+    693,
+    693,
+    1012,
+    1012
+  ],
+  "frame": 10,
+  "grid": "4x3",
+  "job": "9450bb9a9c735d55ed4a4f9153b09a99743ca54b2937c8cf3e4e233f54e30717",
+  "kind": "silhouette",
+  "layout": "frame 10 of minecraft:block/kelp from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/kelp",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "animated-pilot.json",
+  "prompt_sha256": "caa4665ad588ff65dbc6411c8d7f63f4a1df6444aa65899bcd9b20f937982f29",
+  "resource": "minecraft:block/kelp@10",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ],
+    [
+      "material",
+      "materials/organic.json",
+      "3f65a9e51304f74fc3789e2ec15919faa3f857d4358f4325303ca1fb5de6adf2"
+    ],
+    [
+      "family",
+      "families/flora.plants.json",
+      "c627ca4b7b2aae1f7cb1ba376ae57b44248b860c13ed221521cc6c6b14973d3c"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/kelp.json",
+      "3f7e2cd6db33e23167cb19e7e8d834a3d4e81819fb68b471517a8007765c0577"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/kelp.json",
+      "98d080326df60f86c234b08c84fe44442011cec3ea82c5bc1e9f36521b18c46f"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/kelp.json",
+      "da51eb10ce98832c74e8838fb886c0ef277c7635034a597f3fa4df9a04d4f47a"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/kelp.json",
+      "13ff9c3580b066e680e83dfa5b7e76f744b5af9e4436f6f1b4b0904390c462f7"
+    ]
+  ],
+  "saved": "2026-12-26T17:18:50",
+  "sha256": "f50a5345d3083d6cdb60f778896397b7f7e1434dabb3bea8201d5ba0a590cf20",
+  "sheet": "minecraft:block/kelp frames 1",
+  "size": [
+    319,
+    319
+  ],
+  "sprite": true,
+  "style": "copper-canvas",
+  "target": "minecraft:block/kelp@00",
+  "texture": "minecraft:block/kelp",
+  "tint": false,
+  "wrap": false
+}

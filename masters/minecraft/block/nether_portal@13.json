@@ -1,0 +1,58 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:block/nether_portal@00"
+  ],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 4,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.04,
+    "magenta": 0.0026
+  },
+  "crop": [
+    1034,
+    11,
+    1353,
+    330
+  ],
+  "frame": 13,
+  "grid": "4x3",
+  "job": "75bab1dfd9cded0353f24b945c8bdc23785b7871a92d8b0f0da3c55a2629441e",
+  "kind": "guided",
+  "layout": "frame 13 of minecraft:block/nether_portal from minecraft_1.21.1_client.jar",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "animated-pilot.json",
+  "prompt_sha256": "08cf09b787157a9fcd468c7bd8b262bd14ed11c3c39c4d85be54ec46da1bdf5b",
+  "resource": "minecraft:block/nether_portal@13",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ]
+  ],
+  "saved": "2026-12-26T17:19:50",
+  "sha256": "943b207db27a5e18b094a111759a755e37e189bc34f7b52c6faef3cfe68e522b",
+  "sheet": "minecraft:block/nether_portal frames 2",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/nether_portal@12",
+  "texture": "minecraft:block/nether_portal",
+  "tint": false,
+  "wrap": false
+}

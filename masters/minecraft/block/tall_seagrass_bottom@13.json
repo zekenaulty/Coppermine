@@ -1,0 +1,58 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:block/tall_seagrass_bottom@00"
+  ],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 4,
+  "checks": {
+    "dark_intrusion": 0.0007,
+    "grid": 1.54,
+    "magenta": 0.0
+  },
+  "crop": [
+    1034,
+    11,
+    1353,
+    330
+  ],
+  "frame": 13,
+  "grid": "4x3",
+  "job": "691ad93af419ca1b1c0afdfee1213df2ebd2dd6a4911e3d71feb85bb2297113a",
+  "kind": "guided",
+  "layout": "frame 13 of minecraft:block/tall_seagrass_bottom from minecraft_1.21.1_client.jar",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "animated.json",
+  "prompt_sha256": "5105e8a5ea2e6732d3d790f815b6b590f669d2ceeaaba64892f4bcef58d201f1",
+  "resource": "minecraft:block/tall_seagrass_bottom@13",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ]
+  ],
+  "saved": "2026-12-26T17:49:03",
+  "sha256": "ae8b68f6742c3d8e1e147beae612b8ed450cf87d9bc49a5d622b0f8eda2b758b",
+  "sheet": "minecraft:block/tall_seagrass_bottom frames 2",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/tall_seagrass_bottom@12",
+  "texture": "minecraft:block/tall_seagrass_bottom",
+  "tint": false,
+  "wrap": false
+}

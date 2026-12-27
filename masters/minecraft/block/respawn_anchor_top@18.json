@@ -1,0 +1,98 @@
+{
+  "alpha": true,
+  "anchors": [
+    "minecraft:block/respawn_anchor_top@00"
+  ],
+  "calibrate": 0.6,
+  "canvas": "1536x1024",
+  "cell": 9,
+  "checks": {
+    "dark_intrusion": 0.007,
+    "grid": 1.53,
+    "magenta": 0.011
+  },
+  "crop": [
+    11,
+    693,
+    330,
+    1012
+  ],
+  "frame": 18,
+  "grid": "4x3",
+  "job": "1d0d3f55d573cb0867df971fa7d6232ffb4bc46c1b22348a5b111da27c48ff43",
+  "kind": "guided",
+  "layout": "frame 18 of minecraft:block/respawn_anchor_top from minecraft_1.21.1_client.jar",
+  "object": "minecraft:block/respawn_anchor",
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "animated.json",
+  "prompt_sha256": "e5d1d56df7077d097b99bc205e720466d5b6994d2d3edd9e1254dbf6fd64769c",
+  "resource": "minecraft:block/respawn_anchor_top@18",
+  "returned": [
+    1536,
+    1024
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#frames",
+      "a5c9e8e79e05cf9b44a45d6b3569dbb421233bcbd187a32e940085ec502ef4ac"
+    ],
+    [
+      "material",
+      "materials/crystal.json",
+      "830df3c362afe37f2fc0fb71c7b6f6d723b1dedb456305ee41b9aeb46ba4e59d"
+    ],
+    [
+      "material",
+      "materials/andesite_alloy.json",
+      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
+    ],
+    [
+      "material",
+      "materials/iron.json",
+      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
+    ],
+    [
+      "family",
+      "families/architecture.metal.json",
+      "706fdc5c9446522813eee648cc041f72419913c43f43328c42678e30b4ef7c02"
+    ],
+    [
+      "object",
+      "descriptions/minecraft/block/respawn_anchor.json",
+      "665cc1b9fe380c0c437faa5b6d32751f91ed365bbded590af5e4809c1fd77dc2"
+    ],
+    [
+      "face",
+      "descriptions/minecraft/block/respawn_anchor.json",
+      "8ce29eb84c1c9fe3c169950dba40cc38cbd5e67d8afb420e930444010ecc785a"
+    ],
+    [
+      "preserve",
+      "descriptions/minecraft/block/respawn_anchor.json",
+      "adfebb4336dd2122275e4f3e151cad97867d0dc2e4fd421be19f36c57daeb8ec"
+    ],
+    [
+      "avoid",
+      "descriptions/minecraft/block/respawn_anchor.json",
+      "78ae97b0ba1c181d0be15e62683485cdbcffaf47dc9cffe539cf1602e7effb28"
+    ]
+  ],
+  "saved": "2026-12-26T17:55:20",
+  "sha256": "40742bd25e2b879c9f07dc3f383418003b93cc4c9520e80c1ae0a00762fb5bd5",
+  "sheet": "minecraft:block/respawn_anchor_top frames 2",
+  "size": [
+    319,
+    319
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:block/respawn_anchor_top@12",
+  "texture": "minecraft:block/respawn_anchor_top",
+  "tint": false,
+  "wrap": false
+}
