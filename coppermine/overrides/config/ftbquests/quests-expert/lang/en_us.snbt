@@ -1190,7 +1190,7 @@
     "By hand over flowing water, one roll spends four blocks of the feed. The Quarry Refinery on Full line and the Advanced Refinery on Gravel crush roll the gravel recipe once per cobblestone charge."
   ],
   "task.6E3578C9B836C85A.title": "Craft an Iron Mesh",
-  "quest.5B252C593E313DDC.title": "Two threads, one grain",
+  "quest.5B252C593E313DDC.title": "Two threads, one Foldstone Grain",
   "quest.5B252C593E313DDC.quest_subtitle": "A fitting for the Work Belt",
   "quest.5B252C593E313DDC.quest_desc": [
     "{\"text\": \"\", \"extra\": [{\"text\": \"Do: \", \"color\": \"aqua\", \"bold\": true}, {\"text\": \"Catch a Foldstone Grain by hand-sifting.\"}]}",
@@ -1199,6 +1199,7 @@
     "",
     "",
     "Combine one Foldstone Grain, one andesite and one iron nugget anywhere in your 2×2 crafting grid to make a Stabilized Foldstone Fitting.",
+    "Curious about the threads? In Survival, empty both hands and look at a Copper Barrel. Crouch and use it. Keep looking at the barrel, open chat and click Step inside within 15 seconds. Walk to either light to return. The visit is optional and costs nothing.",
     "Short of parts? Crouch and rinse four cobblestone in flowing water for another grain, the andesite and the iron nugget. Set aside a ninth handful if you also need eight for the Millstone.",
     "At a placed Project Table, put the Work Belt and fitting in Equipment. Take the belt to install its permanent socket. Fit a spare Project Table next.",
     "Each player can make this find by hand. Use a mesh on flowing water with four matching cobblestone, sand or gravel in your offhand. A gift or a teammate’s discovery leaves your own find to you. If your belt and inventory are full, Ada keeps the copper until you make room."
