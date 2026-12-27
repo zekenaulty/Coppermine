@@ -27,8 +27,9 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
     static final int MAX_XP = 16;
     private static final int BASE_JOULES = 12_000_000;
     private static final int STEPS_PER_SECOND = 20 / SolarThermalNetwork.STEP_TICKS;
-    public enum Status { DISABLED, PAUSED, EMPTY, BLOCKED, READY, HEATING, UNLINKED }
+    public enum Status { DISABLED, PAUSED, EMPTY, BLOCKED, READY, HEATING, UNLINKED, JACKET }
 
+    final ReactorJacket jacket = new ReactorJacket(this);
     private boolean enabled, restoring;
     private int remaining, xp, cycle, lastWatts;
 
@@ -125,7 +126,7 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
     int fuelJoules() { return BASE_JOULES + mastery() * 600_000; }
     int ratedWatts() {
         int drive = rack.getStackInSlot(CORE).getItem() instanceof CogCoreItem cog ? cog.driveCredits() : 0;
-        return 48_000 + Math.min(8, drive) * 6_000 + mastery() * 2_000;
+        return 48_000 + jacket.watts() + Math.min(8, drive) * 6_000 + mastery() * 2_000;
     }
     int signal() { return lastWatts == 0 ? 0 : 15; }
 
@@ -147,6 +148,7 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
 
     Status status() {
         if (!enabled) return Status.DISABLED;
+        if (jacket.held()) return Status.JACKET;
         if (paused()) return missingStopLink(signals.endpoint(Role.PAUSE)) ? Status.UNLINKED : Status.PAUSED;
         if (remaining == 0 && !canOpen()) return rack.getStackInSlot(FUEL).isEmpty() ? Status.EMPTY : Status.BLOCKED;
         return lastWatts > 0 ? Status.HEATING : Status.READY;
@@ -154,6 +156,7 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
 
     int offerWatts() {
         if (!enabled || !(level instanceof ServerLevel server) || isRemoved()) return 0;
+        if (!jacket.available(server)) return 0;
         // Another thermal endpoint may quote this reactor before its own ticker, even on the first tick after load.
         int endpoint = signals.endpoint(Role.PAUSE);
         if (endpoint != StationSignals.UNBOUND) channels.sample(server, StationChannels.face(endpoint));
@@ -187,12 +190,14 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
         publish(watts);
     }
 
-    private void publish(int watts) {
+    void publish(int watts) {
         lastWatts = watts;
         BlockState state = getBlockState();
-        if (level != null && state.getValue(BlockStateProperties.LIT) != (watts > 0)) {
-            level.setBlock(worldPosition, state.setValue(BlockStateProperties.LIT, watts > 0), Block.UPDATE_CLIENTS);
-            level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
+        boolean signalChanged = state.getValue(BlockStateProperties.LIT) != (watts > 0);
+        if (level != null && (signalChanged || state.getValue(CompactReactorBlock.JACKET) != jacket.mask())) {
+            level.setBlock(worldPosition, state.setValue(BlockStateProperties.LIT, watts > 0)
+                    .setValue(CompactReactorBlock.JACKET, jacket.mask()), Block.UPDATE_CLIENTS);
+            if (signalChanged) level.updateNeighbourForOutputSignal(worldPosition, state.getBlock());
         }
     }
 
@@ -231,11 +236,13 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
         super.saveAdditional(tag, registries);
         tag.merge(payload(registries));
         tag.putBoolean("Enabled", enabled);
+        jacket.save(tag);
     }
     @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         restore(tag, registries);
         enabled = tag.getBoolean("Enabled");
+        jacket.load(tag);
     }
     @Override protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);

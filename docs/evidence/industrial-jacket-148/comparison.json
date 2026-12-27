@@ -1,0 +1,74 @@
+[
+  {
+    "controllers": 1,
+    "receivers": 4,
+    "tier": "kindled",
+    "intervals": 1,
+    "paid": 18000,
+    "cartridges": 1,
+    "delivered_watts": 36000
+  },
+  {
+    "controllers": 1,
+    "receivers": 4,
+    "tier": "kindled",
+    "intervals": 9,
+    "paid": 162000,
+    "cartridges": 1,
+    "delivered_watts": 36000
+  },
+  {
+    "controllers": 2,
+    "receivers": 4,
+    "tier": "seething",
+    "intervals": 1,
+    "paid": 48000,
+    "cartridges": 2,
+    "delivered_watts": 96000
+  },
+  {
+    "controllers": 2,
+    "receivers": 4,
+    "tier": "seething",
+    "intervals": 9,
+    "paid": 432000,
+    "cartridges": 2,
+    "delivered_watts": 96000
+  },
+  {
+    "controllers": 4,
+    "receivers": 4,
+    "tier": "seething",
+    "intervals": 1,
+    "paid": 48000,
+    "cartridges": 2,
+    "delivered_watts": 96000
+  },
+  {
+    "controllers": 4,
+    "receivers": 4,
+    "tier": "seething",
+    "intervals": 9,
+    "paid": 432000,
+    "cartridges": 2,
+    "delivered_watts": 96000
+  },
+  {
+    "controllers": 4,
+    "receivers": 8,
+    "tier": "seething",
+    "intervals": 1,
+    "paid": 96000,
+    "cartridges": 4,
+    "delivered_watts": 192000
+  },
+  {
+    "controllers": 4,
+    "receivers": 8,
+    "tier": "seething",
+    "intervals": 9,
+    "paid": 864000,
+    "cartridges": 4,
+    "delivered_watts": 192000
+  }
+]

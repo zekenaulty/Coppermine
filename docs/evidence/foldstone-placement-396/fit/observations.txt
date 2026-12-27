@@ -1,0 +1,27 @@
+01-front {'distance': 2.9823047514235483, 'location': {'x': 40.5, 'y': -58.14425193460718, 'z': 41.0}, 'type': 'block', 'id': 'coppermine:industrial_foundry', 'x': 40, 'y': -59, 'z': 40, 'face': 'south'}
+wheel ['Gamerule sendCommandFeedback is now set to: true', '40, -59, 38 has the following block data: 8.0f']
+stock Counter({'minecraft:iron_block': 4, 'coppermine:bed_mold': 1, 'minecraft:water_bucket': 1})
+02-input {'distance': 0.71212952384454, 'location': {'x': 38.0, 'y': -58.32019890861772, 'z': 40.5}, 'type': 'block', 'id': 'coppermine:foundry_support', 'x': 38, 'y': -59, 'z': 40, 'face': 'west'}
+charge ['Gamerule sendCommandFeedback is now set to: true', '40, -59, 40 has the following block data: {Water: 1000, Travel: 0.0f, Heat: 0, Phase: "IDLE", Iron: 4, Mold: {count: 1, id: "coppermine:bed_mold"}}']
+stock Counter({'minecraft:bucket': 1})
+03-pour {'distance': 2.9823047514235483, 'location': {'x': 40.5, 'y': -58.14425193460718, 'z': 41.0}, 'type': 'block', 'id': 'coppermine:industrial_foundry', 'x': 40, 'y': -59, 'z': 40, 'face': 'south'}
+buttonsNow [('Form', False), ('Pour', True), ('Release', True), ('', True)]
+pour-widget 0 True
+charge ['Gamerule sendCommandFeedback is now set to: true', '40, -59, 40 has the following block data: {Water: 1000, Travel: 0.0f, Casting: {count: 1, id: "coppermine:one_piece_bedplate"}, Heat: 16, Phase: "MELT", Iron: 0, Mold: {count: 1, id: "coppermine:bed_mold"}}']
+stock Counter({'minecraft:bucket': 1})
+charge ['Gamerule sendCommandFeedback is now set to: true', '40, -59, 40 has the following block data: {Water: 0, Travel: 0.0f, Casting: {count: 1, id: "coppermine:one_piece_bedplate"}, Heat: 0, Phase: "IDLE", Iron: 0, Mold: {count: 1, id: "coppermine:bed_mold"}}']
+stock Counter({'minecraft:bucket': 1})
+05-support {'distance': 0.71212952384454, 'location': {'x': 43.0, 'y': -58.32019890861772, 'z': 40.5}, 'type': 'block', 'id': 'coppermine:foundry_support', 'x': 42, 'y': -59, 'z': 40, 'face': 'east'}
+charge ['Gamerule sendCommandFeedback is now set to: true', '40, -59, 40 has the following block data: {Water: 0, Travel: 0.0f, Heat: 0, Phase: "IDLE", Iron: 0, Mold: {count: 1, id: "coppermine:bed_mold"}}']
+stock Counter({'coppermine:one_piece_bedplate': 1, 'minecraft:bucket': 1})
+walking right from (40.5, -59.0, 42.5)
+walked right to (43.69999998807907, -59.0, 42.5)
+walking forward from (43.69999998807907, -59.0, 42.5)
+walked forward to (43.69999998807907, -59.0, 36.30000001192093)
+walking left from (43.69999998807907, -59.0, 36.30000001192093)
+walked left to (37.30000001192093, -59.0, 36.30000001192093)
+walking back from (37.30000001192093, -59.0, 36.30000001192093)
+walked back to (37.30000001192093, -59.0, 42.69999998807907)
+walking back from (40.5, -59.0, 42.5)
+walked back to (40.5, -59.0, 45.69999998807907)
+kept Counter({'coppermine:one_piece_bedplate': 1, 'minecraft:bucket': 1})
