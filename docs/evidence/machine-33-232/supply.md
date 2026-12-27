@@ -17,6 +17,40 @@ python3 tools/mcbotty/scenarios/explorer_supply.py \
 
 Check both rendered panels manually. The script verifies inventories, settings, the source cursor and timing. It cannot read the pixels. **Done** must show 100 ticks on both clients. The windows can overlap. Never add readings from the two clients. A result that ran out of stock or room before the windows finished is inconclusive.
 
+## Paired check after the scheduler repair
+
+[Scheduler on main](https://github.com/zekenaulty/Coppermine/commit/6cf8ca51dfc1997b884862c5669496659f9ceffc) · [Two-client replay](https://github.com/zekenaulty/Coppermine/issues/232#issuecomment-8113147952) · [Samples and frame intervals](integrated/samples.json)
+
+The same setup with `--check-shared` used the combined local revision `4ad2965e07a0480766cd3c499259e77d3553b36c`, play JAR SHA-256 `c97b6451b490e6b1b7489008f8e3c28de909763fdc1a84201f6b53afd406624c`. It includes the navigation fix. The later changes to closing an observation and replacing an earlier machine are separate checks.
+
+1. The [mismatch](integrated/mismatch-2.png) produced five no-route checks. Both players saw zero deliveries. Five offers of the same 12 copper accounted for 60 offered. The staged change left everything in place at tick 13929. The read-only peer saw yellow after one Apply. By 14197 the receiver had the 12 copper.
+2. After adding 26 stacks, two pulls had already completed at the first sample. From ticks 14231 to 14472 north went from 1,536 to 768 copper and south from 140 to 908. All 12 scheduled pulls moved 64 each. Both [pressure readings](integrated/limit-3.png) started between 14234 and 14325. They overlap and each reported five full pulls, 320/320 here and zero elsewhere.
+3. At 16373 south held all 1,676 copper and north retained the five iron. We appended one duplicate pull. The [first rule](integrated/primary-2.png) reported filtering. The [duplicate](integrated/deferred-3.png) had five turns deferred, no allowance and no offers. Both viewers saw the same distinction. The two samples at 16394 and 17092 matched. The fixed-order port settings, including cursor state, stayed unchanged from the first sample. No test ingots appeared in player inventories, the station or nearby drops.
+
+One client reconnected after a login timeout. Both first readings expired while rendering. We confirmed the untouched baseline and reopened Supply. After capturing the pressure summaries the detailed Counts view expired. We rechecked the earlier samples and resumed at drain. We did not repeat Apply, restocking or the duplicate setup. These readings use server game ticks. The server warned about lag during startup and the replay.
+
+## Replacing a source outside the visible page
+
+[Second ledger and capture intervals](integrated/readings.json) · [Review and regression](https://github.com/zekenaulty/Coppermine/pull/680#issuecomment-8113324262)
+
+A second fresh world used the same scheduler with the observation fixes, local revision `1a9dfb15f74abfea245db9be79aaa8d7d5fd39bc`, play JAR SHA-256 `b637eebe9e49d89b829bc544bdda7f20f88d418d0fa003e497ffa4b480e6088e`. The second client reconnected during login. Both viewers remained on the first page after the first **Follow** click during slow rendering. We checked the unchanged setup and repeated just the navigation before continuing the script. We used one Apply, one restock and one duplicate.
+
+This time the first sample after restocking at 16492 showed 1,600 copper north and 76 south. At 16771 it was 704 north and 972 south. Fourteen scheduled pulls moved 896 items. Both [Counts panels](integrated/limit-counts-2.png) showed 345 offered and 320 delivered in 100 ticks. Each pull also offered the same five iron and the receiver filtered them out. At 17169 the inventories matched the first drain. The [duplicate](integrated/copy-3.png) again showed no allowance and five deferrals.
+
+To check a source outside the current page, keep both players in Survival at the same receiver. Add an empty barrel near the station and a third extraction rule on the first conduit. A raw data edit alone left the north arm disconnected in our test. The temporary block above the conduit triggers a neighbour update.
+
+```mcfunction
+setblock 41 -59 39 minecraft:barrel keep
+data modify block 41 -59 40 Ports.item.north set value {Extract:1b,ExtractChannel:7b,RoundRobin:0b}
+setblock 41 -58 40 minecraft:stone keep
+setblock 41 -58 40 minecraft:air
+execute if block 41 -59 40 coppermine:copperline_conduit[north_link=extract]
+```
+
+Use **Start** and **Follow** to revisit the same receiver. Both players saw three sources. At tick 20238 we replaced the empty earlier barrel using `setblock 41 -59 39 minecraft:chest`. Both returned to settings with the old counters [cleared](integrated/retired-2.png). A new click on **Supply** brought back [three sources](integrated/reopened-3.png). Both tried **Again**, then one used **Settings** and **Back** while the other used **Back** directly. Both returned to the station. The two barrels, terminal settings and new exit configuration were unchanged through 21306.
+
+The GameTest for a replacement keeps even the same barrel model. That failed before the fix. The tests also check that a delayed close cannot cancel a new reading. The live test checks navigation and the displayed result. It cannot establish the precise server tick when the close packet arrived.
+
 ## Shared extraction schedule
 
 [Server samples and frame intervals](shared/samples.json) · [Schedule](https://github.com/zekenaulty/Coppermine/commit/d35e37fdc7f46440b240934cda317a6fee7f860b) · [Fixed-order check](https://github.com/zekenaulty/Coppermine/commit/35d6aa3b8b7c393a3df486e3f80c8ca49101ffed)
