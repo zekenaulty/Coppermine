@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" T ", "PCP", "S S"],
+  "key": {
+    "T": {"item": "create:electron_tube"},
+    "P": {"item": "create:fluid_pipe"},
+    "C": {"item": "create:brass_casing"},
+    "S": {"item": "create:sturdy_sheet"}
+  },
+  "result": {"id": "coppermine:reactor_header"}
+}

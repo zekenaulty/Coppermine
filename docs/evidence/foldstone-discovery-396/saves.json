@@ -1,0 +1,116 @@
+[
+  {
+    "run": "normal",
+    "world_time": 3478,
+    "chunk_last_update": 2779,
+    "completed_quest": "5B252C593E313DDC",
+    "player_inventory_matches_level": true,
+    "inventory": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4,
+      "minecraft:cobblestone": 8
+    },
+    "barrel": [
+      {
+        "count": 23,
+        "Slot": 0,
+        "id": "minecraft:gravel"
+      }
+    ]
+  },
+  {
+    "run": "easy",
+    "world_time": 3581,
+    "chunk_last_update": 2782,
+    "completed_quest": "5B252C593E313DDC",
+    "player_inventory_matches_level": true,
+    "inventory": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4,
+      "minecraft:cobblestone": 8
+    },
+    "barrel": [
+      {
+        "count": 23,
+        "Slot": 0,
+        "id": "minecraft:gravel"
+      }
+    ]
+  },
+  {
+    "run": "expert",
+    "world_time": 1963,
+    "chunk_last_update": 1406,
+    "completed_quest": "5B252C593E313DDC",
+    "player_inventory_matches_level": true,
+    "inventory": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4,
+      "minecraft:cobblestone": 8
+    },
+    "barrel": [
+      {
+        "count": 23,
+        "Slot": 0,
+        "id": "minecraft:gravel"
+      }
+    ]
+  },
+  {
+    "run": "extreme",
+    "world_time": 2569,
+    "chunk_last_update": 1971,
+    "completed_quest": "5B252C593E313DDC",
+    "player_inventory_matches_level": true,
+    "inventory": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 8,
+      "minecraft:cobblestone": 8
+    },
+    "barrel": [
+      {
+        "count": 23,
+        "Slot": 0,
+        "id": "minecraft:gravel"
+      }
+    ]
+  },
+  {
+    "run": "replay",
+    "world_time": 2766,
+    "chunk_last_update": 2547,
+    "completed_quest": "5B252C593E313DDC",
+    "player_inventory_matches_level": true,
+    "inventory": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4
+    },
+    "barrel": [
+      {
+        "count": 23,
+        "Slot": 0,
+        "id": "minecraft:gravel"
+      },
+      {
+        "count": 8,
+        "Slot": 1,
+        "id": "minecraft:cobblestone"
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "ftb-hidden-card-search",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Search hidden quests by the item name on both sides of the reveal",
+  "trigger": "FTB Quests Ctrl+F search hidden quest McBotty item name open_book Foldstone",
+  "guidance": "Try the word a player sees on the item. On FTB Quests 2101.1.39 a completed, visible card mentioning Foldstone in its description was missing from Ctrl+F results until its title included Foldstone. Check for an empty list before discovery and click the earned result afterwards. Opening a card by ID skips this failure. For the virtual input bridge, copy the query from unsent chat and paste it into the FTB search field. Inspect the typed query and result in the capture.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/foldstone-discovery-396",
+      "note": "Normal matched Two threads but missed Foldstone at d26db8d9. With the new title at 49ac0223 the same Foldstone query found the card after the rinse."
+    },
+    {
+      "kind": "source_review",
+      "reference": "tools/mcbotty/scenarios/foldstone_discovery.py"
+    }
+  ],
+  "recheck": "Recheck the matching fields, keyboard shortcuts, virtual clipboard and pointer positions after changing FTB Quests, FTB Library, language, GUI scale or the bridge.",
+  "tags": ["ftbquests", "search", "visibility", "mcbotty", "foldstone"],
+  "recorded_on": "2026-12-26"
+}

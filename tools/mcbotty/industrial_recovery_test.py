@@ -1,14 +1,29 @@
-"""Checks for the stopped-world side of the dedicated industrial recovery probe."""
+"""Checks for the dedicated industrial recovery probe."""
 from collections import Counter
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scenarios"))
 from industrial_recovery import RAW, TOTAL, check_disk, check_reopen, line, saved_stock
+from belt_reach import slot_at
 
 
 class RecoveryTest(unittest.TestCase):
+    def test_refinery_drawer_on_compact_and_full_screens(self):
+        session = Mock()
+        session.screen.return_value = dict(slots=[dict(menu_index=10, x=8, y=90)])
+        button = {"class": "dev.zythis.coppermine.client.Button", "visible": True, "height": 12}
+        session.widgets.return_value = [dict(button, label="Inventory", width=56, x=114, y=145)]
+        self.assertEqual(slot_at(session, 10), (123, 98))
+        session.widgets.return_value = [dict(button, label="Reserves", width=45, y=10),
+                                        dict(button, label="Workbench", width=62, x=39)]
+        self.assertEqual(slot_at(session, 10), (123, 126))
+        session.widgets.return_value = []
+        with self.assertRaisesRegex(RuntimeError, "tabs"):
+            slot_at(session, 10)
+
     def test_only_quantities_and_physical_items_count(self):
         raw = {"id": RAW, "count": 1}
         tag = {"TableDrawerGroups": [{"Type": raw, "Quantity": 8}],
@@ -22,7 +37,7 @@ class RecoveryTest(unittest.TestCase):
                 saved_stock(malformed)
 
     def test_full_bags_must_drop_then_recover_once(self):
-        players = [dict(filler=2304, bag={}, other={}) for _ in range(2)]
+        players = [dict(name=name, filler=2304, bag={}, other={}) for name in ("a", "b")]
         row = dict(players=players, units=TOTAL, drops={RAW: 128})
         check_disk(row, "carried", True, {})
         with self.assertRaises(RuntimeError):
@@ -38,6 +53,10 @@ class RecoveryTest(unittest.TestCase):
             check_disk(row, "return_1", True, live)
         live["players"]["b"]["bag"] = {}
         check_disk(row, "return_1", True, live)
+        players[0]["bag"], players[1]["bag"] = players[1]["bag"], players[0]["bag"]
+        with self.assertRaises(RuntimeError):
+            check_disk(row, "return_2", True, live)
+        players[0]["bag"], players[1]["bag"] = players[1]["bag"], players[0]["bag"]
         players[0]["other"] = {RAW: 64}
         with self.assertRaises(RuntimeError):
             check_disk(row, "return_2", True, live)

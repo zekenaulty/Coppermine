@@ -274,10 +274,13 @@ class Authoring(unittest.TestCase):
                     self.assertEqual([t["advancement"] for t in node["tasks"]], [fact])
                     self.assertEqual(next(p["requires"] for p in pages if p["id"] == key), [fact])
                     if name == "foldstone_grain":
+                        self.assertIn("Foldstone Grain", lang[f"quest.{ident}.title"])
                         text = json.dumps(lang[f"quest.{ident}.quest_desc"])
                         self.assertIn("Four copper nuggets", text)
                         self.assertIn("Stabilized Foldstone Fitting", text)
                         self.assertIn("Crouch and rinse four cobblestone", text)
+                        for clue in ("both hands", "Copper Barrel", "open chat", "Step inside", "either light"):
+                            self.assertIn(clue, text)
             first = quests.stable_id("quest/quarryworks.fiber_mesh")
             hint = json.dumps(lang[f"quest.{first}.quest_desc"])
             self.assertIn("four cobblestone", hint)

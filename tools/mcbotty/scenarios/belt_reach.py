@@ -78,6 +78,12 @@ def press(session, label, width=None):
 def origin(session):
     """The menu's top left corner, from the tabs above it and the task rail left of it (GUI scale 2 layout)."""
     tab = named(session, "Reserves")
+    if tab is None:
+        # Compact Workbench omits the upper tabs. Inventory stays at (+7, +145).
+        inventory = named(session, "Inventory", 56)
+        if inventory is None:
+            raise RuntimeError("cannot locate the Workbench tabs")
+        return inventory["x"] - 7, inventory["y"] - 145
     rail = next(w for w in session.widgets() if mcbotty.label_of(w) == "Workbench" and w["width"] == 62)
     return rail["x"] + 68, tab["y"] + 18
 

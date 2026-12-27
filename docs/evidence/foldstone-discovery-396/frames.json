@@ -1,0 +1,212 @@
+[
+  {
+    "file": "base-06-found.webp",
+    "action": "9f96f5b4b104",
+    "game_time_before": 3309,
+    "game_time_after": 3326,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "base-07-original.webp",
+    "action": "ae00c55ca95b",
+    "game_time_before": 3989,
+    "game_time_after": 4019,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "base-12-chat.webp",
+    "action": "7a443fba3e49",
+    "game_time_before": 5388,
+    "game_time_after": 5406,
+    "screen": {
+      "class": "net.minecraft.client.gui.screens.ChatScreen",
+      "height": 360,
+      "present": true,
+      "title": "Chat screen",
+      "width": 640
+    }
+  },
+  {
+    "file": "base-14-gallery.webp",
+    "action": "597d9d74015a",
+    "game_time_before": 5831,
+    "game_time_after": 5835,
+    "screen": {
+      "present": false
+    }
+  },
+  {
+    "file": "normal-01-hidden.webp",
+    "action": "7a0b8375eb8a",
+    "game_time_before": 1189,
+    "game_time_after": 1209,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "normal-02-sift.webp",
+    "action": "454788c97f6d",
+    "game_time_before": 1399,
+    "game_time_after": 1427,
+    "screen": {
+      "present": false
+    }
+  },
+  {
+    "file": "normal-03-result.webp",
+    "action": "cef80ca80fac",
+    "game_time_before": 1929,
+    "game_time_after": 1959,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "normal-04-card.webp",
+    "action": "b2703d2e1a76",
+    "game_time_before": 2153,
+    "game_time_after": 2189,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "",
+      "width": 640
+    }
+  },
+  {
+    "file": "normal-06-invitation.webp",
+    "action": "35544b81d4ad",
+    "game_time_before": 2719,
+    "game_time_after": 2749,
+    "screen": {
+      "class": "net.minecraft.client.gui.screens.ChatScreen",
+      "height": 360,
+      "present": true,
+      "title": "Chat screen",
+      "width": 640
+    }
+  },
+  {
+    "file": "normal-07-inside.webp",
+    "action": "e37f7338e818",
+    "game_time_before": 3035,
+    "game_time_after": 3048,
+    "screen": {
+      "present": false
+    }
+  },
+  {
+    "file": "normal-08-return.webp",
+    "action": "5affbc13260d",
+    "game_time_before": 3289,
+    "game_time_after": 3329,
+    "screen": {
+      "present": false
+    }
+  },
+  {
+    "file": "easy-03-result.webp",
+    "action": "aa26d6e5232f",
+    "game_time_before": 1805,
+    "game_time_after": 1855,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "expert-03-result.webp",
+    "action": "8b959a92074b",
+    "game_time_before": 1041,
+    "game_time_after": 1061,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "extreme-02-sift.webp",
+    "action": "94acb008dc7c",
+    "game_time_before": 1191,
+    "game_time_after": 1195,
+    "screen": {
+      "present": false
+    }
+  },
+  {
+    "file": "extreme-03-result.webp",
+    "action": "5b6975078507",
+    "game_time_before": 1393,
+    "game_time_after": 1423,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "replay-again-03-result.webp",
+    "action": "b400fe490a6f",
+    "game_time_before": 2202,
+    "game_time_after": 2215,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "replay-again-07-inside.webp",
+    "action": "98496a683bff",
+    "game_time_before": 2614,
+    "game_time_after": 2616,
+    "screen": {
+      "present": false
+    }
+  },
+  {
+    "file": "replay-deposit.webp",
+    "action": "721ff740b349",
+    "game_time_before": 2401,
+    "game_time_after": 2406,
+    "screen": {
+      "class": "dev.zythis.coppermine.client.TieredStorageScreen",
+      "height": 360,
+      "present": true,
+      "title": "Copper Barrel",
+      "width": 640
+    }
+  }
+]
