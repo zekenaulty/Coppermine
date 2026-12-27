@@ -1,0 +1,25 @@
+profile,readback,tick,rpm,collector,paid,repeat,travel_of_4800,drawer_batches,copper_sheets,drawer_contents
+normal,commissioned,12004,64,0,0,0,,1,14,14 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+normal,first,12146,64,32,0,0,,0,0,
+normal,two-fresh-bills,12156,64,32,0,0,,2,28,28 create:copper_sheet | 16 create:andesite_alloy | 8 minecraft:redstone | 8 create:shaft | 8 create:fluid_pipe
+normal,paid-again,12193,64,32,32,1,1280,1,14,14 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+normal,stopped,12226,64,32,32,0,3392,1,14,14 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+normal,end,12382,64,64,0,0,,1,14,14 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+easy,commissioned,19869,64,0,0,0,,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+easy,first,19989,64,32,0,0,,0,0,
+easy,two-fresh-bills,19994,64,32,0,0,,2,12,12 create:copper_sheet | 16 create:andesite_alloy | 8 minecraft:redstone | 8 create:shaft | 8 create:fluid_pipe
+easy,paid-again,20028,64,32,32,1,1344,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+easy,stopped,20056,64,32,32,0,3136,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+easy,end,20187,64,64,0,0,,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe
+expert,commissioned,26486,64,0,0,0,,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:pressure_frame | 4 coppermine:ceramic_seal
+expert,first,26636,64,32,0,0,,0,0,
+expert,two-fresh-bills,26644,64,32,0,0,,2,12,12 create:copper_sheet | 16 create:andesite_alloy | 8 minecraft:redstone | 8 create:shaft | 8 create:fluid_pipe | 8 coppermine:pressure_frame | 8 coppermine:ceramic_seal
+expert,paid-again,26682,64,32,32,1,1280,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:pressure_frame | 4 coppermine:ceramic_seal
+expert,stopped,26717,64,32,32,0,3520,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:pressure_frame | 4 coppermine:ceramic_seal
+expert,end,26860,64,64,0,0,,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:pressure_frame | 4 coppermine:ceramic_seal
+extreme,commissioned,32625,64,0,0,0,,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:frame_bank | 4 coppermine:thermal_regulator
+extreme,first,32746,64,32,0,0,,0,0,
+extreme,two-fresh-bills,32756,64,32,0,0,,2,12,12 create:copper_sheet | 16 create:andesite_alloy | 8 minecraft:redstone | 8 create:shaft | 8 create:fluid_pipe | 8 coppermine:frame_bank | 8 coppermine:thermal_regulator
+extreme,paid-again,32784,64,32,32,1,1280,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:frame_bank | 4 coppermine:thermal_regulator
+extreme,stopped,32815,64,32,32,0,3264,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:frame_bank | 4 coppermine:thermal_regulator
+extreme,end,32935,64,64,0,0,,1,6,6 create:copper_sheet | 8 create:andesite_alloy | 4 minecraft:redstone | 4 create:shaft | 4 create:fluid_pipe | 4 coppermine:frame_bank | 4 coppermine:thermal_regulator

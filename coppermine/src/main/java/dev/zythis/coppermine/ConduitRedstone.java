@@ -102,6 +102,15 @@ public final class ConduitRedstone {
         return true;
     }
 
+    /** Observe without refreshing or emitting. An idle network with no possible inputs reads zero
+     * even between scheduled pulls. A potentially driven network needs a current sample. */
+    static int sampledLevel(ServerLevel level, BlockPos pos, int channel) {
+        if (!channelLoaded(level, pos)) return -1;
+        var net = net(level, pos);
+        if (net.stamp == level.getGameTime()) return net.levels[channel & 15];
+        return !net.ports && net.stations.isEmpty() ? 0 : -1;
+    }
+
     /** A channel's level on the network of the conduit at {@code pos}. */
     public static int level(ServerLevel l, BlockPos pos, int channel) {
         var net = net(l, pos);
