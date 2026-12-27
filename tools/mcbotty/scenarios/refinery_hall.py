@@ -6,11 +6,12 @@ python3 tools/mcbotty/scenarios/refinery_hall.py --game-dir runs/qa-client-NAME 
 Join a fresh loopback flat server, seed 673, Normal industry, as the only player.
 Use a matching McBotty client, GUI scale 2 at 1280x720, free hotbar and bag space,
 and no recipe stock. Leave other RCON readers idle. The site is x165–171, y99–101,
-z144–163. Keep the world and hall.jsonl on failure. Retry in a new world and folder.
+z144–163. Keep hall.jsonl on failure. Retry on a fresh platform with --height 108
+and a new evidence folder, after checking the player inventory and cursor.
 
 Conduits fill drawers. Survival clicks move that stock to the grid and pay Craft all
-before shaft engagement. Frozen snapshots and native tick steps measure supply and
-paid production separately, excluding the operator. The last shared feed stays in
+before shaft engagement. Tick steps measure feed while paused. Live server ticks measure
+shaft work, excluding hand staging and initial connection. The last shared feed stays in
 the four drawers. Rates cover a single staged batch.
 """
 import argparse
@@ -35,17 +36,12 @@ from industrial_wheels import _stacks, _tick  # noqa: E402
 from project_find_memory import close  # noqa: E402
 
 LANES = (160, 155, 150, 145)  # Equal pulse phase for all Speed 7 extractors.
-DRIVE, COUPLING = "168 100 162", "168 100 161"
 RPM = 64
 SHEET, ALLOY = "create:copper_sheet", "create:andesite_alloy"
 RESULT = "coppermine:copperline_conduit"
 CELLS = {0: SHEET, 1: ALLOY, 2: SHEET, 9: "minecraft:redstone", 10: "create:shaft",
          11: "create:fluid_pipe", 18: SHEET, 19: ALLOY, 20: SHEET}
 BILL = Counter({item: n * 4 for item, n in Counter(CELLS.values()).items()})
-
-
-def plant(z):
-    return f"168 100 {z}"
 
 
 def drawer(text):
@@ -68,7 +64,11 @@ def outputs(text, key):
 
 
 class Hall:
-    def __init__(self, session, server, log):
+    def plant(self, z):
+        return f"168 {self.y} {z}"
+
+    def __init__(self, session, server, log, height):
+        self.y = height
         self.s, self.server, self.log = session, server, log
 
     def note(self, event, **row):
@@ -103,7 +103,7 @@ class Hall:
 
     def install(self, z):
         # Never edit a turning block. Preserve Create's own installed block data.
-        pos = plant(z)
+        pos = self.plant(z)
         put(self.cmd, pos, PLANT + "[facing=north]")
         bare = read(self.cmd, pos)
         require('CopperlineRefiner: {Overflow: "EXCESS"}' in bare and "Network:" not in bare,
@@ -114,20 +114,20 @@ class Hall:
         require("Modified block" in self.cmd(f"data merge block {pos} {tag}"), "cannot fit crafters")
         fitted = read(self.cmd, pos)
         require(number(fitted, "Crafters") == 9 and "mechanical_crafting_module" in fitted, "missing grid")
-        put(self.cmd, f"166 100 {z}", "minecraft:barrel")
-        put(self.cmd, f"167 100 {z}", RESULT)
+        put(self.cmd, f"166 {self.y} {z}", "minecraft:barrel")
+        put(self.cmd, f"167 {self.y} {z}", RESULT)
         limits = ",".join(f'{{Slot:{i}b,id:"{item}",count:{n}}}' for i, (item, n) in enumerate(BILL.items()))
         ports = ('{item:{west:{Extract:1b,Insert:0b,Speed:7b},east:{Insert:1b,Extract:0b,'
                  'InsertFilter:{Limit:1b,Items:[' + limits + ']}}}}')
-        require("Modified block" in self.cmd(f"data modify block 167 100 {z} Ports set value {ports}"),
+        require("Modified block" in self.cmd(f"data modify block 167 {self.y} {z} Ports set value {ports}"),
                 "cannot configure feed")
 
     def feed(self, lanes, shared=False):
-        sources = [f"166 100 {z}" for z in lanes]
+        sources = [f"166 {self.y} {z}" for z in lanes]
         expected = Counter({item: n * len(lanes) for item, n in BILL.items()})
         with self.frozen():
             for z, source in zip(lanes, sources):
-                require(read(self.cmd, source, "Items") == "[]" and not drawer(read(self.cmd, plant(z))),
+                require(read(self.cmd, source, "Items") == "[]" and not drawer(read(self.cmd, self.plant(z))),
                         "refusing to overwrite supplies")
             # Same starting phase for every trial. Extraction pulses every five ticks.
             offset = -_tick(self.cmd) % 5
@@ -140,7 +140,7 @@ class Hall:
             start = now = _tick(self.cmd)
             while True:
                 barrels = [Counter(_stacks(read(self.cmd, p, "Items"), BILL)) for p in sources]
-                drawers = [drawer(read(self.cmd, plant(z))) for z in lanes]
+                drawers = [drawer(read(self.cmd, self.plant(z))) for z in lanes]
                 self.note("supply", tick=now, barrels=barrels, drawers=drawers)
                 require(sum(barrels + drawers, Counter()) == expected, "unbalanced feed")
                 if not any(barrels):
@@ -155,7 +155,7 @@ class Hall:
         s = self.s
         start = _tick(self.cmd)
         close(s)
-        self.cmd(f"tp {s.name} 168.5 101 {z+.5} 0 90")
+        self.cmd(f"tp {s.name} 168.5 {self.y+1} {z+.5} 0 90")
         time.sleep(.6)
         use(s)
         s.wait_for("workbench", lambda st: (st.get("screen") or {}).get("class", "").endswith("ProjectTableScreen"), 15)
@@ -190,7 +190,7 @@ class Hall:
         require(grid == {i: (item, 4) for i, item in CELLS.items()}, f"wrong mechanical grid {grid}")
         s.frame(f"{label}-{z}-grid")
         require(press(s, "Craft all"), "Craft all unavailable")
-        paid = read(self.cmd, plant(z))
+        paid = read(self.cmd, self.plant(z))
         require(not drawer(paid) and number(paid, "CraftRuns") == 4 and number(paid, "CraftWork") == 4032
                 and outputs(paid, "CraftProducts") == 32, "wrong payment or shaft turned early")
         self.note("staging", z=z, start=start, end=_tick(self.cmd))
@@ -199,41 +199,48 @@ class Hall:
         for z in lanes:
             self.stage(z, f"compact-{len(lanes)}")
         with self.frozen():
-            initial = [read(self.cmd, plant(z)) for z in lanes]
+            initial = [read(self.cmd, self.plant(z)) for z in lanes]
             before = [outputs(block, "CraftOut") for block in initial]
-            put(self.cmd, COUPLING, SHAFT)
-            start = _tick(self.cmd)
-            first, done = {}, {}
-            jump = 1
-            while len(done) < len(lanes):
-                now = self.step(jump)
-                blocks = [read(self.cmd, plant(z)) for z in lanes]
-                work = [number(block, "CraftWork", 0) for block in blocks]
-                self.note("shaft", tick=now, work=work)
-                require(now - start < 100, "shaft stalled")
-                for z, left in zip(lanes, work):
-                    if left < 4032:
-                        first.setdefault(z, now)
-                    if not left:
-                        done.setdefault(z, now)
-                # Observe every start and finish. Step over the middle of the paid work.
-                jump = max(1, min(first.values()) + 60 - now) if len(first) == len(lanes) else 1
+            put(self.cmd, self.plant(161), SHAFT)
+            # Create 6.0.10 reports zero effective speed while the game is frozen,
+            # even during /tick step. Use those ticks only to settle the connection.
+            self.step(8)
             stress = len(lanes) * RPM * (58 + 9 * 2)
-            drive = read(self.cmd, DRIVE)
+            drive = read(self.cmd, self.plant(162))
             require(number(drive, "MillGeneratedRpm") == RPM, "mill stopped")
-            for i, block in enumerate(blocks):
+            for z in lanes:
+                block = read(self.cmd, self.plant(z))
                 require(abs(number(block, "Speed")) == RPM and number(block, "Stress") == stress
                         and number(block, "Capacity") >= stress and number(block, "Id") == number(drive, "Id"),
                         "unexpected drive")
-                require(number(block, "GridCrafts") == number(initial[i], "GridCrafts", 0) + 4
-                        and outputs(block, "CraftOut") == before[i] + 32 and not outputs(block, "CraftProducts"),
-                        "incorrect output")
-            durations = [done[z] - first[z] + 1 for z in lanes]
-            self.note("production", lanes=len(lanes), start=start, first_work=first, finished=done,
-                      coupled_ticks=now-start, active_ticks=durations, stress_su=stress,
-                      output=32*len(lanes), rpm=RPM)
-            require(all(t * RPM == 4032 for t in durations), "unexpected active duration")
-            put(self.cmd, COUPLING, "air", SHAFT)
+                require(number(block, "CraftWork") == 4032, "work spent before unfreeze")
+            start = _tick(self.cmd)
+
+        # Bracket each observation with game time. Bound the last delivery across all lanes.
+        prior, pending, first_done = start, start, None
+        while True:
+            blocks = [read(self.cmd, self.plant(z)) for z in lanes]
+            now = _tick(self.cmd)
+            work = [number(block, "CraftWork", 0) for block in blocks]
+            self.note("shaft", before=prior, after=now, work=work)
+            require(now-start < 140, "shaft stalled")
+            for left in work:
+                elapsed = (4032-left)/RPM
+                require(elapsed.is_integer() and elapsed <= now-start+1, "unexpected work rate")
+            if not all(work) and first_done is None:
+                first_done = now
+            if not any(work):
+                break
+            pending = prior
+            prior = now
+        for i, block in enumerate(blocks):
+            require(number(block, "GridCrafts") == number(initial[i], "GridCrafts", 0) + 4
+                    and outputs(block, "CraftOut") == before[i] + 32 and not outputs(block, "CraftProducts"),
+                    "incorrect output")
+        self.note("production", lanes=len(lanes), start=start, first_seen=first_done,
+                  completion_bounds=[pending-start, now-start], stress_su=stress,
+                  output=32*len(lanes), rpm=RPM)
+        put(self.cmd, self.plant(161), "air", SHAFT)
         self.s.frame(f"compact-{len(lanes)}-result", settle=4)
         close(self.s)
 
@@ -255,9 +262,9 @@ class Hall:
         self.cmd(f"gamemode survival {s.name}")
         self.cmd(f"tp {s.name} 168.5 -59 160.5")
         time.sleep(2)
-        require("filled 140" in self.cmd("fill 165 99 144 171 99 163 stone keep"), "need empty QA platform")
-        self.cmd(f"tp {s.name} 170.5 100 160.5 90 25")
-        put(self.cmd, DRIVE, MILL + "[axis=z]{MillOutputRpm:64}")
+        require("filled 140" in self.cmd(f"fill 165 {self.y-1} 144 171 {self.y-1} 163 stone keep"), "need empty QA platform")
+        self.cmd(f"tp {s.name} 170.5 {self.y} 160.5 90 25")
+        put(self.cmd, self.plant(162), MILL + "[axis=z]{MillOutputRpm:64}")
         self.install(LANES[0])
         self.feed(LANES[:1])
         self.production(LANES[:1])
@@ -265,11 +272,11 @@ class Hall:
             self.install(z)
         gaps = [z for z in range(min(LANES)+1, max(LANES)) if z not in LANES]
         for z in gaps:
-            put(self.cmd, plant(z), SHAFT)
+            put(self.cmd, self.plant(z), SHAFT)
         self.feed(LANES)
         self.production(LANES)
         for z in gaps:
-            put(self.cmd, f"167 100 {z}", RESULT)
+            put(self.cmd, f"167 {self.y} {z}", RESULT)
         self.feed(LANES, shared=True)
         self.note("complete", compact_output=160, stocked_drawers=4)
 
@@ -280,6 +287,7 @@ def main():
     parser.add_argument("--server", "--server-dir", type=Path, required=True)
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--player")
+    parser.add_argument("--height", type=int, choices=range(100, 181, 8), default=100)
     args = parser.parse_args()
     for path, prefix in ((args.game_dir, "qa-client-"), (args.server, "qa-server-")):
         require(path.name.startswith(prefix) and (path / coppermine_client.MARKER).is_file(),
@@ -294,7 +302,7 @@ def main():
     server = rcon.Rcon.for_server(args.server)
     try:
         with (args.evidence / "hall.jsonl").open("x", encoding="utf-8") as log:
-            Hall(session, server, log).run()
+            Hall(session, server, log, args.height).run()
     finally:
         server.close()
 

@@ -7,7 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 
-/** The paid lot travels with the original plant, including when packed or carried in a belt. */
+/** The paid lot travels with the original block. A permanent equipment socket has no draw rail. */
 final class RefineryHallJob {
     static final int TURN = 20 * 60;
     static final int LENGTH = TURN * 4;
