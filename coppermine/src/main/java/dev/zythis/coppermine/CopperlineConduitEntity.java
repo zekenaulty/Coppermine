@@ -409,6 +409,23 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     private long portRevision;
     long portRevision() { return portRevision; }
 
+    private ConduitHardware hardware = ConduitHardware.EMPTY;
+    ConduitHardware hardware() { return hardware; }
+
+    void hardwareChanged(ConduitHardware next) {
+        hardware = next;
+        portRevision++;
+        // Do not wake neighbors in the middle of a payment or rebuild the live scheduling order.
+        if (level instanceof ServerLevel server) server.blockEntityChanged(worldPosition);
+    }
+
+    void releaseHardware(ServerLevel server) {
+        var paid = hardware;
+        hardware = ConduitHardware.EMPTY;
+        portRevision++;
+        paid.drop(server, worldPosition);
+    }
+
     @Override public void setBlockState(BlockState state) {
         // Removing and replacing a plain endpoint (e.g. a Spring) disconnects and reconnects the arm.
         if (getBlockState() != state) portRevision++;
@@ -725,6 +742,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
             if (!faces.isEmpty()) all.put(domain.getSerializedName(), faces);
         }
         tag.put("Ports", all);
+        if (!packet) hardware.write(tag);
         if (!fittings.isEmpty()) {
             var arms = new CompoundTag();
             fittings.forEach((face, fitting) -> arms.put(face.getName(), fitting.save(packet)));
@@ -758,6 +776,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean packet) {
         portRevision++;
+        if (!packet) hardware = ConduitHardware.read(tag);
         int previousMask = shaftMask;
         shaftMask = tag.getInt("ShaftEnds") & 63;
         awaitingShaft = tag.getBoolean("AwaitingShaft");

@@ -39,6 +39,7 @@ public final class ConduitTurnProcessor extends StructureProcessor {
     /** The conduit's saved data with every face-keyed entry moved to the face it now looks along. */
     static CompoundTag turn(CompoundTag tag, Mirror mirror, Rotation rotation) {
         var out = tag.copy();
+        ConduitHardware.turn(out, mirror, rotation);
         if (tag.contains("ShaftEnds")) {
             // Never carry a source position or a stress-network identifier into a template copy.
             for (var key : new String[]{"Source", "Network", "Speed", "Sequence"}) out.remove(key);

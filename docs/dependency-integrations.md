@@ -21,6 +21,8 @@ The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` aft
 
 ### Deltas reconciled since `35e413dd`
 
+- [Extraction hardware](conduits.md#extraction-hardware) (#638) depends on Create 6.0.10 rejecting ordinary conduits in `BlockMovementChecks.isMovementAllowed`. The remote variant can move. Keep it ineligible for new hardware and preserve that movement. Repeat the bare and fitted movement, safe schematic and break controls when updating Create. Full entity data follows a real relocation. Settings copies and safe schematics must exclude payment.
+
 - The [Industrial Foundry](industrial-foundry.md) (#613) takes rear shaft speed from Create 6.0.10, including zero speed during overstress. Its load follows the configured Mechanical Press impact. Preserve the `create:non_movable` tags on the controller and supports. On Create or FTB upgrades, repeat the Foundry shaft, packing, cold chunk and claim transfer GameTests. Check the owner's permissions at the frame even after a dimension change. The controller saves the batch in its own block entity and uses the existing cargo component when packed.
 
 - [World fittings](conduits.md#sending-a-packet-into-the-world) (#239) use the pinned FTB Chunks claim team and acquisition time, FTB Teams readiness and the existing silent edit policy in `IntegrationContent.mightModify`. Recheck claim changes and unloaded edges in `ConduitWorldGameTests` after FTB upgrades. Verify the NeoForge item join veto, the saved vanilla `Thrower` UUID and pickup delay, and Create's `CreateData.Processing.Time` against the fan and stream fixtures after game or Create upgrades. The item origin tag is advisory after vanilla merges. Intake destinations independently exclude nozzle staging barrels.

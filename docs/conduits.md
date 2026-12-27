@@ -132,6 +132,12 @@ Each color gets a turn. For example, if two colors can both send full stacks, ea
 
 Existing setups with several fast rules on one arm may now move less stock. Keep the rules for filtering and sorting. Before adding another connection, check for stock above the reserve, a matching color and room at the destination. Extra rules, copied settings and longer pipe runs cannot raise the arm's limit.
 
+### Extraction hardware
+
+The #638 recovery tests use ordinary conduits and plain Mill Gear Stages. This is a server-side trial. The controls and higher rates are not enabled by this change. A stage belongs to one physical arm and transport. Item and fluid colors each have their own positions, numbered 0–15. FE has one uncolored position. Editing a label, changing a route or disconnecting the machine leaves the investment on the original arm. A stage with no usable rule is dormant. Copying settings leaves both installations alone.
+
+Existing worlds start with no stages. A full block entity save records them separately from the rules. Replacing or mining a conduit releases the parts once as loose items under normal block drop rules. Changing its appearance, inspecting loot or unloading the chunk does not refund anything. Remote Conduits can travel on Create contraptions and are ineligible for installation. A station that manages a conduit never owns its parts.
+
 ### Filters
 
 Each face has two filters: one on what it inserts and one on what it extracts. The **Insert filter / Extract filter** control switches between them. Each filter has nine sample slots.
