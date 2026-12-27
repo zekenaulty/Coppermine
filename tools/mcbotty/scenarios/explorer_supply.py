@@ -24,7 +24,7 @@ import coppermine_client as mc  # noqa: E402
 import mcbotty  # noqa: E402
 import rcon  # noqa: E402
 import ui  # noqa: E402
-from explorer_edit import after_delivery, click, frame, require, stacks  # noqa: E402
+from explorer_edit import click, frame, require, stacks, verify_fixture, verify_settings  # noqa: E402
 
 SUPPLY, RECEIVER, PIPE = "40 -59 35", "40 -59 37", "40 -59 36"
 CONDUIT = "coppermine:copperline_conduit"
@@ -112,7 +112,7 @@ def sample(cmd, out, label):
         require(reply.startswith(prefix), f"Unexpected {pos} {tag} read")
         return reply[len(prefix):]
 
-    # Reject torn reads. Both barrels and the batch cursor must belong to one quiet interval.
+    # Reject torn reads. Read both barrels and all settings between scheduled pulls.
     deadline = time.monotonic() + 45
     while time.monotonic() < deadline:
         start = tick(cmd)
@@ -130,14 +130,10 @@ def sample(cmd, out, label):
 
 
 def verify(before, row, deliveries, extra=0):
-    ports = before["ports"]
-    rule = before["rule"]
-    if deliveries:
-        rule = rule.replace("InsertChannel: 3b", "InsertChannel: 4b")
-        for _ in range(deliveries):
-            ports = after_delivery(ports)
-    require((row["ports"], row["exit"], row["rule"]) == (ports, before["exit"], rule),
-            f"Unexpected channel, cursor or settings at {row['stage']}")
+    verify_settings(before, row, changed=deliveries > 0)
+    if not deliveries:
+        require(row["supply"] == before["supply"] and row["receiver"] == before["receiver"],
+                "Barrel contents changed before Apply")
     moved = 12 + (deliveries - 1) * 64 if deliveries else 0
     supply = stacks(row["supply"])
     receiver = stacks(row["receiver"])
@@ -212,9 +208,7 @@ def check(cmd, writer, peer, out):
 
     setup(cmd, writer, peer)
     before = sample(cmd, out, "baseline")
-    require(before["receiver"] == "[]" and before["rule"].count("InsertChannel: 3b") == 1
-            and "Rule: 3" in before["rule"] and "ExtractChannel: 4b" in before["ports"], "Wrong fixture")
-    verify(before, before, 0)
+    verify_fixture(before)
     outside(cmd, writer, peer)
     both(enter)
     try:

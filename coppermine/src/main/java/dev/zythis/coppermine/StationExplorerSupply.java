@@ -30,12 +30,12 @@ public final class StationExplorerSupply {
 
     /** Only aggregates for the named sources. Never send a stack, absolute address or competing destination. */
     public record Row(BlockPos offset, Direction arm, Direction target, int number, int channel, int pulses,
-                      int signalBlocked, int unavailable, int empty, int excluded, int noRoute, int limit,
+                      int signalBlocked, int deferred, int unavailable, int empty, int excluded, int noRoute, int limit,
                       int offered, int attempted, int accepted, int elsewhere, int fullPulses, int receiverExcluded, int refused) {
         static Row of(BlockPos origin, ConduitObservation.Flow flow) {
             var e = flow.source();
             return new Row(e.conduit().subtract(origin), e.arm(), e.target(), e.rule(), e.channel(),
-                    flow.pulses(), flow.signalBlocked(), flow.unavailable(), flow.empty(), flow.excluded(),
+                    flow.pulses(), flow.signalBlocked(), flow.deferred(), flow.unavailable(), flow.empty(), flow.excluded(),
                     flow.noRoute(), flow.limit(), flow.offered(), flow.attempted(), flow.accepted(), flow.elsewhere(),
                     flow.fullPulses(), flow.receiverExcluded(), flow.refused());
         }
@@ -45,7 +45,7 @@ public final class StationExplorerSupply {
             b.writeEnum(arm);
             b.writeEnum(target);
             b.writeByte(number).writeByte(channel);
-            b.writeInt(pulses).writeInt(signalBlocked).writeInt(unavailable).writeInt(empty).writeInt(excluded)
+            b.writeInt(pulses).writeInt(signalBlocked).writeInt(deferred).writeInt(unavailable).writeInt(empty).writeInt(excluded)
                     .writeInt(noRoute).writeInt(limit).writeInt(offered).writeInt(attempted).writeInt(accepted)
                     .writeInt(elsewhere).writeInt(fullPulses).writeInt(receiverExcluded).writeInt(refused);
         }
@@ -54,13 +54,13 @@ public final class StationExplorerSupply {
             return new Row(new BlockPos(b.readByte(), b.readByte(), b.readByte()), b.readEnum(Direction.class),
                     b.readEnum(Direction.class), b.readByte(), b.readByte(), b.readInt(), b.readInt(), b.readInt(),
                     b.readInt(), b.readInt(), b.readInt(), b.readInt(), b.readInt(), b.readInt(), b.readInt(),
-                    b.readInt(), b.readInt(), b.readInt(), b.readInt());
+                    b.readInt(), b.readInt(), b.readInt(), b.readInt(), b.readInt());
         }
     }
 
     public enum Status { AVAILABLE, BUSY, INACTIVE }
 
-    /** At most 16 × 63 bytes plus header, separate from the scene packet. */
+    /** At most 16 × 67 bytes plus header, separate from the scene packet. */
     public record Report(int menuId, long cursor, Focus focus, int ticks, boolean complete, boolean partial,
                          Status status, List<Row> sources) implements CustomPacketPayload {
         public Report {

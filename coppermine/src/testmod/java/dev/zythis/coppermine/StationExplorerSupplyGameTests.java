@@ -105,6 +105,16 @@ public final class StationExplorerSupplyGameTests {
     private static void measure(GameTestHelper h, boolean matched) {
         var rig = new Rig(h, matched ? 4 : 3, true);
         if (!matched) rig.bench.p.getAbilities().mayBuild = false;
+        else {
+            // An equivalent extraction rule keeps its own address but earns no second pull.
+            var pipe = (CopperlineConduitEntity)h.getLevel().getBlockEntity(rig.pipe);
+            var copy = pipe.rule(ConduitDomain.ITEM, IN, Direction.EAST, 3);
+            copy.extract = true;
+            copy.extractChannel = 4;
+            copy.control = ConduitPort.Control.ALWAYS;
+            copy.speed = 1;
+            pipe.portsChanged();
+        }
         // Start two ticks after a scheduled pull. Neither opening nor final read can move uncounted stock.
         long phase = h.getLevel().getGameTime() + rig.pipe.asLong();
         h.runAfterDelay(2 + Math.floorMod(-phase, 20), () -> {
@@ -122,15 +132,23 @@ public final class StationExplorerSupplyGameTests {
             }
             h.runAfterDelay(101, () -> {
                 var report = rig.watch(page, focus);
-                h.assertTrue(report.complete() && report.ticks() == 100 && report.sources().size() == 1,
+                h.assertTrue(report.complete() && report.ticks() == 100 && report.sources().size() == (matched ? 2 : 1),
                         "wrong observation window or included the sink's own extraction " + report);
                 var row = report.sources().getFirst();
                 int moved = matched ? 20 : 0;
                 h.assertTrue(row.offset().equals(BlockPos.ZERO.east()) && row.arm() == IN && row.target() == Direction.EAST
-                        && row.number() == 2 && row.channel() == 4 && row.pulses() == 5 && row.limit() == 20
+                        && row.number() == 2 && row.channel() == 4 && row.pulses() == 5
+                        && row.deferred() == 0 && row.limit() == 20
                         && row.offered() == 20 && row.attempted() == moved && row.accepted() == moved && row.elsewhere() == 0
                         && row.fullPulses() == (matched ? 5 : 0) && row.noRoute() == (matched ? 0 : 5)
                         && row.refused() == 0 && row.receiverExcluded() == 0, "wrong source or delivery diagnosis " + row);
+                if (matched) {
+                    var copy = report.sources().getLast();
+                    h.assertTrue(copy.number() == 3 && copy.pulses() == 5 && copy.deferred() == 5
+                            && copy.limit() == 0 && copy.fullPulses() == 0 && copy.accepted() == 0
+                            && copy.offered() == 0 && copy.empty() == 0 && copy.noRoute() == 0,
+                            "a deferred copy was counted as a delivery, stock probe or failed route " + copy);
+                }
                 h.assertTrue(rig.stock.countItem(Items.COPPER_INGOT) == 28 - moved
                         && rig.sink.countItem(Items.COPPER_INGOT) == moved, "report disagreed with barrel inventories");
                 var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());

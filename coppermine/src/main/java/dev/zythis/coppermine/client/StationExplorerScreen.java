@@ -189,7 +189,9 @@ final class StationExplorerScreen extends Screen {
             sent = Math.max(sent, ticks - 10);
         }
         if (ticks - lastUpdate > 60 && !scene.nodes().isEmpty()) {
-            stopWatching();
+            // The pending read can still carry a renewed page cursor. Discard the counters
+            // and require a fresh Supply click, but let the matching scene reply through.
+            watch = null;
             // Expire the display and proposal even when a late reply arrives on this tick.
             // The opaque page cursor can still ask the server to recheck the entire path.
             if (draft != null || notice == null || ticks >= noticeUntil) notice("expired");
@@ -234,7 +236,7 @@ final class StationExplorerScreen extends Screen {
         }
         // The report is a separate payload. It can arrive after its scene and between polls.
         if (watch != null && !watch.update(menu.explorer.receivedSupply(), menu.containerId, cursor, ticks)) {
-            stopWatching();
+            watch = null;
             notice("watch_lost");
         }
         // Lag can bunch two reads inside the scan cooldown. Keep the serial for late replies.

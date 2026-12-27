@@ -110,6 +110,7 @@ final class StationExplorerSupplyPanel {
         if (r.receiverExcluded() > 0) return "receiver_filter";
         if (r.refused() > 0) return "refused";
         if (full) return "shared_limit";
+        if (r.deferred() > 0) return "deferred";
         if (r.signalBlocked() > 0) return "signal";
         if (r.excluded() > 0) return "source_filter";
         if (r.unavailable() > 0) return "unavailable";
@@ -168,21 +169,22 @@ final class StationExplorerSupplyPanel {
         }
 
         void counters(Row row) {
-            int step = (height - 17) / 14;
+            int step = (height - 17) / 15;
             amount("pulls", row.pulses(), 6);
             amount("blocked", row.signalBlocked(), 6 + step);
-            amount("handler", row.unavailable(), 6 + 2 * step);
-            amount("no_input", row.empty(), 6 + 3 * step);
-            amount("filter", row.excluded(), 6 + 4 * step);
-            amount("no_route", row.noRoute(), 6 + 5 * step);
-            line(text("item_counts"), 6 + 6 * step, StationUi.WARNING);
-            amount("offered", row.offered(), 6 + 7 * step);
-            amount("tried", row.attempted(), 6 + 8 * step);
-            amount("here", row.accepted(), 6 + 9 * step);
-            amount("others", row.elsewhere(), 6 + 10 * step);
-            line(text("offers"), 6 + 11 * step, StationUi.WARNING);
-            amount("filter", row.receiverExcluded(), 6 + 12 * step);
-            amount("declined", row.refused(), 6 + 13 * step);
+            amount("skipped", row.deferred(), 6 + 2 * step);
+            amount("handler", row.unavailable(), 6 + 3 * step);
+            amount("no_input", row.empty(), 6 + 4 * step);
+            amount("filter", row.excluded(), 6 + 5 * step);
+            amount("no_route", row.noRoute(), 6 + 6 * step);
+            line(text("item_counts"), 6 + 7 * step, StationUi.WARNING);
+            amount("offered", row.offered(), 6 + 8 * step);
+            amount("tried", row.attempted(), 6 + 9 * step);
+            amount("here", row.accepted(), 6 + 10 * step);
+            amount("others", row.elsewhere(), 6 + 11 * step);
+            line(text("offers"), 6 + 12 * step, StationUi.WARNING);
+            amount("filter", row.receiverExcluded(), 6 + 13 * step);
+            amount("declined", row.refused(), 6 + 14 * step);
         }
     }
 }
