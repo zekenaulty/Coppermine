@@ -227,6 +227,23 @@ Lessons from the tile lab's torch and lantern studies (`D:\maze-quest\MazeQuestT
 
 `pack OUT --size N` writes a resource pack folder at N pixels per block. Textures keep their proportion to the game's own, so a 32-pixel atlas is twice an ordinary face. Repeating textures are shrunk with wrap-around, so they stay seamless at every size. Sizes up to 128 get light sharpening.
 
+### Rebuilding from GitHub
+
+GitHub is the reference for a build, never a local ZIP. A build is named by:
+- a commit or tag on the pack branch, such as `copper-canvas-test-27`;
+- the asset snapshot holding its masters: the `assets/copper-canvas` branches (#584), whose `manifest/snapshot-000N.json` lists every master with its SHA-256.
+
+To rebuild, check out the commit, point `COPPER_CANVAS` at a library holding that snapshot's masters, and run `pack`:
+
+```powershell
+$env:COPPER_CANVAS = "path\to\library"
+py -3 scripts/copper_canvas.py pack OUT --size 64 --name "Test 27" --zip Copper-and-Canvas-64x-Test-27.zip
+```
+
+The rebuilt ZIP's own hash will differ from anyone else's, because each entry carries the time its file was written. That doesn't matter: the same commit and masters give the same textures. To check two builds, compare their contents with `compare BEFORE AFTER`, not their ZIP hashes.
+
+Build every edition from a committed state, with no painting running against the library at the same time. A size started mid-paint picks up whatever masters exist at that moment. The Test 27 editions were built that way, so they don't match each other.
+
 ## Costs
 
 Every paid request writes a receipt and a ledger row in the private library. `python scripts/copper_canvas.py ledger` totals them. Costs are reported to the owner privately, never on GitHub.
