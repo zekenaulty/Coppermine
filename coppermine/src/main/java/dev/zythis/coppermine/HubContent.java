@@ -335,12 +335,23 @@ public final class HubContent {
         if(!safeHome(level,h.pos())){
             player.displayClientMessage(Component.translatable("message.coppermine.home_gate.blocked"),false);return false;
         }
-        reg.visit(reg.get(owner(player),wanted)!=null?owner(player):player.getUUID(),wanted);
-        EndJourney.setHomeRespawn(player,wanted.dimension,h.pos());
+        var team=owner(player);
+        var selected=reg.get(team,wanted)!=null?team:player.getUUID();
         float yaw=NearbyVillageLookup.startAt(level,h.pos().below())!=null ? 180f : 0f;
-        if(player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,yaw,0f,HOME_ARRIVAL))==null)return false;
+        if(!land(player,level,h,yaw,reg,selected))return false;
         var where=Component.translatable("dimension.coppermine."+wanted.dimension.location().getPath());
         player.displayClientMessage(Component.translatable(founded?"message.coppermine.home_gate.founded":"message.coppermine.home_gate.arrived",where),false);
+        return true;
+    }
+    static boolean land(ServerPlayer player,ServerLevel level,Homestead home,float yaw,Registry registry,UUID selected){
+        // NeoForge can veto the transition. Only select a return address after a successful trip.
+        var trip=new DimensionTransition(level,Vec3.atBottomCenterOf(home.pos()),Vec3.ZERO,yaw,0f,HOME_ARRIVAL);
+        if(player.changeDimension(trip)==null){
+            player.displayClientMessage(Component.translatable("message.coppermine.home_gate.travel.cancelled"),false);
+            return false;
+        }
+        registry.visit(selected,home.home());
+        EndJourney.setHomeRespawn(player,home.home().dimension,home.pos());
         return true;
     }
     static boolean safeHome(ServerLevel level,BlockPos pos){

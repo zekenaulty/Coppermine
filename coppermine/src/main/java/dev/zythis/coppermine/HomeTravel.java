@@ -1,6 +1,7 @@
 package dev.zythis.coppermine;
 
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -30,6 +31,8 @@ final class HomeTravel {
     private static final TicketType<UUID> ARRIVAL = TicketType.create("coppermine_home_arrival",
         UUID::compareTo, RandomTeleport.TIMEOUT + 20);
     private static final Map<MinecraftServer, Map<UUID, Trip>> pending = new HashMap<>();
+    // Gate packets can be followed by a cancellation before the deferred task gets to run.
+    private static final Map<ServerPlayer, GateUse> clicks = new IdentityHashMap<>();
 
     enum State { WAIT, READY, CANCELLED, FAILED }
 
@@ -44,6 +47,8 @@ final class HomeTravel {
         }
 
         @Override public void run() {
+            if (clicks.get(player) != this) return;
+            clicks.remove(player);
             var online = player.server.getPlayerList().getPlayer(player.getUUID());
             if (online != player || !player.connection.isAcceptingMessages()) return;
             if (!valid(online, HubContent.currentOwner(player), HubContent.Registry.of(player.server))) {
@@ -57,12 +62,19 @@ final class HomeTravel {
     }
 
     static void useGate(ServerPlayer player, BlockPos pos, HubContent.GateBlock gate) {
+        var trips = pending.get(player.server);
+        var trip = trips == null ? null : trips.get(player.getUUID());
+        if (clicks.containsKey(player) || (trip != null && trip.player == player)) {
+            tell(player, "loading");
+            return;
+        }
         // The vanilla interaction trigger reads the clicked position in the player's current
         // world after useWithoutItem returns. tell queues even on the server thread.
         var owner = HubContent.currentOwner(player);
         var address = gate.home == null ? null : HubContent.lookup(HubContent.Registry.of(player.server),
             gate.home, player.getUUID(), owner).address();
         var use = new GateUse(player, player.serverLevel(), pos.immutable(), gate, owner, address);
+        clicks.put(player, use);
         player.server.tell(new TickTask(player.server.getTickCount(), use));
     }
 
@@ -107,7 +119,7 @@ final class HomeTravel {
         var server = player.server;
         var queue = pending.computeIfAbsent(server, ignored -> new HashMap<>());
         var previous = queue.get(player.getUUID());
-        if (previous != null && previous.player == player) {
+        if (clicks.containsKey(player) || (previous != null && previous.player == player)) {
             tell(player, "loading");
             return false;
         }
@@ -137,6 +149,7 @@ final class HomeTravel {
         var trip = queue == null ? null : queue.get(player.getUUID());
         boolean removed = trip != null && trip.player == player && queue.remove(player.getUUID(), trip);
         if (removed) trip.release();
+        if (clicks.remove(player) != null) removed = true;
         tell(player, removed ? "cancelled" : "none");
         return removed;
     }
@@ -169,6 +182,7 @@ final class HomeTravel {
     }
 
     @SubscribeEvent static void stop(ServerStoppingEvent event) {
+        clicks.keySet().removeIf(player -> player.server == event.getServer());
         var queue = pending.remove(event.getServer());
         if (queue != null) queue.values().forEach(Trip::release);
     }

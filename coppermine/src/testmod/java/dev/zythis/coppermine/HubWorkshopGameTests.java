@@ -42,6 +42,9 @@ public final class HubWorkshopGameTests {
         var result=hub.useWithoutItem(level.getBlockState(at),level,at,player,hit);
         h.assertTrue(result.consumesAction()&&player.serverLevel()==level&&player.position().equals(stand),
             "vanilla's post-click check would read the source gate in the destination");
+        hub.useWithoutItem(level.getBlockState(at),level,at,player,hit);
+        h.assertTrue(HomeTravel.cancel(player)&&!HomeTravel.cancel(player),
+            "duplicate gate clicks must leave exactly one cancellable action before travel");
         var island=HubContent.OCEAN_GATE.get();
         level.setBlockAndUpdate(at,island.defaultBlockState());
         var owner=Optional.of(UUID.randomUUID());
@@ -88,6 +91,23 @@ public final class HubWorkshopGameTests {
         h.assertTrue(player.getBlockPosBelowThatAffectsMyMovement().equals(feet.below()),
             "first movement sampled a different column");
         h.assertTrue(chunks.getChunkNow(old.getX()>>4,old.getZ()>>4)==null,"arrival loaded the old coordinates");
+        var denied=new net.minecraft.server.level.ServerPlayer(level.getServer(),level,
+                new GameProfile(UUID.randomUUID(),"VetoHome"),net.minecraft.server.level.ClientInformation.createDefault()){
+            net.minecraft.network.chat.Component notice;
+            @Override public void displayClientMessage(net.minecraft.network.chat.Component message,boolean overlay){
+                notice=message;
+            }
+            @Override public net.minecraft.world.entity.Entity changeDimension(
+                    net.minecraft.world.level.portal.DimensionTransition transition){return null;}
+        };
+        var registry=new HubContent.Registry();
+        var destination=registry.claim(denied.getUUID(),HubContent.Home.OCEAN);
+        var previous=registry.claim(denied.getUUID(),HubContent.Home.WILDS);
+        h.assertFalse(HubContent.land(denied,level,destination,0,registry,denied.getUUID()),"veto reported arrival");
+        h.assertTrue(net.minecraft.network.chat.Component.translatable("message.coppermine.home_gate.travel.cancelled").equals(denied.notice),
+            "a vetoed trip still looks like it is loading");
+        h.assertTrue(registry.get(denied.getUUID()).equals(previous)&&denied.getRespawnPosition()==null,
+            "failed trip replaced the player's active home or forced respawn");
         h.succeed();
     }
 
