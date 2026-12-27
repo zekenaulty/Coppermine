@@ -21,10 +21,12 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ForcedChunksSavedData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -75,8 +77,10 @@ public final class MapProbe {
         });
     }
 
-    static int count(Object block) {
-        if (!(block instanceof Container container)) return -1;
+    static int count(Object block, boolean hopper) {
+        if (block == null) return -1;
+        if (!(block instanceof RandomizableContainerBlockEntity container) || container.getLootTable() != null
+                || !(hopper ? container instanceof HopperBlockEntity : container instanceof BarrelBlockEntity)) return -2;
         int n = 0;
         for (int i = 0; i < container.getContainerSize(); i++) {
             var stack = container.getItem(i);
@@ -112,9 +116,9 @@ public final class MapProbe {
         if (chunk != null) {
             var blocks = chunk.getBlockEntities();
             var p = new BlockPos(16 * x + 8, -59, 392);
-            top = count(blocks.get(p.above()));
-            hopper = count(blocks.get(p));
-            out = count(blocks.get(p.below()));
+            top = count(blocks.get(p.above()), false);
+            hopper = count(blocks.get(p), true);
+            out = count(blocks.get(p.below()), false);
         }
         return new Site(chunk != null, source.isPositionTicking(pos.toLong()), top, hopper, out, own, other, plain,
                 claim != null && claim.getTeamData().getTeam().getId().equals(expected),

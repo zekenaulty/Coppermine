@@ -4,6 +4,7 @@ Only the disposable map396 pair and server probe in fixtures/foldmap. Release th
 keys on interruption. No server config edits or operator permission for MapKeeper.
 """
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -57,9 +58,9 @@ class Trial:
             row = data[site]
             require(row["otherTicket"] == row["plainTicket"] == 0 and row["ownTicket"] in (0, 1),
                     f"extra ticket on {site}")
-            if row["top"] >= 0:
-                counts = [row[k] for k in ("top", "hopper", "out")]
-                require(min(counts) >= 0 and sum(counts) == 1024, f"{step} stock {site} {counts}")
+            counts = [row[k] for k in ("top", "hopper", "out")]
+            require(counts == [-1, -1, -1] or min(counts) >= 0 and sum(counts) == 1024,
+                    f"{step} stock {site} {counts}")
         return data
 
     def wait(self, label, test, timeout=180):
@@ -81,6 +82,7 @@ class Trial:
         while not self.r.command("mapprobe settled").strip().startswith("{"):
             require(time.monotonic() < deadline, "no startup snapshot")
             time.sleep(1)
+        self.policy(new)
         for which in ("first", "settled", "now"):
             v = self.sample(("new-" if new else "cold-") + which, which)
             require(not v["seenPlayer"] and not v["players"] and not v["before"] and not v["after"],
@@ -88,11 +90,19 @@ class Trial:
             if new:
                 require(v["claims"] == v["flags"] == 0, "preexisting claim")
             else:
-                self.retained(v, False)
+                self.cold(v)
         if new:
             for cmd in ("difficulty peaceful", "gamerule doMobSpawning false", "time set 6000",
                         "gamerule doDaylightCycle false", "weather clear"):
                 self.cmd(cmd)
+
+    def policy(self, new=False):
+        config = SERVER / "config/ftbchunks-world.snbt"
+        digest = hashlib.sha256(config.read_bytes()).hexdigest()
+        path = self.ev / "ftb-world.sha256"
+        if new:
+            path.write_text(digest + "\n")
+        require(path.read_text().strip() == digest, "changed world policy")
 
     def join(self):
         self.s.join_server(self.address)
@@ -154,9 +164,10 @@ class Trial:
     def owned(self, v, online=True):
         contract = json.loads((self.ev / "owner.json").read_text())
         require(v["valid"] and v["id"] == contract["id"] == contract["actor"]
-                and v["owner"] == contract["owner"]
+                and v["owner"] == contract["owner"] == "00000000-0000-0000-0000-000000000000"
                 and v["players"] == int(online) and v["member"] == online
                 and (not online or v["actor"] == contract["actor"]), "owner mismatch")
+        require((v["maxFlags"], v["maxClaims"], v["offline"]) == (25, 500, False), "changed FTB policy")
         require(v["flags"] == v["reservations"] <= v["maxFlags"] and v["claims"] <= v["maxClaims"],
                 "quota mismatch")
 
@@ -169,10 +180,19 @@ class Trial:
             require(row["sameTeam"] == (x != "26") and row["flagged"] == reserved, f"unexpected claim at {x}")
             require(row["ownTicket"] == int(reserved and (online or v["offline"])), f"wrong ticket at {x}")
 
+    def cold(self, v):
+        self.retained(v, False)
+        recorded = json.loads((self.ev / "reservations.json").read_text())
+        require(not any(v[k]["present"] or v[k]["ticking"] for k in SITES), "unexpected pre-login residency")
+        for k in ("24", "56"):
+            require(v[k]["since"] == recorded[k] and not v[k]["expired"] and not v[k]["ownTicket"],
+                    "stale flag or early ticket")
+
     def verify_motion(self, label):
         def remote(v):
             return (v["chunk"] == [152, 24] and all(v[k]["ticking"] and v[k]["out"] >= 0
-                    for k in ("24", "56")) and not v["88"]["present"] and not v["26"]["ticking"])
+                    for k in ("24", "56")) and not v["88"]["present"] and v["26"]["present"] and v["26"]["out"] >= 0
+                    and not v["26"]["ticking"])
 
         start = self.wait(label + "-start", remote, 300)
         self.retained(start, True)
@@ -193,6 +213,20 @@ class Trial:
         self.r.stop()
 
     def saved(self, label):
+        self.policy()
+        rows = [json.loads(line) for line in (self.ev / "events.jsonl").read_text().splitlines()]
+        final = label == "final-stop"
+        last = rows[-1]
+        expected = "released-flushed" if final else "reservations-flushed"
+        require(last.get("step") == expected and not last["players"] and not any(
+            last[k]["present"] or last[k]["ticking"] or last[k]["ownTicket"] for k in SITES),
+            "wrong phase or incomplete shutdown")
+        if final:
+            team, = (SERVER / "world/ftbchunks").glob("*.snbt")
+            require("chunks: { }" in [line.strip() for line in team.read_text().splitlines()], "claims on disk")
+            require(last["claims"] == last["flags"] == 0, "claims remain")
+        else:
+            self.cold(last)
         world = SERVER / "world"
         receipt = {"tick": world_files.read(world / "level.dat")["Data"]["Time"]}
         for key in SITES:
@@ -211,6 +245,11 @@ class Trial:
             require(not any(e["id"] == "minecraft:item" for e in (entities or {}).get("Entities", [])),
                     f"loose item at {key}")
             receipt[key] = counts
+        require(receipt["tick"] >= last["tick"], "save precedes flush check")
+        if final:
+            old = json.loads((self.ev / "first-stop.json").read_text())
+            require(receipt["tick"] > old["tick"] and all(receipt[k][2] > old[k][2] for k in ("24", "56")),
+                    "no progress after restart")
         path = self.ev / f"{label}.json"
         if path.exists():
             require(json.loads(path.read_text()) == receipt, f"changed {label}")
