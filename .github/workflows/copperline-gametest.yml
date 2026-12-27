@@ -58,11 +58,9 @@ jobs:
       - name: Verify offline authoring and preserved catalogs
         env:
           COPPERMINE_OFFLINE: '1'
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: |
-          args=()
-          if [ -n "$BASE" ]; then args+=(--base "$BASE"); fi
-          "$RUNNER_TEMP/studio/bin/python" scripts/verify_authoring.py "${args[@]}"
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: '"$RUNNER_TEMP/studio/bin/python" scripts/verify_authoring.py --ci'
       - name: Compile the isolated studio and check draft staging
         env:
           COPPERMINE_OFFLINE: '1'
