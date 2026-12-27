@@ -84,6 +84,7 @@ Read the selected file's opening instructions for arguments and initial state. T
 | [scenarios/incident_basin.py](scenarios/incident_basin.py) · #402 | Start at title with no saves or incidents. Compare recording off and on at a prepared press. Use `--inspect` offline on a synthetic case. Keep all raw incidents private. [Observed counts and limits](../../docs/evidence/incident-basin-402/README.md). |
 | [scenarios/quest_live.py](scenarios/quest_live.py) · #434 | Use `--world` for solo or two clients on a fresh flat server. Check [live cards, stock and plan notices](../../docs/evidence/quest-live-434/README.md). The setup supplies prerequisite witnesses. |
 | [scenarios/compact_layout.py](scenarios/compact_layout.py) · #148 and #232 | Prepare Channels or Explorer in English at 960×720. Check bounds at GUI scales 2 and 3 and inspect the [hover frames](../../docs/evidence/workstation-repairs/README.md) for readable labels. |
+| [scenarios/native_boiler.py](scenarios/native_boiler.py) · #681 | [Native boiler controls](../../docs/steam-audit.md). Compare heat and water against actual shaft work in a disposable flat world. |
 | [scenarios/reactor_jacket.py](scenarios/reactor_jacket.py) · #148 | [Disposable four-load fixture](../../docs/compact-reactor.md#replay-the-four-receiver-test). Fit both banks in the real UI, interrupt, repair and verify every paid interval. |
 | [scenarios/reactor_service.py](scenarios/reactor_service.py) · #148 | [Disposable three-load bays](../../docs/compact-reactor.md#replay-a-service-stop). Shift-click a cartridge in or collect 64 shells. Check the next paid step, then disable. |
 | [scenarios/explorer_edit.py](scenarios/explorer_edit.py) · #232 | Stage different colors on two clients. Check one save, the discarded proposal, the filter and actual delivery using the [two-barrel setup](../../docs/evidence/explorer-edit-232/README.md). |
@@ -228,6 +229,7 @@ Useful CLI commands while writing a scenario:
 Each action is appended to `actions.jsonl` in the evidence folder.
 
 ## Known limits
+- **Check Create machinery with time running.** In Create 6.0.10, a frozen server can spend heat and transfer water during `tick step` while a press reports a stored speed and never starts. Unfreeze and verify a real input becomes the expected output. See the [paired boiler runs](../../docs/evidence/native-boiler-681/README.md).
 - **Window size is set at launch.** The window opens at 854×480 (GUI 427×240 at scale 2) unless `launch --window` asks for another size, and nothing in the bridge changes it. `belt_panels.py` resizes it through X11 on Linux. Compare frames only between runs at the same size.
 - **`mouse down`, `move`, `up` is not a drag.** The bridge calls the screen's press and release itself, so Minecraft never knows a button is down: a stack is not spread over cells and a scrollbar thumb does not follow, yet every call reports success. Use `Session.drag`, below.
 - **Ports.** The template's bridge port is 38121. A second client needs `prepare --port`, or the two collide.
