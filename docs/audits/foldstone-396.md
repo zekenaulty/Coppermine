@@ -78,3 +78,5 @@ Revalidate the placement, occupancy, source set, access, storage receipts and is
 Reserve a separate protected landing two blocks deep beyond a divider with a two-wide exit. The 11 editable rows, divider, two landing rows and two exterior walls use **16 rows exactly**. Keep that division within a chunk as in the [coordinate plan](../evidence/foldstone-hall-396/layout.txt). Protect the exit from building and automation. Reserve adequate isolation between cells even if all frame reads fit in one chunk.
 
 The glass enclosure tested physical space and a compact drive. A large wheel, extra storage, a moving gantry or a change in the machine geometry would need new clearance checks. These are provisional usable dimensions. A smaller layout could fit a different service route. Leave habitation space and daylight controls for the larger upgrade.
+
+Before fixing dimensions or costs, service a blocked buffer with the exit clear. Recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery) with any added quench or drive equipment. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
