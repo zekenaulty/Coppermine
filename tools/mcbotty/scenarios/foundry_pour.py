@@ -4,7 +4,8 @@ Use a fresh McBotty flat server (seed 613) with exactly one disposable Survival
 client already joined, English UI, HUD visible, both hands empty. This builds a
 fixture, replaces hotbar slots 1–5 and changes the clock and weather. Launch with
 --game-dir runs/qa-client-NAME --server-dir runs/qa-server-NAME --player QA_NAME
---evidence NEW_DIR. Add --form for the original button route. No frozen ticks.
+--evidence NEW_DIR. Add --form for the original button route, --watch for
+18 seconds of Pour widget sampling before starting. No frozen ticks.
 """
 import argparse
 import csv
@@ -25,7 +26,7 @@ def require(condition, problem):
         raise RuntimeError(problem)
 
 
-def run(session, server, player, ledger, button):
+def run(session, server, player, ledger, button, watch):
     def cmd(command):
         return server.command("execute in minecraft:overworld run " + command).strip()
 
@@ -76,6 +77,20 @@ def run(session, server, player, ledger, button):
     def click(label):
         # The menu can arrive a few ticks before its data slots.
         until(lambda: (named(session, label) or {}).get("active", False), 8)
+        if watch and label == "Pour":
+            time.sleep(1.6)
+            deadline = time.monotonic() + 18
+            with (session.bridge.evidence / "widget.csv").open("x", encoding="utf-8", newline="") as out:
+                readings = csv.writer(out, lineterminator="\n")
+                readings.writerow(("game_time_before", "active"))
+                states = []
+                while time.monotonic() < deadline:
+                    before = session.state()["world"]["game_time"]
+                    active = bool((named(session, label) or {}).get("active"))
+                    readings.writerow((before, int(active)))
+                    states.append(active)
+                    time.sleep(.04)
+            require(len(states) >= 10 and all(states), f"Pour active on {sum(states)} of {len(states)} reads")
         require(press(session, label), f"{label} became unavailable")
 
     def frame(name):
@@ -168,6 +183,7 @@ def main():
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--player", required=True)
     parser.add_argument("--form", action="store_true")
+    parser.add_argument("--watch", action="store_true")
     args = parser.parse_args()
     require(re.fullmatch(r"[a-zA-Z0-9_]{1,16}", args.player), "Use the exact QA player name")
     for directory, prefix in ((args.game_dir, "qa-client-"), (args.server_dir, "qa-server-")):
@@ -183,7 +199,7 @@ def main():
         with (args.evidence / "pour.csv").open("x", encoding="utf-8", newline="") as out:
             ledger = csv.writer(out, lineterminator="\n")
             ledger.writerow("event tick_before phase heat travel iron water plate tick_after".split())
-            run(session, server, args.player, ledger, args.form)
+            run(session, server, args.player, ledger, args.form, args.watch)
     finally:
         server.close()
 

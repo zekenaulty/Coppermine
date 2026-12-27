@@ -26,7 +26,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** The upper layer is the existing swept volume. +X goes to the outlet and +Z faces the operator. */
-@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "coppermine", value = Dist.CLIENT)
 public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity> {
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(FoundryContent.ENTITY.get(), context -> new FoundryRenderer());

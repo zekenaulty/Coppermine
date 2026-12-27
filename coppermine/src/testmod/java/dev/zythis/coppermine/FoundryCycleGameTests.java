@@ -171,7 +171,11 @@ public final class FoundryCycleGameTests {
         motor.generatedSpeed.setValue(32);
         var regs = level.registryAccess();
         var saved = new net.minecraft.nbt.CompoundTag[1];
-        h.startSequence().thenIdle(90).thenExecute(() -> {
+        var panel = new FoundryMenu(1, p.getInventory(), e);
+        h.startSequence().thenIdle(70).thenExecuteFor(20, () -> {
+            h.assertTrue(panel.hot() && panel.status() == FoundryEntity.Status.READY,
+                    "continuous service showed a false stop on the Pour panel");
+        }).thenExecute(() -> {
             h.assertTrue(e.commissioned() && e.hot() && Math.abs(e.getSpeed()) == 32 && e.pour(p) && !e.pour(p),
                     "paid starter pour failed: " + e.status() + " at " + e.getSpeed());
         }).thenIdle(100).thenExecute(() -> {
@@ -183,7 +187,8 @@ public final class FoundryCycleGameTests {
             level.setBlockAndUpdate(pos.east(2), FoundryContent.SUPPORT.get().defaultBlockState());
             level.setBlockAndUpdate(pos.below(2), Blocks.REDSTONE_BLOCK.defaultBlockState());
         }).thenIdle(25).thenExecute(() -> {
-            h.assertTrue(!e.hot() && e.charge().save(regs).equals(saved[0]), "stale hearth counted as paid heat");
+            h.assertTrue(!e.hot() && !panel.hot() && panel.status() != FoundryEntity.Status.READY
+                    && e.charge().save(regs).equals(saved[0]), "stale hearth counted as paid heat");
             level.removeBlock(pos.below(2), false);
             level.removeBlock(drive, false);
         }).thenIdle(25).thenExecute(() -> {

@@ -30,6 +30,7 @@ public final class FoundryEntity extends KineticBlockEntity {
     // Receipts belong to this particular hearth, controller and ten-tick window. Never persist them.
     private SolarHearthEntity source;
     private long delivery = Long.MIN_VALUE;
+    private long evaluated = Long.MIN_VALUE;
     private long lastStep = Long.MIN_VALUE;
     private Status status = Status.UNFORMED;
     private FoundryScene scene = FoundryScene.LOOSE;
@@ -176,9 +177,21 @@ public final class FoundryEntity extends KineticBlockEntity {
     }
 
     boolean hot() {
-        return source != null && !source.isRemoved() && level.getBlockEntity(worldPosition.below()) == source
-                && delivery <= level.getGameTime() && level.getGameTime() - delivery < SolarThermalNetwork.STEP_TICKS
-                && source.suppliesHeat();
+        return source != null && paidAt(level.getGameTime());
+    }
+
+    // Player menus can broadcast before this tick's block entities. On that one boundary
+    // display the last completed reading. Admission and all motion still require hot().
+    boolean menuHot() {
+        if (source == null) return false;
+        long now = level.getGameTime();
+        boolean pending = delivery != now && evaluated != now && now % SolarThermalNetwork.STEP_TICKS == 0;
+        return paidAt(pending ? now - 1 : now);
+    }
+
+    private boolean paidAt(long tick) {
+        return delivery <= tick && tick - delivery < SolarThermalNetwork.STEP_TICKS
+                && !source.isRemoved() && level.getBlockEntity(worldPosition.below()) == source && source.suppliesHeat();
     }
 
     private boolean served() {
@@ -194,8 +207,11 @@ public final class FoundryEntity extends KineticBlockEntity {
         }
         long now = server.getGameTime();
         // Same paid network window whichever endpoint ticks first. The network coalesces these calls.
-        if (now % SolarThermalNetwork.STEP_TICKS == 0 && server.getBlockEntity(worldPosition.below()) instanceof SolarHearthEntity)
-            SolarThermalNetwork.tickEndpoint(server, worldPosition.below());
+        if (now % SolarThermalNetwork.STEP_TICKS == 0) {
+            if (server.getBlockEntity(worldPosition.below()) instanceof SolarHearthEntity)
+                SolarThermalNetwork.tickEndpoint(server, worldPosition.below());
+            evaluated = now;
+        }
 
         // Once commissioned, idle machines have no work to credit. Check at the thermal cadence for
         // display only. Every mutation still revalidates synchronously, including the Pour button.
@@ -299,6 +315,7 @@ public final class FoundryEntity extends KineticBlockEntity {
         status = owner == null ? Status.UNFORMED : Status.STRUCTURE;
         scene = FoundryScene.of(charge, status, dry);
         source = null;
+        evaluated = Long.MIN_VALUE;
         lastStep = Long.MIN_VALUE;
     }
 

@@ -16,7 +16,7 @@ Both pictures look north from the same spot during a paid pour. The old controll
 | [Loaded](loaded.png) → [melting](melting.png) | Four iron blocks feed from the left. Watch the melt rise under the bands and the blue tank stay full. |
 | [Pouring](tipping.png) → [heat cut](paused.png) | A redstone block under the hearth stops the stream and drops the red arm. The angle holds. At server ticks 6,592 and 6,704 the same charge had 64 heat receipts, 1,128 of 2,400 RPM-ticks and 1,000 mB. |
 | [Quenching](quench.png) → [ready](ready.png) | Restoring the floor allows the remaining travel. The tank drains at 25 mB per tick. The right end lifts the plate. |
-| [Collected](collected.png) | One use emptied the outlet. The player had one plate and an empty bucket. The named mold stayed in the machine. |
+| [Collected](collected.png) | One use emptied the outlet. The player had one plate and an empty bucket. The mold stayed in the machine. |
 
 In the CSV, `plate` counts the item ID in the server charge. During paid work that is the reserved result. It becomes collectible only at IDLE. Each image falls between server samples, which include the time taken to request and save it. In the silent clip, look for the interruption about 16 seconds in and the quench near 30 seconds. The capture uses the game window alone at normal speed, 1280 × 720, nominal 12 fps, minimal particles. It starts late in the melt and ends at the lifted plate. No audio device was used to judge the sound cues.
 
