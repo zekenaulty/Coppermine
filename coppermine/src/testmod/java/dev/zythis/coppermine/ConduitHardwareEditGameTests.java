@@ -94,6 +94,101 @@ public final class ConduitHardwareEditGameTests {
         }
     }
 
+    private static void refuse(Rig r, String label) {
+        var reading = inspect(r.owner, r.node, KEY);
+        var offer = r.quote(r.owner, INSTALL);
+        r.h.assertTrue(reading.configured() && !reading.usable() && offer.verdict() == UNAVAILABLE
+                && offer.preview() == null && r.balance() == 1 && r.fitted() == 0 && r.loose() == 0, label);
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void refineryProductsChangedToInputCannotTakePayment(GameTestHelper h) {
+        var r = new Rig(h);
+        var level = h.getLevel();
+        var at = r.node.getBlockPos().east();
+        level.setBlockAndUpdate(at, AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var table = ProjectTableEntity.at(level, at);
+        TableExtractionTransportGameTests.configure(h, table, WEST, ProjectTableEntity.PortMode.PRODUCTS);
+        var preview = r.ready(r.owner, INSTALL);
+        TableExtractionTransportGameTests.configure(h, table, WEST, ProjectTableEntity.PortMode.INPUT);
+        r.expect(UNAVAILABLE, preview);
+        refuse(r, "refinery input");
+        TableExtractionTransportGameTests.configure(h, table, WEST, ProjectTableEntity.PortMode.DISABLED);
+        refuse(r, "refinery disabled");
+        var second = r.node.rule(ConduitDomain.ITEM, EAST, Direction.DOWN, 2);
+        second.extract = true;
+        second.extractChannel = 3;
+        second.control = ConduitPort.Control.ALWAYS;
+        r.node.portsChanged();
+        r.install(); // The bottom storage route still serves this colour.
+        TableExtractionTransportGameTests.configure(h, table, Direction.DOWN, ProjectTableEntity.PortMode.INPUT);
+        r.expect(CHANGED, r.ready(r.owner, RECOVER));
+        refuse(r, "inactive sibling blocked recovery or allowed payment");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void onlyAnOutputFaceCanSellAKilnStage(GameTestHelper h) {
+        var r = new Rig(h);
+        var level = h.getLevel();
+        var at = r.node.getBlockPos().east();
+        level.setBlockAndUpdate(at, IntegrationContent.KILN.get().defaultBlockState());
+        var kiln = (IntegratedKilnEntity) level.getBlockEntity(at);
+        var side = MachineItemSides.Face.fromWorld(kiln.front(), WEST);
+        kiln.configure(side, MachineItemSides.Mode.INTAKE);
+        refuse(r, "kiln intake");
+        kiln.configure(side, MachineItemSides.Mode.FUEL);
+        refuse(r, "kiln fuel");
+        kiln.configure(side, MachineItemSides.Mode.OUTPUT);
+        r.install();
+        h.assertTrue(r.balance() == 0 && r.fitted() == 1, "output was refused");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void inputOnlyMachinesRefuseTheActualTargetFace(GameTestHelper h) {
+        var r = new Rig(h);
+        var level = h.getLevel();
+        var at = r.node.getBlockPos().east();
+        level.setBlockAndUpdate(at, GolemContent.ASSEMBLY_GOLEM.get().defaultBlockState());
+        refuse(r, "golem workstation intake");
+        r.port.extract = false;
+        var top = r.node.rule(ConduitDomain.ITEM, EAST, Direction.UP, 1);
+        top.extract = true;
+        top.extractChannel = 3;
+        top.control = ConduitPort.Control.ALWAYS;
+        r.node.portsChanged();
+        level.setBlockAndUpdate(at, RefinerContent.ROLL_CRUSHER.get().defaultBlockState());
+        refuse(r, "crusher feed");
+        level.setBlockAndUpdate(at, PowerContent.FUEL_GENERATORS.getFirst().get().defaultBlockState());
+        refuse(r, "generator fuel");
+        level.setBlockAndUpdate(at, Blocks.COMPOSTER.defaultBlockState());
+        refuse(r, "composter intake");
+        level.setBlockAndUpdate(at, Blocks.BARREL.defaultBlockState());
+        r.install();
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void potWaterIsIntakeOnlyButItsItemOutputStillWorks(GameTestHelper h) {
+        var r = new Rig(h);
+        var level = h.getLevel();
+        var at = r.node.getBlockPos().east();
+        level.setBlockAndUpdate(at, GardenContent.CROP_POT.get().defaultBlockState());
+        var water = new Key(EAST, ConduitDomain.FLUID, 3);
+        var port = r.node.port(ConduitDomain.FLUID, EAST);
+        port.extract = true;
+        port.extractChannel = 3;
+        port.control = ConduitPort.Control.ALWAYS;
+        r.node.portsChanged();
+        var reading = inspect(r.owner, r.node, water);
+        var quote = offer(r.owner, r.owner.containerMenu, r.node, water, INSTALL, (a, m, n, k) -> k.equals(water));
+        h.assertTrue(reading.configured() && !reading.usable() && quote.verdict() == UNAVAILABLE
+                && quote.preview() == null && r.balance() == 1 && r.node.hardware().installed().isEmpty(), "sold a water pump");
+        r.install();
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", batch = BATCH)
     public static void sameBlockNewSourceRequiresAnotherOffer(GameTestHelper h) {
         var r = new Rig(h);
