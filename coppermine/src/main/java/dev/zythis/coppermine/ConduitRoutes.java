@@ -37,6 +37,31 @@ final class ConduitRoutes {
     private ConduitRoutes() {}
 
     /**
+     * Scratch space for one synchronous pull from one physical arm in one transport. Share
+     * geometry across read-only attempts. Never retain handlers or a stock/room decision.
+     * A commit, even one refused at execution, can change the graph through callbacks.
+     */
+    static final class Pull {
+        private Map<Integer, List<Receiver>> byChannel;
+        private boolean selfFeed;
+
+        void beforeWrite() { byChannel = null; }
+
+        static List<Receiver> find(Pull pull, ServerLevel level, BlockPos start, BlockPos source, ConduitPort port) {
+            if (pull != null && pull.byChannel != null && pull.selfFeed == port.selfFeed)
+                return pull.byChannel.getOrDefault(port.extractChannel, List.of());
+            var skip = port.selfFeed ? new BlockPos[0] : new BlockPos[]{source};
+            boolean trace = port.domain == ConduitDomain.FLUID || ConduitTraffic.collect(level, start);
+            if (pull == null) return receivers(level, start, port.domain, port.extractChannel, trace, skip);
+            pull.selfFeed = port.selfFeed;
+            pull.byChannel = new HashMap<>();
+            for (var r : receivers(level, start, port.domain, -1, trace, skip))
+                pull.byChannel.computeIfAbsent(r.port().insertChannel, k -> new ArrayList<>()).add(r);
+            return pull.byChannel.getOrDefault(port.extractChannel, List.of());
+        }
+    }
+
+    /**
      * @param channel the extracting face's channel, or -1 for any (a precision inlet has none)
      * @param skip    positions that never receive: the extractor itself and, without self-feed, the source
      */
