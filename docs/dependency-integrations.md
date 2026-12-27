@@ -265,6 +265,12 @@ An active lock, unexpected identity, ambiguous party, unsupported input or chang
 
 On upgrade, verify the replacement JARs against the lock and recheck SNBT syntax, paths, field types, rank semantics and omitted defaults in `TeamManagerImpl`, `AbstractTeam`, `PlayerTeam`, `PartyTeam`, `TeamData`, `ChunkTeamDataImpl` and `ClaimedChunkImpl`. Update the reader and [synthetic tests](../tools/mcbotty/reset_preview_test.py) together. Before relying on the new versions, compare fresh stopped solo and party fixtures against independently recorded membership, quest and claim facts. Verify refusal of stale and active fixtures and unchanged file hashes on both success and refusal. Keep unknown formats unsupported.
 
+### Full tiered storage (#638)
+
+The [item router](../coppermine/src/main/java/dev/zythis/coppermine/ConduitItemRouting.java) uses NeoForge **21.1.268** `InvWrapper.insertItem` and `ItemHandlerHelper.insertItemStacked` semantics. An occupied slot at the lower of its item and slot limits cannot accept more. A partial stack can merge only with the same item and components. After a denial the router can rule out later incompatible offers on a fully occupied native line until the first attempted write. Recheck the source and every receiver for the exact wrapper over live tiered storage with no pending loot. An unfamiliar handler anywhere in the pull disables this shortcut. Keep the normal filter, observation, simulation for possible matches and actual acceptance checks.
+
+On upgrade recheck both NeoForge methods, tiered chest and barrel capability registration, and the `conduit_space` controls for partial slots, silent changes, observer counts, fallback and foreign callbacks. Repeat the [native comparison](evidence/conduit-capacity-638/README.md#full-barrels).
+
 ## Verification & Untested Areas
 
 ### Checks when changing dependencies, versions, mixins, or integrations

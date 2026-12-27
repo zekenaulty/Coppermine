@@ -45,6 +45,8 @@ final class ConduitTransfer {
         }
         // Poll once, and share one receiver order across all eligible offers in this pull.
         List<ConduitItemRouting.Target> ordered = null;
+        ConduitItemRouting.Space space = null;
+        boolean canInspect = true;
         int advance = 1;
         int budget = batch;
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
@@ -62,15 +64,28 @@ final class ConduitTransfer {
             }
             // If a filtered receiver declines, resume after the first actual recipient in its tier.
             int rank = 0, prior = 0;
-            for (var t : ordered) {
+            for (int index = 0; index < ordered.size(); index++) {
+                var t = ordered.get(index);
                 rank = t.priority() == prior ? rank + 1 : 1;
                 prior = t.priority();
                 int room = t.room(offered);
-                int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
+                int accepted = 0;
+                if (room > 0 && (space == null || !space.excludes(index, offered))) {
+                    accepted = room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
+                    if (accepted <= 0) {
+                        if (canInspect) {
+                            canInspect = false;
+                            space = ConduitItemRouting.Space.inspect(l, sourcePos, source, ordered);
+                        }
+                        if (space != null && !space.refused(index, t.handler())) space = null;
+                    }
+                }
                 if (accepted <= 0) {
                     if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
                     continue;
                 }
+                space = null;
+                canInspect = false;
                 var sample = offered.getItem();
                 if (routes != null) routes.beforeWrite();
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
