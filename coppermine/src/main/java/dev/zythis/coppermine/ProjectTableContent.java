@@ -85,6 +85,8 @@ public final class ProjectTableContent {
                 .playToServer(StationExplorerEdit.Apply.TYPE,StationExplorerEdit.Apply.CODEC,StationExplorerEdit.Apply::handle)
                 .playToClient(StationExplorerEdit.Result.TYPE,StationExplorerEdit.Result.CODEC,StationExplorerEdit.Result::handle)
                 .versioned("1")
+                .playToServer(StationExplorerClipboard.Request.TYPE,StationExplorerClipboard.Request.CODEC,StationExplorerClipboard.Request::handle)
+                .playToClient(StationExplorerClipboard.Reply.TYPE,StationExplorerClipboard.Reply.CODEC,StationExplorerClipboard.Reply::handle)
                 .playToClient(DrawerCountsPayload.TYPE,DrawerCountsPayload.CODEC,DrawerCountsPayload::handle)
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)

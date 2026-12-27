@@ -1,0 +1,328 @@
+package dev.zythis.coppermine;
+
+import dev.zythis.coppermine.StationExplorerClipboard.Reply;
+import dev.zythis.coppermine.StationExplorerClipboard.Request;
+import dev.zythis.coppermine.StationExplorerClipboard.Settings;
+import io.netty.buffer.Unpooled;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import static dev.zythis.coppermine.ConduitClipboard.Scope.*;
+import static dev.zythis.coppermine.ConduitDomain.FLUID;
+import static dev.zythis.coppermine.ConduitDomain.ITEM;
+import static dev.zythis.coppermine.StationExplorerClipboard.*;
+import static dev.zythis.coppermine.StationExplorerClipboard.Status.*;
+import static net.minecraft.core.Direction.*;
+import static net.minecraft.world.InteractionHand.*;
+
+@GameTestHolder("coppermine")
+@PrefixGameTestTemplate(false)
+public final class StationClipboardGameTests {
+    private static final String BATCH = "explorer_clipboard";
+    private static final int ALL = PRIORITY | ROUTING | SELF_FEED | CONTROL;
+    private static int lastEditTick = Integer.MIN_VALUE;
+
+    // Rooms can start on different ticks. Reserve a separate tick before previewing,
+    // then run the whole case once within the shared four-scan allowance.
+    private static void onEditTick(GameTestHelper h, int delay, Consumer<Rig> edits) {
+        h.startSequence().thenIdle(delay).thenWaitUntil(() -> {
+            int tick = h.getLevel().getServer().getTickCount();
+            h.assertTrue(tick != lastEditTick, "waiting for a separate Explorer clipboard tick");
+            lastEditTick = tick;
+        }).thenExecute(() -> edits.accept(new Rig(h))).thenSucceed();
+    }
+
+    private record Selection(long view, int node, int rule) {}
+
+    private static final class Rig {
+        final GameTestHelper h;
+        final ProjectTableGameTests.Bench bench;
+        final ServerPlayer player;
+        final ProjectTableMenu menu;
+        final BlockPos barrel;
+        final CopperlineConduitEntity pipe, donor;
+        final ConduitPort target, sibling, source;
+        final ItemStack tool = OmniToolGameTests.fresh();
+        final CompoundTag expected, siblingBefore;
+        final List<ConduitPort> routes;
+        final List<ConduitHardware.Installation> installed;
+        final long revision;
+        Predicate<BlockPos> tracked = pos -> true;
+        Selection selection;
+        int serial;
+
+        Rig(GameTestHelper h) {
+            this.h = h;
+            bench = new ProjectTableGameTests.Bench(h);
+            player = bench.p;
+            var level = h.getLevel();
+            var at = bench.at.east();
+            barrel = at.east();
+            level.setBlockAndUpdate(barrel, Blocks.BARREL.defaultBlockState());
+            var block = SolarThermalContent.CONDUIT.get();
+            level.setBlockAndUpdate(at, block.defaultBlockState());
+            pipe = (CopperlineConduitEntity)level.getBlockEntity(at);
+            pipe.port(ITEM, WEST).extract = true;
+            pipe.port(ITEM, EAST).insert = true;
+            sibling = pipe.rule(ITEM, EAST, UP, 3);
+            sibling.insert = true;
+            sibling.priority = 11;
+            sibling.cursor = 14;
+            target = pipe.rule(ITEM, EAST, NORTH, 3);
+            target.insert = target.extract = true;
+            target.insertChannel = 8;
+            target.extractChannel = 11;
+            target.signalChannel = 5;
+            target.priority = -9;
+            target.speed = 3;
+            target.cursor = 7;
+            target.insertFilter.items[0] = ProjectTableGameTests.marked(Items.WHEAT, "seed", 12);
+            target.insertFilter.limit = true;
+            target.extractFilter.items[1] = new ItemStack(Items.COPPER_INGOT);
+            target.extractFilter.deny = true;
+            pipe.portsChanged();
+            level.setBlockAndUpdate(at, block.computeArms(level, at, pipe.getBlockState()));
+            pipe.hardwareChanged(pipe.hardware().with(new ConduitHardware.Key(EAST, ITEM, 11), 2));
+
+            // Turning north onto east maps the west target to north. Neither the primary
+            // nor the other rule numbered 3 is the selected destination.
+            level.setBlockAndUpdate(bench.at.west().north(), Blocks.BARREL.defaultBlockState());
+            level.setBlockAndUpdate(bench.at.west(), block.defaultBlockState());
+            donor = (CopperlineConduitEntity)level.getBlockEntity(bench.at.west());
+            source = donor.rule(ITEM, NORTH, WEST, 3);
+            source.insert = source.extract = true;
+            source.priority = 23;
+            source.roundRobin = false;
+            source.selfFeed = true;
+            source.control = ConduitPort.Control.ALWAYS;
+            source.signalChannel = 12;
+            donor.portsChanged();
+            copy(FACE_DOMAIN, ITEM);
+            player.setItemInHand(MAIN_HAND, tool);
+            menu = sides(player);
+            expected = target.save(level.registryAccess());
+            siblingBefore = sibling.save(level.registryAccess());
+            routes = List.copyOf(pipe.routes(ITEM, EAST));
+            installed = pipe.hardware().installed();
+            revision = pipe.portRevision();
+        }
+
+        void copy(ConduitClipboard.Scope scope, ConduitDomain domain) {
+            tool.set(ToolmakingContent.CONDUIT_CLIP.get(),
+                    ConduitClipboard.copy(donor, scope, NORTH, domain, h.getLevel().registryAccess()));
+        }
+
+        ProjectTableMenu sides(ServerPlayer who) {
+            var opened = bench.open(who);
+            h.assertTrue(opened.clickMenuButton(who, ProjectTableMenu.SIDES), "could not enter Item sides");
+            return opened;
+        }
+
+        Selection read(ServerPlayer who, ProjectTableMenu opened) {
+            var request = new StationExplorer.Request(opened.containerId, ++serial, opened.front(), EAST);
+            var page = opened.explorer.edits.open(who, opened, request, tracked);
+            var node = page.scene().at(BlockPos.ZERO.east());
+            int n = page.scene().nodes().indexOf(node);
+            int i = node.rules().indexOf(StationExplorer.Rule.of(EAST, target));
+            h.assertTrue(page.view() != 0 && i >= 0 && page.canEdit(n, i), "missing writable item rule");
+            return new Selection(page.view(), n, i);
+        }
+
+        Reply send(long token, int fields) {
+            var request = new Request(menu.containerId, selection.view(), selection.node(), selection.rule(), token, fields);
+            return menu.explorer.edits.clipboard.handle(player, menu, request, tracked);
+        }
+
+        Reply preview() {
+            selection = read(player, menu);
+            return send(0, 0);
+        }
+
+        long ready() {
+            var reply = preview();
+            h.assertTrue(reply.status() == PREVIEW && reply.token() != 0 && reply.selectable() == ALL
+                    && reply.view() == selection.view() && reply.menuId() == menu.containerId
+                    && reply.before().equals(new Settings(-9, true, false, ConduitPort.Control.WITHOUT_SIGNAL))
+                    && reply.copied().equals(new Settings(23, false, true, ConduitPort.Control.ALWAYS)),
+                    "incorrect preview " + reply);
+            check(false);
+            return reply.token();
+        }
+
+        void reject(Reply reply) {
+            h.assertTrue(reply.status() != PREVIEW && reply.status() != APPLIED && reply.status() != BUSY,
+                    "expected a refusal within the scan budget " + reply);
+        }
+
+        void check(boolean changed) {
+            var registry = h.getLevel().registryAccess();
+            h.assertTrue(expected.equals(target.save(registry)) && siblingBefore.equals(sibling.save(registry))
+                    && pipe.routes(ITEM, EAST).equals(routes) && target.cursor == 7 && sibling.cursor == 14
+                    && pipe.hardware().installed().equals(installed)
+                    && (changed ? pipe.portRevision() > revision : pipe.portRevision() == revision),
+                    "wrong field, sibling, cursor, hardware or revision " + target.save(registry));
+        }
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void priorityOnlyUsesTheRotatedRuleAndCannotReplay(GameTestHelper h) {
+        onEditTick(h, 1, r -> {
+            long token = r.ready();
+            h.assertTrue(r.send(token, PRIORITY).status() == APPLIED, "priority refused");
+            r.expected.putInt("Priority", 23);
+            r.check(true);
+            long after = r.pipe.portRevision();
+            r.reject(r.send(token, ALL));
+            r.check(true);
+            h.assertTrue(r.pipe.portRevision() == after, "replay changed the revision");
+            var next = r.preview();
+            h.assertTrue(next.status() == PREVIEW && next.selectable() == (ALL & ~PRIORITY),
+                    "matching priority stayed selectable");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void offhandToolAppliesAllSupportedFieldsWithoutPastingTheFace(GameTestHelper h) {
+        onEditTick(h, 2, r -> {
+            r.player.setItemInHand(MAIN_HAND, new ItemStack(Items.STICK));
+            r.player.setItemInHand(OFF_HAND, r.tool);
+            long token = r.ready();
+            h.assertTrue(r.send(token, ALL).status() == APPLIED, "offhand clipboard refused");
+            r.expected.putInt("Priority", 23);
+            r.expected.putBoolean("RoundRobin", false);
+            r.expected.putBoolean("SelfFeed", true);
+            r.expected.putString("Control", "ALWAYS");
+            r.check(true);
+            h.assertTrue(ConduitClipboard.clip(r.tool).equals(ConduitClipboard.copy(r.donor, FACE_DOMAIN, NORTH,
+                    ITEM, h.getLevel().registryAccess())), "apply changed the source clip");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void absentAndUnmatchedClipsCannotFallBackToAnotherRule(GameTestHelper h) {
+        onEditTick(h, 3, r -> {
+            r.player.setItemInHand(MAIN_HAND, OmniToolGameTests.fresh());
+            r.player.setItemInHand(OFF_HAND, r.tool);
+            r.reject(r.preview()); // The main Omni-Tool wins even with no clip.
+            r.copy(FACE_DOMAIN, FLUID);
+            r.player.setItemInHand(MAIN_HAND, ItemStack.EMPTY);
+            r.reject(r.preview());
+            r.copy(DOMAIN, ITEM); // Whole-domain clips map east to east, never turn the north rule.
+            r.reject(r.preview());
+            r.check(false);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void competingChannelEditWinsAgainstAnEarlierClipboardPreview(GameTestHelper h) {
+        onEditTick(h, 4, r -> {
+            long token = r.ready();
+            var other = r.bench.viewer("Peer");
+            var menu = r.sides(other);
+            var peer = r.read(other, menu);
+            var edit = new StationExplorerEdit.Apply(menu.containerId, peer.view(), peer.node(), peer.rule(), false, 14);
+            h.assertTrue(menu.explorer.edits.apply(other, menu, edit, r.tracked) == StationExplorerEdit.Verdict.APPLIED,
+                    "peer channel edit failed");
+            r.expected.putByte("InsertChannel", (byte)14);
+            r.reject(r.send(token, ALL));
+            r.check(true);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void identicalLookingEndpointReplacementRevokesThePreview(GameTestHelper h) {
+        onEditTick(h, 5, r -> {
+            long token = r.ready();
+            var level = h.getLevel();
+            var previous = level.getBlockEntity(r.barrel);
+            var state = level.getBlockState(r.barrel);
+            var replacement = new BarrelBlockEntity(r.barrel, state);
+            level.setBlockEntity(replacement);
+            h.assertTrue(level.getBlockEntity(r.barrel) == replacement && previous != replacement
+                    && level.getBlockState(r.barrel) == state, "barrel replacement failed");
+            r.reject(r.send(token, ALL));
+            r.check(false);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void lostTrackingAndRevokedWriteAccessBothPreventApply(GameTestHelper h) {
+        onEditTick(h, 6, r -> {
+            long first = r.ready();
+            r.tracked = pos -> !pos.equals(r.barrel);
+            r.reject(r.send(first, ALL));
+            r.check(false);
+            r.tracked = pos -> true;
+            long next = r.ready();
+            r.player.getAbilities().mayBuild = false;
+            r.reject(r.send(next, ALL));
+            r.check(false);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void anotherToolOrAChangedClipCannotReuseThePreview(GameTestHelper h) {
+        onEditTick(h, 7, r -> {
+            long first = r.ready();
+            var replacement = OmniToolGameTests.fresh();
+            replacement.set(ToolmakingContent.CONDUIT_CLIP.get(), ConduitClipboard.clip(r.tool));
+            r.player.setItemInHand(MAIN_HAND, replacement);
+            r.reject(r.send(first, ALL));
+            r.check(false);
+            r.player.setItemInHand(MAIN_HAND, r.tool);
+            long next = r.ready();
+            r.source.priority++;
+            r.donor.portsChanged();
+            r.copy(FACE_DOMAIN, ITEM);
+            r.reject(r.send(next, ALL));
+            r.check(false);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void invalidMaskAndCancellationCannotApplyAnyField(GameTestHelper h) {
+        onEditTick(h, 8, r -> {
+            long first = r.ready();
+            r.reject(r.send(first, PRIORITY | 16));
+            r.check(false);
+            long next = r.ready();
+            r.reject(r.send(next, 0));
+            r.reject(r.send(next, PRIORITY));
+            r.check(false);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void clipboardPacketsCarryOnlyIndicesAndSettings(GameTestHelper h) {
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());
+        try {
+            var request = new Request(513, Long.MAX_VALUE, 31, 23, 37, ALL);
+            var result = new Reply(513, Long.MAX_VALUE, 37, PREVIEW, ALL,
+                    new Settings(-99, true, false, ConduitPort.Control.ALWAYS),
+                    new Settings(99, false, true, ConduitPort.Control.WITH_SIGNAL));
+            var refusal = request.result(STALE);
+            Request.CODEC.encode(buf, request);
+            Reply.CODEC.encode(buf, result);
+            Reply.CODEC.encode(buf, refusal);
+            h.assertTrue(buf.readableBytes() < 80 && request.equals(Request.CODEC.decode(buf))
+                    && result.equals(Reply.CODEC.decode(buf)) && refusal.equals(Reply.CODEC.decode(buf))
+                    && !buf.isReadable(), "incorrect or oversized clipboard exchange");
+        } finally {
+            buf.release();
+        }
+        h.succeed();
+    }
+}
