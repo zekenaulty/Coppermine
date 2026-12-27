@@ -161,6 +161,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     /** Where the station stands, so the Item sides view can show its neighbours (#159). */
     public BlockPos pos(){return table!=null?table.getBlockPos():at;}
     public final StationExplorer explorer = new StationExplorer();
+    public final StationUpgradeOrder order = new StationUpgradeOrder();
     boolean canExplore(ServerPlayer player) {
         return player.containerMenu == this && player.isAlive() && !player.isSpectator()
                 && table != null && !table.portable() && table.getLevel() == player.serverLevel()
@@ -475,6 +476,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     }
     @Override public void broadcastChanges() {
         if (crafting) return;
+        if (owner instanceof ServerPlayer player) order.broadcast(player, this);
         refresh();
         transferDock.refresh();
         super.broadcastChanges();
