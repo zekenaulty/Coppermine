@@ -10,6 +10,12 @@ This document is the maintained integration reference for **Create: Coppermine 0
 
 An engine changes what the whole tank exposes through NeoForge’s fluid capability. Query the current controller and a second member after formation. Check ordinary stored water, simulated and executed fills, and both drains. The active boiler samples water supply over time. Wait through the history window after cutting water. On upgrades, check an actual stamped sheet as well as RPM, capacity and stress. Compare the live registry and recipes before relying on any transferable working fluid.
 
+## Reactor harvest (#148)
+
+The [controller](../coppermine/src/main/java/dev/zythis/coppermine/CompactReactorBlock.java) keeps fuel, spent products, core and progress in one item. On NeoForge 21.1.268, `ServerPlayerGameMode.destroyBlock` checks break cancellation and player restrictions before Survival drop eligibility. The controller starts that final `PlayerEvent.HarvestCheck` with an eligible drop and uses the listeners’ result. The ordinary loot table copies the cargo. Creative keeps its separate cargo path. The header and fin use their usual tool rules.
+
+On upgrades, verify that `BlockBehaviour.getDestroyProgress` still checks the player's tool independently. A slow break must stay slow. Run [ReactorHarvestGameTests](../coppermine/src/testmod/java/dev/zythis/coppermine/ReactorHarvestGameTests.java) and repeat the [paired Survival break](https://github.com/zekenaulty/Coppermine/issues/148#issuecomment-8117136121) with a full bag and another viewer. Check that cancellation leaves the machine in place and a successful harvest yields one disabled controller with all credit and no fitted banks.
+
 ## Workshop checkpoint recovery (#484)
 
 NeoForge 21.1.268 serializes the server player's `coppermine:workshop_cursor` attachment with player NBT. `WorkshopCursor` reads the live menu when writing a save. It keeps only a loaded stack pending until `PlayerLoggedInEvent`, after the inventory has loaded. It uses vanilla inventory return and overflow handling. Check that the attachment stays server-only and never copies to a player clone on loader upgrades. Ordinary logout drops and the [shutdown path](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopShutdown.java) remain separate. See [the disposable checkpoint replay](evidence/factory-limits-484#restart-sequence).
