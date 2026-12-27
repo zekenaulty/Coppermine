@@ -174,7 +174,7 @@ public final class AdvancedRefineryMenu extends StationInventoryMenu implements 
             return true;
         }
         if(button==INSTALL_FLUID_TANK||button==INSTALL_FLUID_TANK_BULK){
-            if(view!=FLUIDS||!canInstallFluidTank()||!sp.inventoryMenu.getCarried().isEmpty()
+            if(view!=FLUIDS||!RefineryFluidPool.isCreateTank(getCarried())||!sp.inventoryMenu.getCarried().isEmpty()
                     ||!mobile()&&!IntegrationContent.mayModify(sp,pos,InteractionHand.MAIN_HAND))return false;
             var carried=getCarried();
             int used=RefineryComponents.install(plant.table(),sp,carried,button==INSTALL_FLUID_TANK_BULK);
@@ -284,6 +284,9 @@ public final class AdvancedRefineryMenu extends StationInventoryMenu implements 
     public boolean canInstallFluidTank(){
         return view==FLUIDS&&fluidToolmakingFitted()&&RefineryFluidPool.isTankItem(getCarried())
             &&installedFluidTanks()<RefineryFluidPool.MAX_TANKS;
+    }
+    public boolean needsEmptyTank(){
+        return RefineryFluidPool.isCreateTank(getCarried())&&!RefineryFluidPool.isTankItem(getCarried());
     }
     public boolean canEjectFluidTank(){
         return view==FLUIDS&&getCarried().isEmpty()&&installedFluidTanks()>0
