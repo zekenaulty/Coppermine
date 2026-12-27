@@ -1,0 +1,283 @@
+{
+  "reopened": {
+    "aftercopy": {
+      "stage": "aftercopy",
+      "tick": 16692,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{ExtractChannel: 4b, Target: \"south\", RoundRobin: 0b, Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"north\"}, {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 16694
+    },
+    "baseline": {
+      "stage": "baseline",
+      "tick": 13330,
+      "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 13333
+    },
+    "budget-window": {
+      "before_clicks": 14261,
+      "both_showing_sources": 14397,
+      "before_frames": 14530
+    },
+    "closed": {
+      "stage": "closed",
+      "tick": 17812,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{ExtractChannel: 4b, Target: \"south\", RoundRobin: 0b, Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"north\"}, {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 17813
+    },
+    "copy": {
+      "stage": "copy",
+      "tick": 15516,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{ExtractChannel: 4b, Target: \"south\", RoundRobin: 0b, Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"north\"}, {InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 15519
+    },
+    "drained": {
+      "stage": "drained",
+      "tick": 14996,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 15004
+    },
+    "loaded": {
+      "stage": "loaded",
+      "tick": 14255,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 3b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 14260
+    },
+    "observed": {
+      "stage": "observed",
+      "tick": 14531,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 17b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 14531
+    },
+    "precopy": {
+      "stage": "precopy",
+      "tick": 15450,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 15456
+    },
+    "saved": {
+      "stage": "saved",
+      "tick": 14189,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 14197
+    },
+    "staged": {
+      "stage": "staged",
+      "tick": 13817,
+      "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 13823
+    },
+    "before_expiry": {
+      "stage": "baseline",
+      "tick": 9391,
+      "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 9398
+    },
+    "frames": {
+      "expired-2.png": [
+        11329,
+        11399
+      ],
+      "reopened-3.png": [
+        13399,
+        13406
+      ],
+      "original-3.png": [
+        16147,
+        16167
+      ],
+      "copy-2.png": [
+        16329,
+        16369
+      ],
+      "copy-3.png": [
+        16329,
+        16358
+      ],
+      "counts-3.png": [
+        16499,
+        16507
+      ],
+      "revoked-3.png": [
+        17187,
+        17207
+      ]
+    }
+  },
+  "fresh": {
+    "baseline": {
+      "stage": "baseline",
+      "tick": 2653,
+      "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 2660
+    },
+    "budget-window": {
+      "before_clicks": 4757,
+      "both_showing_sources": 4823,
+      "before_frames": 4955
+    },
+    "drained": {
+      "stage": "drained",
+      "tick": 5270,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 5277
+    },
+    "loaded": {
+      "stage": "loaded",
+      "tick": 4757,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 1b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 4757
+    },
+    "mismatch-window": {
+      "before_clicks": 3735,
+      "both_showing_sources": 3852,
+      "before_frames": 3987
+    },
+    "observed": {
+      "stage": "observed",
+      "tick": 4956,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 11b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 4963
+    },
+    "saved": {
+      "stage": "saved",
+      "tick": 4736,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 4742
+    },
+    "staged": {
+      "stage": "staged",
+      "tick": 4552,
+      "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 4556
+    },
+    "frames": {
+      "mismatch-counts-2.png": [
+        4259,
+        4262
+      ],
+      "saved-3.png": [
+        4686,
+        4691
+      ],
+      "limit-2.png": [
+        5009,
+        5033
+      ],
+      "limit-3.png": [
+        4995,
+        5029
+      ],
+      "limit-counts-3.png": [
+        5165,
+        5189
+      ],
+      "before-3.png": [
+        3169,
+        3229
+      ]
+    }
+  },
+  "restart": {
+    "frames": {
+      "label-2.png": [
+        15780,
+        15820
+      ],
+      "label-3.png": [
+        15783,
+        15820
+      ],
+      "restart-3.png": [
+        18200,
+        18260
+      ]
+    },
+    "reloaded": {
+      "stage": "reloaded",
+      "tick": 14890,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 14896
+    },
+    "postclose": {
+      "stage": "postclose",
+      "tick": 18630,
+      "supply": "[{count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[{count: 64, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 1b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 2b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 3b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 4b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 5b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 6b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 7b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 8b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 9b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 10b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 11b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 12b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 13b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 14b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 15b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 16b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 17b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 18b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 19b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 20b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 21b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 22b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 23b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 24b, id: \"minecraft:copper_ingot\"}, {count: 64, Slot: 25b, id: \"minecraft:copper_ingot\"}, {count: 12, Slot: 26b, id: \"minecraft:copper_ingot\"}]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 18630
+    }
+  }
+}

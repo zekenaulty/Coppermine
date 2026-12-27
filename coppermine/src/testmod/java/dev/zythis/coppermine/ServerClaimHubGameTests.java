@@ -71,7 +71,7 @@ public final class ServerClaimHubGameTests {
             test("protectedHubManualAndAssayStayReadOnly", 100, ServerClaimHubGameTests::protectedHubManualAndAssayStayReadOnly),
             test("protectedHubTravelLeavesTheSixteenthChunkUnspent", 100, ServerClaimHubGameTests::protectedHubTravelLeavesTheSixteenthChunkUnspent),
             test("protectedHubCopperAndOmniReadWorkingHydraulics", 600, ServerClaimHubGameTests::protectedHubCopperAndOmniReadWorkingHydraulics),
-            test("protectedHubEmptyHandGatesRetainPersonalDestinations", 200, ServerClaimHubGameTests::protectedHubEmptyHandGatesRetainPersonalDestinations),
+            test("protectedHubEmptyHandGatesRetainPersonalDestinations", 2 * RandomTeleport.TIMEOUT + 80, ServerClaimHubGameTests::protectedHubEmptyHandGatesRetainPersonalDestinations),
             test("protectedHubRejectsEditsBucketsWrenchesAndFakeAccess", 100, ServerClaimHubGameTests::protectedHubRejectsEditsBucketsWrenchesAndFakeAccess),
             test("unrelatedPrivateClaimsReceiveNoHubExceptions", 100, ServerClaimHubGameTests::unrelatedPrivateClaimsReceiveNoHubExceptions));
     }
@@ -194,18 +194,35 @@ public final class ServerClaimHubGameTests {
 
     public static void protectedHubEmptyHandGatesRetainPersonalDestinations(GameTestHelper h) {
         var scope = new Scope(h); var player = scope.actor(scope.hub); var identity = HubContent.owner(player);
+        scope.registerGateVisitor(player);
         var sky = ORIGIN.offset(HubBuilder.SKY); stand(player, sky);
-        h.assertTrue(click(player, sky).consumesAction() && player.level().dimension() == HubContent.Home.SKY.dimension,
-                "The actual protected Hub Sky gate did not travel through its native action");
-        var home = HubContent.homeOf(player, HubContent.Home.SKY);
-        h.assertTrue(home != null && HubContent.safeHome(player.serverLevel(), home.pos()), "Native Sky gate did not found a safe personal home");
-        HubContent.goToHub(player); h.assertTrue(player.level() == scope.hub, "Could not return from the native Sky gate");
-        stand(player, sky); click(player, sky);
-        h.assertTrue(player.level().dimension() == HubContent.Home.SKY.dimension
-                && home.equals(HubContent.homeOf(player, HubContent.Home.SKY)) && identity.equals(HubContent.owner(player)),
-                "The second protected gate visit replaced the personal home or team identity");
-        HubContent.goToHub(player);
+        var first = new java.util.concurrent.atomic.AtomicReference<HubContent.Homestead>();
+        h.assertTrue(click(player, sky).consumesAction() && player.level() == scope.hub,
+                "The Sky gate should accept the click before travel");
+        h.startSequence()
+            .thenWaitUntil(() -> h.assertTrue(player.level().dimension() == HubContent.Home.SKY.dimension,
+                    "Waiting for the protected Sky gate to deliver the visitor"))
+            .thenExecute(() -> {
+                var home = HubContent.homeOf(player, HubContent.Home.SKY);
+                h.assertTrue(home != null && HubContent.safeHome(player.serverLevel(), home.pos()),
+                        "Native Sky gate did not found a safe personal home");
+                first.set(home);
+                HubContent.goToHub(player); h.assertTrue(player.level() == scope.hub, "Could not return from the native Sky gate");
+                stand(player, sky);
+                h.assertTrue(click(player, sky).consumesAction(), "Second Sky gate click was refused");
+            })
+            .thenWaitUntil(() -> h.assertTrue(player.level().dimension() == HubContent.Home.SKY.dimension,
+                    "Waiting for the second Sky gate trip"))
+            .thenExecute(() -> {
+                h.assertTrue(first.get().equals(HubContent.homeOf(player, HubContent.Home.SKY)) && identity.equals(HubContent.owner(player)),
+                        "The second protected gate visit replaced the personal home or team identity");
+                HubContent.goToHub(player);
+                checkUnderworks(scope, player, identity);
+            }).thenSucceed();
+    }
 
+    private static void checkUnderworks(Scope scope, ServerPlayer player, UUID identity) {
+        var h = scope.h;
         var gate = ORIGIN.offset(HubBuilder.DUNGEON_GATE); stand(player, gate);
         h.assertTrue(click(player, gate).consumesAction() && player.level().dimension() == DungeonContent.WORLD,
                 "The actual protected Underworks gate was omitted from public Hub travel");
@@ -215,7 +232,6 @@ public final class ServerClaimHubGameTests {
                 "Underworks travel assigned the visitor's personal base to the public server team");
         scope.assertVisitor(player); HubContent.goToHub(player);
         h.assertTrue(player.level() == scope.hub && ServerClaims.owns(scope.hub, gate), "Travel damaged the shared Hub claim");
-        h.succeed();
     }
 
     public static void protectedHubRejectsEditsBucketsWrenchesAndFakeAccess(GameTestHelper h) {
@@ -355,6 +371,23 @@ public final class ServerClaimHubGameTests {
             actors.add(player); assertVisitor(player); return player;
         }
 
+        // The deferred gate and landfall look up this session by UUID. Keep the actor out of
+        // the real roster, login pipeline and save loop on the pinned disposable test server.
+        private Runnable unregisterVisitor = () -> {};
+        @SuppressWarnings("unchecked")
+        void registerGateVisitor(ServerPlayer player) {
+            try {
+                var field = net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");
+                field.setAccessible(true);
+                var index = (Map<UUID, ServerPlayer>) field.get(player.server.getPlayerList());
+                var id = player.getUUID();
+                h.assertTrue(index.putIfAbsent(id, player) == null, "Gate visitor UUID already in use");
+                unregisterVisitor = () -> index.remove(id, player);
+            } catch (ReflectiveOperationException failure) {
+                throw new AssertionError("Could not register the isolated gate visitor", failure);
+            }
+        }
+
         void assertVisitor(ServerPlayer player) {
             var serverTeam = ServerClaims.team(player.server).orElseThrow();
             h.assertTrue(!serverTeam.getMembers().contains(player.getUUID()) && !HubContent.owner(player).equals(ServerClaims.TEAM_ID)
@@ -370,6 +403,7 @@ public final class ServerClaimHubGameTests {
         void close() {
             if (closed) return; closed = true;
             try {
+                unregisterVisitor.run();
                 blocks.forEach((at, state) -> at.level.setBlockAndUpdate(at.at, state));
                 for (var player : actors) {
                     player.closeContainer();

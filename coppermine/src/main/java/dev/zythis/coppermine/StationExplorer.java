@@ -28,7 +28,15 @@ public final class StationExplorer {
     private static final WeakHashMap<MinecraftServer, Budget> BUDGETS = new WeakHashMap<>();
     private long nextScan;
     private int serial;
+    private int supplyAttempt;
     private Snapshot received;
+    StationExplorerSupply.Report supply;
+    public StationExplorerSupply.Report receivedSupply() { return supply; }
+    // A menu may open the Explorer more than once with the same page and rule.
+    public StationExplorerSupply.Focus focus(int node, int rule) {
+        supply = null;
+        return new StationExplorerSupply.Focus(node, rule, ++supplyAttempt);
+    }
     public final StationExplorerEdit edits = new StationExplorerEdit();
 
     // Server thread only. Discard excess work instead of building a queue of obsolete snapshots.
@@ -40,16 +48,21 @@ public final class StationExplorer {
         }
     }
 
-    public Request request(ProjectTableMenu menu, Direction branch, long cursor, int via) {
+    public Request request(ProjectTableMenu menu, Direction branch, long cursor, int via, StationExplorerSupply.Focus focus) {
         received = null;
-        return new Request(menu.containerId, ++serial, menu.front(), branch, cursor, via);
+        if (focus == null) supply = null;
+        return new Request(menu.containerId, ++serial, menu.front(), branch, cursor, via, focus);
     }
 
     public Snapshot received() { return received; }
 
     /** Zero cursor starts at the station. Otherwise renew the page (-1) or follow a marked conduit index. */
-    public record Request(int menuId, int serial, Direction front, Direction branch, long cursor, int via)
+    public record Request(int menuId, int serial, Direction front, Direction branch, long cursor, int via,
+                          StationExplorerSupply.Focus focus)
             implements CustomPacketPayload {
+        Request(int menuId, int serial, Direction front, Direction branch, long cursor, int via) {
+            this(menuId, serial, front, branch, cursor, via, null);
+        }
         Request(int menuId, int serial, Direction front, Direction branch) {
             this(menuId, serial, front, branch, 0, -1);
         }
@@ -60,9 +73,11 @@ public final class StationExplorer {
                 b.writeEnum(r.front);
                 b.writeEnum(r.branch);
                 b.writeLong(r.cursor).writeByte(r.via);
+                b.writeBoolean(r.focus != null);
+                if (r.focus != null) StationExplorerSupply.Focus.CODEC.encode(b, r.focus);
             },
             b -> new Request(b.readVarInt(), b.readInt(), b.readEnum(Direction.class), b.readEnum(Direction.class),
-                    b.readLong(), b.readByte()));
+                    b.readLong(), b.readByte(), b.readBoolean() ? StationExplorerSupply.Focus.CODEC.decode(b) : null));
         @Override public Type<Request> type() { return TYPE; }
 
         static void handle(Request r, IPayloadContext ctx) {
@@ -83,6 +98,8 @@ public final class StationExplorer {
                     return;
                 }
                 ctx.reply(menu.explorer.edits.open(player, menu, r, tracked(player)));
+                var report = menu.explorer.edits.report();
+                if (report != null) ctx.reply(report);
             });
         }
     }
@@ -217,7 +234,7 @@ public final class StationExplorer {
         return level.hasChunkAt(pos) && level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
     }
 
-    private static Stop access(ServerLevel level, BlockPos pos, Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
+    static Stop access(ServerLevel level, BlockPos pos, Predicate<BlockPos> tracked, Predicate<BlockPos> permitted) {
         if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos) || !tracked.test(pos))
             return Stop.UNAVAILABLE;
         if (!loaded(level, pos)) return Stop.UNLOADED;

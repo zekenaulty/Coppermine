@@ -81,7 +81,15 @@ public final class NearbyVillagePlayReview {
     }
 
     private static NearbyVillages.Entry entry(ServerPlayer player) throws CommandSyntaxException {
-        var entry = NearbyVillages.registry(player.serverLevel()).get(owner(player));
+        var id = owner(player);
+        var home = HubContent.Home.of(player.level().dimension());
+        if (home != null) {
+            var arrival = NearbyVillages.homeArrival(HubContent.Registry.of(player.server), home,
+                player.getUUID(), java.util.Optional.of(id));
+            require(arrival != null, "No accessible home in this dimension.");
+            id = arrival.owner();
+        }
+        var entry = NearbyVillages.registry(player.serverLevel()).get(id);
         require(entry != null, "No first-entry record yet; wait in a supported start or enter a founded home.");
         return entry;
     }
