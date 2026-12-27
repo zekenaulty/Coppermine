@@ -1,0 +1,367 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -49,12 +49,13 @@
+         }
+         // Poll once, and share one receiver order across all eligible offers in this pull.
+         List<ConduitItemRouting.Target> ordered = null;
+         int advance = 1;
+         int budget = batch;
+         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
++            ContactProfile.probes++;
+             var offered = source.extractItem(slot, budget, true);
+             if (offered.isEmpty()) continue;
+             if (pulse != null) pulse.stock = true;
+             int spare = port.extractFilter.spare(source, offered);
+             if (spare <= 0) continue;
+             if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
+@@ -77,13 +78,13 @@
+                 }
+                 var sample = offered.getItem();
+                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
+                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
+                 if (moved < 0) break;
+                 if (moved > 0 && budget == batch) advance = rank;
+-                budget -= moved;
++                budget -= moved; ContactProfile.delivered[port.rule]+=moved; if (moved>0) ContactProfile.commits++;
+                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                 break;
+             }
+         }
+         if (pulse != null) pulse.finish(batch, batch - budget, true, ordered != null);
+         if (budget < batch) delivered(l, be, side, port, port.itemInterval(), advance);
+@@ -131,12 +132,13 @@
+         int advance = 1;
+         int budget = batch;
+         // Emptying a pooled entry shifts later types down, even if a new fill slot hides the change.
+         // Keep each original type once. All reserve checks and typed drains still use the live port.
+         List<FluidStack> types = source instanceof WorkshopFluidPort workshop ? workshop.compactingOffers() : List.of();
+         for (int tank = 0; budget > 0 && tank < (types.isEmpty() ? source.getTanks() : types.size()); tank++) {
++            ContactProfile.probes++;
+             var inTank = types.isEmpty() ? source.getFluidInTank(tank) : types.get(tank);
+             if (inTank.isEmpty()) continue;
+             int spare = port.extractFilter.spare(source, inTank.copyWithAmount(Math.min(budget, inTank.getAmount())));
+             if (spare <= 0) continue;
+             var offered = source.drain(inTank.copyWithAmount(spare), IFluidHandler.FluidAction.SIMULATE);
+             if (offered.isEmpty()) continue;
+@@ -159,13 +161,13 @@
+                 if (fits <= 0) continue;
+                 var drained = source.drain(offered.copyWithAmount(fits), IFluidHandler.FluidAction.EXECUTE);
+                 if (drained.isEmpty()) break;
+                 int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                 if (filled > 0 && budget == batch) advance = rank;
+-                budget -= filled;
++                budget -= filled; ContactProfile.delivered[port.rule]+=filled; if (filled>0) ContactProfile.commits++;
+                 if (filled > 0) {
+                     var path = t.route().blocks();
+                     for (int i = 0; i < path.size(); i++) {
+                         var at = path.get(i);
+                         if (!l.hasChunkAt(at) || !(l.getBlockEntity(at) instanceof CopperlineConduitEntity c)) continue;
+                         var in = i == 0 ? side : step(at, path.get(i - 1));
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
+@@ -42,22 +42,23 @@
+      */
+     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, BlockPos... skip) {
+         return receivers(l, start, domain, channel, false, skip);
+     }
+
+     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace, BlockPos... skip) {
++        ContactProfile.route();
+         var depth = new HashMap<BlockPos, Integer>();
+         Map<BlockPos, BlockPos> parents = trace ? new HashMap<>() : null;
+         var todo = new ArrayDeque<BlockPos>();
+         todo.add(start);
+         depth.put(start, 0);
+         record Endpoint(BlockPos pos, Direction face, int rule, int channel) {}
+         var endpoints = new HashSet<Endpoint>();
+         var out = new ArrayList<Receiver>();
+         while (!todo.isEmpty() && depth.size() < LIMIT) {
+-            var p = todo.poll();
++            var p = todo.poll(); ContactProfile.visits++;
+             int d0 = depth.get(p);
+             if (!l.hasChunkAt(p) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+             var remote = RemotePair.peer(c);
+             if (remote != null && !skipped(remote, skip) && !depth.containsKey(remote)) {
+                 depth.put(remote, d0 + 1);
+                 if (parents != null) parents.put(remote, p);
+@@ -81,12 +82,13 @@
+                     if (endpoints.add(new Endpoint(next, port.target, port.rule, port.insertChannel)))
+                         out.add(new Receiver(p, d, next, port, d0, parents == null ? null : new Route(start, p, d, parents)));
+                 }
+             }
+         }
+         out.sort(Comparator.comparingInt((Receiver r) -> -r.port().priority).thenComparingInt(Receiver::distance));
++        ContactProfile.routeNs += System.nanoTime() - ContactProfile.routeStart;
+         return out;
+     }
+
+     private static boolean skipped(BlockPos p, BlockPos[] skip) {
+         for (var s : skip) if (p.equals(s)) return true;
+         return false;
+--- a/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
+@@ -453,24 +453,26 @@
+                     ConduitWorld.pulse(sl, be, face);
+             }
+         }
+         if (be.work == 0) return;
+         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
+         if ((be.work & 7) == 0) return;
++        ContactProfile.begin(be);
+         long t = level.getGameTime() + pos.asLong();
+         // The item intervals are 5, 10 and 20 ticks. Fluid and FE have their own steps.
+         boolean items = (be.work & 1) != 0 && Math.floorMod(t, 5) == 0;
+         boolean fluids = (be.work & 2) != 0 && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0;
+         boolean energy = (be.work & 4) != 0 && Math.floorMod(t, FeNetwork.STEP) == 0;
+-        if (!items && !fluids && !energy) return;
++        if (!items && !fluids && !energy) { ContactProfile.end(be); return; }
+         for (var side : Direction.values()) {
+             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
+             if (items && !be.fitted(side)) be.pull(sl, side, ConduitDomain.ITEM, t);
+             if (fluids) be.pull(sl, side, ConduitDomain.FLUID, t);
+             if (energy) be.pull(sl, side, ConduitDomain.ENERGY, t);
+         }
++        ContactProfile.end(be);
+     }
+
+     private void pull(ServerLevel level, Direction side, ConduitDomain domain, long time) {
+         var schedule = port(domain, side).schedule;
+         if (schedule != null) schedule.pull(level, this, side, time);
+     }
+--- a/docs/evidence/conduit-observation-638/ContactProfile.java
++++ b/docs/evidence/conduit-observation-638/ContactProfile.java
+@@ -29,13 +29,13 @@
+ import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+
+ /** Scratch testmod only. No gameplay registry, UI or save hooks. */
+ @EventBusSubscriber(modid = "coppermine")
+ public final class ContactProfile {
+     static final BlockPos START = new BlockPos(3, 91, 3);
+-    static final int WARM = 40, SAMPLE = 200, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
++    static final int WARM = 40, SAMPLE = 320, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+     static final com.sun.management.ThreadMXBean MX = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+     static final Path OUTPUT = Path.of("contacts.csv");
+     record Run(ConduitDomain domain, int nodes, int rules, String mode, int watches) {}
+     static final ArrayDeque<Run> QUEUE = new ArrayDeque<>();
+     static final StringBuilder CSV = new StringBuilder(1 << 20);
+     static final int[] delivered = new int[16];
+@@ -55,39 +55,39 @@
+                     || !Files.isRegularFile(Path.of(".mcbotty-disposable"))
+                     || !Files.isRegularFile(Path.of("contact-disposable-ok"))) throw new IllegalStateException("Requires fresh fixture");
+             for (var pos : BlockPos.betweenClosed(START.west().north(), START.offset(15, 1, 15)))
+                 if (!l.hasChunkAt(pos) || !l.isEmptyBlock(pos)) throw new IllegalStateException("Need loaded air at " + pos);
+             CSV.append("domain,nodes,rules,mode,watches,tick,time,ns,cpu,alloc,pullNs,pullBytes,routeNs,walks,visits,probes,commits,out,a,b,byRule\n");
+             for (var d : new ConduitDomain[]{ConduitDomain.ITEM, ConduitDomain.FLUID}) {
+-                for (int n : new int[]{12,184}) {
++                for (int n : new int[]{12,14,184,256}) {
+                     for (int r : new int[]{1,2,4,8,16}) {
+                         for (String mode : new String[]{"whole","split","empty","full","copies"}) {
+                             if (r != 1 && r != 16 && !mode.equals("whole")) continue;
+                             if (r == 1 && mode.equals("copies")) continue;
+                             QUEUE.add(new Run(d,n,r,mode,0));
+                         }
+                     }
+                 }
+             }
+-            for(int n:new int[]{12,184}) {
+-                for(int rules:new int[]{1,16}) {
+-                    for (String mode:new String[]{"empty","full","whole","split"}) {
+-                        for(int count:new int[]{1,16})QUEUE.add(new Run(ConduitDomain.ITEM,n,rules,mode,count));
+-                    }
+-                }
+-            }
++            // WATCH-CASES
+             int ticks = QUEUE.size() * (WARM + SAMPLE);
+             next(l);
+             c.getSource().sendSuccess(() -> Component.literal("CONTACTS started " + ticks), false);
+             return 1;
+         }));
+     }
+
+     static boolean mode(String m) { return run.mode.equals(m); }
+     static boolean item() { return run.domain == ConduitDomain.ITEM; }
+-    static BlockPos node(int i) { return START.offset(i % 16, 0, i / 16); }
++    static BlockPos node(int i) {
++        if(built==14) {
++            if(i==5 || i==6) return START.offset(4,0,i-4);
++            if(i>11) return START.offset(4,0,i-9);
++            return START.east(i<5?i:i-2);
++        }
++        return START.offset(i % 16, 0, i / 16); }
+
+     record Vessel(BlockPos at, ChestBlockEntity chest, ChestBlockEntity extra, RefineryFluidPool pool) {
+         static Vessel place(ServerLevel l, BlockPos at, boolean debit) {
+             if (!item()) {
+                 l.setBlock(at, ProjectTableContent.BLOCK.get().defaultBlockState(), FLAGS);
+                 var table = (ProjectTableEntity) l.getBlockEntity(at);
+@@ -133,26 +133,13 @@
+             l.setBlock(at,Blocks.AIR.defaultBlockState(),FLAGS|Block.UPDATE_SUPPRESS_DROPS);
+             if (extra!=null) l.setBlock(at.north(),Blocks.AIR.defaultBlockState(),FLAGS|Block.UPDATE_SUPPRESS_DROPS);
+         }
+     }
+
+     static void next(ServerLevel l) {
+-        for(var view:views) {
+-            var state=view.read(l);
+-            int n=state.ticks()/5;
+-            for(var f:state.sources()) {
+-                boolean flowing=mode("whole")||mode("split");
+-                if(f.pulses()<n||f.pulses()>n+1||f.limit()!=64*f.pulses()
+-                        ||f.accepted()+f.elsewhere()!=(flowing?64*f.pulses():0)
+-                        ||f.fullPulses()!=(flowing?f.pulses():0)
+-                        ||f.empty()!=(mode("empty")?f.pulses():0))
+-                    throw new IllegalStateException("Window disagreed "+state);
+-            }
+-            view.close();
+-        }
+-        views.clear();
++        // WATCH-CLOSE
+         run = QUEUE.poll();
+         if (run==null) {
+             try { Files.writeString(OUTPUT,CSV,StandardOpenOption.CREATE_NEW); }
+             catch (java.io.IOException e) { throw new IllegalStateException(e); }
+             System.out.println("CONTACTS finished");
+             return;
+@@ -180,34 +167,22 @@
+                 right.rule(run.domain,Direction.NORTH,Direction.SOUTH,i).insert=true;
+             }
+         }
+         left.portsChanged();right.portsChanged();pull.portsChanged();
+     }
+
+-    static final java.util.List<ConduitObservation.Window> views=new java.util.ArrayList<>();
++    // WATCH-STATE
+     @SubscribeEvent
+     public static void pre(ServerTickEvent.Pre e) {
+         if (run==null) return;
+         int supply = item()?run.rules*64:Math.min(256000,run.rules*20000);
+         source.inject(mode("empty")?0:supply,mode("split"));
+         a.inject(mode("full")?(item()?1728:256000):0,false);
+         b.inject(mode("full")?(item()?1728:256000):0,false);
+         initial=source.total();beforeA=a.total();beforeB=b.total();
+-        if(tick==0 && run.watches>0) {
+-            var l=e.getServer().overworld();
+-            var sources=new java.util.ArrayList<ConduitObservation.Endpoint>();
+-            for(int i=0;i<run.rules;i++) sources.add(new ConduitObservation.Endpoint(
+-                    START,Direction.WEST,Direction.EAST,i,i));
+-            for(int i=0;i<run.watches;i++) {
+-                int key=i%run.rules;
+-                var receiver=new ConduitObservation.Endpoint(left.getBlockPos(),Direction.UP,Direction.DOWN,key,key);
+-                var view=ConduitObservation.watch(l,receiver,sources,SAMPLE);
+-                if(view==null)throw new IllegalStateException("Missing view");
+-                views.add(view);
+-            }
+-        }
++        // WATCH-OPEN
+         Arrays.fill(delivered,0);
+         probes=walks=visits=commits=0;
+         pullNs=alloc=routeNs=0;
+         measuring=true;
+         bytes=MX.getCurrentThreadAllocatedBytes();
+         cpu=MX.getCurrentThreadCpuTime();
+@@ -231,12 +206,23 @@
+     @SubscribeEvent
+     public static void post(ServerTickEvent.Post e){
+         if(!measuring)return;
+         long ns=System.nanoTime()-start, cpuNs=MX.getCurrentThreadCpuTime()-cpu, allocated=MX.getCurrentThreadAllocatedBytes()-bytes;
+         measuring=false;
+         int out=initial-source.total(), da=a.total()-beforeA, db=b.total()-beforeB;
++        if (!item()) {
++            int lava=mode("split")?initial/2:0;
++            int water=initial-lava+beforeA+beforeB;
++            int leftWater=source.pool.pureAmount(Fluids.WATER);
++            int leftLava=source.pool.pureAmount(Fluids.LAVA);
++            if (leftWater+a.pool.pureAmount(Fluids.WATER)+b.pool.pureAmount(Fluids.WATER)!=water
++                    || leftLava+a.pool.pureAmount(Fluids.LAVA)+b.pool.pureAmount(Fluids.LAVA)!=lava)
++                throw new IllegalStateException("Type imbalance "+run);
++            if (mode("split") && run.rules==1 && probes>0 && (leftWater!=0 || leftLava!=0))
++                throw new IllegalStateException("Missed shifted stock "+run);
++        }
+         if (out!=da+db || out!=Arrays.stream(delivered).sum() || da<0 || db<0) throw new IllegalStateException("Imbalance "+run);
+         if(tick>=0) CSV.append(run.domain+","+run.nodes+","+run.rules+","+run.mode+","+run.watches+","+tick+","+
+                 e.getServer().overworld().getGameTime()+","+ns+","+cpuNs+","+allocated+","+pullNs+","+alloc+","+routeNs+","+
+                 walks+","+visits+","+probes+","+commits+","+out+","+da+","+db+","+vector()+"\n");
+         if(++tick==SAMPLE)next(e.getServer().overworld());
+     }
+--- a/docs/evidence/conduit-observation-638/summarize.py
++++ b/docs/evidence/conduit-observation-638/summarize.py
+@@ -36,62 +36,61 @@
+
+
+ def totals(rows):
+     return [sum(r[k] for r in rows) for k in COUNTERS] + [tuple(map(sum, zip(*(r["turns"] for r in rows))))]
+
+
+-def active_counters(rows):
+-    # Different world start times can shift the first scheduled pull within a five-tick cycle.
+-    return [tuple(r[k] for k in (*COUNTERS, "turns")) for r in rows if r["probes"]]
+-
+-
+ def summary(key, rows):
+-    require([r["tick"] for r in rows] == list(range(200)), f"Bad sample length {key}")
++    require([r["tick"] for r in rows] == list(range(320)), f"Bad sample length {key}")
+     require(all(r["time"] == rows[0]["time"] + r["tick"] for r in rows), f"Tick gap {key}")
+     active = [r for r in rows if r["probes"]]
+-    require(len(active) == 40, f"Unexpected poll frequency {key}")
++    require(len(active) == 64, f"Unexpected poll frequency {key}")
++    require(all(b["tick"] - a["tick"] == 5 for a, b in zip(active, active[1:])), f"Bad cadence {key}")
++    require(all(not any(row[k] for k in COUNTERS) for row in rows if not row["probes"]), f"Off-cycle {key}")
+     out, a, b, writes, probes, walks, visits, turns = totals(rows)
+     require(a == b, f"Unequal receivers {key}")
+     require(key[3] != "empty" or walks == 0, f"Idle discovery {key}")
+     if key[3] in ("empty", "full"):
+         require(out == 0, f"Unexpected transfer {key}")
+     else:
+-        require(out > 0, f"Unexpected stall {key}")
++        amount = 64 if key[0] == "ITEM" else 20_000
++        copies = key[3] == "copies"
++        rules = 1 if copies else int(key[2])
++        require(all(row["out"] == amount for row in active), f"Wrong allowance {key}")
++        require(all(x == 64 * amount // rules for x in turns[:rules]) and not any(turns[rules:]),
++                f"Wrong turn split {key} {turns}")
++        for i in range(rules):
++            require(sum(r["a"] for r in active if r["turns"][i]) == turns[i] // 2, f"Lost receiver {key} {i}")
++        require(all(row["walks"] == 1 for row in active), f"Repeated discovery {key}")
+
+     def metric(k, statistic=p95, group=active):
+         return round(statistic([r[k] for r in group]) / 1e6, 4)
+
+-    return [*key, *[x / 10 for x in (out, a, b, writes, probes, walks, visits)],
++    return [*key, *[x / 16 for x in (out, a, b, writes, probes, walks, visits)],
+             metric("pullNs"), metric("routeNs"), p95([r["pullBytes"] for r in active]),
+             metric("pullNs", statistics.median), metric("ns", p95, rows), metric("ns", max, rows),
+-            "/".join(f"{x / 10:g}" for x in turns)]
++            "/".join(f"{x / 16:g}" for x in turns)]
+
+
+ def main(path):
+     cases = load(path)
+     expected = set()
+-    for nodes in ("12", "184"):
++    for nodes in ("12", "14", "184", "256"):
+         for rules in ("1", "2", "4", "8", "16"):
+             modes = ["whole"]
+             if rules in ("1", "16"):
+                 modes += ["split", "empty", "full"]
+             if rules == "16":
+                 modes.append("copies")
+             for mode in modes:
+                 for domain in ("ITEM", "FLUID"):
+                     expected.add((domain, nodes, rules, mode, "0"))
+-                if rules in ("1", "16") and mode != "copies":
+-                    for n in ("1", "16"):
+-                        expected.add(("ITEM", nodes, rules, mode, n))
+     require(expected == cases.keys(), f"Missing or extra cases {expected ^ cases.keys()}")
+     writer = csv.writer(sys.stdout, lineterminator="\n")
+     writer.writerow([*KEY, "units20", "a20", "b20", "commits20", "probes20", "walks20", "visits20",
+                      "pull95ms", "route95ms", "pull95bytes", "pull50ms", "tick95ms", "peakms", "byRule20"])
+     for key, rows in cases.items():
+-        control = cases[(*key[:-1], "0")]
+-        require(totals(rows) == totals(control), f"Observation changed counters {key}")
+-        require(active_counters(rows) == active_counters(control), f"Observation changed pull order {key}")
+         writer.writerow(summary(key, rows))
+
+
+ if __name__ == "__main__":
+     main(sys.argv[1])

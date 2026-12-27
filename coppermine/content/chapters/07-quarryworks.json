@@ -393,7 +393,7 @@
     },
     {
       "id": "foldstone_grain",
-      "title": "Two threads, one grain",
+      "title": "Two threads, one Foldstone Grain",
       "subtitle": "A fitting for the Work Belt",
       "icon": "coppermine:foldstone_grain",
       "x": -8,
@@ -415,6 +415,7 @@
       "journal": "I stretched the mesh. Two threads a finger apart still ran through one grain. One andesite and one iron nugget will hold it steady.",
       "text": [
         "Combine one Foldstone Grain, one andesite and one iron nugget anywhere in your 2×2 crafting grid to make a Stabilized Foldstone Fitting.",
+        "Curious about the threads? In Survival, empty both hands and look at a Copper Barrel. Crouch and use it. Keep looking at the barrel, open chat and click Step inside within 15 seconds. Walk to either light to return. The visit is optional and costs nothing.",
         "Short of parts? Crouch and rinse four cobblestone in flowing water for another grain, the andesite and the iron nugget. Set aside a ninth handful if you also need eight for the Millstone.",
         "At a placed Project Table, put the Work Belt and fitting in Equipment. Take the belt to install its permanent socket. Fit a spare Project Table next.",
         "Each player can make this find by hand. Use a mesh on flowing water with four matching cobblestone, sand or gravel in your offhand. A gift or a teammate’s discovery leaves your own find to you. If your belt and inventory are full, Ada keeps the copper until you make room."
@@ -445,7 +446,8 @@
         "Four concentrates make one lapis lazuli for enchanting or blue dye. Add two gold sheets to the Brass Mesh for guaranteed Gold Fines. Upgrade Gold with four diamonds for a guaranteed amethyst shard. Both meshes keep the earlier bonus rolls. No mesh produces diamonds.",
         "A Diamond Mesh also has a 2% chance to catch a Uranium Fleck from gravel. Mine natural emerald ore without Silk Touch for one fleck, or its deepslate variant for four.",
         "For heat underground, build a Compact Reactor and load a Verdant Cartridge. Enable it beside a Solar Heat Receiver or connect a thermal cell by conduit. It spends fuel only on demand. Redstone pauses it.",
-        "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output."
+        "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output.",
+        "For another 24 kW per side, sneak-place a Reactor Header against the side of the reactor, put a Reactor Fin on the header, then disable the reactor and fit that side under Jacket."
       ],
       "requires": [
         "quarryworks.coarse_sample"
@@ -504,7 +506,8 @@
         "Fabricate Twin-source Refinery Works in the Project Table, then combine it with a Project Table, Integrated Kiln, Thermal Exchanger and Hydraulic Washing Chamber. The milling, crushing, kiln, water-fan and lava-fan lessons open the constituent drawings, and Normal, Expert and Extreme also require the two live Works trials on the Refinery Works plan. Easy and Normal need no brass or lapis; Expert and Extreme add industrial parts and a brass Geared Tool Bearing (check JEI for the active mode's exact plans). A packed table or kiln carries its items into the new drawer; empty the other parts before combining them.",
         "Fill the new block with one water bucket and one lava bucket. Connect shaft power at either side. These are retained operating media. Fit any of the Fiber, Iron, Copper, Brass, Gold and Diamond Meshes in their six labeled Plant slots. Gravel crush is the default cobblestone route: it keeps the base metal outputs and uses the highest-tier fitted mesh with a matching recipe on every charge. That mesh retains every earlier tier’s products; older fitted meshes do not dilute its yield. The screen shows the active mesh. Refine also offers Gravel wash, Sand crush and Sand wash; only Gravel crush uses the fitted meshes. Washing turns each packed metal-fines pile into two washed piles, then the fan kiln produces ingots. Redstone grit, luminous grit, quartz chips and lapis concentrate consolidate automatically in the shared drawer.",
         "Ordinary use opens the Project Table grid and counted drawer. Plant opens the machine controls; crouch-use also opens Plant. Crouch-use a Barrel Drawer to expand the same storage. Higher RPM accelerates this advanced fan stage. Four golems can share this workbench. A redstone signal pauses the refinery. Mining it packs inventories, meshes, fluids, pinned recipes and pending output. Claim an extra packed drawer here for the new production line.",
-        "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved."
+        "Set a connected face to Products in Sides to export finished drawer stock, completed smelting and crafting results, and completed byproducts waiting behind a full drawer. Refine keeps mineral intermediates for finishing while it is enabled. Storage gives deliberate access to raw drawer stock; Output still means the pinned crafting result. Zinc washing also yields Gunpowder: 1/18 chance per loose fine, or 50% per nine-fines pile, with the existing metal yield preserved.",
+        "Need a long run of conduits? Face the refinery and set a Foundry Support two blocks to each side. Fit a One-Piece Bedplate from the Industrial Foundry on the left. Keep the rear rail clear above the shaft. Use an empty hand on the right support and select Form. With Kindled heat and a turning shaft, the Hall runs one dry turn. Stock the drawer from the Refinery Hall page in JEI. Draw 32 saves two copper sheets. A paid lot waits in the refinery through repairs until all 32 fit in the drawer."
       ],
       "requires": [
         "quarryworks.refinery_works",
