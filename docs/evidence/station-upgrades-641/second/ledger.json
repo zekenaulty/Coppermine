@@ -1,0 +1,422 @@
+{
+  "local_revision": "cf20a2976b5bb95521abf1fb71d9089ef1a222df",
+  "jar_sha256": "c87f97a49d7fdab38db9c4a4b24976c11927f881ab2b7f2e4550cda300dec746",
+  "race_ms_from_first_call": [
+    [
+      0.0,
+      1163.525
+    ],
+    [
+      51.329,
+      1242.249
+    ]
+  ],
+  "seed": 641,
+  "actors": {
+    "writer": "Project Table, GUI 2",
+    "peer": "Advanced Refinery, GUI 3"
+  },
+  "first_cut": {
+    "observed_spent": 2,
+    "observed_tick": 18509
+  },
+  "departure": {
+    "observed_spent": 2,
+    "observed_tick": 19017
+  },
+  "chunks": {
+    "unloaded": 19054,
+    "reloaded": 19215
+  },
+  "shutdown": {
+    "observed_spent": 1,
+    "observed_tick": 20019
+  },
+  "ordered_receipts": [
+    {
+      "sample": "baseline",
+      "tick": 9559,
+      "split": false,
+      "paid": {
+        "39:14": 1
+      },
+      "writer": 60,
+      "peer": 60,
+      "end": 9567
+    },
+    {
+      "sample": "expired",
+      "tick": 12033,
+      "split": false,
+      "paid": {
+        "39:14": 1
+      },
+      "writer": 60,
+      "peer": 60,
+      "end": 12106
+    },
+    {
+      "sample": "stale",
+      "tick": 13669,
+      "split": false,
+      "paid": {
+        "39:14": 1
+      },
+      "writer": 60,
+      "peer": 60,
+      "end": 13710
+    },
+    {
+      "sample": "rechecked",
+      "tick": 14691,
+      "split": false,
+      "paid": {
+        "39:14": 1
+      },
+      "writer": 60,
+      "peer": 60,
+      "end": 14725
+    },
+    {
+      "sample": "returned",
+      "tick": 15460,
+      "split": false,
+      "paid": {},
+      "writer": 60,
+      "peer": 61,
+      "end": 15534
+    },
+    {
+      "sample": "race",
+      "tick": 16143,
+      "split": false,
+      "paid": {
+        "1:3": 1
+      },
+      "writer": 59,
+      "peer": 61,
+      "end": 16205
+    },
+    {
+      "sample": "after-split-attempt",
+      "tick": 17400,
+      "split": false,
+      "paid": {
+        "1:3": 1
+      },
+      "writer": 59,
+      "peer": 61,
+      "end": 17408
+    },
+    {
+      "sample": "intact",
+      "tick": 18088,
+      "split": false,
+      "paid": {
+        "1:3": 1
+      },
+      "writer": 59,
+      "peer": 61,
+      "end": 18137
+    },
+    {
+      "sample": "split",
+      "tick": 18639,
+      "split": true,
+      "paid": {
+        "1:3": 2,
+        "1:11": 1,
+        "7:0": 1
+      },
+      "writer": 56,
+      "peer": 61,
+      "end": 18644
+    },
+    {
+      "sample": "restored",
+      "tick": 18645,
+      "split": false,
+      "paid": {
+        "1:3": 2,
+        "1:11": 1,
+        "7:0": 1
+      },
+      "writer": 56,
+      "peer": 61,
+      "end": 18666
+    },
+    {
+      "sample": "departure",
+      "tick": 19219,
+      "split": false,
+      "paid": {
+        "1:3": 3,
+        "1:11": 2,
+        "7:0": 2
+      },
+      "writer": 53,
+      "peer": 61,
+      "end": 19289
+    },
+    {
+      "sample": "resumed",
+      "tick": 22668,
+      "split": false,
+      "paid": {
+        "1:3": 4,
+        "1:11": 2,
+        "7:0": 2
+      },
+      "writer": 52,
+      "peer": 61,
+      "end": 22734
+    },
+    {
+      "sample": "idle",
+      "tick": 22854,
+      "split": false,
+      "paid": {
+        "1:3": 4,
+        "1:11": 2,
+        "7:0": 2
+      },
+      "writer": 52,
+      "peer": 61,
+      "end": 22906
+    },
+    {
+      "sample": "refund1",
+      "tick": 24023,
+      "split": false,
+      "paid": {
+        "1:3": 3,
+        "1:11": 1,
+        "7:0": 1
+      },
+      "writer": 52,
+      "peer": 64,
+      "end": 24053
+    },
+    {
+      "sample": "refund2",
+      "tick": 24575,
+      "split": false,
+      "paid": {
+        "1:3": 2
+      },
+      "writer": 52,
+      "peer": 67,
+      "end": 24615
+    },
+    {
+      "sample": "refund3",
+      "tick": 25129,
+      "split": false,
+      "paid": {
+        "1:3": 1
+      },
+      "writer": 52,
+      "peer": 68,
+      "end": 25146
+    },
+    {
+      "sample": "refund4",
+      "tick": 25596,
+      "split": false,
+      "paid": {},
+      "writer": 52,
+      "peer": 69,
+      "end": 25645
+    },
+    {
+      "sample": "full50",
+      "tick": 26081,
+      "split": false,
+      "paid": {
+        "1:3": 1,
+        "1:11": 1,
+        "7:0": 1,
+        "7:1": 1,
+        "7:2": 1,
+        "7:3": 1,
+        "7:4": 1,
+        "7:5": 1,
+        "7:6": 1,
+        "7:7": 1,
+        "7:8": 1,
+        "7:9": 1,
+        "7:10": 1,
+        "7:11": 1,
+        "15:0": 1,
+        "15:1": 1,
+        "15:2": 1,
+        "15:3": 1,
+        "15:4": 1,
+        "15:5": 1,
+        "15:6": 1,
+        "15:7": 1,
+        "15:8": 1,
+        "15:9": 1,
+        "15:10": 1,
+        "15:11": 1,
+        "28:0": 1,
+        "28:1": 1,
+        "28:2": 1,
+        "28:3": 1,
+        "28:4": 1,
+        "28:5": 1,
+        "28:6": 1,
+        "28:7": 1,
+        "28:8": 1,
+        "28:9": 1,
+        "28:10": 1,
+        "28:11": 1,
+        "39:0": 1,
+        "39:1": 1,
+        "39:2": 1,
+        "39:3": 1,
+        "39:4": 1,
+        "39:5": 1,
+        "39:6": 1,
+        "39:7": 1,
+        "39:8": 1,
+        "39:9": 1,
+        "39:10": 1,
+        "39:11": 1
+      },
+      "writer": 52,
+      "peer": 19,
+      "end": 26144
+    },
+    {
+      "sample": "return50",
+      "tick": 26971,
+      "split": false,
+      "paid": {},
+      "writer": 102,
+      "peer": 19,
+      "end": 27020
+    },
+    {
+      "sample": "final",
+      "tick": 27591,
+      "split": false,
+      "paid": {},
+      "writer": 102,
+      "peer": 19,
+      "end": 27600
+    }
+  ],
+  "frames": {
+    "writer-totals.png": {
+      "clock": "client",
+      "ticks": [
+        10769,
+        10809
+      ]
+    },
+    "peer-preview.png": {
+      "clock": "client",
+      "ticks": [
+        10739,
+        10769
+      ]
+    },
+    "peer-totals.png": {
+      "clock": "client",
+      "ticks": [
+        10979,
+        11029
+      ]
+    },
+    "peer-race.png": {
+      "clock": "client",
+      "ticks": [
+        15929,
+        15969
+      ]
+    },
+    "writer-race.png": {
+      "clock": "client",
+      "ticks": [
+        15909,
+        15929
+      ]
+    },
+    "writer-split.png": {
+      "clock": "client",
+      "ticks": [
+        18589,
+        18605
+      ]
+    },
+    "writer-cut-preview.png": {
+      "clock": "server",
+      "ticks": [
+        18484,
+        18491
+      ]
+    },
+    "writer-departure-preview.png": {
+      "clock": "server",
+      "ticks": [
+        18982,
+        18994
+      ]
+    },
+    "writer-cold-preview.png": {
+      "clock": "server",
+      "ticks": [
+        20005,
+        20012
+      ]
+    },
+    "peer-refund1-preview.png": {
+      "clock": "server",
+      "ticks": [
+        23670,
+        23706
+      ]
+    },
+    "peer-full50.png": {
+      "clock": "client",
+      "ticks": [
+        26028,
+        26042
+      ]
+    },
+    "writer-return50.png": {
+      "clock": "client",
+      "ticks": [
+        26808,
+        26848
+      ]
+    }
+  },
+  "common_settings": {
+    "0": [
+      "{item: {east: {InsertChannel: 15b, Extract: 0b, Insert: 1b}, west: {InsertChannel: 15b, Extract: 0b, Insert: 1b}}}",
+      "[]"
+    ],
+    "1": [
+      "{item: {west: {ExtractChannel: 3b, Control: \"ALWAYS\", Extract: 1b, Insert: 0b, RecentService: [I; 0, 0, 0]}}}",
+      "[{ExtractChannel: 3b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"west\"}, {ExtractChannel: 11b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 2, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}]"
+    ],
+    "7": [
+      "{item: {west: {Control: \"ALWAYS\", Extract: 1b, Insert: 0b, RecentService: [I; 0, 0, 0]}}}",
+      "[{ExtractChannel: 1b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 2b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 2, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 3b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 3, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 4b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 4, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 5b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 5, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 6b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 6, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 7b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 7, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 8b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 8, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 9b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 9, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 10b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 10, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 11b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 11, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}]"
+    ],
+    "15": [
+      "{item: {west: {Control: \"ALWAYS\", Extract: 1b, Insert: 0b, RecentService: [I; 0, 0, 0]}}}",
+      "[{ExtractChannel: 1b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 2b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 2, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 3b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 3, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 4b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 4, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 5b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 5, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 6b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 6, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 7b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 7, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 8b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 8, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 9b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 9, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 10b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 10, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 11b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 11, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}]"
+    ],
+    "28": [
+      "{item: {west: {Control: \"ALWAYS\", Extract: 1b, Insert: 0b, RecentService: [I; 0, 0, 0]}}}",
+      "[{ExtractChannel: 1b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 2b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 2, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 3b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 3, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 4b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 4, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 5b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 5, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 6b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 6, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 7b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 7, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 8b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 8, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 9b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 9, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 10b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 10, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 11b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 11, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}]"
+    ],
+    "39": [
+      "{item: {west: {Control: \"ALWAYS\", Extract: 1b, Insert: 0b, RecentService: [I; 0, 0, 0]}}}",
+      "[{ExtractChannel: 1b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 1, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 2b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 2, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 3b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 3, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 4b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 4, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 5b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 5, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 6b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 6, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 7b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 7, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 8b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 8, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 9b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 9, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 10b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 10, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}, {ExtractChannel: 11b, Control: \"ALWAYS\", Target: \"east\", Extract: 1b, Rule: 11, Insert: 0b, Domain: \"item\", Arm: \"west\", RecentService: [I; 0, 0, 0]}]"
+    ]
+  }
+}
