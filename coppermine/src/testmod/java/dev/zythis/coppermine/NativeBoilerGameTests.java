@@ -27,7 +27,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.*;
 import static net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.*;
 
-/** Native Create 6.0.10 control. Only the water feed and copper input are supplied by the fixture. */
+/** Native Create 6.0.10 control. Seed the equipment and supplies. Let the heat network and Create do the work. */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class NativeBoilerGameTests {
@@ -171,6 +171,15 @@ public final class NativeBoilerGameTests {
                 && inlet.getFluidInTank(0).getAmount() == 250, "ordinary tank simulated drain changed contents");
         h.assertTrue(outlet.drain(water(150), EXECUTE).getAmount() == 150 && outlet.drain(100, EXECUTE).getAmount() == 100
                 && inlet.getFluidInTank(0).isEmpty(), "ordinary tank failed to return its entire charge");
+        int capacity = inlet.getTankCapacity(0);
+        h.assertTrue(capacity > 250 && capacity == outlet.getTankCapacity(0)
+                        && inlet.fill(water(capacity - 7), EXECUTE) == capacity - 7,
+                "ordinary tank did not share usable capacity");
+        h.assertTrue(inlet.fill(water(250), SIMULATE) == 7 && outlet.getFluidInTank(0).getAmount() == capacity - 7
+                        && inlet.fill(water(250), EXECUTE) == 7, "partial fill did not respect headroom");
+        h.assertTrue(inlet.fill(water(250), SIMULATE) == 0 && inlet.fill(water(250), EXECUTE) == 0
+                        && outlet.drain(capacity, EXECUTE).getAmount() == capacity && inlet.getFluidInTank(0).isEmpty(),
+                "full store accepted more water or lost stock");
     }
 
     private static void boilerPorts(Rig rig) {
@@ -205,14 +214,21 @@ public final class NativeBoilerGameTests {
                             && rig.port(rig.top).fill(water(25), EXECUTE) == 25, "boiler ports refused water");
                 })
                 .thenWaitUntil(() -> rig.check(1, 10, 64, 16_384))
+                // A single 50 mB pulse can hold the displayed supply through a complete stroke.
+                // No further water enters. Never book that peak again as exportable volume.
+                .thenExecute(rig::startSample).thenIdle(40)
                 .thenExecute(() -> {
+                    rig.check(1, 10, 64, 16_384);
+                    rig.first.checkItem(h, true);
+                    h.assertTrue(rig.supplied == 0 && rig.credit - rig.reactor.remaining() == 18_000,
+                            "isolated pulse drew additional water or unexpected heat");
                     boilerPorts(rig);
                     rig.level.setBlockAndUpdate(rig.first.shaft.getBlockPos().north(2), Blocks.AIR.defaultBlockState());
                 })
                 .thenWaitUntil(() -> h.assertFalse(rig.bottom.boiler.isActive(), "last engine did not detach"))
                 .thenExecute(() -> {
                     storage(h, rig.port(rig.top), rig.port(rig.bottom));
-                    LogUtils.getLogger().info("Native boiler: shared tank, two water inputs (25 + 25 mB), no drain, storage restored");
+                    LogUtils.getLogger().info("Native boiler: shared tank, 25 + 25 mB once, 1 sheet, no drain, storage restored");
                 }).thenSucceed();
     }
 
