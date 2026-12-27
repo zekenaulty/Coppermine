@@ -27,10 +27,12 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
     static final int MAX_XP = 16;
     private static final int BASE_JOULES = 12_000_000;
     private static final int STEPS_PER_SECOND = 20 / SolarThermalNetwork.STEP_TICKS;
-    public enum Status { DISABLED, PAUSED, EMPTY, BLOCKED, READY, HEATING, UNLINKED, JACKET }
+    public enum Status { DISABLED, PAUSED, EMPTY, BLOCKED, READY, HEATING, UNLINKED, JACKET, BONUS_HELD, SHORTFALL }
 
     final ReactorJacket jacket = new ReactorJacket(this);
     private boolean enabled, restoring;
+    // Telemetry from the latest paid step only. Never saved, packed or used to allocate heat.
+    private boolean shortfall;
     private int remaining, xp, cycle, lastWatts;
 
     static class Rack extends ItemStackHandler {
@@ -111,7 +113,7 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
         SolarThermalNetwork.tickEndpoint(server, pos);
         reactor.signals.plant(switch (reactor.status()) {
             case HEATING -> Role.RUNNING.bit();
-            case BLOCKED -> Role.OUTPUT_HELD.bit();
+            case BLOCKED, BONUS_HELD -> Role.OUTPUT_HELD.bit();
             default -> 0;
         });
         reactor.signals.tick(server);
@@ -137,10 +139,11 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
     }
 
     private boolean returnFleck() { return mastery() > 0 && cycle == 3; }
-    private boolean canOpen() {
-        return rack.getStackInSlot(FUEL).is(CompactReactorContent.FUEL.get())
-                && rack.getStackInSlot(SPENT).getCount() < rack.getSlotLimit(SPENT)
-                && (!returnFleck() || rack.getStackInSlot(BONUS).getCount() < rack.getSlotLimit(BONUS));
+    private Status openingHold() {
+        if (!rack.getStackInSlot(FUEL).is(CompactReactorContent.FUEL.get())) return Status.EMPTY;
+        if (rack.getStackInSlot(SPENT).getCount() >= rack.getSlotLimit(SPENT)) return Status.BLOCKED;
+        if (returnFleck() && rack.getStackInSlot(BONUS).getCount() >= rack.getSlotLimit(BONUS)) return Status.BONUS_HELD;
+        return null;
     }
     private boolean paused() {
         return !(level instanceof ServerLevel server) || isRemoved() || signals.readPause(server);
@@ -150,8 +153,14 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
         if (!enabled) return Status.DISABLED;
         if (jacket.held()) return Status.JACKET;
         if (paused()) return missingStopLink(signals.endpoint(Role.PAUSE)) ? Status.UNLINKED : Status.PAUSED;
-        if (remaining == 0 && !canOpen()) return rack.getStackInSlot(FUEL).isEmpty() ? Status.EMPTY : Status.BLOCKED;
-        return lastWatts > 0 ? Status.HEATING : Status.READY;
+        // Remaining credit can still charge storage or support a lighter load. Request the
+        // next cartridge only when demand was unmet and the credit limits our offer.
+        if (remaining == 0 || (shortfall && remaining * STEPS_PER_SECOND < ratedWatts())) {
+            Status hold = openingHold();
+            if (hold != null) return hold;
+        }
+        if (lastWatts > 0) return Status.HEATING;
+        return shortfall ? Status.SHORTFALL : Status.READY;
     }
 
     int offerWatts() {
@@ -161,7 +170,7 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
         int endpoint = signals.endpoint(Role.PAUSE);
         if (endpoint != StationSignals.UNBOUND) channels.sample(server, StationChannels.face(endpoint));
         if (paused()) return 0;
-        return canOpen() ? ratedWatts() : Math.min(ratedWatts(), remaining * STEPS_PER_SECOND);
+        return openingHold() == null ? ratedWatts() : Math.min(ratedWatts(), remaining * STEPS_PER_SECOND);
     }
 
     private void emit(int slot, ItemStack stack) {
@@ -169,7 +178,9 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
     }
 
     // The shell is released on opening. XP is earned only after the last joule has been delivered.
-    void deliver(int watts) {
+    void deliver(int watts) { deliver(watts, false); }
+
+    void deliver(int watts, boolean receiversCold) {
         if (watts > 0) {
             int joules = Math.ceilDiv(watts, STEPS_PER_SECOND);
             if (remaining > 0) {
@@ -187,10 +198,13 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
             }
             setChanged();
         }
-        publish(watts);
+        publish(watts, receiversCold && watts == 0);
     }
 
-    void publish(int watts) {
+    void publish(int watts) { publish(watts, false); }
+
+    private void publish(int watts, boolean insufficient) {
+        shortfall = insufficient;
         lastWatts = watts;
         BlockState state = getBlockState();
         boolean signalChanged = state.getValue(BlockStateProperties.LIT) != (watts > 0);
@@ -230,6 +244,7 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
             restoring = false;
         }
         lastWatts = 0;
+        shortfall = false;
     }
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {

@@ -354,9 +354,10 @@ public final class SolarThermalNetwork {
         if (!reactors.isEmpty()) {
             int needed = Math.max(0, demandWatts + netCellWatts - renewableWatts);
             solarWatts = renewableWatts;
+            boolean receiversCold = !activeReceivers.isEmpty() && chosenLevel == HeatLevel.NONE;
             for (int i = 0; i < offers.length; i++) {
                 int watts = Math.min(needed, offers[i]);
-                reactors.get(i).deliver(watts);
+                reactors.get(i).deliver(watts, receiversCold && offers[i] > 0);
                 solarWatts += watts;
                 needed -= watts;
             }
