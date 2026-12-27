@@ -1,0 +1,544 @@
+{
+  "frames": [
+    {
+      "action": "0b6ff5eda8e0",
+      "step": "front",
+      "game_time_before": 2869,
+      "game_time_after": 2949
+    },
+    {
+      "action": "3ca98c29f483",
+      "step": "ready",
+      "game_time_before": 4069,
+      "game_time_after": 4089
+    },
+    {
+      "action": "096cec42b1ab",
+      "step": "formed",
+      "game_time_before": 4558,
+      "game_time_after": 4569
+    },
+    {
+      "action": "5d14bf1aae12",
+      "step": "landing",
+      "game_time_before": 4928,
+      "game_time_after": 4945
+    },
+    {
+      "action": "90d85c42c33c",
+      "step": "west-aisle",
+      "game_time_before": 5209,
+      "game_time_after": 5249
+    },
+    {
+      "action": "743aa863a2c1",
+      "step": "service",
+      "game_time_before": 5999,
+      "game_time_after": 6019
+    },
+    {
+      "action": "57177ea0c9ed",
+      "step": "box",
+      "game_time_before": 6119,
+      "game_time_after": 6131
+    },
+    {
+      "action": "5829ee682022",
+      "step": "taken",
+      "game_time_before": 6222,
+      "game_time_after": 6231
+    },
+    {
+      "action": "8aa1476d11ad",
+      "step": "lifted",
+      "game_time_before": 7225,
+      "game_time_after": 7229
+    },
+    {
+      "action": "76c0d1623544",
+      "step": "serviced",
+      "game_time_before": 7421,
+      "game_time_after": 7425
+    }
+  ],
+  "readings": [
+    {
+      "stock": {
+        "create:copper_sheet": 14
+      },
+      "dry": 0,
+      "rpm": 64.0,
+      "stress": 3712.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "stock": {
+        "create:copper_sheet": 14,
+        "create:andesite_alloy": 8,
+        "minecraft:redstone": 4,
+        "create:shaft": 4,
+        "create:fluid_pipe": 4
+      },
+      "dry": 0,
+      "rpm": 64.0,
+      "stress": 3712.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "stock": {
+        "create:copper_sheet": 14,
+        "create:andesite_alloy": 8,
+        "minecraft:redstone": 4,
+        "create:shaft": 4,
+        "create:fluid_pipe": 4
+      },
+      "dry": 384.0,
+      "rpm": 64.0,
+      "stress": 4736.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "stock": {
+        "create:copper_sheet": 14,
+        "create:andesite_alloy": 8,
+        "minecraft:redstone": 4,
+        "create:shaft": 4,
+        "create:fluid_pipe": 4
+      },
+      "dry": 1200.0,
+      "rpm": 64.0,
+      "stress": 4736.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "stock": {},
+      "dry": 1200.0,
+      "rpm": 64.0,
+      "stress": 4736.0,
+      "travel": 960.0,
+      "paid": true
+    },
+    {
+      "step": "order",
+      "start": 4196,
+      "end": 4388,
+      "bill": {
+        "create:copper_sheet": 14,
+        "create:andesite_alloy": 8,
+        "minecraft:redstone": 4,
+        "create:shaft": 4,
+        "create:fluid_pipe": 4
+      },
+      "delivered": 32
+    },
+    {
+      "stock": {},
+      "dry": 1200.0,
+      "rpm": 64.0,
+      "stress": 4736.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "step": "account",
+      "delivered": 32,
+      "carried": 0,
+      "seated": 1
+    },
+    {
+      "stock": {},
+      "dry": 1200.0,
+      "rpm": 64.0,
+      "stress": 4736.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "step": "account",
+      "delivered": 0,
+      "carried": 32,
+      "seated": 1
+    },
+    {
+      "stock": {},
+      "dry": 0,
+      "rpm": 64.0,
+      "stress": 3712.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "stock": {},
+      "dry": 768.0,
+      "rpm": 64.0,
+      "stress": 4736.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "stock": {},
+      "dry": 1200.0,
+      "rpm": 64.0,
+      "stress": 4736.0,
+      "travel": 0,
+      "paid": false
+    },
+    {
+      "step": "account",
+      "delivered": 0,
+      "carried": 32,
+      "seated": 1
+    }
+  ],
+  "walk": [
+    {
+      "step": "landing",
+      "tick": 4807,
+      "feet": [
+        40.5,
+        -59.0,
+        43.96932149408213
+      ]
+    },
+    {
+      "step": "landing",
+      "tick": 4815,
+      "feet": [
+        40.5,
+        -59.0,
+        45.694159788768
+      ]
+    },
+    {
+      "step": "landing",
+      "tick": 4829,
+      "feet": [
+        40.5,
+        -59.0,
+        46.69999998807907
+      ]
+    },
+    {
+      "step": "west-aisle",
+      "tick": 5069,
+      "feet": [
+        37.5,
+        -59.0,
+        40.600399545552754
+      ]
+    },
+    {
+      "step": "west-aisle",
+      "tick": 5079,
+      "feet": [
+        37.5,
+        -59.0,
+        39.0899884955109
+      ]
+    },
+    {
+      "step": "west-aisle",
+      "tick": 5084,
+      "feet": [
+        37.5,
+        -59.0,
+        38.010701567043185
+      ]
+    },
+    {
+      "step": "west-aisle",
+      "tick": 5094,
+      "feet": [
+        37.5,
+        -59.0,
+        35.85211131103936
+      ]
+    },
+    {
+      "step": "west-aisle",
+      "tick": 5109,
+      "feet": [
+        37.5,
+        -59.0,
+        33.69352062796579
+      ]
+    },
+    {
+      "step": "west-aisle",
+      "tick": 5129,
+      "feet": [
+        37.5,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5300,
+      "feet": [
+        37.9302314020015,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5306,
+      "feet": [
+        39.184249659261205,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5302,
+      "feet": [
+        39.830889549636964,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5305,
+      "feet": [
+        40.47831418681809,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5311,
+      "feet": [
+        41.77343972133609,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5319,
+      "feet": [
+        43.500311488933015,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5329,
+      "feet": [
+        45.65890216682198,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "rear-aisle",
+      "tick": 5349,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        33.30000001192093
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5450,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        33.92690639816939
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5455,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        34.984249671182134
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5459,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        35.63088956155789
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5464,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        36.71001151641003
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5470,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        38.00515731847994
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5473,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        38.652734327556715
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5476,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        39.300311500853944
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5481,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        40.595465905260134
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5484,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        41.24304311034691
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5488,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        42.10647938395514
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5494,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        43.401633794401754
+      ]
+    },
+    {
+      "step": "east-aisle",
+      "tick": 5497,
+      "feet": [
+        46.69999998807907,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5589,
+      "feet": [
+        45.86770904459111,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5609,
+      "feet": [
+        43.72168580126098,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5629,
+      "feet": [
+        41.563124709142606,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5636,
+      "feet": [
+        40.05211129911843,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5649,
+      "feet": [
+        37.89352061604486,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5654,
+      "feet": [
+        36.81422527400635,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5659,
+      "feet": [
+        34.655634589924894,
+        -59.0,
+        43.69999998807907
+      ]
+    },
+    {
+      "step": "front-aisle",
+      "tick": 5667,
+      "feet": [
+        34.30000001192093,
+        -59.0,
+        43.69999998807907
+      ]
+    }
+  ],
+  "stopped": {
+    "chunkTime": 8596,
+    "levelTime": 8597,
+    "speed": 64.0,
+    "stress": 4736.0,
+    "capacity": 32768.0,
+    "plate": 1,
+    "carried": 32,
+    "barrelItems": 0,
+    "drawerItems": 0,
+    "drops": 0
+  }
+}
