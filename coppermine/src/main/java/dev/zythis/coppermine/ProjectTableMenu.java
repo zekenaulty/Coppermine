@@ -226,6 +226,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
             ()->showingSides()?StationNavigationState.Destination.ROUTING:StationNavigationState.Destination.WORKBENCH,
             destination->{
                 if(destination!=StationNavigationState.Destination.WORKBENCH&&destination!=StationNavigationState.Destination.ROUTING)return false;
+                explorer.edits.invalidate();
                 sidePanel.set(destination==StationNavigationState.Destination.ROUTING?1:0);return true;
             });
         addDataSlots(navigation.data());
