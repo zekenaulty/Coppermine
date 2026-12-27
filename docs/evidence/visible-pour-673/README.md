@@ -42,3 +42,11 @@ Use one disposable flat server and matching client per run, seed 613, Normal pac
 | Original aisle, button | `d26db8d9` | `8829905c774ba7c6008c6cc13881da068840d498b1e89ee37a475235b1fc1091` |
 | Geared prototype | `3ce48b25` | `bd14bf16efdcff8dde2d9de7759895c290093289c32e1b050d84ee340df66e56` |
 | Revised aisle, Smart and video | `81b03c4d` | `92d3bdba9949a0c8269a13f2bc5a92bb6ea9a783b4b8bec7c3eb0e8eb3c62f63` |
+| Button watch before the display fix | `266e9b7a` | `91b428dc0ac4a3832e3cf0453d4b5bd90bec87bfedc44417a4cb4525330c2f9b` |
+| Button watch after the fix | `c3da494e` | `eb32885126cbc75c7df6f4a6f889a0ec00d0c3523fe63f5a5b1e507032f44003` |
+
+## Is Pour available when the player reaches for it?
+
+Run the scenario with `--form --watch`. At steady heat, [four of 28 reads](widget-before.csv) found Pour disabled on the earlier build. [All 23 reads](widget-after.csv) over 360 game ticks found it enabled after the display fix. Each row reads the world time before sampling the widget. The panel accounts for the pending heat window. Actual work still needs a current heat receipt.
+
+On the [second button run](button.csv) the cut held the ladle at 1,024 of 2,400 RPM-ticks from ticks 5,378 to 5,430. After restoring heat the [quench showed steam](steam.png). One plate came out, the bucket came back and the mold stayed in place. After collection Creative Ctrl+pick returned a block-entity item without disconnecting the client or disturbing the source. An authorized Creative copy retains the server data, including operator and mold. Ordinary scene updates omit those fields.
