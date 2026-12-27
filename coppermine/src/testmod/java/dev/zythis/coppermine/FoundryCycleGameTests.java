@@ -89,6 +89,78 @@ public final class FoundryCycleGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "test_room", batch = "foundry")
+    public static void aSmartToolSeatsOnlyAValidFrameAndObserversDoNotReceiveStock(GameTestHelper h) {
+        var level = h.getLevel();
+        var pos = h.absolutePos(CENTER);
+        var player = player(h, pos);
+        var machine = FoundryStructureGameTests.build(level, pos, Direction.SOUTH);
+        var tool = new ItemStack(ToolmakingContent.OMNI_TOOL.get());
+        player.setItemInHand(HAND, tool);
+        var hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0, .5), Direction.SOUTH, pos, false);
+        level.removeBlock(pos.east(2), false);
+        player.gameMode.useItemOn(player, level, tool, HAND, hit);
+        h.assertTrue(!machine.formed() && machine.scene() == FoundryScene.LOOSE, "incomplete frame came to life");
+        level.setBlockAndUpdate(pos.east(2), FoundryContent.SUPPORT.get().defaultBlockState());
+        h.assertTrue(player.gameMode.useItemOn(player, level, tool, HAND, hit).consumesAction()
+                && machine.formed() && machine.front() == Direction.SOUTH && tool.getDamageValue() == 0,
+                "smart click must form without turning or spending the tool");
+        var original = tool.copy();
+        player.gameMode.useItemOn(player, level, tool, HAND, hit);
+        h.assertTrue(machine.formed() && machine.front() == Direction.SOUTH && ItemStack.matches(tool, original)
+                && !FoundryContent.FOUNDRY.get().onWrenched(machine.getBlockState(),
+                new net.minecraft.world.item.context.UseOnContext(player, HAND, hit)).consumesAction(),
+                "repeated commissioning or a refused turn earned wrench credit");
+        fill(h, player, machine);
+        var packet = machine.getUpdateTag(level.registryAccess());
+        var scene = FoundryScene.read(packet.getCompound("Aisle"));
+        for (var key : java.util.List.of("Stage", "Status")) {
+            var invalid = scene.write();
+            invalid.putString(key, "UNKNOWN");
+            h.assertTrue(FoundryScene.read(invalid) == FoundryScene.LOOSE, "unknown observer state broke the scene");
+        }
+        h.assertTrue(!packet.contains("Charge") && !packet.contains("Operator") && scene.mold() && scene.iron() == 4
+                && scene.water() == 1000 && scene.equals(machine.scene()), "observer stock missing or private data copied");
+        // An observer can start tracking and the operator can release before the first thermal tick.
+        var reload = new FoundryEntity(pos, machine.getBlockState());
+        reload.setLevel(level);
+        reload.loadWithComponents(machine.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+        h.assertTrue(reload.scene().equals(FoundryScene.read(reload.getUpdateTag(level.registryAccess()).getCompound("Aisle")))
+                && reload.scene().mold() && reload.scene().stopped(), "reload cache lost the commissioned scene");
+        machine.unform();
+        h.assertTrue(machine.scene() == FoundryScene.LOOSE && machine.charge().ready(), "release lost the charge");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "foundry")
+    public static void interruptedPourKeepsItsAngleButLosesTheStream(GameTestHelper h) {
+        var job = new FoundryCharge();
+        job.fit(new ItemStack(FoundryContent.MOLD.get()));
+        job.addIron(new ItemStack(Items.IRON_BLOCK, 4));
+        h.assertTrue(job.bucket(true) && job.pour(), "reservation failed");
+        for (int i = 0; i < 64; i++) job.advance(8, true);
+        for (int i = 0; i < 150; i++) job.advance(8, false);
+        var view = FoundryScene.of(job, FoundryEntity.Status.TIP, FoundryCharge.TURN);
+        h.assertTrue(view.pouring() && view.tipped() == .5f && view.melted() == 1, "wrong half-pour");
+        job = FoundryCharge.load(job.save(h.getLevel().registryAccess()), h.getLevel().registryAccess());
+        for (var fault : new FoundryEntity.Status[]{FoundryEntity.Status.DRIVE, FoundryEntity.Status.COLD,
+                FoundryEntity.Status.STRUCTURE, FoundryEntity.Status.SIGNAL}) {
+            var frozen = FoundryScene.read(FoundryScene.of(job, fault, FoundryCharge.TURN).write());
+            h.assertTrue(frozen.stopped() && !frozen.pouring() && frozen.tipped() == view.tipped()
+                    && frozen.stage() == view.stage() && frozen.reservoir() == 1, "lost paid position on " + fault);
+        }
+        for (int i = 0; i < 170; i++) job.advance(8, false);
+        var cooling = FoundryScene.of(job, FoundryEntity.Status.QUENCH, FoundryCharge.TURN);
+        h.assertTrue(cooling.stage() == FoundryScene.Stage.COOLING && cooling.reservoir() == .5f
+                && !cooling.pouring() && job.take(true).isEmpty(), "mid-quench casting escaped");
+        for (int i = 0; i < 20; i++) job.advance(8, false);
+        var finished = FoundryScene.of(job, FoundryEntity.Status.OUTPUT, FoundryCharge.TURN);
+        h.assertTrue(finished.stage() == FoundryScene.Stage.READY && finished.water() == 0
+                && job.take(true).is(FoundryContent.BEDPLATE.get()) && job.take(true).isEmpty(),
+                "wrong final view or duplicate output");
+        h.succeed();
+    }
+
     @GameTest(template = "test_room", batch = "foundry", timeoutTicks = 1100)
     public static void aRealShaftAndOneHearthCastWithoutARefineryAndPauseWithoutDuplicating(GameTestHelper h) {
         var level = h.getLevel();
@@ -104,7 +176,11 @@ public final class FoundryCycleGameTests {
         motor.generatedSpeed.setValue(32);
         var regs = level.registryAccess();
         var saved = new net.minecraft.nbt.CompoundTag[1];
-        h.startSequence().thenIdle(90).thenExecute(() -> {
+        var panel = new FoundryMenu(1, p.getInventory(), e);
+        h.startSequence().thenIdle(70).thenExecuteFor(20, () -> {
+            h.assertTrue(panel.hot() && panel.status() == FoundryEntity.Status.READY,
+                    "continuous service showed a false stop on the Pour panel");
+        }).thenExecute(() -> {
             h.assertTrue(e.commissioned() && e.hot() && Math.abs(e.getSpeed()) == 32 && e.pour(p) && !e.pour(p),
                     "paid starter pour failed: " + e.status() + " at " + e.getSpeed());
         }).thenIdle(100).thenExecute(() -> {
@@ -116,7 +192,8 @@ public final class FoundryCycleGameTests {
             level.setBlockAndUpdate(pos.east(2), FoundryContent.SUPPORT.get().defaultBlockState());
             level.setBlockAndUpdate(pos.below(2), Blocks.REDSTONE_BLOCK.defaultBlockState());
         }).thenIdle(25).thenExecute(() -> {
-            h.assertTrue(!e.hot() && e.charge().save(regs).equals(saved[0]), "stale hearth counted as paid heat");
+            h.assertTrue(!e.hot() && !panel.hot() && panel.status() != FoundryEntity.Status.READY
+                    && e.charge().save(regs).equals(saved[0]), "stale hearth counted as paid heat");
             level.removeBlock(pos.below(2), false);
             level.removeBlock(drive, false);
         }).thenIdle(25).thenExecute(() -> {

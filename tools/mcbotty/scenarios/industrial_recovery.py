@@ -13,7 +13,8 @@ from threading import Lock
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from industrial_endurance import Factory, HOME, line, require, RAW
+from industrial_endurance import Factory, line, require, RAW
+import server_memory
 import world_files
 
 TOTAL = 2304
@@ -25,7 +26,6 @@ class Recovery(Factory):
         super().__init__(args)
         self.full = args.case == "full"
         self.checkpoint = args.case == "checkpoint"
-        self.world = args.server / "world"
         self.fill_lock = Lock()
 
     def join_pair(self):
@@ -53,11 +53,9 @@ class Recovery(Factory):
         require(all(f"Slot: {i}b" in inv for i in range(36)) and inv.count("count: 64") == inv.count(FILL) == 36,
                 f"{name}: expected 36 full filler stacks")
 
-    def flush(self, phase):
+    def save(self, phase, *, flush=False):
         row = self.ledger(phase, TOTAL, self.names)
-        reply = self.cmd("save-all flush")
-        require("Saved the game" in reply and self.tick() == row["tick"], f"save failed: {reply}")
-        self.note(phase + "_saved", dict(tick=self.tick(), result=reply))
+        self.save_ledger(phase, row, flush=flush)
         return row
 
     def start(self):
@@ -67,23 +65,11 @@ class Recovery(Factory):
 
     def load_pair(self):
         self.arrival(fresh=True)
-        # First login can still have background terrain generation queued. A flush
-        # waits for that work and may hit the watchdog on a shared test host.
-        self.bench("login_settle", 2400)
         self.charge(0, None)
         with self.frozen():
-            self.flush("before_click")
-        # A completed initial flush can take longer than the clients' read timeout.
-        # Only at this boundary is it safe to reconnect without changing a cursor.
+            self.save("before_click")
         self.wait(40)
-        if not all(s.status().get("in_world") for s in self.players):
-            with self.frozen():
-                self.join_pair()
-                for s, stand in zip(self.players, HOME):
-                    require("Teleported" in self.cmd(f"tp {s.name} {stand}"), "cannot restore viewpoint")
-                    require(not self.player(s.name)["cursor"], "unexpected pre-click cursor")
-                self.ledger("pre_resume", TOTAL, self.names)
-            self.wait(40)
+        self.connected()
         self.withdraw()
 
     def withdraw(self):
@@ -95,8 +81,8 @@ class Recovery(Factory):
         with self.frozen():
             if not self.full:
                 # Confirm that saving the same still-live carry twice is idempotent.
-                repeat = self.flush("repeat")
-            row = self.flush("carried")
+                repeat = self.save("repeat", flush=True)
+            row = self.save("carried", flush=not self.full)
             if not self.full:
                 require(repeat == row, "repeated save changed live ownership or work")
             require(all(v["cursor"] == {RAW: 64} for v in row["players"].values()), "lost carry")
@@ -106,14 +92,18 @@ class Recovery(Factory):
             return
         self.wait(120)
         require("frozen" in self.cmd("tick freeze"), "could not hold final tick")
-        last = self.ledger("unflushed", TOTAL, self.names)
-        require(last["delivered"] > row["delivered"] and all(
-            p["cursor"] == {RAW: 64} for p in last["players"].values()), "no pending work")
-        if self.checkpoint:
-            # Chunks may save independently after the earlier flush. In this separate
-            # control, establish one final comparison point without another ticking interval.
-            self.flush("final")
-            require(self.ledger("held", TOTAL, self.names) == last, "work changed across final save")
+        try:
+            last = self.ledger("unflushed", TOTAL, self.names)
+            require(last["delivered"] > row["delivered"] and all(
+                p["cursor"] == {RAW: 64} for p in last["players"].values()), "no pending work")
+            if self.checkpoint:
+                # Chunks can save independently after the earlier flush. Establish one
+                # final comparison point without another ticking interval.
+                self.save("final", flush=True)
+                require(self.ledger("held", TOTAL, self.names) == last, "work changed across final save")
+        except BaseException:
+            self.cmd("tick unfreeze")
+            raise
         print("Held for external termination of this disposable QA server only", flush=True)
 
     def reopen(self, number):
@@ -202,15 +192,18 @@ def disk(world):
     entities = [entity["Item"] for x in (5, 6, 7) for z in (5, 6, 7)
                 for entity in (world_files.chunk(world / "entities", x, z) or {}).get("Entities", [])
                 if entity["id"] == "minecraft:item"]
+    profiles = json.loads((world.parent / "usercache.json").read_text(encoding="utf-8"))
+    names = {profile["uuid"]: profile["name"] for profile in profiles}
     players = []
     for path in sorted((world / "playerdata").glob("*.dat")):
+        require(path.stem in names, "unknown saved player")
         data = world_files.read(path)
         bag = data.pop("Inventory")
         filler = sum(s["count"] for s in bag if s["id"] == FILL)
         pending = data.get("neoforge:attachments", {}).get("coppermine:workshop_cursor")
         # The cursor is a subset of "other", never a third contribution to the total.
         players.append(dict(bag=saved_stock(bag), other=saved_stock(data), cursor=saved_stock(pending),
-                            filler=filler))
+                            filler=filler, name=names[path.stem]))
     require(len(players) == 2, "expected two saved players")
     items = saved_stock(entities)
     total = sum(stock.values(), Counter()) + items + sum((p["bag"] + p["other"] for p in players), Counter())
@@ -246,9 +239,9 @@ def check_disk(row, stage, full, checkpoint):
         else:
             require(not player["other"] and player["bag"] == {RAW: 64}, "cursor did not return to bag")
     if full and not overflow:
-        bags = sorted(p["bag"].get(RAW, 0) for p in row["players"])
-        require(bags == sorted(p["bag"].get(RAW, 0) for p in checkpoint["players"].values()),
-                "saved pickup count differs from the live count")
+        bags = {p["name"]: p["bag"] for p in row["players"]}
+        require(bags == {name: p["bag"] for name, p in checkpoint["players"].items()},
+                "saved pickups differ from live player inventories")
 
 
 def check_reopen(last, phase, follow_failure):
@@ -276,6 +269,8 @@ def main():
             with socket.socket() as check:
                 check.settimeout(3)
                 require(check.connect_ex(f.rcon.address) != 0, "wait for the QA server to stop")
+            require(server_memory.server_pid(server_memory.tool("jcmd"), args.server) is None,
+                    "wait for the QA server process to exit")
             stop = {"full": "carried_saved", "hard": "unflushed", "checkpoint": "held"}[args.case]
             stage = {stop: "carried", "return_1": "return_1", "return_2": "return_2"}.get(previous)
             require(stage, "unexpected checkpoint")
