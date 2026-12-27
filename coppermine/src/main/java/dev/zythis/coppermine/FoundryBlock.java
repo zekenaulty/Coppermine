@@ -52,7 +52,8 @@ public final class FoundryBlock extends HorizontalKineticBlock implements IBE<Fo
         if (ctx.getLevel().getBlockEntity(ctx.getClickedPos()) instanceof FoundryEntity e && e.formed()) {
             if (ctx.getPlayer() instanceof ServerPlayer player)
                 player.displayClientMessage(Component.literal("Release the Foundry before turning it."), true);
-            return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
+            // A refused rotation must not count as Engineering work.
+            return InteractionResult.FAIL;
         }
         return super.onWrenched(state, ctx);
     }
@@ -64,6 +65,20 @@ public final class FoundryBlock extends HorizontalKineticBlock implements IBE<Fo
 
     @Override protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos,
                                                         Player player, InteractionHand hand, BlockHitResult hit) {
+        // Smart first offers the block its contextual action. Explicit wrench, Ctrl and packing keep their meanings.
+        if (hand == InteractionHand.MAIN_HAND && !player.isShiftKeyDown() && !OmniWrench.ctrlDown(player)
+                && OmniTool.is(held) && !OmniTool.broken(held) && OmniTool.mode(held) == OmniTool.Mode.SMART
+                && level.getBlockEntity(pos) instanceof FoundryEntity device) {
+            if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+            if (player instanceof ServerPlayer sp && sp.canInteractWithBlock(pos, 0)
+                    && sp.mayUseItemAt(pos, hit.getDirection(), held)) {
+                if (device.formed())
+                    sp.displayClientMessage(Component.translatable("gui.coppermine.foundry.seated"), true);
+                else if (device.form(sp))
+                    sp.displayClientMessage(Component.translatable("gui.coppermine.foundry.test"), true);
+            }
+            return ItemInteractionResult.CONSUME;
+        }
         if (!held.is(FoundryContent.MOLD.get())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (player instanceof ServerPlayer sp && sp.canInteractWithBlock(pos, 0)
