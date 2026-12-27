@@ -1,0 +1,62 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
+@@ -46,4 +46,5 @@
+
+     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace, BlockPos... skip) {
++        ContactProfile.route();
+         var depth = new HashMap<BlockPos, Integer>();
+         Map<BlockPos, BlockPos> parents = trace ? new HashMap<>() : null;
+@@ -55,5 +56,5 @@
+         var out = new ArrayList<Receiver>();
+         while (!todo.isEmpty() && depth.size() < LIMIT) {
+-            var p = todo.poll();
++            var p = todo.poll(); ContactProfile.visits++;
+             int d0 = depth.get(p);
+             if (!l.hasChunkAt(p) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+@@ -85,4 +86,5 @@
+         }
+         out.sort(Comparator.comparingInt((Receiver r) -> -r.port().priority).thenComparingInt(Receiver::distance));
++        ContactProfile.routeNs += System.nanoTime() - ContactProfile.routeStart;
+         return out;
+     }
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -51,4 +51,5 @@
+         int budget = batch;
+         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
++            ContactProfile.probes++;
+             var offered = source.extractItem(slot, budget, true);
+             if (offered.isEmpty()) continue;
+@@ -74,5 +75,5 @@
+                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
+                 if (moved < 0) break;
+-                budget -= moved;
++                budget -= moved; ContactProfile.delivered[port.rule]+=moved; if (moved>0) ContactProfile.commits++;
+                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                 break;
+@@ -120,4 +121,5 @@
+         int budget = batch;
+         for (int tank = 0; tank < source.getTanks() && budget > 0; tank++) {
++            ContactProfile.probes++;
+             var inTank = source.getFluidInTank(tank);
+             if (inTank.isEmpty()) continue;
+@@ -144,5 +146,5 @@
+                 int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+-                budget -= filled;
++                budget -= filled; ContactProfile.delivered[port.rule]+=filled; if (filled>0) ContactProfile.commits++;
+                 if (filled > 0) {
+                     var path = t.route().blocks();
+--- a/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
+@@ -456,4 +456,5 @@
+         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
+         if ((be.work & 7) == 0) return;
++        ContactProfile.begin(be);
+         long t = level.getGameTime() + pos.asLong();
+         for (var side : Direction.values()) {
+@@ -470,3 +471,4 @@
+                 if (energy.extract && Math.floorMod(t, FeNetwork.STEP) == 0 && be.allows(sl, energy)) ConduitTransfer.energy(sl, be, side, energy);
+         }
++        ContactProfile.end(be);
+     }
