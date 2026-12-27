@@ -1,6 +1,8 @@
 package dev.zythis.coppermine;
 
+import dev.ftb.mods.ftbchunks.api.Protection;
 import java.util.UUID;
+import java.util.function.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -56,7 +58,7 @@ public final class ReactorJacket {
     boolean configure(ServerPlayer actor, Side side, boolean fit) {
         if (reactor.enabled() || fitted(side) == fit || !reactor.canViewChannels(actor)
                 || !Copperline.canUse(actor, reactor.getBlockPos(), InteractionHand.MAIN_HAND)) return false;
-        if (fit && inspect(actor.serverLevel(), side, actor) != Check.READY) return false;
+        if (fit && inspect(actor.serverLevel(), side, pos -> access(actor, pos)) != Check.READY) return false;
         owners[side.ordinal()] = fit ? actor.getUUID() : null;
         held = false;
         reactor.setChanged();
@@ -78,17 +80,23 @@ public final class ReactorJacket {
         return true;
     }
 
-    /** Passing an actor is the deliberate commissioning action. Preview and live checks are silent. */
-    Check inspect(ServerLevel level, Side side, @Nullable ServerPlayer actor) {
+    /** Predict formation silently for the viewer, but report live installer rights on fitted sides. */
+    Check preview(ServerPlayer viewer, Side side) {
+        return inspect(viewer.serverLevel(), side, fitted(side) ? null : pos ->
+                IntegrationContent.mightModify(viewer, pos, InteractionHand.MAIN_HAND)
+                        && IntegrationContent.previewClaim(viewer, pos, InteractionHand.MAIN_HAND, Protection.INTERACT_BLOCK));
+    }
+
+    Check inspect(ServerLevel level, Side side, @Nullable Predicate<BlockPos> installer) {
         var center = reactor.getBlockPos();
         var front = reactor.front();
         var header = side.header(center, front);
         var fin = header.above();
         if (level.isOutsideBuildHeight(fin) || !level.getWorldBorder().isWithinBounds(header)) return Check.BOUNDARY;
         if (!Postmark.loaded(level, header)) return Check.UNLOADED;
-        if (actor != null) {
-            if (!access(actor, header)) return Check.DENIED;
-            if (!access(actor, fin)) return Check.FIN_DENIED;
+        if (installer != null) {
+            if (!installer.test(header)) return Check.DENIED;
+            if (!installer.test(fin)) return Check.FIN_DENIED;
         } else if (fitted(side)) {
             UUID owner = owners[side.ordinal()];
             if (UNKNOWN.equals(owner)) return Check.OWNER;

@@ -299,6 +299,17 @@ public final class ReactorJacketGameTests {
                     "off-site installer bypassed a revoked claim");
             player.setServerLevel(level);
             h.assertTrue(core.offerWatts() == 0, "local installer bypassed a revoked claim");
+            // Preview the next chunk's side without changing blocks outside the fixture. The actual
+            // claimed column must be denied before the viewer learns whether a header is present.
+            var edge = new ChunkPos(at.west());
+            var outside = new BlockPos(edge.getMaxBlockX() + 1, at.getY(), at.getZ());
+            var probe = new CompactReactorEntity(outside, CompactReactorContent.BLOCK.get().defaultBlockState()
+                    .setValue(HORIZONTAL_FACING, SOUTH));
+            h.assertTrue(manager.getChunk(new ChunkDimPos(level, outside)) == null
+                    && probe.jacket.preview(player, LEFT) == Check.DENIED,
+                    "unfitted side advertised a neighbor's protected column");
+            h.assertTrue(core.jacket.preview(neighbor, LEFT) != Check.READY,
+                    "a visitor's access hid the actual installer's lockout");
             manager.getChunk(chunk).unclaim(source, true);
             h.assertTrue(core.offerWatts() == 72_000 && IndustrialAccess.work(level, UUID.randomUUID()).test(at.west()),
                     "open wilderness stayed blocked");

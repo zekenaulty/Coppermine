@@ -29,7 +29,7 @@ floor                     Header → Reactor ← Header
 
 ### What is the extra heat worth?
 
-Demand model at level zero, no core, no other heat or storage. The solver picks the highest common tier supported by the entire load. Four unrestricted receivers on a 72 kW reactor settle at Kindled, 4 × 9 kW. Limit one or fit a second bank to restore Seething on the others.
+Demand model at level zero, no core, no other heat or storage. The solver picks the highest common tier supported by the entire load. Four unrestricted receivers on a 72 kW reactor settle at Kindled, 4 × 9 kW. Pause or disconnect one to restore Seething on the other three. Even a Smouldering cap still draws 3 kW. Fit a second bank for all four.
 
 | Installation | Rating | Seething receivers | One cartridge at full rating |
 | --- | ---: | ---: | ---: |
@@ -76,6 +76,20 @@ These are first-pass game values. The [energy audit](audits/energy-demand-216.md
 The [controller](../coppermine/src/main/java/dev/zythis/coppermine/CompactReactorEntity.java) owns one open cartridge. Its bounded credit is the reactor's only internal energy store. The shell leaves as the cartridge opens. Recycling cannot recreate the already-paid credit. A shell or bonus with no room prevents opening another cartridge. A partially used cartridge finishes before the next one pays the rest of that step. Mastery changes apply at the boundary, so installing a core or moving the block cannot refill it.
 
 The [thermal solver](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalNetwork.java) runs at 10-tick intervals. Each traversal claims up to 2,048 loaded nodes once per step, including remote conduit links. It quotes enabled reactors, chooses receiver levels, settles cell transfers, then debits only the remaining load after renewables. A partial cell accepting 777 J costs 777 J of credit when the reactor is the only source. At a fractional joule boundary the debit rounds up. A full cell, disconnected port or inspection opens no cartridge. Redstone holds take effect by the next simulation step. If a neighboring signal might cross an unloaded chunk, the reactor pauses until the area is loaded again. Shutdown is protective and has no destructive mode.
+
+## Replay the four-receiver test
+
+Use a new disposable McBotty flat server and one English survival client with the same play JAR. Leave the server ticking normally, with no other sources, cells or redstone. The coordinates below assume the flat grass at Y = −61.
+
+* Place a fresh Compact Reactor at (8, −60, 8), front facing north. Stand on its north side. Sneak-place inward headers at X = 9 and 7 in that row and a fin directly above each. Keep both sides unfitted.
+* At Y = −60 place four Coppermine Conduits across X = 7 through 10 at Z = 9. Put one unrestricted Solar Heat Receiver behind each, at Z = 10.
+* Open the reactor and put two Verdant Cartridges in Fuel. Leave the gauges open and the cursor empty. Keep the switch disabled. From the repository root run the following command with your prepared run names.
+
+```sh
+python3 tools/mcbotty/scenarios/reactor_jacket.py --game-dir runs/qa-client-NAME --server runs/qa-server-NAME --evidence .local/jacket-check
+```
+
+The driver clicks the controls and steps the disposable server in ten-tick intervals, replacing one fin between steps. Expect 11,952,000 J after first delivery, no change with the fin missing, then 11,904,000 J after repair and no change on disable. Check `ledger.json`, the repair tooltip and the two bank buttons. One unused cartridge and one spent shell should remain. Repeat with a fresh unit at the other GUI scale.
 
 ## Integration and later stages
 

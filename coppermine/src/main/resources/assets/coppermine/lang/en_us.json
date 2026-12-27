@@ -117,7 +117,7 @@
   "gui.coppermine.reactor.heating": "Supplying heat",
   "gui.coppermine.reactor.output": "Heat  %s / %s kW",
   "gui.coppermine.reactor.credit": "Fuel  %s / %s kJ",
-  "gui.coppermine.reactor.mastery": "Lv %s · %s/16",
+  "gui.coppermine.reactor.mastery": "Lv%s %s/16",
   "gui.coppermine.reactor.fuel": "Fuel",
   "gui.coppermine.reactor.core": "Core",
   "gui.coppermine.reactor.spent": "Spent",

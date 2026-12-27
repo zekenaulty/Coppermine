@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +19,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 public final class CompactReactorMenu extends AbstractContainerMenu {
     public static final int CHANNELS = StationNavigationState.Destination.CHANNELS.action();
     private final CompactReactorEntity reactor;
+    private final Player viewer;
     private final ContainerData data;
     public static final int OPEN_JACKET = 10, CLOSE_JACKET = 11;
     private static final int FIT = 12, RELEASE = 14;
@@ -43,6 +43,7 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
     CompactReactorMenu(int id, Inventory inventory, CompactReactorEntity reactor) {
         super(CompactReactorContent.MENU.get(), id);
         this.reactor = reactor;
+        this.viewer = inventory.player;
         if (reactor != null) center = reactor.getBlockPos();
         var rack = reactor == null ? new CompactReactorEntity.Rack() : reactor.rack;
         for (int i = 0; i < rack.getSlots(); i++) {
@@ -101,8 +102,8 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
     }
 
     private void inspect() {
-        if (reactor != null && jacketView && reactor.getLevel() instanceof ServerLevel level) {
-            for (Side side : Side.values()) preview[side.ordinal()] = reactor.jacket.inspect(level, side, null);
+        if (reactor != null && jacketView && viewer instanceof ServerPlayer player && reactor.getLevel() == player.serverLevel()) {
+            for (Side side : Side.values()) preview[side.ordinal()] = reactor.jacket.preview(player, side);
         }
     }
 
@@ -114,7 +115,7 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
 
     @Override public boolean stillValid(Player player) {
         if (reactor == null) return player.level().isClientSide;
-        return reactor.canViewChannels(player);
+        return viewer == player && reactor.canViewChannels(player);
     }
     @Override public boolean clickMenuButton(Player player, int button) {
         if (reactor == null || player.containerMenu != this || !stillValid(player)
