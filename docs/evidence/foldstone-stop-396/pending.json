@@ -1,0 +1,200 @@
+{
+  "trace": {
+    "pause": false,
+    "armed": 1656,
+    "departed": 1754,
+    "unavailable": 1794,
+    "unload": 1802,
+    "end": 1802,
+    "pending": 49,
+    "unassigned": 49,
+    "producingBefore": true,
+    "before": {
+      "travel": 4672,
+      "lot": 32,
+      "drawer": 0,
+      "box": 0,
+      "free": 63,
+      "out": 1,
+      "locked": 64,
+      "under": 0,
+      "feeder": 63,
+      "receiver": 1,
+      "below": 0,
+      "pause": false,
+      "pushing": true
+    },
+    "atUnload": {
+      "travel": 0,
+      "lot": 0,
+      "drawer": 0,
+      "box": 32,
+      "free": 61,
+      "out": 3,
+      "locked": 64,
+      "under": 0,
+      "feeder": 61,
+      "receiver": 3,
+      "below": 0,
+      "pause": false,
+      "pushing": true
+    },
+    "changes": [
+      {
+        "tick": 1754,
+        "ticking": true,
+        "stock": {
+          "travel": 4672,
+          "lot": 32,
+          "drawer": 0,
+          "box": 0,
+          "free": 63,
+          "out": 1,
+          "locked": 64,
+          "under": 0,
+          "feeder": 63,
+          "receiver": 1,
+          "below": 0,
+          "pause": false,
+          "pushing": true
+        }
+      },
+      {
+        "tick": 1755,
+        "ticking": true,
+        "stock": {
+          "travel": 4736,
+          "lot": 32,
+          "drawer": 0,
+          "box": 0,
+          "free": 62,
+          "out": 2,
+          "locked": 64,
+          "under": 0,
+          "feeder": 62,
+          "receiver": 2,
+          "below": 0,
+          "pause": false,
+          "pushing": true
+        }
+      },
+      {
+        "tick": 1756,
+        "ticking": true,
+        "stock": {
+          "travel": 0,
+          "lot": 0,
+          "drawer": 0,
+          "box": 32,
+          "free": 62,
+          "out": 2,
+          "locked": 64,
+          "under": 0,
+          "feeder": 62,
+          "receiver": 2,
+          "below": 0,
+          "pause": false,
+          "pushing": true
+        }
+      },
+      {
+        "tick": 1763,
+        "ticking": true,
+        "stock": {
+          "travel": 0,
+          "lot": 0,
+          "drawer": 0,
+          "box": 32,
+          "free": 61,
+          "out": 3,
+          "locked": 64,
+          "under": 0,
+          "feeder": 61,
+          "receiver": 3,
+          "below": 0,
+          "pause": false,
+          "pushing": true
+        }
+      },
+      {
+        "tick": 1766,
+        "ticking": false,
+        "stock": {
+          "travel": 0,
+          "lot": 0,
+          "drawer": 0,
+          "box": 32,
+          "free": 61,
+          "out": 3,
+          "locked": 64,
+          "under": 0,
+          "feeder": 61,
+          "receiver": 3,
+          "below": 0,
+          "pause": false,
+          "pushing": true
+        }
+      },
+      {
+        "tick": 1794,
+        "ticking": false
+      }
+    ]
+  },
+  "departed": {
+    "chunkTime": 1802,
+    "levelTime": 1934,
+    "plate": 1,
+    "drops": 0,
+    "carried": 0,
+    "travel": 0,
+    "lot": 0,
+    "drawer": 0,
+    "box": 32,
+    "free": 61,
+    "out": 3,
+    "locked": 64,
+    "under": 0,
+    "feeder": 61,
+    "receiver": 3,
+    "below": 0
+  },
+  "collected": {
+    "chunkTime": 3283,
+    "levelTime": 3284,
+    "plate": 1,
+    "drops": 0,
+    "carried": 32,
+    "travel": 0,
+    "lot": 0,
+    "drawer": 0,
+    "box": 0,
+    "free": 0,
+    "out": 64,
+    "locked": 64,
+    "under": 0,
+    "feeder": 0,
+    "receiver": 64,
+    "below": 0
+  },
+  "onReturn": [
+    {
+      "step": "account",
+      "delivered": 32,
+      "carried": 0,
+      "seated": 1
+    },
+    {
+      "step": "account",
+      "delivered": 0,
+      "carried": 32,
+      "seated": 1
+    },
+    {
+      "step": "account",
+      "delivered": 0,
+      "carried": 32,
+      "seated": 1
+    }
+  ]
+}
