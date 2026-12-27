@@ -173,5 +173,40 @@
       "title": "Select Quest Object",
       "width": 640
     }
+  },
+  {
+    "file": "replay-again-03-result.webp",
+    "action": "b400fe490a6f",
+    "game_time_before": 2202,
+    "game_time_after": 2215,
+    "screen": {
+      "class": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+      "height": 360,
+      "present": true,
+      "title": "Select Quest Object",
+      "width": 640
+    }
+  },
+  {
+    "file": "replay-again-07-inside.webp",
+    "action": "98496a683bff",
+    "game_time_before": 2614,
+    "game_time_after": 2616,
+    "screen": {
+      "present": false
+    }
+  },
+  {
+    "file": "replay-deposit.webp",
+    "action": "721ff740b349",
+    "game_time_before": 2401,
+    "game_time_after": 2406,
+    "screen": {
+      "class": "dev.zythis.coppermine.client.TieredStorageScreen",
+      "height": 360,
+      "present": true,
+      "title": "Copper Barrel",
+      "width": 640
+    }
   }
 ]

@@ -25,6 +25,7 @@
     "barrel": [
       "8, -60, 5 has the following block data: [{count: 23, Slot: 0b, id: \"minecraft:gravel\"}]"
     ],
+    "run": "normal",
     "bundle": "Coppermine normal world: FTB Quests reads config/ftbquests/quests",
     "input": [
       {
@@ -75,6 +76,7 @@
     "barrel": [
       "8, -60, 5 has the following block data: [{count: 23, Slot: 0b, id: \"minecraft:gravel\"}]"
     ],
+    "run": "easy",
     "bundle": "Coppermine easy world: FTB Quests reads config/ftbquests/quests-easy",
     "input": [
       {
@@ -125,6 +127,7 @@
     "barrel": [
       "8, -60, 5 has the following block data: [{count: 23, Slot: 0b, id: \"minecraft:gravel\"}]"
     ],
+    "run": "expert",
     "bundle": "Coppermine expert world: FTB Quests reads config/ftbquests/quests-expert",
     "input": [
       {
@@ -175,6 +178,7 @@
     "barrel": [
       "8, -60, 5 has the following block data: [{count: 23, Slot: 0b, id: \"minecraft:gravel\"}]"
     ],
+    "run": "extreme",
     "bundle": "Coppermine extreme world: FTB Quests reads config/ftbquests/quests-extreme",
     "input": [
       {
@@ -190,6 +194,89 @@
       {
         "id": "64d500c1ec73",
         "game_time_before": 1901,
+        "screen": "net.minecraft.client.gui.screens.ChatScreen",
+        "handled": true,
+        "action": "click",
+        "button": 0,
+        "x": 206.0,
+        "y": 306.0
+      }
+    ]
+  },
+  {
+    "profile": "normal",
+    "sift": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4,
+      "minecraft:cobblestone": 8
+    },
+    "chat": [
+      "Ada Pike  Two threads a finger apart run through the same grain! Open your quest book and search for Foldstone (Ctrl+F). Try looking at a Copper Barrel with both hands empty.",
+      "Ada sent you four copper nuggets toward your workshop.",
+      "4 Cobblestone · Fiber Mesh · 1 Andesite · 1 Iron Nugget · 1 Foldstone Grain"
+    ],
+    "carried": {
+      "coppermine:fiber_mesh": 1,
+      "coppermine:foldstone_grain": 1,
+      "minecraft:andesite": 1,
+      "minecraft:iron_nugget": 1,
+      "create:copper_nugget": 4,
+      "minecraft:cobblestone": 8
+    },
+    "barrel": [
+      "8, -60, 5 has the following block data: [{count: 23, Slot: 0b, id: \"minecraft:gravel\"}]"
+    ],
+    "revisit": {
+      "carried": {
+        "coppermine:fiber_mesh": 1,
+        "coppermine:foldstone_grain": 1,
+        "minecraft:andesite": 1,
+        "minecraft:iron_nugget": 1,
+        "create:copper_nugget": 4
+      },
+      "barrel": [
+        "8, -60, 5 has the following block data: [{count: 23, Slot: 0b, id: \"minecraft:gravel\"}, {count: 8, Slot: 1b, id: \"minecraft:cobblestone\"}]"
+      ]
+    },
+    "run": "replay",
+    "bundle": "Coppermine normal world: FTB Quests reads config/ftbquests/quests",
+    "input": [
+      {
+        "id": "2777541c6ffa",
+        "game_time_before": 893,
+        "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+        "handled": true,
+        "action": "hold",
+        "button": 0,
+        "x": 270.0,
+        "y": 143.0
+      },
+      {
+        "id": "1e91591fd338",
+        "game_time_before": 1086,
+        "screen": "net.minecraft.client.gui.screens.ChatScreen",
+        "handled": true,
+        "action": "click",
+        "button": 0,
+        "x": 206.0,
+        "y": 306.0
+      },
+      {
+        "id": "8c8d7bb58e59",
+        "game_time_before": 2249,
+        "screen": "dev.ftb.mods.ftblibrary.ui.ScreenWrapper",
+        "handled": true,
+        "action": "hold",
+        "button": 0,
+        "x": 270.0,
+        "y": 143.0
+      },
+      {
+        "id": "b1442cab0bc5",
+        "game_time_before": 2533,
         "screen": "net.minecraft.client.gui.screens.ChatScreen",
         "handled": true,
         "action": "click",
