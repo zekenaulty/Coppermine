@@ -8,6 +8,7 @@
   "conduit_claims:0": 1,
   "conduit_discovery:0": 6,
   "conduit_hardware:0": 6,
+  "conduit_hardware_edit:0": 10,
   "conduit_observation:0": 4,
   "conduit_observation_bounds:0": 1,
   "conduit_pool:0": 3,
