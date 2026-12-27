@@ -4,6 +4,7 @@ import com.mojang.math.Axis;
 import dev.zythis.coppermine.ConduitDomain;
 import dev.zythis.coppermine.ConduitPort;
 import dev.zythis.coppermine.ProjectTableMenu;
+import dev.zythis.coppermine.StationUpgradeOrder;
 import dev.zythis.coppermine.StationExplorer.*;
 import dev.zythis.coppermine.StationExplorerEdit.Apply;
 import dev.zythis.coppermine.StationExplorerSupply.Cancel;
@@ -42,7 +43,8 @@ final class StationExplorerScreen extends Screen {
     private final Button[] faces = new Button[6];
     private Button chooseEdge, follow, start;
     private Button nextRule, edit, to, from, previousColor, nextColor, apply, cancel;
-    private Button supply, source, counts, again, settings;
+    private Button supply, source, counts, again, settings, upgrades;
+    private boolean ordering;
     private List<Button> cameraButtons;
     private StationExplorerSupplyPanel watch;
     private Snapshot snapshot;
@@ -50,6 +52,8 @@ final class StationExplorerScreen extends Screen {
     private int submittedAt, noticeUntil;
     private String notice;
     private boolean refreshing;
+    private Button clipboard;
+    private boolean reviewing;
     private Scene scene = new Scene(List.of(), Stop.UNAVAILABLE);
     private Hit selected;
     private Request pending;
@@ -107,6 +111,9 @@ final class StationExplorerScreen extends Screen {
                 add(text("focus"), text("focus_tip"), x + 114, y, 43, this::focus));
         add(Component.literal("<"), text("previous"), cardX, y, 20, () -> cycle(-1));
         add(Component.literal(">"), text("next"), cardX + CARD - 20, y, 20, () -> cycle(1));
+        clipboard = add(text("clipboard.open"), text("clipboard.open_tip"),
+                cardX + 73, TOP + 26, 56, () -> beginEdit(true));
+        clipboard.visible = false;
         for (int i = 0; i < SIDES.length; i++) {
             Direction side = SIDES[i];
             faces[i] = add(shortName(side), MachineItemSidePanel.direction(side), cardX + 4 + 21 * i, TOP + 42,
@@ -116,8 +123,10 @@ final class StationExplorerScreen extends Screen {
         nextRule = add(text("rules"), text("rules_tip"), left, TOP + 137, 60, () -> {
             if (draft == null && watch == null) rule++;
         });
-        edit = add(text("edit"), text("edit_tip"), right, TOP + 137, 60, this::beginEdit);
+        edit = add(text("edit"), text("edit_tip"), right, TOP + 137, 60, () -> beginEdit(false));
         supply = add(text("supply"), text("supply_tip"), left + 84, TOP + 137, 40, this::observe);
+        upgrades = add(StationUpgradeScreen.text("open"), StationUpgradeScreen.text("open_tip"),
+                left, TOP + viewH - 19, CARD - 10, this::upgrades);
         source = add(text("sources"), text("source_tip"), x, y, 84, () -> {
             if (watch != null) watch.nextSource();
         });
@@ -134,6 +143,27 @@ final class StationExplorerScreen extends Screen {
         apply = add(text("apply"), text("apply_tip"), right, TOP + 137, 60, this::submit);
         home();
         if (ticks == 0 && pending == null) refresh();
+    }
+
+    private void upgrades() {
+        if (!StationUpgradeOrder.enabled() || !canTravel() || ordering) return;
+        var reading = menu.explorer.receivedSupply();
+        if (watch == null || reading == null || !watch.focus.equals(reading.focus())
+                || reading.cursor() != snapshot.cursor() || !reading.complete()) reading = null;
+        // Accept the click even during a routine poll. The server rechecks the exact cursor.
+        stopWatching();
+        pending = null;
+        ordering = true;
+        minecraft.pushGuiLayer(new StationUpgradeScreen(menu, snapshot, reading, () -> {
+            // A cursor can reopen a page, but its old edit token and observations are spent.
+            ordering = false;
+            pending = null;
+            snapshot = null;
+            scene = new Scene(List.of(), Stop.UNAVAILABLE);
+            edge = drag = -1;
+            notice = null;
+            waiting = true;
+        }));
     }
 
     private void refresh() {
@@ -162,11 +192,13 @@ final class StationExplorerScreen extends Screen {
     }
 
     @Override public void tick() {
+        if (ordering) return;
         if (minecraft.player == null || minecraft.player.containerMenu != menu || !menu.showingSides()
                 || menu.front() != front || !menu.getCarried().isEmpty()) {
             onClose();
             return;
         }
+        if (reviewing) return;
         ticks++;
         if (submitted != null) {
             var result = menu.explorer.edits.received();
@@ -262,17 +294,38 @@ final class StationExplorerScreen extends Screen {
                 : conduit.rules().stream().filter(r -> r.arm() == arm).toList());
     }
 
-    private void beginEdit() {
+    private void beginEdit(boolean useClipboard) {
         var node = scene.at(selected.offset());
-        if (node == null || snapshot == null || draft != null || submitted != null || refreshing || watch != null) return;
+        if (node == null || snapshot == null || draft != null || submitted != null || refreshing
+                || watch != null || reviewing) return;
         var link = connection(node);
         if (link.rules.isEmpty()) return;
         var entry = link.rules.get(Math.floorMod(rule, link.rules.size()));
         int n = scene.nodes().indexOf(link.conduit), r = link.conduit.rules().indexOf(entry);
         if (!snapshot.canEdit(n, r)) return;
         notice = null;
+        if (useClipboard) {
+            if (!supportsClipboard(entry)) return;
+            pending = null;
+            drag = -1;
+            reviewing = true;
+            minecraft.pushGuiLayer(new StationClipboardScreen(menu, snapshot, n, r, () -> {
+                // Keep the page cursor and selection, but require a new authoritative view even on Cancel.
+                reviewing = false;
+                pending = null;
+                snapshot = null;
+                scene = new Scene(List.of(), Stop.UNAVAILABLE);
+                edge = drag = -1;
+                waiting = true;
+            }));
+            return;
+        }
         boolean extracting = entry.insert() < 0;
         draft = new Apply(menu.containerId, snapshot.view(), n, r, extracting, extracting ? entry.extract() : entry.insert());
+    }
+
+    private static boolean supportsClipboard(Rule entry) {
+        return entry.domain() == ConduitDomain.ITEM || entry.domain() == ConduitDomain.FLUID;
     }
 
     private static boolean acceptsItems(Rule entry) {
@@ -481,7 +534,7 @@ final class StationExplorerScreen extends Screen {
             faces[i].active = node != null;
             StationUi.select(faces[i], selected.side() == SIDES[i]);
         }
-        nextRule.visible = edit.visible = supply.visible = false;
+        nextRule.visible = edit.visible = supply.visible = clipboard.visible = false;
         for (var button : cameraButtons) button.visible = watch == null;
         source.visible = counts.visible = settings.visible = again.visible = watch != null;
         to.visible = from.visible = previousColor.visible = nextColor.visible = cancel.visible = apply.visible = draft != null;
@@ -491,10 +544,15 @@ final class StationExplorerScreen extends Screen {
         } else {
             StationUi.status(g, font, status, LEFT + 10, TOP + 12, viewW - 20, 4, StationUi.WARNING);
         }
+        upgrades.visible = StationUpgradeOrder.enabled() && !ordering && node != null && canTravel()
+                && (notice == null || ticks >= noticeUntil);
+        upgrades.setY(watch == null ? TOP + viewH - 19 : height - 25);
+        upgrades.setX(cardX + (watch == null ? 5 : 23));
+        upgrades.setWidth(CARD - (watch == null ? 10 : 46));
         if (submitted != null) line(g, text("saving"), viewH - 16, StationUi.WARNING);
         else if (notice != null && ticks < noticeUntil)
             line(g, text(notice), viewH - 16, notice.equals("applied") ? StationUi.SUCCESS : StationUi.WARNING);
-        else if (node != null && watch == null) line(g, text(draft != null ? "proposal" : refreshing ? "waiting"
+        else if (node != null && watch == null && !upgrades.visible) line(g, text(draft != null ? "proposal" : refreshing ? "waiting"
                 : edit.visible ? "channel" : "readonly"), viewH - 16, StationUi.SUCCESS);
         int y = TOP + sceneH + 2;
         if (watch == null) for (var line : controls) {
@@ -615,8 +673,9 @@ final class StationExplorerScreen extends Screen {
 
     private void inspect(GuiGraphics g, Node node) {
         int x = cardX + 5;
-        g.drawCenteredString(font, text("node", scene.nodes().indexOf(node) + 1, scene.nodes().size()),
-                x + (CARD - 10) / 2, height - 21, StationUi.PANEL_TEXT);
+        if (watch == null || !StationUpgradeOrder.enabled())
+            g.drawCenteredString(font, text("node", scene.nodes().indexOf(node) + 1, scene.nodes().size()),
+                    x + (CARD - 10) / 2, height - 21, StationUi.PANEL_TEXT);
         if (watch != null) {
             source.active = watch.size() > 1;
             source.setMessage(watch.size() == 0 ? text("sources") : text("source", watch.index + 1, watch.size()));
@@ -631,8 +690,8 @@ final class StationExplorerScreen extends Screen {
         var pos = menu.pos().offset(node.offset());
         line(g, node.model().getBlock().getName(), 6, StationUi.WARNING);
         line(g, Component.literal(pos.toShortString()), 17, StationUi.PANEL_TEXT);
-        line(g, text("face", MachineItemSidePanel.direction(side)), 30, StationUi.SUCCESS);
         if (draft != null) {
+            line(g, text("face", MachineItemSidePanel.direction(side)), 30, StationUi.SUCCESS);
             line(g, other.model().getBlock().getName(), 42, StationUi.PANEL_TEXT);
             var entry = entry();
             line(g, text("rule", entry.domain().label(), entry.number() + 1), 55, StationUi.SUCCESS);
@@ -673,6 +732,8 @@ final class StationExplorerScreen extends Screen {
             var cycle = text("cycle", index + 1, rules.size(), conduit.clipped() ? "+" : "");
             edit.visible = snapshot != null && snapshot.canEdit(scene.nodes().indexOf(conduit), conduit.rules().indexOf(entry));
             edit.active = edit.visible && submitted == null && !refreshing;
+            clipboard.visible = edit.visible && supportsClipboard(entry);
+            clipboard.active = edit.active && !reviewing;
             supply.visible = acceptsItems(entry) && snapshot != null && snapshot.cursor() != 0;
             supply.active = canTravel();
             // Keep Rule and Edit available on the smallest card, with Supply also visible to readers.
@@ -685,6 +746,10 @@ final class StationExplorerScreen extends Screen {
         } else if (linked) {
             line(g, text(conduit.clipped() ? "more" : "no_rules"), 83, StationUi.SUCCESS);
         }
+        if (clipboard.visible)
+            StationUi.line(g, font, text("clipboard.face", MachineItemSidePanel.direction(side)),
+                    x, TOP + 30, 66, StationUi.SUCCESS);
+        else line(g, text("face", MachineItemSidePanel.direction(side)), 30, StationUi.SUCCESS);
     }
 
     private void flow(GuiGraphics g, String key, ConduitDomain domain, int channel, Filter filter, int y, int color) {

@@ -85,6 +85,8 @@ public final class ProjectTableContent {
                 .playToServer(StationExplorerEdit.Apply.TYPE,StationExplorerEdit.Apply.CODEC,StationExplorerEdit.Apply::handle)
                 .playToClient(StationExplorerEdit.Result.TYPE,StationExplorerEdit.Result.CODEC,StationExplorerEdit.Result::handle)
                 .versioned("1")
+                .playToServer(StationExplorerClipboard.Request.TYPE,StationExplorerClipboard.Request.CODEC,StationExplorerClipboard.Request::handle)
+                .playToClient(StationExplorerClipboard.Reply.TYPE,StationExplorerClipboard.Reply.CODEC,StationExplorerClipboard.Reply::handle)
                 .playToClient(DrawerCountsPayload.TYPE,DrawerCountsPayload.CODEC,DrawerCountsPayload::handle)
                 .playToServer(DrawerReserveViewPayload.TYPE,DrawerReserveViewPayload.CODEC,DrawerReserveViewPayload::handle)
                 .playToServer(DrawerReservePayload.TYPE,DrawerReservePayload.CODEC,DrawerReservePayload::handle)
@@ -99,6 +101,12 @@ public final class ProjectTableContent {
                 .versioned("2")
                 .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
                 .playToServer(StationChannelsMenu.Configure.TYPE,StationChannelsMenu.Configure.CODEC,StationChannelsMenu.Configure::handle));
+        if (StationUpgradeOrder.enabled()) {
+            bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
+                event.registrar("1")
+                    .playToServer(StationUpgradeOrder.Request.TYPE,StationUpgradeOrder.Request.CODEC,StationUpgradeOrder.Request::handle)
+                    .playToClient(StationUpgradeOrder.Report.TYPE,StationUpgradeOrder.Report.CODEC,StationUpgradeOrder.Report::handle));
+        }
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

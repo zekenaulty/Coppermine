@@ -85,7 +85,8 @@ public final class StationExplorer {
                 if (!(ctx.player() instanceof ServerPlayer player)
                         || !(player.containerMenu instanceof ProjectTableMenu menu) || menu.containerId != r.menuId) return;
                 var level = player.serverLevel();
-                if (menu.explorer.nextScan > level.getGameTime()) return;
+                // A delayed page retry must never interrupt an accepted exchange.
+                if (menu.explorer.edits.upgrades.running() || menu.explorer.nextScan > level.getGameTime()) return;
                 menu.explorer.nextScan = level.getGameTime() + 10;
                 if (!menu.canExplore(player) || menu.front() != r.front) {
                     menu.explorer.edits.invalidate();
@@ -285,7 +286,7 @@ public final class StationExplorer {
         return scan(level, station, List.of(BlockPos.ZERO.relative(branch)), tracked, permitted);
     }
 
-    private static boolean open(CopperlineConduitEntity conduit, Direction side) {
+    static boolean open(CopperlineConduitEntity conduit, Direction side) {
         return !conduit.isRemoved() && !conduit.isSideClosed(side)
                 && CopperlineConduitBlock.connected(conduit.getBlockState(), side);
     }

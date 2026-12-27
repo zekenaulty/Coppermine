@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "mcbotty-short-quote-evidence",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Budget frame capture inside a time-limited payment preview",
+  "trigger": "McBotty multiplayer, expiring quote, Confirm, software rendering or a missing payment after a screenshot.",
+  "guidance": "Measure the whole path from Preview through Confirm. Read the server's acceptance condition first. A batch may reserve part of the lifetime for execution. On slow clients, pointer moves and settling the frame can use most of the time. Where the buttons allow it, click Preview at a point clear of both replacement controls, check their bounds and capture one frame. Mark the attempt before Confirm. If a reply is missing, inspect the server ledger and the receipt before any new order. A debit seen just before shutdown is a lower bound until the saved world is read again.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/641#issuecomment-8116387740",
+      "note": "A refused 50-key order had 160 client ticks between action starts. Its receipt and two unchanged ledgers confirmed zero payments."
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/641#issuecomment-8116765800",
+      "note": "One debit before shutdown settled as two on restart."
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/641#issuecomment-8117444860",
+      "note": "The revised driver completed the paired run without manual recovery."
+    }
+  ],
+  "recheck": "Check the server expiry calculation, button bounds and bridge frame behavior after UI or timing changes. Client ticks alone do not date server receipt.",
+  "tags": [
+    "mcbotty",
+    "quote",
+    "preview",
+    "confirm",
+    "latency",
+    "refund",
+    "restart"
+  ],
+  "recorded_on": "2026-12-27"
+}
