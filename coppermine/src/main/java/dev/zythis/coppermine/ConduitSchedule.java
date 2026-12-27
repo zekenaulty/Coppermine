@@ -111,6 +111,10 @@ final class ConduitSchedule {
                 int place = 0;
                 for (int i = 0; i < previous.rules.size(); i++) {
                     var old = previous.rules.get(i);
+                    // A fitted collector can advance the live port between scheduled pulls. Keep that
+                    // turn only if the same port survived on this channel, even if it is now a copy.
+                    if (old.port.cursor != previous.cursor && (old.port == rule.port || rule.copies.contains(old.port)))
+                        cursor = old.port.cursor;
                     if (old.port.target == rule.port.target && old.port.rule == rule.port.rule
                             || old.samePull(rule.port)) place = i;
                 }

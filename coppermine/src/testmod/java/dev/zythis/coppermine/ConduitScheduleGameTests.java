@@ -410,6 +410,15 @@ public final class ConduitScheduleGameTests {
         line.reload(h);
         h.assertTrue(line.rule(ITEM, 0).cursor == 0 && line.rule(ITEM, 1).cursor == 4,
                 "recolor moved the surviving channel's turn to a new one");
+        // A setting change can also make an existing live port an alias of a newly enabled primary.
+        line.rule(ITEM, 1).cursor = 5;
+        line.rule(ITEM, 0).extractChannel = 0;
+        line.configure();
+        h.assertTrue(line.rule(ITEM, 0).cursor == 5 && line.rule(ITEM, 1).cursor == 5,
+                "an older schedule overwrote the live turn when a primary joined");
+        line.reload(h);
+        h.assertTrue(line.rule(ITEM, 0).cursor == 5 && line.rule(ITEM, 1).cursor == 5,
+                "live turn diverged on reload");
         h.succeed();
     }
 
