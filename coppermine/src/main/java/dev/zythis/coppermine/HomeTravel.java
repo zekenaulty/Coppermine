@@ -3,10 +3,13 @@ package dev.zythis.coppermine;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
@@ -29,6 +32,39 @@ final class HomeTravel {
     private static final Map<MinecraftServer, Map<UUID, Trip>> pending = new HashMap<>();
 
     enum State { WAIT, READY, CANCELLED, FAILED }
+
+    record GateUse(ServerPlayer player, ServerLevel from, BlockPos pos, HubContent.GateBlock gate,
+                   Optional<UUID> owner, HubContent.Homestead address) implements Runnable {
+        boolean valid(ServerPlayer online, Optional<UUID> current, HubContent.Registry homes) {
+            if (online != player || !player.isAlive() || player.isRemoved() || player.isSpectator()
+                    || player.serverLevel() != from || !player.canInteractWithBlock(pos, 1)
+                    || !from.hasChunkAt(pos) || !from.getBlockState(pos).is(gate)) return false;
+            return gate.home == null || owner.equals(current) && Objects.equals(address,
+                HubContent.lookup(homes, gate.home, player.getUUID(), current).address());
+        }
+
+        @Override public void run() {
+            var online = player.server.getPlayerList().getPlayer(player.getUUID());
+            if (online != player || !player.connection.isAcceptingMessages()) return;
+            if (!valid(online, HubContent.currentOwner(player), HubContent.Registry.of(player.server))) {
+                tell(player, "cancelled");
+            } else if (gate.home == null) {
+                HubContent.goToHub(player);
+            } else {
+                request(player, gate.home, true);
+            }
+        }
+    }
+
+    static void useGate(ServerPlayer player, BlockPos pos, HubContent.GateBlock gate) {
+        // The vanilla interaction trigger reads the clicked position in the player's current
+        // world after useWithoutItem returns. tell queues even on the server thread.
+        var owner = HubContent.currentOwner(player);
+        var address = gate.home == null ? null : HubContent.lookup(HubContent.Registry.of(player.server),
+            gate.home, player.getUUID(), owner).address();
+        var use = new GateUse(player, player.serverLevel(), pos.immutable(), gate, owner, address);
+        player.server.tell(new TickTask(player.server.getTickCount(), use));
+    }
 
     record Trip(ServerPlayer player, ServerLevel from, Vec3 start, Optional<UUID> owner,
                 HubContent.Homestead address, int started, ServerLevel destination, UUID ticket) {

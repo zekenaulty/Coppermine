@@ -30,6 +30,35 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HubWorkshopGameTests {
     @GameTest(template="test_room",batch="home_travel")
+    public static void gateUseLeavesThePlayerAtTheClickedBlockUntilThePacketFinishes(GameTestHelper h){
+        var level=h.getLevel();
+        var player=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"GateVisitor"));
+        var at=h.absolutePos(new BlockPos(2,2,2));
+        var stand=Vec3.atBottomCenterOf(at.south(2));
+        player.setPos(stand);
+        var hub=HubContent.HUB_GATE.get();
+        level.setBlockAndUpdate(at,hub.defaultBlockState());
+        var hit=new BlockHitResult(at.getCenter(),Direction.SOUTH,at,false);
+        var result=hub.useWithoutItem(level.getBlockState(at),level,at,player,hit);
+        h.assertTrue(result.consumesAction()&&player.serverLevel()==level&&player.position().equals(stand),
+            "vanilla's post-click check would read the source gate in the destination");
+        var island=HubContent.OCEAN_GATE.get();
+        level.setBlockAndUpdate(at,island.defaultBlockState());
+        var owner=Optional.of(UUID.randomUUID());
+        var homes=new HubContent.Registry();
+        var address=homes.claim(owner.get(),island.home);
+        var use=new HomeTravel.GateUse(player,level,at,island,owner,address);
+        h.assertTrue(use.valid(player,owner,homes)&&!use.valid(null,owner,homes)
+                &&!use.valid(player,Optional.of(player.getUUID()),homes),"gate lost caller or team checks");
+        homes.setArrival(owner.get(),island.home,address.pos().east());
+        h.assertFalse(use.valid(player,owner,homes),"pending gate followed a changed address");
+        homes.setArrival(owner.get(),island.home,address.pos());
+        level.setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());
+        h.assertFalse(use.valid(player,owner,homes),"departed through a removed gate");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="home_travel")
     public static void firstHomeMovementUsesTheLandingInsteadOfTheOldWorldsFloor(GameTestHelper h){
         var level=h.getLevel();
         var player=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"HomeFooting"));

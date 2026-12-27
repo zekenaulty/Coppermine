@@ -411,7 +411,7 @@ public final class HubContent {
             if(!player.getMainHandItem().isEmpty())return InteractionResult.PASS;
             if(level.isClientSide)return InteractionResult.SUCCESS;
             if(!(player instanceof ServerPlayer sp))return InteractionResult.PASS;
-            if(home==null)goToHub(sp);else HomeTravel.request(sp,home,true);
+            HomeTravel.useGate(sp,pos,this);
             return InteractionResult.CONSUME;
         }
     }
