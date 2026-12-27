@@ -393,4 +393,67 @@ public final class ConduitScheduleGameTests {
                 "settings paste replaced the local turn");
         h.succeed();
     }
+
+    @GameTest(template = "test_room", batch = SPARSE)
+    public static void twoPartlyServedColorsShareAnOddRefill(GameTestHelper h) {
+        var line = line(h, ITEM, 2);
+        line.rule(ITEM, 0).speed = line.rule(ITEM, 1).speed = 4; // at most 32 each
+        line.end.port(ITEM, OUT).insert = false;
+        line.node.rule(ITEM, OUT, Direction.NORTH, 1).insert = false;
+        line.configure();
+        for (int i = 0; i < 12; i++) {
+            supply(line, 1, 33);
+            line.pulse(h, ITEM, i * 20);
+            h.assertTrue(total(line.source, Items.IRON_INGOT) == 0, "a partial offer stranded stock");
+            if (i == 4) line.reload(h);
+        }
+        int a = total(line.near, Items.IRON_INGOT), b = total(line.far, Items.IRON_INGOT);
+        h.assertTrue(a == 198 && b == 198, "same color always received the remainder " + a + "/" + b);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = SPARSE)
+    public static void aLateColorCanClaimTheFirstOfTwoAvailableMaterials(GameTestHelper h) {
+        var line = line(h, ITEM, 2);
+        line.end.port(ITEM, OUT).insert = false;
+        line.node.rule(ITEM, OUT, Direction.NORTH, 1).insert = false;
+        line.rule(ITEM, 0).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.rule(ITEM, 1).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        var fallback = line.rule(ITEM, 2);
+        enable(fallback);
+        fallback.extractChannel = 1;
+        fallback.extractFilter.items[0] = new ItemStack(Items.GOLD_INGOT);
+        line.configure();
+        for (int i = 0; i < 8; i++) {
+            supply(line, 1, 32);
+            line.source.items.setStackInSlot(1, new ItemStack(Items.GOLD_INGOT, 32));
+            line.pulse(h, ITEM, i * 5);
+            h.assertTrue(total(line.source, Items.IRON_INGOT) == 0, "missed iron");
+        }
+        int iron = total(line.far, Items.IRON_INGOT);
+        h.assertTrue(iron > 0 && iron < 256 && total(line.far, Items.GOLD_INGOT) > 0
+                && total(line.near, Items.IRON_INGOT) + iron == 256, "fallback obscured iron starvation " + iron);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = SHARED)
+    public static void receiverFallbackKeepsANarrowFilterInRotation(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        var coal = line.rule(ITEM, 1);
+        enable(coal);
+        coal.extractChannel = 0;
+        coal.extractFilter.items[0] = new ItemStack(Items.COAL);
+        line.rule(ITEM, 0).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.end.port(ITEM, OUT).insertFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.configure();
+        for (int i = 0; i < 4; i++) {
+            supply(line, 1, 64);
+            line.source.items.setStackInSlot(1, new ItemStack(Items.COAL, 64));
+            line.pulse(h, ITEM, i * 5);
+            if (i == 1) line.reload(h);
+        }
+        h.assertTrue(total(line.far, Items.IRON_INGOT) == 64 && total(line.near, Items.IRON_INGOT) == 64
+                && total(line.near, Items.COAL) == 128, "fallback bypassed the eligible iron receiver");
+        h.succeed();
+    }
 }
