@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "stop-conduit-plots-before-measuring-traffic",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Stop completed conduit fixtures before measuring the next viewer’s packet budget",
+  "trigger": "A scheduled GameTest leaves a source and a reachable receiver, or a transport test counts shared traffic samples.",
+  "guidance": "The server can keep ticking an earlier test plot. Stop its item extraction on pass, failure and retry. Bind teardown to the original node and arm and leave the tested stock intact. Check the recipient’s cumulative packets against their route origins as well as the actual items delivered. A self-feed can emit indefinitely with unchanged inventory. In a four-wave trial the wrong plot raised a 16-packet result to 17 and also displaced one local packet under a correct-looking total of 24. Filtering foreign packets after delivery cannot restore the spent viewer budget.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/711#issuecomment-8118180669",
+      "revision": "0111bfb8",
+      "note": "Private observer measured four extra returns and four axe packets over 20 ticks, then zero with extraction stopped."
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/711#issuecomment-8118285095",
+      "revision": "3c0b7da7",
+      "note": "With the test-only cleanup the 17 instrumented windows each had 8, 16, 24 and 24 cumulative local samples and 11, 20, 29 and 38 flint."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/testmod/java/dev/zythis/coppermine/ConduitTestEndpoint.java"
+    }
+  ],
+  "recheck": "Repeat with a known adjacent emitter if structure cleanup, observer tracking, source intervals, route collection or viewer budgets change.",
+  "tags": [
+    "conduit",
+    "gametest",
+    "isolation",
+    "traffic"
+  ],
+  "recorded_on": "2026-12-27"
+}
