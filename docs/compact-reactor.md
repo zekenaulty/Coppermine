@@ -79,6 +79,8 @@ The [thermal solver](../coppermine/src/main/java/dev/zythis/coppermine/SolarTher
 
 ## Replay the four-receiver test
 
+[View the commissioning photos and fuel readings](evidence/industrial-jacket-148/README.md), including separate runs with one, two and four compact reactors.
+
 Use a new disposable McBotty flat server and one English survival client with the same play JAR. Leave the server ticking normally, with no other sources, cells or redstone. The coordinates below assume the flat grass at Y = −61.
 
 * Place a fresh Compact Reactor at (8, −60, 8), front facing north. Stand on its north side. Sneak-place inward headers at X = 9 and 7 in that row and a fin directly above each. Keep both sides unfitted.
