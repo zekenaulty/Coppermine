@@ -43,6 +43,8 @@ Allow an aisle at each end, front access and room behind for the shaft. A 7 × 5
 
 ### Read a pour from the aisle
 
+[Watch a real pour](evidence/visible-pour-673/pour.mp4) or [compare the same aisle during a stop and restart](evidence/visible-pour-673/README.md). A large cog on the wheel driving a small one at the shaft halves tipping time if the wheel can carry the extra stress.
+
 Watch the upper deck from the front. The silver blocks on the left advance into the crucible as the hearth delivers heat. Look through the opening between the copper bands to see the melt rise. The ladle pours forward into the long mold on the right. The blue water gauge falls as the plate darkens. When the plate lifts and the handle stands up, collect it at the right end.
 
 If the red arm drops, check the controller for the cause. A partly tilted crucible keeps its angle and the stream stops. Restore the frame, drive or heat to finish the paid batch. Use **Release** only if you want to fold the machine away.
