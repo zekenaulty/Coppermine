@@ -1,0 +1,25 @@
+COLD configured=true signalUnknown=true install=UNAVAILABLE
+COLD configured=true signalUnknown=true install=UNAVAILABLE
+COLD configured=true signalUnknown=true install=UNAVAILABLE
+COLD configured=true signalUnknown=true install=UNAVAILABLE
+COLD configured=true signalUnknown=true install=UNAVAILABLE
+DELAY direct=false interval=10 elapsed=1 result=UNAVAILABLE replay=STALE split=1/2 changedStamp=false
+DELAY direct=false interval=10 elapsed=10 result=CHANGED replay=STALE split=0/3 changedStamp=false
+DELAY direct=false interval=20 elapsed=1 result=UNAVAILABLE replay=STALE split=1/2 changedStamp=false
+DELAY direct=false interval=20 elapsed=19 result=UNAVAILABLE replay=STALE split=1/2 changedStamp=false
+DELAY direct=false interval=20 elapsed=20 result=CHANGED replay=STALE split=0/3 changedStamp=false
+DELAY direct=false interval=5 elapsed=1 result=UNAVAILABLE replay=STALE split=1/2 changedStamp=false
+DELAY direct=false interval=5 elapsed=5 result=CHANGED replay=STALE split=0/3 changedStamp=false
+DELAY direct=true interval=20 elapsed=1 result=CHANGED replay=STALE split=0/3 changedStamp=false
+PAIRED cancel clip=STALE local=CHANGED split=2/1
+PAIRED install=false undo=false localFirst=false local=STALE clipboard=APPLIED revised=1 beforeRefresh=1/2
+PAIRED install=false undo=false localFirst=true local=CHANGED clipboard=STALE revised=1 beforeRefresh=2/1
+PAIRED install=false undo=true localFirst=true local=CHANGED clipboard=STALE revised=2 beforeRefresh=1/2
+PAIRED install=true undo=false localFirst=false local=STALE clipboard=APPLIED revised=1 beforeRefresh=1/2
+PAIRED install=true undo=false localFirst=true local=CHANGED clipboard=STALE revised=1 beforeRefresh=0/3
+PAIRED install=true undo=true localFirst=true local=CHANGED clipboard=STALE revised=2 beforeRefresh=1/2
+PAIRED refusal local=NO_SPACE clip=APPLIED split=64/2
+TIMING channel=-1 interval=20 inside=YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY after=YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY paired1_5_10_20=20/20/20/20
+TIMING channel=5 interval=10 inside=-------Y---------Y---------Y---------Y-- after=------Y---------Y---------Y---------Y--- paired1_5_10_20=0/0/2/2
+TIMING channel=5 interval=20 inside=---------Y-------------------Y---------- after=--------Y-------------------Y----------- paired1_5_10_20=0/0/0/1
+TIMING channel=5 interval=5 inside=Y----Y----Y----Y----Y----Y----Y----Y---- after=----Y----Y----Y----Y----Y----Y----Y----Y paired1_5_10_20=0/4/4/4
