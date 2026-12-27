@@ -1,0 +1,107 @@
+[
+  {
+    "credit": 11952000,
+    "water": 8000,
+    "heat": 2,
+    "supply": 0,
+    "lines": [
+      {
+        "stored_rpm": 0,
+        "capacity": 0,
+        "stress": 0,
+        "stroke": 0,
+        "product": "minecraft:copper_ingot"
+      }
+    ],
+    "stage": "dry",
+    "stepped": false,
+    "start": 15562,
+    "end": 15604,
+    "paid": 48000,
+    "delivered": 0
+  },
+  {
+    "credit": 11892000,
+    "water": 6750,
+    "heat": 2,
+    "supply": 25,
+    "lines": [
+      {
+        "stored_rpm": -64,
+        "capacity": 16384,
+        "stress": 512,
+        "stroke": 0,
+        "product": "minecraft:copper_ingot"
+      }
+    ],
+    "stage": "stepped",
+    "stepped": true,
+    "start": 15604,
+    "end": 15654,
+    "paid": 60000,
+    "delivered": 1250
+  },
+  {
+    "credit": 11808000,
+    "water": 4875,
+    "heat": 2,
+    "supply": 25,
+    "lines": [
+      {
+        "stored_rpm": -64,
+        "capacity": 16384,
+        "stress": 512,
+        "stroke": 248,
+        "product": "create:copper_sheet"
+      }
+    ],
+    "stage": "working",
+    "stepped": false,
+    "start": 15654,
+    "end": 15729,
+    "paid": 84000,
+    "delivered": 1875
+  },
+  {
+    "credit": 11676000,
+    "water": 4875,
+    "heat": 2,
+    "supply": 0,
+    "lines": [
+      {
+        "stored_rpm": 0,
+        "capacity": 0,
+        "stress": 0,
+        "stroke": 248,
+        "product": "create:copper_sheet"
+      }
+    ],
+    "stage": "dry-again",
+    "stepped": false,
+    "start": 15729,
+    "end": 15839,
+    "paid": 132000,
+    "delivered": 0
+  },
+  {
+    "credit": 11676000,
+    "water": 4875,
+    "heat": 0,
+    "supply": 0,
+    "lines": [
+      {
+        "stored_rpm": 0,
+        "capacity": 0,
+        "stress": 0,
+        "stroke": 248,
+        "product": "create:copper_sheet"
+      }
+    ],
+    "stage": "off",
+    "stepped": false,
+    "start": 15839,
+    "end": 15871,
+    "paid": 0,
+    "delivered": 0
+  }
+]
