@@ -51,6 +51,7 @@ FRAME_SETS = {"minecraft:item/clock": 64, "minecraft:item/compass": 32, "minecra
 # with fire_0, since a burning block shows both and a painted one beside the game's would clash.
 FRAME_SHEETS = {"minecraft:block/water_still", "minecraft:block/fire_0", "minecraft:block/fire_1",
                 "minecraft:block/nether_portal", "minecraft:block/kelp"}  # the animated pilot (Dec 26)
+FRAME_SHEETS |= {job["target"] for job in json.loads((Path(__file__).resolve().parents[1] / "art-and-assets/copper-canvas/plans/animated.json").read_text(encoding="utf-8"))["jobs"]}
 FRAME_SHEET = {"grid": "4x3", "canvas": "1536x1024", "overlap": 2}
 # Animated machine faces whose first frame is the painted idle face: a drum's flutes scroll under the face's fixed
 # shading. Each frame is that painting rolled by the game's scroll, its colour then moved where the game's frame still

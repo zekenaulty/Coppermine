@@ -7,11 +7,11 @@
     "andesite_alloy",
     "iron"
   ],
-  "identity": "A cubic respawn anchor block with a dark hollow central socket on the top face, purple crystalline bands around the body, and a dark underside. The lit state is shown by a small bright ember in the socket, while the unlit state leaves it black and empty.",
+  "identity": "A cubic respawn anchor block with a dark hollow central socket on the top face, purple crystalline bands around the body, and a dark underside. When charged, the top's socket is filled edge to edge with slowly swirling violet energy like a nether portal's; the unlit state leaves it black and empty.",
   "art_direction": {
     "composition": "Keep the block as a heavy, compact cube with the same recessed top opening and the same banded side structure on every face. Treat the top as the only active face: a square cavity set into a bordered frame, with the other faces reading as wrapped structural panels rather than separate mechanisms.",
-    "palette": "Deep void-black and indigo for the core, with saturated violet and magenta glows breaking through the surrounding shell. Use muted graphite and pale alloy notes for the frame, and a small warm yellow-orange spark only in the lit top state.",
-    "details": "Paint the sides as layered purple mineral plates with darker seam blocks and occasional bright violet facets, giving a chipped, charged look. The top-off texture should stay cold and empty, while the animated top cycle should read as a tiny ember growing warmer in the center without changing the opening's shape.",
+    "palette": "Deep void-black and indigo for the core, with saturated violet and magenta glows breaking through the surrounding shell. Use muted graphite and pale alloy notes for the frame.",
+    "details": "Paint the sides as layered purple mineral plates with darker seam blocks and occasional bright violet facets, giving a chipped, charged look. The top-off texture should stay cold and empty, while the animated top cycle fills the whole opening with a bright violet and indigo swirl of portal energy whose light and dark bands turn exactly where the game's frames put them, without changing the opening's shape or its frame.",
     "character": "A restrained, arcane power block: dense, ritual, and mechanical at once, with a contained magical pulse rather than a flame-like blaze.",
     "lit_state": "On the animated top, keep the central ember small and upright, brightening from pale yellow to warm orange while the surrounding socket stays dark.",
     "surface_treatment": "Use crisp angular shading and broken highlight streaks so the purple shell feels faceted and mineral, not smooth or glossy."
@@ -86,6 +86,7 @@
       "faces": "b9b8a64f2bc974b0812581afdda9c26c2d5df3e3ed8e8b6b9ad0cdd50ca6d3cd",
       "shared": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "uncertain": "5cb0437cd87287f86969f8dc7cf95b583a7d1746aa334a9a5527800e9991db80"
-    }
+    },
+    "corrected": "Dec 26 by hand: the animated top is a portal-like swirl, not an ember (the first animated painting followed the wrong text)."
   }
 }
