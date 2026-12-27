@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "measure-work-through-chunk-unload",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Measure actual work between ticket withdrawal and chunk unload",
+  "trigger": "McBotty chunk tickets forced loading FTB Chunks player departure hopper movement machine suspension transit",
+  "guidance": "Keep the observer from loading the chunk. Record actual ticket additions and removals, paired inventory changes at server tick start and end, ticking status, cache absence and the unload callback separately. Check a neighboring machine too. Read the existing block entities from the event chunk and compare the split with a cold read or stopped save. Reject missing observations and unexpected reloads. Neither zero tickets nor a fixed delay guarantees that work has stopped. The unload event precedes saving.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/foldstone-loading-396/departure-trace.json",
+      "revision": "30e95129",
+      "note": "The last child request ended at 2912. Its hopper worked at 2916 and the neighbor at 2918. Cache absence at 2923 preceded unload callbacks at 3397 and 3411."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/foldstone-loading-396/pickup-trace.json",
+      "revision": "30e95129",
+      "note": "In the empty control all four sites disappeared from cache at 2290. The last callback came at 2307. Simulated carry began at 2308."
+    }
+  ],
+  "recheck": "Remeasure on changes to Minecraft, NeoForge, FTB, ticket radii, server settings or machines. The elapsed times on these two Overworld stand-ins do not set a safe timeout or prove durable saves.",
+  "tags": [
+    "mcbotty",
+    "chunk",
+    "ticket",
+    "unload",
+    "inventory",
+    "ftb",
+    "ticking",
+    "foldstone"
+  ],
+  "recorded_on": "2026-12-26"
+}

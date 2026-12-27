@@ -11,6 +11,22 @@ The Compact Reactor is the first playable step of [#148](https://github.com/zeke
 5. Remove shells from **Spent**. Recycling a shell takes two flecks and one amethyst shard. Route cartridges in and shells and bonus flecks out with hoppers or item conduits on any side. Fit an optional Cog Core by hand. Clear product slots when full so the next cartridge can open.
 6. Click **Disable** to stop. A redstone signal pauses an enabled reactor. Removing that signal releases the pause. A comparator reads 15 during delivery and 0 at rest. Mined reactors retain supplies, fitted core, fuel and mastery. They return disabled when placed. A normal world reload preserves the local switch and checks power again.
 
+## Read a service stop
+
+An enabled reactor can have fuel left and still need help. At the lowest setting each receiver needs 1,500 J every half second. Three receivers need at least 4,500 J together. With only 3,000 J left in the open cartridge and no other heat, all three go cold. The fuel stays in the reactor. Pause one receiver to finish the cartridge on the other two, or service the line.
+
+| Gauges | What to check |
+| --- | --- |
+| Load a cartridge | Put a spare in **Fuel** or follow the supply barrel's route. Check Spent and Bonus again once a spare arrives. |
+| Clear the Spent slot | Collect the shells or make room at the return. Check that its filter accepts spent cartridges. |
+| Clear the Bonus slot | This opening owes a Uranium Fleck. Make room for flecks on the same route or collect them separately. A full Bonus slot is harmless between returns. |
+| Add heat or pause a load | Even the offered heat cannot run the whole line at its lowest setting. Stop a receiver or connect another source. |
+| Waiting for heat demand | The last settlement needed no heat from this reactor. Check for paused receivers, a full cell or another source doing the work. |
+
+A stop or an incomplete fitted jacket takes priority. Clear it before checking the service message. The gauges round remaining fuel up to whole kJ. The network spends the exact credit. A smaller load or a cell with room can still use it. The next cartridge covers only the difference. With three unrestricted receivers back at Kindled, one step takes 13,500 J. Starting at 3,000 J and opening one ordinary cartridge leaves 11,989,500 J.
+
+For an automatic return, give the supply and products separate item channels. The fuel line should only carry Verdant Cartridges. Let the return accept both Spent Verdant Cartridges and Uranium Flecks. Leave room for both in your barrel. From a Project Table connected to the same conduit, use **Item sides → Explore** to compare the reactor's **From** channel with the barrel's **To** channel. [See the three repair cases and the route](evidence/reactor-service-148/README.md).
+
 ## Fit an industrial jacket
 
 When two receivers run hot but a third cools the whole line, keep the reactor and expand sideways. One bank adds 24 kW. Fit either side or both. Leave the front clear for the operator. Move any occupied side connections first, including **Pause**. Try the rear for heat, the top for fuel and the bottom for shell collection. A 3 wide × 3 deep × 3 high service bay allows one rear connection, the two banks, a front aisle and one block above the reactor. Allow extra space for pipe bends and collection underneath.
@@ -59,6 +75,8 @@ The reactor keeps its ordinary block redstone stop even when **Pause** has a bin
 
 Each output drives 15 or 0 on one face and dye channel. A second conduit network stays isolated, even with the same colour. A reactor never samples its own channel output as a stop. Bindings and labels turn with the front of the block and travel with it. Live levels are sampled again on load. A packed reactor still requires local enabling after placement.
 
+On the last paid step, **Running** stays lit for the delivered heat. **Output held** can light at the same time to warn about the next cartridge. The following cold step turns Running off.
+
 ## Balance and accounting
 
 These are first-pass game values. The [energy audit](audits/energy-demand-216.md) measured a 24 kW Seething receiver, 64 kW Master Solar Panel in full sun and a continuous 640 kW Master Solar Hearth. A single base reactor serves two Seething receivers and works without sky access. Solar and hearth output remain free and receive priority. There is no solar crafting prerequisite.
@@ -76,6 +94,30 @@ These are first-pass game values. The [energy audit](audits/energy-demand-216.md
 The [controller](../coppermine/src/main/java/dev/zythis/coppermine/CompactReactorEntity.java) owns one open cartridge. Its bounded credit is the reactor's only internal energy store. The shell leaves as the cartridge opens. Recycling cannot recreate the already-paid credit. A shell or bonus with no room prevents opening another cartridge. A partially used cartridge finishes before the next one pays the rest of that step. Mastery changes apply at the boundary, so installing a core or moving the block cannot refill it.
 
 The [thermal solver](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalNetwork.java) runs at 10-tick intervals. Each traversal claims up to 2,048 loaded nodes once per step, including remote conduit links. It quotes enabled reactors, chooses receiver levels, settles cell transfers, then debits only the remaining load after renewables. A partial cell accepting 777 J costs 777 J of credit when the reactor is the only source. At a fractional joule boundary the debit rounds up. A full cell, disconnected port or inspection opens no cartridge. Redstone holds take effect by the next simulation step. If a neighboring signal might cross an unloaded chunk, the reactor pauses until the area is loaded again. Shutdown is protective and has no destructive mode.
+
+## Replay a service stop
+
+Use a disposable McBotty flat server with a single English survival client on the same build, no connected storage, other heat or redstone. For a quick replay, start the two bays below on clear ground with the server ticking. The operator supplies the remaining credit, the open cartridge's shell and the second bay's spare and backlog. These values reproduce the end of the first cartridge. For a full run, omit `Credit` and `Cycle`, use one fresh cartridge and no shells in the first bay, two fresh and 63 shells in the second. Wait 8,900 ticks for the three loads to exhaust the usable heat.
+
+```mcfunction
+setblock 3 -60 -8 coppermine:solar_heat_receiver
+setblock 5 -60 -8 coppermine:solar_heat_receiver
+setblock 4 -60 -7 coppermine:solar_heat_receiver
+setblock 4 -60 -8 coppermine:compact_reactor[facing=north]{Enabled:1b,Cycle:1,Credit:3000,Slot2:{id:"coppermine:spent_verdant_cartridge",count:1}}
+setblock 9 -60 -8 coppermine:solar_heat_receiver
+setblock 11 -60 -8 coppermine:solar_heat_receiver
+setblock 10 -60 -7 coppermine:solar_heat_receiver
+setblock 10 -60 -8 coppermine:compact_reactor[facing=north]{Enabled:1b,Cycle:1,Credit:3000,Slot0:{id:"coppermine:verdant_cartridge",count:1},Slot2:{id:"coppermine:spent_verdant_cartridge",count:64}}
+```
+
+Stand two or three blocks north of each controller in turn. Empty your cursor and put away any old shells. For X = 4 carry exactly one Verdant Cartridge. For X = 10 leave room for a full stack and carry no fresh cartridge. Open the gauges and run the corresponding line from the repository root. Use new evidence paths each time.
+
+```sh
+python3 tools/mcbotty/scenarios/reactor_service.py --game-dir runs/qa-client-NAME --server runs/qa-server-NAME --case fuel --evidence .local/service-fuel
+python3 tools/mcbotty/scenarios/reactor_service.py --game-dir runs/qa-client-NAME --server runs/qa-server-NAME --case spent --evidence .local/service-spent
+```
+
+Inspect the stalled and resumed frames. Compare the messages with the table above. Each `ledger.json` should show no charge on the shift-click, one paid interval at Kindled and no charge after **Disable**. Expect two shells at X = 4 and one at X = 10 plus 64 in your inventory.
 
 ## Replay the four-receiver test
 

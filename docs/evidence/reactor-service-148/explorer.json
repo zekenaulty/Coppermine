@@ -1,0 +1,66 @@
+[
+  {
+    "tick": 17959,
+    "credit": 3000,
+    "spent_in_barrel": 0,
+    "flecks": 0,
+    "cobble_stacks": 24,
+    "fresh": 1
+  },
+  {
+    "tick": 17969,
+    "credit": 3000,
+    "spent_in_barrel": 64,
+    "flecks": 0,
+    "cobble_stacks": 24,
+    "fresh": 1
+  },
+  {
+    "tick": 17979,
+    "credit": 12589500,
+    "spent_in_barrel": 64,
+    "flecks": 0,
+    "cobble_stacks": 24,
+    "fresh": 0
+  },
+  {
+    "tick": 17989,
+    "credit": 12576000,
+    "spent_in_barrel": 65,
+    "flecks": 1,
+    "cobble_stacks": 24,
+    "fresh": 0
+  },
+  {
+    "tick": 17999,
+    "credit": 12562500,
+    "spent_in_barrel": 65,
+    "flecks": 1,
+    "cobble_stacks": 24,
+    "fresh": 0
+  },
+  {
+    "tick": 18009,
+    "credit": 12549000,
+    "spent_in_barrel": 65,
+    "flecks": 1,
+    "cobble_stacks": 24,
+    "fresh": 0
+  },
+  {
+    "tick": 18019,
+    "credit": 12535500,
+    "spent_in_barrel": 65,
+    "flecks": 1,
+    "cobble_stacks": 24,
+    "fresh": 0
+  },
+  {
+    "tick": 18029,
+    "credit": 12522000,
+    "spent_in_barrel": 65,
+    "flecks": 1,
+    "cobble_stacks": 24,
+    "fresh": 0
+  }
+]
