@@ -3,14 +3,8 @@ package dev.zythis.coppermine;
 import dev.zythis.coppermine.StationUpgradeBatchGameTests.Rig;
 import dev.zythis.coppermine.StationUpgradeOrder.*;
 import java.util.TreeMap;
-import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.gametest.framework.GameTestListener;
-import net.minecraft.gametest.framework.GameTestInfo;
-import net.minecraft.gametest.framework.GameTestRunner;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
@@ -63,39 +57,18 @@ public final class StationSignalProbe {
         long revision;
         ChannelSwitchEntity panel;
         final TreeMap<Integer, Runnable> steps = new TreeMap<>();
-        long tickStart = Long.MIN_VALUE, tickStamp, tickEnd;
-        int preSignal, postSignal;
-        boolean automatic;
+        long trackedAt = Long.MIN_VALUE, trackedStamp;
+        int trackedSignal, toReturn;
 
-        // Distinguish a live player's menu tick before the GameTest callback from a manual broadcast.
-        void observe() {
-            Consumer<PlayerTickEvent.Pre> before = event -> {
-                if (event.getEntity() != d.player || !r.batch.running()) return;
-                tickStart = level.getGameTime();
-                tickStamp = stamp();
-                preSignal = signal();
-                automatic = false;
-            };
-            Consumer<PlayerTickEvent.Post> after = event -> {
-                if (event.getEntity() != d.player || tickStart != level.getGameTime()) return;
-                tickEnd = stamp();
-                postSignal = signal();
-                automatic = true;
-            };
-            NeoForge.EVENT_BUS.addListener(before);
-            NeoForge.EVENT_BUS.addListener(after);
-            h.testInfo.addListener(new GameTestListener() {
-                void release() {
-                    NeoForge.EVENT_BUS.unregister(before);
-                    NeoForge.EVENT_BUS.unregister(after);
-                }
-                @Override public void testStructureLoaded(GameTestInfo info) {}
-                @Override public void testPassed(GameTestInfo info, GameTestRunner runner) { release(); }
-                @Override public void testFailed(GameTestInfo info, GameTestRunner runner) { release(); }
-                @Override public void testAddedForRerun(GameTestInfo previous, GameTestInfo next, GameTestRunner runner) {
-                    release();
-                }
-            });
+        // Record the actual transaction's first loaded-path validation, even when the player's
+        // normal menu broadcast precedes the GameTest callback. Preserve the original predicate.
+        boolean tracking(BlockPos pos) {
+            if (r.batch.running() && trackedAt != level.getGameTime()) {
+                trackedAt = level.getGameTime();
+                trackedStamp = stamp();
+                trackedSignal = signal();
+            }
+            return d.tracked(pos);
         }
 
         Trial(GameTestHelper h, boolean first, int period) {
@@ -156,7 +129,7 @@ public final class StationSignalProbe {
             long before = stamp();
             var order = d.menu.order;
             var reply = order.accept(d.player, d.menu, order.request(d.menu.containerId, op, token, mask, false),
-                    d::tracked);
+                    this::tracking);
             check(stamp() == before, "operation refreshed the channel");
             balance(paid);
             log(phase, reply == null ? "null" : reply.state().name());
@@ -196,8 +169,8 @@ public final class StationSignalProbe {
             var p = r.batch.progress();
             check(d.menu.order.advance(d.player, d.menu) == null && stamp() == before, "tick doubled or woke signal");
             balance(mask);
-            if (p == prior && tickStart == level.getGameTime() && automatic)
-                log(name + ".player", preSignal + "/" + postSignal + "/" + (tickStamp == tickEnd));
+            check(trackedAt == level.getGameTime(), "missing exchange sample");
+            log(name + ".sample", trackedSignal + "/" + (trackedStamp == trackedAt ? "current" : "other"));
             log(name + (p == prior ? ".auto" : ".call"), p.verdict() + "/" + p.completed() + "/"
                     + p.skipped() + "/" + p.remaining());
             check(p.completed() == completed && p.skipped() == skipped && p.remaining() == left
@@ -247,7 +220,6 @@ public final class StationSignalProbe {
         }
 
         void run() {
-            observe();
             // Direct control and a real change of direct power without a port edit.
             for (int i = 25; i < 65; i++) after(i, () -> {
                 if (ConduitHardwareEdit.inspect(d.player, gated, KEY).usable()) direct++;
@@ -319,7 +291,7 @@ public final class StationSignalProbe {
                 balance(0);
             });
 
-            // Only this final control has an active redstone port. Start with channel 5 off.
+            // Only the following controls has an active redstone port. Start with channel 5 off.
             after(545, () -> {
                 panel = StationChannelGameTests.switchOn(h, new BlockPos(3, 4, 3), Direction.SOUTH, 5);
                 panel.toggle(0);
@@ -334,6 +306,43 @@ public final class StationSignalProbe {
                 check(signal() == 15 && stamp() == level.getGameTime() && gated.portRevision() == revision,
                         "expected a live changed signal, no port edit");
                 begin("switched", 3, UNAVAILABLE);
+                balance(0);
+                panel.toggle(0);
+            });
+
+            // A real redstone face now refreshes at every pipe tick. Compare the sample at
+            // validation inside an ordinary player broadcast with the later GameTest observation.
+            after(579, () -> survey("activeOff", 0));
+            after(580, () -> install("activeOff", 7, QUOTE));
+            after(581, () -> begin("activeOff", 3, WORKING));
+            for (int k = 0; k < 3; k++) {
+                int n = k;
+                after(582 + k, () -> {
+                    if (n > 0 && paid == 0) return;
+                    check(trackedAt == level.getGameTime() && signal() == 0, "missing automatic turn");
+                    boolean refused = (first ? n == 0 : n == 2) && trackedSignal < 0;
+                    int done = n + (refused ? 0 : 1);
+                    exchange("activeOff.row" + n, (1 << done) - 1, done, refused ? 1 : 0, 2 - n);
+                });
+            }
+            after(594, () -> {
+                toReturn = paid;
+                if (paid != 0) survey("activeBack", 0);
+            });
+            after(595, () -> {
+                if (paid != 0) quote = send(RECOVER, listing.token(), paid, QUOTE, "activeBack.return");
+            });
+            after(596, () -> {
+                if (paid != 0) begin("activeBack", Integer.bitCount(toReturn), WORKING);
+            });
+            for (int k = 1; k <= 3; k++) {
+                int n = k;
+                after(596 + k, () -> {
+                    if (paid != 0)
+                        exchange("activeBack.refund" + n, paid & (paid - 1), n, 0, Integer.bitCount(toReturn) - n);
+                });
+            }
+            after(600, () -> {
                 balance(0);
                 log("finished", "OK");
                 h.succeed();
