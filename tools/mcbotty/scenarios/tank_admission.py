@@ -3,8 +3,9 @@
 python3 tools/mcbotty/scenarios/tank_admission.py --game-dir runs/qa-client-NAME \
     --server runs/qa-server-NAME --evidence NEW_DIR
 
-Join a fresh disposable flat 692 loopback world alone in Survival. Leave hotbar slots
-1–3 empty, close menus and use English at 1280x720, GUI 2. Supplies two matching
+Prepare a named client (for example, prepare with --user QA_Tanks). Join a fresh
+disposable flat 692 loopback world alone in Survival. Move starter items out of
+hotbar slots 1–3, close menus and use English at 1280x720, GUI 2. Supplies two matching
 controller payloads by command (one already fitted). Uses real buttons and Shift.
 Review both refusal frames for legibility. Use a fresh world for the next run.
 """
