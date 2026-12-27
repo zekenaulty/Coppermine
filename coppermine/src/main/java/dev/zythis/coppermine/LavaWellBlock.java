@@ -13,6 +13,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
@@ -49,8 +51,24 @@ public final class LavaWellBlock extends HorizontalKineticBlock implements IBE<L
     }
     @Override public boolean canHarvestBlock(BlockState state, BlockGetter view, BlockPos pos, Player player) { return true; }
 
+    private boolean delivering(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof LavaWellEntity well && well.delivering();
+    }
+
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        return delivering(context.getLevel(), context.getClickedPos())
+                ? InteractionResult.FAIL : super.onSneakWrenched(state, context);
+    }
+
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean harvest, FluidState fluid) {
+        return !delivering(level, pos) && super.onDestroyedByPlayer(state, level, pos, player, harvest, fluid);
+    }
+
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (delivering(level, pos)) return state;
         if (!level.isClientSide && player.isCreative() && level.getBlockEntity(pos) instanceof LavaWellEntity be) {
             var item = new ItemStack(this);
             item.applyComponents(be.collectComponents());

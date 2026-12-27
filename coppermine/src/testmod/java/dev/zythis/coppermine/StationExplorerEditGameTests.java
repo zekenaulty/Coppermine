@@ -107,7 +107,7 @@ public final class StationExplorerEditGameTests {
     }
 
     /** One unbranched run folded into test_room. The first 31 conduits fill the page with the station. */
-    private static final class LongRun {
+    static final class LongRun {
         final ProjectTableGameTests.Bench bench;
         final ProjectTableMenu menu;
         final BlockPos barrel;
@@ -415,6 +415,12 @@ public final class StationExplorerEditGameTests {
         rig.menu.clickMenuButton(rig.player, ProjectTableMenu.BACK_TO_DRAWER);
         rig.menu.clickMenuButton(rig.player, ProjectTableMenu.SIDES);
         h.assertTrue(rig.submit(old) == Verdict.STALE, "reused a closed panel");
+        var rail = rig.change(rig.read(), false);
+        h.assertTrue(rig.menu.clickMenuButton(rig.player, StationNavigationState.Destination.WORKBENCH.action())
+                && !rig.menu.showingSides()
+                && rig.menu.clickMenuButton(rig.player, StationNavigationState.Destination.ROUTING.action())
+                && rig.menu.showingSides(), "expected a round trip through station navigation");
+        h.assertTrue(rig.submit(rail) == Verdict.STALE, "reused an edit after leaving via station navigation");
         onEditTick(h, 3, () -> {
             var before = rig.read();
             var edit = rig.change(before, false);

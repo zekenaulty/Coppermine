@@ -23,6 +23,7 @@ public final class StationExplorerEdit {
     private static long nextView; // Server thread. Never recycle a menu's token on close/reopen.
     private View current;
     private long activeEdit;
+    private final StationExplorerSupply supply = new StationExplorerSupply();
     private Result received;
 
     public enum Verdict { APPLIED, STALE, DENIED, BUSY }
@@ -62,11 +63,13 @@ public final class StationExplorerEdit {
     }
 
     public Result received() { return received; }
-    void cancelEdit() { activeEdit = 0; }
-    void invalidate() { cancelEdit(); current = null; }
+    void cancelSupply(StationExplorerSupply.Cancel cancel) { supply.cancel(cancel); }
+    StationExplorerSupply.Report report() { return supply.report(); }
+    void cancelEdit() { activeEdit = 0; supply.stop(); }
+    void invalidate() { cancelEdit(); current = null; supply.reset(); }
 
     // Never hold a disconnected chunk alive. Same-looking replacements and hidden setting changes invalidate drafts.
-    private record Identity(WeakReference<?> ref, BlockState plain, long revision) {
+    record Identity(WeakReference<?> ref, BlockState plain, long revision) {
         static Identity of(ServerLevel level, BlockPos pos, BlockEntity be) {
             if (be != null) return new Identity(new WeakReference<>(be), null,
                     be instanceof CopperlineConduitEntity conduit ? conduit.portRevision() : 0);
@@ -183,6 +186,7 @@ public final class StationExplorerEdit {
         long cursor = same ? current.snapshot.cursor() : ++nextView;
         activeEdit = fresh.snapshot.editable().isEmpty() ? 0 : same && activeEdit != 0 ? activeEdit : ++nextView;
         var snapshot = new Snapshot(request, fresh.snapshot.scene(), cursor, activeEdit, fresh.snapshot.editable());
+        supply.update(player, menu.pos(), tracked, current == null ? null : current.snapshot, snapshot, path);
         current = new View(snapshot, path, fresh.identities, fresh.expires);
         return snapshot;
     }
