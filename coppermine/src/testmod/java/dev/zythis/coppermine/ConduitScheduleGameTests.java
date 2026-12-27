@@ -300,4 +300,97 @@ public final class ConduitScheduleGameTests {
                 "expected each channel's first turn");
         h.succeed();
     }
+
+    @GameTest(template = "test_room", batch = SPARSE)
+    public static void aFastNeighborCannotTakeEveryTurnOfASlowerRuleInsideAnotherColor(GameTestHelper h) {
+        var line = line(h, ITEM, 2);
+        var slow = line.rule(ITEM, 1);
+        slow.speed = 6; // every tenth tick
+        slow.extractFilter.items[0] = new ItemStack(Items.GOLD_INGOT);
+        var fast = line.rule(ITEM, 2);
+        enable(fast);
+        fast.extractChannel = 1;
+        fast.extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.rule(ITEM, 0).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.configure();
+        for (int i = 0; i < 16; i++) {
+            line.source.items.setStackInSlot(0, new ItemStack(Items.GOLD_INGOT, 64));
+            line.source.items.setStackInSlot(1, new ItemStack(Items.IRON_INGOT, 64));
+            line.pulse(h, ITEM, i * 5);
+            if (i == 6) line.reload(h);
+        }
+        int gold = total(line.near, Items.GOLD_INGOT) + total(line.far, Items.GOLD_INGOT);
+        int iron = total(line.near, Items.IRON_INGOT) + total(line.far, Items.IRON_INGOT);
+        h.assertTrue(gold >= 128 && gold + iron == 1024, "mixed cadence starved gold, moved " + gold);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = SPARSE)
+    public static void smallBatchesMustNotFavorTheSameLargeNeighbor(GameTestHelper h) {
+        var line = line(h, ITEM, 16);
+        for (int i = 0; i < 16; i++) line.rule(ITEM, i).speed = i < 14 ? 0 : 5;
+        line.configure();
+        int a = 0, b = 0;
+        for (int i = 0; i < 32; i++) {
+            supply(line, 1, 64);
+            int beforeA = line.rule(ITEM, 14).cursor;
+            int beforeB = line.rule(ITEM, 15).cursor;
+            line.pulse(h, ITEM, i * 20);
+            if (line.rule(ITEM, 14).cursor > beforeA) a++;
+            if (line.rule(ITEM, 15).cursor > beforeB) b++;
+            h.assertTrue(total(line.source, Items.IRON_INGOT) == 0, "unused base despite a full-size offer");
+        }
+        h.assertTrue(Math.abs(a - b) <= 1 && a + b == 32, "unequal large turns " + a + "/" + b);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = SHARED)
+    public static void nearestFirstDoesNotSpendARotatingNeighborsReceiverTurn(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        var nearest = line.rule(ITEM, 1);
+        enable(nearest);
+        nearest.extractChannel = 0;
+        nearest.roundRobin = false;
+        nearest.extractFilter.items[0] = new ItemStack(Items.COAL);
+        line.rule(ITEM, 0).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        line.configure();
+        for (int i = 0; i < 4; i++) {
+            supply(line, 1, 64);
+            line.source.items.setStackInSlot(1, new ItemStack(Items.COAL, 64));
+            line.pulse(h, ITEM, i * 5);
+        }
+        h.assertTrue(total(line.near, Items.COAL) == 128 && total(line.far, Items.COAL) == 0
+                && total(line.near, Items.IRON_INGOT) == 64 && total(line.far, Items.IRON_INGOT) == 64,
+                "nearest-first delivery consumed a rotating turn");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = SHARED)
+    public static void addingACopyOrPastingSettingsKeepsTheLocalReceiverOrder(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        line.rule(ITEM, 0).extract = false;
+        var secondary = line.rule(ITEM, 1);
+        enable(secondary);
+        secondary.extractChannel = 0;
+        line.configure();
+        supply(line, 4, 64);
+        line.pulse(h, ITEM, 0);
+        enable(line.rule(ITEM, 0));
+        line.configure();
+        line.pulse(h, ITEM, 5);
+        h.assertTrue(total(line.far, Items.IRON_INGOT) == 64, "a new primary copy stole the local turn");
+        line.rule(ITEM, 0).extract = false;
+        line.configure();
+        line.pulse(h, ITEM, 10);
+        var registries = h.getLevel().registryAccess();
+        var clip = ConduitClipboard.copy(line.node, ConduitClipboard.Scope.FACE_DOMAIN, IN, ITEM, registries);
+        secondary.priority = 4;
+        line.configure();
+        var result = ConduitClipboard.paste(line.node, clip, IN, side -> true, registries, true);
+        h.assertTrue(result.changed() > 0 && line.rule(ITEM, 1).priority == 0, "paste did not replace the rule");
+        line.pulse(h, ITEM, 15);
+        h.assertTrue(total(line.near, Items.IRON_INGOT) == 128 && total(line.far, Items.IRON_INGOT) == 128,
+                "settings paste replaced the local turn");
+        h.succeed();
+    }
 }
