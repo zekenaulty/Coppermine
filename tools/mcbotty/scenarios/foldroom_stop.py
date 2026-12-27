@@ -90,7 +90,7 @@ class Trial(Room):
         require("Saved the game" in self.cmd("save-all flush"), "flush")
         self.r.stop()
 
-    def saved_split(self, data, finished):
+    def saved_split(self, data, finished, *, replay=False):
         world = SERVER / "world"
         chunk = world_files.chunk(world / "region", 2, 2)
         blocks = {(b["x"], b["y"], b["z"]): b for b in chunk["block_entities"]}
@@ -132,7 +132,11 @@ class Trial(Room):
         row = dict(chunkTime=chunk["LastUpdate"], levelTime=world_files.read(world / "level.dat")["Data"]["Time"],
                    plate=1, drops=0, carried=carried, **split)
         name = "collected" if finished else "departed"
-        (self.ev / f"{name}.json").write_text(json.dumps(row, indent=2) + "\n")
+        path = self.ev / f"{name}.json"
+        if replay:
+            require(json.loads(path.read_text()) == row, "stopped save changed after the initial read")
+        else:
+            path.write_text(json.dumps(row, indent=2) + "\n")
 
     def resume(self):
         require((self.ev / "departed.json").is_file() and not (self.ev / "collected.json").exists(),
@@ -204,11 +208,17 @@ def check(data):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("pending", "pause", "resume"))
+    parser.add_argument("mode", choices=("pending", "pause", "resume", "verify"))
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
     trial = Trial(args.evidence)
-    if args.mode == "resume":
+    if args.mode == "verify":
+        # Run only after the server launcher exits. RCON can close before the last world write.
+        trace = json.loads((trial.ev / "trace.json").read_text())
+        require(trace == json.loads((SERVER / "stop-trace.json").read_text()), "wrong save")
+        check(trace)
+        trial.saved_split(trace, (trial.ev / "collected.json").is_file(), replay=True)
+    elif args.mode == "resume":
         trial.resume()
     else:
         trial.setup()
