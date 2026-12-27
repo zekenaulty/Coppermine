@@ -572,6 +572,10 @@ public final class CompanionGolem extends MobileGolem {
             if(count>0){
                 Copperline.say(user,"Fitted "+stack.getHoverName().getString()+".");
                 stack.consume(count,user);
+            }else if(RefineryFluidPool.isCreateTank(stack)){
+                var table=workshop.table();
+                Copperline.say(user,table==null?"Fit a Project Table to the companion first."
+                        :RefineryComponents.checkInstall(table,stack).reason());
             }else Copperline.say(user,RefineryHallJob.packed(stack) ? RefineryHallJob.PLACE_FIRST
                     : "Cannot fit this part. Check the companion's sockets, upgrades, or existing workshop.");
         } else if(OmniTool.repairValue(workshop.tool(),stack)>0){

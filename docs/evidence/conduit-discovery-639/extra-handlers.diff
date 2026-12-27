@@ -1,0 +1,82 @@
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitDiscoveryGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitDiscoveryGameTests.java
+@@ -385,4 +385,58 @@
+         h.assertTrue(amount(line.source) == 0 && amount(line.far) == 64, "reopened source missed its turn");
+         h.succeed();
+     }
++
++    @GameTest(template = "test_room", batch = BATCH)
++    public static void jukeboxPowersPortableInterface(GameTestHelper h) {
++        var line = twoStacks(h);
++        var level = h.getLevel();
++        line.node.port(ITEM, OUT).insertFilter.items[0] = new ItemStack(Items.MUSIC_DISC_13);
++        var near = line.node.getBlockPos().south();
++        var far = line.end.getBlockPos().south();
++        var src = line.node.getBlockPos().west();
++        level.setBlockAndUpdate(src, Blocks.BARREL.defaultBlockState());
++        var source = (BarrelBlockEntity) level.getBlockEntity(src);
++        source.setItem(0,new ItemStack(Items.MUSIC_DISC_13));
++        source.setItem(1,new ItemStack(Items.GOLD_INGOT, 16));
++        level.setBlockAndUpdate(near, Blocks.JUKEBOX.defaultBlockState());
++        level.setBlockAndUpdate(far, com.simibubi.create.AllBlocks.PORTABLE_STORAGE_INTERFACE.get().defaultBlockState());
++        line.configure();
++        var before = level.getCapability(Capabilities.ItemHandler.BLOCK, far, Direction.NORTH);
++        var again = level.getCapability(Capabilities.ItemHandler.BLOCK, far, Direction.NORTH);
++        var juke = level.getCapability(Capabilities.ItemHandler.BLOCK, near, Direction.NORTH);
++        line.pulse(h, ITEM);
++        var after = level.getCapability(Capabilities.ItemHandler.BLOCK, far, Direction.NORTH);
++        var song = level.getBlockState(near).getValue(net.minecraft.world.level.block.JukeboxBlock.HAS_RECORD);
++        var p = level.getBestNeighborSignal(far);
++        String result = "JUKEBOX cap="+(juke!=null)+" song="+song+" signal="+p+" pre="+(before!=null)+" stable="+(before==again)
++                +" rebound="+(before!=after)+" live="+(after!=null)+" disc="+source.countItem(Items.MUSIC_DISC_13)
++                +" gold="+source.countItem(Items.GOLD_INGOT);
++        System.out.println(result);
++        h.assertTrue(song && p > 0 && before!=null && before==again && before!=after && after!=null
++                && source.countItem(Items.MUSIC_DISC_13)==0 && source.countItem(Items.GOLD_INGOT)==16,result);
++        noDrops(h, line);
++        h.succeed();
++    }
++
++    @GameTest(template = "test_room", batch = BATCH)
++    public static void disconnectedFirstDoesNotMultiplyProbes(GameTestHelper h) {
++        var line = line(h, ITEM);
++        var src = ConduitTestEndpoint.place(h.getLevel(), line.node.getBlockPos().west(), 64, 1);
++        line.rule(ITEM, 1).extract = false;
++        line.node.port(ITEM, OUT).priority = 3;
++        line.end.rule(ITEM, OUT, Direction.NORTH, 1).insertChannel = 0;
++        line.node.port(ITEM, OUT).insertFilter.items[0] = new ItemStack(Items.COAL);
++        line.far.items.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 63));
++        for (int i = 0; i < 64; i++) src.items.setStackInSlot(i, new ItemStack(Items.IRON_INGOT, 1));
++        line.far.beforeInsert = () -> h.getLevel().setBlockAndUpdate(line.node.getBlockPos().south(), Blocks.AIR.defaultBlockState());
++        line.configure();
++        line.far.itemLookups = 0;
++        line.far.traceResolves = true;
++        line.pulse(h, ITEM);
++        System.out.println("PREFIX all=" + line.far.itemLookups + " routeResolves=" + line.far.resolves
++                + " probes=" + src.itemProbes);
++        h.assertTrue(line.far.resolves == 2 && src.itemProbes == 64 && amount(line.far) == 64 && amount(src) == 0,
++                "repeated full lookups after gap");
++        h.succeed();
++    }
+ }
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitTestEndpoint.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitTestEndpoint.java
+@@ -37,6 +37,9 @@
+             var endpoint = be.getExistingDataOrNull(DATA);
+             if (endpoint == null) return null;
+             endpoint.itemLookups++;
++            if (endpoint.traceResolves && StackWalker.getInstance().walk(frames -> frames.anyMatch(f ->
++                    f.getClassName().equals(ConduitItemRouting.class.getName()) && f.getMethodName().equals("resolve"))))
++                endpoint.resolves++;
+             return endpoint.items;
+         });
+         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, BlockEntityType.ENCHANTING_TABLE, (be, face) -> {
+@@ -60,6 +63,8 @@
+     }
+
+     int itemLookups, fluidLookups, itemProbes, tankReads, drainProbes, energyProbes;
++    boolean traceResolves;
++    int resolves;
+     boolean locked, rejectCommit;
+     Runnable beforeInsert;
+     final ItemStackHandler items;

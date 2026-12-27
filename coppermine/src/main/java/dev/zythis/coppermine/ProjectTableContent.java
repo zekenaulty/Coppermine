@@ -76,9 +76,11 @@ public final class ProjectTableContent {
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event)->
             event.registrar("1").playToServer(DrawerViewPayload.TYPE,DrawerViewPayload.CODEC,DrawerViewPayload::handle)
                 // #232 adds a navigation cursor to both directions. Reject incompatible peers before play.
-                .versioned("3")
+                .versioned("4")
                 .playToServer(StationExplorer.Request.TYPE,StationExplorer.Request.CODEC,StationExplorer.Request::handle)
                 .playToClient(StationExplorer.Snapshot.TYPE,StationExplorer.Snapshot.CODEC,StationExplorer.Snapshot::handle)
+                .playToServer(StationExplorerSupply.Cancel.TYPE,StationExplorerSupply.Cancel.CODEC,StationExplorerSupply.Cancel::handle)
+                .playToClient(StationExplorerSupply.Report.TYPE,StationExplorerSupply.Report.CODEC,StationExplorerSupply.Report::handle)
                 .versioned("2")
                 .playToServer(StationExplorerEdit.Apply.TYPE,StationExplorerEdit.Apply.CODEC,StationExplorerEdit.Apply::handle)
                 .playToClient(StationExplorerEdit.Result.TYPE,StationExplorerEdit.Result.CODEC,StationExplorerEdit.Result::handle)
@@ -91,9 +93,10 @@ public final class ProjectTableContent {
                 .playToServer(ProjectTableReturnPayload.TYPE,ProjectTableReturnPayload.CODEC,ProjectTableReturnPayload::handle)
                 .playToClient(ProjectTableReturnClosedPayload.TYPE,ProjectTableReturnClosedPayload.CODEC,ProjectTableReturnClosedPayload::handle));
         bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
-            // #483 adds notice kinds and shifts station menu data slots. Reject older peers before a menu opens.
-            event.registrar("2")
+            // #692 adds tank refusal ordinals. Reject clients that cannot decode these notices before play.
+            event.registrar("3")
                 .playToClient(StationNotice.TYPE,StationNotice.CODEC,StationNotice::handle)
+                .versioned("2")
                 .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
                 .playToServer(StationChannelsMenu.Configure.TYPE,StationChannelsMenu.Configure.CODEC,StationChannelsMenu.Configure::handle));
         BLOCKS.register(bus);
