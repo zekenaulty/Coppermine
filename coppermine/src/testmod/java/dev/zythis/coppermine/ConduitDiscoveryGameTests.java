@@ -63,9 +63,19 @@ public final class ConduitDiscoveryGameTests {
     public static void failedWriteCanCloseAnotherColorsRoute(GameTestHelper h) {
         var line = line(h, ITEM);
         line.source.items.setStackInSlot(0, new ItemStack(Items.IRON_INGOT, 64));
+        // Prime the adaptive path with two read-only refusals, then open both receivers
+        // silently. A cold first walk would not yet have a second colour to invalidate.
+        line.near.items.setStackInSlot(0, new ItemStack(Items.COAL, 64));
+        line.far.items.setStackInSlot(0, new ItemStack(Items.COAL, 64));
+        line.configure();
+        line.near.itemLookups = line.far.itemLookups = 0;
+        line.pulse(h, ITEM);
+        h.assertTrue(amount(line.source) == 64 && line.near.itemLookups > 0 && line.far.itemLookups > 0,
+                "both blocked colours must participate");
+        line.near.items.setStackInSlot(0, ItemStack.EMPTY);
+        line.far.items.setStackInSlot(0, ItemStack.EMPTY);
         line.near.rejectCommit = true;
         line.near.beforeInsert = () -> line.end.setSideClosed(Direction.WEST, true);
-        line.configure();
         line.pulse(h, ITEM);
         h.assertTrue(line.end.isSideClosed(Direction.WEST) && amount(line.source) == 64 && amount(line.near) == 0
                 && amount(line.far) == 0 && line.rule(ITEM, 0).cursor == 0 && line.rule(ITEM, 1).cursor == 0,

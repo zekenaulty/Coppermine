@@ -84,3 +84,51 @@ a0e0ad0dbb27b23e2ef9ded8347333913dc08a4c74d11632a1e5f3cafecfff7d  base-raw.csv
 a1637e5491225ad6580cec5160c2cb94f225406c62b75635e14c0d3e9bacc25c  eager-raw.csv
 e8ea3126a3ec6abbb78e7e3eda2aaeff9996874ae45429c59b28787cb5936f38  adaptive-raw.csv
 ```
+
+## Restart and split a real link
+
+[Development build cd9b36d8](https://github.com/zekenaulty/Coppermine/commit/cd9b36d89ce5a3fc94cd046e28aac6d435eb6e56) · release jar SHA-256 `1e3aff906d9f4b47fec30c7f713d4e854f369fdc9dac3f84bf4ac4cd939d800c`. Use [remote_restart.py](remote_restart.py) only with a **new disposable loopback server**. It places a fixture, steps a frozen clock and stops the server. No client, injected code, paid hardware or existing world is needed. Prepare Java 21, the locked mod cache, McBotty prerequisites and the operator's accepted EULA. Set `CACHE` and `EULA` to absolute paths and reserve loopback ports 25678 and 25679. Run in Bash from a clean checkout containing the evidence. Record the printed revision and local jar digest. Build metadata can differ.
+
+```bash
+set -euo pipefail
+umask 077
+trial=$(mktemp -d)
+driver="$PWD/docs/evidence/conduit-discovery-639/remote_restart.py"
+git archive HEAD -- . ':!art-and-assets' ':!docs/evidence' | tar -x -C "$trial"
+git rev-parse HEAD | tee "$trial/commit639"
+cd "$trial"
+mkdir .local
+cp -a "$CACHE" .local/mod-cache
+export COPPERMINE_OFFLINE=1
+python3 -B tools/mcbotty/coppermine_client.py prepare-server walk --eula-file "$EULA" \
+    --port 25678 --rcon-port 25679 --level-type minecraft:flat --seed 639073
+touch runs/qa-server-walk/walk-639-only
+sh gradlew --offline --project-cache-dir .gradle/copper-release -Pcoppermine -PcopperRelease jar
+jar=build/copper-release/libs/coppermine-$(python3 -c 'import json; print(json.load(open("coppermine/pack.json"))["version"])').jar
+sha=$(sha256sum "$jar" | cut -d' ' -f1)
+printf '%s\n' "$sha" | tee digest639
+mkdir -p ".local/play-runtime/$sha"
+cp "$jar" ".local/play-runtime/$sha/"
+for phase in before after; do
+    python3 -B tools/mcbotty/coppermine_client.py launch-server walk "$sha" --offline --heap 3G \
+        > "$phase-server.log" 2>&1 &
+    server=$!
+    python3 -Bu "$driver" "$phase" | tee "$phase.jsonl"
+    wait "$server"
+done
+```
+
+Keep the same directory and jar for both phases. If interrupted, retain the logs, clear the fixture's tickets at 810 332 and 2410 332 if present, and stop only the marked server. Use a new trial directory for a new run. The first capture reader counted the suffix of `Fluid` as an extra `id` during frozen setup. I corrected it, verified the initial inventories at tick 69, then continued without deploying the fixture again. The replay checks the full field name.
+
+The two remote conduits are 1,600 blocks apart. Each transport uses two colors. The source has iron and gold in an ordinary barrel and water in a Create tank. The first run warms both searches against full barrels and incompatible tanks. The driver removes both tickets and verifies saved inventories, links and rules offline. It starts the second measurement with only the source loaded. Then it loads the peer, breaks reciprocity on one end, clears only the blocking coal and lava, changes priorities and restores the pairing. All quantities below are injected setup or measured counts.
+
+| Window | Expected receipt |
+| --- | --- |
+| 120 ticks blocked, then first shutdown | 96 iron, 80 gold and 6,000 mB water still at source |
+| 200 ticks with the peer absent | Same. The peer is still unloaded at all six checks. |
+| 60 ticks reloaded but blocked, then 60 with open receivers and broken pairing | Same. The second interval has no movement into the empty receivers. |
+| 120 ticks reconnected, then 100 more and shutdown | 89 iron south, 75 gold east, 5,000 mB water north. The source keeps 7 iron, 5 gold and 1,000 mB. |
+
+The first warm run finished at tick 189. After restart the checks ran at ticks 208, 408, 468, 528, 648 and 748. Compare intervals and quantities since startup time varies. The priority edit changes the winning barrel for iron alone. Both fluid colors now prefer north. Offline checks require zero forced chunks and closed game and RCON listeners after both stops. This measures ordinary save and restart. It does not simulate a power failure.
+
+**Separate callback boundary.** The placed-block test primes the two-color search before an execution refuses and closes the far route. This exercises invalidation between rules. [Replacement of a capability between slots of a single rule](https://github.com/zekenaulty/Coppermine/issues/639#issuecomment-8115725613) reproduced independently on both the previous production logic and this revision. Keep that follow-up separate from the measured cross-rule comparison.
