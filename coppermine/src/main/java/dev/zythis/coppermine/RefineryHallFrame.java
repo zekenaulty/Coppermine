@@ -51,7 +51,7 @@ record RefineryHallFrame(ServerLevel level, BlockPos center, Direction front) {
 
     @Nullable private FoundryStructure.Fault permissions(java.util.function.Predicate<BlockPos> permitted) {
         var box = IndustrialClearance.hall(center, front);
-        for (var pos : BlockPos.betweenClosed(box)) {
+        for (var pos : BlockPos.betweenClosed(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ())) {
             if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos))
                 return new FoundryStructure.Fault(pos, "Hall crosses a world boundary");
             if (!Postmark.loaded(level, pos)) return new FoundryStructure.Fault(pos, "Hall chunk unavailable");

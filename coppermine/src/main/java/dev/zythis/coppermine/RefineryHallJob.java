@@ -13,7 +13,7 @@ final class RefineryHallJob {
     static final int LENGTH = TURN * 4;
     private ItemStack lot = ItemStack.EMPTY;
     private float travel;
-    @Nullable private CompoundTag invalid;
+    @Nullable private Tag invalid;
 
     boolean fault() { return invalid != null; }
     boolean empty() { return lot.isEmpty() && !fault(); }
@@ -22,10 +22,13 @@ final class RefineryHallJob {
 
     int start(ProjectTableEntity table, List<ItemStack> bill) {
         if (!empty()) throw new IllegalStateException("Hall is occupied");
-        var missing = RefineryHallBill.pay(table, bill);
-        if (!missing.isEmpty()) return bill.indexOf(missing);
+        var scratch = table.scratch();
+        int missing = RefineryHallBill.debit(scratch, bill);
+        if (missing >= 0) return missing;
         lot = RefineryHallBill.output();
         travel = 0;
+        // Publish last. Comparator callbacks must see the paid lot with the debited drawer.
+        table.applySupply(scratch);
         return -1;
     }
 
@@ -34,9 +37,12 @@ final class RefineryHallJob {
     }
 
     boolean deliver(ProjectTableEntity table) {
-        if (!ready() || !table.tryDepositOutputsAtomically(List.of(lot))) return false;
+        if (!ready() || table.isRemoved()) return false;
+        var scratch = table.scratch();
+        if (!scratch.tryDepositOutputsAtomically(List.of(lot))) return false;
         lot = ItemStack.EMPTY;
         travel = 0;
+        table.applySupply(scratch);
         return true;
     }
 
@@ -62,10 +68,20 @@ final class RefineryHallJob {
         float done = tag.getFloat("Travel");
         if (!tag.contains("Travel", Tag.TAG_FLOAT) || !Float.isFinite(done) || done < 0 || done > LENGTH
                 || !ItemStack.matches(stack, RefineryHallBill.output())) {
-            invalid = tag.copy();
+            invalid = module.get("HallDraw").copy();
             return;
         }
         lot = stack;
         travel = done;
     }
+
+    static boolean packed(ItemStack stack) {
+        if (!RefineryUpgrade.isRefinery(stack)) return false;
+        var cargo = stack.get(FanModuleContent.CARGO.get());
+        var data = stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA);
+        return cargo != null && cargo.copyTag().contains("HallDraw")
+                || data != null && data.copyTag().getCompound("CopperlineRefiner").contains("HallDraw");
+    }
+
+    static final String PLACE_FIRST = "Place the refinery and finish its Hall lot before fitting it to portable equipment.";
 }

@@ -45,7 +45,9 @@ public final class FoundrySupportEntity extends BlockEntity {
                         || !refinery.table().canOpen(player)) return false;
             } else if (!server.isEmptyBlock(at) && !server.getBlockState(at).is(SolarThermalContent.CONDUIT.get())) return false;
         }
-        return true;
+        var center = worldPosition.relative(across, 2);
+        return IndustrialClearance.overlap(server, center,
+                IndustrialClearance.hall(center, across.getClockWise())) == null;
     }
 
     boolean install(ServerPlayer player, InteractionHand hand) {

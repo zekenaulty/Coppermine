@@ -62,14 +62,13 @@ public final class RefineryHallBill {
         return required.isEmpty();
     }
 
-    /** Only the drawer changes. The plant, grid, reserves, upgrades and pending crafts stay put. */
-    static ItemStack pay(ProjectTableEntity table, List<ItemStack> bill) {
-        var scratch = table.scratch();
-        for (var want : bill) {
+    /** On a detached drawer, return the first shortage, or -1 for a complete payment. */
+    static int debit(ProjectTableEntity scratch, List<ItemStack> bill) {
+        for (int i = 0; i < bill.size(); i++) {
+            var want = bill.get(i);
             var taken = scratch.tryWithdrawMatching(s -> ItemStack.isSameItemSameComponents(s, want), want.getCount());
-            if (taken.isEmpty()) return want;
+            if (taken.isEmpty()) return i;
         }
-        table.applySupply(scratch);
-        return ItemStack.EMPTY;
+        return -1;
     }
 }

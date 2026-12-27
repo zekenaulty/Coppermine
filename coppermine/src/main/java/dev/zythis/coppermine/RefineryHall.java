@@ -19,6 +19,7 @@ public final class RefineryHall {
     final RefineryHallJob job = new RefineryHallJob();
     private final AdvancedRefineryEntity plant;
     private UUID operator;
+    private String dimension;
     private Direction facing;
     private float dry;
     private boolean repeat;
@@ -27,7 +28,10 @@ public final class RefineryHall {
     private int missing = -1;
 
     RefineryHall(AdvancedRefineryEntity plant) { this.plant = plant; }
-    boolean formed() { return operator != null; }
+    boolean formed() {
+        return operator != null && !plant.portable() && plant.getLevel() != null
+                && plant.getLevel().dimension().location().toString().equals(dimension);
+    }
     boolean repeating() { return repeat; }
     boolean hot() { return plant.workshopHeat().isAtLeast(HeatLevel.KINDLED); }
     boolean commissioned() { return dry >= RefineryHallJob.TURN; }
@@ -49,7 +53,7 @@ public final class RefineryHall {
     private boolean service(ServerLevel level) {
         if (job.fault()) status = Status.FAULT;
         else if (frame(level).inspect(operator, null) != null) status = Status.FRAME;
-        else if (plant.redstonePaused()) status = Status.SIGNAL;
+        else if (plant.table().signals.readPause(level)) status = Status.SIGNAL;
         else if (plant.getSpeed() == 0 || plant.isOverStressed()) status = Status.DRIVE;
         else if (!hot()) status = Status.COLD;
         else return true;
@@ -95,8 +99,10 @@ public final class RefineryHall {
         }
         if (action == RefineryHallMenu.FORM && !formed()) {
             facing = front();
+            dimension = level.dimension().location().toString();
             operator = player.getUUID();
             dry = 0;
+            repeat = false;
             lastStep = level.getGameTime();
             status = Status.DRY;
             changed(level, true);
@@ -179,6 +185,8 @@ public final class RefineryHall {
         if (!formed()) return;
         var data = new CompoundTag();
         data.putUUID("Operator", operator);
+        data.putLong("Anchor", plant.getBlockPos().asLong());
+        data.putString("Dimension", dimension);
         data.putString("Front", facing.getName());
         data.putFloat("DryTurn", dry);
         data.putBoolean("Repeat", repeat);
@@ -188,13 +196,16 @@ public final class RefineryHall {
     void loadWorld(CompoundTag tag) {
         var data = tag.getCompound("RefineryHall");
         facing = Direction.byName(data.getString("Front"));
-        operator = data.hasUUID("Operator") && facing != null && facing.getAxis().isHorizontal()
+        dimension = data.getString("Dimension");
+        operator = data.hasUUID("Operator") && data.contains("Anchor") && data.getLong("Anchor") == plant.getBlockPos().asLong()
+                && !dimension.isEmpty() && facing != null && facing.getAxis().isHorizontal()
                 ? data.getUUID("Operator") : null;
         float prior = data.getFloat("DryTurn");
-        dry = formed() && Float.isFinite(prior) ? Math.clamp(prior, 0f, (float)RefineryHallJob.TURN) : 0;
-        repeat = formed() && data.getBoolean("Repeat");
+        // Disk load may run before setLevel. Delay the dimension check until a world is attached.
+        dry = operator != null && Float.isFinite(prior) ? Math.clamp(prior, 0f, (float)RefineryHallJob.TURN) : 0;
+        repeat = operator != null && data.getBoolean("Repeat");
         lastStep = Long.MIN_VALUE;
         missing = -1;
-        status = formed() ? Status.FRAME : Status.LOOSE;
+        status = operator != null ? Status.FRAME : Status.LOOSE;
     }
 }
