@@ -16,7 +16,8 @@ import java.util.function.UnaryOperator;
 
 /**
  * What an extracting conduit face does when its turn comes. Nothing is buffered in the conduit: a move only
- * happens once a receiver has said it will take it, and anything a receiver hands back returns to the source.
+ * happens once a receiver has said it will take it. Finite Coppermine outlets settle their own
+ * offers. Ordinary fluid handlers rely on the source accepting any remainder back.
  */
 final class ConduitTransfer {
     private ConduitTransfer() {}
@@ -143,10 +144,17 @@ final class ConduitTransfer {
                 if (room <= 0) continue;
                 int fits = t.handler().fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
                 if (fits <= 0) continue;
-                var drained = source.drain(offered.copyWithAmount(fits), IFluidHandler.FluidAction.EXECUTE);
-                if (drained.isEmpty()) break;
-                int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
-                if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                var request = offered.copyWithAmount(Math.min(room, fits));
+                int filled;
+                if (source instanceof ConduitFluidOutlet outlet) {
+                    filled = outlet.deliverTo(request, t.handler());
+                } else {
+                    var drained = source.drain(request, IFluidHandler.FluidAction.EXECUTE);
+                    if (drained.isEmpty()) break;
+                    filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                    if (filled < drained.getAmount())
+                        source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                }
                 budget -= filled;
                 if (filled > 0) {
                     var path = t.route().blocks();
@@ -155,7 +163,7 @@ final class ConduitTransfer {
                         if (!l.hasChunkAt(at) || !(l.getBlockEntity(at) instanceof CopperlineConduitEntity c)) continue;
                         var in = i == 0 ? side : step(at, path.get(i - 1));
                         var out = i + 1 == path.size() ? t.route().exit() : step(at, path.get(i + 1));
-                        c.fluidMoved(drained.getFluid(), filled, in, out);
+                        c.fluidMoved(offered.getFluid(), filled, in, out);
                     }
                 }
                 break;
