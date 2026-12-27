@@ -137,7 +137,7 @@ These 159 cards guide or record progress. Some activities pay the player directl
 - The Quarry Works: Four stones in a stream
 - The Quarry Works: A stone the quarry never found
 - The Quarry Works: Plate the weave with iron
-- The Quarry Works: Two threads, one grain
+- The Quarry Works: Two threads, one Foldstone Grain
 - The Quarry Works: Two rolls, one descent
 - The Quarry Works: Two springs, one works
 - The Quarry Works: A copper weave

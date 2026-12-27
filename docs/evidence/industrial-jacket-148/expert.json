@@ -1,0 +1,54 @@
+[
+  {
+    "stage": "both",
+    "tick": 19470,
+    "credit": 11952000,
+    "shells": 1,
+    "fresh": 1,
+    "receivers": [
+      "seething",
+      "seething",
+      "seething",
+      "seething"
+    ]
+  },
+  {
+    "stage": "broken",
+    "tick": 19480,
+    "credit": 11952000,
+    "shells": 1,
+    "fresh": 1,
+    "receivers": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  },
+  {
+    "stage": "restored",
+    "tick": 19490,
+    "credit": 11904000,
+    "shells": 1,
+    "fresh": 1,
+    "receivers": [
+      "seething",
+      "seething",
+      "seething",
+      "seething"
+    ]
+  },
+  {
+    "stage": "disabled",
+    "tick": 19500,
+    "credit": 11904000,
+    "shells": 1,
+    "fresh": 1,
+    "receivers": [
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  }
+]

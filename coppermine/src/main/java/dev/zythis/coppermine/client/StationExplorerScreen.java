@@ -39,6 +39,7 @@ final class StationExplorerScreen extends Screen {
     private final ProjectTableMenu menu;
     private final Direction branch, front;
     private final Button[] faces = new Button[6];
+    private Button chooseEdge, follow, start;
     private Button nextRule, edit, to, from, previousColor, nextColor, apply, cancel;
     private Snapshot snapshot;
     private Apply draft, submitted;
@@ -48,11 +49,13 @@ final class StationExplorerScreen extends Screen {
     private Scene scene = new Scene(List.of(), Stop.UNAVAILABLE);
     private Hit selected;
     private Request pending;
-    private int ticks, sent, lastUpdate, cardX, viewW, viewH, sceneH, rule, drag = -1;
+    private long cursor;
+    private int edge = -1, via = -1;
+    private int ticks, sent, lastSent, lastUpdate, cardX, viewW, viewH, sceneH, rule, drag = -1;
     private List<FormattedCharSequence> controls = List.of();
     private double startX, startY;
     private long lastClick;
-    private boolean moved, waiting = true;
+    private boolean moved, pageDown, waiting = true;
 
     private static Component text(String key, Object... args) {
         return Component.translatable("gui.coppermine.explorer." + key, args);
@@ -83,7 +86,11 @@ final class StationExplorerScreen extends Screen {
         controls = font.split(text("controls"), viewW - 8);
         sceneH = viewH - 4 - controls.size() * 10;
         int x = LEFT, y = height - 25;
-        add(text("back"), text("back_tip"), width - LEFT - 45, 7, 45, this::onClose);
+        int back = width - LEFT - 45;
+        chooseEdge = add(text("edge", 1, 1), text("edge_tip"), back - 149, 7, 65, this::nextEdge);
+        follow = add(text("follow"), text("follow_tip"), back - 81, 7, 41, () -> travel(false));
+        start = add(text("start"), text("start_tip"), back - 37, 7, 34, () -> travel(true));
+        add(text("back"), text("back_tip"), back, 7, 45, this::onClose);
         add(Component.literal("<"), text("turn_left"), x, y, 18, () -> turn(-1));
         add(Component.literal(">"), text("turn_right"), x + 19, y, 18, () -> turn(1));
         add(Component.literal("-"), text("zoom_out"), x + 39, y, 18, () -> zoom(.8f));
@@ -107,13 +114,31 @@ final class StationExplorerScreen extends Screen {
         cancel = add(text("cancel"), text("cancel_tip"), left, TOP + 137, 60, () -> draft = null);
         apply = add(text("apply"), text("apply_tip"), right, TOP + 137, 60, this::submit);
         home();
-        if (pending == null) refresh();
+        if (ticks == 0 && pending == null) refresh();
     }
 
     private void refresh() {
-        sent = ticks;
-        pending = menu.explorer.request(menu, branch);
+        lastSent = sent = ticks;
+        pending = menu.explorer.request(menu, branch, cursor, via);
         PacketDistributor.sendToServer(pending);
+    }
+
+    private boolean canTravel() {
+        return snapshot != null && snapshot.cursor() != 0 && draft == null && submitted == null && !refreshing;
+    }
+
+    private void travel(boolean reset) {
+        if (!canTravel() || (reset ? !scene.continued() : edge < 0)) return;
+        // Abandon any in-flight read of the old page. Its indices are only meaningful on the
+        // cursor we actually displayed. Wait out the same scan cooldown as a regular refresh.
+        cursor = reset ? 0 : snapshot.cursor();
+        via = reset ? -1 : edge;
+        pending = null;
+        snapshot = null;
+        scene = new Scene(List.of(), Stop.UNAVAILABLE);
+        edge = drag = -1;
+        notice = null;
+        waiting = true;
     }
 
     @Override public void tick() {
@@ -140,34 +165,53 @@ final class StationExplorerScreen extends Screen {
             pending = null;
             sent = Math.max(sent, ticks - 10);
         }
+        if (ticks - lastUpdate > 60 && !scene.nodes().isEmpty()) {
+            // Expire the display and proposal even when a late reply arrives on this tick.
+            // The opaque page cursor can still ask the server to recheck the entire path.
+            if (draft != null || notice == null || ticks >= noticeUntil) notice("expired");
+            snapshot = null;
+            scene = new Scene(List.of(), Stop.UNAVAILABLE);
+            edge = drag = -1;
+            waiting = true;
+        }
         var reply = menu.explorer.received();
         if (pending != null && reply != null && pending.equals(reply.request())) {
             pending = null;
             refreshing = false;
             if (draft != null && draft.view() != reply.view()) notice("stale");
+            boolean fit = scene.nodes().isEmpty() && (cursor == 0 || via != -1);
+            var pivot = edge < 0 ? null : scene.nodes().get(edge).offset();
             snapshot = reply;
-            boolean fit = scene.nodes().isEmpty();
             scene = reply.scene();
-            // Stagger viewers that collided on the global scan budget.
-            if (scene.stop() == Stop.BUSY) sent += minecraft.player.getRandom().nextInt(10);
-            lastUpdate = ticks;
-            waiting = false;
-            if (scene.at(selected.offset()) == null) {
-                select(new Hit(BlockPos.ZERO.relative(branch), branch.getOpposite()));
-                fit = true;
+            if (scene.stop() == Stop.BUSY) {
+                // No scan ran. Keep the requested pivot for a staggered retry, but never renew
+                // the lifetime of the old view from a busy response.
+                sent += minecraft.player.getRandom().nextInt(10);
+            } else {
+                if (cursor != 0 && reply.cursor() == 0 && scene.nodes().isEmpty()
+                        && (notice == null || ticks >= noticeUntil)) notice("lost");
+                cursor = reply.cursor();
+                via = -1;
+                lastUpdate = ticks;
             }
-            if (fit) home();
-        }
-        if (ticks - lastUpdate > 60) {
-            if (draft != null) notice("expired");
-            snapshot = null;
-            scene = new Scene(List.of(), Stop.UNAVAILABLE);
             waiting = false;
+            edge = scene.exits() == 0 ? -1 : Integer.numberOfTrailingZeros(scene.exits());
+            // Another machine may have appeared earlier in the list. Preserve the actual pivot.
+            if (pivot != null) markEdge(pivot);
+            if (!scene.nodes().isEmpty() && (fit || scene.at(selected.offset()) == null)) {
+                if (scene.continued()) select(firstLink(scene.nodes().getFirst()));
+                else select(new Hit(BlockPos.ZERO.relative(branch), branch.getOpposite()));
+                home();
+            }
         }
-        // Lag can bunch two refreshes inside the server's ten-tick cooldown. Retry the same read once
-        // before the 60-tick expiry. A late response still matches and an Apply is never retried.
-        if (pending != null && ticks - sent == 20) PacketDistributor.sendToServer(pending);
-        if (ticks - sent >= (pending != null ? 60 : refreshing ? 10 : 20)) refresh();
+        // Lag can bunch two reads inside the scan cooldown. Keep the serial for late replies.
+        // Retry the read at 20 ticks, then at most once per 60 ticks. Never resend an Apply.
+        if (pending != null) {
+            if (ticks - lastSent >= (lastSent == sent ? 20 : 60)) {
+                lastSent = ticks;
+                PacketDistributor.sendToServer(pending);
+            }
+        } else if (ticks - lastSent >= 10 && ticks - sent >= (refreshing || waiting ? 10 : 20)) refresh();
     }
 
     private void notice(String key) {
@@ -228,15 +272,44 @@ final class StationExplorerScreen extends Screen {
     private void focus() { camera.focus(selected.offset(), centerX(), centerY(), Math.min(68, viewW / 3f)); }
     private void zoom(float factor) { camera.zoom(centerX(), centerY(), factor); }
     private void turn(int delta) { camera.orbit(selected.offset(), Mth.HALF_PI * delta, 0); }
-    private void select(Hit hit) { draft = null; selected = hit; rule = 0; }
+    private void select(Hit hit) {
+        draft = null;
+        selected = hit;
+        rule = 0;
+        markEdge(hit.offset());
+    }
+
+    private void markEdge(BlockPos offset) {
+        for (int i = 0; i < scene.nodes().size(); i++) {
+            if ((scene.exits() & 1 << i) != 0 && scene.nodes().get(i).offset().equals(offset)) {
+                edge = i;
+                return;
+            }
+        }
+    }
+
+    private void nextEdge() {
+        if (!canTravel() || edge < 0) return;
+        int count = scene.nodes().size();
+        for (int i = 1; i < count; i++) {
+            int index = (edge + i) % count;
+            if ((scene.exits() & 1 << index) != 0) { edge = index; break; }
+        }
+        var node = scene.nodes().get(edge);
+        select(firstLink(node));
+        camera.focus(node.offset(), centerX(), centerY(), Math.max(18, camera.scale()));
+    }
+
+    private Hit firstLink(Node node) {
+        for (var side : SIDES) if (connected(node, side)) return new Hit(node.offset(), side);
+        return new Hit(node.offset(), branch.getOpposite());
+    }
 
     private void cycle(int delta) {
         if (scene.nodes().isEmpty()) return;
         int index = scene.nodes().indexOf(scene.at(selected.offset()));
         var node = scene.nodes().get(Math.floorMod(index + delta, scene.nodes().size()));
-        Direction face = selected.side();
-        for (var side : SIDES) if (connected(node, side)) { face = side; break; }
-        select(new Hit(node.offset(), face));
+        select(firstLink(node));
         camera.focus(node.offset(), centerX(), centerY(), camera.scale());
     }
 
@@ -289,22 +362,56 @@ final class StationExplorerScreen extends Screen {
             case GLFW.GLFW_KEY_F -> focus();
             case GLFW.GLFW_KEY_LEFT_BRACKET -> cycle(-1);
             case GLFW.GLFW_KEY_RIGHT_BRACKET -> cycle(1);
+            case GLFW.GLFW_KEY_PAGE_DOWN -> {
+                if (!pageDown) {
+                    if (hasShiftDown()) nextEdge(); else travel(false);
+                    pageDown = true;
+                }
+            }
+            case GLFW.GLFW_KEY_PAGE_UP -> travel(true);
             default -> { return super.keyPressed(key, scan, mods); }
         }
         return true;
+    }
+
+    @Override public boolean keyReleased(int key, int scan, int mods) {
+        if (key == GLFW.GLFW_KEY_PAGE_DOWN) pageDown = false;
+        return super.keyReleased(key, scan, mods);
     }
 
     private static Component shortName(Direction side) {
         return Component.translatable("gui.coppermine.machine_sides.short." + side.getName());
     }
 
+    private void header(GuiGraphics g, Component status) {
+        int count = Integer.bitCount(scene.exits());
+        chooseEdge.visible = count > 1;
+        if (chooseEdge.visible) {
+            int before = scene.exits() & ((1 << edge) - 1);
+            chooseEdge.setMessage(text("edge", Integer.bitCount(before) + 1, count));
+        }
+        follow.visible = count > 0;
+        start.visible = scene.continued();
+        chooseEdge.active = follow.active = start.active = canTravel();
+        int end = (chooseEdge.visible ? chooseEdge.getX() : follow.visible ? follow.getX()
+                : start.visible ? start.getX() : width - LEFT - 45) - 4;
+        // On a narrow HUD with all three navigation buttons, give the coverage warning priority.
+        int room = end - LEFT - font.width(status) - 6;
+        var label = room >= 128 ? text("branch", MachineItemSidePanel.direction(branch)) : text("origin", shortName(branch));
+        int left = LEFT;
+        if (font.width(label) <= room) {
+            StationUi.line(g, font, label, left, 11, room, StationUi.WARNING);
+            left += room >= 128 ? 130 : font.width(label) + 6;
+        }
+        StationUi.line(g, font, status, left, 11, end - left, StationUi.PANEL_TEXT);
+    }
+
     @Override public void render(GuiGraphics g, int mx, int my, float partial) {
         StationUi.rim(g, 3, 2, width - 6, height - 4);
         g.fill(6, 5, width - 6, height - 5, StationUi.EDGE);
-        StationUi.line(g, font, text("branch", MachineItemSidePanel.direction(branch)),
-                LEFT, 11, 128, StationUi.WARNING);
-        var status = waiting ? text("waiting") : text(scene.stop().name().toLowerCase(Locale.ROOT));
-        StationUi.line(g, font, status, LEFT + 130, 11, width - 201, StationUi.PANEL_TEXT);
+        var status = waiting ? text("waiting") : scene.continued() && scene.stop() == Stop.COMPLETE
+                ? text("continued") : text(scene.stop().name().toLowerCase(Locale.ROOT));
+        header(g, status);
         g.fill(LEFT, TOP, LEFT + viewW, TOP + viewH, 0xff122524);
         StationUi.panel(g, cardX, TOP, CARD, viewH);
         var node = scene.at(selected.offset());
@@ -354,8 +461,11 @@ final class StationExplorerScreen extends Screen {
         pose.pushPose();
         try {
             pose.translate(camera.x(), camera.y(), 110);
-            // Fixed depth scale keeps even a 32-block span between the card and its labels.
-            pose.scale(camera.scale(), -camera.scale(), 3);
+            // Later pages are still station-relative. Keep even the farthest rotated model
+            // between the background at 0 and the selection outlines at 220.
+            int span = 32;
+            for (var node : scene.nodes()) span = Math.max(span, node.offset().distManhattan(BlockPos.ZERO));
+            pose.scale(camera.scale(), -camera.scale(), 96f / span);
             pose.mulPose(camera.view());
             var buffers = minecraft.renderBuffers().bufferSource();
             for (var node : scene.nodes()) {
@@ -382,10 +492,13 @@ final class StationExplorerScreen extends Screen {
         pose.pushPose();
         pose.translate(0, 0, 220);
         try {
-            outline(g, new Hit(BlockPos.ZERO, branch), StationUi.COPPER);
+            if (!scene.continued()) {
+                outline(g, new Hit(BlockPos.ZERO, branch), StationUi.COPPER);
+                g.drawCenteredString(font, text("origin", shortName(branch)), Math.round(camera.x()),
+                        Math.round(camera.y() - camera.scale() * .84f) - 9, StationUi.WARNING);
+            }
+            if (edge >= 0) markPivot(g, scene.nodes().get(edge).offset());
             outline(g, selected, StationUi.WARNING);
-            g.drawCenteredString(font, text("origin", shortName(branch)), Math.round(camera.x()),
-                    Math.round(camera.y() - camera.scale() * .84f) - 9, StationUi.WARNING);
             var hover = inside(mx, my) && drag == -1 ? camera.pick(scene, mx, my) : null;
             if (hover != null && !hover.equals(selected)) outline(g, hover, StationUi.SUCCESS);
             var north = camera.view().transform(new Vector3f(0, 0, -1));
@@ -397,6 +510,19 @@ final class StationExplorerScreen extends Screen {
             pose.popPose();
             g.disableScissor();
         }
+    }
+
+    private void markPivot(GuiGraphics g, BlockPos pivot) {
+        var point = camera.project(new Vector3f(pivot.getX(), pivot.getY(), pivot.getZ()));
+        if (!inside(point.x, point.y)) return;
+        var label = text("marker");
+        int half = (font.width(label) + 1) / 2 + 2;
+        int x = Mth.clamp(Math.round(point.x), LEFT + half, LEFT + viewW - half);
+        int y = Math.round(point.y - camera.scale() * .84f) - 9;
+        if (y < TOP + 2) y = Math.round(point.y + camera.scale() * .84f);
+        y = Math.min(y, TOP + sceneH - 11);
+        g.fill(x - half, y - 1, x + half, y + 9, StationUi.EDGE);
+        g.drawCenteredString(font, label, x, y, StationUi.SUCCESS);
     }
 
     private void outline(GuiGraphics g, Hit hit, int color) {
