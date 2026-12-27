@@ -1,11 +1,16 @@
 package dev.zythis.coppermine;
 
 import java.lang.ref.WeakReference;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 import static dev.zythis.coppermine.ConduitHardware.Key;
@@ -30,7 +35,103 @@ final class ConduitHardwareEdit {
         }
     }
 
+    /** Keep an installation bound to the quoted source without retaining an unloaded machine or chunk. */
+    private record Endpoint(BlockPos at, BlockState state, WeakReference<?> owner) {
+        static Endpoint of(ServerLevel level, BlockPos at) {
+            var chunk = level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4);
+            if (chunk == null) return null;
+            var state = level.getBlockState(at);
+            var entity = level.getBlockEntity(at);
+            // Some sources (including Springs) expose the capability on the block itself.
+            if (entity == null && state.hasBlockEntity()) return null;
+            return new Endpoint(at, state, new WeakReference<>(entity == null ? chunk : entity));
+        }
+
+        boolean current(ServerLevel level) {
+            var original = owner.get();
+            if (original == null || !Postmark.loaded(level, at)) return false;
+            if (original instanceof BlockEntity be)
+                return !be.isRemoved() && level.getBlockEntity(at) == be
+                        && level.getBlockState(at).is(state.getBlock())
+                        && (!(state.getBlock() instanceof ChestBlock) || level.getBlockState(at) == state);
+            return level.getChunkSource().getChunkNow(at.getX() >> 4, at.getZ() >> 4) == original
+                    && level.getBlockState(at) == state && level.getBlockEntity(at) == null;
+        }
+    }
+
+    // NeoForge resolves the other side of a double chest from a capability query on either half.
+    static final class Source {
+        private final Endpoint near, other;
+
+        private Source(Endpoint near, Endpoint other) {
+            this.near = near;
+            this.other = other;
+        }
+
+        BlockPos near() { return near.at(); }
+        BlockPos other() { return other == null ? null : other.at(); }
+
+        private static Source capture(ServerLevel level, BlockPos at, ServerPlayer actor) {
+            if (actor != null && (actor.serverLevel() != level || !ConduitWorldAccess.permitted(actor, at))) return null;
+            var near = Endpoint.of(level, at);
+            if (near == null) return null;
+            var state = near.state();
+            if (!(state.getBlock() instanceof ChestBlock) || state.getValue(ChestBlock.TYPE) == ChestType.SINGLE)
+                return new Source(near, null);
+            var far = at.relative(ChestBlock.getConnectedDirection(state));
+            if (actor == null || !ConduitWorldAccess.permitted(actor, far)) return null;
+            var other = Endpoint.of(level, far);
+            if (other == null || !other.state().is(state.getBlock())
+                    || other.state().getValue(ChestBlock.TYPE) != state.getValue(ChestBlock.TYPE).getOpposite()
+                    || other.state().getValue(ChestBlock.FACING) != state.getValue(ChestBlock.FACING)) return null;
+            return new Source(near, other);
+        }
+
+        private boolean current(ServerLevel level) {
+            return near.current(level) && (other == null || other.current(level));
+        }
+
+        /** Identity and silent permissions only. The station separately guards tracking, path and order. */
+        boolean current(ServerPlayer actor, CopperlineConduitEntity node, Key key) {
+            var at = node.getBlockPos();
+            var level = actor.serverLevel();
+            return near().equals(at.relative(key.arm())) && node.getLevel() == level && !node.isRemoved()
+                    && ConduitWorldAccess.permitted(actor, at) && level.getBlockEntity(at) == node
+                    && ConduitWorldAccess.permitted(actor, near())
+                    && (other == null || ConduitWorldAccess.permitted(actor, other()))
+                    && current(level);
+        }
+    }
+
+    /**
+     * Capture endpoint identity without resolving a handler. This is not an authorization token.
+     * A delayed order must bind its viewer, menu, node, port revision, key and path separately.
+     * Check tracking of both addresses, guard reads on both sides and include the original
+     * Source.current in installation Access. A return does not depend on a source.
+     */
+    static Source source(ServerPlayer actor, CopperlineConduitEntity node, Key key) {
+        var at = node.getBlockPos();
+        var level = actor.serverLevel();
+        if (node.getLevel() != level || node.isRemoved() || !ConduitWorldAccess.permitted(actor, at)
+                || level.getBlockEntity(at) != node) return null;
+        return Source.capture(level, at.relative(key.arm()), actor);
+    }
+
+    /** A missing or stale pin suppresses capability queries. It cannot establish that a source is idle. */
+    static Reading inspect(ServerPlayer actor, CopperlineConduitEntity node, Key key, Source pin) {
+        return inspect(actor.serverLevel(), node, key, pin != null && pin.current(actor, node, key) ? pin : null);
+    }
+
+    static Reading inspect(ServerPlayer actor, CopperlineConduitEntity node, Key key) {
+        return inspect(actor.serverLevel(), node, key, source(actor, node, key));
+    }
+
     static Reading inspect(ServerLevel level, CopperlineConduitEntity node, Key key) {
+        return inspect(level, node, key, node.getLevel() == level
+                ? Source.capture(level, node.getBlockPos().relative(key.arm()), null) : null);
+    }
+
+    private static Reading inspect(ServerLevel level, CopperlineConduitEntity node, Key key, Source source) {
         var at = node.getBlockPos();
         var from = at.relative(key.arm());
         boolean configured = false, usable = false, unknown = false;
@@ -40,7 +141,7 @@ final class ConduitHardwareEdit {
         for (var port : node.routes(key.domain(), key.arm())) {
             if (!port.extract || key.domain() != ConduitDomain.ENERGY && port.extractChannel != key.color()) continue;
             configured = true;
-            if (!open || port.control == ConduitPort.Control.NEVER) continue;
+            if (!open || source == null || port.control == ConduitPort.Control.NEVER) continue;
             if (port.control != ConduitPort.Control.ALWAYS) {
                 int signal = port.signalChannel >= 0 ? ConduitRedstone.sampledLevel(level, at, port.signalChannel)
                         : !ConduitRedstone.signalAreaLoaded(level, at) ? -1 : level.hasNeighborSignal(at) ? 15 : 0;
@@ -50,6 +151,7 @@ final class ConduitHardwareEdit {
                 }
                 if (!port.allows(signal)) continue;
             }
+            if (!source.current(level)) break;
             usable = switch (key.domain()) {
                 case ITEM -> level.getCapability(Capabilities.ItemHandler.BLOCK, from, port.target) != null;
                 case FLUID -> level.getCapability(Capabilities.FluidHandler.BLOCK, from, port.target) != null;
@@ -59,7 +161,10 @@ final class ConduitHardwareEdit {
                 }
                 default -> false;
             };
-            if (usable) break;
+            if (usable) {
+                usable = source.current(level);
+                break;
+            }
         }
         return new Reading(key, node.hardware().count(key), configured, usable, unknown && !usable);
     }
@@ -84,6 +189,7 @@ final class ConduitHardwareEdit {
         private final int installed;
         private final Action action;
         private final Access access;
+        private Source source;
         private boolean used;
 
         private Preview(ServerPlayer player, AbstractContainerMenu menu, CopperlineConduitEntity node,
@@ -116,6 +222,7 @@ final class ConduitHardwareEdit {
                     || world.get() != level || session.get() != menu || player.containerMenu != menu
                     || !player.isAlive() || player.isRemoved() || !menu.getCarried().isEmpty()
                     || level.getGameTime() > expires || node.portRevision() != revision
+                    || source != null && !source.current(level)
                     || node.hardware().count(key) != installed) return false;
             var at = node.getBlockPos();
             return Postmark.loaded(level, at) && Postmark.loaded(level, at.relative(key.arm()))
@@ -126,6 +233,7 @@ final class ConduitHardwareEdit {
             var at = node.getBlockPos();
             return ConduitWorldAccess.permitted(player, at)
                     && ConduitWorldAccess.permitted(player, at.relative(key.arm()))
+                    && (source == null || source.other() == null || ConduitWorldAccess.permitted(player, source.other()))
                     && ConduitMenu.mayEditArm(player, node, key.arm(), key.domain())
                     && access.allows(player, menu, node, key) && menu.stillValid(player);
         }
@@ -138,7 +246,9 @@ final class ConduitHardwareEdit {
             boolean buying = action == Action.INSTALL;
             if (buying ? installed == ConduitHardware.MAX : installed == 0) return Verdict.UNCHANGED;
             if (buying) {
-                if (!inspect(level, node, key).usable()) return Verdict.UNAVAILABLE;
+                if (!apply) source = Source.capture(level, node.getBlockPos().relative(key.arm()), player);
+                if (source == null) return Verdict.UNAVAILABLE;
+                if (!inspect(level, node, key, source).usable()) return Verdict.UNAVAILABLE;
                 // A capability provider can invalidate reach or a station path without changing this block.
                 if (!current(player, menu, node, level)) return Verdict.STALE;
                 if (!permitted(player, menu, node)) return Verdict.DENIED;
@@ -146,7 +256,9 @@ final class ConduitHardwareEdit {
             if (apply) {
                 var at = node.getBlockPos();
                 if (!IntegrationContent.mayModify(player, at, InteractionHand.MAIN_HAND)
-                        || !IntegrationContent.mayModify(player, at.relative(key.arm()), InteractionHand.MAIN_HAND))
+                        || !IntegrationContent.mayModify(player, at.relative(key.arm()), InteractionHand.MAIN_HAND)
+                        || buying && source.other() != null
+                        && !IntegrationContent.mayModify(player, source.other(), InteractionHand.MAIN_HAND))
                     return Verdict.DENIED;
             }
             if (!current(player, menu, node, level)) return Verdict.STALE;

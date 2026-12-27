@@ -1,12 +1,20 @@
 package dev.zythis.coppermine;
 
+import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.TrappedChestBlockEntity;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -35,11 +43,16 @@ public final class ConduitHardwareEditGameTests {
         final Access access = (actor, menu, target, key) -> connected && key.equals(KEY);
 
         Rig(GameTestHelper h) {
+            this(h, false);
+        }
+
+        Rig(GameTestHelper h, boolean seam) {
             this.h = h;
             bench = new ProjectTableGameTests.Bench(h);
             owner = ConduitWorldGameTests.actor(h, bench.at.south());
             bench.open(owner);
             var at = bench.at.east();
+            if (seam) at = at.east((14 - at.getX()) & 15);
             var level = h.getLevel();
             level.setBlockAndUpdate(at.east(), Blocks.BARREL.defaultBlockState());
             level.setBlockAndUpdate(at, SolarThermalContent.CONDUIT.get().defaultBlockState());
@@ -79,6 +92,129 @@ public final class ConduitHardwareEditGameTests {
             return h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(node.getBlockPos()).inflate(1))
                     .stream().map(ItemEntity::getItem).filter(s -> s.is(WaterMillContent.gearStage())).mapToInt(ItemStack::getCount).sum();
         }
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void sameBlockNewSourceRequiresAnotherOffer(GameTestHelper h) {
+        var r = new Rig(h);
+        var preview = r.ready(r.owner, INSTALL);
+        var level = h.getLevel();
+        var at = r.node.getBlockPos().east();
+        var state = level.getBlockState(at);
+        long revision = r.node.portRevision();
+        level.removeBlockEntity(at);
+        level.setBlockEntity(new BarrelBlockEntity(at, state));
+        h.assertTrue(r.node.portRevision() == revision && level.getBlockState(at) == state, "changed the port or source state");
+        r.expect(STALE, preview);
+        h.assertTrue(r.balance() == 1 && r.fitted() == 0, "paid a replacement");
+        r.install();
+        h.assertTrue(r.balance() == 0 && r.fitted() == 1, "fresh quote failed");
+        h.succeed();
+    }
+
+    private static void pair(Rig r, ChestBlock chest) {
+        var at = r.node.getBlockPos().east();
+        var left = chest.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH)
+                .setValue(ChestBlock.TYPE, ChestType.LEFT);
+        r.h.getLevel().setBlock(at, left, 18);
+        r.h.getLevel().setBlock(at.east(), left.setValue(ChestBlock.TYPE, ChestType.RIGHT), 18);
+        r.h.assertTrue(ChestBlock.getConnectedDirection(left) == EAST, "wrong seam");
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void changingFarChestRequiresAnotherOfferButCannotStrandAReturn(GameTestHelper h) {
+        var r = new Rig(h);
+        pair(r, (ChestBlock)Blocks.TRAPPED_CHEST);
+        var level = h.getLevel();
+        var far = r.node.getBlockPos().east(2);
+        var state = level.getBlockState(far);
+        h.assertTrue(!inspect(level, r.node, KEY).usable() && inspect(r.owner, r.node, KEY).usable(), "unverified double chest");
+        var pin = source(r.owner, r.node, KEY);
+        h.assertTrue(pin != null && pin.near().equals(far.west()) && far.equals(pin.other())
+                && inspect(r.owner, r.node, KEY, pin).usable(), "pair missing from the survey");
+        var quote = r.ready(r.owner, INSTALL);
+        level.removeBlockEntity(far);
+        level.setBlockEntity(new TrappedChestBlockEntity(far, state));
+        h.assertTrue(!pin.current(r.owner, r.node, KEY) && !inspect(r.owner, r.node, KEY, pin).usable()
+                && inspect(r.owner, r.node, KEY).usable(), "selected a replacement pair from an old survey");
+        var delayed = offer(r.owner, r.owner.containerMenu, r.node, KEY, INSTALL,
+                (player, menu, pipe, key) -> pin.current(player, pipe, key));
+        h.assertTrue(delayed.verdict() == DENIED, "survey outlived the source");
+        r.expect(STALE, quote);
+        h.assertTrue(r.balance() == 1 && r.fitted() == 0, "changed far chest charged");
+        r.install();
+        var recovery = r.ready(r.owner, RECOVER);
+        level.setBlock(far, Blocks.AIR.defaultBlockState(), 18);
+        h.assertTrue(!inspect(r.owner, r.node, KEY).usable(), "incomplete pair treated as usable");
+        r.expect(CHANGED, recovery);
+        h.assertTrue(r.balance() == 1 && r.fitted() == 0 && r.loose() == 0, "incomplete source blocked a return");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = BATCH, timeoutTicks = 160)
+    public static void inspectingOneChestHalfCannotLoadItsPartner(GameTestHelper h) {
+        var r = new Rig(h);
+        var level = h.getLevel();
+        // Load only the disposable fixture chunk, like the fitting grant test. No forced chunk ticket.
+        var chunk = new ChunkPos(845_467, -748_103);
+        var at = chunk.getBlockAt(14, 216, 8);
+        var near = at.east();
+        var far = near.east();
+        level.getChunk(chunk.x, chunk.z);
+        level.setBlock(at, SolarThermalContent.CONDUIT.get().defaultBlockState(), 18);
+        try {
+            var node = (CopperlineConduitEntity) level.getBlockEntity(at);
+            var port = node.port(ConduitDomain.ITEM, EAST);
+            port.extract = true;
+            port.extractChannel = 3;
+            port.control = ConduitPort.Control.ALWAYS;
+            var left = Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH)
+                    .setValue(ChestBlock.TYPE, ChestType.LEFT);
+            level.setBlock(near, left, 18);
+            h.assertTrue(ConduitWorldAccess.permitted(r.owner, near) && !level.hasChunkAt(far)
+                    && level.getBlockState(near) == left, "expected one loaded chest half");
+            var reading = inspect(r.owner, node, KEY);
+            var result = offer(r.owner, r.owner.containerMenu, node, KEY, INSTALL, r.access);
+            h.assertTrue(source(r.owner, node, KEY) == null && reading.configured() && !reading.usable() && result.verdict() == UNAVAILABLE
+                    && r.balance() == 1 && node.hardware().installed().isEmpty(), "charged or offered an unloaded pair");
+            h.assertTrue(!level.hasChunkAt(far) && level.getChunkSource().getChunkNow(chunk.x + 1, chunk.z) == null
+                    && !level.getForcedChunks().contains(ChunkPos.asLong(far)), "chest lookup loaded a chunk");
+        } finally {
+            level.setBlock(near, Blocks.AIR.defaultBlockState(), 18);
+            level.setBlock(at, Blocks.AIR.defaultBlockState(), 18);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "works_lot", batch = "conduit_hardware_claim")
+    public static void checkTheClaimOnTheOtherHalfBeforeCapabilityDiscovery(GameTestHelper h) {
+        var r = new Rig(h, true);
+        pair(r, (ChestBlock)Blocks.CHEST);
+        var level = h.getLevel();
+        var near = r.node.getBlockPos().east();
+        var far = near.east();
+        var other = ConduitWorldGameTests.actor(h, far.south(2));
+        var pin = source(r.owner, r.node, KEY);
+        h.assertTrue(pin != null && pin.current(r.owner, r.node, KEY), "unclaimed pair unavailable");
+        var preview = r.ready(r.owner, INSTALL);
+        var manager = FTBChunksAPI.api().getManager();
+        var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+        var cell = new ChunkDimPos(level, far);
+        h.assertTrue(manager.getChunk(cell) == null && manager.getOrCreateData(other).claim(source, cell, false).isSuccess(),
+                "claim fixture refused");
+        try {
+            h.assertTrue(ConduitWorldAccess.permitted(r.owner, near) && !ConduitWorldAccess.permitted(r.owner, far)
+                    && !pin.current(r.owner, r.node, KEY) && !inspect(r.owner, r.node, KEY, pin).usable()
+                    && !inspect(r.owner, r.node, KEY).usable(), "unchecked claim on far half");
+            r.expect(DENIED, preview);
+            h.assertTrue(r.quote(r.owner, INSTALL).verdict() == UNAVAILABLE && r.balance() == 1 && r.fitted() == 0,
+                    "charged across the claim");
+        } finally {
+            manager.getChunk(cell).unclaim(source, true);
+        }
+        r.install();
+        h.assertTrue(r.fitted() == 1 && r.balance() == 0, "unclaimed pair remained blocked");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", batch = BATCH)
@@ -225,6 +361,13 @@ public final class ConduitHardwareEditGameTests {
     public static void capabilityDiscoveryCanInvalidateTheAuthorizedPath(GameTestHelper h) {
         var r = new Rig(h);
         var endpoint = ConduitTestEndpoint.place(h.getLevel(), r.node.getBlockPos().east(), 1, 0);
+        int before = endpoint.itemLookups;
+        var pin = source(r.owner, r.node, KEY);
+        h.assertTrue(pin != null && pin.other() == null && pin.current(r.owner, r.node, KEY)
+                && !inspect(r.owner, r.node, KEY, null).usable() && endpoint.itemLookups == before,
+                "survey or absent pin fetched a handler");
+        h.assertTrue(inspect(r.owner, r.node, KEY, pin).usable() && endpoint.itemLookups > before,
+                "fresh pin did not inspect the source");
         // A test guard that loses its path on the first capability lookup after preview.
         var allowed = new int[]{Integer.MAX_VALUE};
         Access guarded = (actor, menu, node, key) -> endpoint.itemLookups < allowed[0];
@@ -233,6 +376,11 @@ public final class ConduitHardwareEditGameTests {
         allowed[0] = endpoint.itemLookups + 1;
         r.expect(DENIED, offer.preview());
         h.assertTrue(r.fitted() == 0 && r.balance() == 1 && r.loose() == 0, "charged after path changed");
+        h.getLevel().setBlock(r.node.getBlockPos().east(), Blocks.AIR.defaultBlockState(), 18);
+        var replacement = ConduitTestEndpoint.place(h.getLevel(), r.node.getBlockPos().east(), 1, 0);
+        int calls = replacement.itemLookups;
+        h.assertTrue(!inspect(r.owner, r.node, KEY, pin).usable() && replacement.itemLookups == calls,
+                "stale survey fetched a new handler");
         h.succeed();
     }
 
