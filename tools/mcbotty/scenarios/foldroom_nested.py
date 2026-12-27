@@ -215,8 +215,11 @@ class Probe:
                         and 0 < report["carried"] - report["requested"] < 200, f"premature carry {report}")
         if not carried:
             require(report["pickup"] == "occupied" and report["carried"] == -1
-                    and sites["A"]["removed"] <= report["requested"] < sites["B"]["removed"],
-                    "occupied child did not prevent pickup")
+                    and 0 <= report["requested"] < sites["B"]["removed"], "unexpected pickup")
+            if name == "occupied":
+                require(report["requested"] < sites["A"]["removed"], "exterior was released before request")
+            else:
+                require(sites["A"]["removed"] <= report["requested"], "expected only the child to be held")
         return sites
 
     def pickup(self):
@@ -376,9 +379,51 @@ class Probe:
         self.mode("idle")
         self.dormant("post-resident")
 
-    def before_login(self):
-        require((self.ev / "online-only.json").exists() and not (self.ev / "always.json").exists(),
-                "restart the first run with the same evidence directory")
+    def occupied(self):
+        # Isolate occupancy. Keep the exterior fully eligible, both requests paid and both sites working.
+        saved = json.loads((self.ev / "always.json").read_text(encoding="utf-8"))
+        self.join()
+        self.mode("resident")
+        cold = self.wait("prior-stock", lambda v: all(v[k][2] >= 0 for k in ("A", "B")))
+        for site in ("A", "B"):
+            require(cold[site][2:] == saved[site] and cold[site][2] >= 48, "check prior split or supply")
+        self.mode("idle")
+        self.dormant("prior-release")
+        self.inherited()
+        self.move(B)
+        self.wait("entered", lambda v: v["eastB"][1] and v["charges"] == 2)
+        self.s.act("child", "settle", 12)
+        player = self.s.state()["player"]
+        require(player["name"] == PLAYER and int(player["x"] // 16) == B and int(player["z"] // 16) == 24,
+                "player did not reach the child")
+        self.arm()
+        start, _ = self.interval("before-occupied", ("A", "B", "eastB"), ("eastA",))
+        require(self.cmd("foldprobe pickup") == "requested", "request failed")
+        blocked = self.wait("refused", lambda v: v.get("pickup") != "none")
+        require(blocked.get("pickup") == "occupied" and blocked["mode"] == "run"
+                and blocked["owner"] and blocked["ticket"] and blocked["rootTick"] and blocked["online"]
+                and blocked["native"] == 1 and blocked["charges"] == 2 and all(blocked["producing"]),
+                f"expected occupancy alone to block pickup {blocked}")
+        self.interval("while-occupied", ("A", "B", "eastB"), ("eastA",))
+        self.move(-12)
+        self.wait("left-sponsored", lambda v: v["eastB"][1] == 0)
+        _, after = self.interval("after-occupied", ("A", "B"), ("eastA", "eastB"))
+        require(after["pickup"] == "occupied" and all(start[k] == after[k] for k in ("adds", "removes")),
+                "exit caused pickup or churned sponsorship")
+        self.withdraw()
+        self.wait("all-unloaded", lambda v: v["settled"])
+        sites = self.trace("occupied", False)
+        self.mode("idle")
+        self.logout()
+        self.stop("occupied")
+        final = json.loads((self.ev / "occupied.json").read_text(encoding="utf-8"))
+        for key, site in sites.items():
+            require(final[key] == [site["in"], site["out"]], f"{key} changed after unload")
+
+    def before_login(self, phase):
+        prior = "always" if phase == "occupied" else "online-only"
+        require((self.ev / f"{prior}.json").exists() and not (self.ev / f"{phase}.json").exists(),
+                "restart the preceding phase with the same evidence directory")
         self.r.wait_ready(timeout=900)
         require(self.sample("startup")["mode"] == "idle" and self.cmd("list").startswith("There are 0 "),
                 "restart with no players")
@@ -391,7 +436,7 @@ class Probe:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("online-only", "always"))
+    parser.add_argument("phase", choices=("online-only", "always", "occupied"))
     parser.add_argument("--evidence", type=Path, required=True)
     args = parser.parse_args()
     probe = Probe(args.evidence)
@@ -408,5 +453,8 @@ if __name__ == "__main__":
         probe.mode("idle")
         probe.stop("online-only")
     else:
-        probe.before_login()
-        probe.offline_allowed()
+        probe.before_login(args.phase)
+        if args.phase == "always":
+            probe.offline_allowed()
+        else:
+            probe.occupied()
