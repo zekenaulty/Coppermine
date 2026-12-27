@@ -23,7 +23,9 @@ The five-wide frame also checks for competing seats four blocks past either end.
 
 ## Reproduce
 
-Use [McBotty](../../../tools/mcbotty/README.md) with the pinned [#683](https://github.com/zekenaulty/Coppermine/pull/683) revision `3c0a94f3a86cd8d98c28271c2420c7d63174beb4`. My locally built client and server shared SHA-256 `b73b7c784657daee1d8151df8fe8b748a28d3fc3fd9647ce1ed3e08a81769846`. The source comparison through `88bf0925` found no change to the Hall footprint, ports, support checks or bill. All observations here are on the earlier build.
+Use [McBotty](../../../tools/mcbotty/README.md) with the pinned [#683](https://github.com/zekenaulty/Coppermine/pull/683) revision `3c0a94f3a86cd8d98c28271c2420c7d63174beb4`. My locally built client and server shared SHA-256 `b73b7c784657daee1d8151df8fe8b748a28d3fc3fd9647ce1ed3e08a81769846`. All observations here are on that earlier build.
+
+**Comparison with [the merged Hall](https://github.com/zekenaulty/Coppermine/commit/4a7aa13b5060e154b16d9aea2e2d7e5c276b5ba8).** The frame, ports, support checks and bill match the measured revision. The Hall changes through `88bf0925` include using the coupling flag for displayed stress, clearing detached status and refreshing a shortage after refill. The Hall, supports, industrial clearance and Advanced Refinery entity sources match between `88bf0925` and `4a7aa13b`. The footprint recommendation stands. The screenshots predate those display changes. Conduit scheduling also changed between the measured and merged builds, so use a new run for throughput.
 
 Prepare a fresh disposable client and loopback server named `hall396`, player `HallKeeper`, Normal pack, flat seed 673, GUI 2 at 1280 × 720. Start disconnected at title. Use the operator's accepted EULA file and standard bridge. From the repository root run
 

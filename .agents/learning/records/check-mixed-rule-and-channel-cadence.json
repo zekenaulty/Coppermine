@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "check-mixed-rule-and-channel-cadence",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Test mixed polling intervals inside competing conduit channels",
+  "trigger": "Conduit schedule, extraction fairness, rate changes, channel turns, copies, partial acceptance or receiver rotation.",
+  "guidance": "Combine both levels of competition on a physical arm. Give one color a 256/s rule and the other a 128/s rule for gold plus a 256/s rule for iron. Refill both materials before every five-tick pull. Require the gold to move even when a faster rule can spend the whole allowance. Also pair fourteen 1/s colors with two 64/s colors. Check each large color's turns with a full source. Total delivery can stay perfect with a 30 to 2 split. Mix nearest-first with round robin and recheck the next receiver after adding a copy, pasting settings and reloading. Advance the live port cursor between pulls, then change only an insertion setting. A collector can move that cursor without notifying the extraction schedule. Include the two-viewer Explorer edit test.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/638#issuecomment-8110645073",
+      "revision": "21583635",
+      "note": "Focused NeoForge GameTests on injected endpoints. The initial scheduler passed 20 checks but failed all four combined controls."
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/pull/685#issuecomment-8111968534",
+      "revision": "8032966f",
+      "note": "The schedule restored an older cursor over a surviving port. Reproduced in the unchanged two-viewer edit case after the focused scheduling tests passed."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/testmod/java/dev/zythis/coppermine/ConduitScheduleGameTests.java"
+    }
+  ],
+  "recheck": "Recalculate the eligible opportunities if polling intervals, physical allowance, arbitration order or the unit of receiver rotation changes. Keep the combined cases and per-material counts.",
+  "tags": [
+    "conduit",
+    "channel",
+    "extraction",
+    "cadence",
+    "fairness",
+    "round-robin",
+    "gametest",
+    "clipboard"
+  ],
+  "recorded_on": "2026-12-26"
+}

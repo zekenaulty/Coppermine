@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "measure-create-shaft-work-live",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Measure Create shaft work with live server ticks",
+  "trigger": "McBotty tick freeze or tick step shows a paid rotating machine stuck despite a connected network and nonzero saved Speed.",
+  "guidance": "Step a frozen world to compare stock and settle the connection. Before timing shaft work, record the stored speed, stress, network and paid work, then unfreeze. Bracket each live read with game ticks. In a 64 RPM Advanced Refinery, CraftWork stayed at 4032 for 100 stepped samples despite the saved speed. The live control finished in 63 ticks. Check movement before diagnosing a shaft or recipe failure.",
+  "evidence": [
+    {"kind": "live_test", "reference": "docs/evidence/refinery-hall-673/pilot.csv", "revision": "2a7f080c"},
+    {"kind": "live_test", "reference": "docs/evidence/refinery-hall-673/compact-work.csv", "revision": "2a7f080c"},
+    {"kind": "source_review", "reference": "tools/mcbotty/scenarios/refinery_hall.py", "revision": "3c0a94f3"}
+  ],
+  "recheck": "Repeat one stepped and one running control if Create 6.0.10, the Minecraft tick manager or the machine's source of effective speed changes.",
+  "tags": ["mcbotty", "create", "rpm", "shaft", "freeze", "gametime", "kinetics"],
+  "recorded_on": "2026-12-26"
+}
