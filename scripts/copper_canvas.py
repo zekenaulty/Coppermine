@@ -3497,6 +3497,7 @@ LOG_SOURCES = {
 # How a layout note says the source was used, in its words, and whether that use carries the source's pixels.
 LOG_USES = [
     ("traced: enlarged", "the source texture, enlarged, guided the painting (layout and palette)", True),
+    ("frame ", "the source's animation frames, enlarged, guided the painting of each frame (layout and palette)", True),
     ("traced: texel map", "the source's texels were mapped onto a painting", True),
     ("face-work sheet", "the source's faces were laid out as the painting's guide", True),
     ("traced:", "a painting was moved where the source's own variant differs", True),
@@ -3595,6 +3596,7 @@ def source_log(args):
         rows.append({"texture": record["resource"], "kind": record["kind"], "layout": record.get("layout", ""),
                      "anchors": " ".join(record.get("anchors", [])), "job": record.get("job", ""),
                      "plan": record.get("plan", ""), "sha256": record.get("sha256", "")})
+    rows += frame_sheet_rows(library)
     derived = library.root / "derived.json"
     for target, base in (json.loads(derived.read_text(encoding="utf-8")).items() if derived.is_file() else []):
         if library.master_path(base).is_file():
@@ -3632,6 +3634,20 @@ def source_log(args):
     print(f"{len(rows)} textures, {flagged} carrying game or mod art to replace before any commercial use -> "
           f"{args.out}; {len(families) + len(LOG_BUILT)} families -> {out_families}")
     return 0
+
+
+def frame_sheet_rows(library):
+    """One source-log row for each frame sheet in LIBRARY (masters TEXTURE@NN, which masters() leaves to pack): the
+    texture's name, its first frame's record and how many frames were painted."""
+    sheets = {}
+    for record_path in sorted((library.root / "masters").glob("*/**/*@*.json")):
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        if "@" in record["resource"]:
+            sheets.setdefault(record["resource"].split("@", 1)[0], []).append(record)
+    return [{"texture": texture, "kind": frames[0]["kind"],
+             "layout": f"{frames[0].get('layout', '')}; {len(frames)} frames painted",
+             "anchors": " ".join(frames[0].get("anchors", [])), "job": frames[0].get("job", ""),
+             "plan": frames[0].get("plan", ""), "sha256": ""} for texture, frames in sorted(sheets.items())]
 
 
 def ledger(_args):

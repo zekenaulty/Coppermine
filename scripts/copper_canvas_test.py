@@ -1544,6 +1544,26 @@ class PlanTest(unittest.TestCase):
         own = row("traced: enlarged coppermine:block/kiln from coppermine, packed back to their UVs")
         self.assertEqual((own["source"], own["replace_before_commercial_use"]), ("Coppermine", "no"))
         self.assertEqual(row("none")["replace_before_commercial_use"], "no")
+        frames = row("frame 0 of minecraft:block/kelp from minecraft_1.21.1_client.jar; 20 frames painted")
+        self.assertEqual((frames["source"], frames["replace_before_commercial_use"]), ("Minecraft", "yes"))
+        self.assertIn("animation frames", frames["use"])
+
+    def test_the_source_log_counts_a_frame_sheet_once(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root) / "masters" / "minecraft" / "block"
+            folder.mkdir(parents=True)
+            for n in range(3):
+                (folder / f"kelp@{n:02d}.json").write_text(json.dumps({
+                    "resource": f"minecraft:block/kelp@{n:02d}", "kind": "guided", "plan": "animated.json",
+                    "layout": f"frame {n} of minecraft:block/kelp from minecraft_1.21.1_client.jar"}), encoding="utf-8")
+            (folder / "stone.json").write_text(json.dumps({"resource": "minecraft:block/stone"}), encoding="utf-8")
+            library = type("Library", (), {"root": Path(root)})()
+            rows = copper_canvas.frame_sheet_rows(library)
+        self.assertEqual([r["texture"] for r in rows], ["minecraft:block/kelp"])
+        self.assertEqual((rows[0]["plan"], rows[0]["kind"]), ("animated.json", "guided"))
+        self.assertTrue(rows[0]["layout"].startswith("frame 0 of minecraft:block/kelp"))
+        self.assertTrue(rows[0]["layout"].endswith("3 frames painted"))
 
     def test_a_title_band_under_a_tab_and_with_a_faint_pattern_turns_light(self):
         # Dec 26: the postbox's blue band sits under a tab standing above the panel, and varies by 4.9 across; it
