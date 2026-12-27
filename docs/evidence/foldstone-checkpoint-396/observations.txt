@@ -1,0 +1,71 @@
+current ADMIT epoch=1 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=pending
+clean BUSY
+before-open interrupted before-open
+after-open interrupted after-open
+before-receipt interrupted before-receipt
+after-receipt interrupted after-receipt
+after-seal interrupted after-seal
+unwritable EXTERNAL epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+restart first
+no-head HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-receipt HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-event HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-owner HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-offline HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-drops HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-chunk HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-registry HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-payments HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-cells HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-entrances HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-roster HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+no-stock HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=unknown exit=pending
+wrong-generation HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+replay HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+old-head HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+torn HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+copy HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+stale HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+substitute HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+conflict HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+retire HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+after-open HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+before-receipt HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+after-receipt HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=pending
+clean ADMIT epoch=2 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=pending
+before-open ADMIT epoch=2 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=pending
+after-seal ADMIT epoch=3 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=pending
+all-rolled-back ADMIT epoch=1 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=pending
+unwritable ADMIT epoch=2 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=pending
+restart second
+no-head HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-receipt HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-event HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-owner HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-offline HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-drops HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-chunk HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-registry HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-payments HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-cells HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-entrances HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-roster HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+no-stock HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+wrong-generation HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+replay HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+old-head HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+torn HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+copy HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+stale HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+substitute HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+conflict HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+retire HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+after-open HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+before-receipt HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+after-receipt HOLD epoch=0 access=false ticks=0 credit=0 writes=0 stock=13/7 exit=fallback
+clean ADMIT epoch=3 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=fallback
+before-open ADMIT epoch=3 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=fallback
+after-seal ADMIT epoch=4 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=fallback
+all-rolled-back ADMIT epoch=2 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=fallback
+unwritable ADMIT epoch=3 access=true ticks=1 credit=0 writes=0 stock=13/7 exit=fallback
+Observed both limits. No live admission or tickets.
