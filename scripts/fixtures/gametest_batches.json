@@ -63,6 +63,7 @@
   "gallery:0": 10,
   "golem_dividends:0": 2,
   "home_claims:0": 1,
+  "home_lookup:0": 1,
   "homePortals:0": 6,
   "hub_demonstration_party:0": 1,
   "hub_workshop:0": 1,
@@ -87,6 +88,7 @@
   "wilds_search_deadline:0": 1,
   "wilds_search_dedupe:0": 1,
   "wilds_search_first_valid:0": 1,
+  "wilds_search_readiness:0": 1,
   "wilds_search_shutdown:0": 1,
   "wilds_search_stale_unload:0": 1,
   "world_starts:0": 19

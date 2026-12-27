@@ -254,14 +254,17 @@ public final class HubContent {
     }
 
     /** The home owner a player belongs to: their FTB team, so a party shares one homestead; otherwise the player. */
-    public static UUID owner(ServerPlayer player){
+    private static Optional<UUID> currentOwner(ServerPlayer player){
         if(ModList.get()!=null&&ModList.get().isLoaded("ftbteams")){
             try{
                 var team=dev.ftb.mods.ftbteams.api.FTBTeamsAPI.api().getManager().getTeamForPlayer(player);
-                if(team.isPresent())return team.get().getId();
-            }catch(RuntimeException|LinkageError ignored){} // teams not ready yet: fall back to the player
+                return team.map(t->t.getId());
+            }catch(RuntimeException|LinkageError notReady){return Optional.empty();}
         }
-        return player.getUUID();
+        return Optional.of(player.getUUID());
+    }
+    public static UUID owner(ServerPlayer player){
+        return currentOwner(player).orElse(player.getUUID());
     }
     public static Homestead homeOf(ServerPlayer player){
         var kind=Home.of(player.level().dimension());
@@ -271,17 +274,38 @@ public final class HubContent {
     static Homestead activeHome(ServerPlayer player){
         var reg=Registry.of(player.server);var h=reg.get(owner(player));return h!=null?h:reg.get(player.getUUID());
     }
+    /** Only the current owner and the caller's own address may participate in a lookup. */
+    enum Binding { TEAM, PERSONAL, FALLBACK, UNFOUNDED, NO_TEAM_HOME, WAITING, WAITING_PERSONAL }
+    record Lookup(Homestead address, Binding binding){
+        Component message(Home kind){
+            String key=binding==Binding.UNFOUNDED?"unfounded":"check."+binding.name().toLowerCase(Locale.ROOT);
+            return Component.translatable("message.coppermine.home_gate."+key,
+                Component.translatable("dimension.coppermine."+kind.dimension.location().getPath()));
+        }
+    }
+    static Lookup lookup(Registry reg,Home kind,UUID player,Optional<UUID> owner){
+        var personal=reg.get(player,kind);
+        if(owner.isEmpty())return new Lookup(personal,personal==null?Binding.WAITING:Binding.WAITING_PERSONAL);
+        if(owner.get().equals(player))return new Lookup(personal,personal==null?Binding.UNFOUNDED:Binding.PERSONAL);
+        var team=reg.get(owner.get(),kind);
+        if(team!=null)return new Lookup(team,Binding.TEAM);
+        return new Lookup(personal,personal==null?Binding.NO_TEAM_HOME:Binding.FALLBACK);
+    }
+    private static Lookup lookup(ServerPlayer player,Home kind){
+        return lookup(Registry.of(player.server),kind,player.getUUID(),currentOwner(player));
+    }
     public static Homestead homeOf(ServerPlayer player,Home kind){
-        var reg=Registry.of(player.server);var h=reg.get(owner(player),kind);
-        return h!=null?h:reg.get(player.getUUID(),kind);
+        return lookup(player,kind).address();
     }
     /** A gate may found a new world; chat travel only visits an already founded home. */
     public static boolean goHome(ServerPlayer player,Home wanted){return goHome(player,wanted,true);}
     static boolean goHome(ServerPlayer player,Home wanted,boolean mayFound){
         var level=player.server.getLevel(wanted.dimension);if(level==null){player.displayClientMessage(Component.translatable("message.coppermine.home_gate.unavailable"),false);return false;}
-        var h=homeOf(player,wanted);var reg=Registry.of(player.server);boolean founded=false;
+        var reg=Registry.of(player.server);
+        var route=lookup(reg,wanted,player.getUUID(),currentOwner(player));
+        var h=route.address();boolean founded=false;
         if(h==null){
-            if(!mayFound){player.displayClientMessage(Component.translatable("message.coppermine.home_gate.unfounded"),false);return false;}
+            if(!mayFound){player.displayClientMessage(route.message(wanted),false);return false;}
             if(wanted==Home.WILDS){
                 return NearbyWildsHomes.request(player);
             }else{
@@ -331,8 +355,17 @@ public final class HubContent {
         var home=Commands.literal("home").executes(c->{
             c.getSource().sendSuccess(()->Component.translatable("message.coppermine.home_gate.commands"),false);return 1;
         });
-        for(var kind:Home.values())home.then(Commands.literal(kind.name().toLowerCase(Locale.ROOT))
-            .executes(c->goHome(c.getSource().getPlayerOrException(),kind,false)?1:0));
+        var check=Commands.literal("check");
+        for(var kind:Home.values()){
+            var name=kind.name().toLowerCase(Locale.ROOT);
+            home.then(Commands.literal(name).executes(c->goHome(c.getSource().getPlayerOrException(),kind,false)?1:0));
+            check.then(Commands.literal(name).executes(c->{
+                var route=lookup(c.getSource().getPlayerOrException(),kind);
+                c.getSource().sendSuccess(()->route.message(kind),false);
+                return 1;
+            }));
+        }
+        home.then(check);
         home.then(Commands.literal("set").executes(c->{
             var p=c.getSource().getPlayerOrException();var kind=Home.of(p.level().dimension());var arrival=arrivalAt(p.position());
             if(kind==null||Registry.of(p.server).get(owner(p),kind)==null||!safeHome(p.serverLevel(),arrival)||!IntegrationContent.mayModify(p,arrival,net.minecraft.world.InteractionHand.MAIN_HAND)){

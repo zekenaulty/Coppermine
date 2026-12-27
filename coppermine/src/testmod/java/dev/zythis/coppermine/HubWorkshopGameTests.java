@@ -6,6 +6,7 @@ import com.simibubi.create.content.kinetics.gauge.StressGaugeBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.*;
@@ -26,6 +27,45 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HubWorkshopGameTests {
+    @GameTest(template="test_room",batch="home_lookup")
+    public static void checkingOceanUsesOnlyCurrentTeamAndPersonalHomesWithoutAllocating(GameTestHelper h){
+        var regs=h.getLevel().registryAccess();
+        var registry=new HubContent.Registry();
+        var world=HubContent.Home.OCEAN;
+        var player=UUID.randomUUID();
+        var party=UUID.randomUUID();
+        var former=UUID.randomUUID();
+        var original=registry.claim(former,world);
+        var before=registry.save(new CompoundTag(),regs);
+        h.assertTrue(HubContent.lookup(registry,world,player,Optional.of(former)).address()==original,
+            "current party's Ocean home was unavailable");
+        var solo=HubContent.lookup(registry,world,player,Optional.of(player));
+        var grouped=HubContent.lookup(registry,world,player,Optional.of(party));
+        var waiting=HubContent.lookup(registry,world,player,Optional.empty());
+        h.assertTrue(solo.address()==null&&solo.binding()==HubContent.Binding.UNFOUNDED
+            &&grouped.address()==null&&grouped.binding()==HubContent.Binding.NO_TEAM_HOME
+            &&waiting.address()==null&&waiting.binding()==HubContent.Binding.WAITING,
+            "missing or loading team looked like a usable former address");
+        h.assertTrue(before.equals(registry.save(new CompoundTag(),regs)),"a check changed the registry or allocated a plot");
+
+        var personal=registry.claim(player,world);
+        registry.claim(player,HubContent.Home.STONE);
+        var fallback=HubContent.lookup(registry,world,player,Optional.of(party));
+        var loading=HubContent.lookup(registry,world,player,Optional.empty());
+        h.assertTrue(fallback.address()==personal&&fallback.binding()==HubContent.Binding.FALLBACK
+            &&loading.address()==personal&&loading.binding()==HubContent.Binding.WAITING_PERSONAL
+            &&HubContent.lookup(registry,world,player,Optional.of(player)).binding()==HubContent.Binding.PERSONAL,
+            "lost the personal Ocean fallback");
+        var team=registry.claim(party,world);
+        var restored=HubContent.Registry.load(registry.save(new CompoundTag(),regs),regs);
+        var lookup=HubContent.lookup(restored,world,player,Optional.of(party));
+        h.assertTrue(lookup.binding()==HubContent.Binding.TEAM&&team.equals(lookup.address())
+            &&personal.equals(restored.get(player,world))&&original.equals(restored.get(former,world))
+            &&restored.get(player).home()==HubContent.Home.STONE&&restored.founded(world)==3,
+            "team lookup changed personal travel, plots or existing homes after reload");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=60)
     public static void theWildsStartKeepsTheSharedHomesteadAndHostileSpawns(GameTestHelper h){
         var level=h.getLevel();

@@ -10,6 +10,18 @@ Use a test save or make a backup first. The move swaps two areas. Reverting repl
 
 For a multiplayer check, compare both players' maps before and after the move and revert. Try claiming one old column before reverting. The revert should refuse, keep the moved base intact and succeed after the claim is removed. Check again after reconnecting.
 
+## Check a home before using a gate
+
+Run `/coppermine home check ocean` to see which home your next trip would use. Substitute `sky`, `stone` or `wilds` for another world. Checking leaves you in place and keeps your arrival and plot count unchanged. It checks the recorded address only. The landing still needs to be safe when you travel.
+
+The current team's address takes priority. If that team has no home in the selected world, travel can use your own earlier home. If team data is unavailable, wait and check again. After leaving a party you can no longer use its address through the command. If you expected a shared base, check your membership before using a crafted gate or Hub gate. With no accessible address a gate can found a new base.
+
+## When a Wilds move runs out of time
+
+Stay near home until the search finishes. A timeout leaves the base in place. The message can show how many chunks were queued, waiting for terrain or waiting for entities at a deadline. Try again when the server is quieter. If clearings were occupied or changed, the search skipped those sites to protect residents and existing builds. A new search can try another plot.
+
+Operators can find `deadlines` in the server's `Wilds search finished` line. Each entry records the search phase, whether the entire search expired, and whether villagers were still settling. The terrain and entity counts cover held chunks only. A chunk is ready when both conditions hold. For example, 108 wanted, 94 held, 76 with terrain and 30 ready means 14 queued, 18 waiting for terrain and 46 waiting for entities. These counts describe that instant. They do not measure how long each condition lasted. The occupied and changed counts track distinct locations checked for fresh clearings in this search.
+
 ## Base center and arrival
 
 The location recorded when your team founds a base stays at its center. Running `/coppermine home set` changes where you land. It keeps the copy area in place. A preview in any home world preserves your arrival offset. A Wilds move shifts both positions together. Reverting restores the previous center and arrival, including any offset.
