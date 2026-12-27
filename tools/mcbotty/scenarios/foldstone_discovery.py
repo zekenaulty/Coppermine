@@ -11,7 +11,6 @@ import argparse
 import json
 import sys
 import time
-from collections import Counter
 from pathlib import Path
 
 from PIL import Image
@@ -121,8 +120,13 @@ def visit(s, expected, prefix=""):
     require(stock(s) == expected, "carried counts changed")
     barrel = say(s, "stock", "data get block 8 -60 5 Items")
     rows = [t for t in barrel if "block data:" in t]
-    require(len(rows) == 1 and 'count: 23,' in rows[0] and '"minecraft:gravel"' in rows[0], "check gravel")
-    require(rows[0].count("Slot:") == (2 if prefix else 1), "unexpected barrel contents")
+    require(len(rows) == 1, f"missing barrel readback {rows}")
+    stacks = rows[0].split("block data:", 1)[1].split("}, {")
+    require(len(stacks) == (2 if prefix else 1), f"unexpected barrel contents {rows}")
+    require(any('count: 23,' in t and '"minecraft:gravel"' in t for t in stacks), f"check gravel {rows}")
+    if prefix:
+        require(any('count: 8,' in t and '"minecraft:cobblestone"' in t for t in stacks),
+                f"missing deposit after second visit {rows}")
     return {"carried": expected, "barrel": rows}
 
 
@@ -152,13 +156,21 @@ def revisit(s, held):
     close(s)
     expected = held.copy()
     del expected[COBBLE]
-    result = visit(s, expected, "again-")
-    row = result["barrel"][0]
-    require('count: 8,' in row and '"minecraft:cobblestone"' in row, "missing deposit after second visit")
-    return result
+    return visit(s, expected, "again-")
+
+
+def check_sift(held, lines):
+    # A mining pocket can add items even on the first rinse. Preserve that exact roll on both visits.
+    copper = 8 if any("Pocket +4 Copper Nugget" in line for line in lines) else 4
+    require(held[MESH] == 1 and held[GRAIN] == 1 and held[COBBLE] == 8
+            and held[STONE] >= 1 and held[IRON] >= 1 and held[COPPER] == copper,
+            f"first rinse accounting {held}")
+    require(any("search for Foldstone" in t for t in lines), "missing search lead")
+    require(sum("Ada sent you four copper" in t for t in lines) == 1, "missing or repeated payment")
 
 
 def run(s, profile, repeat):
+    require(s.status().get("input_isolation", {}).get("enabled"), "use isolated bridge input")
     s.create_world("396")
     s.act("start", "settle", 30)
     if profile != "normal":
@@ -180,10 +192,7 @@ def run(s, profile, repeat):
     use(s)
     s.frame("02-sift", 12)
     held, lines = stock(s), s.chat_since(mark)
-    require(held == Counter({MESH: 1, GRAIN: 1, STONE: 1, IRON: 1, COBBLE: 8, COPPER: 4}),
-            f"first rinse accounting {held}")
-    require(any("search for Foldstone" in t for t in lines), "missing search lead")
-    require(sum("Ada sent you four copper" in t for t in lines) == 1, "missing or repeated payment")
+    check_sift(held, lines)
     search(s, True)
     setup_barrel(s)
     result = {"profile": profile, "sift": held, "chat": lines, **visit(s, held)}
