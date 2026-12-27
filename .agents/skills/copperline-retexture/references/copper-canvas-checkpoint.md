@@ -111,3 +111,5 @@ Follow [playtest](../../copperline-playtest/SKILL.md) for client evidence. Recor
 - Work safe to continue, smallest blocker, next action and what to compare at the next sync.
 
 Link sanitized provenance on [#584](https://github.com/zekenaulty/Coppermine/issues/584) and guidance gaps on [#583](https://github.com/zekenaulty/Coppermine/issues/583). Keep private paths, credentials, raw logs and blind mappings out of the report.
+
+For a tagged pack or an offline replay, follow the [Copper & Canvas release runbook](../../../../docs/canvas-releases.md). The release definition identifies the exact code and asset inputs.
