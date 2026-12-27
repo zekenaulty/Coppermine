@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "coppermine:block/reactor_header"},
+    "facing=east": {"model": "coppermine:block/reactor_header", "y": 90},
+    "facing=south": {"model": "coppermine:block/reactor_header", "y": 180},
+    "facing=west": {"model": "coppermine:block/reactor_header", "y": 270}
+  }
+}

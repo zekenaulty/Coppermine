@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "coppermine:compact_reactor" }] }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": { "recipe": "coppermine:reactor_fin" }
+    }
+  },
+  "requirements": [["has_material", "has_recipe"]],
+  "rewards": { "recipes": ["coppermine:reactor_fin"] }
+}

@@ -18,20 +18,24 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 
 public final class CompactReactorBlock extends BaseEntityBlock implements ConduitConnectable {
+    /** Cosmetic mirror of fitted sides for the client. Never read by the simulation. */
+    public static final IntegerProperty JACKET = IntegerProperty.create("jacket", 0, 3);
+
     public CompactReactorBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(HORIZONTAL_FACING, Direction.NORTH).setValue(LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(HORIZONTAL_FACING, Direction.NORTH).setValue(LIT, false).setValue(JACKET, 0));
     }
 
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return simpleCodec(CompactReactorBlock::new); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(HORIZONTAL_FACING, LIT);
+        builder.add(HORIZONTAL_FACING, LIT, JACKET);
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return defaultBlockState().setValue(HORIZONTAL_FACING, ctx.getHorizontalDirection().getOpposite());
