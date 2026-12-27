@@ -1,0 +1,15 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
+@@ -56,7 +56,11 @@
+                 return 0;
+             }
+             return switch (port.domain) {
+-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
++                case ITEM -> switch (CombinedTickCosts.selector(node.getBlockPos())) {
++                    case 0 -> LegacyTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
++                    case 1 -> ReferenceTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
++                    default -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
++                };
+                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
+                         Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
+                 case ENERGY -> ConduitTransfer.energy(level, node, side, port);

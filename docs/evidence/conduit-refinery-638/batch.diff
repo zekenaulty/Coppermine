@@ -1,0 +1,57 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
+@@ -55,5 +55,5 @@
+             }
+             return switch (port.domain) {
+-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
++                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch() * trial(level, node, side)), routes);
+                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
+                         Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
+@@ -213,4 +213,21 @@
+     }
+
++    // Disposable one-color fixture only. Inert outside the measured line.
++    static int trial(ServerLevel level, CopperlineConduitEntity node, Direction side) {
++        var pos = node.getBlockPos();
++        if (level.getSeed() != 484239 || !level.getServer().isDedicatedServer() || pos.getY() != 100
++                || side != Direction.WEST || pos.getZ() < 326 || pos.getZ() > 332
++                || (pos.getX() != 807 && pos.getX() != 809)) return 1;
++        var p = new net.minecraft.core.BlockPos(pos.getX() == 807 ? 800 : 801, 101, 320);
++        if (!level.hasChunkAt(p)) return 1;
++        var state = level.getBlockState(p);
++        if (state.is(net.minecraft.world.level.block.Blocks.COAL_BLOCK)) return 2;
++        if (state.is(net.minecraft.world.level.block.Blocks.IRON_BLOCK)) return 3;
++        if (state.is(net.minecraft.world.level.block.Blocks.GOLD_BLOCK)) return 4;
++        if (state.is(net.minecraft.world.level.block.Blocks.EMERALD_BLOCK)) return 5;
++        if (state.is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK)) return 8;
++        return 1;
++    }
++
+     private int allowance() {
+         return switch (domain) {
+@@ -224,4 +241,5 @@
+     void pull(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
+         int base = allowance(), remaining = base;
++        if (domain == ConduitDomain.ITEM) remaining *= trial(level, node, side);
+         int shift = twenties != null && Math.floorMod(time, 20) == 0 ? 8
+                 : tens != null && Math.floorMod(time, 10) == 0 ? 4 : 0;
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -50,4 +50,8 @@
+         int advance = 1;
+         int budget = batch;
++        // Only repeat a paid slot after accepting a complete stack. Each repeat still simulates the source and sink.
++        int repeats = 0;
++        if (batch > 64 && l.getBlockState(new BlockPos(802,101,320)).is(net.minecraft.world.level.block.Blocks.OBSIDIAN))
++            repeats = batch / 64 - 1;
+         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
+             var offered = source.extractItem(slot, budget, true);
+@@ -94,4 +98,8 @@
+                 if (moved > 0 && budget == batch) advance = rank;
+                 budget -= moved;
++                if (moved == 64 && repeats > 0 && budget > 0) {
++                    repeats--;
++                    slot--;
++                }
+                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                 break;

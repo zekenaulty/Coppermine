@@ -124,17 +124,19 @@ Four golems take the four sides, and heat or power often sits below. Items still
 
 ## Station modules
 
-A module adds a capability to a table. Crouch-use it on a Project Table or Advanced Refinery to fit it. Modules stay through packing and through the in-place upgrade from table to refinery, and **Reset** gives them back. The **Toolmaking Module** adds the **Tools** bench, where an Omni-Tool is mended, upgraded and given new functions, and lets an Artisan mend tools there; see [Metallurgy and the Omni-Tool](metallurgy-and-tooling.md). The **Mechanical Crafting Module**, for the refinery only, adds a [crafting grid](#crafting-grid).
+A module adds a capability to a table. Crouch-use it on a Project Table or Advanced Refinery to fit it. Modules stay through packing and through the in-place upgrade from table to refinery, and **Reset** gives them back. The **Toolmaking Module** adds the **Tools** bench, where an Omni-Tool is mended, upgraded and given new functions, and lets an Artisan mend tools there; see [Metallurgy and the Omni-Tool](metallurgy-and-tooling.md). The **Mechanical Crafting Module** adds a [crafting grid](#crafting-grid) to an Advanced Refinery.
 
 ## Crafting grid
 
-The **Mechanical Crafting Module** gives the refinery a crafting grid as large as the Mechanical Crafters fed into it. Craft the module from two brass sheets, two Mechanical Crafters, two crafting tables, a brass casing and an electron tube. It fits an Advanced Refinery only, because crafters need rotation.
+Craft one **Mechanical Crafting Module** with four brass plates (such as Create’s Brass Sheets), one Mechanical Crafter, two crafting tables, one brass casing and one electron tube. The crafter in the recipe becomes part of the module. A full 9×9 grid needs **81 more Mechanical Crafters**, or **82 in total**.
 
-1. Crouch-use the module on the refinery to fit it.
-2. Crouch-use stacks of **Mechanical Crafters** on the refinery to feed them in. The grid is the largest square the crafters fill: 9 make 3×3, 16 make 4×4, 25 make 5×5, up to 81 for 9×9. Each crafter adds the stress of a placed one.
-3. Open the grid from the **Craft** tab of the Plant screen, or the **Grid** button beside the table.
+1. Crouch-use the module on a placed Advanced Refinery. Crouch-use a stack of Mechanical Crafters on it to fit as many as it can take.
+2. With an empty cursor, choose **Craft grid** under **Station**. You can also add crafters here. Pick them up and click **Fit** for one or Shift-click **Fit** for as many as fit.
+3. Check the lit cells. The grid opens the largest square the fitted crafters fill. Nine give 3×3, 16 give 4×4 and 25 give 5×5. At the default server limit, 80 still give 8×8. The 81st opens 9×9. Each fitted crafter adds the stress of a placed one, even before the grid grows.
 
-The grid works Create's own **mechanical crafting** recipes that fit it, such as Crushing Wheels at 5×5, and ordinary crafting-table recipes. JEI's Mechanical Crafting page lists the refinery as a place to make them. Place the items in the grid's lit cells, then press **Craft** for one, or **Craft all** (or shift-click Craft) for as many as the grid holds, up to a stack of the result. The ingredients are paid when crafting starts. The crafters then work at the refinery's speed: one craft takes 256 work per filled cell (at least one crafting-table craft), and each extra craft in a batch adds a quarter of that. Results come out in four output slots. Items left in the grid stay there, as on Create's crafters. **− Crafter** takes one crafter back, once the cells it would remove are empty. **Reset** returns every crafter and the module.
+**Work Belt.** With an [Advanced Refinery fitted to the belt](belt-workshop.md#fit-a-refinery-through-toolmaking), use **Equipment** at a station with a **Toolmaking Module** to add the Mechanical Crafting Module, then the crafters. If a packed refinery still holds a paid [Refinery Hall draw](refinery-hall.md#repair-or-move), place it and finish delivering that order before fitting the refinery to a belt or golem.
+
+The grid works Create's own **mechanical crafting** recipes that fit it, such as Crushing Wheels at 5×5, and ordinary crafting-table recipes. JEI's Mechanical Crafting page lists the refinery as a place to make them. Place the items in the grid's lit cells, then press **Craft** for one, or **Craft all** (or shift-click Craft) for as many as the grid holds, up to a stack of the result. The ingredients are paid when crafting starts. The crafters then work at the refinery's speed: one craft takes 256 work per filled cell (at least one crafting-table craft), and each extra craft in a batch adds a quarter of that. Results come out in four output slots. Items left in the grid stay there, as on Create's crafters. To take one crafter back, clear any cells the grid would lose, empty your cursor and click **Eject**. **Reset** on an empty refinery returns the fitted crafters and the module.
 
 Golems at the refinery use the grid too. An Artisan in Crafting mode, or a Mixer Golem, can be set to a mechanical crafting recipe. A golem that needs such a part as an ingredient also plans it. Golems pay from the drawer, not the grid, and only while the refinery turns. A recipe larger than the grid waits, with a status that says what size it needs.
 
@@ -196,7 +198,7 @@ An order withdraws a complete ingredient batch atomically. An `8 Coal Dust + 1 F
 
 Each new golem has a **2,000 mB, single-fluid basin compartment**, filled/drained with buckets or pipes. Recipes needing different fluid types simultaneously wait rather than consuming a partial order. Fluid results remain in that reservoir for extraction. Native heat requirements still apply. Put a fueled Blaze Burner or Solar Heat Receiver beneath the golem or workshop for heated recipes; the refinery's ordinary fan-kiln heat does not replace Kindled or Seething basin heat.
 
-Three optional Quarry Works quests explain the new machines and add journal entries. **A works beneath one bench** rewards one Packed Barrel Drawer after fabrication, giving the new production line useful storage immediately.
+Three optional Quarry Works quests explain the new machines and add journal entries. **Advanced Refinery to Refinery Hall** rewards one Packed Barrel Drawer after fabrication, giving the new production line useful storage immediately.
 
 ## Golems make their own parts
 

@@ -99,6 +99,12 @@ public final class ProjectTableContent {
                 .versioned("2")
                 .playToServer(StationChannelsMenu.Bind.TYPE,StationChannelsMenu.Bind.CODEC,StationChannelsMenu.Bind::handle)
                 .playToServer(StationChannelsMenu.Configure.TYPE,StationChannelsMenu.Configure.CODEC,StationChannelsMenu.Configure::handle));
+        if (StationUpgradeOrder.enabled()) {
+            bus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) ->
+                event.registrar("1")
+                    .playToServer(StationUpgradeOrder.Request.TYPE,StationUpgradeOrder.Request.CODEC,StationUpgradeOrder.Request::handle)
+                    .playToClient(StationUpgradeOrder.Report.TYPE,StationUpgradeOrder.Report.CODEC,StationUpgradeOrder.Report::handle));
+        }
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);

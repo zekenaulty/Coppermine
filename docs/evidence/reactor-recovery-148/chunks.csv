@@ -1,0 +1,9 @@
+tickets,x,z,level,in_memory,status,full_status,accessible_ready,ticking_ready,entity_ticking_ready
+two,64,64,31,true,minecraft:full,ENTITY_TICKING,done,done,done
+two,65,64,31,true,minecraft:full,ENTITY_TICKING,done,done,done
+two,66,64,32,true,minecraft:full,BLOCK_TICKING,done,done,unloaded
+two,67,64,33,true,minecraft:full,FULL,done,unloaded,unloaded
+one,64,64,31,true,minecraft:full,ENTITY_TICKING,done,done,done
+one,65,64,32,true,minecraft:full,BLOCK_TICKING,done,done,unloaded
+one,66,64,33,true,minecraft:full,FULL,done,unloaded,unloaded
+one,67,64,34,true,minecraft:full,INACCESSIBLE,unloaded,unloaded,unloaded
