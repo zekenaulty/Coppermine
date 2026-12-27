@@ -138,6 +138,8 @@ The #638 recovery tests use ordinary conduits and plain Mill Gear Stages. This i
 
 Existing worlds start with no stages. A full block entity save records them separately from the rules. Replacing or mining a conduit releases the parts once as loose items under normal block drop rules. Changing its appearance, inspecting loot or unloading the chunk does not refund anything. Remote Conduits can travel on Create contraptions and are ineligible for installation. A station that manages a conduit never owns its parts.
 
+The [restart exercise](evidence/conduit-recovery-638/README.md) uses a single-use quote for one plain stage from the hotbar or main inventory. The server checks the same viewer, menu, arm and access again before payment. Replacing the source requires a new installation quote. For a double chest, both halves must be loaded and accessible. A return needs room for the complete part. It needs access to the conduit and the adjacent position even when the machine has gone. A refused return leaves the stage fitted.
+
 ### Filters
 
 Each face has two filters: one on what it inserts and one on what it extracts. The **Insert filter / Extract filter** control switches between them. Each filter has nine sample slots.

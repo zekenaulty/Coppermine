@@ -21,16 +21,19 @@ The first two changed chunks were written at ticks 6,212 and 14,565 after receip
 
 Use an authorized **new** scratch archive, never a played save or an existing installation. Use Java 21, an offline dependency cache for this revision, the normal locked mod cache and a private display. The measured bridge was MineClient Bridge 1.1.8+drag1, SHA-256 `fe8f3b3a0a7a829c2b8c157d8f44b192c27be51660317b68f19770364e34aa6a`. Follow the [McBotty setup](../../../tools/mcbotty/README.md) for input isolation, the operator's already accepted EULA file and launch authorization. The driver checks Linux process ownership by working directory. Use only an idle loopback port set. Concurrent workers need separate roots, displays and port triples, with the matching driver constants changed together.
 
-From the repository containing this evidence, set `BRIDGE` and `EULA` to the authorized files and `CACHE` to the locked mod-cache directory. Use absolute paths. The following Bash commands stage the separate build. They add the [client guard](https://github.com/zekenaulty/Coppermine/commit/852212b99561d9cdd8fb5a426b0a8222acc9ed04) to avoid exposing a replay to that known render failure. This changes the jar digest. Use the same rebuilt jar throughout. Keep the probe out of production sources.
+Use a clean checkout containing this evidence and the [client guard from #694](https://github.com/zekenaulty/Coppermine/pull/694). The guard avoids the known render failure above. Record the checkout revision for the replay. The original digests identify the earlier measurement. A fresh clone can repeat the transaction without either trial branch. Use the same rebuilt jar throughout.
+
+Set `BRIDGE` and `EULA` to the authorized files and `CACHE` to the locked mod-cache directory. Use absolute paths. The following Bash commands stage the separate build. Keep the probe out of production sources.
 
 ```bash
 set -euo pipefail
 export COPPERMINE_OFFLINE=1 MINECLIENT_BRIDGE_ISOLATED_INPUT=true
 D="$PWD/docs/evidence/conduit-recovery-638"
 A=$(mktemp -d)
-git archive 11eae7433eba84ed57e7c87f1b4c1ce567090806 -- . ':!art-and-assets' ':!docs/evidence' | tar -x -C "$A"
+git rev-parse HEAD
 UI=coppermine/src/main/java/dev/zythis/coppermine/client/ConduitScreen.java
-git show "852212b99561d9cdd8fb5a426b0a8222acc9ed04:$UI" > "$A/$UI"
+git grep -q 'Conduit unavailable' HEAD -- "$UI"
+git archive HEAD -- . ':!art-and-assets' ':!docs/evidence' | tar -x -C "$A"
 cd "$A"
 mkdir .local
 cp -a "$CACHE" .local/mod-cache

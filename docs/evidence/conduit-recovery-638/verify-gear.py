@@ -32,6 +32,8 @@ def main(root):
         if phase == "check":
             # A refused repeat dirties no block. Require at least the recovery chunk, and
             # independently prove the world reached this receipt before closing.
+            require(type(disk.get("stopped")) is int and type(disk.get("forced")) is int,
+                    "missing final world time or forced chunk count in check-disk.json")
             require(previous < tick <= disk["stopped"] and previous <= disk["saved"] <= disk["stopped"],
                     "read-only check rolled back")
             require(disk["forced"] == 0, "forced chunks retained")
