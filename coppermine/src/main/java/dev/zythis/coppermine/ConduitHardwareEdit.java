@@ -2,11 +2,13 @@ package dev.zythis.coppermine;
 
 import java.lang.ref.WeakReference;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -153,8 +155,10 @@ final class ConduitHardwareEdit {
             }
             if (!source.current(level)) break;
             usable = switch (key.domain()) {
-                case ITEM -> level.getCapability(Capabilities.ItemHandler.BLOCK, from, port.target) != null;
-                case FLUID -> level.getCapability(Capabilities.FluidHandler.BLOCK, from, port.target) != null;
+                case ITEM -> allowsItemOutput(level, from, port.target)
+                        && level.getCapability(Capabilities.ItemHandler.BLOCK, from, port.target) != null;
+                case FLUID -> !(level.getBlockEntity(from) instanceof GardenPotEntity)
+                        && level.getCapability(Capabilities.FluidHandler.BLOCK, from, port.target) != null;
                 case ENERGY -> {
                     var power = level.getCapability(Capabilities.EnergyStorage.BLOCK, from, port.target);
                     yield power != null && power.canExtract();
@@ -167,6 +171,19 @@ final class ConduitHardwareEdit {
             }
         }
         return new Reading(key, node.hardware().count(key), configured, usable, unknown && !usable);
+    }
+
+    // Some handlers are present for insertion only. Check known roles on the rule's target
+    // face, without looking for stock or simulating extraction. An empty output is still valid.
+    private static boolean allowsItemOutput(ServerLevel level, BlockPos from, Direction target) {
+        var table = ProjectTableEntity.at(level, from);
+        if (table != null) return StationItemTransfer.sends(table.sideMode(target));
+        var machine = level.getBlockEntity(from);
+        if (machine instanceof IntegratedKilnEntity kiln) return kiln.sideMode(target) == MachineItemSides.Mode.OUTPUT;
+        if (machine instanceof AbstractMechanicalGolemEntity) return false;
+        if (level.getBlockState(from).is(Blocks.COMPOSTER)) return target == Direction.DOWN;
+        return target != Direction.UP || !(machine instanceof FuelGeneratorEntity || machine instanceof RollCrusherEntity
+                || machine instanceof HydraulicWashingChamberEntity || machine instanceof DryRefinerEntity);
     }
 
     record Offer(Verdict verdict, Preview preview) {}
