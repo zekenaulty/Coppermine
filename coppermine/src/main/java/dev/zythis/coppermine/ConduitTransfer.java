@@ -84,7 +84,7 @@ final class ConduitTransfer {
                     }
                 }
                 if (accepted <= 0) {
-                    if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0, null);
+                    if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
                     continue;
                 }
                 space = null;
@@ -92,8 +92,8 @@ final class ConduitTransfer {
                 var sample = offered.getItem();
                 var sink = batch > 64 ? l.getBlockEntity(t.pos()) : null;
                 if (routes != null) routes.beforeWrite();
-                int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
-                if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved, sample);
+                int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false), pulse);
+                if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
                 if (moved < 0) break;
                 if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;
@@ -122,11 +122,18 @@ final class ConduitTransfer {
      */
     static int commit(ServerLevel l, BlockPos pos, IItemHandler source, int slot, int count, IItemHandler target,
                       UnaryOperator<ItemStack> giveBack) {
+        return commit(l, pos, source, slot, count, target, giveBack, null);
+    }
+
+    private static int commit(ServerLevel l, BlockPos pos, IItemHandler source, int slot, int count, IItemHandler target,
+                              UnaryOperator<ItemStack> giveBack, ConduitObservation.Pulse pulse) {
         var taken = source.extractItem(slot, count, false);
         if (taken.isEmpty()) return -1;
         int extracted = taken.getCount();
+        var actual = taken.getItem();
         var rest = ItemHandlerHelper.insertItemStacked(target, taken, false);
         int moved = extracted - rest.getCount();
+        if (pulse != null && moved > 0) pulse.delivered(actual, moved);
         if (!rest.isEmpty()) rest = giveBack.apply(rest);
         if (!rest.isEmpty()) Block.popResource(l, pos, rest);
         return moved;

@@ -394,11 +394,12 @@ public final class ConduitScheduleGameTests {
         if (split) line.rule(ITEM, 1).extractFilter.items[0] = new ItemStack(track);
         line.configure();
         var key = new ConduitHardware.Key(IN, ITEM, 0);
-        var watch = ConduitStageOrder.open(level, line.node, key, 20);
-        h.assertTrue(watch != null && watch.read(level) == null, "early sample claimed a result");
+        var actor = ConduitWorldGameTests.actor(h, pos.north(2));
+        var watch = ConduitStageOrder.open(actor, line.node, key, 20);
+        h.assertTrue(watch != null && watch.read(actor) == null, "early sample claimed a result");
         h.runAfterDelay(21, () -> {
             try (watch) {
-                var r = watch.read(level);
+                var r = watch.read(actor);
                 int sent = split || reverse ? 8 : 0;
                 h.assertTrue(r != null && r.ticks() == 20 && r.armDelivered() == 256 && r.full() == 4,
                         "missing busy arm " + r);
@@ -429,15 +430,113 @@ public final class ConduitScheduleGameTests {
         var level = h.getLevel();
         int probes = line.source.itemProbes;
         long revision = line.node.portRevision();
-        var watch = ConduitStageOrder.open(level, line.node, key, 5);
+        var actor = ConduitWorldGameTests.actor(h, line.node.getBlockPos().north(2));
+        var watch = ConduitStageOrder.open(actor, line.node, key, 5);
         h.assertTrue(watch != null && line.source.itemProbes == probes, "inspection polled the source");
         h.runAfterDelay(7, () -> {
             try (watch) {
-                var r = watch.read(level);
+                var r = watch.read(actor);
                 h.assertTrue(r != null && r.item() == null && r.lastTick() == -1 && r.armDelivered() == 0
                         && !r.trySplit(), "unexpected sample " + r + ", revision " + revision + " to " + line.node.portRevision());
                 level.setBlockAndUpdate(line.node.getBlockPos().west(), net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
-                h.assertTrue(watch.read(level) == null, "sample followed a new source");
+                h.assertTrue(watch.read(actor) == null, "sample followed a new source");
+                h.succeed();
+            }
+        });
+    }
+
+    private static ProjectTableEntity products(GameTestHelper h, Line line) {
+        var pos = line.node.getBlockPos().west();
+        var level = h.getLevel();
+        level.setBlockAndUpdate(pos, AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var refinery = (AdvancedRefineryEntity) level.getBlockEntity(pos);
+        refinery.cobbleEnabled = refinery.deepslateEnabled = refinery.refiningEnabled = false;
+        var table = refinery.table();
+        TableExtractionTransportGameTests.configure(h, table, Direction.EAST, ProjectTableEntity.PortMode.PRODUCTS);
+        h.assertTrue(table.depositDrawer(18, new ItemStack(Items.IRON_INGOT, 64), false).isEmpty()
+                && table.depositDrawer(19, new ItemStack(Items.COAL, 8), false).isEmpty(), "drawer setup rejected");
+        line.configure();
+        return table;
+    }
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void localSampleRequiresTheTableKeyTwice(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        var table = products(h, line);
+        var actor = ConduitWorldGameTests.actor(h, line.node.getBlockPos().north(2));
+        var registry = h.getLevel().registryAccess();
+        var tag = table.saveCustomOnly(registry);
+        new net.minecraft.world.LockCode("Order key").addToTag(tag);
+        table.loadCustomOnly(tag, registry);
+        h.runAfterDelay(3, () -> {
+            ConduitMenu.open(actor, line.node, IN);
+            var stage = ((ConduitMenu) actor.containerMenu).stages;
+            h.assertTrue(stage.select(actor, IN.ordinal(), 0, 0) != null && !stage.sample(actor), "sample bypassed lock");
+            actor.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                    ProjectTableGameTests.marked(Items.TRIPWIRE_HOOK, "Order key", 1));
+            h.assertTrue(stage.sample(actor), "key holder could not start a sample");
+            h.runAfterDelay(21, () -> {
+                actor.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                h.assertTrue(stage.report(actor) == null, "drawer revealed after losing key");
+                h.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void oldSampleCannotDescribeLaterStock(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        products(h, line);
+        var actor = ConduitWorldGameTests.actor(h, line.node.getBlockPos().north(2));
+        h.runAfterDelay(3, () -> {
+            var key = new ConduitHardware.Key(IN, ITEM, 0);
+            var watch = ConduitStageOrder.open(actor, line.node, key, 5);
+            h.assertTrue(watch != null, "sample did not start");
+            h.runAfterDelay(6, () -> h.assertTrue(watch.read(actor) != null, "missing current reading"));
+            h.runAfterDelay(12, () -> {
+                try (watch) {
+                    h.assertTrue(watch.read(actor) == null, "expired report remained readable");
+                    h.succeed();
+                }
+            });
+        });
+    }
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void unrelatedColorCannotSuggestSplittingDormantProducts(GameTestHelper h) {
+        var line = line(h, ITEM, 2);
+        line.rule(ITEM, 0).control = ConduitPort.Control.NEVER;
+        products(h, line);
+        var actor = ConduitWorldGameTests.actor(h, line.node.getBlockPos().north(2));
+        h.runAfterDelay(3, () -> {
+            var key = new ConduitHardware.Key(IN, ITEM, 0);
+            var watch = ConduitStageOrder.open(actor, line.node, key, 5);
+            h.assertTrue(watch != null, "missing observation");
+            h.runAfterDelay(6, () -> {
+                try (watch) {
+                    var report = watch.read(actor);
+                    h.assertTrue(report != null && report.item() == null && report.colorDelivered() == 0
+                            && report.armDelivered() > 0 && !report.trySplit(), "unrelated traffic suggested split " + report);
+                    h.succeed();
+                }
+            });
+        });
+    }
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void productReceiptFollowsExecutionAfterChangedOffer(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        supply(line, 1, 8);
+        line.near.onInsertProbe = () -> line.source.items.setStackInSlot(0, new ItemStack(Items.COAL, 8));
+        line.configure();
+        var source = new ConduitObservation.Endpoint(line.node.getBlockPos(), IN, Direction.EAST, 0, 0);
+        var product = new ConduitObservation.Product(Items.COAL, 0, Direction.EAST, 1, 64);
+        var view = ConduitObservation.arm(h.getLevel(), java.util.List.of(source), 10, product);
+        h.runAfterDelay(12, () -> {
+            try (view) {
+                var r = view.read(h.getLevel());
+                h.assertTrue(r.complete() && product.delivered == 8 && received(line, Items.COAL) == 8
+                        && received(line, Items.IRON_INGOT) == 0, "credited the simulation instead of the receipt");
                 h.succeed();
             }
         });

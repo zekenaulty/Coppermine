@@ -50,10 +50,23 @@ final class ConduitObservation {
     /** A local arm counts deliveries to all receivers. Track one item type, never its components. */
     static final class Product {
         final Item item;
+        final int color, rules, batch;
+        final Direction target;
         int delivered;
+        boolean full;
         long last;
 
-        Product(Item item) { this.item = item; }
+        Product(Item item, int color, Direction target, int rules, int batch) {
+            this.item = item;
+            this.color = color;
+            this.target = target;
+            this.rules = rules;
+            this.batch = batch;
+        }
+
+        boolean matches(Endpoint source) {
+            return source.channel() == color && source.target() == target && (rules & 1 << source.rule()) != 0;
+        }
     }
 
     static Window arm(ServerLevel level, List<Endpoint> sources, int ticks, Product product) {
@@ -193,12 +206,17 @@ final class ConduitObservation {
             for (var c : counters) c.deferred++;
         }
 
-        void offer(ConduitRoutes.Receiver receiver, int room, int simulated, int moved, Item item) {
+        void delivered(Item item, int moved) {
             for (var c : counters) {
-                if (moved > 0 && c.product != null && c.product.item == item) {
+                if (c.product != null && c.product.item == item) {
                     c.product.delivered += moved;
                     c.product.last = c.last;
                 }
+            }
+        }
+
+        void offer(ConduitRoutes.Receiver receiver, int room, int simulated, int moved) {
+            for (var c : counters) {
                 if (c.receiver == null || c.receiver.matches(receiver, c.source.channel())) {
                     if (room == 0) c.receiverExcluded++;
                     else {
@@ -218,7 +236,11 @@ final class ConduitObservation {
                 else if (!stock) c.empty++;
                 else if (offered == 0) c.excluded++;
                 else if (!routes) c.noRoute++;
-                if (batch > 0 && moved == batch) c.fullPulses++;
+                if (batch > 0 && moved == batch) {
+                    c.fullPulses++;
+                    if (c.product != null && c.product.matches(c.source) && c.product.batch == batch)
+                        c.product.full = true;
+                }
             }
         }
     }

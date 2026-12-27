@@ -70,14 +70,19 @@ final class ConduitStageSession {
         order = null;
         var key = selected;
         if (key == null || !matches(actor, key) || menu.conduit.portRevision() != selectedRevision) return false;
-        order = ConduitStageOrder.open(actor.serverLevel(), menu.conduit, key, 20);
+        order = ConduitStageOrder.open(actor, menu.conduit, key, 20);
         return order != null;
     }
 
     ConduitStageOrder.Report report(ServerPlayer actor) {
         if (order == null || selected == null || !matches(actor, selected)
                 || menu.conduit.portRevision() != selectedRevision) return null;
-        return order.read(actor.serverLevel());
+        var result = order.read(actor);
+        if (result != null) {
+            order.close();
+            order = null;
+        }
+        return result;
     }
 
     Quote preview(ServerPlayer actor, int face, int tab, int channel, Action action) {
