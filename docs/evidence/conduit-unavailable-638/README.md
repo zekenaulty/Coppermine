@@ -8,14 +8,15 @@ A menu captures its host once. If it was missing, hide the controls and sample p
 
 Use a new disposable archive, Java 21, the matching locked mod cache, a warmed offline Gradle cache and an isolated display. Follow [McBotty](../../../tools/mcbotty/README.md) for the authorized operator EULA file, input isolation and bridge setup. The Linux driver checks listener process directories, disposable markers, private loopback server settings, flat seed 638145 and the sole player. Reserve the whole port set before starting. Keep the QA command out of ordinary builds.
 
-From the checkout that contains this evidence, set `BRIDGE`, `EULA` and `CACHE` to absolute paths for the authorized bridge jar, already accepted EULA file and locked mod-cache directory. Run in Bash.
+From a clean checkout containing this evidence, set `BRIDGE`, `EULA` and `CACHE` to absolute paths for the authorized bridge jar, already accepted EULA file and locked mod-cache directory. Run in Bash. Record the printed revision and compare the screen states below. The original trial commit identifies the measured build. The replay uses the checkout so it also works in a fresh clone after squash.
 
 ```bash
 set -euo pipefail
 export COPPERMINE_OFFLINE=1 MINECLIENT_BRIDGE_ISOLATED_INPUT=true
 D="$PWD/docs/evidence/conduit-unavailable-638"
 A=$(mktemp -d)
-git archive 852212b99561d9cdd8fb5a426b0a8222acc9ed04 -- . ':!art-and-assets' ':!docs/evidence' | tar -x -C "$A"
+git rev-parse HEAD
+git archive HEAD -- . ':!art-and-assets' ':!docs/evidence' | tar -x -C "$A"
 cd "$A"
 mkdir .local
 cp -a "$CACHE" .local/mod-cache

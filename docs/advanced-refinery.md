@@ -14,6 +14,8 @@ controls moves supplies to or from a packed table, refinery, belt or
 storage-bearing golem. It starts on Import, moves only what fits when
 clicked, and leaves the smelting tray and active processing with the plant.
 
+For repeated conduit orders, [seat a cast bedplate on two supports](refinery-hall.md). A Refinery Hall draws 32 at a time from the same drawer. The bench, upgrades and existing jobs stay in place.
+
 ## Fabrication and installation
 
 1. In JEI, find **Twin-source Refinery Works**. Fabricate it at a Project Table from **two empty Cobble Crucibles**, a **Deepslate Crucible Core**, **Gearbox**, **Paired Roll Crusher** and **Quarry Refinery**. Those are the Normal parts. Check the active drawing in JEI for your world. Bring the existing milling and crushing lessons. On Normal, Expert and Extreme, [commission both production lines](quarry-compaction.md#commission-the-twin-source-works) before packing them up.

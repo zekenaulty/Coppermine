@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "verify-live-press-after-tick-step",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-26",
+  "title": "Unfreeze a Create press before judging powered work",
+  "trigger": "McBotty, tick freeze, tick step, boilers, kinetic stress, RPM and a press that will not start",
+  "guidance": "Use frozen snapshots to count water and paid heat. To prove useful work, hold the rig and input fixed, unfreeze, then check the original ingot became exactly one sheet. In Create 6.0.10 the effective kinetic speed is zero while the world is frozen. Stepped ticks can spend supplies and report stored RPM, stress and capacity without advancing the press. Record the actual interval and count thermal steps and conduit pulses between the two game times.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/681#issuecomment-8111552284",
+      "revision": "5893985f"
+    },
+    {
+      "kind": "source_review",
+      "reference": "docs/evidence/native-boiler-681/README.md"
+    }
+  ],
+  "recheck": "Repeat the paired run and inspect KineticBlockEntity.getSpeed after an upgrade to Create or changes to the Minecraft tick manager or McBotty clock controls.",
+  "tags": ["mcbotty", "create", "press", "kinetic", "tick", "freeze", "boiler"]
+}
