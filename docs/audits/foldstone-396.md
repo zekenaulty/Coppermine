@@ -9,17 +9,28 @@
 | Request | Registry intent | External replacements in order | Terminal registry |
 |---|---|---|---|
 | Reserve | Choose permanent cell and serial | Consume blank together with debit receipt | Issued |
-| Bind | Retire item key | Allocate cell, then install entrance | Active |
+| Bind | Retire item key | Confirm native installation, allocate cell, then register entrance | Active |
 | Refund | Retire item key | Credit together with refund receipt | Retired |
 | Edit one guest | Record previous and proposed access | Replace cell revision | Active |
 
-For **each** replacement, including the terminal registry, require durable acknowledgment and re-read all four images. A dirty flag, queued save or successful read of the same cache cannot establish durability. Compare the expected registry and receipts before continuing. Any uncertainty during a write fences the shared store, including readers using another registry object. A failed request can still have committed. Never compensate or spend again based on that return value.
+For **each** replacement, including the terminal registry, require durable acknowledgment and re-read all four images and both independent indexes. A dirty flag, queued save or successful read of the same cache cannot establish durability. Compare the expected registry and receipts before continuing. Any uncertainty during a write fences the shared store, including readers using another registry object. A failed request can still have committed. Never compensate or spend again based on that return value.
 
 Before reopening, drain outstanding I/O, discard volatile images and verify stable storage. Quarantine contradictions for repair. Replay only a validated prefix. Recheck the current revision, independently observed site and installation instance against the presented key on every authorization. Keep even the owner out while an intent is pending. A live adapter must obtain placement evidence independently of copied block data.
 
 [Binding tests](../../coppermine/src/testmod/java/dev/zythis/coppermine/RoomBindingGameTests.java) use [four simulated NBT images](../../coppermine/src/testmod/java/dev/zythis/coppermine/RoomBindingStore.java). Across 13 replacements, inject crashes before and after, lost acknowledgments on either side, dropped writes with false success and incomplete readback. Interrupt recovery too. Check for one spend, no duplicated placement or credit, revocation and zero writes on the second clean replay.
 
-**Remaining storage proof.** Establish atomic replacement, file and directory flushes, and recovery after real process termination with the target save provider. Test delayed and out-of-order player, chunk and registry saves, torn backups, full storage and offline players. Archive the complete evidence before repair. A coherent rollback of all witnesses or an omitted unspent blank on a cold read needs independent evidence. Benchmark whole-book validation and save latency before exposing the prototype limits of 1,024 permanent entries and 32 guests per room.
+## Did the original installation survive?
+
+[The same-site replacement](../evidence/foldstone-placement-396/) matched the original in every measured field except save times. Treat the item stamp and use counter as clues. Neither can identify a continuous installation.
+
+1. Persist the binding intent with a fresh instance ID before the native action. This retires the portable key. Cancellation or uncertainty leaves the request pending with no automatic reissue, refund or allocation.
+2. Require an independent receipt for the successful native action naming owner, consumed serial, site and instance. Verify that the matching stamp occupies exactly one installed carrier and zero portable carriers, including offline inventory. Require a separate observation that the installation at this site still has that lifetime. Copyable block data cannot supply it.
+3. Recheck this [evidence](../../coppermine/src/main/java/dev/zythis/coppermine/FoldRoomPlacement.java) on recovery, after each replacement and before access. Withhold access and writes on a mismatch. The [placement tests](../../coppermine/src/testmod/java/dev/zythis/coppermine/RoomPlacementGameTests.java) interrupt all three writes after the native event. The older binding matrix assumes a successful installation at its intent boundary.
+4. Reconcile the independent issuance roster against unspent blanks and all debit receipts, including retired credits. The in-memory comparison alone forgot a missing offline owner's blank across a restart. Only the original serial and owner repair that omission.
+
+A disposable, standalone Java 21 probe wrote separate NBT files, forced the temporary file, renamed it atomically and forced the directory. The probe exited before acknowledging the cell, then the entrance, then the final registry in three successive JVMs. Each fresh process also withheld the simulated event, restored a stale player copy, substituted a different installation lifetime and omitted an offline blank in separate reads. All four contradictions stopped recovery and access without a write. A fourth JVM recovered with zero writes, one debit, no credit, one cell, one entrance, the offline blank intact and owner-only access. This measured process restart on the probe filesystem with synthetic receipts. The Minecraft processes stopped normally.
+
+**Remaining storage proof.** Establish atomic replacement, file and directory flushes, and recovery after real process termination with the target save provider. Test delayed and out-of-order player, chunk and registry saves, torn backups, full storage and offline players. Archive the complete evidence before repair. The live adapter still needs durable issuance, a complete carrier index and a lifetime source that detects removal even between observations. A coherent rollback of all witnesses needs evidence outside that rollback. Benchmark whole-book validation and save latency before exposing the prototype limits of 1,024 permanent entries and 32 guests per room.
 
 ## Who pays for ticking?
 

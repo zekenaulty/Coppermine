@@ -1,0 +1,32 @@
+difficulty peaceful
+gamerule doMobSpawning false
+gamerule doDaylightCycle false
+time set 6000
+weather clear
+gamemode survival
+clear @s
+curios clear @s
+fill 36 -61 35 44 -55 43 glass hollow
+fill 37 -60 36 43 -60 42 polished_andesite
+fill 39 -60 44 42 -56 46 glass hollow
+fill 40 -59 43 41 -57 45 air
+fill 40 -60 43 41 -60 45 smooth_stone
+fill 38 -60 39 42 -59 41 stone_bricks
+setblock 40 -60 40 coppermine:solar_hearth
+setblock 40 -59 39 create:shaft[axis=z]
+setblock 40 -59 41 air
+setblock 40 -59 40 coppermine:industrial_foundry[facing=south]
+setblock 38 -59 40 coppermine:foundry_support
+setblock 42 -59 40 coppermine:foundry_support
+fill 39 -60 38 42 -60 38 air
+setblock 39 -60 38 water
+setblock 40 -59 38 create:water_wheel[facing=south]
+item replace entity @s hotbar.1 with coppermine:bed_mold 1
+item replace entity @s hotbar.2 with minecraft:iron_block 4
+item replace entity @s hotbar.3 with minecraft:water_bucket 1
+tp @s 40.5 -59 42.5 180 27
+tp @s 37.5 -59 40.5 -90 62
+tp @s 40.5 -59 42.5 180 27
+tp @s 43.5 -59 40.5 90 62
+tp @s 40.5 -59 42.5 180 27
+tp @s 40.5 -59 42.5 180 27

@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** Pure state tests. The four independently durable NBT images are the only state a restart keeps. */
+/** Pure state tests. Restart from four NBT images and the independent issuance and placement indexes. */
 @GameTestHolder("coppermine")
 @PrefixGameTestTemplate(false)
 public final class RoomBindingGameTests {
@@ -29,8 +29,13 @@ public final class RoomBindingGameTests {
         return new FoldRoomRegistry(SAVE, disk);
     }
 
+    private static boolean bind(FoldRoomRegistry registry, UUID owner, Key key, GlobalPos site) {
+        return registry.prepare(owner, key, site).isPresent() && registry.recover();
+    }
+
     private static RoomBindingStore paid() {
         var disk = new RoomBindingStore();
+        disk.simulatePlacement = true;
         disk.seed(OWNER, BLANK);
         if (!open(disk).reserve(OWNER, OP, BLANK)) throw new AssertionError("Could not reserve room");
         return disk.reopen();
@@ -42,7 +47,7 @@ public final class RoomBindingGameTests {
 
     private static RoomBindingStore placed() {
         var disk = paid();
-        if (!open(disk).bind(OWNER, key(disk), HERE)) throw new AssertionError("Could not bind door");
+        if (!bind(open(disk), OWNER, key(disk), HERE)) throw new AssertionError("Could not bind door");
         return disk.reopen();
     }
 
@@ -124,7 +129,8 @@ public final class RoomBindingGameTests {
 
     private static boolean same(RoomBindingStore a, RoomBindingStore b) {
         return Objects.equals(a.registry, b.registry) && Objects.equals(a.payments, b.payments)
-                && Objects.equals(a.cells, b.cells) && Objects.equals(a.entrances, b.entrances);
+                && Objects.equals(a.cells, b.cells) && Objects.equals(a.entrances, b.entrances)
+                && a.issuedBlanks.equals(b.issuedBlanks) && a.installations.equals(b.installations);
     }
 
     @GameTest(template = "test_room", batch = "room_binding")
@@ -132,22 +138,33 @@ public final class RoomBindingGameTests {
         var base = new RoomBindingStore();
         base.seed(OWNER, BLANK);
         var other = UUID.randomUUID();
-        base.seed(OWNER, other);
+        base.seed(GUEST, other);
         faults(h, base, 3, r -> r.reserve(OWNER, OP, BLANK), disk -> {
             var registry = open(disk);
             var issued = key(disk);
             var grant = disk.payments().get(BLANK).grant();
             h.assertTrue(disk.debits() == 1 && disk.credits() == 0 && !disk.available(OWNER, BLANK)
-                    && disk.available(OWNER, other) && grant.operation().equals(OP)
+                    && disk.available(GUEST, other) && grant.operation().equals(OP)
                     && grant.room().equals(issued.room()) && registry.room(issued.room()).orElseThrow().grant().equals(grant)
                     && disk.cells().isEmpty() && disk.entrances().isEmpty(), "Wrong debit or room");
-            h.assertTrue(!registry.reserve(OWNER, OP, BLANK) && !registry.reserve(OWNER, OP, other)
-                    && !registry.reserve(OWNER, UUID.randomUUID(), BLANK) && disk.writes == 0, "Replayed payment");
+            h.assertTrue(!registry.reserve(GUEST, OP, other) && disk.available(GUEST, other) && disk.writes == 0,
+                    "Reused an operation with a fresh blank owned by another player");
+            h.assertTrue(!registry.reserve(OWNER, OP, BLANK) && !registry.reserve(OWNER, UUID.randomUUID(), BLANK)
+                    && !registry.reserve(OWNER, UUID.randomUUID(), other) && disk.writes == 0, "Replayed payment");
         });
         var torn = base.reopen();
         torn.loseOnDebit = other;
         h.assertTrue(!open(torn).reserve(OWNER, OP, BLANK) && torn.writes == 2 && !open(torn).recover()
                 && open(torn).issued(OWNER, OP).isEmpty(), "Published despite a missing unrelated blank");
+
+        var cold = torn.reopen();
+        h.assertTrue(!open(cold).recover() && open(cold).issued(OWNER, OP).isEmpty() && cold.writes == 0,
+                "Cold reopen forgot a missing offline owner's blank");
+        cold.payments.putUUID(other.toString(), OWNER);
+        h.assertTrue(!open(cold).recover() && cold.writes == 0, "Reassigned the missing blank");
+        cold.payments.putUUID(other.toString(), GUEST);
+        h.assertTrue(open(cold).recover() && open(cold).issued(OWNER, OP).isPresent() && cold.writes == 1
+                && cold.debits() == 1 && cold.available(GUEST, other), "Failed recovery after restoring exact evidence");
 
         var paid = paid();
         var token = key(paid);
@@ -156,7 +173,7 @@ public final class RoomBindingGameTests {
             h.assertTrue(disk.debits() == 1 && disk.credits() == 1 && disk.payments().get(BLANK).refunded()
                     && registry.issued(OWNER, OP).isEmpty() && registry.room(token.room()).isEmpty()
                     && disk.cells().isEmpty() && disk.entrances().isEmpty(), "Refund plus result");
-            h.assertTrue(!registry.bind(OWNER, token, HERE) && !registry.refund(OWNER, token)
+            h.assertTrue(!bind(registry, OWNER, token, HERE) && !registry.refund(OWNER, token)
                     && !registry.reserve(OWNER, OP, BLANK) && disk.writes == 0, "Replayed credit");
         });
         h.succeed();
@@ -167,7 +184,7 @@ public final class RoomBindingGameTests {
         var base = paid();
         var token = key(base);
         var grant = base.payments().get(BLANK).grant();
-        faults(h, base, 4, r -> r.bind(OWNER, token, HERE), disk -> {
+        faults(h, base, 4, r -> bind(r, OWNER, token, HERE), disk -> {
             var registry = open(disk);
             var door = disk.entrances().get(HERE);
             h.assertTrue(disk.debits() == 1 && disk.credits() == 0 && disk.cells().size() == 1
@@ -175,7 +192,7 @@ public final class RoomBindingGameTests {
                     && door.binding().room().equals(token.room()) && door.binding().generation() == token.generation() + 1
                     && !door.binding().token().equals(token.token())
                     && registry.permits(HERE, door.instance(), door.binding(), OWNER, 0, true), "Lost binding");
-            h.assertTrue(!registry.bind(OWNER, token, THERE) && !registry.refund(OWNER, token)
+            h.assertTrue(!bind(registry, OWNER, token, THERE) && !registry.refund(OWNER, token)
                     && !registry.permits(THERE, door.instance(), door.binding(), OWNER, 0, true)
                     && !registry.permits(HERE, UUID.randomUUID(), door.binding(), OWNER, 0, true)
                     && !registry.permits(HERE, door.instance(), token, OWNER, 0, true)
@@ -193,17 +210,17 @@ public final class RoomBindingGameTests {
         disk.seed(GUEST, blank);
         var first = open(disk);
         var second = open(disk);
-        h.assertTrue(!second.reserve(OWNER, other, blank) && !second.bind(GUEST, token, HERE)
+        h.assertTrue(!second.reserve(OWNER, other, blank) && !bind(second, GUEST, token, HERE)
                 && !second.refund(GUEST, token) && second.issued(GUEST, OP).isEmpty()
-                && !first.bind(OWNER, new Key(SAVE, token.room(), 1, UUID.randomUUID()), HERE)
-                && !first.bind(OWNER, new Key(UUID.randomUUID(), token.room(), 1, token.token()), HERE)
-                && !first.bind(OWNER, token, GlobalPos.of(Level.OVERWORLD, new BlockPos(0, 4096, 0)))
+                && !bind(first, OWNER, new Key(SAVE, token.room(), 1, UUID.randomUUID()), HERE)
+                && !bind(first, OWNER, new Key(UUID.randomUUID(), token.room(), 1, token.token()), HERE)
+                && !bind(first, OWNER, token, GlobalPos.of(Level.OVERWORLD, new BlockPos(0, 4096, 0)))
                 && disk.writes == 0, "Wrong owner or lossy position accepted");
         h.assertTrue(second.reserve(GUEST, other, blank), "Second payment denied");
         var rival = second.issued(GUEST, other).orElseThrow();
-        h.assertTrue(!rival.room().equals(token.room()) && first.bind(OWNER, token, HERE)
-                && !second.bind(OWNER, token, THERE) && !second.bind(GUEST, rival, HERE)
-                && second.bind(GUEST, rival, THERE), "Duplicate site or key accepted");
+        h.assertTrue(!rival.room().equals(token.room()) && bind(first, OWNER, token, HERE)
+                && !bind(second, OWNER, token, THERE) && !bind(second, GUEST, rival, HERE)
+                && bind(second, GUEST, rival, THERE), "Duplicate site or key accepted");
         var saved = twice(h, disk);
         var here = saved.entrances().get(HERE);
         var there = saved.entrances().get(THERE);
@@ -277,7 +294,7 @@ public final class RoomBindingGameTests {
             h.assertTrue(registry.recover() && same(bound, disk), "Read-only stall mutated a receipt");
 
             var pending = paid.reopen();
-            interrupt(pending, 2, true, () -> open(pending).bind(OWNER, key, HERE));
+            interrupt(pending, 2, true, () -> bind(open(pending), OWNER, key, HERE));
             var restart = pending.reopen();
             restart.missing = source;
             h.assertTrue(open(restart).issued(OWNER, OP).isEmpty() && !open(restart).recover()
@@ -324,8 +341,8 @@ public final class RoomBindingGameTests {
         var original = paid();
         var key = key(original);
         var binding = original.reopen();
-        interrupt(binding, 1, true, () -> open(binding).bind(OWNER, key, HERE));
-        h.assertTrue(!open(binding).refund(OWNER, key) && !open(binding).bind(OWNER, key, THERE)
+        interrupt(binding, 1, true, () -> bind(open(binding), OWNER, key, HERE));
+        h.assertTrue(!open(binding).refund(OWNER, key) && !bind(open(binding), OWNER, key, THERE)
                 && binding.writes == 1, "A competing request displaced an unfinished bind");
         var active = twice(h, binding);
         var cancelled = original.reopen();
@@ -349,7 +366,7 @@ public final class RoomBindingGameTests {
         cancelled.seed(OWNER, next);
         h.assertTrue(open(cancelled).reserve(OWNER, op, next), "A refund blocked a new payment");
         var nextKey = open(cancelled).issued(OWNER, op).orElseThrow();
-        h.assertTrue(open(cancelled).bind(OWNER, nextKey, HERE) && !open(cancelled).bind(OWNER, key, THERE)
+        h.assertTrue(bind(open(cancelled), OWNER, nextKey, HERE) && !bind(open(cancelled), OWNER, key, THERE)
                 && !nextKey.room().equals(key.room()) && cancelled.debits() == 2 && cancelled.credits() == 1
                 && cancelled.cells().size() == 1 && cancelled.cells().containsKey(1), "Reused a retired cell or key");
         h.succeed();
