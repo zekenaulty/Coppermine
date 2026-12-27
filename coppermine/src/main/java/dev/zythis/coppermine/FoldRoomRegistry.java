@@ -25,7 +25,11 @@ final class FoldRoomRegistry {
 
     static final class Malformed extends RuntimeException {}
 
-    record Grant(UUID save, UUID operation, UUID blank, UUID owner, UUID room, int cell, UUID token) {}
+    record Grant(UUID save, UUID operation, UUID blank, UUID owner, UUID room, int cell, UUID token) {
+        Key issued() {
+            return new Key(save, room, 1, token);
+        }
+    }
     record Debit(Grant grant, boolean refunded) {}
     record Key(UUID save, UUID room, int generation, UUID token) {}
     record Entrance(GlobalPos site, UUID instance, Key binding) {}
@@ -45,7 +49,7 @@ final class FoldRoomRegistry {
         }
 
         Key key() {
-            return new Key(grant.save(), grant.room(), 1, grant.token());
+            return grant.issued();
         }
 
         Room with(Phase next) {
@@ -62,13 +66,35 @@ final class FoldRoomRegistry {
     // A present snapshot with no registry means a confirmed virgin save. An unavailable index,
     // even an apparently empty one, must withhold the entire snapshot.
     record Snapshot(Optional<CompoundTag> registry, Map<UUID, UUID> blanks, Map<UUID, Debit> payments,
-                    Map<Integer, Cell> cells, Map<GlobalPos, Entrance> entrances) {
+                    Map<Integer, Cell> cells, Map<GlobalPos, Entrance> entrances,
+                    Map<UUID, UUID> issuedBlanks, Map<UUID, FoldRoomPlacement> installations) {
         Snapshot {
             registry = registry.map(CompoundTag::copy);
             blanks = Map.copyOf(blanks);
             payments = Map.copyOf(payments);
             cells = Map.copyOf(cells);
             entrances = Map.copyOf(entrances);
+            issuedBlanks = Map.copyOf(issuedBlanks);
+            installations = Map.copyOf(installations);
+        }
+
+        // Reconcile even unspent blanks after losing the in-memory before-image. The issuance
+        // roster is independent of the payment book and includes credited, retired serials.
+        boolean accounted() {
+            if (issuedBlanks.size() != blanks.size() + payments.size()) return false;
+            for (var entry : blanks.entrySet()) {
+                if (!entry.getValue().equals(issuedBlanks.get(entry.getKey()))) return false;
+            }
+            for (var entry : payments.entrySet()) {
+                if (blanks.containsKey(entry.getKey())
+                        || !entry.getValue().grant.owner.equals(issuedBlanks.get(entry.getKey()))) return false;
+            }
+            return true;
+        }
+
+        boolean witnessed(Grant grant, Entrance door) {
+            var installation = installations.get(door.instance);
+            return installation != null && installation.confirms(grant, door);
         }
 
         boolean available(UUID owner, UUID blank) {
@@ -78,6 +104,7 @@ final class FoldRoomRegistry {
         // Validation accounts for every paid blank. A debit may remove only that serial
         // from the unspent set. Other writes must leave even unrelated owners' blanks intact.
         boolean preservesBlanks(Snapshot before) {
+            if (!issuedBlanks.equals(before.issuedBlanks)) return false;
             if (payments.size() == before.payments.size()) return blanks.equals(before.blanks);
             var remaining = new HashMap<>(before.blanks);
             remaining.keySet().removeAll(payments.keySet());
@@ -92,7 +119,9 @@ final class FoldRoomRegistry {
 
     /**
      * One serialized writer and one Store per open save. Read all four durable images together,
-     * including offline receipts. Each write replaces ONE image atomically. Payment includes the
+     * including offline receipts. Attach independent blank issuance and installation indexes.
+     * Never derive these from the payments, registry or copied block metadata. Withhold the read
+     * when evidence is missing or stale. Each write replaces ONE image atomically. Payment includes the
      * debit or credit and its receipt. DURABLE means stable across restart, never just queued or
      * marked dirty. After uncertainty, drain outstanding writes and reopen from stable storage.
      */
@@ -146,18 +175,21 @@ final class FoldRoomRegistry {
                 && r.grant.operation.equals(operation)).map(Room::key).findFirst();
     }
 
-    /** A durable BINDING intent retires the item token before creating either external record. */
-    boolean bind(UUID owner, Key key, GlobalPos site) {
+    /**
+     * Retire the item key before native placement. Record the actual successful installation under
+     * this intent's instance independently of the carrier. Only recover() can finish the binding.
+     */
+    Optional<Entrance> prepare(UUID owner, Key key, GlobalPos site) {
         var view = ready();
-        if (view == null) return false;
+        if (view == null) return Optional.empty();
         var rooms = view.rooms;
         var room = issuedRoom(rooms, owner, key);
         if (room == null || view.snapshot.entrances.containsKey(site)
-                || !BlockPos.of(site.pos().asLong()).equals(site.pos())) return false;
+                || !BlockPos.of(site.pos().asLong()).equals(site.pos())) return Optional.empty();
         var placed = new Key(save, key.room, key.generation + 1, UUID.randomUUID());
         var entrance = new Entrance(site, UUID.randomUUID(), placed);
         rooms.set(room.grant.cell, new Room(room.grant, Phase.BINDING, 0, Map.of(), Optional.of(entrance), Optional.empty()));
-        return commit(view);
+        return publish(view) == null ? Optional.empty() : Optional.of(entrance);
     }
 
     boolean refund(UUID owner, Key key) {
@@ -252,6 +284,9 @@ final class FoldRoomRegistry {
                 }
                 case BINDING -> {
                     var door = room.entrance.orElseThrow();
+                    // A cancelled event, unloaded chunk or lagging player save cannot authorize
+                    // reconstruction. Keep the durable intent and all stock intact for reconciliation.
+                    if (!view.snapshot.witnessed(grant, door)) return false;
                     if (!view.snapshot.cells.containsKey(grant.cell)) {
                         view = write(view, () -> store.allocate(room.cell()),
                                 s -> room.cell().equals(s.cells.get(grant.cell)) && !s.entrances.containsKey(door.site));
@@ -300,12 +335,13 @@ final class FoldRoomRegistry {
     }
 
     private View validate(Snapshot snapshot) {
+        if (!snapshot.accounted()) return null;
         var rooms = FoldRoomData.read(save, snapshot.registry.orElse(null));
         if (rooms == null) return null;
         var payments = snapshot.payments;
         var cells = snapshot.cells;
         var entrances = snapshot.entrances;
-        int paid = 0, allocated = 0, placed = 0, pending = 0;
+        int paid = 0, allocated = 0, placed = 0, pending = 0, witnessed = 0;
         var ids = new HashSet<UUID>();
         var operations = new HashSet<UUID>();
         var blanks = new HashSet<UUID>();
@@ -347,6 +383,12 @@ final class FoldRoomRegistry {
                     || !sites.add(door.site) || !instances.add(door.instance)) return null;
             var cell = cells.get(g.cell);
             var placedDoor = entrances.get(door.site);
+            // A prepared intent may still be waiting for the native event. An allocated cell
+            // must retain the original, independently observed installation on every readback.
+            if (snapshot.installations.containsKey(door.instance)) {
+                if (!snapshot.witnessed(g, door)) return null;
+                witnessed++;
+            } else if (cell != null) return null;
             if (cell == null) {
                 if (!binding || placedDoor != null) return null;
                 continue;
@@ -361,6 +403,7 @@ final class FoldRoomRegistry {
             placed++;
         }
         return paid == payments.size() && allocated == cells.size() && placed == entrances.size()
+                && witnessed == snapshot.installations.size()
                 ? new View(rooms, snapshot) : null;
     }
 }

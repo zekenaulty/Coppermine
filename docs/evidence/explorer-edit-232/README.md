@@ -2,6 +2,8 @@
 
 [Network Explorer #232](https://github.com/zekenaulty/Coppermine/issues/232) · [Player guide](../../factory/network-explorer.md) · [Scenario](../../../tools/mcbotty/scenarios/explorer_edit.py)
 
+The saved runs below predate shared extraction scheduling. The current scenario checks that fixed-order extraction leaves the receiver cursor unchanged, including when no cursor is stored. Round robin stays off throughout this fixture.
+
 ## Reproduce the connection
 
 Use a disposable, loopback-only dedicated server, flat Overworld, seed `232`, with English McBotty clients at 960 × 720 and GUI scales 2 and 3. Put both players in Survival near (40, −59, 43) before placement. Use the server console or RCON for the long command. Start with air above a solid platform at y = −60. Set the view and simulation distances to 2 on the server for the edge check.
