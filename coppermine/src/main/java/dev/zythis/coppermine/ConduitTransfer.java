@@ -16,7 +16,8 @@ import java.util.function.UnaryOperator;
 
 /**
  * What an extracting conduit face does when its turn comes. Nothing is buffered in the conduit: a move only
- * happens once a receiver has said it will take it, and anything a receiver hands back returns to the source.
+ * happens once a receiver has said it will take it. Finite Coppermine outlets settle their own
+ * offers. Ordinary fluid handlers rely on the source accepting any remainder back.
  */
 final class ConduitTransfer {
     private ConduitTransfer() {}
@@ -26,29 +27,30 @@ final class ConduitTransfer {
     }
 
     // Receiver order is fixed for a pull. Advancing per slot or tank can skip the same receiver forever.
-    private static void delivered(ServerLevel level, CopperlineConduitEntity be, Direction side, ConduitPort port, int interval) {
-        port.cursor++;
+    private static void delivered(ServerLevel level, CopperlineConduitEntity be, Direction side, ConduitPort port,
+                                  int interval, int advance) {
+        if (port.roundRobin) port.cursor += advance;
         be.setChanged();
         be.extracted(level, side, interval);
     }
 
     /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
-        items(l, be, side, port, null);
+        items(l, be, side, port, null, port.itemBatch());
     }
 
-    static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
-                      ConduitObservation.Pulse pulse) {
+    static int items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
+                     ConduitObservation.Pulse pulse, int batch) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, port.target);
         if (source == null) {
-            if (pulse != null) pulse.finish(port.itemBatch(), 0, false, false);
-            return;
+            if (pulse != null) pulse.finish(batch, 0, false, false);
+            return 0;
         }
         // Poll once, and share one receiver order across all eligible offers in this pull.
         List<ConduitItemRouting.Target> ordered = null;
-        int batch = port.itemBatch();
+        int advance = 1;
         int budget = batch;
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
             var offered = source.extractItem(slot, budget, true);
@@ -63,7 +65,11 @@ final class ConduitTransfer {
                 if (targets.isEmpty()) break;
                 ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
             }
+            // If a filtered receiver declines, resume after the first actual recipient in its tier.
+            int rank = 0, prior = 0;
             for (var t : ordered) {
+                rank = t.priority() == prior ? rank + 1 : 1;
+                prior = t.priority();
                 int room = t.room(offered);
                 int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
                 if (accepted <= 0) {
@@ -74,13 +80,15 @@ final class ConduitTransfer {
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
                 if (moved < 0) break;
+                if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
                 break;
             }
         }
         if (pulse != null) pulse.finish(batch, batch - budget, true, ordered != null);
-        if (budget < batch) delivered(l, be, side, port, port.itemInterval());
+        if (budget < batch) delivered(l, be, side, port, port.itemInterval(), advance);
+        return batch - budget;
     }
 
     /**
@@ -111,13 +119,17 @@ final class ConduitTransfer {
 
     /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
     static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+        fluids(l, be, side, port, port.rate() * ConduitPort.FLUID_INTERVAL);
+    }
+
+    static int fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port, int batch) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, port.target);
-        if (source == null) return;
+        if (source == null) return 0;
         // A nonempty tank may refuse extraction. Wait for a simulated drain before walking.
         List<FluidTarget> ordered = null;
-        int batch = port.rate() * ConduitPort.FLUID_INTERVAL;
+        int advance = 1;
         int budget = batch;
         // Emptying a pooled entry shifts later types down, even if a new fill slot hides the change.
         // Keep each original type once. All reserve checks and typed drains still use the live port.
@@ -135,18 +147,29 @@ final class ConduitTransfer {
                     var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
                     if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
                 }
-                if (targets.isEmpty()) return;
+                if (targets.isEmpty()) return 0;
                 ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
             }
+            int rank = 0, prior = 0;
             for (var t : ordered) {
+                rank = t.priority() == prior ? rank + 1 : 1;
+                prior = t.priority();
                 int room = t.filter().room(t.handler(), offered);
                 if (room <= 0) continue;
                 int fits = t.handler().fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
                 if (fits <= 0) continue;
-                var drained = source.drain(offered.copyWithAmount(fits), IFluidHandler.FluidAction.EXECUTE);
-                if (drained.isEmpty()) break;
-                int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
-                if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                var request = offered.copyWithAmount(Math.min(room, fits));
+                int filled;
+                if (source instanceof ConduitFluidOutlet outlet) {
+                    filled = outlet.deliverTo(request, t.handler());
+                } else {
+                    var drained = source.drain(request, IFluidHandler.FluidAction.EXECUTE);
+                    if (drained.isEmpty()) break;
+                    filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
+                    if (filled < drained.getAmount())
+                        source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                }
+                if (filled > 0 && budget == batch) advance = rank;
                 budget -= filled;
                 if (filled > 0) {
                     var path = t.route().blocks();
@@ -155,26 +178,28 @@ final class ConduitTransfer {
                         if (!l.hasChunkAt(at) || !(l.getBlockEntity(at) instanceof CopperlineConduitEntity c)) continue;
                         var in = i == 0 ? side : step(at, path.get(i - 1));
                         var out = i + 1 == path.size() ? t.route().exit() : step(at, path.get(i + 1));
-                        c.fluidMoved(drained.getFluid(), filled, in, out);
+                        c.fluidMoved(offered.getFluid(), filled, in, out);
                     }
                 }
                 break;
             }
         }
-        if (budget < batch) delivered(l, be, side, port, ConduitPort.FLUID_INTERVAL);
+        if (budget < batch) delivered(l, be, side, port, ConduitPort.FLUID_INTERVAL, advance);
+        return batch - budget;
     }
 
     /**
      * Draws FE from the block beside the face into the network. Energy from a Copperline battery serves only
      * machines, as a battery's own push does; energy from anything else may also fill batteries.
      */
-    static void energy(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+    static int energy(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
         var sourcePos = be.getBlockPos().relative(side);
         var cap = l.getCapability(Capabilities.EnergyStorage.BLOCK, sourcePos, port.target);
-        if (cap == null || !cap.canExtract()) return;
+        if (cap == null || !cap.canExtract()) return 0;
         int available = cap.extractEnergy(port.rate() * FeNetwork.STEP, true);
-        if (available <= 0) return;
+        if (available <= 0) return 0;
         int given = FeNetwork.push(l, be.getBlockPos(), available, cap instanceof FeNetwork.Storage, sourcePos);
         if (given > 0 && cap.extractEnergy(given, false) > 0) be.extracted(l, side, FeNetwork.STEP);
+        return given;
     }
 }

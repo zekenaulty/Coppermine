@@ -432,11 +432,12 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
     }
 
     private void updateWork() {
+        if (level != null && level.isClientSide) return;
         int w = 0;
         for (var d : Direction.values()) {
-            for (var p : routes(ConduitDomain.ITEM, d)) if (p.extract) w |= 1;
-            for (var p : routes(ConduitDomain.FLUID, d)) if (p.extract) w |= 2;
-            for (var p : routes(ConduitDomain.ENERGY, d)) if (p.extract) w |= 4;
+            if (ConduitSchedule.configure(routes(ConduitDomain.ITEM, d))) w |= 1;
+            if (ConduitSchedule.configure(routes(ConduitDomain.FLUID, d))) w |= 2;
+            if (ConduitSchedule.configure(routes(ConduitDomain.ENERGY, d))) w |= 4;
             for (var p : routes(ConduitDomain.REDSTONE, d)) if (p.active()) w |= 8;
         }
         work = w;
@@ -456,19 +457,22 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
         if ((be.work & 7) == 0) return;
         long t = level.getGameTime() + pos.asLong();
+        // The item intervals are 5, 10 and 20 ticks. Fluid and FE have their own steps.
+        boolean items = (be.work & 1) != 0 && Math.floorMod(t, 5) == 0;
+        boolean fluids = (be.work & 2) != 0 && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0;
+        boolean energy = (be.work & 4) != 0 && Math.floorMod(t, FeNetwork.STEP) == 0;
+        if (!items && !fluids && !energy) return;
         for (var side : Direction.values()) {
             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
-            if (!be.fitted(side)) for (var item : be.routes(ConduitDomain.ITEM, side))
-                if (item.extract && Math.floorMod(t, item.itemInterval()) == 0) {
-                    boolean enabled = be.allows(sl, item);
-                    var pulse = ConduitObservation.begin(sl, pos, side, item, enabled);
-                    if (enabled) ConduitTransfer.items(sl, be, side, item, pulse);
-                }
-            for (var fluid : be.routes(ConduitDomain.FLUID, side))
-                if (fluid.extract && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0 && be.allows(sl, fluid)) ConduitTransfer.fluids(sl, be, side, fluid);
-            for (var energy : be.routes(ConduitDomain.ENERGY, side))
-                if (energy.extract && Math.floorMod(t, FeNetwork.STEP) == 0 && be.allows(sl, energy)) ConduitTransfer.energy(sl, be, side, energy);
+            if (items && !be.fitted(side)) be.pull(sl, side, ConduitDomain.ITEM, t);
+            if (fluids) be.pull(sl, side, ConduitDomain.FLUID, t);
+            if (energy) be.pull(sl, side, ConduitDomain.ENERGY, t);
         }
+    }
+
+    private void pull(ServerLevel level, Direction side, ConduitDomain domain, long time) {
+        var schedule = port(domain, side).schedule;
+        if (schedule != null) schedule.pull(level, this, side, time);
     }
 
     /** Whether a face's redstone control lets it extract now. */
@@ -715,7 +719,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 var p = port(domain, d);
                 if (p.cursor == 0 && p.isDefault(registries)) continue;
                 var t = p.save(registries);
-                if (p.cursor != 0) t.putInt("Cursor", p.cursor);
+                p.writeTurns(t);
                 faces.put(d.getName(), t);
             }
             if (!faces.isEmpty()) all.put(domain.getSerializedName(), faces);
@@ -737,7 +741,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 t.putString("Arm", arm.getName());
                 t.putString("Target", p.target.getName());
                 t.putInt("Rule", p.rule);
-                t.putInt("Cursor", p.cursor);
+                p.writeTurns(t);
                 rules.add(t);
             }
         }
@@ -795,7 +799,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 var p = port(domain, d);
                 var t = faces.getCompound(d.getName());
                 p.load(t, registries);
-                p.cursor = t.getInt("Cursor");
+                p.readTurns(t);
             }
         }
         for (var faces : ports.values()) for (var entries : faces) entries.subList(1, entries.size()).clear();
@@ -809,7 +813,7 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
                 if (n != 0 && domain != ConduitDomain.ITEM && domain != ConduitDomain.FLUID) continue;
                 var p = rule(domain, arm, target, n);
                 p.load(t, registries);
-                p.cursor = t.getInt("Cursor");
+                p.readTurns(t);
             }
         }
         if (!tag.contains("Ports")) {

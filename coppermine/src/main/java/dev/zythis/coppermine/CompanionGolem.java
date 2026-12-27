@@ -572,7 +572,8 @@ public final class CompanionGolem extends MobileGolem {
             if(count>0){
                 Copperline.say(user,"Fitted "+stack.getHoverName().getString()+".");
                 stack.consume(count,user);
-            }else Copperline.say(user,"Cannot fit this part. Check the companion's sockets, upgrades, or existing workshop.");
+            }else Copperline.say(user,RefineryHallJob.packed(stack) ? RefineryHallJob.PLACE_FIRST
+                    : "Cannot fit this part. Check the companion's sockets, upgrades, or existing workshop.");
         } else if(OmniTool.repairValue(workshop.tool(),stack)>0){
             if(workshop.mend(stack))stack.consume(1,user);
             else Copperline.say(user,"The fitted Omni-Tool is fully repaired.");

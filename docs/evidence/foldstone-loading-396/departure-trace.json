@@ -1,0 +1,59 @@
+{
+  "sites": {
+    "A": {
+      "lastHeld": 2861,
+      "removed": 2862,
+      "lastWork": 2859,
+      "stoppedTicking": 2862,
+      "vanished": 2862,
+      "unload": 2884,
+      "unloadTime": 2885,
+      "in": 227,
+      "out": 93,
+      "reloaded": false,
+      "accountingGap": false
+    },
+    "B": {
+      "lastHeld": 2911,
+      "removed": 2912,
+      "lastWork": 2916,
+      "stoppedTicking": 2919,
+      "vanished": 2923,
+      "unload": 3397,
+      "unloadTime": 3398,
+      "in": 242,
+      "out": 78,
+      "reloaded": false,
+      "accountingGap": false
+    },
+    "eastA": {
+      "lastHeld": -1,
+      "removed": -1,
+      "lastWork": -1,
+      "stoppedTicking": 2862,
+      "vanished": 2862,
+      "unload": 2887,
+      "unloadTime": 2888,
+      "in": 291,
+      "out": 29,
+      "reloaded": false,
+      "accountingGap": false
+    },
+    "eastB": {
+      "lastHeld": -1,
+      "removed": -1,
+      "lastWork": 2918,
+      "stoppedTicking": 2919,
+      "vanished": 2923,
+      "unload": 3411,
+      "unloadTime": 3412,
+      "in": 256,
+      "out": 64,
+      "reloaded": false,
+      "accountingGap": false
+    }
+  },
+  "pickup": "occupied",
+  "requested": 2866,
+  "carried": -1
+}

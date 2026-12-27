@@ -46,7 +46,7 @@ public final class FoundrySupportBlock extends Block implements EntityBlock {
                 && level.getBlockEntity(pos) instanceof FoundrySupportEntity end) {
             if (held.is(FoundryContent.BEDPLATE.get())) {
                 sp.displayClientMessage(Component.literal(end.install(sp, hand)
-                        ? "Bedplate seated · Use an empty hand to lift it."
+                        ? "Bedplate seated · Empty hand on right for the Hall, left to lift the plate."
                         : "Fit the left support · Advanced Refinery 2 blocks right, second support 4 blocks right."), true);
             } else {
                 var e = FoundryStructure.controller(server, pos);
@@ -64,14 +64,16 @@ public final class FoundrySupportBlock extends Block implements EntityBlock {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer sp) || !sp.canInteractWithBlock(pos, 0)
                 || !IntegrationContent.mayModify(sp, pos, InteractionHand.MAIN_HAND)
+                || !Copperline.canUse(sp, pos, InteractionHand.MAIN_HAND)
                 || !(level.getBlockEntity(pos) instanceof FoundrySupportEntity end)) return InteractionResult.FAIL;
         if (end.hasBedplate()) {
             sp.setItemInHand(InteractionHand.MAIN_HAND, end.detach());
             level.setBlock(pos, state.setValue(FITTED, false), Block.UPDATE_ALL);
         } else {
             var e = FoundryStructure.controller(sp.serverLevel(), pos);
+            if (e == null && RefineryHallMenu.open(sp, end)) return InteractionResult.CONSUME;
             if (e == null || !e.service(sp, InteractionHand.MAIN_HAND, pos))
-                sp.displayClientMessage(Component.literal("Left end · load iron and water. Right end · take a cooled bedplate."), true);
+                sp.displayClientMessage(Component.literal("Foundry · load left, collect right. Hall · fit a bedplate left, open right."), true);
         }
         return InteractionResult.CONSUME;
     }

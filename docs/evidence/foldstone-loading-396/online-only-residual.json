@@ -1,0 +1,17 @@
+{
+  "transfers": [
+    {
+      "tick": 2926,
+      "mode": "run",
+      "site": "eastB",
+      "before": 70,
+      "after": 71,
+      "preTick": true,
+      "postTick": true,
+      "parentTicket": false,
+      "childTicket": false,
+      "playerInB": false
+    }
+  ],
+  "overflow": 0
+}
