@@ -156,8 +156,20 @@ public final class StationExplorerSupplyGameTests {
                     var request = new Request(rig.menu.containerId, 10, rig.menu.front(), Direction.EAST, page.cursor(), -1, focus);
                     Request.CODEC.encode(buf, request);
                     Report.CODEC.encode(buf, report);
+                    var cancel = new StationExplorerSupply.Cancel(rig.menu.containerId, page.cursor(), focus);
+                    StationExplorerSupply.Cancel.CODEC.encode(buf, cancel);
                     h.assertTrue(buf.readableBytes() < 512 && Request.CODEC.decode(buf).equals(request)
-                            && Report.CODEC.decode(buf).equals(report) && !buf.isReadable(), "supply wire mismatch");
+                            && Report.CODEC.decode(buf).equals(report)
+                            && StationExplorerSupply.Cancel.CODEC.decode(buf).equals(cancel) && !buf.isReadable(),
+                            "supply wire mismatch");
+                    var next = rig.focus(page);
+                    var current = rig.watch(page, next);
+                    var edits = rig.menu.explorer.edits;
+                    edits.cancelSupply(cancel);
+                    edits.cancelSupply(new StationExplorerSupply.Cancel(rig.menu.containerId, page.cursor() + 1, next));
+                    h.assertTrue(edits.report() == current, "a delayed close cancelled a new reading");
+                    edits.cancelSupply(new StationExplorerSupply.Cancel(rig.menu.containerId, page.cursor(), next));
+                    h.assertTrue(edits.report() == null, "closing Supply kept an active reading");
                 } finally { buf.release(); }
                 rig.menu.explorer.edits.invalidate();
                 h.succeed();
@@ -223,10 +235,12 @@ public final class StationExplorerSupplyGameTests {
         // Same coordinates, same model, same hidden path. Only the off-page inventory was replaced.
         level.setBlockEntity(new BarrelBlockEntity(source, level.getBlockState(source)));
         var replaced = edits.open(run.bench.p, menu, request, pos -> true);
-        h.assertTrue(replaced.cursor() == page.cursor() && edits.report() != null && edits.report().sources().isEmpty(),
+        h.assertTrue(replaced.cursor() == page.cursor() && edits.report() != null
+                && edits.report().status() == Status.CHANGED && edits.report().sources().isEmpty(),
                 "same attempt silently restarted on a different off-page inventory");
         edits.open(run.bench.p, menu, request, pos -> true);
-        h.assertTrue(edits.report().sources().isEmpty(), "retry revived a retired reading");
+        h.assertTrue(edits.report().status() == Status.CHANGED && edits.report().sources().isEmpty(),
+                "retry revived a retired reading");
         var again = new Focus(focus.node(), focus.rule(), 2);
         var restart = new Request(menu.containerId, ++run.serial, menu.front(), Direction.UP, page.cursor(), -1, again);
         edits.open(run.bench.p, menu, restart, pos -> true);

@@ -6,6 +6,7 @@ import dev.zythis.coppermine.ConduitPort;
 import dev.zythis.coppermine.ProjectTableMenu;
 import dev.zythis.coppermine.StationExplorer.*;
 import dev.zythis.coppermine.StationExplorerEdit.Apply;
+import dev.zythis.coppermine.StationExplorerSupply.Cancel;
 import dev.zythis.coppermine.StationExplorerCamera;
 import dev.zythis.coppermine.StationExplorerCamera.Hit;
 import java.util.List;
@@ -74,11 +75,7 @@ final class StationExplorerScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
     @Override public void onClose() {
-        if (watch != null && minecraft.player != null && minecraft.player.containerMenu == menu && cursor != 0) {
-            // Best effort. Closing the layer stops polling and the server also bounds abandoned watches.
-            stopWatching();
-            PacketDistributor.sendToServer(menu.explorer.request(menu, branch, cursor, -1, null));
-        }
+        stopWatching();
         minecraft.popGuiLayer();
     }
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float partial) {}
@@ -290,6 +287,7 @@ final class StationExplorerScreen extends Screen {
         var entry = link.rules.get(Math.floorMod(rule, link.rules.size()));
         if (!acceptsItems(entry)) return;
         int n = scene.nodes().indexOf(link.conduit), r = link.conduit.rules().indexOf(entry);
+        stopWatching();
         watch = new StationExplorerSupplyPanel(menu.explorer.focus(n, r), ticks);
         // Retire a pending poll so it cannot retry the previous focus.
         pending = null;
@@ -299,6 +297,8 @@ final class StationExplorerScreen extends Screen {
 
     private void stopWatching() {
         if (watch == null) return;
+        if (minecraft.player != null && minecraft.player.containerMenu == menu && cursor != 0)
+            PacketDistributor.sendToServer(new Cancel(menu.containerId, cursor, watch.focus));
         watch = null;
         pending = null;
     }

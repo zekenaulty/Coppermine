@@ -58,7 +58,26 @@ public final class StationExplorerSupply {
         }
     }
 
-    public enum Status { AVAILABLE, BUSY, INACTIVE }
+    /** Closing a specific reading needs no scan. A delayed close must never cancel Again. */
+    public record Cancel(int menuId, long cursor, Focus focus) implements CustomPacketPayload {
+        static final Type<Cancel> TYPE = new Type<>(Copperline.id("station_supply_cancel"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Cancel> CODEC = StreamCodec.of(
+                (b, c) -> {
+                    b.writeVarInt(c.menuId).writeLong(c.cursor);
+                    Focus.CODEC.encode(b, c.focus);
+                },
+                b -> new Cancel(b.readVarInt(), b.readLong(), Focus.CODEC.decode(b)));
+
+        @Override public Type<Cancel> type() { return TYPE; }
+        static void handle(Cancel c, IPayloadContext ctx) {
+            ctx.enqueueWork(() -> {
+                if (ctx.player().containerMenu instanceof ProjectTableMenu menu && menu.containerId == c.menuId)
+                    menu.explorer.edits.cancelSupply(c);
+            });
+        }
+    }
+
+    public enum Status { AVAILABLE, BUSY, INACTIVE, CHANGED }
 
     /** At most 16 × 67 bytes plus header, separate from the scene packet. */
     public record Report(int menuId, long cursor, Focus focus, int ticks, boolean complete, boolean partial,
@@ -102,6 +121,11 @@ public final class StationExplorerSupply {
     private Report report;
 
     Report report() { return report; }
+
+    void cancel(Cancel c) {
+        if (report != null && c.menuId == report.menuId && c.cursor == report.cursor && c.focus.equals(report.focus))
+            stop();
+    }
 
     void stop() {
         if (window != null) window.close();
@@ -225,7 +249,15 @@ public final class StationExplorerSupply {
             if (sources.size() >= MAX_SOURCES) break;
             if (stillVisible(player, e, tracked)) admit.test(e);
         }
-        if (report == null || report.cursor != page.cursor() || !report.focus.equals(f) || !unchanged(sources, identities)) {
+        boolean continuing = report != null && report.cursor == page.cursor() && report.focus.equals(f);
+        // Earlier machines are outside the page identity. Never restart or reassign this attempt
+        // after a replacement, even if its position, source key and projection still match.
+        if (continuing && (report.status == Status.CHANGED || !unchanged(sources, identities))) {
+            stop();
+            report = new Report(request.menuId(), page.cursor(), f, 0, false, true, Status.CHANGED, List.of());
+            return;
+        }
+        if (!continuing) {
             stop();
             watched = List.copyOf(sources);
             machines = List.copyOf(identities);

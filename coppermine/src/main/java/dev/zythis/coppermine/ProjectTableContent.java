@@ -79,6 +79,7 @@ public final class ProjectTableContent {
                 .versioned("4")
                 .playToServer(StationExplorer.Request.TYPE,StationExplorer.Request.CODEC,StationExplorer.Request::handle)
                 .playToClient(StationExplorer.Snapshot.TYPE,StationExplorer.Snapshot.CODEC,StationExplorer.Snapshot::handle)
+                .playToServer(StationExplorerSupply.Cancel.TYPE,StationExplorerSupply.Cancel.CODEC,StationExplorerSupply.Cancel::handle)
                 .playToClient(StationExplorerSupply.Report.TYPE,StationExplorerSupply.Report.CODEC,StationExplorerSupply.Report::handle)
                 .versioned("2")
                 .playToServer(StationExplorerEdit.Apply.TYPE,StationExplorerEdit.Apply.CODEC,StationExplorerEdit.Apply::handle)

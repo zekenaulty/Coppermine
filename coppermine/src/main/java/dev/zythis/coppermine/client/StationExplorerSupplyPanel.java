@@ -32,6 +32,7 @@ final class StationExplorerSupplyPanel {
     boolean update(Report next, int menuId, long cursor, int ticks) {
         if (next != null && next != report && next.menuId() == menuId && next.cursor() == cursor
                 && focus.equals(next.focus())) {
+            if (next.status() == Status.CHANGED) return false;
             // A permission boundary can change outside the visible scene. Do not keep showing
             // a source or its history after losing coverage, even if the scene didn't change.
             if (report != null && report.status() == Status.AVAILABLE) {
@@ -75,7 +76,7 @@ final class StationExplorerSupplyPanel {
         if (size() == 0) {
             String state = report == null ? "waiting" : switch (report.status()) {
                 case BUSY -> "busy";
-                case INACTIVE -> "inactive";
+                case INACTIVE, CHANGED -> "inactive";
                 case AVAILABLE -> "none";
             };
             left.line(text(state), 7, StationUi.WARNING);

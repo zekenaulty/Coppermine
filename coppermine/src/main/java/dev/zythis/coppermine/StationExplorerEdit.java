@@ -63,6 +63,7 @@ public final class StationExplorerEdit {
     }
 
     public Result received() { return received; }
+    void cancelSupply(StationExplorerSupply.Cancel cancel) { supply.cancel(cancel); }
     StationExplorerSupply.Report report() { return supply.report(); }
     void cancelEdit() { activeEdit = 0; supply.stop(); }
     void invalidate() { cancelEdit(); current = null; supply.reset(); }
