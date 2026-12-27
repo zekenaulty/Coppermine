@@ -43,3 +43,9 @@ python3 tools/mcbotty/scenarios/foldroom_nested.py always --evidence .local/pair
 ```
 
 Check the second clean stop and close the disconnected client. Compare the recorded splits in both stopped saves. The fixture requires 320 items per hopper and chest pair combined, no loose items at any of the four sites, no leaked probe ticket and no direct interior reservation. If a check fails, retain its raw evidence and stop cleanly before repeating on a fresh disposable pair. Never replay setup commands over a populated world.
+
+## Interpret the movement traces
+
+The online-only phase arms two separate episodes with all four sites present. `pickup-trace.json` and `departure-trace.json` include the last held tickets and observed transfers, first cache transitions since withdrawal, actual unload callback times and final splits. The server observer labels each step by the latest Pre game time. The client and RCON may be several ticks behind it. `departure-residual.json` records each additional movement observed with neither a request at that site nor its carrier missing at Pre or Post. Check the overflow and gap fields. The bounded traces are discarded when the operator resets the probe to idle.
+
+For the simulated pickup, keep this fixture’s only door placed until the final observed unload and absence of all four sites. Give up after 200 ticks. If this times out, retain the failure, read `foldprobe trace` from the same controller after the script exits and inspect the cause. If a player is in the child, pickup must be refused. The scenario requires a normal visit to continue, without a second ticket or an automatic pickup when the visitor leaves. The production system would also need durable authority, pending arrivals, all independent sources, recovery and isolation against later loads.

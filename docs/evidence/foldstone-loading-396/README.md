@@ -2,7 +2,7 @@
 
 [Loading brief](https://github.com/zekenaulty/Coppermine/issues/396#issuecomment-8098216409) · [Planner](../../../coppermine/src/main/java/dev/zythis/coppermine/FoldRoomLoading.java) · [QA fixture](../../../tools/mcbotty/fixtures/foldroom/) · [Scenario](../../../tools/mcbotty/scenarios/foldroom_nested.py)
 
-**Activation blocker.** With both QA tickets removed, after the visitor left the child, the child's chest still gained two cobblestone. Its eastern neighbor gained two as well. Both went dormant. Withdrawing a ticket removes a request to tick. A machine may still transfer stock during unloading.
+**Keep the entrance in place while work drains.** Ordinary unload delay is allowed. A player carrying the entrance must be able to trust that the workshop is stopped. An actual hopper transferred stock four ticks after its last test ticket was withdrawn. The [pickup trial](#when-could-the-player-pick-up-the-door) demonstrates a bounded wait and an occupied refusal. It does not enable a real move.
 
 ## First live pair
 
@@ -40,3 +40,26 @@ Same release, new pair, probe SHA-256 `78d7fed10fabe2949c958b5b3027b7c31fb4700ae
 - The first stop at 4439 preserved 186 and 178 in the main chests. At 4447 the native flag and ticket were back but owner recognition was pending and neither room had an inherited ticket. After reauthentication and cold reads, both rooms resumed. With nobody connected, 5425–5513 moved 11 each. Both controls stayed at 26 and 71. Both stopped files were reread after process exit and agreed with the recorded splits.
 
 [Child installation](repeat-installed-B.webp) and [visitor at B](repeat-visited-B.webp) are lossless McBotty captures at 1280 × 720, GUI scale 2. Action IDs `6ff38ee5f419` and `a8ee6ceea2f9` span client game times 2089–2109 and 2769–2869. Jade shows the hopper. Accounting uses server evidence. The parent frame had incomplete terrain and is omitted.
+
+## When could the player pick up the door?
+
+A third new pair ran the same release with server probe SHA-256 `2703eec1f61e4cdc1692dad2182e32ac95c53ff641b0e18f4e528da7b5e71612`. [Dispatch asked](https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8111724961) to distinguish ordinary unloading from work in transit. The **pickup, binding and carried state are simulated**. The player, visit, ticket changes, block entities and unload events are real. No inventory item was issued. The original graph remained placed while waiting. A timeout would cancel the request at 200 ticks. This is an experiment, not a recommended production constant.
+
+| Episode and site | Last observed transfer | Last probe ticket held | Removed | First non-ticking after removal | Cache absent | Unload callback |
+|---|---:|---:|---:|---:|---:|---:|
+| [Pickup](pickup-trace.json) A | 2283 | 2289 | 2290 | 2290 | 2290 | 2302 |
+| B | 2283 | 2289 | 2290 | 2290 | 2290 | 2297 |
+| east A | none | — | — | 2290 | 2290 | 2302 |
+| east B | none | — | — | 2290 | 2290 | 2307 |
+| [Visitor](departure-trace.json) A | 2859 | 2861 | 2862 | 2862 | 2862 | 2884 |
+| B | **2916** | 2911 | 2912 | 2919 | 2923 | 3397 |
+| east A | none | — | — | 2862 | 2862 | 2887 |
+| east B | **2918** | — | — | 2919 | 2923 | 3411 |
+
+Numbers use the most recent server Pre game time. In this run each callback saw world time one higher, retained as `unloadTime`. The observer compares the existing hopper and chest before and after each tick while armed. It rejects unpaired changes and compares the final split synchronously with the chunk in NeoForge’s unload event. The event runs before the save. The cache is sampled at Pre and Post. The table uses the first observation of each state after release. A neighboring chunk had no individual probe ticket. A dash does not rule out native player range or regional effects.
+
+- **Empty** · Request 2290. The last callback was east B at 2307. First simulated carry **2308**, 18 ticks after the request. Both remained absent through 2391. Cold non-ticking read at 2449 matched A 272 + 48 and B 287 + 33. No extra stock moved in this interval.
+- **Occupied** · The exterior let go at 2862. At 2866 a pickup request found the child occupied and refused it. B had six adds and five removals both before and after sponsorship changed. Its chest rose from 71 to 77 by 2910. The visitor could leave by the fixture teleport. There was no automatic pickup on departure.
+- **After departure** · B’s request ended at 2912. [At 2916 B gained one and at 2918 east B gained one](departure-residual.json). Both were ticking at those reads. The observer saw neither in the cache by 2923. The last callback took **499 ticks** from removal. A new 200-tick wait starting at withdrawal would have expired. No such second request was made. Restoration on one native and two inherited reservations showed 78 in B and 64 next door at 3534. Over the next 45 ticks the main chests each gained six and both controls held steady.
+
+A withdrawn request, an absent cache entry, an unload callback and a durable save answer different questions. A timeout should leave the entrance where it is and explain what is still busy. Never turn a fixed delay alone into permission to issue an item. An actual adapter also needs durable move receipts, closed ingress, a guaranteed exit, accounting for independent sponsors and protection from subsequent reactivation throughout transit.

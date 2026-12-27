@@ -192,15 +192,58 @@ class Probe:
         status = self.wait("full", lambda v: v["charges"] == 2)
         require(status["native"] == 1 and status["limit"] == 3, "quota bypassed")
 
+    def arm(self):
+        require(self.cmd("foldprobe arm") == "armed", "release trace not ready")
+        self.wait("armed", lambda x: x.get("pickup") == "none")
+
+    def trace(self, name, carried):
+        report = json.loads(self.cmd("foldprobe trace"))
+        path = self.ev / f"{name}-trace.json"
+        path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        sites = report["sites"]
+        for site, last in sites.items():
+            source = sites[site[-1]]
+            require(source["removed"] == source["lastHeld"] + 1 and source["lastWork"] >= 0,
+                    f"{name} incomplete source trace {source}")
+            require(not last["reloaded"] and not last["accountingGap"] and last["in"] + last["out"] == STOCK,
+                    f"{name} missing inventory or reloaded {last}")
+            require(min(last["unload"], last["vanished"], last["stoppedTicking"]) >= source["removed"],
+                    f"{name} missing release {last}")
+            if carried:
+                require(report["requested"] == source["removed"]
+                        and max(last["unload"], last["vanished"], last["lastWork"]) < report["carried"]
+                        and 0 < report["carried"] - report["requested"] < 200, f"premature carry {report}")
+        if not carried:
+            require(report["pickup"] == "occupied" and report["carried"] == -1
+                    and sites["A"]["removed"] <= report["requested"] < sites["B"]["removed"],
+                    "occupied child did not prevent pickup")
+        return sites
+
+    def pickup(self):
+        require(self.cmd("foldprobe pickup") == "requested", "request failed")
+        result = self.wait("carry", lambda v: v.get("pickup") not in ("none", "waiting"))
+        require(result["mode"] == "transit" and result["pickup"] == "carried", f"pickup refused {result}")
+        end = self.wait("held", lambda v: v["tick"] >= result["tick"] + 80)
+        require(end["settled"] and end["radii"] == [-1, -1] and "BINDING" in end["stops"],
+                f"transit resumed production {end}")
+        sites = self.trace("pickup", True)
+        self.mode("idle")
+        self.mode("resident")
+        cold = self.wait("after-carry", lambda v: all(v[k][2] >= 0 for k in ("A", "B")))
+        for key in ("A", "B"):
+            require(cold[key][2:] == [sites[key]["in"], sites[key]["out"]], "transit inventory changed")
+        self.mode("idle")
+        self.dormant("after-carry-cold", SITES)
+
     def one_root(self):
         self.inherited()
         self.veto_extra()
         self.interval("inherited", ("A", "B"), ("eastA", "eastB"))
         self.withdraw()
         self.restore()
+        self.arm()
         self.interval("resumed", ("A", "B"), ("eastA", "eastB"))
-        self.mode("transit")
-        self.dormant("transit-withdrawn")
+        self.pickup()
 
     def pressure(self):
         require(self.sample("pre-pressure")["radii"] == [-1, -1], "release prior tickets")
@@ -221,14 +264,24 @@ class Probe:
         self.move(B)
         self.wait("arrived", lambda x: x["eastB"][1] == 1 and x["charges"] == 2 and x["visits"] == 0)
         self.s.frame("visited-B", 95)
+        self.arm()
+        start, _ = self.interval("two-sources", ("A", "B", "eastB"), ("eastA",))
         self.withdraw(visit=True)
         status = self.wait("child-only", lambda v: v["visits"] == 1 and "NOT_CHILD" in v["stops"])
         require(status["A"][0] == 0 and status["B"][1] == 1, "visit kept an ancestor")
-        self.interval("visit", ("B",))
+        require(self.cmd("foldprobe pickup") == "requested", "missing pickup request")
+        blocked = self.wait("visitor", lambda v: v.get("pickup") == "occupied")
+        require(blocked["visits"] == 1 and blocked["radii"] == [-1, 1]
+                and all(blocked[field][1] == start[field][1] for field in ("adds", "removes")),
+                f"visitor lost the child ticket {blocked}")
+        self.interval("visit", ("B", "eastB"))
         self.move(-12)
         self.wait("left", lambda v: v["visits"] == 0 and v["radii"] == [-1, -1])
         self.dormant("no-source")
+        self.wait("unloads", lambda v: v["settled"])
+        self.trace("departure", False)
         self.residual("departure")
+        self.mode("idle")
         self.restore()
         self.interval("restored", ("A", "B"), ("eastA", "eastB"))
 
@@ -255,7 +308,7 @@ class Probe:
         report = json.loads(self.cmd("foldprobe residual"))
         require(report["overflow"] == 0, "incomplete release trace")
         for change in report["transfers"]:
-            require(change["after"] - change["before"] == 1 and change["mode"] != "resident",
+            require(change["after"] - change["before"] == 1 and change["mode"] not in ("resident", "transit"),
                     f"unexpected change {change}")
         (self.ev / f"{name}-residual.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(name, "post-release movements observed", len(report["transfers"]))

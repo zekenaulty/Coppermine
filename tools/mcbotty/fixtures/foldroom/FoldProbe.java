@@ -26,6 +26,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -41,6 +42,8 @@ public final class FoldProbe {
     Map<String, Object> frame = Map.of();
     String mode = "idle";
     UUID owner;
+    DrainTrace trace;
+    boolean request;
     // Record changes on both sides of one server tick. Ignore a missing carrier on either
     // read and use the cold inventory reconciliation separately for those transitions.
     record Transfer(long tick, String mode, String site, int before, int after, boolean preTick, boolean postTick,
@@ -64,6 +67,12 @@ public final class FoldProbe {
         NeoForge.EVENT_BUS.addListener(this::tick);
         NeoForge.EVENT_BUS.addListener(this::afterTick);
         NeoForge.EVENT_BUS.addListener(this::stop);
+        NeoForge.EVENT_BUS.addListener((ChunkEvent.Load event) -> chunkEvent(event));
+        NeoForge.EVENT_BUS.addListener((ChunkEvent.Unload event) -> chunkEvent(event));
+    }
+
+    void chunkEvent(ChunkEvent event) {
+        if (trace != null) trace.event(event);
     }
 
     static ChunkDimPos at(int x) {
@@ -120,8 +129,27 @@ public final class FoldProbe {
                     "transfers", residual, "overflow", overflow))), false);
             return 1;
         }));
-        for (var name : List.of("idle", "run", "resident", "transit", "revoked")) {
+        cmd.then(Commands.literal("trace").executes(context -> {
+            context.getSource().sendSuccess(() -> Component.literal(JSON.toJson(trace)), false);
+            return 1;
+        }));
+        cmd.then(Commands.literal("arm").executes(context -> {
+            if (trace != null || !mode.equals("run") || held.size() != 2) return 0;
+            trace = new DrainTrace();
+            context.getSource().sendSuccess(() -> Component.literal("armed"), false);
+            return 1;
+        }));
+        cmd.then(Commands.literal("pickup").executes(context -> {
+            if (trace == null || request || !mode.equals("run")) return 0;
+            request = true;
+            context.getSource().sendSuccess(() -> Component.literal("requested"), false);
+            return 1;
+        }));
+        for (var name : List.of("idle", "run", "resident", "revoked")) {
             cmd.then(Commands.literal(name).executes(context -> {
+                if (trace != null && !name.equals("idle")) return 0;
+                trace = null;
+                request = false;
                 mode = name;
                 context.getSource().sendSuccess(() -> Component.literal("mode " + mode), false);
                 return 1;
@@ -147,6 +175,11 @@ public final class FoldProbe {
         var chunk = level.getChunkSource().getChunkNow(key.x, key.z);
         boolean ticks = ticking(level, pos);
         if (chunk == null) return List.of(0, ticks ? 1 : 0, -1, -1);
+        return inventory(chunk, ticks);
+    }
+
+    static List<Integer> inventory(net.minecraft.world.level.chunk.LevelChunk chunk, boolean ticks) {
+        var key = chunk.getPos();
         var blocks = chunk.getBlockEntities();
         var chest = new BlockPos(key.getMiddleBlockX(), -60, key.getMiddleBlockZ());
         return List.of(1, ticks ? 1 : 0, count(blocks.get(chest.above())), count(blocks.get(chest)));
@@ -158,6 +191,7 @@ public final class FoldProbe {
         var cache = level.getChunkSource();
         if (old >= 0) {
             cache.removeRegionTicket(TICKET, pos.chunkPos(), old, room, true);
+            if (trace != null) trace.ticket(room.equals(A) ? "A" : "B", false, true);
             held.remove(room);
             removals.merge(room, 1, Integer::sum);
         }
@@ -169,6 +203,7 @@ public final class FoldProbe {
     }
 
     void stop(ServerStoppingEvent event) {
+        trace = null;
         reconcile(event.getServer().overworld(), B, CHILD, -1);
         reconcile(event.getServer().overworld(), A, PARENT, -1);
         charges = Map.of();
@@ -179,10 +214,10 @@ public final class FoldProbe {
         var level = server.overworld();
         var result = new LinkedHashMap<String, Object>();
         result.put("tick", level.getGameTime());
-        result.put("mode", mode);
+        if (trace != null) trace.begin(level.getGameTime());
         var roots = new ArrayList<Root>();
         var allowances = new HashMap<UUID, Allowance>();
-        boolean run = mode.equals("run") || mode.equals("transit");
+        boolean run = mode.equals("run") || mode.equals("draining") || mode.equals("transit");
         var api = FTBChunksAPI.api();
         boolean authorized = false, member = false;
         var visitor = server.getPlayerList().getPlayerByName("SeatKeeper");
@@ -236,6 +271,44 @@ public final class FoldProbe {
         var b = new Interior(Binding.PLACED, Optional.of(A), ticking(level, CHILD),
                 Set.of(CHILD.chunkPos().toLong()), List.of(A)); // deliberately invalid upward edge
         var plan = plan(roots, allowances, Map.of(A, a, B, b), 1, 32);
+        // Fixture only. There is one exterior and one possible independent visitor source.
+        // Ask to move that exterior while it is still PLACED. A surviving visitor wins.
+        if (trace != null) {
+            boolean occupied = level.players().stream().anyMatch(player -> SITES.values().stream()
+                    .anyMatch(pos -> pos.chunkPos().equals(player.chunkPosition())));
+            boolean verified = authorized && member && allowances.values().stream().anyMatch(Allowance::policyAllows);
+            if (request) {
+                request = false;
+                trace.requested = level.getGameTime();
+                if (occupied) trace.pickup = "occupied";
+                else if (!verified || !plan.producing().containsAll(Set.of(A, B))) trace.pickup = "unavailable";
+                else {
+                    trace.pickup = "waiting";
+                    mode = "draining";
+                }
+            }
+            if (mode.equals("draining")) {
+                if (occupied || !verified || level.getGameTime() - trace.requested >= DrainTrace.TIMEOUT) {
+                    trace.pickup = occupied ? "occupied" : verified ? "timeout" : "unavailable";
+                    mode = "run";
+                } else {
+                    // Withhold the only door in this fixture. No carry until a subsequent
+                    // Pre observes both unload callbacks and a cold cache for every site.
+                    plan = plan(List.of(), allowances, Map.of(A, a, B, b), 1, 32);
+                    if (held.isEmpty() && trace.settled() && SITES.values().stream().allMatch(pos -> {
+                        var now = read(level, pos);
+                        return now.get(0) == 0 && now.get(1) == 0;
+                    })) {
+                        trace.carried = level.getGameTime();
+                        trace.pickup = "carried";
+                        mode = "transit";
+                    }
+                }
+            }
+            result.put("pickup", trace.pickup);
+            result.put("settled", trace.settled());
+        }
+        result.put("mode", mode);
         charges = plan.inheritedByTeam();
         boolean cold = mode.equals("resident") && authorized;
         int radiusA = cold ? 0 : plan.roomSources().containsKey(A) ? 1 : -1;
@@ -251,6 +324,11 @@ public final class FoldProbe {
         result.put("stops", plan.stops());
         var sites = new TreeMap<String, List<Integer>>();
         SITES.forEach((name, pos) -> sites.put(name, read(level, pos)));
+        if (trace != null) {
+            trace.ticket("A", held.containsKey(A), false);
+            trace.ticket("B", held.containsKey(B), false);
+            sites.forEach((name, values) -> trace.observe(name, values, false));
+        }
         result.putAll(sites);
         frame = result;
         before = new Observed(level.getGameTime(), mode, held.containsKey(A), held.containsKey(B), inside, sites);
@@ -261,6 +339,7 @@ public final class FoldProbe {
     void afterTick(ServerTickEvent.Post event) {
         if (before == null || before.mode.equals("idle")) return;
         var level = event.getServer().overworld();
+        if (trace != null) SITES.forEach((name, pos) -> trace.observe(name, read(level, pos), true));
         before.inventories.forEach((name, initial) -> {
             if (initial.get(3) < 0) return;
             boolean parent = name.endsWith("A");

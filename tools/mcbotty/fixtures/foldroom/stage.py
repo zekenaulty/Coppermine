@@ -38,7 +38,7 @@ def stage():
         local = build / PLANNER.name
         local.write_text(PLANNER.read_text().replace("package dev.zythis.coppermine;", "package foldprobe;"))
         subprocess.run(["javac", "-proc:none", "-cp", os.pathsep.join(cp), "-d", out,
-                        local, HERE / "FoldProbe.java"], check=True)
+                        local, HERE / "FoldProbe.java", HERE / "DrainTrace.java"], check=True)
         subprocess.run(["jar", "cf", build / target.name, "-C", out, "."], check=True)
         shutil.copyfile(build / target.name, target)
     (SERVER / ".foldprobe").write_text("nest396\n")
