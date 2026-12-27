@@ -32,17 +32,18 @@ public final class RefineryHall {
         return operator != null && !plant.portable() && plant.getLevel() != null
                 && plant.getLevel().dimension().location().toString().equals(dimension);
     }
-    boolean repeating() { return repeat; }
+    boolean repeating() { return formed() && repeat; }
     boolean hot() { return plant.workshopHeat().isAtLeast(HeatLevel.KINDLED); }
     boolean commissioned() { return dry >= RefineryHallJob.TURN; }
-    Status status() { return job.fault() ? Status.FAULT : status; }
+    Status status() { return job.fault() ? Status.FAULT : formed() ? status : Status.LOOSE; }
     int missing() { return missing; }
-    int dryPercent() { return (int)(100 * dry / RefineryHallJob.TURN); }
+    int dryPercent() { return formed() ? (int)(100 * dry / RefineryHallJob.TURN) : 0; }
     Direction front() { return formed() ? facing : plant.getBlockState().getValue(DryRefinerBlock.FACING); }
     RefineryHallFrame frame(ServerLevel level) { return new RefineryHallFrame(level, plant.getBlockPos(), front()); }
 
     float stress() {
-        return formed() ? 2 * (float)BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get()) : 0;
+        // Create's goggles call calculateStressApplied on the client, which only gets the coupling flag.
+        return plant.hallCoupled() ? 2 * (float)BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get()) : 0;
     }
 
     private boolean live(ServerLevel level) {
@@ -87,7 +88,7 @@ public final class RefineryHall {
             return true;
         }
         if (action == RefineryHallMenu.STOP) {
-            if (!repeat || frame.access(player) != null) return false;
+            if (!repeating() || frame.access(player) != null) return false;
             repeat = false;
             plant.setChanged();
             return true;
@@ -133,6 +134,22 @@ public final class RefineryHall {
         if (missing < 0) level.playSound(null, frame(level).left(), SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, .4f, .8f);
     }
 
+    /** Clear a previous one-shot refusal after a refill without paying for a new draw. */
+    private void refreshShortage(ServerLevel level) {
+        var bill = RefineryHallBill.inputs(IndustrialProfile.active(level.getServer()));
+        if (status == Status.RECIPE && !RefineryHallBill.matchesRecipe(level, bill)) return;
+        for (int i = 0; i < bill.size(); i++) {
+            var stack = bill.get(i);
+            if (plant.table().availableSupply(stack) < stack.getCount()) {
+                missing = i;
+                status = Status.STOCK;
+                return;
+            }
+        }
+        missing = -1;
+        status = Status.READY;
+    }
+
     void tick(ServerLevel level) {
         if (!formed()) return;
         long now = level.getGameTime();
@@ -149,7 +166,8 @@ public final class RefineryHall {
                 plant.setChanged();
             } else if (job.empty()) {
                 if (repeat) start(level);
-                else if (status != Status.STOCK && status != Status.RECIPE) status = Status.READY;
+                else if (status == Status.STOCK || status == Status.RECIPE) refreshShortage(level);
+                else status = Status.READY;
             } else {
                 job.turn(plant.getSpeed());
                 status = job.progress() < 75 ? Status.DRAWING : Status.RETURN;

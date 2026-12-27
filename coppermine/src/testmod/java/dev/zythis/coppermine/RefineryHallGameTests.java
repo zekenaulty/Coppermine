@@ -1,5 +1,9 @@
 package dev.zythis.coppermine;
 
+import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
+import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import dev.ftb.mods.ftbteams.api.FTBTeamsAPI;
+import dev.ftb.mods.ftbteams.data.TeamManagerImpl;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,9 +14,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -183,9 +189,80 @@ public final class RefineryHallGameTests {
         h.assertTrue(!panel.stillValid(p) && !panel.clickMenuButton(p, RefineryHallMenu.RELEASE)
                 && plant.hall.formed(), "replaced support still controlled the drive");
         var packet = plant.getUpdateTag(level.registryAccess());
-        h.assertTrue(!packet.contains("RefineryHall") && !packet.getCompound("CopperlineRefiner").contains("HallDraw"),
-                "observer received private Hall records");
+        h.assertTrue(packet.getBoolean("HallCoupled") && !packet.contains("RefineryHall")
+                && !packet.getCompound("CopperlineRefiner").contains("HallDraw"),
+                "observer needs the drive flag without private Hall records");
+        var neighbor = center.offset(3, 0, -3);
+        var overlap = IndustrialClearance.overlap(level, neighbor, IndustrialClearance.foundry(neighbor, Direction.EAST));
+        h.assertTrue(overlap != null && overlap.pos().equals(center), "a Foundry could claim the Hall's rear corner");
         h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "refinery_hall")
+    public static void hallAccessFollowsTheRailEvenWhenTheOperatorLeaves(GameTestHelper h) {
+        var level = h.getLevel();
+        var plant = plant(h);
+        var center = plant.getBlockPos();
+        var owner = player(h, center);
+        var neighbor = player(h, center);
+        CommissionRewardGameTests.login(owner);
+        CommissionRewardGameTests.login(neighbor);
+        var manager = FTBChunksAPI.api().getManager();
+        var teams = (TeamManagerImpl) FTBTeamsAPI.api().getManager();
+        var source = level.getServer().createCommandSourceStack().withLevel(level).withSuppressedOutput();
+        var frame = plant.hall.frame(level);
+        var chunk = new ChunkDimPos(level, frame.right().north());
+        h.assertTrue(manager.getChunk(chunk) == null, "fixture already claimed");
+        try {
+            level.addNewPlayer(owner);
+            var menu = seat(h, plant, owner);
+            h.assertTrue(manager.getOrCreateData(owner).claim(source, chunk, false).isSuccess(), "claim the rail");
+            h.assertTrue(menu.clickMenuButton(owner, RefineryHallMenu.FORM), "owner denied");
+            owner.setServerLevel(level.getServer().getLevel(Level.NETHER));
+            h.assertTrue(frame.inspect(owner.getUUID(), null) == null, "authorized operator changed dimension");
+            manager.getChunk(chunk).unclaim(source, true);
+            h.assertTrue(manager.getOrCreateData(neighbor).claim(source, chunk, false).isSuccess(), "claim transfer");
+            h.assertTrue(frame.inspect(owner.getUUID(), null) != null, "off-site owner bypassed the new claim");
+            owner.setServerLevel(level);
+            h.assertTrue(frame.inspect(owner.getUUID(), null) != null
+                    && !menu.clickMenuButton(owner, RefineryHallMenu.RELEASE) && plant.hall.formed(),
+                    "local operator bypassed the new claim");
+            manager.getChunk(chunk).unclaim(source, true);
+            h.assertTrue(menu.clickMenuButton(owner, RefineryHallMenu.RELEASE)
+                    && !plant.getUpdateTag(level.registryAccess()).getBoolean("HallCoupled"), "release left a drive");
+        } finally {
+            owner.setServerLevel(level);
+            var claim = manager.getChunk(chunk);
+            if (claim != null) claim.unclaim(source, true);
+            teams.playerLoggedOut(owner);
+            teams.playerLoggedOut(neighbor);
+            level.removePlayerImmediately(owner, Entity.RemovalReason.DISCARDED);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "refinery_hall", timeoutTicks = 160)
+    public static void oneShotShortageClearsOnRefillWithoutBuyingAnOrder(GameTestHelper h) {
+        var plant = plant(h);
+        var pos = plant.getBlockPos();
+        var p = player(h, pos);
+        var menu = seat(h, plant, p);
+        var level = h.getLevel();
+        var bill = RefineryHallBill.inputs(IndustrialProfile.active(level.getServer()));
+        level.setBlockAndUpdate(pos.below(), SolarThermalContent.HEARTH.get().defaultBlockState());
+        h.assertTrue(menu.clickMenuButton(p, RefineryHallMenu.FORM), "could not engage empty drive");
+        RollCrusherGameTests.motor(level, pos.north(), Direction.SOUTH, 64);
+        h.startSequence().thenIdle(60).thenExecute(() -> {
+            h.assertTrue(!menu.clickMenuButton(p, RefineryHallMenu.DRAW) && menu.missing() == 0, "missing sheets");
+            stock(h, plant.table(), List.of(bill.getFirst()));
+        }).thenIdle(15).thenExecute(() -> {
+            h.assertTrue(menu.missing() == 1, "shortage did not move to alloy");
+            stock(h, plant.table(), bill.subList(1, bill.size()));
+        }).thenIdle(15).thenExecute(() -> {
+            h.assertTrue(menu.missing() == -1 && menu.status() == RefineryHall.Status.READY && !menu.paid()
+                    && bill.stream().allMatch(s -> plant.table().availableSupply(s) == s.getCount()), "refill spent or stale");
+            h.assertTrue(menu.clickMenuButton(p, RefineryHallMenu.DRAW) && menu.paid(), "single draw did not retry");
+        }).thenSucceed();
     }
 
     @GameTest(template = "test_room", batch = "refinery_hall", timeoutTicks = 350)
