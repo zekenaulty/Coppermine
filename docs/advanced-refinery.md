@@ -198,7 +198,7 @@ An order withdraws a complete ingredient batch atomically. An `8 Coal Dust + 1 F
 
 Each new golem has a **2,000 mB, single-fluid basin compartment**, filled/drained with buckets or pipes. Recipes needing different fluid types simultaneously wait rather than consuming a partial order. Fluid results remain in that reservoir for extraction. Native heat requirements still apply. Put a fueled Blaze Burner or Solar Heat Receiver beneath the golem or workshop for heated recipes; the refinery's ordinary fan-kiln heat does not replace Kindled or Seething basin heat.
 
-Three optional Quarry Works quests explain the new machines and add journal entries. **A works beneath one bench** rewards one Packed Barrel Drawer after fabrication, giving the new production line useful storage immediately.
+Three optional Quarry Works quests explain the new machines and add journal entries. **Advanced Refinery to Refinery Hall** rewards one Packed Barrel Drawer after fabrication, giving the new production line useful storage immediately.
 
 ## Golems make their own parts
 
