@@ -6,11 +6,14 @@ import com.simibubi.create.content.kinetics.gauge.StressGaugeBlockEntity;
 import com.simibubi.create.content.kinetics.millstone.MillstoneBlockEntity;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
+import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.*;
 import net.minecraft.world.item.*;
@@ -26,6 +29,201 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HubWorkshopGameTests {
+    @GameTest(template="test_room",batch="home_travel")
+    public static void gateUseLeavesThePlayerAtTheClickedBlockUntilThePacketFinishes(GameTestHelper h){
+        var level=h.getLevel();
+        var player=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"GateVisitor"));
+        var at=h.absolutePos(new BlockPos(2,2,2));
+        var stand=Vec3.atBottomCenterOf(at.south(2));
+        player.setPos(stand);
+        var hub=HubContent.HUB_GATE.get();
+        level.setBlockAndUpdate(at,hub.defaultBlockState());
+        var hit=new BlockHitResult(at.getCenter(),Direction.SOUTH,at,false);
+        var result=hub.useWithoutItem(level.getBlockState(at),level,at,player,hit);
+        h.assertTrue(result.consumesAction()&&player.serverLevel()==level&&player.position().equals(stand),
+            "vanilla's post-click check would read the source gate in the destination");
+        hub.useWithoutItem(level.getBlockState(at),level,at,player,hit);
+        h.assertTrue(HomeTravel.cancel(player)&&!HomeTravel.cancel(player),
+            "duplicate gate clicks must leave exactly one cancellable action before travel");
+        var island=HubContent.OCEAN_GATE.get();
+        level.setBlockAndUpdate(at,island.defaultBlockState());
+        var owner=Optional.of(UUID.randomUUID());
+        var homes=new HubContent.Registry();
+        var address=homes.claim(owner.get(),island.home);
+        var use=new HomeTravel.GateUse(player,level,at,island,owner,address);
+        h.assertTrue(use.valid(player,owner,homes)&&!use.valid(null,owner,homes)
+                &&!use.valid(player,Optional.of(player.getUUID()),homes),"gate lost caller or team checks");
+        homes.setArrival(owner.get(),island.home,address.pos().east());
+        h.assertFalse(use.valid(player,owner,homes),"pending gate followed a changed address");
+        homes.setArrival(owner.get(),island.home,address.pos());
+        level.setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());
+        h.assertFalse(use.valid(player,owner,homes),"departed through a removed gate");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="home_travel")
+    public static void firstHomeMovementUsesTheLandingInsteadOfTheOldWorldsFloor(GameTestHelper h){
+        var level=h.getLevel();
+        var player=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"HomeFooting"));
+        var feet=h.absolutePos(new BlockPos(2,2,2));
+        // Warm control. Capture actual support, then reposition the same player as in a portal trip.
+        var from=h.absolutePos(new BlockPos(4,2,2));
+        level.setBlockAndUpdate(from.below(),Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(feet.below(),Blocks.STONE.defaultBlockState());
+        player.setPos(Vec3.atBottomCenterOf(from));
+        player.setOnGround(true);
+        var support=player.mainSupportingBlockPos.orElseThrow();
+        player.setPos(Vec3.atBottomCenterOf(feet));
+        var before=player.getBlockPosBelowThatAffectsMyMovement();
+        HubContent.HOME_ARRIVAL.onTransition(player);
+        var after=player.getBlockPosBelowThatAffectsMyMovement();
+        h.assertTrue(support.equals(from.below())&&before.equals(support)&&after.equals(feet.below()),
+            "source support "+support+", movement lookup "+before+" before and "+after+" after landing at "+feet);
+
+        // Cold control. Never invoke the uncorrected lookup at a remote position.
+        var old=feet.below().offset(16000,0,16000);
+        var chunks=level.getChunkSource();
+        h.assertTrue(chunks.getChunkNow(old.getX()>>4,old.getZ()>>4)==null,"test needs a cold source column");
+        player.setPos(Vec3.atBottomCenterOf(feet));
+        player.mainSupportingBlockPos=Optional.of(old);
+        HubContent.HOME_ARRIVAL.onTransition(player);
+        h.assertTrue(player.mainSupportingBlockPos.isEmpty(),"arrival kept the old world's support");
+        h.assertTrue(player.getBlockPosBelowThatAffectsMyMovement().equals(feet.below()),
+            "first movement sampled a different column");
+        h.assertTrue(chunks.getChunkNow(old.getX()>>4,old.getZ()>>4)==null,"arrival loaded the old coordinates");
+        var denied=new net.minecraft.server.level.ServerPlayer(level.getServer(),level,
+                new GameProfile(UUID.randomUUID(),"VetoHome"),net.minecraft.server.level.ClientInformation.createDefault()){
+            net.minecraft.network.chat.Component notice;
+            @Override public void displayClientMessage(net.minecraft.network.chat.Component message,boolean overlay){
+                notice=message;
+            }
+            @Override public net.minecraft.world.entity.Entity changeDimension(
+                    net.minecraft.world.level.portal.DimensionTransition transition){return null;}
+        };
+        var registry=new HubContent.Registry();
+        var destination=registry.claim(denied.getUUID(),HubContent.Home.OCEAN);
+        var previous=registry.claim(denied.getUUID(),HubContent.Home.WILDS);
+        h.assertFalse(HubContent.land(denied,level,destination,0,registry,denied.getUUID()),"veto reported arrival");
+        h.assertTrue(net.minecraft.network.chat.Component.translatable("message.coppermine.home_gate.travel.cancelled").equals(denied.notice),
+            "a vetoed trip still looks like it is loading");
+        h.assertTrue(registry.get(denied.getUUID()).equals(previous)&&denied.getRespawnPosition()==null,
+            "failed trip replaced the player's active home or forced respawn");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="home_travel")
+    public static void pendingHomeTravelCannotDeliverAStaleOrFailedTrip(GameTestHelper h){
+        var level=h.getLevel();
+        int requested=ChunkLevel.byStatus(FullChunkStatus.FULL)-HomeTravel.RADIUS;
+        h.assertTrue(ChunkLevel.isEntityTicking(requested),"arrival ticket cannot prepare the first player tick");
+        var distant=h.absolutePos(BlockPos.ZERO).offset(16000,0,16000);
+        var cold=new HubContent.Homestead(HubContent.Home.WILDS,distant);
+        h.assertFalse(HomeTravel.loaded(level,cold),"cold destination reported ready");
+        h.assertTrue(level.getChunkSource().getChunkNow(distant.getX()>>4,distant.getZ()>>4)==null,
+            "checking readiness loaded a cold chunk");
+        var profile=new GameProfile(UUID.randomUUID(),"ColdHome");
+        var player=CopperlineGameTests.actor(level,profile);
+        var registry=new HubContent.Registry();
+        var owner=Optional.of(player.getUUID());
+        var home=registry.claim(player.getUUID(),HubContent.Home.WILDS);
+        var trip=new HomeTravel.Trip(player,level,player.position(),owner,home,20,level,UUID.randomUUID());
+        h.assertTrue(trip.state(player,21,false)==HomeTravel.State.WAIT&&trip.stillOwns(owner,registry),
+            "unfinished chunk should wait without moving the caller");
+        h.assertTrue(trip.state(null,21,true)==HomeTravel.State.CANCELLED
+            &&trip.state(CopperlineGameTests.actor(level,profile),21,true)==HomeTravel.State.CANCELLED,
+            "logout or a new session inherited a trip");
+        h.assertTrue(trip.state(player,20+RandomTeleport.TIMEOUT,true)==HomeTravel.State.FAILED,
+            "unbounded home wait");
+        h.assertFalse(trip.stillOwns(Optional.of(UUID.randomUUID()),registry),
+            "team change kept a trip alive via personal fallback");
+        h.assertTrue(trip.state(player,22,true)==HomeTravel.State.READY,"completed chunk never became eligible");
+        registry.setArrival(player.getUUID(),HubContent.Home.WILDS,home.pos().east());
+        h.assertFalse(trip.stillOwns(owner,registry),"changed address accepted a stale arrival");
+        player.setPos(trip.start().add(5,0,0));
+        h.assertTrue(trip.state(player,24,true)==HomeTravel.State.CANCELLED,"trip followed a departing player");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="home_travel")
+    public static void homeTicketsAreIndependentAndReleasedOnEveryOutcome(GameTestHelper h) throws Exception {
+        var level=h.getLevel();
+        var at=h.absolutePos(new BlockPos(3,2,3));
+        var home=new HubContent.Homestead(HubContent.Home.WILDS,at);
+        var owner=Optional.of(UUID.randomUUID());
+        var first=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"TicketFirst"));
+        var second=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"TicketSecond"));
+        var a=new HomeTravel.Trip(first,level,first.position(),owner,home,0,level,UUID.randomUUID());
+        var b=new HomeTravel.Trip(second,level,second.position(),owner,home,0,level,UUID.randomUUID());
+        var queue=new java.util.HashMap<UUID,HomeTravel.Trip>();
+        // Inspect the pinned server's ticket table without loading or modifying any chunks.
+        var manager=level.getChunkSource().chunkMap.getDistanceManager();
+        var field=net.minecraft.server.level.DistanceManager.class.getDeclaredField("tickets");
+        field.setAccessible(true);
+        var tickets=(java.util.Map<?,?>)field.get(manager);
+        java.util.function.IntSupplier count=()->tickets.get(ChunkPos.asLong(at)) instanceof java.util.Collection<?> list
+            ? list.size() : 0;
+        int baseline=count.getAsInt();
+        try {
+            queue.put(first.getUUID(),a);a.acquire();
+            queue.put(second.getUUID(),b);b.acquire();
+            b.settle(queue,b.state(second,1,false),ignored->h.fail("delivered an unfinished trip"));
+            h.assertTrue(count.getAsInt()==baseline+2,"teammates shared one ticket");
+            a.settle(queue,a.state(null,1,false),s->h.assertTrue(s==HomeTravel.State.CANCELLED,"logout"));
+            h.assertTrue(count.getAsInt()==baseline+1&&queue.containsValue(b),"logout released a teammate's ticket");
+            b.settle(queue,b.state(second,2,true),s->h.assertTrue(s==HomeTravel.State.READY
+                &&count.getAsInt()==baseline+1,"trip lost its ticket before the landing"));
+            h.assertTrue(queue.isEmpty()&&count.getAsInt()==baseline,"arrival leaked a ticket");
+            queue.put(first.getUUID(),a);a.acquire();
+            a.settle(queue,a.state(first,RandomTeleport.TIMEOUT,false),s->h.assertTrue(s==HomeTravel.State.FAILED,"timeout"));
+            h.assertTrue(queue.isEmpty()&&count.getAsInt()==baseline,"deadline leaked a ticket");
+            queue.put(first.getUUID(),a);a.acquire();
+            a.settle(queue,HomeTravel.State.CANCELLED,ignored->{});
+            h.assertTrue(queue.isEmpty()&&count.getAsInt()==baseline,"cancellation leaked a ticket");
+        } finally {
+            queue.values().forEach(HomeTravel.Trip::release);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="home_lookup")
+    public static void checkingOceanUsesOnlyCurrentTeamAndPersonalHomesWithoutAllocating(GameTestHelper h){
+        var regs=h.getLevel().registryAccess();
+        var registry=new HubContent.Registry();
+        var world=HubContent.Home.OCEAN;
+        var player=UUID.randomUUID();
+        var party=UUID.randomUUID();
+        var former=UUID.randomUUID();
+        var original=registry.claim(former,world);
+        var before=registry.save(new CompoundTag(),regs);
+        h.assertTrue(HubContent.lookup(registry,world,player,Optional.of(former)).address()==original,
+            "current party's Ocean home was unavailable");
+        var solo=HubContent.lookup(registry,world,player,Optional.of(player));
+        var grouped=HubContent.lookup(registry,world,player,Optional.of(party));
+        var waiting=HubContent.lookup(registry,world,player,Optional.empty());
+        h.assertTrue(solo.address()==null&&solo.binding()==HubContent.Binding.UNFOUNDED
+            &&grouped.address()==null&&grouped.binding()==HubContent.Binding.NO_TEAM_HOME
+            &&waiting.address()==null&&waiting.binding()==HubContent.Binding.WAITING,
+            "missing or loading team looked like a usable former address");
+        h.assertTrue(before.equals(registry.save(new CompoundTag(),regs)),"a check changed the registry or allocated a plot");
+
+        var personal=registry.claim(player,world);
+        registry.claim(player,HubContent.Home.STONE);
+        var fallback=HubContent.lookup(registry,world,player,Optional.of(party));
+        var loading=HubContent.lookup(registry,world,player,Optional.empty());
+        h.assertTrue(fallback.address()==personal&&fallback.binding()==HubContent.Binding.FALLBACK
+            &&loading.address()==personal&&loading.binding()==HubContent.Binding.WAITING_PERSONAL
+            &&HubContent.lookup(registry,world,player,Optional.of(player)).binding()==HubContent.Binding.PERSONAL,
+            "lost the personal Ocean fallback");
+        var team=registry.claim(party,world);
+        var restored=HubContent.Registry.load(registry.save(new CompoundTag(),regs),regs);
+        var lookup=HubContent.lookup(restored,world,player,Optional.of(party));
+        h.assertTrue(lookup.binding()==HubContent.Binding.TEAM&&team.equals(lookup.address())
+            &&personal.equals(restored.get(player,world))&&original.equals(restored.get(former,world))
+            &&restored.get(player).home()==HubContent.Home.STONE&&restored.founded(world)==3,
+            "team lookup changed personal travel, plots or existing homes after reload");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",timeoutTicks=60)
     public static void theWildsStartKeepsTheSharedHomesteadAndHostileSpawns(GameTestHelper h){
         var level=h.getLevel();
