@@ -82,6 +82,8 @@ class Trial:
                 "both clients need isolated bridge input")
         for s in (self.a, self.b):
             s.join_server(self.address)
+            s.wait_for("world clock", lambda v: v["in_world"] and s.bridge.game_time() is not None,
+                       timeout=150)
             s.act("joined", "settle", 30)
             self.cmd(f"gamemode survival {s.name}")
         players = self.cmd("list")
