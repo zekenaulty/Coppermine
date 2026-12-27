@@ -16,6 +16,8 @@ Run `/coppermine home check ocean` to see which home your next trip would use. S
 
 The current team's address takes priority. If that team has no home in the selected world, travel can use your own earlier home. If team data is unavailable, wait and check again. After leaving a party you can no longer use its address through the command. If you expected a shared base, check your membership before using a crafted gate or Hub gate. With no accessible address a gate can found a new base.
 
+If the destination needs to load, stay within four blocks until the trip completes. Use `/coppermine home cancel` to stop waiting. Changing worlds, leaving the game or moving away cancels the trip. The game checks your team, address and landing again before moving you.
+
 ## When a Wilds move runs out of time
 
 Stay near home until the search finishes. A timeout leaves the base in place. The message can show how many chunks were queued, waiting for terrain or waiting for entities at a deadline. Try again when the server is quieter. If clearings were occupied or changed, the search skipped those sites to protect residents and existing builds. A new search can try another plot.

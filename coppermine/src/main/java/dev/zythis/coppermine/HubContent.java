@@ -254,7 +254,7 @@ public final class HubContent {
     }
 
     /** The home owner a player belongs to: their FTB team, so a party shares one homestead; otherwise the player. */
-    private static Optional<UUID> currentOwner(ServerPlayer player){
+    static Optional<UUID> currentOwner(ServerPlayer player){
         if(ModList.get()!=null&&ModList.get().isLoaded("ftbteams")){
             try{
                 var team=dev.ftb.mods.ftbteams.api.FTBTeamsAPI.api().getManager().getTeamForPlayer(player);
@@ -358,7 +358,7 @@ public final class HubContent {
         var check=Commands.literal("check");
         for(var kind:Home.values()){
             var name=kind.name().toLowerCase(Locale.ROOT);
-            home.then(Commands.literal(name).executes(c->goHome(c.getSource().getPlayerOrException(),kind,false)?1:0));
+            home.then(Commands.literal(name).executes(c->HomeTravel.request(c.getSource().getPlayerOrException(),kind,false)?1:0));
             check.then(Commands.literal(name).executes(c->{
                 var route=lookup(c.getSource().getPlayerOrException(),kind);
                 c.getSource().sendSuccess(()->route.message(kind),false);
@@ -366,6 +366,7 @@ public final class HubContent {
             }));
         }
         home.then(check);
+        home.then(Commands.literal("cancel").executes(c->HomeTravel.cancel(c.getSource().getPlayerOrException())?1:0));
         home.then(Commands.literal("set").executes(c->{
             var p=c.getSource().getPlayerOrException();var kind=Home.of(p.level().dimension());var arrival=arrivalAt(p.position());
             if(kind==null||Registry.of(p.server).get(owner(p),kind)==null||!safeHome(p.serverLevel(),arrival)||!IntegrationContent.mayModify(p,arrival,net.minecraft.world.InteractionHand.MAIN_HAND)){
@@ -403,7 +404,7 @@ public final class HubContent {
             if(!player.getMainHandItem().isEmpty())return InteractionResult.PASS;
             if(level.isClientSide)return InteractionResult.SUCCESS;
             if(!(player instanceof ServerPlayer sp))return InteractionResult.PASS;
-            if(home==null)goToHub(sp);else goHome(sp,home);
+            if(home==null)goToHub(sp);else HomeTravel.request(sp,home,true);
             return InteractionResult.CONSUME;
         }
     }

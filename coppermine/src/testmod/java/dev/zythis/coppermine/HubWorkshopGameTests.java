@@ -27,6 +27,32 @@ import net.neoforged.neoforge.gametest.*;
 
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HubWorkshopGameTests {
+    @GameTest(template="test_room",batch="home_travel")
+    public static void pendingHomeTravelCannotDeliverAStaleOrFailedTrip(GameTestHelper h){
+        var level=h.getLevel();
+        var profile=new GameProfile(UUID.randomUUID(),"ColdHome");
+        var player=CopperlineGameTests.actor(level,profile);
+        var registry=new HubContent.Registry();
+        var owner=Optional.of(player.getUUID());
+        var home=registry.claim(player.getUUID(),HubContent.Home.WILDS);
+        var trip=new HomeTravel.Trip(player,level,player.position(),owner,home,20,level,UUID.randomUUID());
+        h.assertTrue(trip.state(player,21,false)==HomeTravel.State.WAIT&&trip.stillOwns(owner,registry),
+            "unfinished chunk should wait without moving the caller");
+        h.assertTrue(trip.state(null,21,true)==HomeTravel.State.CANCELLED
+            &&trip.state(CopperlineGameTests.actor(level,profile),21,true)==HomeTravel.State.CANCELLED,
+            "logout or a new session inherited a trip");
+        h.assertTrue(trip.state(player,20+RandomTeleport.TIMEOUT,true)==HomeTravel.State.FAILED,
+            "unbounded home wait");
+        h.assertFalse(trip.stillOwns(Optional.of(UUID.randomUUID()),registry),
+            "team change kept a trip alive via personal fallback");
+        h.assertTrue(trip.state(player,22,true)==HomeTravel.State.READY,"completed chunk never became eligible");
+        registry.setArrival(player.getUUID(),HubContent.Home.WILDS,home.pos().east());
+        h.assertFalse(trip.stillOwns(owner,registry),"changed address accepted a stale arrival");
+        player.setPos(trip.start().add(5,0,0));
+        h.assertTrue(trip.state(player,24,true)==HomeTravel.State.CANCELLED,"trip followed a departing player");
+        h.succeed();
+    }
+
     @GameTest(template="test_room",batch="home_lookup")
     public static void checkingOceanUsesOnlyCurrentTeamAndPersonalHomesWithoutAllocating(GameTestHelper h){
         var regs=h.getLevel().registryAccess();
