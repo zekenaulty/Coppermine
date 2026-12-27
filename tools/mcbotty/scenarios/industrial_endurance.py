@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coppermine_client
 import rcon
+import recovery_save
+import world_files
 import ui
 from belt_reach import slot_at, use
 from belt_two_players import tap
@@ -41,6 +43,7 @@ class Factory(Refinery):
                 and props.get("level-type", "").endswith(":flat"), "need loopback flat QA seed 484239")
         super().__init__(args)
         self.rtt = 0
+        self.world = args.server / "world"
         self.log = self.out / "factory.jsonl"
         self.last_wheel = None
         self.names = [s.name for s in self.players]
@@ -305,6 +308,38 @@ class Factory(Refinery):
         require(before["feeds"][0][RAW] > after["feeds"][0][RAW] and before["delivered"] < after["delivered"],
                 "automation did not move in the contention window")
 
+    def connected(self):
+        self.online(self.names)
+        for client in self.players:
+            require(client.status().get("in_world")
+                    and (client.state().get("player") or {}).get("name") == client.name,
+                    f"{client.name}: client disconnected during checkpoint")
+
+    def save_ledger(self, phase, row, wheel=None, *, flush=False):
+        """Only the interrupted-world comparisons need a synchronous chunk flush."""
+        self.connected()
+        if flush:
+            recovery_save.require_quiet(self.world, self.tick, row["tick"],
+                                        lambda sample: self.note(phase + "_guard", sample))
+            self.connected()
+        require(self.tick() == row["tick"], f"{phase}: tick changed before save")
+        command = "save-all flush" if flush else "save-all"
+        start = time.monotonic()
+        try:
+            reply = self.cmd(command)
+        except OSError as error:
+            self.note(phase + "_failed", dict(command=command, seconds=round(time.monotonic() - start, 3),
+                                              error=type(error).__name__))
+            raise
+        elapsed = time.monotonic() - start
+        self.note(phase + "_reply", dict(command=command, seconds=round(elapsed, 3), result=reply))
+        require("Saved the game" in reply and self.tick() == row["tick"], f"save failed: {reply}")
+        self.connected()
+        saved = world_files.read(self.world / "level.dat")["Data"]["Time"]
+        require(saved == row["tick"], f"{phase}: level saved at {saved}, expected {row['tick']}")
+        require(self.ledger(phase + "_after", row["expected"], self.names, wheel) == row, f"{phase}: live ledger changed")
+        self.note(phase + "_saved", dict(tick=saved, command=command, result=reply))
+
     def shutdown(self, total, wheel):
         for s in self.players:
             require(s.screen_class().endswith("ProjectTableScreen"), "lost shared screen")
@@ -312,9 +347,7 @@ class Factory(Refinery):
             row = self.ledger("checkpoint", total, self.names, wheel)
             require(all(v["cursor"] == {RAW: 64} for v in row["players"].values()), "lost carry")
             require(all(m["heat"] or m["wash"] for m in row["machines"]), "not mid-production")
-            reply = self.cmd("save-all flush")
-            require("Saved the game" in reply, reply)
-            self.note("flush", {"tick": self.tick(), "result": reply})
+            self.save_ledger("checkpoint", row, wheel)
         require(self.rcon.stop(), "server did not stop")
 
 
@@ -452,8 +485,9 @@ def main():
         f.note("plant_pass", {"tick": f.tick()})
         return
     rows = [json.loads(v) for v in f.log.read_text(encoding="utf-8").splitlines()]
-    prior = {"portable": "plant_pass", "pair": "portable_pass", "recover": "flush"}
-    require(rows[-1]["phase"] == prior[args.stage], "check report before proceeding")
+    # Older restart evidence ended at the synchronous flush.
+    prior = {"portable": ("plant_pass",), "pair": ("portable_pass",), "recover": ("checkpoint_saved", "flush")}
+    require(rows[-1]["phase"] in prior[args.stage], "check report before proceeding")
     wheel = next(row for row in rows if row["phase"] == "sand")
     f.last_wheel = next((v["wheel"] for v in reversed(rows) if "wheel" in v), None)
     if args.stage == "pair":
