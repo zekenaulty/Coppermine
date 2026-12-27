@@ -25,9 +25,14 @@ final class RoomBindingStore extends FoldRoomRegistry.Store {
     CompoundTag entrances = new CompoundTag();
     int writes;
     enum Fault { CRASH, UNCERTAIN, FALSE_ACK, PARTIAL }
-    enum Source { REGISTRY, PAYMENTS, CELLS, ENTRANCES }
+    enum Source { REGISTRY, PAYMENTS, CELLS, ENTRANCES, ISSUANCE, INSTALLATIONS }
     Source missing;
     UUID loseOnDebit;
+    final Map<UUID, UUID> issuedBlanks = new HashMap<>();
+    // Placement tests supply their own persisted world evidence. Original transaction tests
+    // use an idealized successful installation at the intent boundary, including on lost responses.
+    final Map<UUID, FoldRoomPlacement> installations = new HashMap<>();
+    boolean simulatePlacement;
     private Fault mode;
     private int fault;
     private boolean after;
@@ -35,6 +40,9 @@ final class RoomBindingStore extends FoldRoomRegistry.Store {
     RoomBindingStore reopen() {
         var next = new RoomBindingStore();
         next.registry = registry();
+        next.simulatePlacement = simulatePlacement;
+        next.issuedBlanks.putAll(issuedBlanks);
+        next.installations.putAll(installations);
         next.payments = payments == null ? null : payments.copy();
         next.cells = cells == null ? null : cells.copy();
         next.entrances = entrances == null ? null : entrances.copy();
@@ -76,11 +84,26 @@ final class RoomBindingStore extends FoldRoomRegistry.Store {
         for (String id : payments.getAllKeys()) {
             if (payments.hasUUID(id)) blanks.put(UUID.fromString(id), payments.getUUID(id));
         }
-        return Optional.of(new Snapshot(Optional.ofNullable(registry), blanks, paid, cells(), entrances()));
+        return Optional.of(new Snapshot(Optional.ofNullable(registry), blanks, paid, cells(), entrances(),
+                issuedBlanks, installations));
     }
 
     CompoundTag registry() { return registry == null ? null : registry.copy(); }
-    @Override Barrier registry(CompoundTag data) { return replace(() -> registry = data.copy()); }
+    @Override Barrier registry(CompoundTag data) {
+        return replace(() -> {
+            registry = data.copy();
+            if (!simulatePlacement) return;
+            for (var room : FoldRoomData.read(data.getUUID("Save"), data)) {
+                if (room.phase() != FoldRoomRegistry.Phase.BINDING) continue;
+                var key = room.key();
+                var door = room.entrance().orElseThrow();
+                var copy = new FoldRoomPlacement.Census(key, 0, 1);
+                var block = new FoldRoomPlacement.Block(door.site(), key, door.instance());
+                var placement = new FoldRoomPlacement.Receipt(room.grant().owner(), key, door.site(), door.instance());
+                installations.put(door.instance(), new FoldRoomPlacement(copy, block, placement));
+            }
+        });
+    }
 
     // Only pure decoders run here. Interrupted writes must always escape to the test.
     private static <T> T decode(Supplier<T> parser) {
@@ -93,7 +116,8 @@ final class RoomBindingStore extends FoldRoomRegistry.Store {
 
     // A blank starts as an owner UUID. Its receipt permanently retires the serial, even after a credit.
     void seed(UUID owner, UUID blank) {
-        if (payments.contains(blank.toString())) throw new IllegalStateException("Duplicate blank");
+        if (payments.contains(blank.toString()) || issuedBlanks.putIfAbsent(blank, owner) != null)
+            throw new IllegalStateException("Duplicate blank");
         payments.putUUID(blank.toString(), owner);
     }
 

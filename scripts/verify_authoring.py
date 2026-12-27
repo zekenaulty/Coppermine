@@ -4,6 +4,7 @@ import gzip
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -75,22 +76,50 @@ def regenerate(tmp):
     run("scripts/village_towns_test.py", replay("towns") / "compiled")
 
 
+def ci_catalog_base(root, env):
+    """Use the base in this checkout, even when main moved since the PR event."""
+    event = env.get("GITHUB_EVENT_NAME")
+    if event in ("push", "workflow_dispatch"):
+        return None
+    if event != "pull_request" or not re.fullmatch(r"refs/pull/[0-9]+/merge", env.get("GITHUB_REF", "")):
+        raise ValueError("Expected a pull_request merge checkout")
+    merge, head, base = (env.get(key, "") for key in ("GITHUB_SHA", "PR_HEAD", "PR_BASE"))
+    if not all(re.fullmatch("[0-9a-f]{40}", sha) for sha in (merge, head, base)):
+        raise ValueError("Missing or malformed PR revision")
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root, text=True,
+                                       env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="")).strip()
+
+    parents = git("rev-list", "--parents", "-1", "HEAD").split()
+    if len(parents) != 3 or parents[0] != merge or parents[2] != head or parents[1] == head:
+        raise ValueError(f"Expected the tested PR merge {merge} and both parents with the PR head {head} second. "
+                         f"Found {parents}. Check the merge ref and checkout depth.")
+    for parent in parents[1:]:
+        git("cat-file", "-e", parent + "^{commit}")
+    print(f"Catalog base {parents[1]} from merge {merge} (event base {base}, PR head {head})", flush=True)
+    return parents[1]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", help="Locally available Git revision for the append-only catalog check")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--base", help="Locally available Git revision for the append-only catalog check")
+    source.add_argument("--ci", action="store_true", help="Verify GitHub Actions PRs against the tested merge parent")
     args = parser.parse_args()
     if not __debug__ or sys.flags.optimize:
         parser.error("Enable assertions for studio verification")
     os.environ.pop("OPENAI_API_KEY", None)
     os.environ.update(COPPERMINE_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1")
     os.chdir(ROOT)
+    base = ci_catalog_base(ROOT, os.environ) if args.ci else args.base
     from village_jobs import CLIENT, CLIENT_NAME
     candidates = list((ROOT / "build").glob("**/moddev/artifacts/" + CLIENT_NAME))
     if not CLIENT.is_file() or len(candidates) != 1:
         parser.error(f"Expected exactly one prepared {CLIENT_NAME} in build, found {candidates}")
     for name in ("village_jobs", "village_works", "village_schematics", "expedition_templates"):
         run(f"scripts/{name}.py", "--check")
-    run("scripts/dungeon_library.py", "check", *(["--base", args.base] if args.base else []))
+    run("scripts/dungeon_library.py", "check", *(["--base", base] if base is not None else []))
     for pattern in ("dungeon_*test.py", "village_*test.py", "authoring_*test.py"):
         suite = unittest.defaultTestLoader.discover("scripts", pattern=pattern)
         result = unittest.TextTestRunner(verbosity=2).run(suite)

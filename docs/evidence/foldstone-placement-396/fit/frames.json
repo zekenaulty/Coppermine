@@ -1,0 +1,50 @@
+[
+  {
+    "image": "01-front.webp",
+    "action": "1e0adfd57fa9",
+    "game_time_before": 669,
+    "game_time_after": 679
+  },
+  {
+    "image": "02-input.webp",
+    "action": "789ce199e1f2",
+    "game_time_before": 1299,
+    "game_time_after": 1307
+  },
+  {
+    "image": "Pour.webp",
+    "action": "c7aecedc54fa",
+    "game_time_before": 1929,
+    "game_time_after": 1969
+  },
+  {
+    "image": "pouring.webp",
+    "action": "e95a1bab976a",
+    "game_time_before": 2889,
+    "game_time_after": 2929
+  },
+  {
+    "image": "05-support.webp",
+    "action": "d88ff4a910db",
+    "game_time_before": 4209,
+    "game_time_after": 4229
+  },
+  {
+    "image": "06-outlet.webp",
+    "action": "136618e4c018",
+    "game_time_before": 4349,
+    "game_time_after": 4363
+  },
+  {
+    "image": "08-rear.webp",
+    "action": "4d495fd2393c",
+    "game_time_before": 4808,
+    "game_time_after": 4816
+  },
+  {
+    "image": "11-landing.webp",
+    "action": "27dec47dce99",
+    "game_time_before": 5666,
+    "game_time_after": 5687
+  }
+]

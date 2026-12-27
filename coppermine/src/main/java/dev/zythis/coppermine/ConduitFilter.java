@@ -42,6 +42,27 @@ public final class ConduitFilter {
         return true;
     }
 
+    /** Compare extraction behavior at edit time. Slot order matters only for the first matching reserve. */
+    boolean equivalent(ConduitFilter other, ConduitDomain domain) {
+        boolean item = domain == ConduitDomain.ITEM;
+        boolean empty = item ? emptyItems() : emptyFluids();
+        boolean otherEmpty = item ? other.emptyItems() : other.emptyFluids();
+        if (empty || otherEmpty) return empty == otherEmpty;
+        return deny == other.deny && matchComponents == other.matchComponents
+                && agreesOnSamples(other, item) && other.agreesOnSamples(this, item);
+    }
+
+    private boolean agreesOnSamples(ConduitFilter other, boolean item) {
+        if (item) {
+            for (var s : items)
+                if (!s.isEmpty() && (test(s) != other.test(s) || level(s) != other.level(s))) return false;
+        } else {
+            for (var s : fluids)
+                if (!s.isEmpty() && (test(s) != other.test(s) || level(s) != other.level(s))) return false;
+        }
+        return true;
+    }
+
     private boolean same(ItemStack sample, ItemStack s) {
         return matchComponents ? ItemStack.isSameItemSameComponents(sample, s) : ItemStack.isSameItem(sample, s);
     }
