@@ -32,7 +32,10 @@ Wait for **100 ticks · Done**. The panel counts complete game ticks, about five
 | Shared pull deferred | This rule had no turn. Check other colors and duplicate rules on the same arm. A deferred turn reveals nothing about the available stock. |
 | Delivered elsewhere | Another input took some or all of the pull. Check priorities and round robin. |
 | Every pull spent its budget | Check whether stock, room and demand all remain. The budget is the allowance this rule actually received. A full pull alone cannot tell you whether a faster connection would help. |
+| Full pulls but one product never arrives | Count that product at both ends. Give it a separate filtered extraction rule on the same arm and color, then repeat the order. Both rules still share the same allowance. |
 | No route, no scheduled checks or no listed sources | Check open arms and loading. Repeat under load. Zero deliveries alone cannot identify a bottleneck. |
+
+**Before buying hardware**, compare the mix of items delivered with the order. In a [mixed factory run](https://github.com/zekenaulty/Coppermine/issues/625#issuecomment-8113617715), one minute after a blockage produced no more tracks. A separate track rule on the same arm delivered 80 in the repeat. The total transfer allowance stayed the same. **Supply** counts all items delivered to the selected rule, so check individual products in the receiving inventory.
 
 **Coverage.** The panel follows up to 16 eligible item extraction rules in the current section and on earlier conduits along the path to it. It excludes extraction from the selected machine itself. The count can miss side branches, clipped rules, untracked blocks and other routes outside that view. A partial result always describes the listed sources only. Changing permissions, replacing a machine, losing the link or a slow refresh can end a reading. Check the refreshed location and open **Supply** again. If the server is busy, wait and choose **Again**.
 
