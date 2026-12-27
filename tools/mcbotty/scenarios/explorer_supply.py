@@ -10,6 +10,8 @@ It leaves the assembly intact and restores the peer to Survival. Leave other RCO
 
 Inspect the saved frames for the actual colors, warnings and drawn readings. Expect zero here
 on mismatched channels, then 320 items over 100 ticks, 5/5 full pulls and zero elsewhere.
+With --check-shared the script then adds a duplicate extraction rule by command and leaves it
+installed. Inspect Source 2/2 for five deferred pulls, no allowance and no stock or route claims.
 The two displays can start on different ticks. Never add their counts or use frame time as TPS.
 """
 import argparse
@@ -175,11 +177,11 @@ def enter(s):
     frame(s, "receiver")
 
 
-def observe(cmd, both, stage, out):
+def observe(cmd, both, stage, out, sources=1):
     def open_panel(s):
         click(s, "Supply")
         buttons = wait(s, "Counts", "Again", "Settings", absent=("Edit", "Apply"))
-        require("Source 1/1" in buttons, "Expected one source conduit")
+        require(f"Source 1/{sources}" in buttons, f"Expected {sources} source rules")
 
     start = tick(cmd)
     both(open_panel)
@@ -202,7 +204,46 @@ def capture(s, stage):
     wait(s, "Rule 2/3", "Supply")
 
 
-def check(cmd, writer, peer, out):
+def verify_copy(drained, copied):
+    require(all(drained[k] == copied[k] for k in ("ports", "exit", "supply", "receiver")),
+            "Stock or primary settings changed while adding the duplicate")
+    # The serializer may place north before or after south. Match the whole original rule,
+    # including its nested item filter, then check the second, flat rule field by field.
+    old = re.escape(drained["rule"][1:-1])
+    match = re.fullmatch(r"\[(?:" + old + r", (\{[^{}]*\})|(\{[^{}]*\}), " + old + r")\]", copied["rule"])
+    require(match, "Expected the original rule and one new copy")
+    fields = (match[1] or match[2])[1:-1].split(", ")
+    require(sorted(fields) == sorted(['Arm: "north"', 'Domain: "item"', 'Target: "south"', "Rule: 1", "Extract: 1b",
+                                      "Insert: 0b", "ExtractChannel: 4b", "RoundRobin: 0b"]), "Wrong duplicate rule")
+
+
+def shared_arm(cmd, both, out, drained):
+    duplicate = ('{Arm:"north",Domain:"item",Target:"south",Rule:1,'
+                 'Extract:1b,ExtractChannel:4b,RoundRobin:0b}')
+    require("Modified block data" in cmd(f"data modify block {PIPE} BlockFaces append value {duplicate}"),
+            "Could not add a second extraction rule")
+    start = sample(cmd, out, "copy")
+    verify_copy(drained, start)
+    # A changed rule set invalidates the old page. Allow two normal refresh periods.
+    deadline = time.monotonic() + 45
+    while tick(cmd) < start["end"] + 40:
+        require(time.monotonic() < deadline, "No refresh after adding the duplicate")
+        time.sleep(.5)
+    both(lambda s: wait(s, "Edit", "Supply", "Rule 2/3"))
+    observe(cmd, both, "shared", out, sources=2)
+
+    def inspect(s):
+        frame(s, "primary")
+        click(s, "Source 1/2")
+        wait(s, "Source 2/2", "Counts")
+        capture(s, "deferred")
+
+    both(inspect)
+    verify_copy(drained, sample(cmd, out, "aftercopy"))
+    print("Inventories and settings preserved. Check both copies for five deferrals and no offers.")
+
+
+def check(cmd, writer, peer, out, check_shared=False):
     def both(action):
         ui.together(lambda: action(writer), lambda: action(peer))
 
@@ -262,7 +303,10 @@ def check(cmd, writer, peer, out):
     while "copper_ingot" in cmd(f"data get block {SUPPLY} Items"):
         require(time.monotonic() < deadline, "Surplus did not drain")
         time.sleep(1)
-    verify(before, sample(cmd, out, "drained"), 27, 26)
+    drained = sample(cmd, out, "drained")
+    verify(before, drained, 27, 26)
+    if check_shared:
+        shared_arm(cmd, both, out, drained)
     outside(cmd, writer, peer)
     print("One channel changed. 1,676 copper delivered and five iron retained. Inspect both sets of frames.")
 
@@ -271,6 +315,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("server-dir", "writer", "peer", "evidence"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--check-shared", action="store_true",
+                        help="After drain, add a duplicate north rule and capture both sources")
     args = parser.parse_args()
     server = disposable(args.server_dir, "server")
     folders = [disposable(p, "client") for p in (args.writer, args.peer)]
@@ -284,6 +330,6 @@ if __name__ == "__main__":
                 for p, role, user in zip(folders, ("writer", "peer"), users)]
     connection = rcon.Rcon.for_server(server)
     try:
-        check(connection.command, *sessions, args.evidence)
+        check(connection.command, *sessions, args.evidence, args.check_shared)
     finally:
         connection.close()

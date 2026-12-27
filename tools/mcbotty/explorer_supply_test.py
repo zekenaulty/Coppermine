@@ -42,5 +42,46 @@ class ExplorerSupplyTest(unittest.TestCase):
                 run.verify(BEFORE, dict(SAVED, supply=source, receiver=received), 1)
 
 
+class ExplorerCopyTest(unittest.TestCase):
+    south = ('{InsertFilter: {Items: [{count: 1, Slot: 0b, id: "minecraft:copper_ingot"}]}, Speed: 3b, '
+             'ExtractChannel: 11b, Target: "up", Priority: 7, InsertChannel: 4b, Extract: 1b, Rule: 3, '
+             'Insert: 1b, Domain: "item", Arm: "south"}')
+    north = ('{ExtractChannel: 4b, Target: "south", RoundRobin: 0b, Extract: 1b, Rule: 1, '
+             'Insert: 0b, Domain: "item", Arm: "north"}')
+    drained = dict(SAVED, stage="drained", receiver=barrel(1676), rule=f"[{south}]")
+    copied = dict(drained, stage="copy", rule=f"[{north}, {south}]")
+
+    def test_accepts_either_rule_order_and_reordered_copy_fields(self):
+        reversed_fields = "{" + ", ".join(reversed(self.north[1:-1].split(", "))) + "}"
+        for rule in (self.copied["rule"], f"[{self.south}, {reversed_fields}]"):
+            with self.subTest(rule=rule):
+                run.verify_copy(self.drained, dict(self.copied, rule=rule))
+
+    def test_rejects_changes_outside_the_copy(self):
+        for change in (dict(supply=barrel(0, 4)), dict(receiver=barrel(1675)),
+                       dict(ports=self.drained["ports"].replace("RoundRobin: 0b", "RoundRobin: 1b")),
+                       dict(exit=self.drained["exit"].replace("12b", "13b")),
+                       dict(rule=self.copied["rule"].replace("Priority: 7", "Priority: 6")),
+                       dict(rule=self.copied["rule"].replace("copper_ingot", "iron_ingot"))):
+            with self.subTest(change=change), self.assertRaises(SystemExit):
+                run.verify_copy(self.drained, dict(self.copied, **change))
+
+    def test_requires_one_original_and_exactly_one_well_formed_copy(self):
+        for rule in (self.drained["rule"], f"[{self.north}]", f"[{self.south}, {self.south}]",
+                     f"[{self.north}, {self.south}, {self.north}]", f"[{self.south}, {self.north[:-1]}]"):
+            with self.subTest(rule=rule), self.assertRaises(SystemExit):
+                run.verify_copy(self.drained, dict(self.copied, rule=rule))
+
+    def test_rejects_altered_missing_duplicate_or_extra_copy_fields(self):
+        for old, new in (("ExtractChannel: 4b", "ExtractChannel: 3b"), ('Target: "south"', 'Target: "up"'),
+                         ("RoundRobin: 0b", "RoundRobin: 1b"), ("Extract: 1b", "Extract: 0b"),
+                         ("Rule: 1", "Rule: 2"), ("Insert: 0b", "Insert: 1b"),
+                         ('Domain: "item"', 'Domain: "fluid"'), ('Arm: "north"', 'Arm: "south"'),
+                         ("Insert: 0b, ", ""), ("Rule: 1", "Rule: 1, Rule: 1"), ("Rule: 1", "Rule: 1, Speed: 3b")):
+            copy = self.north.replace(old, new)
+            with self.subTest(copy=copy), self.assertRaises(SystemExit):
+                run.verify_copy(self.drained, dict(self.copied, rule=f"[{copy}, {self.south}]"))
+
+
 if __name__ == "__main__":
     unittest.main()

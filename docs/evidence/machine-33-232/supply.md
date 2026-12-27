@@ -35,7 +35,7 @@ One batch had moved before the restock sample. In the next ten scheduled pulls, 
 
 **Recovery on the other server.** Both initial readings [expired](shared/expired-2.png) during slow rendering, before staging. The screen returned to the same receiver. After checking the barrels, ports and rule against the baseline, we [reopened Supply](shared/reopened-3.png) and resumed at the first capture. No Apply was retried. Fourteen scheduled pulls between 14255 and 14531 moved 896 copper. The final counts matched the fresh run.
 
-**Duplicate rule.** After drain on the recovery server, with both viewers back in Survival, we added a second copy of the north pull. This command sets up the test on the disposable server.
+**Duplicate rule.** For this extra check, append `--check-shared` to the command above. After drain on the recovery server, with both viewers back in Survival, we added a second copy of the north pull. This command sets up the test on the disposable server.
 
 ```mcfunction
 data modify block 40 -59 36 BlockFaces append value {Arm:"north",Domain:"item",Target:"south",Rule:1,Extract:1b,ExtractChannel:4b,RoundRobin:0b}
