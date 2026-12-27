@@ -24,19 +24,32 @@ final class ConduitHardwareEdit {
     }
 
     // Source capability and control only. A usable source says nothing about actual delivery or demand.
-    record Reading(Key key, int installed, boolean configured, boolean usable) {}
+    record Reading(Key key, int installed, boolean configured, boolean usable, boolean signalUnknown) {
+        Reading(Key key, int installed, boolean configured, boolean usable) {
+            this(key, installed, configured, usable, false);
+        }
+    }
 
     static Reading inspect(ServerLevel level, CopperlineConduitEntity node, Key key) {
         var at = node.getBlockPos();
         var from = at.relative(key.arm());
-        boolean configured = false, usable = false;
+        boolean configured = false, usable = false, unknown = false;
         boolean open = node.getLevel() == level && !node.isRemoved() && Postmark.loaded(level, at)
                 && level.getBlockEntity(at) == node && Postmark.loaded(level, from) && node.supportsDomain(key.domain())
                 && !node.isSideClosed(key.arm()) && !(key.domain() == ConduitDomain.ITEM && node.fitted(key.arm()));
         for (var port : node.routes(key.domain(), key.arm())) {
             if (!port.extract || key.domain() != ConduitDomain.ENERGY && port.extractChannel != key.color()) continue;
             configured = true;
-            if (!open || !enabled(level, node, port)) continue;
+            if (!open || port.control == ConduitPort.Control.NEVER) continue;
+            if (port.control != ConduitPort.Control.ALWAYS) {
+                int signal = port.signalChannel >= 0 ? ConduitRedstone.sampledLevel(level, at, port.signalChannel)
+                        : !ConduitRedstone.signalAreaLoaded(level, at) ? -1 : level.hasNeighborSignal(at) ? 15 : 0;
+                if (signal < 0) {
+                    unknown = true;
+                    continue;
+                }
+                if (!port.allows(signal)) continue;
+            }
             usable = switch (key.domain()) {
                 case ITEM -> level.getCapability(Capabilities.ItemHandler.BLOCK, from, port.target) != null;
                 case FLUID -> level.getCapability(Capabilities.FluidHandler.BLOCK, from, port.target) != null;
@@ -48,21 +61,7 @@ final class ConduitHardwareEdit {
             };
             if (usable) break;
         }
-        return new Reading(key, node.hardware().count(key), configured, usable);
-    }
-
-    private static boolean enabled(ServerLevel level, CopperlineConduitEntity node, ConduitPort port) {
-        if (port.control == ConduitPort.Control.ALWAYS) return true;
-        if (port.control == ConduitPort.Control.NEVER) return false;
-        var at = node.getBlockPos();
-        if (port.signalChannel < 0) {
-            if (!ConduitRedstone.signalAreaLoaded(level, at)) return false;
-        } else {
-            // Never refresh a signal network for inspection. Refresh can emit power into the world.
-            if (!ConduitRedstone.channelLoaded(level, at)
-                    || ConduitRedstone.refreshedAt(level, at) != level.getGameTime()) return false;
-        }
-        return node.allows(level, port);
+        return new Reading(key, node.hardware().count(key), configured, usable, unknown && !usable);
     }
 
     record Offer(Verdict verdict, Preview preview) {}
