@@ -87,9 +87,60 @@ public final class WildsSearchGameTests {
             var live = load(job, here);
             expired.deadline = level.getGameTime();
             job.poll(slot -> false);
+            var deadline = job.deadlines.getFirst();
+            h.assertTrue(!deadline.total() && deadline.phase() == NearbyWildsHomes.Phase.START
+                && deadline.chunks().held() == 1 && deadline.chunks().wanted() == 1,
+                "phase timeout lost its counts before releasing tickets");
             h.assertTrue(expired.tickets.isEmpty() && job.active.equals(List.of(live)) && live.tickets.contains(here)
                     && job.rejected == 1 && job.lastReason.contains("timeout"),
                 "phase timeout did not retire just the stalled candidate");
+        } finally {
+            NearbyWildsHomes.releaseAll(level.getServer());
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "wilds_search_readiness")
+    public static void deadlineDiagnosticsDoNotRequestOrReleaseTerrain(GameTestHelper h) {
+        var held = java.util.stream.IntStream.range(0, 94).mapToObj(i -> new ChunkPos(i, 0)).toList();
+        var counts = NearbyWildsHomes.Readiness.count(108, held, pos -> pos.x < 76, pos -> pos.x < 30);
+        h.assertTrue(counts.equals(new NearbyWildsHomes.Readiness(108, 94, 76, 30, 30))
+                && counts.waiting().equals("14 queued, 18 waiting for terrain, 46 waiting for entities"),
+            "unheld chunks were counted as surveyed or terrain alone counted as ready");
+        var disjoint = NearbyWildsHomes.Readiness.count(94, held, pos -> pos.x < 47, pos -> pos.x >= 47);
+        h.assertTrue(disjoint.ready() == 0 && disjoint.entities() == 47, "readiness must require both conditions");
+
+        var level = h.getLevel();
+        var shared = NearbyWildsHomes.tickets(level.getServer());
+        var job = NearbyWildsHomes.begin(teams(h, 1, "WildsWait").getFirst(), level, UUID.randomUUID());
+        var here = new ChunkPos(h.absolutePos(BlockPos.ZERO));
+        var far = new ChunkPos(here.x + 512, here.z);
+        try {
+            var slot = load(job, here, far, here);
+            slot.requestChunks(NearbyWildsHomes.Phase.VILLAGE, List.of(here, far, here));
+            slot.settled = job.expires + 5;
+            var other = job.new Candidate(far);
+            other.requestChunks(NearbyWildsHomes.Phase.VILLAGE, List.of(far, new ChunkPos(far.x + 1, far.z)));
+            job.active.add(other);
+            int permits = shared.remaining;
+            long deadline = slot.deadline;
+            h.assertFalse(job.expireIfDue(job.expires - 1), "search expired early");
+            h.assertTrue(job.expireIfDue(job.expires), "search missed its deadline");
+            var sample = job.deadlines.getFirst();
+            h.assertTrue(job.deadlines.size() == 2 && job.deadlines.getLast().chunks().wanted() == 2
+                    && job.deadlines.getLast().chunks().held() == 0 && job.searchDetails().contains("1 queued")
+                    && job.searchDetails().contains("giving villagers time"),
+                "timeout displayed a different candidate than progress or omitted its peer from the log");
+            h.assertTrue(sample.total() && sample.settling() && sample.chunks().wanted() == 2
+                    && sample.chunks().held() == 1 && sample.chunks().terrain() == 1
+                    && "Total timeout".equals(job.candidateOutcomes.get(here.toLong())),
+                "total timeout lost its last live candidate or counted duplicate chunks");
+            h.assertTrue(shared.remaining == permits && slot.deadline == deadline && job.ticketBudget == 0
+                    && shared.holders(level.dimension(), here) == 1 && shared.holders(level.dimension(), far) == 0,
+                "observing timeout changed a budget, deadline or ticket");
+            job.release();
+            h.assertTrue(shared.holders(level.dimension(), here) == 0 && job.searchDetails().contains("1 queued"),
+                "cleanup leaked tickets or discarded evidence");
         } finally {
             NearbyWildsHomes.releaseAll(level.getServer());
         }
