@@ -44,7 +44,9 @@ public final class FoundryEntity extends KineticBlockEntity {
         return lastStressApplied = (float) BlockStressValues.getImpact(AllBlocks.MECHANICAL_PRESS.get());
     }
 
-    boolean formed() { return level != null && level.isClientSide ? scene.stage() != FoundryScene.Stage.LOOSE : owner != null; }
+    boolean formed() {
+        return level != null && level.isClientSide ? scene.stage() != FoundryScene.Stage.LOOSE : owner != null;
+    }
     UUID owner() { return owner; }
     public Direction front() { return getBlockState().getValue(FoundryBlock.FACING); }
     public FoundryScene scene() { return scene; }
@@ -247,10 +249,12 @@ public final class FoundryEntity extends KineticBlockEntity {
             server.playSound(null, mold, sound, SoundSource.BLOCKS, .5f, 1.25f);
         }
         if (before == FoundryCharge.Phase.QUENCH && charge.water() % 100 == 0) {
-            double along = .6 + 1.55 * (1 - (double) charge.water() / FoundryCharge.WATER);
+            double along = .35 + 1.9 * (1 - (double) charge.water() / FoundryCharge.WATER);
+            var bed = worldPosition.getCenter().add(front().getStepX() * 11.25 / 16, .75,
+                    front().getStepZ() * 11.25 / 16);
             server.sendParticles(ParticleTypes.CLOUD,
-                    worldPosition.getX() + .5 + along * right.getStepX(), worldPosition.getY() + 1.25,
-                    worldPosition.getZ() + .5 + along * right.getStepZ(), 3, .09, .05, .09, .018);
+                    bed.x + along * right.getStepX(), bed.y, bed.z + along * right.getStepZ(),
+                    3, .09, .05, .09, .018);
         }
     }
 
@@ -292,7 +296,7 @@ public final class FoundryEntity extends KineticBlockEntity {
         owner = tag.hasUUID("Operator") ? tag.getUUID("Operator") : null;
         dry = formed() ? net.minecraft.util.Mth.clamp(tag.getFloat("DryTurn"), 0, FoundryCharge.TURN) : 0;
         status = formed() ? Status.STRUCTURE : Status.UNFORMED;
-        scene = FoundryScene.LOOSE;
+        scene = FoundryScene.of(charge, status, dry);
         source = null;
         lastStep = Long.MIN_VALUE;
     }

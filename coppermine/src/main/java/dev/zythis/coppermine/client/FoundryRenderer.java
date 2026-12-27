@@ -53,6 +53,9 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
         private static final Block BAND = Blocks.COPPER_BLOCK, EDGE = Blocks.CUT_COPPER, LINING = Blocks.MUD_BRICKS;
         private static final ResourceLocation METAL = ResourceLocation.withDefaultNamespace("block/lava_still");
         private static final float AXLE_X = 4.5f, AXLE_Y = 25.6f, RADIUS = 5.4f, DEPTH = 6;
+        private static final int[] SEATS = {-32, 32}, STANDS = {-35, -12}, POSTS = {28, 36},
+                STOPS = {4, 37}, CLAMPS = {6, 18, 33};
+        private static final float[] UPRIGHTS = {-6.3f, 5.35f};
 
         private void draw(FoundryScene s, float tipped) {
             frame(s);
@@ -70,9 +73,13 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
 
         /** The bearing, stop arm and two dissimilar service ends arrive together on Form. */
         private void frame(FoundryScene s) {
-            for (int end : new int[]{-32, 32}) {
+            for (int end : SEATS) {
                 bar(STEEL, end - 7, 12, -7, 14, 4, 14);
                 bar(BAND, end - 7.4, 14, -7.4, 14.8, 1.6, 14.8);
+                bar(STEEL, end - 6, 16, -7, 12, .55, 28);
+                bar(EDGE, end - 5, 16.55, 17, 10, .9, 4);
+                bar(IRON, end - 4, 17.45, 18, 1.5, .55, 1.5);
+                bar(IRON, end + 2.5, 17.45, 18, 1.5, .55, 1.5);
             }
             bar(STEEL, -38, 16, -5, 76, 1, 8);
             bar(BAND, -38, 16, 3, 76, .8, .8);
@@ -85,12 +92,13 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
             float angle = 360 * (s.dryTurn() + 2 * s.tipped());
             MachineDetailClient.cog(pose, buffers, light, AXLE_X, AXLE_Y, -9, .77f, angle, Direction.Axis.Z);
             pose.popPose();
-            bar(STEEL, -7, 16.1, 9, 3, 4, 3);
+            bar(STEEL, -7, 16, 5, 3, 1, 7);
+            bar(STEEL, -7, 17, 9, 3, 3, 3);
             bar(STEEL, -7.3, 19, 8.7, 3.6, 1.6, 3.6);
             // A dropped red stop arm is distinct from an empty or cooled machine, even in silhouette.
             pose.pushPose();
             pose.translate(-5.5, 20, 12.4);
-            pose.mulPose(Axis.ZP.rotationDegrees(s.stopped() ? 0 : 68));
+            pose.mulPose(Axis.ZP.rotationDegrees(s.stopped() ? 0 : -68));
             bar(s.stopped() ? Blocks.RED_CONCRETE : BAND, -7, -.8, 0, 8, 1.6, .9);
             bar(IRON, -6.5, -.95, -.1, 1.2, 1.9, 1.1);
             bar(STEEL, -.6, -.6, .9, 1.2, 1.2, .55);
@@ -99,11 +107,18 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
 
         private void feed(FoundryScene s) {
             // A gravity rack. Each group of sixteen paid deliveries advances the queue by one place.
-            for (int x : new int[]{-35, -12}) {
+            for (int x : STANDS) {
                 bar(STEEL, x, 17, -2, 3, 10, 9);
                 bar(EDGE, x - .5, 18, -2.5, 4, 4, 10);
                 bar(IRON, x + .8, 19.25, 7.5, 1.4, 1.4, .65);
             }
+            // The rack advances four pitches per revolution. The drive holds when there is no paid heat.
+            bar(STEEL, -32, 20, .5, 20, 2, 3);
+            bar(IRON, -23, 19.5, 1, 3, 3, 6.5);
+            pose.pushPose();
+            pose.scale(16, 16, 16);
+            MachineDetailClient.cog(pose, buffers, light, -21.5, 21, 6, .53f, -360 * s.melted(), Direction.Axis.Z);
+            pose.popPose();
             pose.pushPose();
             pose.translate(-3, 26, 0);
             pose.mulPose(Axis.ZP.rotationDegrees(-3));
@@ -144,9 +159,9 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
             bar(LINING, -6.3, -6, 1.4, .9, 6, 7);
             bar(LINING, 5.4, -6, 1.4, .9, 6, 7);
             // Inspection slit between the bottom shoe and the retaining band.
-            bar(BAND, -6.55, -6.8, 8.4, 13.1, 1.5, 1.2);
-            bar(BAND, -6.55, -.75, 8.4, 13.1, .95, 1.2);
-            for (float x : new float[]{-6.3f, 5.35f}) {
+            bar(BAND, -6.35, -6.8, 8.4, 12.7, 1.5, 1.2);
+            bar(BAND, -6.35, -.75, 8.4, 12.7, .95, 1.2);
+            for (float x : UPRIGHTS) {
                 bar(STEEL, x, -5.3, 8.4, .95, 4.55, .9);
                 bar(IRON, x, -6.65, 9.6, .95, .95, .4);
             }
@@ -192,10 +207,11 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
             // The rear tank feeds from the far end. Its blue sight glass falls only on serviced ticks.
             bar(STEEL, 28, 17, -7, 10, 1, 8);
             bar(EDGE, 28, 18, -7, 10, 10, 2);
-            for (int x : new int[]{28, 36}) bar(BAND, x, 18, -5, 2, 10, 6);
+            for (int x : POSTS) bar(BAND, x, 18, -5, 2, 10, 6);
             bar(STEEL, 27.5, 28, -7.5, 11, 1, 9);
             bar(IRON, 30, 18, -4.8, 6, 10, 1);
             if (s.water() > 0) bar(Blocks.LIGHT_BLUE_CONCRETE, 30, 18, -3.8, 6, 10 * s.reservoir(), 4.5);
+            for (int y = 20; y < 28; y += 2) bar(IRON, 35, y, .75, 2.5, .42, .4);
             bar(BAND, 23, 25, -4, 5, 2, 2);
             bar(BAND, 22, 23, -4, 2, 4, 10);
             if (s.status() == FoundryEntity.Status.QUENCH)
@@ -205,7 +221,7 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
             if (s.mold()) {
                 bar(LINING, 4, 16.6, 2.5, 34, 2.9, 1);
                 bar(LINING, 4, 16.6, 11, 34, 1.1, 1.4);
-                for (int x : new int[]{4, 37}) bar(EDGE, x, 16.6, 3.5, 1, 2.8, 7.5);
+                for (int x : STOPS) bar(EDGE, x, 16.6, 3.5, 1, 2.8, 7.5);
             }
             if (s.stage() == Stage.TIPPING && tipped > 0) hot(5, 16.65, 3.5, 32, 2.7 * tipped, 7.5);
             if (s.stage() == Stage.COOLING) {
@@ -215,7 +231,7 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
             }
             if (s.stage() == Stage.READY) {
                 bar(STEEL, 5, 17.85, 3.5, 32, 2.9, 7.5);
-                for (int x : new int[]{6, 18, 33}) {
+                for (int x : CLAMPS) {
                     bar(IRON, x, 20.75, 4.5, 3, .7, 5.5);
                     bar(BAND, x, 18.25, 11, 3, 2, .5);
                 }
@@ -226,6 +242,13 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
 
         private void hot(double x, double y, double z, double w, double h, double d) {
             block(Blocks.SHROOMLIGHT, LightTexture.FULL_BRIGHT, x, y, z, w, h, d);
+            // Keep the same incandescent surface from the sight glass through the lip to the mold.
+            var texture = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(METAL);
+            float left = (float) x, right = (float) (x + w), top = (float) (y + h), front = (float) (z + d + .01);
+            vertex(texture, left, (float) y, front, 0, 1);
+            vertex(texture, right, (float) y, front, 1, 1);
+            vertex(texture, right, top, front, 1, 0);
+            vertex(texture, left, top, front, 0, 0);
         }
 
         private void bar(Block material, double x, double y, double z, double w, double h, double d) {

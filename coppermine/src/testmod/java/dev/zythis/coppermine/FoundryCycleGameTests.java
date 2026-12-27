@@ -105,11 +105,23 @@ public final class FoundryCycleGameTests {
         h.assertTrue(player.gameMode.useItemOn(player, level, tool, HAND, hit).consumesAction()
                 && machine.formed() && machine.front() == Direction.SOUTH && tool.getDamageValue() == 0,
                 "smart click must form without turning or spending the tool");
+        var original = tool.copy();
+        player.gameMode.useItemOn(player, level, tool, HAND, hit);
+        h.assertTrue(machine.formed() && machine.front() == Direction.SOUTH && ItemStack.matches(tool, original)
+                && !FoundryContent.FOUNDRY.get().onWrenched(machine.getBlockState(),
+                new net.minecraft.world.item.context.UseOnContext(player, HAND, hit)).consumesAction(),
+                "repeated commissioning or a refused turn earned wrench credit");
         fill(h, player, machine);
         var packet = machine.getUpdateTag(level.registryAccess());
         var scene = FoundryScene.read(packet.getCompound("Aisle"));
         h.assertTrue(!packet.contains("Charge") && !packet.contains("Operator") && scene.mold() && scene.iron() == 4
                 && scene.water() == 1000 && scene.equals(machine.scene()), "observer stock missing or private data copied");
+        // An observer can start tracking and the operator can release before the first thermal tick.
+        var reload = new FoundryEntity(pos, machine.getBlockState());
+        reload.setLevel(level);
+        reload.loadWithComponents(machine.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+        h.assertTrue(reload.scene().equals(FoundryScene.read(reload.getUpdateTag(level.registryAccess()).getCompound("Aisle")))
+                && reload.scene().mold() && reload.scene().stopped(), "reload cache lost the commissioned scene");
         machine.unform();
         h.assertTrue(machine.scene() == FoundryScene.LOOSE && machine.charge().ready(), "release lost the charge");
         h.succeed();

@@ -25,6 +25,7 @@
   "gui.coppermine.foundry.turns": "Ladle travel · Two turns",
   "gui.coppermine.foundry.cooling": "Quench · 25 mB per tick",
   "gui.coppermine.foundry.test": "Commissioning · One shaft turn",
+  "gui.coppermine.foundry.seated": "Already formed. Open empty-handed to pour or release.",
   "gui.coppermine.foundry.complete": "Bedplate ready",
   "gui.coppermine.foundry.layer0": "Floor",
   "gui.coppermine.foundry.layer1": "Work level",
