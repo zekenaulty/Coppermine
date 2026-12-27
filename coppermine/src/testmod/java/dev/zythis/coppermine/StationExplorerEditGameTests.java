@@ -107,7 +107,7 @@ public final class StationExplorerEditGameTests {
     }
 
     /** One unbranched run folded into test_room. The first 31 conduits fill the page with the station. */
-    private static final class LongRun {
+    static final class LongRun {
         final ProjectTableGameTests.Bench bench;
         final ProjectTableMenu menu;
         final BlockPos barrel;

@@ -467,7 +467,11 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
-    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
+    @Override public void removed(Player player) {
+        explorer.edits.invalidate();
+        super.removed(player);
+        if (!player.level().isClientSide) clearContainer(player, transferDock.items());
+    }
     @Override public void broadcastChanges() {
         if (crafting) return;
         refresh();

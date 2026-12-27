@@ -15,7 +15,27 @@ From **Station → Item sides** on a placed table or refinery, select the tile f
 - For example, if the source extracts on yellow and a barrel accepts copper on light blue, change the barrel’s **To** channel to yellow. Check both inventories. The filter still applies and the source, reverse direction and other rules keep their settings.
 - If the view changes, check the refreshed connection and propose the change again. Someone else may have edited a filter, replaced the machine or closed an arm. If a save is unconfirmed, check the current value before retrying. The server rechecks your station session, route, permissions, machine identity and settings on Apply.
 - The viewer requests a refresh every 20 ticks. After 60 ticks without renewal the view and any unsent proposal expire. A [delayed read](../evidence/machine-33-232/README.md) can return to the same section after the server checks the path again. The server allows one ordinary scan per menu per 10 ticks and an additional check for a submitted view. Both share a budget of four scans per server tick. Each scene contains up to 32 blocks and 24 configured rules per conduit. The first scene includes the station. Each later scene also rechecks the hidden path to that station before displaying any blocks or accepting a change. Each complete packet is under 7 KiB. A partial branch is labeled.
-- Use the local port controls for new rules, filters, rates, priorities, world fittings and other settings. Wireless hops, measured flow and supply diagnostics for machine 33 remain open on #232.
+- Use the local port controls for new rules, filters, rates, priorities, world fittings and other settings. Wireless hops and measurement of other resources remain outside this view.
+
+## Check an item supply
+
+Pick a machine with an item input, select its connected face and cycle **Rule** to the input you want to check. Choose **Supply**. You can do this with inspection permission alone. The right side shows the selected input and the sum of deliveries from the listed sources. Use **Source** on the left to check each pull rule. Its coordinates identify the conduit. Its arm points to the source machine, and the target is the face the conduit asks for items.
+
+Wait for **100 ticks · Done**. The panel counts complete game ticks, about five seconds at 20 TPS. **Counts** shows individual checks and offers. One stack can be offered repeatedly. Only committed items count as delivered. **Again** starts a fresh window. Use **Settings** to return to the same rule, compare a proposed channel with the live one, and apply it if appropriate. After changing settings, take a new reading.
+
+| What you see | What to check |
+| --- | --- |
+| Channel mismatch | Compare the source’s **From** color with this input’s **To** color. The colors must agree for this pair. |
+| No extractable input | Check the stock and output face. A machine may hold items it cannot release here. |
+| Redstone blocked or a filter held items back | Check the signal mode, allowed items, reserves and input stock limits. |
+| Receiver refused offers | Check for free space and whether this face accepts the offered items. |
+| Delivered elsewhere | Another input took some or all of the pull. Check priorities and round robin. |
+| Every pull spent its budget | Check whether stock, room and demand all remain. A full batch alone cannot tell you whether a faster connection would help. |
+| No route, no scheduled checks or no listed sources | Check open arms and loading. Repeat under load. Zero deliveries alone cannot identify a bottleneck. |
+
+**Coverage.** The panel follows up to 16 eligible item extraction rules in the current section and on earlier conduits along the path to it. It excludes extraction from the selected machine itself. The count can miss side branches, clipped rules, untracked blocks and other routes outside that view. A partial result always describes the listed sources only. Changing permissions, replacing a machine or losing the link can end a reading. Check the refreshed location and open **Supply** again. If the server is busy, wait and choose **Again**.
+
+[Two-viewer walkthrough and measured examples](../evidence/machine-33-232/supply.md) · [How the counters work](../evidence/conduit-observation-638/README.md)
 
 ## Original design and API review
 

@@ -1,0 +1,50 @@
+# What reached machine 33?
+
+[Using Supply](../../factory/network-explorer.md#check-an-item-supply) · [First 32 blocks and Follow](README.md) · [Server readings and capture intervals](supply/observations.json)
+
+The first case needs a setting change. The second reaches the configured extraction limit. Both use the same item input on the south barrel beyond the first view. Check the **From** and **To** colors, then account for items left at the source, delivered to this input and delivered elsewhere.
+
+## Replay the two cases
+
+Start two fresh disposable McBotty clients on a fresh, flat, loopback server with seed 232. Choose Peaceful and Industry normal. Join with two distinct non-operator names in Survival. Use English, 960 × 720, scales 2 and 3 respectively. Close the screens. Leave hotbar slot 8 and the offhand empty and keep both players free of copper and iron ingots. The [scenario](../../../tools/mcbotty/scenarios/explorer_supply.py) moves both players, builds the [U](README.md#reproduce) on a clear site, briefly switches the peer to Adventure, checks the inventories and leaves the fixture in place. Substitute your own disposable directory names and use a new evidence directory.
+
+```sh
+python3 tools/mcbotty/scenarios/explorer_supply.py \
+  --server-dir runs/qa-server-m33 \
+  --writer runs/qa-client-m33a --peer runs/qa-client-m33b \
+  --evidence .local/m33/supply1
+```
+
+Check both rendered panels manually. The script verifies inventories, settings, the source cursor and timing. It cannot read the pixels. **Done** must show 100 ticks on both clients. The two clients have overlapping windows, so do not add their readings. A result that ran out of stock or room before the windows finished is inconclusive.
+
+| Check | Observed result |
+| --- | --- |
+| Mismatch · [GUI 2](supply/mismatch-2.png) · [GUI 3](supply/mismatch-3.png) | North extraction yellow, south item rule 4 light blue. Both showed 0 delivered, 0 elsewhere and 0/5 full pulls. [Counts](supply/mismatch-counts-2.png) showed 5 no-route checks. The same 12 copper were offered five times. All 12 copper and 5 iron remained in the source at tick 19816. |
+| Single Apply · [read-only peer](supply/saved-3.png) | To changed from light blue to yellow. At 20172 the barrel held 12 copper. The five iron stayed behind. Only that insertion channel changed, with one north cursor advance. No second Apply. |
+| Pressure · [GUI 2](supply/budget-2.png) · [GUI 3](supply/budget-3.png) | Added 26 stacks of 64 copper with the iron still in slot 1. Each viewer measured 320 here, 0 elsewhere, 5/5 full pulls, budget 320/320. [Peer counts](supply/budget-counts-3.png) show 345 offered because the five iron were offered five times too. They were filtered each time. |
+| Independent inventory check | Between ticks 20210 and 20430 the source fell from 1,536 to 832 copper, the receiver grew from 140 to 844 and the source cursor went from 3 to 14. All 11 scheduled pulls moved 64. Both windows began after 20216 and were underway by 20283. Even at the end the receiver had 884 free places and the source held 832 copper. |
+| Final drain | At 20791 all 1,676 copper were in the receiver. The source retained only the 5 iron. No test ingots in player inventories, the table or nearby drops. |
+
+The default source had one turn per 20 game ticks. Each of its turns moved the maximum despite having more to send and space for it. This establishes a transfer limit in this fixture. A player deciding whether to increase the rate also needs to know what the machine consumes. The panel reports the listed sources only.
+
+## Additional in-world controls
+
+These steps follow the replay on the same disposable world. Use **Again** for a fresh observation or reopen **Supply** after a configuration change. Wait for **Done** each time.
+
+1. Leave the five iron in the source. The [receiver filter](supply/ironFilter-3.png) excluded [five offers](supply/ironCount-2.png). Power the terminal from (40, −58, 36) with a redstone block. [Redstone](supply/powered-3.png) then blocked all five pulls.
+2. Put a downward hopper under the source at (40, −60, 35). Once it holds all five iron, lock it with a redstone block at (40, −60, 34). Remove the power directly above the conduit. The panel now shows [no extractable input](supply/exhausted-2.png).
+3. Add one stack of 64 copper to source slot 0. The receiver took its remaining 52, reaching 1,728. The source kept 12. [Receiver refused offers](supply/fullcase-3.png) corresponds to [five refused attempts](supply/fullCounts-2.png), zero filter exclusions and zero deliveries.
+4. Power the terminal again. Put a downward hopper below the south barrel at (40, −60, 37). On the terminal use `data merge block 40 -59 36 {Ports:{item:{north:{Speed:1b},west:{Insert:1b,InsertChannel:4b,Priority:33}}}}`. Put a barrel at (39, −59, 36). Add 64 copper to each of source slots 1–4. Once the hopper below the south barrel has drawn at least 20, lock it with a redstone block at (40, −60, 38). Remove power from above the terminal. Immediately check Supply on the same south rule.
+5. The [higher-priority receiver](supply/competing-3.png) took all 20 units of the five four-item pulls. The [selected rule](supply/compCounts-3.png) had no failed attempts. It had 101 places free. From 27951 to 28482, north fell by 104, west gained 104 and south remained at 1,627. The two locked hoppers held 101 copper and 5 iron.
+
+These are game-tick measurements. Software-rendered frames sometimes span many ticks. The server also warned of lag at login. Neither frame intervals nor login delays establish steady-state TPS.
+
+## Access and recovery
+
+During the [competing pulls](supply/competing-2.png), changing the second viewer to Adventure removed the active reading and Edit. Supply remained available for a fresh inspection. Removing (48, −59, 40) removed both remote reports. Both players followed again after the link was restored.
+
+Once north had emptied, both players left with the screen open. With disposable spawn radius zero, individual block checks at x = 40, y = −59, z = 35 through 37 confirmed full unload at 31201. On return the [read-only viewer](supply/surveyAfterTravel-3.png) saw zero new deliveries, with the saved yellow rule. Before departure, after return at 31397 and after close, 1,627 copper were in the selected barrel, 101 in its hopper and 268 in the west barrel. The north hopper retained the five iron. The source cursor was 95 throughout those final checks.
+
+## Build and limits
+
+Two simultaneous English clients on a disposable NeoForge 21.1.268 dedicated server ran the combined development build with the [#672 navigation](https://github.com/zekenaulty/Coppermine/pull/672) and [#675 observation](https://github.com/zekenaulty/Coppermine/pull/675) code. The local build was `8a775501`, play JAR SHA-256 `b5c51b71d16612bcd05c0b4fd292b5c4c2bab6b001c788c575ba75dc18568f93`. The fixture preceded the inactive-input message, additional cap and access tests and a longer wait for the saved peer frame. The first empty-source inspection on GUI 3 returned to settings during a slow refresh. Reopening Supply completed the check. The GUI 2 and GUI 3 captures can span different ticks.
