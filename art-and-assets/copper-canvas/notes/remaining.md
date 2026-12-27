@@ -59,9 +59,11 @@ The paint tool's dry run prices each batch before anything is spent.
     (`scenarios/grained_armour.py`). Left as the game's: the netherite diving arm (its own 64 x 64 layout) and the
     trident's riptide swirl (the shield is done, under banners below);
   - Coppermine's clockwork armour (5) is done with the creatures above.
-- **Armour trims:** 72 pattern layers and 8 item overlays. The 15 trim palettes could follow the pack's metals
-  without paint, but measured Dec 26 only iron (neutral where the game's runs cool) and gold (more muted) would
-  visibly change. Do them with the armour.
+- **Armour trims stay the game's** (decided Dec 26, a known gap): 72 pattern layers and 8 item overlays. The game
+  recolours each pattern through a palette by its exact key colours (paletted permutations), so a pattern can't take
+  grain without losing its colour. Only the 15 material palettes could follow the pack's painted metals, and measured
+  Dec 26 they would move little: iron about 10 levels darker and more neutral, the others 2 to 6, on lines a texel or
+  two wide.
 - **Banners and shields:** banners are done without paint (`art/banner_cloth.py`): the base pattern and all 43 masks carry the painted banner cloth's folds, each mask's shape kept texel for texel; checked in the game with McBotty (`scenarios/banner_cloth.py`). Shields are done too (Dec 26): `art/material_entities.py` builds both shield faces from painted spruce, iron and pale birch (the pattern ground), and the shield's 43 masks take that ground's grain the same way.
 - **Boats are done without paint** (`art/boat_planks.py`, Dec 26): every face of the boat, chest boat and raft models
   takes the edition's painted planks of its wood, boards along the face, narrow faces cut within one board, each
