@@ -12,7 +12,8 @@ A Coppermine machine is listed as a catalyst on a recipe page only if it accepts
 | --- | --- |
 | Quarry Refinery | Refinery Sifting |
 | Paired Roll Crusher | Crushing, Milling |
-| Advanced Refinery | Refinery Sifting, Crafting, Mechanical Crafting, Smelting, Blasting |
+| Advanced Refinery | Refinery Sifting, Crafting, Mechanical Crafting, Smelting, Blasting, Refinery Hall |
+| Foundry Support, One-Piece Bedplate | Refinery Hall |
 | Hydraulic Washing Chamber | Bulk Washing |
 | Integrated Kiln | Smelting, Blasting |
 | Mixer Golem | Mixing, Crafting, Mechanical Crafting |
@@ -20,6 +21,8 @@ A Coppermine machine is listed as a catalyst on a recipe page only if it accepts
 | Artisan Golem | Mixing, Pressing, Compacting, Cutting, Item Application, Deploying, Sequenced Assembly, Crafting |
 | Mechanical Assembly Golem | Sequenced Assembly |
 | Mechanical Crafting Module | Mechanical Crafting |
+
+Press **R** on a Coppermine Conduit and open **Refinery Hall** to see a draw of 32. The top row and its continuation show what comes out of the supply drawer for your profile. The lower row shows the refinery, both supports and the bedplate that stay installed. Use an empty hand on the right support to [commission and run the Hall](refinery-hall.md).
 
 Create's JEI page ids are named after the machine, not the recipe type:
 

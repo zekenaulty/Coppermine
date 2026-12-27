@@ -21,7 +21,9 @@ A complete handful is checked before anything is spent. Every paid rinse consume
 
 Use any mesh to rinse four matching blocks in flowing water in Survival. Your first successful hand rinse delivers one **Foldstone Grain** in addition to the ordinary products. Start with cobblestone and you also have the andesite and iron nugget for the [permanent workshop socket](belt-workshop.md#fit-a-project-table). If you also plan to make the Millstone, reserve one extra handful for the fitting.
 
-Leave room in your backpack or equipped belt. If the grain cannot fit, you keep the feed. Your find reveals **Two threads, one grain** in The Quarry Works. Ada sends four copper nuggets automatically. If the parcel will not fit, make room and it will retry. Each teammate can earn a parcel by making their own find. A gift, powered screen or team claim leaves your personal discovery available.
+Leave room in your backpack or equipped belt. If the grain cannot fit, you keep the feed. Your find reveals **Two threads, one Foldstone Grain** in The Quarry Works. Open the quest book and search for **Foldstone** with Ctrl+F. The card also gives a lead for [an optional visit](fold-gallery.md).
+
+Ada sends four copper nuggets automatically. If the parcel will not fit, make room and it will retry. Each teammate can earn a parcel by making their own find. A gift, powered screen or team claim leaves your personal discovery available.
 
 **For another grain**, crouch while rinsing four cobblestone. You still get the regular cobble products. Sand and gravel can yield your first grain. Use cobblestone for repeats. A player who sifted before Foldstone was introduced can make the discovery on their next hand rinse.
 

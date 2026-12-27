@@ -43,6 +43,26 @@ public final class ConduitPort {
     public final ConduitFilter insertFilter = new ConduitFilter(), extractFilter = new ConduitFilter();
     /** Round-robin position among the receivers. Saved, but not part of the settings. */
     public int cursor;
+    // Traffic state stays on the destination when copying settings. Only the primary holds a schedule.
+    ConduitSchedule schedule;
+    int channelRank, ruleRank;
+    int[] recentService;
+
+    void writeTurns(CompoundTag tag) {
+        if (cursor != 0) tag.putInt("Cursor", cursor);
+        if (channelRank != 0) tag.putInt("ChannelRank", channelRank);
+        if (ruleRank != 0) tag.putByte("RuleRank", (byte) ruleRank);
+        if (recentService != null) tag.putIntArray("RecentService", recentService.clone());
+    }
+
+    void readTurns(CompoundTag tag) {
+        cursor = tag.getInt("Cursor");
+        schedule = null;
+        channelRank = tag.getInt("ChannelRank") & 0xfff;
+        ruleRank = Math.clamp(tag.getByte("RuleRank"), 0, 95);
+        var saved = tag.getIntArray("RecentService");
+        recentService = saved.length == 3 ? saved.clone() : null;
+    }
 
     public final Direction target;
     public final int rule;

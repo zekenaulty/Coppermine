@@ -35,11 +35,19 @@ Allow an aisle at each end, front access and room behind for the shaft. A 7 × 5
 
 ## Run a batch
 
-1. Empty both hands, use the controller and select **Form**. If it closes, check the indicated block, replace it and try again. A partly built frame takes no inputs.
+1. Empty both hands, use the controller and select **Form**. Alternatively, use an Omni-Tool in Smart mode on the controller. The charging rack, tipping crucible and quench tank seat together. If they stay folded, check the indicated block, replace it and try again. A partly built frame takes no inputs.
 2. The shaft must turn once under Kindled heat. Check the rear shaft axis, the wheel's stress budget and the hearth's heat limit if the test stalls. The test uses no iron or quench water.
 3. Use the mold on the controller. Use the iron blocks and then the water bucket on the left support. Open the controller again with empty hands and select **Pour**.
 4. The Foundry locks one charge, melts it over 64 fresh heat deliveries, tips the ladle through two shaft turns and quenches at 25 mB per tick. Leave the drive and heat connected throughout.
 5. Use the right support with empty hands to collect one bedplate. The full outlet blocks another pour. The fitted mold is ready for the next charge.
+
+### Read a pour from the aisle
+
+[Watch a real pour](evidence/visible-pour-673/pour.mp4) or [compare the same aisle during a stop and restart](evidence/visible-pour-673/README.md). A large cog on the wheel driving a small one at the shaft halves tipping time if the wheel can carry the extra stress.
+
+Watch the upper deck from the front. The silver blocks on the left advance into the crucible as the hearth delivers heat. Look through the opening between the copper bands to see the melt rise. The ladle pours forward into the long mold on the right. The blue water gauge falls as the plate darkens. When the plate lifts and the handle stands up, collect it at the right end.
+
+If the red arm drops, check the controller for the cause. A partly tilted crucible keeps its angle and the stream stops. Restore the frame, drive or heat to finish the paid batch. Use **Release** only if you want to fold the machine away.
 
 ### Stop or move it
 
@@ -49,6 +57,6 @@ Stopping the drive, powering the hearth with redstone or losing a required block
 
 ## Fit the casting
 
-Face a placed Advanced Refinery. Put a **separate** support two blocks to its left and another two blocks to its right, at the same height. Leave a one-block gap between each support and the refinery. Use one bedplate on the left support. The fitted end holds the casting. Use an empty hand there to lift it again.
+Face a placed Advanced Refinery. Put a **separate** support two blocks to its left and another two blocks to its right, at the same height. Keep each gap open or use it for a Coppermine Conduit. Use one bedplate on the left support. The fitted end holds the casting. Use an empty hand there to lift it again.
 
-This first installation checks alignment and keeps the existing controller, inventory and jobs intact. It adds no speed bonus or new refinery operation. The optional [inspection gallery](industrial-forms.md) remains independent.
+Use the right support with empty hands to commission a [Refinery Hall](refinery-hall.md). A draw makes 32 conduits and saves two copper sheets while your grid stays available. The optional [inspection gallery](industrial-forms.md) remains independent.

@@ -1,0 +1,15 @@
+create:chocolate
+create:flowing_chocolate
+create:flowing_honey
+create:flowing_potion
+create:flowing_tea
+create:honey
+create:potion
+create:tea
+minecraft:empty
+minecraft:flowing_lava
+minecraft:flowing_milk
+minecraft:flowing_water
+minecraft:lava
+minecraft:milk
+minecraft:water

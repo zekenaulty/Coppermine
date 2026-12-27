@@ -1,0 +1,442 @@
+{
+  "issued": {
+    "label": "issued",
+    "world": 4420,
+    "chunk": 4420,
+    "stock": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "id": "coppermine:copper_barrel"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [],
+    "uses": 0,
+    "breaks": 0,
+    "scores": [],
+    "drops": []
+  },
+  "placed": {
+    "label": "placed",
+    "world": 4813,
+    "chunk": 4681,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  "stopped": {
+    "label": "stopped",
+    "world": 5198,
+    "chunk": 4681,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  "reopened": {
+    "label": "reopened",
+    "world": 6684,
+    "chunk": 5309,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  "copied": {
+    "label": "copied",
+    "world": 8161,
+    "chunk": 8161,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 44,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      },
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  "vacant": {
+    "label": "vacant",
+    "world": 8163,
+    "chunk": 8163,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 44,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  "replacement": {
+    "label": "replacement",
+    "world": 8165,
+    "chunk": 8165,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  "final": {
+    "label": "final",
+    "world": 9638,
+    "chunk": 8463,
+    "stock": [
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  "frames": [
+    {
+      "action": "854fde34b68e",
+      "game_time_after": 4309,
+      "game_time_before": 4269,
+      "image": "01-key.webp",
+      "screen": {
+        "present": false
+      },
+      "step": "01-key",
+      "wall": "2026-12-26T21:27:08",
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 360,
+        "gui_scale": 2.0,
+        "gui_width": 640,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 1280,
+        "width": 1280
+      }
+    },
+    {
+      "action": "403c8a9dacf2",
+      "game_time_after": 4809,
+      "game_time_before": 4759,
+      "image": "02-placed.webp",
+      "screen": {
+        "present": false
+      },
+      "step": "02-placed",
+      "wall": "2026-12-26T21:27:59",
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 360,
+        "gui_scale": 2.0,
+        "gui_width": 640,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 1280,
+        "width": 1280
+      }
+    },
+    {
+      "action": "6324420f683d",
+      "game_time_after": 6647,
+      "game_time_before": 6607,
+      "image": "03-rejoined.webp",
+      "screen": {
+        "present": false
+      },
+      "step": "03-rejoined",
+      "wall": "2026-12-26T21:35:25",
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 360,
+        "gui_scale": 2.0,
+        "gui_width": 640,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 1280,
+        "width": 1280
+      }
+    },
+    {
+      "action": "f7d2b08aacbb",
+      "game_time_after": 9527,
+      "game_time_before": 9507,
+      "image": "04-replacement.webp",
+      "screen": {
+        "present": false
+      },
+      "step": "04-replacement",
+      "wall": "2026-12-26T21:39:22",
+      "window": {
+        "active": true,
+        "fullscreen": false,
+        "gui_height": 360,
+        "gui_scale": 2.0,
+        "gui_width": 640,
+        "height": 720,
+        "screen_height": 720,
+        "screen_width": 1280,
+        "width": 1280
+      }
+    }
+  ]
+}
