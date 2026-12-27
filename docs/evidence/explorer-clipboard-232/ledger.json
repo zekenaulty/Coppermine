@@ -1,0 +1,232 @@
+[
+  {
+    "run": 1,
+    "baseline": {
+      "stage": "baseline",
+      "tick": 11369,
+      "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 11375
+    },
+    "dispute": {
+      "server_ticks": 507,
+      "client_ticks": 70,
+      "preclick": 13419,
+      "receipt": 13489
+    },
+    "clicks": {
+      "writer": [
+        "stale-apply",
+        "priority-apply",
+        "expired-apply"
+      ],
+      "peer": [
+        "channel-apply",
+        "revoked-apply"
+      ]
+    },
+    "columns": [
+      "stage",
+      "start",
+      "end",
+      "insertChannel",
+      "priority"
+    ],
+    "rows": [
+      [
+        "baseline",
+        11369,
+        11375,
+        3,
+        7
+      ],
+      [
+        "cancelled",
+        12675,
+        12682,
+        3,
+        7
+      ],
+      [
+        "staged",
+        13253,
+        13260,
+        3,
+        7
+      ],
+      [
+        "channel",
+        13372,
+        13378,
+        2,
+        7
+      ],
+      [
+        "refused",
+        13990,
+        13996,
+        2,
+        7
+      ],
+      [
+        "before_fresh",
+        14656,
+        14657,
+        2,
+        7
+      ],
+      [
+        "saved",
+        15153,
+        15155,
+        2,
+        31
+      ],
+      [
+        "after_refresh",
+        15733,
+        15736,
+        2,
+        31
+      ],
+      [
+        "revoked",
+        16009,
+        16010,
+        2,
+        31
+      ],
+      [
+        "inspection",
+        16157,
+        16163,
+        2,
+        31
+      ],
+      [
+        "reauthorized",
+        16289,
+        16289,
+        2,
+        31
+      ],
+      [
+        "before_expiry",
+        16570,
+        16572,
+        2,
+        31
+      ],
+      [
+        "expired",
+        18137,
+        18137,
+        2,
+        31
+      ],
+      [
+        "restart",
+        22071,
+        22075,
+        2,
+        31
+      ],
+      [
+        "restart_preview",
+        25272,
+        25279,
+        2,
+        31
+      ]
+    ]
+  },
+  {
+    "run": 2,
+    "baseline": {
+      "stage": "baseline",
+      "tick": 3711,
+      "supply": "[{count: 12, Slot: 0b, id: \"minecraft:copper_ingot\"}, {count: 5, Slot: 1b, id: \"minecraft:iron_ingot\"}]",
+      "receiver": "[]",
+      "ports": "{item: {south: {InsertChannel: 2b, Extract: 0b, Insert: 1b}, north: {ExtractChannel: 4b, RoundRobin: 0b, Extract: 1b, Insert: 0b}}}",
+      "rule": "[{InsertFilter: {Items: [{count: 1, Slot: 0b, id: \"minecraft:copper_ingot\"}]}, Speed: 3b, ExtractChannel: 11b, Target: \"up\", Priority: 7, InsertChannel: 3b, Extract: 1b, Rule: 3, Insert: 1b, Domain: \"item\", Arm: \"south\"}]",
+      "exit": "{item: {west: {InsertChannel: 12b, Extract: 0b, Insert: 1b}}}",
+      "end": 3717
+    },
+    "dispute": {
+      "server_ticks": 294,
+      "client_ticks": 84,
+      "preclick": 5245,
+      "receipt": 5329
+    },
+    "clicks": {
+      "writer": [
+        "stale-apply",
+        "priority-apply"
+      ],
+      "peer": [
+        "channel-apply"
+      ]
+    },
+    "columns": [
+      "stage",
+      "start",
+      "end",
+      "insertChannel",
+      "priority"
+    ],
+    "rows": [
+      [
+        "baseline",
+        3711,
+        3717,
+        3,
+        7
+      ],
+      [
+        "cancelled",
+        4869,
+        4874,
+        3,
+        7
+      ],
+      [
+        "staged",
+        5169,
+        5170,
+        3,
+        7
+      ],
+      [
+        "channel",
+        5235,
+        5238,
+        2,
+        7
+      ],
+      [
+        "refused",
+        5493,
+        5500,
+        2,
+        7
+      ],
+      [
+        "saved",
+        6010,
+        6017,
+        2,
+        31
+      ],
+      [
+        "readback",
+        6916,
+        6920,
+        2,
+        31
+      ]
+    ]
+  }
+]

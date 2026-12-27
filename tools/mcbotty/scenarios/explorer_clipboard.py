@@ -60,6 +60,19 @@ def apply_once(session, label, screen=SCREEN, *, guard=None):
     press(session, button, label + "-apply")
 
 
+def applied_at(session, label):
+    log = session.bridge.evidence / "actions.jsonl"
+    rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+    actions = [row for row in rows if row.get("step") == label + "-apply"]
+    require(len(actions) == 1, "Expected a single Apply. Inspect the ledger and do not retry.")
+    row = actions[0]
+    reply, sent = row.get("reply") or {}, row.get("game_time_before")
+    require(row.get("cmd") == "mouse" and row.get("status") == 200 and reply.get("action") == "click"
+            and reply.get("handled") and (reply.get("screen") or "").endswith(SCREEN) and type(sent) is int,
+            "Missing Apply click or timestamp. Inspect the ledger and do not retry.")
+    return sent
+
+
 def receipt(session, label, *, success=False, observe=None):
     controls = wait(session, "Back", absent=("Apply", "Cancel"), screen=SCREEN)
     if observe:
@@ -121,14 +134,15 @@ def check(cmd, writer, peer, out):
     apply_once(peer, "channel", "StationExplorerScreen", guard=within_lease)
     wait(peer, "Rule 2/3", "Edit", absent=("Apply",))
     verify(before, sample(cmd, out, "channel"), 2, 7)
-    sent = writer.bridge.game_time()
-    require(sent is not None, "Missing writer clock before disputed Apply")
     apply_once(writer, "stale", guard=within_lease)
 
     def record_result():
         # A timed-out write can also show Back. Stop before a fresh preview if
         # the result took long enough to hit the client's 100-tick timeout.
         received, end = writer.bridge.game_time(), tick(cmd)
+        # Polling for a button on a slow renderer can take seconds. McBotty already
+        # records the clock immediately before sending the actual mouse action.
+        sent = applied_at(writer, "stale")
         window = dict(server_before_preview=opened, server_after_response=end, lease=LEASE,
                       client_before_apply=sent, client_after_response=received)
         with (out / "contest.json").open("x", encoding="utf-8") as stream:
