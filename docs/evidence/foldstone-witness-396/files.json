@@ -1,0 +1,262 @@
+[
+  {
+    "label": "issued",
+    "world": 2492,
+    "chunk": 2492,
+    "stock": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "id": "coppermine:copper_barrel"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [],
+    "uses": 0,
+    "breaks": 0,
+    "scores": [],
+    "drops": []
+  },
+  {
+    "label": "cancelled",
+    "world": 2580,
+    "chunk": 2520,
+    "stock": [
+      {
+        "count": 1,
+        "Slot": 0,
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "id": "coppermine:copper_barrel"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [],
+    "uses": 0,
+    "breaks": 0,
+    "scores": [],
+    "drops": []
+  },
+  {
+    "label": "closed",
+    "world": 3040,
+    "chunk": 2994,
+    "stock": [
+      {
+        "count": 4,
+        "Slot": 1,
+        "id": "minecraft:cobblestone"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "replacement",
+    "world": 7880,
+    "chunk": 7858,
+    "stock": [
+      {
+        "count": 4,
+        "Slot": 1,
+        "id": "minecraft:cobblestone"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "stopped",
+    "world": 8456,
+    "chunk": 8455,
+    "stock": [
+      {
+        "count": 4,
+        "Slot": 1,
+        "id": "minecraft:cobblestone"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  },
+  {
+    "label": "reopened",
+    "world": 9531,
+    "chunk": 9285,
+    "stock": [
+      {
+        "count": 4,
+        "Slot": 1,
+        "id": "minecraft:cobblestone"
+      },
+      {
+        "count": 13,
+        "Slot": 3,
+        "id": "minecraft:iron_ingot"
+      },
+      {
+        "count": 1,
+        "Slot": 5,
+        "id": "minecraft:iron_axe"
+      }
+    ],
+    "blocks": [
+      {
+        "components": {
+          "minecraft:custom_data": {
+            "Seat": "QA396",
+            "Serial": 71,
+            "Generation": 1
+          }
+        },
+        "keepPacked": 0,
+        "x": 40,
+        "y": -60,
+        "Items": [],
+        "z": 40,
+        "id": "coppermine:tiered_barrel"
+      }
+    ],
+    "uses": 1,
+    "breaks": 0,
+    "scores": [
+      [
+        "nativeUse",
+        1
+      ]
+    ],
+    "drops": []
+  }
+]

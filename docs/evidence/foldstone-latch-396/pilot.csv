@@ -1,0 +1,15 @@
+step,tick,status,uses,attempts,start,previews,late,occupied,door,active,requested
+start,4235,idle,0,0,0,0,0,False,False,False,False
+begin-before,7942,idle,0,0,0,0,0,False,False,False,False
+begin,7968,idle,0,0,0,0,0,False,False,False,False
+begin,7975,STOPPING,1,1,7974,0,0,False,True,True,False
+repeat-stopped,7976,STOPPING,1,1,7974,0,0,False,True,True,False
+repeat-waiting,7977,STOPPING,1,1,7974,0,0,False,True,True,False
+repeat-saving,7978,STOPPING,1,1,7974,0,0,False,True,True,False
+repeat-saving,7982,SAVING,1,1,7974,0,0,False,True,True,True
+pilot-start,7983,SAVING,1,1,7974,0,0,False,True,True,True
+held-use,8050,SAVING,2,1,7974,0,0,False,True,True,True
+held-after-ack,8051,CONFIRM,2,1,7974,0,0,False,True,True,True
+held-after-ack,8056,STOPPING,4,2,8055,1,0,False,True,True,False
+pilot-end,8130,STOPPING,6,2,8055,1,0,False,True,True,False
+empty,11160,TIMEOUT,6,2,8055,1,0,False,True,False,False

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "count-live-stock-after-handler-replacement",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-27",
+  "title": "Reopen both inventories when proving transfer conservation",
+  "trigger": "Conduit, station or machine transfer with multiple slots, tanks, synchronous callbacks, late refusals or changing NeoForge capabilities",
+  "guidance": "Count the contents reachable through the world after the transfer. Keep the old handler only to detect writes or debits after retirement. During the first real insertion, swap the receiver for the next slot at the same position. Separately replace the source with a copy of its remaining stock. Check a late refusal with space for the return, then without space. Count live stock by type, exact drops, remainder and the next scheduled turn. A correct moved count can hide either loss or duplication. A scripted replacement demonstrates a failure under that callback. Check an ordinary trigger separately before claiming player-facing loss.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/639#issuecomment-8116118663",
+      "revision": "cd9b36d8",
+      "note": "Injected callback and separate ordinary jukebox control."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java",
+      "revision": "e32f416b"
+    }
+  ],
+  "recheck": "Revisit the expected balances when transfer settlement, capability lifetime or return and drop policies change. Verify whether a physical replacement also drops its original contents.",
+  "tags": [
+    "conduit",
+    "inventory",
+    "fluid",
+    "capability",
+    "conservation",
+    "remainder",
+    "callback",
+    "replacement"
+  ]
+}

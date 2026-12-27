@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -54,6 +55,42 @@ import net.neoforged.neoforge.network.registration.NetworkRegistry;
 @PrefixGameTestTemplate(false)
 public final class NearbyVillageGameTests {
     private static final AtomicInteger RUNS=new AtomicInteger();
+
+    @GameTest(template="test_room",batch="home_lookup")
+    public static void aPersonalVisitCannotTakeThePartysFirstVillage(GameTestHelper h){
+        var player=UUID.randomUUID();
+        var other=UUID.randomUUID();
+        var party=UUID.randomUUID();
+        var team=Optional.of(party);
+        var homes=new HubContent.Registry();
+        for(var kind:List.of(HubContent.Home.OCEAN,HubContent.Home.WILDS)){
+            var villages=new NearbyVillages.Registry();
+            var own=homes.claim(player,kind);
+            homes.setArrival(player,kind,own.origin().east(7));
+            var personal=villages.request(player,own.origin());
+            villages.complete(player,own.origin().below(),false);
+            h.assertTrue(NearbyVillages.homeArrival(homes,kind,player,Optional.empty())==null
+                    &&NearbyVillages.homeArrival(homes,kind,other,team)==null,
+                "unavailable team or homeless teammate received an anchor");
+            var visit=NearbyVillages.homeArrival(homes,kind,player,team);
+            h.assertTrue(visit.personalFallback()&&visit.owner().equals(player)&&visit.anchor().equals(own.origin())
+                    &&villages.request(visit.owner(),visit.anchor())==personal&&villages.get(party)==null,
+                "personal fallback created a party village or followed a moved landing");
+            var restored=NearbyVillages.Registry.load(villages.save(new CompoundTag(),h.getLevel().registryAccess()),
+                h.getLevel().registryAccess());
+            var shared=homes.claim(party,kind);
+            var first=NearbyVillages.homeArrival(homes,kind,other,team);
+            var next=NearbyVillages.homeArrival(homes,kind,player,team);
+            h.assertTrue(first.equals(next)&&!first.personalFallback()&&first.owner().equals(party)
+                    &&first.anchor().equals(shared.origin())&&!first.anchor().equals(own.origin()),
+                "two teammates disagreed about the later registered home");
+            var record=restored.request(first.owner(),first.anchor());
+            h.assertTrue(record.anchor.equals(shared.origin())&&restored.get(player).anchor.equals(own.origin())
+                    &&restored.get(player).status==NearbyVillages.Status.READY,
+                "party founding reused or replaced the personal receipt");
+        }
+        h.succeed();
+    }
 
     @GameTest(template="test_room",timeoutTicks=30)
     public static void firstAnchorAndReadyVillageSurviveRequestsRetriesAndSaving(GameTestHelper h) {

@@ -1,0 +1,36 @@
+Normal · Minecraft 1.21.1 · NeoForge 21.1.268 · Create 6.0.10 · JDK 21
+Isolated pre-integration checkout of c88c7580 + SteamReserve.java and SteamTrialDrive.java from b6838c8f
+bash ./gradlew --offline --project-cache-dir .gradle/copper-tests -Pcoppermine -PcopperTests -PgameTests=steam_quarry runGameTestServer --console=plain
+
+Local 170d192b · Four-case calibration. The expectation used the ordinary cell charge limit. The reinforced cell passed 60 kJ without landing on it.
+Running test batch 'steam_quarry:0' (4 tests)...
+STEAM_QUARRY link=cog warmup_mB=20 order_with_interruption_mB=1580
+STEAM_QUARRY link=shaft warmup_mB=20 order_with_interruption_mB=1600
+stockedquarryfinishesofflinewhenthelastventopens failed. five reactor steps
+1 required tests failed :(
+BUILD FAILED in 3m 12s
+
+Local 0baa7670 · Corrected expected reactor debit and added the headroom and native controls.
+Running test batch 'steam_quarry:0' (6 tests)...
+STEAM_QUARRY native_start_ticks=14 start_J=4500 start_mB=60
+STEAM_QUARRY native_ticks=70 heat_J=31500 water_mB=700
+STEAM_QUARRY link=cog warmup_mB=20 order_with_interruption_mB=1580
+STEAM_QUARRY link=shaft warmup_mB=20 order_with_interruption_mB=1600
+STEAM_QUARRY received_mB=1500 delivery_ticks=57 stranded_mB=100
+STEAM_QUARRY warmup_mB=20 work_mB=1380 exhaust_mB=1360 vented_mB=40 left_mB=100
+All 6 required tests passed :)
+BUILD SUCCESSFUL in 1m 48s
+
+Local 9fae049f · Added per-payment checks, stress membership and the reconnect debit.
+SHA-256 of git -c color.ui=never diff --binary --full-index 0495ac24..9fae049f
+1c7f3f465f5886f8b51cf2d5ff1f54da0a62371ba75d3648295ba711da99a4dc
+Compared with that probe, the integrated GameTest also checks held stock one tick after shaft repair.
+Running test batch 'steam_quarry:0' (6 tests)...
+STEAM_QUARRY native_start_ticks=13 start_J=4500 start_mB=60
+STEAM_QUARRY native_ticks=70 heat_J=31500 water_mB=700
+STEAM_QUARRY link=cog warmup_mB=20 order_with_interruption_mB=1580
+STEAM_QUARRY received_mB=1500 delivery_ticks=60 stranded_mB=100
+STEAM_QUARRY link=shaft warmup_mB=20 order_with_interruption_mB=1600
+STEAM_QUARRY warmup_mB=20 work_mB=1380 exhaust_mB=1360 vented_mB=40 left_mB=100
+All 6 required tests passed :)
+BUILD SUCCESSFUL in 1m 53s

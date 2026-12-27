@@ -94,8 +94,11 @@ initializing, the request waits for its identity to become available.
 Additional teammates, repeat visits, deaths, and server restarts reuse that
 record. Moving a bed or changing the home return point later does not move the
 recorded village anchor. Each home dimension has an independent record. A
-player who changes teams uses the new team's record. Nearby teams can reuse the
-same living settlement.
+player who changes teams uses the new team's record for its registered home.
+If the team has no home there and travel uses your personal home, the nearby
+village and retry command follow your personal record. Visiting it leaves the
+team free to found its own home later. Existing records keep their original
+anchors. Nearby teams can reuse the same living settlement.
 
 Existing saves receive their first record from the existing shared spawn or
 registered home when a player next enters the supported world. The check does
