@@ -74,17 +74,22 @@ The paint tool's dry run prices each batch before anything is spent.
   chest's painted underside, darkened as the game's floor is. Checked as textures; the lid only opens behind the
   chest screen, so not in a shot.
 - **Small entities:**
-  - arrows (4), experience orb, fishing hook and lead knot (the armour stand is done: painted oak and smooth stone,
-    `art/material_entities.py`; so is the minecart, Dec 26: the game's light in painted iron's tone and grain, so
-    its ribs, floor panel and rivets stay, checked in the game with `scenarios/minecarts.py`);
-  - beams, the end portal and the conduit's spark.
+  - painted Dec 26 (`plans/environment.json`, checked in the game with `scenarios/environment.py`): the arrow,
+    spectral and tipped arrows, the experience orb, fishing hook, lead knot, shulker bullet, dragon fireball, wind
+    charge and the beacon and end gateway beams (both seamless tiles). The armour stand and the minecart are done
+    without paint (`art/material_entities.py`);
+  - still the game's: the end portal (drawn in layers), the guardian and end crystal beams (they scroll but aren't
+    square, and only a square tile is made seamless) and the conduit's winds (clear in this version).
 - **Create's entities and helpers:**
   - its entities (7): blueprints, coupling, hats and the glue slime;
   - its checkerboards and glue (6).
 - **Small icons:** map decorations (36) and mob effect icons (39). A retint like the interface's would lose the
   effects' colour coding, so these want paint or should stay.
 - **Particles:** the game's 227 and Create's 100. Many are tinted by the game as they play.
-- **Sky and weather:** sun, moon phases, clouds, rain, snow and the end sky (6).
+- **Sky and weather:** the sun, the moon phases and the end sky are painted (Dec 26). The painter twice turned the
+  moon's faint glow into a haze that the sky would draw as a glowing square, so `art/sky_mend.py` keeps the painting
+  on the moons and the game's glow around them. Still the game's: rain and snow (the paintings lost most streaks
+  and flakes; rejected) and the clouds, whose shapes are seen from the ground.
 - **Animated faces are painted** (Dec 26, frame sheets, `plans/animated-pilot.json` and `plans/animated.json`): the
   nether portal, kelp and its stalk, tall seagrass, the charged respawn anchor, both sculk sensor tendrils, both
   shrieker inner tops, the drive bearing and the wrench cog; checked in the game (`scenarios/animated.py`) except the
