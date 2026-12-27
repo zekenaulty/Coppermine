@@ -1,0 +1,11 @@
+{"pos": [9, -58, 7], "block": "minecraft:gold_block", "support": [9, -59, 7], "support_id": "minecraft:magenta_glazed_terracotta", "face": "up", "stand": [9.5, -58, 6.5], "slot": 3}
+{"pos": [10, -58, 7], "block": "minecraft:oak_log[axis=x]", "support": [9, -58, 7], "support_id": "minecraft:gold_block", "face": "east", "stand": [11.5, -60, 7.5], "slot": 3}
+{"pos": [11, -58, 7], "block": "minecraft:blue_wool", "support": [10, -58, 7], "support_id": "minecraft:oak_log", "face": "east", "stand": [12.5, -60, 7.5], "slot": 3}
+{"pos": [9, -58, 8], "block": "minecraft:iron_block", "support": [9, -58, 7], "support_id": "minecraft:gold_block", "face": "south", "stand": [9.5, -60, 9.5], "slot": 3}
+{"pos": [10, -58, 8], "block": "minecraft:glass", "support": [10, -58, 7], "support_id": "minecraft:oak_log", "face": "south", "stand": [10.5, -60, 9.5], "slot": 3}
+{"pos": [11, -58, 8], "block": "minecraft:oak_planks", "support": [11, -58, 7], "support_id": "minecraft:blue_wool", "face": "south", "stand": [11.5, -60, 9.5], "slot": 3}
+{"pos": [10, -58, 9], "block": "minecraft:iron_block", "support": [10, -58, 8], "support_id": "minecraft:glass", "face": "south", "stand": [10.5, -60, 10.5], "slot": 3}
+{"pos": [11, -58, 9], "block": "minecraft:red_concrete", "support": [11, -58, 8], "support_id": "minecraft:oak_planks", "face": "south", "stand": [11.5, -60, 10.5], "slot": 3}
+{"pos": [9, -57, 7], "block": "minecraft:yellow_concrete", "support": [9, -58, 7], "support_id": "minecraft:gold_block", "face": "up", "stand": [9.5, -58, 6.5], "slot": 3}
+{"pos": [11, -57, 9], "block": "minecraft:white_wool", "support": [11, -58, 9], "support_id": "minecraft:red_concrete", "face": "up", "stand": [11.5, -57, 8.5], "slot": 3}
+{"pos": [11, -56, 9], "block": "minecraft:orange_concrete", "support": [11, -57, 9], "support_id": "minecraft:white_wool", "face": "up", "stand": [11.5, -57, 8.5], "slot": 3}

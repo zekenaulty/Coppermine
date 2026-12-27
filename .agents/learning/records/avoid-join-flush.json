@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "avoid-join-flush",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Let clients finish joining before a diagnostic save flush",
+  "trigger": "McBotty dedicated server joining second player streaming chunk save-all flush watchdog managedBlock saveAllChunks",
+  "guidance": "A player can appear on the server list while the client is still loading. An immediate diagnostic save-all flush has stalled long enough to trip the stock watchdog. Use live block, inventory and entity reads during admission. For a normal restart, finish the trial, disconnect the clients, stop normally and inspect the stopped files. If the test specifically needs a live flush, wait for clients and chunks to settle first. Check the command completed and compare each saved chunk clock with level.dat.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/walking-foundry-719/README.md",
+      "revision": "1050fd2e",
+      "note": "The second player joined at 12:51:33 UTC. A flush ten seconds later waited in ChunkMap.saveAllChunks. Both clients timed out and the watchdog stopped the server. Route chunks saved at 13175, level.dat at 8807."
+    },
+    {
+      "kind": "report",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/446#issuecomment-8083350233",
+      "revision": "faf8c90b",
+      "note": "An independent Hub diagnostic during first chunk streaming also waited in managedBlock and saveAllChunks until watchdog termination."
+    }
+  ],
+  "recheck": "Recheck after changes to client admission, chunk saving or the QA server. Matching wait sites do not identify the cause. This observation supplies no fixed safe delay or cross-file crash guarantee.",
+  "tags": [
+    "mcbotty",
+    "save",
+    "watchdog",
+    "join",
+    "flush",
+    "chunk",
+    "persistence"
+  ],
+  "recorded_on": "2026-12-27"
+}
