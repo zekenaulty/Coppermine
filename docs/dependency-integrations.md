@@ -12,6 +12,12 @@ NeoForge 21.1.268 serializes the server player's `coppermine:workshop_cursor` at
 
 The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` after a successful hand crank. `MiningBasinProofMixin` observes the two-argument `BasinRecipe.apply` before and after the commit attempt. It does not invoke recipe matching or any simulated application. Create 6.0.10 may roll random outputs while simulating a match. Recipe IDs come from identity checks against a short list of known holders. `BasinOverflowAccess` reads the pinned `BasinBlockEntity.spoutputBuffer` list for pending spout counts. On a Create upgrade verify this field, both injection targets, the typed recipe IDs, crank speed and output accounting with the integrated McBotty scenario. No new dependency, protocol or save format is required.
 
+## Drain-only Lava Well (#638)
+
+NeoForge 21.1.268 fluid simulation quotes an amount. A receiver can accept less during execution. The [Lava Well](../coppermine/src/main/java/dev/zythis/coppermine/LavaWellEntity.java) refuses external fills, so it cannot take a conduit refund. Its [internal outlet](../coppermine/src/main/java/dev/zythis/coppermine/ConduitFluidOutlet.java) holds the offered lava through one synchronous fill and debits the accepted amount. Downward pushes use the same guard. Player break and Create 6.0.10 crouch-wrench pickup are refused while this call is active. The guard has no saved state.
+
+The [placed-well tests](../coppermine/src/testmod/java/dev/zythis/coppermine/ConduitOutletGameTests.java) include late refusal, a partial receipt and replacing the block. Ordinary handlers still rely on accepting a remainder back. The contract assumes an honest receipt and a receiver that leaves the source in place. It cannot recover a transfer if a receiver stores fluid and then throws.
+
 ## Audited Revision & Provenance
 
 - **Issue & research origin**: [#393](https://github.com/zekenaulty/Coppermine/issues/393), transferring the [original research report](https://github.com/zekenaulty/Coppermine/issues/393#issuecomment-7951964644) (originally audited and probed on `35e413dd`).
