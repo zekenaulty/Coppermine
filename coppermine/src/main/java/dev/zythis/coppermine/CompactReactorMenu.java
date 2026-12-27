@@ -1,7 +1,12 @@
 package dev.zythis.coppermine;
 
+import dev.zythis.coppermine.ReactorJacket.Check;
+import dev.zythis.coppermine.ReactorJacket.Side;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -16,7 +21,12 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
     public static final int CHANNELS = StationNavigationState.Destination.CHANNELS.action();
     private final CompactReactorEntity reactor;
     private final ContainerData data;
-    private static final int FIELDS = 7;
+    public static final int OPEN_JACKET = 10, CLOSE_JACKET = 11;
+    private static final int FIT = 12, RELEASE = 14;
+    private static final int FIELDS = 12;
+    private BlockPos center;
+    private boolean jacketView;
+    private final Check[] preview = { Check.HEADER, Check.HEADER };
 
     static boolean open(ServerPlayer player, CompactReactorEntity reactor) {
         if (!reactor.canViewChannels(player) || !player.containerMenu.getCarried().isEmpty()
@@ -27,12 +37,13 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
 
     public CompactReactorMenu(int id, Inventory inventory, RegistryFriendlyByteBuf buffer) {
         this(id, inventory, (CompactReactorEntity)null);
-        buffer.readBlockPos();
+        center = buffer.readBlockPos();
     }
 
     CompactReactorMenu(int id, Inventory inventory, CompactReactorEntity reactor) {
         super(CompactReactorContent.MENU.get(), id);
         this.reactor = reactor;
+        if (reactor != null) center = reactor.getBlockPos();
         var rack = reactor == null ? new CompactReactorEntity.Rack() : reactor.rack;
         for (int i = 0; i < rack.getSlots(); i++) {
             addSlot(new SlotItemHandler(rack, i, 17 + i * 42, 35) {
@@ -55,6 +66,10 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
                     case 4 -> Math.ceilDiv(reactor.remaining(), 1000);
                     case 5 -> reactor.fuelJoules() / 1000;
                     case 6 -> reactor.xp();
+                    case 7 -> jacketView ? 1 : 0;
+                    case 8 -> reactor.front().get2DDataValue();
+                    case 9 -> reactor.jacket.mask();
+                    case 10, 11 -> preview[index - 10].ordinal();
                     default -> 0;
                 };
             }
@@ -71,6 +86,32 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
     public int capacityKj() { return data.get(5); }
     public int xp() { return data.get(6); }
 
+    public boolean jacketView() { return data.get(7) == 1; }
+    public boolean fitted(Side side) { return (data.get(9) & (1 << side.ordinal())) != 0; }
+    public Check preview(Side side) { return Check.values()[data.get(10 + side.ordinal())]; }
+    public int action(Side side) { return (fitted(side) ? RELEASE : FIT) + side.ordinal(); }
+
+    public BlockPos target(Side side) {
+        var header = side.header(center, Direction.from2DDataValue(data.get(8)));
+        return switch (preview(side)) {
+            case FIN, FIN_DENIED, BOUNDARY -> header.above();
+            case OWNER -> center;
+            default -> header;
+        };
+    }
+
+    private void inspect() {
+        if (reactor != null && jacketView && reactor.getLevel() instanceof ServerLevel level) {
+            for (Side side : Side.values()) preview[side.ordinal()] = reactor.jacket.inspect(level, side, null);
+        }
+    }
+
+    @Override public void broadcastChanges() {
+        if (jacketView && reactor != null && reactor.getLevel().getGameTime() % SolarThermalNetwork.STEP_TICKS == 0)
+            inspect();
+        super.broadcastChanges();
+    }
+
     @Override public boolean stillValid(Player player) {
         if (reactor == null) return player.level().isClientSide;
         return reactor.canViewChannels(player);
@@ -80,6 +121,17 @@ public final class CompactReactorMenu extends AbstractContainerMenu {
                 || !getCarried().isEmpty()) return false;
         if (button == CHANNELS && player instanceof ServerPlayer server)
             return StationChannelsMenu.open(server, reactor);
+        if (button == OPEN_JACKET || button == CLOSE_JACKET) {
+            jacketView = button == OPEN_JACKET;
+            inspect();
+            return true;
+        }
+        if (jacketView && player instanceof ServerPlayer server && button >= FIT && button < RELEASE + 2) {
+            Side side = Side.values()[(button - FIT) % 2];
+            boolean changed = reactor.jacket.configure(server, side, button < RELEASE);
+            inspect();
+            return changed;
+        }
         if (button != 0 && button != 1) return false;
         reactor.setEnabled(button == 1);
         return true;

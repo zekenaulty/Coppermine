@@ -445,7 +445,8 @@
         "Four concentrates make one lapis lazuli for enchanting or blue dye. Add two gold sheets to the Brass Mesh for guaranteed Gold Fines. Upgrade Gold with four diamonds for a guaranteed amethyst shard. Both meshes keep the earlier bonus rolls. No mesh produces diamonds.",
         "A Diamond Mesh also has a 2% chance to catch a Uranium Fleck from gravel. Mine natural emerald ore without Silk Touch for one fleck, or its deepslate variant for four.",
         "For heat underground, build a Compact Reactor and load a Verdant Cartridge. Enable it beside a Solar Heat Receiver or connect a thermal cell by conduit. It spends fuel only on demand. Redstone pauses it.",
-        "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output."
+        "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output.",
+        "For another 24 kW per side, sneak-place a Reactor Header against the side of the reactor, put a Reactor Fin on the header, then disable the reactor and fit that side under Jacket."
       ],
       "requires": [
         "quarryworks.coarse_sample"
