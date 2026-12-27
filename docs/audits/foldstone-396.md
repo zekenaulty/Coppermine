@@ -73,6 +73,8 @@ Inspected bytecode for [locked](../../coppermine/mods.lock.json) FTB Chunks 2101
 | Restoration | Login, logout, `transferClaims` and startup ticket restoration can bypass the load event. Reconcile ownership, expiry, folded flags, tickets and changed limits at these boundaries. Fail closed on unknown sources. |
 | Ticking | FTB uses NeoForge ticking region tickets under the claim team UUID. Verify `ServerChunkCache.isPositionTicking(long)` without requesting a load. `getChunkNow` establishes at most residency. Radius-two tickets can affect neighbors. Vanilla forced-chunk lists alone miss controller tickets. |
 
+[Two native map and command trials](../evidence/foldstone-map-396/) reached the same force-load guard and left ordinary claims usable. On each restart, two personal team reservations survived without tickets. Logging back in restored both tickets and moved real stock without either load callback. The online-only team still reported `isActuallyForceLoaded() == false`. Reconcile retained flags, ownership, eligibility and the full budget **before allowing restored work**. Check native tickets, ticking and actual production separately.
+
 ### When can I carry the entrance?
 
 [Two real ticket sites and two neighboring hoppers](../evidence/foldstone-loading-396/README.md) measured a release tail after a visitor left. Counting tickets alone would let a player move a workshop that could still work. Radius zero also kept real chunks resident while their hoppers stood still. Keep authorization, sponsorship, residency and observed production distinct. A house with a ticking ticket can still have an idle machine waiting for its operator.
@@ -81,7 +83,7 @@ Inspected bytecode for [locked](../../coppermine/mods.lock.json) FTB Chunks 2101
 
 Revalidate the placement, occupancy, source set, access, storage receipts and isolation under one serialized transition immediately before issuing the bound item. Preserve the move intent across a restart. Keep the old entrance invalid and prevent *all* routes to ticking until a verified replacement is durable. An unload event precedes the save. Even a clean stop cannot rule out later native reloads from a nearby player, another room or administration. **Keep pickup unavailable** until those routes, saves and return paths are proven safe.
 
-**Remaining live acceptance.** The disposable probe observes a simulated room graph in the Overworld. Exercise map clicks, same-tick competing requests, team transfers, quota changes, expiry, persistent consent, offline revalidation and unauthorized reloads against a real adapter. Verify player exits, delayed saves, interrupts and inventory conservation through an actual move and restart. Include a neighboring workshop and modded production. Benchmark real player fan-out and explain exhausted budgets before selecting limits.
+**Remaining live acceptance.** The disposable probe observes a simulated room graph in the Overworld. Exercise map clicks in a real folded dimension, same-tick competing requests, team transfers, quota changes, expiry, persistent consent, offline revalidation and unauthorized reloads against a real adapter. Verify player exits, delayed saves, interrupts and inventory conservation through an actual move and restart. Include a neighboring workshop and modded production. Benchmark real player fan-out and explain exhausted budgets before selecting limits.
 
 ## What fits behind the walls?
 
