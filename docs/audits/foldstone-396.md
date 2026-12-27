@@ -48,14 +48,14 @@ Inspected bytecode for [locked](../../coppermine/mods.lock.json) FTB Chunks 2101
 
 ## What fits behind the walls?
 
-[Progression decision](https://github.com/zekenaulty/Coppermine/issues/396#issuecomment-8097941031) and [Conductor’s provisional Hall](https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8086365992) inform this fit study. The [Foundry](https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8098445495) is a separate installation. Its first-pour footprint cannot establish Hall clearance.
+[Zeke’s sizing question](https://github.com/zekenaulty/Coppermine/issues/396#issuecomment-8097941031) has two working references. The [first-pour Foundry](../evidence/foldstone-placement-396/fit/) fit the proposed **7 × 7 × 5** starter. For the [unfolded Refinery Hall](../evidence/foldstone-hall-396/), keep **13 wide × 11 deep × 8 high** editable as the advanced trial. That enclosure accommodated a working order, collection, a walk around the machinery, lifting the plate and a second dry turn.
 
-Keep the proposed **7 × 7 × 5** starter for small builds. Try **13 wide × 11 deep × 8 high** of editable space for an advanced workshop. A two-block-wide protected landing and exit sit outside it. Inside one aligned 16 × 16 column, width needs 13 plus two walls. Depth needs 11 plus two landing rows, a dividing wall and two exterior walls.
-
-| Axis | Working allowance inside the advanced room |
+| Axis | Measured arrangement |
 |---|---|
-| Width 13 | Five-wide refinery span. On each side allow one filtered conduit lane, one input or output buffer and a two-wide service aisle. |
-| Depth 11 | Three rows of front workbench and installation access, three for the Hall, three for rear shaft and gearing, two for service behind the drive. |
-| Height 8 | Two layers for heat and underfloor connections, three assumed for machinery, three for overhead clearance and routing. |
+| Width 13 | Five-wide Hall centered with four blocks on either side. Seat checks extend four blocks past each end. The player reached both supports. Two adjacent shell walls bring the total to 15. |
+| Depth 11 | Supports on the middle row. Rear shaft, drive, ports and two barrels behind it. The player used a rear stance four blocks behind the center and a front view four blocks ahead. Those positions fall outside a centered seven-deep pad. |
+| Height 8 | Two editable layers below foot level including the hearth. Six above the deck including the operating layer. Keep both end bearings and the full rear draw rail clear. |
 
-This assumes a compact drive source and no external wheel, storage bank or moving gantry. Recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery), support spacing, port faces, quench, headroom and drive against the working unfolded machine before fixing dimensions or costs. Walk the entire installation and remove a blocked buffer without obstructing the exit. Reserve larger building space and daylight control for expensive habitation. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
+Reserve a separate protected landing two blocks deep beyond a divider with a two-wide exit. The 11 editable rows, divider, two landing rows and two exterior walls use **16 rows exactly**. Keep that division within a chunk as in the [coordinate plan](../evidence/foldstone-hall-396/layout.txt). Protect the exit from building and automation. Reserve adequate isolation between cells even if all frame reads fit in one chunk.
+
+The glass enclosure tested physical space and a compact drive. A large wheel, extra storage, a moving gantry or a change in the machine geometry would need new clearance checks. These are provisional usable dimensions. A smaller layout could fit a different service route. Leave habitation space and daylight controls for the larger upgrade.
