@@ -1,0 +1,15 @@
+revision,tick_start,tick_end,player_command,reply
+eb7a1933,1480,1521,walk719 status,Unbound
+eb7a1933,3051,3076,walk719 status,Unbound
+eb7a1933,3381,3402,walk719 status,Unbound
+1050fd2e,4219,4240,walk719 status,Unbound
+1050fd2e,4743,4762,walk719 bind 9 -58 7 3 3 3,Hold: blocked track or contact | Unbound
+1050fd2e,5199,5228,walk719 bind 9 -58 7 3 3 3,Deck 0/16 | 11 blocks | 0 steps | stopped
+1050fd2e,6608,6649,walk719 out,Deck 1/16 | 11 blocks | 1 steps | east / Hold: blocked track or contact | Deck 4/16 | 11 blocks | 4 steps | stopped
+1050fd2e,6759,6782,walk719 step,Hold: blocked track or contact | Deck 4/16 | 11 blocks | 4 steps | stopped
+1050fd2e,7027,7137,walk719 out,Deck 5/16 | 11 blocks | 5 steps | east
+1050fd2e,7360,7598,walk719 home,Deck 15/16 | 11 blocks | 17 steps | west
+1050fd2e,7649,7882,walk719 out,Deck 1/16 | 11 blocks | 33 steps | east
+1050fd2e,7919,8067,walk719 home,Deck 15/16 | 11 blocks | 49 steps | west
+1050fd2e,8800,8825,walk719 status,Deck 0/16 | 11 blocks | 64 steps | stopped
+1050fd2e,9165,9184,walk719 status,Deck 0/16 | 11 blocks | 64 steps | stopped
