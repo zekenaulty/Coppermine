@@ -6,6 +6,7 @@ import dev.zythis.coppermine.ConduitPort;
 import dev.zythis.coppermine.ProjectTableMenu;
 import dev.zythis.coppermine.StationExplorer.*;
 import dev.zythis.coppermine.StationExplorerEdit.Apply;
+import dev.zythis.coppermine.StationExplorerSupply.Cancel;
 import dev.zythis.coppermine.StationExplorerCamera;
 import dev.zythis.coppermine.StationExplorerCamera.Hit;
 import java.util.List;
@@ -41,6 +42,9 @@ final class StationExplorerScreen extends Screen {
     private final Button[] faces = new Button[6];
     private Button chooseEdge, follow, start;
     private Button nextRule, edit, to, from, previousColor, nextColor, apply, cancel;
+    private Button supply, source, counts, again, settings;
+    private List<Button> cameraButtons;
+    private StationExplorerSupplyPanel watch;
     private Snapshot snapshot;
     private Apply draft, submitted;
     private int submittedAt, noticeUntil;
@@ -70,7 +74,10 @@ final class StationExplorerScreen extends Screen {
     }
 
     @Override public boolean isPauseScreen() { return false; }
-    @Override public void onClose() { minecraft.popGuiLayer(); }
+    @Override public void onClose() {
+        stopWatching();
+        minecraft.popGuiLayer();
+    }
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float partial) {}
 
     private Button add(Component label, Component tip, int x, int y, int w, Runnable action) {
@@ -91,12 +98,13 @@ final class StationExplorerScreen extends Screen {
         follow = add(text("follow"), text("follow_tip"), back - 81, 7, 41, () -> travel(false));
         start = add(text("start"), text("start_tip"), back - 37, 7, 34, () -> travel(true));
         add(text("back"), text("back_tip"), back, 7, 45, this::onClose);
-        add(Component.literal("<"), text("turn_left"), x, y, 18, () -> turn(-1));
-        add(Component.literal(">"), text("turn_right"), x + 19, y, 18, () -> turn(1));
-        add(Component.literal("-"), text("zoom_out"), x + 39, y, 18, () -> zoom(.8f));
-        add(Component.literal("+"), text("zoom_in"), x + 58, y, 18, () -> zoom(1.25f));
-        add(text("fit"), text("fit_tip"), x + 78, y, 34, this::home);
-        add(text("focus"), text("focus_tip"), x + 114, y, 43, this::focus);
+        cameraButtons = List.of(
+                add(Component.literal("<"), text("turn_left"), x, y, 18, () -> turn(-1)),
+                add(Component.literal(">"), text("turn_right"), x + 19, y, 18, () -> turn(1)),
+                add(Component.literal("-"), text("zoom_out"), x + 39, y, 18, () -> zoom(.8f)),
+                add(Component.literal("+"), text("zoom_in"), x + 58, y, 18, () -> zoom(1.25f)),
+                add(text("fit"), text("fit_tip"), x + 78, y, 34, this::home),
+                add(text("focus"), text("focus_tip"), x + 114, y, 43, this::focus));
         add(Component.literal("<"), text("previous"), cardX, y, 20, () -> cycle(-1));
         add(Component.literal(">"), text("next"), cardX + CARD - 20, y, 20, () -> cycle(1));
         for (int i = 0; i < SIDES.length; i++) {
@@ -105,8 +113,19 @@ final class StationExplorerScreen extends Screen {
                     20, () -> select(new Hit(selected.offset(), side)));
         }
         int left = cardX + 5, right = left + 64;
-        nextRule = add(text("rules"), text("rules_tip"), left, TOP + 137, 60, () -> { if (draft == null) rule++; });
+        nextRule = add(text("rules"), text("rules_tip"), left, TOP + 137, 60, () -> {
+            if (draft == null && watch == null) rule++;
+        });
         edit = add(text("edit"), text("edit_tip"), right, TOP + 137, 60, this::beginEdit);
+        supply = add(text("supply"), text("supply_tip"), left + 84, TOP + 137, 40, this::observe);
+        source = add(text("sources"), text("source_tip"), x, y, 84, () -> {
+            if (watch != null) watch.nextSource();
+        });
+        counts = add(text("counts"), text("counts_tip"), x + 88, y, 69, () -> {
+            if (watch != null) watch.counts = !watch.counts;
+        });
+        settings = add(text("settings"), text("settings_tip"), left, TOP + viewH - 41, 60, this::stopWatching);
+        again = add(text("again"), text("again_tip"), right, TOP + viewH - 41, 60, this::observe);
         to = add(text("to"), text("to_tip"), left, TOP + 80, 60, () -> direction(false));
         from = add(text("from"), text("from_tip"), right, TOP + 80, 60, () -> direction(true));
         previousColor = add(Component.literal("-"), text("prev_color"), left, TOP + 115, 18, () -> color(-1));
@@ -119,7 +138,7 @@ final class StationExplorerScreen extends Screen {
 
     private void refresh() {
         lastSent = sent = ticks;
-        pending = menu.explorer.request(menu, branch, cursor, via);
+        pending = menu.explorer.request(menu, branch, cursor, via, watch == null ? null : watch.focus);
         PacketDistributor.sendToServer(pending);
     }
 
@@ -129,6 +148,7 @@ final class StationExplorerScreen extends Screen {
 
     private void travel(boolean reset) {
         if (!canTravel() || (reset ? !scene.continued() : edge < 0)) return;
+        stopWatching();
         // Abandon any in-flight read of the old page. Its indices are only meaningful on the
         // cursor we actually displayed. Wait out the same scan cooldown as a regular refresh.
         cursor = reset ? 0 : snapshot.cursor();
@@ -166,6 +186,9 @@ final class StationExplorerScreen extends Screen {
             sent = Math.max(sent, ticks - 10);
         }
         if (ticks - lastUpdate > 60 && !scene.nodes().isEmpty()) {
+            // The pending read can still carry a renewed page cursor. Discard the counters
+            // and require a fresh Supply click, but let the matching scene reply through.
+            watch = null;
             // Expire the display and proposal even when a late reply arrives on this tick.
             // The opaque page cursor can still ask the server to recheck the entire path.
             if (draft != null || notice == null || ticks >= noticeUntil) notice("expired");
@@ -179,6 +202,10 @@ final class StationExplorerScreen extends Screen {
             pending = null;
             refreshing = false;
             if (draft != null && draft.view() != reply.view()) notice("stale");
+            if (watch != null && (reply.cursor() != cursor || reply.scene().nodes().isEmpty())) {
+                stopWatching();
+                notice("watch_lost");
+            }
             boolean fit = scene.nodes().isEmpty() && (cursor == 0 || via != -1);
             var pivot = edge < 0 ? null : scene.nodes().get(edge).offset();
             snapshot = reply;
@@ -203,6 +230,11 @@ final class StationExplorerScreen extends Screen {
                 else select(new Hit(BlockPos.ZERO.relative(branch), branch.getOpposite()));
                 home();
             }
+        }
+        // The report is a separate payload. It can arrive after its scene and between polls.
+        if (watch != null && !watch.update(menu.explorer.receivedSupply(), menu.containerId, cursor, ticks)) {
+            watch = null;
+            notice("watch_lost");
         }
         // Lag can bunch two reads inside the scan cooldown. Keep the serial for late replies.
         // Retry the read at 20 ticks, then at most once per 60 ticks. Never resend an Apply.
@@ -232,7 +264,7 @@ final class StationExplorerScreen extends Screen {
 
     private void beginEdit() {
         var node = scene.at(selected.offset());
-        if (node == null || snapshot == null || draft != null || submitted != null || refreshing) return;
+        if (node == null || snapshot == null || draft != null || submitted != null || refreshing || watch != null) return;
         var link = connection(node);
         if (link.rules.isEmpty()) return;
         var entry = link.rules.get(Math.floorMod(rule, link.rules.size()));
@@ -241,6 +273,34 @@ final class StationExplorerScreen extends Screen {
         notice = null;
         boolean extracting = entry.insert() < 0;
         draft = new Apply(menu.containerId, snapshot.view(), n, r, extracting, extracting ? entry.extract() : entry.insert());
+    }
+
+    private static boolean acceptsItems(Rule entry) {
+        return entry.domain() == ConduitDomain.ITEM && entry.insert() >= 0;
+    }
+
+    private void observe() {
+        var node = scene.at(selected.offset());
+        if (node == null || !canTravel()) return;
+        var link = connection(node);
+        if (link.rules.isEmpty()) return;
+        var entry = link.rules.get(Math.floorMod(rule, link.rules.size()));
+        if (!acceptsItems(entry)) return;
+        int n = scene.nodes().indexOf(link.conduit), r = link.conduit.rules().indexOf(entry);
+        stopWatching();
+        watch = new StationExplorerSupplyPanel(menu.explorer.focus(n, r), ticks);
+        // Retire a pending poll so it cannot retry the previous focus.
+        pending = null;
+        drag = -1;
+        notice = null;
+    }
+
+    private void stopWatching() {
+        if (watch == null) return;
+        if (minecraft.player != null && minecraft.player.containerMenu == menu && cursor != 0)
+            PacketDistributor.sendToServer(new Cancel(menu.containerId, cursor, watch.focus));
+        watch = null;
+        pending = null;
     }
 
     private Rule entry() { return scene.nodes().get(draft.node()).rules().get(draft.rule()); }
@@ -273,6 +333,7 @@ final class StationExplorerScreen extends Screen {
     private void zoom(float factor) { camera.zoom(centerX(), centerY(), factor); }
     private void turn(int delta) { camera.orbit(selected.offset(), Mth.HALF_PI * delta, 0); }
     private void select(Hit hit) {
+        stopWatching();
         draft = null;
         selected = hit;
         rule = 0;
@@ -314,7 +375,7 @@ final class StationExplorerScreen extends Screen {
     }
 
     private boolean inside(double x, double y) {
-        return x >= LEFT && x < LEFT + viewW && y >= TOP && y < TOP + sceneH;
+        return watch == null && x >= LEFT && x < LEFT + viewW && y >= TOP && y < TOP + sceneH;
     }
 
     @Override public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
@@ -358,8 +419,8 @@ final class StationExplorerScreen extends Screen {
 
     @Override public boolean keyPressed(int key, int scan, int mods) {
         switch (key) {
-            case GLFW.GLFW_KEY_HOME -> home();
-            case GLFW.GLFW_KEY_F -> focus();
+            case GLFW.GLFW_KEY_HOME -> { if (watch == null) home(); }
+            case GLFW.GLFW_KEY_F -> { if (watch == null) focus(); }
             case GLFW.GLFW_KEY_LEFT_BRACKET -> cycle(-1);
             case GLFW.GLFW_KEY_RIGHT_BRACKET -> cycle(1);
             case GLFW.GLFW_KEY_PAGE_DOWN -> {
@@ -416,14 +477,16 @@ final class StationExplorerScreen extends Screen {
         StationUi.panel(g, cardX, TOP, CARD, viewH);
         var node = scene.at(selected.offset());
         for (int i = 0; i < faces.length; i++) {
-            faces[i].visible = draft == null;
+            faces[i].visible = draft == null && watch == null;
             faces[i].active = node != null;
             StationUi.select(faces[i], selected.side() == SIDES[i]);
         }
-        nextRule.visible = edit.visible = false;
+        nextRule.visible = edit.visible = supply.visible = false;
+        for (var button : cameraButtons) button.visible = watch == null;
+        source.visible = counts.visible = settings.visible = again.visible = watch != null;
         to.visible = from.visible = previousColor.visible = nextColor.visible = cancel.visible = apply.visible = draft != null;
         if (node != null) {
-            renderScene(g, mx, my);
+            if (watch == null) renderScene(g, mx, my);
             inspect(g, node);
         } else {
             StationUi.status(g, font, status, LEFT + 10, TOP + 12, viewW - 20, 4, StationUi.WARNING);
@@ -431,10 +494,10 @@ final class StationExplorerScreen extends Screen {
         if (submitted != null) line(g, text("saving"), viewH - 16, StationUi.WARNING);
         else if (notice != null && ticks < noticeUntil)
             line(g, text(notice), viewH - 16, notice.equals("applied") ? StationUi.SUCCESS : StationUi.WARNING);
-        else if (node != null) line(g, text(draft != null ? "proposal" : refreshing ? "waiting"
+        else if (node != null && watch == null) line(g, text(draft != null ? "proposal" : refreshing ? "waiting"
                 : edit.visible ? "channel" : "readonly"), viewH - 16, StationUi.SUCCESS);
         int y = TOP + sceneH + 2;
-        for (var line : controls) {
+        if (watch == null) for (var line : controls) {
             g.drawString(font, line, LEFT + 4, y, StationUi.SUCCESS, false);
             y += 10;
         }
@@ -494,10 +557,9 @@ final class StationExplorerScreen extends Screen {
         try {
             if (!scene.continued()) {
                 outline(g, new Hit(BlockPos.ZERO, branch), StationUi.COPPER);
-                g.drawCenteredString(font, text("origin", shortName(branch)), Math.round(camera.x()),
-                        Math.round(camera.y() - camera.scale() * .84f) - 9, StationUi.WARNING);
+                marker(g, BlockPos.ZERO, text("origin", shortName(branch)), StationUi.WARNING);
             }
-            if (edge >= 0) markPivot(g, scene.nodes().get(edge).offset());
+            if (edge >= 0) marker(g, scene.nodes().get(edge).offset(), text("marker"), StationUi.SUCCESS);
             outline(g, selected, StationUi.WARNING);
             var hover = inside(mx, my) && drag == -1 ? camera.pick(scene, mx, my) : null;
             if (hover != null && !hover.equals(selected)) outline(g, hover, StationUi.SUCCESS);
@@ -512,17 +574,16 @@ final class StationExplorerScreen extends Screen {
         }
     }
 
-    private void markPivot(GuiGraphics g, BlockPos pivot) {
+    private void marker(GuiGraphics g, BlockPos pivot, Component label, int color) {
         var point = camera.project(new Vector3f(pivot.getX(), pivot.getY(), pivot.getZ()));
         if (!inside(point.x, point.y)) return;
-        var label = text("marker");
         int half = (font.width(label) + 1) / 2 + 2;
         int x = Mth.clamp(Math.round(point.x), LEFT + half, LEFT + viewW - half);
         int y = Math.round(point.y - camera.scale() * .84f) - 9;
         if (y < TOP + 2) y = Math.round(point.y + camera.scale() * .84f);
         y = Math.min(y, TOP + sceneH - 11);
         g.fill(x - half, y - 1, x + half, y + 9, StationUi.EDGE);
-        g.drawCenteredString(font, label, x, y, StationUi.SUCCESS);
+        g.drawCenteredString(font, label, x, y, color);
     }
 
     private void outline(GuiGraphics g, Hit hit, int color) {
@@ -554,14 +615,23 @@ final class StationExplorerScreen extends Screen {
 
     private void inspect(GuiGraphics g, Node node) {
         int x = cardX + 5;
+        g.drawCenteredString(font, text("node", scene.nodes().indexOf(node) + 1, scene.nodes().size()),
+                x + (CARD - 10) / 2, height - 21, StationUi.PANEL_TEXT);
+        if (watch != null) {
+            source.active = watch.size() > 1;
+            source.setMessage(watch.size() == 0 ? text("sources") : text("source", watch.index + 1, watch.size()));
+            counts.active = watch.size() > 0;
+            counts.setMessage(text(watch.counts ? "summary" : "counts"));
+            again.active = watch.ready();
+            watch.render(g, font, scene, menu.pos(), LEFT, TOP, viewW, viewH, cardX, CARD);
+            return;
+        }
         var side = selected.side();
         var other = scene.at(node.offset().relative(side));
         var pos = menu.pos().offset(node.offset());
         line(g, node.model().getBlock().getName(), 6, StationUi.WARNING);
         line(g, Component.literal(pos.toShortString()), 17, StationUi.PANEL_TEXT);
         line(g, text("face", MachineItemSidePanel.direction(side)), 30, StationUi.SUCCESS);
-        g.drawCenteredString(font, text("node", scene.nodes().indexOf(node) + 1, scene.nodes().size()),
-                x + (CARD - 10) / 2, height - 21, StationUi.PANEL_TEXT);
         if (draft != null) {
             line(g, other.model().getBlock().getName(), 42, StationUi.PANEL_TEXT);
             var entry = entry();
@@ -600,10 +670,18 @@ final class StationExplorerScreen extends Screen {
             flow(g, "extract", entry.domain(), entry.extract(), entry.outFilter(), 119, 0xff78ffde);
             nextRule.visible = true;
             nextRule.active = rules.size() > 1;
-            nextRule.setMessage(text("cycle", index + 1, rules.size(), conduit.clipped() ? "+" : ""));
+            var cycle = text("cycle", index + 1, rules.size(), conduit.clipped() ? "+" : "");
             edit.visible = snapshot != null && snapshot.canEdit(scene.nodes().indexOf(conduit), conduit.rules().indexOf(entry));
             edit.active = edit.visible && submitted == null && !refreshing;
-            nextRule.setWidth(edit.visible ? 60 : CARD - 10);
+            supply.visible = acceptsItems(entry) && snapshot != null && snapshot.cursor() != 0;
+            supply.active = canTravel();
+            // Keep Rule and Edit available on the smallest card, with Supply also visible to readers.
+            int ruleWidth = edit.visible ? (supply.visible ? 52 : 60) : (supply.visible ? 82 : CARD - 10);
+            edit.setX(x + (supply.visible ? 54 : 64));
+            edit.setWidth(supply.visible ? 28 : 60);
+            nextRule.setWidth(ruleWidth);
+            nextRule.setMessage(font.width(cycle) <= ruleWidth - 4 ? cycle
+                    : text("cycle_short", index + 1, rules.size(), conduit.clipped() ? "+" : ""));
         } else if (linked) {
             line(g, text(conduit.clipped() ? "more" : "no_rules"), 83, StationUi.SUCCESS);
         }

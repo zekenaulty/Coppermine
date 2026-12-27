@@ -4,6 +4,12 @@
 
 This document is the maintained integration reference for **Create: Coppermine 0.41.0** (Minecraft Java **1.21.1**, NeoForge **21.1.268**). It records what connects where, which integrations are required or optional by side, which risks apply to saves and progression, and how to verify dependency changes. For the player-facing mod list, see [installed-mods.md](installed-mods.md). For persistence owners, including FTB team transitions and force-loading, see the [player reset investigation](player-reset-boundaries.md).
 
+## Create boiler (#681)
+
+[Boiler controls and upgrade checks](steam-audit.md) · [Native load tests](../coppermine/src/testmod/java/dev/zythis/coppermine/NativeBoilerGameTests.java). Coppermine registers a heater for each compatible block through Create 6.0.10’s `BoilerHeater`. [The adapter](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalContent.java) maps the receiver and hearth levels to passive heat, one or two active heat units. Only the thermal network pays for receiver heat.
+
+An engine changes what the whole tank exposes through NeoForge’s fluid capability. Query the current controller and a second member after formation. Check ordinary stored water, simulated and executed fills, and both drains. The active boiler samples water supply over time. Wait through the history window after cutting water. On upgrades, check an actual stamped sheet as well as RPM, capacity and stress. Compare the live registry and recipes before relying on any transferable working fluid.
+
 ## Workshop checkpoint recovery (#484)
 
 NeoForge 21.1.268 serializes the server player's `coppermine:workshop_cursor` attachment with player NBT. `WorkshopCursor` reads the live menu when writing a save. It keeps only a loaded stack pending until `PlayerLoggedInEvent`, after the inventory has loaded. It uses vanilla inventory return and overflow handling. Check that the attachment stays server-only and never copies to a player clone on loader upgrades. Ordinary logout drops and the [shutdown path](../coppermine/src/main/java/dev/zythis/coppermine/WorkshopShutdown.java) remain separate. See [the disposable checkpoint replay](evidence/factory-limits-484#restart-sequence).
@@ -11,6 +17,12 @@ NeoForge 21.1.268 serializes the server player's `coppermine:workshop_cursor` at
 ## Local basin incidents (#402)
 
 The [opt-in press recorder](basin-incidents.md) reuses `HandCrankSkillMixin` after a successful hand crank. `MiningBasinProofMixin` observes the two-argument `BasinRecipe.apply` before and after the commit attempt. It does not invoke recipe matching or any simulated application. Create 6.0.10 may roll random outputs while simulating a match. Recipe IDs come from identity checks against a short list of known holders. `BasinOverflowAccess` reads the pinned `BasinBlockEntity.spoutputBuffer` list for pending spout counts. On a Create upgrade verify this field, both injection targets, the typed recipe IDs, crank speed and output accounting with the integrated McBotty scenario. No new dependency, protocol or save format is required.
+
+## Drain-only Lava Well (#638)
+
+NeoForge 21.1.268 fluid simulation quotes an amount. A receiver can accept less during execution. The [Lava Well](../coppermine/src/main/java/dev/zythis/coppermine/LavaWellEntity.java) refuses external fills, so it cannot take a conduit refund. Its [internal outlet](../coppermine/src/main/java/dev/zythis/coppermine/ConduitFluidOutlet.java) holds the offered lava through one synchronous fill and debits the accepted amount. Downward pushes use the same guard. Player break and Create 6.0.10 crouch-wrench pickup are refused while this call is active. The guard has no saved state.
+
+The [placed-well tests](../coppermine/src/testmod/java/dev/zythis/coppermine/ConduitOutletGameTests.java) include late refusal, a partial receipt and replacing the block. Ordinary handlers still rely on accepting a remainder back. The contract assumes an honest receipt and a receiver that leaves the source in place. It cannot recover a transfer if a receiver stores fluid and then throws.
 
 ## Audited Revision & Provenance
 
