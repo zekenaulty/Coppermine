@@ -1,0 +1,154 @@
+name: Copper & Canvas releases
+run-name: "Copper & Canvas · ${{ inputs.tag || github.ref_name }}"
+on:
+  # Ref creation covers both tags and requests made through the Git refs API.
+  create:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Manifest to build without publishing (copper-canvas/test/0028)"
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - '.github/workflows/copper-canvas.yml'
+      - 'scripts/canvas*'
+      - 'releases/copper-canvas/**'
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --require-hashes --only-binary=:all: -r scripts/canvas-requirements.txt
+          python -m unittest discover -s scripts -p 'canvas_*_test.py'
+          python scripts/canvas_release.py copper-canvas/test/0028
+
+  plan:
+    if: >-
+      github.repository == 'zekenaulty/Coppermine' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'create' &&
+        (startsWith(github.ref, 'refs/tags/copper-canvas/') ||
+         startsWith(github.ref, 'refs/heads/canvas-request/test/'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.pin.outputs.tag }}
+      pipeline: ${{ steps.pin.outputs.pipeline }}
+      artwork: ${{ steps.pin.outputs.artwork }}
+    steps:
+      - name: Require a reviewed main revision for publication
+        if: github.event_name == 'create'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .status)
+          [[ "$status" == identical || "$status" == ahead ]]
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: pin
+        env:
+          PREVIEW: ${{ inputs.tag }}
+        run: |
+          python3 scripts/canvas_release.py "${PREVIEW:-$GITHUB_REF}" --emit "$GITHUB_OUTPUT" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      TAG: ${{ needs.plan.outputs.tag }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: control
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: pipeline
+          ref: ${{ needs.plan.outputs.pipeline }}
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          path: artwork
+          ref: ${{ needs.plan.outputs.artwork }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify inputs, build and audit all editions
+        run: |
+          df -h .
+          python -m pip install --require-hashes --only-binary=:all: -r control/scripts/canvas-requirements.txt
+          python control/scripts/canvas_release.py "$TAG" --output resolved.json --pipeline pipeline --art artwork
+          time python -u control/scripts/canvas_build.py --manifest resolved.json --pipeline pipeline --art artwork --output packs
+          df -h .
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: canvas-${{ github.run_id }}-${{ github.run_attempt }}
+          path: packs/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+        id: staged
+    outputs:
+      artifact: ${{ steps.staged.outputs.artifact-id }}
+
+  publish:
+    needs: [plan, build]
+    if: github.event_name == 'create' && github.repository == 'zekenaulty/Coppermine'
+    concurrency:
+      group: canvas-${{ needs.plan.outputs.tag }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: control
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact }}
+          merge-multiple: true
+          path: packs
+      - name: Re-read trusted definition and validate staged files
+        run: |
+          python3 control/scripts/canvas_release.py "$TAG" --output resolved.json
+          python3 -I control/scripts/canvas_publish.py --manifest resolved.json --assets packs --tag "$TAG" --commit "$GITHUB_SHA" --dry-run
+      - name: Create a missing test tag only for an explicit test request
+        if: startsWith(github.ref, 'refs/heads/canvas-request/test/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" == "copper-canvas/test/${GITHUB_REF#refs/heads/canvas-request/test/}" ]]
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+          fi
+      - name: Publish only the verified release set
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I control/scripts/canvas_publish.py --manifest resolved.json --assets packs --tag "$TAG" --commit "$GITHUB_SHA"
