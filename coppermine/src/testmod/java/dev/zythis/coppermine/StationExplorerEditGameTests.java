@@ -270,6 +270,53 @@ public final class StationExplorerEditGameTests {
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerRechecksExpiredPageWithoutRenewingItsAuthority(GameTestHelper h) {
+        var run = new LongRun(h, 32);
+        var page = run.follow(run.read(0, -1));
+        var edit = run.change(page);
+        var peer = run.bench.viewer("Late");
+        var menu = run.bench.open(peer);
+        h.assertTrue(menu.clickMenuButton(peer, ProjectTableMenu.SIDES), "second viewer missing");
+        var first = menu.explorer.edits.open(peer, menu,
+                new Request(menu.containerId, 1, menu.front(), Direction.UP), pos -> true);
+        h.assertTrue(first.scene().exits() == (1 << 31), "missing first exit");
+        h.startSequence().thenIdle(62).thenExecute(() -> {
+            var edits = run.menu.explorer.edits;
+            h.assertTrue(edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.STALE,
+                    "expired write accepted");
+            var renewed = run.read(page.cursor(), -1);
+            h.assertTrue(run.change(renewed).view() != edit.view() && renewed.cursor() != page.cursor()
+                    && edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.STALE
+                    && run.item.insertChannel == 3, "read renewal revived a proposal");
+            var jump = new Request(menu.containerId, 2, menu.front(), Direction.UP, first.cursor(), 31);
+            h.assertTrue(menu.explorer.edits.open(peer, menu, jump, pos -> true).scene().nodes().isEmpty(),
+                    "expired exit opened a new page");
+            var refresh = new Request(run.menu.containerId, ++run.serial, run.menu.front(), Direction.UP,
+                    renewed.cursor(), -1);
+            h.assertTrue(edits.open(run.bench.p, run.menu, refresh,
+                    pos -> !pos.equals(run.root.getBlockPos())).scene().nodes().isEmpty(),
+                    "read renewal ignored an untracked prefix");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerEditsTheContactExactly64HopsAway(GameTestHelper h) {
+        onEditTick(h, 3, () -> {
+            var run = new LongRun(h, 64);
+            var page = run.follow(run.follow(run.read(0, -1)));
+            var scene = page.scene();
+            var far = scene.at(run.pivot.getBlockPos().subtract(run.bench.at));
+            h.assertTrue(scene.exits() == 0 && far != null && far.linked(run.arm)
+                    && scene.at(run.barrel.subtract(run.bench.at)) != null, "missing contact at hop 64");
+            int n = scene.nodes().indexOf(far), r = far.rules().indexOf(Rule.of(run.arm, run.item));
+            h.assertTrue(page.canEdit(n, r), "contact at hop 64 not editable");
+            var edit = new Apply(run.menu.containerId, page.view(), n, r, false, 4);
+            h.assertTrue(run.menu.explorer.edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.APPLIED
+                    && run.item.insertChannel == 4, "failed to change the last legal contact");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
     public static void explorerDoesNotExtendPast64HopsByPaging(GameTestHelper h) {
         var run = new LongRun(h, 65);
         var end = run.follow(run.follow(run.read(0, -1))).scene();

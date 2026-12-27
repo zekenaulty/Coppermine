@@ -165,12 +165,21 @@ final class StationExplorerScreen extends Screen {
             pending = null;
             sent = Math.max(sent, ticks - 10);
         }
+        if (ticks - lastUpdate > 60 && !scene.nodes().isEmpty()) {
+            // Expire the display and proposal even when a late reply arrives on this tick.
+            // The opaque page cursor can still ask the server to recheck the entire path.
+            if (draft != null || notice == null || ticks >= noticeUntil) notice("expired");
+            snapshot = null;
+            scene = new Scene(List.of(), Stop.UNAVAILABLE);
+            edge = drag = -1;
+            waiting = true;
+        }
         var reply = menu.explorer.received();
         if (pending != null && reply != null && pending.equals(reply.request())) {
             pending = null;
             refreshing = false;
             if (draft != null && draft.view() != reply.view()) notice("stale");
-            boolean fit = scene.nodes().isEmpty();
+            boolean fit = scene.nodes().isEmpty() && (cursor == 0 || via != -1);
             var pivot = edge < 0 ? null : scene.nodes().get(edge).offset();
             snapshot = reply;
             scene = reply.scene();
@@ -195,23 +204,14 @@ final class StationExplorerScreen extends Screen {
                 home();
             }
         }
-        if (ticks - lastUpdate > 60 && (cursor != 0 || !scene.nodes().isEmpty())) {
-            if (draft != null || notice == null || ticks >= noticeUntil) notice("expired");
-            snapshot = null;
-            scene = new Scene(List.of(), Stop.UNAVAILABLE);
-            cursor = 0;
-            edge = via = -1;
-            pending = null;
-            waiting = false;
-        }
-        // Lag can bunch two refreshes inside the server's ten-tick cooldown. Retry the same read once
-        // before the 60-tick expiry. A late response still matches and an Apply is never retried.
-        if (pending != null && ticks - sent == 20) {
-            lastSent = ticks;
-            PacketDistributor.sendToServer(pending);
-        }
-        int interval = pending != null ? 60 : refreshing || waiting ? 10 : 20;
-        if (ticks - lastSent >= 10 && ticks - sent >= interval) refresh();
+        // Lag can bunch two reads inside the scan cooldown. Keep the serial for late replies.
+        // Retry the read at 20 ticks, then at most once per 60 ticks. Never resend an Apply.
+        if (pending != null) {
+            if (ticks - lastSent >= (lastSent == sent ? 20 : 60)) {
+                lastSent = ticks;
+                PacketDistributor.sendToServer(pending);
+            }
+        } else if (ticks - lastSent >= 10 && ticks - sent >= (refreshing || waiting ? 10 : 20)) refresh();
     }
 
     private void notice(String key) {

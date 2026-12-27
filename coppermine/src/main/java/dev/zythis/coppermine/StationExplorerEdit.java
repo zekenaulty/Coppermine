@@ -150,13 +150,15 @@ public final class StationExplorerEdit {
     private List<BlockPos> path(Request request, long now) {
         if (request.cursor() == 0)
             return request.via() == -1 ? List.of(BlockPos.ZERO.relative(request.branch())) : List.of();
-        if (current == null || current.expires < now) return List.of();
+        if (current == null) return List.of();
         var last = current.snapshot;
         if (request.front() != last.request().front() || request.branch() != last.request().branch()) return List.of();
-        // An identical retry renews the destination, never a second hop.
+        // The retained path is only a bookmark. An identical retry rechecks the destination,
+        // never a second hop. Only a live page can supply an index for a new hop.
         if (request.equals(last.request())) return current.path;
         if (request.cursor() != last.cursor()) return List.of();
-        return request.via() == -1 ? current.path : StationExplorer.follow(current.path, last.scene(), request.via());
+        if (request.via() == -1) return current.path;
+        return current.expires < now ? List.of() : StationExplorer.follow(current.path, last.scene(), request.via());
     }
 
     Snapshot open(ServerPlayer player, ProjectTableMenu menu, Request request, Predicate<BlockPos> tracked) {
