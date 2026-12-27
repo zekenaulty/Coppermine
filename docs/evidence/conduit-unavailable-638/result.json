@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "label": "missing",
+      "menu": 1,
+      "slots": 0,
+      "visible": 0,
+      "active": 0,
+      "faces": 0
+    },
+    {
+      "label": "restored",
+      "menu": 1,
+      "slots": 0,
+      "visible": 0,
+      "active": 0,
+      "faces": 0
+    },
+    {
+      "label": "reopened",
+      "menu": 2,
+      "slots": 36,
+      "visible": 35,
+      "active": 39,
+      "faces": 6
+    }
+  ],
+  "face": [
+    "Whole face: open",
+    "Whole face: closed",
+    "Whole face: open"
+  ],
+  "client": "1e8d27048911620db89b46643a617ec2768a9df22d00ee25f3615f75c8b662dc",
+  "server": "9313559a5078e71c9e75d7e783e05fe0851003f56c3bdde79d1d2170a8587f96",
+  "disconnect": "bridge timeout, verified out of world and empty server before cleanup"
+}
