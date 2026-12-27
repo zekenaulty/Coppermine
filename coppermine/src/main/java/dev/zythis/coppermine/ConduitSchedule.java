@@ -10,6 +10,8 @@ import net.minecraft.server.level.ServerLevel;
 final class ConduitSchedule {
     private final List<Channel> channels = new ArrayList<>();
     private final ConduitDomain domain;
+    // A hint about how much to search for. No route, capability or stock survives a pull.
+    private boolean repeatedSearch;
     // A fast fallback in one color can otherwise take every turn when its slower sibling isn't due.
     // Separate the coincident opportunities only where a color actually mixes polling intervals.
     private List<Channel> tens, twenties;
@@ -224,7 +226,7 @@ final class ConduitSchedule {
         int waiting = 0, peak = 0;
         boolean missedAfterDelivery = false;
         var routes = domain != ConduitDomain.ENERGY && (queue.size() > 1 || queue.getFirst().rules.size() > 1)
-                ? new ConduitRoutes.Pull() : null;
+                ? new ConduitRoutes.Pull(repeatedSearch) : null;
         // Each original entry runs once. Move every successful color behind those still waiting,
         // including colors that took a partial turn after a smaller offer.
         for (int n = queue.size(); n > 0; n--) {
@@ -242,6 +244,7 @@ final class ConduitSchedule {
             }
             if (waiting < queue.size() - 1) queue.add(queue.remove(waiting));
         }
+        if (routes != null) repeatedSearch = routes.repeated();
         if (waiting == queue.size()) return;
         // If all contenders took something, rotate first choice of a scarce material too.
         if (!missedAfterDelivery && queue.size() - waiting > 1) queue.add(queue.remove(waiting));

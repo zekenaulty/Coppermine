@@ -43,7 +43,13 @@ final class ConduitRoutes {
      */
     static final class Pull {
         private Map<Integer, List<Receiver>> byChannel;
+        private final boolean shareFirst;
         private boolean selfFeed, direct;
+        private int reads;
+
+        Pull(boolean shareFirst) { this.shareFirst = shareFirst; }
+
+        boolean repeated() { return reads > 1; }
 
         // Once writes start, many small successful rules can follow. Rebuilding all colors
         // for each of those writes costs more than the original single-channel search.
@@ -53,11 +59,15 @@ final class ConduitRoutes {
         }
 
         static List<Receiver> find(Pull pull, ServerLevel level, BlockPos start, BlockPos source, ConduitPort port) {
+            if (pull != null && !pull.direct) pull.reads++;
             if (pull != null && pull.byChannel != null && pull.selfFeed == port.selfFeed)
                 return pull.byChannel.getOrDefault(port.extractChannel, List.of());
             var skip = port.selfFeed ? new BlockPos[0] : new BlockPos[]{source};
             boolean trace = port.domain == ConduitDomain.FLUID || ConduitTraffic.collect(level, start);
-            if (pull == null || pull.direct) return receivers(level, start, port.domain, port.extractChannel, trace, skip);
+            // A successful first attempt commonly fills the arm. Only build all colors after
+            // repeated read-only discovery on this pull or the previous one.
+            if (pull == null || pull.direct || !pull.shareFirst && !pull.repeated())
+                return receivers(level, start, port.domain, port.extractChannel, trace, skip);
             pull.selfFeed = port.selfFeed;
             pull.byChannel = new HashMap<>();
             for (var r : receivers(level, start, port.domain, -1, trace, skip))
