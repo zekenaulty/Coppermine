@@ -9,6 +9,7 @@ import dev.ftb.mods.ftbteams.data.TeamManagerImpl;
 import dev.zythis.coppermine.StationExplorer.*;
 import dev.zythis.coppermine.StationExplorerEdit.*;
 import io.netty.buffer.Unpooled;
+import java.util.ArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -103,6 +104,239 @@ public final class StationExplorerEditGameTests {
         }
 
         Verdict submit(Apply a) { return menu.explorer.edits.apply(player, menu, a, pos -> true); }
+    }
+
+    /** One unbranched run folded into test_room. The first 31 conduits fill the page with the station. */
+    private static final class LongRun {
+        final ProjectTableGameTests.Bench bench;
+        final ProjectTableMenu menu;
+        final BlockPos barrel;
+        final CopperlineConduitEntity root, pivot;
+        final Direction arm;
+        final ConduitPort item;
+        int serial;
+
+        LongRun(GameTestHelper h, int hops) {
+            bench = new ProjectTableGameTests.Bench(h);
+            var level = h.getLevel();
+            var block = SolarThermalContent.CONDUIT.get();
+            // Six blocks per row, four rows per layer. Start directly above the table at x=3.
+            var path = new ArrayList<BlockPos>();
+            path.add(bench.at);
+            for (int i = 2; i < hops + 2; i++) {
+                int row = i / 6;
+                int x = row % 2 == 0 ? i % 6 : 5 - i % 6;
+                int z = row / 4 % 2 == 0 ? row % 4 : 3 - row % 4;
+                path.add(bench.at.offset(x - 2, 1 + row / 4, z));
+            }
+            if (hops == 65) {
+                // The last arm and an initially closed shortcut at hop 62 share the same barrel.
+                path.set(64, path.get(63).south());
+                path.set(65, path.get(62).south());
+            }
+            barrel = path.getLast();
+            level.setBlockAndUpdate(barrel, Blocks.BARREL.defaultBlockState());
+            for (int i = 1; i < hops; i++) {
+                var pos = path.get(i);
+                level.setBlockAndUpdate(pos, block.defaultBlockState());
+                var pipe = (CopperlineConduitEntity)level.getBlockEntity(pos);
+                for (var side : Direction.values())
+                    if (path.indexOf(pos.relative(side)) > i + 1) pipe.setSideClosed(side, true);
+            }
+            root = (CopperlineConduitEntity)level.getBlockEntity(path.get(1));
+            root.port(ConduitDomain.ITEM, Direction.DOWN).insert = true;
+            pivot = (CopperlineConduitEntity)level.getBlockEntity(path.get(hops - 1));
+            var delta = barrel.subtract(pivot.getBlockPos());
+            arm = Direction.fromDelta(delta.getX(), delta.getY(), delta.getZ());
+            item = pivot.rule(ConduitDomain.ITEM, arm, Direction.UP, 3);
+            item.insert = item.extract = true;
+            item.extractChannel = 11;
+            item.priority = 7;
+            item.insertFilter.items[0] = new ItemStack(Items.COPPER_INGOT);
+            for (int i = 1; i < hops; i++) {
+                var pos = path.get(i);
+                level.setBlockAndUpdate(pos, block.computeArms(level, pos, level.getBlockState(pos)));
+            }
+            menu = bench.open(bench.p);
+            h.assertTrue(menu.clickMenuButton(bench.p, ProjectTableMenu.SIDES), "could not enter Item sides");
+        }
+
+        Snapshot read(long cursor, int via) {
+            var request = new Request(menu.containerId, ++serial, menu.front(), Direction.UP, cursor, via);
+            return menu.explorer.edits.open(bench.p, menu, request, pos -> true);
+        }
+
+        Snapshot follow(Snapshot page) {
+            bench.h.assertTrue(page.cursor() != 0 && Integer.bitCount(page.scene().exits()) == 1,
+                    "expected one way forward on a single branch");
+            return read(page.cursor(), Integer.numberOfTrailingZeros(page.scene().exits()));
+        }
+
+        int rule(Snapshot page) {
+            var scene = page.scene();
+            bench.h.assertTrue(scene.continued() && scene.at(BlockPos.ZERO) == null
+                    && scene.nodes().getFirst().offset().equals(pivot.getBlockPos().subtract(bench.at))
+                    && scene.at(barrel.subtract(bench.at)) != null, "wrong continuation or missing consumer");
+            int index = scene.nodes().getFirst().rules().indexOf(Rule.of(arm, item));
+            bench.h.assertTrue(index >= 0, "missing or stale remote rule");
+            return index;
+        }
+
+        Apply change(Snapshot page) {
+            int index = rule(page);
+            bench.h.assertTrue(page.canEdit(0, index), "remote rule not editable");
+            return new Apply(menu.containerId, page.view(), 0, index, false, 4);
+        }
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerFollowsLastExitAndRefreshesMachine33AfterOneEdit(GameTestHelper h) {
+        onEditTick(h, 1, () -> {
+            var run = new LongRun(h, 32);
+            var first = run.read(0, -1);
+            h.assertTrue(first.scene().nodes().size() == 32 && first.scene().exits() == (1 << 31)
+                    && first.scene().at(run.barrel.subtract(run.bench.at)) == null, "consumer leaked onto page one");
+            var page = run.follow(first);
+            var edit = run.change(page);
+            var registries = h.getLevel().registryAccess();
+            var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
+            try {
+                Snapshot.CODEC.encode(buf, page);
+                h.assertTrue(buf.readableBytes() < 7 * 1024 && page.equals(Snapshot.CODEC.decode(buf))
+                        && !buf.isReadable(), "continued scene did not round trip");
+            } finally { buf.release(); }
+            var expected = run.item.save(registries);
+            expected.putByte("InsertChannel", (byte)4);
+            var edits = run.menu.explorer.edits;
+            h.assertTrue(edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.APPLIED
+                    && edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.STALE
+                    && expected.equals(run.item.save(registries)), "remote edit failed, replayed or changed other fields");
+            var renewed = run.read(page.cursor(), -1);
+            h.assertTrue(renewed.view() != edit.view() && renewed.canEdit(0, run.rule(renewed)),
+                    "edit did not refresh the remote page");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerNavigationDoesNotConferWriteOrTrustOtherMenus(GameTestHelper h) {
+        var run = new LongRun(h, 32);
+        var blocked = StationExplorer.scan(h.getLevel(), run.bench.at, Direction.UP, pos -> true, pos -> !pos.equals(run.barrel));
+        h.assertTrue(blocked.exits() == 0 && blocked.stop() == Stop.UNAVAILABLE
+                && blocked.at(run.barrel.subtract(run.bench.at)) == null, "advertised an inaccessible exit");
+        var other = run.bench.viewer("Viewer");
+        var menu = run.bench.open(other);
+        h.assertTrue(menu.clickMenuButton(other, ProjectTableMenu.SIDES), "second viewer missing");
+        var first = run.read(0, -1);
+        var peer = menu.explorer.edits.open(other, menu, new Request(menu.containerId, 1, menu.front(), Direction.UP), pos -> true);
+        h.assertTrue(peer.cursor() != 0 && peer.cursor() != first.cursor(), "read cursors shared across viewers");
+        var stolen = new Request(menu.containerId, 2, menu.front(), Direction.UP, first.cursor(), 31);
+        h.assertTrue(menu.explorer.edits.open(other, menu, stolen, pos -> true).scene().nodes().isEmpty(),
+                "cursor crossed menus");
+        h.assertTrue(run.read(first.cursor(), 1).scene().nodes().isEmpty(), "followed an unmarked conduit");
+        h.assertTrue(run.read(run.read(0, -1).cursor(), 32).scene().nodes().isEmpty(), "wrapped an invalid index");
+        run.bench.p.getAbilities().mayBuild = false;
+        var start = run.read(0, -1);
+        var page = run.follow(start);
+        h.assertTrue(page.view() == 0 && !page.canEdit(0, run.rule(page)), "read access became write access");
+        h.assertTrue(run.read(start.cursor(), 31).scene().nodes().isEmpty(), "followed a stale read cursor");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerRechecksHiddenPrefixOnRemoteEdit(GameTestHelper h) {
+        onEditTick(h, 2, () -> {
+            var run = new LongRun(h, 32);
+            var edits = run.menu.explorer.edits;
+            var root = run.root.getBlockPos();
+            var lost = run.change(run.follow(run.read(0, -1)));
+            h.assertTrue(edits.apply(run.bench.p, run.menu, lost, pos -> !pos.equals(root)) == Verdict.STALE,
+                    "untracked prefix stayed editable");
+            var changed = run.change(run.follow(run.read(0, -1)));
+            run.root.setSideClosed(EAST, true);
+            run.root.setSideClosed(EAST, false);
+            h.assertTrue(edits.apply(run.bench.p, run.menu, changed, pos -> true) == Verdict.STALE
+                    && run.item.insertChannel == 3, "hidden closure and reopening failed to revoke draft");
+            var replaced = run.change(run.follow(run.read(0, -1)));
+            var level = h.getLevel();
+            var state = run.root.getBlockState();
+            var saved = run.root.saveWithFullMetadata(level.registryAccess());
+            level.setBlockAndUpdate(root, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(root, state);
+            var replacement = (CopperlineConduitEntity)level.getBlockEntity(root);
+            replacement.loadWithComponents(saved, level.registryAccess());
+            h.assertTrue(replacement != run.root && edits.apply(run.bench.p, run.menu, replaced, pos -> true) == Verdict.STALE
+                    && run.item.insertChannel == 3, "same-looking prefix replacement failed to revoke draft");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerRechecksExpiredPageWithoutRenewingItsAuthority(GameTestHelper h) {
+        var run = new LongRun(h, 32);
+        var page = run.follow(run.read(0, -1));
+        var edit = run.change(page);
+        var peer = run.bench.viewer("Late");
+        var menu = run.bench.open(peer);
+        h.assertTrue(menu.clickMenuButton(peer, ProjectTableMenu.SIDES), "second viewer missing");
+        var first = menu.explorer.edits.open(peer, menu,
+                new Request(menu.containerId, 1, menu.front(), Direction.UP), pos -> true);
+        h.assertTrue(first.scene().exits() == (1 << 31), "missing first exit");
+        h.startSequence().thenIdle(62).thenExecute(() -> {
+            var edits = run.menu.explorer.edits;
+            h.assertTrue(edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.STALE,
+                    "expired write accepted");
+            var renewed = run.read(page.cursor(), -1);
+            h.assertTrue(run.change(renewed).view() != edit.view() && renewed.cursor() != page.cursor()
+                    && edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.STALE
+                    && run.item.insertChannel == 3, "read renewal revived a proposal");
+            var jump = new Request(menu.containerId, 2, menu.front(), Direction.UP, first.cursor(), 31);
+            h.assertTrue(menu.explorer.edits.open(peer, menu, jump, pos -> true).scene().nodes().isEmpty(),
+                    "expired exit opened a new page");
+            var refresh = new Request(run.menu.containerId, ++run.serial, run.menu.front(), Direction.UP,
+                    renewed.cursor(), -1);
+            h.assertTrue(edits.open(run.bench.p, run.menu, refresh,
+                    pos -> !pos.equals(run.root.getBlockPos())).scene().nodes().isEmpty(),
+                    "read renewal ignored an untracked prefix");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerEditsTheContactExactly64HopsAway(GameTestHelper h) {
+        onEditTick(h, 3, () -> {
+            var run = new LongRun(h, 64);
+            var page = run.follow(run.follow(run.read(0, -1)));
+            var scene = page.scene();
+            var far = scene.at(run.pivot.getBlockPos().subtract(run.bench.at));
+            h.assertTrue(scene.exits() == 0 && far != null && far.linked(run.arm)
+                    && scene.at(run.barrel.subtract(run.bench.at)) != null, "missing contact at hop 64");
+            int n = scene.nodes().indexOf(far), r = far.rules().indexOf(Rule.of(run.arm, run.item));
+            h.assertTrue(page.canEdit(n, r), "contact at hop 64 not editable");
+            var edit = new Apply(run.menu.containerId, page.view(), n, r, false, 4);
+            h.assertTrue(run.menu.explorer.edits.apply(run.bench.p, run.menu, edit, pos -> true) == Verdict.APPLIED
+                    && run.item.insertChannel == 4, "failed to change the last legal contact");
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "explorer_edits")
+    public static void explorerDoesNotExtendPast64HopsByPaging(GameTestHelper h) {
+        var run = new LongRun(h, 65);
+        var end = run.follow(run.follow(run.read(0, -1))).scene();
+        h.assertTrue(end.continued() && end.stop() == Stop.DEPTH && end.exits() == 0
+                && end.at(run.pivot.getBlockPos().subtract(run.bench.at)) != null
+                && end.at(run.barrel.subtract(run.bench.at)) == null, "expected a hard stop at hop 64");
+        var level = h.getLevel();
+        var pos = run.barrel.north();
+        var shortcut = (CopperlineConduitEntity)level.getBlockEntity(pos);
+        shortcut.setSideClosed(Direction.SOUTH, false);
+        shortcut.port(ConduitDomain.ITEM, Direction.SOUTH).insert = true;
+        var block = SolarThermalContent.CONDUIT.get();
+        level.setBlockAndUpdate(pos, block.computeArms(level, pos, shortcut.getBlockState()));
+        var loop = run.follow(run.follow(run.read(0, -1))).scene();
+        var far = loop.at(run.pivot.getBlockPos().subtract(run.bench.at));
+        h.assertTrue(loop.at(run.barrel.subtract(run.bench.at)) != null && far != null
+                && far.boundary(run.arm) && !far.linked(run.arm)
+                && far.rules().stream().noneMatch(r -> r.arm() == run.arm),
+                "a shorter route exposed the contact at hop 65");
+        h.succeed();
     }
 
     @GameTest(template = "test_room", batch = "explorer_edits")

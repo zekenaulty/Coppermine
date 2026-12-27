@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["CIC", "BHB", "CIC"],
+  "key": {
+    "C": {"item": "create:copper_sheet"},
+    "I": {"item": "create:iron_sheet"},
+    "B": {"item": "minecraft:iron_bars"},
+    "H": {"item": "minecraft:copper_block"}
+  },
+  "result": {"id": "coppermine:reactor_fin"}
+}

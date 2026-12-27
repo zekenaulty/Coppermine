@@ -60,7 +60,7 @@ public final class ConduitTestEndpoint {
     }
 
     int itemLookups, fluidLookups, itemProbes, tankReads, drainProbes, energyProbes;
-    boolean locked;
+    boolean locked, rejectCommit;
     final ItemStackHandler items;
     final FluidTank[] tanks;
     final CombinedTankWrapper fluids;
@@ -73,6 +73,10 @@ public final class ConduitTestEndpoint {
 
     private ConduitTestEndpoint(int slots, int tankCount) {
         items = new ItemStackHandler(slots) {
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                return rejectCommit && !simulate ? stack : super.insertItem(slot, stack, simulate);
+            }
+
             @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
                 if (simulate) itemProbes++;
                 return locked ? ItemStack.EMPTY : super.extractItem(slot, amount, simulate);

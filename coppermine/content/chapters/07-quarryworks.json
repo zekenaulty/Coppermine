@@ -393,7 +393,7 @@
     },
     {
       "id": "foldstone_grain",
-      "title": "Two threads, one grain",
+      "title": "Two threads, one Foldstone Grain",
       "subtitle": "A fitting for the Work Belt",
       "icon": "coppermine:foldstone_grain",
       "x": -8,
@@ -415,6 +415,7 @@
       "journal": "I stretched the mesh. Two threads a finger apart still ran through one grain. One andesite and one iron nugget will hold it steady.",
       "text": [
         "Combine one Foldstone Grain, one andesite and one iron nugget anywhere in your 2×2 crafting grid to make a Stabilized Foldstone Fitting.",
+        "Curious about the threads? In Survival, empty both hands and look at a Copper Barrel. Crouch and use it. Keep looking at the barrel, open chat and click Step inside within 15 seconds. Walk to either light to return. The visit is optional and costs nothing.",
         "Short of parts? Crouch and rinse four cobblestone in flowing water for another grain, the andesite and the iron nugget. Set aside a ninth handful if you also need eight for the Millstone.",
         "At a placed Project Table, put the Work Belt and fitting in Equipment. Take the belt to install its permanent socket. Fit a spare Project Table next.",
         "Each player can make this find by hand. Use a mesh on flowing water with four matching cobblestone, sand or gravel in your offhand. A gift or a teammate’s discovery leaves your own find to you. If your belt and inventory are full, Ada keeps the copper until you make room."
@@ -445,7 +446,8 @@
         "Four concentrates make one lapis lazuli for enchanting or blue dye. Add two gold sheets to the Brass Mesh for guaranteed Gold Fines. Upgrade Gold with four diamonds for a guaranteed amethyst shard. Both meshes keep the earlier bonus rolls. No mesh produces diamonds.",
         "A Diamond Mesh also has a 2% chance to catch a Uranium Fleck from gravel. Mine natural emerald ore without Silk Touch for one fleck, or its deepslate variant for four.",
         "For heat underground, build a Compact Reactor and load a Verdant Cartridge. Enable it beside a Solar Heat Receiver or connect a thermal cell by conduit. It spends fuel only on demand. Redstone pauses it.",
-        "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output."
+        "Look up Verdant Cartridge in JEI. Reuse a spent shell with two flecks and an amethyst shard. After four cartridges, the reactor begins returning bonus flecks. Fit a Cog Core for more output.",
+        "For another 24 kW per side, sneak-place a Reactor Header against the side of the reactor, put a Reactor Fin on the header, then disable the reactor and fit that side under Jacket."
       ],
       "requires": [
         "quarryworks.coarse_sample"

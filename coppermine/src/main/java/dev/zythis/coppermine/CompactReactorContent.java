@@ -29,6 +29,14 @@ public final class CompactReactorContent {
             .strength(4).lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 10 : 0)));
     public static final DeferredHolder<Item, BlockItem> ITEM = ITEMS.register("compact_reactor",
         () -> new BlockItem(BLOCK.get(), new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<Block, ReactorHeaderBlock> HEADER = BLOCKS.register("reactor_header",
+        () -> new ReactorHeaderBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(4).noOcclusion()));
+    public static final DeferredHolder<Block, Block> FIN = BLOCKS.register("reactor_fin",
+        () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(4).noOcclusion()));
+    public static final DeferredHolder<Item, BlockItem> HEADER_ITEM = ITEMS.register("reactor_header",
+        () -> new BlockItem(HEADER.get(), new Item.Properties()));
+    public static final DeferredHolder<Item, BlockItem> FIN_ITEM = ITEMS.register("reactor_fin",
+        () -> new BlockItem(FIN.get(), new Item.Properties()));
     public static final DeferredHolder<Item, Item> FLECK = part("uranium_fleck");
     public static final DeferredHolder<Item, Item> FUEL = part("verdant_cartridge");
     public static final DeferredHolder<Item, Item> SPENT = part("spent_verdant_cartridge");
@@ -57,6 +65,8 @@ public final class CompactReactorContent {
     private static void creative(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             e.accept(ITEM.get());
+            e.accept(HEADER_ITEM.get());
+            e.accept(FIN_ITEM.get());
             e.accept(FLECK.get());
             e.accept(FUEL.get());
             e.accept(SPENT.get());
