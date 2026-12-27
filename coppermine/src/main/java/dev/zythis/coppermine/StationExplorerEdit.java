@@ -25,6 +25,7 @@ public final class StationExplorerEdit {
     private long activeEdit;
     final StationUpgradeBatch upgrades = new StationUpgradeBatch();
     private final StationExplorerSupply supply = new StationExplorerSupply();
+    public final StationExplorerClipboard clipboard = new StationExplorerClipboard();
     private Result received;
 
     public enum Verdict { APPLIED, STALE, DENIED, BUSY }
@@ -66,7 +67,7 @@ public final class StationExplorerEdit {
     public Result received() { return received; }
     void cancelSupply(StationExplorerSupply.Cancel cancel) { supply.cancel(cancel); }
     StationExplorerSupply.Report report() { return supply.report(); }
-    void cancelEdit() { activeEdit = 0; supply.stop(); upgrades.close(); }
+    void cancelEdit() { activeEdit = 0; supply.stop(); upgrades.close(); clipboard.discard(); }
     void invalidate() { cancelEdit(); current = null; supply.reset(); }
 
     // Never hold a disconnected chunk alive. Same-looking replacements and hidden setting changes invalidate drafts.
@@ -180,6 +181,7 @@ public final class StationExplorerEdit {
 
     Snapshot open(ServerPlayer player, ProjectTableMenu menu, Request request, Predicate<BlockPos> tracked) {
         upgrades.close();
+        clipboard.discard();
         if (menu.explorer.edits != this || !menu.canExplore(player) || menu.containerId != request.menuId()
                 || menu.front() != request.front()) {
             invalidate();
@@ -206,38 +208,57 @@ public final class StationExplorerEdit {
         return snapshot;
     }
 
-    Verdict apply(ServerPlayer player, ProjectTableMenu menu, Apply a, Predicate<BlockPos> tracked) {
-        var view = current;
-        if (view == null || activeEdit == 0 || activeEdit != a.view) return Verdict.STALE;
+    // A draft consumes the same edit right as a direct channel change.
+    View take(long token) {
+        if (current == null || activeEdit == 0 || activeEdit != token) return null;
         cancelEdit();
-        var request = view.snapshot.request();
-        if (menu.explorer.edits != this || menu.containerId != a.menuId || !menu.canExplore(player)
-                || menu.front() != request.front() || !view.snapshot.canEdit(a.node, a.rule)
-                || a.channel < 0 || a.channel > 15) return Verdict.DENIED;
-        var node = view.snapshot.scene().nodes().get(a.node);
-        var rule = node.rules().get(a.rule);
-        int old = a.extracting ? rule.extract() : rule.insert();
-        if (old < 0 || old == a.channel) return Verdict.DENIED;
-        var level = player.serverLevel();
-        if (level.getGameTime() > view.expires) return Verdict.STALE;
-        if (!StationExplorer.allow(level.getServer())) return Verdict.BUSY;
-        if (!view.matches(inspect(player, menu, request, view.path, tracked))) return Verdict.STALE;
+        return current;
+    }
 
+    record Target(CopperlineConduitEntity conduit, ConduitPort port, Rule rule, Verdict refusal) {
+        Target(Verdict refusal) { this(null, null, null, refusal); }
+    }
+
+    Target resolve(ServerPlayer player, ProjectTableMenu menu, View view, int nodeIndex, int ruleIndex,
+                   long expires, Predicate<BlockPos> tracked) {
+        var request = view.snapshot.request();
+        if (menu.explorer.edits != this || menu.containerId != request.menuId() || !menu.canExplore(player)
+                || menu.front() != request.front() || !view.snapshot.canEdit(nodeIndex, ruleIndex))
+            return new Target(Verdict.DENIED);
+        var level = player.serverLevel();
+        if (view != current || level.getGameTime() > expires) return new Target(Verdict.STALE);
+        if (!StationExplorer.allow(level.getServer())) return new Target(Verdict.BUSY);
+        if (!view.matches(inspect(player, menu, request, view.path, tracked))) return new Target(Verdict.STALE);
+
+        var node = view.snapshot.scene().nodes().get(nodeIndex);
+        var rule = node.rules().get(ruleIndex);
         var pos = menu.pos().offset(node.offset());
         for (var at : List.of(menu.pos(), pos, pos.relative(rule.arm())))
-            if (!IntegrationContent.mayModify(player, at, HAND)) return Verdict.DENIED;
+            if (!IntegrationContent.mayModify(player, at, HAND)) return new Target(Verdict.DENIED);
         if (!(level.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit)
-                || !eligible(player, conduit, rule)) return Verdict.DENIED;
+                || !eligible(player, conduit, rule)) return new Target(Verdict.DENIED);
         // rule(...) creates missing routes. A stale request must never even materialize a new port.
         ConduitPort found = null;
         for (var port : conduit.routes(rule.domain(), rule.arm())) {
             if (port.target != rule.target() || port.rule != rule.number()) continue;
-            if (found != null || !rule.equals(Rule.of(rule.arm(), port))) return Verdict.STALE;
+            if (found != null || !rule.equals(Rule.of(rule.arm(), port))) return new Target(Verdict.STALE);
             found = port;
         }
-        if (found == null) return Verdict.STALE;
-        ConduitMenu.setChannel(found, a.extracting, a.channel);
-        conduit.portsChanged();
+        return found == null ? new Target(Verdict.STALE) : new Target(conduit, found, rule, null);
+    }
+
+    Verdict apply(ServerPlayer player, ProjectTableMenu menu, Apply a, Predicate<BlockPos> tracked) {
+        var view = take(a.view);
+        if (view == null) return Verdict.STALE;
+        if (menu.containerId != a.menuId || !view.snapshot.canEdit(a.node, a.rule)
+                || a.channel < 0 || a.channel > 15) return Verdict.DENIED;
+        var rule = view.snapshot.scene().nodes().get(a.node).rules().get(a.rule);
+        int old = a.extracting ? rule.extract() : rule.insert();
+        if (old < 0 || old == a.channel) return Verdict.DENIED;
+        var target = resolve(player, menu, view, a.node, a.rule, view.expires, tracked);
+        if (target.refusal != null) return target.refusal;
+        ConduitMenu.setChannel(target.port, a.extracting, a.channel);
+        target.conduit.portsChanged();
         return Verdict.APPLIED;
     }
 }
