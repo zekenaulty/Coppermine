@@ -47,7 +47,9 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
 
     static final class Drive extends GeneratingKineticBlockEntity {
         private static final int CAPACITY = 8_000, PER_TICK = 20, RPM = 64;
-        private int remaining, spent;
+        private static final int AUTO_VENT = -1;
+        private int remaining, spent, exhaust;
+        private int exhaustCapacity = AUTO_VENT;
         private boolean armed, turning;
         private long lastTick = Long.MIN_VALUE;
 
@@ -58,15 +60,34 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
                     && server.getBlockEntity(worldPosition) == this;
         }
 
+        int room() { return live() ? CAPACITY - remaining : 0; }
+
         int fill(int mB) {
-            if (mB <= 0 || !live()) return 0;
-            int accepted = Math.min(mB, CAPACITY - remaining);
+            if (mB <= 0) return 0;
+            int accepted = Math.min(mB, room());
             remaining += accepted;
             return accepted;
         }
 
         int remaining() { return remaining; }
         int spent() { return spent; }
+        int exhaust() { return exhaust; }
+        int vented() { return spent - exhaust; }
+
+        // Warmup vents freely. Once connected, a full receiver must stop the shaft.
+        void capture(int capacity) {
+            if (!live()) return;
+            if (capacity < 0) throw new IllegalArgumentException("Negative exhaust capacity");
+            if (exhaustCapacity != AUTO_VENT) throw new IllegalStateException("Receiver already connected");
+            exhaustCapacity = capacity;
+        }
+
+        int vent(int mB) {
+            if (mB <= 0 || !live()) return 0;
+            int released = Math.min(mB, exhaust);
+            exhaust -= released;
+            return released;
+        }
 
         void arm(boolean enabled) {
             if (!live()) return;
@@ -78,10 +99,13 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
             super.tick();
             if (!live() || lastTick == level.getGameTime()) return;
             lastTick = level.getGameTime();
-            boolean paid = armed && remaining >= PER_TICK;
+            boolean bounded = exhaustCapacity != AUTO_VENT;
+            boolean paid = armed && remaining >= PER_TICK && spent <= Integer.MAX_VALUE - PER_TICK
+                    && (!bounded || exhaustCapacity - exhaust >= PER_TICK);
             if (paid) {
                 remaining -= PER_TICK;
                 spent += PER_TICK;
+                if (bounded) exhaust += PER_TICK;
             }
             // The last complete payment buys this tick. A partial balance waits for a refill.
             turn(paid);
@@ -102,7 +126,9 @@ public final class SteamTrialDrive extends KineticBlock implements IBE<SteamTria
             // A trial lasts one placement. Never restore Create's saved speed without a paid tick.
             clearKineticInformation();
             armed = turning = false;
-            remaining = spent = 0;
+            remaining = spent = exhaust = 0;
+            exhaustCapacity = AUTO_VENT;
+            lastTick = Long.MIN_VALUE;
         }
     }
 }

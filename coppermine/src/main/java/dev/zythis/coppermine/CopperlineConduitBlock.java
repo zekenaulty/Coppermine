@@ -301,6 +301,10 @@ public final class CopperlineConduitBlock extends BaseEntityBlock implements Con
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        // Loot can be previewed or skipped entirely. Only a real replacement releases paid stages.
+        if (level instanceof ServerLevel server && !state.is(newState.getBlock())
+                && level.getBlockEntity(pos) instanceof CopperlineConduitEntity conduit)
+            conduit.releaseHardware(server);
         super.onRemove(state, level, pos, newState, movedByPiston);
         if (!level.isClientSide && !state.is(newState.getBlock())) {
             SolarThermalNetwork.markDirty(level, pos);
