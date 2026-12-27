@@ -111,13 +111,19 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
     static void tick(Level level, BlockPos pos, BlockState state, CompactReactorEntity reactor) {
         if (!(level instanceof ServerLevel server)) return;
         SolarThermalNetwork.tickEndpoint(server, pos);
-        reactor.signals.plant(switch (reactor.status()) {
-            case HEATING -> Role.RUNNING.bit();
-            case BLOCKED, BONUS_HELD -> Role.OUTPUT_HELD.bit();
-            default -> 0;
-        });
+        reactor.signals.plant(reactor.outputSignals());
         reactor.signals.tick(server);
         reactor.channels.tick(server);
+    }
+
+    private int outputSignals() {
+        // The last paid step can heat the line and request service for the next one.
+        int running = lastWatts > 0 ? Role.RUNNING.bit() : 0;
+        return switch (status()) {
+            case HEATING, EMPTY -> running;
+            case BLOCKED, BONUS_HELD -> running | Role.OUTPUT_HELD.bit();
+            default -> 0;
+        };
     }
 
     boolean enabled() { return enabled; }
