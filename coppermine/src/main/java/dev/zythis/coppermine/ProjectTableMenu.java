@@ -226,6 +226,7 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
             ()->showingSides()?StationNavigationState.Destination.ROUTING:StationNavigationState.Destination.WORKBENCH,
             destination->{
                 if(destination!=StationNavigationState.Destination.WORKBENCH&&destination!=StationNavigationState.Destination.ROUTING)return false;
+                explorer.edits.invalidate();
                 sidePanel.set(destination==StationNavigationState.Destination.ROUTING?1:0);return true;
             });
         addDataSlots(navigation.data());
@@ -467,7 +468,11 @@ public final class ProjectTableMenu extends StationInventoryMenu implements Belt
     @Override public StationPlayerInventory playerInventory(){return playerInventory;}
     /** Server-only navigation provenance; the client never supplies an address to reopen. */
     ProjectTableEntity inventoryReturnTarget(){return table;}
-    @Override public void removed(Player player){super.removed(player);if(!player.level().isClientSide)clearContainer(player,transferDock.items());}
+    @Override public void removed(Player player) {
+        explorer.edits.invalidate();
+        super.removed(player);
+        if (!player.level().isClientSide) clearContainer(player, transferDock.items());
+    }
     @Override public void broadcastChanges() {
         if (crafting) return;
         refresh();

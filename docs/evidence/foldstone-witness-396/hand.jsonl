@@ -1,0 +1,4 @@
+{"label": "issued", "slot": 0, "client": "coppermine:copper_barrel", "count": 1, "server": "DoorKeeper has the following entity data: \"coppermine:copper_barrel\""}
+{"label": "cancel", "slot": 0, "client": null, "count": 0, "server": "DoorKeeper has the following entity data: \"coppermine:copper_barrel\""}
+{"label": "before-use", "slot": 0, "client": null, "count": 0, "server": "DoorKeeper has the following entity data: \"coppermine:copper_barrel\""}
+{"label": "allow", "slot": 0, "client": null, "count": 0, "server": "Found no elements matching SelectedItem"}

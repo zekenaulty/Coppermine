@@ -38,6 +38,18 @@ A full rollback of all witnesses allowed an old seal to pass again. A failed att
 
 **Remaining storage proof.** Establish atomic replacement, file and directory flushes, and recovery after real process termination with the target save provider. Test delayed and out-of-order player, chunk and registry saves, torn backups, full storage and offline players. Archive the complete evidence before repair. The live adapter still needs durable issuance, a complete carrier index and a lifetime source that detects removal even between observations. A coherent rollback of all witnesses needs evidence outside that rollback. Benchmark whole-book validation and save latency before exposing the prototype limits of 1,024 permanent entries and 32 guests per room.
 
+### When can a native placement become evidence?
+
+The [disposable witness](../evidence/foldstone-witness-396/) saw the full starting stack, a stamped block, a place event and a destroy-item event for **both** the veto and the successful Use. At the end of the tick the veto had the original stack and air. The successful action had an empty hand and its original block entity. After a veto the client saw an empty hand twice while the server retained the barrel. Refresh that hand from server state before offering another attempt. After a success the saved player file already showed zero barrels while the stats file still showed zero uses. Check settled server state and separate durable records before acknowledging the installation.
+
+| Observation | Limit |
+| --- | --- |
+| Same object and saved block entity data | A temporary edit to the components disappeared between observations without changing the lifetime or capability invalidation count. |
+| Same lifetime | Reloading the original advanced its lifetime to 1. A different object restored from its data also had lifetime 1. |
+| Same data after restart | The new process had no native event history. Equality cannot establish a continuous installation. |
+
+Keep the player’s stock and exit independent of a disputed entrance. Freeze admission, ticking and compensation on incomplete history. A later match cannot fill an earlier gap in observation. The [fixture](../../tools/mcbotty/fixtures/foldwitness/) grants no access.
+
 ## Who pays for ticking?
 
 [Approved loading rules](https://github.com/zekenaulty/Coppermine/issues/396#issuecomment-8098216409) require an independent source. [FoldRoomLoading](../../coppermine/src/main/java/dev/zythis/coppermine/FoldRoomLoading.java) computes a new plan from verified exterior origins or physical visits on each reconciliation. Supply deterministic order, current authorization, an independent containment index and ticking observations. Supply only eligible access points. A plan cannot authenticate its own inputs. A player already inside a nested room can sponsor that room independently. Verify its entire placement chain against the registry without waking or charging ancestors. Exterior doors still lead only to top-level rooms.
@@ -86,3 +98,13 @@ Reserve a separate protected landing two blocks deep beyond a divider with a two
 The glass enclosure tested physical space and a compact drive. A large wheel, extra storage, a moving gantry or a change in the machine geometry would need new clearance checks. These are provisional usable dimensions. A smaller layout could fit a different service route. Leave habitation space and daylight controls for the larger upgrade.
 
 Before fixing dimensions or costs, remove a blocked buffer without obstructing the exit. Recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery) with any added quench or drive equipment. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
+
+## Can I pick it up yet?
+
+Keep the entrance in the world while a move is pending. The latch has three distinct steps. [FoldRoomLatch](../../coppermine/src/main/java/dev/zythis/coppermine/FoldRoomLatch.java) rehearses them on one server thread. The [two-player trial](../evidence/foldstone-latch-396/) adds a visible prompt in a disposable server only.
+
+1. **Wait for the workshop to stop.** Inspect the whole affected subtree. Prove isolation, no remaining work and actual unload. A visit, arriving player or separate sponsor prevents pickup regardless of which ticket wins. Keep paths out open. The deadline covers the entire attempt. Repeated use cannot extend it.
+2. **Wait for the save.** Freeze the same membership, installation and activity generation. Issue one request. An independent provider must drain older writes, flush and reread that exact state before acknowledging it. A changed generation, renewed loading or a missing observation invalidates the attempt. Cancellation discards its callback. It cannot stop an older disk write racing a retry. An uncertain current save fences the latch until independent reconciliation.
+3. **Ask the owner again.** A held use key can send several interactions across the save. Give the owner a distinct action created only after the matching receipt. Bind it to this attempt. Reinspect the actual installation, current owner, access revision, claim, scope, visitors, sponsors and shutdown conditions at the handoff. A successful preview consumes the prompt. A timeout or cancellation leaves the door in place.
+
+Never treat the preview as permission to issue a portable item. The production adapter still needs trustworthy inspection across all affected rooms, a durable intent before removing anything, recovery of interrupted moves and a single provable owner of the installed or carried entrance. Restart retires all prompts. Drain and reconcile old writes before accepting new work.

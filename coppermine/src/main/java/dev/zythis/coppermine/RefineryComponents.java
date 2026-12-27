@@ -104,8 +104,19 @@ public final class RefineryComponents {
         return List.copyOf(out);
     }
 
+    private static StationNotice.Kind tankRefusal(ProjectTableEntity table, ItemStack stack) {
+        if (!RefineryFluidPool.isEmptyCreateTank(stack)) return StationNotice.Kind.TANK_NOT_EMPTY;
+        if (!table.hasModule(StationModule.TOOLMAKING)) return StationNotice.Kind.TANK_MODULE;
+        if (table.fluidPool().installedTanks() >= RefineryFluidPool.MAX_TANKS) return StationNotice.Kind.TANK_FULL;
+        return null;
+    }
+
     /** Classify any item stack against this station's component slots, returning eligibility or the exact gate/capacity reason. */
     public static InstallCheck checkInstall(ProjectTableEntity table, ItemStack stack) {
+        return checkInstall(table, stack, null);
+    }
+
+    private static InstallCheck checkInstall(ProjectTableEntity table, ItemStack stack, ServerPlayer actor) {
         if (table == null || table.isRemoved() || stack == null || stack.isEmpty())
             return new InstallCheck(null, false, "Pick up a compatible component to install.");
         var plant = refinery(table);
@@ -131,14 +142,12 @@ public final class RefineryComponents {
             }
             return new InstallCheck(ComponentId.STORAGE_MATRIX, true, null);
         }
-        if (AllBlocks.FLUID_TANK.isIn(stack)) {
-            if (!RefineryFluidPool.isTankItem(stack))
-                return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "Empty the Copper Fluid Tank before installing it.");
-            if (!table.hasModule(StationModule.TOOLMAKING))
-                return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "Fit a Toolmaking Module first.");
-            if (table.fluidPool().installedTanks() >= RefineryFluidPool.MAX_TANKS)
-                return new InstallCheck(ComponentId.COPPER_FLUID_TANK, false, "All " + RefineryFluidPool.MAX_TANKS + " Fluid Tank sockets are filled.");
-            return new InstallCheck(ComponentId.COPPER_FLUID_TANK, true, null);
+        if (RefineryFluidPool.isCreateTank(stack)) {
+            var refusal = tankRefusal(table, stack);
+            // Shift-click has no carried stack for a cursor hint. Only report actual attempts.
+            if (refusal != null && actor != null) StationNotice.send(actor, refusal);
+            return new InstallCheck(ComponentId.COPPER_FLUID_TANK, refusal == null,
+                refusal == null ? null : refusal.text().getString());
         }
         if (stack.is(CoordinatorContent.LEDGER.get())) {
             var id = ComponentId.ORDER_LEDGER;
@@ -263,7 +272,7 @@ public final class RefineryComponents {
 
     /** Install up to {@code bulk ? stack.getCount() : 1} units from {@code stack}; returns how many units were consumed. */
     public static int install(ProjectTableEntity table, ServerPlayer actor, ItemStack stack, boolean bulk) {
-        var check = checkInstall(table, stack);
+        var check = checkInstall(table, stack, actor);
         if (!check.allowed() || check.id() == null) return 0;
         var plant = refinery(table);
         int maxOffer = bulk ? stack.getCount() : 1;
