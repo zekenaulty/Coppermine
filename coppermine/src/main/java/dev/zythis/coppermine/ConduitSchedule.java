@@ -10,6 +10,8 @@ import net.minecraft.server.level.ServerLevel;
 final class ConduitSchedule {
     private final List<Channel> channels = new ArrayList<>();
     private final ConduitDomain domain;
+    // A hint about how much to search for. No route, capability or stock survives a pull.
+    private boolean repeatedSearch;
     // A fast fallback in one color can otherwise take every turn when its slower sibling isn't due.
     // Separate the coincident opportunities only where a color actually mixes polling intervals.
     private List<Channel> tens, twenties;
@@ -31,9 +33,12 @@ final class ConduitSchedule {
                     && port.roundRobin == other.roundRobin && port.extractFilter.equivalent(other.extractFilter, port.domain));
         }
 
-        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining) {
+        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
             boolean item = port.domain == ConduitDomain.ITEM;
             if (item && Math.floorMod(time, port.itemInterval()) != 0) return 0;
+            // The first network signal read can emit outputs and synchronously notify neighbors.
+            if (routes != null && port.signalChannel >= 0 && (port.control == ConduitPort.Control.WITH_SIGNAL
+                    || port.control == ConduitPort.Control.WITHOUT_SIGNAL)) routes.beforeWrite();
             boolean enabled = node.allows(level, port);
             ConduitObservation.Pulse pulse = null;
             if (item) {
@@ -49,9 +54,9 @@ final class ConduitSchedule {
                 return 0;
             }
             return switch (port.domain) {
-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()));
+                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
-                        Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL));
+                        Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
                 case ENERGY -> ConduitTransfer.energy(level, node, side, port);
                 default -> throw new IllegalStateException("Unsupported extraction domain");
             };
@@ -127,11 +132,11 @@ final class ConduitSchedule {
             return due && faster;
         }
 
-        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining) {
+        int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
             int moved = 0, winner = -1;
             for (int i = 0; i < rules.size(); i++) {
                 var rule = rules.get(i);
-                int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0);
+                int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0, routes);
                 if (n > 0) {
                     moved = n;
                     if (rule.port.roundRobin) cursor = rule.port.cursor;
@@ -224,11 +229,13 @@ final class ConduitSchedule {
         int opportunity = shift / 4;
         int waiting = 0, peak = 0;
         boolean missedAfterDelivery = false;
+        var routes = domain != ConduitDomain.ENERGY && (queue.size() > 1 || queue.getFirst().rules.size() > 1)
+                ? new ConduitRoutes.Pull(repeatedSearch) : null;
         // Each original entry runs once. Move every successful color behind those still waiting,
         // including colors that took a partial turn after a smaller offer.
         for (int n = queue.size(); n > 0; n--) {
             var channel = queue.get(waiting);
-            int moved = channel.move(level, node, side, time, remaining);
+            int moved = channel.move(level, node, side, time, remaining, routes);
             if (moved == 0) {
                 if (remaining < base) missedAfterDelivery = true;
                 waiting++;
@@ -241,6 +248,7 @@ final class ConduitSchedule {
             }
             if (waiting < queue.size() - 1) queue.add(queue.remove(waiting));
         }
+        if (routes != null) repeatedSearch = routes.repeated();
         if (waiting == queue.size()) return;
         // If all contenders took something, rotate first choice of a scarce material too.
         if (!missedAfterDelivery && queue.size() - waiting > 1) queue.add(queue.remove(waiting));
