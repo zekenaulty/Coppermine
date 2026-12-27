@@ -9,7 +9,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 SERVER = ROOT / "runs/qa-server-hall396"
 SOURCE = Path("coppermine/src/main/java/dev/zythis/coppermine")
-FILES = ("FoldRoomRegistry.java", "FoldRoomData.java", "FoldRoomPlacement.java", "FoldRoomLatch.java")
+FILES = ("FoldRoomRegistry.java", "FoldRoomData.java", "FoldRoomPlacement.java", "FoldRoomLatch.java",
+         "FoldRoomLoading.java")
 CLASSPATH = ROOT / "build/copper-play/moddev/serverLegacyClasspath.txt"
 
 
@@ -38,7 +39,7 @@ def stage():
         (meta / "neoforge.mods.toml").write_text(
             'modLoader="javafml"\nloaderVersion="[4,)"\nlicense="All Rights Reserved"\n'
             '[[mods]]\nmodId="stopprobe"\nversion="1"\ndisplayName="Disposable stop probe"\n')
-        # Isolate the real latch and its registry value types from the release module.
+        # Isolate the planner, latch and registry types from the release module.
         units = []
         for name in FILES:
             local = build / name

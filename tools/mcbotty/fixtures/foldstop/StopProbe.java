@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -49,11 +50,13 @@ public final class StopProbe {
     static final class Trace {
         boolean pause;
         long armed, departed, unavailable = -1, unload = -1, end;
-        int pending;
+        int pending, unassigned;
+        boolean producingBefore;
         Stock before, atUnload;
         final List<Sample> changes = new ArrayList<>();
     }
 
+    final UUID roomId = UUID.randomUUID();
     final Trace trace = new Trace();
     String state = "idle";
     ServerLevel level;
@@ -125,7 +128,19 @@ public final class StopProbe {
                 chunk.getBlockState(PUSH).getValue(HopperBlock.ENABLED));
     }
 
+    // The only modeled authority is an actual visit. Neither the planner nor this test adds a ticket.
+    FoldRoomLoading.Plan plan(ServerPlayer player) {
+        boolean ticking = level.getChunkSource().isPositionTicking(CELL.toLong());
+        var site = new FoldRoomLoading.Interior(FoldRoomLoading.Binding.PLACED, Optional.empty(),
+                ticking, Set.of(CELL.toLong()), List.of());
+        List<FoldRoomLoading.Visit> visits = CELL.equals(player.chunkPosition())
+                ? List.of(new FoldRoomLoading.Visit(player.getUUID(), roomId, true, ticking)) : List.of();
+        return FoldRoomLoading.plan(visits, Map.of(), Map.of(roomId, site), 1, 8);
+    }
+
     void depart(ServerPlayer player, LevelChunk chunk) {
+        trace.producingBefore = plan(player).producing().contains(roomId);
+        check(trace.producingBefore, "no authority before exit");
         trace.before = read(chunk);
         if (trace.pause) {
             check(level.setBlockAndUpdate(HALL.south(), Blocks.REDSTONE_BLOCK.defaultBlockState()), "pause");
@@ -136,7 +151,7 @@ public final class StopProbe {
         check(away(player), "departure");
         trace.departed = level.getGameTime();
         var grant = new Grant(UUID.randomUUID(), UUID.randomUUID(), UUID.randomUUID(), player.getUUID(),
-                UUID.randomUUID(), 0, UUID.randomUUID());
+                roomId, 0, UUID.randomUUID());
         var door = new Entrance(GlobalPos.of(Level.OVERWORLD, player.blockPosition()), UUID.randomUUID(),
                 new Key(grant.save(), grant.room(), 2, UUID.randomUUID()));
         var room = new Room(grant, Phase.ACTIVE, 0, Map.of(), Optional.of(door), Optional.empty());
@@ -179,6 +194,10 @@ public final class StopProbe {
             depart(player, chunk);
         }
         check(away(player) && now == trace.departed + trace.pending, "visitor or clock changed");
+        var empty = plan(player);
+        check(empty.roomSources().isEmpty() && empty.chunks().isEmpty() && empty.producing().isEmpty(),
+                "still sponsored");
+        trace.unassigned++;
         var status = trace.pending == 0 ? latch.begin(player.getUUID(), now) : latch.poll(latch.attempt(), now);
         check(status == FoldRoomLatch.Status.STOPPING && latch.requested() == null, "unexpected clearance");
         trace.pending++;

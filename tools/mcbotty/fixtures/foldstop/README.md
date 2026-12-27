@@ -1,6 +1,6 @@
 # Does the workshop stop with its visitor? · #396
 
-Only on a fresh [McBotty](../../README.md) disposable loopback pair. The server-only instrument samples a real paid Hall order and three vanilla hopper paths in one chunk. A QA teleport to distant flat ground ends the modeled visit. The installed entrance and inspection inputs are synthetic. The latch runs in an isolated package from the build's own sources. The fixture never grants access, buys tickets, hands out a door or moves a room.
+Only on a fresh [McBotty](../../README.md) disposable loopback pair. The server-only instrument samples a real paid Hall order and three vanilla hopper paths in one chunk. A QA teleport to distant flat ground ends the modeled visit. The installed entrance and inspection inputs are synthetic. The loading planner and latch run in an isolated package from the build's own sources. The fixture never grants access, buys tickets, hands out a door or moves a room.
 
 Use JDK 21, the locked offline dependencies, the QA bridge jar and the operator's accepted EULA file. Set `revision` to the release source under test and `digest` to its build digest. Use the same digest in every shell. The [observations](../../../../docs/evidence/foldstone-stop-396/) identify the measured revision. Use free ports. Keep the names, seed and flat world.
 

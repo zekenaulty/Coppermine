@@ -35,7 +35,10 @@ class Trial(Room):
         # Visit the landing before paying for work. Require a safe floor at both ends.
         self.cmd(f"tp {PLAYER} 392.5 -60 392.5 0 0")
         self.wait("landing", lambda: "Test passed" in self.cmd("execute if block 392 -61 392 grass_block"))
+        self.s.act("landing-settle", "settle", 60)
+        self.wait("old visit ended", lambda: "Test failed" in self.cmd("execute if loaded 40 -60 38"))
         self.cmd(f"tp {PLAYER} 31.5 -60 31.5 0 0")
+        self.s.act("room-settle", "settle", 60)
         self.wait("room", lambda: "Test passed" in self.cmd("execute if loaded 40 -60 38"))
         self.enclosure()
         self.install()
@@ -166,7 +169,7 @@ def check(data):
     start, end = data["departed"], data["end"]
     before, pause = data["before"], data["pause"]
     require(start <= data["unavailable"] <= end and start <= data["unload"] <= end
-            and data["pending"] == end - start + 1, "incomplete waiting interval")
+            and data["producingBefore"] and data["unassigned"] == data["pending"] == end - start + 1, "incomplete waiting interval")
     changes = data["changes"]
     require(changes[0]["tick"] == start and changes[0]["ticking"] and not changes[-1]["ticking"]
             and [r["tick"] for r in changes] == sorted({r["tick"] for r in changes})
