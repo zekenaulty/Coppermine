@@ -129,6 +129,11 @@ public final class StationExplorerEditGameTests {
                 int z = row / 4 % 2 == 0 ? row % 4 : 3 - row % 4;
                 path.add(bench.at.offset(x - 2, 1 + row / 4, z));
             }
+            if (hops == 65) {
+                // The last arm and an initially closed shortcut at hop 62 share the same barrel.
+                path.set(64, path.get(63).south());
+                path.set(65, path.get(62).south());
+            }
             barrel = path.getLast();
             level.setBlockAndUpdate(barrel, Blocks.BARREL.defaultBlockState());
             for (int i = 1; i < hops; i++) {
@@ -215,6 +220,9 @@ public final class StationExplorerEditGameTests {
     @GameTest(template = "test_room", batch = "explorer_edits")
     public static void explorerNavigationDoesNotConferWriteOrTrustOtherMenus(GameTestHelper h) {
         var run = new LongRun(h, 32);
+        var blocked = StationExplorer.scan(h.getLevel(), run.bench.at, Direction.UP, pos -> true, pos -> !pos.equals(run.barrel));
+        h.assertTrue(blocked.exits() == 0 && blocked.stop() == Stop.UNAVAILABLE
+                && blocked.at(run.barrel.subtract(run.bench.at)) == null, "advertised an inaccessible exit");
         var other = run.bench.viewer("Viewer");
         var menu = run.bench.open(other);
         h.assertTrue(menu.clickMenuButton(other, ProjectTableMenu.SIDES), "second viewer missing");
@@ -268,6 +276,19 @@ public final class StationExplorerEditGameTests {
         h.assertTrue(end.continued() && end.stop() == Stop.DEPTH && end.exits() == 0
                 && end.at(run.pivot.getBlockPos().subtract(run.bench.at)) != null
                 && end.at(run.barrel.subtract(run.bench.at)) == null, "expected a hard stop at hop 64");
+        var level = h.getLevel();
+        var pos = run.barrel.north();
+        var shortcut = (CopperlineConduitEntity)level.getBlockEntity(pos);
+        shortcut.setSideClosed(Direction.SOUTH, false);
+        shortcut.port(ConduitDomain.ITEM, Direction.SOUTH).insert = true;
+        var block = SolarThermalContent.CONDUIT.get();
+        level.setBlockAndUpdate(pos, block.computeArms(level, pos, shortcut.getBlockState()));
+        var loop = run.follow(run.follow(run.read(0, -1))).scene();
+        var far = loop.at(run.pivot.getBlockPos().subtract(run.bench.at));
+        h.assertTrue(loop.at(run.barrel.subtract(run.bench.at)) != null && far != null
+                && far.boundary(run.arm) && !far.linked(run.arm)
+                && far.rules().stream().noneMatch(r -> r.arm() == run.arm),
+                "a shorter route exposed the contact at hop 65");
         h.succeed();
     }
 

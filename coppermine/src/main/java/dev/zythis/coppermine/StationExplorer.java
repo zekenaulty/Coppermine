@@ -322,9 +322,17 @@ public final class StationExplorer {
                 if (conduit.isSideClosed(arm)) { closed |= bit(arm); continue; }
                 if (!CopperlineConduitBlock.connected(state, arm)) continue;
                 var next = pos.relative(arm);
-                if (hidden.contains(next) || next.equals(station) && conduit != root) continue;
-                var end = distance.containsKey(next) ? Stop.COMPLETE : depth >= MAX_HOPS ? Stop.DEPTH
-                        : distance.size() >= MAX_NODES ? Stop.LIMIT : access(level, next, tracked, permitted);
+                if (hidden.contains(next)) { boundary |= bit(arm); continue; }
+                if (next.equals(station) && conduit != root) continue;
+                // The final contact counts, even when a different arm reached that machine earlier.
+                boolean seen = distance.containsKey(next);
+                var end = Stop.COMPLETE;
+                if (depth >= MAX_HOPS && !(seen && level.getBlockState(next).getBlock() instanceof CopperlineConduitBlock))
+                    end = Stop.DEPTH;
+                else if (!seen) {
+                    end = access(level, next, tracked, permitted);
+                    if (end == Stop.COMPLETE && distance.size() >= MAX_NODES) end = Stop.LIMIT;
+                }
                 if (end != Stop.COMPLETE) {
                     if (end == Stop.LIMIT) more = true;
                     boundary |= bit(arm);
