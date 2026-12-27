@@ -35,6 +35,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     public final BlockPos pos;
     public final CopperlineConduitEntity conduit;
+    final ConduitStageSession stages = new ConduitStageSession(this);
     public int blockFace = -1, rule;
     public int face, tab, filterSide, selected;
     /** Client presentation only. The compact port map shares the sample palette area. */
@@ -227,6 +228,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     @Override
     public void clicked(int id, int button, ClickType type, Player p) {
+        stages.clear();
         if (id < 0 || id >= slots.size() || !editable(p)) return;
         var s = slots.get(id).getItem();
         if (!s.isEmpty() && setGhost(selected, s, FluidStack.EMPTY)) selected = (selected + 1) % ConduitFilter.SIZE;
@@ -238,7 +240,14 @@ public final class ConduitMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void removed(Player player) {
+        stages.clear();
+        super.removed(player);
+    }
+
+    @Override
     public boolean clickMenuButton(Player p, int id) {
+        stages.clear();
         if (id >= COPY && id <= PASTE) return clipboard(p, id);
         if (!usable(p)) return false;
         if (id >= 0 && id < 6) { face = id; blockFace = -1; rule = selected = 0; selectFittingFilter(); return true; }
