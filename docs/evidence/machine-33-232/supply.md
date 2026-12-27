@@ -6,7 +6,7 @@ The first case needs a setting change. The second reaches the configured extract
 
 ## Replay the two cases
 
-Start two fresh disposable McBotty clients on a fresh, flat, loopback server with seed 232. Choose Peaceful and Industry normal. Join with two distinct non-operator names in Survival. Use English, 960 × 720, scales 2 and 3 respectively. Close the screens. Leave hotbar slot 8 and the offhand empty and keep both players free of copper and iron ingots. The [scenario](../../../tools/mcbotty/scenarios/explorer_supply.py) moves both players, builds the [U](README.md#reproduce) on a clear site, briefly switches the peer to Adventure, checks the inventories and leaves the fixture in place. Substitute your own disposable directory names and use a new evidence directory.
+Use two disposable McBotty clients on a fresh, flat, loopback server with seed 232. Choose Peaceful and Industry normal. Join with two distinct non-operator names in Survival. Use English, 960 × 720, scales 2 and 3 respectively. Close the screens. Leave hotbar slot 8 and the offhand empty and keep both players free of copper and iron ingots. The [scenario](../../../tools/mcbotty/scenarios/explorer_supply.py) moves both players, builds the [U](README.md#reproduce) on a clear site, briefly switches the peer to Adventure, checks the inventories and leaves the fixture in place. Substitute your own disposable directory names and use a new evidence directory.
 
 ```sh
 python3 tools/mcbotty/scenarios/explorer_supply.py \
@@ -16,6 +16,42 @@ python3 tools/mcbotty/scenarios/explorer_supply.py \
 ```
 
 Check both rendered panels manually. The script verifies inventories, settings, the source cursor and timing. It cannot read the pixels. **Done** must show 100 ticks on both clients. The two clients have overlapping windows, so do not add their readings. A result that ran out of stock or room before the windows finished is inconclusive.
+
+## Shared extraction schedule
+
+[Server samples and frame intervals](shared/samples.json) · [Schedule](https://github.com/zekenaulty/Coppermine/commit/d35e37fdc7f46440b240934cda317a6fee7f860b) · [Fixed-order check](https://github.com/zekenaulty/Coppermine/commit/35d6aa3b8b7c393a3df486e3f80c8ca49101ffed)
+
+Two new disposable servers used the same setup and the combined development build `d687a0ce`, play JAR SHA-256 `0cec7d66fb682fce0260e41180756863af90c6aa8af7ade3462fa8d44b9939bd`. Round robin was off. The fixed-order source kept exactly the same saved fields across every delivery. The older cursor increments below belong to the earlier transport build.
+
+**Fresh run.** The script above completed without intervention. With different colors, [five checks found no route](shared/mismatch-counts-2.png). The 60 items offered were five presentations of the same 12 copper. Staging left channel 3 and both barrels unchanged. One Apply changed only the receiver’s insertion channel to 4. The [read-only peer](shared/saved-3.png) saw yellow. The first 12 copper reached the receiver by tick 4736.
+
+| Server tick | North copper | South copper | North iron |
+| --- | ---: | ---: | ---: |
+| 4757, after restocking | 1,600 | 76 | 5 |
+| 4956, after both readings | 960 | 716 | 5 |
+| 5270, after drain | 0 | 1,676 | 5 |
+
+One batch had moved before the restock sample. In the next ten scheduled pulls, 640 copper left north and entered south. The [scale 2](shared/limit-2.png) and [scale 3](shared/limit-3.png) readings each cover 100 ticks within that interval. Each showed five full pulls and 320 items. The [counts](shared/limit-counts-3.png) included five filtered offers of the iron. The camera centers the selected barrel and can crop the far barrel. **Fit** restores the overview.
+
+**Recovery on the other server.** Both initial readings [expired](shared/expired-2.png) during slow rendering, before staging. The screen returned to the same receiver. After checking the barrels, ports and rule against the baseline, we [reopened Supply](shared/reopened-3.png) and resumed at the first capture. No Apply was retried. Fourteen scheduled pulls between 14255 and 14531 moved 896 copper. The final counts matched the fresh run.
+
+**Duplicate rule.** After drain on the recovery server, with both viewers back in Survival, we added a second copy of the north pull. This command sets up the test on the disposable server.
+
+```mcfunction
+data modify block 40 -59 36 BlockFaces append value {Arm:"north",Domain:"item",Target:"south",Rule:1,Extract:1b,ExtractChannel:4b,RoundRobin:0b}
+```
+
+Reopen **Supply**, wait for **Done**, then cycle **Source**. The [original](shared/original-3.png) reported receiver filtering. The [second rule at scale 2](shared/copy-2.png) and [scale 3](shared/copy-3.png) showed a deferred pull. [All five turns](shared/counts-3.png) were deferred with no allowance, offers, empty-source findings or route failures. Changing the [peer to Adventure](shared/revoked-3.png) cleared only that viewer’s reading and removed Edit. From 15516 through closing both screens at 17812, the saved rules and barrel contents stayed unchanged.
+
+## Compact station label and restart
+
+The first view [clipped the station label](shared/before-3.png) at scale 3. Both map labels now use the same placement bounds. On the restarted fresh server the [scale 2](shared/label-2.png) and [scale 3](shared/label-3.png) views fit both labels and **Follow** still reached the receiver. We used only the display change on top of the combined build, revision `bb90009d`, play JAR SHA-256 `06f8954662f488ce6f66286a8d7a120e7c67a6840557835518ecb0a754ed68f6`.
+
+The barrel contents, settings on both conduits and secondary rule at ticks 14890 and 18630 matched the pre-shutdown sample at 5270. An expired inspection returned to the same saved yellow input. Both clients opened a [new reading](shared/restart-3.png) and saw zero new deliveries with the remaining iron filtered. The old counters did not return.
+
+These development runs preceded the [separate cursor repair](https://github.com/zekenaulty/Coppermine/pull/685#issuecomment-8112057134). They cover an ordinary fixed-order pull. They do not test a collector advancing a live cursor between scheduler updates.
+
+## Earlier transport build
 
 | Check | Observed result |
 | --- | --- |
@@ -45,6 +81,6 @@ During the [competing pulls](supply/competing-2.png), changing the second viewer
 
 Once north had emptied, both players left with the screen open. With disposable spawn radius zero, individual block checks at x = 40, y = −59, z = 35 through 37 confirmed full unload at 31201. On return the [read-only viewer](supply/surveyAfterTravel-3.png) saw zero new deliveries, with the saved yellow rule. Before departure, after return at 31397 and after close, 1,627 copper were in the selected barrel, 101 in its hopper and 268 in the west barrel. The north hopper retained the five iron. The source cursor was 95 throughout those final checks.
 
-## Build and limits
+## Earlier build and limits
 
 Two simultaneous English clients on a disposable NeoForge 21.1.268 dedicated server ran the combined development build with the [#672 navigation](https://github.com/zekenaulty/Coppermine/pull/672) and [#675 observation](https://github.com/zekenaulty/Coppermine/pull/675) code. The local build was `8a775501`, play JAR SHA-256 `b5c51b71d16612bcd05c0b4fd292b5c4c2bab6b001c788c575ba75dc18568f93`. The fixture preceded the inactive-input message, additional cap and access tests and a longer wait for the saved peer frame. The first empty-source inspection on GUI 3 returned to settings during a slow refresh. Reopening Supply completed the check. The GUI 2 and GUI 3 captures can span different ticks.

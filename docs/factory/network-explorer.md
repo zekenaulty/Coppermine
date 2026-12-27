@@ -29,11 +29,12 @@ Wait for **100 ticks · Done**. The panel counts complete game ticks, about five
 | No extractable input | Check the stock and output face. A machine may hold items it cannot release here. |
 | Redstone blocked or a filter held items back | Check the signal mode, allowed items, reserves and input stock limits. |
 | Receiver refused offers | Check for free space and whether this face accepts the offered items. |
+| Shared pull deferred | This rule had no turn. Check other colors and duplicate rules on the same arm. A deferred turn reveals nothing about the available stock. |
 | Delivered elsewhere | Another input took some or all of the pull. Check priorities and round robin. |
-| Every pull spent its budget | Check whether stock, room and demand all remain. A full batch alone cannot tell you whether a faster connection would help. |
+| Every pull spent its budget | Check whether stock, room and demand all remain. The budget is the allowance this rule actually received. A full pull alone cannot tell you whether a faster connection would help. |
 | No route, no scheduled checks or no listed sources | Check open arms and loading. Repeat under load. Zero deliveries alone cannot identify a bottleneck. |
 
-**Coverage.** The panel follows up to 16 eligible item extraction rules in the current section and on earlier conduits along the path to it. It excludes extraction from the selected machine itself. The count can miss side branches, clipped rules, untracked blocks and other routes outside that view. A partial result always describes the listed sources only. Changing permissions, replacing a machine or losing the link can end a reading. Check the refreshed location and open **Supply** again. If the server is busy, wait and choose **Again**.
+**Coverage.** The panel follows up to 16 eligible item extraction rules in the current section and on earlier conduits along the path to it. It excludes extraction from the selected machine itself. The count can miss side branches, clipped rules, untracked blocks and other routes outside that view. A partial result always describes the listed sources only. Changing permissions, replacing a machine, losing the link or a slow refresh can end a reading. Check the refreshed location and open **Supply** again. If the server is busy, wait and choose **Again**.
 
 [Two-viewer walkthrough and measured examples](../evidence/machine-33-232/supply.md) · [How the counters work](../evidence/conduit-observation-638/README.md)
 
