@@ -32,6 +32,8 @@
     "coppermine:solar_heat_receiver",
     "coppermine:insulated_thermal_cell",
     "coppermine:compact_reactor",
+    "coppermine:reactor_header",
+    "coppermine:reactor_fin",
     "coppermine:milling_column",
     "coppermine:paired_roll_crusher",
     "coppermine:quarry_refinery",

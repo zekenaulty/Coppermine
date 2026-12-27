@@ -2,10 +2,6 @@ package dev.zythis.coppermine;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import dev.ftb.mods.ftbchunks.FTBChunksWorldConfig;
-import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
-import dev.ftb.mods.ftbchunks.util.DimensionFilter;
-import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -76,22 +72,8 @@ public final class FoundryStructure {
 
     /** Recheck the live frame and the owner's current rights before crediting work. */
     @Nullable static Fault check(ServerLevel level, BlockPos center, Direction front, @Nullable UUID owner) {
-        ServerPlayer player = owner == null ? null : level.getEntity(owner) instanceof ServerPlayer local
-                ? local : level.getServer().getPlayerList().getPlayer(owner);
-        var fault = inspect(level, center, front, pos -> player == null ? openLand(level, pos, owner)
-                : player.serverLevel() == level ? IntegrationContent.mightModify(player, pos, InteractionHand.MAIN_HAND)
-                : IntegrationContent.mayWorkAt(player, level, pos), true);
+        var fault = inspect(level, center, front, IndustrialAccess.work(level, owner), true);
         return fault != null ? fault : overlap(level, center, front);
-    }
-
-    // Offline owners cannot exercise operator, claim, team or wilderness exceptions.
-    private static boolean openLand(ServerLevel level, BlockPos pos, @Nullable UUID owner) {
-        if (HubContent.isHub(level)) return false;
-        var api = FTBChunksAPI.api();
-        if (!api.isManagerLoaded()) return owner == null;
-        return FTBChunksWorldConfig.DISABLE_PROTECTION.get()
-                || !FTBChunksWorldConfig.NO_WILDERNESS.get() && !DimensionFilter.isNoWildernessDimension(level.dimension())
-                && api.getManager().getChunk(new ChunkDimPos(level, pos)) == null;
     }
 
     @Nullable private static Fault inspect(ServerLevel level, BlockPos center, Direction front,
