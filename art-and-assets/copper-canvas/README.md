@@ -220,7 +220,7 @@ Lessons from the tile lab's torch and lantern studies (`D:\maze-quest\MazeQuestT
 
   `despill` refills only the magenta, from neighbouring paint. Above 2% either one prints a `check` line: look at the master before using it. Filling a large gap can leave a part in the wrong place, so a refill is never evidence of a repair.
 - **The whole atlas, not icons.** A guided atlas (a cogwheel's strips, an entity's skin) must keep every region where the game samples it. A painting that draws the object instead of its atlas is rejected: give the plan entry `"rejected": "reason"`, and `paint`, `finish` and `pack` leave it out. Its master moves to `history/` with a `-rejected` note.
-- **Animated textures wait.** 182 game, mod and Coppermine textures animate through an `.mcmeta` (lanterns, fire, fluids, some machines). One square master would freeze their frames, so `paint` skips them and `pack` leaves them to the game. Following the lab, their profile will paint one master from the first frame and carry each frame's light changes across from the game's own frames, keeping the `.mcmeta` timing exactly. A flame that moves is painted as one sheet of registered frames.
+- **Animated textures are painted as frame sheets, or not at all.** Textures that animate through an `.mcmeta` (lanterns, fire, fluids, some machines) would freeze as one square master. So only those in `FRAME_SHEETS` are painted, each as one sheet of registered frames keeping the `.mcmeta` timing: water, fire, the nether portal and `plans/animated.json`. Every other animated texture keeps the game's frames, and `pack` leaves it to the game.
 - **See it in game.** Flat masters hid both cogwheel failures; McBotty's pack scene showed them at once.
 
 ## Editions
@@ -243,6 +243,25 @@ py -3 scripts/copper_canvas.py pack OUT --size 64 --name "Test 27" --zip Copper-
 The rebuilt ZIP's own hash will differ from anyone else's, because each entry carries the time its file was written. That doesn't matter: the same commit and masters give the same textures. To check two builds, compare their contents with `compare BEFORE AFTER`, not their ZIP hashes.
 
 Build every edition from a committed state, with no painting running against the library at the same time. A size started mid-paint picks up whatever masters exist at that moment. The Test 27 editions were built that way, so they don't match each other.
+
+### Sizes and hardware
+
+Test 28 (`f59803ec`, snapshot 4), loaded alone in the modpack on an AMD Radeon RX 7600M XT, whose largest texture is 16,384 pixels a side:
+
+| Edition | ZIP | Textures | In the game |
+|---|---|---|---|
+| 16× | 11.6 MB | 3,854 | not loaded; its atlas is a sixteenth of 64×'s |
+| 32× | 33.9 MB | 4,355 | not loaded; its atlas is a quarter of 64×'s |
+| 64× | 108.6 MB | 4,355 | loads; block atlas 8,192 × 4,096 |
+| 128× | 336.6 MB | 4,355 | loads; block atlas 16,384 × 8,192, the card's limit |
+| 256× | 1,097 MB | 4,355 | **doesn't load:** "Unable to fit" while stitching the block atlas |
+| 512× | not built | | would need about 1.77 Gpx for the block atlas alone |
+
+- **16×** leaves the interface and its font to the game (498 textures and 3 font sheets), so its audit reports them missing; that's expected.
+- **256× crashes the modpack at startup.** The game drops the pack and reloads, but the mods (Create, Coppermine, Iris and Sodium) fail that second load and the game closes. It clears the pack list as it goes, so the next launch comes up without packs. Picking the pack from the menu in a running game may fall back without the crash; that hasn't been tried.
+- **Larger editions would need modular overlays**, so a player loads a chosen subset (blocks alone, say) at 256×.
+
+Evidence: `docs/evidence/504-editions-test-28`.
 
 ## Costs
 
