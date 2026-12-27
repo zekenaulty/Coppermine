@@ -6,7 +6,7 @@ This document is the maintained integration reference for **Create: Coppermine 0
 
 ## Create boiler (#681)
 
-[Boiler controls and upgrade checks](steam-audit.md) · [Native load tests](../coppermine/src/testmod/java/dev/zythis/coppermine/NativeBoilerGameTests.java). Create 6.0.10 registers a boiler heater for blocks through `BoilerHeater`. [Coppermine’s adapter](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalContent.java) maps the receiver and hearth levels to passive heat, one or two active heat units. Only the thermal network pays for receiver heat.
+[Boiler controls and upgrade checks](steam-audit.md) · [Native load tests](../coppermine/src/testmod/java/dev/zythis/coppermine/NativeBoilerGameTests.java). Coppermine registers a heater for each compatible block through Create 6.0.10’s `BoilerHeater`. [The adapter](../coppermine/src/main/java/dev/zythis/coppermine/SolarThermalContent.java) maps the receiver and hearth levels to passive heat, one or two active heat units. Only the thermal network pays for receiver heat.
 
 An engine changes what the whole tank exposes through NeoForge’s fluid capability. Query the current controller and a second member after formation. Check ordinary stored water, simulated and executed fills, and both drains. The active boiler samples water supply over time. Wait through the history window after cutting water. On upgrades, check an actual stamped sheet as well as RPM, capacity and stress. Compare the live registry and recipes before relying on any transferable working fluid.
 
