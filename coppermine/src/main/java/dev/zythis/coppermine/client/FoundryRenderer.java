@@ -122,9 +122,11 @@ public final class FoundryRenderer implements BlockEntityRenderer<FoundryEntity>
             pose.pushPose();
             pose.translate(-3, 26, 0);
             pose.mulPose(Axis.ZP.rotationDegrees(-3));
-            bar(STEEL, -35, -2, -.5, 35, 2, 9);
-            bar(BAND, -35, -1.1, 8.5, 35, 1.7, .8);
-            bar(BAND, -35, -1.1, -1.3, 35, 1.7, .8);
+            // Keep the nose left of the pot's entire swing (4.5 - hypot(6.3, 7) ≈ -4.92).
+            double length = 32.5;
+            bar(STEEL, -35, -2, -.5, length, 2, 9);
+            bar(BAND, -35, -1.1, 8.5, length, 1.7, .8);
+            bar(BAND, -35, -1.1, -1.3, length, 1.7, .8);
             bar(EDGE, -35, 0, -1.2, 1.5, 2.4, 10.4);
             int count = s.stage() == Stage.MELTING ? 4 - s.deliveries() / 16 : s.iron();
             float advance = s.stage() == Stage.MELTING ? s.deliveries() % 16 / 16f : 0;

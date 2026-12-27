@@ -54,8 +54,12 @@ public record FoundryScene(Stage stage, FoundryEntity.Status status, int iron, i
 
     static FoundryScene read(CompoundTag tag) {
         if (tag.isEmpty()) return LOOSE;
-        return new FoundryScene(Stage.valueOf(tag.getString("Stage")), FoundryEntity.Status.valueOf(tag.getString("Status")),
-                tag.getInt("Iron"), tag.getInt("Water"), tag.getBoolean("Mold"), tag.getInt("Heat"),
-                tag.getFloat("Tipped"), tag.getFloat("Test"));
+        try {
+            return new FoundryScene(Stage.valueOf(tag.getString("Stage")), FoundryEntity.Status.valueOf(tag.getString("Status")),
+                    tag.getInt("Iron"), tag.getInt("Water"), tag.getBoolean("Mold"), tag.getInt("Heat"),
+                    tag.getFloat("Tipped"), tag.getFloat("Test"));
+        } catch (IllegalArgumentException unknownPhase) {
+            return LOOSE;
+        }
     }
 }

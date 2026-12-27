@@ -114,6 +114,11 @@ public final class FoundryCycleGameTests {
         fill(h, player, machine);
         var packet = machine.getUpdateTag(level.registryAccess());
         var scene = FoundryScene.read(packet.getCompound("Aisle"));
+        for (var key : java.util.List.of("Stage", "Status")) {
+            var invalid = scene.write();
+            invalid.putString(key, "UNKNOWN");
+            h.assertTrue(FoundryScene.read(invalid) == FoundryScene.LOOSE, "unknown observer state broke the scene");
+        }
         h.assertTrue(!packet.contains("Charge") && !packet.contains("Operator") && scene.mold() && scene.iron() == 4
                 && scene.water() == 1000 && scene.equals(machine.scene()), "observer stock missing or private data copied");
         // An observer can start tracking and the operator can release before the first thermal tick.
