@@ -98,6 +98,7 @@ Read the selected file's opening instructions for arguments and initial state. T
 ### Other scenarios
 
 - [scenarios/refinery_hall.py](scenarios/refinery_hall.py) (#673) measures one and four compact refineries on a 64 RPM shaft. Use a fresh disposable flat world with seed 673 and a Normal Survival client. Measures staged work and conduit supply separately.
+- [scenarios/tank_admission.py](scenarios/tank_admission.py) (#692) compares a new and a previously fitted 375 mB tank. Join a fresh flat 692 loopback fixture alone in Survival, GUI 2. Inspect the cursor and Shift-click notices. Commands supply both items. [Receipts](../../docs/evidence/tank-admission-692/README.md) cover separate pickup and migration checks.
 
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 - `scenarios/click_latency.py` (#250) joins a QA server through a relay that adds delay, times each Project Table action, and checks that rapid clicks lose nothing. Evidence: `docs/evidence/click-latency-250`.
