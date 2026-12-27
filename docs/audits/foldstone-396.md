@@ -70,3 +70,13 @@ Keep the proposed **7 × 7 × 5** starter for small builds. Try **13 wide × 11 
 | Height 8 | Two layers for heat and underfloor connections, three assumed for machinery, three for overhead clearance and routing. |
 
 This assumes a compact drive source and no external wheel, storage bank or moving gantry. Recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery), support spacing, port faces, quench, headroom and drive against the working unfolded machine before fixing dimensions or costs. Walk the entire installation and remove a blocked buffer without obstructing the exit. Reserve larger building space and daylight control for expensive habitation. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
+
+## Can I pick it up yet?
+
+Keep the entrance in the world while a move is pending. The latch has three distinct steps. [FoldRoomLatch](../../coppermine/src/main/java/dev/zythis/coppermine/FoldRoomLatch.java) rehearses them on one server thread. The [two-player trial](../evidence/foldstone-latch-396/) adds a visible prompt in a disposable server only.
+
+1. **Wait for the workshop to stop.** Inspect the whole affected subtree. Prove isolation, no remaining work and actual unload. A visit, arriving player or separate sponsor prevents pickup regardless of which ticket wins. Keep paths out open. The deadline covers the entire attempt. Repeated use cannot extend it.
+2. **Wait for the save.** Freeze the same membership, installation and activity generation. Issue one request. An independent provider must drain older writes, flush and reread that exact state before acknowledging it. A changed generation, renewed loading or a missing observation invalidates the attempt. Cancellation discards its callback. It cannot stop an older disk write racing a retry. An uncertain current save fences the latch until independent reconciliation.
+3. **Ask the owner again.** A held use key can send several interactions across the save. Give the owner a distinct action created only after the matching receipt. Bind it to this attempt. Reinspect the actual installation, current owner, access revision, claim, scope, visitors, sponsors and shutdown conditions at the handoff. A successful preview consumes the prompt. A timeout or cancellation leaves the door in place.
+
+Never treat the preview as permission to issue a portable item. The production adapter still needs trustworthy inspection across all affected rooms, a durable intent before removing anything, recovery of interrupted moves and a single provable owner of the installed or carried entrance. Restart retires all prompts. Drain and reconcile old writes before accepting new work.
