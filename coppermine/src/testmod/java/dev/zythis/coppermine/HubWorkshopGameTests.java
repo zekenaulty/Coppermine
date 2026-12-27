@@ -34,6 +34,21 @@ public final class HubWorkshopGameTests {
         var level=h.getLevel();
         var player=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"HomeFooting"));
         var feet=h.absolutePos(new BlockPos(2,2,2));
+        // Warm control. Capture actual support, then reposition the same player as in a portal trip.
+        var from=h.absolutePos(new BlockPos(4,2,2));
+        level.setBlockAndUpdate(from.below(),Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(feet.below(),Blocks.STONE.defaultBlockState());
+        player.setPos(Vec3.atBottomCenterOf(from));
+        player.setOnGround(true);
+        var support=player.mainSupportingBlockPos.orElseThrow();
+        player.setPos(Vec3.atBottomCenterOf(feet));
+        var before=player.getBlockPosBelowThatAffectsMyMovement();
+        HubContent.HOME_ARRIVAL.onTransition(player);
+        var after=player.getBlockPosBelowThatAffectsMyMovement();
+        h.assertTrue(support.equals(from.below())&&before.equals(support)&&after.equals(feet.below()),
+            "source support "+support+", movement lookup "+before+" before and "+after+" after landing at "+feet);
+
+        // Cold control. Never invoke the uncorrected lookup at a remote position.
         var old=feet.below().offset(16000,0,16000);
         var chunks=level.getChunkSource();
         h.assertTrue(chunks.getChunkNow(old.getX()>>4,old.getZ()>>4)==null,"test needs a cold source column");
@@ -77,6 +92,47 @@ public final class HubWorkshopGameTests {
         h.assertFalse(trip.stillOwns(owner,registry),"changed address accepted a stale arrival");
         player.setPos(trip.start().add(5,0,0));
         h.assertTrue(trip.state(player,24,true)==HomeTravel.State.CANCELLED,"trip followed a departing player");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="home_travel")
+    public static void homeTicketsAreIndependentAndReleasedOnEveryOutcome(GameTestHelper h) throws Exception {
+        var level=h.getLevel();
+        var at=h.absolutePos(new BlockPos(3,2,3));
+        var home=new HubContent.Homestead(HubContent.Home.WILDS,at);
+        var owner=Optional.of(UUID.randomUUID());
+        var first=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"TicketFirst"));
+        var second=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"TicketSecond"));
+        var a=new HomeTravel.Trip(first,level,first.position(),owner,home,0,level,UUID.randomUUID());
+        var b=new HomeTravel.Trip(second,level,second.position(),owner,home,0,level,UUID.randomUUID());
+        var queue=new java.util.HashMap<UUID,HomeTravel.Trip>();
+        // Inspect the pinned server's ticket table without loading or modifying any chunks.
+        var manager=level.getChunkSource().chunkMap.getDistanceManager();
+        var field=net.minecraft.server.level.DistanceManager.class.getDeclaredField("tickets");
+        field.setAccessible(true);
+        var tickets=(java.util.Map<?,?>)field.get(manager);
+        java.util.function.IntSupplier count=()->tickets.get(ChunkPos.asLong(at)) instanceof java.util.Collection<?> list
+            ? list.size() : 0;
+        int baseline=count.getAsInt();
+        try {
+            queue.put(first.getUUID(),a);a.acquire();
+            queue.put(second.getUUID(),b);b.acquire();
+            b.settle(queue,b.state(second,1,false),ignored->h.fail("delivered an unfinished trip"));
+            h.assertTrue(count.getAsInt()==baseline+2,"teammates shared one ticket");
+            a.settle(queue,a.state(null,1,false),s->h.assertTrue(s==HomeTravel.State.CANCELLED,"logout"));
+            h.assertTrue(count.getAsInt()==baseline+1&&queue.containsValue(b),"logout released a teammate's ticket");
+            b.settle(queue,b.state(second,2,true),s->h.assertTrue(s==HomeTravel.State.READY
+                &&count.getAsInt()==baseline+1,"trip lost its ticket before the landing"));
+            h.assertTrue(queue.isEmpty()&&count.getAsInt()==baseline,"arrival leaked a ticket");
+            queue.put(first.getUUID(),a);a.acquire();
+            a.settle(queue,a.state(first,RandomTeleport.TIMEOUT,false),s->h.assertTrue(s==HomeTravel.State.FAILED,"timeout"));
+            h.assertTrue(queue.isEmpty()&&count.getAsInt()==baseline,"deadline leaked a ticket");
+            queue.put(first.getUUID(),a);a.acquire();
+            a.settle(queue,HomeTravel.State.CANCELLED,ignored->{});
+            h.assertTrue(queue.isEmpty()&&count.getAsInt()==baseline,"cancellation leaked a ticket");
+        } finally {
+            queue.values().forEach(HomeTravel.Trip::release);
+        }
         h.succeed();
     }
 

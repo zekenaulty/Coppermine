@@ -651,9 +651,12 @@ public final class NearbyWildsHomes {
         String searchDetails() {
             String details = "";
             if (!deadlines.isEmpty()) {
-                var last = deadlines.getLast();
-                details = " Last deadline checking " + last.phase.label + " (" + last.chunks.waiting()
-                    + (last.settling ? ", giving villagers time to settle" : "") + ").";
+                // Total deadlines are recorded in active order. Match progress()'s leading phase,
+                // including the first candidate when multiple searches are in that phase.
+                var shown = deadlines.stream().filter(Deadline::total).max(Comparator.comparing(Deadline::phase))
+                    .orElse(deadlines.getLast());
+                details = (shown.total ? " Timed out checking " : " Last deadline checking ") + shown.phase.label
+                    + " (" + shown.chunks.waiting() + (shown.settling ? ", giving villagers time to settle" : "") + ").";
             }
             if (!occupiedSites.isEmpty() || !changedSites.isEmpty())
                 details += " Skipped " + occupiedSites.size() + " occupied and " + changedSites.size() + " changed sites.";

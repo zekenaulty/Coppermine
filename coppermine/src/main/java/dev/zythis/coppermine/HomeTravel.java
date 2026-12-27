@@ -51,6 +51,16 @@ final class HomeTravel {
             return owner.equals(current) && address.equals(
                 HubContent.lookup(registry, address.home(), player.getUUID(), current).address());
         }
+
+        void settle(Map<UUID, Trip> queue, State state, java.util.function.Consumer<State> outcome) {
+            if (state == State.WAIT || !queue.remove(player.getUUID(), this)) return;
+            try {
+                outcome.accept(state);
+            } finally {
+                // A successful trip needs the ticket through the final landing and safety checks.
+                release();
+            }
+        }
     }
 
     private static void tell(ServerPlayer player, String key) {
@@ -109,20 +119,16 @@ final class HomeTravel {
                     || !trip.stillOwns(HubContent.currentOwner(player), HubContent.Registry.of(server)))) {
                 state = State.CANCELLED;
             }
-            if (state == State.WAIT || !queue.remove(player.getUUID(), trip)) continue;
-            try {
-                if (online != player || !player.connection.isAcceptingMessages()) continue;
-                if (state == State.CANCELLED) {
+            trip.settle(queue, state, result -> {
+                if (online != player || !player.connection.isAcceptingMessages()) return;
+                if (result == State.CANCELLED) {
                     tell(player, "cancelled");
-                } else if (state == State.FAILED) {
+                } else if (result == State.FAILED) {
                     tell(player, "failed");
                 } else {
-                    // Keep our ticket until the original landing and safety checks complete.
                     HubContent.goHome(player, kind, false);
                 }
-            } finally {
-                trip.release();
-            }
+            });
         }
     }
 

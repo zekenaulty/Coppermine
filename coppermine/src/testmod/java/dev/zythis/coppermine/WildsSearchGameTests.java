@@ -117,12 +117,20 @@ public final class WildsSearchGameTests {
         var far = new ChunkPos(here.x + 512, here.z);
         try {
             var slot = load(job, here, far, here);
+            slot.requestChunks(NearbyWildsHomes.Phase.VILLAGE, List.of(here, far, here));
             slot.settled = job.expires + 5;
+            var other = job.new Candidate(far);
+            other.requestChunks(NearbyWildsHomes.Phase.VILLAGE, List.of(far, new ChunkPos(far.x + 1, far.z)));
+            job.active.add(other);
             int permits = shared.remaining;
             long deadline = slot.deadline;
             h.assertFalse(job.expireIfDue(job.expires - 1), "search expired early");
             h.assertTrue(job.expireIfDue(job.expires), "search missed its deadline");
             var sample = job.deadlines.getFirst();
+            h.assertTrue(job.deadlines.size() == 2 && job.deadlines.getLast().chunks().wanted() == 2
+                    && job.deadlines.getLast().chunks().held() == 0 && job.searchDetails().contains("1 queued")
+                    && job.searchDetails().contains("giving villagers time"),
+                "timeout displayed a different candidate than progress or omitted its peer from the log");
             h.assertTrue(sample.total() && sample.settling() && sample.chunks().wanted() == 2
                     && sample.chunks().held() == 1 && sample.chunks().terrain() == 1
                     && "Total timeout".equals(job.candidateOutcomes.get(here.toLong())),
