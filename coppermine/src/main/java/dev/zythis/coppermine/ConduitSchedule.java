@@ -34,6 +34,9 @@ final class ConduitSchedule {
         int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
             boolean item = port.domain == ConduitDomain.ITEM;
             if (item && Math.floorMod(time, port.itemInterval()) != 0) return 0;
+            // The first network signal read can emit outputs and synchronously notify neighbors.
+            if (routes != null && port.signalChannel >= 0 && (port.control == ConduitPort.Control.WITH_SIGNAL
+                    || port.control == ConduitPort.Control.WITHOUT_SIGNAL)) routes.beforeWrite();
             boolean enabled = node.allows(level, port);
             ConduitObservation.Pulse pulse = null;
             if (item) {
