@@ -30,6 +30,24 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("coppermine") @PrefixGameTestTemplate(false)
 public final class HubWorkshopGameTests {
     @GameTest(template="test_room",batch="home_travel")
+    public static void firstHomeMovementUsesTheLandingInsteadOfTheOldWorldsFloor(GameTestHelper h){
+        var level=h.getLevel();
+        var player=CopperlineGameTests.actor(level,new GameProfile(UUID.randomUUID(),"HomeFooting"));
+        var feet=h.absolutePos(new BlockPos(2,2,2));
+        var old=feet.below().offset(16000,0,16000);
+        var chunks=level.getChunkSource();
+        h.assertTrue(chunks.getChunkNow(old.getX()>>4,old.getZ()>>4)==null,"test needs a cold source column");
+        player.setPos(Vec3.atBottomCenterOf(feet));
+        player.mainSupportingBlockPos=Optional.of(old);
+        HubContent.HOME_ARRIVAL.onTransition(player);
+        h.assertTrue(player.mainSupportingBlockPos.isEmpty(),"arrival kept the old world's support");
+        h.assertTrue(player.getBlockPosBelowThatAffectsMyMovement().equals(feet.below()),
+            "first movement sampled a different column");
+        h.assertTrue(chunks.getChunkNow(old.getX()>>4,old.getZ()>>4)==null,"arrival loaded the old coordinates");
+        h.succeed();
+    }
+
+    @GameTest(template="test_room",batch="home_travel")
     public static void pendingHomeTravelCannotDeliverAStaleOrFailedTrip(GameTestHelper h){
         var level=h.getLevel();
         int requested=ChunkLevel.byStatus(FullChunkStatus.FULL)-HomeTravel.RADIUS;

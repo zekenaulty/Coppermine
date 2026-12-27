@@ -297,6 +297,13 @@ public final class HubContent {
     public static Homestead homeOf(ServerPlayer player,Home kind){
         return lookup(player,kind).address();
     }
+    // A player keeps its supporting block across a teleport. The first movement tick would
+    // read that old position in the new world, potentially generating distant terrain inline.
+    static final DimensionTransition.PostDimensionTransition HOME_ARRIVAL = entity -> {
+        entity.setOnGround(false);
+        DimensionTransition.PLAY_PORTAL_SOUND.onTransition(entity);
+    };
+
     /** A gate may found a new world; chat travel only visits an already founded home. */
     public static boolean goHome(ServerPlayer player,Home wanted){return goHome(player,wanted,true);}
     static boolean goHome(ServerPlayer player,Home wanted,boolean mayFound){
@@ -331,7 +338,7 @@ public final class HubContent {
         reg.visit(reg.get(owner(player),wanted)!=null?owner(player):player.getUUID(),wanted);
         EndJourney.setHomeRespawn(player,wanted.dimension,h.pos());
         float yaw=NearbyVillageLookup.startAt(level,h.pos().below())!=null ? 180f : 0f;
-        player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,yaw,0f,DimensionTransition.PLAY_PORTAL_SOUND));
+        if(player.changeDimension(new DimensionTransition(level,Vec3.atBottomCenterOf(h.pos()),Vec3.ZERO,yaw,0f,HOME_ARRIVAL))==null)return false;
         var where=Component.translatable("dimension.coppermine."+wanted.dimension.location().getPath());
         player.displayClientMessage(Component.translatable(founded?"message.coppermine.home_gate.founded":"message.coppermine.home_gate.arrived",where),false);
         return true;
@@ -391,7 +398,7 @@ public final class HubContent {
     }
     public static void goToHub(ServerPlayer player){
         var hub=player.server.overworld();var spawn=hub.getSharedSpawnPos();
-        player.changeDimension(new DimensionTransition(hub,Vec3.atBottomCenterOf(spawn),Vec3.ZERO,hub.getSharedSpawnAngle(),0f,DimensionTransition.PLAY_PORTAL_SOUND));
+        if(player.changeDimension(new DimensionTransition(hub,Vec3.atBottomCenterOf(spawn),Vec3.ZERO,hub.getSharedSpawnAngle(),0f,HOME_ARRIVAL))==null)return;
         player.displayClientMessage(Component.translatable("message.coppermine.home_gate.hub"),true);
     }
 

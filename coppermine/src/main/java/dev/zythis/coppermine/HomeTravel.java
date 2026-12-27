@@ -104,12 +104,15 @@ final class HomeTravel {
             var online = server.getPlayerList().getPlayer(player.getUUID());
             var state = online == player && player.connection.isAcceptingMessages()
                 ? trip.state(online, server.getTickCount(), loaded(trip.destination, trip.address)) : State.CANCELLED;
+            var kind = trip.address.home();
+            if (state != State.CANCELLED && (server.getLevel(kind.dimension) != trip.destination
+                    || !trip.stillOwns(HubContent.currentOwner(player), HubContent.Registry.of(server)))) {
+                state = State.CANCELLED;
+            }
             if (state == State.WAIT || !queue.remove(player.getUUID(), trip)) continue;
             try {
                 if (online != player || !player.connection.isAcceptingMessages()) continue;
-                var kind = trip.address.home();
-                if (state == State.CANCELLED || server.getLevel(kind.dimension) != trip.destination
-                        || !trip.stillOwns(HubContent.currentOwner(player), HubContent.Registry.of(server))) {
+                if (state == State.CANCELLED) {
                     tell(player, "cancelled");
                 } else if (state == State.FAILED) {
                     tell(player, "failed");
