@@ -1,0 +1,187 @@
+{
+  "trace": {
+    "pause": true,
+    "armed": 2559,
+    "departed": 2648,
+    "unavailable": 3351,
+    "unload": 4122,
+    "end": 4122,
+    "pending": 1475,
+    "unassigned": 1475,
+    "producingBefore": true,
+    "before": {
+      "travel": 4672,
+      "lot": 32,
+      "drawer": 0,
+      "box": 0,
+      "free": 63,
+      "out": 1,
+      "locked": 64,
+      "under": 0,
+      "feeder": 63,
+      "receiver": 1,
+      "below": 0,
+      "pause": false,
+      "pushing": true
+    },
+    "atUnload": {
+      "travel": 4672,
+      "lot": 32,
+      "drawer": 0,
+      "box": 0,
+      "free": 61,
+      "out": 3,
+      "locked": 64,
+      "under": 0,
+      "feeder": 63,
+      "receiver": 1,
+      "below": 0,
+      "pause": true,
+      "pushing": false
+    },
+    "changes": [
+      {
+        "tick": 2648,
+        "ticking": true,
+        "stock": {
+          "travel": 4672,
+          "lot": 32,
+          "drawer": 0,
+          "box": 0,
+          "free": 63,
+          "out": 1,
+          "locked": 64,
+          "under": 0,
+          "feeder": 63,
+          "receiver": 1,
+          "below": 0,
+          "pause": true,
+          "pushing": false
+        }
+      },
+      {
+        "tick": 2649,
+        "ticking": true,
+        "stock": {
+          "travel": 4672,
+          "lot": 32,
+          "drawer": 0,
+          "box": 0,
+          "free": 62,
+          "out": 2,
+          "locked": 64,
+          "under": 0,
+          "feeder": 63,
+          "receiver": 1,
+          "below": 0,
+          "pause": true,
+          "pushing": false
+        }
+      },
+      {
+        "tick": 2657,
+        "ticking": true,
+        "stock": {
+          "travel": 4672,
+          "lot": 32,
+          "drawer": 0,
+          "box": 0,
+          "free": 61,
+          "out": 3,
+          "locked": 64,
+          "under": 0,
+          "feeder": 63,
+          "receiver": 1,
+          "below": 0,
+          "pause": true,
+          "pushing": false
+        }
+      },
+      {
+        "tick": 2658,
+        "ticking": false,
+        "stock": {
+          "travel": 4672,
+          "lot": 32,
+          "drawer": 0,
+          "box": 0,
+          "free": 61,
+          "out": 3,
+          "locked": 64,
+          "under": 0,
+          "feeder": 63,
+          "receiver": 1,
+          "below": 0,
+          "pause": true,
+          "pushing": false
+        }
+      },
+      {
+        "tick": 3351,
+        "ticking": false
+      }
+    ]
+  },
+  "departed": {
+    "chunkTime": 4122,
+    "levelTime": 4303,
+    "plate": 1,
+    "drops": 0,
+    "carried": 0,
+    "travel": 4672.0,
+    "lot": 32,
+    "drawer": 0,
+    "box": 0,
+    "free": 61,
+    "out": 3,
+    "locked": 64,
+    "under": 0,
+    "feeder": 63,
+    "receiver": 1,
+    "below": 0
+  },
+  "collected": {
+    "chunkTime": 5771,
+    "levelTime": 5772,
+    "plate": 1,
+    "drops": 0,
+    "carried": 32,
+    "travel": 0,
+    "lot": 0,
+    "drawer": 0,
+    "box": 0,
+    "free": 0,
+    "out": 64,
+    "locked": 64,
+    "under": 0,
+    "feeder": 0,
+    "receiver": 64,
+    "below": 0
+  },
+  "onReturn": [
+    {
+      "step": "resumed",
+      "first": 5063,
+      "last": 5168,
+      "paid": "{Lot: {count: 32, id: \"coppermine:copperline_conduit\"}, Travel: 4672.0f}"
+    },
+    {
+      "step": "account",
+      "delivered": 32,
+      "carried": 0,
+      "seated": 1
+    },
+    {
+      "step": "account",
+      "delivered": 0,
+      "carried": 32,
+      "seated": 1
+    },
+    {
+      "step": "account",
+      "delivered": 0,
+      "carried": 32,
+      "seated": 1
+    }
+  ]
+}
