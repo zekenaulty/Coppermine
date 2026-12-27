@@ -1,0 +1,124 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
+@@ -242,8 +242,13 @@
+             headroom -= moved;
+             int debit = Math.max(0, moved - bonus);
++            int charge = CapacityProbe.charged(moved, debit, remaining, base);
+             remaining -= debit;
++            if (charge == 0 && CapacityProbe.measuring && CapacityProbe.policy.equals("turn")) {
++                waiting++;
++                continue;
++            }
+             if (channel.service != null) {
+-                channel.service[opportunity] += debit;
+-                peak = Math.max(peak, channel.service[opportunity]);
++                channel.service[opportunity] += charge;
++                peak = Math.max(peak, channel.service[opportunity] / CapacityProbe.weight(channel.id, queue.size()));
+             }
+             if (waiting < queue.size() - 1) queue.add(queue.remove(waiting));
+@@ -253,5 +258,5 @@
+         // If all contenders took something, rotate first choice of a scarce material too.
+         if (!missedAfterDelivery && queue.size() - waiting > 1) queue.add(queue.remove(waiting));
+-        if (queue.size() > 1) balance(queue, opportunity, Math.max(0, peak - base));
++        if (queue.size() > 1) balance(queue, opportunity, Math.max(0, peak - CapacityProbe.span(base)));
+         for (int i = 0; i < queue.size(); i++) {
+             var channel = queue.get(i);
+@@ -267,8 +272,10 @@
+         for (int i = 0; i < queue.size(); i++) {
+             var c = queue.get(i);
+-            int served = Math.max(0, c.service[opportunity] - trim);
++            int weight = CapacityProbe.weight(c.id, queue.size());
++            int served = Math.max(0, c.service[opportunity] - trim * weight);
+             c.service[opportunity] = served;
+             int j = i;
+-            while (j > 0 && queue.get(j - 1).service[opportunity] > served) {
++            while (j > 0 && (long)queue.get(j - 1).service[opportunity] * weight >
++                    (long)served * CapacityProbe.weight(queue.get(j - 1).id, queue.size())) {
+                 queue.set(j, queue.get(j - 1));
+                 j--;
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/CapacityProbe.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/CapacityProbe.java
+@@ -33,5 +33,5 @@
+     static final BlockPos START = new BlockPos(3, 91, 3);
+     static final BlockPos A = START.east(6).above(), B = START.east(11).north();
+-    static final int WARM = 40, SAMPLE = 160, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
++    static final int WARM = 40, SAMPLE = 640, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+     static final com.sun.management.ThreadMXBean MX = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+     static final Path OUTPUT = Path.of("contacts.csv");
+@@ -58,22 +58,10 @@
+                 if (!l.hasChunkAt(pos) || !l.isEmptyBlock(pos)) throw new IllegalStateException("Need loaded air at " + pos);
+             CSV.append("domain,colors,factor,mode,cap,tick,time,ns,pullNs,pullBytes,walks,visits,probes,attempts,commits,out,a,b,byColor,nearByColor\n");
+-            for (var domain : new ConduitDomain[]{ITEM, FLUID}) {
+-                for (int n : new int[]{1, 2, 4, 8, 16}) {
+-                    for (int factor : new int[]{1, 2, 4, 8}) {
+-                        QUEUE.add(new Run(domain, n, factor, "whole", 0));
+-                        QUEUE.add(new Run(domain, n, factor, "placed", 0));
+-                    }
+-                    QUEUE.add(new Run(domain, n, 8, "whole", 16));
+-                    if (n >= 2) QUEUE.add(new Run(domain, n, 8, "mixed", 0));
+-                    if (n == 1 || n == 16) {
+-                        for (String mode : new String[]{"empty", "blocked", "ordinary", "copies"})
+-                            QUEUE.add(new Run(domain, n, 8, mode, 0));
+-                        if (domain == ITEM) QUEUE.add(new Run(domain, n, 8, "fragmented", 0));
+-                    }
+-                }
+-            }
+-            for (int factor : new int[]{1, 2, 4, 8})
+-                for (String mode : new String[]{"whole", "blocked", "empty"})
+-                    QUEUE.add(new Run(ENERGY, 1, factor, mode, 0));
++            for (var domain : new ConduitDomain[]{ITEM, FLUID})
++                for (int n : new int[]{2, 16})
++                    for (String mode : new String[]{"whole", "ceiling", "mixed", "outage", "little", "stock", "placed", "blend", "copies"})
++                        for (String policy : new String[]{"debit", "scaled", "turn"})
++                            QUEUE.add(new Run(domain, n, 8, policy + "_" + mode,
++                                    mode.equals("ceiling") || mode.equals("blend") ? (n == 2 ? 8 : 16) : 0));
+             int ticks = QUEUE.size() * (WARM + SAMPLE);
+             next(l);
+@@ -83,9 +71,22 @@
+     }
+
+-    static boolean mode(String m) { return run.mode.equals(m); }
++    static boolean mode(String m) { return run.mode.endsWith("_" + m); }
++    static String policy;
++    static boolean uniform;
+     static int factor(int channel) {
+-        // Ordinary means installed with the low setting retained, mixed boosts only color zero.
+-        if (!measuring || mode("ordinary") || mode("mixed") && channel != 0) return 1;
+-        return run.factor;
++        if (!measuring) return 1;
++        if (mode("blend")) return channel % 2 == 0 ? 8 : 2;
++        return uniform || channel == 0 ? 8 : 1;
++    }
++    static int weight(int channel, int n) {
++        return !measuring || !policy.equals("scaled") ? 1 : 1 + n * (factor(channel) - 1);
++    }
++    static int charged(int moved, int debit, int available, int base) {
++        if (!measuring || policy.equals("debit")) return debit;
++        if (policy.equals("scaled") || uniform) return moved;
++        return available > 0 ? Math.min(base, moved) : 0;
++    }
++    static int span(int base) {
++        return measuring && policy.equals("turn") && uniform ? 8 * base : base;
+     }
+
+@@ -191,4 +192,6 @@
+         }
+         tick = -WARM;
++        policy = run.mode.substring(0, run.mode.indexOf('_'));
++        uniform = mode("whole") || mode("ceiling") || mode("placed") || mode("copies");
+         System.out.println("CONTACTS " + run);
+         for (int i = 0; i < 12; i++)
+@@ -206,5 +209,5 @@
+             p.control = ConduitPort.Control.ALWAYS;
+             p.speed = ConduitPort.speeds(run.domain) - 1;
+-            if (i == 0 || !mode("copies")) {
++            if (i == 0 || !mode("copies") && (!mode("outage") || i == 1)) {
+                 left.rule(run.domain, Direction.UP, Direction.DOWN, i).insert = true;
+                 right.rule(run.domain, Direction.NORTH, Direction.SOUTH, i).insert = true;
+@@ -222,4 +225,6 @@
+             // At most 113 base batches per pull. Leave real tanks bounded by their installed space.
+             int amount = run.domain == ITEM ? 113 * 64 : run.domain == FLUID ? 113 * 20_000 : 8 * 327_680;
++            if (mode("little")) amount = 1;
++            if (mode("stock")) amount = Math.floorMod(tick, 10) < 5 ? 1 : 0;
+             source.inject(mode("empty") ? 0 : Math.min(source.capacity(), amount), mode("fragmented"));
+             a.inject(mode("blocked") ? a.capacity() : 0, false);

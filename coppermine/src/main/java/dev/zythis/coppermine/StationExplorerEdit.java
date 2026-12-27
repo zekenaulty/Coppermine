@@ -23,6 +23,7 @@ public final class StationExplorerEdit {
     private static long nextView; // Server thread. Never recycle a menu's token on close/reopen.
     private View current;
     private long activeEdit;
+    final StationUpgradeBatch upgrades = new StationUpgradeBatch();
     private final StationExplorerSupply supply = new StationExplorerSupply();
     private Result received;
 
@@ -65,7 +66,7 @@ public final class StationExplorerEdit {
     public Result received() { return received; }
     void cancelSupply(StationExplorerSupply.Cancel cancel) { supply.cancel(cancel); }
     StationExplorerSupply.Report report() { return supply.report(); }
-    void cancelEdit() { activeEdit = 0; supply.stop(); }
+    void cancelEdit() { activeEdit = 0; supply.stop(); upgrades.close(); }
     void invalidate() { cancelEdit(); current = null; supply.reset(); }
 
     // Never hold a disconnected chunk alive. Same-looking replacements and hidden setting changes invalidate drafts.
@@ -86,7 +87,7 @@ public final class StationExplorerEdit {
         }
     }
 
-    private record View(Snapshot snapshot, List<BlockPos> path, List<Identity> identities, long expires) {
+    record View(Snapshot snapshot, List<BlockPos> path, List<Identity> identities, long expires) {
         boolean matches(View newer) {
             var request = snapshot.request();
             var next = newer.snapshot;
@@ -150,6 +151,19 @@ public final class StationExplorerEdit {
         return new View(result, path, identities, level.getGameTime() + 60);
     }
 
+    // A hardware selection takes over from channel editing. Returning to Explorer discards it.
+    View takeForUpgrades(long cursor, long now) {
+        if (current == null || cursor == 0 || cursor != current.snapshot.cursor() || now > current.expires)
+            return null;
+        cancelEdit();
+        return current;
+    }
+
+    boolean stillVisible(ServerPlayer player, ProjectTableMenu menu, View view, Predicate<BlockPos> tracked) {
+        return view == current && menu.front() == view.snapshot.request().front()
+                && view.matches(inspect(player, menu, view.snapshot.request(), view.path, tracked));
+    }
+
     private List<BlockPos> path(Request request, long now) {
         if (request.cursor() == 0)
             return request.via() == -1 ? List.of(BlockPos.ZERO.relative(request.branch())) : List.of();
@@ -165,6 +179,7 @@ public final class StationExplorerEdit {
     }
 
     Snapshot open(ServerPlayer player, ProjectTableMenu menu, Request request, Predicate<BlockPos> tracked) {
+        upgrades.close();
         if (menu.explorer.edits != this || !menu.canExplore(player) || menu.containerId != request.menuId()
                 || menu.front() != request.front()) {
             invalidate();

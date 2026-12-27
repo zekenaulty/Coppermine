@@ -2,6 +2,7 @@ package dev.zythis.coppermine.client;
 
 import dev.zythis.coppermine.ConduitPort;
 import dev.zythis.coppermine.StationExplorer.Scene;
+import dev.zythis.coppermine.StationExplorerSupply;
 import dev.zythis.coppermine.StationExplorerSupply.Focus;
 import dev.zythis.coppermine.StationExplorerSupply.Report;
 import dev.zythis.coppermine.StationExplorerSupply.Row;
@@ -99,28 +100,6 @@ final class StationExplorerSupplyPanel {
         }
     }
 
-    /** A source's budget includes other receivers. Silence alone never identifies a bottleneck. */
-    private static String finding(Row r, int input, boolean complete) {
-        if (r.channel() != input) return "mismatch";
-        if (r.pulses() == 0) return "quiet";
-        boolean full = complete && r.pulses() >= 2 && r.fullPulses() == r.pulses() && r.limit() > 0
-                && (long) r.accepted() + r.elsewhere() == r.limit();
-        // An input can reject a byproduct and still take every available unit of the budget.
-        if (full && r.elsewhere() == 0) return "limit";
-        // A fallback receiver can consume a full batch after this input refused it.
-        if (r.receiverExcluded() > 0) return "receiver_filter";
-        if (r.refused() > 0) return "refused";
-        if (full) return "shared_limit";
-        if (r.deferred() > 0) return "deferred";
-        if (r.signalBlocked() > 0) return "signal";
-        if (r.excluded() > 0) return "source_filter";
-        if (r.unavailable() > 0) return "unavailable";
-        if (r.empty() > 0) return "empty";
-        if (r.noRoute() > 0) return "route";
-        if (r.elsewhere() > 0) return "shared";
-        return r.accepted() > 0 ? "arrived" : "unknown";
-    }
-
     private record Sheet(GuiGraphics g, Font font, int x, int y, int width, int height) {
         void line(Component label, int at, int color) {
             StationUi.line(g, font, label, x, y + at, width, color);
@@ -157,7 +136,7 @@ final class StationExplorerSupplyPanel {
             position(station.offset(row.offset()), 18);
             line(text("arm", side(row.arm()), side(row.target()), row.number() + 1), 30, StationUi.PANEL_TEXT);
             line(text("from", ConduitPort.channelName(row.channel())), 42, StationUi.WARNING);
-            String key = finding(row, input, complete);
+            String key = StationExplorerSupply.finding(row, input, complete);
             int gap = (height - 178) / 3;
             line(text(key), 56 + gap, key.equals("arrived") ? StationUi.SUCCESS : StationUi.WARNING);
             hint(key, 69 + gap);
