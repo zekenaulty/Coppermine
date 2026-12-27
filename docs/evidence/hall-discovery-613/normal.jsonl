@@ -1,0 +1,19 @@
+{"mode": "normal", "tick": 3555, "tag": "clean", "works": false, "advanced": false, "bag": "[]"}
+{"mode": "normal", "tick": 3622, "tag": "seed-priors", "works": false, "advanced": false, "deps": ["55E912DCCE879893", "006D9ECD24452ED8", "2BAFDB4EAD4BB147", "26B98E1854179472", "7FFA64887B8C7F29"]}
+{"mode": "normal", "tick": 6836, "tag": "quest-search", "works": false, "advanced": false, "query": "works beneath", "frame": "pre-beneath"}
+{"mode": "normal", "tick": 7294, "tag": "parts", "works": false, "advanced": false, "bag": "[{count: 1, Slot: 9b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 10b, id: \"coppermine:deepslate_crucible_core\"}, {count: 1, Slot: 11b, id: \"coppermine:cobble_crucible\"}, {count: 1, Slot: 12b, id: \"create:gearbox\"}, {count: 1, Slot: 13b, id: \"coppermine:paired_roll_crusher\"}, {count: 1, Slot: 14b, id: \"coppermine:quarry_refinery\"}]"}
+{"mode": "normal", "tick": 7906, "tag": "took-works", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "normal", "tick": 8552, "tag": "opened-from-map", "works": true, "advanced": false}
+{"mode": "normal", "tick": 9253, "tag": "quest-search", "works": true, "advanced": false, "query": "Refinery Hall", "frame": "find-hall"}
+{"mode": "normal", "tick": 9960, "tag": "quest-search", "works": true, "advanced": false, "query": "Advanced Refinery", "frame": "find-advanced"}
+{"mode": "normal", "tick": 10537, "tag": "quest-search", "works": true, "advanced": false, "query": "works beneath", "frame": "find-beneath"}
+{"mode": "normal", "tick": 11307, "tag": "quest-search", "works": true, "advanced": false, "query": "Integrated machinery", "frame": "find-subtitle"}
+{"mode": "normal", "tick": 12238, "tag": "quest-search", "works": true, "advanced": false, "query": "Refinery", "frame": "find-refinery"}
+{"mode": "normal", "tick": 12916, "tag": "quest-search", "works": true, "advanced": false, "query": "conduits", "frame": "find-conduits"}
+{"mode": "normal", "tick": 13048, "tag": "jei-items", "works": true, "advanced": false, "bag": "[{count: 1, Slot: 1b, id: \"coppermine:advanced_refinery\"}, {count: 1, Slot: 2b, id: \"coppermine:copperline_conduit\"}, {count: 1, Slot: 3b, id: \"coppermine:one_piece_bedplate\"}, {count: 1, Slot: 4b, id: \"coppermine:foundry_support\"}, {count: 1, Slot: 8b, id: \"coppermine:refinery_works\"}]"}
+{"mode": "normal", "tick": 13516, "tag": "wire-jei", "works": true, "advanced": false}
+{"mode": "normal", "tick": 13800, "tag": "plate-uses", "works": true, "advanced": false, "ui": "mezz.jei.gui.recipes.RecipesGui"}
+{"mode": "normal", "tick": 14803, "tag": "advanced-uses", "works": true, "advanced": false, "ui": "mezz.jei.gui.recipes.RecipesGui"}
+{"mode": "normal", "tick": 15056, "tag": "support-uses", "works": true, "advanced": false, "ui": "mezz.jei.gui.recipes.RecipesGui"}
+{"mode": "normal", "tick": 15838, "tag": "after-order", "works": true, "advanced": false, "product": "[{count: 32, Slot: 0b, id: \"coppermine:copperline_conduit\"}]", "repeat": true}
+{"mode": "normal", "tick": 16512, "tag": "short-draw", "works": true, "advanced": false, "noDebit": true, "stock": "[{count: 32, Slot: 0b, id: \"coppermine:copperline_conduit\"}]"}

@@ -1,0 +1,17 @@
+frame,client_tick_before,client_tick_after,screen
+normal-bottom.png,8538,8541,ScreenWrapper
+normal-card.png,8357,8364,ScreenWrapper
+normal-find-advanced.png,9889,9929,ScreenWrapper
+normal-find-beneath.png,10517,10519,ScreenWrapper
+normal-find-hall.png,9209,9249,ScreenWrapper
+normal-find-subtitle.png,11285,11294,ScreenWrapper
+normal-meshes.png,16314,16321,AdvancedWorksClient$PlantScreen
+normal-more-nav.png,16069,16088,ProjectTableScreen
+normal-next-map.png,8069,8082,ScreenWrapper
+normal-plant-tab.png,14629,14669,RecipesGui
+normal-plate-uses.png,13764,13778,RecipesGui
+normal-repeat-help.png,15831,15835,RefineryHallScreen
+normal-short-next.png,16504,16506,RefineryHallScreen
+normal-two-springs.png,4964,4973,ScreenWrapper
+normal-wire-next.png,13449,13489,RecipesGui
+normal-wire-r.png,13208,13224,RecipesGui
