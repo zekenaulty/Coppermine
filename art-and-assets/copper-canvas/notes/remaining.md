@@ -52,9 +52,12 @@ The paint tool's dry run prices each batch before anything is spent.
     the game's plates and light in the painted metal block's tone and grain (`art/material_entities.py` `ARMOUR`, the
     minecart's relief). The grain is held to the painted iron's own range, so diamond's facet edges don't read as
     cracks. Checked in the game on armour stands and a husk (`scenarios/armour.py`, `docs/evidence/504-armour/`);
-  - left: leather (dyed, with its overlay) and the turtle helmet, the elytra and the trident (the shield is done,
-    under banners below);
-  - Create's cardboard and diving armour (6);
+  - leather (both layers and overlays), the turtle helmet, the elytra, the trident and Create's cardboard and diving
+    armour are done without paint too (Dec 26, `art/material_entities.py` `GRAIN`): the game's colours kept texel
+    for texel, so leather still takes its dye and the diving visors stay glass, with a painted material's fine grain
+    (the leather and fabric swatches, cardboard, hammered copper, netherite). Checked in the game on armour stands
+    (`scenarios/grained_armour.py`). Left as the game's: the netherite diving arm (its own 64 x 64 layout) and the
+    trident's riptide swirl (the shield is done, under banners below);
   - Coppermine's clockwork armour (5) is done with the creatures above.
 - **Armour trims:** 72 pattern layers and 8 item overlays. The 15 trim palettes could follow the pack's metals
   without paint, but measured Dec 26 only iron (neutral where the game's runs cool) and gold (more muted) would
@@ -80,8 +83,11 @@ The paint tool's dry run prices each batch before anything is spent.
   effects' colour coding, so these want paint or should stay.
 - **Particles:** the game's 227 and Create's 100. Many are tinted by the game as they play.
 - **Sky and weather:** sun, moon phases, clouds, rain, snow and the end sky (6).
-- **Animated faces still the game's** (13, `animation-plan.md`): the nether portal, kelp and seagrass, the drive
-  bearing and wrench cog, and the sculk sensor and shrieker parts. Soul fire and both campfire flames are built from
+- **Animated faces are painted** (Dec 26, frame sheets, `plans/animated-pilot.json` and `plans/animated.json`): the
+  nether portal, kelp and its stalk, tall seagrass, the charged respawn anchor, both sculk sensor tendrils, both
+  shrieker inner tops, the drive bearing and the wrench cog; checked in the game (`scenarios/animated.py`) except the
+  two cogs, which the omni tool's default held view doesn't show. Seagrass stays the game's (both sheets failed; a
+  retry waits on Zeke). Soul fire and both campfire flames are built from
   the painted fire now (Dec 26, `art/fire_family.py`), Create's potion fluid (still and flow) from the painted water
   (`art/potion_fluid.py`), and the campfire's logs no longer show pictures in their ends and lit bed
   (`art/campfire_logs.py`).

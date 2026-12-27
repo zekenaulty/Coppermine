@@ -50,9 +50,26 @@ RELIEF.update({f"minecraft:models/armor/{metal}_layer_{layer}": (ARMOUR_RIG, blo
 ARMOUR_GRAIN = (0.85, 1.15)
 RELIEF_CLIP = {resource: ARMOUR_GRAIN for resource in RELIEF if resource.startswith("minecraft:models/armor/")}
 RELIEF_BLUR = 1.5  # texels: what the grain is measured against
+# Worn pieces whose colours stay the game's (Dec 26), so only the painting's fine grain is added (keep_colour):
+# the game dyes leather (its layers are grey), and the diving helmets carry a glass visor beside the metal. Leather,
+# the turtle shell and the elytra take the creatures' painted swatches (copper_canvas:material/*, from the library);
+# the others a painted block (the trident hammered copper, as worked metal; prismarine read as cracks). The
+# diving arm (64 x 64, its own layout) and the riptide swirl stay the game's.
+GRAIN = {
+    **{f"minecraft:models/armor/leather_layer_{layer}{part}": (ARMOUR_RIG, "copper_canvas:material/leather")
+       for layer in (1, 2) for part in ("", "_overlay")},
+    "minecraft:models/armor/turtle_layer_1": (ARMOUR_RIG, "copper_canvas:material/leather"),
+    "minecraft:entity/elytra": ("ElytraModel.createLayer", "copper_canvas:material/fabric"),
+    "minecraft:entity/trident": ("TridentModel.createLayer", "minecraft:block/copper_block"),
+    **{f"create:models/armor/cardboard_layer_{layer}": (ARMOUR_RIG, "create:block/cardboard_block_side")
+       for layer in (1, 2)},
+    "create:models/armor/copper_diving_layer_1": (ARMOUR_RIG, "minecraft:block/copper_block"),
+    **{f"create:models/armor/netherite_diving_layer_{layer}": (ARMOUR_RIG, "minecraft:block/netherite_block")
+       for layer in (1, 2)},
+}
 # Paintings with a frame at the edge: cut from inside it.
 FRAMED = {"minecraft:block/iron_block", "minecraft:block/gold_block", "minecraft:block/diamond_block",
-          "minecraft:block/netherite_block"}
+          "minecraft:block/netherite_block", "minecraft:block/copper_block"}
 GREY, DARK, LIGHT = 28, 45, 200  # channel spread under GREY is grey; grey under DARK is dark, over LIGHT is canvas
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 CANVAS = 215.0  # the canvas's mean, under white so the grain survives
@@ -120,14 +137,15 @@ def compose(game, rig, materials, name=""):
     return Image.fromarray(np.round(out).astype(np.uint8), "RGBA")
 
 
-def relief(game, rig, painted, game_mean, name="", clip=None):
+def relief(game, rig, painted, game_mean, name="", clip=None, keep_colour=False):
     """GAME (a PIL image, the rig's size) in PAINTED's tone and grain, keeping the game's light texel by texel.
-    GAME_MEAN is the game's own texture of the material, as an RGB mean. CLIP, (low, high), bounds the grain."""
+    GAME_MEAN is the game's own texture of the material, as an RGB mean. CLIP, (low, high), bounds the grain.
+    KEEP_COLOUR keeps the game's colour and adds only the grain; texels outside the rig's faces then stay too."""
     game = np.asarray(game.convert("RGBA")).astype(float)
     texel = painted.shape[0] // 16
-    tone = painted[..., :3].reshape(-1, 3).mean(axis=0) / np.maximum(game_mean, 1)
+    tone = np.ones(3) if keep_colour else painted[..., :3].reshape(-1, 3).mean(axis=0) / np.maximum(game_mean, 1)
     big = np.kron(game, np.ones((texel, texel, 1)))
-    out = np.zeros_like(big)
+    out = big.copy() if keep_colour else np.zeros_like(big)
     for part, face, (x0, y0, x1, y1) in boat_planks.faces(rig):
         if x1 > game.shape[1] or y1 > game.shape[0]:
             continue  # a face past the texture (the armour rig is sized 64 x 64, its layers 64 x 32)
@@ -175,4 +193,30 @@ def entities(sources, edition, rigs):
         if found is not None:
             made[resource] = relief(sources.image(resource), rigs[rig_name], *found, name=resource,
                                     clip=RELIEF_CLIP.get(resource))
+    return made
+
+
+def grain_source(drawn, library, name, size):
+    """The painting a grain is cut from, at the edition's SIZE: the edition's own, else the library's master (the
+    swatches, which replace no game texture). None when neither exists."""
+    painted = drawn(name)
+    if painted is None:
+        path = library.master_path(name)
+        if not path.is_file():
+            return None
+        painted = Image.open(path).convert("RGBA").resize((size, size), Image.LANCZOS)
+    array = np.asarray(painted.convert("RGBA"))
+    return inner(array, array.shape[0] // 16) if name in FRAMED else array
+
+
+def grained(sources, drawn, rigs, library, size):
+    """{resource: image} for GRAIN: each keeps the game's colours and takes its painting's fine grain."""
+    made = {}
+    for resource, (rig_name, name) in GRAIN.items():
+        if not sources.has(resource) or rig_name not in rigs:
+            continue
+        painted = grain_source(drawn, library, name, size)
+        if painted is not None:
+            made[resource] = relief(sources.image(resource), rigs[rig_name], painted, None, name=resource,
+                                    clip=ARMOUR_GRAIN, keep_colour=True)
     return made

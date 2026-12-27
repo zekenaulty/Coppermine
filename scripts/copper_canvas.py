@@ -2681,6 +2681,15 @@ def pack(args):
             target.parent.mkdir(parents=True, exist_ok=True)
             image.save(target)
             written += 1
+    if not args.only or any(t in material_entities.GRAIN for t in args.only):
+        # Leather, turtle, elytra, trident and Create's worn armour: the game's colours with painted grain.
+        for resource, image in material_entities.grained(sources, drawn, entity_uv.load(), library, args.size).items():
+            if library.master_path(resource).is_file():
+                continue  # painted in its own right wins
+            target = out / Sources.entry(resource)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            image.save(target)
+            written += 1
     if not args.only or any(t.startswith(creature_materials.PREFIX) or t in creature_materials.REVIEWED
                             for t in args.only):
         # Coppermine's creatures: the mod's material cells with the relief of the painted swatches (one sheet).
@@ -3508,6 +3517,9 @@ LOG_BUILT = [
     ("coppermine", "Coppermine's creatures and clockwork armour", "the mod's material cells kept, colour for colour, "
      "with the relief of the pack's nine painted swatches (copper_canvas:material/*)",
      "coppermine:entity/*, coppermine:models/armor/clockwork_*"),
+    ("minecraft", "grained armour (leather, turtle, elytra, trident; Create's cardboard and diving)", "the game's "
+     "colours kept texel for texel, with a painted material's fine grain", "minecraft:models/armor/leather_*, "
+     "minecraft:models/armor/turtle_*, minecraft:entity/elytra, minecraft:entity/trident, create:models/armor/*"),
 ]
 
 

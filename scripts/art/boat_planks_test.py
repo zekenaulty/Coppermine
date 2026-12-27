@@ -186,6 +186,26 @@ class MaterialEntitiesTest(unittest.TestCase):
         self.assertEqual(material_entities.RELIEF["minecraft:models/armor/gold_layer_2"][1], "minecraft:block/gold_block")
         self.assertNotIn("minecraft:entity/minecart", material_entities.RELIEF_CLIP)  # the minecart keeps its grain
 
+    def test_grain_only_keeps_the_games_colours_and_texels_off_the_faces(self):
+        game = np.zeros((32, 64, 4), np.uint8)
+        game[0:10, 0:20] = (150, 150, 150, 255)  # leather's grey, which the game dyes
+        game[2:6, 4:8] = (40, 120, 200, 255)  # a blue visor beside it
+        game[20:24, 40:44] = (90, 60, 30, 255)  # a texel block on no face of the rig
+        rig = {"size": (64, 32), "assumed": False, "faces": [("/side", 0, "north", (0, 0, 20, 10))]}
+        brown = planks(64, (7, 23, 39, 55), (150, 90, 50))  # a strongly coloured painting
+        made = np.asarray(material_entities.relief(Image.fromarray(game, "RGBA"), rig, brown, None, name="t",
+                                                   clip=material_entities.ARMOUR_GRAIN, keep_colour=True)).astype(float)
+        plate, visor = made[7 * 4:10 * 4, 10 * 4:20 * 4, :3], made[2 * 4:6 * 4, 4 * 4:8 * 4, :3]
+        self.assertLess(np.ptp(plate.mean(axis=(0, 1))), 2)  # still grey: the painting's brown is not taken
+        self.assertGreater(plate.mean(axis=-1).std(), 2)  # but its grain is
+        self.assertGreater(visor[..., 2].mean(), visor[..., 0].mean() + 100)  # the visor stays blue
+        low, high = material_entities.ARMOUR_GRAIN
+        self.assertGreaterEqual(plate.min() / 150, low - 0.02)
+        self.assertLessEqual(plate.max() / 150, high + 0.02)
+        np.testing.assert_array_equal(made[20 * 4:24 * 4, 40 * 4:44 * 4], np.kron(game[20:24, 40:44], np.ones((4, 4, 1))))
+        self.assertEqual(material_entities.GRAIN["minecraft:models/armor/leather_layer_2"][1],
+                         "copper_canvas:material/leather")
+
 
 if __name__ == "__main__":
     unittest.main()
