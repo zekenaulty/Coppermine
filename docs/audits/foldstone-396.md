@@ -32,6 +32,18 @@ A disposable, standalone Java 21 probe wrote separate NBT files, forced the temp
 
 **Remaining storage proof.** Establish atomic replacement, file and directory flushes, and recovery after real process termination with the target save provider. Test delayed and out-of-order player, chunk and registry saves, torn backups, full storage and offline players. Archive the complete evidence before repair. The live adapter still needs durable issuance, a complete carrier index and a lifetime source that detects removal even between observations. A coherent rollback of all witnesses needs evidence outside that rollback. Benchmark whole-book validation and save latency before exposing the prototype limits of 1,024 permanent entries and 32 guests per room.
 
+### When can a native placement become evidence?
+
+The [disposable witness](../evidence/foldstone-witness-396/) saw the full starting stack, a stamped block, a place event and a destroy-item event for **both** the veto and the successful Use. At the end of the tick the veto had the original stack and air. The successful action had an empty hand and its original block entity. After a veto the client saw an empty hand twice while the server retained the barrel. Refresh that hand from server state before offering another attempt. After a success the saved player file already showed zero barrels while the stats file still showed zero uses. Check settled server state and separate durable records before acknowledging the installation.
+
+| Observation | Limit |
+| --- | --- |
+| Same object and saved block entity data | A temporary edit to the components disappeared between observations without changing the lifetime or capability invalidation count. |
+| Same lifetime | Reloading the original advanced its lifetime to 1. A different object restored from its data also had lifetime 1. |
+| Same data after restart | The new process had no native event history. Equality cannot establish a continuous installation. |
+
+Keep the player’s stock and exit independent of a disputed entrance. Freeze admission, ticking and compensation on incomplete history. A later match cannot fill an earlier gap in observation. The [fixture](../../tools/mcbotty/fixtures/foldwitness/) grants no access.
+
 ## Who pays for ticking?
 
 [Approved loading rules](https://github.com/zekenaulty/Coppermine/issues/396#issuecomment-8098216409) require an independent source. [FoldRoomLoading](../../coppermine/src/main/java/dev/zythis/coppermine/FoldRoomLoading.java) computes a new plan from verified exterior origins or physical visits on each reconciliation. Supply deterministic order, current authorization, an independent containment index and ticking observations. Supply only eligible access points. A plan cannot authenticate its own inputs. A player already inside a nested room can sponsor that room independently. Verify its entire placement chain against the registry without waking or charging ancestors. Exterior doors still lead only to top-level rooms.
