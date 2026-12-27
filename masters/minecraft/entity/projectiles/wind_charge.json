@@ -1,0 +1,40 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "checks": {
+    "dark_intrusion": 0.0,
+    "grid": 1.15,
+    "magenta": 0.0
+  },
+  "job": "05ff213943bb64d48a7eec40360f54292e35c1dfeaccd5b9c322ee7df0489ecf",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/projectiles/wind_charge from minecraft_1.21.1_client.jar",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "environment.json",
+  "prompt_sha256": "b6bdc63554070513b9e4ce37836e044616872dfa0f91a1e97dcb0a45ec17dc52",
+  "resource": "minecraft:entity/projectiles/wind_charge",
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#guided",
+      "3f57f47f239a113544ec42e3dd07019791f21122994a3e420e15028c64f8c95c"
+    ]
+  ],
+  "saved": "2026-12-26T19:33:36",
+  "sha256": "593231a5d1c6aae4748f8b63b32b21582c8882827ea984fab0ca7fcfea84b298",
+  "size": [
+    1024,
+    1024
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/projectiles/wind_charge",
+  "tint": false,
+  "wrap": false
+}

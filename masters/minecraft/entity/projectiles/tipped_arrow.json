@@ -1,0 +1,56 @@
+{
+  "alpha": true,
+  "anchors": [],
+  "calibrate": 0.6,
+  "canvas": "2048x2048",
+  "cell": 3,
+  "cell_sha256": "c00dd01102e4918a98090f97e04c80119d5b996febe3f60dd8f4e875ca77b058",
+  "checks": {
+    "dark_intrusion": 0.0255,
+    "grid": 1.09,
+    "magenta": 0.0
+  },
+  "crop": [
+    1385,
+    21,
+    2025,
+    661
+  ],
+  "grid": "3x3",
+  "job": "3584c33fcba9c1433ab659d6ef2679efd5815ed8fc5e8cb426f669cc108e5640",
+  "kind": "guided",
+  "layout": "traced: enlarged minecraft:entity/projectiles/tipped_arrow from minecraft_1.21.1_client.jar",
+  "object": null,
+  "origin": "minecraft_1.21.1_client.jar",
+  "plan": "environment.json",
+  "prompt_sha256": "3f2d29a437c97a1427b7d2fe701c4dc1c7113a7a9d6357c4c0a53573af96db8f",
+  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "resource": "minecraft:entity/projectiles/tipped_arrow",
+  "returned": [
+    2048,
+    2048
+  ],
+  "rules": [
+    [
+      "style",
+      "styles/copper-canvas.json",
+      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
+    ],
+    [
+      "profile",
+      "profiles.json#sheet",
+      "9d198db5df49ee9c924da067fa8931c84a80f1a656b26d383824895f288730ed"
+    ]
+  ],
+  "saved": "2026-12-26T19:34:59",
+  "sha256": "6de1cfa960fdf75fd279883e406d31277d541f696d90df66f2a1aee7181cea08",
+  "sheet": "environment-small",
+  "size": [
+    640,
+    640
+  ],
+  "style": "copper-canvas",
+  "target": "minecraft:entity/projectiles/tipped_arrow",
+  "tint": false,
+  "wrap": false
+}
