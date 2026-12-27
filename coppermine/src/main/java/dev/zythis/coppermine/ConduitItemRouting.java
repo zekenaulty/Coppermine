@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 /** Item receivers of a conduit network. Sources are a precision inlet or a conduit's own extracting face. */
 final class ConduitItemRouting {
@@ -20,6 +21,51 @@ final class ConduitItemRouting {
         /** How many of {@code s} the filter lets in now; the inventory may still have less room. */
         int room(ItemStack s) {
             return handler instanceof Filtered f ? f.filter.room(f.inner, s) : s.getCount();
+        }
+    }
+
+    /**
+     * A negative result for one rule, only before its first attempted write. A simulation on an
+     * unfamiliar source or peer could open space as a side effect. Require exact native stores
+     * throughout, with no pending loot. Never carry the answer across pulls or between colors.
+     */
+    static final class Space {
+        private final ItemStack[] only;
+
+        private Space(int size) { only = new ItemStack[size]; }
+
+        static Space inspect(ServerLevel level, BlockPos pos, IItemHandler source, List<Target> targets) {
+            if (!nativeStore(level, pos, source)) return null;
+            for (var t : targets) if (!nativeStore(level, t.pos(), t.handler())) return null;
+            return new Space(targets.size());
+        }
+
+        private static boolean nativeStore(ServerLevel level, BlockPos pos, IItemHandler handler) {
+            if (handler instanceof Filtered f) handler = f.inner;
+            if (handler.getClass() != InvWrapper.class) return false;
+            return ((InvWrapper) handler).getInv() instanceof TieredStorageEntity store && !store.isRemoved()
+                    && store.getLootTable() == null && level.hasChunkAt(pos) && level.getBlockEntity(pos) == store;
+        }
+
+        boolean excludes(int index, ItemStack offered) {
+            var shape = only[index];
+            return shape != null && (shape.isEmpty() || !ItemStack.isSameItemSameComponents(shape, offered));
+        }
+
+        // Unseen receivers have a null entry. EMPTY means full. Otherwise the recorded stack
+        // is the only kind with room. Stop using this shortcut on any more general layout.
+        boolean refused(int index, IItemHandler handler) {
+            if (only[index] != null) return true;
+            ItemStack shape = ItemStack.EMPTY;
+            for (int i = 0; i < handler.getSlots(); i++) {
+                var in = handler.getStackInSlot(i);
+                if (in.isEmpty()) return false;
+                if (in.getCount() >= Math.min(in.getMaxStackSize(), handler.getSlotLimit(i))) continue;
+                if (!shape.isEmpty() && !ItemStack.isSameItemSameComponents(shape, in)) return false;
+                shape = in;
+            }
+            only[index] = shape;
+            return true;
         }
     }
 

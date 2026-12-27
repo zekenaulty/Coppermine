@@ -62,6 +62,7 @@ public final class ConduitTestEndpoint {
     int itemLookups, fluidLookups, itemProbes, tankReads, drainProbes, energyProbes;
     boolean locked, rejectCommit;
     Runnable beforeInsert;
+    Runnable onInsertProbe;
     final ItemStackHandler items;
     final FluidTank[] tanks;
     FluidTank receiver;
@@ -76,6 +77,11 @@ public final class ConduitTestEndpoint {
     private ConduitTestEndpoint(int slots, int tankCount) {
         items = new ItemStackHandler(slots) {
             @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (simulate && onInsertProbe != null) {
+                    var callback = onInsertProbe;
+                    onInsertProbe = null;
+                    callback.run();
+                }
                 if (!simulate && beforeInsert != null) {
                     var callback = beforeInsert;
                     beforeInsert = null;

@@ -1,0 +1,145 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitSchedule.java
+@@ -53,7 +53,7 @@
+             }
+             return switch (port.domain) {
+-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
++                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch() * CapacityProbe.factor(port.extractChannel)), routes);
+                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
+-                        Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
++                        Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL * CapacityProbe.factor(port.extractChannel)), routes);
+                 case ENERGY -> ConduitTransfer.energy(level, node, side, port);
+                 default -> throw new IllegalStateException("Unsupported extraction domain");
+@@ -217,5 +217,5 @@
+
+     void pull(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
+-        int base = allowance(), remaining = base;
++        int base = allowance(), remaining = base, headroom = CapacityProbe.ceiling(base);
+         int shift = twenties != null && Math.floorMod(time, 20) == 0 ? 8
+                 : tens != null && Math.floorMod(time, 10) == 0 ? 4 : 0;
+@@ -230,5 +230,7 @@
+         for (int n = queue.size(); n > 0; n--) {
+             var channel = queue.get(waiting);
+-            int moved = channel.move(level, node, side, time, remaining, routes);
++            int bonus = (CapacityProbe.factor(channel.id) - 1) * base;
++            int moved = channel.move(level, node, side, time, Math.min(remaining + bonus, headroom), routes);
++            CapacityProbe.receipt(channel.id, moved);
+             if (moved == 0) {
+                 if (remaining < base) missedAfterDelivery = true;
+@@ -236,7 +238,9 @@
+                 continue;
+             }
+-            remaining -= moved;
++            headroom -= moved;
++            int debit = Math.max(0, moved - bonus);
++            remaining -= debit;
+             if (channel.service != null) {
+-                channel.service[opportunity] += moved;
++                channel.service[opportunity] += debit;
+                 peak = Math.max(peak, channel.service[opportunity]);
+             }
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -49,4 +49,5 @@
+         int budget = batch;
+         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
++            CapacityProbe.probes++;
+             var offered = source.extractItem(slot, budget, true);
+             if (offered.isEmpty()) continue;
+@@ -66,4 +67,5 @@
+                 rank = t.priority() == prior ? rank + 1 : 1;
+                 prior = t.priority();
++                CapacityProbe.attempts++;
+                 int room = t.room(offered);
+                 int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
+@@ -78,5 +80,5 @@
+                 if (moved < 0) break;
+                 if (moved > 0 && budget == batch) advance = rank;
+-                budget -= moved;
++                budget -= moved; if (moved>0) CapacityProbe.written(t.pos(),moved);
+                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                 break;
+@@ -133,4 +135,5 @@
+         List<FluidStack> types = source instanceof WorkshopFluidPort workshop ? workshop.compactingOffers() : List.of();
+         for (int tank = 0; budget > 0 && tank < (types.isEmpty() ? source.getTanks() : types.size()); tank++) {
++            CapacityProbe.probes++;
+             var inTank = types.isEmpty() ? source.getFluidInTank(tank) : types.get(tank);
+             if (inTank.isEmpty()) continue;
+@@ -153,4 +156,5 @@
+                 rank = t.priority() == prior ? rank + 1 : 1;
+                 prior = t.priority();
++                CapacityProbe.attempts++;
+                 int room = t.filter().room(t.handler(), offered);
+                 if (room <= 0) continue;
+@@ -163,5 +167,5 @@
+                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                 if (filled > 0 && budget == batch) advance = rank;
+-                budget -= filled;
++                budget -= filled; if (filled>0) CapacityProbe.written(t.route().end().relative(t.route().exit()),filled);
+                 if (filled > 0) {
+                     var path = t.route().blocks();
+@@ -189,8 +193,11 @@
+         var cap = l.getCapability(Capabilities.EnergyStorage.BLOCK, sourcePos, port.target);
+         if (cap == null || !cap.canExtract()) return 0;
+-        int available = cap.extractEnergy(port.rate() * FeNetwork.STEP, true);
++        CapacityProbe.probes++;
++        int available = cap.extractEnergy(port.rate() * FeNetwork.STEP * CapacityProbe.factor(0), true);
+         if (available <= 0) return 0;
++        CapacityProbe.attempts++;
+         int given = FeNetwork.push(l, be.getBlockPos(), available, cap instanceof FeNetwork.Storage, sourcePos);
+         if (given > 0 && cap.extractEnergy(given, false) > 0) be.extracted(l, side, FeNetwork.STEP);
++        if (given > 0) CapacityProbe.commits++;
+         return given;
+     }
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
+@@ -76,4 +76,5 @@
+
+     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace, BlockPos... skip) {
++        CapacityProbe.walks++;
+         var depth = new HashMap<BlockPos, Integer>();
+         Map<BlockPos, BlockPos> parents = trace ? new HashMap<>() : null;
+@@ -85,5 +86,5 @@
+         var out = new ArrayList<Receiver>();
+         while (!todo.isEmpty() && depth.size() < LIMIT) {
+-            var p = todo.poll();
++            var p = todo.poll(); CapacityProbe.visits++;
+             int d0 = depth.get(p);
+             if (!l.hasChunkAt(p) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+--- a/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
+@@ -457,4 +457,5 @@
+         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
+         if ((be.work & 7) == 0) return;
++        CapacityProbe.begin(be);
+         long t = level.getGameTime() + pos.asLong();
+         // The item intervals are 5, 10 and 20 ticks. Fluid and FE have their own steps.
+@@ -462,5 +463,5 @@
+         boolean fluids = (be.work & 2) != 0 && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0;
+         boolean energy = (be.work & 4) != 0 && Math.floorMod(t, FeNetwork.STEP) == 0;
+-        if (!items && !fluids && !energy) return;
++        if (!items && !fluids && !energy) { CapacityProbe.end(be); return; }
+         for (var side : Direction.values()) {
+             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
+@@ -469,4 +470,5 @@
+             if (energy) be.pull(sl, side, ConduitDomain.ENERGY, t);
+         }
++        CapacityProbe.end(be);
+     }
+
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitTestEndpoint.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitTestEndpoint.java
+@@ -65,5 +65,5 @@
+     final FluidTank[] tanks;
+     final CombinedTankWrapper fluids;
+-    final EnergyStorage energy = new EnergyStorage(500_000) {
++    final EnergyStorage energy = new EnergyStorage(4_000_000) {
+         @Override public int extractEnergy(int amount, boolean simulate) {
+             if (simulate) energyProbes++;
+@@ -84,5 +84,5 @@
+         };
+         tanks = new FluidTank[tankCount];
+-        Arrays.setAll(tanks, i -> new FluidTank(320_000));
++        Arrays.setAll(tanks, i -> new FluidTank(4_000_000));
+         fluids = new CombinedTankWrapper(tanks) {
+             @Override public FluidStack getFluidInTank(int tank) {
