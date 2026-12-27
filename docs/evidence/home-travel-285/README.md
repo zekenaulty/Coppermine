@@ -42,6 +42,18 @@ Invite a second Survival player who has never owned a home. Check Ocean as both.
 - [Shutdown caveat](https://github.com/zekenaulty/Coppermine/issues/285#issuecomment-8113308276) · After all dimensions saved, the JVM hung joining an RCON worker waiting on the stopped server thread. Two thread dumps confirmed the wait. No open world files remained. I verified a byte-matched copy before terminating that residual process. The next test retired the heartbeat before server stop.
 - Reopened on the original two-processor settings. Both clients rejoined at their saved positions and [reported the same party village](reopen.png). Both disconnected normally. Heartbeat retired before stop. Server and clients exited 0. At tick 79,710 both positions and modes, all four home records and their active flags, both village tables, starter, marker and gate matched tick 76,198. Ocean counter remained 6. Background Wilds counter moved from 17 to 18.
 
+## Bounded Wilds relocation
+
+Use a disposable two-person party on a previously founded Wilds base. Make two distinct inventory markers, put known stock in a barrel, place an oriented block, and record the base, respawns and claims. Stop and duplicate the world. Reopen the copy, check the exact origin and players, then ask for `/coppermine rtp home move`. Review the bounds before one `/coppermine rtp home move confirm`. Inspect both the client and the server's `kind=move` result. Only compare against the unchanged baseline when the operation refused. A different search can find a destination.
+
+Tested [a47d7af5](https://github.com/zekenaulty/Coppermine/commit/a47d7af56bfcbdef7412bdec104d3400b0cc8ab0) on the [earlier stopped fixture](https://github.com/zekenaulty/Coppermine/issues/285#issuecomment-8100638956), tick 6,307. JAR SHA-256 `727599c50e959ddabbb08469783d116288eec1c6a0fd656e6690805b48896b80`. Seed 299, Peaceful, view and simulation 3, two Survival clients. The second had three configuration timeouts before joining. CPU affinity was adjusted for login and restored before the trial. Temporary operator status on the requesting test account was removed before shutdown.
+
+- [The player saw one terrain wait](move.png) on the leading village start. The log reported 63 candidates in 309,926 ms. Of those, 46 could not start a village, 13 reached a phase timeout, and four were active at the total deadline. All four still held their one requested chunk and lacked terrain. One **earlier** phase deadline had terrain without entity readiness. No village start completed. No occupied or changed site was reported.
+- The outer observations spanned ticks 15,658–21,716 and 317.25 seconds including command and observation overhead. The search limit remained 6,000 ticks. Five scheduling warnings occurred. Of 315 independent clock replies, the slowest took 2.93 seconds. All 64 paired polls saw both accounts online at their starting positions.
+- Before and after checks matched 16 claim queries (three party, thirteen free), both player inventories, spawn points, the 29 copper ingots and seven diamonds in their barrel slots and a stripped oak log on the Z axis. No undo entry appeared. At tick 22,539 the stopped files confirmed the home records, player positions, respawns, inventories including work belts, barrel and log. The server and both clients exited 0.
+
+This run verifies a refusal. It does not measure successful move frequency, approve a footprint or change which sites qualify.
+
 ## What the waits established
 
 - [Cold safety check](https://github.com/zekenaulty/Coppermine/issues/285#issuecomment-8110938232) blocked on a destination chunk. Existing home requests now wait on a bounded ticket.
