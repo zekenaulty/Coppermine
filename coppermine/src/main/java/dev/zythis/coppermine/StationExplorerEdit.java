@@ -22,6 +22,7 @@ public final class StationExplorerEdit {
     private static final InteractionHand HAND = InteractionHand.MAIN_HAND;
     private static long nextView; // Server thread. Never recycle a menu's token on close/reopen.
     private View current;
+    private long activeEdit;
     private Result received;
 
     public enum Verdict { APPLIED, STALE, DENIED, BUSY }
@@ -61,7 +62,8 @@ public final class StationExplorerEdit {
     }
 
     public Result received() { return received; }
-    void invalidate() { current = null; }
+    void cancelEdit() { activeEdit = 0; }
+    void invalidate() { cancelEdit(); current = null; }
 
     // Never hold a disconnected chunk alive. Same-looking replacements and hidden setting changes invalidate drafts.
     private record Identity(WeakReference<?> ref, BlockState plain, long revision) {
@@ -81,12 +83,13 @@ public final class StationExplorerEdit {
         }
     }
 
-    private record View(Snapshot snapshot, List<Identity> identities, long expires) {
+    private record View(Snapshot snapshot, List<BlockPos> path, List<Identity> identities, long expires) {
         boolean matches(View newer) {
             var request = snapshot.request();
             var next = newer.snapshot;
             if (request.front() != next.request().front() || request.branch() != next.request().branch()
-                    || !snapshot.scene().equals(next.scene()) || !snapshot.editable().equals(next.editable())) return false;
+                    || !path.equals(newer.path) || !snapshot.scene().equals(next.scene())
+                    || !snapshot.editable().equals(next.editable())) return false;
             for (int i = 0; i < identities.size(); i++)
                 if (!identities.get(i).matches(newer.identities.get(i))) return false;
             return true;
@@ -99,12 +102,22 @@ public final class StationExplorerEdit {
                 && ConduitMenu.mayEditArm(player, conduit, rule.arm(), rule.domain());
     }
 
-    private static View inspect(ServerPlayer player, ProjectTableMenu menu, Request request, Predicate<BlockPos> tracked) {
+    private static View inspect(ServerPlayer player, ProjectTableMenu menu, Request request, List<BlockPos> path,
+                                Predicate<BlockPos> tracked) {
         var level = player.serverLevel();
         var origin = menu.pos();
-        var scene = StationExplorer.scan(level, origin, request.branch(), tracked, pos -> Copperline.canUse(player, pos, HAND));
+        var scene = StationExplorer.scan(level, origin, path, tracked, pos -> Copperline.canUse(player, pos, HAND));
         var identities = new ArrayList<Identity>();
         var modifiable = new HashSet<BlockPos>();
+        if (scene.continued()) {
+            // scan has rechecked every hop. Pin even the off-screen section for an eventual Apply.
+            identities.add(Identity.of(level, origin, level.getBlockEntity(origin)));
+            if (IntegrationContent.mightModify(player, origin, HAND)) modifiable.add(origin);
+            for (int i = 0; i < path.size() - 1; i++) {
+                var pos = origin.offset(path.get(i));
+                identities.add(Identity.of(level, pos, level.getBlockEntity(pos)));
+            }
+        }
         // Only positions admitted by the loaded, tracked, use-permitted scan. Check each at most once.
         for (var node : scene.nodes()) {
             var pos = origin.offset(node.offset());
@@ -129,7 +142,21 @@ public final class StationExplorerEdit {
             }
             masks.add(mask);
         }
-        return new View(new Snapshot(request, scene, 0, masks), identities, level.getGameTime() + 60);
+        var result = masks.stream().allMatch(mask -> mask == 0) ? new Snapshot(request, scene)
+                : new Snapshot(request, scene, 0, 0, masks);
+        return new View(result, path, identities, level.getGameTime() + 60);
+    }
+
+    private List<BlockPos> path(Request request, long now) {
+        if (request.cursor() == 0)
+            return request.via() == -1 ? List.of(BlockPos.ZERO.relative(request.branch())) : List.of();
+        if (current == null || current.expires < now) return List.of();
+        var last = current.snapshot;
+        if (request.front() != last.request().front() || request.branch() != last.request().branch()) return List.of();
+        // An identical retry renews the destination, never a second hop.
+        if (request.equals(last.request())) return current.path;
+        if (request.cursor() != last.cursor()) return List.of();
+        return request.via() == -1 ? current.path : StationExplorer.follow(current.path, last.scene(), request.via());
     }
 
     Snapshot open(ServerPlayer player, ProjectTableMenu menu, Request request, Predicate<BlockPos> tracked) {
@@ -138,23 +165,30 @@ public final class StationExplorerEdit {
             invalidate();
             return new Snapshot(request, Scene.empty(Stop.UNAVAILABLE));
         }
-        var fresh = inspect(player, menu, request, tracked);
-        if (fresh.snapshot.editable().stream().allMatch(mask -> mask == 0)) {
+        long now = player.serverLevel().getGameTime();
+        var path = path(request, now);
+        if (path.isEmpty()) {
             invalidate();
-            return new Snapshot(request, fresh.snapshot.scene());
+            return new Snapshot(request, Scene.empty(Stop.UNAVAILABLE));
         }
-        // Refresh the lease across an unchanged periodic scan without rebasing a draft onto new settings.
-        long token = current != null && current.expires >= player.serverLevel().getGameTime() && current.matches(fresh)
-                ? current.snapshot.view() : ++nextView;
-        var snapshot = new Snapshot(request, fresh.snapshot.scene(), token, fresh.snapshot.editable());
-        current = new View(snapshot, fresh.identities, fresh.expires);
+        var fresh = inspect(player, menu, request, path, tracked);
+        if (fresh.snapshot.scene().nodes().isEmpty()) {
+            invalidate();
+            return fresh.snapshot;
+        }
+        // Keep navigation independent of write permission and one-shot proposal consumption.
+        boolean same = current != null && current.expires >= now && current.matches(fresh);
+        long cursor = same ? current.snapshot.cursor() : ++nextView;
+        activeEdit = fresh.snapshot.editable().isEmpty() ? 0 : same && activeEdit != 0 ? activeEdit : ++nextView;
+        var snapshot = new Snapshot(request, fresh.snapshot.scene(), cursor, activeEdit, fresh.snapshot.editable());
+        current = new View(snapshot, path, fresh.identities, fresh.expires);
         return snapshot;
     }
 
     Verdict apply(ServerPlayer player, ProjectTableMenu menu, Apply a, Predicate<BlockPos> tracked) {
         var view = current;
-        if (view == null || view.snapshot.view() != a.view) return Verdict.STALE;
-        invalidate();
+        if (view == null || activeEdit == 0 || activeEdit != a.view) return Verdict.STALE;
+        cancelEdit();
         var request = view.snapshot.request();
         if (menu.explorer.edits != this || menu.containerId != a.menuId || !menu.canExplore(player)
                 || menu.front() != request.front() || !view.snapshot.canEdit(a.node, a.rule)
@@ -166,7 +200,7 @@ public final class StationExplorerEdit {
         var level = player.serverLevel();
         if (level.getGameTime() > view.expires) return Verdict.STALE;
         if (!StationExplorer.allow(level.getServer())) return Verdict.BUSY;
-        if (!view.matches(inspect(player, menu, request, tracked))) return Verdict.STALE;
+        if (!view.matches(inspect(player, menu, request, view.path, tracked))) return Verdict.STALE;
 
         var pos = menu.pos().offset(node.offset());
         for (var at : List.of(menu.pos(), pos, pos.relative(rule.arm())))
