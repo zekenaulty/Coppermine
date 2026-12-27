@@ -49,8 +49,16 @@ public final class ConduitRedstone {
         if (level instanceof ServerLevel) NETS.remove(level);
     }
 
+    // The map is replaced on conduit edits, closures, pair changes and unloads.
+    // Only compare its identity across a synchronous callback. Never retain it across ticks.
+    static Object topology(ServerLevel level) { return networks(level); }
+
+    private static Map<BlockPos, Net> networks(ServerLevel level) {
+        return NETS.computeIfAbsent(level, k -> new HashMap<>());
+    }
+
     private static Net net(ServerLevel l, BlockPos pos) {
-        var byPos = NETS.computeIfAbsent(l, k -> new HashMap<>());
+        var byPos = networks(l);
         var net = byPos.get(pos);
         if (net != null) return net;
         net = new Net();

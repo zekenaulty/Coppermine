@@ -2,6 +2,8 @@
 
 [Question #639](https://github.com/zekenaulty/Coppermine/issues/639) · [Scheduling controls](../conduit-schedule-638/README.md) · [Cases on placed blocks](../../../coppermine/src/testmod/java/dev/zythis/coppermine/ConduitDiscoveryGameTests.java)
 
+For a write that replaces the next receiver or the source inside the same rule, see the [conservation ledger and replay](handlers.md).
+
 ## Decision
 
 A visit to an empty chest can be answered at the source. A visit to a **full destination** is different. Each of sixteen extracting colors may have an offer. Walking the same network sixteen times to find that every destination is full costs more than the walk for a successful transfer. On a healthy line the first color often fills the entire allowance. Collecting all the other colors on that first search can make that common case worse.
