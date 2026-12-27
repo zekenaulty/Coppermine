@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -41,7 +42,7 @@ public final class WalkingPilot {
     }
 
     private void commands(RegisterCommandsEvent event) {
-        var root = literal("walk719").requires(s -> s.getEntity() instanceof ServerPlayer);
+        var root = literal("walk719");
         root.then(literal("bind").then(argument("origin", BlockPosArgument.blockPos())
                 .then(argument("length", IntegerArgumentType.integer(1, 5))
                 .then(argument("height", IntegerArgumentType.integer(1, 4))
@@ -97,8 +98,15 @@ public final class WalkingPilot {
         boolean invalid;
 
         static Crossing of(ServerLevel level) {
-            return level.getServer().overworld().getDataStorage().computeIfAbsent(
-                    new Factory<>(Crossing::new, Crossing::load, null), "walking_pilot_719");
+            var server = level.getServer();
+            String name = "walking_pilot_719";
+            return server.overworld().getDataStorage().computeIfAbsent(new Factory<>(() -> {
+                // DimensionDataStorage treats an unreadable file like an absent one.
+                var c = new Crossing();
+                var path = server.getWorldPath(LevelResource.ROOT).resolve("data").resolve(name + ".dat");
+                c.invalid = !Files.notExists(path);
+                return c;
+            }, Crossing::load, null), name);
         }
 
         private static Crossing load(CompoundTag tag, HolderLookup.Provider provider) {

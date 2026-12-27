@@ -12,6 +12,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,7 +36,7 @@ record Deck(int x, int y, int z, ListTag members) {
     }
 
     private static BlockState read(ServerLevel level, BlockPos pos) {
-        require(level.isInWorldBounds(pos) && level.hasChunkAt(pos)
+        require(level.isInWorldBounds(pos) && level.hasChunkAt(pos) && level.areEntitiesLoaded(ChunkPos.asLong(pos))
                 && level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null, "unloaded track");
         return level.getBlockState(pos);
     }
@@ -74,6 +75,14 @@ record Deck(int x, int y, int z, ListTag members) {
             entry.putLong("Offset", pos.subtract(at).asLong());
             observed.add(entry);
         }
+        // Suppressing shape updates is safe only on a bare test track. Reject signs,
+        // torches and other neighbors that may rely on a side of the moving build.
+        for (var pos : live.keySet()) {
+            for (var face : Direction.values()) {
+                checkNeighbor(level, pos.relative(face));
+                if (next != pose) checkNeighbor(level, pos.east(next - pose).relative(face));
+            }
+        }
         var unseen = new HashSet<>(live.keySet());
         var queue = new ArrayDeque<BlockPos>();
         queue.add(at);
@@ -86,6 +95,11 @@ record Deck(int x, int y, int z, ListTag members) {
         if (binding) members.addAll(observed);
         else require(observed.equals(members), "live build differs from receipt");
         return live;
+    }
+
+    private static void checkNeighbor(ServerLevel level, BlockPos pos) {
+        var state = read(level, pos);
+        require(state.is(Blocks.AIR) || inert(state), "unsafe neighbor");
     }
 
     void translate(ServerPlayer p, BlockPos start, int pose, int next) {
