@@ -1,5 +1,6 @@
 package dev.zythis.coppermine;
 
+import com.simibubi.create.AllBlocks;
 import dev.zythis.coppermine.StationExplorerClipboard.Reply;
 import dev.zythis.coppermine.StationExplorerClipboard.Request;
 import dev.zythis.coppermine.StationExplorerClipboard.Settings;
@@ -132,12 +133,16 @@ public final class StationClipboardGameTests {
         }
 
         Selection read(ServerPlayer who, ProjectTableMenu opened) {
+            return read(who, opened, StationExplorer.Rule.of(EAST, target));
+        }
+
+        Selection read(ServerPlayer who, ProjectTableMenu opened, StationExplorer.Rule wanted) {
             var request = new StationExplorer.Request(opened.containerId, ++serial, opened.front(), EAST);
             var page = opened.explorer.edits.open(who, opened, request, tracked);
             var node = page.scene().at(BlockPos.ZERO.east());
             int n = page.scene().nodes().indexOf(node);
-            int i = node.rules().indexOf(StationExplorer.Rule.of(EAST, target));
-            h.assertTrue(page.view() != 0 && i >= 0 && page.canEdit(n, i), "missing writable item rule");
+            int i = node.rules().indexOf(wanted);
+            h.assertTrue(page.view() != 0 && i >= 0 && page.canEdit(n, i), "missing writable rule " + wanted);
             return new Selection(page.view(), n, i);
         }
 
@@ -301,7 +306,47 @@ public final class StationClipboardGameTests {
             long next = r.ready();
             r.reject(r.send(next, 0));
             r.reject(r.send(next, PRIORITY));
+            long delayed = r.ready();
+            r.reject(r.send(CANCEL_PENDING, 0));
+            r.reject(r.send(delayed, PRIORITY));
             r.check(false);
+        });
+    }
+
+    @GameTest(template = "test_room", batch = BATCH)
+    public static void fluidExtractionRejectsMixedMaskThenAcceptsOnlySelfFeed(GameTestHelper h) {
+        onEditTick(h, 9, r -> {
+            var level = h.getLevel();
+            var at = r.pipe.getBlockPos();
+            level.setBlockAndUpdate(at.south(), AllBlocks.FLUID_TANK.getDefaultState());
+            var fluid = r.pipe.port(FLUID, SOUTH);
+            fluid.extract = true;
+            fluid.extractChannel = 5;
+            r.pipe.portsChanged();
+            level.setBlockAndUpdate(at, SolarThermalContent.CONDUIT.get().computeArms(level, at, r.pipe.getBlockState()));
+            var source = r.donor.port(FLUID, NORTH);
+            source.insert = source.extract = source.selfFeed = true;
+            source.priority = 23;
+            r.donor.portsChanged();
+            r.copy(FACE_DOMAIN, FLUID);
+            var registry = level.registryAccess();
+            var before = fluid.save(registry);
+            var revision = r.pipe.portRevision();
+            var wanted = StationExplorer.Rule.of(SOUTH, fluid);
+            r.selection = r.read(r.player, r.menu, wanted);
+            var preview = r.send(0, 0);
+            h.assertTrue(preview.status() == PREVIEW && preview.selectable() == SELF_FEED,
+                    "insertion priority offered on extract-only fluid rule " + preview);
+            r.reject(r.send(preview.token(), SELF_FEED | PRIORITY));
+            h.assertTrue(before.equals(fluid.save(registry)) && r.pipe.portRevision() == revision,
+                    "partially applied the mixed selection");
+            r.selection = r.read(r.player, r.menu, wanted);
+            var fresh = r.send(0, 0);
+            h.assertTrue(fresh.status() == PREVIEW && r.send(fresh.token(), SELF_FEED).status() == APPLIED,
+                    "valid fluid selection refused");
+            before.putBoolean("SelfFeed", true);
+            h.assertTrue(before.equals(fluid.save(registry)), "changed fluid settings outside the selection");
+            r.check(true);
         });
     }
 

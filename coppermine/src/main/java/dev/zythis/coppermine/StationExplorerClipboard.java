@@ -20,6 +20,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /** A single existing item or fluid rule. The server owns the proposed values and the physical address. */
 public final class StationExplorerClipboard {
     public static final int PRIORITY = 1, ROUTING = 2, SELF_FEED = 4, CONTROL = 8;
+    /** Cancels a pending preview before its token has reached the client. Never accepts fields. */
+    public static final long CANCEL_PENDING = -1;
     public enum Status { PREVIEW, APPLIED, STALE, DENIED, BUSY, NO_CLIP, NO_MATCH, SAME }
 
     public record Settings(int priority, boolean roundRobin, boolean selfFeed, ConduitPort.Control control) {
@@ -196,7 +198,13 @@ public final class StationExplorerClipboard {
 
     private Reply apply(ServerPlayer player, ProjectTableMenu menu, Request r, Predicate<BlockPos> tracked) {
         var pending = draft;
-        if (pending == null || pending.preview.token != r.token) return r.result(Status.STALE);
+        if (pending == null) return r.result(Status.STALE);
+        if (r.token == CANCEL_PENDING) {
+            if (r.fields == 0 && r.view == pending.preview.view && r.node == pending.node && r.rule == pending.rule)
+                discard();
+            return r.result(Status.STALE);
+        }
+        if (pending.preview.token != r.token) return r.result(Status.STALE);
         discard(); // Every outcome, including a refusal or Cancel, spends the proposal.
         if (!player.inventoryMenu.getCarried().isEmpty()) return r.result(Status.DENIED);
         var proposal = pending.preview;

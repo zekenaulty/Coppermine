@@ -104,6 +104,7 @@ final class StationClipboardScreen extends Screen {
         if (validMenu()) {
             if (submitted && result == null) return;
             if (editable()) send(preview.token(), 0);
+            else if (!submitted && (result == null || "timeout".equals(result))) send(CANCEL_PENDING, 0);
         }
         minecraft.popGuiLayer();
         resume.run();
