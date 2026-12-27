@@ -12,6 +12,8 @@ import java.util.UUID;
 import net.minecraft.core.*;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.*;
+import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.*;
 import net.minecraft.world.item.*;
@@ -30,6 +32,13 @@ public final class HubWorkshopGameTests {
     @GameTest(template="test_room",batch="home_travel")
     public static void pendingHomeTravelCannotDeliverAStaleOrFailedTrip(GameTestHelper h){
         var level=h.getLevel();
+        int requested=ChunkLevel.byStatus(FullChunkStatus.FULL)-HomeTravel.RADIUS;
+        h.assertTrue(ChunkLevel.isEntityTicking(requested),"arrival ticket cannot prepare the first player tick");
+        var distant=h.absolutePos(BlockPos.ZERO).offset(16000,0,16000);
+        var cold=new HubContent.Homestead(HubContent.Home.WILDS,distant);
+        h.assertFalse(HomeTravel.loaded(level,cold),"cold destination reported ready");
+        h.assertTrue(level.getChunkSource().getChunkNow(distant.getX()>>4,distant.getZ()>>4)==null,
+            "checking readiness loaded a cold chunk");
         var profile=new GameProfile(UUID.randomUUID(),"ColdHome");
         var player=CopperlineGameTests.actor(level,profile);
         var registry=new HubContent.Registry();

@@ -21,6 +21,9 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 @EventBusSubscriber(modid = "coppermine")
 final class HomeTravel {
     private HomeTravel() {}
+    // Radius two gives the arrival chunk entity-ticking status and prepares its immediate neighbors.
+    // A FULL center alone can still leave the first player tick waiting for surrounding terrain.
+    static final int RADIUS = 2;
     private static final TicketType<UUID> ARRIVAL = TicketType.create("coppermine_home_arrival",
         UUID::compareTo, RandomTeleport.TIMEOUT + 20);
     private static final Map<MinecraftServer, Map<UUID, Trip>> pending = new HashMap<>();
@@ -30,11 +33,11 @@ final class HomeTravel {
     record Trip(ServerPlayer player, ServerLevel from, Vec3 start, Optional<UUID> owner,
                 HubContent.Homestead address, int started, ServerLevel destination, UUID ticket) {
         void acquire() {
-            destination.getChunkSource().addRegionTicket(ARRIVAL, new ChunkPos(address.pos()), 0, ticket);
+            destination.getChunkSource().addRegionTicket(ARRIVAL, new ChunkPos(address.pos()), RADIUS, ticket);
         }
 
         void release() {
-            destination.getChunkSource().removeRegionTicket(ARRIVAL, new ChunkPos(address.pos()), 0, ticket);
+            destination.getChunkSource().removeRegionTicket(ARRIVAL, new ChunkPos(address.pos()), RADIUS, ticket);
         }
 
         State state(ServerPlayer online, int now, boolean loaded) {
@@ -77,9 +80,10 @@ final class HomeTravel {
         return true;
     }
 
-    private static boolean loaded(ServerLevel level, HubContent.Homestead home) {
+    static boolean loaded(ServerLevel level, HubContent.Homestead home) {
         var pos = home.pos();
-        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
+        return level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null
+            && level.areEntitiesLoaded(ChunkPos.asLong(pos)) && level.isPositionEntityTicking(pos);
     }
 
     static boolean cancel(ServerPlayer player) {
