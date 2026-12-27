@@ -11,9 +11,11 @@ import net.neoforged.neoforge.items.IItemHandler;
 /** Item receivers of a conduit network. Sources are a precision inlet or a conduit's own extracting face. */
 final class ConduitItemRouting {
     /** A receiving inventory, seen through its face's insert filter. */
-    record Target(BlockPos pos, IItemHandler handler, int priority, ConduitRoutes.Route route) {
+    record Target(BlockPos pos, IItemHandler handler, int priority, ConduitRoutes.Receiver receiver) {
         Target(BlockPos pos, IItemHandler handler) { this(pos, handler, 0, null); }
         Target(BlockPos pos, IItemHandler handler, int priority) { this(pos, handler, priority, null); }
+
+        ConduitRoutes.Route route() { return receiver == null ? null : receiver.route(); }
 
         /** How many of {@code s} the filter lets in now; the inventory may still have less room. */
         int room(ItemStack s) {
@@ -40,7 +42,7 @@ final class ConduitItemRouting {
         var h = level.getCapability(Capabilities.ItemHandler.BLOCK, receiver.pos(), port.target);
         if (h == null) return null;
         var filter = port.insertFilter;
-        return new Target(receiver.pos(), filter.isDefault() ? h : new Filtered(h, filter), port.priority, receiver.route());
+        return new Target(receiver.pos(), filter.isDefault() ? h : new Filtered(h, filter), port.priority, receiver);
     }
 
     /** An inventory that only accepts what the face's insert filter allows, up to its stock levels. */
