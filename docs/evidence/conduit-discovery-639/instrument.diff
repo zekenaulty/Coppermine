@@ -1,0 +1,342 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -53,4 +53,5 @@
+         int budget = batch;
+         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
++            ContactProfile.probes++;
+             var offered = source.extractItem(slot, budget, true);
+             if (offered.isEmpty()) continue;
+@@ -81,5 +82,5 @@
+                 if (moved < 0) break;
+                 if (moved > 0 && budget == batch) advance = rank;
+-                budget -= moved;
++                budget -= moved; ContactProfile.delivered[port.rule]+=moved; if (moved>0) ContactProfile.commits++;
+                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                 break;
+@@ -135,4 +136,5 @@
+         List<FluidStack> types = source instanceof WorkshopFluidPort workshop ? workshop.compactingOffers() : List.of();
+         for (int tank = 0; budget > 0 && tank < (types.isEmpty() ? source.getTanks() : types.size()); tank++) {
++            ContactProfile.probes++;
+             var inTank = types.isEmpty() ? source.getFluidInTank(tank) : types.get(tank);
+             if (inTank.isEmpty()) continue;
+@@ -163,5 +165,5 @@
+                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                 if (filled > 0 && budget == batch) advance = rank;
+-                budget -= filled;
++                budget -= filled; ContactProfile.delivered[port.rule]+=filled; if (filled>0) ContactProfile.commits++;
+                 if (filled > 0) {
+                     var path = t.route().blocks();
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitRoutes.java
+@@ -46,4 +46,5 @@
+
+     static List<Receiver> receivers(ServerLevel l, BlockPos start, ConduitDomain domain, int channel, boolean trace, BlockPos... skip) {
++        ContactProfile.route();
+         var depth = new HashMap<BlockPos, Integer>();
+         Map<BlockPos, BlockPos> parents = trace ? new HashMap<>() : null;
+@@ -55,5 +56,5 @@
+         var out = new ArrayList<Receiver>();
+         while (!todo.isEmpty() && depth.size() < LIMIT) {
+-            var p = todo.poll();
++            var p = todo.poll(); ContactProfile.visits++;
+             int d0 = depth.get(p);
+             if (!l.hasChunkAt(p) || !(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(domain)) continue;
+@@ -84,5 +85,7 @@
+             }
+         }
++        ContactProfile.receivers += out.size();
+         out.sort(Comparator.comparingInt((Receiver r) -> -r.port().priority).thenComparingInt(Receiver::distance));
++        ContactProfile.routeNs += System.nanoTime() - ContactProfile.routeStart;
+         return out;
+     }
+--- a/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/CopperlineConduitEntity.java
+@@ -457,4 +457,5 @@
+         if ((be.work & 8) != 0) ConduitRedstone.refresh(sl, pos);
+         if ((be.work & 7) == 0) return;
++        ContactProfile.begin(be);
+         long t = level.getGameTime() + pos.asLong();
+         // The item intervals are 5, 10 and 20 ticks. Fluid and FE have their own steps.
+@@ -462,5 +463,5 @@
+         boolean fluids = (be.work & 2) != 0 && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0;
+         boolean energy = (be.work & 4) != 0 && Math.floorMod(t, FeNetwork.STEP) == 0;
+-        if (!items && !fluids && !energy) return;
++        if (!items && !fluids && !energy) { ContactProfile.end(be); return; }
+         for (var side : Direction.values()) {
+             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
+@@ -469,4 +470,5 @@
+             if (energy) be.pull(sl, side, ConduitDomain.ENERGY, t);
+         }
++        ContactProfile.end(be);
+     }
+
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTraffic.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTraffic.java
+@@ -40,4 +40,5 @@
+                 || budget.eventsTick >= EVENTS_PER_TICK || budget.eventsSecond >= EVENTS_PER_SECOND
+                 || budget.sampleAfter.getOrDefault(start, Long.MIN_VALUE) > now) return false;
++        ContactProfile.captures++;
+         budget.capturesTick++;
+         budget.capturesSecond++;
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitRedstone.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitRedstone.java
+@@ -47,5 +47,5 @@
+
+     public static void invalidate(Level level) {
+-        if (level instanceof ServerLevel) NETS.remove(level);
++        if (level instanceof ServerLevel) { ContactProfile.rsInvalid++; NETS.remove(level); }
+     }
+
+@@ -54,4 +54,5 @@
+         var net = byPos.get(pos);
+         if (net != null) return net;
++        ContactProfile.rsMiss++;
+         net = new Net();
+         var todo = new ArrayDeque<BlockPos>();
+@@ -59,5 +60,5 @@
+         byPos.put(pos.immutable(), net);
+         while (!todo.isEmpty() && net.members.size() < LIMIT) {
+-            var p = todo.poll();
++            var p = todo.poll(); ContactProfile.rsVisits++;
+             if (!(l.getBlockEntity(p) instanceof CopperlineConduitEntity c) || !c.supportsDomain(ConduitDomain.REDSTONE)) continue;
+             net.members.add(p);
+--- a/coppermine/src/main/java/dev/zythis/coppermine/FeNetwork.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/FeNetwork.java
+@@ -43,5 +43,5 @@
+     /** Any conduit, wire or power block changed: rebuild routes on the next push. */
+     public static void invalidate(Level level) {
+-        if (level instanceof ServerLevel) ROUTES.remove(level);
++        if (level instanceof ServerLevel) { ContactProfile.feInvalid++; ROUTES.remove(level); }
+     }
+
+@@ -64,4 +64,5 @@
+         var cached = ROUTES.computeIfAbsent(level, k -> new HashMap<>()).get(origin);
+         if (cached != null) return cached;
++        ContactProfile.feMiss++;
+         var result = new Route();
+         var found = result.endpoints;
+@@ -78,5 +79,5 @@
+         }
+         while (!queue.isEmpty() && visited.size() < MAX_CARRIERS) {
+-            var at = queue.poll();
++            var at = queue.poll(); ContactProfile.feVisits++;
+             var state = level.getBlockState(at);
+             var conduit = (ConduitConnectable) state.getBlock();
+--- a/docs/evidence/conduit-observation-638/ContactProfile.java
++++ b/docs/evidence/conduit-observation-638/ContactProfile.java
+@@ -2,4 +2,19 @@
+
+ import com.simibubi.create.AllBlocks;
++
++import com.mojang.authlib.GameProfile;
++import io.netty.channel.embedded.EmbeddedChannel;
++import net.minecraft.network.protocol.Packet;
++import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
++import net.minecraft.server.level.ChunkTrackingView;
++import net.minecraft.server.level.ClientInformation;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.server.network.CommonListenerCookie;
++import net.minecraft.server.network.ServerGamePacketListenerImpl;
++import net.minecraft.world.entity.Entity;
++import net.minecraft.world.level.ChunkPos;
++import net.neoforged.neoforge.network.connection.ConnectionType;
++import net.neoforged.neoforge.network.registration.NetworkRegistry;
++
+ import java.lang.management.ManagementFactory;
+ import java.nio.file.Files;
+@@ -33,5 +48,5 @@
+ public final class ContactProfile {
+     static final BlockPos START = new BlockPos(3, 91, 3);
+-    static final int WARM = 40, SAMPLE = 200, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
++    static final int WARM = 40, SAMPLE = 320, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+     static final com.sun.management.ThreadMXBean MX = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+     static final Path OUTPUT = Path.of("contacts.csv");
+@@ -57,23 +72,17 @@
+             for (var pos : BlockPos.betweenClosed(START.west().north(), START.offset(15, 1, 15)))
+                 if (!l.hasChunkAt(pos) || !l.isEmptyBlock(pos)) throw new IllegalStateException("Need loaded air at " + pos);
+-            CSV.append("domain,nodes,rules,mode,watches,tick,time,ns,cpu,alloc,pullNs,pullBytes,routeNs,walks,visits,probes,commits,out,a,b,byRule\n");
++            CSV.append("domain,nodes,rules,mode,watches,tick,time,ns,cpu,alloc,pullNs,pullBytes,routeNs,walks,visits,probes,commits,out,a,b,byRule,receivers,packets,captures,edited,editNs,editB,indexNs,indexB,feInvalid,feMiss,feVisits,rsInvalid,rsMiss,rsVisits\n");
+             for (var d : new ConduitDomain[]{ConduitDomain.ITEM, ConduitDomain.FLUID}) {
+-                for (int n : new int[]{12,184}) {
+-                    for (int r : new int[]{1,2,4,8,16}) {
+-                        for (String mode : new String[]{"whole","split","empty","full","copies"}) {
+-                            if (r != 1 && r != 16 && !mode.equals("whole")) continue;
+-                            if (r == 1 && mode.equals("copies")) continue;
+-                            QUEUE.add(new Run(d,n,r,mode,0));
+-                        }
++                for (int n : new int[]{12,14,184,256}) {
++                    for (String m : new String[]{"whole","full","slow","empty","edit","editfull"})
++                        QUEUE.add(new Run(d,n,16,m,0));
++                    if (d==ConduitDomain.ITEM) {
++                        QUEUE.add(new Run(d,n,16,"clear",0));
++                        for (String m : new String[]{"copper","clear","watchedfull"})
++                            QUEUE.add(new Run(d,n,16,m,1));
+                     }
+                 }
+             }
+-            for(int n:new int[]{12,184}) {
+-                for(int rules:new int[]{1,16}) {
+-                    for (String mode:new String[]{"empty","full","whole","split"}) {
+-                        for(int count:new int[]{1,16})QUEUE.add(new Run(ConduitDomain.ITEM,n,rules,mode,count));
+-                    }
+-                }
+-            }
++            // WATCH-CASES
+             int ticks = QUEUE.size() * (WARM + SAMPLE);
+             next(l);
+@@ -85,5 +94,11 @@
+     static boolean mode(String m) { return run.mode.equals(m); }
+     static boolean item() { return run.domain == ConduitDomain.ITEM; }
+-    static BlockPos node(int i) { return START.offset(i % 16, 0, i / 16); }
++    static BlockPos node(int i) {
++        if(built==14) {
++            if(i==5 || i==6) return START.offset(4,0,i-4);
++            if(i>11) return START.offset(4,0,i-9);
++            return START.east(i<5?i:i-2);
++        }
++        return START.offset(i % 16, 0, i / 16); }
+
+     record Vessel(BlockPos at, ChestBlockEntity chest, ChestBlockEntity extra, RefineryFluidPool pool) {
+@@ -137,18 +152,10 @@
+
+     static void next(ServerLevel l) {
+-        for(var view:views) {
+-            var state=view.read(l);
+-            int n=state.ticks()/5;
+-            for(var f:state.sources()) {
+-                boolean flowing=mode("whole")||mode("split");
+-                if(f.pulses()<n||f.pulses()>n+1||f.limit()!=64*f.pulses()
+-                        ||f.accepted()+f.elsewhere()!=(flowing?64*f.pulses():0)
+-                        ||f.fullPulses()!=(flowing?f.pulses():0)
+-                        ||f.empty()!=(mode("empty")?f.pulses():0))
+-                    throw new IllegalStateException("Window disagreed "+state);
+-            }
+-            view.close();
+-        }
+-        views.clear();
++        if (player!=null) {
++            l.removePlayerImmediately(player, Entity.RemovalReason.DISCARDED);
++            channel.finishAndReleaseAll();
++            player=null;channel=null;
++        }
++        ConduitTraffic.clear(l);
+         run = QUEUE.poll();
+         if (run==null) {
+@@ -175,5 +182,5 @@
+             var p=pull.rule(run.domain,Direction.WEST,Direction.EAST,i);
+             p.extract=true;p.extractChannel=mode("copies")?0:i;
+-            p.control=ConduitPort.Control.ALWAYS;p.speed=ConduitPort.speeds(run.domain)-1;
++            p.control=ConduitPort.Control.ALWAYS;p.speed=mode("slow")?0:ConduitPort.speeds(run.domain)-1;
+             if (i==0||!mode("copies")) {
+                 left.rule(run.domain,Direction.UP,Direction.DOWN,i).insert=true;
+@@ -182,7 +189,57 @@
+         }
+         left.portsChanged();right.portsChanged();pull.portsChanged();
+-    }
+-
+-    static final java.util.List<ConduitObservation.Window> views=new java.util.ArrayList<>();
++        if (!ConduitVisualization.set(l,START,mode("clear"))) throw new IllegalStateException("No display");
++        if (run.watches>0) watch(l);
++    }
++
++    static int receivers, packets, captures, edited, feInvalid, feMiss, feVisits, rsInvalid, rsMiss, rsVisits;
++    static long editNs, editB, indexNs, indexB;
++    static ServerPlayer player;
++    static EmbeddedChannel channel;
++    static void watch(ServerLevel level) {
++        player = CopperlineGameTests.actor(level, new GameProfile(java.util.UUID.randomUUID(), "Probe"));
++        player.setPos(START.getX()+.5,START.getY()+4,START.getZ()+.5);
++        var wire = player.connection.getConnection();
++        channel = new EmbeddedChannel(wire);
++        NetworkRegistry.configureMockConnection(wire);
++        player.connection = new ServerGamePacketListenerImpl(player.server, wire, player,
++                new CommonListenerCookie(player.getGameProfile(), 0, ClientInformation.createDefault(), false, ConnectionType.NEOFORGE)) {
++            @Override public void send(Packet<?> packet) {
++                if (packet instanceof ClientboundCustomPayloadPacket custom && custom.payload() instanceof ConduitTransitPayload transit) {
++                    if (transit.route().isEmpty() || !transit.route().getFirst().equals(START))
++                        throw new IllegalStateException("Wrong origin");
++                    packets++;
++                }
++            }
++        };
++        player.setNoGravity(true);
++        level.addNewPlayer(player);
++        player.setChunkTrackingView(ChunkTrackingView.of(new ChunkPos(START),4));
++    }
++
++    static boolean blocked() {return mode("full") || mode("editfull") || mode("watchedfull");}
++
++    static void auxiliary(ServerLevel level) {
++        feInvalid=feMiss=feVisits=rsInvalid=rsMiss=rsVisits=edited=0;
++        editNs=editB=0;
++        if ((mode("edit") || mode("editfull")) && Math.floorMod(level.getGameTime()+START.asLong(),5)==0) {
++            long b0=MX.getCurrentThreadAllocatedBytes(), t0=System.nanoTime();
++            // Switch both targets together to retain equal priority while invalidating both existing indexes.
++            int priority=1-left.port(run.domain,Direction.UP).priority;
++            for (var p : left.routes(run.domain,Direction.UP)) p.priority=priority;
++            for (var p : right.routes(run.domain,Direction.NORTH)) p.priority=priority;
++            left.portsChanged();
++            right.portsChanged();
++            edited=1;
++            editNs=System.nanoTime()-t0;
++            editB=MX.getCurrentThreadAllocatedBytes()-b0;
++        }
++        long b0=MX.getCurrentThreadAllocatedBytes(), t0=System.nanoTime();
++        if (FeNetwork.deliver(level,START,1,false,null,true)!=0 || ConduitRedstone.level(level,START,0)!=0)
++            throw new IllegalStateException("Expected unchanged control networks");
++        indexNs=System.nanoTime()-t0;
++        indexB=MX.getCurrentThreadAllocatedBytes()-b0;
++    }
++
+     @SubscribeEvent
+     public static void pre(ServerTickEvent.Pre e) {
+@@ -190,20 +247,12 @@
+         int supply = item()?run.rules*64:Math.min(256000,run.rules*20000);
+         source.inject(mode("empty")?0:supply,mode("split"));
+-        a.inject(mode("full")?(item()?1728:256000):0,false);
+-        b.inject(mode("full")?(item()?1728:256000):0,false);
++        a.inject(blocked()?(item()?1728:256000):0,false);
++        b.inject(blocked()?(item()?1728:256000):0,false);
+         initial=source.total();beforeA=a.total();beforeB=b.total();
+-        if(tick==0 && run.watches>0) {
+-            var l=e.getServer().overworld();
+-            var sources=new java.util.ArrayList<ConduitObservation.Endpoint>();
+-            for(int i=0;i<run.rules;i++) sources.add(new ConduitObservation.Endpoint(
+-                    START,Direction.WEST,Direction.EAST,i,i));
+-            for(int i=0;i<run.watches;i++) {
+-                int key=i%run.rules;
+-                var receiver=new ConduitObservation.Endpoint(left.getBlockPos(),Direction.UP,Direction.DOWN,key,key);
+-                var view=ConduitObservation.watch(l,receiver,sources,SAMPLE);
+-                if(view==null)throw new IllegalStateException("Missing view");
+-                views.add(view);
+-            }
+-        }
++        var level = e.getServer().overworld();
++        if (tick>=0 && (!ConduitVisualization.settled(level,START) || pull.transparent()!=mode("clear")))
++            throw new IllegalStateException("Display not ready "+run);
++        auxiliary(level);
++        receivers=packets=captures=0;
+         Arrays.fill(delivered,0);
+         probes=walks=visits=commits=0;
+@@ -235,8 +284,20 @@
+         measuring=false;
+         int out=initial-source.total(), da=a.total()-beforeA, db=b.total()-beforeB;
++        if (!item()) {
++            int lava=mode("split")?initial/2:0;
++            int water=initial-lava+beforeA+beforeB;
++            int leftWater=source.pool.pureAmount(Fluids.WATER);
++            int leftLava=source.pool.pureAmount(Fluids.LAVA);
++            if (leftWater+a.pool.pureAmount(Fluids.WATER)+b.pool.pureAmount(Fluids.WATER)!=water
++                    || leftLava+a.pool.pureAmount(Fluids.LAVA)+b.pool.pureAmount(Fluids.LAVA)!=lava)
++                throw new IllegalStateException("Type imbalance "+run);
++            if (mode("split") && run.rules==1 && probes>0 && (leftWater!=0 || leftLava!=0))
++                throw new IllegalStateException("Missed shifted stock "+run);
++        }
+         if (out!=da+db || out!=Arrays.stream(delivered).sum() || da<0 || db<0) throw new IllegalStateException("Imbalance "+run);
+         if(tick>=0) CSV.append(run.domain+","+run.nodes+","+run.rules+","+run.mode+","+run.watches+","+tick+","+
+                 e.getServer().overworld().getGameTime()+","+ns+","+cpuNs+","+allocated+","+pullNs+","+alloc+","+routeNs+","+
+-                walks+","+visits+","+probes+","+commits+","+out+","+da+","+db+","+vector()+"\n");
++                walks+","+visits+","+probes+","+commits+","+out+","+da+","+db+","+vector()+","+receivers+","+packets+","+captures+","+edited+","+editNs+","+editB+","+indexNs+","+indexB+","+
++                feInvalid+","+feMiss+","+feVisits+","+rsInvalid+","+rsMiss+","+rsVisits+"\n");
+         if(++tick==SAMPLE)next(e.getServer().overworld());
+     }
