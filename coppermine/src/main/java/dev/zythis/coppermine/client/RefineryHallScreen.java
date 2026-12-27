@@ -29,6 +29,7 @@ public final class RefineryHallScreen extends StationScreen<RefineryHallMenu> {
     private List<ItemStack> inputs;
     private ItemStack hovered = ItemStack.EMPTY;
     private Button form, draw, repeat, release;
+    private boolean stopShown;
 
     public RefineryHallScreen(RefineryHallMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -43,7 +44,8 @@ public final class RefineryHallScreen extends StationScreen<RefineryHallMenu> {
     private Button action(int id, String key, int x, int width) {
         return addRenderableWidget(StationUi.button(text(key), b -> {
             if (minecraft != null && minecraft.gameMode != null && menu.getCarried().isEmpty())
-                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
+                        id == RefineryHallMenu.REPEAT && stopShown ? RefineryHallMenu.STOP : id);
         }).bounds(leftPos + x, topPos + 155, width, 18).tooltip(Tooltip.create(text(key + ".help"))).build());
     }
 
@@ -76,7 +78,8 @@ public final class RefineryHallScreen extends StationScreen<RefineryHallMenu> {
         release.active = menu.formed();
         draw.active = running && !menu.repeat() && !menu.paid();
         repeat.active = running || menu.repeat();
-        repeat.setMessage(text(menu.repeat() ? "stop" : "repeat"));
+        stopShown = menu.repeat();
+        repeat.setMessage(text(stopShown ? "stop" : "repeat"));
         StationUi.select(repeat, menu.repeat());
         StationUi.select(draw, draw.active && menu.status() == Status.READY);
     }

@@ -44,18 +44,27 @@ record RefineryHallFrame(ServerLevel level, BlockPos center, Direction front) {
         return result;
     }
 
-    @Nullable FoundryStructure.Fault inspect(UUID owner, @Nullable ServerPlayer actor) {
-        var box = IndustrialClearance.hall(center, front);
-        var work = IndustrialAccess.work(level, owner);
+    @Nullable FoundryStructure.Fault access(ServerPlayer actor) {
         var hand = InteractionHand.MAIN_HAND;
+        return permissions(pos -> IntegrationContent.mayModify(actor, pos, hand) && Copperline.canUse(actor, pos, hand));
+    }
+
+    @Nullable private FoundryStructure.Fault permissions(java.util.function.Predicate<BlockPos> permitted) {
+        var box = IndustrialClearance.hall(center, front);
         for (var pos : BlockPos.betweenClosed(box)) {
             if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos))
                 return new FoundryStructure.Fault(pos, "Hall crosses a world boundary");
             if (!Postmark.loaded(level, pos)) return new FoundryStructure.Fault(pos, "Hall chunk unavailable");
-            if (!work.test(pos) || actor != null && (!IntegrationContent.mayModify(actor, pos, hand)
-                    || !Copperline.canUse(actor, pos, hand)))
+            if (!permitted.test(pos))
                 return new FoundryStructure.Fault(pos, "Hall access denied");
         }
+        return null;
+    }
+
+    @Nullable FoundryStructure.Fault inspect(UUID owner, @Nullable ServerPlayer actor) {
+        var fault = actor == null ? null : access(actor);
+        if (fault == null) fault = permissions(IndustrialAccess.work(level, owner));
+        if (fault != null) return fault;
         var left = left();
         var right = right();
         var across = front.getCounterClockWise();
@@ -77,6 +86,6 @@ record RefineryHallFrame(ServerLevel level, BlockPos center, Direction front) {
             var rail = top.relative(front.getOpposite());
             if (!level.isEmptyBlock(rail)) return new FoundryStructure.Fault(rail, "Clear the rear draw rail");
         }
-        return IndustrialClearance.overlap(level, center, box);
+        return IndustrialClearance.overlap(level, center, IndustrialClearance.hall(center, front));
     }
 }

@@ -74,7 +74,7 @@ public final class RefineryHall {
         var level = player.serverLevel();
         if (!live(level) || !plant.table().canOpen(player)) return false;
         var frame = frame(level);
-        if (action == RefineryHallMenu.RELEASE && formed()) {
+        if (action == RefineryHallMenu.RELEASE && formed() && frame.access(player) == null) {
             operator = null;
             dry = 0;
             repeat = false;
@@ -82,7 +82,8 @@ public final class RefineryHall {
             changed(level, true);
             return true;
         }
-        if (action == RefineryHallMenu.REPEAT && repeat) {
+        if (action == RefineryHallMenu.STOP) {
+            if (!repeat || frame.access(player) != null) return false;
             repeat = false;
             plant.setChanged();
             return true;
@@ -103,6 +104,7 @@ public final class RefineryHall {
         }
         if (!formed() || !commissioned() || !service(level)) return false;
         if (action == RefineryHallMenu.REPEAT) {
+            if (repeat) return false;
             repeat = true;
             plant.setChanged();
             return true;

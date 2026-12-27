@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** A control panel at the takeoff end, with no item slots or client-selected costs. */
 public final class RefineryHallMenu extends AbstractContainerMenu {
-    public static final int FORM = 0, DRAW = 1, REPEAT = 2, RELEASE = 3, CHECK = 4;
+    public static final int FORM = 0, DRAW = 1, REPEAT = 2, RELEASE = 3, CHECK = 4, STOP = 5;
     private static final int SIZE = 11;
     private final FoundrySupportEntity support;
     private final AdvancedRefineryEntity plant;
@@ -94,7 +94,7 @@ public final class RefineryHallMenu extends AbstractContainerMenu {
 
     @Override public boolean clickMenuButton(Player p, int action) {
         if (!(p instanceof ServerPlayer sp) || plant == null || sp.containerMenu != this
-                || !getCarried().isEmpty() || !stillValid(p) || action < FORM || action > CHECK) return false;
+                || !getCarried().isEmpty() || !stillValid(p) || action < FORM || action > STOP) return false;
         if (action == CHECK) {
             sp.closeContainer();
             plant.hall.inspect(sp);
