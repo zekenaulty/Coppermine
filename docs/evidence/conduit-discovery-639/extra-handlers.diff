@@ -1,6 +1,6 @@
 --- a/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitDiscoveryGameTests.java
 +++ b/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitDiscoveryGameTests.java
-@@ -381,4 +381,58 @@
+@@ -385,4 +385,58 @@
          h.assertTrue(amount(line.source) == 0 && amount(line.far) == 64, "reopened source missed its turn");
          h.succeed();
      }

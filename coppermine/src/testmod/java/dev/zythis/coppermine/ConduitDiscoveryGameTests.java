@@ -345,23 +345,27 @@ public final class ConduitDiscoveryGameTests {
     }
 
     @GameTest(template = "test_room", batch = BATCH)
-    public static void partialFillReturnsToLiveTank(GameTestHelper h) {
+    public static void rejectedAndPartialFillsReturnToLiveTank(GameTestHelper h) {
         var line = line(h, FLUID);
         line.rule(FLUID, 1).extract = false;
-        line.source.tanks[0].setFluid(new FluidStack(Fluids.WATER, 250));
-        var live = new ConduitTestEndpoint[1];
-        line.near.receiver = new FluidTank(1000) {
-            @Override public int fill(FluidStack stack, FluidAction action) {
-                if (!action.execute()) return super.fill(stack, action);
-                live[0] = ConduitTestEndpoint.place(h.getLevel(), line.node.getBlockPos().west(), 1, 1);
-                return super.fill(stack.copyWithAmount(100), action);
-            }
-        };
         line.configure();
-        line.pulse(h, FLUID);
-        h.assertTrue(live[0] != null && line.near.receiver.getFluidAmount() == 100, "expected a partial fill");
-        int returned = live[0].tanks[0].getFluidAmount(), retired = line.source.tanks[0].getFluidAmount();
-        h.assertTrue(returned == 150 && retired == 0, "water returned=" + returned + " retired=" + retired);
+        for (int accepted : new int[]{0, 100}) {
+            var source = ConduitTestEndpoint.place(h.getLevel(), line.node.getBlockPos().west(), 1, 1);
+            source.tanks[0].setFluid(new FluidStack(Fluids.WATER, 250));
+            var live = new ConduitTestEndpoint[1];
+            line.near.receiver = new FluidTank(1000) {
+                @Override public int fill(FluidStack stack, FluidAction action) {
+                    if (!action.execute()) return super.fill(stack, action);
+                    live[0] = ConduitTestEndpoint.place(h.getLevel(), line.node.getBlockPos().west(), 1, 1);
+                    return accepted == 0 ? 0 : super.fill(stack.copyWithAmount(accepted), action);
+                }
+            };
+            line.pulse(h, FLUID);
+            h.assertTrue(live[0] != null && line.near.receiver.getFluidAmount() == accepted, "unexpected fill");
+            int returned = live[0].tanks[0].getFluidAmount(), retired = source.tanks[0].getFluidAmount();
+            h.assertTrue(returned == 250 - accepted && retired == 0 && live[0].tanks[0].getFluid().is(Fluids.WATER),
+                    "water accepted=" + accepted + " returned=" + returned + " retired=" + retired);
+        }
         h.succeed();
     }
 

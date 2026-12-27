@@ -15,8 +15,10 @@ Each trial starts with fresh injected inventory. A detached reference lets the t
 | Replace source, reject 16 iron and close the next path | 16 iron credited to retired source and 16 gold crossed a closed edge | 16 iron returned live, 16 gold retained, zero spend of the turn, retry on reopening |
 | Same refusal with the empty slot now full of coal | 16 iron detached, zero drops | One loose stack of 16 iron, 64 coal and 16 gold intact |
 | Replace receiver during the first 250 mB water fill | Second 250 mB lava offer credited to detached tank | Live lava total 250 mB, retired tank empty |
-| Ordinary fill takes 100 of 250 mB, swaps source | 150 mB returned to detached tank | 100 mB delivered, 150 returned to the live source |
+| Ordinary fill takes 100 of 250 mB, swaps source | 150 mB returned to detached tank | 100 mB delivered, 150 returned to the live source. With full refusal, 0 delivered and all 250 returned live |
 | Close the source arm on a refusal | Next color sent 64 items | 64 retained until reopening |
+
+The first fluid return control measured partial acceptance. The final regression case runs complete refusal before partial acceptance, each with a fresh 250 mB source. Both offers must pass simulation and reach execution. The detached tank must remain empty in each pass.
 
 After a write attempt keep the initial turn order. Recheck loaded source, then resolve only the visited receivers in that order. Reuse that checked prefix through read-only refusals. A missing capability keeps its place until the next attempted write. Cap the loop at the original slot or tank count and shrink if a replacement is smaller. Pooled offers keep their original type list and use live reserves and typed drains. A synchronous invalidation of the existing conduit topology map ends the rule, even for an unrelated edit in the level. The next scheduled turn can rediscover. No graph walk is needed to compare map identities.
 
