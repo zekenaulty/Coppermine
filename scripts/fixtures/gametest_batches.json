@@ -8,6 +8,7 @@
   "conduit_claims:0": 1,
   "conduit_observation:0": 4,
   "conduit_observation_bounds:0": 1,
+  "conduit_pool:0": 3,
   "conduit_traffic_bent:0": 1,
   "conduit_traffic_budget:0": 1,
   "conduit_traffic_partial:0": 1,
