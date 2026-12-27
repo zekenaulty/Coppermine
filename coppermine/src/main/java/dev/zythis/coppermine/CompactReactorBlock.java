@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
@@ -56,6 +58,12 @@ public final class CompactReactorBlock extends BaseEntityBlock implements Condui
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
         super.onPlace(state, level, pos, old, moved);
         if (!state.is(old.getBlock())) SolarThermalNetwork.markDirty(level, pos);
+    }
+
+    // The controller is the only copy of its paid cargo. Keep the normal harvest hook,
+    // but default to dropping it even after a slow bare-hand break.
+    @Override public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+        return NeoForge.EVENT_BUS.post(new PlayerEvent.HarvestCheck(player, state, level, pos, true)).canHarvest();
     }
 
     @Override public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {

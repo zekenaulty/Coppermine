@@ -9,7 +9,7 @@ import production_benchmark as benchmark
 # Reviewed #615 (118447ea), Actions 51901955143/job/160467247667. Keep full names including
 # numbered shards. Review both floors when retiring, moving or making tests optional.
 # #613 isolates ten Foundry tests and one claim transfer. Preserve the earlier batch floors.
-MIN_REQUIRED = 1969
+MIN_REQUIRED = 1986
 BATCHES = json.loads((Path(__file__).parent / "fixtures/gametest_batches.json").read_text(encoding="utf-8"))
 BATCH = re.compile(r"Running test batch '([^']+)' \((\d+) tests\)\.\.\.")
 MARKERS = (

@@ -1541,7 +1541,7 @@
   "gui.coppermine.pot.tray_full": "Empty the tray to make room for the old plant.",
   "item.coppermine.mechanical_crafting_module": "Mechanical Crafting Module",
   "item.coppermine.mechanical_crafting_module.hint": "Advanced Refinery only. Crouch-use Mechanical Crafters on it to grow its crafting grid: 9 for 3\u00d73, 25 for 5\u00d75.",
-  "item.coppermine.mechanical_crafting_module.info": "Fit it to an Advanced Refinery, then crouch-use stacks of Mechanical Crafters on the refinery. The grid is the largest square the crafters fill, up to 9\u00d79, and works Create's mechanical crafting recipes that fit, plus ordinary crafting. Each crafter adds its stress. Open it from the Craft tab of the Plant screen or the table's Grid button. Golems at the refinery use the grid too.",
+  "item.coppermine.mechanical_crafting_module.info": "Crouch-use this module on an Advanced Refinery. Under Station, choose Craft grid with an empty cursor. Pick up Mechanical Crafters and click Fit for one or Shift-click Fit for a stack. You can also crouch-use them on the refinery. Each adds stress. The grid uses the largest square they fill, up to 9\u00d79 by default. You and your golems can use ordinary and Create mechanical crafting recipes that fit.",
   "message.coppermine.station_module.refinery_only": "%s needs an Advanced Refinery: its crafters need rotation.",
   "message.coppermine.crafting_grid.needs_module": "Fit a Mechanical Crafting Module to the refinery before feeding it crafters.",
   "message.coppermine.crafting_grid.full": "The grid is at its largest (%s crafters).",

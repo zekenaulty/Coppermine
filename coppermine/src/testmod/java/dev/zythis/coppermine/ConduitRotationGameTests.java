@@ -29,6 +29,7 @@ public final class ConduitRotationGameTests {
         level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
         level.setBlockAndUpdate(pos.east(), SolarThermalContent.CONDUIT.get().defaultBlockState());
         var node = (CopperlineConduitEntity) level.getBlockEntity(pos);
+        ConduitTestEndpoint.stopAfterTest(h, node, Direction.WEST);
         var end = (CopperlineConduitEntity) level.getBlockEntity(pos.east());
         for (var domain : domains) {
             node.port(domain, Direction.SOUTH).insert = end.port(domain, Direction.SOUTH).insert = true;

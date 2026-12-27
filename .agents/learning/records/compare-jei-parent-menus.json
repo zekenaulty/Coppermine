@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "coppermine",
+  "id": "compare-jei-parent-menus",
+  "kind": "practice",
+  "status": "accepted",
+  "recorded_on": "2026-12-27",
+  "title": "Check the same JEI lookup in player inventory and a placed Workbench",
+  "trigger": "A JEI layout appears empty, a Move Items preview throws, or the button disagrees with visible ingredients.",
+  "guidance": "Repeat the same lookup from both menus with the same stock. Match recipe IDs across pages because craftability changes their order. Inspect output slots and visible button states together. In #705, inventory logged an exception before the empty cards were even visible, while the placed Workbench offered an active transfer on each one. Close a repeating trace promptly. Compare a working ingredient lookup and server stock before trying any transfers.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/484#issuecomment-8115752080",
+      "revision": "528e365c"
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/705#issuecomment-8116685425",
+      "revision": "a9e5dab8"
+    }
+  ],
+  "recheck": "Recheck menu-specific errors and ordering on JEI, transfer handler or McBotty bridge changes. Compare variants visually when the report only names the item.",
+  "tags": [
+    "jei",
+    "mcbotty",
+    "inventory",
+    "transfer",
+    "preview",
+    "workbench"
+  ]
+}

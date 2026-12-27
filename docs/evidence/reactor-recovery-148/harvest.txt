@@ -1,0 +1,25 @@
+[drop]
+mined 8 8 elapsed to check 105
+items Compact Reactor has the following entity data: {components: {"coppermine:fan_module_contents": {Slot3: {count: 1, id: "coppermine:uranium_fleck"}, Credit: 12567000, Slot0: {count: 1, id: "coppermine:verdant_cartridge"}, Slot1: {count: 1, id: "coppermine:drive_cog_core"}, Completed: 7}}, count: 1, id: "coppermine:compact_reactor"}
+Spent Verdant Cartridge has the following entity data: {count: 1, id: "coppermine:spent_verdant_cartridge"}
+Coppermine Conduit has the following entity data: {count: 1, id: "coppermine:copperline_conduit"}
+other view closed
+
+[restore]
+restored 8, -60, 8 has the following block data: {Slot3: {count: 1, id: "coppermine:uranium_fleck"}, Credit: 12567000, Slot0: {count: 1, id: "coppermine:verdant_cartridge"}, Slot1: {count: 1, id: "coppermine:drive_cog_core"}, Completed: 7, x: 8, Enabled: 0b, y: -60, z: 8, id: "coppermine:compact_reactor"}
+
+[pickpair]
+seed 2, -60, -8 has the following block data: {Enabled: 0b, JacketLeft: [installer omitted], Cycle: 3, Slot2: {count: 3, id: "coppermine:spent_verdant_cartridge"}, Slot3: {count: 4, id: "coppermine:uranium_fleck"}, Credit: 3000, Slot0: {count: 2, id: "coppermine:verdant_cartridge"}, Slot1: {count: 1, id: "coppermine:drive_cog_core"}, Completed: 6, x: 2, y: -60, z: -8, id: "coppermine:compact_reactor"}
+QA_Banks has the following entity data: {components: {"minecraft:damage": 2}, count: 1, id: "minecraft:diamond_pickaxe"}
+mined 2 -8 elapsed to check 29
+items Compact Reactor has the following entity data: {components: {"coppermine:fan_module_contents": {Slot2: {count: 3, id: "coppermine:spent_verdant_cartridge"}, Slot3: {count: 4, id: "coppermine:uranium_fleck"}, Credit: 3000, Slot0: {count: 2, id: "coppermine:verdant_cartridge"}, Slot1: {count: 1, id: "coppermine:drive_cog_core"}, Completed: 6, Cycle: 3}}, count: 1, id: "coppermine:compact_reactor"}
+picked up True loose False near 2 -8
+restored 2, -60, -8 has the following block data: {Slot2: {count: 3, id: "coppermine:spent_verdant_cartridge"}, Slot3: {count: 4, id: "coppermine:uranium_fleck"}, Credit: 3000, Slot0: {count: 2, id: "coppermine:verdant_cartridge"}, Slot1: {count: 1, id: "coppermine:drive_cog_core"}, Completed: 6, x: 2, Enabled: 0b, y: -60, z: -8, id: "coppermine:compact_reactor", Cycle: 3}
+
+[handpair]
+seed 8, -60, -8 has the following block data: {Enabled: 0b, JacketLeft: [installer omitted], Cycle: 3, Slot2: {count: 3, id: "coppermine:spent_verdant_cartridge"}, Slot3: {count: 4, id: "coppermine:uranium_fleck"}, Credit: 3000, Slot0: {count: 2, id: "coppermine:verdant_cartridge"}, Slot1: {count: 1, id: "coppermine:drive_cog_core"}, Completed: 6, x: 8, y: -60, z: -8, id: "coppermine:compact_reactor"}
+Found no elements matching SelectedItem
+mined 8 -8 elapsed to check 413
+items
+picked up False loose False near 8 -8
+post {'coppermine:spent_verdant_cartridge': 65, 'coppermine:uranium_fleck': 64}
