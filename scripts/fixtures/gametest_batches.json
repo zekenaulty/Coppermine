@@ -16,6 +16,7 @@
   "conduit_pool:0": 3,
   "conduit_schedule:0": 8,
   "conduit_schedule_sparse:0": 8,
+  "conduit_stage:0": 11,
   "conduit_traffic_bent:0": 1,
   "conduit_traffic_budget:0": 1,
   "conduit_traffic_partial:0": 1,
