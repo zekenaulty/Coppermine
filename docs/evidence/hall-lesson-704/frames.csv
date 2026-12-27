@@ -1,0 +1,6 @@
+file,tick_before,tick_after,gui_w,gui_h,screen,sha256
+normal-find-advanced.png,6449,6465,640,360,ScreenWrapper,f7fe1f9fd315046c81e77a7bc11b351bb63904b3ab2fce0345f5d9e5d6413929
+normal-find-hall.png,5619,5689,640,360,ScreenWrapper,40ae6a3d4b1d2403e4f3af67f60998bd64b5e96de30bad17a34429c8d7a1121a
+normal-from-search.png,6662,6667,640,360,ScreenWrapper,a268cdaf4a6ae078f39148b01f524a5f48ea30e26e30c5f1b0c4f16b29599267
+normal-next-map.png,4324,4332,640,360,ScreenWrapper,ef9c71440fafa92b8b4c84435e0e298a6634ec93406be2886c38985897a8c33a
+normal-small.png,4745,4759,427,240,ScreenWrapper,9be8232b0584b290f55bb6f8c0e40f13d32dc160746d3b09244227a454443315
