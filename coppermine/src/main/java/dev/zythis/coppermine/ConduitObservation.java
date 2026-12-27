@@ -9,6 +9,7 @@ import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 
 /**
  * Short, server-thread-only readings of scheduled item pulls. The station owns authorization and
@@ -43,14 +44,31 @@ final class ConduitObservation {
 
     /** Begin on the next game tick. Decline excess work instead of evicting an active viewer. */
     static Window watch(ServerLevel level, Endpoint receiver, List<Endpoint> sources, int ticks) {
-        if (receiver == null || ticks < 1 || ticks > MAX_TICKS || sources.isEmpty() || sources.size() > MAX_SOURCES
+        return receiver == null ? null : open(level, receiver, sources, ticks, null);
+    }
+
+    /** A local arm counts deliveries to all receivers. Track one item type, never its components. */
+    static final class Product {
+        final Item item;
+        int delivered;
+        long last;
+
+        Product(Item item) { this.item = item; }
+    }
+
+    static Window arm(ServerLevel level, List<Endpoint> sources, int ticks, Product product) {
+        return open(level, null, sources, ticks, product);
+    }
+
+    private static Window open(ServerLevel level, Endpoint receiver, List<Endpoint> sources, int ticks, Product product) {
+        if (ticks < 1 || ticks > MAX_TICKS || sources.isEmpty() || sources.size() > MAX_SOURCES
                 || sources.stream().anyMatch(java.util.Objects::isNull)
                 || sources.stream().distinct().count() != sources.size()) return null;
         long now = level.getGameTime();
         var book = ACTIVE.computeIfAbsent(level, ignored -> new Book());
         book.expire(now);
         if (book.windows.size() >= MAX_WINDOWS) return null;
-        var window = new Window(level, receiver, sources, now, ticks);
+        var window = new Window(level, receiver, sources, now, ticks, product);
         book.windows.add(window);
         book.index(window);
         return window;
@@ -62,11 +80,11 @@ final class ConduitObservation {
         private final int length;
         private final List<Counter> counters;
 
-        private Window(ServerLevel level, Endpoint receiver, List<Endpoint> sources, long now, int ticks) {
+        private Window(ServerLevel level, Endpoint receiver, List<Endpoint> sources, long now, int ticks, Product product) {
             owner = new WeakReference<>(level);
             opened = now;
             length = ticks;
-            counters = sources.stream().map(source -> new Counter(source, receiver, now)).toList();
+            counters = sources.stream().map(source -> new Counter(source, receiver, now, product)).toList();
         }
 
         /** Only report whole ticks, even if the caller runs after some conduits and before others. */
@@ -112,13 +130,15 @@ final class ConduitObservation {
 
     private static final class Counter {
         final Endpoint source, receiver;
+        final Product product;
         final long opened;
         long last;
         Flow prior;
         int pulses, signalBlocked, deferred, unavailable, empty, excluded, noRoute, limit, offered,
                 attempted, accepted, elsewhere, fullPulses, receiverExcluded, refused;
 
-        Counter(Endpoint source, Endpoint receiver, long opened) {
+        Counter(Endpoint source, Endpoint receiver, long opened, Product product) {
+            this.product = product;
             this.source = source;
             this.receiver = receiver;
             this.opened = opened;
@@ -173,9 +193,13 @@ final class ConduitObservation {
             for (var c : counters) c.deferred++;
         }
 
-        void offer(ConduitRoutes.Receiver receiver, int room, int simulated, int moved) {
+        void offer(ConduitRoutes.Receiver receiver, int room, int simulated, int moved, Item item) {
             for (var c : counters) {
-                if (c.receiver.matches(receiver, c.source.channel())) {
+                if (moved > 0 && c.product != null && c.product.item == item) {
+                    c.product.delivered += moved;
+                    c.product.last = c.last;
+                }
+                if (c.receiver == null || c.receiver.matches(receiver, c.source.channel())) {
                     if (room == 0) c.receiverExcluded++;
                     else {
                         c.attempted += room;

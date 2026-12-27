@@ -251,11 +251,33 @@ final class ConduitSchedule {
         };
     }
 
+    private int shift(long time) {
+        return twenties != null && Math.floorMod(time, 20) == 0 ? 8
+                : tens != null && Math.floorMod(time, 10) == 0 ? 4 : 0;
+    }
+
+    private List<Channel> queue(int shift) {
+        return shift == 8 ? twenties : shift == 4 ? tens : channels;
+    }
+
+    /** First scheduled candidate after this tick. No signal read, inventory probe or grant of a turn. */
+    ConduitPort nextItem(long time) {
+        if (domain != ConduitDomain.ITEM) return null;
+        long next = time - Math.floorMod(time, 5);
+        for (int i = 0; i < 4; i++) {
+            next += 5;
+            for (var channel : queue(shift(next))) for (var rule : channel.rules) {
+                if (rule.port.control != ConduitPort.Control.NEVER
+                        && Math.floorMod(next, rule.port.itemInterval()) == 0) return rule.port;
+            }
+        }
+        return null;
+    }
+
     void pull(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
         int base = allowance(), remaining = base;
-        int shift = twenties != null && Math.floorMod(time, 20) == 0 ? 8
-                : tens != null && Math.floorMod(time, 10) == 0 ? 4 : 0;
-        var queue = shift == 8 ? twenties : shift == 4 ? tens : channels;
+        int shift = shift(time);
+        var queue = queue(shift);
         int opportunity = shift / 4;
         int waiting = 0, peak = 0;
         boolean missedAfterDelivery = false, fallback = false, spentStages = false;

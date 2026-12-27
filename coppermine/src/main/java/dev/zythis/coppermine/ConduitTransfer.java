@@ -84,7 +84,7 @@ final class ConduitTransfer {
                     }
                 }
                 if (accepted <= 0) {
-                    if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
+                    if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0, null);
                     continue;
                 }
                 space = null;
@@ -93,7 +93,7 @@ final class ConduitTransfer {
                 var sink = batch > 64 ? l.getBlockEntity(t.pos()) : null;
                 if (routes != null) routes.beforeWrite();
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
-                if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
+                if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved, sample);
                 if (moved < 0) break;
                 if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;

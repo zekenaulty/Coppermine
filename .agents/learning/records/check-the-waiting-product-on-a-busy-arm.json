@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "check-the-waiting-product-on-a-busy-arm",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Count individual products before interpreting a full extraction arm",
+  "trigger": "Conduit capacity, Products drawer diagnosis, buying extraction stages or comparing Hall and compact throughput.",
+  "guidance": "Keep slot order fixed and count each product at its receiver. Seed drawer 18 with 256 conduits and 19 with eight tracks. On a single Products arm, compare the shared rule with a second track-only color, then reverse slot order. Record opening and closing drawer counts, matching deliveries and the last successful tick. A full arm alone can hide zero deliveries of the later product. Check the free rule change first. Keep warmup, closure and observation lengths in the comparison. Equal configured limits do not guarantee equal accepted totals.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8113990777",
+      "revision": "4a7aa13b",
+      "note": "Conductor separated the two lead-ins and counted the empty order and the receiving drawer. The shorter pair differed by 448 accepted items."
+    },
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8114072024",
+      "note": "Placed Products source with supplied drawer stock, two test receivers and four scheduled pulls. Both a second color and reversed slots moved all eight tracks."
+    },
+    {
+      "kind": "source_review",
+      "reference": "coppermine/src/testmod/java/dev/zythis/coppermine/ConduitScheduleGameTests.java"
+    }
+  ],
+  "recheck": "Repeat with the current drawer enumeration, extraction limits, rule priorities and receiver filters when any of them change. Waiting stock alone does not prove eligibility or demand.",
+  "tags": [
+    "conduit",
+    "products",
+    "observation",
+    "capacity",
+    "gametest",
+    "refinery"
+  ],
+  "recorded_on": "2026-12-27"
+}

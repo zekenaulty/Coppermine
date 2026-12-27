@@ -13,12 +13,15 @@ final class ConduitStageSession {
     private long selectedRevision;
     private Preview pending;
     private UUID token;
+    private ConduitStageOrder order;
 
     ConduitStageSession(ConduitMenu menu) {
         this.menu = menu;
     }
 
     void clear() {
+        if (order != null) order.close();
+        order = null;
         selected = null;
         pending = null;
         token = null;
@@ -60,6 +63,21 @@ final class ConduitStageSession {
         selected = key;
         selectedRevision = before;
         return new Selection(reading, mask);
+    }
+
+    boolean sample(ServerPlayer actor) {
+        if (order != null) order.close();
+        order = null;
+        var key = selected;
+        if (key == null || !matches(actor, key) || menu.conduit.portRevision() != selectedRevision) return false;
+        order = ConduitStageOrder.open(actor.serverLevel(), menu.conduit, key, 20);
+        return order != null;
+    }
+
+    ConduitStageOrder.Report report(ServerPlayer actor) {
+        if (order == null || selected == null || !matches(actor, selected)
+                || menu.conduit.portRevision() != selectedRevision) return null;
+        return order.read(actor.serverLevel());
     }
 
     Quote preview(ServerPlayer actor, int face, int tab, int channel, Action action) {

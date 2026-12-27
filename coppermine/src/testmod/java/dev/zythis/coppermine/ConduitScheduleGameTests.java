@@ -355,6 +355,94 @@ public final class ConduitScheduleGameTests {
         });
     }
 
+    private static final String ORDER = "conduit_stage_order";
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void oneBusyProductsArmCanHideWaitingTracks(GameTestHelper h) {
+        productOrder(h, line(h, ITEM, 1), false, false);
+    }
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void freeColorSplitDeliversTracksAtTheSameTotal(GameTestHelper h) {
+        productOrder(h, line(h, ITEM, 2), true, false);
+    }
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void reversingTheDrawerOrderChangesTheFirstDelivery(GameTestHelper h) {
+        productOrder(h, line(h, ITEM, 1), false, true);
+    }
+
+    private static void productOrder(GameTestHelper h, Line line, boolean split, boolean reverse) {
+        var level = h.getLevel();
+        var pos = line.node.getBlockPos();
+        if (Math.floorMod(level.getGameTime() + pos.asLong(), 5) != 1) {
+            h.runAfterDelay(1, () -> productOrder(h, line, split, reverse));
+            return;
+        }
+        var pipe = SolarThermalContent.CONDUIT.get().asItem();
+        var track = AdvancedWorksGameTests.item("create:track");
+        level.setBlockAndUpdate(pos.west(), AdvancedWorksContent.REFINERY.get().defaultBlockState());
+        var refinery = (AdvancedRefineryEntity) level.getBlockEntity(pos.west());
+        refinery.cobbleEnabled = refinery.deepslateEnabled = refinery.refiningEnabled = false;
+        var table = refinery.table();
+        TableExtractionTransportGameTests.configure(h, table, Direction.EAST, ProjectTableEntity.PortMode.PRODUCTS);
+        int pipes = reverse ? 19 : 18, tracks = reverse ? 18 : 19;
+        for (int i = 0; i < 4; i++)
+            h.assertTrue(table.depositDrawer(pipes, new ItemStack(pipe, 64), false).isEmpty(), "supply rejected");
+        h.assertTrue(table.depositDrawer(tracks, new ItemStack(track, 8), false).isEmpty()
+                && table.drawerCount(pipes) == 256 && table.drawerCount(tracks) == 8, "wrong drawer order");
+        if (split) line.rule(ITEM, 1).extractFilter.items[0] = new ItemStack(track);
+        line.configure();
+        var key = new ConduitHardware.Key(IN, ITEM, 0);
+        var watch = ConduitStageOrder.open(level, line.node, key, 20);
+        h.assertTrue(watch != null && watch.read(level) == null, "early sample claimed a result");
+        h.runAfterDelay(21, () -> {
+            try (watch) {
+                var r = watch.read(level);
+                int sent = split || reverse ? 8 : 0;
+                h.assertTrue(r != null && r.ticks() == 20 && r.armDelivered() == 256 && r.full() == 4,
+                        "missing busy arm " + r);
+                h.assertTrue(received(line, pipe) == 256 - sent && received(line, track) == sent
+                        && table.drawerCount(pipes) == sent && table.drawerCount(tracks) == 8 - sent,
+                        "wrong product or drawer balance " + r);
+                h.assertTrue(r.item() == (reverse ? pipe : track) && r.initial() == (reverse ? 256 : 8)
+                        && r.stocked() == (reverse ? sent : 8 - sent) && r.delivered() == (reverse ? 248 : sent)
+                        && (r.lastTick() > 0) == (sent > 0) && r.lastTick() <= 20
+                        && r.trySplit() == (sent == 0) && r.nextColor() >= 0 && r.nextTarget() == Direction.EAST,
+                        "wrong waiting product, last receipt or suggested split " + r);
+                h.assertTrue(line.node.hardware().installed().isEmpty(), "charged hardware for a free split");
+                h.succeed();
+            }
+        });
+    }
+
+    @GameTest(template = "test_room", batch = ORDER)
+    public static void samplingIsSilentAndRejectsReplacement(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        line.configure();
+        // Let the newly placed arms finish connecting before starting a revision-bound window.
+        h.runAfterDelay(3, () -> sampleStableSource(h, line));
+    }
+
+    private static void sampleStableSource(GameTestHelper h, Line line) {
+        var key = new ConduitHardware.Key(IN, ITEM, 0);
+        var level = h.getLevel();
+        int probes = line.source.itemProbes;
+        long revision = line.node.portRevision();
+        var watch = ConduitStageOrder.open(level, line.node, key, 5);
+        h.assertTrue(watch != null && line.source.itemProbes == probes, "inspection polled the source");
+        h.runAfterDelay(7, () -> {
+            try (watch) {
+                var r = watch.read(level);
+                h.assertTrue(r != null && r.item() == null && r.lastTick() == -1 && r.armDelivered() == 0
+                        && !r.trySplit(), "unexpected sample " + r + ", revision " + revision + " to " + line.node.portRevision());
+                level.setBlockAndUpdate(line.node.getBlockPos().west(), net.minecraft.world.level.block.Blocks.BARREL.defaultBlockState());
+                h.assertTrue(watch.read(level) == null, "sample followed a new source");
+                h.succeed();
+            }
+        });
+    }
+
     @GameTest(template = "test_room", batch = SHARED, timeoutTicks = 190)
     public static void sixteenColorsShareOnePhysicalPullWithIndependentReceiverTurns(GameTestHelper h) {
         var line = line(h, ITEM, 16);
