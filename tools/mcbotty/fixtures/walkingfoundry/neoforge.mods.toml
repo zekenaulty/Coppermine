@@ -1,0 +1,15 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="walkingpilot"
+version="1"
+displayName="Walking Foundry disposable server trial"
+
+[[dependencies.walkingpilot]]
+modId="ftbchunks"
+type="required"
+versionRange="[2101.1.24,2102)"
+ordering="AFTER"
+side="SERVER"
