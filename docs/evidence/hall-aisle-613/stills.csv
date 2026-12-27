@@ -1,0 +1,8 @@
+file,client_before,client_after,total_bills,rpm,stress_su,capacity_su,repeat,bills_left,paid,travel,drawer,received,read_skew_pieces
+ready-hud.png,25710,25718,16,256,18944,32768,0,16,0,0,0,0,0
+held-live.png,26440,26445,16,256,18944,32768,1,6,32,4800,225,63,0
+held-dark.png,26506,26511,16,0,0,0,1,6,32,4800,225,63,0
+held-return.png,26631,26635,16,256,18944,32768,1,6,32,4800,225,63,0
+cut-mid.png,26714,26724,16,0,0,0,1,5,32,2304,256,64,0
+held-again.png,26872,26876,16,256,18944,32768,1,5,32,4800,256,64,0
+starved-live.png,27140,27145,16,256,18944,32768,1,0,0,0,0,512,0
