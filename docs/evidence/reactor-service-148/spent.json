@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "stalled",
+    "tick": 14563,
+    "credit": 3000,
+    "fresh": 1,
+    "spent": 64,
+    "completed": 0,
+    "heat": "none",
+    "enabled": true
+  },
+  {
+    "stage": "moved",
+    "tick": 14563,
+    "credit": 3000,
+    "fresh": 1,
+    "spent": 0,
+    "completed": 0,
+    "heat": "none",
+    "enabled": true
+  },
+  {
+    "stage": "resumed",
+    "tick": 14573,
+    "credit": 11989500,
+    "fresh": 0,
+    "spent": 1,
+    "completed": 1,
+    "heat": "kindled",
+    "enabled": true
+  },
+  {
+    "stage": "off",
+    "tick": 14583,
+    "credit": 11989500,
+    "fresh": 0,
+    "spent": 1,
+    "completed": 1,
+    "heat": "none",
+    "enabled": false
+  }
+]
