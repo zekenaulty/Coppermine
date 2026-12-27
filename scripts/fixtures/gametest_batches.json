@@ -85,6 +85,8 @@
   "solar_hearth_night:0": 1,
   "solar_reserve_night:0": 1,
   "solar_tier_day:0": 3,
+  "steam_reserve:0": 4,
+  "steam_reserve_hall:0": 6,
   "village_plants:0": 4,
   "wand_claims:0": 1,
   "wilds_reserve_clearing:0": 1,
