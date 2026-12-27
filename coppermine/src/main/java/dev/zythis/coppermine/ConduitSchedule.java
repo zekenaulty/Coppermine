@@ -61,8 +61,10 @@ final class ConduitSchedule {
             port.channelRank = channelRank;
             port.ruleRank = ruleRank;
             port.cursor = cursor;
+            port.recentService = null;
             for (int i = 0; i < copies.size(); i++) {
                 var copy = copies.get(i);
+                copy.recentService = null;
                 copy.channelRank = channelRank;
                 copy.ruleRank = ruleRank;
                 copy.cursor = cursor;
@@ -75,10 +77,12 @@ final class ConduitSchedule {
         final List<Rule> rules = new ArrayList<>();
         int rank;
         int cursor;
+        int[] service;
 
         Channel(int id) { this.id = id; }
 
         void add(ConduitPort p) {
+            if (p.recentService != null) service = p.recentService;
             if (rules.isEmpty()) {
                 cursor = p.cursor;
                 rank = p.channelRank;
@@ -97,6 +101,7 @@ final class ConduitSchedule {
         void restore(Channel previous) {
             cursor = previous.cursor;
             rank = previous.rank;
+            service = previous.service;
             for (var rule : rules) {
                 int place = 0;
                 for (int i = 0; i < previous.rules.size(); i++) {
@@ -135,6 +140,8 @@ final class ConduitSchedule {
 
         void remember() {
             for (int j = 0; j < rules.size(); j++) rules.get(j).remember(rank, j, cursor);
+            // Persist one copy per channel, even on a face with many aliases.
+            rules.getFirst().port.recentService = service;
         }
     }
 
@@ -160,6 +167,17 @@ final class ConduitSchedule {
         for (var channel : schedule.channels) {
             var old = previous == null ? null : previous.find(channel.id);
             if (old != null) channel.restore(old);
+            else if (previous != null) {
+                // Recoloring a live rule cannot lend its previous color's service history to a new one.
+                channel.rank = channel.cursor = 0;
+                channel.service = null;
+                for (var rule : channel.rules) rule.port.ruleRank = 0;
+            }
+            if (schedule.channels.size() > 1) {
+                if (channel.service == null) channel.service = new int[3];
+                for (int i = 0; i < channel.service.length; i++)
+                    channel.service[i] = Math.clamp(channel.service[i], 0, schedule.allowance());
+            } else channel.service = null;
             channel.rules.sort(Comparator.comparingInt(r -> r.port.ruleRank));
             channel.remember();
             if (primary.domain == ConduitDomain.ITEM) {
@@ -185,36 +203,65 @@ final class ConduitSchedule {
         return copy;
     }
 
-    void pull(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
-        int remaining = switch (domain) {
+    private int allowance() {
+        return switch (domain) {
             case ITEM -> 64;
             case FLUID -> ConduitPort.FLUID_RATES[ConduitPort.FLUID_RATES.length - 1] * ConduitPort.FLUID_INTERVAL;
             case ENERGY -> ConduitPort.ENERGY_RATES[ConduitPort.ENERGY_RATES.length - 1] * FeNetwork.STEP;
             default -> throw new IllegalStateException("Unsupported extraction domain");
         };
+    }
+
+    void pull(ServerLevel level, CopperlineConduitEntity node, Direction side, long time) {
+        int base = allowance(), remaining = base;
         int shift = twenties != null && Math.floorMod(time, 20) == 0 ? 8
                 : tens != null && Math.floorMod(time, 10) == 0 ? 4 : 0;
         var queue = shift == 8 ? twenties : shift == 4 ? tens : channels;
-        boolean delivered = false;
+        int opportunity = shift / 4;
+        int waiting = 0, peak = 0;
+        boolean missedAfterDelivery = false;
         // Each original entry runs once. Move every successful color behind those still waiting,
         // including colors that took a partial turn after a smaller offer.
-        for (int n = queue.size(), index = 0; n > 0; n--) {
-            var channel = queue.get(index);
+        for (int n = queue.size(); n > 0; n--) {
+            var channel = queue.get(waiting);
             int moved = channel.move(level, node, side, time, remaining);
             if (moved == 0) {
-                index++;
+                if (remaining < base) missedAfterDelivery = true;
+                waiting++;
                 continue;
             }
             remaining -= moved;
-            delivered = true;
-            if (index < queue.size() - 1) queue.add(queue.remove(index));
+            if (channel.service != null) {
+                channel.service[opportunity] += moved;
+                peak = Math.max(peak, channel.service[opportunity]);
+            }
+            if (waiting < queue.size() - 1) queue.add(queue.remove(waiting));
         }
-        if (!delivered) return;
+        if (waiting == queue.size()) return;
+        // If all contenders took something, rotate first choice of a scarce material too.
+        if (!missedAfterDelivery && queue.size() - waiting > 1) queue.add(queue.remove(waiting));
+        if (queue.size() > 1) balance(queue, opportunity, Math.max(0, peak - base));
         for (int i = 0; i < queue.size(); i++) {
             var channel = queue.get(i);
             channel.rank = (channel.rank & ~(15 << shift)) | i << shift;
             channel.remember();
         }
         if (domain == ConduitDomain.ENERGY) node.setChanged();
+    }
+
+    /** Prefer the color with the smallest recent delivery total. Bound the gap to one batch and preserve order on ties.
+     *  This affects ordering only. An idle color never banks units to spend on a later pull. */
+    private static void balance(List<Channel> queue, int opportunity, int trim) {
+        for (int i = 0; i < queue.size(); i++) {
+            var c = queue.get(i);
+            int served = Math.max(0, c.service[opportunity] - trim);
+            c.service[opportunity] = served;
+            int j = i;
+            while (j > 0 && queue.get(j - 1).service[opportunity] > served) {
+                queue.set(j, queue.get(j - 1));
+                j--;
+            }
+            queue.set(j, c);
+        }
     }
 }

@@ -328,19 +328,30 @@ public final class ConduitScheduleGameTests {
     @GameTest(template = "test_room", batch = SPARSE)
     public static void smallBatchesMustNotFavorTheSameLargeNeighbor(GameTestHelper h) {
         var line = line(h, ITEM, 16);
-        for (int i = 0; i < 16; i++) line.rule(ITEM, i).speed = i < 14 ? 0 : 5;
+        for (int i = 0; i < 16; i++) {
+            var rule = line.rule(ITEM, i);
+            rule.speed = i < 14 ? 0 : 5;
+            rule.extractFilter.items[0] = new ItemStack(i < 14 ? Items.COAL : Items.IRON_INGOT);
+        }
+        line.end.rule(ITEM, OUT, Direction.NORTH, 14).insert = false;
+        line.node.rule(ITEM, OUT, Direction.NORTH, 15).insert = false;
         line.configure();
         int a = 0, b = 0;
         for (int i = 0; i < 32; i++) {
             supply(line, 1, 64);
+            line.source.items.setStackInSlot(1, new ItemStack(Items.COAL, 14));
             int beforeA = line.rule(ITEM, 14).cursor;
             int beforeB = line.rule(ITEM, 15).cursor;
             line.pulse(h, ITEM, i * 20);
             if (line.rule(ITEM, 14).cursor > beforeA) a++;
             if (line.rule(ITEM, 15).cursor > beforeB) b++;
-            h.assertTrue(total(line.source, Items.IRON_INGOT) == 0, "unused base despite a full-size offer");
+            h.assertTrue(total(line.source, Items.IRON_INGOT) + total(line.source, Items.COAL) == 14,
+                    "unused base despite a full-size offer");
+            if (i == 8) line.reload(h);
         }
         h.assertTrue(Math.abs(a - b) <= 1 && a + b == 32, "unequal large turns " + a + "/" + b);
+        int near = total(line.near, Items.IRON_INGOT), far = total(line.far, Items.IRON_INGOT);
+        h.assertTrue(Math.abs(near - far) <= 64, "equal turns hid unequal service " + near + "/" + far);
         h.succeed();
     }
 
@@ -391,6 +402,14 @@ public final class ConduitScheduleGameTests {
         line.pulse(h, ITEM, 15);
         h.assertTrue(total(line.near, Items.IRON_INGOT) == 128 && total(line.far, Items.IRON_INGOT) == 128,
                 "settings paste replaced the local turn");
+        enable(line.rule(ITEM, 0));
+        enable(line.rule(ITEM, 2));
+        line.configure();
+        line.rule(ITEM, 0).extractChannel = 3;
+        line.configure();
+        line.reload(h);
+        h.assertTrue(line.rule(ITEM, 0).cursor == 0 && line.rule(ITEM, 1).cursor == 4,
+                "recolor moved the surviving channel's turn to a new one");
         h.succeed();
     }
 

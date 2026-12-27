@@ -26,8 +26,9 @@ final class ConduitTransfer {
     }
 
     // Receiver order is fixed for a pull. Advancing per slot or tank can skip the same receiver forever.
-    private static void delivered(ServerLevel level, CopperlineConduitEntity be, Direction side, ConduitPort port, int interval) {
-        port.cursor++;
+    private static void delivered(ServerLevel level, CopperlineConduitEntity be, Direction side, ConduitPort port,
+                                  int interval, int advance) {
+        if (port.roundRobin) port.cursor += advance;
         be.setChanged();
         be.extracted(level, side, interval);
     }
@@ -48,6 +49,7 @@ final class ConduitTransfer {
         }
         // Poll once, and share one receiver order across all eligible offers in this pull.
         List<ConduitItemRouting.Target> ordered = null;
+        int advance = 1;
         int budget = batch;
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
             var offered = source.extractItem(slot, budget, true);
@@ -62,7 +64,11 @@ final class ConduitTransfer {
                 if (targets.isEmpty()) break;
                 ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
             }
+            // If a filtered receiver declines, resume after the first actual recipient in its tier.
+            int rank = 0, prior = 0;
             for (var t : ordered) {
+                rank = t.priority() == prior ? rank + 1 : 1;
+                prior = t.priority();
                 int room = t.room(offered);
                 int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
                 if (accepted <= 0) {
@@ -73,13 +79,14 @@ final class ConduitTransfer {
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
                 if (moved < 0) break;
+                if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
                 break;
             }
         }
         if (pulse != null) pulse.finish(batch, batch - budget, true, ordered != null);
-        if (budget < batch) delivered(l, be, side, port, port.itemInterval());
+        if (budget < batch) delivered(l, be, side, port, port.itemInterval(), advance);
         return batch - budget;
     }
 
@@ -121,6 +128,7 @@ final class ConduitTransfer {
         if (source == null) return 0;
         // A nonempty tank may refuse extraction. Wait for a simulated drain before walking.
         List<FluidTarget> ordered = null;
+        int advance = 1;
         int budget = batch;
         // Emptying a pooled entry shifts later types down, even if a new fill slot hides the change.
         // Keep each original type once. All reserve checks and typed drains still use the live port.
@@ -141,7 +149,10 @@ final class ConduitTransfer {
                 if (targets.isEmpty()) return 0;
                 ordered = ConduitRoutes.order(targets, FluidTarget::priority, port.cursor, port.roundRobin);
             }
+            int rank = 0, prior = 0;
             for (var t : ordered) {
+                rank = t.priority() == prior ? rank + 1 : 1;
+                prior = t.priority();
                 int room = t.filter().room(t.handler(), offered);
                 if (room <= 0) continue;
                 int fits = t.handler().fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
@@ -150,6 +161,7 @@ final class ConduitTransfer {
                 if (drained.isEmpty()) break;
                 int filled = t.handler().fill(drained, IFluidHandler.FluidAction.EXECUTE);
                 if (filled < drained.getAmount()) source.fill(drained.copyWithAmount(drained.getAmount() - filled), IFluidHandler.FluidAction.EXECUTE);
+                if (filled > 0 && budget == batch) advance = rank;
                 budget -= filled;
                 if (filled > 0) {
                     var path = t.route().blocks();
@@ -164,7 +176,7 @@ final class ConduitTransfer {
                 break;
             }
         }
-        if (budget < batch) delivered(l, be, side, port, ConduitPort.FLUID_INTERVAL);
+        if (budget < batch) delivered(l, be, side, port, ConduitPort.FLUID_INTERVAL, advance);
         return batch - budget;
     }
 
