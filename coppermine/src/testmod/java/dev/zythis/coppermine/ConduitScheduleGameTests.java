@@ -52,11 +52,15 @@ public final class ConduitScheduleGameTests {
     }
 
     private static Line line(GameTestHelper h, ConduitDomain domain, int colors) {
+        return line(h, domain, colors, 32);
+    }
+
+    private static Line line(GameTestHelper h, ConduitDomain domain, int colors, int slots) {
         var level = h.getLevel();
         var pos = h.absolutePos(new BlockPos(2, 2, 3));
-        var source = ConduitTestEndpoint.place(level, pos.west(), 64, 2);
-        var near = ConduitTestEndpoint.place(level, pos.south(), 32, 2);
-        var far = ConduitTestEndpoint.place(level, pos.east().south(), 32, 2);
+        var source = ConduitTestEndpoint.place(level, pos.west(), Math.max(64, slots), 2);
+        var near = ConduitTestEndpoint.place(level, pos.south(), slots, 2);
+        var far = ConduitTestEndpoint.place(level, pos.east().south(), slots, 2);
         level.setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
         level.setBlockAndUpdate(pos.east(), SolarThermalContent.CONDUIT.get().defaultBlockState());
         var node = (CopperlineConduitEntity) level.getBlockEntity(pos);
@@ -81,6 +85,274 @@ public final class ConduitScheduleGameTests {
 
     private static void supply(Line line, int stacks, int count) {
         for (int i = 0; i < stacks; i++) line.source.items.setStackInSlot(i, new ItemStack(Items.IRON_INGOT, count));
+    }
+
+    private static final String RATE = "conduit_stage_rate";
+
+    private static void fit(Line line, int color, int count) {
+        var key = new ConduitHardware.Key(IN, ITEM, color);
+        line.node.hardwareChanged(line.node.hardware().with(key, count));
+    }
+
+    private static int received(Line line, Item item) {
+        return total(line.near, item) + total(line.far, item);
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void equalStagesCannotStarveSlowerSiblings(GameTestHelper h) {
+        var line = line(h, ITEM, 2);
+        for (int i = 0; i < 2; i++) {
+            line.rule(ITEM, i).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+            var slow = line.rule(ITEM, i + 2);
+            enable(slow);
+            slow.speed = 6;
+            slow.extractChannel = i;
+            slow.extractFilter.items[0] = new ItemStack(i == 0 ? Items.GOLD_INGOT : Items.COAL);
+            fit(line, i, 1);
+        }
+        line.configure();
+        for (int t = 0; t < 16; t++) {
+            supply(line, 3, 64);
+            line.source.items.setStackInSlot(3, new ItemStack(Items.GOLD_INGOT, 64));
+            line.source.items.setStackInSlot(4, new ItemStack(Items.COAL, 64));
+            line.pulse(h, ITEM, 5 * t);
+            if (t == 6) line.reload(h);
+        }
+        int gold = received(line, Items.GOLD_INGOT), coal = received(line, Items.COAL);
+        int iron = received(line, Items.IRON_INGOT);
+        h.assertTrue(gold == 192 && coal == 256 && iron == 2176, "gold/coal/iron " + gold + "/" + coal + "/" + iron);
+        h.succeed();
+    }
+
+    private static ProjectTableEntity table(GameTestHelper h, Line line) {
+        var pos = line.node.getBlockPos().west();
+        h.getLevel().setBlockAndUpdate(pos, ProjectTableContent.BLOCK.get().defaultBlockState());
+        var table = (ProjectTableEntity) h.getLevel().getBlockEntity(pos);
+        line.configure();
+        fit(line, 0, 4);
+        return table;
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void deepDrawerCanSupplyFiveStacksInOneReceiverTurn(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        var table = table(h, line);
+        h.assertTrue(table.feedMatrices(new ItemStack(ProjectTableContent.MATRICES.get(0).get())) == 1, "matrix rejected");
+        for (int i = 0; i < 6; i++)
+            h.assertTrue(table.depositDrawer(9, new ItemStack(Items.IRON_INGOT, 64), false).isEmpty(), "deposit rejected");
+        h.assertTrue(table.drawerCount(9) == 384, "expected a single deep slot");
+        line.pulse(h, ITEM, 0);
+        h.assertTrue(table.drawerCount(9) == 64 && total(line.near, Items.IRON_INGOT) == 320
+                && total(line.far, Items.IRON_INGOT) == 0 && line.rule(ITEM, 0).cursor == 1, "lost stack or receiver turn");
+        line.reload(h);
+        line.pulse(h, ITEM, 5);
+        h.assertTrue(table.drawerCount(9) == 0 && total(line.far, Items.IRON_INGOT) == 64
+                && received(line, Items.IRON_INGOT) == 384, "reload lost final stack");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void smallPinnedOutputStillPaysForOneCraftPerPulse(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        var table = table(h, line);
+        for (int i = 0; i < 3; i++) table.setItem(i, new ItemStack(i == 1 ? Items.COPPER_INGOT : Items.REDSTONE, 3));
+        table.setPinned(true);
+        TableExtractionTransportGameTests.configure(h, table, Direction.EAST, ProjectTableEntity.PortMode.CRAFTED_OUTPUT);
+        var wire = LightingContent.WIRE_ITEM.get();
+        var offer = ProjectAutoCraft.peek(table);
+        h.assertTrue(offer.is(wire) && offer.getCount() == 8, "wrong wire recipe " + offer);
+        for (int t = 0; t < 2; t++) {
+            line.pulse(h, ITEM, 5 * t);
+            for (int i = 0; i < 3; i++) h.assertTrue(table.getItem(i).getCount() == 2 - t, "wrong ingredient debit");
+            h.assertTrue(table.bufferedCraft().isEmpty() && total(line.near, wire) == 8 && total(line.far, wire) == 8 * t,
+                    "small offer spent twice or lost its turn");
+        }
+        h.succeed();
+    }
+
+    private static void saturated(GameTestHelper h, boolean all) {
+        var line = line(h, ITEM, 16, 80);
+        var materials = new Item[] { Items.IRON_INGOT, Items.GOLD_INGOT, Items.COPPER_INGOT, Items.REDSTONE,
+                Items.COAL, Items.LAPIS_LAZULI, Items.QUARTZ, Items.DIAMOND, Items.STONE, Items.DIRT,
+                Items.GRAVEL, Items.SAND, Items.CLAY, Items.BRICK, Items.BOOK, Items.BONE };
+        for (int i = 0; i < 16; i++) {
+            line.rule(ITEM, i).extractFilter.items[0] = new ItemStack(materials[i]);
+            if (i == 0 || all) fit(line, i, 4);
+        }
+        line.configure();
+        int[] deliveries = new int[16];
+        for (int t = 0; t < 16; t++) {
+            for (int s = 0; s < 80; s++)
+                line.source.items.setStackInSlot(s, new ItemStack(materials[s / 5], 64));
+            line.pulse(h, ITEM, t * 5);
+            int moved = 0;
+            for (int i = 0; i < 16; i++) {
+                int count = received(line, materials[i]);
+                h.assertTrue(count + total(line.source, materials[i]) == 320, "stock changed on " + i);
+                deliveries[i] += count;
+                moved += count;
+            }
+            h.assertTrue(moved == (all ? 4160 : 320), "wrong contact debit " + moved);
+            for (int s = 0; s < 80; s++) {
+                line.near.items.setStackInSlot(s, ItemStack.EMPTY);
+                line.far.items.setStackInSlot(s, ItemStack.EMPTY);
+            }
+            if (t == 6) line.reload(h);
+        }
+        for (int i = 0; i < 16; i++) {
+            int expected = i == 0 || all ? 4160 : 64;
+            h.assertTrue(deliveries[i] == expected, "color " + i + " delivered " + deliveries[i]);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void sixteenFullyFittedColorsShareOneBase(GameTestHelper h) {
+        saturated(h, true);
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void aFittedColorCannotRentOutStagesOrStealTheBase(GameTestHelper h) {
+        saturated(h, false);
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void intermittentStockStillReachesEveryColor(GameTestHelper h) {
+        var line = line(h, ITEM, 16);
+        line.configure();
+        fit(line, 0, 4);
+        for (int t = 0; t < 128; t++) {
+            if (t % 2 == 0) supply(line, 1, 1);
+            line.pulse(h, ITEM, t * 5);
+            if (t == 50) line.reload(h);
+        }
+        for (int i = 0; i < 16; i++)
+            h.assertTrue(line.rule(ITEM, i).cursor == 4, "unequal opportunities on " + i);
+        h.assertTrue(total(line.near, Items.IRON_INGOT) == 32 && total(line.far, Items.IRON_INGOT) == 32,
+                "scarce stock or receiver turn lost");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void paidTurnsFollowExactArmColorSettingAndLiveRecovery(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        var copy = line.rule(ITEM, 1);
+        enable(copy);
+        copy.extractChannel = 0;
+        line.configure();
+        line.node.hardwareChanged(ConduitHardware.EMPTY.with(new ConduitHardware.Key(OUT, ITEM, 0), 4)
+                .with(new ConduitHardware.Key(IN, FLUID, 0), 4));
+        fit(line, 1, 4);
+        supply(line, 60, 64);
+        int expected = 0;
+        for (int count : new int[]{0, 1, 2, 3, 4, 0}) {
+            fit(line, 0, count);
+            line.pulse(h, ITEM, 0);
+            expected += (1 + count) * 64;
+            h.assertTrue(received(line, Items.IRON_INGOT) == expected, "wrong channel or alias at stage " + count);
+        }
+        fit(line, 0, 4);
+        for (int speed = 0; speed < ConduitPort.ITEM_RATES.length - 1; speed++) {
+            line.rule(ITEM, 0).speed = copy.speed = speed;
+            line.configure();
+            for (int t = 0; t < 20; t += 5) line.pulse(h, ITEM, t);
+            expected += ConduitPort.ITEM_RATES[speed];
+            h.assertTrue(received(line, Items.IRON_INGOT) == expected, "raised lower setting " + speed);
+        }
+        h.assertTrue(total(line.source, Items.IRON_INGOT) == 3840 - expected, "unaccounted stock");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void stagesRespectReserveHeadroomAndLateRefusal(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        line.end.port(ITEM, OUT).insert = false;
+        var reserve = line.rule(ITEM, 0).extractFilter;
+        reserve.limit = true;
+        reserve.items[0] = new ItemStack(Items.IRON_INGOT, 40);
+        var limit = line.node.port(ITEM, OUT).insertFilter;
+        limit.limit = true;
+        limit.items[0] = new ItemStack(Items.IRON_INGOT, 44);
+        supply(line, 10, 32);
+        fit(line, 0, 4);
+        line.configure();
+        line.near.rejectCommit = true;
+        line.pulse(h, ITEM, 0);
+        h.assertTrue(received(line, Items.IRON_INGOT) == 0 && total(line.source, Items.IRON_INGOT) == 320,
+                "refused transfer lost stock");
+        line.near.rejectCommit = false;
+        line.pulse(h, ITEM, 5);
+        line.pulse(h, ITEM, 10);
+        h.assertTrue(received(line, Items.IRON_INGOT) == 44 && total(line.source, Items.IRON_INGOT) == 276,
+                "ignored remaining room");
+        limit.limit = false;
+        line.configure();
+        line.pulse(h, ITEM, 15);
+        h.assertTrue(received(line, Items.IRON_INGOT) == 280 && total(line.source, Items.IRON_INGOT) == 40,
+                "lost reserve or fragmented stock");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void paidIronAndLargerFallbackCannotMonopolizeDifferentMaterials(GameTestHelper h) {
+        var line = line(h, ITEM, 2);
+        line.end.port(ITEM, OUT).insert = false;
+        line.node.rule(ITEM, OUT, Direction.NORTH, 1).insert = false;
+        for (int i = 0; i < 2; i++) line.rule(ITEM, i).extractFilter.items[0] = new ItemStack(Items.IRON_INGOT);
+        var fallback = line.rule(ITEM, 2);
+        enable(fallback);
+        fallback.extractChannel = 1;
+        fallback.extractFilter.items[0] = new ItemStack(Items.GOLD_INGOT);
+        fit(line, 0, 1);
+        line.configure();
+        for (int t = 0; t < 16; t++) {
+            supply(line, 1, 32);
+            line.source.items.setStackInSlot(1, new ItemStack(Items.GOLD_INGOT, 64));
+            line.pulse(h, ITEM, 5 * t);
+            if (t == 8) line.reload(h);
+        }
+        int iron = total(line.far, Items.IRON_INGOT);
+        h.assertTrue(iron >= 128 && iron <= 384 && received(line, Items.IRON_INGOT) == 512
+                && total(line.far, Items.GOLD_INGOT) > 0, "fallback starved iron " + iron);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void recoveryDuringInsertionStopsTheExtraBatch(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        supply(line, 6, 64);
+        line.configure();
+        fit(line, 0, 4);
+        line.near.beforeInsert = () -> fit(line, 0, 0);
+        line.pulse(h, ITEM, 0);
+        h.assertTrue(total(line.near, Items.IRON_INGOT) == 64 && total(line.source, Items.IRON_INGOT) == 320,
+                "spent a removed stage");
+        line.pulse(h, ITEM, 5);
+        h.assertTrue(total(line.far, Items.IRON_INGOT) == 64 && total(line.source, Items.IRON_INGOT) == 256,
+                "recovery changed the next turn");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = RATE)
+    public static void activeReadoutCountsFourPulsesNotTwentyNewPulls(GameTestHelper h) {
+        var line = line(h, ITEM, 1);
+        supply(line, 30, 64);
+        fit(line, 0, 4);
+        line.configure();
+        var pos = line.node.getBlockPos();
+        var source = new ConduitObservation.Endpoint(pos, IN, Direction.EAST, 0, 0);
+        var sink = new ConduitObservation.Endpoint(pos, OUT, Direction.NORTH, 0, 0);
+        var view = ConduitObservation.watch(h.getLevel(), sink, java.util.List.of(source), 20);
+        h.runAfterDelay(23, () -> {
+            try (view) {
+                var result = view.read(h.getLevel());
+                var f = result.sources().getFirst();
+                h.assertTrue(result.complete() && result.ticks() == 20 && f.pulses() == 4 && f.fullPulses() == 4
+                        && f.limit() == 1280 && f.offered() == 1280 && f.accepted() == 640 && f.elsewhere() == 640,
+                        "extra capacity changed observation cadence or receiver turn " + f);
+                h.succeed();
+            }
+        });
     }
 
     @GameTest(template = "test_room", batch = SHARED, timeoutTicks = 190)

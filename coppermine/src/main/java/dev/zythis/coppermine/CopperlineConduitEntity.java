@@ -414,6 +414,10 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
 
     void hardwareChanged(ConduitHardware next) {
         hardware = next;
+        for (var side : Direction.values()) {
+            var schedule = port(ConduitDomain.ITEM, side).schedule;
+            if (schedule != null) schedule.fit(side, hardware);
+        }
         portRevision++;
         // Do not wake neighbors in the middle of a payment or rebuild the live scheduling order.
         if (level instanceof ServerLevel server) server.blockEntityChanged(worldPosition);
@@ -452,9 +456,9 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         if (level != null && level.isClientSide) return;
         int w = 0;
         for (var d : Direction.values()) {
-            if (ConduitSchedule.configure(routes(ConduitDomain.ITEM, d))) w |= 1;
-            if (ConduitSchedule.configure(routes(ConduitDomain.FLUID, d))) w |= 2;
-            if (ConduitSchedule.configure(routes(ConduitDomain.ENERGY, d))) w |= 4;
+            if (ConduitSchedule.configure(routes(ConduitDomain.ITEM, d), d, hardware)) w |= 1;
+            if (ConduitSchedule.configure(routes(ConduitDomain.FLUID, d), d, hardware)) w |= 2;
+            if (ConduitSchedule.configure(routes(ConduitDomain.ENERGY, d), d, hardware)) w |= 4;
             for (var p : routes(ConduitDomain.REDSTONE, d)) if (p.active()) w |= 8;
         }
         work = w;

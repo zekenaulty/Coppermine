@@ -12,6 +12,8 @@ final class ConduitSchedule {
     private final ConduitDomain domain;
     // A hint about how much to search for. No route, capability or stock survives a pull.
     private boolean repeatedSearch;
+    private int serviceSpan;
+    private boolean mixedCapacity;
     // A fast fallback in one color can otherwise take every turn when its slower sibling isn't due.
     // Separate the coincident opportunities only where a color actually mixes polling intervals.
     private List<Channel> tens, twenties;
@@ -22,6 +24,7 @@ final class ConduitSchedule {
     private static final class Rule {
         final ConduitPort port;
         final List<ConduitPort> copies = new ArrayList<>();
+        int bonus;
 
         Rule(ConduitPort port) { this.port = port; }
 
@@ -54,7 +57,7 @@ final class ConduitSchedule {
                 return 0;
             }
             return switch (port.domain) {
-                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch()), routes);
+                case ITEM -> ConduitTransfer.items(level, node, side, port, pulse, Math.min(remaining, port.itemBatch() + bonus), routes);
                 case FLUID -> ConduitTransfer.fluids(level, node, side, port,
                         Math.min(remaining, port.rate() * ConduitPort.FLUID_INTERVAL), routes);
                 case ENERGY -> ConduitTransfer.energy(level, node, side, port);
@@ -83,6 +86,8 @@ final class ConduitSchedule {
         int rank;
         int cursor;
         int[] service;
+        int paid;
+        boolean fallback;
 
         Channel(int id) { this.id = id; }
 
@@ -134,15 +139,18 @@ final class ConduitSchedule {
 
         int move(ServerLevel level, CopperlineConduitEntity node, Direction side, long time, int remaining, ConduitRoutes.Pull routes) {
             int moved = 0, winner = -1;
+            paid = 0;
             for (int i = 0; i < rules.size(); i++) {
                 var rule = rules.get(i);
-                int n = rule.move(level, node, side, time, moved == 0 ? remaining : 0, routes);
+                int n = rule.move(level, node, side, time, moved == 0 ? remaining + rule.bonus : 0, routes);
                 if (n > 0) {
                     moved = n;
+                    paid = Math.min(n, rule.bonus);
                     if (rule.port.roundRobin) cursor = rule.port.cursor;
                     winner = i;
                 }
             }
+            fallback = winner > 0;
             if (winner >= 0 && winner < rules.size() - 1) rules.add(rules.remove(winner));
             return moved;
         }
@@ -155,7 +163,7 @@ final class ConduitSchedule {
     }
 
     /** Build one queue per channel, retaining only the ordering encoded on the live ports. */
-    static boolean configure(List<ConduitPort> ports) {
+    static boolean configure(List<ConduitPort> ports, Direction side, ConduitHardware hardware) {
         var primary = ports.getFirst();
         ConduitSchedule schedule = null;
         for (var p : ports) {
@@ -184,8 +192,6 @@ final class ConduitSchedule {
             }
             if (schedule.channels.size() > 1) {
                 if (channel.service == null) channel.service = new int[3];
-                for (int i = 0; i < channel.service.length; i++)
-                    channel.service[i] = Math.clamp(channel.service[i], 0, schedule.allowance());
             } else channel.service = null;
             channel.rules.sort(Comparator.comparingInt(r -> r.port.ruleRank));
             channel.remember();
@@ -198,7 +204,31 @@ final class ConduitSchedule {
         schedule.channels.sort(Comparator.comparingInt(c -> c.rank & 15));
         if (ten) schedule.tens = schedule.order(4);
         if (twenty) schedule.twenties = schedule.order(8);
+        schedule.fit(side, hardware);
         return true;
+    }
+
+    /** Only maximum-speed item rules can use this color's stages. Refit without resetting the live order. */
+    void fit(Direction side, ConduitHardware hardware) {
+        int first = domain == ConduitDomain.ITEM ? -1 : 0;
+        mixedCapacity = false;
+        if (domain == ConduitDomain.ITEM) {
+            for (var channel : channels) {
+                int stages = hardware == ConduitHardware.EMPTY ? 0
+                        : hardware.count(new ConduitHardware.Key(side, domain, channel.id));
+                for (var rule : channel.rules) {
+                    rule.bonus = rule.port.speed == ConduitPort.ITEM_RATES.length - 1 ? stages * allowance() : 0;
+                    // Compare rules too: a slow sibling needs a base turn even when every color has stages.
+                    if (first < 0) first = rule.bonus;
+                    else if (first != rule.bonus) mixedCapacity = true;
+                }
+            }
+        }
+        serviceSpan = allowance() + (mixedCapacity ? 0 : first);
+        for (var channel : channels) if (channel.service != null) {
+            for (int i = 0; i < channel.service.length; i++)
+                channel.service[i] = Math.clamp(channel.service[i], 0, serviceSpan);
+        }
     }
 
     private Channel find(int color) {
@@ -228,7 +258,7 @@ final class ConduitSchedule {
         var queue = shift == 8 ? twenties : shift == 4 ? tens : channels;
         int opportunity = shift / 4;
         int waiting = 0, peak = 0;
-        boolean missedAfterDelivery = false;
+        boolean missedAfterDelivery = false, fallback = false, spentStages = false;
         var routes = domain != ConduitDomain.ENERGY && (queue.size() > 1 || queue.getFirst().rules.size() > 1)
                 ? new ConduitRoutes.Pull(repeatedSearch) : null;
         // Each original entry runs once. Move every successful color behind those still waiting,
@@ -237,13 +267,22 @@ final class ConduitSchedule {
             var channel = queue.get(waiting);
             int moved = channel.move(level, node, side, time, remaining, routes);
             if (moved == 0) {
-                if (remaining < base) missedAfterDelivery = true;
+                if (waiting < queue.size() - n) missedAfterDelivery = true;
                 waiting++;
                 continue;
             }
-            remaining -= moved;
+            // Spend private units first. At equal tiers balance actual deliveries. At mixed tiers
+            // count a turn even for a single scarce item, but preserve rank on bonus-only overflow.
+            int charge = !mixedCapacity ? moved : remaining > 0 ? Math.min(base, moved) : 0;
+            remaining -= moved - channel.paid;
+            spentStages |= channel.paid != 0;
+            if (charge == 0) {
+                waiting++;
+                continue;
+            }
             if (channel.service != null) {
-                channel.service[opportunity] += moved;
+                fallback |= channel.fallback;
+                channel.service[opportunity] += charge;
                 peak = Math.max(peak, channel.service[opportunity]);
             }
             if (waiting < queue.size() - 1) queue.add(queue.remove(waiting));
@@ -251,8 +290,11 @@ final class ConduitSchedule {
         if (routes != null) repeatedSearch = routes.repeated();
         if (waiting == queue.size()) return;
         // If all contenders took something, rotate first choice of a scarce material too.
-        if (!missedAfterDelivery && queue.size() - waiting > 1) queue.add(queue.remove(waiting));
-        if (queue.size() > 1) balance(queue, opportunity, Math.max(0, peak - base));
+        boolean rotate = !missedAfterDelivery && queue.size() - waiting > 1;
+        if (rotate) queue.add(queue.remove(waiting));
+        // A large fallback can disguise losing first choice of a scarce item on every pull.
+        // Keep that rotation for one turn, still trimming the service history.
+        if (queue.size() > 1) balance(queue, opportunity, Math.max(0, peak - serviceSpan), rotate && spentStages && fallback);
         for (int i = 0; i < queue.size(); i++) {
             var channel = queue.get(i);
             channel.rank = (channel.rank & ~(15 << shift)) | i << shift;
@@ -263,11 +305,12 @@ final class ConduitSchedule {
 
     /** Prefer the color with the smallest recent delivery total. Bound the gap to one batch and preserve order on ties.
      *  This affects ordering only. An idle color never banks units to spend on a later pull. */
-    private static void balance(List<Channel> queue, int opportunity, int trim) {
+    private static void balance(List<Channel> queue, int opportunity, int trim, boolean keepOrder) {
         for (int i = 0; i < queue.size(); i++) {
             var c = queue.get(i);
             int served = Math.max(0, c.service[opportunity] - trim);
             c.service[opportunity] = served;
+            if (keepOrder) continue;
             int j = i;
             while (j > 0 && queue.get(j - 1).service[opportunity] > served) {
                 queue.set(j, queue.get(j - 1));

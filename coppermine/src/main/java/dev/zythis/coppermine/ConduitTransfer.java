@@ -49,8 +49,11 @@ final class ConduitTransfer {
         boolean canInspect = true;
         int advance = 1;
         int budget = batch;
+        var host = batch > 64 ? l.getBlockEntity(sourcePos) : null;
+        long revision = be.portRevision();
+        slots:
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
-            var offered = source.extractItem(slot, budget, true);
+            var offered = source.extractItem(slot, Math.min(64, budget), true);
             if (offered.isEmpty()) continue;
             if (pulse != null) pulse.stock = true;
             int spare = port.extractFilter.spare(source, offered);
@@ -87,6 +90,7 @@ final class ConduitTransfer {
                 space = null;
                 canInspect = false;
                 var sample = offered.getItem();
+                var sink = batch > 64 ? l.getBlockEntity(t.pos()) : null;
                 if (routes != null) routes.beforeWrite();
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
@@ -94,6 +98,14 @@ final class ConduitTransfer {
                 if (moved > 0 && budget == batch) advance = rank;
                 budget -= moved;
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
+                if (batch > 64 && budget > 0) {
+                    // A write can synchronously replace either endpoint or withdraw a stage.
+                    if (be.isRemoved() || revision != be.portRevision()
+                            || !l.hasChunkAt(sourcePos) || l.getBlockEntity(sourcePos) != host
+                            || !l.hasChunkAt(t.pos()) || l.getBlockEntity(t.pos()) != sink) break slots;
+                    // Only a full stack earns another probe. The remaining budget bounds retries.
+                    if (moved == 64) slot--;
+                }
                 break;
             }
         }
