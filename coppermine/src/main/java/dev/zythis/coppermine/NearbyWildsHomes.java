@@ -394,9 +394,9 @@ public final class NearbyWildsHomes {
             job.release();
             active.remove(job);
             if (job.outcome.equals("Error")) job.tell("Wilds search failed. Ask an operator to check the server log.");
-            LogUtils.getLogger().info("Wilds search finished: kind={}, outcome={}, candidates={}, elapsedMs={}, rejections={}, captured={}, uncaptured={}, phases={}",
+            LogUtils.getLogger().info("Wilds search finished: kind={}, outcome={}, candidates={}, elapsedMs={}, rejections={}, captured={}, uncaptured={}, phases={}, deadlines={}, occupiedSites={}, changedSites={}",
                 job.kind(), job.outcome, job.examined.size(), (System.nanoTime() - job.started) / 1_000_000, job.rejections,
-                job.captured, job.uncaptured, job.timings);
+                job.captured, job.uncaptured, job.timings, job.deadlines, job.occupiedSites.size(), job.changedSites.size());
             LogUtils.getLogger().debug("Wilds candidate outcomes: dimension={}, owner={}, coordinates={}",
                 job.level.dimension().location(), job.owner, job.candidateOutcomes);
         }
@@ -475,6 +475,33 @@ public final class NearbyWildsHomes {
         Phase(String label) { this.label = label; }
     }
 
+    /** Snapshot only held chunks before a deadline releases them. Terrain and entity status can differ. */
+    record Readiness(int wanted, int held, int terrain, int entities, int ready) {
+        static Readiness count(int wanted, Iterable<ChunkPos> tickets, Predicate<ChunkPos> terrain,
+                               Predicate<ChunkPos> entities) {
+            int held = 0, blocks = 0, mobs = 0, both = 0;
+            for (var pos : tickets) {
+                held++;
+                boolean hasTerrain = terrain.test(pos);
+                boolean hasEntities = entities.test(pos);
+                if (hasTerrain) blocks++;
+                if (hasEntities) mobs++;
+                if (hasTerrain && hasEntities) both++;
+            }
+            return new Readiness(wanted, held, blocks, mobs, both);
+        }
+
+        String waiting() {
+            var waits = new ArrayList<String>();
+            if (wanted > held) waits.add((wanted - held) + " queued");
+            if (held > terrain) waits.add((held - terrain) + " waiting for terrain");
+            if (terrain > ready) waits.add((terrain - ready) + " waiting for entities");
+            return waits.isEmpty() ? "all chunks ready" : String.join(", ", waits);
+        }
+    }
+
+    record Deadline(Phase phase, boolean total, boolean settling, Readiness chunks) {}
+
     /** Where one phase's time went, over every candidate that entered it. Candidates overlap, so sums can pass the elapsed time. */
     static final class Timing {
         /** Chunk loads that finished, and those given up on. */
@@ -525,6 +552,9 @@ public final class NearbyWildsHomes {
         final LinkedHashSet<Long> examined = new LinkedHashSet<>();
         final Map<String, Integer> rejections = new java.util.TreeMap<>();
         final Map<Phase, Timing> timings = new java.util.EnumMap<>(Phase.class);
+        final List<Deadline> deadlines = new ArrayList<>();
+        final java.util.Set<BlockPos> occupiedSites = new LinkedHashSet<>();
+        final java.util.Set<BlockPos> changedSites = new LinkedHashSet<>();
         final long started = System.nanoTime();
         /** Fresh chunk copies taken, and those refused because the copy allowance was used up. */
         int captured, uncaptured;
@@ -618,6 +648,31 @@ public final class NearbyWildsHomes {
             if (player != null) Copperline.say(player, text);
         }
 
+        String searchDetails() {
+            String details = "";
+            if (!deadlines.isEmpty()) {
+                // Total deadlines are recorded in active order. Match progress()'s leading phase,
+                // including the first candidate when multiple searches are in that phase.
+                var shown = deadlines.stream().filter(Deadline::total).max(Comparator.comparing(Deadline::phase))
+                    .orElse(deadlines.getLast());
+                details = (shown.total ? " Timed out checking " : " Last deadline checking ") + shown.phase.label
+                    + " (" + shown.chunks.waiting() + (shown.settling ? ", giving villagers time to settle" : "") + ").";
+            }
+            if (!occupiedSites.isEmpty() || !changedSites.isEmpty())
+                details += " Skipped " + occupiedSites.size() + " occupied and " + changedSites.size() + " changed sites.";
+            return details;
+        }
+
+        boolean expireIfDue(long now) {
+            if (now < expires) return false;
+            outcome = "Total timeout";
+            for (var slot : active) {
+                slot.recordDeadline(true, now);
+                candidateOutcomes.put(slot.candidate.toLong(), outcome);
+            }
+            return true;
+        }
+
         String progress() {
             var lead = active.stream().max(Comparator.comparing(slot -> slot.phase)).orElse(null);
             long now = System.nanoTime();
@@ -642,9 +697,9 @@ public final class NearbyWildsHomes {
                 return true;
             }
             long now = level.getGameTime();
-            if (now >= expires) {
-                outcome = "Total timeout";
-                tell("Wilds search timed out safely. " + progress() + ". Try again.");
+            if (expireIfDue(now)) {
+                tell("Wilds search timed out safely. " + progress() + "." + searchDetails()
+                    + (move ? " Your base stayed in place. Retry the move when the server is quieter." : " Try again."));
                 return true;
             }
 
@@ -688,6 +743,7 @@ public final class NearbyWildsHomes {
             for (var it = active.iterator(); it.hasNext();) {
                 var slot = it.next();
                 if (level.getGameTime() >= slot.deadline) {
+                    slot.recordDeadline(false, level.getGameTime());
                     slot.reject("Phase timeout checking " + slot.phase.label);
                     if (slot.phase == Phase.HOME) slot.nextHome();
                     else {
@@ -730,7 +786,8 @@ public final class NearbyWildsHomes {
                 if (plots >= PLOTS && !deferred.isEmpty()) return false;
                 if (plots++ >= PLOTS) {
                     outcome = "No suitable village";
-                    tell("No safe Wilds clearing near an inhabited village. " + lastReason + ". Try again for a new plot.");
+                    tell("No safe Wilds clearing near an inhabited village. " + lastReason + "." + searchDetails()
+                        + " Try again for a new plot.");
                     return true;
                 }
                 BlockPos seed;
@@ -865,6 +922,13 @@ public final class NearbyWildsHomes {
                 int count = 0;
                 for (var pos : tickets) if (ready(level, pos)) count++;
                 return count;
+            }
+
+            void recordDeadline(boolean total, long now) {
+                var counts = Readiness.count(wanted.size(), tickets,
+                    pos -> level.getChunkSource().getChunkNow(pos.x, pos.z) != null,
+                    pos -> level.areEntitiesLoaded(pos.toLong()));
+                deadlines.add(new Deadline(phase, total, settled > now, counts));
             }
 
             boolean loaded() {
@@ -1051,13 +1115,17 @@ public final class NearbyWildsHomes {
                         return "The clearing overlaps another native structure";
                     if (chunk.getBlockEntitiesPos().stream().anyMatch(bounds::isInside)) return "The clearing contains stored blocks";
                 }
-                if (!level.getEntities((net.minecraft.world.entity.Entity)null, AABB.of(bounds), entity -> !entity.isRemoved()).isEmpty())
+                if (!level.getEntities((net.minecraft.world.entity.Entity)null, AABB.of(bounds), entity -> !entity.isRemoved()).isEmpty()) {
+                    occupiedSites.add(origin.immutable());
                     return "The clearing is occupied";
+                }
                 for (var pos : BlockPos.betweenClosed(bounds.minX(), bounds.minY(), bounds.minZ(),
                         bounds.maxX(), bounds.maxY(), bounds.maxZ())) {
                     var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
-                    if (chunk.getBlockState(pos) != fresh.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4)).at(pos))
+                    if (chunk.getBlockState(pos) != fresh.get(ChunkPos.asLong(pos.getX() >> 4, pos.getZ() >> 4)).at(pos)) {
+                        changedSites.add(origin.immutable());
                         return "The clearing changed after generation";
+                    }
                 }
                 return WildsHomestead.suitable(level, origin) ? "" : "The clearing is too steep, wooded or wet";
             }

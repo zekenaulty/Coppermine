@@ -22,10 +22,6 @@ import java.util.function.UnaryOperator;
 final class ConduitTransfer {
     private ConduitTransfer() {}
 
-    private static BlockPos[] skip(ConduitPort port, BlockPos source) {
-        return port.selfFeed ? new BlockPos[0] : new BlockPos[]{source};
-    }
-
     // Receiver order is fixed for a pull. Advancing per slot or tank can skip the same receiver forever.
     private static void delivered(ServerLevel level, CopperlineConduitEntity be, Direction side, ConduitPort port,
                                   int interval, int advance) {
@@ -36,11 +32,11 @@ final class ConduitTransfer {
 
     /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
-        items(l, be, side, port, null, port.itemBatch());
+        items(l, be, side, port, null, port.itemBatch(), null);
     }
 
     static int items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
-                     ConduitObservation.Pulse pulse, int batch) {
+                     ConduitObservation.Pulse pulse, int batch, ConduitRoutes.Pull routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, port.target);
@@ -61,7 +57,7 @@ final class ConduitTransfer {
             if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
             if (pulse != null) pulse.offered += offered.getCount();
             if (ordered == null) {
-                var targets = ConduitItemRouting.targets(l, pos, port.extractChannel, skip(port, sourcePos));
+                var targets = ConduitItemRouting.targets(l, ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port));
                 if (targets.isEmpty()) break;
                 ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
             }
@@ -77,6 +73,7 @@ final class ConduitTransfer {
                     continue;
                 }
                 var sample = offered.getItem();
+                if (routes != null) routes.beforeWrite();
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
                 if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
                 if (moved < 0) break;
@@ -119,10 +116,11 @@ final class ConduitTransfer {
 
     /** Moves up to the face's rate of fluid, tank by tank, to the first receiver in turn that takes it. */
     static void fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
-        fluids(l, be, side, port, port.rate() * ConduitPort.FLUID_INTERVAL);
+        fluids(l, be, side, port, port.rate() * ConduitPort.FLUID_INTERVAL, null);
     }
 
-    static int fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port, int batch) {
+    static int fluids(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port, int batch,
+                      ConduitRoutes.Pull routes) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.FluidHandler.BLOCK, sourcePos, port.target);
@@ -143,7 +141,8 @@ final class ConduitTransfer {
             if (offered.isEmpty()) continue;
             if (ordered == null) {
                 var targets = new ArrayList<FluidTarget>();
-                for (var r : ConduitRoutes.receivers(l, pos, ConduitDomain.FLUID, port.extractChannel, true, skip(port, sourcePos))) {
+                for (var r : ConduitRoutes.Pull.find(routes, l, pos, sourcePos, port)) {
+                    if (!l.hasChunkAt(r.pos())) continue;
                     var h = l.getCapability(Capabilities.FluidHandler.BLOCK, r.pos(), r.port().target);
                     if (h != null) targets.add(new FluidTarget(h, r.port().insertFilter, r.port().priority, r.route()));
                 }
@@ -158,6 +157,7 @@ final class ConduitTransfer {
                 if (room <= 0) continue;
                 int fits = t.handler().fill(offered.copyWithAmount(room), IFluidHandler.FluidAction.SIMULATE);
                 if (fits <= 0) continue;
+                if (routes != null) routes.beforeWrite();
                 var request = offered.copyWithAmount(Math.min(room, fits));
                 int filled;
                 if (source instanceof ConduitFluidOutlet outlet) {
