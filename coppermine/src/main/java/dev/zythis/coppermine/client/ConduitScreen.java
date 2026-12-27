@@ -227,7 +227,14 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     private void refresh(){
         if(insert==null)return;
-        if(menu.conduit==null){for(var child:children())if(child instanceof AbstractWidget widget)widget.active=false;return;}
+        // A menu can arrive before its block update. Disabled widgets still render, and this
+        // menu must never bind itself to a later block at the same position.
+        if(menu.conduit==null){
+            menu.showPalette=false;
+            for(var child:children())if(child instanceof AbstractWidget widget
+                    &&(widget instanceof IconButton||widget instanceof InfoBadge))widget.visible=widget.active=false;
+            return;
+        }
         var port=menu.port();var filter=menu.filter();
         boolean flow=flow(),energy=menu.domain()==ConduitDomain.ENERGY,redstone=menu.domain()==ConduitDomain.REDSTONE;
         boolean closed=menu.conduit.isSideClosed(menu.side());
@@ -428,9 +435,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         int sx=leftPos+GHOST_X+i*GHOST_STEP,sy=topPos+GHOST_Y;
         return x>=sx&&x<sx+18&&y>=sy&&y<sy+18;
     }
-    public boolean takesItems(){return menu.domain()==ConduitDomain.ITEM;}
-    public boolean takesFluids(){return menu.domain()==ConduitDomain.FLUID;}
+    public boolean takesItems(){return menu.conduit!=null&&menu.domain()==ConduitDomain.ITEM;}
+    public boolean takesFluids(){return menu.conduit!=null&&menu.domain()==ConduitDomain.FLUID;}
     public void acceptJei(int slot,ItemStack item,FluidStack fluid){
+        if(menu.conduit==null||minecraft==null||minecraft.screen!=this)return;
         PacketDistributor.sendToServer(new ConduitGhostPayload(menu.pos,slot,item.isEmpty()?ItemStack.EMPTY:item.copyWithCount(1),
             fluid.isEmpty()?FluidStack.EMPTY:fluid.copyWithAmount(ConduitFilter.BUCKET)));
     }
@@ -457,7 +465,8 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
     @Override protected void renderBg(GuiGraphics graphics,float partial,int mouseX,int mouseY){
         int x=leftPos,y=topPos;
         StationUi.frame(graphics,x,y,imageWidth,imageHeight,StationArt.PORTS);
-        if(menu.conduit!=null&&mapping()){
+        if(menu.conduit==null)return;
+        if(mapping()){
             if(!wide&&!configure.visible){
                 StationUi.rim(graphics,x+9,y+157,52,52);
                 StationArt.PORTS.draw(graphics,x+12,y+160,46,46);
@@ -475,7 +484,7 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
         StationUi.panel(graphics,x+84,y+43,104,68);
         StationUi.panel(graphics,x+192,y+43,100,68);
         for(var slot:menu.slots)if(slot.isActive())StationUi.slot(graphics,x+slot.x,y+slot.y,flow());
-        if(menu.conduit==null||!flow())return;
+        if(!flow())return;
         var filter=menu.filter();
         for(int i=0;i<ConduitFilter.SIZE;i++){
             int sx=x+GHOST_X+i*GHOST_STEP,sy=y+GHOST_Y;
@@ -505,7 +514,10 @@ public final class ConduitScreen extends StationScreen<ConduitMenu> {
 
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY){
         graphics.drawString(font,"Conduit",compactHeader?62:8,7,StationUi.INK,false);
-        if(menu.conduit==null)return;
+        if(menu.conduit==null){
+            StationUi.status(graphics,font,Component.literal("Conduit unavailable. Close this screen and reopen the conduit once it loads."),12,83,276,3,StationUi.INK);
+            return;
+        }
         StationUi.line(graphics,font,Component.literal(heading()),compactHeader?112:70,7,compactHeader?46:88,StationUi.INK);
         boolean redstone=menu.domain()==ConduitDomain.REDSTONE;
         if(flow()){
