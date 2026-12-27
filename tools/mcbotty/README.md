@@ -95,6 +95,8 @@ Read the selected file's opening instructions for arguments and initial state. T
 
 ### Other scenarios
 
+- [scenarios/refinery_hall.py](scenarios/refinery_hall.py) (#673) measures one and four compact refineries on a 64 RPM shaft. Use a fresh disposable flat world with seed 673 and a Normal Survival client. Measures staged work and conduit supply separately.
+
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 - `scenarios/click_latency.py` (#250) joins a QA server through a relay that adds delay, times each Project Table action, and checks that rapid clicks lose nothing. Evidence: `docs/evidence/click-latency-250`.
 - `scenarios/exported_pack_modes.py` (#389) runs `server_profile_jei.py`'s phases on a server unpacked from the exported pack. Evidence: `docs/evidence/server-exported-pack-389`.

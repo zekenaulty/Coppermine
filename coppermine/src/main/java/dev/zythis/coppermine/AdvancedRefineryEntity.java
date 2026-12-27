@@ -29,6 +29,9 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     private BeltWorkshop beltWorkshop;
     private int portableRpm;
     final RefineryOverflow overflow=new RefineryOverflow();
+    final RefineryHall hall=new RefineryHall(this);
+    private boolean coupled;
+    public boolean hallCoupled(){return level!=null&&level.isClientSide?coupled:hall.formed();}
     private boolean reclamation;
     private ItemStack reclamationItem=ItemStack.EMPTY;
     public boolean hasReclamation(){return reclamation;}
@@ -311,13 +314,18 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     @Override protected void write(CompoundTag t,HolderLookup.Provider r,boolean packet){
         super.write(t,r,packet);
         var module = moduleData(r);
-        if (packet) module.getCompound("SharedTable").remove("WorkshopSurvey");
+        if (packet) {
+            module.getCompound("SharedTable").remove("WorkshopSurvey");
+            module.remove("HallDraw");
+            if (hall.formed()) t.putBoolean("HallCoupled",true);
+        } else hall.saveWorld(t);
         t.put("CopperlineRefiner",module);t.putInt("EngineGeneratedRpm",generatedRpm);
         if(packet)t.putString("PlantStatus",state);
     }
     @Override protected void read(CompoundTag t,HolderLookup.Provider r,boolean packet){
         generatedRpm=t.getInt("EngineGeneratedRpm");super.read(t,r,packet);readModule(t.getCompound("CopperlineRefiner"),r);
-        if(packet)state=t.getString("PlantStatus");
+        if(packet){state=t.getString("PlantStatus");coupled=t.getBoolean("HallCoupled");}
+        else hall.loadWorld(t);
     }
     @Override protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder b){
         super.collectImplicitComponents(b);
@@ -350,7 +358,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         return lastStressApplied=(float)(driveMultiplier*(2*BlockStressValues.getImpact(AllBlocks.MECHANICAL_DRILL.get())
             +2*BlockStressValues.getImpact(AllBlocks.MILLSTONE.get())+4*BlockStressValues.getImpact(AllBlocks.CRUSHING_WHEEL.get())
             +5*BlockStressValues.getImpact(AllBlocks.ENCASED_FAN.get()))+crafters*BlockStressValues.getImpact(AllBlocks.MECHANICAL_CRAFTER.get())
-            +(table.hasModule(StationModule.TOOLMAKING)?4:0));
+            +(table.hasModule(StationModule.TOOLMAKING)?4:0)+hall.stress());
     }
     // ---------------- crafting grid ----------------
     public boolean gridFitted(){return table.hasModule(StationModule.MECHANICAL_CRAFTING);}
@@ -384,6 +392,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     void onModulesChanged(){restress();}
     void clampWashCursor(){washCursor=Math.floorMod(washCursor,Math.max(1,table.drawerSlots()));}
     private void restress(){setChanged();sendData();if(!portable()&&hasNetwork())getOrCreateNetwork().updateStressFor(this,calculateStressApplied());}
+    void hallStressChanged(){restress();}
     public boolean crafting(){return craftWork>0||!craftPending.isEmpty();}
     public int craftProgress(){return craftTotal<=0||!crafting()?0:(int)Math.max(0,Math.min(1000,1000-1000*craftWork/craftTotal));}
     public int craftRuns(){return crafting()?craftRuns:0;}
@@ -430,7 +439,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     public String status(){return state;}
     public long sourceCharges(){return made;}
-    @Override public boolean canResetMachine(){return !generator.dispatching()&&table.canResetMachine()&&fluids.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&andesitePending.isEmpty()&&kilnStacks()==0&&trayEmpty()&&gridEmpty();}
+    @Override public boolean canResetMachine(){return !hall.formed()&&hall.job.empty()&&!generator.dispatching()&&table.canResetMachine()&&fluids.isEmpty()&&cobblePending.isEmpty()&&deepPending.isEmpty()&&washPending.isEmpty()&&heatPending.isEmpty()&&andesitePending.isEmpty()&&kilnStacks()==0&&trayEmpty()&&gridEmpty();}
     public boolean trayEmpty(){
         if(!trayPending.isEmpty())return false;
         for(int i=0;i<TRAY;i++)if(!trayIn.getStackInSlot(i).isEmpty()||!trayOut.getStackInSlot(i).isEmpty())return false;
@@ -905,6 +914,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         table.transferTick();
         if(level.getGameTime()%4==0)catchItems();
         table.signals.plant(plantTick());
+        hall.tick((net.minecraft.server.level.ServerLevel)level);
     }
     /** The station's pause (#162): block redstone, or its bound channel endpoint. Never on a belt. */
     public boolean redstonePaused(){return table.signals.paused();}
@@ -960,6 +970,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
         writeModule(t,r,false);
     }
     void writeModule(CompoundTag t,HolderLookup.Provider r,boolean embeddedInBelt){
+        hall.job.save(t,r);
         overflow.save(t);
         if(reclamation){
             t.putBoolean("Reclamation",true);
@@ -1005,6 +1016,7 @@ public final class AdvancedRefineryEntity extends com.simibubi.create.content.ki
     }
     private float loadJob(CompoundTag t,HolderLookup.Provider r,String key,List<ItemStack> stock){stock.clear();for(var tag:t.getList(key+"Products",Tag.TAG_COMPOUND)){var s=ItemStack.parseOptional(r,(CompoundTag)tag);if(!s.isEmpty())stock.add(s);}return Math.max(0,t.getFloat(key+"Work"));}
     protected void readModule(CompoundTag t,HolderLookup.Provider r){
+        hall.job.load(t,r);
         overflow.load(t);
         reclamation=t.getBoolean("Reclamation");
         reclamationItem=reclamation&&t.contains("ReclamationItem",10)?ItemStack.parseOptional(r,t.getCompound("ReclamationItem")):ItemStack.EMPTY;

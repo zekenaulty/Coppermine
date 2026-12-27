@@ -136,6 +136,7 @@ final class BeltWorkshop {
     }
     private static int fit(ItemStack belt,ItemStack fitting,ServerPlayer player,boolean observe){
         if(!belt.is(BeltContent.BELT.get())||fitting.isEmpty())return 0;
+        if(RefineryHallJob.packed(fitting))return 0;
         if(fitting.is(FoldstoneContent.FITTING.get()))return BeltContent.install(belt,fitting)!=null?1:0;
         if(donor(fitting)&&!hasSocket(BeltContent.read(belt)))return 0;
         if(player==null)return !hasTable(BeltContent.read(belt))&&BeltContent.install(belt,fitting)!=null?1:0;
@@ -157,6 +158,7 @@ final class BeltWorkshop {
 
     /** Why this part did not go in (#534). Checks run in the order the player has to satisfy them. */
     static String refusal(ItemStack belt,ItemStack item,ServerPlayer player){
+        if(RefineryHallJob.packed(item))return RefineryHallJob.PLACE_FIRST;
         if(item.is(BeltContent.CHARGER.get()))return BeltCharger.installed(belt)?"This belt already has a charger.":"Fit a plain Belt Charger.";
         var data=BeltContent.read(belt);var name=item.getHoverName().getString();
         if(item.is(FoldstoneContent.FITTING.get())&&hasSocket(data))return "This Work Belt already has a permanent workshop socket.";
@@ -235,7 +237,7 @@ final class BeltWorkshop {
         if(RefineryUpgrade.isRefinery(item)){
             if(refinery!=null)return 0;
             var next=unpack(createRefinery(),item);
-            if(next.generator.hasFuelGenerator()||!next.table().activeWorkerLeases().isEmpty())return 0;
+            if(!next.hall.job.empty()||next.generator.hasFuelGenerator()||!next.table().activeWorkerLeases().isEmpty())return 0;
             if(table!=null){
                 // A configured donor cannot overwrite another workshop's grid, modules or pending jobs.
                 if(!next.table().saveCustomOnly(owner.registryAccess()).equals(createTable().saveCustomOnly(owner.registryAccess())))return 0;

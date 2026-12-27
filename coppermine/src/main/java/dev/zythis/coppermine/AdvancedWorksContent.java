@@ -30,6 +30,8 @@ public final class AdvancedWorksContent {
         @Override public int getMaxStackSize(ItemStack s){return s.has(FanModuleContent.CARGO.get())?1:super.getMaxStackSize(s);}
         @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<net.minecraft.network.chat.Component> lines,TooltipFlag f){
             lines.add(net.minecraft.network.chat.Component.translatable("tooltip.coppermine.advanced_refinery.summary"));
+            if(RefineryHallJob.packed(s))lines.add(net.minecraft.network.chat.Component.literal(RefineryHallJob.PLACE_FIRST)
+                    .withStyle(net.minecraft.ChatFormatting.GOLD));
             if(c.registries()!=null){
                 var pool=RefineryFluidPool.inspectItem(s,c.registries());
                 if(pool!=null&&(pool.tanks()>0||pool.usedVolume()>0)){
