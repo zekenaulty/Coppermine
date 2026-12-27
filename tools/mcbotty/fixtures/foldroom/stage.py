@@ -19,6 +19,9 @@ def stage():
         raise SystemExit("expected loopback")
     if not CLASSPATH.is_file():
         raise SystemExit("run prepareServerRun for nest396 first")
+    staged = ROOT / ".local/mcbotty/build-tree" / PLANNER.relative_to(ROOT)
+    if staged.read_bytes() != PLANNER.read_bytes():
+        raise SystemExit("probe planner differs from the staged source")
     target = SERVER / "mods" / "foldprobe.jar"
     target.parent.mkdir(exist_ok=True)
     cp = [str(ROOT / ".local/mcbotty/build-tree/build/copper-release/moddev/artifacts/*"),

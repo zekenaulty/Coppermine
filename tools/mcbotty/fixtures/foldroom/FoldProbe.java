@@ -41,6 +41,16 @@ public final class FoldProbe {
     Map<String, Object> frame = Map.of();
     String mode = "idle";
     UUID owner;
+    // Record changes on both sides of one server tick. Ignore a missing carrier on either
+    // read and use the cold inventory reconciliation separately for those transitions.
+    record Transfer(long tick, String mode, String site, int before, int after, boolean preTick, boolean postTick,
+                    boolean parentTicket, boolean childTicket, boolean playerInB) {}
+    final List<Transfer> residual = new ArrayList<>();
+    int overflow;
+    record Observed(long tick, String mode, boolean parentTicket, boolean childTicket, boolean playerInB,
+                    Map<String, List<Integer>> inventories) {}
+    Observed before;
+    static final Map<String, ChunkDimPos> SITES = Map.of("A", PARENT, "B", CHILD, "eastA", at(57), "eastB", at(89));
     final Map<UUID, Integer> adds = new HashMap<>(), removals = new HashMap<>();
 
     public FoldProbe() throws IOException {
@@ -52,6 +62,7 @@ public final class FoldProbe {
         NeoForge.EVENT_BUS.addListener(this::commands);
         NeoForge.EVENT_BUS.addListener(this::guard);
         NeoForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener(this::afterTick);
         NeoForge.EVENT_BUS.addListener(this::stop);
     }
 
@@ -104,6 +115,11 @@ public final class FoldProbe {
                     context.getSource().sendSuccess(() -> Component.literal(JSON.toJson(frame)), false);
                     return 1;
                 });
+        cmd.then(Commands.literal("residual").executes(context -> {
+            context.getSource().sendSuccess(() -> Component.literal(JSON.toJson(Map.of(
+                    "transfers", residual, "overflow", overflow))), false);
+            return 1;
+        }));
         for (var name : List.of("idle", "run", "resident", "transit", "revoked")) {
             cmd.then(Commands.literal(name).executes(context -> {
                 mode = name;
@@ -168,7 +184,8 @@ public final class FoldProbe {
         var allowances = new HashMap<UUID, Allowance>();
         boolean run = mode.equals("run") || mode.equals("transit");
         var api = FTBChunksAPI.api();
-        boolean authorized = false;
+        boolean authorized = false, member = false;
+        var visitor = server.getPlayerList().getPlayerByName("SeatKeeper");
         if (api.isManagerLoaded()) {
             var manager = api.getManager();
             var c = manager.getChunk(ROOT);
@@ -177,9 +194,12 @@ public final class FoldProbe {
                 var team = data.getTeam();
                 var id = team.getId();
                 var cap = data.getMaxForceLoadChunks();
-                if (owner == null && team.getOnlineMembers().stream().anyMatch(p ->
-                        p == server.getPlayerList().getPlayerByName("SeatKeeper"))) owner = id;
-                authorized = id.equals(owner) && team.isValid();
+                member = visitor != null && !visitor.hasDisconnected() && team.getOnlineMembers().contains(visitor);
+                if (owner == null && member) owner = id;
+                authorized = id.equals(owner) && team.isValid()
+                        && List.of(PARENT, CHILD).stream().map(manager::getChunk).allMatch(interior ->
+                        interior != null && !interior.isForceLoaded()
+                                && id.equals(interior.getTeamData().getTeam().getId()));
                 result.put("owner", authorized);
                 result.put("interiorFlags", List.of(PARENT, CHILD).stream().map(manager::getChunk)
                         .filter(Objects::nonNull).filter(ClaimedChunk::isForceLoaded).count());
@@ -207,9 +227,8 @@ public final class FoldProbe {
                 }
             }
         }
-        var visitor = server.getPlayerList().getPlayerByName("SeatKeeper");
-        if (run && authorized && visitor != null && !visitor.hasDisconnected() && visitor.level() == level
-                && visitor.chunkPosition().equals(CHILD.chunkPos())) {
+        boolean inside = member && visitor.level() == level && visitor.chunkPosition().equals(CHILD.chunkPos());
+        if (run && authorized && inside) {
             roots.add(new Visit(VISITOR, B, true, ticking(level, CHILD)));
         }
         var a = new Interior(mode.equals("transit") ? Binding.IN_TRANSIT : Binding.PLACED,
@@ -218,8 +237,9 @@ public final class FoldProbe {
                 Set.of(CHILD.chunkPos().toLong()), List.of(A)); // deliberately invalid upward edge
         var plan = plan(roots, allowances, Map.of(A, a, B, b), 1, 32);
         charges = plan.inheritedByTeam();
-        int radiusA = mode.equals("resident") ? 0 : plan.roomSources().containsKey(A) ? 1 : -1;
-        int radiusB = plan.roomSources().containsKey(B) ? 1 : -1;
+        boolean cold = mode.equals("resident") && authorized;
+        int radiusA = cold ? 0 : plan.roomSources().containsKey(A) ? 1 : -1;
+        int radiusB = cold ? 0 : plan.roomSources().containsKey(B) ? 1 : -1;
         reconcile(level, A, PARENT, radiusA);
         reconcile(level, B, CHILD, radiusB);
         result.put("charges", charges.values().stream().mapToInt(i -> i).sum());
@@ -229,10 +249,31 @@ public final class FoldProbe {
         result.put("radii", List.of(radiusA, radiusB));
         result.put("producing", List.of(plan.producing().contains(A), plan.producing().contains(B)));
         result.put("stops", plan.stops());
-        result.put("A", read(level, PARENT));
-        result.put("B", read(level, CHILD));
-        result.put("eastA", read(level, at(57)));
-        result.put("eastB", read(level, at(89)));
+        var sites = new TreeMap<String, List<Integer>>();
+        SITES.forEach((name, pos) -> sites.put(name, read(level, pos)));
+        result.putAll(sites);
         frame = result;
+        before = new Observed(level.getGameTime(), mode, held.containsKey(A), held.containsKey(B), inside, sites);
+    }
+
+    // This counts work after release even if no RCON read landed on that tick. The
+    // site under observation has lost its request or has only a radius-zero control.
+    void afterTick(ServerTickEvent.Post event) {
+        if (before == null || before.mode.equals("idle")) return;
+        var level = event.getServer().overworld();
+        before.inventories.forEach((name, initial) -> {
+            if (initial.get(3) < 0) return;
+            boolean parent = name.endsWith("A");
+            if (!before.mode.equals("resident") && (parent ? before.parentTicket : before.childTicket)) return;
+            var end = read(level, SITES.get(name));
+            int left = initial.get(3), right = end.get(3);
+            if (right < 0 || left == right) return;
+            if (residual.size() == 64) {
+                overflow++;
+                return;
+            }
+            residual.add(new Transfer(before.tick, before.mode, name, left, right,
+                    initial.get(1) == 1, end.get(1) == 1, before.parentTicket, before.childTicket, before.playerInB));
+        });
     }
 }

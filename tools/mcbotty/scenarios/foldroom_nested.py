@@ -114,7 +114,7 @@ class Probe:
             require("Changed the block" in self.cmd(
                 f"setblock {x} -59 392 hopper[facing=down]{{Items:[{items}]}} keep"), "hopper refused")
         self.wait("working-" + label, lambda x: x[label][3] > 0 and x["east" + label][3] > 0)
-        self.s.frame("installed-" + label, 3)
+        self.s.frame("installed-" + label, 95)
 
     def dormant(self, step, sites=("A", "B")):
         return self.wait(step, lambda v: all(v[k][:2] == [0, 0] for k in sites), timeout=240)
@@ -142,8 +142,11 @@ class Probe:
         status = self.wait("claimed", lambda v: v.get("claims") == 4)
         require(status["native"] == 0 and status["owner"] and status["limit"] == 3, "wrong allowance or owner")
         for target in (A, B):
-            self.claim(target, "load")
-            require(self.sample("denied-interior")["native"] == 0, "direct interior load succeeded")
+            reply = self.claim(target, "load")
+            require("Forceloaded chunks: 0" in reply, "direct interior load succeeded")
+            last = self.sample("denied-interior")
+            current = self.wait("verified-denial", lambda v: v["tick"] > last["tick"])
+            require(current["native"] == 0 and current["interiorFlags"] == 0, "direct reservation appeared")
         self.claim(ROOT, "load")
         self.wait("root-ticking", lambda v: v["native"] == 1 and v["ticket"] and v["rootTick"])
         self.move(-12)
@@ -151,6 +154,7 @@ class Probe:
 
     def begin(self):
         self.r.wait_ready(timeout=900)
+        require(not (self.ev / "online-only.json").exists(), "use a fresh evidence directory")
         require(not any((SERVER / "world/playerdata").glob("*.dat")), "start with a new world")
         require(self.sample("startup")["mode"] == "idle", "unexpected probe")
         self.join()
@@ -216,7 +220,7 @@ class Probe:
         self.inherited()
         self.move(B)
         self.wait("arrived", lambda x: x["eastB"][1] == 1 and x["charges"] == 2 and x["visits"] == 0)
-        self.s.frame("visited-B", 3)
+        self.s.frame("visited-B", 95)
         self.withdraw(visit=True)
         status = self.wait("child-only", lambda v: v["visits"] == 1 and "NOT_CHILD" in v["stops"])
         require(status["A"][0] == 0 and status["B"][1] == 1, "visit kept an ancestor")
@@ -224,6 +228,7 @@ class Probe:
         self.move(-12)
         self.wait("left", lambda v: v["visits"] == 0 and v["radii"] == [-1, -1])
         self.dormant("no-source")
+        self.residual("departure")
         self.restore()
         self.interval("restored", ("A", "B"), ("eastA", "eastB"))
 
@@ -246,10 +251,21 @@ class Probe:
         self.logout()
         self.dormant("offline-again")
 
+    def residual(self, name):
+        report = json.loads(self.cmd("foldprobe residual"))
+        require(report["overflow"] == 0, "incomplete release trace")
+        for change in report["transfers"]:
+            require(change["after"] - change["before"] == 1 and change["mode"] != "resident",
+                    f"unexpected change {change}")
+        (self.ev / f"{name}-residual.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(name, "post-release movements observed", len(report["transfers"]))
+        return report["transfers"]
+
     def stop(self, name):
         require(self.cmd("list").startswith("There are 0 "), "disconnect before stopping")
         tail = self.sample("pre-stop")
         require(tail["radii"] == [-1, -1] and tail["adds"] == tail["removes"], "outstanding ticket")
+        self.residual(name)
         require("Saved the game" in self.cmd("save-all flush"), "save failed")
         self.r.stop()
         self.read_saved(name)
@@ -281,12 +297,15 @@ class Probe:
         self.join()
         self.wait("verified-owner", lambda v: v.get("owner") and v["online"] and v["offline"] and v["flag"])
         self.mode("resident")
-        before = self.wait("cold-read", lambda v: v["A"][0] and v["A"][2] >= 0)
-        require(before["A"][2:] == original["A"], "cold parent inventory changed")
+        before = self.wait("cold-read", lambda v: all(v[k][2] >= 0 for k in ("A", "B")))
+        for site in ("A", "B"):
+            require(before[site][2:] == original[site], f"cold {site} inventory changed")
         self.mode("idle")
         self.dormant("cold-release")
         self.inherited()
-        self.interval("after-restart", ("A", "B"), ("eastA", "eastB"))
+        start, _ = self.interval("after-restart", ("A", "B"), ("eastA", "eastB"))
+        for site in ("eastA", "eastB"):
+            require(start[site][2:] == original[site], f"cold {site} inventory changed")
         self.logout()
         state = self.wait("eligible-offline", lambda v: not v["online"] and v["offline"] and v["ticket"]
                           and v["native"] == 1 and v["charges"] == 2 and all(v["producing"]))
@@ -299,12 +318,14 @@ class Probe:
 
     def resident(self):
         self.mode("resident")
-        self.wait("residency", lambda v: v["A"][0] and v["A"][2] >= 0)
-        self.interval("resident-only", (), ("A",))
+        self.wait("residency", lambda v: all(v[k][2] >= 0 for k in ("A", "B")))
+        self.interval("resident-only", (), ("A", "B"))
         self.mode("idle")
         self.dormant("post-resident")
 
     def before_login(self):
+        require((self.ev / "online-only.json").exists() and not (self.ev / "always.json").exists(),
+                "restart the first run with the same evidence directory")
         self.r.wait_ready(timeout=900)
         require(self.sample("startup")["mode"] == "idle" and self.cmd("list").startswith("There are 0 "),
                 "restart with no players")
