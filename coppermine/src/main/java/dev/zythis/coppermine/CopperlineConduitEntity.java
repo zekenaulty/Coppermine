@@ -459,7 +459,11 @@ public final class CopperlineConduitEntity extends SplitShaftBlockEntity impleme
         for (var side : Direction.values()) {
             if (be.isSideClosed(side) || !sl.hasChunkAt(pos.relative(side))) continue;
             if (!be.fitted(side)) for (var item : be.routes(ConduitDomain.ITEM, side))
-                if (item.extract && Math.floorMod(t, item.itemInterval()) == 0 && be.allows(sl, item)) ConduitTransfer.items(sl, be, side, item);
+                if (item.extract && Math.floorMod(t, item.itemInterval()) == 0) {
+                    boolean enabled = be.allows(sl, item);
+                    var pulse = ConduitObservation.begin(sl, pos, side, item, enabled);
+                    if (enabled) ConduitTransfer.items(sl, be, side, item, pulse);
+                }
             for (var fluid : be.routes(ConduitDomain.FLUID, side))
                 if (fluid.extract && Math.floorMod(t, ConduitPort.FLUID_INTERVAL) == 0 && be.allows(sl, fluid)) ConduitTransfer.fluids(sl, be, side, fluid);
             for (var energy : be.routes(ConduitDomain.ENERGY, side))
