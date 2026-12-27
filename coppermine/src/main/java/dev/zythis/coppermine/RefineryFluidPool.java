@@ -65,14 +65,22 @@ public final class RefineryFluidPool implements IFluidHandler {
     public int baseCapacity() { return reservoirs ? BASE_CAPACITY : 0; }
     public int baseTypes() { return reservoirs ? BASE_TYPES : 0; }
 
-    public static boolean isEmptyCreateTank(ItemStack stack) {
-        if (stack == null || stack.isEmpty() || !AllBlocks.FLUID_TANK.isIn(stack)) return false;
-        var be = stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA);
-        if (be == null) return true;
-        var tag = be.copyTag();
-        return !tag.contains("TankContent", Tag.TAG_COMPOUND) || tag.getCompound("TankContent").getInt("Amount") <= 0;
+    /** Identity only. An installed socket may predate the admission check. */
+    static boolean isCreateTank(ItemStack stack) {
+        return stack != null && !stack.isEmpty() && AllBlocks.FLUID_TANK.isIn(stack);
     }
 
+    public static boolean isEmptyCreateTank(ItemStack stack) {
+        if (!isCreateTank(stack)) return false;
+        var be = stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA);
+        if (be == null) return true;
+        // Create's item reads a direct stack, its controller a Fluid wrapper. Both write {} for empty.
+        // A decode failure (including an unknown legacy shape) is not proof of emptiness.
+        var content = be.copyTag().get("TankContent");
+        return content == null || content instanceof CompoundTag tag && tag.isEmpty();
+    }
+
+    /** Eligibility for a new socket, including the portable and packed equipment paths. */
     public static boolean isTankItem(ItemStack stack) {
         return isEmptyCreateTank(stack);
     }
@@ -400,7 +408,8 @@ public final class RefineryFluidPool implements IFluidHandler {
         entries.clear();
         for (var entry : t.getList("CopperFluidTankItems", Tag.TAG_COMPOUND)) {
             var item = ItemStack.parseOptional(r, (CompoundTag) entry);
-            if (isTankItem(item) && tanks.size() < MAX_TANKS) tanks.add(item.copyWithCount(1));
+            // Preserve existing fittings in order. Never pad over a real item or merge its payload into the pool.
+            if (isCreateTank(item) && tanks.size() < MAX_TANKS) tanks.add(item.copyWithCount(1));
         }
         int count = Math.clamp(t.getInt("CopperFluidTanks"), 0, MAX_TANKS);
         while (tanks.size() < count) tanks.add(AllBlocks.FLUID_TANK.asStack());

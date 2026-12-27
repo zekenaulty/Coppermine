@@ -1,0 +1,218 @@
+[
+  {
+    "stage": "warm",
+    "start": 21154,
+    "end": 21196,
+    "boiler": {
+      "drive_rpm": -64,
+      "refinery_rpm": -256,
+      "capacity": 16384,
+      "stress": 14848,
+      "charges": 0,
+      "fraction": 0,
+      "items": {},
+      "credit": 11982000,
+      "water": 7000
+    },
+    "industrial_compact": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 16384,
+      "stress": 14848,
+      "charges": 0,
+      "fraction": 0,
+      "items": {}
+    },
+    "advanced_heavy": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 8192,
+      "stress": 14848,
+      "charges": 0,
+      "fraction": 0,
+      "items": {}
+    }
+  },
+  {
+    "stage": "started",
+    "start": 21196,
+    "end": 21286,
+    "boiler": {
+      "drive_rpm": -64,
+      "refinery_rpm": -256,
+      "capacity": 16384,
+      "stress": 14848,
+      "charges": 2,
+      "fraction": 0.2647058823529452,
+      "items": {
+        "coppermine:quartz_chips": 2,
+        "minecraft:flint": 1,
+        "coppermine:tin_fines": 2,
+        "coppermine:coal_dust": 2,
+        "coppermine:luminous_grit": 2,
+        "coppermine:lapis_concentrate": 3,
+        "coppermine:gold_fines": 2,
+        "minecraft:amethyst_shard": 3,
+        "coppermine:iron_fines": 2,
+        "coppermine:copper_fines": 2,
+        "coppermine:zinc_fines": 2,
+        "coppermine:clay_dust": 2
+      },
+      "credit": 11941500,
+      "water": 4750
+    },
+    "industrial_compact": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 16384,
+      "stress": 14848,
+      "charges": 2,
+      "fraction": 0.2647058823529452,
+      "items": {
+        "coppermine:quartz_chips": 2,
+        "coppermine:tin_fines": 2,
+        "coppermine:luminous_grit": 2,
+        "coppermine:lapis_concentrate": 2,
+        "coppermine:gold_fines": 2,
+        "minecraft:amethyst_shard": 2,
+        "coppermine:iron_fines": 2,
+        "coppermine:copper_fines": 2,
+        "coppermine:zinc_fines": 2,
+        "coppermine:clay_dust": 2,
+        "coppermine:coal_dust": 2,
+        "minecraft:clay_ball": 1
+      }
+    },
+    "advanced_heavy": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 8192,
+      "stress": 14848,
+      "charges": 0,
+      "fraction": 0,
+      "items": {}
+    }
+  },
+  {
+    "stage": "live",
+    "start": 21286,
+    "end": 21422,
+    "boiler": {
+      "drive_rpm": -64,
+      "refinery_rpm": -256,
+      "capacity": 16384,
+      "stress": 14848,
+      "charges": 9,
+      "fraction": 0.06470588235294751,
+      "items": {
+        "coppermine:quartz_chips": 9,
+        "minecraft:flint": 3,
+        "coppermine:tin_fines": 9,
+        "coppermine:coal_dust": 10,
+        "coppermine:luminous_grit": 9,
+        "coppermine:lapis_concentrate": 13,
+        "coppermine:gold_fines": 10,
+        "minecraft:amethyst_shard": 14,
+        "coppermine:iron_fines": 9,
+        "coppermine:copper_fines": 9,
+        "coppermine:zinc_fines": 9,
+        "coppermine:clay_dust": 9
+      },
+      "credit": 11878500,
+      "water": 1375
+    },
+    "industrial_compact": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 16384,
+      "stress": 14848,
+      "charges": 9,
+      "fraction": 0.06470588235294751,
+      "items": {
+        "coppermine:quartz_chips": 9,
+        "coppermine:tin_fines": 9,
+        "coppermine:luminous_grit": 9,
+        "coppermine:lapis_concentrate": 11,
+        "coppermine:gold_fines": 11,
+        "minecraft:amethyst_shard": 11,
+        "coppermine:iron_fines": 9,
+        "coppermine:copper_fines": 9,
+        "coppermine:zinc_fines": 9,
+        "coppermine:clay_dust": 9,
+        "coppermine:coal_dust": 7,
+        "minecraft:clay_ball": 1,
+        "minecraft:flint": 4
+      }
+    },
+    "advanced_heavy": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 8192,
+      "stress": 14848,
+      "charges": 0,
+      "fraction": 0,
+      "items": {}
+    }
+  },
+  {
+    "stage": "coast",
+    "start": 21422,
+    "end": 21487,
+    "boiler": {
+      "drive_rpm": 0,
+      "refinery_rpm": 0,
+      "capacity": 0,
+      "stress": 0,
+      "charges": 9,
+      "fraction": 0.46470588235294746,
+      "items": {
+        "coppermine:quartz_chips": 9,
+        "minecraft:flint": 3,
+        "coppermine:tin_fines": 9,
+        "coppermine:coal_dust": 10,
+        "coppermine:luminous_grit": 9,
+        "coppermine:lapis_concentrate": 13,
+        "coppermine:gold_fines": 10,
+        "minecraft:amethyst_shard": 14,
+        "coppermine:iron_fines": 9,
+        "coppermine:copper_fines": 9,
+        "coppermine:zinc_fines": 9,
+        "coppermine:clay_dust": 9
+      },
+      "credit": 11878500,
+      "water": 1375
+    },
+    "industrial_compact": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 16384,
+      "stress": 14848,
+      "charges": 12,
+      "fraction": 0.3147058823529485,
+      "items": {
+        "coppermine:quartz_chips": 12,
+        "coppermine:tin_fines": 12,
+        "coppermine:luminous_grit": 12,
+        "coppermine:lapis_concentrate": 14,
+        "coppermine:gold_fines": 14,
+        "minecraft:amethyst_shard": 15,
+        "coppermine:iron_fines": 12,
+        "coppermine:copper_fines": 12,
+        "coppermine:zinc_fines": 12,
+        "coppermine:clay_dust": 12,
+        "coppermine:coal_dust": 10,
+        "minecraft:clay_ball": 1,
+        "minecraft:flint": 7
+      }
+    },
+    "advanced_heavy": {
+      "drive_rpm": 64,
+      "refinery_rpm": 256,
+      "capacity": 8192,
+      "stress": 14848,
+      "charges": 0,
+      "fraction": 0,
+      "items": {}
+    }
+  }
+]

@@ -103,7 +103,7 @@ public final class AdvancedWorksClient {
             installTank=addRenderableWidget(StationUi.button(Component.literal("+Tank"),b->send(net.minecraft.client.gui.screens.Screen.hasShiftDown()
                     ?AdvancedRefineryMenu.INSTALL_FLUID_TANK_BULK:AdvancedRefineryMenu.INSTALL_FLUID_TANK))
                     .bounds(leftPos+62,topPos+2,34,14)
-                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Pick up a Create Copper Fluid Tank to expand shared fluid storage (+8,000 mB and +1 fluid type; requires Toolmaking Module). Hold Shift to fit stack."))).build());
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Pick up an empty Create Copper Fluid Tank. Each adds 8,000 mB and one fluid type. Requires a Toolmaking Module. Hold Shift to fit a stack."))).build());
             ejectTank=engineButton(AdvancedRefineryMenu.EJECT_FLUID_TANK,"-Tank",
                     "Return one Copper Fluid Tank when stored volume and fluid types fit within reduced capacity.",97,2,33,14);
             poolContainer=engineButton(AdvancedRefineryMenu.EXCHANGE_POOL_CONTAINER,"Pool",
@@ -233,7 +233,9 @@ public final class AdvancedWorksClient {
                     menu.poolUsedVolume(),menu.poolTotalCapacity(),
                     menu.poolUsedTypes(),menu.poolMaxTypes());
             StationUi.line(g,font,Component.literal(poolSummary),leftPos+10,topPos+92,121,StationUi.INK);
-            StationUi.line(g,font,Component.literal(menu.fluidToolmakingFitted()
+            if(menu.needsEmptyTank())
+                StationUi.line(g,font,StationNotice.Kind.TANK_NOT_EMPTY.text(),leftPos+10,topPos+104,168,StationUi.ERROR);
+            else StationUi.line(g,font,Component.literal(menu.fluidToolmakingFitted()
                     ?"Shared pool · hover for stored fluids":"Fit Toolmaking Module to add tanks"),leftPos+10,topPos+104,168,StationUi.MUTED);
             String problem=kilnProblem();
             StationUi.line(g,font,Component.literal(problem==null?"Reservoirs ready":problem),leftPos+10,topPos+117,168,

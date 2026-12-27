@@ -24,7 +24,10 @@ public record StationNotice(int menuId, Kind kind) implements CustomPacketPayloa
         MOVE_EMPTY("move_empty", "Your main inventory is empty."),
         MOVE_INELIGIBLE("move_ineligible", "None of these items can move to the worn belt in bulk."),
         MOVE_PARTIAL("move_partial", "Partly moved to the worn belt. The rest stayed in your inventory."),
-        MOVE_DONE("move_done", "Moved your inventory to the worn belt.");
+        MOVE_DONE("move_done", "Moved your inventory to the worn belt."),
+        TANK_NOT_EMPTY("tank_not_empty", "Use an empty Copper Fluid Tank."),
+        TANK_MODULE("tank_module", "Fit a Toolmaking Module first."),
+        TANK_FULL("tank_full", "All Copper Fluid Tank sockets are filled.");
 
         private final String key, fallback;
         Kind(String key, String fallback) { this.key = key; this.fallback = fallback; }
