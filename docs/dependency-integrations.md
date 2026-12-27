@@ -268,6 +268,10 @@ Two headless dedicated-server smoke probes were run on `35e413dd` using the ship
 
 The [two-visit check](../tools/mcbotty/expert_hub.md) depends on Minecraft 1.21.1's offline player UUID, gzipped player and saved data, English RCON responses, the dedicated server save and shutdown logs, and the three-row vanilla barrel layout. Curios 9.6.1+1.21.1 stores equipped and cosmetic items under `neoforge:attachments → curios:inventory → Curios → StacksHandler`. FTB Teams 2101.1.12 exposes the personal team through `ftbteams info`. FTB Quests must read the selected Expert bundle. The verification is deliberately sensitive to these formats. Check them against the pinned mod lock and repeat both fresh runs after an upgrade. An unrecognized format, missing receipt or timeout is inconclusive.
 
+### Walking Foundry fixture (#719)
+
+The [disposable server trial](../tools/mcbotty/fixtures/walkingfoundry/) reads FTB Chunks 2101.1.24 through `FTBChunksAPI.isManagerLoaded`, `getManager().getChunk(ChunkDimPos)` and `FTBChunksWorldConfig.noWilderness`. It refuses every claim, including the builder's own. On upgrades, recompile the separate Java 21 jar with the pinned server classpath and check a foreign boundary, release, player authority, loaded entities and a stopped reload. Check the independent reader against vanilla English command replies. The release mod never loads the pilot.
+
 ### McBotty's own rules
 - **Matching locks.** A tested revision must match the launching checkout's `pack.lock.json` and `coppermine/mods.lock.json`, because `-PcopperPlay` takes its other mods from that checkout.
 - **Disposable folders only.** `prepare` deletes only folders carrying `.mcbotty-disposable`.
