@@ -147,8 +147,10 @@ public final class RoomBindingGameTests {
                     && disk.available(GUEST, other) && grant.operation().equals(OP)
                     && grant.room().equals(issued.room()) && registry.room(issued.room()).orElseThrow().grant().equals(grant)
                     && disk.cells().isEmpty() && disk.entrances().isEmpty(), "Wrong debit or room");
-            h.assertTrue(!registry.reserve(OWNER, OP, BLANK) && !registry.reserve(OWNER, OP, other)
-                    && !registry.reserve(OWNER, UUID.randomUUID(), BLANK) && disk.writes == 0, "Replayed payment");
+            h.assertTrue(!registry.reserve(GUEST, OP, other) && disk.available(GUEST, other) && disk.writes == 0,
+                    "Reused an operation with a fresh blank owned by another player");
+            h.assertTrue(!registry.reserve(OWNER, OP, BLANK) && !registry.reserve(OWNER, UUID.randomUUID(), BLANK)
+                    && !registry.reserve(OWNER, UUID.randomUUID(), other) && disk.writes == 0, "Replayed payment");
         });
         var torn = base.reopen();
         torn.loseOnDebit = other;
