@@ -1,11 +1,17 @@
 package dev.zythis.coppermine;
 
+import dev.zythis.coppermine.ConduitStagePanel.*;
+import io.netty.buffer.Unpooled;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -61,6 +67,147 @@ public final class ConduitStageGameTests {
             h.assertTrue(actor.getInventory().countItem(WaterMillContent.gearStage()) == bag
                     && node.hardware().count(KEY) == fitted, "wrong stage count");
         }
+    }
+
+    private static final String PANEL = "conduit_stage_panel";
+
+    private static Request ask(Rig r, Step step, UUID token) {
+        return new Request(r.menu.containerId, 8000000001L, ARM, r.menu.tab, r.menu.tab == 2 ? -1 : 3, step, token);
+    }
+
+    private static Reply act(Rig r, Step step) { return r.menu.panel.process(r.actor, ask(r, step, null)); }
+
+    private static Rig top(GameTestHelper h) {
+        var r = new Rig(h);
+        r.node.port(ConduitDomain.ITEM, EAST).speed = ConduitPort.ITEM_RATES.length - 1;
+        r.node.portsChanged();
+        return r;
+    }
+
+    @GameTest(template = "test_room", batch = PANEL)
+    public static void localStageCodecsPreserveHighestColorPaymentAndMeasuredZero(GameTestHelper h) {
+        var r = top(h);
+        var view = act(r, Step.LOOK);
+        var ready = act(r, Step.INSTALL);
+        h.assertTrue(view.source() == Source.MAXIMUM && ready.state() == State.READY, "missing quote");
+        var confirm = ask(r, Step.CONFIRM, ready.token());
+        var sample = new Sample(20, 256, 0, 0, 4, Items.RAIL, 8, 0, true);
+        var response = new Reply(r.menu.containerId, -9, State.MEASURED, Source.BASE, 4, 0x8001, null, sample);
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), h.getLevel().registryAccess());
+        try {
+            Request.CODEC.encode(buffer, confirm);
+            for (var value : java.util.List.of(view, ready, response)) Reply.CODEC.encode(buffer, value);
+            h.assertTrue(buffer.readableBytes() < 256 && confirm.equals(Request.CODEC.decode(buffer)), "unexpected request size or identity");
+            for (var value : java.util.List.of(view, ready, response))
+                h.assertTrue(value.equals(Reply.CODEC.decode(buffer)), "lost response fields");
+            h.assertTrue(!buffer.isReadable(), "trailing data");
+        } finally {
+            buffer.release();
+        }
+        r.counts(2, 0);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = PANEL)
+    public static void localStageConfirmationCanChargeOnceAndReturnOnADormantKey(GameTestHelper h) {
+        var r = top(h);
+        act(r, Step.LOOK);
+        var ready = act(r, Step.INSTALL);
+        r.counts(2, 0);
+        var confirm = ask(r, Step.CONFIRM, ready.token());
+        var receipt = r.menu.panel.process(r.actor, confirm);
+        h.assertTrue(receipt.state() == State.INSTALLED && receipt.installed() == 1 && receipt.fittedMask() == 8
+                && r.menu.panel.process(r.actor, confirm).state() == State.STALE, "wrong or repeated debit");
+        r.counts(1, 1);
+        r.node.port(ConduitDomain.ITEM, EAST).extract = false;
+        r.node.portsChanged();
+        h.getLevel().setBlockAndUpdate(r.node.getBlockPos().east(), Blocks.AIR.defaultBlockState());
+        var view = act(r, Step.LOOK);
+        h.assertTrue(view.source() == Source.NO_RULE && view.installed() == 1 && view.fittedMask() == 8, "lost dormant key");
+        var back = ask(r, Step.CONFIRM, act(r, Step.RECOVER).token());
+        var returned = r.menu.panel.process(r.actor, back);
+        h.assertTrue(returned.state() == State.RETURNED && returned.installed() == 0 && returned.fittedMask() == 0
+                && r.menu.panel.process(r.actor, back).state() == State.STALE, "wrong or repeated return");
+        r.counts(2, 0);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = PANEL)
+    public static void localStageRejectsSlowerRulesAndOtherTransportPayments(GameTestHelper h) {
+        var r = top(h);
+        r.node.port(ConduitDomain.ITEM, EAST).speed = 0;
+        var alias = r.node.rule(ConduitDomain.ITEM, EAST, WEST, 2);
+        alias.extract = true;
+        alias.extractChannel = 3;
+        alias.control = ConduitPort.Control.NEVER;
+        alias.speed = ConduitPort.ITEM_RATES.length - 1;
+        r.node.portsChanged();
+        h.assertTrue(act(r, Step.LOOK).source() == Source.BASE && act(r, Step.INSTALL).state() == State.STALE,
+                "an inactive maximum should not qualify its active slow sibling");
+        for (int tab : new int[]{1, 2}) {
+            r.button(10 + tab);
+            act(r, Step.LOOK);
+            h.assertTrue(act(r, Step.INSTALL).state() == State.STALE, "charged for another transport");
+        }
+        r.counts(2, 0);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = PANEL)
+    public static void changingTheLocalViewOrFilterCancelsTheStageOffer(GameTestHelper h) {
+        var r = top(h);
+        act(r, Step.LOOK);
+        var first = act(r, Step.INSTALL).token();
+        var wrong = new Request(r.menu.containerId, 23, ARM, 0, 4, Step.CONFIRM, first);
+        h.assertTrue(r.menu.panel.process(r.actor, wrong).state() == State.STALE
+                && r.menu.panel.process(r.actor, ask(r, Step.CONFIRM, first)).state() == State.STALE, "accepted a substituted color");
+        act(r, Step.LOOK);
+        var old = act(r, Step.INSTALL).token();
+        h.assertTrue(r.menu.setGhost(0, new ItemStack(Items.IRON_INGOT), FluidStack.EMPTY)
+                && r.menu.panel.process(r.actor, ask(r, Step.CONFIRM, old)).state() == State.STALE, "ignored ghost edit");
+        act(r, Step.LOOK);
+        var last = act(r, Step.INSTALL).token();
+        act(r, Step.BACK);
+        h.assertTrue(last != null && r.menu.panel.process(r.actor, ask(r, Step.CONFIRM, last)).state() == State.STALE,
+                "confirmed after leaving");
+        r.counts(2, 0);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = PANEL)
+    public static void stagePanelDeclinesAChangedSignalAtConfirmation(GameTestHelper h) {
+        var r = top(h);
+        var port = r.node.port(ConduitDomain.ITEM, EAST);
+        port.control = ConduitPort.Control.WITHOUT_SIGNAL;
+        port.signalChannel = -1;
+        r.node.portsChanged();
+        act(r, Step.LOOK);
+        var old = act(r, Step.INSTALL).token();
+        h.getLevel().setBlockAndUpdate(r.node.getBlockPos().above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        h.assertTrue(old != null && r.menu.panel.process(r.actor, ask(r, Step.CONFIRM, old)).state() == State.STALE,
+                "charged after signal changed");
+        r.counts(2, 0);
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = PANEL)
+    public static void stagePanelReportsOneWholeWindowAndDistinguishesIdleFromUnknown(GameTestHelper h) {
+        var r = top(h);
+        h.runAfterDelay(3, () -> {
+            // Exercise the menu's delayed send explicitly, without an automatic player broadcast consuming it.
+            var panel = new ConduitStagePanel(r.menu);
+            var q = ask(r, Step.MEASURE, null);
+            var first = panel.process(r.actor, q);
+            h.assertTrue(first.state() == State.SAMPLING && first.sample() == null, "guessed a measurement");
+            h.runAfterDelay(20, () -> h.assertTrue(panel.finish(r.actor) == null, "reported a partial tick"));
+            h.runAfterDelay(21, () -> {
+                var measured = panel.finish(r.actor);
+                h.assertTrue(measured != null && measured.state() == State.MEASURED && measured.serial() == q.serial()
+                        && measured.sample().ticks() == 20 && measured.sample().color() == 0 && measured.sample().arm() == 0
+                        && panel.finish(r.actor) == null, "missing or repeated measured zero " + measured);
+                h.succeed();
+            });
+        });
     }
 
     @GameTest(template = "test_room", batch = BATCH)

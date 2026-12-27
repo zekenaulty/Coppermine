@@ -36,6 +36,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
     public final BlockPos pos;
     public final CopperlineConduitEntity conduit;
     final ConduitStageSession stages = new ConduitStageSession(this);
+    public final ConduitStagePanel panel = new ConduitStagePanel(this);
     public int blockFace = -1, rule;
     public int face, tab, filterSide, selected;
     /** Client presentation only. The compact port map shares the sample palette area. */
@@ -211,6 +212,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     /** Puts a sample in a filter slot: the item itself on the item tab, the fluid it holds on the fluid tab. */
     boolean setGhost(int slot, ItemStack item, FluidStack fluid) {
+        panel.reset();
         if (slot < 0 || slot >= ConduitFilter.SIZE) return false;
         var f = filter();
         switch (domain()) {
@@ -228,7 +230,7 @@ public final class ConduitMenu extends AbstractContainerMenu {
 
     @Override
     public void clicked(int id, int button, ClickType type, Player p) {
-        stages.clear();
+        panel.reset();
         if (id < 0 || id >= slots.size() || !editable(p)) return;
         var s = slots.get(id).getItem();
         if (!s.isEmpty() && setGhost(selected, s, FluidStack.EMPTY)) selected = (selected + 1) % ConduitFilter.SIZE;
@@ -240,14 +242,23 @@ public final class ConduitMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        if (inventory.player instanceof ServerPlayer actor && actor.containerMenu == this) {
+            var measurement = panel.finish(actor);
+            if (measurement != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(actor, measurement);
+        }
+    }
+
+    @Override
     public void removed(Player player) {
-        stages.clear();
+        panel.reset();
         super.removed(player);
     }
 
     @Override
     public boolean clickMenuButton(Player p, int id) {
-        stages.clear();
+        panel.reset();
         if (id >= COPY && id <= PASTE) return clipboard(p, id);
         if (!usable(p)) return false;
         if (id >= 0 && id < 6) { face = id; blockFace = -1; rule = selected = 0; selectFittingFilter(); return true; }

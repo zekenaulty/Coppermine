@@ -14,6 +14,7 @@ final class ConduitStageSession {
     private Preview pending;
     private UUID token;
     private ConduitStageOrder order;
+    private Source source;
 
     ConduitStageSession(ConduitMenu menu) {
         this.menu = menu;
@@ -23,6 +24,7 @@ final class ConduitStageSession {
         if (order != null) order.close();
         order = null;
         selected = null;
+        source = null;
         pending = null;
         token = null;
     }
@@ -52,7 +54,9 @@ final class ConduitStageSession {
         if (!matches(actor, key)) return null;
         var node = menu.conduit;
         long before = node.portRevision();
-        var reading = inspect(actor.serverLevel(), node, key);
+        var pin = ConduitHardwareEdit.source(actor, node, key);
+        var reading = inspect(actor, node, key, pin);
+        if (pin != null && !pin.current(actor, node, key)) return null;
         if (!matches(actor, key) || node.portRevision() != before) return null;
         int mask = 0;
         for (var installed : node.hardware().installed()) {
@@ -61,8 +65,20 @@ final class ConduitStageSession {
                 mask |= 1 << (energy ? 0 : slot.color());
         }
         selected = key;
+        source = pin;
         selectedRevision = before;
         return new Selection(reading, mask);
+    }
+
+    boolean hasSource(ServerPlayer actor) {
+        return selected != null && matches(actor, selected) && source != null
+                && source.current(actor, menu.conduit, selected) && selectedRevision == menu.conduit.portRevision();
+    }
+
+    boolean canBoost(ServerPlayer actor) {
+        return selected != null && matches(actor, selected) && selectedRevision == menu.conduit.portRevision()
+                && ConduitHardwareEdit.canBoost(actor, menu.conduit, selected, source)
+                && selectedRevision == menu.conduit.portRevision();
     }
 
     boolean sample(ServerPlayer actor) {
@@ -96,7 +112,8 @@ final class ConduitStageSession {
         }
         var offer = offer(actor, menu, menu.conduit, key, action, (player, raw, node, slot) ->
                 raw == menu && node == menu.conduit && slot.equals(selected) && menu.blockFace == -1
-                        && menu.side() == slot.arm() && menu.domain() == slot.domain() && menu.editable(player));
+                        && menu.side() == slot.arm() && menu.domain() == slot.domain() && menu.editable(player)
+                        && (action == Action.RECOVER || source != null && source.current(player, node, slot)));
         if (offer.verdict() == Verdict.READY && (key != selected || menu.conduit.portRevision() != selectedRevision)) {
             clear();
             return new Quote(Verdict.STALE, null);

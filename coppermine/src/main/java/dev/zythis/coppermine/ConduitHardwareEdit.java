@@ -131,7 +131,18 @@ final class ConduitHardwareEdit {
                 ? Source.capture(level, node.getBlockPos().relative(key.arm()), null) : null);
     }
 
+    // Only a working maximum-speed item rule can use the trial allowance. A slower alias is not evidence.
+    static boolean canBoost(ServerPlayer actor, CopperlineConduitEntity node, Key key, Source pin) {
+        return key.domain() == ConduitDomain.ITEM && pin != null && pin.current(actor, node, key)
+                && inspect(actor.serverLevel(), node, key, pin, true).usable()
+                && pin.current(actor, node, key);
+    }
+
     private static Reading inspect(ServerLevel level, CopperlineConduitEntity node, Key key, Source source) {
+        return inspect(level, node, key, source, false);
+    }
+
+    private static Reading inspect(ServerLevel level, CopperlineConduitEntity node, Key key, Source source, boolean maximum) {
         var at = node.getBlockPos();
         var from = at.relative(key.arm());
         boolean configured = false, usable = false, unknown = false;
@@ -141,7 +152,8 @@ final class ConduitHardwareEdit {
         for (var port : node.routes(key.domain(), key.arm())) {
             if (!port.extract || key.domain() != ConduitDomain.ENERGY && port.extractChannel != key.color()) continue;
             configured = true;
-            if (!open || source == null || port.control == ConduitPort.Control.NEVER) continue;
+            if (!open || source == null || port.control == ConduitPort.Control.NEVER
+                    || maximum && port.speed != ConduitPort.ITEM_RATES.length - 1) continue;
             if (port.control != ConduitPort.Control.ALWAYS) {
                 int signal = port.signalChannel >= 0 ? ConduitRedstone.sampledLevel(level, at, port.signalChannel)
                         : !ConduitRedstone.signalAreaLoaded(level, at) ? -1 : level.hasNeighborSignal(at) ? 15 : 0;
