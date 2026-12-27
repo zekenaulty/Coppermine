@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -121,8 +122,11 @@ final class ConduitTransfer {
         // A nonempty tank may refuse extraction. Wait for a simulated drain before walking.
         List<FluidTarget> ordered = null;
         int budget = batch;
-        for (int tank = 0; tank < source.getTanks() && budget > 0; tank++) {
-            var inTank = source.getFluidInTank(tank);
+        // Emptying a pooled entry shifts later types down, even if a new fill slot hides the change.
+        // Keep each original type once. All reserve checks and typed drains still use the live port.
+        List<FluidStack> types = source instanceof WorkshopFluidPort workshop ? workshop.compactingOffers() : List.of();
+        for (int tank = 0; budget > 0 && tank < (types.isEmpty() ? source.getTanks() : types.size()); tank++) {
+            var inTank = types.isEmpty() ? source.getFluidInTank(tank) : types.get(tank);
             if (inTank.isEmpty()) continue;
             int spare = port.extractFilter.spare(source, inTank.copyWithAmount(Math.min(budget, inTank.getAmount())));
             if (spare <= 0) continue;
