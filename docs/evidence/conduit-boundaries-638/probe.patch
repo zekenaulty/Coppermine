@@ -1,0 +1,144 @@
+diff --git a/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitHardwareEditGameTests.java b/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitHardwareEditGameTests.java
+index eda18e22172825f8439c55680a2cba46d99b8f06..83e219cb7eae477f932d8654c952925c9def47f1 100644
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitHardwareEditGameTests.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/ConduitHardwareEditGameTests.java
+@@ -495,4 +495,139 @@ public final class ConduitHardwareEditGameTests {
+         h.assertTrue(r.balance() == 1 && r.fitted() == 0 && r.node.fitted(EAST), "fitting disturbed");
+         h.succeed();
+     }
++
++    // Private serialization probe. Only detached NBT goes through the cut matrix.
++    // Never apply a combined state to a player, entity, level, file or actual inventory.
++    private static net.minecraft.nbt.CompoundTag detached(net.minecraft.nbt.CompoundTag snapshot) {
++        try {
++            var raw = new java.io.ByteArrayOutputStream();
++            net.minecraft.nbt.NbtIo.writeCompressed(snapshot, raw);
++            var from = new java.io.ByteArrayInputStream(raw.toByteArray());
++            var copy = net.minecraft.nbt.NbtIo.readCompressed(from, net.minecraft.nbt.NbtAccounter.create(4194304));
++            if (!snapshot.equals(copy)) throw new AssertionError("compressed NBT mismatch");
++            return copy;
++        } catch (java.io.IOException e) { throw new AssertionError(e); }
++    }
++
++    private record Image(net.minecraft.nbt.ListTag bag, net.minecraft.nbt.CompoundTag ledger,
++                         net.minecraft.nbt.ListTag drops) {
++        static Image take(Rig r) {
++            var h = r.h;
++            var level = h.getLevel();
++            var at = r.node.getBlockPos();
++            var regs = level.registryAccess();
++            var saved = detached(r.owner.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
++            var bag = saved.getList("Inventory", net.minecraft.nbt.Tag.TAG_COMPOUND);
++            var be = level.getBlockEntity(at);
++            h.assertTrue(be == r.node || (be == null && level.getBlockState(at).isAir()), "unexpected replacement");
++            var ledger = be == null ? new net.minecraft.nbt.CompoundTag() : detached(be.saveWithFullMetadata(regs));
++            var drops = new net.minecraft.nbt.ListTag();
++            for (var loose : level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1))) {
++                if (!loose.getItem().is(WaterMillContent.gearStage())) continue;
++                drops.add(detached(loose.saveWithoutId(new net.minecraft.nbt.CompoundTag())));
++            }
++            var image = new Image(bag, ledger, drops);
++            h.assertTrue(image.bagCount(r) == r.balance() && image.held() == r.fitted()
++                    && image.looseCount(r) == r.loose(), "record changed in serialization");
++            return image;
++        }
++
++        int bagCount(Rig r) {
++            var inv = new net.minecraft.world.entity.player.Inventory(r.owner);
++            inv.load(bag.copy());
++            return inv.countItem(WaterMillContent.gearStage());
++        }
++
++        int held() {
++            var components = ConduitHardware.read(ledger);
++            if (components.installed().stream().anyMatch(it -> !it.key().equals(KEY)))
++                throw new AssertionError("unaccounted stage");
++            return components.count(KEY);
++        }
++
++        int looseCount(Rig r) {
++            int count = 0;
++            for (int i = 0; i < drops.size(); i++) {
++                var stack = ItemStack.parseOptional(r.h.getLevel().registryAccess(), drops.getCompound(i).getCompound("Item"));
++                r.h.assertTrue(ItemStack.isSameItemSameComponents(stack, ConduitHardware.stage()), "wrong serialized drop");
++                count += stack.getCount();
++            }
++            return count;
++        }
++    }
++
++    private static void boundaries(Rig r, String step, Image old, Image next, int bagChange, int heldChange) {
++        int looseChange = -bagChange - heldChange;
++        r.h.assertTrue(next.bagCount(r) - old.bagCount(r) == bagChange && next.held() - old.held() == heldChange
++                && next.looseCount(r) - old.looseCount(r) == looseChange, "wrong transition");
++        int[] totals = new int[8];
++        for (int mask = 0; mask < 8; mask++) {
++            // Bit zero player inventory, bit one conduit block entity, bit two loose-item data.
++            var p = (mask & 1) == 0 ? old : next;
++            var c = (mask & 2) == 0 ? old : next;
++            var e = (mask & 4) == 0 ? old : next;
++            int total = p.bagCount(r) + c.held() + e.looseCount(r);
++            int wanted = 1 + ((mask & 1) == 0 ? 0 : bagChange) + ((mask & 2) == 0 ? 0 : heldChange)
++                    + ((mask & 4) == 0 ? 0 : looseChange);
++            r.h.assertTrue(total == wanted && total >= 0 && total <= 2, "unexplained cut " + step + "/" + mask);
++            totals[mask] = total;
++        }
++        r.h.assertTrue(r.balance() + r.fitted() + r.loose() == 1, "probe touched live stock");
++        System.out.println("BOUNDARY " + step + " totals=" + java.util.Arrays.toString(totals));
++    }
++
++    @GameTest(template = "test_room", batch = "stage_boundaries_638")
++    public static void detachedInstallAndRecovery(GameTestHelper h) {
++        var r = new Rig(h);
++        var before = Image.take(r);
++        var original = r.ready(r.owner, INSTALL);
++        var quoted = Image.take(r);
++        boundaries(r, "preview", before, quoted, 0, 0);
++        r.expect(CHANGED, original);
++        var installed = Image.take(r);
++        boundaries(r, "install", quoted, installed, -1, 1);
++        var dormant = r.ready(r.owner, RECOVER);
++        var regs = h.getLevel().registryAccess();
++        r.node.loadWithComponents(installed.ledger.copy(), regs);
++        r.expect(STALE, dormant);
++        var resumed = Image.take(r);
++        boundaries(r, "stale", installed, resumed, 0, 0);
++        r.expect(CHANGED, r.ready(r.owner, RECOVER));
++        var returned = Image.take(r);
++        boundaries(r, "return", resumed, returned, 1, -1);
++        h.succeed();
++    }
++
++    @GameTest(template = "test_room", batch = "stage_boundaries_638")
++    public static void detachedRefusedReturn(GameTestHelper h) {
++        var r = new Rig(h);
++        r.install();
++        var q = r.ready(r.owner, RECOVER);
++        var items = r.owner.getInventory().items;
++        for (int i = 0; i < items.size(); i++) items.set(i, new ItemStack(Items.STONE, 64));
++        var full = Image.take(r);
++        r.expect(NO_SPACE, q);
++        var rejected = Image.take(r);
++        boundaries(r, "refusal", full, rejected, 0, 0);
++        h.assertTrue(full.bag.equals(rejected.bag) && full.ledger.equals(rejected.ledger), "refusal changed records");
++        h.succeed();
++    }
++
++    @GameTest(template = "test_room", batch = "stage_boundaries_638")
++    public static void detachedBreakAndPickup(GameTestHelper h) {
++        var r = new Rig(h);
++        r.install();
++        var fitted = Image.take(r);
++        var at = r.node.getBlockPos();
++        h.assertTrue(r.owner.gameMode.destroyBlock(at) && h.getLevel().getBlockState(at).isAir(), "mining denied");
++        var broken = Image.take(r);
++        boundaries(r, "break", fitted, broken, 0, -1);
++        for (var drop : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1))) {
++            if (!drop.getItem().is(WaterMillContent.gearStage())) continue;
++            drop.setNoPickUpDelay();
++            drop.playerTouch(r.owner);
++        }
++        boundaries(r, "pickup", broken, Image.take(r), 1, 0);
++        h.succeed();
++    }
+ }

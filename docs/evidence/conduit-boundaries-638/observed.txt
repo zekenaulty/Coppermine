@@ -1,0 +1,7 @@
+BOUNDARY break totals=[1, 1, 0, 0, 2, 2, 1, 1]
+BOUNDARY install totals=[1, 0, 2, 1, 1, 0, 2, 1]
+BOUNDARY pickup totals=[1, 2, 1, 2, 0, 1, 0, 1]
+BOUNDARY preview totals=[1, 1, 1, 1, 1, 1, 1, 1]
+BOUNDARY refusal totals=[1, 1, 1, 1, 1, 1, 1, 1]
+BOUNDARY return totals=[1, 2, 0, 1, 1, 2, 0, 1]
+BOUNDARY stale totals=[1, 1, 1, 1, 1, 1, 1, 1]
