@@ -57,6 +57,6 @@ Stopping the drive, powering the hearth with redstone or losing a required block
 
 ## Fit the casting
 
-Face a placed Advanced Refinery. Put a **separate** support two blocks to its left and another two blocks to its right, at the same height. Leave a one-block gap between each support and the refinery. Use one bedplate on the left support. The fitted end holds the casting. Use an empty hand there to lift it again.
+Face a placed Advanced Refinery. Put a **separate** support two blocks to its left and another two blocks to its right, at the same height. Keep each gap open or use it for a Coppermine Conduit. Use one bedplate on the left support. The fitted end holds the casting. Use an empty hand there to lift it again.
 
-This first installation checks alignment and keeps the existing controller, inventory and jobs intact. It adds no speed bonus or new refinery operation. The optional [inspection gallery](industrial-forms.md) remains independent.
+Use the right support with empty hands to commission a [Refinery Hall](refinery-hall.md). A draw makes 32 conduits and saves two copper sheets while your grid stays available. The optional [inspection gallery](industrial-forms.md) remains independent.

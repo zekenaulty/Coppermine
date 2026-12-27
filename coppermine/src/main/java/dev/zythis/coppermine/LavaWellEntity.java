@@ -51,6 +51,7 @@ public final class LavaWellEntity extends KineticBlockEntity {
     private String heat = DEFAULT_HEAT;
     private int stone, lava, drill, melt, pushCooldown, lastSyncedLava = -1;
     private final Tank tank = new Tank();
+    private boolean delivering;
 
     public LavaWellEntity(BlockPos pos, BlockState state) {
         super(FirstLavaContent.LAVA_WELL_ENTITY.get(), pos, state);
@@ -82,6 +83,7 @@ public final class LavaWellEntity extends KineticBlockEntity {
     public int lava() { return lava; }
     public int stone() { return stone; }
     public IFluidHandler tank() { return tank; }
+    boolean delivering() { return delivering; }
     public boolean isPaused() { return level != null && level.hasNeighborSignal(worldPosition); }
     Component heatName() {
         var item = BuiltInRegistries.ITEM.get(ResourceLocation.tryParse(heat));
@@ -120,8 +122,7 @@ public final class LavaWellEntity extends KineticBlockEntity {
         if (!level.hasChunkAt(below)) return;
         var target = level.getCapability(Capabilities.FluidHandler.BLOCK, below, Direction.UP);
         if (target == null) return;
-        int filled = target.fill(new FluidStack(Fluids.LAVA, Math.min(lava, PUSH_AMOUNT)), IFluidHandler.FluidAction.EXECUTE);
-        if (filled > 0) { lava -= filled; setChanged(); }
+        tank.deliverTo(new FluidStack(Fluids.LAVA, Math.min(lava, PUSH_AMOUNT)), target);
     }
 
     private void setActive(boolean active) {
@@ -223,18 +224,45 @@ public final class LavaWellEntity extends KineticBlockEntity {
     }
 
     /** Drain-only lava tank. Fill is refused, so a pipe cannot push lava (or anything else) back in. */
-    private final class Tank implements IFluidHandler {
+    private final class Tank implements ConduitFluidOutlet {
+        private boolean available() {
+            return !delivering && !isRemoved() && level != null && level.hasChunkAt(worldPosition)
+                    && level.getBlockEntity(worldPosition) == LavaWellEntity.this;
+        }
+
+        private boolean matches(FluidStack request) {
+            return !request.isEmpty() && FluidStack.isSameFluidSameComponents(request, new FluidStack(Fluids.LAVA, 1));
+        }
+
+        @Override public int deliverTo(FluidStack request, IFluidHandler receiver) {
+            if (!available() || level.isClientSide || !matches(request) || request.getAmount() > lava) return 0;
+            // Lock the whole outlet, including the downward push, through the resulting comparator update.
+            delivering = true;
+            try {
+                int amount = request.getAmount();
+                int filled = Mth.clamp(receiver.fill(request.copy(), FluidAction.EXECUTE), 0, amount);
+                if (filled > 0) {
+                    lava -= filled;
+                    setChanged();
+                    sync();
+                }
+                return filled;
+            } finally {
+                delivering = false;
+            }
+        }
+
         @Override public int getTanks() { return 1; }
         @Override public FluidStack getFluidInTank(int t) { return t == 0 && lava > 0 ? new FluidStack(Fluids.LAVA, lava) : FluidStack.EMPTY; }
         @Override public int getTankCapacity(int t) { return t == 0 ? TANK : 0; }
         @Override public boolean isFluidValid(int t, FluidStack s) { return t == 0 && s.is(Fluids.LAVA); }
         @Override public int fill(FluidStack s, FluidAction a) { return 0; }
         @Override public FluidStack drain(FluidStack s, FluidAction a) {
-            return s.isEmpty() || !s.is(Fluids.LAVA) ? FluidStack.EMPTY : drain(s.getAmount(), a);
+            return matches(s) ? drain(s.getAmount(), a) : FluidStack.EMPTY;
         }
         @Override public FluidStack drain(int amount, FluidAction a) {
             int n = Math.min(amount, lava);
-            if (n <= 0 || isRemoved()) return FluidStack.EMPTY;
+            if (n <= 0 || !available()) return FluidStack.EMPTY;
             if (a.execute()) { lava -= n; setChanged(); sync(); }
             return new FluidStack(Fluids.LAVA, n);
         }
