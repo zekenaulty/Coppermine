@@ -6,7 +6,7 @@ The Hall mounts a traveling carriage behind your [Advanced Refinery](advanced-re
 
 ## Fit the bed
 
-[Cast one bedplate](industrial-foundry.md) and make another pair of Foundry Supports with two iron blocks and a shaft. Face the refinery. Set a support two blocks to each side at bench height. Leave each gap open or run a Coppermine Conduit through it. Use **one** bedplate on the left support.
+[Cast one bedplate](industrial-foundry.md) and make another pair of Foundry Supports with two iron blocks and a shaft. Face the refinery. Set a support two blocks to each side at bench height. To seat the casting, leave each gap open or run a Coppermine Conduit through it. Use **one** bedplate on the left support. Once seated, the side ports are free for other connections. Keep the rear rail clear throughout operation.
 
 ```text
                  Rear
@@ -19,7 +19,9 @@ The Hall mounts a traveling carriage behind your [Advanced Refinery](advanced-re
                  Aisle
 ```
 
-Leave the space above each support clear for the end bearings. The carriage crosses the rear row one block above the shaft. Keep the front aisle open so you can use the refinery and see where the carriage stopped. In this layout the drive goes into the back and a base Solar Hearth sits below **R**. Make sure the workshop reads **Kindled** or hotter and the shaft is turning.
+Leave the space above each support clear for the end bearings. The carriage crosses the rear row one block above the shaft. In this layout the drive goes into the back and a base Solar Hearth sits below **R**. Make sure the workshop reads **Kindled** or hotter and the shaft is turning.
+
+**Leave an aisle.** The rig fits on a 7 × 7 floor with a standing space at each support. To reach the barrels from behind and see the whole carriage from the front, allow an extra row at both edges before putting up walls.
 
 1. Empty both hands. Use the **right** support to open [the panel](evidence/refinery-hall-673/panel.png). Choose **Inspect** to locate a clearance or access problem.
 2. Select **Form**. The drive engages and makes one dry turn without charging supplies. Leave room on the network for two additional Mechanical Press loads until you release the Hall.

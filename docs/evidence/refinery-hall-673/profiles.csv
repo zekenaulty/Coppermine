@@ -1,0 +1,5 @@
+mode,x,staged,crafted,first_claim,retry,placed,commissioned,delivered,drawers_staged,drawers_crafted,drawers_first,drawers_retry,sheets,total_inputs,barrel
+normal,47,3504,4950,5420,6028,6305,6746,6935,0,0,1,1,14,34,32
+easy,63,8677,9318,9538,9994,10200,10481,10710,0,0,1,1,6,26,32
+expert,79,12546,13540,13686,14135,14365,14683,14811,0,0,1,1,6,34,32
+extreme,95,16489,17042,17186,17527,17722,17982,18097,0,0,1,1,6,34,32

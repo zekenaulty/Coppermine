@@ -8,13 +8,14 @@
 
 ## Two live controls and one Hall
 
-Matched disposable client and dedicated server on each run. Flat 673, Normal industry, Peaceful, English, 1280 × 720 at GUI 2, 64 RPM. These are game ticks. The server sometimes ran below 20 TPS. McBotty used the game UI, with console setup for the plants, supplies, settings, teleports and test interruptions. No production saves or accounts.
+Matched disposable client and dedicated server on each run. Flat 673, Normal industry and 64 RPM unless specified, Peaceful, English, 1280 × 720 at GUI 2. These are game ticks. The server sometimes ran below 20 TPS. McBotty used the game UI, with console setup for the plants, supplies, settings, teleports and test interruptions. No production saves or accounts.
 
 | Machine | Source revision | SHA-256 of the JAR on both sides |
 | --- | --- | --- |
 | Compact | `2a7f080c` | `2d4c6fb354e076131c59bf6cd16c574c2db031f9441339d5af66819254e67d36` |
 | Hall | `3c0a94f3` | `e2c3ae894fb97053a750c3bd400b3bc6f2a2374a704acca50134c6efcc6f23f0` |
 | Display fixes and water wheels | `379107fe` | `5da16fbfe805f5a4fb2976ce9b58a3afee5940fabd60afe5a9a7f0fc13946609` |
+| Quest and profile checks | `88bf0925` | `7ce0b739143e719905fd2df539b93c3ec97341295de18b9608840a0a1aaf928b` |
 
 | Measured work | One compact | Four compacts | Hall |
 | --- | ---: | ---: | ---: |
@@ -47,7 +48,7 @@ In a separate fixture put five returned pieces in the empty field box. Feed four
 
 ## Capital and repeat demand
 
-The numbers below are **modeled raw stock units**. They count each ingot, log, bucket or other raw supply as one, irrespective of rarity. Compare the same build across modes, or two builds on the same mode. No live timing outside Normal is implied.
+The numbers below are **modeled raw stock units**. They count each ingot, log, bucket or other raw supply as one, irrespective of rarity. Compare the same build across modes, or two builds on the same mode. Timing comparisons use Normal only.
 
 | Mode | Bare refinery ×1 / ×4 | Mechanical grids ×1 / ×4 | Hall with existing heat / new hearth | First 32 ordinary → Hall | Sustained per 32 ordinary → Hall |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -114,4 +115,23 @@ Leave that barrel full. Replace the mill with shafts on x47, y−59, z36 through
 
 The frame occupies a five-wide, two-deep, two-high work area. Allow extra room for the hearth, drive, pipes and access as in [the field setup](#walk-the-first-order). Facing south, the west face takes Input and the east exports Products. Plan for bursts of 32 out every 76 ticks at 64 RPM with stocked inputs. Each bill brings in 26 items on Easy and 34 on Normal, Expert or Extreme. The two harder bills substitute eight industrial parts for eight sheets relative to Normal.
 
-The optional [Advanced Refinery quest](../../../coppermine/content/chapters/07-quarryworks.json) gained a discovery paragraph. The task still checks `coppermine:quarry/made_advanced_refinery` and [refinery_drawer](../../../coppermine/schema/rewards.json) still gives one packed Barrel Drawer to the team. The quest build, check and preview covered all four generated books. The live check used Normal JEI. It did not claim a quest reward.
+The optional [Advanced Refinery quest](../../../coppermine/content/chapters/07-quarryworks.json) gained a discovery paragraph. The task still checks `coppermine:quarry/made_advanced_refinery` and [refinery_drawer](../../../coppermine/schema/rewards.json) still gives one packed Barrel Drawer to the team. The quest build, check and preview covered all four generated books.
+
+## From the quest to a working machine
+
+On a new disposable server at seed 673, start on Normal. Keep the same client and use the console to queue Easy, Expert and Extreme in that order. Save and stop cleanly between modes. Rejoin after each restart and verify the **active** mode with `/coppermine difficulty`. The [ledger](profiles.csv) records observation ticks. It includes GUI time and setup, so use it to check the order of events, not crafting speed.
+
+1. **Set up a repeatable claim.** In each profile the fixture cleared the test character's inventory and belt slot, supplied the water and lava fan lessons, completed the four prerequisites of quest `3385D580B3540820`, revoked the Advanced Refinery advancement and reset this one quest. It opened the card by ID. This skips the earlier progression and the search for the card.
+2. **Earn the receipt.** Start with zero refineries and zero drawer rewards. The console supplied the five parts. In Survival, place each part into the [Project Table grid](normal-assembly.png) and shift-click the result. Only then did the advancement check pass. The inventory contained one refinery and no packed drawer.
+3. **Check the claim.** Click the team reward. [One drawer](normal-claimed.png) arrived. Scroll down to the [Hall instructions](normal-hint.png), reopen the card and click the same reward again. The count stayed at one. Resetting the test fixture between modes lets each mode exercise the full claim.
+4. **Use that refinery.** Crouch-place it on the hearth at the ledger's x coordinate, y−59, z40. The console set up the drive, supports, ports, one casting and one bill. Seat the casting by hand, Form and Draw 32. Verify the full bill at the end of the dry turn, an empty drawer and no open payment after delivery, and exactly 32 in the receiving barrel.
+5. **Compare recipes.** Press R on that barrel stack with Sort Hovered unbound. The crafting tab showed eight in every profile. Switch to the bedplate tab with Shift+Page Down. Check the label and parts against the bill charged in step 4.
+
+| Hall page | Sheets | Extra parts | Items paid | Conduits delivered |
+| --- | ---: | --- | ---: | ---: |
+| [Normal](normal-jei.png) | 14 | — | 34 | 32 |
+| [Easy](easy-jei.png) | 6 | — | 26 | 32 |
+| [Expert](expert-jei.png) | 6 | Four Pressure Frames and four Ceramic Seals | 34 | 32 |
+| [Extreme](extreme-jei.png) | 6 | Four Frame Banks and four Thermal Regulators | 34 | 32 |
+
+On each rejoin, before resetting the claim, every previous rig still had 32 in its barrel and no paid or stored output inside. This exercise used completed draws across profile changes. At ticks 18,553–18,555 the four barrels together held 128 conduits. The [separate restart trial](#one-space-two-viewers-and-a-cold-restart) kept a paid lot on Normal.
