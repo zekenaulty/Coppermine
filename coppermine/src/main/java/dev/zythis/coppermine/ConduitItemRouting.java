@@ -29,8 +29,13 @@ final class ConduitItemRouting {
     }
 
     static List<Target> targets(ServerLevel l, BlockPos start, int channel, BlockPos... skip) {
+        return targets(l, ConduitRoutes.receivers(l, start, ConduitDomain.ITEM, channel, ConduitTraffic.collect(l, start), skip));
+    }
+
+    static List<Target> targets(ServerLevel l, List<ConduitRoutes.Receiver> receivers) {
         var result = new ArrayList<Target>();
-        for (var r : ConduitRoutes.receivers(l, start, ConduitDomain.ITEM, channel, ConduitTraffic.collect(l, start), skip)) {
+        for (var r : receivers) {
+            if (!l.hasChunkAt(r.pos())) continue;
             var target = resolve(l, r);
             if (target != null) result.add(target);
         }

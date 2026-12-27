@@ -218,7 +218,8 @@ public final class StationComponentsMenu extends StationInventoryMenu implements
         if (!slot.mayPickup(p) || !slot.hasItem()) return ItemStack.EMPTY;
         var stack = slot.getItem();
         var old = stack.copy();
-        if (!installFromQuickMove(stack) && (!personal.showingBelt() || !personal.moveToBelt(stack))) return ItemStack.EMPTY;
+        if (!installFromQuickMove(stack) && (RefineryFluidPool.isCreateTank(stack)
+                || !personal.showingBelt() || !personal.moveToBelt(stack))) return ItemStack.EMPTY;
         if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY); else slot.setChanged();
         slot.onTake(p, stack);
         broadcastChanges();

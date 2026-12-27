@@ -100,14 +100,10 @@ public final class StationFluidsMenu extends StationInventoryMenu implements Sta
         if (StationNavigationState.handles(action)) return navigation.click(p, action);
         if (StationPlayerInventory.handlesAction(action)) return personal.click(p, action);
         if (action == INSTALL_ONE || action == INSTALL_BULK) {
-            if (!canModify(sp) || !RefineryFluidPool.isTankItem(getCarried())) return false;
+            if (!canModify(sp) || !RefineryFluidPool.isCreateTank(getCarried())) return false;
             var carried = getCarried();
             int used = RefineryComponents.install(table, sp, carried, action == INSTALL_BULK);
-            if (used <= 0) {
-                var reason = RefineryComponents.checkInstall(table, carried).reason();
-                if (reason != null) sp.displayClientMessage(Component.literal(reason), true);
-                return false;
-            }
+            if (used <= 0) return false;
             setCarried(carried.copyWithCount(carried.getCount() - used));
             broadcastChanges();
             return true;
@@ -178,7 +174,7 @@ public final class StationFluidsMenu extends StationInventoryMenu implements Sta
 
     public boolean canExchange() {
         var cursor = getCarried();
-        if (cursor.isEmpty() || RefineryFluidPool.isTankItem(cursor)) return false;
+        if (cursor.isEmpty() || RefineryFluidPool.isCreateTank(cursor)) return false;
         if (cursor.getCount() > 1 && owner.getInventory().getFreeSlot() < 0) return false;
         return cursor.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM) != null;
     }
@@ -206,7 +202,7 @@ public final class StationFluidsMenu extends StationInventoryMenu implements Sta
     }
 
     private boolean installFromQuickMove(ItemStack stack) {
-        if (!(owner instanceof ServerPlayer sp) || table == null || !canModify(sp) || !RefineryFluidPool.isTankItem(stack)) return false;
+        if (!(owner instanceof ServerPlayer sp) || table == null || !canModify(sp) || !RefineryFluidPool.isCreateTank(stack)) return false;
         int used = RefineryComponents.install(table, sp, stack, true);
         if (used <= 0) return false;
         stack.shrink(used);
@@ -242,7 +238,8 @@ public final class StationFluidsMenu extends StationInventoryMenu implements Sta
         if (!slot.mayPickup(p) || !slot.hasItem()) return ItemStack.EMPTY;
         var stack = slot.getItem();
         var old = stack.copy();
-        if (!installFromQuickMove(stack) && (!personal.showingBelt() || !personal.moveToBelt(stack))) return ItemStack.EMPTY;
+        if (!installFromQuickMove(stack) && (RefineryFluidPool.isCreateTank(stack)
+                || !personal.showingBelt() || !personal.moveToBelt(stack))) return ItemStack.EMPTY;
         if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY); else slot.setChanged();
         slot.onTake(p, stack);
         broadcastChanges();

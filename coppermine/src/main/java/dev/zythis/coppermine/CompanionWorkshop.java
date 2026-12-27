@@ -276,7 +276,7 @@ final class CompanionWorkshop {
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.MECHANICAL_CRAFTING)
             return table!=null&&(!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
-        if(RefineryFluidPool.isTankItem(item))
+        if(RefineryFluidPool.isCreateTank(item))
             return table!=null&&table.hasModule(StationModule.TOOLMAKING)?table.fluidPool().installTanks(item,secondary?item.getCount():1):0;
         if(item.is(com.simibubi.create.AllBlocks.MECHANICAL_CRAFTER.get().asItem()))
             return refinery==null?0:Math.max(0,refinery.feedCrafters(secondary?item.getCount():1));
