@@ -1,0 +1,13 @@
+game_tick,plant_x,z,temporary_rule
+13354,56,104,receive west
+13354,72,104,send up
+13474,72,104,off
+13474,56,104,off
+13474,88,104,receive west
+13474,104,104,send up
+13594,104,104,off
+13594,88,104,off
+21143,88,104,receive west
+21143,104,104,send up
+21263,104,104,off
+21263,88,104,off
