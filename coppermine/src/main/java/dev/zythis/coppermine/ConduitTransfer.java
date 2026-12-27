@@ -33,10 +33,18 @@ final class ConduitTransfer {
 
     /** Moves up to the face's batch of items, each slot to the first receiver in turn that takes it. */
     static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port) {
+        items(l, be, side, port, null);
+    }
+
+    static void items(ServerLevel l, CopperlineConduitEntity be, Direction side, ConduitPort port,
+                      ConduitObservation.Pulse pulse) {
         var pos = be.getBlockPos();
         var sourcePos = pos.relative(side);
         var source = l.getCapability(Capabilities.ItemHandler.BLOCK, sourcePos, port.target);
-        if (source == null) return;
+        if (source == null) {
+            if (pulse != null) pulse.finish(port.itemBatch(), 0, false, false);
+            return;
+        }
         // Poll once, and share one receiver order across all eligible offers in this pull.
         List<ConduitItemRouting.Target> ordered = null;
         int batch = port.itemBatch();
@@ -44,27 +52,33 @@ final class ConduitTransfer {
         for (int slot = 0; slot < source.getSlots() && budget > 0; slot++) {
             var offered = source.extractItem(slot, budget, true);
             if (offered.isEmpty()) continue;
+            if (pulse != null) pulse.stock = true;
             int spare = port.extractFilter.spare(source, offered);
             if (spare <= 0) continue;
             if (spare < offered.getCount()) offered = offered.copyWithCount(spare);
+            if (pulse != null) pulse.offered += offered.getCount();
             if (ordered == null) {
                 var targets = ConduitItemRouting.targets(l, pos, port.extractChannel, skip(port, sourcePos));
-                if (targets.isEmpty()) return;
+                if (targets.isEmpty()) break;
                 ordered = ConduitRoutes.order(targets, ConduitItemRouting.Target::priority, port.cursor, port.roundRobin);
             }
             for (var t : ordered) {
                 int room = t.room(offered);
-                if (room <= 0) continue;
-                int accepted = room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
-                if (accepted <= 0) continue;
+                int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
+                if (accepted <= 0) {
+                    if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
+                    continue;
+                }
                 var sample = offered.getItem();
                 int moved = commit(l, pos, source, slot, accepted, t.handler(), rest -> ItemHandlerHelper.insertItemStacked(source, rest, false));
+                if (pulse != null) pulse.offer(t.receiver(), room, accepted, moved);
                 if (moved < 0) break;
                 budget -= moved;
                 if (moved > 0) ConduitTraffic.moved(l, t.route(), side, sample);
                 break;
             }
         }
+        if (pulse != null) pulse.finish(batch, batch - budget, true, ordered != null);
         if (budget < batch) delivered(l, be, side, port, port.itemInterval());
     }
 
