@@ -1,0 +1,33 @@
+South-facing Hall at (40, −59, 38). North is up. All coordinates are in chunk (2, 2).
+This is the occupied layer and the trial service positions. Dots are open floor.
+
+       x33         x47
+z32    ###############
+z33    #.............#
+z34    #.......b.....#
+z35    #.............#
+z36    #.....IMQ.....#
+z37    #.....cSc.....#
+z38    #...wLcRcHe...#
+z39    #.............#
+z40    #.............#
+z41    #.............#
+z42    #......f......#
+z43    #.............#
+z44    #######++######
+z45    #......++.....#
+z46    #......++.....#
+z47    ###############
+
+# glass shell or divider     + lit route across the protected landing
+L left support with plate    H empty right support with Hall panel
+R Advanced Refinery          S Z shaft     M Industrial Heavy Water Mill
+I input barrel               Q collection barrel     c item conduit
+w seat plate at x37          e operate at x43
+b reach collection at z34    f see the entire front at z42
+
+Editable x34..46, z33..43, y−61..−54. Glass floor y−62 and ceiling y−53.
+Deck y−60. Base Solar Hearth directly under R. Two layers below foot level.
+No blocks above the two bearings or the north draw rail.
+Copper floor x37..43, z35..41 marks a centered 7 × 7 starter footprint.
+The method uses glass as a physical wall. A live room would need protected boundaries.

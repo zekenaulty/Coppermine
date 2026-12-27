@@ -122,7 +122,15 @@ A face's settings are its own. The receiving face's priority, channel and insert
 
 Faces begin with items and fluids off, so laying conduit beside a chest or tank moves nothing until you turn a face on. Nothing waits inside a conduit. A move happens only after a receiver has agreed to take it. Anything a receiver hands back returns to the source.
 
-An item face moves once a second, or every 10 or 5 ticks at 128 and 256 a second. A fluid face moves every 5 ticks. A slot or tank that no receiver accepts is skipped, so one unwanted item does not block the rest.
+An item rule checks once a second, or every 10 or 5 ticks at 128 and 256 a second. A fluid rule checks every 5 ticks. A slot or tank that no receiver accepts is skipped, so one unwanted item does not block the rest.
+
+### Sharing an extraction arm
+
+One physical arm can pull **up to 64 items and 20,000 mB every five ticks**. Item and fluid capacity are separate. Choosing another side of the attached machine changes which slots you reach. It still uses the same arm. A second physical connection adds its own capacity.
+
+Each color gets a turn. For example, if two colors can both send full stacks, each gets half the turns. If one can send only 12 items this time, another can use the remaining 52. A blocked color spends nothing. Within one color, different extraction rules take turns on successful pulls. Copies of the same rule share a turn. Round robin remembers the next receiver separately for each color, even across a restart.
+
+Existing setups with several fast rules on one arm may now move less stock. Keep the rules for filtering and sorting. Before adding another connection, check for stock above the reserve, a matching color and room at the destination. Extra rules, copied settings and longer pipe runs cannot raise the arm's limit.
 
 ### Filters
 
@@ -153,6 +161,7 @@ Energy works without any setup, as before. A generator or battery touching a con
 - **Extract** pulls FE from storage that does not push by itself, such as another mod's battery or machine buffer. FE pulled from a Coppermine battery serves only machines and lights, so batteries never trade charge.
 - The redstone rule and signal source control extraction, as for items.
 - The available rates are 64, 256, 1,024 (the default), 4,096, 16,384 or 65,536 FE a tick.
+- All extraction rules on a physical arm share one uncolored FE allowance of up to 327,680 FE per five ticks. A signal channel controls when a rule can run. It adds no capacity. Generators can still push power directly.
 
 ## Redstone
 

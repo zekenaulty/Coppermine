@@ -64,26 +64,35 @@ def sample(server, step):
 
 
 def stacks(items):
-    return sorted((key, int(count)) for stack in re.findall(r"\{([^{}]+)\}", items)
-                  for key in re.findall(r'id: "minecraft:([a-z_]+)"', stack)
-                  for count in re.findall(r"count: (\d+)", stack))
+    result = sorted((key, int(count)) for stack in re.findall(r"\{([^{}]+)\}", items)
+                    for key in re.findall(r'id: "minecraft:([a-z_]+)"', stack)
+                    for count in re.findall(r"count: (\d+)(?=,|$)", stack))
+    require(len(result) == items.count("Slot: ") and all(1 <= count <= 64 for _, count in result),
+            "Expected plain stacks in each occupied barrel slot")
+    return result
 
 
-def after_delivery(ports):
-    # The source advances its saved receiver cursor once per successful batch, even with round robin off.
-    source = re.search(r"north: \{([^{}]*)\}", ports)
-    require(source, "Missing north source")
-    body = source[1]
-    cursor = re.search(r"Cursor: (\d+)", body)
-    new = body.replace(cursor[0], f"Cursor: {int(cursor[1]) + 1}") if cursor else body + ", Cursor: 1"
-    return ports[:source.start(1)] + new + ports[source.end(1):]
+def verify_fixture(before):
+    # Both fixtures use flat primary item faces. A setting on a different arm or domain doesn't count.
+    item = re.search(r"\bitem: \{((?:[^{}]|\{[^{}]*\})*)\}", before["ports"])
+    north = item and re.search(r"\bnorth: \{([^{}]*)\}", item[1])
+    require(north and {"Extract: 1b", "ExtractChannel: 4b", "RoundRobin: 0b"}.issubset(north[1].split(", ")),
+            "Need the north item source on yellow with round robin disabled")
+    require(before["rule"].count("InsertChannel: 3b") == 1 and "Rule: 3" in before["rule"]
+            and before["receiver"] == "[]" and stacks(before["supply"]) == [("copper_ingot", 12), ("iron_ingot", 5)],
+            "Wrong fixture")
+
+
+def verify_settings(before, row, changed):
+    # Fixed-order extraction leaves even a pre-existing receiver cursor untouched.
+    rule = before["rule"].replace("InsertChannel: 3b", "InsertChannel: 4b") if changed else before["rule"]
+    require((row["ports"], row["exit"], row["rule"]) == (before["ports"], before["exit"], rule),
+            f"Unexpected channel, cursor or settings at {row['stage']}")
 
 
 def check(server, writer, peer, evidence):
     before = sample(server, "before")
-    require(before["rule"].count("InsertChannel: 3b") == 1 and "Rule: 3" in before["rule"]
-            and before["receiver"] == "[]" and stacks(before["supply"]) == [("copper_ingot", 12), ("iron_ingot", 5)],
-            "Wrong fixture")
+    verify_fixture(before)
     click(peer, "Edit")
     click(peer, "-")
     click(peer, "Cancel")
@@ -111,9 +120,7 @@ def check(server, writer, peer, evidence):
     after = sample(server, "after")
     (evidence / "samples.json").write_text(json.dumps([before, draft, after], indent=2) + "\n", encoding="utf-8")
     require("InsertChannel: 4b" in after["rule"], "No confirmed save. Check for a stale view or changed connection.")
-    require(after_delivery(before["ports"]) == after["ports"] and before["exit"] == after["exit"]
-            and before["rule"].replace("InsertChannel: 3b", "InsertChannel: 4b") == after["rule"],
-            "Changed settings other than the selected insert channel")
+    verify_settings(before, after, changed=True)
     require(stacks(after["receiver"]) == [("copper_ingot", 12)] and stacks(after["supply"]) == [("iron_ingot", 5)],
             "Check whether the filtered route delivered")
     print("One channel changed. 12 copper delivered and 5 iron retained. Inspect refresh messages and colors.")

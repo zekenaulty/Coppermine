@@ -29,10 +29,12 @@ public final class FoundryContent {
     public static final DeferredHolder<Item, Item> BEDPLATE = ITEMS.register("one_piece_bedplate", FoundryContent::part);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundryEntity>> ENTITY = ENTITIES.register("industrial_foundry",
             () -> BlockEntityType.Builder.of(FoundryEntity::new, FOUNDRY.get()).build(null));
-    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundrySupportEntity>> END = ENTITIES.register("foundry_support",
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FoundrySupportEntity>> END = ENTITIES.register("foundry_support",
             () -> BlockEntityType.Builder.of(FoundrySupportEntity::new, SUPPORT.get()).build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<FoundryMenu>> MENU = MENUS.register("industrial_foundry",
             () -> IMenuTypeExtension.create(FoundryMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<RefineryHallMenu>> HALL_MENU = MENUS.register("refinery_hall",
+            () -> IMenuTypeExtension.create(RefineryHallMenu::new));
 
     private FoundryContent() {}
 

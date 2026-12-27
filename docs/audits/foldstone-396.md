@@ -38,7 +38,7 @@ A disposable, standalone Java 21 probe wrote separate NBT files, forced the temp
 
 - The first qualifying source sponsors a whole room. Count all native reservations of its team, including unrelated exteriors, then charge unique inherited chunks against the same remaining limit across all roots. Bound physical visits separately and bound the total traversal. Test limits are fixtures. Benchmark before choosing real caps.
 - Admit only placed rooms under their actual immediate parent. Reserve their chunks while waiting for ticking. Only a ticking admitted room can produce or forward. Reject duplicate production, conflicting chunks and links back to an ancestor. Discard the plan on any change. Residual ticking during unload never creates an origin.
-- Suspend work immediately on loss of authority, transit, disconnect, policy or limit changes. Release tickets no longer requested, preserve stock and exits and never accrue catch-up production. Show the affected source, usage and suspension reason to the player. Network Explorer is a possible surface.
+- Recompute on changes of authority, disconnect, policy and limit. Release unneeded tickets. Preserve independent sources, stock and exits. Never accrue catch-up production. Explain the affected source and suspension reason. Normal unload can take time after the last sponsor leaves. No production is allowed while an entrance is in transit.
 
 [Simulations](../../coppermine/src/testmod/java/dev/zythis/coppermine/RoomLoadingGameTests.java) cover one forced exterior plus 16 rooms with 16 children each. At allowance 1 the exterior consumes the entire limit. At 273 the positive control reaches 272 interior chunks. The nested pair includes duplicate doors and a malformed return link. Seven simulated ticks test a second independent source, withdrawal, offline policy, revocation, limit reduction and restoration. A starts with eight inputs and should end with four inputs and four outputs. B should have five and three. These are accounting assertions.
 
@@ -55,21 +55,31 @@ Inspected bytecode for [locked](../../coppermine/mods.lock.json) FTB Chunks 2101
 | Restoration | Login, logout, `transferClaims` and startup ticket restoration can bypass the load event. Reconcile ownership, expiry, folded flags, tickets and changed limits at these boundaries. Fail closed on unknown sources. |
 | Ticking | FTB uses NeoForge ticking region tickets under the claim team UUID. Verify `ServerChunkCache.isPositionTicking(long)` without requesting a load. `getChunkNow` establishes at most residency. Radius-two tickets can affect neighbors. Vanilla forced-chunk lists alone miss controller tickets. |
 
-**Live acceptance still required.** On a separately approved server, instrument real ticket owners, ticking and per-machine work. Try native map and command loads, same-tick competing requests, team transfer, restart and offline expiry. With nobody inside the nested pair, withdraw its only root, wait through normal unload and prove both go dormant despite a circular link. Repeat with a legitimate second source, then remove it. Restore within quota. Compare every input, output, work counter and nearby unsponsored machine before and after. Verify emergency exits throughout.
+### When can I carry the entrance?
+
+[Two real ticket sites and two neighboring hoppers](../evidence/foldstone-loading-396/README.md) measured a release tail after a visitor left. Counting tickets alone would let a player move a workshop that could still work. Radius zero also kept real chunks resident while their hoppers stood still. Keep authorization, sponsorship, residency and observed production distinct. A house with a ticking ticket can still have an idle machine waiting for its operator.
+
+**Prefer a short wait with the door still in place.** A machine-by-machine stop would miss vanilla hoppers and other mods’ callbacks. For a future move, close new arrivals and automation into the affected subtree while keeping the return path usable. Refuse while someone is inside, an arrival is pending or another source needs the room. Leave their legitimate tickets alone. Otherwise withdraw this door’s sponsorship, wait for the entire subtree to unload and verify the save. Tell the player “Waiting for the workshop to stop” or identify a remaining visitor. On timeout or interruption keep the door in place, reopen safe access and re-evaluate current sources. Never issue a second item on retry.
+
+Revalidate the placement, occupancy, source set, access, storage receipts and isolation under one serialized transition immediately before issuing the bound item. Preserve the move intent across a restart. Keep the old entrance invalid and prevent *all* routes to ticking until a verified replacement is durable. An unload event precedes the save. Even a clean stop cannot rule out later native reloads from a nearby player, another room or administration. **Keep pickup unavailable** until those routes, saves and return paths are proven safe.
+
+**Remaining live acceptance.** The disposable probe observes a simulated room graph in the Overworld. Exercise map clicks, same-tick competing requests, team transfers, quota changes, expiry, persistent consent, offline revalidation and unauthorized reloads against a real adapter. Verify player exits, delayed saves, interrupts and inventory conservation through an actual move and restart. Include a neighboring workshop and modded production. Benchmark real player fan-out and explain exhausted budgets before selecting limits.
 
 ## What fits behind the walls?
 
-[Progression decision](https://github.com/zekenaulty/Coppermine/issues/396#issuecomment-8097941031) and [Conductor’s provisional Hall](https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8086365992) inform this fit study. The [Foundry](https://github.com/zekenaulty/Coppermine/issues/613#issuecomment-8098445495) is a separate installation. Its first-pour footprint cannot establish Hall clearance.
+[Zeke’s sizing question](https://github.com/zekenaulty/Coppermine/issues/396#issuecomment-8097941031) has two working references. The [first-pour Foundry](../evidence/foldstone-placement-396/fit/) fit the proposed **7 × 7 × 5** starter. For the [unfolded Refinery Hall](../evidence/foldstone-hall-396/), keep **13 wide × 11 deep × 8 high** editable as the advanced trial. That enclosure accommodated a working order, collection, a walk around the machinery, lifting the plate and a second dry turn.
 
-Keep the proposed **7 × 7 × 5** starter for small builds. Try **13 wide × 11 deep × 8 high** of editable space for an advanced workshop. A two-block-wide protected landing and exit sit outside it. Inside one aligned 16 × 16 column, width needs 13 plus two walls. Depth needs 11 plus two landing rows, a dividing wall and two exterior walls.
-
-| Axis | Working allowance inside the advanced room |
+| Axis | Measured arrangement |
 |---|---|
-| Width 13 | Five-wide refinery span. On each side allow one filtered conduit lane, one input or output buffer and a two-wide service aisle. |
-| Depth 11 | Three rows of front workbench and installation access, three for the Hall, three for rear shaft and gearing, two for service behind the drive. |
-| Height 8 | Two layers for heat and underfloor connections, three assumed for machinery, three for overhead clearance and routing. |
+| Width 13 | Five-wide Hall centered with four blocks on either side. Seat checks extend four blocks past each end. The player reached both supports. Two adjacent shell walls bring the total to 15. |
+| Depth 11 | Supports on the middle row. Rear shaft, drive, ports and two barrels behind it. The player used a rear stance four blocks behind the center and a front view four blocks ahead. Those positions fall outside a centered seven-deep pad. |
+| Height 8 | Two editable layers below foot level including the hearth. Six above the deck including the operating layer. Keep both end bearings and the full rear draw rail clear. |
 
-This assumes a compact drive source and no external wheel, storage bank or moving gantry. Recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery), support spacing, port faces, quench, headroom and drive against the working unfolded machine before fixing dimensions or costs. Walk the entire installation and remove a blocked buffer without obstructing the exit. Reserve larger building space and daylight control for expensive habitation. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
+Reserve a separate protected landing two blocks deep beyond a divider with a two-wide exit. The 11 editable rows, divider, two landing rows and two exterior walls use **16 rows exactly**. Keep that division within a chunk as in the [coordinate plan](../evidence/foldstone-hall-396/layout.txt). Protect the exit from building and automation. Reserve adequate isolation between cells even if all frame reads fit in one chunk.
+
+The glass enclosure tested physical space and a compact drive. A large wheel, extra storage, a moving gantry or a change in the machine geometry would need new clearance checks. These are provisional usable dimensions. A smaller layout could fit a different service route. Leave habitation space and daylight controls for the larger upgrade.
+
+Before fixing dimensions or costs, remove a blocked buffer without obstructing the exit. Recheck the [controller and bays](../industrial-forms.md#3-advanced-refinery-gallery) with any added quench or drive equipment. Keep existing travel including Wilds until solo progression and independent recovery pass across supported starts.
 
 ## Can I pick it up yet?
 

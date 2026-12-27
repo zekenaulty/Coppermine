@@ -74,7 +74,9 @@ Read the selected file's opening instructions for arguments and initial state. T
 |---|---|
 | [scenarios/fold_gallery.py](scenarios/fold_gallery.py) · #478 | Use a running disposable superflat server and client with a new evidence directory. Check entry, invitations, protection and return. Pass a second client with `--bravo` for the pair exercise. Follow the script for the two restart phases. |
 | [scenarios/fold_gallery_stock.py](scenarios/fold_gallery_stock.py) · #478 | Same setup with `--digest BUILD`. Compare the gallery views against stock, including gravel and the solo hopper or pair case. Use `--phase walk` for the lit exits. The gravel fixture can leave Ada enabled for this QA player. |
+| [scenarios/foldroom_hall.py](scenarios/foldroom_hall.py) · #396 | Use the [hall396 disposable pair](../../docs/evidence/foldstone-hall-396/) at the recorded Hall revision. Seat the plate, draw one order and walk the enclosed aisles. |
 | [scenarios/foldroom_latch.py](scenarios/foldroom_latch.py) · #396 | Only the [latch396 disposable preview](fixtures/foldlatch/). Two players, cancellation, late save, return, timeout and fresh confirmation. |
+| [scenarios/foldroom_nested.py](scenarios/foldroom_nested.py) · #396 | Only the [nest396 loopback fixture](fixtures/foldroom/). Compare FTB reservations and actual ticket withdrawal with parent, child and neighboring hopper balances. |
 | [scenarios/foldroom_placement.py](scenarios/foldroom_placement.py) · #396 | New disposable door396 client and loopback server, flat seed 396, player DoorKeeper. Run `place` then relaunch the server and run `reopen` with the same evidence path. Both phases stop the server. Compare the player, barrel, native counts and a deliberately copied fixture. |
 | [scenarios/foldstone_fitting.py](scenarios/foldstone_fitting.py) · #270 | Start at title in a fresh disposable instance with the bridge patches, 1280×720, GUI scale 2. Check the rinse, JEI transfer, equipment and rejoin. The fixture supplies stock and tools. |
 | [scenarios/foldstone_discovery.py](scenarios/foldstone_discovery.py) · #396 | Fresh disposable English title screen, patched isolated bridge, 1280×720 scale 2. Select a book with `--profile`. Inspect search before and after a paid rinse, the opened card, the chat click and the walk back. Use a separate evidence directory per profile. |
@@ -95,6 +97,8 @@ Read the selected file's opening instructions for arguments and initial state. T
 | [scenarios/pack_scene.py](scenarios/pack_scene.py) · #504 | Use `--build` from title in a new disposable client, then relaunch with each [pack](../../.agents/skills/copperline-retexture/SKILL.md). Without `--build` it reopens the most recent world. Keep only the fixture in that instance. Compare matching camera frames. |
 
 ### Other scenarios
+
+- [scenarios/refinery_hall.py](scenarios/refinery_hall.py) (#673) measures one and four compact refineries on a 64 RPM shaft. Use a fresh disposable flat world with seed 673 and a Normal Survival client. Measures staged work and conduit supply separately.
 
 - `scenarios/storage_finishes.py --world` (#426) makes a Superflat world, places every chest and barrel look in a row, and saves a frame per look, the hotbar items and a labelled `grid.png`.
 - `scenarios/click_latency.py` (#250) joins a QA server through a relay that adds delay, times each Project Table action, and checks that rapid clicks lose nothing. Evidence: `docs/evidence/click-latency-250`.

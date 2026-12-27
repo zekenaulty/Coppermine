@@ -113,40 +113,14 @@ public final class FoundryStructure {
                     && level.getBlockEntity(pos) instanceof KineticBlockEntity shaft && !shaft.isRemoved()
                     ? null : "Aim a Create Shaft into the back";
             case 'I', 'O' -> state.is(FoundryContent.SUPPORT.get()) && !state.getValue(FoundrySupportBlock.FITTED)
+                    && !RefineryHallFrame.paired(level, pos, null)
                     && level.getBlockEntity(pos) instanceof FoundrySupportEntity end && !end.isRemoved() && !end.hasBedplate()
                     ? null : part == 'I' ? "Fit an empty left support" : "Fit an empty right support";
             default -> throw new IllegalStateException("Unknown Foundry part " + part);
         };
     }
 
-    /**
-     * A second controller can reach two cells beyond the footprint in either horizontal axis.
-     * Inspect at most 9 × 7 × 5 positions in four existing chunks, including shared corners.
-     * Never recurse into another frame. A broken but formed one can resume, so still owns its span.
-     */
     @Nullable private static Fault overlap(ServerLevel level, BlockPos center, Direction front) {
-        int widthX = front.getAxis() == Direction.Axis.X ? 1 : 2;
-        int widthZ = 3 - widthX;
-        int x0 = center.getX() - widthX - 2, x1 = center.getX() + widthX + 2;
-        int z0 = center.getZ() - widthZ - 2, z1 = center.getZ() + widthZ + 2;
-        for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
-            for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
-                var chunk = level.getChunkSource().getChunkNow(cx, cz);
-                int x = Math.max(x0, cx << 4), z = Math.max(z0, cz << 4);
-                if (chunk == null) return new Fault(new BlockPos(x, center.getY(), z), "Cannot check neighboring Foundry");
-                for (var pos : BlockPos.betweenClosed(x, center.getY() - 2, z,
-                        Math.min(x1, (cx << 4) + 15), center.getY() + 2, Math.min(z1, (cz << 4) + 15))) {
-                    if (pos.equals(center)) continue;
-                    var state = chunk.getBlockState(pos);
-                    if (!state.is(FoundryContent.FOUNDRY.get())) continue;
-                    int otherX = state.getValue(FoundryBlock.FACING).getAxis() == Direction.Axis.X ? 1 : 2;
-                    if (Math.abs(pos.getX() - center.getX()) > widthX + otherX
-                            || Math.abs(pos.getZ() - center.getZ()) > widthZ + 3 - otherX) continue;
-                    if (level.getBlockEntity(pos.immutable()) instanceof FoundryEntity other && other.formed())
-                        return new Fault(pos, "Overlaps a formed Foundry");
-                }
-            }
-        }
-        return null;
+        return IndustrialClearance.overlap(level, center, IndustrialClearance.foundry(center, front));
     }
 }
