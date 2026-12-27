@@ -46,7 +46,8 @@ public final class FoldstoneRewardGameTests {
         teams.createParty(first, "Sift-" + first.getUUID().toString().substring(0, 8)).join(mate);
         var team = CommissionRewardGameTests.team(first);
         var card = CommissionRewardGameTests.quest("quarryworks.foldstone_grain");
-        h.assertTrue(team == CommissionRewardGameTests.team(mate) && !card.isVisible(team)
+        String title = "Two threads, one Foldstone Grain";
+        h.assertTrue(team == CommissionRewardGameTests.team(mate) && !card.isVisible(team) && !card.isSearchable(team)
                 && team.canStartTasks(card) && card.getRewards().isEmpty(), "discovery visible, gated or claimable");
 
         // Gifts and a successful socket installation can teach the recipient without signing their sift.
@@ -54,7 +55,7 @@ public final class FoldstoneRewardGameTests {
         mate.getInventory().setItem(10, new ItemStack(FoldstoneContent.FITTING.get()));
         Copperline.record(mate, "toolmaking/belt_socket");
         FoldstoneReward.earned(mate);
-        h.assertTrue(note(mate, "A socket in the seam") && !note(mate, "Two threads, one grain")
+        h.assertTrue(note(mate, "A socket in the seam") && !note(mate, title)
                 && !FoldstoneContent.discovered(mate) && copper(mate) == 0, "a gift signed the personal find");
 
         first.getInventory().setItem(9, new ItemStack(FoldstoneContent.GRAIN.get()));
@@ -64,8 +65,8 @@ public final class FoldstoneRewardGameTests {
             TickEvent.PLAYER_POST.invoker().tick(mate);
         });
         h.runAtTickTime(24, () -> {
-            h.assertTrue(team.isCompleted(card) && card.isVisible(team) && copper(first) == 4 && copper(mate) == 0
-                    && note(first, "Two threads, one grain") && !note(mate, "Two threads, one grain"),
+            h.assertTrue(team.isCompleted(card) && card.isVisible(team) && card.isSearchable(team)
+                    && copper(first) == 4 && copper(mate) == 0 && note(first, title) && !note(mate, title),
                     "the party lost its card or shared a personal payment or journal page");
 
             card.forceProgressRaw(team, new ProgressChange(card, first.getUUID()).setReset(true));

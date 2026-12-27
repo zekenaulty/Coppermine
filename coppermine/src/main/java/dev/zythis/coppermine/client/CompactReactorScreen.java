@@ -3,6 +3,8 @@ package dev.zythis.coppermine.client;
 import dev.zythis.coppermine.CompactReactorContent;
 import dev.zythis.coppermine.CompactReactorEntity;
 import dev.zythis.coppermine.CompactReactorMenu;
+import dev.zythis.coppermine.ReactorJacket.Check;
+import dev.zythis.coppermine.ReactorJacket.Side;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -20,7 +22,8 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
         event.register(CompactReactorContent.MENU.get(), CompactReactorScreen::new);
     }
 
-    private Button power, channels;
+    private Button power, channels, jacket;
+    private final Button[] banks = new Button[2];
     private static final String[] INPUTS = { "fuel", "core", "spent", "bonus" };
 
     public CompactReactorScreen(CompactReactorMenu menu, Inventory inventory, Component title) {
@@ -34,18 +37,38 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
 
     @Override protected void init() {
         super.init();
-        power = addRenderableWidget(StationUi.button(Component.empty(), button -> {
-            if (minecraft != null && minecraft.gameMode != null && menu.getCarried().isEmpty())
-                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, menu.enabled() ? 0 : 1);
-        }).bounds(leftPos + 113, topPos + 5, 55, 15).tooltip(Tooltip.create(text("help"))).build());
-        channels = addRenderableWidget(StationUi.button(text("channels"), button -> {
-            if (minecraft != null && minecraft.gameMode != null && menu.getCarried().isEmpty())
-                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, CompactReactorMenu.CHANNELS);
-        }).bounds(leftPos + 113, topPos + 103, 55, 13).tooltip(Tooltip.create(text("channels.help"))).build());
+        power = addRenderableWidget(StationUi.button(Component.empty(), button -> send(menu.enabled() ? 0 : 1))
+                .bounds(leftPos + 113, topPos + 5, 55, 15).tooltip(Tooltip.create(text("help"))).build());
+        channels = addRenderableWidget(StationUi.button(text("channels"), button -> send(CompactReactorMenu.CHANNELS))
+                .bounds(leftPos + 113, topPos + 103, 55, 13).tooltip(Tooltip.create(text("channels.help"))).build());
+        jacket = addRenderableWidget(StationUi.button(Component.empty(), button -> send(menu.jacketView()
+                ? CompactReactorMenu.CLOSE_JACKET : CompactReactorMenu.OPEN_JACKET))
+                .bounds(leftPos + 63, topPos + 103, 48, 13).tooltip(Tooltip.create(text("jacket.help"))).build());
+        for (Side side : Side.values()) {
+            banks[side.ordinal()] = addRenderableWidget(StationUi.button(Component.empty(), button -> send(menu.action(side)))
+                    .bounds(leftPos + 10, topPos + 70 + side.ordinal() * 16, 73, 14).build());
+        }
         syncPower();
     }
 
+    private void send(int action) {
+        if (minecraft != null && minecraft.gameMode != null && menu.getCarried().isEmpty())
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action);
+    }
+
     private void syncPower() {
+        jacket.active = menu.getCarried().isEmpty();
+        jacket.setMessage(text(menu.jacketView() ? "gauges" : "jacket.open"));
+        StationUi.select(jacket, menu.jacketView() || menu.status() == CompactReactorEntity.Status.JACKET);
+        for (Side side : Side.values()) {
+            var button = banks[side.ordinal()];
+            button.visible = menu.jacketView();
+            if (!button.visible) continue;
+            boolean fitted = menu.fitted(side);
+            button.active = jacket.active && !menu.enabled() && (fitted || menu.preview(side) == Check.READY);
+            button.setMessage(text((fitted ? "release." : "fit.") + side.name().toLowerCase(Locale.ROOT)));
+            StationUi.select(button, fitted);
+        }
         channels.active = power.active = menu.getCarried().isEmpty();
         power.setMessage(text(menu.enabled() ? "stop" : "start"));
         StationUi.select(power, menu.enabled());
@@ -60,6 +83,17 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
         stationFrame(g, StationArt.ENGINE);
         for (var slot : menu.slots) StationUi.slot(g, leftPos + slot.x, topPos + slot.y);
         StationUi.panel(g, leftPos + 6, topPos + 55, 164, 49);
+        if (menu.jacketView()) {
+            StationUi.line(g, font, text(menu.enabled() ? "jacket.disable" : "jacket.rate"),
+                    leftPos + 10, topPos + 59, 156, StationUi.PANEL_TEXT);
+            for (Side side : Side.values()) {
+                Check check = menu.preview(side);
+                String label = menu.fitted(side) && check == Check.READY ? "fitted" : check.name().toLowerCase(Locale.ROOT);
+                StationUi.line(g, font, text("check." + label), leftPos + 87, topPos + 73 + side.ordinal() * 16, 80,
+                        check == Check.READY ? StationUi.SUCCESS : StationUi.WARNING);
+            }
+            return;
+        }
         int color = menu.status() == CompactReactorEntity.Status.HEATING ? StationUi.SUCCESS : StationUi.WARNING;
         StationUi.line(g, font, text(menu.status().name().toLowerCase(Locale.ROOT)),
                 leftPos + 10, topPos + 59, 156, color);
@@ -83,7 +117,7 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
             Component label = text(INPUTS[i]);
             g.drawString(font, label, menu.getSlot(i).x + 8 - font.width(label) / 2, 23, StationUi.INK, false);
         }
-        StationUi.line(g, font, text("mastery", menu.xp() / 4, menu.xp()), 8, 106, 103, StationUi.INK);
+        StationUi.line(g, font, text("mastery", menu.xp() / 4, menu.xp()), 8, 106, 53, StationUi.INK);
     }
 
     @Override public void render(GuiGraphics g, int mx, int my, float delta) {
@@ -92,7 +126,13 @@ public final class CompactReactorScreen extends StationScreen<CompactReactorMenu
         if (!menu.getCarried().isEmpty()) return;
         if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < INPUTS.length)
             g.renderTooltip(font, text(INPUTS[hoveredSlot.index] + ".help"), mx, my);
-        if (mx >= leftPos + 8 && mx < leftPos + 112 && my >= topPos + 105 && my < topPos + 116)
-            g.renderTooltip(font, text("mastery.help"), mx, my);
+        if (mx >= leftPos + 8 && mx < leftPos + 62 && my >= topPos + 105 && my < topPos + 116)
+            g.renderTooltip(font, text("mastery.help", menu.xp()), mx, my);
+        if (menu.jacketView() && mx >= leftPos + 9 && mx < leftPos + 167 && my >= topPos + 70 && my < topPos + 102) {
+            Side side = my < topPos + 86 ? Side.LEFT : Side.RIGHT;
+            String check = menu.preview(side).name().toLowerCase(Locale.ROOT);
+            Component tip = text("tip." + check, menu.target(side).toShortString());
+            g.renderComponentTooltip(font, java.util.List.of(tip, text("jacket.build")), mx, my);
+        }
     }
 }

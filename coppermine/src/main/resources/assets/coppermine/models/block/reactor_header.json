@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#copper",
+    "steel": "coppermine:block/steel_block",
+    "copper": "coppermine:block/project_table_copper",
+    "dark": "minecraft:block/polished_blackstone",
+    "brass": "coppermine:block/refinery_brass_weave",
+    "iron": "coppermine:block/quarry_iron"
+  },
+  "elements": [
+    {"name": "Foot", "from": [0, 0, 0], "to": [16, 2, 16], "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "west": {"texture": "#steel"}, "east": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}},
+    {"name": "Copper rim", "from": [1, 2, 1], "to": [15, 3, 15], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "Transfer chamber", "from": [4, 3, 4], "to": [12, 13, 12], "faces": {"north": {"texture": "#dark"}, "south": {"texture": "#dark"}, "west": {"texture": "#dark"}, "east": {"texture": "#dark"}, "up": {"texture": "#dark"}, "down": {"texture": "#dark"}}},
+    {"name": "Inlet flange", "from": [2, 3, 0], "to": [14, 13, 2], "faces": {"north": {"texture": "#brass"}, "south": {"texture": "#brass"}, "west": {"texture": "#brass"}, "east": {"texture": "#brass"}, "up": {"texture": "#brass"}, "down": {"texture": "#brass"}}},
+    {"name": "Hot line", "from": [4, 4, 2], "to": [12, 12, 4], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "Return drum", "from": [4, 4, 12], "to": [12, 12, 14], "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "west": {"texture": "#steel"}, "east": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}},
+    {"name": "End plug", "from": [5, 5, 14], "to": [11, 11, 15], "faces": {"north": {"texture": "#brass"}, "south": {"texture": "#brass"}, "west": {"texture": "#brass"}, "east": {"texture": "#brass"}, "up": {"texture": "#brass"}, "down": {"texture": "#brass"}}},
+    {"name": "Riser", "from": [2, 3, 4], "to": [4, 13, 6], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "Riser", "from": [2, 3, 10], "to": [4, 13, 12], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "Riser", "from": [12, 3, 4], "to": [14, 13, 6], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "Riser", "from": [12, 3, 10], "to": [14, 13, 12], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}},
+    {"name": "Inspection strip", "from": [2, 4, 6], "to": [3, 12, 10], "faces": {"north": {"texture": "#brass"}, "south": {"texture": "#brass"}, "west": {"texture": "#brass"}, "east": {"texture": "#brass"}, "up": {"texture": "#brass"}, "down": {"texture": "#brass"}}},
+    {"name": "Clamp", "from": [1, 4, 5], "to": [4, 6, 11], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Clamp", "from": [1, 10, 5], "to": [4, 12, 11], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Inspection strip", "from": [13, 4, 6], "to": [14, 12, 10], "faces": {"north": {"texture": "#brass"}, "south": {"texture": "#brass"}, "west": {"texture": "#brass"}, "east": {"texture": "#brass"}, "up": {"texture": "#brass"}, "down": {"texture": "#brass"}}},
+    {"name": "Clamp", "from": [12, 4, 5], "to": [15, 6, 11], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Clamp", "from": [12, 10, 5], "to": [15, 12, 11], "faces": {"north": {"texture": "#iron"}, "south": {"texture": "#iron"}, "west": {"texture": "#iron"}, "east": {"texture": "#iron"}, "up": {"texture": "#iron"}, "down": {"texture": "#iron"}}},
+    {"name": "Manifold", "from": [1, 13, 1], "to": [15, 15, 15], "faces": {"north": {"texture": "#steel"}, "south": {"texture": "#steel"}, "west": {"texture": "#steel"}, "east": {"texture": "#steel"}, "up": {"texture": "#steel"}, "down": {"texture": "#steel"}}},
+    {"name": "Jacket seat", "from": [2, 15, 2], "to": [14, 16, 14], "faces": {"north": {"texture": "#copper"}, "south": {"texture": "#copper"}, "west": {"texture": "#copper"}, "east": {"texture": "#copper"}, "up": {"texture": "#copper"}, "down": {"texture": "#copper"}}}
+  ]
+}
