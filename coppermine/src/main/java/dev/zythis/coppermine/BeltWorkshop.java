@@ -188,8 +188,10 @@ final class BeltWorkshop {
         if(RefineryUpgrade.isRefinery(item))return refinery!=null?"Your belt already has an Advanced Refinery."
                 :"This refinery can't go in while it holds its own setup, fluids or active workers. Empty it first.";
         if(table==null)return "Fit a Project Table to your belt first.";
-        if(RefineryFluidPool.isTankItem(item))return table.hasModule(StationModule.TOOLMAKING)
-                ?"Your belt has no room for another tank.":"Fit a Toolmaking Module to your belt first.";
+        if(RefineryFluidPool.isCreateTank(item)){
+            if(!RefineryFluidPool.isEmptyCreateTank(item))return StationNotice.Kind.TANK_NOT_EMPTY.text().getString();
+            return table.hasModule(StationModule.TOOLMAKING)?"Your belt has no room for another tank.":"Fit a Toolmaking Module to your belt first.";
+        }
         var module=StationModule.of(item);
         if(module!=null&&table.hasModule(module))return "Your belt already has a "+name+".";
         if(refinery==null&&(module==null||module.refineryOnly))return "Fit an Advanced Refinery to your belt first.";
@@ -255,7 +257,7 @@ final class BeltWorkshop {
         var module=StationModule.of(item);
         if(module==StationModule.TOOLMAKING||module==StationModule.SURVEY_RECEIVER||module==StationModule.COORDINATOR||module==StationModule.MECHANICAL_CRAFTING)
             return (!module.refineryOnly||refinery!=null)&&table.installModule(item)?1:0;
-        if(RefineryFluidPool.isTankItem(item))
+        if(RefineryFluidPool.isCreateTank(item))
             return table.hasModule(StationModule.TOOLMAKING)?table.fluidPool().installTanks(item,1):0;
         if(refinery==null)return 0;
         if(item.is(BeltContent.RECLAMATION.get()))return refinery.installReclamation(item)?1:0;

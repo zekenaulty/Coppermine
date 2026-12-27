@@ -201,25 +201,38 @@ public final class NearbyVillages {
         }
     }
 
-    private static BlockPos anchor(ServerPlayer player) {
-        var home = HubContent.Home.of(player.level().dimension());
-        if (home != null) {
-            var registered = HubContent.homeOf(player, home);
-            return registered == null ? null : registered.origin();
-        }
-        return player.level().dimension() == Level.OVERWORLD ? player.serverLevel().getSharedSpawnPos() : null;
+    record Arrival(UUID owner, BlockPos anchor, boolean personalFallback) {}
+
+    // A personal fallback is still the player's home. Recording its anchor for the current
+    // party would consume that party's first arrival before it has founded anything.
+    static Arrival homeArrival(HubContent.Registry homes, HubContent.Home kind, UUID player, Optional<UUID> team) {
+        if (team.isEmpty()) return null;
+        var route = HubContent.lookup(homes, kind, player, team);
+        if (route.address() == null) return null;
+        boolean fallback = route.binding() == HubContent.Binding.FALLBACK;
+        return new Arrival(fallback ? player : team.get(), route.address().origin(), fallback);
     }
 
-    private static String describe(Entry entry) {
+    private static Arrival arrival(ServerPlayer player) {
+        var team = owner(player);
+        if (team.isEmpty()) return null;
+        var home = HubContent.Home.of(player.level().dimension());
+        if (home != null) return homeArrival(HubContent.Registry.of(player.server), home, player.getUUID(), team);
+        return player.level().dimension() == Level.OVERWORLD
+            ? new Arrival(team.get(), player.serverLevel().getSharedSpawnPos(), false) : null;
+    }
+
+    private static String describe(Entry entry, boolean personalFallback) {
+        String origin = personalFallback ? "your personal home's original landing" : "your team's first arrival";
         if (entry.status == Status.READY) {
             long dx = (long)entry.village.getX() - entry.anchor.getX(), dz = (long)entry.village.getZ() - entry.anchor.getZ();
             return "Nearby village: " + entry.village.toShortString() + " · " + Math.round(Math.sqrt(dx * dx + dz * dz))
-                + " blocks from your team's first arrival. Village compass bearings include this settlement.";
+                + " blocks from " + origin + ". Village compass bearings include this settlement.";
         }
         if (entry.status == Status.BLOCKED)
             return "Nearby village needs attention: " + entry.reason
                 + ". Existing builds were kept. Use /coppermine village nearby retry after clearing the obstruction.";
-        return "Checking a village within 12 chunks of your team's first arrival · " + entry.reason
+        return "Checking a village within 12 chunks of " + origin + " · " + entry.reason
             + ". Use /coppermine village nearby for its address and status.";
     }
 
@@ -228,16 +241,15 @@ public final class NearbyVillages {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || !player.isAlive()
                 || player.tickCount % 20 != 0 || environment(player.serverLevel()) == null
                 || !player.serverLevel().structureManager().shouldGenerateStructures()) return;
-        var owner = owner(player);
-        var anchor = anchor(player);
-        if (owner.isEmpty() || anchor == null) return;
-        var entry = registry(player.serverLevel()).request(owner.get(), anchor);
+        var arrival = arrival(player);
+        if (arrival == null) return;
+        var entry = registry(player.serverLevel()).request(arrival.owner, arrival.anchor);
         var notices = Copperline.child(Copperline.data(player), "NearbyVillageNotices");
-        String key = player.level().dimension().location() + "/" + owner.get();
+        String key = player.level().dimension().location() + "/" + arrival.owner;
         String state = entry.status + "/" + (entry.village == null ? "" : entry.village.asLong());
         if (!notices.getString(key).equals(state)) {
             notices.putString(key, state);
-            Copperline.say(player, describe(entry));
+            Copperline.say(player, describe(entry, arrival.personalFallback));
         }
     }
 
@@ -258,16 +270,15 @@ public final class NearbyVillages {
             Copperline.say(player, "Structure generation is disabled in this world.");
             return 0;
         }
-        var owner = owner(player);
-        var anchor = anchor(player);
-        if (owner.isEmpty() || anchor == null) {
+        var arrival = arrival(player);
+        if (arrival == null) {
             Copperline.say(player, "Waiting for your team and founded home to become available.");
             return 0;
         }
         var registry = registry(level);
-        var entry = registry.request(owner.get(), anchor);
-        if (retry && JOBS.get(player.server) == null) registry.retry(owner.get());
-        Copperline.say(player, describe(entry));
+        var entry = registry.request(arrival.owner, arrival.anchor);
+        if (retry && JOBS.get(player.server) == null) registry.retry(arrival.owner);
+        Copperline.say(player, describe(entry, arrival.personalFallback));
         return 1;
     }
 
@@ -279,10 +290,10 @@ public final class NearbyVillages {
             for (var player : server.getPlayerList().getPlayers()) {
                 var level = player.serverLevel();
                 if (environment(level) == null || !level.structureManager().shouldGenerateStructures()) continue;
-                var owner = owner(player);
-                if (owner.isEmpty()) continue;
+                var arrival = arrival(player);
+                if (arrival == null) continue;
                 var registry = registry(level);
-                var entry = registry.get(owner.get());
+                var entry = registry.get(arrival.owner);
                 if (entry == null || entry.status != Status.PENDING) continue;
                 job = new Job(level, registry, entry);
                 JOBS.put(server, job);
