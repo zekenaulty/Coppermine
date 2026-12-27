@@ -38,7 +38,7 @@ public final class FoundryMenu extends AbstractContainerMenu {
                     case 5 -> batch.fitted() ? 1 : 0;
                     case 6 -> batch.full() ? 1 : 0;
                     case 7 -> Math.round(Math.abs(target.getSpeed()));
-                    case 8 -> target.hot() ? 1 : 0;
+                    case 8 -> target.menuHot() ? 1 : 0;
                     case 9 -> batch.heat();
                     case 10 -> target.commissioned() ? 1 : 0;
                     case 11 -> batch.phase().ordinal();
@@ -49,7 +49,12 @@ public final class FoundryMenu extends AbstractContainerMenu {
         addDataSlots(data);
     }
 
-    public FoundryEntity.Status status() { return FoundryEntity.Status.values()[data.get(0)]; }
+    public FoundryEntity.Status status() {
+        var status = FoundryEntity.Status.values()[data.get(0)];
+        if (status != FoundryEntity.Status.READY) return status;
+        if (rpm() == 0) return FoundryEntity.Status.DRIVE;
+        return hot() ? status : FoundryEntity.Status.COLD;
+    }
     public boolean formed() { return data.get(1) != 0; }
     public int progress() { return data.get(2); }
     public int iron() { return data.get(3); }
