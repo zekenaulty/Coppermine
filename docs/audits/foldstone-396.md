@@ -30,6 +30,12 @@ Before reopening, drain outstanding I/O, discard volatile images and verify stab
 
 A disposable, standalone Java 21 probe wrote separate NBT files, forced the temporary file, renamed it atomically and forced the directory. The probe exited before acknowledging the cell, then the entrance, then the final registry in three successive JVMs. Each fresh process also withheld the simulated event, restored a stale player copy, substituted a different installation lifetime and omitted an offline blank in separate reads. All four contradictions stopped recovery and access without a write. A fourth JVM recovered with zero writes, one debit, no credit, one cell, one entrance, the offline blank intact and owner-only access. This measured process restart on the probe filesystem with synthetic receipts. The Minecraft processes stopped normally.
 
+### What can a checkpoint carry across shutdown?
+
+In a [standalone one-site model](../evidence/foldstone-checkpoint-396/), an independent writer locked a stable file and retired the previous seal before opening the site. The clean owner returned through two fresh JVMs. All 25 disputed cases withheld admission and tick authority twice. A separate pending exit survived until a safe fallback was available in the model. No stock changed.
+
+A full rollback of all witnesses allowed an old seal to pass again. A failed attempt to record a hold also left no surviving warning after the original records returned. Either incident needs an external stop and reconciliation against a trusted history outside the failed storage set. Keep the live installer disabled. Never spend the generation 2 session binding as the generation 1 portable serial.
+
 **Remaining storage proof.** Establish atomic replacement, file and directory flushes, and recovery after real process termination with the target save provider. Test delayed and out-of-order player, chunk and registry saves, torn backups, full storage and offline players. Archive the complete evidence before repair. The live adapter still needs durable issuance, a complete carrier index and a lifetime source that detects removal even between observations. A coherent rollback of all witnesses needs evidence outside that rollback. Benchmark whole-book validation and save latency before exposing the prototype limits of 1,024 permanent entries and 32 guests per room.
 
 ### When can a native placement become evidence?
