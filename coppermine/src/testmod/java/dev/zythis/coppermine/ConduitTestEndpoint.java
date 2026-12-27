@@ -3,6 +3,11 @@ package dev.zythis.coppermine;
 import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 import java.util.Arrays;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.GameTestInfo;
+import net.minecraft.gametest.framework.GameTestListener;
+import net.minecraft.gametest.framework.GameTestRunner;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
@@ -57,6 +62,29 @@ public final class ConduitTestEndpoint {
         level.getBlockEntity(pos).setData(DATA, endpoint);
         level.invalidateCapabilities(pos);
         return endpoint;
+    }
+
+    /** Earlier GameTest plots keep ticking. Stop their pulls before another viewer shares the level budget. */
+    static void stopAfterTest(GameTestHelper h, CopperlineConduitEntity node, Direction arm) {
+        h.testInfo.addListener(new GameTestListener() {
+            @Override public void testStructureLoaded(GameTestInfo info) {}
+            @Override public void testPassed(GameTestInfo info, GameTestRunner runner) { stop(); }
+            @Override public void testFailed(GameTestInfo info, GameTestRunner runner) { stop(); }
+            @Override public void testAddedForRerun(GameTestInfo before, GameTestInfo after, GameTestRunner runner) { stop(); }
+
+            private void stop() {
+                var level = h.getLevel();
+                var pos = node.getBlockPos();
+                if (node.isRemoved() || !level.hasChunkAt(pos) || level.getBlockEntity(pos) != node) return;
+                boolean changed = false;
+                for (var port : node.routes(ConduitDomain.ITEM, arm)) {
+                    if (!port.extract) continue;
+                    port.extract = false;
+                    changed = true;
+                }
+                if (changed) node.portsChanged();
+            }
+        });
     }
 
     int itemLookups, fluidLookups, itemProbes, tankReads, drainProbes, energyProbes;

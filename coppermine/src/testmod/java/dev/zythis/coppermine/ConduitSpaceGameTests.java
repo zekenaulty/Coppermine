@@ -49,6 +49,7 @@ public final class ConduitSpaceGameTests {
         var sink = barrel(h, pos.relative(OUT));
         h.getLevel().setBlockAndUpdate(pos, SolarThermalContent.CONDUIT.get().defaultBlockState());
         var node = (CopperlineConduitEntity) h.getLevel().getBlockEntity(pos);
+        ConduitTestEndpoint.stopAfterTest(h, node, IN);
         var extract = node.port(ITEM, IN);
         extract.control = ConduitPort.Control.ALWAYS;
         extract.speed = ConduitPort.speeds(ITEM) - 1;
