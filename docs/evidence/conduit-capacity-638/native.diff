@@ -1,0 +1,182 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -22,4 +22,34 @@
+     private ConduitTransfer() {}
+
++    private static boolean nativeStore(ServerLevel level, BlockPos pos, IItemHandler handler) {
++        if (handler instanceof ConduitItemRouting.Filtered f) handler = f.inner;
++        if (handler.getClass() != net.neoforged.neoforge.items.wrapper.InvWrapper.class) return false;
++        var inv = (net.neoforged.neoforge.items.wrapper.InvWrapper) handler;
++        return inv.getInv() instanceof TieredStorageEntity store && !store.isRemoved()
++                && store.getLootTable() == null && level.hasChunkAt(pos) && level.getBlockEntity(pos) == store;
++    }
++
++    private static ItemStack[] spaces(ServerLevel level, BlockPos pos, IItemHandler source,
++                                      List<ConduitItemRouting.Target> targets) {
++        if (!nativeStore(level, pos, source)) return null;
++        for (var t : targets) if (!nativeStore(level, t.pos(), t.handler())) return null;
++        return new ItemStack[targets.size()];
++    }
++
++    // Empty sentinel means full. Null means check normally. A stack means it is the only shape with space.
++    private static ItemStack roomFor(IItemHandler handler) {
++        ItemStack only = ItemStack.EMPTY;
++        for (int i = 0; i < handler.getSlots(); i++) {
++            CapacityProbe.scans++;
++            var in = handler.getStackInSlot(i);
++            if (in.isEmpty()) return null;
++            if (in.getCount() >= Math.min(in.getMaxStackSize(), handler.getSlotLimit(i))) continue;
++            if (CapacityProbe.variant() == 1 || !only.isEmpty() && !ItemStack.isSameItemSameComponents(only, in))
++                return null;
++            only = in;
++        }
++        return only;
++    }
++
+     // Receiver order is fixed for a pull. Advancing per slot or tank can skip the same receiver forever.
+     private static void delivered(ServerLevel level, CopperlineConduitEntity be, Direction side, ConduitPort port,
+@@ -46,4 +76,6 @@
+         // Poll once, and share one receiver order across all eligible offers in this pull.
+         List<ConduitItemRouting.Target> ordered = null;
++        boolean canScan = CapacityProbe.variant() > 0;
++        ItemStack[] space = null;
+         int advance = 1;
+         int budget = batch;
+@@ -63,15 +95,35 @@
+             }
+             // If a filtered receiver declines, resume after the first actual recipient in its tier.
+-            int rank = 0, prior = 0;
++            int rank = 0, prior = 0, receiver = -1;
+             for (var t : ordered) {
++                receiver++;
+                 rank = t.priority() == prior ? rank + 1 : 1;
+                 prior = t.priority();
+                 CapacityProbe.attempts++;
+                 int room = t.room(offered);
+-                int accepted = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
++                int accepted = 0;
++                if (room > 0) {
++                    var key = space == null ? null : space[receiver];
++                    if (key == null || !key.isEmpty() && ItemStack.isSameItemSameComponents(key, offered)) {
++                        CapacityProbe.tests++;
++                        accepted = room - ItemHandlerHelper.insertItemStacked(t.handler(), offered.copyWithCount(room), true).getCount();
++                        if (accepted <= 0) {
++                            if (canScan) {
++                                canScan = false;
++                                space = spaces(l, sourcePos, source, ordered);
++                            }
++                            if (space != null && key == null) {
++                                space[receiver] = roomFor(t.handler());
++                                if (space[receiver] == null) space = null;
++                            }
++                        }
++                    }
++                }
+                 if (accepted <= 0) {
+                     if (pulse != null) pulse.offer(t.receiver(), room, accepted, 0);
+                     continue;
+                 }
++                space = null;
++                canScan = false;
+                 var sample = offered.getItem();
+                 if (routes != null) routes.beforeWrite();
+--- a/coppermine/src/testmod/java/dev/zythis/coppermine/CapacityProbe.java
++++ b/coppermine/src/testmod/java/dev/zythis/coppermine/CapacityProbe.java
+@@ -33,5 +33,5 @@
+     static final BlockPos START = new BlockPos(3, 91, 3);
+     static final BlockPos A = START.east(6).above(), B = START.east(11).north();
+-    static final int WARM = 40, SAMPLE = 160, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
++    static final int WARM = 40, SAMPLE = 320, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+     static final com.sun.management.ThreadMXBean MX = (com.sun.management.ThreadMXBean) ManagementFactory.getThreadMXBean();
+     static final Path OUTPUT = Path.of("contacts.csv");
+@@ -41,5 +41,5 @@
+     static final int[] delivered = new int[16], toA = new int[16];
+     static Run run;
+-    static int tick, walks, visits, probes, attempts, commits, initial, beforeA, beforeB, pending;
++    static int tests, scans, tick, walks, visits, probes, attempts, commits, initial, beforeA, beforeB, pending;
+     static long start, pullStart, pullNs, pullBytes, alloc;
+     static CopperlineConduitEntity pull;
+@@ -57,23 +57,10 @@
+             for (var pos : BlockPos.betweenClosed(START.west().north(), START.offset(15, 1, 15)))
+                 if (!l.hasChunkAt(pos) || !l.isEmptyBlock(pos)) throw new IllegalStateException("Need loaded air at " + pos);
+-            CSV.append("domain,colors,factor,mode,cap,tick,time,ns,pullNs,pullBytes,walks,visits,probes,attempts,commits,out,a,b,byColor,nearByColor\n");
+-            for (var domain : new ConduitDomain[]{ITEM, FLUID}) {
+-                for (int n : new int[]{1, 2, 4, 8, 16}) {
+-                    for (int factor : new int[]{1, 2, 4, 8}) {
+-                        QUEUE.add(new Run(domain, n, factor, "whole", 0));
+-                        QUEUE.add(new Run(domain, n, factor, "placed", 0));
+-                    }
+-                    QUEUE.add(new Run(domain, n, 8, "whole", 16));
+-                    if (n >= 2) QUEUE.add(new Run(domain, n, 8, "mixed", 0));
+-                    if (n == 1 || n == 16) {
+-                        for (String mode : new String[]{"empty", "blocked", "ordinary", "copies"})
+-                            QUEUE.add(new Run(domain, n, 8, mode, 0));
+-                        if (domain == ITEM) QUEUE.add(new Run(domain, n, 8, "fragmented", 0));
+-                    }
+-                }
+-            }
+-            for (int factor : new int[]{1, 2, 4, 8})
+-                for (String mode : new String[]{"whole", "blocked", "empty"})
+-                    QUEUE.add(new Run(ENERGY, 1, factor, mode, 0));
++            CSV.append("domain,colors,factor,mode,cap,tick,time,ns,pullNs,pullBytes,walks,visits,probes,attempts,commits,out,a,b,tests,scans,byColor,nearByColor\n");
++            for (int n : new int[]{1, 16})
++                for (int factor : new int[]{1, 8})
++                    for (String mode : new String[]{"same", "varied", "last", "refill", "empty", "through"})
++                        for (int variant : new int[]{0, 1, 2})
++                            QUEUE.add(new Run(ITEM, n, factor, mode, variant));
+             int ticks = QUEUE.size() * (WARM + SAMPLE);
+             next(l);
+@@ -90,5 +77,7 @@
+     }
+
+-    static int ceiling(int base) { return !measuring || run.cap == 0 ? Integer.MAX_VALUE : run.cap * base; }
++    static final int[] nextSlot = new int[16];
++    static int ceiling(int base) { return Integer.MAX_VALUE; }
++    static int variant() { return !measuring ? 0 : run.cap; }
+
+     static void written(BlockPos pos, int amount) {
+@@ -109,5 +98,5 @@
+     record Vessel(BlockPos pos, ConduitTestEndpoint endpoint, TieredStorageEntity barrel, RefineryFluidPool pool) {
+         static Vessel place(ServerLevel level, BlockPos pos) {
+-            if (!mode("placed")) return new Vessel(pos, ConduitTestEndpoint.place(level, pos, 256, 1), null, null);
++            if (false) return new Vessel(pos, ConduitTestEndpoint.place(level, pos, 256, 1), null, null);
+             if (run.domain == ITEM) {
+                 level.setBlock(pos, TieredStorageContent.BARRELS.get(StorageTier.NETHERITE).get().defaultBlockState(), FLAGS);
+@@ -163,4 +152,7 @@
+                     if (stack(i).getCount() == n) continue;
+                     var replacement = n == 0 ? ItemStack.EMPTY : new ItemStack(Items.IRON_INGOT, n);
++                    if (pos.equals(START.west()) && !replacement.isEmpty() &&
++                            (mode("varied") || mode("last") && i < 112))
++                        replacement.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal("Batch " + i));
+                     if (barrel == null) endpoint.items.setStackInSlot(i, replacement);
+                     else barrel.setItem(i, replacement);
+@@ -191,4 +183,5 @@
+         }
+         tick = -WARM;
++        Arrays.fill(nextSlot, 0);
+         System.out.println("CONTACTS " + run);
+         for (int i = 0; i < 12; i++)
+@@ -223,6 +216,7 @@
+             int amount = run.domain == ITEM ? 113 * 64 : run.domain == FLUID ? 113 * 20_000 : 8 * 327_680;
+             source.inject(mode("empty") ? 0 : Math.min(source.capacity(), amount), mode("fragmented"));
+-            a.inject(mode("blocked") ? a.capacity() : 0, false);
+-            b.inject(mode("blocked") ? b.capacity() : 0, false);
++            boolean free = mode("last") || mode("refill") && Math.floorMod(tick, 20) < 5;
++            a.inject(mode("through") ? 0 : a.capacity() - (free ? 1 : 0), false);
++            b.inject(mode("through") ? 0 : b.capacity(), false);
+         }
+         initial = source.total();
+@@ -231,5 +225,5 @@
+         Arrays.fill(delivered, 0);
+         Arrays.fill(toA, 0);
+-        pending = probes = walks = visits = attempts = commits = 0;
++        tests = scans = pending = probes = walks = visits = attempts = commits = 0;
+         pullNs = alloc = 0;
+         measuring = true;
+@@ -265,5 +259,5 @@
+                 run.cap + "," + tick + "," + e.getServer().overworld().getGameTime() + "," + ns + "," +
+                 pullNs + "," + alloc + "," + walks + "," + visits + "," + probes + "," + attempts + "," +
+-                commits + "," + out + "," + da + "," + db + "," + vector(delivered) + "," + vector(toA) + "\n");
++                commits + "," + out + "," + da + "," + db + "," + tests + "," + scans + "," + vector(delivered) + "," + vector(toA) + "\n");
+         if (++tick == SAMPLE) next(e.getServer().overworld());
+     }

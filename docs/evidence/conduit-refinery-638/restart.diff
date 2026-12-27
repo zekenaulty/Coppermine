@@ -1,0 +1,13 @@
+--- a/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
++++ b/coppermine/src/main/java/dev/zythis/coppermine/ConduitTransfer.java
+@@ -98,4 +98,10 @@
+                 if (moved > 0 && budget == batch) advance = rank;
+                 budget -= moved;
++                if (moved > 0 && l.getSeed() == 484239 && pos.getY() == 100 && pos.getZ() >= 326 && pos.getZ() <= 332
++                        && (pos.getX() == 807 || pos.getX() == 809) && side == Direction.WEST) {
++                    var why = pos.getX() == 807 ? "feed" : "out";
++                    System.out.println("LINE638," + l.getGameTime() + "," + why + "," +
++                            (pos.getX() == 807 ? t.pos().getZ() : pos.getZ()) + "," + moved);
++                }
+                 if (moved == 64 && repeats > 0 && budget > 0) {
+                     repeats--;
