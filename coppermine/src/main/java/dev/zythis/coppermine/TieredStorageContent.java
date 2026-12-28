@@ -23,7 +23,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -124,11 +124,12 @@ public final class TieredStorageContent {
         MENUS.register(bus);
         COMPONENTS.register(bus);
         SERIALIZERS.register(bus);
+        bus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(TieredStorageMovement::register));
         bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
                 .playToServer(TieredStorageFindPayload.TYPE, TieredStorageFindPayload.CODEC, TieredStorageFindPayload::handle));
         bus.addListener((RegisterCapabilitiesEvent event) -> {
             for (var type : List.of(CHEST_ENTITY.get(), BARREL_ENTITY.get()))
-                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (storage, side) -> new InvWrapper(storage));
+                event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type, (storage, side) -> TieredStoragePort.of(storage));
         });
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {

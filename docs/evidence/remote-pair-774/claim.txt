@@ -1,0 +1,15 @@
+Before
+VETO774 first canceled=false result=SUCCESS pending=true linked=false
+VETO774 pair canceled=false result=SUCCESS pending=false linked=true
+VETO774 select canceled=false result=SUCCESS pending=true linked=true
+VETO774 denied canceled=true result=FAIL pending=true linked=true
+VETO774 restored canceled=false result=SUCCESS pending=false linked=false
+VETO774 followup canceled=false result=SUCCESS pending=true linked=false
+
+After
+VETO774 first canceled=false result=SUCCESS pending=true linked=false
+VETO774 pair canceled=false result=SUCCESS pending=false linked=true
+VETO774 select canceled=false result=SUCCESS pending=true linked=true
+VETO774 denied canceled=true result=FAIL pending=false linked=true
+VETO774 restored canceled=false result=SUCCESS pending=true linked=true
+VETO774 followup canceled=false result=SUCCESS pending=false linked=false

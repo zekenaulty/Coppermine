@@ -1,0 +1,886 @@
+{
+  "initial": {
+    "live": {
+      "chest-paid": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            1,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            2,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            3,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            4,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            5,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            6,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            7,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            8,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            9,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            10,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            11,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            12,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            13,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            14,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            15,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            16,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            17,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            80,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-upgraded": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            1,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            2,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            3,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            4,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            5,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            6,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            7,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            8,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            9,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            10,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            11,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            12,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            13,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            14,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            15,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            16,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            17,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            80,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-sorted": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1152
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-break-refused": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1152
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-eject-refused": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1152
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-half": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1120
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-returned": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1152
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-shift": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1088
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-shift-back": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1152
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-at-limit": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1088
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-refunded": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1088
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-paid": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            1,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            80,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-upgraded": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            1,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            80,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-sorted": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            128
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-break-refused": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            128
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-eject-refused": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            128
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-half": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            96
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-returned": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            128
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-shift": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            64
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-last-item": {
+        "cells": [
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "barrel-empty": {
+        "cells": [],
+        "sockets": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": "matrix480",
+      "scale": 2,
+      "bag": {
+        "minecraft:copper_ingot": 192,
+        "minecraft:diamond": 3,
+        "coppermine:storage_matrix": 1,
+        "coppermine:andesite_storage_matrix": 1,
+        "coppermine:diamond_storage_upgrade": 0,
+        "coppermine:diamond_barrel": 1,
+        "minecraft:netherite_axe": 1
+      }
+    },
+    "stopped": {
+      "bag": {
+        "coppermine:storage_matrix": 1,
+        "coppermine:andesite_storage_matrix": 1,
+        "coppermine:diamond_barrel": 1,
+        "minecraft:netherite_axe": 1,
+        "minecraft:diamond": 3,
+        "minecraft:copper_ingot": 192
+      },
+      "matrix": {
+        "Version": 1,
+        "Size": 108,
+        "Matrices": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Cells": [
+          {
+            "Item": {
+              "count": 1,
+              "id": "minecraft:copper_ingot"
+            },
+            "Slot": 0,
+            "Count": 1088
+          },
+          {
+            "Item": {
+              "count": 1,
+              "id": "minecraft:diamond"
+            },
+            "Slot": 1,
+            "Count": 3
+          }
+        ]
+      },
+      "chunkTime": 2447,
+      "levelTime": 2542
+    }
+  },
+  "restart": {
+    "live": {
+      "chest-loaded": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1088
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-taken": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1024
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "chest-restored": {
+        "cells": [
+          [
+            0,
+            "minecraft:copper_ingot",
+            1088
+          ],
+          [
+            1,
+            "minecraft:diamond",
+            3
+          ]
+        ],
+        "sockets": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pair": "matrix480",
+      "scale": 2,
+      "bag": {
+        "minecraft:copper_ingot": 192,
+        "minecraft:diamond": 3,
+        "coppermine:storage_matrix": 1,
+        "coppermine:andesite_storage_matrix": 1,
+        "coppermine:diamond_storage_upgrade": 0,
+        "coppermine:diamond_barrel": 1,
+        "minecraft:netherite_axe": 1
+      }
+    },
+    "stopped": {
+      "bag": {
+        "coppermine:storage_matrix": 1,
+        "coppermine:andesite_storage_matrix": 1,
+        "coppermine:diamond_barrel": 1,
+        "minecraft:netherite_axe": 1,
+        "minecraft:diamond": 3,
+        "minecraft:copper_ingot": 192
+      },
+      "matrix": {
+        "Version": 1,
+        "Size": 108,
+        "Matrices": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Cells": [
+          {
+            "Item": {
+              "count": 1,
+              "id": "minecraft:copper_ingot"
+            },
+            "Slot": 0,
+            "Count": 1088
+          },
+          {
+            "Item": {
+              "count": 1,
+              "id": "minecraft:diamond"
+            },
+            "Slot": 1,
+            "Count": 3
+          }
+        ]
+      },
+      "chunkTime": 3900,
+      "levelTime": 3915
+    }
+  }
+}

@@ -38,6 +38,17 @@ public final class ExtractionPolicy {
                 for(int i=0;i<source.getSlots()&&remaining>0;i++){
                     var available=source.extractItem(i,Math.min(64,remaining+used[i]),true);
                     if(!same(need,available))continue;
+                    if(source instanceof TieredStoragePort){
+                        // A successful preview exposes at most one ordinary stack. Later ghosts
+                        // can reserve more from the same cell, paid as separate ordinary takes.
+                        int units=TieredStoragePort.quantity(source,i,available)-used[i];
+                        while(units>0&&remaining>0){
+                            int n=Math.min(Math.min(remaining,units),available.getMaxStackSize());
+                            plan.add(new Take(i,available.copyWithCount(n)));
+                            used[i]+=n;remaining-=n;units-=n;
+                        }
+                        continue;
+                    }
                     int n=Math.min(remaining,available.getCount()-used[i]);
                     if(n>0){plan.add(new Take(i,available.copyWithCount(n)));used[i]+=n;remaining-=n;}
                 }

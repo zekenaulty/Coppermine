@@ -108,6 +108,57 @@ class DescriptionsTest(unittest.TestCase):
     def generate(self, caller, **values):
         return self.run_quiet(art_descriptions.generate, args(**values), self.art, self.sources, self.library, caller)
 
+    def atlas(self, size, elements, animation=None):
+        assets = self.root / "res" / "assets" / "t"
+        texture = assets / "textures/item/sheet.png"
+        model = assets / "models/item/sheet.json"
+        texture.parent.mkdir(parents=True, exist_ok=True)
+        model.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGBA", size, (130, 70, 40, 255)).save(texture)
+        if animation is not None:
+            texture.with_suffix(".png.mcmeta").write_text(json.dumps({"animation": animation}), encoding="utf-8")
+        model.write_text(json.dumps({"textures": {"a": "t:item/sheet"}, "elements": elements}), encoding="utf-8")
+        return copper_canvas.Sources(client_jar=self.root / "none.jar", mod_cache=self.root / "none",
+                                     coppermine=self.root / "res")
+
+    def test_model_facts_use_independent_axes_for_tall_atlas_and_mirrored_uv(self):
+        face = {"texture": "#a", "uv": [16, 15, 0, 14]}
+        sources = self.atlas((16, 64), [{"faces": {"south": face}}])
+        request = art_descriptions.gather("t:item/sheet", sources, self.art, self.library, copper_canvas.DEFAULT_STYLE)
+        owned, = request["inputs"]["owned"]
+        self.assertEqual(owned["model_regions"], [{"pixels": [0, 56, 16, 60], "drawn_on": "part south"}])
+        self.assertIn("[0, 56, 16, 60]", request["prompt"])
+
+    def test_model_facts_measure_one_frame_instead_of_the_whole_strip(self):
+        face = {"texture": "#a", "uv": [4, 0, 16, 12]}
+        sources = self.atlas((32, 64), [{"faces": {"east": face}}], animation={"width": 32, "height": 16})
+        self.assertEqual(sources.regions("t:item/sheet"), [((8, 0, 32, 12), "part east")])
+
+    def test_description_turns_survive_region_merges_without_changing_the_paint_guide(self):
+        target = "t:item/sheet"
+        face = {"texture": "#a", "uv": [0, 0, 8, 8]}
+        elements = [
+            {"name": "Hub1", "faces": {"up": face, "east": dict(face, rotation=90)}},
+            {"name": "Hub2", "faces": {"up": dict(face, rotation=270, uv=[1, 0, 9, 8])}},
+            {"name": "Nut", "faces": {"down": dict(face, rotation=180), "south": {"texture": "#a"}}},
+        ]
+        sources = self.atlas((16, 16), elements)
+        # Populate the normal cache before building the request. Implicit UVs remain excluded.
+        uses = sources.uses("t")[target]
+        self.assertEqual(len(uses), 4)
+        self.assertTrue(all(len(use) == 3 for use in uses))
+        before = art_descriptions.gather(target, sources, self.art, self.library, copper_canvas.DEFAULT_STYLE)
+        label = "Hub up (UV 0°/270°), east (UV 90°); Nut down (UV 180°)"
+        self.assertEqual(before["inputs"]["owned"][0]["model_regions"],
+                         [{"pixels": [0, 0, 9, 8], "drawn_on": label}])
+        self.assertEqual(sources.regions(target), [((0, 0, 9, 8), "Hub up, east; Nut down")])
+        self.assertEqual(sources.uses("t")[target], uses)
+        elements[0]["faces"]["east"]["rotation"] = 180
+        changed = self.atlas((16, 16), elements)
+        after = art_descriptions.gather(target, changed, self.art, self.library, copper_canvas.DEFAULT_STYLE)
+        self.assertNotEqual(before["inputs_sha256"], after["inputs_sha256"])
+        self.assertEqual(sources.regions(target), changed.regions(target))
+
     def test_missing_records_are_written_once_and_reruns_make_no_calls(self):
         caller = Caller()
         self.generate(caller, target=["t:block/gate", "t:block/loam"])
@@ -121,6 +172,13 @@ class DescriptionsTest(unittest.TestCase):
         rows = (self.library.root / "ledger.jsonl").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(rows), 2)
         self.assertEqual(self.art.validate(self.sources), [])
+
+    def test_an_incomplete_tool_copy_cannot_request_a_description(self):
+        caller = Caller()
+        with mock.patch.object(art_descriptions, "legacy_order", side_effect=FileNotFoundError):
+            with self.assertRaises(FileNotFoundError):
+                self.generate(caller, target=["t:block/loam"])
+        self.assertEqual(caller.calls, [])
 
     def test_a_new_library_folder_is_made_before_any_paid_call(self):
         self.library = canvas.Library(self.root / "fresh" / "library")
@@ -230,6 +288,70 @@ class DescriptionsTest(unittest.TestCase):
         self.assertEqual(accepted["identity"], "Dark, crumbly garden loam.")
         self.assertEqual(accepted["provenance"]["revision"], 2)
         self.assertFalse(path.with_suffix(".proposed.json").exists())
+
+    def test_accept_keeps_deleted_generated_fields_until_explicit_overwrite(self):
+        asset = "t:block/loam"
+        self.generate(Caller(), target=[asset])
+        path = self.art.record_path(asset)
+        record = self.art.record(asset)
+        del record["avoid"]
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        for overwrite in (False, False, True):
+            self.generate(Caller(), target=[asset], refresh=True)
+            self.run_quiet(art_descriptions.accept, args(target=asset, overwrite_edits=overwrite), self.art)
+            self.assertEqual("avoid" in self.art.record(asset), overwrite)
+        self.assertEqual(self.art.record(asset)["avoid"], ["Hardware"])
+
+    def test_direction_order_changes_the_job_and_survives_a_refresh(self):
+        asset = "t:block/loam"
+        self.generate(Caller(), target=[asset])
+        path = self.art.record_path(asset)
+        record = self.art.record(asset)
+        entry = self.art.entries(asset)[0]
+        words = copper_canvas.style("copper-canvas", self.art)
+        painted = dict(target=asset, object=asset, style="copper-canvas",
+                       rules=copper_canvas.recorded_rules(entry, words, self.art))
+        before, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        after, _, _ = copper_canvas.build(entry, self.library, self.sources, words, self.art)
+        self.assertNotEqual(before.name(), after.name())
+        self.assertEqual(self.art.stale(painted), ["descriptions/t/block/loam.json"])
+        self.generate(Caller(), target=[asset], refresh=True)
+        self.run_quiet(art_descriptions.accept, args(target=asset), self.art)
+        accepted = self.art.record(asset)
+        self.assertEqual(list(accepted["art_direction"]), list(record["art_direction"]))
+        self.generate(Caller(), target=[asset], refresh=True)
+        self.run_quiet(art_descriptions.accept, args(target=asset, overwrite_edits=True), self.art)
+        self.assertEqual(self.art.stale(painted), [])
+
+    def test_old_direction_hashes_still_detect_reordering_and_respect_alone(self):
+        asset = "minecraft:block/dirt"
+        path = self.art.record_path(asset)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Freeze the original key order here so later artwork edits don't change this regression.
+        fields = ("composition", "palette", "details", "character", "surface_rhythm", "accenting")
+        record = dict(asset=asset, identity="Dirt.", materials=["soil"], family="terrain.soil",
+                      faces={asset: {"direction": "Scattered pebbles."}},
+                      art_direction={key: key.replace("_", " ") for key in fields})
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        legacy = sha({key: record[key] for key in ("identity", "art_direction", "materials", "family")})
+        words = copper_canvas.style("copper-canvas", self.art)
+        entry = self.art.entries(asset)[0]
+        rules = copper_canvas.recorded_rules(entry, words, self.art)
+        source = "descriptions/minecraft/block/dirt.json"
+        self.assertIn(["object", source, legacy], rules)
+        painted = dict(target=asset, object=asset, style="copper-canvas", rules=rules)
+        self.assertEqual(self.art.stale(painted), [])
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        self.assertEqual(self.art.stale(painted), [source])
+        record["faces"][asset]["alone"] = True
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        painted["rules"] = copper_canvas.recorded_rules(entry, words, self.art)
+        record["art_direction"] = dict(reversed(record["art_direction"].items()))
+        path.write_text(art_descriptions.dump(record), encoding="utf-8")
+        self.assertEqual(self.art.stale(painted), [])
 
     def test_checkout_newlines_do_not_invalidate_styles_or_hide_other_changes(self):
         target = "t:block/loam"

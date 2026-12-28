@@ -38,7 +38,7 @@ from pathlib import Path
 from PIL import Image
 
 from art import canvas, entity_uv
-from art.descriptions import CONTENT, Art, sha, words as plain
+from art.descriptions import CONTENT, REQUIRED, Art, fingerprint_value, legacy_order, sha, words as plain
 import copper_canvas
 from copper_canvas import ART, DEFAULT_STYLE, Sources
 
@@ -129,7 +129,7 @@ def facts(sources, texture):
             if extras.get("anchors"):
                 # a trim drawn over a skin is a layer; a pattern or a chest's half only matches its anchor's paint
                 found["painted_to_match" if entity_uv.matches_only(texture) else "layer_over"] = extras["anchors"][0]
-    regions = sources.regions(texture) if hasattr(sources, "regions") else []
+    regions = sources.regions(texture, describe_turns=True) if hasattr(sources, "regions") else []
     if regions:
         # The model's own map of the atlas: element names and the faces each rectangle is drawn on.
         found["model_regions"] = [{"pixels": list(rect), "drawn_on": label} for rect, label in regions]
@@ -306,7 +306,7 @@ def to_record(asset, out, request, art, model, style_id, name):
     record["provenance"] = {"method": "generated", "model": model, "style": style_id, "revision": 1,
                             "inputs_sha256": request["inputs_sha256"],
                             "suggested_materials": out["new_material_suggestions"],
-                            "generated": {field: sha(record.get(field)) for field in CONTENT}}
+                            "generated": {field: sha(fingerprint_value(record, field)) for field in CONTENT}}
     return record
 
 
@@ -339,6 +339,7 @@ def generate(args, art=None, sources=None, library=None, caller=call):
         print(f"would make {len(todo)} text request(s) to {args.model}, about "
               f"${len(todo) * (ESTIMATE[0] * rate_in + ESTIMATE[1] * rate_out):.2f}")
         return 0
+    legacy_order()  # Verify the record writer's frozen input before any paid call.
     key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not key and caller is call:
         raise SystemExit("Set OPENAI_API_KEY in the environment for description requests.")
@@ -415,11 +416,15 @@ def accept(args, art=None):
     current = json.loads(path.read_text(encoding="utf-8"))
     new = json.loads(proposal.read_text(encoding="utf-8"))
     generated = current.get("provenance", {}).get("generated", {})
-    for field in CONTENT:
-        edited = field in current and sha(current.get(field)) != generated.get(field)
-        if edited and not args.overwrite_edits:
-            new[field] = current[field]
-            print(f"kept your edit to {field}")
+    if not args.overwrite_edits:
+        for field in CONTENT:
+            if field in current:
+                if sha(fingerprint_value(current, field)) != generated.get(field):
+                    new[field] = current[field]
+                    print(f"kept your edit to {field}")
+            elif field not in REQUIRED and field in generated and generated[field] != sha(None):
+                new.pop(field, None)
+                print(f"kept your removal of {field}")
     new["provenance"]["revision"] = current.get("provenance", {}).get("revision", 0) + 1
     path.write_text(dump(new), encoding="utf-8")
     proposal.unlink()
