@@ -1,0 +1,139 @@
+{
+  "pilot": {
+    "level": 6488,
+    "lastUpdate": {
+      "6": 6220,
+      "7": 6444,
+      "8": 6422,
+      "9": 6218,
+      "10": 6123
+    },
+    "buyer": {
+      "minecraft:copper_ingot": 12,
+      "minecraft:cobblestone": 26
+    },
+    "source": {
+      "minecraft:iron_ingot": 5
+    },
+    "table": {},
+    "bags": [
+      {},
+      {
+        "minecraft:cobblestone": 1
+      }
+    ],
+    "terminal": [
+      {
+        "InsertFilter": {
+          "Items": [
+            {
+              "count": 1,
+              "Slot": 0,
+              "id": "minecraft:copper_ingot"
+            }
+          ]
+        },
+        "Speed": 3,
+        "ExtractChannel": 11,
+        "Target": "up",
+        "Priority": 31,
+        "InsertChannel": 4,
+        "Extract": 1,
+        "Rule": 3,
+        "Insert": 1,
+        "Domain": "item",
+        "Arm": "east"
+      }
+    ]
+  },
+  "private": {
+    "level": 4250,
+    "lastUpdate": {
+      "6": 4225,
+      "7": 4222,
+      "8": 4224,
+      "9": 4220,
+      "10": 3907
+    },
+    "buyer": {},
+    "source": {
+      "minecraft:copper_ingot": 12,
+      "minecraft:iron_ingot": 5
+    },
+    "table": {},
+    "bags": [
+      {},
+      {}
+    ],
+    "terminal": [
+      {
+        "InsertFilter": {
+          "Items": [
+            {
+              "count": 1,
+              "Slot": 0,
+              "id": "minecraft:copper_ingot"
+            }
+          ]
+        },
+        "Speed": 3,
+        "ExtractChannel": 11,
+        "Target": "up",
+        "Priority": 7,
+        "InsertChannel": 3,
+        "Extract": 1,
+        "Rule": 3,
+        "Insert": 1,
+        "Domain": "item",
+        "Arm": "east"
+      }
+    ]
+  },
+  "repeat": {
+    "level": 4046,
+    "lastUpdate": {
+      "6": 4024,
+      "7": 4021,
+      "8": 4022,
+      "9": 4018,
+      "10": 3852
+    },
+    "buyer": {
+      "minecraft:copper_ingot": 12,
+      "minecraft:cobblestone": 26
+    },
+    "source": {
+      "minecraft:iron_ingot": 5
+    },
+    "table": {},
+    "bags": [
+      {},
+      {
+        "minecraft:cobblestone": 1
+      }
+    ],
+    "terminal": [
+      {
+        "InsertFilter": {
+          "Items": [
+            {
+              "count": 1,
+              "Slot": 0,
+              "id": "minecraft:copper_ingot"
+            }
+          ]
+        },
+        "Speed": 3,
+        "ExtractChannel": 11,
+        "Target": "up",
+        "Priority": 31,
+        "InsertChannel": 4,
+        "Extract": 1,
+        "Rule": 3,
+        "Insert": 1,
+        "Domain": "item",
+        "Arm": "east"
+      }
+    ]
+  }
+}

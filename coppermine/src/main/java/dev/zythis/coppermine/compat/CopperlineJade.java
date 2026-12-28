@@ -4,6 +4,7 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
 import dev.zythis.coppermine.GardenPotBlock;
 import dev.zythis.coppermine.GardenPotEntity;
+import dev.zythis.coppermine.TieredStorageEntity;
 import java.util.ArrayList;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
@@ -23,6 +24,7 @@ import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
+import snownee.jade.api.JadeIds;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
@@ -43,6 +45,19 @@ public final class CopperlineJade implements IWailaPlugin {
         r.registerBlockComponent(Readout.INSTANCE,Block.class);
         r.registerBlockComponent(Gates.INSTANCE,Block.class);
         r.registerBlockComponent(FuelReserve.INSTANCE,AbstractFurnaceBlock.class);
+        r.registerBlockComponent(MatrixHint.INSTANCE,Block.class);
+    }
+
+    /** Jade sees one ordinary stack per occupied cell. Do not present that preview as a stock count. */
+    enum MatrixHint implements IBlockComponentProvider {
+        INSTANCE;
+        @Override public ResourceLocation getUid() { return ResourceLocation.fromNamespaceAndPath("coppermine", "matrix_hint"); }
+        @Override public int getDefaultPriority() { return 1001; } // After Jade's ItemStorageProvider.
+        @Override public void appendTooltip(ITooltip tip, BlockAccessor at, IPluginConfig config) {
+            if (at.getBlockEntity() instanceof TieredStorageEntity storage && storage.protectedStock()) {
+                tip.replace(JadeIds.UNIVERSAL_ITEM_STORAGE, Component.translatable("jade.coppermine.matrix_hint"));
+            }
+        }
     }
 
     /** How much compressed fuel a furnace, smoker or blast furnace still holds, and that breaking it returns it (#379). */

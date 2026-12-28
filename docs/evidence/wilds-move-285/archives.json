@@ -1,0 +1,11 @@
+{
+  "commit": "93dbd3df52da904ec117941215fc1353ebfea7da",
+  "client": "4993122e46e77a6f6712aca9b4f22b74bbd910f2575a6b3d105452aa3c5ff341",
+  "server": "7aa527fe6943f518a4b5cbeb90b0b483b9bde78407f263677840d1bb502c3b1e",
+  "entries": [
+    "dev/zythis/coppermine/NearbyWildsHomes$Job$Candidate$QaPhase.class",
+    "dev/zythis/coppermine/NearbyWildsHomes$Job$Candidate.class",
+    "dev/zythis/coppermine/NearbyWildsHomes$Job.class",
+    "dev/zythis/coppermine/NearbyWildsHomes.class"
+  ]
+}

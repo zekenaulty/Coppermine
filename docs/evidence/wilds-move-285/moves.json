@@ -1,0 +1,815 @@
+{
+  "measured": {
+    "trial": 1,
+    "clock": [
+      7356,
+      11349
+    ],
+    "pairedPolls": 47,
+    "bothPresent": 47,
+    "outcome": "kind=move, outcome=Moved, candidates=36, elapsedMs=199946, rejections={Clearing overlaps village or world border=9, Loaded part of the clearing overlaps another native structure=15, No village can start here=28, Phase timeout checking residents and beds=4, Predicted clearing below sea level=7, The clearing is occupied=1, The clearing overlaps another native structure=3}, captured=1915, uncaptured=0, phases={START={loaded=8, unfinished=0, loadMs=264874, checkMs=50}, VILLAGE={loaded=4, unfinished=4, loadMs=440334, checkMs=156}, HOME={loaded=5, unfinished=3, loadMs=74454, checkMs=141}}, deadlines=[Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=99, held=99, terrain=99, entities=90, ready=90]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=144, held=108, terrain=108, entities=89, ready=89]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=120, held=103, terrain=103, entities=73, ready=73]], Deadline[phase=VILLAGE, total=false, settling=false, chunks=Readiness[wanted=81, held=81, terrain=81, entities=66, ready=66]]], occupiedSites=1, changedSites=0",
+    "chat": [
+      "Coppermine  Move your whole base? Everything from 17369, 43, -347 to 17416, 91, -300 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it.",
+      "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute.",
+      "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home.",
+      "Coppermine  Wilds 9s · 4 active · village start for 8s, 0/1 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 19s · 4 active · village start for 18s, 0/1 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 29s · 4 active · village start for 28s, 0/1 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 39s · 4 active · residents and beds for 3s, 11/144 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 49s · 4 active · residents and beds for 13s, 11/144 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 60s · 4 active · residents and beds for 23s, 11/144 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 70s · 4 active · residents and beds for 36s, 52/99 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 79s · 4 active · residents and beds for 46s, 66/99 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 89s · 4 active · residents and beds for 53s, 52/144 chunks ready · 18 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 99s · 4 active · village start for 1s, 0/1 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 109s · 4 active · village start for 11s, 0/1 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 119s · 4 active · village start for 21s, 0/1 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 129s · 4 active · residents and beds for 0s, 25/90 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 139s · 4 active · residents and beds for 10s, 25/90 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 149s · 4 active · residents and beds for 20s, 25/90 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 159s · 4 active · residents and beds for 30s, 35/90 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 169s · 4 active · residents and beds for 40s, 41/90 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 179s · 4 active · fresh clearing for 7s, 76/86 chunks ready · 32 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 189s · 4 active · fresh clearing for 6s, 106/122 chunks ready · 53 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+      "Coppermine  Your base moved to 26561, 73, 3517, beside the native village at 26685, 66, 3567. /coppermine rtp home revert moves it back.",
+      "Home in the Wilds.",
+      "Coppermine  Nearby village: 26685, 66, 3567 · 134 blocks from your team's first arrival. Village compass bearings include this settlement."
+    ],
+    "old": [
+      17393,
+      67,
+      -323
+    ],
+    "new": [
+      26561,
+      73,
+      3517
+    ],
+    "start": {
+      "MoveAlpha": {
+        "pos": [
+          17398.5,
+          69.0,
+          -330.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "17398",
+          "69",
+          "-331"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            11
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      },
+      "MoveBravo": {
+        "pos": [
+          17401.5,
+          69.0,
+          -330.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "17401",
+          "69",
+          "-331"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            17
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      }
+    },
+    "end": {
+      "MoveAlpha": {
+        "pos": [
+          26561.5,
+          72.9375,
+          3517.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "26561",
+          "73",
+          "3517"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            11
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      },
+      "MoveBravo": {
+        "pos": [
+          26569.5,
+          75.0,
+          3509.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "26569",
+          "75",
+          "3509"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            17
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      }
+    },
+    "barrelAndLog": {
+      "barrel": [
+        [
+          4,
+          "minecraft:copper_ingot",
+          29
+        ],
+        [
+          9,
+          "minecraft:diamond",
+          7
+        ]
+      ],
+      "axis": "z"
+    },
+    "originalClaims": {
+      "1085,-22": "free",
+      "1085,-21": "free",
+      "1085,-20": "free",
+      "1085,-19": "free",
+      "1086,-22": "free",
+      "1086,-21": "free",
+      "1086,-20": "party",
+      "1086,-19": "free",
+      "1087,-22": "free",
+      "1087,-21": "party",
+      "1087,-20": "free",
+      "1087,-19": "free",
+      "1088,-22": "free",
+      "1088,-21": "party",
+      "1088,-20": "free",
+      "1088,-19": "free"
+    },
+    "allOldColumnsFree": true,
+    "restartRecord": {
+      "tick": 13687,
+      "players": {
+        "MoveAlpha": {
+          "pos": [
+            26561.5,
+            72.9375,
+            3517.5
+          ],
+          "mode": 0,
+          "dim": "coppermine:wilds",
+          "respawn": [
+            "coppermine:wilds",
+            26561,
+            73,
+            3517
+          ]
+        },
+        "MoveBravo": {
+          "pos": [
+            26569.5,
+            75.0,
+            3509.5
+          ],
+          "mode": 0,
+          "dim": "coppermine:wilds",
+          "respawn": [
+            "coppermine:wilds",
+            26569,
+            75,
+            3509
+          ]
+        }
+      },
+      "undo": true,
+      "claims": [
+        "1659,220",
+        "1660,219",
+        "1661,219"
+      ],
+      "inventoryFromUndo": [
+        [
+          "minecraft:wheat_seeds",
+          1
+        ],
+        [
+          "minecraft:wheat_seeds",
+          1
+        ],
+        [
+          "minecraft:wheat_seeds",
+          1
+        ],
+        [
+          "minecraft:wheat_seeds",
+          1
+        ],
+        [
+          "minecraft:wheat_seeds",
+          1
+        ]
+      ],
+      "old": {
+        "blocks": 112896,
+        "blockData": 0,
+        "differentData": [],
+        "differentBlocks": 0,
+        "kinds": {},
+        "items": []
+      },
+      "new": {
+        "blocks": 112896,
+        "blockData": 7,
+        "differentData": [],
+        "differentBlocks": 0,
+        "kinds": {},
+        "items": []
+      }
+    }
+  },
+  "fixed": {
+    "trial": 2,
+    "clock": [
+      13692,
+      16980
+    ],
+    "pairedPolls": 38,
+    "bothPresent": 38,
+    "outcome": "kind=move, outcome=Moved, candidates=25, elapsedMs=165049, rejections={Clearing outside clone range=37, Clearing overlaps village or world border=12, Loaded part of the clearing overlaps another native structure=27, No village can start here=21, Predicted clearing below sea level=9, The clearing changed after generation=9, The clearing contains stored blocks=1, The clearing is occupied=9, The clearing is too steep, wooded or wet=4, The clearing overlaps another native structure=18}, captured=1588, uncaptured=0, phases={START={loaded=4, unfinished=0, loadMs=98647, checkMs=1}, VILLAGE={loaded=4, unfinished=0, loadMs=180302, checkMs=67}, HOME={loaded=42, unfinished=2, loadMs=367136, checkMs=602}}, deadlines=[], occupiedSites=9, changedSites=9",
+    "chat": [
+      "Coppermine  Move your whole base? Everything from 17369, 43, -347 to 17416, 91, -300 goes at least 3,000 blocks away, with its claims, your home and any teammates standing in it. You can undo it.",
+      "[Move base]  Nothing changes until you click this or run /coppermine rtp home move confirm within a minute.",
+      "Coppermine  Searching for a Wilds village to move your base beside. Stay near your home.",
+      "Coppermine  Wilds 9s · 4 active · village start for 9s, 0/1 chunks ready · 17 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 19s · 4 active · village start for 19s, 0/1 chunks ready · 17 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 29s · 4 active · residents and beds for 4s, 25/132 chunks ready · 17 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 39s · 4 active · residents and beds for 14s, 31/132 chunks ready · 17 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 49s · 4 active · residents and beds for 24s, 56/132 chunks ready · 17 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 60s · 4 active · residents and beds for 34s, 53/77 chunks ready · 17 rejected, last reason No village can start here. Stay near your home.",
+      "Coppermine  Wilds 69s · 4 active · fresh clearing for 0s, 77/109 chunks ready · 18 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+      "Coppermine  Wilds 79s · 4 active · fresh clearing for 10s, 100/109 chunks ready · 31 rejected, last reason Clearing outside clone range. Stay near your home.",
+      "Coppermine  Wilds 89s · 4 active · fresh clearing for 7s, 97/109 chunks ready · 38 rejected, last reason The clearing changed after generation. Stay near your home.",
+      "Coppermine  Wilds 99s · 4 active · fresh clearing for 3s, 156/164 chunks ready · 56 rejected, last reason Clearing outside clone range. Stay near your home.",
+      "Coppermine  Wilds 109s · 4 active · fresh clearing for 1s, 160/164 chunks ready · 74 rejected, last reason The clearing overlaps another native structure. Stay near your home.",
+      "Coppermine  Wilds 119s · 4 active · fresh clearing for 11s, 161/164 chunks ready · 81 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+      "Coppermine  Wilds 129s · 4 active · fresh clearing for 6s, 155/164 chunks ready · 87 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+      "Coppermine  Wilds 139s · 4 active · fresh clearing for 4s, 158/164 chunks ready · 98 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+      "Coppermine  Wilds 149s · 4 active · fresh clearing for 0s, 157/164 chunks ready · 127 rejected, last reason Loaded part of the clearing overlaps another native structure. Stay near your home.",
+      "Coppermine  Wilds 159s · 4 active · fresh clearing for 1s, 162/164 chunks ready · 141 rejected, last reason The clearing changed after generation. Stay near your home.",
+      "Coppermine  Your base moved to 24257, 69, -3795, beside the native village at 24110, 66, -3786. /coppermine rtp home revert moves it back.",
+      "Coppermine  Nearby village: 24110, 66, -3786 · 147 blocks from your team's first arrival. Village compass bearings include this settlement."
+    ],
+    "old": [
+      17393,
+      67,
+      -323
+    ],
+    "new": [
+      24257,
+      69,
+      -3795
+    ],
+    "start": {
+      "MoveAlpha": {
+        "pos": [
+          17398.5,
+          69.0,
+          -330.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "17398",
+          "69",
+          "-331"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            11
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      },
+      "MoveBravo": {
+        "pos": [
+          17401.5,
+          69.0,
+          -330.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "17401",
+          "69",
+          "-331"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            17
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      }
+    },
+    "end": {
+      "MoveAlpha": {
+        "pos": [
+          24262.5,
+          71.0,
+          -3802.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "24262",
+          "71",
+          "-3803"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            11
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      },
+      "MoveBravo": {
+        "pos": [
+          24265.5,
+          71.0,
+          -3802.5
+        ],
+        "respawn": [
+          "\"coppermine:wilds\"",
+          "24265",
+          "71",
+          "-3803"
+        ],
+        "inv": [
+          [
+            0,
+            "minecraft:written_book",
+            1
+          ],
+          [
+            1,
+            "coppermine:workshop_manual",
+            1
+          ],
+          [
+            7,
+            "minecraft:brick",
+            17
+          ],
+          [
+            94,
+            "coppermine:work_belt",
+            1
+          ],
+          [
+            100,
+            "coppermine:clockwork_boots",
+            1
+          ],
+          [
+            101,
+            "coppermine:clockwork_leggings",
+            1
+          ],
+          [
+            102,
+            "coppermine:clockwork_chestplate",
+            1
+          ],
+          [
+            103,
+            "coppermine:clockwork_helmet",
+            1
+          ]
+        ]
+      }
+    },
+    "barrelAndLog": {
+      "barrel": [
+        [
+          4,
+          "minecraft:copper_ingot",
+          29
+        ],
+        [
+          9,
+          "minecraft:diamond",
+          7
+        ]
+      ],
+      "axis": "z"
+    },
+    "originalClaims": {
+      "1085,-22": "free",
+      "1085,-21": "free",
+      "1085,-20": "free",
+      "1085,-19": "free",
+      "1086,-22": "free",
+      "1086,-21": "free",
+      "1086,-20": "party",
+      "1086,-19": "free",
+      "1087,-22": "free",
+      "1087,-21": "party",
+      "1087,-20": "free",
+      "1087,-19": "free",
+      "1088,-22": "free",
+      "1088,-21": "party",
+      "1088,-20": "free",
+      "1088,-19": "free"
+    },
+    "allOldColumnsFree": true,
+    "restartRecord": {
+      "tick": 17602,
+      "players": {
+        "MoveAlpha": {
+          "pos": [
+            24262.5,
+            71.0,
+            -3802.5
+          ],
+          "mode": 0,
+          "dim": "coppermine:wilds",
+          "respawn": [
+            "coppermine:wilds",
+            24262,
+            71,
+            -3803
+          ]
+        },
+        "MoveBravo": {
+          "pos": [
+            24265.5,
+            71.0,
+            -3802.5
+          ],
+          "mode": 0,
+          "dim": "coppermine:wilds",
+          "respawn": [
+            "coppermine:wilds",
+            24265,
+            71,
+            -3803
+          ]
+        }
+      },
+      "undo": true,
+      "claims": [
+        "1515,-237",
+        "1516,-238",
+        "1517,-238"
+      ],
+      "inventoryFromUndo": [],
+      "old": {
+        "blocks": 112896,
+        "blockData": 0,
+        "differentData": [],
+        "differentBlocks": 0,
+        "kinds": {},
+        "items": []
+      },
+      "new": {
+        "blocks": 112896,
+        "blockData": 7,
+        "differentData": [],
+        "differentBlocks": 0,
+        "kinds": {},
+        "items": []
+      }
+    },
+    "anglesBefore": {
+      "MoveAlpha": [
+        "1b",
+        "37.0f",
+        "[-30.0f, 26.0f]"
+      ],
+      "MoveBravo": [
+        "1b",
+        "0.0f",
+        "[46.0f, 26.0f]"
+      ]
+    },
+    "anglesAfter": {
+      "MoveAlpha": [
+        "1b",
+        "37.0f",
+        "[-30.0f, 26.0f]"
+      ],
+      "MoveBravo": [
+        "1b",
+        "0.0f",
+        "[46.0f, 26.0f]"
+      ]
+    },
+    "travel": {
+      "MoveAlpha": [
+        [
+          100,
+          1,
+          2
+        ],
+        [
+          101,
+          1,
+          2
+        ],
+        [
+          102,
+          1,
+          2
+        ],
+        [
+          103,
+          1,
+          2
+        ]
+      ],
+      "MoveBravo": [
+        [
+          100,
+          1,
+          2
+        ],
+        [
+          101,
+          1,
+          2
+        ],
+        [
+          102,
+          1,
+          2
+        ],
+        [
+          103,
+          1,
+          2
+        ]
+      ]
+    }
+  }
+}

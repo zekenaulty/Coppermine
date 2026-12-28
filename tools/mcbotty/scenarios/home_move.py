@@ -3,34 +3,43 @@
 python scenarios/home_move.py --alpha runs/qa-client-alpha --bravo runs/qa-client-bravo --server runs/qa-server-NAME
                               --digest DIGEST --evidence EVIDENCE_DIR [--heap 3G] [--phase all|PHASE ...]
 Needs a fresh Hub-preset server running from DIGEST and two launched clients with their own --user and --port. Alpha is
-the operator, Bravo an ordinary teammate. Every block of both 48 x 49 x 48 sites is read from the flushed region files
-and compared with the undo snapshot. Phases, in order:
+the operator, Bravo an ordinary teammate. Read both 48 x 49 x 48 sites only at a guarded checkpoint.
+Compare them with the undo snapshot. Phases, in order:
   base    Alpha founds a Wilds home and Bravo joins the party. The base gets storage, a loaded furnace, four large
           water wheels on a flume, a linked pair of remote conduits, a frame, an armor stand, a named cow, both
           players' respawns, and claims
   refuse  the move stops, changing nothing, for a force-loaded claim
-  move    Alpha stands in the base while it moves; Bravo is offline, with a respawn inside it
-  after   both sites, claims, loose items, entities, respawns and the wheels; then a restart, and both go home
+  move    Alpha stands in the base while it moves. Bravo's respawn is inside it.
+  after   both sites, claims, loose items, entities, respawns and the wheels; then a verified restart and a return home
+  mate    Bravo checks the respawn, the way home and the chest, then logs off inside the moved base
   blocked the revert refuses while an old column is claimed, and while a conduit links outside the base
   revert  it then works, and both sites are compared again
-mate and mate_back need Bravo's client only, and base needs both. The rest need only Alpha's: leave --bravo out. Two
-clients, a server and a Wilds search do not fit in 16 GB, so close one client before launching the other.
-  mate       after `after`: Bravo's respawn, the way home and the chest, then logs off inside the moved base
-  mate_back  after `revert`: where Bravo logs in, and the way home
-report.json holds every result.
+  mate_back  where Bravo logs in after the undo, and the way home
+
+Use --phase all for two online players during both move and undo. For the offline control use the same
+evidence path throughout. Run base with both clients. Disconnect Bravo, run refuse move after without --bravo,
+then disconnect Alpha. Run mate with --bravo, blocked revert without --bravo, then disconnect Alpha and run
+mate_back with --bravo. Keep --alpha on every invocation. Only base needs both clients running in this control.
+Check report.json before retrying any failed phase. If an undo result is missing, leave the claim or link in place
+until you verify the server state.
 """
 import argparse
 import json
 import re
 import shutil
+import struct
 import sys
 import time
+import uuid
 from collections import Counter
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import world_files  # noqa: E402
+from recovery_save import read_live, require_clients, save_records  # noqa: E402
+from recovery_stop import stop_and_verify  # noqa: E402
 from two_players import WILDS, Pair, everyone, found_wilds, join_party, say  # noqa: E402
 
 PHASES = ("base", "refuse", "move", "after", "mate", "blocked", "revert", "mate_back")
@@ -82,22 +91,26 @@ class Move:
     def shift(self):
         return tuple(self.report["shift"])
 
+    @property
+    def owner(self):
+        return uuid.UUID(bytes=struct.pack(">4i", *map(int, self.report["owner"].split(","))))
+
     def wilds(self, step, command):
         return self.server.run(step, f"execute in {WILDS} run {command}")
 
     def home(self):
         """The party's Wilds address, from the saved registry: (arrival, origin)."""
-        self.server.run("flush", "save-all flush")
-        time.sleep(3)
+        save_records(lambda cmd: self.server.run("registry", cmd))
         homes = world_files.read(self.world / "data/coppermine_homes.dat")["data"]["Homes"]
         owner = self.report.get("owner")
         return {",".join(map(str, e["Owner"])): (unpacked(e["Pos"]), unpacked(e["Origin"])) for e in homes
                 if e["Home"].lower() == "wilds" and (not owner or ",".join(map(str, e["Owner"])) == owner)}
 
     def area(self, low):
-        self.server.run("flush", "save-all flush")
-        time.sleep(4)
-        return world_files.area(self.world / "dimensions/coppermine/wilds/region", low, add(low, add(HIGH, (24, 24, 24))))
+        high = add(low, add(HIGH, (24, 24, 24)))
+        region = self.world / "dimensions/coppermine/wilds/region"
+        return read_live(self.world, lambda cmd: self.server.run("region", cmd), self.pair.players.values(),
+                         lambda: world_files.area(region, low, high))
 
     def snapshot(self, key):
         """A site from the undo file, keyed by offset from its corner."""
@@ -130,10 +143,20 @@ class Move:
 
     def claim_at(self, pos):
         text = self.server.run("claims", f"execute as {self.a} in {WILDS} positioned {spot(pos)} run ftbchunks info")
-        return "wilderness" if "ilderness" in text else re.sub(r"\s+", " ", text)[:160]
+        if text.strip() == "Chunk not claimed" or text.strip().lower() == "wilderness":
+            return "wilderness"
+        return " ".join(text.split())[:160]
+
+    @staticmethod
+    def columns(origin):
+        """One interior block per intersected chunk, including both partial edges."""
+        low, high = add(origin, LOW), add(origin, HIGH)
+        return [(max(low[0], x * 16), origin[1], max(low[2], z * 16))
+                for x in range(low[0] // 16, high[0] // 16 + 1)
+                for z in range(low[2] // 16, high[2] // 16 + 1)]
 
     def claims(self, origin):
-        return {f"{dx},{dz}": self.claim_at(add(origin, (dx, 0, dz))) for dx in (-24, 0, 23) for dz in (-24, 0, 23)}
+        return {f"{x // 16},{z // 16}": self.claim_at((x, y, z)) for x, y, z in self.columns(origin)}
 
     def look(self, origin):
         """Everything a player would check by hand, at the site around origin."""
@@ -183,6 +206,8 @@ class Move:
         join_party(self.pair, self.report.setdefault("party", {}))
         found_wilds(self.pair, "alpha", self.report)
         homes = self.home()
+        if len(homes) != 1:
+            raise RuntimeError("expected one Wilds home on the fresh server")
         self.report["owner"], (arrival, origin) = next(iter(homes.items()))
         self.report["arrival"], self.report["origin"] = arrival, origin
         x, y, z = arrival
@@ -221,16 +246,26 @@ class Move:
     def request(self, name, ends, command=MOVE, limit=600):
         alpha, mark, started = self.pair.alpha, self.pair.alpha.chat_mark(), time.monotonic()
         alpha.act(name, "command", command)
-        time.sleep(3)
-        if any("Nothing changes until you click" in line for line in alpha.chat_since(mark)):  # it asks first
-            alpha.act(name, "command", command + " confirm")
+        label = "[Move base]" if command == MOVE else "[Undo move]"
+        prompt = f"{label}  Nothing changes until you click this or run /{command} confirm within a minute."
+        confirmed = False
+        lines = []
         while time.monotonic() - started < limit:
-            lines = alpha.chat_since(mark)
-            if any(end in line for line in lines for end in ends):
+            lines = [line for line in alpha.chat_since(mark) if line == prompt or line.startswith("Coppermine  ")]
+            if any(line.startswith("Coppermine  ") and any(end in line for end in ends) for line in lines):
                 break
+            if not confirmed and prompt in lines:
+                if name == "refuse":  # A force-loaded claim must block even the prompt.
+                    break
+                alpha.act(name, "command", command + " confirm")
+                confirmed = True
             time.sleep(2)
-        lines = [line for line in alpha.chat_since(mark) if "Coppermine" in line]
-        return {"seconds": round(time.monotonic() - started), "chat": [lines[0], *lines[-2:]] if len(lines) > 3 else lines}
+        return {"seconds": round(time.monotonic() - started), "chat": lines}
+
+    def undo(self, key, expected):
+        result = self.report[key] = self.request("revert", REVERT_ENDS, "coppermine rtp home revert", 200)
+        if not any(expected in line for line in result["chat"]):
+            raise RuntimeError(f"{key}: unexpected undo result, inspect both sites before continuing")
 
     def stand(self, origin):
         x, y, z = self.report["arrival"]
@@ -242,25 +277,72 @@ class Move:
     def refuse(self):
         self.stand(self.origin)
         load = f"execute as {self.a} in {WILDS} positioned {spot(self.origin)} run ftbchunks"
+        before = self.claim_at(self.origin)
+        if self.owner.hex not in before or "Force Loaded: false" not in before:
+            raise RuntimeError("expected an unforced party claim")
         self.report["refuse_load"] = self.server.run("force", f"{load} load")
-        self.report["refuse_move"] = self.request("refuse", MOVE_ENDS)
-        self.report["refuse_home"] = self.home()
-        self.report["refuse_look"] = self.look(self.origin)
-        self.report["refuse_unload"] = self.server.run("force", f"{load} unload")
+        if self.report["refuse_load"].strip() != "Forceloaded chunks: 1":
+            raise RuntimeError("did not acquire the force-loaded claim")
+        try:
+            result = self.report["refuse_move"] = self.request("refuse", MOVE_ENDS)
+            if not any("turn off force loading" in line for line in result["chat"]):
+                raise RuntimeError("expected a refusal for the force-loaded claim")
+            self.report["refuse_home"] = self.home()
+            self.report["refuse_look"] = self.look(self.origin)
+        finally:
+            self.report["refuse_unload"] = self.server.run("force", f"{load} unload")
+            if self.claim_at(self.origin) != before:
+                raise RuntimeError("could not restore the unforced party claim")
+
+    def positions(self):
+        # Record the actual arrival before the next phase can reposition either player.
+        return {s.name: {"dimension": self.server.dimension(s.name), "pos": self.server.pos(s.name)}
+                for s in self.pair.players.values()}
 
     def move(self):
         self.stand(self.origin)
-        for _ in range(3):
-            tried = self.request("move", MOVE_ENDS)
-            self.report.setdefault("moves", []).append(tried)
-            if any("Your base moved to" in line for line in tried["chat"]):
-                break
-        else:
-            raise SystemExit("the base did not move")
+        self.report["before_move"] = self.positions()
+        tried = self.request("move", MOVE_ENDS)
+        self.report.setdefault("moves", []).append(tried)
+        if not any("Your base moved to" in line for line in tried["chat"]):
+            raise SystemExit("move not confirmed, inspect both sites, players and undo record before retrying")
+        self.report["after_move"] = self.positions()
         arrival, moved = next(iter(self.home().values()))
         self.report["moved_home"] = {"arrival": arrival, "origin": moved}
         self.report["shift"] = [b - a for a, b in zip(self.origin, moved)]
-        shutil.copyfile(next((self.world / "data/coppermine_home_moves").glob("*.dat")), self.record)
+        shutil.copyfile(self.world / "data/coppermine_home_moves" / f"{self.owner}.dat", self.record)
+
+    def roster(self, clients):
+        require_clients(lambda cmd: self.server.run("roster", cmd), clients)
+
+    def join_phase(self, phase, online):
+        if phase in BRAVO_ONLY:
+            # The split run logs Bravo out inside the moved base. In the online
+            # control Bravo also took part in undo, so explicitly log out here.
+            if phase == "mate_back" and online:
+                self.roster(self.pair.players.values())
+                self.pair.bravo.disconnect()
+            self.pair.bravo.join_server(self.server.address)
+            self.roster(self.pair.players.values() if online else [self.pair.bravo])
+        else:
+            self.pair.join()
+            self.roster(self.pair.players.values())
+
+    def restart(self):
+        """Require a clean stop and released world before relaunching. Never end a hung process."""
+        for session in self.pair.players.values():
+            session.disconnect()
+        for _ in range(10):
+            if self.server.run("restart", "list").startswith("There are 0 "):
+                break
+            time.sleep(1)
+        else:
+            raise RuntimeError("players still online before restart")
+        if not stop_and_verify(self.server.dir, self.server.rcon):
+            raise RuntimeError("restart requires a verified shutdown")
+        self.server.launch()
+        self.pair.join()
+        self.roster(self.pair.players.values())
 
     def after(self):
         moved = add(self.origin, self.shift)
@@ -270,11 +352,11 @@ class Move:
         self.frame("2-moved", moved)
         self.report["moved_claims"] = {"new": self.claims(moved), "old": self.claims(self.origin)}
         self.report["moved_site"] = self.compare("Source", add(moved, LOW), self.shift)
-        self.hold(self.origin, "add")
-        self.report["old_site"] = self.compare("Target", add(self.origin, LOW))
-        self.report["old_items"] = self.loose(self.origin)
-        self.hold(self.origin, "remove")
-        self.report["restart_hang"] = self.pair.restart("restart")
+        with self.hold(self.origin):
+            self.report["old_site"] = self.compare("Target", add(self.origin, LOW))
+            self.report["old_items"] = self.loose(self.origin)
+        self.restart()
+        self.report["restart_verified"] = True
         for session in self.pair.players.values():
             self.server.run("away", f"execute in minecraft:overworld run tp {session.name} 0 66 0")
             time.sleep(3)
@@ -331,48 +413,113 @@ class Move:
             self.pair.bravo.act("chest", "raw-key", "key.keyboard.escape", "click")
         return opened
 
-    def hold(self, origin, verb):
-        a, b = add(origin, LOW), add(origin, HIGH)
-        self.wilds("hold", f"forceload {verb} {a[0]} {a[2]} {b[0]} {b[2]}")
-        time.sleep(5)
+    @contextmanager
+    def hold(self, origin):
+        """Only the already generated, vacated site. Never remove a pre-existing ticket."""
+        columns = self.columns(origin)
+
+        def clear(x, z):
+            return "is not marked for force loading" in self.wilds("hold", f"forceload query {x} {z}")
+
+        def release(x, z):
+            self.wilds("hold", f"forceload remove {x} {z}")
+            if not clear(x, z):
+                raise RuntimeError(f"cannot verify release at {x} {z}")
+
+        if not all(clear(x, z) for x, _, z in columns):
+            raise RuntimeError("unexpected force-loaded chunk or unknown ticket state")
+        with ExitStack() as tickets:
+            for x, _, z in columns:
+                if not self.wilds("hold", f"forceload add {x} {z}").startswith("Marked chunk "):
+                    raise RuntimeError(f"cannot confirm ticket at {x} {z}")
+                tickets.callback(release, x, z)
+            deadline = time.monotonic() + 60
+            while not all(self.wilds("hold", f"execute if loaded {spot(p)}").startswith("Test passed")
+                          for p in columns):
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("vacated site did not load")
+                time.sleep(1)
+            yield
 
     def blocked(self):
         moved = add(self.origin, self.shift)
         self.stand(moved)
         old = f"execute as {self.a} in {WILDS} positioned {spot(self.origin)} run ftbchunks"
+        if self.claim_at(self.origin) != "wilderness":
+            raise RuntimeError("the old column is occupied or its claim is unknown")
         self.report["block_claim"] = self.server.run("block", f"{old} claim")
-        self.report["revert_while_claimed"] = self.request("revert", REVERT_ENDS, "coppermine rtp home revert", 200)
+        if self.report["block_claim"].strip() != "Claimed chunks: 1":
+            raise RuntimeError("failed to claim the old column")
+        # Do not lift the blocker while an undo could still be pending.
+        self.undo("revert_while_claimed", "was not moved back: the destination includes claimed land")
         self.report["block_unclaim"] = self.server.run("block", f"{old} unclaim")
+        if self.claim_at(self.origin) != "wilderness":
+            raise RuntimeError("failed to release the old column")
+        self.link_refusal(moved)
+
+    def link_refusal(self, moved):
         inside, partner, outside = (add(moved, pos) for pos in (*LINKS, OUTSIDE))
-        link = lambda a, b: self.wilds("link", f"data merge block {spot(a)} {{RemotePeer:{packed(b)}L}}")
-        self.wilds("link", f"setblock {spot(outside)} coppermine:remote_conduit")
-        link(inside, outside), link(outside, inside)
-        self.report["revert_while_linked"] = self.request("revert", REVERT_ENDS, "coppermine rtp home revert", 200)
-        self.report["linked_look"] = self.look(moved)
-        link(inside, partner)
-        self.wilds("link", f"setblock {spot(outside)} minecraft:air")
+
+        def verify(a, b):
+            peer = self.wilds("link", f"data get block {spot(a)} RemotePeer")
+            if not peer.strip().endswith(f" {packed(b)}L"):
+                raise RuntimeError(f"unexpected link at {spot(a)}")
+
+        def link(a, b):
+            self.wilds("link", f"data merge block {spot(a)} {{RemotePeer:{packed(b)}L}}")
+            verify(a, b)
+
+        def empty():
+            if not self.wilds("link", f"execute if block {spot(outside)} minecraft:air").startswith("Test passed"):
+                raise RuntimeError("expected air at the temporary link position")
+
+        def remove():
+            self.wilds("link", f"setblock {spot(outside)} minecraft:air")
+            empty()
+
+        verify(inside, partner)
+        verify(partner, inside)
+        empty()
+        with ExitStack() as cleanup:
+            placed = self.wilds("link", f"setblock {spot(outside)} coppermine:remote_conduit keep")
+            if not placed.startswith("Changed the block at "):
+                raise RuntimeError("could not confirm temporary conduit placement")
+            cleanup.callback(remove)
+            cleanup.callback(link, inside, partner)
+            link(outside, inside)
+            link(inside, outside)
+            # An unconfirmed outcome leaves both blockers intact for inspection.
+            pending = cleanup.pop_all()
+            self.undo("revert_while_linked", "was not moved back: unlink the remote end")
+            with pending:
+                self.report["linked_look"] = self.look(moved)
+        verify(partner, inside)
 
     def revert(self):
         moved = add(self.origin, self.shift)
         self.stand(moved)
         # Documented: anything changed since the move goes back to the snapshot.
         self.report["late_edit"] = self.wilds("edit", f"item replace block {spot(add(moved, CHEST))} container.1 with minecraft:emerald 5")
-        self.report["revert"] = self.request("revert", REVERT_ENDS, "coppermine rtp home revert", 200)
+        self.report["before_revert"] = self.positions()
+        self.undo("revert", "Your base is back where it was.")
+        self.report["after_revert"] = self.positions()
         time.sleep(8)
         self.report["reverted_home"] = self.home()
         self.report["reverted_look"] = self.look(self.origin)
         self.frame("3-reverted", self.origin)
         self.report["reverted_site"] = self.compare("Source", add(self.origin, LOW))
         self.report["reverted_claims"] = {"old": self.claims(self.origin), "new": self.claims(moved)}
-        self.hold(moved, "add")
-        self.report["restored_ground"] = self.compare("Target", add(moved, LOW))
-        self.report["ground_items"] = self.loose(moved)
-        self.hold(moved, "remove")
+        with self.hold(moved):
+            self.report["restored_ground"] = self.compare("Target", add(moved, LOW))
+            self.report["ground_items"] = self.loose(moved)
         self.report["record_left"] = [p.name for p in (self.world / "data/coppermine_home_moves").glob("*")]
 
 
-MOVE_ENDS = ("Your base moved to", "move not started", "move stopped", "timed out", "cancelled", "No safe", "Stand within", "stopped")
-REVERT_ENDS = ("is back where it was", "was not moved back", "failed", "stopped", "no base move")
+MOVE_ENDS = ("Your base moved to", "move not started", "timed out", "cancelled", "No safe", "Stand within",
+             "stopped", "Wilds search failed", "Wilds search needs", "already running", "no base move",
+             "home or team has changed", "needs a home", "finish moving back", "volume exceeds", "home set inside")
+REVERT_ENDS = ("is back where it was", "was not moved back", "failed", "stopped", "no base move", "no undo",
+               "could not be read", "already moving back", "Wait for the current Wilds search")
 
 
 def main():
@@ -383,17 +530,17 @@ def main():
     parser.add_argument("--heap", default="3G")
     parser.add_argument("--phase", nargs="+", default=["all"], choices=("all", *PHASES))
     args = parser.parse_args()
+    phases = PHASES if args.phase == ["all"] else args.phase
+    if "all" in phases or (not args.bravo and any(p in ("base", *BRAVO_ONLY) for p in phases)):
+        parser.error("run all alone with --bravo, or pass --bravo for base, mate and mate_back")
     pair = Pair(args)
     out = pair.evidence / "report.json"
     report = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     run = Move(pair, report)
-    for phase in PHASES if args.phase == ["all"] else args.phase:
+    for phase in phases:
         print("phase", phase, flush=True)
         try:
-            if phase in BRAVO_ONLY:
-                pair.bravo.join_server(pair.server.address)
-            else:
-                pair.join()  # a player already in the world stays there
+            run.join_phase(phase, args.phase == ["all"])
             getattr(run, phase)()
         finally:
             out.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
