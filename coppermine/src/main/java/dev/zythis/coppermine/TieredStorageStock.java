@@ -2,10 +2,12 @@ package dev.zythis.coppermine;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
@@ -48,6 +50,10 @@ final class TieredStorageStock {
     /** Candidate for the next in-place kit. Only the owner can publish it in place of the old store. */
     Optional<TieredStorageStock> upgrade(StorageTier next) {
         if (next == null || tier.next() != next) return Optional.empty();
+        return Optional.of(copyFor(next));
+    }
+
+    private TieredStorageStock copyFor(StorageTier next) {
         var larger = new TieredStorageStock(next);
         System.arraycopy(matrices, 0, larger.matrices, 0, matrices.length);
         larger.depth = depth;
@@ -55,10 +61,11 @@ final class TieredStorageStock {
             larger.keys[slot] = keys[slot].copy();
             larger.counts[slot] = counts[slot];
         }
-        return Optional.of(larger);
+        return larger;
     }
 
     int size() { return keys.length; }
+    long revision() { return revision; }
     int stacksPerSlot() { return depth; }
     int matrixCount(int grade) { return matrices[grade]; }
     int count(int slot) { return counts[slot]; }
@@ -115,6 +122,14 @@ final class TieredStorageStock {
             if (counts[slot] > 0 && counts[slot] > (long) next * keys[slot].getMaxStackSize()) return slot;
         }
         return -1;
+    }
+
+    /** The last fitting returns the block to a movable ordinary container. Empty it first. */
+    int refundBlockedSlot() {
+        if (matrices[0] == 1) {
+            for (int slot = 0; slot < size(); slot++) if (counts[slot] != 0) return slot;
+        }
+        return blockedSlot();
     }
 
     /** Caller must provide room for the refund before ejecting. */
@@ -242,6 +257,48 @@ final class TieredStorageStock {
     ItemStack insert(ItemStack stack, boolean simulate) {
         var offer = plan(stack, false);
         return simulate ? remainder(stack, offer.accepted()) : offer.commit(this, stack);
+    }
+
+    /** Consecutive offers in a golem payout must see the earlier writes in the same batch. */
+    final class Deposit {
+        private final long start = revision;
+        private final TieredStorageStock staged = copyFor(tier);
+
+        ItemStack insert(ItemStack stack) { return staged.insert(stack, false); }
+        boolean current() { return revision == start; }
+
+        void publish() {
+            if (!current()) throw new IllegalStateException("Stale storage deposit");
+            if (staged.revision != 0) replaceCells(staged);
+        }
+
+        boolean changed() { return staged.revision != 0; }
+    }
+
+    /** Merge only identical variants. Work is bounded by physical addresses, even for a full Industrial store. */
+    void sort() {
+        var order = new ArrayList<Integer>();
+        for (int i = 0; i < size(); i++) if (counts[i] > 0) order.add(i);
+        order.sort(Comparator.comparing(i -> BuiltInRegistries.ITEM.getKey(keys[i].getItem()).toString()));
+        var sorted = new TieredStorageStock(tier);
+        int end = 0;
+        for (int source : order) {
+            int remaining = counts[source], limit = capacity(keys[source]);
+            for (int i = 0; i < end && remaining > 0; i++) {
+                if (!sorted.matches(i, keys[source])) continue;
+                int moved = Math.min(remaining, limit - sorted.counts[i]);
+                sorted.counts[i] += moved;
+                remaining -= moved;
+            }
+            if (remaining > 0) sorted.add(end++, keys[source], remaining);
+        }
+        replaceCells(sorted);
+    }
+
+    private void replaceCells(TieredStorageStock source) {
+        System.arraycopy(source.keys, 0, keys, 0, size());
+        System.arraycopy(source.counts, 0, counts, 0, size());
+        revision++;
     }
 
     private static final int VERSION = 1;

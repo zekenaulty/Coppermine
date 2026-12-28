@@ -119,6 +119,8 @@
   "steam_reserve_hall:0": 6,
   "tank_admission:0": 5,
   "tiered_matrix:0": 10,
+  "tiered_matrix_io:0": 8,
+  "tiered_matrix_use:0": 8,
   "toolmaking_capacity:0": 5,
   "toolmaking_quote:0": 4,
   "village_plants:0": 4,
