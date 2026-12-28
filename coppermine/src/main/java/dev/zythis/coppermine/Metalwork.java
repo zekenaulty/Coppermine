@@ -123,15 +123,22 @@ public final class Metalwork {
         boolean pistol=PistolProgression.is(stack);
         var data=pistol?PistolProgression.data(stack):EquipmentProgress.data(stack);
         var gains=data.getCompound("MetalBonuses");
-        int legacy=pistol?PistolProgression.investments(stack):EquipmentProgress.units(stack);
+        int legacy=pistol?PistolProgression.investments(stack):EquipmentProgress.originalUnits(data);
+        var credits=stack.getItem() instanceof EquipmentContent.Armor?ArmorInvestments.credits(data):null;
+        var keys=gains.getAllKeys();
+        if(credits!=null&&!credits.isEmpty()){
+            // Keep old arithmetic order. Add new materials in stable order, including across reloads.
+            keys=new java.util.LinkedHashSet<>(keys);
+            keys.addAll(new java.util.TreeSet<>(credits.getAllKeys()));
+        }
         double durability=0,enchant=0,damage=0,armor=0,toughness=0;
-        for(var k:gains.getAllKeys()){
+        for(var k:keys){
             int count=Math.clamp(gains.getInt(k),0,EquipmentProgress.MAX_INVESTMENTS);
             legacy-=count;
             var id=ResourceLocation.tryParse(k);
             var m=id==null?null:OmniMaterial.of(BuiltInRegistries.ITEM.get(id));
             if(m==null)continue;
-            double weight=weight(data,k,count);
+            double weight=weight(data,k,count)+(credits==null?0:ArmorInvestments.weight(credits,k));
             durability+=2*m.durability()*weight;
             enchant+=m.enchantability()*weight;
             damage+=m.damage()*weight;
@@ -167,21 +174,23 @@ public final class Metalwork {
         var m=OmniMaterial.of(material);
         if(m==null)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOT_MATERIAL,0);
         boolean pistol=PistolProgression.is(stack);
-        int units=pistol?PistolProgression.investments(stack):EquipmentProgress.units(stack);
+        boolean armor=stack.getItem() instanceof EquipmentContent.Armor;
+        int units=pistol?PistolProgression.investments(stack):armor?0:EquipmentProgress.units(stack);
         int cap=pistol?PistolProgression.MAX_INVESTMENTS:EquipmentProgress.MAX_INVESTMENTS;
         int paid=paid(stack,item);
         boolean candidate=candidate(stack,item);
         int needed=candidate?m.core().get().units():0;
         int rank=candidate?requiredRank(stack,item):0;
         boolean coreProgress=candidate&&paid<needed;
-        if(units>=cap&&!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,cap);
+        if(armor&&paid==Integer.MAX_VALUE)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
+        if(!armor&&units>=cap&&!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.AT_MAX,cap);
         int cost=cost(paid);
         var out=stack.copyWithCount(1);
         var data=pistol?PistolProgression.data(out):EquipmentProgress.data(out);
         String ledger=pistol?"Metals":"Investments";
         var payments=data.getCompound(ledger);
         payments.putInt(key(item),paid+1);data.put(ledger,payments);
-        if(units<cap){
+        if(!armor&&units<cap){
             var gains=data.getCompound("MetalBonuses");
             if(paid>0&&!gains.contains(key(item))){
                 var offsets=data.getCompound("MetalOffsets");
@@ -201,7 +210,11 @@ public final class Metalwork {
             EquipmentProgress.promoteEarnedCore(out);
             EquipmentProgress.refreshDurability(out);
         }
-        if(!coreProgress&&!improved(stack,out))return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
+        if(armor){
+            var credited=ArmorInvestments.credit(out,key(item),paid);
+            if(!credited.isEmpty())out=credited;
+            else if(!coreProgress)return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
+        }else if(!coreProgress&&!improved(stack,out))return ToolmakingMenu.Plan.says(ToolmakingMenu.NOTHING_TO_DO,0);
         if(material.getCount()<cost)return ToolmakingMenu.Plan.says(ToolmakingMenu.NEEDS_MORE,cost);
         if(core(out)!=core(stack))return new ToolmakingMenu.Plan(out,cost,ToolmakingMenu.REFORGE,cost);
         if(coreProgress&&paid+1==needed)return new ToolmakingMenu.Plan(out,cost,ToolmakingMenu.PISTOL_CORE_RANK,rank);

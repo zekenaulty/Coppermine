@@ -27,7 +27,16 @@ public final class EquipmentProgress {
         var data=data(stack);if(!data.hasUUID("Id"))write(stack,data);
         return data.getUUID("Id");
     }
-    public static int units(ItemStack stack){return Math.clamp(data(stack).getInt("Units"),0,MAX_INVESTMENTS);}
+    static int originalUnits(CompoundTag data){return Math.clamp(data.getInt("Units"),0,MAX_INVESTMENTS);}
+    public static int units(ItemStack stack){
+        var data=data(stack);
+        int count=originalUnits(data);
+        if(stack.getItem() instanceof EquipmentContent.Armor){
+            var credits=ArmorInvestments.credits(data);
+            for(var id:credits.getAllKeys())count+=ArmorInvestments.count(credits,id);
+        }
+        return count;
+    }
     public static long explorationExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Travel"),0,MAX_PRACTICE);}
     public static long defenseExperience(ItemStack stack){return Math.clamp(data(stack).getLong("Protection"),0,MAX_PRACTICE);}
     public static long totalExperience(ItemStack stack){return explorationExperience(stack)+defenseExperience(stack);}
@@ -158,7 +167,8 @@ public final class EquipmentProgress {
         String core=coreMaterial(gear).material().replace('_',' ');
         if(core.isEmpty())core="copper";
         lines.add(Component.literal("Core: "+Character.toUpperCase(core.charAt(0))+core.substring(1)
-                +" · "+units(gear)+"/"+MAX_INVESTMENTS+" metal investments"));
+                +" · "+(gear.getItem() instanceof EquipmentContent.Armor?units(gear)+" stat investments"
+                    :units(gear)+"/"+MAX_INVESTMENTS+" metal investments")));
         lines.add(Component.literal("Fittings "+usedSlots(gear)+"/"+slots(gear)+" · a new slot every 3 ranks"));
         for(var fitting:compatibleFittings(gear)){
             var item=(EquipmentContent.Fitting)fitting.getItem();int count=fitted(gear,item.kind());

@@ -244,6 +244,9 @@ public final class ToolmakingClient {
                 return text("status.43.short","Make room for change");
             if(menu.status()==ToolmakingMenu.CHANGE_NEEDS_ROOM&&menu.detail()==1)
                 return text("status.43.one","Make room for 1 stack of change");
+            if(menu.status()==ToolmakingMenu.NOTHING_TO_DO&&menu.workpiece().getItem() instanceof EquipmentContent.Armor
+                &&Metalwork.payment(menu.getSlot(ToolmakingMenu.MATERIAL).getItem())!=null)
+                return Component.literal("No stat or core gain");
             if(menu.status()==ToolmakingMenu.NEEDS_ROOM&&EquipmentProgress.is(menu.workpiece()))
                 return Component.literal("No free fitting slots");
             if(menu.status()==ToolmakingMenu.TARGET_CHANGED)return text("target.changed","Equipped item changed. Select it again.");
@@ -286,11 +289,16 @@ public final class ToolmakingClient {
             return Component.translatable("gui.coppermine.toolmaking.status."+menu.status(),menu.detail());
         }
 
+        // Apply also requires a valid single preview. A batch may need less room for change.
+        private boolean unavailable(boolean bulk){
+            return menu.preview(bulk).isEmpty()||menu.preview().isEmpty()&&menu.workpiece().getItem() instanceof EquipmentContent.Armor;
+        }
+
         private List<Component> quoteLines(){
             boolean bulk=hasShiftDown();
             var material=menu.getSlot(ToolmakingMenu.MATERIAL).getItem();
             var lines=new ArrayList<Component>();
-            if(menu.preview(bulk).isEmpty()){lines.add(statusLine());return lines;}
+            if(unavailable(bulk)){lines.add(statusLine());return lines;}
             var payment=Metalwork.payment(material);
             long back=menu.change(bulk);
             int bits=menu.changeNuggets(bulk);
@@ -300,6 +308,11 @@ public final class ToolmakingClient {
             if(lines.isEmpty()||payment==null&&OmniTreatment.of(material)==null)lines.addFirst(statusLine());
             lines.add(menu.cost(bulk)==0?text("cost.none","Uses no materials.")
                 :Component.literal("Costs "+menu.cost(bulk)+" × ").append(material.getHoverName()));
+            boolean armor=output.getItem() instanceof EquipmentContent.Armor&&payment!=null&&menu.status()!=ToolmakingMenu.REPAIR;
+            if(armor){
+                if(payment.value()>1)lines.add(Component.literal("Net "+(payment.value()*menu.cost(bulk)-back)+" × ").append(payment.item().getDescription()));
+                lines.add(EquipmentGuide.effectiveArmor(minecraft.player,menu.selectedTarget(),menu.workpiece(),output));
+            }
             var nugget=payment==null?null:Metalwork.nugget(payment.item());
             if(back>0||bits>0&&nugget!=null){
                 var returns=Component.literal("Returns ");
@@ -317,13 +330,14 @@ public final class ToolmakingClient {
                 }
             }
             if(menu.cost(true)!=menu.cost(false)||menu.change(true)!=menu.change(false))
-                lines.add(Component.literal(bulk?"Shift • All affordable upgrades":"Shift-click • Apply all affordable upgrades")
+                lines.add(Component.literal(armor?(bulk?"Shift • Quoted batch":"Shift • Preview batch")
+                    :bulk?"Shift • All affordable upgrades":"Shift-click • Apply all affordable upgrades")
                     .withStyle(net.minecraft.ChatFormatting.AQUA));
             return lines;
         }
 
         private Component operationHelp(boolean wearing){
-            if(menu.preview(hasShiftDown()).isEmpty())return statusLine();
+            if(unavailable(hasShiftDown()))return statusLine();
             var help=Component.empty();
             for(var line:quoteLines())help.append(line).append("\n");
             return help.append(wearing?text("apply_help","Apply the work to the selected item while it remains equipped.")
@@ -332,7 +346,7 @@ public final class ToolmakingClient {
 
         @Override protected List<Component> getTooltipFromContainerItem(ItemStack stack){
             boolean result=hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.RESULT;
-            if(result&&menu.preview(hasShiftDown()).isEmpty())return List.of(statusLine());
+            if(result&&unavailable(hasShiftDown()))return List.of(statusLine());
             var lines=new ArrayList<>(super.getTooltipFromContainerItem(result?menu.preview(hasShiftDown()):stack));
             if(hoveredSlot!=null&&hoveredSlot.index==ToolmakingMenu.TARGET_VIEW){
                 lines.add(text("target.worn","Equipped in %s. The item stays equipped.",menu.selectedTarget().label()));

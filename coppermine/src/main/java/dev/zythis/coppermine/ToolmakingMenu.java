@@ -55,6 +55,9 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
      * upgrade never spends more than a few thousand, and whatever it does not spend comes back as change.
      */
     static final int QUOTE_UNITS=1<<24;
+    // Flat-price, non-decaying server configs can give millions of useful steps per compressed
+    // stack. Bound work per click, never the piece or the metal. Subsequent clicks resume exactly.
+    static final int ARMOR_BATCH=256;
     public static final int PISTOL_LOWER_CORE=32,PISTOL_NO_SLOT=33,PISTOL_NO_SLOT_CORE=34,PISTOL_NOT_CORE=35,PISTOL_NOT_TREATMENT=36;
     private ProjectTableEntity table;
     private final Player player;
@@ -107,11 +110,12 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     /** Belt stock and processing can change in place. Developing gear also binds its component snapshot. */
     private record WorkQuote(EquippedWorkpiece.Source source,ItemStack item,int mainHandSlot,boolean valid,
                              int operation,int detail,int cost,ItemStack material,ItemStack before,boolean advanced,
-                             boolean bulkAvailable,boolean toBelt){
+                             boolean bulkAvailable,boolean toBelt,ArmorInvestments.Terms armorTerms){
         boolean sameAs(WorkQuote other){
             return other!=null&&source==other.source&&item==other.item&&mainHandSlot==other.mainHandSlot
                 &&valid==other.valid&&operation==other.operation&&detail==other.detail&&cost==other.cost
                 &&advanced==other.advanced&&bulkAvailable==other.bulkAvailable&&toBelt==other.toBelt
+                &&java.util.Objects.equals(armorTerms,other.armorTerms)
                 &&ItemStack.matches(material,other.material)&&ItemStack.matches(before,other.before);
         }
     }
@@ -399,7 +403,8 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         var result=first.result();
         // Never turn a paid investment into a repair mid-batch or charge for an explicit prepaid swap.
         if(bulk&&spent>0&&first.status()!=REPAIR&&(payment!=null||first.status()==TREAT)){
-            while(spent<loose.getCount()){
+            int limit=tool.getItem() instanceof EquipmentContent.Armor?ARMOR_BATCH:Integer.MAX_VALUE;
+            for(int steps=1;steps<limit&&spent<loose.getCount();steps++){
                 var next=single(result,loose.copyWithCount(loose.getCount()-spent),who,true);
                 if(next.result().isEmpty()||next.materialUse()<=0||next.status()==REPAIR)break;
                 spent+=next.materialUse();result=next.result();
@@ -604,7 +609,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
         materialCost.set(plan.materialUse());
         var next=new WorkQuote(selectedTarget(),tool,selectedTarget()==EquippedWorkpiece.Source.MAIN_HAND?player.getInventory().selected:-1,
             valid,plan.status(),plan.detail(),plan.materialUse(),plannedMaterial,develops(tool)?plannedWorkpiece:ItemStack.EMPTY,plannedAdvanced,
-            !batch.result().isEmpty(),bulkToBelt());
+            !batch.result().isEmpty(),bulkToBelt(),ArmorInvestments.terms(tool,plannedMaterial));
         if(!next.sameAs(quoted)){
             // Never reuse a token during one menu visit; exhausting the numeric range requires reopening the bench.
             int revision=issuedQuotes<MAX_QUOTE_REVISION?++issuedQuotes:0;
@@ -645,6 +650,7 @@ public final class ToolmakingMenu extends StationInventoryMenu implements Statio
     private boolean validInputs(Player p){
         if(!(p instanceof ServerPlayer sp))return true;
         if(quoted==null||quoted.item()!=gear()||!ItemStack.matches(gear(),plannedWorkpiece)||!ItemStack.matches(inputs.getItem(MATERIAL),plannedMaterial)
+                ||!java.util.Objects.equals(quoted.armorTerms(),ArmorInvestments.terms(gear(),plannedMaterial))
                 ||plannedAdvanced!=advanced()||plan.materialUse()>plannedMaterial.getCount()){
             replan(sp);broadcastChanges();return false;
         }
