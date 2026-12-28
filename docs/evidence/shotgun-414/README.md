@@ -2,7 +2,7 @@
 
 [Watch the 30-second comparison](comparison.mp4) · [Six pulls and 18 inventory checks](receipts.csv) · [Playtest #414](https://github.com/zekenaulty/Coppermine/issues/414)
 
-The same Rank 4 shotgun appears on both sides. The left shows it before fitting Double Barrel and the right shows it after. Each pull uses one ordinary Flintlock Cartridge. Pause near the end of each loaded pose, then advance through the flash.
+The same Rank 4 shotgun appears on both sides. The left shows it before fitting Double Barrel and the right shows it after. Each pull uses one ordinary Flintlock Cartridge. Pause near the end of each loaded pose, then watch the gun drop as it fires.
 
 | Time | Camera | What to look for |
 | --- | --- | --- |
