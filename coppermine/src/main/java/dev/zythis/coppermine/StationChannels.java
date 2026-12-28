@@ -64,6 +64,18 @@ public final class StationChannels {
 
     /** What this station drives on an endpoint, 0 to 15. */
     public int driven(Face face, int channel) { return driven[index(face, channel)]; }
+
+    /** A menu can check native control state without ticking a station. A new lever
+     * position may not have reached driven yet. Do not sample arbitrary writers here. */
+    int checkedDrive(Face face, int channel) {
+        int peak = 0;
+        for (var writer : writers) {
+            if (!(writer instanceof StationSignals || writer instanceof StationControls)) return -1;
+            peak = Math.max(peak, writer.level(face, channel));
+        }
+        return peak == driven(face, channel) ? peak : -1;
+    }
+
     /** The strongest other source on the endpoint's network, 0 to 15. Zero while the face is not linked. */
     public int observed(Face face, int channel) { return observed[index(face, channel)]; }
     /** The network's level for the channel, as a conduit on that network reads it. */
