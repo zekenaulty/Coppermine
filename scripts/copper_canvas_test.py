@@ -1057,6 +1057,57 @@ class RepairTest(unittest.TestCase):
             self.assertIs(fresh, master)
             self.assertNotIn("repairs", record)
 
+    def test_a_missing_or_damaged_repair_keeps_the_approved_master_and_record(self):
+        target, source = "t:block/stone", texture(16)
+        sources = FakeSources({target: source})
+        job = canvas.Job(prompt="base")
+        for fault in ("response", "mask", "damaged", "changed", "pending", "cells", "dimensions", "corrupt"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as folder:
+                library = canvas.Library(folder)
+                original = approved = texture(64, seed=2)
+                repairs = []
+                for i in range(2):  # the second input goes bad after the first was successfully reapplied
+                    name = "ab"[i] * 64
+                    piece = {"target": target, "texels": [[i, i]]}
+                    mask = self.repair.selection(piece, source)
+                    cells = self.repair.cells(piece, source, mask)
+                    slots = facesheet_slots(cells)
+                    raw = self.painted_everywhere((0, 128 + i, 0))
+                    path = library.root / "jobs" / name / "raw.png"
+                    path.parent.mkdir(parents=True)
+                    raw.save(path)
+                    repairs.append(self.repair.entry(name, "test", "green", mask, cells, slots, library))
+                    approved = self.repair.apply(approved, raw, source, mask, cells, slots)
+                blob = library.root / "blobs" / f"{repairs[-1]['mask']}.png"
+                if fault == "response":
+                    path.unlink()
+                elif fault == "mask":
+                    blob.unlink()
+                elif fault == "damaged":
+                    blob.write_bytes(b"bad")
+                elif fault == "changed":
+                    (path.parent / "receipt.json").write_text('{"sha256":"different"}')
+                elif fault == "pending":
+                    (path.parent / "pending").touch()
+                elif fault == "cells":
+                    repairs[-1]["cells"] = []
+                elif fault == "dimensions":
+                    data = canvas.png(Image.new("L", (8, 8), 255))
+                    repairs[-1]["mask"] = canvas.digest(data)
+                    (blob.parent / (canvas.digest(data) + ".png")).write_bytes(data)
+                else:
+                    path.write_bytes(b"bad")
+                png = library.save_master(target, approved, {"job": job.name(), "repairs": repairs})
+                record = png.with_suffix(".json")
+                before = png.read_bytes(), record.read_bytes()
+                entry = {"kind": "guided", "target": target}
+                with mock.patch.object(copper_canvas, "recorded_rules", return_value=[]), \
+                        self.assertRaises((ValueError, RuntimeError, OSError)):
+                    copper_canvas.keep([(original, {"wrap": False}, target, entry)], job, "test", library, sources,
+                                       {"style_id": "test"}, None, "finished")
+                self.assertEqual((png.read_bytes(), record.read_bytes()), before)
+                self.assertFalse((library.root / "history").exists())
+
     def test_a_spec_must_select_something(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "empty.json"
@@ -2317,6 +2368,115 @@ class MetadataTest(unittest.TestCase):
 
 
 class PaintWavesTest(unittest.TestCase):
+    def test_failed_anchors_do_not_reuse_stale_masters_or_stop_unrelated_jobs(self):
+        entries = [{"target": "t:grandchild", "kind": "guided", "anchors": ["t:child"]},
+                {"target": "t:child", "kind": "guided", "anchors": ["t:base"]},
+                {"target": "t:overlay", "kind": "overlay", "base": "t:base"},
+                {"target": "t:mixed", "kind": "guided", "anchors": ["t:base", "t:other"]},
+                {"target": "t:base", "kind": "guided"},
+                {"target": "t:other", "kind": "guided"},
+                {"target": "t:independent", "kind": "guided", "anchors": ["t:other"]}]
+        for failure in ("request", "finish", "cached"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as folder:
+                jobs = [dict(entry) for entry in entries]
+                library = canvas.Library(folder)
+                for entry in jobs:
+                    library.save_master(entry["target"], texture(), {"job": "older"})
+                plan = library.root / "plan.json"
+                if failure != "request":  # a sheet's label differs from the resource the child needs
+                    jobs[4]["sheet"] = "base sheet"
+                    jobs.append({"target": "t:companion", "kind": "guided", "sheet": "base sheet"})
+                plan.write_text(json.dumps({"jobs": jobs}))
+                prepared, sent = [], []
+
+                def prepare(name, group, *args, **kw):
+                    label = name or group[0]["target"]
+                    prepared.append(label)
+
+                    def finish(data):
+                        if label == "base sheet":
+                            raise ValueError("bad response")
+                        return []
+                    return canvas.Job(prompt=label), finish
+
+                def paint(job):
+                    sent.append(job.prompt)
+                    if job.prompt == "t:base":
+                        raise RuntimeError("failed request")
+                    return b"painted", True
+
+                def saved(job):
+                    return b"cached" if failure == "cached" and job.prompt == "base sheet" else None
+
+                with mock.patch.object(canvas, "Library", return_value=library), \
+                        mock.patch.object(copper_canvas, "Sources", return_value=FakeSources({})), \
+                        mock.patch.object(copper_canvas, "prepare", side_effect=prepare), \
+                        mock.patch.object(library, "raw", side_effect=saved), \
+                        mock.patch.object(library, "paint", side_effect=paint), contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(copper_canvas.main(["paint", str(plan), "--max-requests", "10"]), 1)
+                base = "t:base" if failure == "request" else "base sheet"
+                self.assertEqual(prepared, [base, "t:other", "t:independent"])
+                self.assertEqual(sent, ([] if failure == "cached" else [base]) + ["t:other", "t:independent"])
+                self.assertIn("failed t:grandchild: its anchor t:child failed", out.getvalue())
+
+    def test_an_overlay_can_wait_for_a_first_time_base(self):
+        with tempfile.TemporaryDirectory() as folder:
+            library = canvas.Library(folder)
+            child = {"target": "t:layer", "kind": "overlay", "base": "t:base"}
+            source = FakeSources({})
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertFalse(copper_canvas.paintable(child, library, source))
+                self.assertTrue(copper_canvas.paintable(child, library, source, {"t:base"}))
+
+    def test_trial_with_in_run_dependencies_stops_before_spending(self):
+        with tempfile.TemporaryDirectory() as folder:
+            library = canvas.Library(folder)
+            library.save_master("t:base", texture(), {"job": "old"})
+            plan = library.root / "plan.json"
+            trial = library.root / "trial"
+            with mock.patch.object(canvas, "Library", return_value=library), \
+                    mock.patch.object(copper_canvas, "Sources", return_value=FakeSources({})), \
+                    mock.patch.object(copper_canvas, "prepare") as prepare, \
+                    mock.patch.object(library, "paint") as request, contextlib.redirect_stdout(io.StringIO()):
+                for linked in ({"kind": "guided", "anchors": ["t:base"]}, {"kind": "overlay", "base": "t:base"}):
+                    plan.write_text(json.dumps({"jobs": [{"target": "t:base", "kind": "guided"},
+                                                          dict(linked, target="t:child")]}))
+                    with self.assertRaisesRegex(SystemExit, "Trial --out.*t:base"):
+                        copper_canvas.main(["paint", str(plan), "--out", str(trial)])
+                prepare.assert_not_called()
+                request.assert_not_called()
+                self.assertFalse(trial.exists())
+
+    def test_panorama_trial_keeps_the_wrapped_source_private_until_explicit_finish(self):
+        with tempfile.TemporaryDirectory() as folder:
+            library = canvas.Library(folder)
+            target, sidecar = "t:panorama_0", "t:panorama_0_equirectangular"
+            old = library.save_master(sidecar, texture(), {"kind": "panorama-source"})
+            before = old.read_bytes(), old.with_suffix(".json").read_bytes()
+            plan, trial = library.root / "plan.json", library.root / "trial"
+            plan.write_text(json.dumps({"jobs": [{"kind": "panorama", "target": target}]}))
+            job = canvas.Job(prompt="panorama")
+            data = canvas.png(texture(32))
+            faces = [texture(16, seed=i) for i in range(6)]
+            with mock.patch.object(canvas, "Library", return_value=library), \
+                    mock.patch.object(copper_canvas, "Sources", return_value=FakeSources({})), \
+                    mock.patch.object(copper_canvas, "build", return_value=(job, None, False)), \
+                    mock.patch.object(guides, "cube_faces", return_value=faces), \
+                    mock.patch.object(library, "raw", return_value=data), \
+                    mock.patch.object(library, "paint") as request, contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(copper_canvas.main(["paint", str(plan), "--out", str(trial)]), 0)
+                self.assertEqual((old.read_bytes(), old.with_suffix(".json").read_bytes()), before)
+                self.assertFalse((library.root / "history").exists())
+                self.assertFalse(library.master_path(target).exists())
+                self.assertEqual(len(list(trial.rglob("*.png"))), 7)
+                self.assertEqual(copper_canvas.main(["finish", str(plan)]), 0)
+                request.assert_not_called()
+            for resource in [sidecar] + [f"t:panorama_{i}" for i in range(6)]:
+                path = library.master_path(resource)
+                with Image.open(path) as actual, Image.open(trial / "single/t" / path.name) as tested:
+                    self.assertEqual(actual.tobytes(), tested.tobytes())
+            self.assertEqual(json.loads(old.with_suffix(".json").read_text())["kind"], "panorama-source")
+
     def test_a_texture_waits_for_an_anchor_painted_in_the_same_run(self):
         import argparse, tempfile
         events = []

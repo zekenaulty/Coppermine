@@ -139,7 +139,13 @@ class Library:
         return self.root / "jobs" / job.name()
 
     def raw(self, job):
-        folder = self.folder(job)
+        return self.raw_by_name(job.name())
+
+    def raw_by_name(self, name):
+        """Read a response by job digest, applying the same checks when replaying a recorded repair."""
+        if len(name) != 64 or any(c not in "0123456789abcdef" for c in name):
+            raise ValueError("Invalid saved job digest")
+        folder = self.root / "jobs" / name
         # A writer could still be between raw.png and the receipt or ledger. Keep all of it for reconciliation.
         def check_pending():
             if (folder / "pending").exists() or (folder / "raw.png.partial").exists():

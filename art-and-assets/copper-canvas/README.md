@@ -105,6 +105,13 @@ repair changes its input painting, so running it again with a positive cap can b
 Use `--dry-run` to inspect it. A checkpoint's matching, intact masters can skip a paint job even
 when the private response is absent. Restore incomplete jobs before paying for more work.
 
+A failed paint or finish blocks later requests that need its outputs, including an overlay
+waiting for its base. Independent jobs may still finish. For `paint --out DIR`, choose independent
+jobs with `--only`. A trial keeps its results in DIR, including the source panorama. It cannot
+supply an anchor to another job in the same run. When replaying an approved repair, restore
+every recorded response and mask from the private library first. Missing or damaged inputs
+stop the refinish before it overwrites that repaired master.
+
 For inventory art see [one tool or a whole sheet](../../docs/canvas-items.md). For a block,
 follow the steps below from the list of its textures to the block in game.
 

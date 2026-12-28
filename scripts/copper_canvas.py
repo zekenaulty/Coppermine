@@ -936,17 +936,17 @@ def painted_units(name, entries, library, sources, words, art):
 
 
 def finish(entry, raw, source, tint, library, sources):
-    """Turn a response into masters. Returns (resource, master, record) for each texture the job paints."""
+    """Turn a response into (master, record, resource) tuples. Only keep() publishes them."""
     kind = entry["kind"]
     painted = Image.open(io.BytesIO(raw)).convert("RGBA" if entry.get("sprite") else "RGB")
     if kind == "panorama":
         wrapped = guides.wrap_horizontally(painted)
         record = {"kind": kind, "wrap": False, "tint": False, "alpha": False, "calibrate": 0.0, "anchors":
                   entry.get("anchors", []), "layout": "none"}
-        library.save_master(entry["target"] + "_equirectangular", wrapped, dict(record, kind="panorama-source"))
         prefix = entry["target"].rsplit("_", 1)[0]
-        return [(face, dict(record), f"{prefix}_{index}")
-                for index, face in enumerate(guides.cube_faces(wrapped, 1024))]
+        faces = [(face, dict(record), f"{prefix}_{index}")
+                 for index, face in enumerate(guides.cube_faces(wrapped, 1024))]
+        return faces + [(wrapped, dict(record, kind="panorama-source"), entry["target"] + "_equirectangular")]
     if kind == "door":
         top, bottom = guides.split_door(painted)
         done = [finish_one(dict(entry, kind="face"), top, source, tint) + (entry["target"],),
@@ -1122,7 +1122,7 @@ def register_derived(plan, library):
 def paintable(entry, library, sources, coming=()):
     """Whether an entry can be painted in this run; says why not. COMING holds the targets this run may still paint:
     an anchor among them is waited for rather than missing."""
-    if entry["kind"] == "overlay" and not library.master_path(entry["base"]).is_file():
+    if entry["kind"] == "overlay" and entry["base"] not in coming and not library.master_path(entry["base"]).is_file():
         print(f"skip {entry['target']}: paint its base {entry['base']} first")
     elif any(not library.master_path(a).is_file() and a not in coming for a in entry.get("anchors", [])):
         print(f"skip {entry['target']}: an anchor has no master yet")
@@ -1141,6 +1141,9 @@ def keep(done, job, plan_name, library, sources, words, art, verb, out=None):
     """Save a unit's finished masters with the record of what painted them; with out, into that folder (one
     sub-folder per sheet or single request) instead of the library's masters, so trials never replace a master."""
     for master, record, resource, entry in done:
+        if record.get("kind") == "panorama-source" and out is None:
+            library.save_master(resource, master, record)  # retain the existing sidecar format
+            continue
         resource = entry.get("save_as", resource)  # an alternative painting keeps its own master beside the texture's
         record.update(job=job.name(), origin=sources.origin(entry["target"]) if sources.has(entry["target"]) else None,
                       plan=plan_name, style=words["style_id"], object=entry.get("object"), target=entry["target"],
@@ -1173,8 +1176,9 @@ def keep_repairs(master, record, resource, library, sources):
     if saved.get("job") != record.get("job"):
         print(f"{resource}: a new painting replaces one with {len(saved['repairs'])} masked repair(s); they are dropped")
         return master
+    repaired = repairs.reapply(master, saved["repairs"], sources.image(resource), library)
     record["repairs"] = saved["repairs"]
-    return repairs.reapply(master, saved["repairs"], sources.image(resource), library)
+    return repaired
 
 
 def plan_boxes(target, folder=None):
@@ -1291,18 +1295,27 @@ def repair(args):
     return 0
 
 
-def finished(library, group, job, *, cached=False):
-    """Whether every texture of a unit already has a master finished from this very request. Paint leaves such a
-    unit alone; the finish command re-applies finishing. Re-finishing some 900 unchanged masters took three hours
-    a run and filed a copy of each in history (#504)."""
+def unit_resources(group):
+    """Resource names a paint unit supplies, including the separate cells of a sheet or animation."""
     resources = []
     for entry in group:
         if entry.get("kind") == "frames":
             resources.extend(f"{entry['texture']}@{index:02d}" for index in entry["frames"])
+        elif entry.get("kind") == "panorama":
+            prefix = entry["target"].rsplit("_", 1)[0]
+            resources.extend(f"{prefix}_{index}" for index in range(6))
         else:
             resources.append(entry.get("save_as", entry["target"]))
             if entry.get("bottom"):
                 resources.append(entry["bottom"])
+    return resources
+
+
+def finished(library, group, job, *, cached=False):
+    """Whether every texture of a unit already has a master finished from this very request. Paint leaves such a
+    unit alone; the finish command re-applies finishing. Re-finishing some 900 unchanged masters took three hours
+    a run and filed a copy of each in history (#504)."""
+    resources = unit_resources(group)
     # Public checkpoints retain the master and its job hash, but omit the paid
     # response. A partial match calls for recovery, never an automatic repurchase.
     name = job.name()
@@ -1336,14 +1349,42 @@ def paint(args):
     # (#504: villager clothes painted beside a new base skin were anchored on the old one).
     remaining, paid, failed, sent = list(units(frame_batches(selected(plan, args.only, art), sources))), 0, [], 0
     unchanged = []
+    failed_resources = set()
 
     def anchors_of(group):
-        return {a for e in group for a in e.get("anchors", [])} - {e["target"] for e in group}
+        anchors = {a for e in group for a in e.get("anchors", [])}
+        anchors.update(e["base"] for e in group if e["kind"] == "overlay")
+        return anchors.difference(unit_resources(group))
+
+    def outputs(units_):
+        return {resource for _, group, *_ in units_ for resource in unit_resources(group)}
+
+    def fail(label, group, reason):
+        failed.append(label)
+        failed_resources.update(unit_resources(group))
+        print(f"failed {label}: {reason}")
+
+    def blocked(name, group):
+        # Never reuse a stale master when this run failed to replace it. Propagate the failure down the chain.
+        missing = anchors_of(group) & failed_resources
+        if missing:
+            label = f"sheet {name}" if name else group[0]["target"]
+            fail(label, group, f"its anchor {', '.join(sorted(missing))} failed in this run")
+        return bool(missing)
+
+    if trial:
+        # Trial results live outside masters/. A later request would read an older master for its anchor.
+        dependencies = {a for _, group in remaining for a in anchors_of(group)} & outputs(remaining)
+        if dependencies:
+            raise SystemExit(f"Trial --out cannot supply anchors in this run: {', '.join(sorted(dependencies))}. "
+                             "Select independent jobs with --only.")
 
     while remaining:
-        coming = {entry["target"] for _, group in remaining for entry in group}
+        coming = outputs(remaining)
         ready, deferred = [], []
         for name, group in remaining:
+            if blocked(name, group):
+                continue
             group = [entry for entry in group if paintable(entry, library, sources, coming)]
             if group:
                 (deferred if anchors_of(group) & coming else ready).append((name, group))
@@ -1364,24 +1405,26 @@ def paint(args):
                     if dry_run:
                         print(f"saved {label} (job {job.name()[:12]})")
                     else:
-                        keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
+                        try:
+                            keep(finisher(saved), job, plan_name, library, sources, words, art, "master", args.out)
+                        except Exception as exc:
+                            fail(label, group, f"{type(exc).__name__}: {exc}")
                     continue
                 found.append((name, group, label, job, finisher))
             return found
 
         prepared = prepared_of(ready)
-        painting = {entry["target"] for _, group, *_ in prepared for entry in group}
+        painting = outputs(prepared)
         # An anchor that itself waits on another (a trapped chest half on the trapped chest on the plain chest) keeps
         # its layers waiting too, one wave further.
-        later = {entry["target"] for _, group in deferred for entry in group}
+        later = outputs(deferred)
         waiting, now = [], []
         for name, group in deferred:
             anchors = anchors_of(group)
             label = f"sheet {name}" if name else group[0]["target"]
-            if anchors & set(failed):
-                failed.append(label)
-                print(f"failed {label}: its anchor {', '.join(sorted(anchors & set(failed)))} failed in this run")
-            elif anchors & (painting | later):
+            if blocked(name, group):  # a cached anchor's finish may have just failed
+                continue
+            if anchors & (painting | later):
                 waiting.append((name, group))
                 if dry_run:
                     print(f"would paint {label} after its anchor {', '.join(sorted(anchors & (painting | later)))}")
@@ -1396,7 +1439,7 @@ def paint(args):
                 what = f"{len(job.tags['targets'])} cells" if "sheet" in job.tags else group[0]["kind"]
                 print(f"would paint {label} ({what}, {len(job.images)} images, job {job.name()[:12]})")
                 continue
-            todo.append((label, job, finisher))
+            todo.append((label, group, job, finisher))
         if dry_run:
             break
         if not prepared and waiting and len(waiting) == len(remaining):
@@ -1404,7 +1447,7 @@ def paint(args):
                 print(f"skip {f'sheet {name}' if name else group[0]['target']}: its anchors wait on each other")
             break
         allowed = []
-        for label, job, finisher in todo:
+        for label, group, job, finisher in todo:
             if sent + len(allowed) >= args.max_requests:
                 print(f"stop: --max-requests {args.max_requests} reached before {label}")
                 waiting = []
@@ -1413,21 +1456,21 @@ def paint(args):
                 print(f"stop: --budget ${args.budget:.2f} would be passed before {label}")
                 waiting = []
                 break
-            allowed.append((label, job, finisher))
+            allowed.append((label, group, job, finisher))
         sent += len(allowed)
         # Requests wait on the network, so several run side by side; masters are saved here, one at a time.
         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            futures = {pool.submit(library.paint, job): (label, job, finisher) for label, job, finisher in allowed}
+            futures = {pool.submit(library.paint, job): (label, group, job, finisher)
+                       for label, group, job, finisher in allowed}
             for future in as_completed(futures):
-                label, job, finisher = futures[future]
+                label, group, job, finisher = futures[future]
                 try:
                     saved, new = future.result()
                     paid += new
                     keep(finisher(saved), job, plan_name, library, sources, words, art, "painted" if new else "master",
                          args.out)
-                except Exception as exc:  # one failed request never stops the run; its job keeps a pending marker
-                    failed.append(label)
-                    print(f"failed {label}: {type(exc).__name__}: {exc}")
+                except Exception as exc:
+                    fail(label, group, f"{type(exc).__name__}: {exc}")
         spent, _ = library.spent()
         remaining = waiting
     if unchanged:

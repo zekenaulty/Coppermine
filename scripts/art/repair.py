@@ -168,18 +168,34 @@ def entry(job_name, spec_name, words, mask, piece_cells, slots, library):
 
 
 def reapply(master, repairs, source, library):
-    """MASTER with each recorded repair applied again in order, from its saved response and mask; a repair whose
-    response or mask is missing is skipped and named."""
+    """Replay every recorded repair in order. Never return a partially repaired replacement."""
     for repair in repairs:
-        raw_path = Path(library.root) / "jobs" / repair["job"] / "raw.png"
-        mask_path = Path(library.root) / "blobs" / f"{repair['mask']}.png"
-        if not raw_path.is_file() or not mask_path.is_file():
-            print(f"repair {repair['spec']} ({repair['job'][:12]}) has no saved response or mask; not applied")
-            continue
-        mask = np.asarray(Image.open(mask_path).convert("L")) > 127
+        name, digest = repair["job"], repair["mask"]
+        label = f"repair {repair['spec']} ({name[:12]})"
+        response = library.raw_by_name(name)
+        if response is None:
+            raise ValueError(f"{label}: missing saved response, restore the repair before refinishing")
+        if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError(f"{label}: invalid mask digest")
+        mask_path = Path(library.root) / "blobs" / f"{digest}.png"
+        data = mask_path.read_bytes() if mask_path.is_file() else None
+        if not data or canvas.digest(data) != digest:
+            raise ValueError(f"{label}: missing or damaged mask, restore the repair before refinishing")
+        with Image.open(io.BytesIO(data), formats=["PNG"]) as image:
+            if image.size != source.size:
+                raise ValueError(f"{label}: mask no longer matches the texture dimensions")
+            mask = np.asarray(image.convert("L")) > 127
         piece_cells = [(label, tuple(rect)) for label, rect, _ in repair["cells"]]
         slots = [tuple(slot) for _, _, slot in repair["cells"]]
-        with Image.open(io.BytesIO(raw_path.read_bytes())) as raw:
+        covered = np.zeros_like(mask)
+        for (_, (x0, y0, x1, y1)), (x, y, w, h) in zip(piece_cells, slots):
+            if not (0 <= x0 < x1 <= source.width and 0 <= y0 < y1 <= source.height and
+                    0 <= x < x + w <= SIZE and 0 <= y < y + h <= SIZE):
+                raise ValueError(f"{label}: invalid recorded repair cell")
+            covered[y0:y1, x0:x1] = True
+        if not mask.any() or (mask & ~covered).any():
+            raise ValueError(f"{label}: recorded cells do not cover the selection")
+        with Image.open(io.BytesIO(response), formats=["PNG"]) as raw:
             master = apply(master, raw, source, mask, piece_cells, slots)
     return master
 
