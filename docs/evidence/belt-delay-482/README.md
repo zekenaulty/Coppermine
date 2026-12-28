@@ -23,7 +23,7 @@ These are queue times to write submission. They exclude rendering and server pro
 
 ## Reproduce the comparison
 
-1. Set Belt storage to Left Alt, as in [the binding trial](../belt-store-binding-482/README.md). Use a fresh held Work Belt for each run. Follow the [dedicated server setup](../belt-store-views-482/README.md) with the fitting table at (0, −60, 3). Clear the disposable player's starter gear, fit a Stabilized Foldstone Fitting, Project Table and Barrel Drawer, and leave out Storage Matrices. Use the stock layout in `tools/mcbotty/scenarios/belt_store_all.py`. Add four renamed oak logs at inventory.13.
+1. Set Belt storage to Left Alt, as in [the binding trial](../belt-store-binding-482/README.md). Prepare a disposable dedicated server with `--level-type minecraft:flat --seed 482` for the [server comparison](../belt-store-views-482/README.md). Place a Project Table at (0, −60, 3). Clear the disposable player's starter gear. For each run fit a fresh held belt with a Stabilized Foldstone Fitting, Project Table and Barrel Drawer, and leave out Storage Matrices. Use the stock layout in `tools/mcbotty/scenarios/belt_store_all.py`. Add four renamed oak logs at inventory.13.
 2. Open the belt workbench. Hold Alt and Shift and click the 10 oak at inventory.0 once. Pick up the 20 stone from hotbar.4. Hold Alt and Shift and double-click the 3 oak at inventory.4, menu slot 41. The first click empties the slot. The second must also store 7 at inventory.8 and 6 at hotbar.2. Keep the cursor occupied until closing.
 3. Close and reopen. Check that all 20 stone came back. With the menu closed, restock inventory.0 through .3 with 64 plain oak each and hotbar.2 with five. Double-click inventory.0 with the same modifiers. Click the remaining 26 at inventory.3 four more times with the modifiers. Close and reopen.
 4. Put five stacks of 20 glass in inventory.14 through .18. Reopen, hold Alt and Shift, click inventory.14 six times rapidly, release and close. Compare the same belt after reopening, after reconnecting and, for the delayed run, in the stopped player save.
@@ -33,7 +33,9 @@ These are queue times to write submission. They exclude rendering and server pro
 | Single, then double | 10 → 13 → 26 plain oak | 4 named oak and 16 birch unchanged. All 20 stone returned on close. |
 | 230 spaces left | 26 → 90 → 256 plain oak | 26 in inventory.3 and 5 in hotbar.2 |
 | Four clicks at capacity | 256 plain oak | Same 31 plain oak |
-| Six quick clicks | 0 → 20 → 100 glass alongside 256 oak | No loose glass, no item entities |
+| Six quick clicks | 0 → 20 → 100 glass alongside 256 oak | No glass left in the player's inventory |
+
+After closing the workbench, a separate server check with `execute unless entity @e[type=minecraft:item]` returned `Test passed` in the direct and delayed runs and after the final rejoin. No dropped item entities were present at those checks.
 
 The independent server reads sampled the held item's `Stock` entries, including `Quantity`, `Type` and components, and all source slots. The bridge's slot preview caps counts at 64. The workbench itself shows the full amounts. The screenshots show cursor custody, checked again by the return on close. The belt identifier matched within each run.
 
