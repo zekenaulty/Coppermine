@@ -21,7 +21,7 @@ def classpath(moddev, mods):
     jars.extend(Path(line) for line in legacy.read_text(encoding="utf-8").splitlines() if line)
     locked = json.loads((ROOT / "coppermine/mods.lock.json").read_bytes())["mods"]
     by_id = {mod["id"]: mod for mod in locked}
-    for name in ("ftbchunks", "ftblibrary", "ftbteams", "architectury"):
+    for name in ("ftbchunks", "ftblibrary", "ftbteams", "architectury", "create"):
         mod = by_id[name]
         jar = mods / mod["filename"]
         if not jar.is_file() or hashlib.sha256(jar.read_bytes()).hexdigest() != mod["sha256"]:
