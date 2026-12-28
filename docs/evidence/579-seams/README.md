@@ -90,3 +90,44 @@ Use complete projected blocks about the center of the frame. Pixels per block ar
 | Muddy roots | 13.10 | 5.80 | 10.29 |
 
 Periodic is the better starting point for sandstone. Some course repetition survives. On roots quilting softened the horizontal join but raised the vertical jump from 5.59 to 7.27. Periodic reduced broad horizontal variation from 7.74 to 3.39. Both retain the knots. Check root continuity and the repeating fork separately before adopting a repair.
+
+## Can two fresh reviewers find the seam?
+
+[Protocol before voting](https://github.com/zekenaulty/Coppermine/issues/579#issuecomment-8139520003) · [Every result by axis](profile.csv) · [Advisory calculator](../../../scripts/art/seam_profile.py)
+
+Both reviewers localized the vertical glowstone join in the clamped control. Neither marked a line in the current tile. Both still saw repeating crystals. The strongest stripe fell from first to 43rd at the vertical join. The older metric passed both versions.
+
+| Vertical glowstone join at 64× | Control | Test 28 |
+| --- | ---: | ---: |
+| RGB step / typical | 27.31 / 45.80 | 38.19 / 46.15 |
+| Join ratio | 0.596 | 0.828 |
+| Drift ratio | 0.503 | 0.083 |
+| Stripe contrast | −45.27 | +5.15 |
+| Same-direction samples | 87.5% | 31.25% |
+| Stripe rank among 64 cuts | 1 | 43 |
+| Located within two pixels | 2 of 2 | 0 of 2 |
+
+The control used the same original painting, color adjustment, clamped edition and ordinary cleanup, omitting the trim and quilt. Its ratios reproduce [the values reported for Test 8](https://github.com/zekenaulty/Coppermine/issues/579#issuecomment-8074089854). Its encoded bytes differ from the private benchmark's preserved digest. Do not label it the original Test 8 file.
+
+### Method
+
+* Two fresh Codex subagents reviewed independently, with no parent conversation, pack names, coordinates or other findings. Each viewed 13 native 192×192 crops in a different random order, one at a time. The set spans seven materials at 64×. Crop a 5×5 exact repeat at two independently drawn integer offsets in 0…63. Match the offsets across versions for one material within a reviewer. Keep phases and identities apart from the review. Record straight marks, extent, confidence and repeated motifs separately. Seal the observations before looking up the phase.
+* Take each marked coordinate modulo 64. Compare with the negative crop offset modulo 64. Allow two pixels on either side, including across zero. Collapse repeated copies. For a chance comparison substitute all 64 possible phases for the true one and count covered candidates. Two observers of the same material and multiple versions are correlated. No statistical independence claim.
+* Of 52 reviewer-axis observations, 15 localized the join, two marked an off-grid line and 35 abstained. There were 37 misses if every true cut is counted, including intentionally inconspicuous cuts. Seventeen single phase marks would give 17 × 5/64 = 1.328 matches against uniformly shuffled phase. A hit indicates the ability to locate a boundary. It does not establish that it is a defect.
+* Both observers marked the intended andesite borders on both axes and the melon line on Y. Neither marked white terracotta. Both marked both redstone control axes. Its older Y join was already 3.384. Neither marked the current redstone. Only one marked the horizontal glowstone control join. Keep all of these counterexamples.
+* On the quilted sandstone sample, both observers marked a line **inside** the tile, at +7 and +9 pixels. The strongest stripe is at cut 8 and the strongest step at 9. Both observers correctly localized the original join and neither identified a line on the periodic trial. A better outer edge can hide a displaced seam. The roots produced no straight marks, even with the highest ranked Y step in the original.
+
+### Inspect a new tile
+
+Run from the repository root with NumPy and Pillow. Supply one unanimated opaque square PNG. Check any accompanying animation metadata separately. This tool does not evaluate layout or motion.
+
+```sh
+python3 -B -m unittest scripts.art.seam_profile_test
+python3 -B -m scripts.art.seam_profile "$PNG" --all-cuts
+```
+
+The profile compares all circular positions before reading cut zero. A cut at k separates k−1 from k. It uses integer luma weights 299, 587 and 114 divided by 1,000. At 64× the step compares the following 1, 2 or 4 columns with the preceding columns of equal width. The stripe compares the central 2, 4 or 8 columns with both adjacent bands of that width. Other sizes scale those windows with a minimum step width of one. Transpose for horizontal lines.
+
+For each along-line sample keep the smaller signed contrast when both flanks agree on light or dark. Otherwise give the stripe zero. Multiply the absolute mean signed contrast by the fraction of samples agreeing with its sign. Apply the same sign test to the step. The strongest scale at each cut wins, preferring a smaller width on a tie. Report the full tie interval, mid-percentile versus other positions and every nonzero maximum. A flat tile ties everywhere at percentile 50 with no preferred cut. Low contrast at a high rank is weak evidence. The existing seam and drift thresholds are unchanged.
+
+The synthetic suite checks dark and bright gutters, rotation, offsets across both axes, a displaced stripe, a one-sided step, half-line cancellation, an ordinary repeating field and flat ties. Keep the scores advisory. The field scene, direction of use and intended frame decide what needs repair.
