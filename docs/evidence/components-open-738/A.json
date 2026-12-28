@@ -1,0 +1,46 @@
+{
+  "visits": [
+    {
+      "opening": {
+        "tick": 1371,
+        "rows": 0,
+        "removable": 0,
+        "next_page": false
+      },
+      "idle": {
+        "tick": 1504,
+        "rows": 0,
+        "removable": 0,
+        "next_page": false
+      },
+      "storage": {
+        "tick": 1533,
+        "rows": 4,
+        "removable": 1,
+        "next_page": false
+      }
+    },
+    {
+      "opening": {
+        "tick": 1625,
+        "rows": 0,
+        "removable": 0,
+        "next_page": false
+      },
+      "idle": {
+        "tick": 1760,
+        "rows": 0,
+        "removable": 0,
+        "next_page": false
+      },
+      "storage": {
+        "tick": 1788,
+        "rows": 4,
+        "removable": 1,
+        "next_page": false
+      }
+    }
+  ],
+  "unchanged_stock": true,
+  "passed": false
+}

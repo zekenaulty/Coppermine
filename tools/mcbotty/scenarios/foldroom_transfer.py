@@ -51,6 +51,8 @@ def verify_changes(edges):
 
 
 class Trial:
+    max_players = 1
+
     def __init__(self, evidence):
         self.address = fixture()
         self.ev = evidence
@@ -65,7 +67,7 @@ class Trial:
         with (self.ev / "events.jsonl").open("a") as log:
             print(json.dumps(dict(step=step, **v)), file=log)
         require(v["phase"] != "failed", f"probe failed at {step}")
-        require(v["players"] <= 1 and not v["op"] and not v["foreign"] and not v["plain"]
+        require(v["players"] <= self.max_players and not v["op"] and not v["foreign"] and not v["plain"]
                 and v["ticket"] in (0, 1), f"unexpected actor or ticket at {step}")
         for x in ("24", "56"):
             counts = [v[x][k] for k in ("top", "hopper", "out")]
@@ -196,11 +198,11 @@ class Trial:
         self.r.stop()
 
 
-def stopped(evidence):
+def stopped(evidence, check):
     last = json.loads((evidence / "events.jsonl").read_text().splitlines()[-1])
     require(last["step"] == "departed" and last["phase"] == "done" and not last["players"]
             and last["claims"] == last["flags"] == last["ticket"] == 0, "incomplete run")
-    verify_changes(last["edges"])
+    check(last["edges"])
     teams = list((WORLD / "ftbchunks").glob("*.snbt"))
     require(teams and all("chunks: { }" in [s.strip() for s in p.read_text().splitlines()] for p in teams),
             "expected empty saved claims")
@@ -242,7 +244,7 @@ def stopped(evidence):
     print(json.dumps(receipt))
 
 
-def verify(evidence):
+def verify(evidence, check=verify_changes):
     fixture()
     # RCON can close before the server finishes its last write. On Linux, also
     # refuse the read if Minecraft still holds its exclusive world lock.
@@ -250,7 +252,7 @@ def verify(evidence):
         if sys.platform == "linux":
             import fcntl
             fcntl.lockf(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
-        stopped(evidence)
+        stopped(evidence, check)
 
 
 if __name__ == "__main__":

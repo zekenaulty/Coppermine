@@ -9,8 +9,9 @@ menu-panorama.json,none,,,none,minecraft:gui/title/background/panorama_0 ... min
 minecraft-block.json,none,,,none,minecraft:block/acacia_leaves ... minecraft:block/yellow_concrete_powder,99,no
 panorama-source,none,,,none,minecraft:gui/title/background/panorama_0_equirectangular ... minecraft:gui/title/background/panorama_0_equirectangular,1,no
 coppermine-block.json,Coppermine,this repository,the project's own art,only the source's outline (its alpha) shaped the painting,coppermine:block/flax_0 ... coppermine:item/red_alloy_wire,7,no
-coppermine-item.json,Coppermine,this repository,the project's own art,only the source's outline (its alpha) shaped the painting,coppermine:item/andesite_storage_matrix ... coppermine:item/zinc_fines_pile,305,no
+coppermine-item.json,Coppermine,this repository,the project's own art,only the source's outline (its alpha) shaped the painting,coppermine:item/andesite_storage_matrix ... coppermine:item/zinc_fines_pile,220,no
 trial-magazine.json,Coppermine,this repository,the project's own art,only the source's outline (its alpha) shaped the painting,coppermine:item/flintlock_magazine ... coppermine:item/flintlock_magazine,1,no
+approved-items-1,Coppermine,this repository,the project's own art,"original Coppermine item artwork and assembled layers, four native sizes",coppermine:item/armor/boots/base_0 ... coppermine:item/survey_receiver,85,no
 coppermine-block.json,Coppermine,this repository,the project's own art,"the source texture, enlarged, guided the painting (layout and palette)",coppermine:block/advanced_compact_water_mill_lid ... coppermine:block/tin_block,176,no
 coppermine-entity.json,Coppermine,this repository,the project's own art,"the source texture, enlarged, guided the painting (layout and palette)",coppermine:entity/chest/storage/copper ... coppermine:entity/zombie_villager/profession/washer,26,no
 coppermine-item.json,Coppermine,this repository,the project's own art,"the source texture, enlarged, guided the painting (layout and palette)",coppermine:item/flintlock/atlas ... coppermine:item/omni/hammer,3,no

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "return-reader-before-source",
+  "scope": "coppermine",
+  "kind": "practice",
+  "status": "accepted",
+  "title": "Return the signal reader before its source in chunk boundary tests",
+  "trigger": "mcbotty chunk unloading observer comparator signal output stale redstone ticket eligible neighbor",
+  "guidance": "Hold demand off away from the edge. Restore ticking from the reader side while the source stays accessible but idle. Record both ends of the level tick, the pending tick and downstream power. A readiness check after the tick can become true after scheduled blocks already ran. Compare with the first pass that began eligible. Repeat from the source side and after a stopped save. Check ticket changes and their callers before using any block query.",
+  "evidence": [
+    {
+      "kind": "live_test",
+      "reference": "https://github.com/zekenaulty/Coppermine/issues/148#issuecomment-8137271848",
+      "revision": "e9aabefe",
+      "note": "The first guard passed all eight staged returns. Both readers on the other approach cleared seven ticks later than the native deadline."
+    },
+    {
+      "kind": "live_test",
+      "reference": "docs/evidence/reactor-signals-148/returns.csv",
+      "revision": "6cf42c54",
+      "note": "Both repaired paths cleared on the first pass that began eligible. The controller was still idle."
+    }
+  ],
+  "recheck": "After changes to Minecraft, NeoForge, tick scheduling or the signal producer, recheck ticket thresholds and relative timing of entity readiness, scheduled blocks and sampling.",
+  "tags": ["mcbotty", "chunks", "redstone", "comparator", "timing"],
+  "recorded_on": "2026-12-27"
+}

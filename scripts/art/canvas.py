@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from art import tiling
+from art import approved_items, tiling
 
 # US dollars per token, from the provider's published image-model prices (December 2026).
 RATES = {"image_input": 8e-6, "text_input": 5e-6, "output": 30e-6}
@@ -129,6 +129,31 @@ class RefusedError(RuntimeError):
 
 
 _LEDGER = threading.Lock()  # paint may run requests side by side; ledger lines are written one at a time
+
+
+def require_editable(library, resource):
+    """Ordinary painting jobs cannot rebuild an approved multi-edition item."""
+    # A missing or restored legacy sidecar must never authorize a replacement purchase.
+    # The entire first-party set changes together. Older, all-legacy libraries still work.
+    keys = approved_items.RESOURCES if resource in approved_items.RESOURCES else (resource,)
+    for key in keys:
+        path = library.master_path(key).with_suffix(".json")
+        if path.is_file() and approved_items.is_native(json.loads(path.read_text(encoding="utf-8"))):
+            raise ValueError(f"{resource} is an approved item. Update its four cutouts in an artwork review.")
+
+
+def reference_painting(library, resource):
+    """Read one illustration for an anchor or earlier-art comparison, never a sheet of editions."""
+    path = library.master_path(resource)
+    sidecar = path.with_suffix(".json")
+    if sidecar.is_file():
+        record = json.loads(sidecar.read_text(encoding="utf-8"))
+        if approved_items.is_native(record):
+            data = approved_items.read(resource, path.read_bytes(), record, max(approved_items.SIZES))
+            return Image.open(io.BytesIO(data))
+    if resource in approved_items.RESOURCES:
+        require_editable(library, resource)  # a missing or reverted marker in an otherwise native library
+    return Image.open(path)
 
 
 class Library:
@@ -266,6 +291,7 @@ class Library:
     def reject(self, resource, reason):
         """Move a rejected master out of masters/ into history/ with a -rejected note, so no edition ships it.
         Returns whether there was a master to move."""
+        require_editable(self, resource)
         target = self.master_path(resource)
         if not target.exists():
             return False
@@ -279,6 +305,7 @@ class Library:
         return True
 
     def save_master(self, resource, image, record):
+        require_editable(self, resource)
         target = self.master_path(resource)
         target.parent.mkdir(parents=True, exist_ok=True)
         data = png(image)
