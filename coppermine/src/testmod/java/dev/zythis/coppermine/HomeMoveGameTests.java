@@ -23,7 +23,9 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -206,8 +208,25 @@ public final class HomeMoveGameTests {
                 && states(level, min, top).equals(before) && player.position().equals(edge)
                 && spawn.equals(player.getRespawnPosition()), "refused move changed the sites, player or undo");
 
-        // Clearing only the shoulder permits a retry even though the entrance remains blocked.
-        level.removeBlock(target.east(3), false);
+        // An exterior shulker's lid reaches into the paste even when the closed cube misses the player.
+        var boxPos = target.east(3);
+        var boxState = Blocks.SHULKER_BOX.defaultBlockState().setValue(ShulkerBoxBlock.FACING, Direction.WEST);
+        level.setBlockAndUpdate(boxPos, boxState);
+        var box = (ShulkerBoxBlockEntity) level.getBlockEntity(boxPos);
+        var inset = outside.add(-0.4, 0, 0);
+        player.setPos(inset);
+        var body = player.getBoundingBox().move(shift);
+        h.assertTrue(body.maxX < boxPos.getX() && level.noBlockCollision(player, body), "closed box blocked the offset");
+        box.triggerEvent(1, 1);
+        for (int tick = 0; tick < 10; tick++) ShulkerBoxBlockEntity.tick(level, boxPos, boxState, box);
+        h.assertTrue(box.getProgress(1) == 1 && !level.noBlockCollision(player, body), "open lid missed the offset");
+        failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
+        h.assertTrue(failure.orElse("").contains("both blocked") && !Files.exists(file)
+                && original.equals(registry.get(owner, wilds)) && states(level, min, top).equals(before)
+                && player.position().equals(inset), "move ignored the exterior lid or changed the base: " + failure);
+
+        // Removing only the shulker permits a retry even though the entrance remains blocked.
+        level.removeBlock(boxPos, false);
         failure = HomeRelocation.move(level, owner, origin, min, max, target, null, player);
         h.assertTrue(failure.isEmpty(), "clear offset could not retry the move: " + failure);
         var moved = registry.get(owner, wilds);

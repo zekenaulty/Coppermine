@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
@@ -90,11 +91,11 @@ final class HomeRelocation {
             return new Region(min.immutable(), max.immutable(), states, data);
         }
 
-        @Nullable BlockState stateAt(BlockPos at, BlockPos pos) {
+        int indexAt(BlockPos at, BlockPos pos) {
             int x = pos.getX() - at.getX(), y = pos.getY() - at.getY(), z = pos.getZ() - at.getZ();
             int width = max.getX() - min.getX() + 1, depth = max.getZ() - min.getZ() + 1;
-            if (x < 0 || x >= width || z < 0 || z >= depth || y < 0 || y > max.getY() - min.getY()) return null;
-            return states[(y * depth + z) * width + x];
+            if (x < 0 || x >= width || z < 0 || z >= depth || y < 0 || y > max.getY() - min.getY()) return -1;
+            return (y * depth + z) * width + x;
         }
 
         /** Writes these contents with their lowest corner at {@code at}, the way a WorldEdit paste does. */
@@ -502,13 +503,27 @@ final class HomeRelocation {
         @Override public int getHeight() { return level.getHeight(); }
         @Override public int getMinBuildHeight() { return level.getMinBuildHeight(); }
         @Override public FluidState getFluidState(BlockPos pos) { return getBlockState(pos).getFluidState(); }
-        @Override public @Nullable BlockEntity getBlockEntity(BlockPos pos) { return null; }
+        @Override public @Nullable BlockEntity getBlockEntity(BlockPos pos) {
+            int source = record.source.indexAt(sourceAt, pos);
+            if (source >= 0) return copiedEntity(record.source, source, pos);
+            int target = record.target.indexAt(targetAt, pos);
+            if (target >= 0) return copiedEntity(record.target, target, pos);
+            // An open shulker lid can extend into the site from a neighboring block.
+            var chunk = level.getChunkForCollisions(pos.getX() >> 4, pos.getZ() >> 4);
+            return chunk instanceof LevelChunk loaded ? loaded.getBlockEntities().get(pos) : null;
+        }
+
+        private @Nullable BlockEntity copiedEntity(Region region, int index, BlockPos pos) {
+            var data = region.data.get(index);
+            return data == null ? null : BlockEntity.loadStatic(pos.immutable(), region.states[index], data.copy(),
+                level.registryAccess());
+        }
 
         @Override public BlockState getBlockState(BlockPos pos) {
-            var source = record.source.stateAt(sourceAt, pos);
-            if (source != null) return source;
-            var target = record.target.stateAt(targetAt, pos);
-            if (target != null) return target;
+            int source = record.source.indexAt(sourceAt, pos);
+            if (source >= 0) return record.source.states[source];
+            int target = record.target.indexAt(targetAt, pos);
+            if (target >= 0) return record.target.states[target];
             // A shoulder may extend outside the paste. Never load new chunks to check it.
             var chunk = level.getChunkForCollisions(pos.getX() >> 4, pos.getZ() >> 4);
             return chunk == null ? Blocks.BARRIER.defaultBlockState() : chunk.getBlockState(pos);
