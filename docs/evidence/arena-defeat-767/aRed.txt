@@ -1,0 +1,4 @@
+[minecraft/GameTestRunner]: Running test batch 'monster_arena:0' (4 tests)...
+[minecraft/LogTestReporter]: arenahuskfinishingblowcannotcarryhungerhome failed at 12195266, -60, -3377131! finishing husk applied Hunger after synchronous defeat cleanup
+[minecraft/LogTestReporter]: arenahuskblockedreturnpreserveslatereffectsandreceipt failed at 12195279, -60, -3377131! lethal husk left its effect before blocked travel
+[minecraft/GameTestServer]: 2 required tests failed :(

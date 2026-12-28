@@ -367,6 +367,97 @@ public final class MonsterArenaGameTests {
         }
     }
 
+    @GameTest(template = "test_room", batch = "monster_arena", timeoutTicks = 100)
+    public static void arenaHuskFinishingBlowCannotCarryHungerHome(GameTestHelper h) {
+        var scope = new Scope(h); var player = scope.actor(); var origin = player.position();
+        player.setYRot(63); player.setXRot(13); player.giveExperiencePoints(83);
+        player.getInventory().setItem(1, new ItemStack(Items.COPPER_INGOT, 23));
+        var xp = new Xp(player); var inventory = player.getInventory().save(new ListTag());
+        var husk = meleeVisitor(scope, player);
+        // Like a wave member, this attacker is discarded inside the death event, before its attack returns.
+        var marker = new CompoundTag(); marker.putUUID("Owner", player.getUUID());
+        marker.putUUID("Run", MonsterArena.session(player).run);
+        husk.getPersistentData().put(MonsterArena.MOB_DATA, marker);
+        h.assertTrue(player.serverLevel().addFreshEntity(husk), "owned husk could not join the arena");
+        player.setHealth(2);
+        h.assertTrue(husk.doHurtTarget(player) && husk.isRemoved() && MonsterArena.saved(player).getBoolean("Ending")
+                && player.getHealth() == player.getMaxHealth(), "owned husk did not trigger a real arena defeat");
+        h.assertTrue(!player.hasEffect(MobEffects.HUNGER), "finishing husk applied Hunger after synchronous defeat cleanup");
+        h.runAfterDelay(2, () -> {
+            exact(h, player, h.getLevel(), origin, 63, 13);
+            h.assertTrue(!MonsterArena.active(player) && !player.hasEffect(MobEffects.HUNGER)
+                    && xp.same(player) && inventory.equals(player.getInventory().save(new ListTag()))
+                    && MonsterArenaInventory.pending(player) == 0, "queued return changed custody, XP or effects");
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "test_room", batch = "monster_arena", timeoutTicks = 100)
+    public static void arenaHuskNonlethalHungerClearsOnLethalZombie(GameTestHelper h) {
+        var scope = new Scope(h); var player = scope.actor(); var husk = meleeVisitor(scope, player);
+        h.assertTrue(husk.doHurtTarget(player) && player.hasEffect(MobEffects.HUNGER)
+                && !MonsterArena.saved(player).getBoolean("Ending"), "nonlethal husk lost its normal attack effect");
+        var zombie = scope.entity(EntityType.ZOMBIE.create(player.serverLevel()));
+        zombie.moveTo(husk.position()); player.setHealth(1); player.invulnerableTime = 0;
+        h.assertTrue(zombie.doHurtTarget(player) && MonsterArena.saved(player).getBoolean("Ending")
+                && MonsterArena.finishReturn(player) && !player.hasEffect(MobEffects.HUNGER),
+            "ordinary lethal melee failed to clear existing Hunger");
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "monster_arena", timeoutTicks = 100)
+    public static void arenaHuskNonlethalHungerSurvivesLeaveAndInterruption(GameTestHelper h) {
+        var scope = new Scope(h);
+        for (boolean interrupted : new boolean[]{false, true}) {
+            var player = scope.actor(); var husk = meleeVisitor(scope, player);
+            h.assertTrue(husk.doHurtTarget(player) && player.hasEffect(MobEffects.HUNGER), "missing nonlethal control");
+            if (interrupted) {
+                MonsterArena.logout(new PlayerEvent.PlayerLoggedOutEvent(player));
+                var saved = player.saveWithoutId(new CompoundTag());
+                player.removeAllEffects(); player.load(saved);
+                MonsterArena.login(new PlayerEvent.PlayerLoggedInEvent(player));
+            } else h.assertTrue(MonsterArena.leave(player), "voluntary leave failed");
+            h.assertTrue(MonsterArena.finishReturn(player) && player.hasEffect(MobEffects.HUNGER),
+                interrupted ? "interrupted return purged Hunger" : "voluntary exit purged Hunger");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "test_room", batch = "monster_arena", timeoutTicks = 100)
+    public static void arenaHuskBlockedReturnPreservesLaterEffectsAndReceipt(GameTestHelper h) {
+        var scope = new Scope(h); var player = scope.actor(); var origin = player.position();
+        var husk = meleeVisitor(scope, player); var address = MonsterArena.saved(player).getCompound("Return").copy();
+        player.setHealth(2);
+        h.assertTrue(husk.doHurtTarget(player) && MonsterArena.saved(player).getBoolean("Ending")
+                && !player.hasEffect(MobEffects.HUNGER), "lethal husk left its effect before blocked travel");
+        h.assertTrue(player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 40), husk),
+            "a second effect from the same source was incorrectly refused");
+        Consumer<EntityTravelToDimensionEvent> cancel = event -> {
+            if (event.getEntity() == player && event.getDimension() == h.getLevel().dimension()) event.setCanceled(true);
+        };
+        scope.listenTravel(cancel);
+        h.assertTrue(!MonsterArena.finishReturn(player) && MonsterArena.inside(player)
+                && address.equals(MonsterArena.saved(player).getCompound("Return")) && player.hasEffect(MobEffects.HUNGER),
+            "blocked defeat return discarded later Hunger or lost the address");
+        scope.remove(cancel);
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 100));
+        h.assertTrue(MonsterArena.finishReturn(player) && !MonsterArena.active(player)
+                && player.hasEffect(MobEffects.HUNGER) && player.hasEffect(MobEffects.MOVEMENT_SPEED),
+            "retry purged legitimate later effects or left an active trip");
+        exact(h, player, h.getLevel(), origin, 0, 0); h.succeed();
+    }
+
+    private static Mob meleeVisitor(Scope scope, ServerPlayer player) {
+        scope.h.assertTrue(MonsterArena.enter(player), "melee fixture entry failed");
+        // The mock connection needs explicit player ticks to expire spawn protection.
+        for (int i = 0; i < 65; i++) player.tick();
+        player.invulnerableTime = 0;
+        var husk = scope.entity(EntityType.HUSK.create(player.serverLevel()));
+        husk.moveTo(player.getX(), player.getY(), player.getZ() - 1, 0, 0);
+        husk.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(3);
+        return husk;
+    }
+
     private static Mob rosterMob(GameTestHelper h, ServerLevel level, UUID id) {
         var entity = level.getEntity(id);
         h.assertTrue(entity instanceof Mob, "arena roster UUID does not resolve to a loaded mob: " + id

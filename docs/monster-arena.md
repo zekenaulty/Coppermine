@@ -56,7 +56,9 @@ A boss bar shows the next-wave countdown or the current wave and remaining enemy
 
 Arena defeat intercepts Minecraft's lethal death event before inventory drops, Curios drops, XP loss, respawn cloning or death statistics run. It immediately restores positive health, clears harmful effects and fire, restores hunger, and queues the return after damage processing finishes. Remaining encounter monsters and their projectiles are removed.
 
-This preserves the same actual items and player data:
+A husk's finishing blow cannot give you Hunger on the way home. A nonlethal hit can still give you Hunger. Leaving voluntarily or disconnecting does not cure it, and a delayed return keeps effects you gain after the hit.
+
+You keep the same items and player data.
 
 - Main inventory, armor, offhand, worn Curios, cosmetic accessory slots and the Work Belt's nested storage.
 - The exact vanilla XP level, fractional progress and historical total counter.
