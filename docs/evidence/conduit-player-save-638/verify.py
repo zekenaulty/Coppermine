@@ -29,7 +29,7 @@ def verify(folder):
     start, first_save = map(int, install[1:3])
     returned, second_save = map(int, recover[1:3])
     refused, final_save, stopped = map(int, check[1:4])
-    require(0 < start <= first_save < returned <= second_save < refused <= stopped, "commit clocks")
+    require(0 < start <= first_save < returned <= second_save < refused <= stopped, "simulation tick order")
     require(second_save <= final_save <= stopped, "rolled back final chunk")
 
     lines = (folder / "storage-observed.txt").read_text(encoding="utf-8").splitlines()
@@ -40,8 +40,8 @@ def verify(folder):
         require(int(m[3]) == stock and int(m[4]) == 1, "observed a different persistence order")
         times.add(int(m[5]))
     require(len(times) == 1 and first_save <= next(iter(times)) < returned, "stored chunk changed")
-    print(f"Player file advanced at {returned} while storage reported chunk {times.pop()}.")
-    print(f"Clean return persisted at {second_save}. Repeat refused at {refused}. Final total 2.")
+    print(f"Player file advanced at {returned} while storage reported chunk LastUpdate {times.pop()}.")
+    print(f"After the clean stop, chunk LastUpdate was {second_save}. Repeat refused at {refused}. Final total 2.")
 
 
 if __name__ == "__main__":
