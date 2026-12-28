@@ -12,6 +12,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComparatorBlock;
+import net.minecraft.world.level.block.entity.ComparatorBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.ticks.TickPriority;
@@ -37,7 +38,7 @@ public final class ReactorOutput {
         return true;
     }
 
-    static int notify(ServerLevel level, BlockPos pos, Block block, int delay) {
+    static int notify(ServerLevel level, BlockPos pos, Block block, boolean changed) {
         // Even a comparator two blocks out and facing away can probe another two blocks.
         if (ready(level, pos, 4)) {
             level.updateNeighbourForOutputSignal(pos, block);
@@ -45,7 +46,7 @@ public final class ReactorOutput {
         }
         int missed = 0;
         for (Direction side : Direction.values()) {
-            if (!notifySide(level, pos, block, side, delay, false) && side.getAxis().isHorizontal()) {
+            if (!notifySide(level, pos, block, side, changed) && side.getAxis().isHorizontal()) {
                 missed |= 1 << side.get2DDataValue();
             }
         }
@@ -53,18 +54,16 @@ public final class ReactorOutput {
     }
 
     // NeoForge 21.1.268 checks only the near block in Level.updateNeighbourForOutputSignal.
-    static boolean notifySide(ServerLevel level, BlockPos pos, Block block, Direction side, int delay, boolean retry) {
+    private static boolean notifySide(ServerLevel level, BlockPos pos, Block block, Direction side, boolean changed) {
         BlockPos near = pos.relative(side);
         if (!ready(level, near, 0)) return false;
         BlockState state = level.getBlockState(near);
-        // A conductor in the reactor's own chunk already got the direct callback.
-        if ((!retry || ChunkPos.asLong(near) != ChunkPos.asLong(pos))
-                && !comparator(level, near, state, side, delay, retry)) state.onNeighborChange(level, near, pos);
+        if (!deferComparator(level, near, state, side, changed)) state.onNeighborChange(level, near, pos);
         if (!state.isRedstoneConductor(level, near)) return true;
         BlockPos far = near.relative(side);
         if (!ready(level, far, 0)) return false;
         BlockState listener = level.getBlockState(far);
-        if (listener.getWeakChanges(level, far) && !comparator(level, far, listener, side, delay, retry)) {
+        if (listener.getWeakChanges(level, far) && !deferComparator(level, far, listener, side, changed)) {
             level.neighborChanged(listener, far, block, pos, false);
         }
         return true;
@@ -72,15 +71,36 @@ public final class ReactorOutput {
 
     // Native checks sample power around the input even before the analog override. Where
     // that walk is unsafe, or an old change is due, leave calculation to the reader's tick.
-    private static boolean comparator(ServerLevel level, BlockPos at, BlockState state, Direction side,
-                                      int delay, boolean retry) {
-        if (!state.is(Blocks.COMPARATOR) || (!retry && ready(level, at, 2))) return false;
-        if (delay >= 0 && state.getValue(BlockStateProperties.HORIZONTAL_FACING) == side.getOpposite()) {
-            var comparator = (ComparatorBlock) state.getBlock();
-            boolean priority = ready(level, at.relative(side), 0) && comparator.shouldPrioritize(level, at, state);
-            level.scheduleTick(at, comparator, delay, priority ? TickPriority.HIGH : TickPriority.NORMAL);
-        }
+    private static boolean deferComparator(ServerLevel level, BlockPos at, BlockState state, Direction side,
+                                           boolean changed) {
+        if (!state.is(Blocks.COMPARATOR) || ready(level, at, 2)) return false;
+        if (changed) schedule(level, at, state, side, 2);
         return true;
+    }
+
+    private static void schedule(ServerLevel level, BlockPos at, BlockState state, Direction side, int delay) {
+        if (state.getValue(BlockStateProperties.HORIZONTAL_FACING) != side.getOpposite()) return;
+        var comparator = (ComparatorBlock) state.getBlock();
+        boolean priority = ready(level, at.relative(side), 0) && comparator.shouldPrioritize(level, at, state);
+        level.scheduleTick(at, comparator, delay, priority ? TickPriority.HIGH : TickPriority.NORMAL);
+    }
+
+    // Only a current reader can need a correction. Never replay neighbor callbacks or
+    // shapes into a replacement, or cross a conductor that provides its own reading.
+    static void resample(ServerLevel level, BlockPos pos, Direction side, int delay, int signal) {
+        BlockPos at = pos.relative(side);
+        var state = level.getBlockState(at);
+        if (state.is(Blocks.COMPARATOR)) {
+            if (ChunkPos.asLong(at) == ChunkPos.asLong(pos)) return;
+        } else {
+            if (state.hasAnalogOutputSignal() || !state.isRedstoneConductor(level, at)) return;
+            at = at.relative(side);
+            state = level.getBlockState(at);
+            if (!state.is(Blocks.COMPARATOR)) return;
+        }
+        if (!(level.getBlockEntity(at) instanceof ComparatorBlockEntity reader)) return;
+        if (signal == 0 && reader.getOutputSignal() == 0 && !state.getValue(BlockStateProperties.POWERED)) return;
+        schedule(level, at, state, side, delay);
     }
 
     // Only the controller saves a reminder. Index its position by the reader's column so
@@ -91,7 +111,8 @@ public final class ReactorOutput {
 
     static void track(ServerLevel level, BlockPos pos, int before, int after) {
         if (before == after) return;
-        var index = LEVELS.computeIfAbsent(level, ignored -> new ReactorOutput());
+        var index = after == 0 ? LEVELS.get(level) : LEVELS.computeIfAbsent(level, ignored -> new ReactorOutput());
+        if (index == null) return;
         for (Direction side : Direction.Plane.HORIZONTAL) {
             int bit = 1 << side.get2DDataValue();
             if (((before ^ after) & bit) == 0) continue;
@@ -130,17 +151,21 @@ public final class ReactorOutput {
 
     private void process(ServerLevel level) {
         int budget = 256;
-        for (int left = active.size(); left > 0 && !active.isEmpty() && budget > 0; left--) {
+        // Reserve a position check as well as the column check. Otherwise the last
+        // ready column behind 255 pending futures could rotate forever without service.
+        for (int left = active.size(); left > 0 && !active.isEmpty() && budget >= 2; left--) {
             long target = active.removeFirst();
             var positions = waiting.get(target);
             budget--;
-            if (level.getChunkSource().isPositionTicking(target)) {
-                while (!positions.isEmpty() && budget > 0) {
+            var chunks = level.getChunkSource();
+            if (chunks.isPositionTicking(target) && chunks.hasChunk(ChunkPos.getX(target), ChunkPos.getZ(target))
+                    && chunks.getChunkNow(ChunkPos.getX(target), ChunkPos.getZ(target)) != null) {
+                for (int count = positions.size(); count > 0 && budget > 0; count--) {
                     var pos = positions.removeFirst();
                     budget--;
                     if (!ready(level, pos, 0)) {
                         positions.add(pos);
-                        break;
+                        continue;
                     }
                     if (level.getBlockEntity(pos) instanceof CompactReactorEntity reactor) {
                         for (Direction side : Direction.Plane.HORIZONTAL) {

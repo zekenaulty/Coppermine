@@ -13,6 +13,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -82,7 +83,7 @@ public final class CompactReactorBlock extends BaseEntityBlock implements Condui
     }
 
     static void publishState(Level level, BlockPos pos, BlockState next) {
-        if (!(level instanceof ServerLevel server) || ReactorOutput.ready(server, pos, 1)) {
+        if (!(level instanceof ServerLevel server) || ReactorOutput.ready(server, pos, 2)) {
             level.setBlock(pos, next, UPDATE_CLIENTS);
             return;
         }
@@ -91,9 +92,11 @@ public final class CompactReactorBlock extends BaseEntityBlock implements Condui
         if (!level.setBlock(pos, next, UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE) || level.getBlockState(pos) != next) return;
         for (Direction side : UPDATE_SHAPE_ORDER) {
             BlockPos near = pos.relative(side);
-            if (ReactorOutput.ready(server, near, 0)) {
-                level.neighborShapeChanged(side.getOpposite(), next, near, pos, UPDATE_CLIENTS, UPDATE_LIMIT - 1);
-            }
+            if (!ReactorOutput.ready(server, near, 0)) continue;
+            // Dust recomputes its connections one block farther. Neither controller
+            // property changes its support or connectivity.
+            if (level.getBlockState(near).is(Blocks.REDSTONE_WIRE) && !ReactorOutput.ready(server, near, 1)) continue;
+            level.neighborShapeChanged(side.getOpposite(), next, near, pos, UPDATE_CLIENTS, UPDATE_LIMIT - 1);
         }
     }
 

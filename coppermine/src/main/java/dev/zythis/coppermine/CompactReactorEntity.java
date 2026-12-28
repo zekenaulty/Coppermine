@@ -225,15 +225,15 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
             return;
         }
         server.blockEntityChanged(worldPosition);
-        if (!getBlockState().isAir()) ReactorOutput.notify(server, worldPosition, getBlockState().getBlock(), -1);
+        if (!getBlockState().isAir()) ReactorOutput.notify(server, worldPosition, getBlockState().getBlock(), false);
     }
 
     private void notifyOutputs(ServerLevel server) {
-        int missed = ReactorOutput.notify(server, worldPosition, getBlockState().getBlock(), 2);
+        int missed = ReactorOutput.notify(server, worldPosition, getBlockState().getBlock(), true);
         if (isRemoved()) return;
         ReactorOutput.track(server, worldPosition, missedOutputs, missed);
+        if ((missedOutputs & missed) == 0) outputDue = server.getGameTime() + 2;
         missedOutputs = missed;
-        outputDue = server.getGameTime() + 2;
     }
 
     void refreshOutput(ServerLevel server, Direction side) {
@@ -242,7 +242,7 @@ public final class CompactReactorEntity extends BlockEntity implements StationSi
         missedOutputs &= ~bit;
         server.blockEntityChanged(worldPosition);
         int delay = (int) Mth.clamp(outputDue - server.getGameTime(), 0L, 2L);
-        ReactorOutput.notifySide(server, worldPosition, getBlockState().getBlock(), side, delay, true);
+        ReactorOutput.resample(server, worldPosition, side, delay, signal());
     }
 
     private void publish(int watts, boolean insufficient) {
