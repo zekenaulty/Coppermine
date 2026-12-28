@@ -1,89 +1,26 @@
 {
   "alpha": true,
-  "anchors": [],
-  "calibrate": 0.0,
-  "canvas": "2048x2048",
-  "cell": 7,
-  "cell_sha256": "8aa6bd3d4ea69655afc42eb89ba8bded89c53f5f5e8e02c094182c1a4fa192ba",
-  "checks": {
-    "dark_intrusion": 0.0,
-    "grid": 0.86,
-    "magenta": 0.0
+  "approval": "https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8140197896",
+  "collection": "Brass Kestrel",
+  "editions": {
+    "128": "93b3c99f692599888561d61c2d87e9a24a642357e719a4a236b12f1893ac1e1d",
+    "16": "b3c10e65900b67fa2a3d90a765a87bea926ad2e95e262ae2cf3c7183738a78f0",
+    "32": "4b50881fc655c78589370a63dcb6999ffd2c1737fdc841fdae413b26d0a9b62d",
+    "64": "6aab282a1c66b97523916a120da4a801be53143b2863ac7dcf4cb2b66f0a473e"
   },
-  "crop": [
-    21,
-    1385,
-    661,
-    2025
-  ],
-  "grid": "3x3",
-  "job": "0e1973daa2d85e257bad8c31a002f0de4af3c86329830eeb405c3600c373732f",
-  "kind": "silhouette",
-  "layout": "shape only: alpha of coppermine:item/armor/boots/laminate_3 from coppermine",
-  "object": "coppermine:item/armor/boots/laminate_3",
-  "origin": "coppermine",
-  "plan": "coppermine-item.json",
-  "prompt_sha256": "d2c91f10dc490a8a8da2d69975505a51eb4658ed7785b89ac3ff99ab9fb6e341",
-  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "kind": "approved_item",
+  "layout": "native-1",
+  "origin": "Coppermine",
+  "plan": "approved-items-1",
+  "previous_sha256": "fe1e2e01b63753f37e975754d53a5d5ed00a4fcc81575f7b898c1dd92f27ccf2",
   "resource": "coppermine:item/armor/boots/laminate_3",
-  "returned": [
-    2048,
-    2048
-  ],
-  "rules": [
-    [
-      "style",
-      "styles/copper-canvas.json",
-      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
-    ],
-    [
-      "profile",
-      "profiles.json#sheet",
-      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
-    ],
-    [
-      "material",
-      "materials/andesite_alloy.json",
-      "9e630f713954d004f41b5a320b8c5ad8e560d5ecff1d574123218370e16201cf"
-    ],
-    [
-      "material",
-      "materials/iron.json",
-      "a15bb43c4222acad11863976ba055ffc1dc1ff647170932a9b47be609a42c90e"
-    ],
-    [
-      "family",
-      "families/items.wearables.json",
-      "158247b0675dbbe9b8158d2936a1c8b7a9e54adc48a312845c01b7722c99c2c2"
-    ],
-    [
-      "object",
-      "descriptions/coppermine/item/armor/boots/laminate_3.json",
-      "e737a09a06c296c6235d6f40d4274f337074513fdba029a07b118d927912b310"
-    ],
-    [
-      "face",
-      "descriptions/coppermine/item/armor/boots/laminate_3.json",
-      "0e849057b48bdbf13f15fb398a0de520c94cab818aac2b42eed5463e1015ab8d"
-    ],
-    [
-      "preserve",
-      "descriptions/coppermine/item/armor/boots/laminate_3.json",
-      "e1c353de250a710639b406ed6184d90c559eceeea7ce9954a6de0089e4a07567"
-    ],
-    [
-      "avoid",
-      "descriptions/coppermine/item/armor/boots/laminate_3.json",
-      "d3b9849942c38712cab1daf772f9f8e379cc184b33931bb7e63f74625cfaa94c"
-    ]
-  ],
-  "saved": "2026-12-23T16:01:44",
-  "sha256": "fe1e2e01b63753f37e975754d53a5d5ed00a4fcc81575f7b898c1dd92f27ccf2",
-  "sheet": "coppermine-item-items.wearables-silhouette-002",
+  "role": "fitting",
+  "sha256": "8db79c3f098d41b9891a18b1e1e7a1797eea8bdb83aeb26f7e770df13f311795",
   "size": [
-    640,
-    640
+    192,
+    128
   ],
+  "source": "Original Coppermine designs. OpenAI image generation and deterministic item layers.",
   "style": "copper-canvas",
   "target": "coppermine:item/armor/boots/laminate_3",
   "tint": false,

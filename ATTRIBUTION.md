@@ -1,7 +1,10 @@
 # Attribution
 
-- The paintings were made with OpenAI image models from Coppermine's own written descriptions, using layout guides
-  traced from the textures they replace. The guides and the raw model output are not on this branch.
+- The paintings in snapshots 1–4 were made with OpenAI image models from Coppermine's own written descriptions,
+  using layout guides traced from the textures they replace.
+- Snapshot 5 adds original Field Kit and Brass Kestrel item drawings made with OpenAI image generation. Their
+  transparent contours, tint planes, fittings and wear are assembled into four native sizes for Coppermine.
+- The guides and raw model output are kept outside this branch.
 - No other resource pack's art was used as input.
 - Minecraft is a trademark of Mojang Synergies AB. Create is by the Create team. This branch holds none of their
   files.

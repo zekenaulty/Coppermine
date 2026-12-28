@@ -1,94 +1,26 @@
 {
   "alpha": true,
-  "anchors": [],
-  "calibrate": 0.0,
-  "canvas": "2048x2048",
-  "cell": 2,
-  "cell_sha256": "5aaee4da6e34ed9b0116d3e46e807c3ecf86b764f2e2324d47ae7b38ddaf8a4c",
-  "checks": {
-    "dark_intrusion": 0.0235,
-    "grid": 1.28,
-    "magenta": 0.0
+  "approval": "https://github.com/zekenaulty/Coppermine/issues/504#issuecomment-8140197896",
+  "collection": "Field Kit",
+  "editions": {
+    "128": "851534b5d802b91bf0a8f2e990d47619c657a30338ce2d2d599da800f9817b6f",
+    "16": "98dc1d1c01c065dc752a67da1cb165840681764596315737e4717c586f9b03b9",
+    "32": "bc7e0cd5263bac7bd8f0a913a1d3fa7ac6b0283e547f786f1ac145398fb0c8b9",
+    "64": "57b3445391815832de2717022495614969942f27ae186f9b7b92e12674612051"
   },
-  "crop": [
-    703,
-    21,
-    1343,
-    661
-  ],
-  "grid": "3x3",
-  "job": "e5c4678c98816bef464cd7c3c660e02eaec03926c9705d0e26250bf24ba2258c",
-  "kind": "silhouette",
-  "layout": "shape only: alpha of coppermine:item/field_bag from coppermine",
-  "object": "coppermine:item/field_bag",
-  "origin": "coppermine",
-  "plan": "coppermine-item.json",
-  "prompt_sha256": "dadc4f7b3a533d82a6fcc76b57af30da3c0535e0534c6e2ad530840c21613a6f",
-  "reference_sha256": "4c33099790fec0a6db5fbbff5576a56fa74579b95f209fb9aa52e696e0d4fbca",
+  "kind": "approved_item",
+  "layout": "native-1",
+  "origin": "Coppermine",
+  "plan": "approved-items-1",
+  "previous_sha256": "e3e7fc6a40d604c37597c84b0ef00e6d5ab825b8c5fe106e8fc2557cdf6351ae",
   "resource": "coppermine:item/field_bag",
-  "returned": [
-    2048,
-    2048
-  ],
-  "rules": [
-    [
-      "style",
-      "styles/copper-canvas.json",
-      "71d97eb770ffdd3e2016b4219340d0037fd2890453abdec70d39f126b5f1dd7c"
-    ],
-    [
-      "profile",
-      "profiles.json#sheet",
-      "2f0b5fd83e1be4274baf8f763ab1335810f3476158c7ed530016a460b469a56f"
-    ],
-    [
-      "material",
-      "materials/leather.json",
-      "6cf481dbffede4207a65c52e0d076062e4d97ab6b3ef1265a7f700592181c1b3"
-    ],
-    [
-      "material",
-      "materials/forged_iron.json",
-      "5f37adbc6eb5eac70f7d392fa67fe2ffe724f1e4074a74facb3db9e632442468"
-    ],
-    [
-      "material",
-      "materials/honey_oak.json",
-      "da69e63520ac56dfcbf1c043d784b4164fdea0fbe13552fd5d06217a5379c88a"
-    ],
-    [
-      "family",
-      "families/items.goods.json",
-      "fe38228cf4e4ad37b7834be5edbae2daa6dca16654cdb88f0f900aab11ca3756"
-    ],
-    [
-      "object",
-      "descriptions/coppermine/item/field_bag.json",
-      "4b695f8d456f0e8af3483d6d81facab45da396541bf86317e6fb1a64cdd9bd61"
-    ],
-    [
-      "face",
-      "descriptions/coppermine/item/field_bag.json",
-      "1ef36aa85793b85dd27dd6ed1002bada70a523b7c261e28a9af6e48b08e5bbef"
-    ],
-    [
-      "preserve",
-      "descriptions/coppermine/item/field_bag.json",
-      "4c9e9debfeec51aa7d4d3843c31b82e6a73b142045abeb7cb5ce8c59b93c830c"
-    ],
-    [
-      "avoid",
-      "descriptions/coppermine/item/field_bag.json",
-      "acbccc76232e934a462adbc4efd42329ad3137ecb053631233ccd63f1a35c702"
-    ]
-  ],
-  "saved": "2026-12-23T16:00:48",
-  "sha256": "e3e7fc6a40d604c37597c84b0ef00e6d5ab825b8c5fe106e8fc2557cdf6351ae",
-  "sheet": "coppermine-item-items.goods-silhouette-002",
+  "role": "tool or accessory",
+  "sha256": "636277d1f67efe0a2780116165b788d6a58ba212b7c4fed38f980f761350efcd",
   "size": [
-    640,
-    640
+    192,
+    128
   ],
+  "source": "Original Coppermine designs. OpenAI image generation and deterministic item layers.",
   "style": "copper-canvas",
   "target": "coppermine:item/field_bag",
   "tint": false,
