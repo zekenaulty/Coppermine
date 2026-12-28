@@ -1,7 +1,7 @@
 """#504: the menus' small icons Copper & Canvas retints (Dec 26).
 
 python scenarios/icon_gallery.py --game-dir runs/qa-client-NAME --evidence EVIDENCE_DIR
-From the title screen (its language and accessibility buttons), shoots the world list with the cursor on a world's
+Use a fresh disposable profile with no saved servers. From the title screen (its language and accessibility buttons), shoots the world list with the cursor on a world's
 icon (the join arrow), then the server list with an unreachable server added for the shot (its signal icon, the
 join and move arrows) and removed again. In the most recent world it shoots the statistics screen's general and
 item tabs (the header icons and sort arrows), the social interactions screen and the spectator menu (its heads,
@@ -36,6 +36,9 @@ def main():
     parser.add_argument("--game-dir", required=True)
     parser.add_argument("--evidence", required=True)
     args = parser.parse_args()
+    game = Path(args.game_dir)
+    if not (game / ".mcbotty-disposable").is_file() or any(game.glob("servers.dat*")):
+        raise SystemExit("Use a fresh disposable profile without a saved server list")
     session = ui.Session(args.game_dir, args.evidence)
     ends(session, "TitleScreen", timeout=600)
     time.sleep(2.0)

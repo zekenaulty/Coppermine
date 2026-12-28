@@ -69,4 +69,3 @@ Until then, faces that misbehave get face-level words (cases 20 and 21).
    - Create's indicators change colour across half their pixels, so they need a recolour rule instead.
 4. **Alignment**: unlike Qwen, gpt-image draws in place. Of 28 Create paintings with a clear edge match, 21 sat at exact scale with no shift. The few apparent shifts were stripes matching one band over. No registration step was added.
    - The overlay did expose Create's five door-side textures, edge strips painted as whole doors with windows and hinges. They are now `alone`, with words for the strips.
-

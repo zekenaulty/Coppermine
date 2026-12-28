@@ -115,4 +115,3 @@ class GalleryTest(unittest.TestCase):
                 if words[0] in ("setblock", "fill", "summon"):
                     start = 2 if words[0] == "summon" else 1
                     self.assertGreaterEqual(float(words[start]), 64, command)  # east of the pack scene
-

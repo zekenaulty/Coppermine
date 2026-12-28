@@ -5,4 +5,3 @@
 Caused by: net.minecraft.client.renderer.texture.StitcherException: Unable to fit: minecraft:block/large_fern_top - size: 256x256 - Maybe try a lower resolution resourcepack?
 Time: 2026-12-26 21:57:31
 Description: Mod 'iris' failed while registering config options.
-

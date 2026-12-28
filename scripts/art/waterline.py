@@ -30,7 +30,6 @@ import argparse
 import io
 import json
 import math
-import shutil
 import zipfile
 from pathlib import Path
 
@@ -145,15 +144,14 @@ def modifier():
 
 def write(out, edition, blocks=1):
     out = Path(out)
-    if out.exists():
-        shutil.rmtree(out)
+    if not 1 <= blocks <= 9:
+        raise ValueError("Fusion's continuous textures take 1 to 9 columns")
+    above, at = bands(read_face(edition, "mossy_cobblestone"), blocks)
+    out.mkdir(parents=True, exist_ok=False)
     root = out / "assets" / NAMESPACE
     (root / "textures/block/waterline").mkdir(parents=True)
     (root / "models/block/waterline").mkdir(parents=True)
     (root / "fusion/model_modifiers/blocks").mkdir(parents=True)
-    if not 1 <= blocks <= 9:
-        raise ValueError("Fusion's continuous textures take 1 to 9 columns")
-    above, at = bands(read_face(edition, "mossy_cobblestone"), blocks)
     for band, image in (("above", above), ("at", at)):
         image.save(root / f"textures/block/waterline/moss_{band}.png")
         if blocks > 1:

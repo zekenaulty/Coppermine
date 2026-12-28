@@ -122,8 +122,6 @@ def report(variants, resources, library, costs):
 def packs(variants, base, out, size, sources):
     for name, found in variants.items():
         target = Path(out) / "packs" / name
-        if target.exists():
-            shutil.rmtree(target)
         shutil.copytree(base, target)
         for resource, (path, record) in found.items():
             source = sources.image(resource)
@@ -146,7 +144,9 @@ def main():
     library, sources = canvas.Library(), copper_canvas.Sources()
     variants, resources = layouts(args.trials, library)
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
+    if args.pack and out.resolve().is_relative_to(Path(args.pack).resolve()):
+        parser.error("use an output path outside the edition")
+    out.mkdir(parents=True, exist_ok=False)
     for resource in resources:
         board(resource, variants, sources, args.size).save(out / f"{resource.replace(':', '-').replace('/', '-')}.png")
     (out / "report.md").write_text(report(variants, resources, library, ledger_costs(library)), encoding="utf-8")

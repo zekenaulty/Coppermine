@@ -121,8 +121,13 @@ class WaterlineTest(unittest.TestCase):
                 self.assertEqual(Image.open(folder / f"moss_{band}.png").size, (64 * 7, 64))
                 meta = json.loads((folder / f"moss_{band}.png.mcmeta").read_text(encoding="utf-8"))
                 self.assertEqual(meta, {"fusion": {"type": "continuous", "columns": 7, "rows": 1}})
+            sentinel = out / "keep.txt"
+            sentinel.write_text("existing", encoding="utf-8")
             with self.assertRaises(ValueError):
-                waterline.write(Path(temp) / "pack", edition, blocks=10)
+                waterline.write(out, edition, blocks=10)
+            with self.assertRaises(FileExistsError):
+                waterline.write(out, edition, blocks=1)
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "existing")
 
 
 if __name__ == "__main__":

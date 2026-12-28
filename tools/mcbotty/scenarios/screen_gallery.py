@@ -7,7 +7,7 @@ grindstone, loom, smithing table, stonecutter and a chest (Inventory Tweaks' sor
 (one out of stock), a chested donkey's inventory, the inventory with an effect, the recipe book, Curios's slots,
 the advancements and the options screens. In creative it shoots the creative inventory's item, search and inventory
 tabs, and the gamemode switcher. Every block it places is set back to air and every creature it summons is tagged
-cc_gallery and removed; nothing else in the world is changed.
+cc_gallery and removed. This changes inventory, effects and XP. Use a new disposable fixture.
 """
 import argparse
 import sys
