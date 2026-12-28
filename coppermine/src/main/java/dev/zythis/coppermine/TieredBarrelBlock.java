@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** A barrel of one storage tier (#392). Like a vanilla barrel it faces any way and opens with a block above it. */
-public final class TieredBarrelBlock extends BaseEntityBlock implements TieredStorageBlock {
+public final class TieredBarrelBlock extends TieredStorageBlock {
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     private final StorageTier tier;
@@ -77,12 +77,4 @@ public final class TieredBarrelBlock extends BaseEntityBlock implements TieredSt
                 SoundSource.BLOCKS, 0.5f, level.random.nextFloat() * 0.1f + 0.9f);
         if (state.getValue(OPEN) != open) level.setBlock(pos, state.setValue(OPEN, open), Block.UPDATE_ALL);
     }
-
-    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
-        TieredStorageBlock.dropContents(state, next, level, pos);
-        super.onRemove(state, level, pos, next, moved);
-    }
-
-    @Override protected boolean hasAnalogOutputSignal(BlockState state) { return true; }
-    @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) { return TieredStorageBlock.signal(level, pos); }
 }

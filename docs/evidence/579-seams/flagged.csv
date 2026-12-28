@@ -1,0 +1,749 @@
+texture,axis,expected,family,basis,priorities,score,join,drift,source_join,source_drift,edge_first,edge_last,route,quilt_history,earlier_repair,base
+minecraft:block/quartz_bricks,x,continuous,masonry courses,use,join,2.0775,3.324,0.182,0.912,0.807,-23.126,-32.314,direct,-,,
+minecraft:block/stripped_birch_log,y,continuous,grain along trunk,use,join,1.96062,3.137,0.191,0.846,0.247,0.396,1.021,recolored,-,,minecraft:block/stripped_oak_log
+minecraft:block/stripped_dark_oak_log,y,continuous,grain along trunk,use,join,1.68121,2.803,0.191,1.235,0.582,0.227,0.496,recolored,-,,minecraft:block/stripped_oak_log
+minecraft:block/sandstone_bottom,y,continuous,natural or quilted repeat,family,join,1.65437,2.647,1.737,1.063,0.47,16.424,-12.736,layered,earlier,quilt,minecraft:block/sandstone
+create:block/palettes/stone_types/cut/asurine_cut,y,continuous,plain cut family like quilted andesite,use,join,1.405,2.248,0.896,0.695,0.378,3.92,-11.298,direct,-,,
+create:block/palettes/stone_types/small_brick/calcite_cut_small_brick,x,continuous,masonry courses,use,join,1.365,2.184,1.319,1.021,0.985,-5.717,-35.866,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/palettes/stone_types/small_brick/limestone_cut_small_brick,x,continuous,masonry courses,use,join,1.35625,2.17,1.335,0.967,0.966,-2.341,-32.162,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/palettes/stone_types/small_brick/diorite_cut_small_brick,x,continuous,masonry courses,use,join,1.355,2.168,1.335,0.996,0.898,-5.586,-51.255,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/palettes/stone_types/small_brick/granite_cut_small_brick,x,continuous,masonry courses,use,join,1.34937,2.159,1.338,1.008,0.826,-1.942,-32.372,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/copper/exposed_copper_shingles,x,continuous,shingle courses,use,join,1.24438,1.991,0.786,1.107,0.641,-16.818,-16.834,recolored,-,,create:block/copper/copper_shingles
+create:block/palettes/stone_types/cut/tuff_cut,y,continuous,plain cut family like quilted andesite,use,join drift,1.235,1.976,2.112,0.977,0.328,11.486,-5.419,direct,-,,
+minecraft:block/quartz_block_bottom,x,continuous,smooth quartz field,use,join,1.23438,1.975,0.471,1.118,0.896,-1.356,-1.906,layered,-,,minecraft:block/quartz_block_side
+minecraft:block/melon_side,y,continuous,known band on rind,note,join,1.21084,2.756,1.726,1.686,0.682,-37.084,-31.408,direct,-,gutter,
+create:block/palettes/stone_types/brick/scoria_cut_brick,x,continuous,masonry courses,use,drift,1.20167,2.715,2.163,3.029,1.098,-0.055,-14.419,direct,-,,
+minecraft:block/stone_bricks,x,continuous,masonry courses,use,drift,1.184,2.52,2.193,3.917,1.372,-1.511,-25.094,direct,-,,
+minecraft:block/mossy_stone_bricks,x,continuous,masonry courses,use,drift,1.17991,2.168,2.281,1.81,1.432,2.649,-19.653,layered,-,,minecraft:block/stone_bricks
+create:block/palettes/stone_types/cut/asurine_cut,x,continuous,plain cut family like quilted andesite,use,join,1.13715,2.074,0.473,1.351,1.1,-0.943,-0.941,direct,-,,
+create:block/copper/weathered_copper_shingles,x,continuous,shingle courses,use,join,1.07346,1.91,0.71,1.318,0.452,-19.912,-20.552,recolored,-,,create:block/copper/copper_shingles
+minecraft:block/black_terracotta,y,continuous,continuous color field,use,join,1.06312,1.701,0.756,0.445,0.147,-0.29,-0.649,recolored,-,,minecraft:block/white_terracotta
+create:block/palettes/stone_types/brick/scorchia_cut_brick,x,continuous,masonry courses,use,drift,1.05722,1.766,1.903,3.438,0.962,-4.708,-18.376,recolored,-,,create:block/palettes/stone_types/brick/andesite_cut_brick
+create:block/palettes/stone_types/brick/deepslate_cut_brick,x,continuous,masonry courses,use,drift,1.05611,1.808,1.901,4.39,1.172,-5.454,-20.122,recolored,-,,create:block/palettes/stone_types/brick/andesite_cut_brick
+create:block/palettes/stone_types/brick/veridium_cut_brick,x,continuous,masonry courses,use,drift,1.05357,1.354,1.95,4.314,1.371,-5.147,-21.272,recolored,-,,create:block/palettes/stone_types/brick/andesite_cut_brick
+minecraft:block/cracked_deepslate_bricks,x,continuous,masonry courses,use,drift,1.05,2.555,1.89,2.166,1.319,9.806,-5.442,layered,-,,minecraft:block/deepslate_bricks
+minecraft:block/muddy_mangrove_roots_side,y,continuous,natural repeat,note,join drift,1.05,1.86,1.89,1.353,0.785,4.52,-7.389,layered,earlier,quilt,minecraft:block/mud
+minecraft:block/yellow_terracotta,y,continuous,continuous color field,use,join,1.0475,1.676,0.725,0.717,0.364,-0.846,-0.737,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/cyan_terracotta,y,continuous,continuous color field,use,join,1.04125,1.666,0.893,0.684,0.352,-0.439,-0.8,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/red_terracotta,y,continuous,continuous color field,use,join,1.04,1.664,0.79,0.593,0.45,-0.589,-0.734,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/lime_terracotta,y,continuous,continuous color field,use,join,1.03812,1.661,0.682,0.756,0.201,-0.561,-0.804,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/gray_terracotta,y,continuous,continuous color field,use,join,1.03062,1.649,0.859,0.505,0.164,-0.398,-0.692,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/light_gray_terracotta,y,continuous,continuous color field,use,join,1.03062,1.649,0.789,0.769,0.174,-0.506,-0.83,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/brown_terracotta,y,continuous,continuous color field,use,join,1.03,1.648,0.749,0.612,0.239,-0.346,-0.693,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/purple_terracotta,y,continuous,continuous color field,use,join,1.02687,1.643,0.969,0.734,0.237,-0.466,-0.83,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/green_terracotta,y,continuous,continuous color field,use,join,1.02563,1.641,0.684,0.65,0.169,-0.507,-0.767,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/sand,x,continuous,bulk material,use,drift,1.025,0.959,1.845,1.097,0.112,-0.15,1.72,wrap-xy,-,,
+minecraft:block/pink_terracotta,y,continuous,continuous color field,use,join,1.02375,1.638,0.796,0.659,0.257,-0.546,-0.751,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/blue_terracotta,y,continuous,continuous color field,use,join,1.02312,1.637,1.015,0.681,0.212,-0.372,-0.737,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/magenta_terracotta,y,continuous,continuous color field,use,join,1.02312,1.637,0.936,0.741,0.268,-0.554,-0.908,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/orange_terracotta,y,continuous,continuous color field,use,join,1.02187,1.635,0.829,0.685,0.319,-0.554,-0.75,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/yellow_terracotta,x,continuous,continuous color field,use,join,1.01375,1.622,0.777,0.919,0.474,-1.569,0.521,recolored,-,,minecraft:block/white_terracotta
+minecraft:block/light_blue_terracotta,y,continuous,continuous color field,use,join,1.0125,1.62,0.964,0.707,0.241,-0.399,-0.776,recolored,-,,minecraft:block/white_terracotta
+create:block/palettes/stone_types/brick/granite_cut_brick,x,continuous,masonry courses,use,drift,1.00944,1.814,1.817,3.215,1.159,-6.315,-23.093,recolored,-,,create:block/palettes/stone_types/brick/andesite_cut_brick
+create:block/palettes/stone_types/cut/ochrum_cut,x,continuous,plain cut family like quilted andesite,use,join,1.005,1.608,0.188,1.146,0.506,4.994,3.37,direct,-,,
+minecraft:block/purpur_pillar,x,directed,shaft fluting,use,join,5.93065,10.048,1.47,1.255,1.141,30.413,-43.122,direct,-,,
+create:block/copper/weathered_copper_shingles,y,directed,shingle courses,use,join,2.43534,6.342,0.662,1.929,0.701,20.356,-40.127,recolored,-,,create:block/copper/copper_shingles
+create:block/palettes/stone_types/small_brick/ochrum_cut_small_brick,y,directed,masonry courses,use,join,2.22437,3.559,1.514,1.093,1.34,29.515,-50.578,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/copper/exposed_copper_shingles,y,directed,shingle courses,use,join,2.16108,6.398,0.679,2.193,0.626,15.806,-33.945,recolored,-,,create:block/copper/copper_shingles
+minecraft:block/end_stone_bricks,y,directed,masonry courses,use,drift,1.855,1.042,3.339,3.566,1.321,-16.556,-37.481,direct,-,,
+create:block/palettes/stone_types/small_brick/deepslate_cut_small_brick,y,directed,masonry courses,use,join,1.64881,3.902,1.544,1.753,0.633,28.005,-41.68,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/palettes/stone_types/brick/andesite_cut_brick,y,directed,masonry courses,use,join drift,1.64378,5.274,3.393,3.49,1.529,22.736,-42.902,layered,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/quartz_bricks,y,directed,masonry courses,use,join,1.46969,10.466,0.249,5.275,1.782,-14.765,-71.898,direct,-,,
+create:block/copper/copper_shingles,y,directed,shingle courses,use,join,1.44224,6.028,0.686,3.096,0.679,19.329,-38.874,direct,-,,
+create:block/copper/oxidized_copper_shingles,y,directed,shingle courses,use,join,1.38404,6.136,0.651,3.284,0.552,23.725,-44.839,recolored,-,,create:block/copper/copper_shingles
+create:block/palettes/stone_types/small_brick/crimsite_cut_small_brick,y,directed,masonry courses,use,join,1.35612,3.559,1.496,1.944,0.899,29.554,-41.091,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/palettes/stone_types/small_brick/veridium_cut_small_brick,y,directed,masonry courses,use,join,1.26684,3.86,1.414,2.257,0.97,29.489,-37.071,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+minecraft:block/cracked_polished_blackstone_bricks,y,directed,masonry courses,use,join drift,1.2306,4.135,2.727,2.489,1.862,24.174,-12.592,layered,-,gutter,minecraft:block/polished_blackstone_bricks
+create:block/palettes/stone_types/small_brick/granite_cut_small_brick,y,directed,masonry courses,use,join,1.22893,3.849,1.566,2.32,1.224,26.524,-41.664,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/palettes/stone_types/small_brick/diorite_cut_small_brick,y,directed,masonry courses,use,join,1.15306,3.395,1.607,2.181,0.83,26.963,-65.29,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+minecraft:block/mycelium_side,y,directed,turf over substrate,layers,join,1.13375,1.814,1.614,1.004,1.131,13.307,-4.714,layered,-,,minecraft:block/dirt
+create:block/palettes/stone_types/small_brick/dripstone_cut_small_brick,y,directed,masonry courses,use,join,1.1256,3.767,1.567,2.479,1.543,22.131,-35.297,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+create:block/palettes/stone_types/small_brick/scorchia_cut_small_brick,y,directed,masonry courses,use,join,1.12094,4.219,1.803,2.788,1.733,35.503,-8.268,direct,-,gutter,
+minecraft:block/polished_blackstone_bricks,y,directed,masonry courses,use,join,1.11244,4.6,2.048,3.063,1.738,24.014,-16.537,direct,-,gutter,
+create:block/palettes/stone_types/small_brick/asurine_cut_small_brick,y,directed,masonry courses,use,join,1.09579,3.756,1.491,2.539,1.573,39.459,-52.655,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+minecraft:block/bricks,y,directed,masonry courses,use,join,1.08437,2.007,0.981,1.371,0.557,10.348,-12.014,direct,-,,
+create:block/palettes/stone_types/small_brick/tuff_cut_small_brick,y,directed,masonry courses,use,join,1.05225,3.915,1.548,2.756,1.548,31.133,-46.985,recolored,-,,create:block/palettes/stone_types/small_brick/andesite_cut_small_brick
+minecraft:block/cracked_deepslate_bricks,y,directed,masonry courses,use,join,1.01707,3.872,2.627,2.82,2.245,30.52,-21.715,layered,-,,minecraft:block/deepslate_bricks
+minecraft:block/iron_block,y,joint,framed ingot or gem,note,join drift,7.63741,13.249,2.382,1.285,0.379,-0.596,-95.112,direct,-,gutter,
+minecraft:block/jigsaw_bottom,y,joint,framed composition,note,join,6.25812,10.013,1.774,0.298,0.007,29.662,-0.348,layered,-,,minecraft:block/jigsaw_lock
+minecraft:block/smithing_table_bottom,y,joint,framed object or working face,use,join,5.61375,8.982,0.847,0.762,0.123,21.352,-4.93,direct,-,,
+minecraft:block/crafter_bottom,y,joint,framed object or working face,use,join,4.91375,7.862,0.982,0.0,0.085,86.764,17.444,direct,-,gutter,
+minecraft:block/fletching_table_top,x,joint,framed object or working face,use,join,4.24187,6.787,1.682,0.536,0.155,-2.387,-47.52,direct,-,gutter,
+create:block/industrial_iron_block,y,joint,framed alloy or ingot,use,join drift,3.90687,6.251,1.843,0.682,0.846,11.843,-66.367,direct,-,gutter,
+minecraft:block/trial_spawner_top_ejecting_reward_ominous,y,joint,framed object or working face,use,join,3.42731,7.13,1.131,1.541,0.156,123.918,27.414,layered,-,,minecraft:block/trial_spawner_top_ejecting_reward
+minecraft:block/trial_spawner_top_ejecting_reward,y,joint,framed object or working face,use,join,3.39654,7.066,1.116,1.541,0.155,124.014,28.075,direct,-,,
+minecraft:block/netherite_block,y,joint,framed ingot or gem,note,join drift,3.36356,11.184,4.076,2.463,0.897,36.52,-41.959,direct,-,gutter,
+minecraft:block/furnace_top,y,joint,framed object or working face,use,join,3.21687,5.147,0.939,0.366,0.009,-14.818,-62.953,direct,-,gutter,
+minecraft:block/cartography_table_side2,y,joint,framed object or working face,use,join drift,3.07876,5.557,2.04,1.337,0.683,55.012,-44.628,direct,-,gutter,
+minecraft:block/barrel_top,y,joint,framed object or working face,use,join,3.06562,4.905,0.76,0.0,0.061,29.437,-4.643,direct,-,gutter,
+coppermine:block/tin_block,y,joint,framed ingot candidate,use,join drift,2.84721,6.223,4.459,1.619,1.448,-17.746,-77.828,direct,-,gutter,
+minecraft:block/trial_spawner_top_active,y,joint,framed object or working face,use,join,2.83312,4.533,1.236,0.703,0.23,83.75,-19.339,direct,-,gutter,
+minecraft:block/trial_spawner_top_inactive_ominous,y,joint,framed object or working face,use,join,2.7925,4.468,1.125,0.733,0.261,72.725,-27.303,layered,-,gutter,minecraft:block/trial_spawner_top_active
+minecraft:block/trial_spawner_top_inactive,y,joint,framed object or working face,use,join,2.70125,4.322,1.441,0.733,0.388,80.75,-18.514,variant,-,gutter,minecraft:block/trial_spawner_top_active
+minecraft:block/trial_spawner_top_active_ominous,y,joint,framed object or working face,use,join,2.69,4.304,1.236,0.703,0.326,82.988,-20.869,layered,-,gutter,minecraft:block/trial_spawner_top_active
+minecraft:block/vault_top_ejecting_ominous,y,joint,framed object or working face,use,join,2.57063,4.113,0.394,0.688,0.136,57.124,-9.088,layered,-,,minecraft:block/vault_top_ejecting
+minecraft:block/smithing_table_front,y,joint,framed object or working face,use,join drift,2.46981,4.868,2.513,1.46,1.08,54.691,-22.95,direct,-,gutter,
+coppermine:block/steel_block,y,joint,framed ingot candidate,use,join drift,2.45995,6.519,5.554,1.963,2.381,39.306,-39.83,direct,-,gutter,
+minecraft:block/purpur_pillar_top,y,joint,shaft cap,use,join drift,2.45,5.464,1.902,1.652,0.81,35.248,-16.302,direct,-,,
+minecraft:block/crafter_top_crafting,y,joint,framed object or working face,use,join,2.42125,3.874,0.996,0.853,0.963,30.454,-52.324,direct,-,gutter,
+minecraft:block/crafter_top_triggered,y,joint,framed object or working face,use,join,2.40313,3.845,0.725,0.848,0.861,33.812,-41.104,layered,-,gutter,minecraft:block/crafter_top
+minecraft:block/vault_top_ejecting,y,joint,framed object or working face,use,join,2.39375,3.83,0.462,1.1,0.291,59.935,-9.006,direct,-,,
+minecraft:block/crafter_top,y,joint,framed object or working face,use,join,2.30125,3.682,0.446,0.915,0.986,30.162,-41.483,direct,-,gutter,
+minecraft:block/loom_top,y,joint,framed object or working face,use,join,2.28755,4.762,0.35,1.542,0.44,35.136,-4.635,direct,-,,
+minecraft:block/smithing_table_side,y,joint,framed object or working face,use,join drift,2.27704,4.694,2.37,1.527,1.07,41.266,-21.971,direct,-,gutter,
+minecraft:block/jack_o_lantern,y,joint,carved face,note,join,2.2675,3.628,1.048,0.907,0.57,-22.771,-69.701,direct,-,,
+minecraft:block/ochre_froglight_top,x,joint,light rim,note,join,2.23112,4.762,0.262,1.581,0.083,-34.138,-63.324,direct,-,gutter,
+coppermine:block/tin_block,x,joint,framed ingot candidate,use,join drift,2.22062,3.553,2.163,0.781,0.655,-36.953,-60.309,direct,-,gutter,
+minecraft:block/crafter_west_triggered,x,joint,framed object or working face,use,join,2.19279,5.29,0.598,1.787,0.366,9.939,-39.396,layered,-,gutter,minecraft:block/crafter_west
+minecraft:block/ochre_froglight_top,y,joint,light rim,note,join,2.18708,4.73,0.262,1.602,0.041,-31.556,-67.549,direct,-,gutter,
+minecraft:block/pearlescent_froglight_top,x,joint,light rim,note,join,2.16537,5.408,0.431,1.85,0.069,-47.225,-65.914,direct,-,,
+minecraft:block/barrel_side,y,joint,framed object or working face,use,join,2.16527,5.475,0.386,1.873,0.267,18.479,-20.852,direct,-,gutter,
+minecraft:block/oxidized_copper_bulb_lit,y,joint,framed object or working face,use,join,2.1551,3.532,1.196,1.214,0.572,-35.446,-119.016,graft,-,,minecraft:block/oxidized_copper_bulb minecraft:block/copper_bulb_lit
+minecraft:block/oxidized_copper_bulb_lit_powered,y,joint,framed object or working face,use,join,2.13924,3.506,1.279,1.214,0.645,-35.031,-118.624,graft,-,,minecraft:block/oxidized_copper_bulb_powered minecraft:block/copper_bulb_lit_powered
+minecraft:block/crafter_west,x,joint,framed object or working face,use,join,2.10951,5.596,0.67,1.965,0.419,9.798,-40.832,direct,-,gutter,
+minecraft:block/crafter_west_crafting,x,joint,framed object or working face,use,join,2.10201,5.071,0.661,1.787,0.372,9.724,-39.469,layered,-,gutter,minecraft:block/crafter_west
+minecraft:block/exposed_copper,y,joint,framed ingot or gem,note,join drift,2.09872,8.208,3.942,2.897,2.826,9.966,-48.074,recolored,-,,minecraft:block/copper_block
+minecraft:block/chiseled_bookshelf_side,y,joint,framed composition,note,join,2.09434,5.126,0.471,1.813,0.949,62.389,-3.173,direct,-,,
+minecraft:block/jigsaw_side,y,joint,framed composition,note,join,2.08375,3.334,0.95,0.826,0.018,17.152,-13.048,direct,-,,
+create:block/zinc_block,y,joint,framed alloy or ingot,use,join,2.07377,8.102,1.431,2.894,0.684,11.17,-35.263,direct,-,gutter,
+create:block/palettes/stone_types/slab/crimsite_cut_slab,y,joint,polished stone or shaft cap,use,drift,2.06944,6.582,3.725,5.066,1.203,16.582,-50.655,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/loom_bottom,y,joint,framed object or working face,use,join,2.06937,3.311,0.287,0.0,2.45,9.383,-24.31,direct,-,,
+create:block/brass_block,y,joint,framed alloy or ingot,use,join drift,2.0527,7.435,1.887,2.683,0.446,-21.53,-103.885,direct,-,gutter,
+create:block/palettes/stone_types/slab/deepslate_cut_slab,y,joint,polished stone or shaft cap,use,join drift,2.04389,7.06,3.679,3.119,1.296,10.766,-48.81,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/crafting_table_front,y,joint,framed object or working face,use,join,2.03925,3.455,0.806,1.255,0.317,31.094,-47.704,layered,-,gutter,minecraft:block/crafting_table_side
+minecraft:block/verdant_froglight_top,x,joint,light rim,note,join,2.01278,5.372,0.207,1.977,0.07,-57.38,-75.173,direct,-,gutter,
+create:block/palettes/stone_types/slab/veridium_cut_slab,y,joint,polished stone or shaft cap,use,join drift,2.01233,6.182,3.95,2.775,1.454,17.393,-50.088,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+create:block/industrial_iron_block_top,y,joint,framed alloy or ingot,use,join,1.95812,3.133,1.016,0.0,0.0,0.183,-27.953,direct,-,gutter,
+minecraft:block/weathered_copper,y,joint,framed ingot or gem,note,join drift,1.95804,8.086,3.902,3.059,2.571,14.043,-56.448,recolored,-,,minecraft:block/copper_block
+minecraft:block/furnace_front,y,joint,framed object or working face,use,join,1.94688,3.115,0.247,0.426,0.362,30.123,-9.681,direct,-,gutter,
+minecraft:block/crafting_table_side,y,joint,framed object or working face,use,join,1.94478,3.61,0.715,1.375,0.312,31.141,-47.657,direct,-,gutter,
+minecraft:block/loom_side,x,joint,framed object or working face,use,join,1.9425,3.108,0.024,0.57,0.069,37.009,21.511,direct,-,,
+minecraft:block/blast_furnace_top,y,joint,framed object or working face,use,join drift,1.91625,3.066,2.956,0.976,0.059,17.37,-6.597,direct,-,gutter,
+minecraft:block/smoker_side,y,joint,framed object or working face,use,join,1.89555,3.232,0.192,1.263,0.469,-4.971,-42.001,direct,-,gutter,
+minecraft:block/vault_top,y,joint,framed object or working face,use,join,1.89093,3.242,0.448,1.27,0.353,37.195,-27.636,direct,-,,
+create:block/palettes/stone_types/slab/granite_cut_slab,y,joint,polished stone or shaft cap,use,drift,1.8684,7.019,3.501,6.128,1.388,10.878,-55.623,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/verdant_froglight_top,y,joint,light rim,note,join,1.83406,4.999,0.245,2.019,0.003,-69.009,-79.38,direct,-,gutter,
+minecraft:block/loom_front,y,joint,framed object or working face,use,join,1.83246,5.576,0.785,2.254,0.538,34.669,-39.774,direct,-,,
+minecraft:block/bookshelf,y,joint,framed composition,note,join,1.82625,2.922,0.266,0.691,0.417,86.393,19.391,direct,-,gutter,
+minecraft:block/fletching_table_top,y,joint,framed object or working face,use,join drift,1.82388,3.26,1.815,1.324,0.626,-12.967,-86.028,direct,-,gutter,
+minecraft:block/verdant_froglight_side,x,joint,light rim,note,join,1.81187,2.899,0.383,1.05,0.226,-57.157,-81.884,direct,-,gutter,
+create:block/palettes/stone_types/slab/asurine_cut_slab,y,joint,polished stone or shaft cap,use,join drift,1.81122,6.752,3.834,4.553,1.568,22.76,-68.612,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/vault_top_ominous,y,joint,framed object or working face,use,join,1.80062,2.881,0.327,1.132,0.163,28.578,-20.196,direct,-,gutter,
+minecraft:block/dropper_front_vertical,y,joint,framed object or working face,use,join,1.785,2.856,0.964,0.393,0.045,2.074,-45.177,direct,-,gutter,
+minecraft:block/mangrove_log_top,y,joint,end grain,note,join,1.77937,2.847,0.485,0.675,0.02,11.729,-14.482,direct,-,,
+minecraft:block/cartography_table_top,y,joint,framed object or working face,use,join,1.775,2.84,1.384,1.15,0.498,-0.579,-75.279,direct,-,gutter,
+minecraft:block/ochre_froglight_side,x,joint,light rim,note,join,1.76625,2.826,0.48,0.935,0.225,-46.669,-69.207,direct,-,gutter,
+minecraft:block/dispenser_front_vertical,y,joint,framed object or working face,use,join,1.75687,2.811,1.003,0.362,0.052,4.939,-42.311,layered,-,gutter,minecraft:block/dropper_front_vertical
+minecraft:block/black_glazed_terracotta,x,joint,rotated ornament,note,join,1.74437,2.791,0.831,1.115,1.111,-3.703,-8.899,direct,-,,
+create:block/weathered_iron_block,y,joint,framed alloy or ingot,use,join,1.73,2.768,0.608,1.045,1.033,-7.515,-30.082,direct,-,gutter,
+minecraft:block/crafter_east,y,joint,framed object or working face,use,join drift,1.72806,5.144,1.806,2.205,0.711,56.995,-83.234,direct,-,gutter,
+minecraft:block/stripped_bamboo_block_top,y,joint,end grain,note,join,1.7275,2.764,0.743,1.148,0.501,23.026,-3.062,direct,-,,
+create:block/weathered_iron_block_top,y,joint,framed alloy or ingot,use,join,1.72687,2.763,0.477,0.277,0.044,-13.981,-31.585,direct,-,gutter,
+minecraft:block/crafter_east_crafting,y,joint,framed object or working face,use,join drift,1.71372,5.217,1.97,2.255,0.746,57.766,-83.939,layered,-,gutter,minecraft:block/crafter_east
+minecraft:block/crafter_east_triggered,y,joint,framed object or working face,use,join drift,1.70645,5.211,1.933,2.262,0.82,58.109,-83.591,layered,-,gutter,minecraft:block/crafter_east
+minecraft:block/purpur_pillar_top,x,joint,shaft cap,use,join,1.68839,4.08,1.5,1.79,0.813,25.472,-9.187,direct,-,,
+coppermine:block/bronze_block,y,joint,framed ingot candidate,use,join drift,1.6846,4.03,4.321,2.171,1.9,0.216,-44.269,direct,-,gutter,
+minecraft:block/chiseled_tuff_bricks_top,y,joint,framed composition,note,join,1.66937,2.671,0.896,0.968,0.212,17.537,-18.207,direct,-,gutter,
+minecraft:block/cut_red_sandstone,y,joint,cut panels,use,join,1.6536,12.691,1.305,5.685,1.618,35.836,-48.825,direct,-,,
+minecraft:block/light_gray_glazed_terracotta,x,joint,rotated ornament,note,join,1.64777,2.943,0.912,1.323,0.393,-6.898,-21.794,direct,-,,
+create:block/palettes/stone_types/cap/veridium_cut_cap,x,joint,polished stone or shaft cap,use,join,1.64574,5.27,2.665,2.372,2.139,16.501,-31.274,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/polished_blackstone,y,joint,finished stone,note,join,1.6453,5.544,4.165,2.496,3.447,30.63,-16.717,direct,-,,
+minecraft:block/piston_bottom,y,joint,framed object or working face,use,join,1.63562,2.617,1.165,0.505,0.051,6.745,-42.629,layered,-,gutter,minecraft:block/piston_inner
+minecraft:block/crafter_north,y,joint,framed object or working face,use,join,1.63335,4.474,1.064,2.029,1.421,80.422,-42.938,direct,-,gutter,
+coppermine:block/rose_gold_block,y,joint,framed ingot candidate,use,join drift,1.63284,4.876,4.698,2.212,2.24,7.139,-47.819,direct,-,gutter,
+minecraft:block/cherry_log_top,x,joint,end grain,note,join,1.6325,2.612,0.472,0.417,0.013,-139.452,-105.728,direct,-,gutter,
+create:block/copper/oxidized_copper_roof_top,y,joint,panel or tile work,use,drift,1.61708,5.854,5.438,5.222,2.491,44.476,-24.635,recolored,-,,create:block/copper/copper_roof_top
+create:block/palettes/stone_types/cap/asurine_cut_cap,y,joint,polished stone or shaft cap,use,join,1.60632,6.202,2.257,2.86,2.374,30.615,-53.512,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/chiseled_bookshelf_top,y,joint,framed composition,note,join,1.59625,2.554,0.286,0.669,0.345,42.141,-5.611,direct,-,,
+minecraft:block/chiseled_tuff_top,y,joint,framed composition,note,join,1.57688,2.523,0.061,0.473,0.083,44.258,11.657,direct,-,,
+create:block/copper/copper_roof_top,y,joint,panel or tile work,use,join drift,1.57606,8.449,4.009,3.971,2.567,41.166,-45.648,layered,-,,minecraft:block/copper_block
+minecraft:block/copper_block,y,joint,framed ingot or gem,note,join drift,1.57606,8.449,4.009,3.971,2.567,41.166,-45.648,direct,-,gutter,
+minecraft:block/barrel_bottom,y,joint,framed object or working face,use,join,1.57375,2.518,0.773,0.441,0.047,39.577,-3.388,direct,-,gutter,
+minecraft:block/polished_diorite,x,joint,finished stone,note,drift,1.57098,6.035,3.616,5.221,1.705,23.83,-71.26,direct,-,,
+create:block/copper/weathered_copper_roof_top,y,joint,panel or tile work,use,join drift,1.56014,5.992,5.415,3.059,2.571,33.461,-18.629,recolored,-,,create:block/copper/copper_roof_top
+create:block/copper/weathered_copper_roof_top,x,joint,panel or tile work,use,join drift,1.55903,4.859,4.885,3.275,2.321,16.34,-22.026,recolored,-,,create:block/copper/copper_roof_top
+minecraft:block/ochre_froglight_side,y,joint,light rim,note,join,1.55124,4.425,0.8,2.113,0.483,-45.092,-83.2,direct,-,gutter,
+create:block/palettes/stone_types/slab/diorite_cut_slab,y,joint,polished stone or shaft cap,use,drift,1.55104,6.39,2.921,5.028,1.395,2.119,-87.343,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/chiseled_copper,y,joint,framed composition,note,drift,1.54722,2.718,2.785,2.101,1.083,43.633,-28.072,layered,-,gutter,create:block/fluid_tank_top
+create:block/palettes/stone_types/slab/andesite_cut_slab,y,joint,polished stone or shaft cap,use,join drift,1.54504,7.344,3.16,3.533,1.515,26.322,-40.652,direct,-,gutter,
+create:block/palettes/stone_types/slab/tuff_cut_slab,y,joint,polished stone or shaft cap,use,drift,1.54195,7.152,3.57,6.208,1.715,12.636,-60.006,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+create:block/copper/exposed_copper_roof_top,y,joint,panel or tile work,use,join drift,1.52907,5.913,6.073,2.962,2.942,27.477,-15.26,recolored,-,,create:block/copper/copper_roof_top
+create:block/copper/exposed_copper_roof_top,x,joint,panel or tile work,use,join drift,1.51917,5.079,5.16,3.244,2.516,14.073,-18.009,recolored,-,,create:block/copper/copper_roof_top
+create:block/andesite_block,x,joint,framed alloy or ingot,use,join,1.51438,2.423,0.61,0.654,0.231,-68.997,-55.672,direct,-,gutter,
+minecraft:block/crafter_bottom,x,joint,framed object or working face,use,join,1.50937,2.415,0.05,0.0,0.121,27.454,16.892,direct,-,gutter,
+minecraft:block/cherry_log_top,y,joint,end grain,note,join,1.49187,2.387,0.568,0.665,0.021,-101.569,-109.992,direct,-,gutter,
+minecraft:block/light_gray_glazed_terracotta,y,joint,rotated ornament,note,join,1.47845,2.924,1.06,1.465,0.572,-19.245,-10.618,direct,-,,
+minecraft:block/loom_side,y,joint,framed object or working face,use,join,1.47297,7.093,1.389,3.567,0.163,78.29,-16.755,direct,-,,
+minecraft:block/chiseled_sandstone,y,joint,framed composition,note,join,1.46271,4.052,0.994,2.052,1.873,18.488,-39.03,direct,-,,
+create:block/palettes/stone_types/polished/veridium_cut_polished,y,joint,polished stone or shaft cap,use,join,1.46221,6.526,1.292,3.306,1.606,61.822,-28.297,direct,-,,
+minecraft:block/observer_side,y,joint,framed object or working face,use,join,1.46063,2.337,0.022,0.922,0.197,3.118,-3.575,direct,-,gutter,
+minecraft:block/cartography_table_side3,y,joint,framed object or working face,use,join,1.45991,13.94,3.797,7.073,2.822,49.173,-24.174,direct,-,gutter,
+minecraft:block/netherite_block,x,joint,framed ingot or gem,note,join drift,1.45278,3.993,2.615,2.259,0.772,0.231,-23.481,direct,-,gutter,
+minecraft:block/respawn_anchor_top_off,x,joint,framed object or working face,use,join,1.45,2.32,0.415,0.93,0.095,28.245,30.727,direct,-,,
+minecraft:block/barrel_bottom,x,joint,framed object or working face,use,join,1.43437,2.295,0.177,1.037,0.071,6.893,-5.572,direct,-,gutter,
+minecraft:block/vault_bottom,y,joint,framed object or working face,use,join,1.43063,2.289,0.65,0.0,0.023,5.195,-12.993,direct,-,gutter,
+minecraft:block/vault_bottom_ominous,y,joint,framed object or working face,use,join,1.43063,2.289,0.65,0.0,0.023,5.195,-12.993,layered,-,gutter,minecraft:block/vault_bottom
+minecraft:block/weathered_chiseled_copper,y,joint,framed composition,note,join drift,1.42131,3.874,2.064,2.019,1.231,61.233,-46.863,recolored,-,,minecraft:block/chiseled_copper
+create:block/palettes/stone_types/cap/dripstone_cut_cap,y,joint,polished stone or shaft cap,use,join,1.42078,6.437,2.149,3.356,2.833,15.721,-32.391,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/crafter_south_triggered,y,joint,framed object or working face,use,join,1.42058,5.015,1.415,2.615,0.786,26.189,-45.02,direct,-,gutter,
+create:block/palettes/stone_types/cap/crimsite_cut_cap,x,joint,polished stone or shaft cap,use,join drift,1.41885,5.484,2.605,3.276,1.36,10.334,-29.858,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/smithing_table_top,y,joint,framed object or working face,use,join drift,1.4056,2.649,2.229,1.396,0.335,-3.455,-34.495,direct,-,gutter,
+minecraft:block/smoker_front,y,joint,framed object or working face,use,join,1.40187,2.243,0.17,1.091,0.541,-6.214,-21.518,direct,-,gutter,
+minecraft:block/polished_blackstone,x,joint,finished stone,note,join,1.39762,4.8,3.285,2.544,3.523,23.196,-14.25,direct,-,,
+minecraft:block/gold_block,y,joint,framed ingot or gem,note,join drift,1.39701,5.292,2.269,2.806,1.389,11.35,-57.956,direct,-,gutter,
+minecraft:block/respawn_anchor_side4,y,joint,framed object or working face,use,drift,1.39477,1.269,2.815,1.445,1.495,14.078,-30.628,variant,-,,minecraft:block/respawn_anchor_side0
+minecraft:block/iron_block,x,joint,framed ingot or gem,note,join,1.38808,4.741,1.678,2.53,0.194,-46.317,-65.404,direct,-,gutter,
+minecraft:block/diamond_block,y,joint,framed ingot or gem,note,join,1.38568,4.151,1.859,2.219,1.583,-15.66,-75.744,direct,-,,
+minecraft:block/bee_nest_front_honey,y,joint,framed object or working face,use,join,1.37875,2.206,1.427,1.114,1.123,37.753,-75.988,layered,-,,minecraft:block/bee_nest_front
+minecraft:block/crimson_stem_top,x,joint,end grain,note,join,1.37625,2.202,0.084,0.0,0.062,-22.834,-9.349,direct,-,,
+minecraft:block/oxidized_chiseled_copper,y,joint,framed composition,note,join drift,1.3747,3.862,2.08,2.081,1.009,65.688,-49.076,recolored,-,,minecraft:block/chiseled_copper
+minecraft:block/light_blue_glazed_terracotta,x,joint,rotated ornament,note,join,1.3725,2.196,1.119,1.169,1.276,-27.807,0.432,direct,-,,
+create:block/palettes/stone_types/slab/scoria_cut_slab,y,joint,polished stone or shaft cap,use,join drift,1.37226,7.099,3.395,3.832,1.95,6.844,-33.822,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+create:block/palettes/stone_types/cap/ochrum_cut_cap,x,joint,polished stone or shaft cap,use,join,1.36161,5.577,2.599,3.034,2.458,13.496,-39.73,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/crafter_north_crafting,y,joint,framed object or working face,use,join,1.35945,3.821,0.937,2.082,0.859,88.805,-34.555,layered,-,gutter,minecraft:block/crafter_north
+minecraft:block/pearlescent_froglight_side,x,joint,light rim,note,join,1.35562,2.169,0.146,1.077,0.247,-54.252,-62.085,direct,-,,
+minecraft:block/lapis_block,x,joint,framed ingot or gem,note,join,1.35483,6.493,3.427,3.55,2.9,24.121,-7.062,direct,-,,
+create:block/palettes/stone_types/cap/deepslate_cut_cap,y,joint,polished stone or shaft cap,use,join,1.34725,6.504,2.23,3.576,1.723,18.023,-34.747,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/exposed_copper_bulb_lit_powered,y,joint,framed object or working face,use,join,1.34403,2.865,1.013,1.579,0.582,-36.518,-101.08,graft,-,,minecraft:block/exposed_copper_bulb_powered minecraft:block/copper_bulb_lit_powered
+create:block/copper/oxidized_copper_roof_top,x,joint,panel or tile work,use,drift,1.32937,4.827,4.903,5.034,2.732,21.122,-28.944,recolored,-,,create:block/copper/copper_roof_top
+minecraft:block/dropper_front,y,joint,framed object or working face,use,join,1.32812,2.125,0.926,0.196,0.067,-2.807,-52.79,direct,-,gutter,
+create:block/palettes/stone_types/polished/granite_cut_polished,y,joint,polished stone or shaft cap,use,drift,1.32386,5.169,3.326,5.868,1.861,17.116,-40.713,recolored,-,,create:block/palettes/stone_types/polished/andesite_cut_polished
+minecraft:block/furnace_top,x,joint,framed object or working face,use,join,1.32375,2.118,0.389,0.534,0.018,-53.163,-49.291,direct,-,gutter,
+minecraft:block/chiseled_nether_bricks,y,joint,framed composition,note,join,1.32204,3.582,2.006,2.007,1.633,22.164,-13.079,direct,-,gutter,
+minecraft:block/mangrove_log_top,x,joint,end grain,note,join,1.31688,2.107,0.09,0.888,0.137,-3.438,-1.493,direct,-,,
+minecraft:block/cyan_glazed_terracotta,y,joint,rotated ornament,note,join,1.31581,2.478,0.276,1.395,0.371,6.197,-3.448,direct,-,,
+minecraft:block/observer_top,y,joint,framed object or working face,use,join,1.31562,2.105,0.413,0.253,0.039,-49.274,-81.118,direct,-,,
+create:block/palettes/stone_types/cap/ochrum_cut_cap,y,joint,polished stone or shaft cap,use,join,1.31152,5.988,2.085,3.382,2.339,22.567,-49.57,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/exposed_copper_bulb_lit,y,joint,framed object or working face,use,join,1.30931,2.791,1.058,1.579,0.591,-37.296,-101.856,graft,-,,minecraft:block/exposed_copper_bulb minecraft:block/copper_bulb_lit
+minecraft:block/exposed_chiseled_copper,y,joint,framed composition,note,join drift,1.30846,3.872,2.057,2.192,1.411,43.937,-36.683,recolored,-,,minecraft:block/chiseled_copper
+minecraft:block/jukebox_side,y,joint,framed object or working face,use,drift,1.30389,0.831,2.347,0.0,0.649,22.648,-18.385,layered,-,,minecraft:block/note_block
+minecraft:block/note_block,y,joint,framed object or working face,use,drift,1.30389,0.831,2.347,0.0,0.649,22.648,-18.385,direct,-,gutter,
+create:block/palettes/stone_types/slab/ochrum_cut_slab,y,joint,polished stone or shaft cap,use,drift,1.30355,6.654,3.458,6.709,1.965,13.484,-69.088,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/dispenser_front,y,joint,framed object or working face,use,join,1.295,2.072,1.054,0.196,0.069,-4.672,-54.654,layered,-,gutter,minecraft:block/dropper_front
+create:block/palettes/stone_types/polished/andesite_cut_polished,y,joint,polished stone or shaft cap,use,join drift,1.29412,7.121,3.947,4.076,2.598,22.233,-44.741,layered,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/bee_nest_side,y,joint,framed object or working face,use,join,1.29401,2.409,1.57,1.379,1.429,38.875,-83.523,direct,-,,
+create:block/palettes/stone_types/slab/limestone_cut_slab,y,joint,polished stone or shaft cap,use,join drift,1.28555,7.109,3.32,4.485,1.913,8.816,-50.901,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/barrel_top_open,y,joint,framed object or working face,use,join,1.285,2.056,0.962,0.0,0.034,86.401,48.201,direct,-,gutter,
+minecraft:block/piston_top_sticky,y,joint,framed object or working face,use,join,1.27875,2.046,0.695,0.261,0.182,48.054,-28.324,direct,-,gutter,
+create:block/palettes/stone_types/polished/crimsite_cut_polished,x,joint,polished stone or shaft cap,use,join,1.27153,7.649,3.06,4.456,2.535,20.413,-18.542,direct,-,,
+minecraft:block/copper_bulb_lit,y,joint,framed object or working face,use,join,1.27141,3.232,1.229,1.883,0.442,7.693,-67.002,direct,-,gutter,
+minecraft:block/copper_bulb_lit_powered,y,joint,framed object or working face,use,join,1.27141,3.232,1.217,1.883,0.431,7.693,-67.002,layered,-,gutter,minecraft:block/copper_bulb_lit
+minecraft:block/oxidized_cut_copper,y,joint,cut panels,use,drift,1.26194,4.631,2.351,6.247,1.38,9.74,-77.715,recolored,-,,minecraft:block/cut_copper
+create:block/palettes/stone_types/slab/scorchia_cut_slab,y,joint,polished stone or shaft cap,use,join drift,1.25819,6.921,3.781,4.433,2.226,12.288,-38.345,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/chiseled_tuff_bricks,y,joint,framed composition,note,join,1.25713,3.844,0.649,2.265,0.732,24.883,-59.386,direct,-,,
+create:block/palettes/stone_types/polished/granite_cut_polished,x,joint,polished stone or shaft cap,use,drift,1.25645,5.392,3.484,5.58,2.054,23.18,-34.347,recolored,-,,create:block/palettes/stone_types/polished/andesite_cut_polished
+minecraft:block/crafter_south,y,joint,framed object or working face,use,join,1.2527,4.605,0.869,2.723,0.578,19.092,-43.677,direct,-,gutter,
+minecraft:block/exposed_cut_copper,y,joint,cut panels,use,join drift,1.24302,4.905,2.295,2.923,1.434,4.059,-53.102,recolored,-,,minecraft:block/cut_copper
+minecraft:block/respawn_anchor_side3,y,joint,framed object or working face,use,drift,1.24285,1.196,2.401,1.445,1.431,15.189,-29.517,variant,-,,minecraft:block/respawn_anchor_side0
+create:block/palettes/stone_types/cap/dripstone_cut_cap,x,joint,polished stone or shaft cap,use,join,1.23154,5.839,2.627,3.512,2.014,9.5,-25.909,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+create:block/palettes/stone_types/slab/calcite_cut_slab,y,joint,polished stone or shaft cap,use,drift,1.23035,6.426,2.43,13.087,1.463,-5.502,-62.216,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/brown_glazed_terracotta,x,joint,rotated ornament,note,join,1.22803,2.568,1.611,1.549,1.295,-1.9,-17.369,direct,-,,
+minecraft:block/polished_diorite,y,joint,finished stone,note,drift,1.22398,5.143,3.237,5.191,1.959,15.583,-64.795,direct,-,,
+create:block/palettes/stone_types/slab/dripstone_cut_slab,y,joint,polished stone or shaft cap,use,join drift,1.2209,7.056,3.289,4.281,2.051,8.784,-46.652,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+coppermine:block/rose_gold_block,x,joint,framed ingot candidate,use,join drift,1.22,1.897,2.196,0.881,0.972,-28.71,-44.414,direct,-,gutter,
+create:block/andesite_block,y,joint,framed alloy or ingot,use,join,1.2195,3.021,0.125,1.835,0.371,-53.078,-79.678,direct,-,gutter,
+minecraft:block/cartography_table_top,x,joint,framed object or working face,use,join,1.21875,1.95,0.544,0.997,0.306,-22.654,-40.055,direct,-,gutter,
+minecraft:block/lapis_block,y,joint,framed ingot or gem,note,join,1.21624,5.443,3.805,3.315,3.287,19.057,-10.267,direct,-,,
+minecraft:block/respawn_anchor_side0,y,joint,framed object or working face,use,drift,1.21312,1.363,2.884,1.806,1.761,18.306,-26.399,layered,-,,minecraft:block/respawn_anchor_side1
+create:block/palettes/stone_types/cap/diorite_cut_cap,x,joint,polished stone or shaft cap,use,join,1.21239,5.668,2.536,3.463,2.528,14.115,-50.707,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+create:block/palettes/stone_types/cap/tuff_cut_cap,x,joint,polished stone or shaft cap,use,join drift,1.2096,6.104,2.701,3.738,1.832,12.496,-32.496,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/crafter_west,y,joint,framed object or working face,use,join,1.20303,3.115,1.678,1.918,0.71,28.986,-47.84,direct,-,gutter,
+minecraft:block/weathered_copper_bulb,y,joint,framed object or working face,use,join,1.19816,4.081,1.314,2.523,0.962,20.055,-52.493,recolored,-,,minecraft:block/copper_bulb
+minecraft:block/pink_glazed_terracotta,y,joint,rotated ornament,note,join,1.19184,2.436,0.152,1.514,0.153,-8.237,-21.584,direct,-,,
+minecraft:block/pink_glazed_terracotta,x,joint,rotated ornament,note,join,1.18577,2.414,0.188,1.508,0.165,-20.257,-16.653,direct,-,,
+create:block/palettes/stone_types/cap/granite_cut_cap,x,joint,polished stone or shaft cap,use,drift,1.1842,5.946,2.657,4.533,1.662,11.696,-32.01,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/oxidized_copper,y,joint,framed ingot or gem,note,join drift,1.17073,7.736,3.937,5.222,2.491,19.948,-72.038,recolored,-,,minecraft:block/copper_block
+minecraft:block/lodestone_top,y,joint,framed object or working face,use,join,1.16625,1.866,0.079,0.387,0.064,24.396,5.64,direct,-,,
+minecraft:block/brown_glazed_terracotta,y,joint,rotated ornament,note,join,1.16436,2.427,1.122,1.544,1.308,-2.695,-11.142,direct,-,,
+create:block/palettes/stone_types/polished/limestone_cut_polished,x,joint,polished stone or shaft cap,use,drift,1.16284,5.397,3.507,5.02,2.234,20.873,-31.539,recolored,-,,create:block/palettes/stone_types/polished/andesite_cut_polished
+minecraft:block/bee_nest_bottom,y,joint,framed object or working face,use,join,1.155,1.848,0.26,0.138,0.005,-42.778,-65.086,direct,-,,
+create:block/palettes/stone_types/cap/limestone_cut_cap,x,joint,polished stone or shaft cap,use,join drift,1.14923,6.07,2.653,4.123,1.71,11.26,-30.675,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+create:block/palettes/stone_types/polished/deepslate_cut_polished,y,joint,polished stone or shaft cap,use,drift,1.14912,2.236,3.326,3.891,2.144,15.623,-35.653,recolored,-,,create:block/palettes/stone_types/polished/andesite_cut_polished
+create:block/palettes/stone_types/cap/scoria_cut_cap,y,joint,polished stone or shaft cap,use,join,1.13909,6.351,2.146,4.13,2.003,12.745,-25.806,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/observer_back_on,y,joint,framed object or working face,use,join,1.12875,1.806,0.334,0.506,0.196,6.652,-9.52,variant,-,gutter,minecraft:block/observer_back
+create:block/palettes/rose_quartz_tiles,x,joint,panel or tile work,use,join drift,1.12667,4.09,2.028,2.991,1.049,43.15,-14.298,direct,-,,
+minecraft:block/crafter_west_triggered,y,joint,framed object or working face,use,join,1.12487,3.025,1.74,1.992,0.781,33.061,-47.9,layered,-,gutter,minecraft:block/crafter_west
+minecraft:block/exposed_copper_bulb,y,joint,framed object or working face,use,join,1.12182,3.668,1.268,2.422,0.892,15.942,-48.658,recolored,-,,minecraft:block/copper_bulb
+minecraft:block/furnace_front,x,joint,framed object or working face,use,join,1.12125,1.794,0.13,0.45,0.048,-2.767,6.012,direct,-,gutter,
+minecraft:block/crafter_west_crafting,y,joint,framed object or working face,use,join,1.11748,3.07,1.735,2.035,0.736,31.084,-48.699,layered,-,gutter,minecraft:block/crafter_west
+minecraft:block/piston_top,y,joint,framed object or working face,use,join,1.10625,1.77,0.454,0.284,0.159,36.077,-32.06,direct,-,gutter,
+minecraft:block/weathered_cut_copper,y,joint,cut panels,use,join drift,1.10418,4.7,2.348,3.153,1.652,6.336,-60.084,recolored,-,,minecraft:block/cut_copper
+minecraft:block/exposed_copper_bulb_powered,y,joint,framed object or working face,use,join,1.10285,3.606,1.291,2.422,0.885,16.459,-48.141,graft,-,,minecraft:block/exposed_copper_bulb minecraft:block/copper_bulb_powered
+minecraft:block/weathered_copper_bulb_powered,y,joint,framed object or working face,use,join,1.10216,3.754,1.334,2.523,1.018,20.665,-51.883,graft,-,,minecraft:block/weathered_copper_bulb minecraft:block/copper_bulb_powered
+create:block/palettes/stone_types/cap/limestone_cut_cap,y,joint,polished stone or shaft cap,use,join,1.09853,6.328,2.173,4.267,2.366,18.078,-38.136,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/cartography_table_side1,y,joint,framed object or working face,use,join drift,1.09703,5.416,2.467,3.657,1.783,56.996,-36.201,direct,-,gutter,
+minecraft:block/respawn_anchor_top_off,y,joint,framed object or working face,use,join,1.09687,1.755,0.81,0.916,0.032,34.056,22.152,direct,-,,
+create:block/palettes/stone_types/cap/veridium_cut_cap,y,joint,polished stone or shaft cap,use,join drift,1.09682,5.409,2.251,3.653,1.648,25.47,-36.41,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/cartography_table_side2,x,joint,framed object or working face,use,join,1.09562,1.753,0.859,1.173,0.602,-9.126,-25.3,direct,-,gutter,
+create:block/palettes/stone_types/slab/granite_cut_slab,x,joint,polished stone or shaft cap,use,drift,1.09487,3.12,3.033,6.274,2.052,-14.22,-37.152,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/redstone_lamp,y,joint,framed object or working face,use,join,1.09187,1.747,0.686,0.0,0.1,-11.595,-44.769,direct,-,gutter,
+minecraft:block/white_glazed_terracotta,x,joint,rotated ornament,note,join,1.08965,1.955,1.678,1.329,1.154,-7.049,-26.92,direct,-,,
+minecraft:block/weathered_copper,x,joint,framed ingot or gem,note,drift,1.08765,4.077,3.408,3.275,2.321,-18.024,-53.205,recolored,-,,minecraft:block/copper_block
+create:block/palettes/stone_types/cap/andesite_cut_cap,y,joint,polished stone or shaft cap,use,join,1.08553,6.281,2.174,4.286,1.856,20.724,-41.366,direct,-,,
+create:block/palettes/stone_types/cap/tuff_cut_cap,y,joint,polished stone or shaft cap,use,join,1.08546,6.518,2.222,4.448,2.52,20.513,-40.104,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/polished_tuff,y,joint,finished stone,note,join,1.08386,5.727,3.37,3.914,3.007,12.801,-26.014,direct,-,,
+minecraft:block/oak_log_top,y,joint,end grain,note,join,1.07875,1.726,0.051,0.376,0.012,-57.584,-66.409,direct,-,gutter,
+minecraft:block/light_blue_glazed_terracotta,y,joint,rotated ornament,note,join,1.07416,2.471,1.237,1.704,1.621,-18.596,-8.956,direct,-,,
+minecraft:block/structure_block_data,y,joint,framed composition,note,join,1.06312,1.701,0.473,0.009,0.001,-3.344,-57.001,layered,-,gutter,minecraft:block/structure_block
+minecraft:block/tnt_top,x,joint,framed object or working face,use,join,1.06125,1.698,0.894,0.566,0.398,16.82,-9.292,direct,-,gutter,
+minecraft:block/chiseled_tuff,x,joint,framed composition,note,join,1.06,1.696,0.171,1.115,0.361,-6.021,-13.387,direct,-,,
+minecraft:block/exposed_copper,x,joint,framed ingot or gem,note,join drift,1.0584,4.478,3.385,3.134,2.407,-15.504,-45.423,recolored,-,,minecraft:block/copper_block
+create:block/copper/copper_roof_top,x,joint,panel or tile work,use,drift,1.05503,5.217,3.988,5.13,2.8,10.056,-37.761,layered,-,,minecraft:block/copper_block
+minecraft:block/copper_block,x,joint,framed ingot or gem,note,drift,1.05503,5.217,3.988,5.13,2.8,10.056,-37.761,direct,-,gutter,
+create:block/palettes/stone_types/slab/limestone_cut_slab,x,joint,polished stone or shaft cap,use,drift,1.05438,3.128,3.039,4.873,2.135,-13.229,-33.82,recolored,-,,create:block/palettes/stone_types/slab/andesite_cut_slab
+minecraft:block/chiseled_quartz_block,y,joint,framed composition,note,join,1.04937,1.679,0.245,0.368,0.154,-7.385,-30.255,direct,-,,
+coppermine:block/steel_block,x,joint,framed ingot candidate,use,join,1.04438,1.671,0.89,1.037,0.904,-20.433,-21.832,direct,-,gutter,
+create:block/palettes/stone_types/cap/deepslate_cut_cap,x,joint,polished stone or shaft cap,use,drift,1.03918,6.153,2.716,7.165,1.936,10.958,-28.217,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+create:block/palettes/stone_types/polished/scoria_cut_polished,x,joint,polished stone or shaft cap,use,drift,1.03831,4.706,3.273,5.171,2.335,9.831,-12.189,direct,-,,
+create:block/palettes/stone_types/cap/scorchia_cut_cap,y,joint,polished stone or shaft cap,use,join,1.03671,6.403,2.212,4.575,2.549,16.915,-31.635,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/spruce_log_top,y,joint,end grain,note,join,1.035,1.656,0.036,0.237,0.023,-31.359,-38.838,recolored,-,,minecraft:block/oak_log_top
+create:block/palettes/stone_types/cap/crimsite_cut_cap,y,joint,polished stone or shaft cap,use,join,1.02912,6.006,2.115,4.323,2.306,17.802,-36.239,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/structure_block_save,y,joint,framed composition,note,join,1.02625,1.642,0.767,0.009,0.002,6.007,-43.446,direct,-,gutter,
+minecraft:block/smithing_table_bottom,x,joint,framed object or working face,use,join,1.02438,1.639,0.122,0.762,0.118,7.066,2.253,direct,-,,
+create:block/palettes/stone_types/cap/scoria_cut_cap,x,joint,polished stone or shaft cap,use,drift,1.0235,5.989,2.646,4.776,1.915,7.8,-20.618,recolored,-,,create:block/palettes/stone_types/cap/andesite_cut_cap
+minecraft:block/bee_nest_side,x,joint,framed object or working face,use,join,1.02312,1.637,0.483,0.762,0.112,-5.268,-9.396,direct,-,,
+minecraft:block/crimson_stem_top,y,joint,end grain,note,join,1.01875,1.63,0.099,0.0,0.062,-14.712,-16.727,direct,-,,
+minecraft:block/pearlescent_froglight_top,y,joint,light rim,note,join,1.00523,2.516,0.223,1.854,0.02,-52.641,-55.977,direct,-,,
+minecraft:block/weathered_copper_bulb_lit_powered,y,joint,framed object or working face,use,join,1.00338,3.148,1.128,2.324,0.533,-34.93,-107.432,graft,-,,minecraft:block/weathered_copper_bulb_powered minecraft:block/copper_bulb_lit_powered
+minecraft:block/tnt_side,y,joint,framed object or working face,use,join,1.00307,1.996,0.152,1.474,0.15,10.675,-13.267,direct,-,gutter,
+minecraft:block/lightning_rod_on,x,model,partial or custom geometry,model,join drift,21.58063,34.529,2.941,0.0,0.0,96.249,15.182,direct,-,,
+minecraft:block/lightning_rod_on,y,model,partial or custom geometry,model,join drift,16.06062,25.697,3.587,0.0,0.0,43.367,-5.536,direct,-,,
+create:block/symmetry_mirror,y,model,no direct blockstate use found,model,join,10.06562,16.105,0.838,0.963,0.108,7.193,-131.89,direct,-,gutter,
+minecraft:block/glow_item_frame,y,model,partial or custom geometry,model,join drift,8.485,13.576,1.947,0.174,0.049,10.462,-126.187,direct,-,gutter,
+minecraft:block/lectern_base,y,model,partial or custom geometry,model,join,7.38776,12.786,1.506,1.282,1.648,36.035,-46.547,direct,-,gutter,
+minecraft:block/crimson_door_bottom,y,model,partial or custom geometry,model,join,5.42,8.672,0.668,1.072,0.132,18.968,-28.587,direct,-,,
+create:block/vault/vault_top_small,y,model,equipment or casing,model,join,4.97375,7.958,0.378,0.0,0.0,4.422,26.727,direct,-,gutter,
+minecraft:block/cauldron_inner,y,model,partial or custom geometry,model,join drift,4.96875,7.95,2.117,0.827,0.059,43.414,3.49,layered,-,,minecraft:block/hopper_inside
+minecraft:block/hopper_inside,y,model,partial or custom geometry,model,join drift,4.96875,7.95,2.117,0.827,0.059,43.414,3.49,direct,-,,
+create:block/refined_radiance_block,y,model,no direct blockstate use found,model,join,4.935,7.896,1.633,0.496,0.248,-22.907,-59.386,direct,-,,
+create:block/sequenced_gearshift,y,model,partial or custom geometry,model,join,4.8225,7.716,1.425,0.45,0.038,52.268,-24.538,direct,-,,
+create:block/fan_side,y,model,equipment or casing,model,join,4.7425,7.588,1.305,1.069,0.659,56.483,-34.668,direct,-,gutter,
+minecraft:block/daylight_detector_side,y,model,partial or custom geometry,model,join,4.68687,7.499,1.233,0.0,0.402,31.119,-13.742,direct,-,gutter,
+create:block/sequenced_gearshift_2,y,model,partial or custom geometry,model,join,4.65313,7.445,1.425,0.244,0.038,49.545,-27.26,variant,-,,create:block/sequenced_gearshift
+minecraft:block/crimson_door_top,y,model,partial or custom geometry,model,join,4.49103,18.413,0.061,3.037,0.588,29.141,-19.436,direct,-,gutter,
+create:block/copper_casing,y,model,equipment or casing,model,join,4.425,7.08,0.916,1.164,0.506,55.792,-16.172,direct,-,,
+create:block/gearshift_on,y,model,equipment or casing,model,join,4.36576,7.102,1.742,1.205,0.67,20.447,-39.003,variant,-,gutter,create:block/gearshift_off
+create:block/sequenced_gearshift_1,y,model,partial or custom geometry,model,join,4.24625,6.794,1.425,0.286,0.038,50.633,-26.172,variant,-,,create:block/sequenced_gearshift
+create:block/diodes/brass_diode_base,y,model,partial or custom geometry,model,join,4.06625,6.506,1.507,0.467,0.015,2.108,-63.626,direct,-,gutter,
+create:block/fluid_tank,y,model,partial or custom geometry,model,join,4.01228,9.609,1.525,1.774,1.403,30.622,-35.212,direct,-,gutter,
+create:block/sequenced_gearshift_3,y,model,partial or custom geometry,model,join,3.97313,6.357,1.425,0.206,0.039,46.598,-30.208,variant,-,,create:block/sequenced_gearshift
+create:block/shadow_steel_casing,y,model,equipment or casing,model,join,3.91181,11.56,1.866,2.189,1.606,35.169,-20.841,direct,-,gutter,
+create:block/sequenced_gearshift_4,y,model,partial or custom geometry,model,join,3.85688,6.171,1.422,0.226,0.044,44.274,-32.531,variant,-,,create:block/sequenced_gearshift
+create:block/gearshift_off,y,model,equipment or casing,model,join,3.71807,7.504,1.622,1.495,0.718,27.615,-31.834,layered,-,gutter,create:block/gearshift_on
+create:block/sequenced_gearshift_5,y,model,partial or custom geometry,model,join,3.4775,5.564,1.449,0.306,0.049,42.886,-33.92,variant,-,,create:block/sequenced_gearshift
+minecraft:block/stonecutter_bottom,y,model,partial or custom geometry,model,join,3.4,5.44,1.166,0.0,0.043,15.292,-45.477,direct,-,gutter,
+create:block/seat/bottom,x,model,partial or custom geometry,model,join,3.32625,5.322,0.313,0.766,0.064,-5.665,-33.144,direct,-,gutter,
+minecraft:block/birch_trapdoor,y,model,partial or custom geometry,model,join,3.23125,5.17,0.184,0.543,0.381,-35.356,-57.591,direct,-,gutter,
+minecraft:block/lectern_sides,y,model,partial or custom geometry,model,join,3.1379,8.574,1.405,2.024,0.022,29.337,-43.501,direct,-,gutter,
+coppermine:block/compact_reactor_side,y,model,machine or lamp,model,join,3.10125,4.962,0.31,0.764,0.121,77.117,0.117,direct,-,,
+create:block/encased_chain_drive,y,model,partial or custom geometry,model,join,3.10125,4.962,0.463,0.537,0.526,94.573,-9.79,direct,-,gutter,
+minecraft:block/chiseled_bookshelf_empty,y,model,partial or custom geometry,model,join,3.1012,5.317,0.193,1.27,0.082,102.256,32.62,direct,-,,
+minecraft:block/stonecutter_top,y,model,partial or custom geometry,model,join,3.07875,4.926,1.144,0.0,0.056,42.061,-44.108,direct,-,gutter,
+coppermine:block/quarry_millstone,y,model,partial or custom geometry,model,join,3.07468,19.816,3.216,4.774,2.68,68.519,-68.599,direct,-,,
+create:block/train_controller_base,y,model,no direct blockstate use found,model,join,3.0625,4.9,0.64,0.0,0.312,38.672,-12.361,direct,-,gutter,
+minecraft:block/mangrove_door_top,y,model,partial or custom geometry,model,join,3.04234,8.432,0.163,2.053,0.894,46.68,4.381,direct,-,gutter,
+create:block/seat/bottom,y,model,partial or custom geometry,model,join,3.04,4.864,0.938,0.268,0.009,41.577,-32.107,direct,-,gutter,
+create:block/andesite_casing,y,model,equipment or casing,model,join,2.96257,7.483,1.328,1.871,0.73,48.828,-25.883,direct,-,gutter,
+create:block/blaze_super,y,model,no direct blockstate use found,model,join drift,2.96125,4.738,4.52,1.125,0.971,17.74,-99.416,direct,-,gutter,
+create:block/copper_underside,y,model,partial or custom geometry,model,join,2.93173,7.227,1.502,1.826,0.541,30.501,-34.818,direct,-,gutter,
+create:block/fluid_tank_inner,y,model,partial or custom geometry,model,join,2.93173,7.227,1.502,1.826,0.541,30.501,-34.818,layered,-,gutter,create:block/copper_underside
+minecraft:block/daylight_detector_top,y,model,partial or custom geometry,model,join,2.91687,4.667,0.194,0.0,0.036,-47.997,-137.98,direct,-,gutter,
+minecraft:block/warped_door_bottom,y,model,partial or custom geometry,model,join,2.8925,4.628,1.778,1.015,0.093,2.549,-25.433,direct,-,gutter,
+create:block/blaze_super_active,y,model,no direct blockstate use found,model,join drift,2.88875,4.622,4.096,1.178,1.009,17.74,-99.416,variant,-,,create:block/blaze_super
+create:block/flap_display_inside,y,model,partial or custom geometry,model,join drift,2.84804,7.509,2.797,1.953,0.536,13.105,-22.169,direct,-,gutter,
+create:block/radial_chassis_end,y,model,equipment or casing,model,join,2.81062,4.497,0.858,0.759,0.004,99.408,23.04,direct,-,,
+coppermine:block/crusher_drive_plate_active,y,model,partial or custom geometry,model,join,2.75782,4.49,1.563,1.206,0.702,74.857,-17.717,variant,-,gutter,coppermine:block/crusher_drive_plate
+coppermine:block/processing_band,y,model,partial or custom geometry,model,join drift,2.72192,10.039,1.968,2.732,1.427,43.375,-53.032,direct,-,gutter,
+coppermine:block/compact_water_mill_rim,y,model,partial or custom geometry,model,join,2.69774,7.12,1.076,1.955,0.913,50.043,-81.244,direct,-,,
+create:block/mechanical_saw_top_no_slot,y,model,partial or custom geometry,model,join,2.68688,4.299,0.443,0.167,0.053,25.483,-26.313,layered,-,,create:block/mechanical_saw_top
+create:block/radial_chassis_side,y,model,equipment or casing,model,join drift,2.55081,4.518,2.119,1.312,0.962,21.984,-62.361,direct,-,gutter,
+create:block/diodes/amethyst_diode_base,y,model,partial or custom geometry,model,join drift,2.54875,4.078,1.851,0.455,0.02,13.414,-52.32,layered,-,gutter,create:block/diodes/brass_diode_base
+minecraft:block/lectern_top,y,model,partial or custom geometry,model,join,2.48375,3.974,0.66,0.691,0.108,12.71,-18.981,direct,-,gutter,
+minecraft:block/daylight_detector_inverted_top,y,model,partial or custom geometry,model,join,2.465,3.944,0.25,0.0,0.086,-31.334,-120.22,direct,-,gutter,
+create:block/mechanical_saw_top,y,model,partial or custom geometry,model,join,2.46437,3.943,0.424,0.162,0.053,26.225,-25.572,direct,-,,
+create:block/encased_chain_drive_end,y,model,partial or custom geometry,model,join,2.45687,3.931,1.347,0.597,0.631,106.013,-21.589,direct,-,gutter,
+create:block/smart_observer_side_powered,y,model,equipment or casing,model,join,2.44563,4.127,1.263,1.25,0.842,71.281,-38.573,variant,-,gutter,create:block/smart_observer_side
+create:block/refined_radiance_casing,y,model,equipment or casing,model,join drift,2.41495,5.764,1.915,1.768,1.032,34.582,-33.488,direct,-,gutter,
+create:block/smart_observer_bottom,y,model,equipment or casing,model,join,2.40625,3.85,0.81,0.831,0.425,-21.344,-78.781,direct,-,gutter,
+create:block/vault/vault_side_small,y,model,equipment or casing,model,join,2.4025,3.844,0.629,0.0,0.0,22.974,24.284,direct,-,gutter,
+coppermine:block/project_table_top,y,model,partial or custom geometry,model,join,2.40161,10.349,0.689,3.192,0.202,44.177,-5.148,direct,-,,
+minecraft:block/daylight_detector_top,x,model,partial or custom geometry,model,join,2.39125,3.826,0.031,0.0,0.041,-90.293,-136.813,direct,-,gutter,
+coppermine:block/index_forward,y,model,partial or custom geometry,model,join,2.39074,3.873,1.103,1.2,1.215,-6.558,-57.029,direct,-,gutter,
+create:block/encased_pipe,y,model,partial or custom geometry,model,join,2.3575,3.772,0.88,0.414,0.4,49.686,10.708,direct,-,gutter,
+create:block/tunnel/andesite_tunnel_top,x,model,partial or custom geometry,model,join,2.35312,3.765,0.976,0.233,0.032,-58.879,-28.046,layered,-,gutter,create:block/andesite_block
+create:block/andesite_door_bottom,y,model,partial or custom geometry,model,join,2.32566,6.003,1.275,1.912,1.363,-2.946,-0.993,direct,-,gutter,
+create:block/encased_chain_drive_middle,y,model,partial or custom geometry,model,join,2.31062,3.697,1.198,0.537,0.445,111.051,-12.639,layered,-,gutter,create:block/encased_chain_drive_end
+coppermine:block/crusher_flutes_east,y,model,partial or custom geometry,model,join,2.29778,4.805,0.878,1.549,0.558,5.7,-30.119,direct,-,gutter,
+coppermine:block/crusher_flutes_west,y,model,partial or custom geometry,model,join,2.29778,4.805,0.878,1.549,0.558,5.7,-30.119,layered,-,,coppermine:block/crusher_flutes_east
+coppermine:block/freight_station_front,y,model,partial or custom geometry,model,join,2.27995,4.226,1.535,1.373,0.742,88.241,-35.077,direct,-,gutter,
+coppermine:block/advanced_compact_water_mill_plate,y,model,partial or custom geometry,model,join,2.25599,4.008,1.423,1.316,1.014,68.217,-38.985,direct,-,gutter,
+create:block/creative_fluid_tank,y,model,partial or custom geometry,model,join,2.20794,6.337,1.187,2.126,0.861,31.581,-37.099,direct,-,,
+coppermine:block/freight_station_side,y,model,partial or custom geometry,model,join,2.19329,5.534,1.263,1.869,0.641,93.592,-30.526,direct,-,gutter,
+create:block/vault/vault_top_small,x,model,equipment or casing,model,join,2.18375,3.494,0.755,0.318,0.039,-19.712,-41.208,direct,-,gutter,
+coppermine:block/power/concentrated_solar_generator_top,y,model,partial or custom geometry,model,join,2.17707,8.679,0.578,2.953,0.369,98.339,-7.696,direct,-,,
+create:block/tunnel/brass_tunnel_top,y,model,partial or custom geometry,model,join,2.16875,3.47,1.26,0.0,0.233,-19.898,-58.297,layered,-,gutter,create:block/brass_block
+coppermine:block/power/concentrated_glowstone_core_generator_band,y,model,partial or custom geometry,model,join,2.15357,4.172,0.443,1.435,1.374,63.973,-79.868,direct,-,gutter,
+minecraft:block/cauldron_side,y,model,partial or custom geometry,model,join drift,2.1526,7.297,1.977,2.511,0.641,49.979,-30.699,direct,-,,
+minecraft:block/weathered_copper_door_bottom,y,model,partial or custom geometry,model,join,2.1226,5.092,0.877,1.777,0.102,-10.863,-68.946,recolored,-,,minecraft:block/copper_door_bottom
+minecraft:block/brewing_stand_base,y,model,partial or custom geometry,model,join drift,2.1125,3.38,2.738,0.31,0.0,41.572,-44.629,direct,-,gutter,
+create:block/gantry_shaft_flipped,y,model,partial or custom geometry,model,join drift,2.11125,3.378,3.858,1.128,1.792,17.547,-15.444,direct,-,gutter,
+coppermine:block/power/radiant_solar_generator_top,y,model,partial or custom geometry,model,join,2.07045,6.971,0.631,2.494,0.264,83.889,-0.256,direct,-,,
+minecraft:block/lectern_front,y,model,partial or custom geometry,model,join,2.0435,6.723,1.673,2.437,1.304,47.653,-104.719,direct,-,gutter,
+coppermine:block/index_inverse,y,model,partial or custom geometry,model,join,2.03432,3.367,1.1,1.226,0.965,-31.745,-73.652,direct,-,gutter,
+create:block/diodes/powered_toggle_latch/idle,y,model,partial or custom geometry,model,join,2.02687,3.243,1.143,0.219,0.413,20.656,-42.772,layered,-,gutter,create:block/diodes/powered_latch/idle
+coppermine:block/power/battery_gauge_0,y,model,partial or custom geometry,model,join,2.00187,3.203,1.217,0.084,0.037,8.21,-24.876,direct,-,,
+create:block/linear_chassis_end,y,model,equipment or casing,model,join drift,1.9925,3.188,2.518,0.481,0.324,17.48,-92.738,direct,-,gutter,
+create:block/vault/vault_front_small,y,model,equipment or casing,model,join,1.9925,3.188,0.939,1.012,1.035,18.86,-25.133,direct,-,gutter,
+create:block/pinion_bottom,y,model,partial or custom geometry,model,join,1.987,11.328,0.268,4.223,0.0,41.908,7.79,direct,-,,
+create:block/smart_observer_front,y,model,equipment or casing,model,join,1.98565,3.584,1.289,1.337,0.938,-23.084,-96.056,direct,-,gutter,
+create:block/railway_casing,y,model,equipment or casing,model,join,1.985,3.176,0.064,0.949,0.651,9.208,-20.511,layered,-,gutter,create:block/train_trapdoor
+minecraft:block/composter_bottom,y,model,partial or custom geometry,model,join,1.98,3.168,0.459,0.0,0.029,11.962,-13.009,direct,-,gutter,
+coppermine:block/crucible_stone,y,model,partial or custom geometry,model,join,1.97905,3.353,0.583,1.255,0.899,12.059,-28.17,direct,-,,
+coppermine:block/crusher_drive_plate,y,model,partial or custom geometry,model,join,1.97678,4.47,1.608,1.675,0.695,74.79,-17.784,direct,-,,
+coppermine:block/crucible_face_0,y,model,partial or custom geometry,model,join,1.9725,3.156,1.096,1.024,0.92,27.58,-29.727,direct,-,gutter,
+create:block/seat/top_green,y,model,partial or custom geometry,model,join,1.96562,3.145,1.2,0.114,0.0,-13.639,-36.422,direct,-,,
+create:block/linear_chassis_side,y,model,equipment or casing,model,join,1.95937,3.135,1.141,0.139,0.147,70.145,4.249,direct,-,gutter,
+coppermine:block/project_table_top,x,model,partial or custom geometry,model,join,1.94062,3.105,0.03,1.08,0.115,10.656,18.653,direct,-,,
+create:block/diodes/powered_latch/idle,y,model,partial or custom geometry,model,join,1.9375,3.1,1.161,0.212,0.405,34.202,-29.226,direct,-,gutter,
+create:block/diodes/powered_toggle_latch/powered,y,model,partial or custom geometry,model,join,1.9375,3.1,1.19,0.219,0.363,20.375,-43.054,layered,-,gutter,create:block/diodes/powered_toggle_latch/idle
+coppermine:block/crucible_face_2,y,model,partial or custom geometry,model,join,1.93562,3.097,1.096,0.973,0.899,25.962,-31.346,variant,-,gutter,coppermine:block/crucible_face_0
+coppermine:block/power/solar_generator_top_lit,y,model,partial or custom geometry,model,join,1.93073,4.577,1.096,1.756,0.272,98.719,-17.73,direct,-,,
+coppermine:block/power/concentrated_glowstone_core_generator_shell,y,model,partial or custom geometry,model,join drift,1.9247,12.919,4.864,4.972,3.458,62.601,-38.836,direct,-,gutter,
+coppermine:block/power/glow_core_lit,y,model,partial or custom geometry,model,join,1.92062,3.073,0.2,0.974,0.451,-20.118,-76.854,direct,-,gutter,
+create:block/observer_box,y,model,equipment or casing,model,join,1.91,3.056,0.817,1.107,0.0,26.413,-30.326,direct,-,gutter,
+create:block/mechanical_drill_top,y,model,partial or custom geometry,model,join,1.90688,3.051,1.355,0.131,0.0,51.265,-3.389,direct,-,,
+coppermine:block/power/power_trim,y,model,partial or custom geometry,model,join,1.90127,3.732,1.0,1.454,0.546,59.912,-27.053,direct,-,gutter,
+minecraft:block/warped_door_top,y,model,partial or custom geometry,model,join,1.88025,4.767,0.452,1.878,1.598,12.992,-19.701,direct,-,gutter,
+create:block/sail/canvas_orange,y,model,partial or custom geometry,model,join,1.875,3.0,1.351,0.827,1.011,-13.268,-13.056,wrap-xy,-,,
+create:block/secondary_linear_chassis_side,y,model,equipment or casing,model,join,1.87187,2.995,0.912,0.627,0.181,61.724,25.596,direct,-,gutter,
+create:block/blaze_idle,y,model,no direct blockstate use found,model,join,1.83344,3.136,1.725,1.267,1.087,74.44,-0.629,direct,-,,
+coppermine:block/power/glow_window,y,model,partial or custom geometry,model,join,1.82834,8.671,1.595,3.513,1.605,39.129,-59.403,direct,-,gutter,
+create:block/gearbox,y,model,partial or custom geometry,model,join,1.82812,2.925,1.195,0.974,0.711,38.096,-36.244,direct,-,gutter,
+coppermine:block/power/concentrated_solar_generator_side,x,model,partial or custom geometry,model,join,1.81608,4.011,1.991,1.636,2.168,16.372,-40.398,direct,-,gutter,
+create:block/rose_quartz_lamp_powered,y,model,equipment or casing,model,join,1.8125,2.9,1.433,1.101,0.767,47.081,-46.396,direct,-,gutter,
+coppermine:block/power/glowstone_core_generator_band,y,model,partial or custom geometry,model,join,1.80864,3.516,0.469,1.44,1.261,22.058,-79.993,direct,-,gutter,
+create:block/observer_box_powered,y,model,equipment or casing,model,join,1.80688,2.891,0.741,1.107,0.0,25.644,-31.095,variant,-,gutter,create:block/observer_box
+create:block/chain_signal_box_top,x,model,partial or custom geometry,model,join,1.8025,2.884,0.1,0.818,0.027,-30.911,-35.872,layered,-,gutter,create:block/signal_box_top
+minecraft:block/crimson_door_bottom,x,model,partial or custom geometry,model,join,1.80003,4.029,1.109,1.658,1.513,-7.943,4.116,direct,-,,
+minecraft:block/oxidized_copper_door_bottom,y,model,partial or custom geometry,model,join,1.79758,5.101,0.905,2.102,0.191,-11.859,-79.098,recolored,-,,minecraft:block/copper_door_bottom
+minecraft:block/bamboo_stalk,y,model,partial or custom geometry,model,join,1.78331,2.901,2.002,1.205,1.914,11.229,-43.343,direct,-,,
+create:block/encased_pipe,x,model,partial or custom geometry,model,join,1.7725,2.836,0.332,0.884,0.211,37.849,11.331,direct,-,gutter,
+create:block/radial_chassis_end,x,model,equipment or casing,model,join,1.77165,2.949,0.201,1.233,0.004,49.314,34.7,direct,-,,
+minecraft:block/exposed_copper_door_bottom,y,model,partial or custom geometry,model,join,1.76259,5.223,0.971,2.195,0.088,-10.466,-64.889,recolored,-,,minecraft:block/copper_door_bottom
+create:block/blaze_active,y,model,no direct blockstate use found,model,join,1.75508,3.047,1.748,1.286,1.003,74.44,-0.629,layered,-,,create:block/blaze_idle
+create:block/dark_metal_block,y,model,partial or custom geometry,model,join,1.75145,3.951,1.24,1.671,0.571,16.593,-20.17,direct,-,gutter,
+create:block/bogey/top,y,model,partial or custom geometry,model,join,1.73562,2.777,0.673,1.155,1.33,-17.043,-70.566,direct,-,,
+create:block/chain_signal_box,y,model,partial or custom geometry,model,join,1.72063,2.753,0.674,0.631,0.0,34.214,-14.325,layered,-,gutter,create:block/signal_box
+minecraft:block/bamboo_door_bottom,y,model,partial or custom geometry,model,join,1.71737,4.827,0.81,2.082,2.056,18.953,-52.904,direct,-,gutter,
+create:block/smart_observer_side,y,model,equipment or casing,model,join,1.70472,3.841,1.246,1.669,0.806,16.924,-59.705,layered,-,gutter,create:block/smart_observer
+minecraft:block/piston_inner,y,model,partial or custom geometry,model,join,1.7025,2.724,0.825,0.433,0.063,10.788,-39.099,direct,-,gutter,
+coppermine:block/power/power_trim,x,model,partial or custom geometry,model,join,1.69352,3.642,1.001,1.593,2.088,-2.944,-30.707,direct,-,gutter,
+coppermine:block/thermal_exchanger_shell,x,model,partial or custom geometry,model,join,1.68937,2.703,0.538,0.88,0.714,-42.071,-67.087,direct,-,gutter,
+create:block/smart_observer_powered,y,model,equipment or casing,model,join,1.6744,3.949,1.214,1.747,0.845,22.118,-54.511,variant,-,gutter,create:block/smart_observer
+create:block/threshold_switch/level_5,y,model,equipment or casing,model,join,1.6725,2.676,0.024,0.464,0.242,15.986,-17.203,variant,-,gutter,create:block/threshold_switch/level_0
+create:block/threshold_switch/level_0,y,model,equipment or casing,model,join,1.66937,2.671,0.024,0.562,0.236,16.652,-16.538,layered,-,gutter,create:block/threshold_switch/level_1
+create:block/cart_assembler_side,y,model,partial or custom geometry,model,join,1.6575,2.652,0.515,0.0,0.0,10.263,-27.001,direct,-,gutter,
+coppermine:block/refinery_badge,y,model,partial or custom geometry,model,join,1.65739,4.466,1.007,1.996,0.89,48.578,-35.092,direct,-,,
+coppermine:block/conduit_shaft,y,model,no direct blockstate use found,model,join,1.65584,2.754,1.587,1.232,1.208,-9.722,-9.949,direct,-,,
+create:block/train_trapdoor,y,model,partial or custom geometry,model,join,1.65,2.64,0.048,0.909,0.589,7.55,-20.957,direct,-,gutter,
+create:block/tunnel/andesite_tunnel_top_connected,y,model,connected atlas,model,join,1.644,5.24,0.531,2.361,0.127,-27.999,6.304,derived,-,,create:block/tunnel/andesite_tunnel_top
+coppermine:block/refinery_badge_active,y,model,partial or custom geometry,model,join,1.64245,4.459,1.009,2.011,0.881,48.351,-35.206,variant,-,,coppermine:block/refinery_badge
+create:block/gantry_shaft,y,model,partial or custom geometry,model,join,1.64187,2.627,1.159,1.128,1.792,11.602,-16.802,direct,-,gutter,
+coppermine:block/power/radiant_solar_generator_top_lit,y,model,partial or custom geometry,model,join,1.64113,3.053,0.601,1.378,0.207,45.128,-13.717,direct,-,gutter,
+minecraft:block/stonecutter_bottom,x,model,partial or custom geometry,model,join,1.63812,2.621,0.438,0.0,0.008,-21.499,-45.045,direct,-,gutter,
+create:block/gantry_shaft_flipped,x,model,partial or custom geometry,model,join,1.63588,4.344,1.414,1.967,1.187,-15.003,41.801,direct,-,gutter,
+coppermine:block/power/battery_gauge_1,y,model,partial or custom geometry,model,join,1.63375,2.614,1.155,0.094,0.024,7.376,-25.711,variant,-,,coppermine:block/power/battery_gauge_0
+create:block/vault/vault_bottom_small,y,model,equipment or casing,model,join,1.62375,2.598,0.834,0.0,0.0,25.816,1.781,direct,-,gutter,
+create:block/sail/canvas_cyan,y,model,partial or custom geometry,model,join,1.62187,2.595,0.878,0.704,0.827,-8.645,-11.876,wrap-xy,-,,
+create:block/smart_observer,y,model,equipment or casing,model,join,1.61531,3.971,1.29,1.821,0.824,20.507,-56.122,direct,-,gutter,
+create:block/belt_offset,y,model,no direct blockstate use found,model,join,1.615,2.584,0.218,1.006,0.014,-5.823,-18.079,direct,-,gutter,
+create:block/sail/canvas_blue,y,model,partial or custom geometry,model,join,1.61312,2.581,0.171,0.712,0.773,-7.166,-9.376,wrap-xy,-,,
+create:block/palettes/stone_types/pillar/crimsite_cut_pillar_connected,y,model,connected atlas,model,join,1.60812,2.573,0.099,0.845,0.554,0.619,-14.068,derived,-,,create:block/palettes/stone_types/pillar/crimsite_cut_pillar
+minecraft:block/spruce_trapdoor,y,model,partial or custom geometry,model,join drift,1.59937,2.559,2.845,0.99,0.0,-21.992,-9.276,wrap-xy,-,,
+create:block/diodes/brass_diode_base,x,model,partial or custom geometry,model,join,1.5925,2.548,0.283,0.715,0.036,-37.222,-46.06,direct,-,gutter,
+coppermine:block/power/radiant_solar_generator_side,y,model,partial or custom geometry,model,join drift,1.58257,6.982,1.923,3.268,1.055,43.089,-55.859,direct,-,gutter,
+create:block/sail/canvas_purple,y,model,partial or custom geometry,model,join,1.575,2.52,1.174,0.815,0.927,-10.204,-10.263,wrap-xy,-,,
+minecraft:block/stonecutter_top,x,model,partial or custom geometry,model,join,1.57438,2.519,0.486,0.0,0.048,-5.896,-30.729,direct,-,gutter,
+create:block/crushing_wheel_plates,y,model,no direct blockstate use found,model,join drift,1.56312,2.501,1.964,0.403,0.02,10.804,-48.134,direct,-,gutter,
+coppermine:block/power/concentrated_solar_generator_side,y,model,partial or custom geometry,model,join,1.5628,6.707,1.603,3.179,1.029,85.112,-36.547,direct,-,gutter,
+minecraft:block/beacon,y,model,partial or custom geometry,model,join,1.56027,4.733,1.428,2.247,0.205,30.138,-27.49,direct,-,,
+create:block/threshold_switch/level_1,y,model,equipment or casing,model,join,1.55625,2.49,0.024,0.413,0.242,16.652,-16.538,variant,-,gutter,create:block/threshold_switch/level_0
+create:block/threshold_switch/level_3,y,model,equipment or casing,model,join,1.55625,2.49,0.027,0.464,0.256,14.038,-19.151,variant,-,gutter,create:block/threshold_switch/level_0
+coppermine:block/advanced_heavy_water_mill_plate,y,model,partial or custom geometry,model,join,1.54875,2.478,1.467,1.18,0.681,22.101,-50.835,direct,-,gutter,
+create:block/fluid_tank_top,y,model,partial or custom geometry,model,drift,1.54722,2.718,2.785,2.101,1.083,43.633,-28.072,direct,-,gutter,
+create:block/linear_chassis_end_sticky,y,model,equipment or casing,model,join drift,1.54625,2.474,2.106,0.377,0.269,26.814,-55.916,direct,-,gutter,
+coppermine:block/power/radiant_glowstone_core_generator_band,y,model,partial or custom geometry,model,join,1.52494,3.018,1.206,1.466,1.478,25.663,-96.306,direct,-,gutter,
+minecraft:block/sculk_sensor_top,y,model,partial or custom geometry,model,join,1.52415,2.679,0.619,1.302,1.098,1.96,-21.85,direct,-,gutter,
+create:block/sail/canvas_lime,y,model,partial or custom geometry,model,join,1.51875,2.43,0.42,0.599,0.645,-13.095,-11.128,wrap-xy,-,,
+create:block/chain_signal_box_top,y,model,partial or custom geometry,model,join,1.51625,2.426,0.681,0.099,0.094,9.178,-39.548,layered,-,gutter,create:block/signal_box_top
+coppermine:block/roller_arrow_right_active,y,model,partial or custom geometry,model,join,1.50717,4.165,1.204,2.047,0.903,99.411,-2.531,variant,-,gutter,coppermine:block/roller_arrow_right
+create:block/refined_radiance_block,x,model,no direct blockstate use found,model,join,1.505,2.408,0.671,0.0,0.156,-49.96,-52.336,direct,-,,
+coppermine:block/heavy_water_mill_plate,y,model,partial or custom geometry,model,join,1.49562,2.393,0.943,0.815,0.5,-5.385,-52.739,direct,-,,
+coppermine:block/power/concentrated_solar_generator_top_lit,x,model,partial or custom geometry,model,join,1.49534,2.806,0.221,1.39,0.583,54.327,17.018,direct,-,gutter,
+minecraft:block/iron_door_bottom,y,model,partial or custom geometry,model,join,1.48589,4.044,0.829,2.016,0.661,-6.296,-45.101,direct,-,,
+create:block/rose_quartz_lamp,y,model,equipment or casing,model,join drift,1.48294,3.047,1.848,1.522,0.797,59.732,-31.801,direct,-,,
+create:block/signal_box_top,x,model,equipment or casing,model,join,1.47875,2.366,0.083,1.113,0.031,-46.052,-36.181,direct,-,gutter,
+coppermine:block/quarry_iron,y,model,partial or custom geometry,model,join drift,1.46818,4.856,1.994,2.45,1.426,38.214,-28.259,direct,-,gutter,
+create:block/gantry_shaft_powered,y,model,partial or custom geometry,model,join,1.45813,2.333,0.95,1.146,1.815,15.486,-20.255,direct,-,gutter,
+create:block/brass_gearbox,y,model,partial or custom geometry,model,join,1.45611,2.927,1.145,1.489,0.586,84.777,20.337,direct,-,gutter,
+coppermine:block/power/battery_gauge_2,y,model,partial or custom geometry,model,join,1.45437,2.327,1.025,0.216,0.096,4.311,-28.776,variant,-,,coppermine:block/power/battery_gauge_0
+coppermine:block/power/battery_gauge_3,y,model,partial or custom geometry,model,join,1.45437,2.327,1.036,0.141,0.169,1.394,-31.682,variant,-,,coppermine:block/power/battery_gauge_0
+create:block/signal_box,y,model,partial or custom geometry,model,join,1.45375,2.326,0.775,0.993,0.0,29.865,-10.331,direct,-,gutter,
+create:block/gantry_shaft_powered_flipped,y,model,partial or custom geometry,model,join drift,1.4525,2.324,3.01,1.146,1.815,11.832,-20.802,direct,-,,
+create:block/fluid_tank_connected,y,model,connected atlas,model,join,1.44754,7.891,1.183,4.038,1.607,16.324,-61.472,derived,-,,create:block/fluid_tank
+create:block/sail/canvas_orange,x,model,partial or custom geometry,model,join,1.44375,2.31,1.236,0.828,0.983,-10.395,-13.112,wrap-xy,-,,
+create:block/rose_quartz_lamp_dim,y,model,partial or custom geometry,model,join drift,1.43943,3.012,2.033,1.55,0.854,44.167,-48.425,direct,-,,
+coppermine:block/roller_arrow_right,y,model,partial or custom geometry,model,join,1.4369,4.287,1.181,2.21,0.883,102.049,0.048,direct,-,gutter,
+coppermine:block/heavy_water_mill_lid,y,model,partial or custom geometry,model,join,1.43625,2.298,0.739,0.605,0.626,-8.109,-36.758,direct,-,,
+coppermine:block/advanced_heavy_water_mill_lid,y,model,partial or custom geometry,model,join,1.43187,2.291,0.634,0.931,0.566,5.832,-34.64,direct,-,gutter,
+coppermine:block/thermal_exchanger_shell,y,model,partial or custom geometry,model,join,1.4175,4.143,0.776,2.165,1.348,-40.418,-82.761,direct,-,gutter,
+create:block/sail/canvas_gray,y,model,partial or custom geometry,model,join,1.4175,2.268,0.133,0.442,0.406,-7.896,-8.005,wrap-xy,-,,
+create:block/palettes/stone_types/pillar/asurine_cut_pillar_connected,y,model,connected atlas,model,join,1.40875,2.254,0.439,0.767,0.188,-3.984,-17.107,derived,-,,create:block/palettes/stone_types/pillar/asurine_cut_pillar
+minecraft:block/enchanting_table_top,y,model,partial or custom geometry,model,join,1.40687,2.251,0.867,0.0,0.0,51.211,10.839,direct,-,gutter,
+coppermine:block/compact_reactor,y,model,machine or lamp,model,join,1.405,2.248,0.425,0.834,0.655,42.067,-2.36,direct,-,,
+coppermine:block/column_order_plate,y,model,partial or custom geometry,model,join,1.40306,6.548,1.12,3.457,1.1,101.355,-20.155,direct,-,,
+coppermine:block/roller_arrow_left_active,y,model,partial or custom geometry,model,join,1.39504,4.422,1.278,2.348,0.884,109.234,-0.811,variant,-,gutter,coppermine:block/roller_arrow_left
+create:block/refined_radiance_casing,x,model,equipment or casing,model,join,1.38062,2.209,0.251,0.74,0.111,19.126,9.039,direct,-,gutter,
+create:block/radial_chassis_side_sticky,y,model,equipment or casing,model,join,1.37625,2.202,1.045,0.746,0.257,-8.638,-56.009,direct,-,gutter,
+coppermine:block/roller_arrow_left,y,model,partial or custom geometry,model,join,1.37571,4.422,1.283,2.381,0.894,111.235,1.168,direct,-,gutter,
+coppermine:block/power/concentrated_glowstone_core_generator_shell,x,model,partial or custom geometry,model,join,1.37366,2.548,0.837,1.374,0.838,-4.174,-27.134,direct,-,gutter,
+create:block/symmetry_mirror,x,model,no direct blockstate use found,model,join,1.35187,2.163,0.057,0.993,0.108,-48.692,-55.178,direct,-,gutter,
+coppermine:block/industrial_heavy_water_mill_lid,y,model,partial or custom geometry,model,join,1.35125,2.162,1.103,0.612,0.526,-4.52,-35.391,direct,-,gutter,
+create:block/tunnel/brass_tunnel_top_connected,y,model,connected atlas,model,join,1.34069,3.571,0.147,1.973,0.313,-31.782,-3.788,derived,-,,create:block/tunnel/brass_tunnel_top
+coppermine:block/power/electric_lamp,x,model,machine or lamp,model,join,1.34,2.144,0.386,0.878,0.334,-16.895,-59.669,direct,-,gutter,
+create:block/smart_observer_top,y,model,equipment or casing,model,join,1.34,2.144,1.444,1.133,0.362,-2.54,-104.584,direct,-,gutter,
+create:block/sail/canvas_black,y,model,partial or custom geometry,model,join,1.33437,2.135,1.1,0.268,0.29,-9.838,-10.025,wrap-xy,-,,
+coppermine:block/power/radiant_glowstone_core_generator_shell,y,model,partial or custom geometry,model,join,1.32441,7.867,3.664,4.4,3.378,29.781,-51.761,direct,-,gutter,
+coppermine:block/conduit_hallmark,y,model,no direct blockstate use found,model,join,1.32375,2.118,0.574,0.691,1.168,27.326,-26.492,direct,-,,
+create:block/diodes/pulse_repeater/idle,y,model,partial or custom geometry,model,join,1.31688,2.107,1.333,0.203,0.28,-10.283,-58.896,layered,-,gutter,create:block/diodes/pulse_repeater/item
+create:block/diodes/pulse_timer/idle,y,model,partial or custom geometry,model,join,1.31688,2.107,1.348,0.203,0.385,-5.235,-53.847,layered,-,gutter,create:block/diodes/pulse_timer/item
+minecraft:block/spruce_door_bottom,y,model,partial or custom geometry,model,join,1.31312,6.965,1.3,3.929,1.152,-30.868,-8.354,direct,-,gutter,
+minecraft:block/repeater,y,model,partial or custom geometry,model,join,1.3075,2.092,1.061,0.261,0.102,14.294,-33.683,direct,-,gutter,
+minecraft:block/repeater_on,y,model,partial or custom geometry,model,join,1.3075,2.092,1.108,0.261,0.098,9.668,-38.309,variant,-,gutter,minecraft:block/repeater
+create:block/sail/canvas_lime,x,model,partial or custom geometry,model,join drift,1.30438,2.087,1.91,0.602,0.632,-15.725,-13.867,wrap-xy,-,,
+create:block/diodes/pulse_extender/idle,y,model,partial or custom geometry,model,join,1.30375,2.086,1.247,0.164,0.085,-4.194,-52.807,layered,-,gutter,create:block/diodes/pulse_repeater/idle
+create:block/diodes/pulse_repeater/powered,y,model,partial or custom geometry,model,join,1.30375,2.086,1.232,0.219,0.347,-10.283,-58.896,layered,-,gutter,create:block/diodes/pulse_repeater/idle
+create:block/diodes/pulse_repeater/powering,y,model,partial or custom geometry,model,join,1.30375,2.086,1.346,0.203,0.378,-10.309,-58.922,layered,-,gutter,create:block/diodes/pulse_repeater/idle
+create:block/threshold_switch/level_2,y,model,equipment or casing,model,join,1.295,2.072,0.025,0.413,0.242,16.652,-16.538,variant,-,gutter,create:block/threshold_switch/level_0
+create:block/linear_chassis_side,x,model,equipment or casing,model,join,1.29438,2.071,1.179,0.692,0.159,-13.403,-0.693,direct,-,gutter,
+coppermine:block/power/concentrated_solar_generator_top_lit,y,model,partial or custom geometry,model,join,1.28298,2.65,0.379,1.53,0.419,66.137,16.565,direct,-,gutter,
+create:block/diodes/pulse_timer/powered,y,model,partial or custom geometry,model,join,1.28,2.048,1.289,0.219,0.417,-5.235,-53.847,layered,-,gutter,create:block/diodes/pulse_timer/idle
+create:block/diodes/pulse_timer/powering,y,model,partial or custom geometry,model,join,1.28,2.048,1.361,0.203,0.456,-6.712,-55.325,layered,-,gutter,create:block/diodes/pulse_timer/idle
+create:block/palettes/stone_types/pillar/calcite_cut_pillar,y,model,connected texture can replace face,use,join,1.27438,2.039,0.221,0.507,0.009,-11.237,-21.607,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+minecraft:block/mangrove_door_bottom,y,model,partial or custom geometry,model,join,1.26356,2.441,0.926,1.431,0.199,3.611,-5.713,direct,-,gutter,
+coppermine:block/power/concentrated_solar_generator_top,x,model,partial or custom geometry,model,join,1.26336,3.817,0.21,2.238,0.413,52.817,19.533,direct,-,,
+create:block/diodes/pulse_extender/powered,y,model,partial or custom geometry,model,join,1.25625,2.01,1.224,0.166,0.311,-6.244,-54.856,layered,-,gutter,create:block/diodes/pulse_extender/idle
+create:block/diodes/pulse_repeater/powered_powering,y,model,partial or custom geometry,model,join,1.25625,2.01,1.245,0.219,0.277,-10.309,-58.922,layered,-,gutter,create:block/diodes/pulse_repeater/powered
+create:block/palettes/stone_types/pillar/diorite_cut_pillar,y,model,connected texture can replace face,use,join,1.25188,2.003,0.211,0.395,0.006,-21.135,-40.154,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/diodes/pulse_timer/powered_powering,y,model,partial or custom geometry,model,join,1.24937,1.999,1.302,0.219,0.31,-6.622,-55.235,layered,-,gutter,create:block/diodes/pulse_timer/powered
+create:block/gantry_shaft,x,model,partial or custom geometry,model,join,1.24177,3.968,1.328,2.367,1.187,-12.997,40.785,direct,-,gutter,
+create:block/observer_box,x,model,equipment or casing,model,join,1.24,1.984,1.176,0.0,0.05,-11.019,-26.091,direct,-,gutter,
+create:block/copper_door_bottom,y,model,partial or custom geometry,model,join,1.23818,4.565,1.354,2.731,0.389,13.222,-2.193,direct,-,gutter,
+create:block/sail/canvas_green,x,model,partial or custom geometry,model,join,1.22937,1.967,1.006,0.37,0.398,-9.266,-8.995,wrap-xy,-,,
+coppermine:block/power/dynamo_lid,y,model,partial or custom geometry,model,join,1.22262,2.319,1.758,1.405,0.445,62.933,-15.916,direct,-,gutter,
+coppermine:block/power/electric_lamp_lit,y,model,machine or lamp,model,join,1.22116,4.555,0.635,2.763,0.313,23.48,-52.275,direct,-,gutter,
+coppermine:block/power/electric_lamp_end,y,model,machine or lamp,model,join,1.21845,4.762,2.09,2.895,2.034,50.638,-84.662,direct,-,gutter,
+coppermine:block/compact_reactor_lit,y,model,machine or lamp,model,join,1.21812,1.949,0.371,0.806,0.844,18.6,-27.157,direct,-,,
+minecraft:block/sculk_catalyst_top,y,model,state or substrate transition,use,join,1.20904,2.068,0.836,1.267,0.827,46.686,24.948,direct,-,,
+coppermine:block/power/master_solar_generator_side,y,model,partial or custom geometry,model,join,1.20638,5.578,1.566,3.425,0.849,50.148,-49.585,direct,-,gutter,
+coppermine:block/advanced_compact_water_mill_lid,y,model,partial or custom geometry,model,join,1.2,1.92,0.547,0.951,0.544,56.783,-12.186,direct,-,gutter,
+coppermine:block/cobbleforge,y,model,machine or lamp,model,join drift,1.19991,2.135,2.33,1.318,1.511,21.595,-42.657,direct,-,,
+create:block/palettes/stone_types/pillar/scoria_cut_pillar,y,model,connected texture can replace face,use,join,1.19937,1.919,0.22,0.463,0.15,-6.854,-13.506,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/diodes/pulse_extender/powering,y,model,partial or custom geometry,model,join,1.19625,1.914,1.325,0.172,0.267,-6.827,-55.44,layered,-,gutter,create:block/diodes/pulse_extender/idle
+create:block/diodes/amethyst_diode_base,x,model,partial or custom geometry,model,join,1.19312,1.909,0.066,0.315,0.083,-45.099,-53.852,layered,-,gutter,create:block/diodes/brass_diode_base
+coppermine:block/power/electric_lamp,y,model,machine or lamp,model,join,1.18788,4.062,0.762,2.533,0.486,60.027,-14.004,direct,-,gutter,
+create:block/palettes/stone_types/layered/granite_cut_layered_connected,x,model,connected atlas,model,drift,1.1878,2.676,2.269,3.653,1.415,26.509,-15.16,derived,-,,create:block/palettes/stone_types/layered/granite_cut_layered
+coppermine:block/hydraulic_washing_chamber_top,y,model,partial or custom geometry,model,join,1.185,1.896,0.707,1.113,1.07,-6.026,-44.163,direct,-,,
+minecraft:block/comparator_on,y,model,partial or custom geometry,model,join,1.17875,1.886,0.863,0.195,0.031,-9.401,-56.378,variant,-,gutter,minecraft:block/comparator
+create:block/signal_box_top,y,model,equipment or casing,model,join,1.1775,1.884,0.429,0.17,0.059,-3.495,-40.867,direct,-,gutter,
+coppermine:block/quarry_millstone,x,model,partial or custom geometry,model,join,1.17718,2.147,0.951,1.351,1.292,-9.438,-21.13,direct,-,,
+create:block/train_observer_top,y,model,equipment or casing,model,join,1.16875,1.87,0.458,0.164,0.059,1.522,-35.85,layered,-,gutter,create:block/signal_box_top
+coppermine:block/thermal_exchanger_side,y,model,partial or custom geometry,model,join,1.16687,1.867,0.613,0.67,1.239,-11.775,-55.226,direct,-,gutter,
+coppermine:block/thermal_exchanger_side_active,y,model,partial or custom geometry,model,join,1.16687,1.867,0.615,0.533,1.039,-11.243,-54.694,variant,-,gutter,coppermine:block/thermal_exchanger_side
+create:block/sail/canvas_green,y,model,partial or custom geometry,model,join,1.16687,1.867,0.185,0.369,0.403,-7.879,-8.436,wrap-xy,-,,
+coppermine:block/power/glow_window_lit,y,model,partial or custom geometry,model,join,1.16437,4.241,1.169,2.698,1.388,49.061,-17.438,direct,-,gutter,
+minecraft:block/beacon,x,model,partial or custom geometry,model,join,1.16362,3.302,0.93,2.102,0.177,9.805,-30.136,direct,-,,
+coppermine:block/integrated_kiln_side,y,model,partial or custom geometry,model,join,1.16007,8.056,2.455,5.144,2.233,53.241,-62.395,direct,-,gutter,
+minecraft:block/jungle_door_bottom,y,model,partial or custom geometry,model,join,1.15884,4.759,0.57,3.042,1.431,-41.027,-21.227,direct,-,gutter,
+coppermine:block/industrial_heavy_water_mill_plate,y,model,partial or custom geometry,model,join,1.15699,2.446,1.411,1.566,0.748,26.239,-34.652,direct,-,gutter,
+coppermine:block/power/radiant_solar_generator_side,x,model,partial or custom geometry,model,join,1.15559,2.429,1.874,1.557,2.125,-26.141,-55.589,direct,-,gutter,
+create:block/clutch_off,y,model,equipment or casing,model,join,1.15187,1.843,0.681,0.611,0.316,11.269,-25.876,layered,-,gutter,create:block/clutch_on
+create:block/diodes/pulse_extender/powered_powering,y,model,partial or custom geometry,model,join,1.15125,1.842,1.216,0.172,0.102,-6.827,-55.44,layered,-,gutter,create:block/diodes/pulse_extender/powering
+minecraft:block/sculk_catalyst_top,x,model,state or substrate transition,use,join,1.15125,1.842,0.75,0.35,0.232,44.203,31.649,direct,-,,
+create:block/palettes/stone_types/pillar/limestone_cut_pillar,y,model,connected texture can replace face,use,join,1.14875,1.838,0.214,0.409,0.039,-12.492,-23.538,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/piston_inner,y,model,partial or custom geometry,model,join,1.1425,1.828,0.72,0.103,0.026,21.75,-13.097,direct,-,gutter,
+create:block/bogey/particle,y,model,partial or custom geometry,model,join,1.13937,1.823,0.436,0.0,0.0,55.94,13.309,direct,-,,
+coppermine:block/power/glow_window_lit,x,model,partial or custom geometry,model,join,1.13815,3.262,1.333,2.123,1.729,1.973,-36.627,direct,-,gutter,
+coppermine:block/advanced_compact_water_mill_rim,y,model,partial or custom geometry,model,join,1.13687,1.819,1.474,0.847,0.859,69.84,-68.211,direct,-,,
+coppermine:block/power/solar_generator_side,y,model,partial or custom geometry,model,join,1.13185,5.102,1.31,3.339,0.962,9.676,-42.429,direct,-,gutter,
+coppermine:block/crucible_stone,x,model,partial or custom geometry,model,join,1.13129,2.074,0.624,1.358,1.09,-3.152,-18.706,direct,-,,
+coppermine:block/power/radiant_solar_generator_top,x,model,partial or custom geometry,model,join,1.13072,2.969,0.264,1.945,0.322,41.98,11.504,direct,-,,
+create:block/palettes/stone_types/pillar/granite_cut_pillar,y,model,connected texture can replace face,use,join,1.12937,1.807,0.212,0.447,0.024,-12.921,-24.109,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/palettes/stone_types/pillar/dripstone_cut_pillar,y,model,connected texture can replace face,use,join,1.12562,1.801,0.213,0.521,0.053,-12.277,-23.358,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/palettes/stone_types/pillar/deepslate_cut_pillar,y,model,connected texture can replace face,use,join,1.12312,1.797,0.214,0.23,0.061,-13.961,-25.755,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/palettes/stone_types/pillar/tuff_cut_pillar,y,model,connected texture can replace face,use,join,1.12187,1.795,0.212,0.399,0.048,-15.596,-28.978,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+minecraft:block/lectern_front,x,model,partial or custom geometry,model,join,1.12156,1.985,0.17,1.311,0.661,-9.356,-18.564,direct,-,gutter,
+coppermine:block/quarry_iron,x,model,partial or custom geometry,model,join,1.11958,2.645,0.327,1.75,0.666,-16.58,-39.296,direct,-,gutter,
+coppermine:block/power/simple_lamp_lit,x,model,partial or custom geometry,model,join,1.11412,1.853,0.35,1.232,0.33,-39.664,-65.027,direct,-,gutter,
+coppermine:block/roller_arrow_right,x,model,partial or custom geometry,model,join,1.11374,3.183,0.903,2.117,1.395,58.053,7.492,direct,-,gutter,
+create:block/palettes/stone_types/layered/limestone_cut_layered,x,model,connected texture can replace face,use,drift,1.10755,5.627,3.27,4.663,2.187,24.525,-26.388,recolored,-,,create:block/palettes/stone_types/layered/andesite_cut_layered
+create:block/encased_chain_drive,x,model,partial or custom geometry,model,join,1.105,1.768,0.748,0.844,0.147,-13.704,-16.364,direct,-,gutter,
+minecraft:block/comparator,y,model,partial or custom geometry,model,join,1.105,1.768,0.803,0.233,0.027,13.427,-34.55,layered,-,gutter,minecraft:block/repeater
+coppermine:block/advanced_heavy_water_mill_rim,x,model,partial or custom geometry,model,join,1.10312,1.765,0.622,1.059,1.644,-19.001,-28.849,direct,-,gutter,
+create:block/palettes/stone_types/layered/granite_cut_layered,x,model,connected texture can replace face,use,drift,1.10271,5.638,3.281,5.483,2.204,26.526,-28.505,recolored,-,,create:block/palettes/stone_types/layered/andesite_cut_layered
+create:block/palettes/stone_types/pillar/ochrum_cut_pillar,y,model,connected texture can replace face,use,join,1.1025,1.764,0.214,0.71,0.383,-15.739,-29.945,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+minecraft:block/sculk_sensor_bottom,y,model,partial or custom geometry,model,join,1.09388,1.905,1.163,1.29,0.678,48.018,21.332,layered,-,,minecraft:block/sculk_catalyst_top
+minecraft:block/sculk_shrieker_bottom,y,model,partial or custom geometry,model,join,1.09388,1.905,1.163,1.29,0.678,48.018,21.332,layered,-,,minecraft:block/sculk_sensor_bottom
+minecraft:block/birch_door_bottom,x,model,partial or custom geometry,model,drift,1.09278,5.352,1.967,5.667,0.626,-47.649,-8.948,direct,-,gutter,
+minecraft:block/oak_door_bottom,x,model,partial or custom geometry,model,join,1.09023,3.054,0.967,2.075,1.631,-4.02,-23.932,direct,-,gutter,
+create:block/flap_display_front,y,model,partial or custom geometry,model,join,1.08813,1.741,0.05,0.314,0.421,15.142,-24.864,direct,-,,
+create:block/sail/canvas_black,x,model,partial or custom geometry,model,join,1.08625,1.738,1.354,0.268,0.287,-9.518,-8.355,wrap-xy,-,,
+create:block/seat/top_light_blue,y,model,partial or custom geometry,model,join,1.08563,1.737,0.178,0.212,0.0,-22.487,-18.222,recolored,-,,create:block/seat/top_white
+coppermine:block/power/master_solar_generator_top_lit,y,model,partial or custom geometry,model,join,1.08517,2.656,0.928,1.813,0.417,61.515,12.518,direct,-,gutter,
+create:block/sail/canvas_cyan,x,model,partial or custom geometry,model,join,1.085,1.736,1.344,0.704,0.827,-9.903,-10.551,wrap-xy,-,,
+coppermine:block/index_forward,x,model,partial or custom geometry,model,join,1.08312,1.733,0.314,0.508,0.457,-25.055,-40.392,direct,-,gutter,
+coppermine:block/project_table_side,y,model,partial or custom geometry,model,join,1.07565,11.633,0.79,8.011,0.023,70.191,-1.315,direct,-,,
+coppermine:block/hydraulic_washing_chamber_side_active,y,model,partial or custom geometry,model,join,1.0756,1.802,0.935,1.241,1.607,-0.51,-47.685,variant,-,,coppermine:block/hydraulic_washing_chamber_side
+minecraft:block/chiseled_bookshelf_empty,x,model,partial or custom geometry,model,join,1.07136,2.129,0.067,1.472,0.167,85.969,78.426,direct,-,,
+create:block/chute_hole,y,model,partial or custom geometry,model,join,1.0675,1.708,1.344,0.0,0.0,32.082,14.341,direct,-,gutter,
+coppermine:block/crusher_drive_plate,x,model,partial or custom geometry,model,join,1.0645,2.341,1.723,1.629,1.301,38.301,-10.621,direct,-,,
+coppermine:block/power/glow_window,x,model,partial or custom geometry,model,join,1.06123,3.755,1.849,2.621,1.898,19.057,-13.246,direct,-,gutter,
+coppermine:block/power/solar_generator_top,y,model,partial or custom geometry,model,join,1.0585,4.557,0.532,3.189,0.276,90.406,34.218,direct,-,,
+minecraft:block/sculk_sensor_bottom,x,model,partial or custom geometry,model,join,1.05812,1.693,0.707,0.622,0.571,44.972,32.418,layered,-,,minecraft:block/sculk_catalyst_top
+minecraft:block/sculk_shrieker_bottom,x,model,partial or custom geometry,model,join,1.05812,1.693,0.707,0.622,0.571,44.972,32.418,layered,-,,minecraft:block/sculk_sensor_bottom
+coppermine:block/integrated_kiln_front_lit,y,model,partial or custom geometry,model,join,1.05703,3.997,2.168,2.801,1.675,44.171,-48.972,variant,-,,coppermine:block/integrated_kiln_front
+coppermine:block/hydraulic_washing_chamber_side,y,model,partial or custom geometry,model,join,1.05417,1.87,0.98,1.314,1.866,0.472,-46.701,direct,-,,
+coppermine:block/crusher_drive_plate_active,x,model,partial or custom geometry,model,join,1.05301,2.347,1.716,1.651,1.28,37.807,-11.116,variant,-,gutter,coppermine:block/crusher_drive_plate
+create:block/palettes/stone_types/layered/dripstone_cut_layered_connected,x,model,connected atlas,model,drift,1.04724,2.966,2.115,4.089,1.496,22.916,-15.265,derived,-,,create:block/palettes/stone_types/layered/dripstone_cut_layered
+minecraft:block/dark_oak_door_top,x,model,partial or custom geometry,model,join,1.04717,2.047,0.261,1.448,0.865,-8.318,-5.539,direct,-,gutter,
+create:block/palettes/stone_types/pillar/scorchia_cut_pillar,y,model,connected texture can replace face,use,join,1.04625,1.674,0.218,0.45,0.147,-8.548,-16.624,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+minecraft:block/calibrated_sculk_sensor_top,y,model,partial or custom geometry,model,join,1.046,2.755,0.58,1.951,1.557,14.259,-19.085,direct,-,,
+create:block/palettes/stone_types/layered/limestone_cut_layered_connected,x,model,connected atlas,model,drift,1.04206,2.432,2.075,3.383,1.475,25.156,-14.918,derived,-,,create:block/palettes/stone_types/layered/limestone_cut_layered
+create:block/flap_display_front,x,model,partial or custom geometry,model,join,1.04187,1.667,0.819,1.041,0.0,-18.149,-16.247,direct,-,,
+minecraft:block/oak_door_bottom,y,model,partial or custom geometry,model,join,1.04062,2.613,0.898,1.86,0.824,-13.179,-35.183,direct,-,gutter,
+coppermine:block/quarry_roll,y,model,partial or custom geometry,model,join,1.04046,1.944,0.876,1.384,0.072,-29.238,2.558,direct,-,,
+coppermine:block/industrial_compact_water_mill_rim,y,model,partial or custom geometry,model,join,1.03856,2.584,1.301,1.843,0.773,49.031,-60.814,direct,-,,
+create:block/seat/top_blue,y,model,partial or custom geometry,model,join,1.0325,1.652,0.226,0.179,0.0,-23.506,-19.38,recolored,-,,create:block/seat/top_white
+create:block/gearbox_top,y,model,partial or custom geometry,model,join,1.03225,2.33,1.275,1.672,0.774,2.097,-54.509,direct,-,gutter,
+create:block/gantry_shaft_powered,x,model,partial or custom geometry,model,join,1.03204,3.263,1.489,2.342,1.186,-14.486,48.224,direct,-,gutter,
+coppermine:block/integrated_kiln_top,y,model,partial or custom geometry,model,join,1.0313,4.387,1.631,3.151,1.593,63.698,-9.22,direct,-,gutter,
+create:block/clutch_on,y,model,equipment or casing,model,join,1.03062,1.649,0.522,0.522,0.239,11.269,-25.876,variant,-,gutter,create:block/clutch_off
+minecraft:block/bamboo_fence_gate_particle,y,model,particle slot,model,join,1.02812,1.645,0.085,1.128,0.461,-47.24,-54.079,layered,earlier,quilt,minecraft:block/bamboo_fence_particle
+minecraft:block/bamboo_fence_particle,y,model,particle slot,model,join,1.02812,1.645,0.085,1.128,0.461,-47.24,-54.079,wrap-xy,-,,
+coppermine:block/project_table_wood,x,model,partial or custom geometry,model,join,1.02612,2.33,0.055,1.682,0.413,-16.075,-18.818,direct,-,,
+coppermine:block/column_outlet_plate,y,model,partial or custom geometry,model,join drift,1.02111,3.731,1.838,2.752,0.876,94.466,-2.48,direct,-,gutter,
+create:block/chute_hole,x,model,partial or custom geometry,model,join,1.01875,1.63,0.214,0.0,0.0,15.57,23.544,direct,-,gutter,
+create:block/palettes/stone_types/pillar/asurine_cut_pillar,y,model,connected texture can replace face,use,join,1.01375,1.622,0.223,0.0,0.085,-16.466,-31.33,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/palettes/stone_types/pillar/crimsite_cut_pillar,y,model,connected texture can replace face,use,join,1.01125,1.618,0.237,0.755,0.202,-11.87,-22.519,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+create:block/rose_quartz_lamp_powered,x,model,equipment or casing,model,join,1.01125,1.618,0.787,1.179,0.772,13.555,-33.063,direct,-,gutter,
+create:block/seat/top_black,y,model,partial or custom geometry,model,join,1.01062,1.617,0.177,0.166,0.0,-11.42,-9.494,recolored,-,,create:block/seat/top_white
+coppermine:block/conduit_shaft,x,model,no direct blockstate use found,model,join,1.01,1.616,0.274,0.372,0.057,-37.164,-29.967,direct,-,,
+create:block/palettes/stone_types/pillar/veridium_cut_pillar,y,model,connected texture can replace face,use,join,1.00875,1.614,0.239,0.97,0.105,-13.622,-24.813,recolored,-,,create:block/palettes/stone_types/pillar/andesite_cut_pillar
+coppermine:block/index_inverse,x,model,partial or custom geometry,model,join,1.00687,1.611,0.31,0.575,0.289,-60.707,-75.93,direct,-,gutter,
+create:block/secondary_linear_chassis_side,x,model,equipment or casing,model,join,1.005,1.608,0.607,0.629,0.271,-6.91,-23.353,direct,-,gutter,
+minecraft:block/gray_shulker_box,y,unresolved,no static faces found,model,join drift,8.4872,18.699,3.065,1.632,0.644,-3.946,-49.564,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/light_gray_shulker_box,y,unresolved,no static faces found,model,join drift,8.03677,18.184,3.001,1.676,0.677,-7.646,-106.224,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/brown_shulker_box,y,unresolved,no static faces found,model,join drift,7.97896,17.213,2.91,1.598,0.621,-4.028,-45.04,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/pink_shulker_box,y,unresolved,no static faces found,model,join drift,7.84213,16.939,2.764,1.6,0.616,-14.483,-103.681,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/magenta_shulker_box,y,unresolved,no static faces found,model,join drift,6.81843,14.691,2.817,1.596,0.607,-4.91,-65.252,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/black_shulker_box,y,unresolved,no static faces found,model,join drift,6.11932,13.606,2.984,1.647,0.59,-0.081,-26.923,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/shulker_box,y,unresolved,no static faces found,model,join,4.69779,9.976,1.591,1.573,0.623,13.013,-46.698,direct,-,,
+minecraft:block/orange_shulker_box,y,unresolved,no static faces found,model,join drift,4.69468,10.844,2.831,1.711,0.778,-11.476,-74.477,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/red_shulker_box,y,unresolved,no static faces found,model,join drift,4.45574,9.859,3.072,1.639,0.602,-2.944,-46.27,recolored,-,,minecraft:block/white_shulker_box
+create:block/cardboard_block_top,y,unresolved,possible flap or binding,use,join,4.40813,7.053,1.638,0.241,0.551,9.097,-33.111,direct,-,gutter,
+create:block/bound_cardboard_block_top,y,unresolved,possible flap or binding,use,join,4.34302,7.622,1.172,1.3,0.238,10.48,-39.874,layered,-,,create:block/cardboard_block_top
+minecraft:block/purple_shulker_box,y,unresolved,no static faces found,model,join drift,4.23912,9.105,3.449,1.591,0.584,-3.032,-55.144,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/lime_shulker_box,y,unresolved,no static faces found,model,join drift,3.34777,7.534,3.486,1.667,0.758,-5.893,-103.011,recolored,-,,minecraft:block/white_shulker_box
+coppermine:block/conduit_copper,y,unresolved,no static faces found,model,join,3.24062,5.185,0.908,0.798,0.196,-12.259,-54.646,direct,-,,
+minecraft:block/green_shulker_box,y,unresolved,no static faces found,model,join drift,3.07508,6.418,3.474,1.546,0.553,-4.199,-47.533,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/debug,y,unresolved,no static faces found,model,join drift,3.01828,5.729,7.437,1.406,3.851,4.432,-65.025,direct,-,gutter,
+minecraft:block/pumpkin_side,y,unresolved,single fruit outline shared with carved faces,use,join drift,2.8763,7.634,2.562,1.966,1.362,-22.908,-72.736,direct,-,,
+minecraft:block/cyan_shulker_box,y,unresolved,no static faces found,model,join drift,2.63933,5.929,3.04,1.664,0.732,4.507,-69.654,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/yellow_shulker_box,y,unresolved,no static faces found,model,join drift,2.6197,5.991,2.679,1.694,0.683,-10.842,-56.103,recolored,-,,minecraft:block/white_shulker_box
+create:block/cardboard_block_top,x,unresolved,possible flap or binding,use,join,2.59,4.144,0.807,0.0,0.0,-2.107,-12.783,direct,-,gutter,
+minecraft:block/pink_shulker_box,x,unresolved,no static faces found,model,join,2.4842,5.111,0.631,1.524,0.588,-49.666,-72.324,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/debug,x,unresolved,no static faces found,model,join,2.45275,4.192,6.646,1.266,5.162,-56.247,56.667,direct,-,gutter,
+minecraft:block/brown_shulker_box,x,unresolved,no static faces found,model,join,2.34017,4.881,0.659,1.545,0.597,-20.979,-31.638,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/gray_shulker_box,x,unresolved,no static faces found,model,join,2.2148,4.775,0.673,1.597,0.618,-23.165,-33.769,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/white_shulker_box,y,unresolved,no static faces found,model,join,2.16219,4.898,1.789,1.678,0.713,-8.288,-30.113,direct,-,gutter,
+minecraft:block/light_gray_shulker_box,x,unresolved,no static faces found,model,join,2.15556,4.592,0.684,1.578,0.636,-50.859,-73.638,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/magenta_shulker_box,x,unresolved,no static faces found,model,join,2.14621,4.546,0.666,1.569,0.576,-32.306,-48.537,recolored,-,,minecraft:block/white_shulker_box
+create:block/palettes/stone_types/alternatives/deepslate_cut_bond,y,unresolved,no static faces found,model,join drift,1.94054,5.47,2.168,2.088,1.255,25.115,-24.435,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+minecraft:block/black_shulker_box,x,unresolved,no static faces found,model,join,1.93582,4.265,0.723,1.632,0.569,-13.891,-21.851,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/pumpkin_top,y,unresolved,single fruit outline shared with carved faces,use,join,1.92562,3.081,1.305,0.49,0.301,-6.404,-47.265,direct,-,,
+create:block/palettes/stone_types/alternatives/andesite_cut_bond,x,unresolved,no static faces found,model,join,1.89487,6.211,2.006,2.428,1.828,18.651,-27.779,direct,-,,
+create:block/palettes/stone_types/alternatives/crimsite_cut_bond,x,unresolved,no static faces found,model,join,1.88624,5.951,2.004,2.337,1.546,19.625,-26.269,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/tuff_cut_bond,x,unresolved,no static faces found,model,join,1.87641,6.419,2.036,2.534,1.598,20.175,-28.949,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+minecraft:block/blue_shulker_box,y,unresolved,no static faces found,model,join drift,1.82728,4.09,2.743,1.658,0.638,-1.831,-42.417,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/light_blue_shulker_box,y,unresolved,no static faces found,model,join drift,1.81361,4.079,2.94,1.666,0.607,7.147,-79.349,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/purple_shulker_box,x,unresolved,no static faces found,model,join,1.76915,3.69,0.965,1.545,0.556,-25.838,-40.861,recolored,-,,minecraft:block/white_shulker_box
+create:block/palettes/stone_types/alternatives/deepslate_cut_bond,x,unresolved,no static faces found,model,join,1.76142,6.525,2.052,2.744,1.569,19.201,-26.664,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/asurine_cut_bond,y,unresolved,no static faces found,model,join,1.75244,5.394,2.229,2.28,1.841,37.737,-34.325,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/terrain_zapper_mesh,x,unresolved,no static faces found,model,join,1.64437,2.631,0.464,0.617,0.014,-30.155,-24.948,direct,-,gutter,
+coppermine:block/conduit_copper_span,y,unresolved,no static faces found,model,join drift,1.64312,2.629,2.342,1.118,0.453,3.822,-8.093,direct,-,,
+create:block/palettes/stone_types/alternatives/diorite_cut_bond,x,unresolved,no static faces found,model,join,1.63075,6.97,2.018,3.166,1.508,24.962,-43.141,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/dripstone_cut_bond,x,unresolved,no static faces found,model,join drift,1.62858,6.233,2.012,2.835,1.362,14.906,-22.717,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+minecraft:block/orange_shulker_box,x,unresolved,no static faces found,model,join,1.57526,3.326,0.668,1.564,0.738,-35.845,-52.438,recolored,-,,minecraft:block/white_shulker_box
+create:block/palettes/stone_types/alternatives/scorchia_cut_bond,x,unresolved,no static faces found,model,join drift,1.54612,6.243,2.061,2.991,1.456,16.546,-20.344,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/granite_cut_bond,x,unresolved,no static faces found,model,join drift,1.54317,6.404,2.0,3.074,1.101,18.511,-27.177,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/ochrum_cut_bond,x,unresolved,no static faces found,model,join,1.53971,5.87,2.002,2.824,1.771,20.885,-32.567,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/scoria_cut_bond,x,unresolved,no static faces found,model,join drift,1.52217,6.323,2.016,3.077,1.384,11.899,-17.288,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/limestone_cut_bond,x,unresolved,no static faces found,model,join,1.49063,6.514,2.006,3.237,1.51,17.065,-25.948,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/scorchia_cut_bond,y,unresolved,no static faces found,model,join,1.43525,5.402,2.237,2.788,1.733,21.361,-19.653,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/andesite_cut_bond,y,unresolved,no static faces found,model,join,1.42587,5.205,2.098,2.704,1.744,24.47,-25.529,direct,-,,
+minecraft:block/red_shulker_box,x,unresolved,no static faces found,model,join,1.42368,3.079,0.675,1.602,0.578,-25.83,-36.495,recolored,-,,minecraft:block/white_shulker_box
+create:block/palettes/stone_types/alternatives/veridium_cut_bond,x,unresolved,no static faces found,model,join,1.41193,5.522,1.998,2.897,1.5,22.022,-24.816,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/scoria_cut_bond,y,unresolved,no static faces found,model,join,1.36103,5.141,2.104,2.798,1.709,15.451,-16.059,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/tuff_cut_bond,y,unresolved,no static faces found,model,join,1.35891,5.377,2.136,2.931,1.891,26.248,-26.759,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/mechanical_saw_top_vertical,y,unresolved,no static faces found,model,join,1.34312,2.149,0.32,0.138,0.0,7.582,-35.312,direct,-,gutter,
+create:block/diodes/pulse_repeater/item,y,unresolved,no static faces found,model,join,1.33437,2.135,1.007,0.215,0.14,6.327,-42.285,layered,-,gutter,create:block/diodes/pulse_timer/item
+create:block/diodes/pulse_extender/item,y,unresolved,no static faces found,model,join,1.32937,2.127,1.108,0.19,0.066,14.003,-34.61,layered,-,gutter,create:block/diodes/pulse_repeater/item
+create:block/diodes/pulse_timer/item,y,unresolved,no static faces found,model,join,1.32312,2.117,1.268,0.208,0.178,9.281,-39.332,direct,-,gutter,
+create:block/machine_base_top,y,unresolved,no static faces found,model,join,1.30625,2.09,1.397,0.31,0.015,52.842,11.226,direct,-,gutter,
+create:block/palettes/stone_types/alternatives/granite_cut_basketweave,y,unresolved,no static faces found,model,drift,1.305,2.323,2.349,2.32,1.224,30.311,-40.481,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/crimsite_cut_indented,x,unresolved,no static faces found,model,join,1.29308,3.322,0.516,1.903,1.99,7.03,-17.198,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_indented
+create:block/palettes/stone_types/alternatives/deepslate_cut_basketweave,y,unresolved,no static faces found,model,drift,1.29056,2.395,2.323,2.487,1.13,31.754,-39.38,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/granite_cut_bond,y,unresolved,no static faces found,model,join drift,1.27233,5.323,2.115,3.099,1.14,24.029,-25.243,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/dripstone_cut_bond,y,unresolved,no static faces found,model,join,1.23226,5.172,2.077,3.109,1.87,19.643,-20.914,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+minecraft:block/lime_shulker_box,x,unresolved,no static faces found,model,join,1.22269,2.608,0.859,1.58,0.712,-47.228,-74.764,recolored,-,,minecraft:block/white_shulker_box
+minecraft:block/white_shulker_box,x,unresolved,no static faces found,model,join,1.21784,2.573,0.376,1.565,0.664,-48.516,-41.473,direct,-,gutter,
+create:block/palettes/stone_types/alternatives/veridium_cut_basketweave,y,unresolved,no static faces found,model,join,1.21305,4.135,2.224,2.525,1.702,34.927,-37.132,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/limestone_cut_basketweave,x,unresolved,no static faces found,model,join,1.20687,1.931,1.438,0.967,0.966,11.19,-24.216,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/granite_cut_basketweave,x,unresolved,no static faces found,model,join,1.20188,1.923,1.443,1.008,0.826,11.431,-24.495,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/crimsite_cut_bond,y,unresolved,no static faces found,model,join drift,1.20167,5.162,2.198,3.182,1.6,25.812,-24.58,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/limestone_cut_bond,y,unresolved,no static faces found,model,join,1.19527,5.191,2.095,3.217,1.696,21.863,-23.953,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/bound_cardboard_block_front,y,unresolved,possible flap or binding,use,join,1.19312,1.909,1.047,1.006,0.077,-14.497,-49.562,layered,-,gutter,create:block/cardboard_block_front
+create:block/palettes/stone_types/alternatives/diorite_cut_basketweave,x,unresolved,no static faces found,model,join,1.1925,1.908,1.523,1.06,1.014,16.743,-38.57,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/cardboard_block_side,x,unresolved,possible flap or binding,use,join,1.1887,3.386,0.272,2.11,1.631,-12.862,-23.005,direct,-,gutter,
+create:block/palettes/stone_types/alternatives/crimsite_cut_basketweave,y,unresolved,no static faces found,model,drift,1.18151,2.236,2.249,2.534,1.41,32.67,-40.39,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/calcite_cut_basketweave,x,unresolved,no static faces found,model,join,1.17562,1.881,1.367,1.021,0.985,8.751,-25.831,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/crushing_wheel_insert,y,unresolved,no static faces found,model,join,1.1725,1.876,1.6,1.149,0.141,11.837,-26.853,direct,-,gutter,
+create:block/conveyor_port,x,unresolved,no static faces found,model,join,1.15985,6.758,1.321,4.316,0.467,8.415,-25.101,direct,-,,
+minecraft:block/reinforced_deepslate_side,y,unresolved,design pending,use,join,1.1575,1.852,0.595,0.968,0.309,3.839,-23.45,direct,-,,
+create:block/palettes/stone_types/alternatives/calcite_cut_basketweave,y,unresolved,no static faces found,model,drift,1.14771,2.075,2.493,2.746,1.609,18.318,-45.724,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/diorite_cut_bond,y,unresolved,no static faces found,model,join drift,1.1442,4.99,2.144,3.328,1.388,25.997,-39.809,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/ochrum_cut_basketweave,x,unresolved,no static faces found,model,join,1.14125,1.826,1.466,1.015,1.094,13.439,-29.434,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/diorite_cut_basketweave,y,unresolved,no static faces found,model,drift,1.13149,2.018,2.36,2.451,1.545,32.799,-64.541,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/dripstone_cut_basketweave,y,unresolved,no static faces found,model,drift,1.13103,2.227,2.356,2.479,1.543,25.175,-34.486,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+minecraft:block/green_shulker_box,x,unresolved,no static faces found,model,join,1.12272,2.272,1.115,1.499,0.533,-21.404,-33.026,recolored,-,,minecraft:block/white_shulker_box
+create:block/palettes/rose_quartz_top,y,unresolved,possible end grain,use,join,1.115,1.784,1.037,0.781,0.847,1.134,-13.754,direct,-,,
+create:block/palettes/stone_types/alternatives/andesite_cut_basketweave,y,unresolved,no static faces found,model,drift,1.11267,2.106,2.136,2.526,1.422,31.122,-30.25,direct,-,gutter,
+create:block/palettes/stone_types/alternatives/tuff_cut_basketweave,y,unresolved,no static faces found,model,drift,1.11159,2.414,2.323,2.756,1.548,35.344,-45.795,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/crushing_wheel_insert,x,unresolved,no static faces found,model,join,1.095,1.752,0.219,0.807,0.03,-46.24,-8.375,direct,-,gutter,
+create:block/palettes/stone_types/alternatives/asurine_cut_basketweave,y,unresolved,no static faces found,model,drift,1.0911,2.363,2.317,2.539,1.573,44.749,-51.946,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/palettes/stone_types/alternatives/asurine_cut_bond,x,unresolved,no static faces found,model,join,1.08411,6.223,2.048,4.252,2.16,28.996,-36.47,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/limestone_cut_basketweave,y,unresolved,no static faces found,model,drift,1.0784,2.255,2.357,3.013,1.619,28.537,-40.238,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_basketweave
+create:block/diodes/powered_toggle_latch/powering,y,unresolved,no static faces found,model,join,1.07688,1.723,1.324,0.216,0.411,21.299,-42.129,layered,-,gutter,create:block/diodes/powered_latch/powering
+minecraft:block/reinforced_deepslate_bottom,y,unresolved,design pending,use,join,1.06563,1.705,0.29,0.0,0.047,28.101,11.851,direct,-,,
+create:block/palettes/stone_types/alternatives/calcite_cut_bond,x,unresolved,no static faces found,model,join drift,1.05677,6.427,2.124,4.505,1.516,12.795,-30.445,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/veridium_cut_herring,x,unresolved,no static faces found,model,drift,1.05167,0.875,1.893,2.126,0.961,4.227,-5.425,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_herring
+create:block/bound_cardboard_block_side,y,unresolved,possible flap or binding,use,join,1.03062,1.649,1.593,1.015,0.107,41.999,-49.84,direct,-,,
+create:block/palettes/stone_types/alternatives/andesite_cut_indented,x,unresolved,no static faces found,model,join,1.02917,3.611,0.534,2.599,2.36,7.482,-20.263,direct,-,,
+create:block/palettes/stone_types/alternatives/ochrum_cut_bond,y,unresolved,no static faces found,model,join,1.02235,4.97,2.11,3.601,2.395,27.247,-30.404,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/scorchia_cut_herring,x,unresolved,no static faces found,model,drift,1.02167,0.79,1.839,1.764,0.701,3.795,-3.757,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_herring
+create:block/palettes/stone_types/alternatives/crimsite_cut_herring,x,unresolved,no static faces found,model,drift,1.01944,0.812,1.835,1.79,0.925,4.95,-5.857,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_herring
+create:block/palettes/stone_types/alternatives/asurine_cut_herring,x,unresolved,no static faces found,model,drift,1.01722,0.794,1.831,2.288,1.327,6.777,-6.464,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_herring
+create:block/palettes/stone_types/alternatives/calcite_cut_bond,y,unresolved,no static faces found,model,drift,1.0096,4.388,2.024,3.732,1.485,12.907,-27.461,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_bond
+create:block/palettes/stone_types/alternatives/diorite_cut_herring,x,unresolved,no static faces found,model,drift,1.00889,0.855,1.816,0.996,0.898,11.51,-3.624,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_herring
+create:block/palettes/stone_types/alternatives/tuff_cut_herring,x,unresolved,no static faces found,model,drift,1.00889,0.79,1.816,2.004,0.941,5.676,-5.168,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_herring
+create:block/palettes/stone_types/alternatives/deepslate_cut_herring,x,unresolved,no static faces found,model,drift,1.00222,0.782,1.804,1.924,0.884,4.959,-4.491,recolored,-,,create:block/palettes/stone_types/alternatives/andesite_cut_herring

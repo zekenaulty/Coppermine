@@ -44,14 +44,17 @@ public final class MetalworkGameTests {
     public static void paidCoresRemainAvailableBeyondStatCaps(GameTestHelper h){
         var armor=armor();var id=EquipmentProgress.identity(armor);
         var data=EquipmentProgress.data(armor);data.putInt("Units",32);EquipmentProgress.write(armor,data);
-        EquipmentProgress.refreshDurability(armor);
+        // A preserved custom capacity above every bronze gain isolates a genuine core-only payment.
+        armor.set(net.minecraft.core.component.DataComponents.MAX_DAMAGE,2000);
         var plan=bulk(armor,item("bronze_block"),64);
         var paid=plan.result();
         h.assertTrue(plan.materialUse()==1&&plan.change()==1&&Metalwork.change(new ItemStack(item("bronze_block")),plan.change()).getFirst().is(item("bronze_ingot"))
             &&EquipmentProgress.units(paid)==32&&paid.getMaxDamage()==armor.getMaxDamage()
-            &&EquipmentProgress.coreTier(paid)==0&&Metalwork.paid(paid,item("bronze_ingot"))==4,"32/32 core overpayment");
+            &&EquipmentProgress.coreTier(paid)==0&&Metalwork.paid(paid,item("bronze_ingot"))==4,"core-only overpayment");
         h.assertTrue(bulk(paid,item("bronze_ingot"),64).result().isEmpty(),"recharged a prepaid core");
-        h.assertTrue(bulk(paid,Items.IRON_BLOCK,64).result().isEmpty(),"charged for another armor core at a fully paid tier");
+        h.assertTrue(!Metalwork.candidate(paid,Items.IRON_INGOT)
+            &&EquipmentProgress.armorBonus(bulk(paid,Items.IRON_INGOT,1).result())>EquipmentProgress.armorBonus(paid),
+            "same-tier iron should buy an armor gain without another core path");
         EquipmentProgress.experience(paid,"Travel",64);
         h.assertTrue(EquipmentProgress.coreTier(paid)==1&&EquipmentProgress.identity(paid).equals(id),"paid armor core or identity lost");
         var pistol=bulk(new ItemStack(FlintlockContent.PISTOL.get()),Items.COPPER_BLOCK,64).result();

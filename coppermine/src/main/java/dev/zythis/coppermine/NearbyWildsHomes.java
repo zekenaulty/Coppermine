@@ -1020,14 +1020,16 @@ public final class NearbyWildsHomes {
                 }
                 if (cloneOrigin != null && move) {
                     // Same tick as the checks above: the destination is still exactly the terrain that was verified.
-                    var failure = HomeRelocation.move(level, owner, cloneOrigin, cloneMin, cloneMax, home, bell);
+                    var arrival = HomeRelocation.arrivalAfterSwap(player, level, HomeRelocation.box(cloneMin, cloneMax),
+                        () -> HubContent.goHome(player, HubContent.Home.WILDS, false));
+                    var failure = HomeRelocation.move(level, owner, cloneOrigin, cloneMin, cloneMax, home, bell, player);
                     if (failure.isPresent()) {
                         tell("Wilds base move stopped. " + failure.get());
                         return "Move failed";
                     }
                     tell("Your base moved to " + home.toShortString() + ", beside the native village at " + bell.toShortString()
                         + ". /coppermine rtp home revert moves it back.");
-                    HubContent.goHome(player, HubContent.Home.WILDS, false);
+                    arrival.run();
                     return "Moved";
                 }
                 if (cloneOrigin != null) {

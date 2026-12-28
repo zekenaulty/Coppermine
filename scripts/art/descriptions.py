@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from functools import cache
 from pathlib import Path
 
 ART = Path(__file__).resolve().parents[2] / "art-and-assets/copper-canvas"
@@ -32,6 +33,27 @@ def sha(data):
 
 def words(name):
     return name.split("/")[-1].replace("_", " ")
+
+
+@cache
+def legacy_order():
+    """The last checkpoint whose direction hashes discarded key order. Never refresh this from live edits."""
+    path = Path(__file__).with_name("legacy_direction_order.json")
+    order = json.loads(path.read_text(encoding="utf-8"))
+    if sha(order) != "bb446ea6cd1999f80db173ca95b97886579570f555fd7dff37182edacc84538a":
+        raise ValueError(f"Restore the original direction order table at {path}")
+    return order
+
+
+def fingerprint_value(record, field):
+    """Use ordered pairs for direction, except for the one order already represented by a legacy hash."""
+    value = record.get(field)
+    if field == "art_direction" and isinstance(value, dict):
+        # Prompt sentences follow insertion order, but sha() sorts mapping keys. Keep the original
+        # encoding for exactly one permutation per existing asset. New assets always use pairs.
+        if list(value) != legacy_order().get(record.get("asset")):
+            return list(value.items())
+    return value
 
 
 class Art:
@@ -137,8 +159,8 @@ class Art:
             # A face marked "alone" paints from its own words: the object's subject and its whole-object "keep
             # exactly" list would make it paint the whole object or its other faces, such as a table's drawers on a
             # plain copper sheet or sawn ends on a log's side. Record-level avoids still apply.
-            found.append(("object", source, sha({k: record.get(k) for k in ("identity", "art_direction", "materials",
-                                                                               "family")}), subject))
+            fields = ("identity", "art_direction", "materials", "family")
+            found.append(("object", source, sha({k: fingerprint_value(record, k) for k in fields}), subject))
         faces = [texture] + [t for t, f in record["faces"].items() if f.get("linked") == texture]
         for name in faces:
             face = record["faces"][name]
