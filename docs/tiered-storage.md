@@ -1,6 +1,6 @@
 # Tiered chests and barrels
 
-Coppermine's own chests and barrels grow in place, from a vanilla chest or barrel up to Netherite (#392). Both families gain slots and keep normal stack limits. Use chests for mixed gear and barrels for bulk stock. A barrel still opens with a block on top of it.
+Coppermine's own chests and barrels grow in place, from a vanilla chest or barrel up to Netherite (#392). Each tier adds slots. From Copper onwards you can also fit [Storage Matrices](tiered-storage-matrices.md) to hold more of the same item in each slot. A barrel still opens with a block on top of it.
 
 | Tier | Slots | Rows | Material per step |
 |---|---:|---:|---|
@@ -26,7 +26,7 @@ Each kit works for one step only. A Copper kit fits a plain vanilla chest or bar
 
 A successful upgrade uses one kit and keeps:
 
-- the contents in their slots, including names, enchantments, damage and other item data;
+- the contents in their slots, including names, enchantments, damage and other item data, plus each installed Storage Matrix;
 - the container's custom name and lock, and any other block data it carried;
 - its facing, and whether a chest is waterlogged;
 - its place in hopper, Create, conduit and golem lines.
@@ -54,11 +54,19 @@ Shift-click from your inventory fills the whole container, not just the rows on 
 
 The marks follow the contents as hoppers and other players change them. **Ctrl+F** jumps to the box; clicking anywhere else gives the keys back to the inventory.
 
+## More stacks per slot
+
+Close the container. Crouch and use a Storage Matrix on it. The first one gives each slot room for five normal stacks. The message tells you what fits next. Hover an item to see the exact slot count, capacity and total for its variant across every row.
+
+Click to take a normal stack or right-click for half of the available stack, rounded up. With an item on your cursor, click a matching slot to add it or right-click to add one. Shift-click moves up to one stack and fills matching slots before starting a new one. For safety, drag, hotbar swaps and generic sorting tools cannot edit fitted slots. Use the screen's **Sort** control.
+
+**Eject** returns the highest installed grade, one matrix at a time. Clear your cursor, leave space in your inventory and wait for other viewers to close the container. If reducing the depth would overfill a slot, the tooltip identifies the first one to empty down to the new limit. Empty every slot before removing the last fitting.
+
 ## Breaking and automation
 
-Breaking a chest or barrel drops its contents like a vanilla container. A named container keeps its name as an item. Netherite containers resist explosions and survive lava as items.
+Empty fitted storage and remove every matrix before breaking it or moving it with Create. A kit can still upgrade it in place while full. Breaking an ordinary chest or barrel drops the contents. A named container keeps its name as an item. Netherite containers resist explosions and survive lava as items.
 
-Every side exposes all the slots to hoppers, Create funnels and chutes, Coppermine conduits and linked golems. Comparators read how full a container is, as they do for vanilla ones.
+Hoppers, Create funnels and chutes and Coppermine conduits can reach all slots from every side. Comparators measure how much of the installed capacity is full. Fitted storage uses the item handler for automation. Put a hopper between a vanilla crafter and a fitted container to collect the output.
 
 ## Appearance
 
@@ -86,4 +94,4 @@ A Copper, Iron or Gold chest, barrel or kit made from eight of one other metal o
 - **Recipes:** in `data/coppermine/recipe/<tier>_{chest,barrel,storage_upgrade}.json`. The accepted metals are listed in `data/coppermine/tags/item/storage_metals/`.
 - **Tests:** `TieredStorageGameTests` covers recipe matches and collisions, upgrades, refusals, capacity, automation through an upgrade, the screen, Find, finishes, saving and breaking.
 
-The in-game checks the issue lists are still to come.
+The [matrix transfer notes](tiered-storage-matrices.md) describe the save format, transfer boundaries and checks for fitted containers.

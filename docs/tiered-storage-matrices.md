@@ -1,8 +1,11 @@
 # Storage Matrix pilot for chests and barrels
 
 [Zeke approved the native slots and existing matrix costs](https://github.com/zekenaulty/Coppermine/issues/480#issuecomment-8140198567).
-The first part of the pilot is the inventory model and its tests. [Placed storage](tiered-storage.md)
-still uses ordinary stacks. It has no fitting interaction yet.
+See [fitting, using and removing matrices](tiered-storage.md#more-stacks-per-slot) for the controls.
+The first fitting converts a closed Copper or better chest or barrel in place. Each grade must
+fill before the next one opens. Grades one through four each accept four matrices, the others
+accept two. The same grade items, recipes and bonuses apply as at the Project Table. The first
+four basic matrices bring a slot to 17 stacks. One Andesite matrix then takes it to 41.
 
 ## A delivery of two
 
@@ -25,8 +28,9 @@ actual remainder. A second attempt with the same offer moves nothing.
 
 An explicitly addressed insert can fill only its chosen slot. An empty address declines while
 another slot has matching room. Two independent simulations cannot see each other's hypothetical
-writes. The [exact Create case](https://github.com/zekenaulty/Coppermine/issues/480#issuecomment-8138223114)
-therefore needs a whole-inventory transfer and a live check before enabling fittings.
+writes. For the [exact Create case](https://github.com/zekenaulty/Coppermine/issues/480#issuecomment-8138223114),
+the funnel previews the whole offer and decides whether to proceed. The actual insertion plans
+again against current stock and returns any remainder. A simulation never reserves space.
 
 ## What must survive a save
 
@@ -41,6 +45,21 @@ therefore needs a whole-inventory transfer and a live check before enabling fitt
   Never load a partial inventory or replace a failed read with an empty container. Only an
   in-place upgrade can carry the counted cells and paid fittings into the next tier.
 
-Before connecting the model, verify player menus, automation, filters, the ordinary inventory
-path and save recovery on both families. Ordinary movement of fitted storage requires emptying
-the container and removing its matrices. Loaded portability and extra pages remain outside this pilot.
+The server saves either the old ordinary inventory or one versioned `TieredMatrix` record.
+An unreadable record or conflicting inventory locks the block and retains the input for recovery.
+Leave it in place and preserve the save for an operator. Do not remove tags or replace the block.
+The break and movement checks cover normal play. Administrative replacement and third-party
+tools that bypass block callbacks can still destroy data. Loaded portability and extra pages remain
+outside this pilot.
+
+## What automation sees
+
+Each side exposes the same physical slots through NeoForge. A reader gets at most one normal
+stack per occupied slot. Coppermine's stock counters use the matched cell's full quantity.
+The vanilla `Container` exposes no slots while fitted, so fallback code cannot count a change
+to a display copy as a delivery. Reacquire the capability after installing the first matrix,
+removing the last one, reloading the block or using an upgrade kit.
+
+The `tiered_matrix` GameTests cover the detached model. `tiered_matrix_use` checks loaded
+blocks, upgrades, menu actions, refunds, failed reads and movement. `tiered_matrix_io` exercises
+the real item handlers, hoppers, Create inventories, filters and precision limits.
