@@ -1,0 +1,7 @@
+run,provision_s,settle_and_hit_s,stop_and_inspect_s,total_s,server_KiB
+t0,127,3,7,137,22148
+t1,64,3,5,72,17832
+t2,61,2,5,68,17824
+t3,56,2,5,63,17824
+t4,60,3,5,68,17820
+t5,65,2,6,73,17832
